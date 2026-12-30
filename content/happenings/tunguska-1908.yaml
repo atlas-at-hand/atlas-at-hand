@@ -1,0 +1,375 @@
+id: tunguska-1908
+name: The Tunguska explosion
+kind: event
+checked: true
+summary: >-
+  On a summer morning in 1908 something explodes high over the forest of central Siberia and lays it flat for tens of kilometres. The only people near are families
+  of Evenki, who herd reindeer there. Air waves reach England, and nights in Europe stay bright. Nineteen years pass before a scientist sees the place, and he finds no crater.
+hypothetical: true
+start: 1908-06-30T06:30
+end: 1939-10-01T12:00
+view: {center: [102.0000, 60.6500], size_km: [150, 110]}
+sides:
+  - {id: sky, name: The explosion, ink: red}
+  - {id: evenki, name: Evenki families, ink: orange}
+  - {id: settlers, name: Settlers and traders, ink: green}
+  - {id: science, name: Observers and scientists, ink: blue}
+
+places:
+  - {name: Under the explosion, at: [101.8940, 60.8860], text: "The point from which the fallen trees point away, near the Southern Swamp. Different studies put it a few kilometres apart."}
+  - {name: Mount Farrington, at: [101.9499, 60.9164], text: "The hill that Kulik’s surveyor measured in 1929. The middle of the fallen forest lies 3 to 4 km south-west of it."}
+  - {name: Lake Cheko, at: [101.8600, 60.9640], text: "Italian researchers proposed in 2007 that a fragment dug this small lake. Russian researchers counted at least 280 yearly layers in its mud in 2017, so it would be older."}
+
+units:
+  - id: fireball
+    side: sky
+    name: The body in the sky
+    short: Fireball
+    type: fire
+    track:
+      - {t: 1908-06-30T07:12, at: [107.5100, 59.4340], frontage_m: 9000, depth_m: 9000, state: moving, note: "Something as bright as the sun crosses the sky from the south-east. Villagers on the Lena and the Angara see it."}
+      - {t: 1908-06-30T07:14, at: [101.8940, 60.8860], frontage_m: 14000, depth_m: 14000, state: gone, note: "It breaks up with a flash, 5 to 14 kilometres above the forest by today’s estimates."}
+  - id: burning
+    side: sky
+    name: The burning forest
+    type: fire
+    track:
+      - {t: 1908-06-30T07:14, at: [101.8940, 60.8860], frontage_m: 9000, depth_m: 9000, note: "The heat sets dry wood, moss and needles alight in many places."}
+      - {t: 1908-06-30T12:00, at: [101.8940, 60.8860], frontage_m: 26000, depth_m: 24000}
+      - {t: 1908-07-03T12:00, at: [101.8940, 60.8860], frontage_m: 34000, depth_m: 32000, state: destroyed, note: "The fires go out. Kulik found scorched wood up to 15 or 20 kilometres from the middle."}
+      - {t: 1939-10-01T12:00, at: [101.8940, 60.8860], frontage_m: 34000, depth_m: 32000, state: destroyed}
+  - id: wave-potsdam
+    side: sky
+    name: The air wave on its way to Potsdam
+    short: Air wave
+    type: wave
+    track:
+      - {t: 1908-06-30T07:30, at: [97.0000, 61.7000], frontage_m: 200000, depth_m: 60000, state: moving}
+      - {t: 1908-06-30T07:53, at: [88.5320, 63.8700], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T08:33, at: [72.8730, 65.3790], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T09:12, at: [56.4460, 65.1430], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T09:51, at: [41.2950, 63.2080], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T10:31, at: [28.6390, 59.9010], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T11:05, at: [19.7760, 56.2330], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T11:36, at: [13.0640, 52.3830], frontage_m: 200000, depth_m: 60000, state: gone, note: "Barographs in Potsdam draw a small jag. The pressure wave has come 5,080 kilometres."}
+  - id: wave-england
+    side: sky
+    name: The air wave on its way to England
+    short: Air wave
+    type: wave
+    track:
+      - {t: 1908-06-30T07:30, at: [97.0000, 61.9000], frontage_m: 200000, depth_m: 60000, state: moving}
+      - {t: 1908-06-30T07:59, at: [87.2980, 65.1570], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T08:44, at: [68.5640, 67.5560], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T09:29, at: [47.9400, 67.4760], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T10:14, at: [29.4280, 64.9410], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T10:59, at: [15.0930, 60.5790], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T11:38, at: [5.7670, 55.8530], frontage_m: 200000, depth_m: 60000}
+      - {t: 1908-06-30T12:14, at: [-0.9400, 51.0000], frontage_m: 200000, depth_m: 60000, state: gone, note: "Instruments in England write two sets of waves a quarter of an hour apart. Nobody knows what they are."}
+  - id: akulina-camp
+    side: evenki
+    name: Akulina, Ivan and old Vasiliy
+    short: Akulina’s tent
+    type: crowd
+    strength: 3
+    track:
+      - {t: 1908-06-30T06:30, at: [102.3511, 60.7041], note: "They sleep in their tent where the Dilyushma runs into the Khushma."}
+      - {t: 1908-06-30T07:16, at: [102.3511, 60.7041], state: routed, note: "The tent’s cover flies away and the poles fall in. Ivan is thrown about 40 metres."}
+      - {t: 1908-06-30T23:00, at: [102.3511, 60.7041], state: moving, note: "They leave for the Katanga, the river that maps call the Stony Tunguska."}
+      - {t: 1908-07-02T12:00, at: [102.0300, 60.6000], note: "At the Chamba they are already weak. Akulina does not know her own forest any more."}
+      - {t: 1908-07-04T18:00, at: [101.9400, 60.3700], state: formed, note: "They reach the Katanga and meet Ivan’s brother Lyuchetkan."}
+      - {t: 1908-07-06T12:00, at: [101.9400, 60.3700], state: gone}
+  - id: brothers
+    side: evenki
+    name: Chuchancha, Chekaren and their family
+    short: Tents on the Avarkitta
+    type: crowd
+    track:
+      - {t: 1908-06-30T06:30, at: [102.1256, 60.5731], note: "The brothers came home before sunrise and have just fallen asleep. Their parents’ tent stands beside theirs."}
+      - {t: 1908-06-30T07:16, at: [102.1256, 60.5731], state: routed, note: "Chuchancha is thrown onto the embers of the hearth. The tent comes down on top of him."}
+      - {t: 1908-07-06T12:00, at: [102.1256, 60.5731], state: gone}
+  - id: lurbuman-camp
+    side: evenki
+    name: Ulkigo, his wife, four children and his father
+    short: Ulkigo’s tent
+    type: crowd
+    strength: 7
+    track:
+      - {t: 1908-06-30T06:30, at: [101.9613, 60.4105], note: "Their tent stands on the bank of the Chamba, not far from its mouth."}
+      - {t: 1908-06-30T07:17, at: [101.9613, 60.4105], state: routed, note: "The wind throws the cover of the tent into the river. Two elks with a calf and two deer run past."}
+      - {t: 1908-07-06T12:00, at: [101.9613, 60.4105], state: gone}
+  - id: kimchu-camp
+    side: evenki
+    name: A camp at the mouth of the Kimchu
+    short: Kimchu camp
+    type: crowd
+    strength: 50
+    track:
+      - {t: 1908-06-30T06:30, at: [100.8765, 61.3868], note: "Six or seven large tents of birch bark, with about fifty people. Many are still asleep."}
+      - {t: 1908-06-30T07:18, at: [100.8765, 61.3868], note: "People hold on to the tents with their hands. Some sleepers do not wake at all, Maria Dmitrieva remembers."}
+      - {t: 1908-07-06T12:00, at: [100.8765, 61.3868], state: gone}
+  - id: kezhma
+    side: settlers
+    name: Villagers of Kezhma
+    short: Kezhma
+    type: crowd
+    track:
+      - {t: 1908-06-30T06:30, at: [101.1200, 58.9600], note: "A Russian village on the Angara, about 215 kilometres south of the forest that will fall."}
+      - {t: 1908-06-30T07:25, at: [101.1200, 58.9600], note: "Three blows shake the houses, then fifty or sixty like gunfire. Panes break. Some people and horses fall down."}
+      - {t: 1908-06-30T15:00, at: [101.1200, 58.9600], note: "An ash-coloured cloud in the north has thinned out and is gone."}
+      - {t: 1908-07-06T12:00, at: [101.1200, 58.9600], state: gone}
+  - id: karelino
+    side: settlers
+    name: Villagers of Nizhne-Karelinskoye
+    short: Nizhne-Karelinskoye
+    type: crowd
+    track:
+      - {t: 1908-06-30T06:30, at: [108.0000, 58.0500]}
+      - {t: 1908-06-30T07:15, at: [108.0000, 58.0500], note: "In the north-west they see a shining body like a pipe, and then a huge puff of black smoke. They run into the street, and women weep."}
+      - {t: 1908-06-30T12:00, at: [108.0000, 58.0500], note: "They send a man to the town of Kirensk to ask what it was."}
+      - {t: 1908-07-06T12:00, at: [108.0000, 58.0500], state: gone}
+
+people:
+  - id: semyonov
+    name: Semyon Semyonov
+    role: Farmer at the trading post of Vanavara
+    side: settlers
+    track:
+      - {t: 1908-06-30T06:30, at: [102.2810, 60.3450]}
+      - {t: 1908-07-06T12:00, at: [102.2810, 60.3450]}
+    events:
+      - {t: 1908-06-30T07:14, kind: action, text: "He sits on his porch at breakfast time. The sky in the north splits, and he feels as if his shirt had caught fire."}
+      - {t: 1908-06-30T07:17, kind: action, text: "A blast throws him off the porch and he faints. His wife runs out and brings him inside."}
+      - {t: 1908-07-06T12:00, kind: leaves}
+    later: "Kulik and his companions wrote down what he told them. The account is cited both from 1927 and from 1930, and its wording differs."
+  - id: ivan
+    name: Ivan Machakugyr
+    role: Akulina’s husband
+    side: evenki
+    track:
+      - {t: 1908-06-30T06:30, with: akulina-camp}
+    events:
+      - {t: 1908-06-30T07:16, kind: wounded, text: "Thrown among the branches of a large tree. His arm is broken, and the bone shows."}
+      - {t: 1908-07-06T12:00, kind: leaves}
+    later: "He died of the wound. The Evenki counted him among the three dead of that day."
+  - id: lurbuman
+    name: Lurbuman
+    role: Ulkigo’s old father
+    side: evenki
+    track:
+      - {t: 1908-06-30T06:30, with: lurbuman-camp}
+    events:
+      - {t: 1908-06-30T11:00, kind: killed, text: "Ulkigo tells him that the whole forest lies flat and burns. He takes fright and dies, and they bury him the same day."}
+  - id: kulesh
+    name: G. K. Kulesh
+    role: Head of the weather station in Kirensk
+    side: science
+    track:
+      - {t: 1908-06-30T07:00, at: [108.1100, 57.7800], indoors: true}
+      - {t: 1908-07-06T11:00, at: [108.1100, 57.7800], indoors: true}
+    events:
+      - {t: 1908-06-30T08:00, kind: action, text: "He took the sounds for soldiers at practice. Now he finds a line on the strip of his barograph that he did not make."}
+      - {t: 1908-07-06T12:00, kind: action, text: "He writes to the observatory in Irkutsk about what people saw and heard."}
+      - {t: 1908-07-07T12:00, kind: leaves}
+  - id: stephen
+    name: Katharine Stephen
+    role: Resident of Godmanchester in England
+    side: science
+    track:
+      - {t: 1908-07-01T06:00, at: [-0.1750, 52.3190], indoors: true}
+      - {t: 1908-07-01T21:00, at: [-0.1750, 52.3190], indoors: true}
+    events:
+      - {t: 1908-07-01T07:05, kind: action, text: "It is a little after midnight in England. She and her sister see a flame-coloured light in the north-east. She can read large print indoors."}
+      - {t: 1908-07-01T20:00, kind: action, text: "She writes to The Times and asks if other readers saw the light."}
+      - {t: 1908-07-02T12:00, kind: leaves}
+  - id: denning
+    name: William Denning
+    role: Astronomer in Bristol
+    side: science
+    track:
+      - {t: 1908-07-01T06:00, at: [-2.5900, 51.4500]}
+      - {t: 1908-07-01T10:00, at: [-2.5900, 51.4500]}
+    events:
+      - {t: 1908-07-01T07:00, kind: action, text: "He watches for meteors, but the sky is too bright and few stars show. The north is red, and the east looks green."}
+      - {t: 1908-07-02T12:00, kind: leaves}
+  - id: kulik
+    name: Leonid Kulik
+    role: Mineralogist of the Academy of Sciences
+    side: science
+    track:
+      - {t: 1921-09-15T12:00, at: [95.7000, 56.2000], note: "He reaches Kansk on a journey to look for fallen meteorites."}
+      - {t: 1921-11-25T12:00, at: [95.7000, 56.2000]}
+      - {t: 1927-03-12T12:00, at: [98.0200, 55.9390], note: "He leaves the railway at Taishet and goes on by sledge."}
+      - {t: 1927-03-20T12:00, at: [101.1200, 58.9600], note: "Kezhma on the Angara. A reindeer track leads north from here."}
+      - {t: 1927-03-28T12:00, at: [102.2810, 60.3450], note: "Vanavara. An Evenki family takes him on with their reindeer."}
+      - {t: 1927-04-08T12:00, at: [102.2810, 60.3450]}
+      - {t: 1927-04-15T12:00, at: [102.0000, 60.7600], note: "The snow is too deep for the reindeer. From a height, on snowshoes, he sees bare hills to the north and turns back."}
+      - {t: 1927-04-25T12:00, at: [102.2810, 60.3450], note: "At Vanavara they build rafts for the thaw."}
+      - {t: 1927-05-15T12:00, at: [102.2810, 60.3450]}
+      - {t: 1927-05-25T12:00, at: [101.9400, 60.3900]}
+      - {t: 1927-06-05T12:00, at: [102.0400, 60.6500], note: "They pole and carry the rafts up icy streams."}
+      - {t: 1927-06-15T12:00, at: [101.8940, 60.8860], note: "He walks round a wide hollow. On all sides the trees lie with their tops away from it."}
+      - {t: 1927-06-28T12:00, at: [101.8940, 60.8860]}
+      - {t: 1927-07-15T12:00, at: [102.2810, 60.3450], note: "He comes back at the end of his food."}
+      - {t: 1928-07-01T12:00, at: [101.9100, 60.9030], note: "He is back, and has three huts built in the middle of the fallen forest."}
+      - {t: 1928-10-30T12:00, at: [101.9100, 60.9030]}
+      - {t: 1929-06-01T12:00, at: [101.9100, 60.9030], note: "A third journey begins, with drills and pumps. It lasts more than a year."}
+      - {t: 1930-09-30T12:00, at: [101.9100, 60.9030]}
+      - {t: 1939-07-01T12:00, at: [101.9100, 60.9030], note: "His last journey to the place."}
+      - {t: 1939-09-15T12:00, at: [101.9100, 60.9030]}
+    events:
+      - {t: 1921-11-26T12:00, kind: leaves}
+      - {t: 1927-07-20T12:00, kind: leaves}
+      - {t: 1928-11-01T12:00, kind: leaves}
+      - {t: 1930-10-01T12:00, kind: leaves}
+      - {t: 1939-09-20T12:00, kind: leaves}
+    later: "He volunteered in the summer of 1941 at the age of 57, was wounded and taken prisoner, and nursed other prisoners in the camp. He died of typhus in April 1942."
+  - id: suslov
+    name: Innokenty Suslov
+    role: Chairman of the committee that helps the northern peoples
+    side: science
+    track:
+      - {t: 1926-06-01T12:00, at: [102.2810, 60.3450], note: "At Vanavara, Akulina tells him what happened to her and Ivan."}
+      - {t: 1926-06-08T12:00, at: [102.2810, 60.3450]}
+      - {t: 1926-06-16T12:00, at: [102.8000, 61.7500], note: "At Strelka on the Chunya he listens at a gathering of Evenki families."}
+      - {t: 1926-06-25T12:00, at: [102.8000, 61.7500]}
+    events:
+      - {t: 1926-06-26T12:00, kind: leaves}
+
+moments:
+  - t: 1908-06-30T06:30
+    title: A morning in the taiga
+    view: {center: [102.0000, 60.6500], size_km: [150, 110]}
+    body:
+      - "It is 30 June 1908, or 17 June in the calendar that Russia still uses. North of the Stony Tunguska river lies a dense old forest without roads or villages. A few families of Evenki live in it with their reindeer, in tents of bark and hide."
+      - "The nearest houses are those of Vanavara, a trading post about 65 kilometres away. Most people in the tents are asleep."
+    doubt: "Suslov noted the tents’ places from what people told him in 1926, on maps that were nearly blank. They can be wrong by many kilometres."
+  - t: 1908-06-30T07:12
+    title: Something crosses the sky
+    view: {center: [104.6000, 59.6000], size_km: [760, 560]}
+    body:
+      - "People on the Lena and the Angara look up. Something as bright as the sun moves across a clear sky. A newspaper in Irkutsk says it was shaped like a pipe and shone bluish white. Others saw a ball, a log or a pillar of fire."
+      - "Near the ground it seems to spread out. Then there is a flame, and black smoke."
+    doubt: "Witnesses disagree on its path. Most in the south thought it flew north. The way the trees fell speaks for a path from the east-south-east, which is drawn here."
+  - t: 1908-06-30T07:14
+    title: The forest falls
+    view: {center: [101.9500, 60.8400], size_km: [96, 74]}
+    body:
+      - "It explodes high above the forest. Heat comes first, then the blast. In the middle the trees lose every branch but stay on their feet, because the blow comes from above. Farther out they are thrown down, with their tops away from the centre."
+      - "Fallen trees have been found over about 2,150 square kilometres. On the map that area looks like a butterfly with its wings spread. In perhaps a quarter of it the forest is down completely."
+    facts: [["Height", "5 to 14 km"], ["Energy", "3 to 30 megatons of TNT"], ["Trees thrown down", "2,150 km²"]]
+    doubt: "Height and energy are worked out from the trees and from old pressure records, and the results differ tenfold. “80 million trees” is often repeated and is probably about four times too high."
+  - t: 1908-06-30T07:16
+    title: Five thunders
+    view: {center: [102.0500, 60.7200], size_km: [92, 70]}
+    body:
+      - "Something shoves the tent on the Avarkitta. The brothers Chuchancha and Chekaren hear a whistle, like ducks passing over. The second shove throws Chuchancha into the hearth, and the tent falls on him. From under the poles he sees trees come down with burning needles."
+      - "Then a light flashes over the hill, “a second sun”, and the thunder follows. He counts five blows, the last one weak and far away."
+    facts: [["From the first blow to the second", "about 6 seconds"]]
+    doubt: "Suslov had the brothers shoot at a cliff eighteen years later. They said that the echo took as long as the time between the first two blows."
+  - t: 1908-06-30T07:17
+    title: The man on the porch
+    view: {center: [102.1000, 60.6200], size_km: [120, 90]}
+    body:
+      - "Semyon Semyonov is on his porch in Vanavara, 65 kilometres from the explosion. “The sky was split in two”, he says, and the whole north seemed to be on fire. He wants to tear off his shirt, it is so hot."
+      - "The blast takes about three minutes to reach him and throws him several metres. Then there is a noise like falling stones. He covers his head. Window panes are gone, and the iron bolt of the barn is broken."
+    doubt: "The three minutes are reckoned from the distance. He himself remembered the blow as coming almost at once."
+  - t: 1908-06-30T07:30
+    title: Akulina looks for the others
+    view: {center: [102.3000, 60.7000], size_km: [44, 33]}
+    body:
+      - "The cover of Akulina’s tent is gone and a pole has hurt her leg. “I am looking at our forest and cannot see it”, she tells Suslov. She finds her furs in a bare tree and then her husband Ivan, who moans under some branches. His arm is broken."
+      - "Old Vasiliy has crept under the roots of a fallen larch. Their store has burnt, with the flour, the elk skins and the nets. The reindeer have run away, and many are never found. In the light night the three set out for the river, over fallen and smoking trees."
+    doubt: "No source says how many days they walked. The four days here are an estimate."
+  - t: 1908-06-30T08:00
+    title: What was that?
+    view: {center: [104.6000, 59.4000], size_km: [720, 540]}
+    body:
+      - "Houses shake in villages hundreds of kilometres away. In Kezhma the blows come like gunfire for five or six minutes. In Nizhne-Ilimsk people climb onto their roofs to look. Peasants walk into Kirensk and ask whether it means war."
+      - "The head of the observatory in Irkutsk sends out questions about an earthquake and gets some sixty replies. The newspapers print a few reports and then lose interest."
+    facts: [["Heard", "more than 800 km away"], ["Panes broken", "up to about 200 km away"]]
+    doubt: "A well-known story of a train that stopped beside a hot meteorite was mostly made up. It appeared in a newspaper twelve days later, and it is what first caught Kulik’s eye."
+  - t: 1908-06-30T09:00
+    title: A wave through the air
+    view: {center: [45.0000, 60.0000], size_km: [6400, 4000]}
+    body:
+      - "The blast runs on around the earth as a wave of pressure that nobody feels. It takes more than four hours to reach Potsdam and about five to reach England, where barographs draw a few small jags."
+      - "In Potsdam it comes again some thirty hours later, from the other side of the globe. Instruments in Irkutsk, Tashkent, Tiflis and Jena have also felt the ground tremble. No one connects these lines with Siberia. The English ones are explained only in 1930."
+    facts: [["Speed", "about 323 metres a second"], ["To Potsdam", "5,080 km"], ["To England", "about 5,700 km"]]
+    doubt: "The hours of arrival are reckoned from the speed that was published. The clock shows Siberian time throughout, seven hours ahead of Greenwich."
+  - t: 1908-07-01T06:30
+    title: The bright nights
+    view: {center: [8.0000, 53.5000], size_km: [2600, 1900]}
+    body:
+      - "It is close to midnight in England, and the sky will not go dark. Katharine Stephen and her sister see a light “of a bright flame-colour” in the north-east. An astronomer in Bristol finds few stars. From Bordeaux to Tashkent people read or take photographs around midnight."
+      - "The glow is strongest this night and fades within two or three days. Why it shone so far from the explosion is still argued about. High clouds of ice or dust are the usual answer."
+    doubt: "Some observers wrote of bright skies already in the days before 30 June. Not all of the glow need have come from the explosion."
+  - t: 1908-07-04T18:00
+    title: The place of the iron birds
+    view: {center: [102.0000, 60.6500], size_km: [150, 110]}
+    body:
+      - "The Evenki count three dead. Old Lurbuman died of fright the same day, Ivan will die of his arm, and the shaman Uyban fell down at once. Families have lost reindeer, dogs, tents and stores."
+      - "Many say that the shaman Magankan took revenge and sent the agdy, birds of iron that make the thunder. They avoid the place, and for years they speak of it unwillingly to strangers."
+    facts: [["Deaths told of", "3"]]
+    doubt: "Nobody came to count. Reports of a thousand dead reindeer are hearsay. Some Evenki said that they went to the place in the same autumn."
+  - t: 1921-09-15T12:00
+    title: Kulik hears the story
+    view: {center: [99.5000, 58.6000], size_km: [820, 600]}
+    body:
+      - "Thirteen years pass, with a world war, a revolution and a civil war. In 1921 the mineralogist Leonid Kulik travels through Siberia in search of fallen meteorites. An old calendar leaf has told him of one near Kansk."
+      - "That spot turns out to be wrong. But people speak of a storm-felled forest beyond the Stony Tunguska, where “water came out of the ground”. He cannot go that far, and returns convinced that a giant meteorite lies there."
+    doubt: "He was on the road from May 1921 to November 1922. The day in Kansk is an estimate."
+  - t: 1926-06-01T12:00
+    title: Suslov listens
+    view: {center: [102.3000, 61.0000], size_km: [240, 180]}
+    body:
+      - "Innokenty Suslov travels for a committee that is meant to help the northern peoples. At Vanavara he meets Akulina, now a widow in her brother-in-law’s tent. At Strelka he asks a gathering of Evenki families where the forest fell and who was hurt."
+      - "Nearly everything known of the people who were close to the explosion comes from these talks and from later ones like them."
+    doubt: "The days are estimates. Suslov published a short report in 1927 and fuller ones in the 1960s."
+  - t: 1927-04-08T12:00
+    title: A forest without a crater
+    view: {center: [102.0500, 60.6200], size_km: [130, 96]}
+    body:
+      - "Evenki guides bring Kulik as far as they can. In April he sees bare hills from a height, but the snow is too deep. In May and June he tries again with rafts."
+      - "At last he stands in the middle. Trees lie in a ring around him for kilometres, all pointing outwards. In the centre they stand dead and bare. He looks for a crater and finds only round bogs, which he takes for the holes of fragments."
+    facts: [["Standing dead trees", "about 8 km across"]]
+    doubt: "Only the months are known for most of this journey. The days, and the way between the places, are estimates."
+  - t: 1929-06-01T12:00
+    title: Digging in the bog
+    view: {center: [101.9400, 60.9000], size_km: [44, 33]}
+    body:
+      - "Kulik comes back in 1928 and again from 1929 to 1930. His men live in huts in the dead forest. In December the cold reaches 55 degrees below zero. They drill 31 metres deep and drain one of the round bogs with great labour."
+      - "At the bottom sits an old tree stump, so nothing fell here. Kulik goes on looking for iron."
+  - t: 1939-07-01T12:00
+    title: Kulik’s last journey
+    view: {center: [101.9000, 60.8600], size_km: [96, 74]}
+    body:
+      - "In the summer of 1938 an aeroplane photographs the middle of the fallen forest. The pictures give the same centre as Kulik’s own measurements. He visits the place once more in 1939."
+      - "He still believes that iron lies in the ground, and never finds any. After the war others search the soil and find only tiny beads and traces."
+    facts: [["Photographed", "250 km²"]]
+  - t: 1939-10-01T12:00
+    title: What it probably was
+    view: {center: [101.9000, 60.8600], size_km: [150, 110]}
+    body:
+      - "Most scientists think that a body from space, some 50 to 80 metres across, burst in the air. That explains why there is no crater. Whether it was a stony asteroid or a piece of a comet is still open. Studies of its path and strength favour stone. The bright nights were long taken as a sign of a comet."
+      - "A few researchers look for the cause in the ground, such as gas from the depths. Most reject that, as so many people saw something cross the sky. Nothing supports the tales of an alien spaceship, from a story of 1946, or of a secret test by Nikola Tesla."
+    facts: [["How often", "perhaps once in 300 to 1,000 years"]]
+    doubt: "No piece of the body has been found that everybody accepts."
+notes:
+  - "The clock shows the local time of the explosion, about seven hours ahead of Greenwich. The minute, 7.14, comes from the records of earthquake and pressure instruments."
+  - "Akulina, the brothers and Ulkigo told their stories to Innokenty Suslov in 1926, eighteen years later. They are read here in the English translation that Andrei Ol’khovatov gives. He himself doubts that anything fell from the sky. The reports of 1908 were written down within weeks."
+  - "Memories disagree on the weather, on wind and rain, and on what came first, light or thunder. More than 700 accounts have been collected, the last of them in the 1970s."
+  - "The burning area on the map is as wide as the scorched trees that Kulik describes. How the fires spread is an estimate, and so are all ways between the places."
+  - "Whipple’s papers on the air waves were not read. Their figures come from a study of 2025 and from an account of the event that quotes them."
+sources:
+  - {title: "Wikipedia, Tunguska event", url: "https://en.wikipedia.org/wiki/Tunguska_event"}
+  - {title: "A. Ol’khovatov, The Evenki accounts of the 1908 Tunguska event collected in 1920s - 1930s, arXiv 2402.10900", url: "https://arxiv.org/abs/2402.10900"}
+  - {title: "A. Ol’khovatov, The 1908 Tunguska event: analysis of eyewitness accounts of luminous phenomena collected in 1908, arXiv 2310.14917", url: "https://arxiv.org/abs/2310.14917"}
+  - {title: "A. Ol’khovatov, Some historical misconceptions and inaccuracies regarding the 1908 Tunguska event, arXiv 2505.05484", url: "https://arxiv.org/abs/2505.05484"}
+  - {title: "L. A. Kulik, Data on the Tunguska meteorite up to 1939 (in Russian)", url: "http://tunguska.tsc.ru/ru/science/bib/1930-39/1939/1939-01/"}
+  - {title: "V. Rubtsov, The Tunguska Mystery, 2009, chapter 1", url: "https://doi.org/10.1007/978-0-387-76574-7_1"}
+  - {title: "Impact on the environment of the Tunguska explosion, Natural Science, 2025", url: "https://www.scirp.org/journal/paperinformation?paperid=141849"}
+  - {title: "The Tunguska event of 1908, VolcanoCafe, with a report on Kulik’s journey of 1927 from The Geographical Journal", url: "https://www.volcanocafe.org/the-tunguska-event-of-1908/"}
+  - {title: "Tunguska: meteor of the century, Natura Pop, with Katharine Stephen’s letter to The Times", url: "https://www.naturapop.com/articles-a-window-to-natural-philosophy/tunguska-meteor-of-the-century"}
+  - {title: "Wikipedia, Leonid Kulik (in Russian)", url: "https://ru.wikipedia.org/wiki/Кулик,_Леонид_Алексеевич"}
+  - {title: "Wikipedia, Lake Cheko", url: "https://en.wikipedia.org/wiki/Lake_Cheko"}

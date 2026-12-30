@@ -1,0 +1,142 @@
+id: aspromonte
+name: Aspromonte (1862)
+start: "1862-06-27"
+end: "1862-08-29"
+tier: B
+summary: "Garibaldi’s first attempt to take Rome after Italy had been united. The city still belonged to the pope and was guarded by French troops. In the summer of 1862 Garibaldi went to Sicily, called for “Rome or death” and gathered some 3,000 volunteers, while the government of Urbano Rattazzi looked on for weeks. When it was clear that he meant it, King Victor Emmanuel II disowned him, and the army was sent to stop him. Royal troops shot at his men in the forest of Aspromonte in Calabria on 29 August. Garibaldi forbade his own to shoot back, and was hit by two bullets from the army that he had helped to give a country."
+countries: [it, va, fr]
+sides:
+  - id: gar
+    name: Garibaldi’s volunteers
+    polities: [garibaldini]
+    ink: red
+    moves: Garibaldi’s moves
+    success: Garibaldine success
+  - id: it
+    name: Kingdom of Italy
+    polities: [italy]
+    ink: green
+    moves: Italian moves
+    success: Italian success
+notes:
+  - "What the government knew is disputed. Garibaldi thought that Rattazzi and the king would let him go ahead, as Cavour had done in 1860. Many historians believe that they had given him reason to think so."
+  - "The number of the dead is given as 12, seven on one side and five on the other, but the accounts do not agree on which side had seven."
+sources:
+  - title: Battle of Aspromonte (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Aspromonte
+  - title: Giornata dell’Aspromonte (Italian Wikipedia)
+    url: https://it.wikipedia.org/wiki/Giornata_dell%27Aspromonte
+  - title: "Autobiography of Giuseppe Garibaldi, volume 2, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi00garigoog
+steps:
+  - title: Rome or death
+    date: 27 June – 25 August 1862
+    when: "1862-08-01"
+    borders: "1862-08-01"
+    countries: [it, va, fr]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "Garibaldi left Caprera at the end of June 1862 and went to Sicily, where crowds received him with joy. At Marsala the crowd took up the cry “Rome or death”. In the wood of Ficuzza outside Palermo young men gathered around him with old guns. The prefect was a friend of his and let him be, until the government dismissed him."
+      - "On 3 August the king declared that anyone who called for war without him was a rebel. Garibaldi marched on across the island to Catania, and garrisons made way for him. No officer wanted to be the one who shot at him. On the night of 24 August he took two steamers in the harbour and crowded as many men on board as they would hold, so tightly, he wrote, that nobody could turn round. Warships off the harbour let them go."
+    facts:
+      - [Royal proclamation, "3 August 1862"]
+      - [Crossing to Calabria, "night of 24–25 August 1862"]
+      - [Route through Sicily, "an estimate between Palermo and Catania"]
+    markers:
+      - kind: event
+        side: gar
+        name: Marsala
+        date: July 1862
+        text: The cry “Rome or death” was first raised here.
+        lonlat: [12.437, 37.799]
+        lp: b
+      - kind: event
+        side: gar
+        name: Ficuzza
+        date: 1 August 1862
+        text: The volunteers gathered in the royal wood here.
+        lonlat: [13.38, 37.88]
+        lp: b
+      - kind: event
+        side: gar
+        name: Catania
+        date: 19–24 August 1862
+        text: Garibaldi held the city for some days and seized two steamers.
+        lonlat: [15.09, 37.50]
+        lp: b
+      - kind: event
+        side: gar
+        name: Melito
+        date: 25 August 1862
+        text: The volunteers landed near the beach where Garibaldi had come ashore in 1860.
+        lonlat: [15.78, 37.92]
+        lp: r
+    arrows:
+      - side: gar
+        label: Garibaldi
+        phase: 1
+        via: [[13.36, 38.09], [12.95, 37.95], [12.46, 37.80]]
+      - side: gar
+        phase: 2
+        via: [[12.5, 37.83], [13.0, 37.92], [13.38, 37.88], [13.75, 37.65], [14.06, 37.49], [14.45, 37.45], [15.05, 37.51]]
+      - side: gar
+        phase: 3
+        via: [[15.12, 37.50], [15.45, 37.70], [15.76, 37.90]]
+  - title: Shot by the king’s army
+    date: 25 August – December 1862
+    when: "1862-08-29"
+    borders: "1862-08-29"
+    countries: [it]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "In Calabria nobody cheered. A warship fired at the column on the coast road, so Garibaldi led it up into the mountains to avoid the army. For three days they had almost nothing to eat. On the morning of 29 August they dug up unripe potatoes on the plateau of Aspromonte. In the afternoon Colonel Emilio Pallavicini’s troops came up the slope and opened fire without a warning."
+      - "Garibaldi walked up and down before his men and shouted not to shoot. Some of the young ones on the right did all the same. In ten or fifteen minutes it was over. He had been hit in the left hip and in the right ankle, and was set down against a pine that still stands. Twelve men were dead. In the hunt for his volunteers that followed in Sicily, soldiers killed seven of them at Fantina near Messina."
+      - "He was carried down to the coast and shipped to the prison fort of Varignano. People met in London to protest, and Lord Palmerston sent a special bed. The government did not dare to try him and gave everybody an amnesty in October. Doctors argued for weeks over whether the bullet was still in the ankle. It was, and it came out on 23 November."
+    facts:
+      - [Aspromonte, "29 August 1862, ten to fifteen minutes"]
+      - [Dead, "12 on both sides"]
+      - [Amnesty, "5 October 1862"]
+    markers:
+      - kind: battle
+        side: it
+        name: Aspromonte
+        date: 29 August 1862
+        text: Royal troops fired on the volunteers at the edge of the forest near today’s Gambarie.
+        lonlat: [15.84, 38.17]
+        lp: r
+      - kind: event
+        side: it
+        name: Scilla
+        date: 30 August 1862
+        text: The wounded man was put on board a frigate.
+        lonlat: [15.715, 38.25]
+        lp: t
+      - kind: event
+        side: it
+        name: Varignano
+        date: 2 September – October 1862
+        text: Garibaldi was held in this naval fort near La Spezia.
+        lonlat: [9.84, 44.06]
+        lp: l
+    arrows:
+      - side: gar
+        label: Garibaldi
+        phase: 1
+        via: [[15.76, 37.92], [15.70, 37.97], [15.80, 38.06], [15.88, 38.13], [15.85, 38.17]]
+      - side: it
+        label: Pallavicini
+        phase: 1
+        via: [[15.66, 38.11], [15.75, 38.16], [15.83, 38.17]]
+      - side: it
+        label: To prison
+        phase: 2
+        via: [[15.70, 38.27], [14.9, 39.6], [12.6, 41.3], [10.3, 43.2], [9.85, 44.03]]
+outcome:
+  title: No Rome yet
+  body:
+    - "The Rattazzi government did not last the year. In 1864 Italy promised France not to attack the pope’s land, and moved its capital to Florence, while the French promised to leave Rome. Garibaldi tried again in 1867, when they had gone."
+    - "To the men on the left Aspromonte showed that the new state feared its own people more than it wanted Rome. For the soldiers sent there it was a day that few of them liked to talk about. Italian children still sing a song about Garibaldi who was wounded in the leg."
+  facts:
+    - [Result, "The march on Rome was stopped"]
+    - [Dead, "12"]
+    - [Wounded, "Garibaldi, his son Menotti and others"]
