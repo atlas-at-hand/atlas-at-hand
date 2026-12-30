@@ -460,6 +460,21 @@ Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
 ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/tokyo/` are the atlas's own.
 
+The houses, streets, canals and trees of Osaka (`osaka/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines and heights of the buildings of the cities of Osaka and Sakai come
+from PLATEAU, the 3D city models of the Ministry of Land, Infrastructure,
+Transport and Tourism (出典：国土交通省 PLATEAU, https://www.mlit.go.jp/plateau/),
+with the copyright of the City of Osaka and the City of Sakai, as converted by
+Pacific Spatial Solutions, inc. (Flateau,
+https://source.coop/pacificspatial/flateau, CC BY 4.0). The atlas edited them:
+it joins low houses into blocks, gives every building a year by rule, and leaves
+out sheds. They are not the ministry's or the cities' own. The heights of other
+houses and some years come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/osaka/` are the atlas's own.
+
 The houses, streets, ponds and trees of Kyoto (`kyoto/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and from the
 buildings of the city of Kyoto in PROJECT PLATEAU, Ministry of Land,

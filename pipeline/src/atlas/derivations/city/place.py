@@ -623,6 +623,12 @@ NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 # a metre or two above the sea, and in the drained lagoons below it.
 RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
 
+# Between Shitennō-ji and Dōtonbori, so that the castle, Naniwa's palaces and the merchants' city lie on the finer ground around `fine`, and
+# the tombs of Mozu 10 to 12 km to the south, the harbour islands as far as Yumeshima in the west, the new channels of the Yodo and the Yamato and
+# the plain of Kawachi, once a bay, on the rest. The exhibition ground of 1970 in Suita, 17 km north, does not fit with the tombs. Its story
+# begins when the sea reached the foot of Mount Ikoma.
+OSAKA = City("osaka", 34.6550, 135.5000, first=-3999, fine=(900.0, 2800.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

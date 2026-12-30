@@ -37,16 +37,22 @@ def today(features: list[Feature], inland: list[BaseGeometry], heights: ground.G
     return sea, shapely.union_all([sea, *inland]).buffer(1).buffer(-1).simplify(0.5)
 
 
-def waters(features: list[Feature], geography: dict, water: BaseGeometry, ages: tuple[int, ...] = AGES) -> shores.Waters:
-    """Today's water and the water until each of `ages`, by default Tokyo's. Amsterdam's derivation uses it too."""
+def waters(features: list[Feature], geography: dict, water: BaseGeometry, ages: tuple[int, ...] = AGES, older: list[tuple[int, BaseGeometry]] | None = None) -> shores.Waters:
+    """Today's water and the water until each of `ages`, by default Tokyo's. Amsterdam's derivation uses it too.
+
+    `older` holds more land that was water until a year, made by other means than the hand-drawn `fills`. A water with
+    `spans` instead of `from` lay open between each pair of years. OpenStreetMap's waters go by name, or by their id."""
     known: dict[str, list[BaseGeometry]] = {}
     for f in features:
-        if _is_water(f) and (name := f.tags.get("name")):
-            known.setdefault(name, []).append(shapely.make_valid(place.plane(f.shape)))
+        if _is_water(f):
+            shape = shapely.make_valid(place.plane(f.shape))
+            for name in {f.tags.get("name"), f.id} - {None}:
+                known.setdefault(name, []).append(shape)
     shapely.prepare(water)
     later, gone = [], []
     for entry in geography["dug"]:
-        start = place.year(entry["from"])
+        spans = [(place.year(a), place.year(b)) for a, b in entry["spans"]] if "spans" in entry else [(place.year(entry["from"]), place.NOW)]
+        start = spans[0][0]
         if "points" in entry:
             gone.append((start, place.year(entry["to"]), place.line(entry["points"]).buffer(entry["width"] / 2, cap_style="flat")))
             continue
@@ -60,16 +66,21 @@ def waters(features: list[Feature], geography: dict, water: BaseGeometry, ages: 
             shape = shape.intersection(place.area(entry["within"]))
         if "along" in entry:
             shape = shapely.union_all([shape, water.intersection(place.line(entry["along"]).buffer(entry["reach"]))])
-        later.append((start, shape.buffer(2)))
+        later.append((spans, shape.buffer(2)))
     # Only the hand-drawn parts get their corners rounded: today's outlines are fine enough.
     fills = [(made, _round(shape)) for made, shape in won(geography)]
-    # Where a canal of later times reaches into land won from the bay, the bay was there before it.
-    bay = shapely.union_all([shape for _, shape in fills])
-    later = [(start, shape.difference(bay)) for start, shape in later]
+    # Where a canal of later times reaches into land won from the bay, the bay was there before it. Where the bay became
+    # land long before, as in the older shores of Osaka, that land lay dry until the canal was dug, and a river of old times
+    # that ran where it is now was there.
+    if older:
+        fills += older
+    else:
+        bay = shapely.union_all([shape for _, shape in fills])
+        later = [(spans, shape.difference(bay)) for spans, shape in later]
     gone = [(start, end, _round(shape)) for start, end, shape in gone]
-    islands = [(place.year(i["from"]), place.year(i["to"]), place.area(i["area"])) for i in geography.get("islands", [])]
+    islands = [(place.year(i["from"]), place.year(i["to"]), _drawn(i)) for i in geography.get("islands", [])]
     # Each age is a few large unions, so they are made side by side.
-    _AGES.update(water=water, fills=fills, gone=gone, later=later, islands=islands)
+    _AGES.update(water=water, fills=fills, gone=gone, later=later, islands=islands, crossing=bool(older))
     try:
         gc.freeze()
         with ProcessPoolExecutor(min(len(ages), common.worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
@@ -87,9 +98,16 @@ def _age(until: int) -> BaseGeometry:
     # What a year shows is the water just before it.
     at = until - 1
     fills, gone, later, islands = (_AGES[k] for k in ("fills", "gone", "later", "islands"))
-    extra = shapely.union_all([*(s for made, s in fills if made > at), *(s for start, end, s in gone if start <= at < end)])
-    dry = shapely.union_all([*(s for start, s in later if start > at), *(s for start, end, s in islands if start <= at < end)])
+    bay = shapely.union_all([s for made, s in fills if made > at])
+    extra = shapely.union_all([bay, *(s for start, end, s in gone if start <= at < end)])
+    undug = shapely.union_all([s for spans, s in later if not any(start <= at < end for start, end in spans)]).difference(extra if _AGES["crossing"] else bay)
+    dry = shapely.union_all([undug, *(s for start, end, s in islands if start <= at < end)])
     return shores.without_specks(shapely.union_all([_AGES["water"], extra]).difference(dry))
+
+
+def _drawn(entry: dict) -> BaseGeometry:
+    """The area of an entry by its corners, or the shape that a city's own code made of it."""
+    return entry["shape"] if "shape" in entry else place.area(entry["area"])
 
 
 def won(geography: dict) -> list[tuple[int, BaseGeometry]]:
@@ -99,7 +117,7 @@ def won(geography: dict) -> list[tuple[int, BaseGeometry]]:
     drawn one by one. The edge of a fill is the shore before it was made, so its line winds a little, as shores do that
     nobody built.
     """
-    drawn = [(place.year(f["year"]), place.area(f["area"]), f.get("rest", False)) for f in geography["fills"]]
+    drawn = [(place.year(f["year"]), _drawn(f), f.get("rest", False)) for f in geography["fills"]]
     others = shapely.union_all([shape for _, shape, rest in drawn if not rest])
     out, earlier = [], shapely.Polygon()
     # A place is land from the first fill that holds it.

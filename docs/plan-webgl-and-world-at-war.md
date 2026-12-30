@@ -1664,6 +1664,20 @@ Ravenna in Romagna with its port of Classe, from huts on piles in 480 BCE to tod
 - **Speed** on the Linux workstation with many builds running beside it, in a large sharp window while the map turns over the town: 60 frames a second in 1700 (5.5 ms and 2.4 million triangles) and 58 today (8.9 ms, 2.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 4 minutes, or up to 6 on a busy machine.
 
+## The city of Osaka (2026-12-30)
+
+Osaka on its ridge between the sea and what was once the bay of Kawachi, with Sakai's old town and the tombs of Mozu, from 4000 BCE to today in STAGES stages: the bay, the lagoon, rice, the great tombs, the canal of Naniwa and its storehouses, Shitennō-ji, both palaces, the silted port, Watanabe and the pilgrims, the stone torii, Sakai and Rennyo, the town of Hongan-ji and its siege, Hideyoshi's castle and town, the sieges of 1614 and 1615, the shogunate's castle, the merchants' canals, the theatres, the Yamato led to Sakai, Watanabe village, the rice exchange, Ōshio's rising, the wave of 1854, the open port, the mills, the exhibition of 1903, Shinsekai, Ikaino, Midōsuji, the raids of 1945, Kamagasaki, the fairs of 1970 and 2025, and the harbour islands.
+
+- **What is known:** LANDMARKS landmarks, most of what stands on its outline in OpenStreetMap, the tombs by their published sizes, and the halls of the two palaces by their excavated plans. Today's houses in Osaka and Sakai have PLATEAU's outlines and heights.
+- **The water:** `derivations/osaka/waters.py` makes the shore of the bay from today's ground at eight metres. The lagoon, the lake, the old branches of the Yamato and the Yodo and the filled canals are drawn by hand in `content/osaka/geography.yaml`, and Tokyo's code turns them into the water of 17 ages. The moats on the hill lie at their own height, and until 1583 the map shows the hill without them (`ground_before`).
+- **What is estimated:** all shores before 1700, to within a kilometre or so, the lake's size at each date, the edges of the town and of what burned, every house before today's and the years of today's, the place and look of Hongan-ji and of Hideyoshi's palace, and the buildings that stand for many: storehouses, theatres, mills, the arsenal, Shinmachi and Tobita.
+- **What is debated:** where the port of Naniwa lay, who lies in the tombs, the form of the Sanada-maru, and how many died in 1615. The texts say so.
+- **Left out:** the ground of Expo '70 and Kansai Airport, which lie 16 and 38 kilometres away and are only told of. The finer elevation model of the Geospatial Information Authority, which needs leave to publish.
+- **Known flaws:** the first castle lies under the second and had other moats; both are drawn on the same hill inside the same ones. The ground is today's at all times, though parts of the west have sunk by more than two metres since 1900.
+- **Shared code:** `tokyo/waters.py` takes waters by their id, waters that were filled and dug again (`spans`) and older shores, `tokyo/fabric.py` and `tokyo/modern.py` a middle of their own, and `city/buildings.py` an earlier ground for the houses that stood on it. Tokyo and the cities that use its water come out as before.
+- **Speed:** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

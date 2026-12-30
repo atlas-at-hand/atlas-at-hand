@@ -505,6 +505,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - No building of the wards has a year of construction, a roof type or a structure in `building_detail`. `class` tells concrete and steel (`堅ろう建物`) from wood (`普通建物`), and `無壁舎` are roofs without walls. `measured_height` is to the highest point, a ridge included, and about one building in fifteen has none.
 - The licence is CC BY 4.0, and PLATEAU's own terms (the Public Data License 1.0) ask that edited data say so and not look like the ministry's own. PLATEAU's FAQ says nobody needs to apply to use the models. The Geospatial Information Authority's elevation tiles were left out: they are basic survey results, and whether publishing a model made from them needs the Survey Act's approval was not clear.
 
+### plateau-osaka-sakai-2022
+
+- Two Parquet files from Flateau, one for the city of Osaka (616,364 buildings) and one for Sakai (307,278), with the same columns, licence and quirks as Tokyo's. Osaka's other neighbours, such as Higashiosaka, Yao and Suita, are not in them, so OpenStreetMap gives their houses.
+- Nearly all of Osaka was surveyed in 2017, so what was built since is missing or shows what stood before.
+- No building has a year. In Osaka 56,121 have no measured height, 115,132 no use and 117,415 no floors. Flats with shops below (`店舗等併用共同住宅`) are a use of their own that Tokyo does not have.
+
 ### openstreetmap-netherlands-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 1.4 GB. Noord-Holland's extract alone misses the south-east corner of Amsterdam's square, around Abcoude and part of the IJmeer. Reading Amsterdam's square takes about 10 minutes, so the city keeps a cache.
