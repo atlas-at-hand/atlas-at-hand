@@ -1402,8 +1402,9 @@ export type Shape =
   /**
    * Sailing ships at anchor or laid up, about `depth` metres long, one at each point of the path, which is in metres east and north of the
    * place. They head `heading` degrees from north, each up to `spread` more or less. `bare` ships have lost their upper masts.
+   * `single` ones have one mast with one long yard, as many merchant ships had before the 15th century, and `yachts` are white boats of today.
    */
-  | { kind: 'fleet'; path: [x: number, y: number][]; depth: number; heading?: number; spread?: number; bare?: boolean; yachts?: boolean }
+  | { kind: 'fleet'; path: [x: number, y: number][]; depth: number; heading?: number; spread?: number; bare?: boolean; single?: boolean; yachts?: boolean }
   /** A row of `count` painted houses of wood with bays, porches and steep gables, each `step` metres higher than the one before it. */
   | { kind: 'ladies'; count: number; width: number; depth: number; height: number; step?: number }
   /** The Transamerica Pyramid, `side` metres wide at its foot. The Sutro Tower, its three legs `side` metres apart. */

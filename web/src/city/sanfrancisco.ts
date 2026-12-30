@@ -13,7 +13,7 @@ type Ring = readonly (readonly [number, number])[];
 const square = (side: number): Ring => [[-side / 2, -side / 2], [side / 2, -side / 2], [side / 2, side / 2], [-side / 2, side / 2]];
 
 /** Sailing ships at anchor or laid up, one at each point of the path. They lie as the wind and the crowd left them, so each has its own size and turn. */
-export function fleet(out: Solids, { path, depth, heading = 60, spread = 40, bare, yachts }: Of<'fleet'>): void {
+export function fleet(out: Solids, { path, depth, heading = 60, spread = 40, bare, single, yachts }: Of<'fleet'>): void {
   path.forEach(([x, y], i) => {
     // Numbers between 0 and 1 that look like chance but are the same in every drawing.
     const chance = (k: number): number => {
@@ -23,9 +23,19 @@ export function fleet(out: Solids, { path, depth, heading = 60, spread = 40, bar
     const long = depth * (0.75 + chance(1) * 0.45);
     const back = out.shift(x, y, 0, heading + (chance(2) - 0.5) * 2 * spread);
     if (yachts) yacht(out, long, chance(3) < 0.7);
+    else if (single) trader(out, long);
     else ship(out, { kind: 'ship', width: long * 0.24, depth: long, height: long * (bare ? 0.75 : 0.95), masts: chance(3) < 0.35 ? 2 : 3 });
     back();
   });
+}
+
+/** A merchant ship of before the 15th century, `long` metres: a broad hull and one mast with one long yard, its sail furled. */
+function trader(out: Solids, long: number): void {
+  const [width, height] = [long * 0.29, long * 0.62];
+  const sail: Surface = { material: MATERIAL.plain, colour: [214, 204, 180] };
+  ship(out, { kind: 'ship', width, depth: long, height, masts: 0 });
+  out.round(0, long * 0.04, 0, height, 0.32, 0.18, S.wood, 6).box(0, long * 0.04, width * 2.3, 0.7, height * 0.86, height * 0.92, sail);
+  for (const x of [-1, 1]) bar(out, [(x * width) / 2, -long * 0.06, height * 0.16], [0, long * 0.04, height * 0.84], 0.14, S.dark);
 }
 
 /** A white boat of today, `long` metres, under one bare mast or with only a cabin. */

@@ -1509,6 +1509,9 @@ describe('shapes', () => {
     const fleet: Parameters<typeof highest>[0] = { kind: 'fleet', path: [[0, 0], [60, 20], [130, -10]], depth: 36, heading: 40, spread: 20 };
     expect(highest(fleet)).toBeGreaterThan(20);
     expect(highest(fleet)).toBeLessThan(45);
+    // A merchant ship of antiquity is lower than one with three masts.
+    expect(highest({ ...fleet, single: true })).toBeGreaterThan(15);
+    expect(highest({ ...fleet, single: true })).toBeLessThan(highest(fleet));
   });
 
   it('builds Barcelona’s churches, Gaudí’s houses, the towers of 1992 and the hotel as high as their recipes say', () => {
