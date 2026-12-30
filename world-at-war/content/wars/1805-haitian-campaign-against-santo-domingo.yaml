@@ -1,0 +1,150 @@
+id: haitian-campaign-against-santo-domingo
+name: Haitian campaign against Santo Domingo (1805)
+start: "1805-02-16"
+end: "1805-04-09"
+tier: B
+summary: "The attempt of newly independent Haiti to drive the French out of the east of Hispaniola. Spain had ceded that part of the island to France in 1795, and after the French defeat in the west in 1803 General Jean-Louis Ferrand held it with a small army. On 6 January 1805 he allowed its people to cross the border and catch Haitian children of up to 14 years, as slaves to keep or to sell. In February Emperor Jean-Jacques Dessalines marched in by the southern road and Henri Christophe by the northern one. They had more than 20,000 men before the walls of Santo Domingo in March, but hardly any guns. When a French squadron appeared at the end of the month, Dessalines feared a landing in Haiti and went home. On the way his army burned towns across the Cibao, killed people in Moca and Santiago and drove hundreds of others along as captives. The French kept the city until 1809, when they lost it to a Dominican rising with Spanish and British help."
+countries: [ht, do, fr]
+sides:
+  - id: ht
+    name: Haiti (Emperor Jacques I, Henri Christophe)
+    polities: [haiti]
+    ink: red
+    moves: Haitian moves
+    success: Haitian success
+  - id: fr
+    name: France (Jean-Louis Ferrand) and the militia of the Spanish-speaking east
+    polities: [france]
+    ink: blue
+    moves: French moves
+    success: French success
+notes:
+  - "The steps follow Thomas Madiou, a Haitian historian of the 1840s, who gives the marches day by day, and the English Wikipedia, which rests on accounts from the Dominican side. They agree on the burned towns. The number of the dead at Moca and Santiago comes from people of the east who fled, and nobody can check it."
+  - "The killings and the captives of 1805 have been told ever since in the Dominican Republic as proof of what Haiti meant for it. Ferrand’s decree on catching children, which came first, is told much less often."
+  - "The routes follow the roads between the places that Madiou names, and are estimates."
+sources:
+  - title: "Histoire d’Haïti, volume 3 (Thomas Madiou, 1847–1848, Internet Archive)"
+    url: https://archive.org/details/histoiredhaiti03madi
+  - title: Siege of Santo Domingo (1805) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Santo_Domingo_(1805)
+  - title: Jean-Jacques Dessalines (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Jean-Jacques_Dessalines
+  - title: Battle of Palo Hincado (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Palo_Hincado
+steps:
+  - title: To the walls of Santo Domingo
+    date: 16 February – 28 March 1805
+    when: "1805-03-07"
+    borders: "1805-03-07"
+    countries: [ht, do, fr]
+    commanders: [jean-jacques-dessalines]
+    body:
+      - "On 6 January 1805 General Ferrand gave the soldiers and settlers of the border leave to go into Haiti and catch children of up to 14 years. The captors would own them. The youngest were to stay as slaves in the colony, and boys from ten and girls from twelve were to be sold abroad. For a country of people who had just freed themselves there could hardly be a worse threat, and Dessalines answered with war. He reviewed his army at Petite-Rivière on 16 February and set out the next day through Mirebalais and San Juan. Christophe left Le Cap on the 18th for the north."
+      - "Most people of the east were not white. Many spoke Spanish, owned a few cattle and wanted neither France nor Haiti. They fled into the hills, or stood with the militia. At Azua a small fort held out, and Dessalines had its captured commander, Viet, flogged to death. At Santiago the militia fought Christophe on 25 February and lost. Haitian troops killed many people in the town and hanged members of its council at the town hall."
+      - "By 7 March both armies stood before Santo Domingo. With the troops from the South who came on the 12th they were between 21,000 and 30,000 men. Ferrand had 2,000 to 3,500 soldiers, some militia, and about 6,000 townspeople who ate less every day. The Haitians had almost no heavy guns and could not break the walls. On 27 and 28 March French warships came in and landed 500 men."
+    facts:
+      - ["Ferrand’s decree on catching children", "6 January 1805"]
+      - [Haitian army, "21,000 to 30,000 men"]
+      - [Garrison, "2,000 to 3,500 soldiers, and militia"]
+    markers:
+      - kind: event
+        side: ht
+        name: Petite-Rivière
+        date: 16 February 1805
+        text: Dessalines reviewed his army here before it marched.
+        lonlat: [-72.48, 19.13]
+        lp: l
+      - kind: taken
+        side: ht
+        name: Azua
+        date: 28 February – 1 March 1805
+        text: The commander of a small fort on the road was flogged to death after it fell.
+        lonlat: [-70.73, 18.45]
+        lp: b
+      - kind: taken
+        side: ht
+        name: Santiago
+        date: 25 February 1805
+        text: Christophe broke the militia. Many people in the town were killed and members of the council hanged.
+        lonlat: [-70.70, 19.45]
+        lp: t
+      - kind: siege
+        side: ht
+        name: Santo Domingo
+        date: 6–28 March 1805
+        text: The French held the walls for three weeks until ships came.
+        lonlat: [-69.89, 18.47]
+        lp: b
+    arrows:
+      - side: ht
+        label: Dessalines
+        via: [[-72.48, 19.13], [-72.11, 18.84], [-71.94, 18.84], [-71.52, 18.87], [-71.23, 18.80], [-70.95, 18.60], [-70.73, 18.46], [-70.33, 18.30], [-70.02, 18.45]]
+      - side: ht
+        label: Christophe
+        via: [[-72.20, 19.73], [-71.84, 19.65], [-71.71, 19.55], [-71.33, 19.61], [-70.72, 19.46], [-70.53, 19.22], [-70.15, 19.05], [-69.90, 18.60]]
+  - title: The retreat through the Cibao
+    date: 28 March – 9 April 1805
+    when: "1805-04-03"
+    borders: "1805-04-03"
+    countries: [ht, do, fr]
+    commanders: [jean-jacques-dessalines]
+    body:
+      - "The French ships sailed west along the coast, and Dessalines took fright that they would land in Haiti while his army was away. In the night of 28 March he gave up the siege. He was back in Haiti within days. Most of the army went home through the north, with torches."
+      - "Monte Plata, Cotuí, San Francisco de Macorís, La Vega, Moca, Santiago, San José de las Matas, Puerto Plata, Monte Cristi and, in the south, Azua were burned. At Moca, by the Dominican account, 500 people who had been told that they were safe came to church and were killed there. At Santiago most of the prisoners were killed, by Madiou’s account, and about twenty priests with them. Madiou, a Haitian, wrote that “we showed ourselves cruel” to country people who were themselves Black and of mixed descent."
+      - "The army took people away with it. Even before the siege ended Dessalines had ordered the inhabitants of the captured towns to be marched to Haiti with their cattle. About 900 were driven from La Vega. By the Dominican account they had to walk without shoes or hats. Christophe reached the north with 849 men, 430 boys and 318 girls. The same account says that they were made to work much like slaves for four years."
+    facts:
+      - [Siege given up, "night of 28 March 1805"]
+      - [Towns burned, "at least ten"]
+      - [Captives brought to the north of Haiti, "849 men, 430 boys and 318 girls (Madiou)"]
+    markers:
+      - kind: event
+        side: ht
+        name: Moca
+        date: early April 1805
+        text: "By the Dominican account 500 people were killed in the church. Madiou writes of farm workers killed and the town burned."
+        lonlat: [-70.52, 19.395]
+        lp: r
+      - kind: event
+        side: ht
+        name: La Vega
+        date: early April 1805
+        text: The town was burned and about 900 people were driven off.
+        lonlat: [-70.53, 19.22]
+        lp: b
+      - kind: event
+        side: ht
+        name: Santiago
+        date: 6 April 1805
+        text: The town was burned and many people killed or taken away.
+        lonlat: [-70.70, 19.45]
+        lp: t
+      - kind: event
+        side: ht
+        name: Azua
+        date: early April 1805
+        text: Burned by the troops that went back through the south.
+        lonlat: [-70.73, 18.45]
+        lp: b
+      - kind: held
+        side: fr
+        name: Santo Domingo
+        date: until 1809
+        text: The French kept the city for four more years.
+        lonlat: [-69.89, 18.47]
+        lp: b
+    arrows:
+      - side: ht
+        label: Dessalines
+        via: [[-70.02, 18.45], [-70.33, 18.30], [-70.73, 18.46], [-70.95, 18.60], [-71.23, 18.80], [-71.52, 18.87], [-71.94, 18.84], [-72.11, 18.84], [-72.48, 19.13], [-72.51, 19.25]]
+      - side: ht
+        label: Christophe
+        via: [[-69.90, 18.60], [-69.80, 18.80], [-70.15, 19.05], [-70.53, 19.22], [-70.53, 19.38], [-70.72, 19.46], [-71.33, 19.61], [-71.71, 19.55], [-71.84, 19.65], [-72.20, 19.73]]
+outcome:
+  title: The French stay in the east
+  body:
+    - "Dessalines did not get the whole island. In 1808 the east rose against Ferrand, who shot himself after losing the battle of Palo Hincado, and in 1809 the French gave up the city, besieged by land and by a British force."
+    - "Haiti took the east again in 1822, this time almost without a shot, and kept it for 22 years."
+  facts:
+    - [Result, "The siege failed; the French kept the east until 1809"]
+    - [Haitian dead at Santiago, "more than 300 (Madiou)"]
+    - [Other losses, "not known"]

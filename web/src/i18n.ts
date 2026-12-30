@@ -475,6 +475,7 @@ const en = {
   'cityEnterText.amarna': 'See Akhetaten rise in an empty bay of the desert cliffs around 1346 BCE as the city of Akhenaten and Nefertiti, stand for some fifteen years, and be left, taken apart and dug out again, up close.',
   'cityEnterText.trier': 'See Trier grow from a Roman bridge into the emperors\' capital of the west, shrink to a few hamlets among ruins, and rise again as a town of archbishops, vineyards and abbeys, up close.',
   'cityEnterText.osaka': 'See Osaka through 6,000 years, up close: a tongue of land between two bays, the great tombs of Mozu, the palaces of Naniwa, the castles and their sieges, the merchants\' canals, the mills, and the harbour of today.',
+  'cityEnterText.lyon': 'See Lyon grow from a Gallic hill into Lugdunum, the capital of Roman Gaul, a town of merchants and silk weavers between two rivers, and the city of today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
