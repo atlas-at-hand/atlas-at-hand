@@ -24,7 +24,7 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus and Corinth
          "R3_C19",  # Amsterdam, Copenhagen and Bruges
          "R5_C30",  # Seoul and Gyeongju
          "R5_C18",  # Madrid, Lisbon, Fez, Córdoba, Toledo, Granada and Seville
-         "R7_C29",  # Hanoi and Hue
+         "R7_C29",  # Hanoi, Hue and Hong Kong
          "R5_C24",  # Samarkand, Bukhara and Herat
          "R8_C28",  # Bangkok and Ayutthaya
          "R4_C21",  # Kyiv
@@ -34,7 +34,7 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus and Corinth
          "R5_C20",  # Naples
          "R3_C18",  # Edinburgh and Dublin
          "R6_C29",  # Nanjing
-         "R6_C30",  # Hangzhou
+         "R6_C30",  # Hangzhou and Shanghai
          "R6_C25",  # Lahore
          "R6_C18",  # Marrakesh
          "R5_C29",  # Luoyang and Kaifeng

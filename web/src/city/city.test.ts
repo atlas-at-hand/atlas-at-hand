@@ -1224,6 +1224,22 @@ describe('shapes', () => {
     expect(gate).toBeLessThan(28);
   });
 
+  it('builds the towers of Lujiazui and the red crown of the Expo as high as they are, on the ground they take', () => {
+    for (const shape of [
+      { kind: 'pearl', diameter: 50, height: 468 }, { kind: 'jinmao', width: 53, depth: 53, height: 420.5 }, { kind: 'aperture', width: 58, depth: 58, height: 492 },
+      { kind: 'helix', diameter: 90, height: 632 }, { kind: 'dougong', width: 138, depth: 138, height: 63 },
+    ] as const) {
+      expect(Math.abs(highest(shape) - shape.height), shape.kind).toBeLessThan(1);
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const [west, , east] = out.bounds(0);
+      const wide = shape.kind === 'pearl' || shape.kind === 'helix' ? shape.diameter : shape.width;
+      // The square of the World Financial Center stands on its corner, and the legs of the Pearl reach out beyond its ball.
+      expect((east - west) / wide, shape.kind).toBeGreaterThan(0.8);
+      expect((east - west) / wide, shape.kind).toBeLessThan(shape.kind === 'pearl' ? 2.4 : 1.5);
+    }
+  });
+
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
