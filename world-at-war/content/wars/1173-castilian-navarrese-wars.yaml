@@ -1,0 +1,173 @@
+id: castilian-navarrese-wars
+name: Castilian–Navarrese wars
+start: "1173"
+end: "1207"
+tier: B
+summary: The wars in which Alfonso VIII of Castile took La Rioja and then the Basque lands of Álava, Gipuzkoa and Durango from the kings of Navarre. While Alfonso was a child his uncle, Sancho VI of Navarre, had occupied Logroño and much of the land towards Burgos. From 1173 Alfonso and his ally Alfonso II of Aragon invaded Navarre year after year. In 1177 both sides let King Henry II of England judge between them, and in 1179 they made peace. In 1199 Alfonso attacked Sancho’s son, Sancho VII, and besieged Vitoria until hunger opened its gates in 1200. Navarre lost its western lands and its way to the sea. A truce at Guadalajara in 1207 ended the fighting.
+countries: [es]
+sides:
+  - id: cas
+    name: Castile and Aragon
+    polities: [castile, aragon]
+    ink: gold
+    moves: Moves of Castile and Aragon
+    success: Success of Castile and Aragon
+  - id: nav
+    name: Navarre
+    polities: [navarre]
+    ink: red
+    moves: Navarrese moves
+    success: Navarrese success
+notes:
+  - The fullest account of the war of 1199–1200 is by Rodrigo Jiménez de Rada. He was born in Navarre, served the king of Castile as archbishop of Toledo and wrote about forty years later. He praises the garrison of Vitoria and blames the king of Navarre for being away.
+  - Whether the Basque lands were conquered or changed sides by an agreement of their lords with Castile has long been argued. Vitoria was besieged. For most of Gipuzkoa no fighting is recorded.
+  - Navarre appears here with the borders of modern provinces, and the lands that were fought over are drawn roughly.
+sources:
+  - title: Sancho VI of Navarre (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Sancho_VI_de_Navarra
+  - title: Sancho VII of Navarre (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Sancho_VII_de_Navarra
+  - title: The award of Henry II of England (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Laudo_arbitral_de_Enrique_II_de_Inglaterra
+  - title: Alfonso VIII of Castile (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Alfonso_VIII_of_Castile
+  - title: "Rodrigo Jiménez de Rada, Historia de los hechos de España, book VII, chapters 26 and 30–33, tr. J. Fernández Valverde, 1989, in Spanish (Internet Archive)"
+    url: https://archive.org/details/jimenez-de-rada-rodrigo.-historia-de-los-hechos-de-espana-ocr-1989
+steps:
+  - title: Two kings against Navarre
+    date: 1173–1176
+    when: "1173"
+    borders: "1173"
+    countries: [es]
+    commanders: [alfonso-viii]
+    body:
+      - Alfonso VIII became king of Castile in 1158, before he was three. His mother’s brother, Sancho VI of Navarre, used the years of his childhood to occupy Logroño and other towns of La Rioja. In 1173 Alfonso was seventeen and wanted them back. He invaded in the spring and again in September, and on 23 October he stood before Pamplona.
+      - The next summer Alfonso II of Aragon joined him, took the castle of Milagro and pulled it down. The Castilians beat Sancho’s army and shut him in at the castle of Leguín, from where he got away. Two more campaigns followed. In 1176 Leguín fell, a key to the defence of Pamplona, and on 25 August the kings made a truce at Nájera.
+      - The armies lived off the land they marched through. What four summers of this meant for the villages is not recorded.
+    facts:
+      - [Truce, "25 August 1176, for seven years"]
+      - [Castles taken, "Milagro (1174), Leguín (1176)"]
+    markers:
+      - kind: event
+        name: Pamplona
+        date: 23 October 1173
+        text: Alfonso’s army came as far as the capital of Navarre and went home in the autumn.
+        lonlat: [-1.644, 42.818]
+        lp: t
+      - kind: taken
+        side: cas
+        name: Milagro
+        date: July 1174
+        text: Alfonso II of Aragon took the castle and destroyed it.
+        lonlat: [-1.765, 42.24]
+        lp: r
+      - kind: taken
+        side: cas
+        name: Leguín
+        date: summer 1176
+        text: Sancho VI had escaped from here in 1174. Two years later the castle fell. The place is approximate.
+        lonlat: [-1.45, 42.76]
+        lp: r
+      - kind: taken
+        side: cas
+        name: Logroño
+        date: 1173–1176
+        text: Alfonso took back the towns of La Rioja that his uncle had occupied. The exact year is not certain.
+        lonlat: [-2.445, 42.466]
+        lp: b
+    arrows:
+      - side: cas
+        label: Alfonso VIII
+        phase: 1
+        via: [[-3.7, 42.34], [-3.0, 42.42], [-2.4, 42.5], [-1.75, 42.76]]
+      - side: cas
+        label: Alfonso II of Aragon
+        phase: 2
+        via: [[-1.0, 41.75], [-1.4, 42.0], [-1.72, 42.2]]
+  - title: A judge in London
+    date: 1177–1179
+    when: "1177"
+    borders: "1179"
+    countries: [es]
+    body:
+      - The two kings asked Henry II of England to judge between them. He was the father of Alfonso’s wife, Eleanor. Their envoys came to Westminster, and on 16 March 1177 Henry gave his award. Each side was to give back what it had taken from the other since the war of the child king’s time. Logroño and the Rioja went to Castile. Navarre got back Leguín, Portilla and another castle, and 3,000 maravedís a year for ten years.
+      - Nobody was content. In March 1179 the kings of Castile and Aragon met at Cazola and agreed on paper to share out all of Navarre. That was enough to make Sancho sign a peace, on 15 April 1179 between Logroño and Nájera. He kept Álava, Gipuzkoa and Durango, and gave up the Rioja. In 1181 he founded a new town in Álava to hold the border, Vitoria.
+    facts:
+      - [Award of Henry II, "16 March 1177"]
+      - [Peace, "15 April 1179"]
+      - [La Rioja, "to Castile for good"]
+    markers:
+      - kind: treaty
+        name: Westminster
+        date: 16 March 1177
+        text: Henry II of England judged between his son-in-law and the king of Navarre.
+        lonlat: [-0.127, 51.499]
+      - kind: treaty
+        name: Cazola
+        date: 20 March 1179
+        text: Castile and Aragon agreed to divide Navarre, and the Muslim lands still to be conquered. The place is approximate.
+        lonlat: [-2.3, 41.25]
+        lp: b
+      - kind: treaty
+        name: Between Logroño and Nájera
+        date: 15 April 1179
+        text: Alfonso VIII and Sancho VI met and made peace.
+        lonlat: [-2.6, 42.44]
+        lp: l
+  - title: Vitoria
+    date: 1199–1203
+    when: "1199"
+    borders: "1200"
+    countries: [es]
+    commanders: [alfonso-viii]
+    body:
+      - After the defeat of Alarcos the kings of León and Navarre had invaded Castile. Alfonso did not forget it. In 1198 he and Peter II of Aragon attacked Sancho VII, and in 1199 he came back alone and laid siege to Vitoria.
+      - Sancho had gone south to ask the Almohads for help, and went from town to town in al-Andalus with money and presents, but without an army. The people in Vitoria held out for a long time and grew thin with hunger, writes Rodrigo. Then García, the bishop of Pamplona, rode after the king with one of the besieged and asked him to let them give up. Sancho agreed, and the gates were opened to Alfonso.
+      - Castile got Álava, Gipuzkoa with San Sebastián and Hondarribia, and Durango. In about 1202 Alfonso also besieged Estella, where his own vassal Diego López de Haro fought against him. The walls were too strong. He laid waste the vineyards round the town and went home.
+    facts:
+      - [Siege of Vitoria, "1199–1200"]
+      - [Won by Castile, "Álava, Gipuzkoa and Durango"]
+      - [Siege of Estella, "about 1202, given up"]
+    markers:
+      - kind: siege
+        side: cas
+        name: Vitoria
+        date: 1199–1200
+        text: The town gave up from hunger, with leave from its king.
+        lonlat: [-2.673, 42.85]
+        lp: b
+      - kind: taken
+        side: cas
+        name: San Sebastián
+        date: "1200"
+        text: With this port Castile had a harbour near Gascony.
+        lonlat: [-1.984, 43.321]
+        lp: l
+      - kind: held
+        side: nav
+        name: Estella
+        date: c. 1202
+        text: The town held out against Alfonso VIII and Alfonso IX of León.
+        lonlat: [-2.03, 42.67]
+        lp: r
+    arrows:
+      - side: cas
+        label: Alfonso VIII
+        phase: 1
+        via: [[-3.7, 42.34], [-3.2, 42.65], [-2.75, 42.82]]
+      - side: cas
+        phase: 2
+        via: [[-2.65, 42.9], [-2.4, 43.1], [-2.05, 43.29]]
+outcome:
+  title: Navarre cut off from the sea
+  countries: [es]
+  body:
+    - Castile won. On 29 October 1207 the two kings signed a truce of five years at Guadalajara. Sancho VII did not give up his claim to the lost lands in it, but he never got them back. In 1212 he fought beside Alfonso at Las Navas de Tolosa, and Alfonso returned a few castles to him.
+    - Navarre lost La Rioja by the peace of 1179 and Álava, Gipuzkoa and Durango in 1200, and with them its coast. It was now a small kingdom between Castile, Aragon and Gascony. Castile gained harbours on the Bay of Biscay and an open road to Gascony, which Alfonso invaded in 1205.
+  facts:
+    - [Result, "Castilian victory"]
+    - [Castile gained, "La Rioja (1179), Álava, Gipuzkoa and Durango (1200)"]
+    - [Navarre lost, "Its western lands and its coast"]
+    - [Losses, "Not known; people starved in Vitoria"]
+    - [Money, "3,000 maravedís a year for ten years to Navarre, by the award of 1177"]
+    - [Treaties, "Award of Westminster (1177), peace of 1179, truce of Guadalajara (1207)"]

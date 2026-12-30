@@ -54,6 +54,14 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Alarcos
   - title: Battle of Las Navas de Tolosa (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_Las_Navas_de_Tolosa
+  - title: Alfonso VIII of Castile (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Alfonso_VIII_of_Castile
+  - title: "Rodrigo Jiménez de Rada, Historia de los hechos de España, books VII and VIII, tr. J. Fernández Valverde, 1989, in Spanish (Internet Archive)"
+    url: https://archive.org/details/jimenez-de-rada-rodrigo.-historia-de-los-hechos-de-espana-ocr-1989
+  - title: "Al-Marrakushi, a letter of Alfonso VIII and the Latin Chronicle of the Kings of Castile on 1212–1214, in English (De Re Militari)"
+    url: https://deremilitari.org/2014/11/three-sources-on-the-battle-of-las-novas-de-tolosa-in-1212/
+  - title: "Roudh el-Kartas, tr. A. Beaumier, 1860, in French (Internet Archive)"
+    url: https://archive.org/details/roudhelkartashis00ibnauoft
   - title: Conquest of Majorca (Wikipedia)
     url: https://en.wikipedia.org/wiki/Conquest_of_Majorca
   - title: Conquest of Valencia (1238) (Wikipedia)
@@ -484,31 +492,105 @@ steps:
         label: Ramon Berenguer IV
         phase: 2
         via: [[2.17, 41.38], [1.25, 41.12], [0.56, 40.84]]
-  - title: Alarcos and Las Navas de Tolosa
-    date: 1172–1212
-    when: "1195"
-    borders: "1212-07-16"
-    countries: [es, pt, ma]
+  - title: Cuenca
+    date: 1172–1177
+    when: "1177"
+    borders: "1177-09-21"
+    countries: [es, ma]
+    commanders: [alfonso-viii]
     body:
-      - The Almohads, ruling from Marrakesh, took over al-Andalus, and by 1172 they had absorbed the last independent kingdom, Ibn Mardanish’s Murcia. Castile, León and Portugal, now separate kingdoms, fought them and each other along a frontier guarded by new military orders such as Calatrava and Santiago. Alfonso VIII of Castile took Cuenca in 1177. But on 18 July 1195, at Alarcos, near today’s Ciudad Real, the caliph Abu Yusuf Yaqub al-Mansur routed him, and Almohad armies then raided as far as Toledo and Madrid.
-      - Pope Innocent III proclaimed a crusade, and in 1212 Alfonso VIII, Peter II of Aragon and Sancho VII of Navarre gathered at Toledo with the military orders, a Portuguese contingent and crusaders from beyond the Pyrenees, most of whom went home after the capture of Calatrava. Crossing the Sierra Morena by a little-used pass, the army met the caliph Muhammad al-Nasir at Las Navas de Tolosa on 16 July 1212 and broke his army. Baeza was abandoned and Úbeda stormed, many of its people killed or enslaved. Almohad power never recovered.
+      - "The Almohads, ruling from Marrakesh, had taken over al-Andalus, and by 1172 they had absorbed the last independent kingdom, Ibn Mardanish’s Murcia. Castile, León and Portugal, now separate kingdoms, fought them and each other along a frontier guarded by new military orders. Alfonso VIII of Castile had become king before he was three. In 1172, at sixteen, he besieged Cuenca for five months and had to go home when troops of the caliph Abu Yaqub Yusuf came. In 1174 he gave Uclés to the knights of Santiago."
+      - "A truce was made for seven years. In 1176 people from Cuenca raided the land round Huete, and at Epiphany in 1177 the king was back before the town. It stands on a rock between two gorges and could hardly be stormed. He stayed for more than eight months, with help from Alfonso II of Aragon. Rodrigo Jiménez de Rada, his later archbishop, writes that he gave the besieged no rest by day or night and let food grow scarce. The townspeople sent messengers across the sea, but the caliph was busy in Africa and did not come. On 27 July they broke out and got as far as the king’s camp, where Count Nuño de Lara was killed. In September, starving, they gave up."
+      - "By tradition the king rode in on 21 September. Muslims who stayed were given the quarter by the old fortress to live in, Jews had their own street, and Christian settlers got the rest. How many of the old townspeople had died or left nobody wrote down."
     facts:
-      - [Battle of Alarcos, "18 July 1195, Almohad victory"]
-      - [Battle of Las Navas de Tolosa, "16 July 1212, Christian victory"]
+      - [Siege, "January to 21 September 1177"]
+      - [Allies, "Alfonso II of Aragon, freed in return from his homage to Castile"]
     markers:
       - kind: taken
         side: chr
         name: Cuenca
         date: 21 September 1177
-        text: Alfonso VIII took the hilltop town after a siege of nine months, with help from Aragon.
+        text: Alfonso VIII took the hilltop town after a siege of more than eight months, with help from Aragon.
         lonlat: [-2.134, 40.072]
+    arrows:
+      - side: chr
+        label: Alfonso VIII
+        phase: 1
+        via: [[-4.02, 39.86], [-3.2, 40.0], [-2.7, 40.1], [-2.2, 40.08]]
+      - side: chr
+        label: Alfonso II of Aragon
+        phase: 1
+        via: [[-1.11, 40.34], [-1.5, 40.25], [-2.05, 40.09]]
+  - title: Alarcos
+    date: 1194–1197
+    when: "1195"
+    borders: "1195-07-18"
+    countries: [es, ma]
+    commanders: [alfonso-viii]
+    body:
+      - "When a truce ran out in 1194 Alfonso sent the archbishop of Toledo, Martín López, over the Guadalquivir to burn and plunder the country round Seville. The caliph Abu Yusuf Yaqub al-Mansur answered in person. He crossed the strait with a great army and marched on Alarcos, a town that Alfonso was just building near today’s Ciudad Real."
+      - "The kings of León and Navarre were on their way to help. Alfonso did not wait for them. On 18 or 19 July 1195 his heavy horsemen charged and broke into the first Almohad lines, and then the rest closed round them. The king wanted to die there, writes Rodrigo, and his men led him away. By the Moroccan Rawd al-Qirtas he rode in at one gate of the castle and out at another."
+      - "In the next two summers the Almohads burned their way past Toledo to Madrid and Guadalajara, and took Plasencia. At one town, Talamanca it seems, says the same book, the men were killed and the women and children led away. It also tells that al-Mansur set free the prisoners of Alarcos without ransom, 24,000 by its count, and that his own men held it against him. León and Navarre used the moment and attacked Castile too. In 1197 Alfonso made a truce with the caliph and gave his daughter Berenguela to the king of León."
+    facts:
+      - [Battle of Alarcos, "18 or 19 July 1195, Almohad victory"]
+      - [Losses, "not known; the figures of the chronicles cannot be believed"]
+      - [Truce, "1197, kept until about 1210"]
+    markers:
       - kind: battle
         side: afr
         name: Battle of Alarcos
-        date: 18 July 1195
+        date: July 1195
         text: Alfonso VIII attacked before his Leonese and Navarrese allies arrived and was routed. The castle of Calatrava was lost soon after.
         lonlat: [-4.0, 38.953]
         lp: l
+      - kind: held
+        side: chr
+        name: Toledo
+        date: 1196–1197
+        text: The Almohads burned the gardens and fields round the city twice and could not take it.
+        lonlat: [-4.02, 39.86]
+        lp: l
+      - kind: taken
+        side: afr
+        name: Talamanca
+        date: "1196"
+        text: The men were killed and the women and children enslaved, by the Rawd al-Qirtas.
+        lonlat: [-3.51, 40.74]
+        lp: r
+      - kind: taken
+        side: afr
+        name: Plasencia
+        date: "1196"
+        text: Alfonso had founded this town ten years before.
+        lonlat: [-6.09, 40.03]
+        lp: l
+    arrows:
+      - side: afr
+        label: Abu Yusuf Yaqub
+        phase: 1
+        via: [[-5.99, 37.39], [-4.78, 37.89], [-4.1, 38.6], [-4.0, 38.92]]
+      - side: chr
+        label: Alfonso VIII
+        phase: 1
+        via: [[-4.02, 39.83], [-3.95, 39.4], [-3.98, 39.0]]
+      - side: afr
+        label: The raids of 1196–1197
+        phase: 2
+        via: [[-4.3, 38.9], [-4.4, 39.7], [-3.8, 40.4], [-3.2, 40.62]]
+  - title: Las Navas de Tolosa and Úbeda
+    date: "1212"
+    when: "1212-07-16"
+    borders: "1212-07-16"
+    countries: [es, pt, ma]
+    commanders: [alfonso-viii]
+    body:
+      - "Pope Innocent III proclaimed a crusade, and in 1212 Alfonso VIII, Peter II of Aragon and Sancho VII of Navarre joined forces, with the military orders, a Portuguese contingent and crusaders from beyond the Pyrenees. At Malagón the northerners killed nearly everyone in the castle. At Calatrava the kings let the garrison go, and most of the northerners went home, angry about the heat and about the lost plunder."
+      - "Crossing the Sierra Morena by a little-used pass, the army met the caliph Muhammad al-Nasir at Las Navas de Tolosa on 16 July 1212 and broke his army. Alfonso wrote to the pope of 100,000 dead Muslims or more and of twenty or thirty Christians, a fact “scarcely to be believed”, as he says himself. Historians do not believe it. Archbishop Rodrigo of Toledo rode beside the king that day, and the fullest account we have is his."
+      - "Baeza was almost empty when they came. Those who could not walk had stayed behind and died when the mosque was burned. The rest had fled to Úbeda. The town offered a million gold pieces to be left alone, and some of the lords agreed. The archbishops forbade the bargain. The town was pulled down and its people became slaves, in Rodrigo’s own telling. The Moroccan al-Marrakushi, writing twelve years later, calls this a worse blow to the Muslims than the lost battle: the women and children were enough to fill all the Christian lands."
+    facts:
+      - [Battle of Las Navas de Tolosa, "16 July 1212, Christian victory"]
+      - [Úbeda, "taken about 23 July; its people enslaved. Alfonso wrote of 60,000 killed or taken, a figure that cannot be checked"]
+    markers:
       - kind: taken
         side: chr
         name: Calatrava
@@ -525,21 +607,65 @@ steps:
         side: chr
         name: Úbeda
         date: July 1212
-        text: The town was stormed after the battle, and many of its people were killed or enslaved.
+        text: The town was stormed after the battle and pulled down, and its people were enslaved.
         lonlat: [-3.372, 38.012]
     arrows:
-      - side: afr
-        label: Abu Yusuf Yaqub, 1195
-        phase: 1
-        via: [[-5.99, 37.39], [-4.78, 37.89], [-4.1, 38.6], [-4.0, 38.92]]
       - side: chr
-        label: Alfonso VIII, 1212
-        phase: 2
+        label: Alfonso VIII
+        phase: 1
         via: [[-4.02, 39.86], [-3.85, 39.06], [-3.62, 38.6], [-3.56, 38.37]]
       - side: afr
-        label: Al-Nasir, 1212
-        phase: 2
+        label: Al-Nasir
+        phase: 1
         via: [[-5.99, 37.39], [-3.79, 37.77], [-3.47, 37.99], [-3.53, 38.31]]
+      - side: chr
+        phase: 2
+        via: [[-3.55, 38.33], [-3.5, 38.2], [-3.4, 38.04]]
+  - title: Alcaraz, Baeza and the hunger
+    date: 1213–1214
+    when: "1213"
+    borders: "1213-05-23"
+    countries: [es]
+    commanders: [alfonso-viii]
+    body:
+      - "Sickness in the camp had sent the army home from Úbeda. In February 1213 Alfonso was on the march again with a few knights and townsmen. He took the castle of Dueñas, besieged Alcaraz until it gave up on 22 or 23 May, and let the Muslims who lived there go with their lives."
+      - "That year the harvest failed all over Castile. People asked for bread and died in the squares and at the crossroads, writes Rodrigo, because there was nobody left who could give. Horses, sheep and birds had no young. The Latin Chronicle of the kings of Castile says that there was hardly anyone to bury the dead."
+      - "The king had been close to death himself and could not sit on a horse without help. In December he went to besiege Baeza all the same, where the Muslims had rebuilt the walls. The meat of donkeys and horses was sold at high prices in his camp. In February 1214 he gave up and made a truce. Rodrigo stayed with the hungry knights at Calatrava and shared out his silver. In Lent, he says, the townspeople of Toledo took the poor into their houses until the new corn was ripe."
+    facts:
+      - [Alcaraz taken, "22 or 23 May 1213"]
+      - [Siege of Baeza, "December 1213 to February 1214, given up"]
+      - [Dead of the hunger, "very many; nobody counted them"]
+    markers:
+      - kind: taken
+        side: chr
+        name: Alcaraz
+        date: May 1213
+        text: The town surrendered, and its Muslim people left with their lives.
+        lonlat: [-2.49, 38.665]
+      - kind: held
+        side: afr
+        name: Baeza
+        date: December 1213 – February 1214
+        text: Hunger in the camp drove the besiegers home.
+        lonlat: [-3.468, 37.993]
+        lp: l
+      - kind: event
+        name: Toledo
+        date: spring 1214
+        text: Households took in the starving, by Rodrigo’s account.
+        lonlat: [-4.02, 39.86]
+        lp: l
+    arrows:
+      - side: chr
+        label: Alfonso VIII, 1213
+        phase: 1
+        via: [[-4.0, 39.83], [-3.75, 38.75], [-3.0, 38.65], [-2.55, 38.66]]
+        label_at: [-3.05, 38.8]
+      - side: chr
+        label: Alfonso VIII, winter 1213–1214
+        phase: 2
+        via: [[-4.05, 39.8], [-3.9, 39.05], [-3.6, 38.4], [-3.48, 38.03]]
+        label_at: [-4.35, 38.45]
   - title: Mallorca and Valencia
     date: 1229–1245
     when: "1229"
