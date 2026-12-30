@@ -181,6 +181,15 @@ Guadalquivir follow the maps in R. L. D. Villarías-Robles, A. Rodríguez-Ramír
 others (2024), Frontiers in Marine Science 11, 1379920, CC BY 4.0, and the first
 edition of the Mapa Topográfico Nacional 1:50,000 of the Instituto Geográfico
 Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
+The shores of the Mekong delta of 300 BCE, 600 and 1400 follow points read off
+Figure 3 of T. Tamura, V. L. Nguyen, T. K. O. Ta and others (2020), Scientific
+Reports 10, 8085, doi:10.1038/s41598-020-64630-z, and those of 2000 and 1000 BCE
+points read off Figure 1 of C. Zoccarato, P. S. J. Minderhoud and P. Teatini
+(2018), Scientific Reports 8, 11437, doi:10.1038/s41598-018-29734-7, both CC BY
+4.0 (https://creativecommons.org/licenses/by/4.0/) and changed. The hills in its
+old bay are outlines made by a script from the GEBCO_2026 Grid. The shores of the
+Chao Phraya plain are the project's own lines, after points read by eye off maps
+of T. Hutangkura (2014), of which no line is traced.
 The shores of Ionia and the bay of Troy are the project's own lines. Single places
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the
