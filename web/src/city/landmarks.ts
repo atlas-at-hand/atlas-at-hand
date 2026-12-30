@@ -1035,6 +1035,8 @@ function palace(out: Solids, { width, depth, height, courts, wing, storey, colou
     if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.17, cover, face, 0.5);
     else out.gable(x, y, across, deep, height, across * 0.17, cover, face, 0.5);
   };
+  // Without a court one hipped roof covers it all.
+  if (!courts) return void (roof === 'flat' ? out.lid(ring, height, cover) : out.hip(0, 0, width, depth, height, Math.min(width, depth) * 0.17, cover, 0.5));
   for (const side of [-1, 1]) beam(0, side * (depth / 2 - wing / 2), width, wing);
   const step = (width - wing) / courts;
   for (let i = 0; i <= courts; i++) beam(-width / 2 + wing / 2 + i * step, 0, wing, depth);
