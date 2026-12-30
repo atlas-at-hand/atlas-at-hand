@@ -13,6 +13,7 @@ import numpy as np
 import shapely
 import shapely.prepared
 from scipy.spatial import cKDTree
+from shapely.geometry.base import BaseGeometry
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
@@ -46,7 +47,7 @@ FARMS = (((-900, -300, 40, 60), 90, (6, 10)), ((60, 200, 300, 420), 70, (14, 30)
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is "
-    "known, the rest is a plain reconstruction. Today's buildings have their outlines from OpenStreetMap and, where Colouring London knows them, "
+    "known, the rest is a plain reconstruction. The old palaces of Westminster and Whitehall stand as plans of 1670 to 1836 show them, with heights by estimate. Today's buildings have their outlines from OpenStreetMap and, where Colouring London knows them, "
     "their years and heights from there. Others take their age from the Council Tax's count of homes by period in their small area, and the usual height of their kind. "
     "Outside the middle, houses that touch and are alike are drawn as one. Houses before today's stand in rows along today's streets from "
     "the year that the town reached a place, which is drawn by hand for twelve dates. Before about 900 and in the villages they are laid out by rule, "
@@ -107,6 +108,33 @@ def _kept(features: list[Feature], standing: list, taken: list, squares: list, p
     return [*rail, *old, *marks, *place.polygons(parks)]
 
 
+def areas(entries: list[dict]) -> list[tuple[BaseGeometry, int, int]]:
+    """The ground of squares or ditches, with the years they lay there."""
+    return [(place.area(e["area"]), place.year(e["from"]), place.year(e.get("to", "now"))) for e in entries]
+
+
+def paved(squares: list[dict]) -> list[dict]:
+    """Those that are streets or yards, and not gardens or the grass inside a castle."""
+    return [s for s in squares if s.get("paved", True)]
+
+
+def off(ways: list[dict], squares: list[dict]) -> list[dict]:
+    """The streets without the parts on ground that is not paved, such as a palace's garden, in its years. The streets' own
+    years come from the growth of the city around them."""
+    for shape, start, end in areas([s for s in squares if not s.get("paved", True)]):
+        out = []
+        for way in ways:
+            line = shapely.LineString(way["points"])
+            if way["to"] <= start or end <= way["from"] or not line.intersects(shape):
+                out.append(way)
+                continue
+            for part, years in ((line.difference(shape), [(way["from"], way["to"])]), (line.intersection(shape), [(way["from"], start), (end, way["to"])])):
+                out += [{**way, "from": a, "to": b, "points": np.round(np.array(piece.coords), 1).tolist()}
+                        for a, b in years if a < b for piece in shapely.get_parts(part) if piece.geom_type == "LineString" and piece.length > 5]
+        ways = out
+    return ways
+
+
 def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     folder = root / record.id
     features = city.osm(data_dir, osm_london.SOURCE_ID, osm_london.FILE)
@@ -123,7 +151,7 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights = ground.levelled(heights, floors)
     marks, taken, _ = landmarks.landmarks(entries, features, heights)
-    squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"])) for s in geography["squares"]]
+    squares = areas(geography["squares"])
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
     lines = landmarks.lines(geography, features, heights, river)
@@ -147,7 +175,7 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     late = waters.dry_since(water, np.array([b.shape.centroid.coords[0] for b in old]))
     for house, wet in zip(old, late.tolist(), strict=True):
         house.start = max(house.start, wet) if wet <= 1869 else house.start
-    ditches = [(place.area(d["area"]), place.year(d["from"]), place.year(d.get("to", "now"))) for d in geography["dug"] if "area" in d]
+    ditches = areas([d for d in geography["dug"] if "area" in d])
     old = landmarks.cleared([b for b in old if b.end - b.start >= 4], [*taken, *squares, *strips, *ditches])
 
     first = water.before(water.years[0])
@@ -159,7 +187,7 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     countryside = quarters.farms(first, near, FARMS)
     before = landmarks.replaced(landmarks.cleared([*roman, *around, *countryside], [*taken, *squares, *strips]), [*old, *standing])
     houses = [*standing, *old, *before, *on_bridges(geography["bridge_houses"], river)]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER)
+    ground.write_cover(folder / "cover.webp", houses, areas(paved(geography["squares"])), later=LATER)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing])
     starts = np.array([b.start for b in standing])
@@ -173,7 +201,7 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     parts = {
         "names": NAMES, "sea": False, "tide": waters.TIDE, "shores": earlier,
-        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*small, *city.streets(geography["streets"], water.before(900)), *new, *roads],
+        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*off(small, geography["squares"]), *city.streets(geography["streets"], water.before(900)), *new, *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]

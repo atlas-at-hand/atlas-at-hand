@@ -30,6 +30,8 @@ WIDE = 230
 WINGS = (1560, 1760)
 # A timber house did not last as long as one of stone.
 LASTS = (110, 280)
+# How far the houses of a village along one street reach from its middle, in metres.
+ROW = 28.0
 # The survey came after the Revolution, which had sold many of the gardens and convents by then.
 SURVEYED = 1820
 
@@ -59,10 +61,18 @@ def _part(shape: shapely.Polygon, rng: np.random.Generator) -> shapely.Polygon:
 
 
 def villages(entries: list[dict], centres: np.ndarray, closed: BaseGeometry, seed: int = 1100) -> list[Building]:
-    """The villages around the city until it swallowed them. `centres` are places of today's oldest houses there."""
+    """The villages around the city until it swallowed them. `centres` are places of today's oldest houses there. A village
+    with `along` is two rows of houses beside that street."""
     rng, tree = np.random.default_rng(seed), cKDTree(centres)
     found = []
     for entry in entries:
+        years = np.array([place.year(v) for v, _ in entry["levels"]])
+        shares = np.array([v for _, v in entry["levels"]], float)
+        if "along" in entry:
+            street = place.line(entry["along"])
+            rows = street.buffer(ROW, cap_style="flat").difference(street.buffer(6))
+            found.append(Quarter(entry["name"], rows, years, shares, 420))
+            continue
         x, y = place.spot(entry["at"])
         near = tree.query_ball_point([x, y], 450)
         if len(near) > 5:
@@ -71,8 +81,6 @@ def villages(entries: list[dict], centres: np.ndarray, closed: BaseGeometry, see
             crowd = [len(tree.query_ball_point(s, 120)) for s in spots]
             x, y = spots[int(np.argmax(crowd))]
         r = entry["radius"]
-        years = np.array([place.year(v) for v, _ in entry["levels"]])
-        shares = np.array([v for _, v in entry["levels"]], float)
         # A dense middle along the street, and a looser edge.
         middle, whole = (_patch(x, y, r * part, rng) for part in (0.6, 1.05))
         for share, shape in ((1.0, middle), (0.5, whole.difference(middle))):
