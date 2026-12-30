@@ -2,7 +2,7 @@ id: turkish-armenian-war
 name: Turkish–Armenian War
 start: "1920-09-24"
 end: "1920-12-02"
-tier: C
+tier: B
 summary: A war in the autumn of 1920 in which the army of the Turkish nationalist government in Ankara, under Kâzım Karabekir, invaded the Republic of Armenia, took Sarıkamış, Kars and Alexandropol (now Gyumri) and killed tens of thousands of Armenian civilians. In the Treaty of Alexandropol, signed on the night of 2–3 December 1920 as Armenia’s government handed power to the Bolsheviks, Armenia gave up Kars and its claims under the Treaty of Sèvres, and the Treaty of Kars of October 1921 confirmed the new border.
 countries: [am, tr]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Turkish nationalists (Ankara government)
     polities: [turkey]
     ink: teal
+    moves: advances of the Turkish army
+    success: towns it took
   - id: am
     name: Armenia
     polities: [armenia]
     ink: orange
+    moves: Armenian movements and flight
+    success: towns Armenia took or held
 notes:
   - The Ankara government of the Grand National Assembly became the Republic of Turkey in 1923.
   - Kars and Ardahan had been Russian from 1878 to 1918; Armenia held Kars from 1919 to 1920.
@@ -24,3 +28,180 @@ sources:
     url: https://en.wikipedia.org/wiki/Treaty_of_Alexandropol
   - title: Treaty of Kars (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Kars
+  - title: Battle of Kars (1920) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Kars_(1920)
+  - title: Армяно-турецкая война (1920) (Armenian–Turkish War, Russian Wikipedia)
+    url: https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%BC%D1%8F%D0%BD%D0%BE-%D1%82%D1%83%D1%80%D0%B5%D1%86%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0_(1920)
+  - title: Kars Muharebesi (Battle of Kars, Turkish Wikipedia)
+    url: https://tr.wikipedia.org/wiki/Kars_Muharebesi
+  - title: Massacres of Azerbaijanis in Armenia (1917–1921) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Massacres_of_Azerbaijanis_in_Armenia_(1917%E2%80%931921)
+  - title: Muslim uprisings in Kars and Sharur–Nakhichevan (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Muslim_uprisings_in_Kars_and_Sharur%E2%80%93Nakhichevan
+steps:
+  - title: A treaty without an army
+    date: June – September 1920
+    when: "1920-09"
+    borders: "1920-09-24"
+    countries: [tr, am]
+    view:
+      center: [42.7, 40.4]
+      size: [330, 230]
+    body:
+      - Armenia was two years old and full of people who had survived the genocide of 1915. In August 1920 the Allies promised it a large part of eastern Anatolia in the Treaty of Sèvres, but they sent no troops. The nationalist government in Ankara rejected the treaty. It wanted back Kars and Ardahan, which Russia had taken in 1878. Between them lay a land where both sides had driven out neighbours. By one count 135,000 Muslims of the province of Yerevan had lost their homes.
+      - In June the Armenian army had taken Oltu and the coal of Penek from Kurdish and Turkish defenders. In September General Kâzım Karabekir took them back. An Armenian attack at Bardız failed on 24 September. Before dawn on the 28th his four divisions advanced. The next day they entered Sarıkamış without a fight. Its garrison and its people had fled to Kars.
+    facts:
+      - [Treaty of Sèvres, "10 August 1920, never ratified"]
+      - [Turkish advance, "from 28 September 1920"]
+    markers:
+      - kind: taken
+        side: tr
+        name: Oltu
+        date: 13 September 1920
+        text: Taken by Armenia in June and by the Turkish army in September.
+        lonlat: [41.996, 40.546]
+        lp: l
+      - kind: battle
+        side: tr
+        name: Bardız
+        date: 22 – 24 September 1920
+        text: An Armenian attack was beaten back here.
+        lonlat: [42.348, 40.429]
+        lp: t
+      - kind: taken
+        side: tr
+        name: Sarıkamış
+        date: 29 September 1920
+        text: Found empty.
+        lonlat: [42.589, 40.334]
+        lp: b
+      - kind: held
+        side: am
+        name: Kars
+        date: September 1920
+        text: Refugees from the west filled the city.
+        lonlat: [43.095, 40.607]
+        lp: r
+    arrows:
+      - phase: 1
+        side: tr
+        via: [[41.3, 40.3], [41.6, 40.45], [41.95, 40.54]]
+      - phase: 2
+        side: tr
+        label: Karabekir
+        via: [[42.1, 40.1], [42.3, 40.2], [42.53, 40.31]]
+      - phase: 3
+        side: am
+        label: Flight to Kars
+        via: [[42.65, 40.36], [42.85, 40.47], [43.04, 40.58]]
+  - title: The fall of Kars
+    date: October 1920
+    when: "1920-10"
+    borders: "1920-10-30"
+    countries: [tr, am]
+    view:
+      center: [42.95, 40.5]
+      size: [230, 160]
+    body:
+      - For a month Karabekir waited near Sarıkamış, unsure what Britain and Russia would do. An Armenian counterattack in the middle of October failed. In the city some officers were sure that the old Russian fortress would hold. The army forbade the civilians to leave, so most of the 40,000 inhabitants were still there. Many soldiers no longer wanted to fight. On the evening of 29 October a regiment refused to follow its colonel, Mazmanian, and he took his own life.
+      - Kars fell on 30 October, within a day. The Turkish army lost nine men. The Armenian minister Simon Vratsian wrote that 6,000 civilians were killed when the city was taken. Others were held as hostages. Generals, the mayor and an archbishop were among the captured. About 3,000 soldiers became prisoners by the Armenian account and 1,500 by the Turkish. Most of them were taken to Erzurum, where many died in the winter.
+    facts:
+      - [Kars taken, "30 October 1920"]
+      - [Civilians killed in Kars, "6,000 according to Vratsian"]
+      - [Soldiers killed, "9 Turkish; from more than 200 to 1,110 Armenian"]
+    markers:
+      - kind: battle
+        side: tr
+        name: Counterattack fails
+        date: 13 – 14 October 1920
+        text: The Armenians attacked between Kars and Sarıkamış. The place is an estimate.
+        lonlat: [42.82, 40.44]
+        lp: l
+      - kind: taken
+        side: tr
+        name: Kars
+        date: 30 October 1920
+        text: The Turks took Fort Lazarev, then the city, and in the afternoon the citadel.
+        lonlat: [43.095, 40.607]
+        lp: t
+      - kind: taken
+        side: tr
+        name: Kağızman
+        date: early October 1920
+        text: Evacuated by the Armenians and taken.
+        lonlat: [43.12, 40.14]
+        lp: b
+    arrows:
+      - phase: 1
+        side: am
+        via: [[43.02, 40.57], [42.93, 40.51], [42.86, 40.465]]
+      - phase: 2
+        side: tr
+        via: [[42.65, 40.4], [42.8, 40.52], [42.95, 40.59], [43.05, 40.605]]
+      - phase: 2
+        side: tr
+        via: [[42.68, 40.33], [42.88, 40.38], [43.07, 40.47], [43.12, 40.56]]
+      - phase: 3
+        side: am
+        label: Those who got away
+        via: [[43.14, 40.62], [43.4, 40.7], [43.62, 40.73]]
+  - title: Between two armies
+    date: November – December 1920
+    when: "1920-11"
+    borders: "1920-12-01"
+    countries: [am, tr]
+    view:
+      center: [44.0, 40.55]
+      size: [330, 230]
+    body:
+      - The Turkish army marched on and entered Alexandropol, now Gyumri, on 7 November. A ceasefire followed on the 18th. The villages of Shirak, the plain around the city, stayed under occupation for almost half a year. A commission later buried 11,886 bodies there and found that nine of ten were women and children.
+      - On 29 November the Red Army came in from Azerbaijan in the east and proclaimed a Soviet Armenia. The government in Yerevan gave up power to it on 2 December. That same night its envoys in Alexandropol still signed Karabekir’s peace. They gave up Kars and the promises of Sèvres and agreed to an army of 1,500 men. They no longer had a government behind them.
+    facts:
+      - [Ceasefire, "18 November 1920"]
+      - [Treaty of Alexandropol, "night of 2–3 December 1920"]
+      - [Found dead in Shirak, "11,886"]
+    markers:
+      - kind: taken
+        side: tr
+        name: Alexandropol
+        date: 7 November 1920
+        text: Armenia’s largest city. The Turks took its forts and railway yard, and the treaty was signed here.
+        lonlat: [43.842, 40.785]
+        lp: t
+      - kind: capital
+        side: am
+        name: Yerevan
+        date: 2 December 1920
+        text: Here the government handed over power to the Bolsheviks.
+        lonlat: [44.513, 40.178]
+        lp: b
+    arrows:
+      - phase: 1
+        side: tr
+        via: [[43.15, 40.63], [43.4, 40.72], [43.75, 40.775]]
+      - phase: 2
+        side: tr
+        via: [[43.85, 40.75], [43.76, 40.66], [43.71, 40.6]]
+      - phase: 3
+        label: Red Army
+        via: [[45.35, 41.05], [45.1, 40.86], [44.8, 40.6], [44.6, 40.3]]
+    areas:
+      - style: occupied
+        side: tr
+        label: Shirak under Turkish occupation (approximate)
+        polygon: [[43.68, 40.56], [43.95, 40.55], [44.15, 40.72], [44.12, 40.92], [43.9, 41.05], [43.68, 41.05], [43.62, 40.92], [43.75, 40.75]]
+outcome:
+  title: A border that stayed
+  date: December 1920 – October 1921
+  borders: "1921-10-13"
+  view:
+    center: [43.3, 40.4]
+    size: [430, 300]
+  body:
+    - Turkey won. Soviet Russia did not accept the Treaty of Alexandropol, but in the treaties of Moscow and Kars in 1921 it agreed to almost the same border. Kars, Ardahan and Mount Ararat went to Turkey, and what was left of Armenia became a Soviet republic. The Turkish army left Alexandropol in the spring of 1921.
+    - Soviet Armenia’s leader Myasnikyan counted 60,000 dead in a telegram of 1921, half of them women and children. Other estimates reach 198,000 and more. More than 130,000 Armenians and Yazidis had lived in the lands that Armenia lost. About 59,800 of them reached the new republic as refugees. Muslims who had been driven out of Armenia came home in part. By 1922 some 60,000 had returned.
+  facts:
+    - [Result, "Turkish victory"]
+    - [Armenian dead, "about 60,000 by the count of 1921; other estimates from 60,000 to 250,000"]
+    - [Prisoners, "18,000 Armenians, of whom about 2,000 survived"]
+    - [Treaty of Kars, "13 October 1921"]

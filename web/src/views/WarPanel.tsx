@@ -35,12 +35,14 @@ interface StoryProps {
   onClose: () => void;
 }
 
+const JOURNEY = { land: 'journeyLand', water: 'journeyWater', air: 'journeyAir' } as const;
+
 const WORDS: LegendWords = {
   area: (style, side) => t(`area.${style}`, { side }),
   moves: (side) => (side === null ? t('moves') : t('sideMoves', { side })),
   success: (side) => (side === null ? t('neutral') : t('sideSuccess', { side })),
   change: (from, to) => t('landChange', { from, to }),
-  journey: (water) => t(water ? 'journeyWater' : 'journeyLand'),
+  journey: (way) => t(JOURNEY[way]),
 };
 
 /** The panel of a story: its step, or the page of a country or a commander. */
@@ -280,7 +282,7 @@ function Sign({ line }: { line: LegendLine }) {
     case 'journey':
       return (
         <svg width="22" height="12" aria-hidden="true" className="journey">
-          {journeyPaths(line.water).map((name) => <path key={name} className={name} d="M2,6H20" />)}
+          {journeyPaths(line.way).map((name) => <path key={name} className={name} d="M2,6H20" />)}
         </svg>
       );
     case 'marker':

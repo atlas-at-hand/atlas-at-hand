@@ -2,7 +2,7 @@ id: ikiza
 name: Ikiza (1972 killings in Burundi)
 start: "1972-04-29"
 end: "1972-06-21"
-tier: C
+tier: B
 summary: "A Hutu rising in southern Burundi in April 1972 and the mass killings of Hutu by the Tutsi-dominated army and government that followed, known in Kirundi as the Ikiza (“the catastrophe”) or Ubwicanyi (“the killings”). Since 1966 President Michel Micombero had ruled with a circle of Tutsi officers and officials from Bururi province, the Groupe de Bururi, and Hutu had been pushed out of the army and government after the killings and the attempted coup of 1965. On 30 March 1972 the deposed king Ntare V returned from exile in Uganda and was held at Gitega. Between 20:00 and 21:00 on 29 April Hutu militants, joined by exiled Zairean rebels whom Burundians called “Mulelists”, attacked in Bujumbura and in the south around Rumonge, Nyanza-Lac and Bururi, killing officials and every Tutsi they found and Hutu who would not join them: missionaries estimated 800–1,200 dead. That night Ntare V was killed at Gitega. Zaire’s President Mobutu sent paratroopers to hold Bujumbura airport and Tanzania sent ammunition; the army retook Rumonge on 1 May and Nyanza-Lac on 2 May. It then turned on the Hutu population across the country, above all educated Hutu: teachers, priests, civil servants, soldiers, pupils and university students were taken from lists and killed by the army and the ruling party’s youth wing, the Jeunesses Révolutionnaires Rwagasore, and buried in mass graves. The army declared operations over on 21 June. Conservative estimates of the dead range from 100,000 to 150,000; some go up to 300,000, about 10–15 per cent of Burundi’s Hutu men. Tens of thousands fled, most of them to Tanzania; by mid-1973 about 35,000 had reached Zaire and about 6,000 Rwanda. Historians disagree whether it was a genocide: Jean-Pierre Chrétien and Leo Kuper called it one, René Lemarchand a “selective genocide”, others “organised massacres”; in December 2021 Burundi’s Truth and Reconciliation Commission declared that the state had committed genocide against the Hutu in 1972. The Ikiza’s legacy, and the fear it left on both sides, shaped Burundi’s later crises of 1988 and 1993."
 countries: [bi, cd, tz]
 sides:
@@ -10,14 +10,20 @@ sides:
     name: Government of Michel Micombero and the Burundian army
     polities: [burundi]
     ink: red
+    moves: Government moves
+    success: Government success
   - id: reb
     name: Hutu insurgents and Zairean exiles
     polities: [hutu-insurgents-1972]
     ink: orange
+    moves: Insurgent moves
+    success: Insurgent success
   - id: zr
     name: Zaire (support to the government)
     polities: [dr-congo]
     ink: green
+    moves: Zairean moves
+    success: Zairean success
 notes:
   - "Few independent observers were present: foreign journalists were banned from Burundi in May 1972, and numbers rest on missionary, diplomatic and later scholarly estimates. The number of refugees is also uncertain; Tanzania received the great majority of them."
 sources:
@@ -27,3 +33,165 @@ sources:
     url: https://en.wikipedia.org/wiki/Ntare_V_of_Burundi
   - title: Burundi (Britannica)
     url: https://www.britannica.com/place/Burundi
+  - title: "René Lemarchand, The Burundi Killings of 1972 (Sciences Po, Mass Violence and Resistance)"
+    url: https://www.sciencespo.fr/mass-violence-war-massacre-resistance/fr/document/burundi-killings-1972.html
+  - title: "Martyazo (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Martyazo
+  - title: "Michel Micombero (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Michel_Micombero
+steps:
+  - title: The rising of 29 April
+    date: 29 – 30 April 1972
+    when: "1972-04-29"
+    borders: "1972-04-29"
+    countries: [bi, cd, tz]
+    body:
+      - "Burundi was ruled by Tutsi officers, most of them from the province of Bururi, and Hutu, the large majority of the people, had been pushed out of power. At noon on 29 April 1972 President Micombero dismissed his government. That evening bands of Hutu fighters, with some exiles from Zaire, attacked in Bujumbura and in towns along Lake Tanganyika and in the hills behind it. They killed officials and every Tutsi they could find, and Hutu who refused to join them."
+      - "Missionaries put the dead at 800 to 1,200, and the historian René Lemarchand thinks that 1,000 to 2,000 Tutsi is plausible. Around Vyanda the rebels proclaimed a republic called Martyazo, where Hutu and Tutsi farmers had tried together to resist them. In the capital the army beat them within a day. The same night soldiers killed the former king, Ntare V, who had returned from exile a month before and was held at Gitega."
+    facts:
+      - [Attacks begin, "Between 20:00 and 21:00 on 29 April"]
+      - [Number of rebels, "About 1,000 by one estimate"]
+      - [Killed by the rebels, "800 to 1,200, or 1,000 to 2,000"]
+    markers:
+      - kind: event
+        side: reb
+        name: Rumonge
+        date: 29 April 1972
+        text: Rebels broke into a meeting of officials and killed twelve.
+        lonlat: [29.44, -3.97]
+        lp: l
+      - kind: taken
+        side: reb
+        name: Nyanza-Lac
+        date: 29 April 1972
+        text: Rebels took the town and its weapons.
+        lonlat: [29.62, -4.35]
+        lp: b
+      - kind: held
+        side: reb
+        name: Vyanda (approximate)
+        date: Early May 1972
+        text: Seat of the short-lived Martyazo Republic.
+        lonlat: [29.75, -4.15]
+        lp: r
+      - kind: held
+        side: gov
+        name: Bujumbura
+        date: 29–30 April 1972
+        text: The army put down the attack on the capital in a day.
+        lonlat: [29.36, -3.38]
+        lp: t
+      - kind: event
+        side: gov
+        name: Gitega
+        date: 29 April 1972
+        text: Soldiers killed the former king Ntare V.
+        lonlat: [29.92, -3.43]
+        lp: r
+    areas:
+      - side: reb
+        style: outline
+        label: Main area of the rising (approximate)
+        polygon: [[29.36, -3.85], [29.5, -3.8], [29.72, -3.95], [29.9, -4.15], [29.85, -4.38], [29.62, -4.45], [29.52, -4.3], [29.44, -4.05]]
+  - title: The army retakes the south
+    date: 30 April – 10 May 1972
+    when: "1972-04-30"
+    borders: "1972-05-01"
+    countries: [bi, cd, tz]
+    body:
+      - "Zaire sent paratroopers, who guarded the airport of Bujumbura for a week, so that Burundi’s own troops could go south. Tanzania sent 24 tons of ammunition. Soldiers retook Rumonge on 1 May and Nyanza-Lac on the 2nd. They shot every rebel they caught. People who hid in the bush or had scars on their skin counted as rebels too, and a helicopter fired on families who fled."
+      - "On 10 May the government said that the south was under control. By then many thousands had crossed into Tanzania or over the lake to Zaire. When the leaders of both countries learned what was happening to civilians, they refused to send more help."
+    facts:
+      - [Rumonge retaken, "1 May 1972"]
+      - [Nyanza-Lac retaken, "2 May 1972"]
+      - [South declared under control, "10 May 1972"]
+    markers:
+      - kind: taken
+        side: gov
+        name: Rumonge
+        date: 1 May 1972
+        text: Troops from the capital took the town.
+        lonlat: [29.44, -3.97]
+        lp: l
+      - kind: taken
+        side: gov
+        name: Nyanza-Lac
+        date: 2 May 1972
+        text: Troops from Gitega took the town.
+        lonlat: [29.62, -4.35]
+        lp: l
+      - kind: air
+        side: zr
+        name: Bujumbura airport
+        date: From 30 April 1972
+        text: Paratroopers from Zaire held it for about a week.
+        lonlat: [29.32, -3.32]
+        lp: t
+    arrows:
+      - side: gov
+        label: From Bujumbura
+        phase: 1
+        via: [[29.36, -3.42], [29.37, -3.65], [29.42, -3.92]]
+      - side: gov
+        label: From Gitega
+        phase: 2
+        via: [[29.92, -3.48], [29.88, -3.85], [29.78, -4.12], [29.65, -4.32]]
+      - side: reb
+        label: Refugees and rebels
+        phase: 3
+        via: [[29.75, -4.38], [30.0, -4.55], [30.3, -4.72]]
+  - title: The killing of educated Hutu
+    date: May – June 1972
+    when: "1972-05-10"
+    borders: "1972-05-10"
+    countries: [bi, tz, cd, rw]
+    body:
+      - "The army and the youth wing of the ruling party went on killing where there had been no rising at all. They came with lists. Hutu soldiers were the first, then ministers, civil servants, teachers, nurses, priests, students and even schoolchildren. Most were told to come to an office or were taken from their desks, and most went, because they had done nothing. They were killed out of sight and buried in mass graves. By June nearly all Hutu teachers in secondary schools were gone."
+      - "In Gitega about 100 Tutsi were also shot on 6 May, and Tutsi who protested risked their lives. Some hid Hutu neighbours, as some Hutu had hidden Tutsi in April. Foreign embassies knew by May what was going on. Some protested in private, and the Organisation of African Unity gave the president its support. On 21 June the army said that its operations were over, but arrests and killings went on after that."
+    facts:
+      - [Hutu soldiers and gendarmes killed, "About 750 and 300"]
+      - [Primary teachers missing by June, "About 45 per cent"]
+      - [Students of the university missing, "About 120"]
+      - [Driven from their homes, "About 500,000 by a UN estimate"]
+    markers:
+      - kind: event
+        side: gov
+        name: Bujumbura
+        date: May 1972
+        text: Students, officials and soldiers were killed at the prison and the barracks.
+        lonlat: [29.36, -3.38]
+        lp: l
+      - kind: event
+        side: gov
+        name: Gitega
+        date: May 1972
+        text: Hutu were killed here, and about 100 Tutsi on 6 May.
+        lonlat: [29.92, -3.43]
+        lp: b
+      - kind: event
+        side: gov
+        name: Ngozi
+        date: May 1972
+        text: The killing went on in the north, where there had been no rising.
+        lonlat: [29.83, -2.91]
+        lp: t
+      - kind: event
+        side: gov
+        name: Bururi
+        date: May 1972
+        text: The home province of the ruling officers, in the south.
+        lonlat: [29.62, -3.95]
+        lp: l
+outcome:
+  title: A generation lost, and nobody tried
+  land: false # no land changed hands
+  countries: [bi, tz, cd, rw]
+  body:
+    - "How many died will never be known. Early careful estimates say 100,000 to 150,000, and a UN report of July 1972 said 80,000 to 200,000. Lemarchand gives 200,000 to 300,000. Nearly all were Hutu. By the end of 1974 about 80,000 refugees lived in Tanzania, many of them in new settlements in the forest at Ulyankulu, Katumba and Mishamo."
+    - "No one was brought to court. The government called it a defence against a plot to kill all Tutsi, and for years people could not speak of it in public. Scholars argue about the word. Some call it genocide, and Lemarchand called it a selective genocide, because it was aimed at the educated. Burundi’s Truth and Reconciliation Commission opened mass graves and in 2021 declared that the state had committed genocide against the Hutu. The fear of 1972 lived on in both groups, in the killings of 1988 and in the civil war that began in 1993."
+  facts:
+    - [Result, "The rising failed; the army killed Hutu across the country"]
+    - [Land, "No change"]
+    - [Dead, "80,000 to 300,000 (estimates)"]
+    - [Refugees, "About 80,000 in Tanzania by the end of 1974"]
+    - [Trials, "None"]

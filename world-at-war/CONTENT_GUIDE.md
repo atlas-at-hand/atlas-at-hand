@@ -275,7 +275,7 @@ trips:                       # voyages, exiles and meetings that matter to their
     when: "1799-08-24"         # sort date in their lens, and the date for polity names in the legend, as on war steps
     borders: "1799-10-16"
     journey:                   # the way they went, leg by leg
-      - by: sea                # land, sea or river
+      - by: sea                # land, sea, river or air
         via: [[29.92, 31.2], [26.5, 33.6], [12.2, 37.6], [9.4, 41.9], [6.77, 43.42]]
       - by: land               # goes on from where the leg before ended
         via: [[5.05, 43.95], [4.83, 45.76], [2.35, 48.86]]
@@ -297,10 +297,10 @@ trips:                       # voyages, exiles and meetings that matter to their
   Give a trip's facts as for a war; add its sources to the commander's.
 - **Journeys.** Every trip needs a `journey`: the way the commander really
   went, from the sources, in legs. Start a new leg wherever the way of
-  travel changes: `land`, `sea`, or `river` (boats on rivers, lakes and
-  canals). The first leg starts at its first point; each later leg goes on
+  travel changes: `land`, `sea`, `river` (boats on rivers, lakes and
+  canals) or `air`. The first leg starts at its first point; each later leg goes on
   from where the one before ended. Each leg is drawn as a smooth curve
-  through its points, solid by land and dashed by sea or river, so give the
+  through its points, solid by land, dashed by sea or river and dotted by air, so give the
   towns, passes and ports in order, and enough points between them that the
   curve follows the road or keeps round the capes and islands; no kinks are
   needed. A way back that differs is drawn as it went; one by the same road
