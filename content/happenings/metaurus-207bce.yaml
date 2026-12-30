@@ -1,0 +1,450 @@
+id: metaurus-207bce
+name: Battle of the Metaurus
+kind: battle
+summary: >-
+  Hasdrubal has crossed the Alps to join his brother Hannibal, and his letters fall into Roman hands. A consul slips away from Hannibal's front, marches the length of Italy by day and night, and helps destroy Hasdrubal's army by a river. Hannibal learns of it from his brother's head.
+checked: true
+war: second-punic-war
+step: 8
+start: "-207-06-12T09:00"
+end: "-207-06-29T12:00"
+view: { center: [15.0, 42.1], size_km: [420, 400] }
+sides:
+  - { id: romans, name: "Roman armies and their allies", ink: red, polities: [roman-empire] }
+  - { id: carthaginians, name: "Hasdrubal's army", ink: purple, polities: [carthage, cisalpine-gauls] }
+units:
+  - id: riders
+    side: carthaginians
+    name: "Four Gauls and two Numidians with letters"
+    short: "Messengers"
+    type: cavalry
+    strength: 6
+    track:
+      - { t: "-207-06-12T09:00", at: [17.1500, 40.5000], state: captured, note: "They have ridden nearly the whole length of Italy and lost their way. Roman foragers near Tarentum have caught them (Livy 27.43)." }
+      - { t: "-207-06-12T12:00", at: [17.1500, 40.5000], state: captured, note: "Threatened with torture, they tell whose letters they carry. Samnite horsemen take them to the consul Nero (Livy 27.43)." }
+      - { t: "-207-06-13T13:00", at: [16.0300, 41.2000], state: captured }
+      - { t: "-207-06-13T22:00", at: [16.0300, 41.2000], state: captured }
+      - { t: "-207-06-13T22:10", at: [16.0300, 41.2000], state: gone }
+    later: "What was done with them is not told."
+  - id: nero-picked
+    side: romans
+    name: "Nero's picked men"
+    short: "Nero's men"
+    type: infantry
+    strength: 7000
+    commander: nero
+    track:
+      - { t: "-207-06-12T09:00", at: [16.0300, 41.2000], facing: 90, frontage_m: 300, depth_m: 200, state: formed, note: "In camp near Canusium, facing Hannibal. Where the camp lay is a guess." }
+      - { t: "-207-06-13T21:55", at: [16.0300, 41.2000], facing: 90, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: "-207-06-13T22:00", at: [16.0300, 41.2000], facing: 300, frontage_m: 60, depth_m: 1500, state: moving, note: "Six thousand on foot and a thousand horsemen, the best of the army. They have been told that they are to seize a town in Lucania (Livy 27.43)." }
+      - { t: "-207-06-15T18:00", at: [14.9200, 41.8100], facing: 330, frontage_m: 60, depth_m: 1500, state: moving, note: "Through the land of Larinum. Now they know where they are going (Livy 27.43 and 27.45)." }
+      - { t: "-207-06-16T14:00", at: [14.4500, 42.2100], facing: 330, frontage_m: 60, depth_m: 1500, state: moving, note: "Among the Frentani." }
+      - { t: "-207-06-17T06:00", at: [14.1900, 42.3900], facing: 330, frontage_m: 60, depth_m: 1500, state: moving, note: "Among the Marrucini." }
+      - { t: "-207-06-18T03:00", at: [13.9500, 42.7000], facing: 340, frontage_m: 60, depth_m: 1500, state: moving, note: "Among the Praetutii. Old soldiers and young men join on the way (Livy 27.46)." }
+      - { t: "-207-06-19T12:00", at: [13.7000, 43.2900], facing: 330, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: "-207-06-20T15:00", at: [13.2050, 43.6950], facing: 300, frontage_m: 150, depth_m: 500, state: formed, note: "Hidden behind the hills until dark (Livy 27.46)." }
+      - { t: "-207-06-20T21:15", at: [13.2050, 43.6950], facing: 300, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-207-06-20T22:55", at: [13.1507, 43.7331], facing: 300, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-207-06-20T23:00", at: [13.1480, 43.7350], facing: 290, frontage_m: 250, depth_m: 150, state: formed, note: "In silence, each man is taken into the tent of a man of his own rank. The camp is made no larger (Livy 27.46)." }
+      - { t: "-207-06-21T09:00", at: [13.1440, 43.7340], facing: 280, frontage_m: 600, depth_m: 80, state: formed }
+      - { t: "-207-06-21T13:00", at: [13.1480, 43.7350], facing: 290, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-22T04:55", at: [13.1480, 43.7350], facing: 290, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-22T05:00", at: [13.1480, 43.7350], facing: 300, frontage_m: 60, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T07:30", at: [13.0780, 43.7760], facing: 300, frontage_m: 60, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T09:10", at: [13.0283, 43.7807], facing: 300, frontage_m: 60, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T09:15", at: [13.0258, 43.7809], facing: 235, frontage_m: 600, depth_m: 120, state: formed, note: "The Roman right. A hill lies before them, and they can neither climb it nor get round it (Livy 27.48; Polybius 11.1.5)." }
+      - { t: "-207-06-22T10:20", at: [13.0250, 43.7805], facing: 235, frontage_m: 600, depth_m: 120, state: formed, note: "Nero tries the slope again and again. 'Why have we made so long a march at such break-neck speed?' he calls (Livy 27.48)." }
+      - { t: "-207-06-22T12:10", at: [13.0237, 43.7795], facing: 235, frontage_m: 500, depth_m: 100, state: moving }
+      - { t: "-207-06-22T12:45", at: [13.0193, 43.7756], facing: 270, frontage_m: 500, depth_m: 100, state: engaged, note: "Across the ravine at last, now that the Gauls are attacked from the side. That these men came over then is a guess." }
+      - { t: "-207-06-22T14:00", at: [13.0193, 43.7756], facing: 270, frontage_m: 500, depth_m: 100, state: formed }
+      - { t: "-207-06-22T20:25", at: [13.0254, 43.7808], facing: 270, frontage_m: 500, depth_m: 100, state: formed }
+      - { t: "-207-06-22T20:30", at: [13.0255, 43.7809], facing: 120, frontage_m: 60, depth_m: 1500, state: moving, note: "The night after the battle they start back, faster than they came (Livy 27.50)." }
+      - { t: "-207-06-24T06:00", at: [13.7000, 43.2900], facing: 150, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: "-207-06-25T10:00", at: [14.1900, 42.3900], facing: 150, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: "-207-06-26T20:00", at: [14.9200, 41.8100], facing: 130, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: "-207-06-28T11:55", at: [16.0277, 41.2013], facing: 130, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: "-207-06-28T12:00", at: [16.0300, 41.2000], facing: 90, frontage_m: 300, depth_m: 200, state: formed, note: "In their old camp on the sixth day (Livy 27.50)." }
+      - { t: "-207-06-29T12:00", at: [16.0300, 41.2000], facing: 90, frontage_m: 300, depth_m: 200, state: formed }
+  - id: livius-legions
+    side: romans
+    name: "Army of the consul Livius"
+    short: "Livius"
+    type: infantry
+    commander: livius
+    track:
+      - { t: "-207-06-20T15:00", at: [13.1460, 43.7330], facing: 280, frontage_m: 300, depth_m: 200, state: formed, note: "In camp near Sena, half a mile from Hasdrubal (Livy 27.46). How many men it has is not told." }
+      - { t: "-207-06-21T08:00", at: [13.1460, 43.7330], facing: 280, frontage_m: 300, depth_m: 200, state: moving }
+      - { t: "-207-06-21T09:00", at: [13.1425, 43.7310], facing: 280, frontage_m: 1000, depth_m: 100, state: formed, note: "In line of battle, with Nero's men among them (Livy 27.46)." }
+      - { t: "-207-06-21T13:00", at: [13.1460, 43.7330], facing: 280, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: "-207-06-22T05:10", at: [13.1460, 43.7330], facing: 280, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: "-207-06-22T05:15", at: [13.1460, 43.7330], facing: 300, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: "-207-06-22T07:45", at: [13.0730, 43.7630], facing: 270, frontage_m: 60, depth_m: 1500, state: moving, note: "The heavy foot, last to come up (Livy 27.48). The road over S. Costanzo is that of Kromayer's atlas." }
+      - { t: "-207-06-22T09:10", at: [13.0340, 43.7712], facing: 270, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: "-207-06-22T09:15", at: [13.0317, 43.7717], facing: 235, frontage_m: 700, depth_m: 150, state: formed, note: "The Roman left, in line and armed as it arrives (Livy 27.48)." }
+      - { t: "-207-06-22T09:40", at: [13.0317, 43.7717], facing: 235, frontage_m: 700, depth_m: 150, state: moving }
+      - { t: "-207-06-22T10:00", at: [13.0263, 43.7674], facing: 260, frontage_m: 700, depth_m: 120, state: engaged, note: "Against the Spaniards and the elephants. The first ranks waver (Livy 27.48)." }
+      - { t: "-207-06-22T12:00", at: [13.0256, 43.7669], facing: 260, frontage_m: 700, depth_m: 120, state: engaged }
+      - { t: "-207-06-22T14:00", at: [13.0234, 43.7667], facing: 260, frontage_m: 700, depth_m: 120, state: formed }
+      - { t: "-207-06-23T12:00", at: [13.0275, 43.7681], facing: 260, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "-207-06-23T12:10", at: [13.0275, 43.7681], facing: 260, frontage_m: 400, depth_m: 250, state: gone }
+  - id: porcius-army
+    side: romans
+    name: "Army of the praetor Porcius"
+    short: "Porcius"
+    type: infantry
+    commander: porcius
+    track:
+      - { t: "-207-06-20T15:00", at: [13.1490, 43.7300], facing: 280, frontage_m: 250, depth_m: 150, state: formed, note: "In a camp next to that of Livius. It has followed Hasdrubal along the heights and harried him on the march (Livy 27.46)." }
+      - { t: "-207-06-21T08:00", at: [13.1490, 43.7300], facing: 280, frontage_m: 250, depth_m: 150, state: moving }
+      - { t: "-207-06-21T09:00", at: [13.1420, 43.7265], facing: 280, frontage_m: 600, depth_m: 80, state: formed }
+      - { t: "-207-06-21T13:00", at: [13.1490, 43.7300], facing: 280, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-22T04:25", at: [13.1490, 43.7300], facing: 280, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-22T04:30", at: [13.1490, 43.7300], facing: 300, frontage_m: 40, depth_m: 900, state: moving, note: "With the light foot, after the horse (Livy 27.48)." }
+      - { t: "-207-06-22T06:30", at: [13.0757, 43.7760], facing: 300, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-207-06-22T07:25", at: [13.0330, 43.7759], facing: 300, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-207-06-22T07:30", at: [13.0291, 43.7759], facing: 235, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "-207-06-22T09:15", at: [13.0288, 43.7749], facing: 235, frontage_m: 500, depth_m: 80, state: formed, note: "The centre of the Roman line (Livy 27.48)." }
+      - { t: "-207-06-22T10:00", at: [13.0250, 43.7717], facing: 235, frontage_m: 450, depth_m: 80, state: engaged }
+      - { t: "-207-06-22T12:00", at: [13.0242, 43.7713], facing: 235, frontage_m: 450, depth_m: 80, state: engaged }
+      - { t: "-207-06-22T14:00", at: [13.0218, 43.7708], facing: 235, frontage_m: 450, depth_m: 80, state: formed }
+      - { t: "-207-06-23T12:00", at: [13.0288, 43.7731], facing: 235, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "-207-06-23T12:10", at: [13.0288, 43.7731], facing: 235, frontage_m: 300, depth_m: 150, state: gone }
+  - id: roman-horse
+    side: romans
+    name: "All the Roman horse"
+    short: "Roman horse"
+    type: cavalry
+    track:
+      - { t: "-207-06-20T15:00", at: [13.1500, 43.7345], facing: 280, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: "-207-06-22T03:55", at: [13.1500, 43.7345], facing: 280, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: "-207-06-22T04:00", at: [13.1500, 43.7345], facing: 20, frontage_m: 60, depth_m: 600, state: moving, note: "Nero rides ahead with the whole of the cavalry (Livy 27.48). The way along the coast is that of Kromayer's atlas." }
+      - { t: "-207-06-22T05:25", at: [13.0669, 43.8020], facing: 20, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-207-06-22T05:30", at: [13.0620, 43.8060], facing: 270, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-207-06-22T06:10", at: [13.0288, 43.7873], facing: 270, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-207-06-22T06:15", at: [13.0247, 43.7850], facing: 230, frontage_m: 400, depth_m: 60, state: engaged, note: "The first to catch up. They charge the tired column from all sides (Livy 27.48)." }
+      - { t: "-207-06-22T09:15", at: [13.0275, 43.7850], facing: 235, frontage_m: 400, depth_m: 60, state: formed, note: "Drawn behind the Roman right. What it did in the battle is not told." }
+      - { t: "-207-06-22T14:00", at: [13.0275, 43.7850], facing: 235, frontage_m: 400, depth_m: 60, state: formed }
+      - { t: "-207-06-23T12:00", at: [13.0275, 43.7850], facing: 235, frontage_m: 400, depth_m: 60, state: formed }
+      - { t: "-207-06-23T12:10", at: [13.0275, 43.7850], facing: 235, frontage_m: 400, depth_m: 60, state: gone }
+  - id: nero-cohorts
+    side: romans
+    name: "Cohorts from the Roman right"
+    short: "Nero's cohorts"
+    type: infantry
+    track:
+      - { t: "-207-06-22T10:45", at: [13.0277, 43.7786], facing: 120, frontage_m: 60, depth_m: 600, state: moving, note: "Nero takes some cohorts out of his idle wing, and leads them behind the whole Roman line (Livy 27.48). How many is not told." }
+      - { t: "-207-06-22T11:05", at: [13.0355, 43.7722], facing: 180, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-207-06-22T11:15", at: [13.0336, 43.7670], facing: 180, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-207-06-22T11:20", at: [13.0326, 43.7644], facing: 250, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-207-06-22T11:35", at: [13.0267, 43.7627], facing: 250, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-207-06-22T11:40", at: [13.0247, 43.7621], facing: 300, frontage_m: 350, depth_m: 100, state: engaged, note: "Into the side of the Spaniards, and soon into their back, to the surprise of both armies (Livy 27.48; Polybius 11.1.7-10)." }
+      - { t: "-207-06-22T11:55", at: [13.0218, 43.7629], facing: 300, frontage_m: 350, depth_m: 100, state: engaged }
+      - { t: "-207-06-22T12:00", at: [13.0209, 43.7632], facing: 20, frontage_m: 400, depth_m: 100, state: engaged }
+      - { t: "-207-06-22T12:40", at: [13.0183, 43.7681], facing: 0, frontage_m: 400, depth_m: 100, state: engaged, note: "On to the Gauls." }
+      - { t: "-207-06-22T14:00", at: [13.0180, 43.7694], facing: 0, frontage_m: 400, depth_m: 100, state: formed }
+      - { t: "-207-06-22T16:00", at: [13.0180, 43.7694], facing: 0, frontage_m: 400, depth_m: 100, state: formed }
+      - { t: "-207-06-22T16:10", at: [13.0180, 43.7694], facing: 0, frontage_m: 400, depth_m: 100, state: gone }
+  - id: spaniards
+    side: carthaginians
+    name: "Spaniards, foot"
+    short: "Spaniards"
+    type: infantry
+    commander: hasdrubal
+    track:
+      - { t: "-207-06-20T15:00", at: [13.1325, 43.7365], facing: 100, frontage_m: 250, depth_m: 150, state: formed, note: "In camp. They are the old soldiers whom Hasdrubal trusts most (Livy 27.48)." }
+      - { t: "-207-06-21T08:30", at: [13.1390, 43.7340], facing: 100, frontage_m: 500, depth_m: 100, state: formed }
+      - { t: "-207-06-21T10:00", at: [13.1390, 43.7340], facing: 100, frontage_m: 500, depth_m: 100, state: moving, note: "Back into camp without a fight (Livy 27.47)." }
+      - { t: "-207-06-21T10:30", at: [13.1325, 43.7365], facing: 100, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-21T20:55", at: [13.1325, 43.7365], facing: 100, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-21T21:00", at: [13.1325, 43.7365], facing: 300, frontage_m: 40, depth_m: 900, state: moving, note: "Out in silence at the first watch, with the camp fires put out (Livy 27.47)." }
+      - { t: "-207-06-21T23:30", at: [13.0757, 43.7760], facing: 310, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-207-06-22T01:25", at: [13.0492, 43.7976], facing: 310, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-207-06-22T01:30", at: [13.0480, 43.7985], facing: 240, frontage_m: 40, depth_m: 900, state: moving, note: "At the Metaurus, without guides and without a ford (Livy 27.47)." }
+      - { t: "-207-06-22T04:30", at: [13.0300, 43.7868], facing: 230, frontage_m: 40, depth_m: 900, state: moving, note: "Up the river. The farther from the sea, the higher its banks (Livy 27.47)." }
+      - { t: "-207-06-22T06:10", at: [13.0207, 43.7742], facing: 230, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-207-06-22T06:15", at: [13.0202, 43.7736], facing: 180, frontage_m: 200, depth_m: 300, state: engaged }
+      - { t: "-207-06-22T08:40", at: [13.0216, 43.7665], facing: 180, frontage_m: 200, depth_m: 300, state: engaged }
+      - { t: "-207-06-22T08:45", at: [13.0216, 43.7663], facing: 80, frontage_m: 350, depth_m: 280, state: formed, note: "The right of a line that is deeper than it is long (Livy 27.48; Polybius 11.1.3)." }
+      - { t: "-207-06-22T09:45", at: [13.0216, 43.7663], facing: 80, frontage_m: 350, depth_m: 280, state: moving }
+      - { t: "-207-06-22T10:00", at: [13.0234, 43.7666], facing: 80, frontage_m: 350, depth_m: 250, state: engaged }
+      - { t: "-207-06-22T11:45", at: [13.0233, 43.7664], facing: 80, frontage_m: 350, depth_m: 220, state: engaged, note: "Attacked in front and from behind (Polybius 11.1.10)." }
+      - { t: "-207-06-22T12:30", at: [13.0228, 43.7666], facing: 80, frontage_m: 300, depth_m: 180, state: destroyed, note: "Most of them are cut to pieces where they stand (Polybius 11.1.11)." }
+  - id: ligurians
+    side: carthaginians
+    name: "Ligurians, foot"
+    short: "Ligurians"
+    type: infantry
+    track:
+      - { t: "-207-06-20T15:00", at: [13.1320, 43.7345], facing: 100, frontage_m: 200, depth_m: 120, state: formed, note: "In camp. Eight thousand Ligurians were to join Hasdrubal, wrote Porcius to Rome (Livy 27.39)." }
+      - { t: "-207-06-21T08:30", at: [13.1385, 43.7305], facing: 100, frontage_m: 400, depth_m: 100, state: formed }
+      - { t: "-207-06-21T10:00", at: [13.1385, 43.7305], facing: 100, frontage_m: 400, depth_m: 100, state: moving }
+      - { t: "-207-06-21T10:30", at: [13.1320, 43.7345], facing: 100, frontage_m: 200, depth_m: 120, state: formed }
+      - { t: "-207-06-21T21:25", at: [13.1320, 43.7345], facing: 100, frontage_m: 200, depth_m: 120, state: formed }
+      - { t: "-207-06-21T21:30", at: [13.1320, 43.7345], facing: 300, frontage_m: 40, depth_m: 700, state: moving }
+      - { t: "-207-06-21T23:59", at: [13.0757, 43.7760], facing: 310, frontage_m: 40, depth_m: 700, state: moving }
+      - { t: "-207-06-22T01:55", at: [13.0491, 43.7976], facing: 310, frontage_m: 40, depth_m: 700, state: moving }
+      - { t: "-207-06-22T02:00", at: [13.0480, 43.7985], facing: 240, frontage_m: 40, depth_m: 700, state: moving }
+      - { t: "-207-06-22T05:00", at: [13.0290, 43.7862], facing: 230, frontage_m: 40, depth_m: 700, state: moving }
+      - { t: "-207-06-22T06:25", at: [13.0207, 43.7760], facing: 230, frontage_m: 40, depth_m: 700, state: moving }
+      - { t: "-207-06-22T06:30", at: [13.0202, 43.7754], facing: 100, frontage_m: 250, depth_m: 200, state: engaged }
+      - { t: "-207-06-22T08:45", at: [13.0201, 43.7706], facing: 70, frontage_m: 300, depth_m: 220, state: formed, note: "In the centre, behind the elephants (Livy 27.48)." }
+      - { t: "-207-06-22T09:45", at: [13.0201, 43.7706], facing: 70, frontage_m: 300, depth_m: 220, state: moving }
+      - { t: "-207-06-22T10:00", at: [13.0221, 43.7708], facing: 70, frontage_m: 300, depth_m: 200, state: engaged }
+      - { t: "-207-06-22T11:50", at: [13.0220, 43.7707], facing: 70, frontage_m: 300, depth_m: 180, state: engaged }
+      - { t: "-207-06-22T12:35", at: [13.0214, 43.7706], facing: 70, frontage_m: 280, depth_m: 160, state: destroyed, note: "Killed where they stand, like the Spaniards (Livy 27.48)." }
+  - id: gauls
+    side: carthaginians
+    name: "Gauls, foot"
+    short: "Gauls"
+    type: infantry
+    track:
+      - { t: "-207-06-20T15:00", at: [13.1305, 43.7360], facing: 100, frontage_m: 250, depth_m: 150, state: formed, note: "In camp. They come from both sides of the Alps. The Arverni and the peoples of the mountains let Hasdrubal through as a friend, and many followed him (Livy 27.39)." }
+      - { t: "-207-06-21T08:30", at: [13.1390, 43.7375], facing: 100, frontage_m: 500, depth_m: 100, state: formed }
+      - { t: "-207-06-21T10:00", at: [13.1390, 43.7375], facing: 100, frontage_m: 500, depth_m: 100, state: moving }
+      - { t: "-207-06-21T10:30", at: [13.1305, 43.7360], facing: 100, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-21T21:40", at: [13.1305, 43.7360], facing: 100, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-207-06-21T21:45", at: [13.1305, 43.7360], facing: 300, frontage_m: 40, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T00:30", at: [13.0757, 43.7760], facing: 310, frontage_m: 40, depth_m: 1200, state: moving, note: "Many lie down by the way, worn out for want of sleep (Livy 27.47)." }
+      - { t: "-207-06-22T02:25", at: [13.0492, 43.7976], facing: 310, frontage_m: 40, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T02:30", at: [13.0480, 43.7985], facing: 240, frontage_m: 40, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T05:30", at: [13.0280, 43.7858], facing: 230, frontage_m: 40, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T07:10", at: [13.0184, 43.7754], facing: 230, frontage_m: 40, depth_m: 1200, state: moving }
+      - { t: "-207-06-22T07:15", at: [13.0179, 43.7749], facing: 80, frontage_m: 700, depth_m: 110, state: formed, note: "On the left, behind the crest of a hill. Hasdrubal does not trust them, and hopes that the sight of them will frighten the Romans (Livy 27.48)." }
+      - { t: "-207-06-22T12:30", at: [13.0179, 43.7749], facing: 80, frontage_m: 700, depth_m: 110, state: engaged, note: "It is midday, and hot. Thirsty and tired, they can hardly hold up their arms (Livy 27.48)." }
+      - { t: "-207-06-22T13:10", at: [13.0175, 43.7749], facing: 80, frontage_m: 600, depth_m: 110, state: destroyed, note: "Cut down or taken without a fight (Livy 27.48)." }
+  - id: gauls-asleep
+    side: carthaginians
+    name: "Gauls asleep"
+    short: "Sleepers"
+    type: crowd
+    track:
+      - { t: "-207-06-22T07:15", at: [13.0158, 43.7699], frontage_m: 250, depth_m: 150, state: disabled, note: "Lying in the fields after the night's march (Livy 27.48), or drunk on their beds of straw in the camp (Polybius 11.3.1)." }
+      - { t: "-207-06-22T13:00", at: [13.0158, 43.7699], frontage_m: 250, depth_m: 150, state: disabled }
+      - { t: "-207-06-22T13:20", at: [13.0158, 43.7699], frontage_m: 250, depth_m: 150, state: destroyed, note: "The Romans plunder the camp and kill many of them (Polybius 11.3.1)." }
+  - id: elephants
+    side: carthaginians
+    name: "Elephants"
+    short: "Elephants"
+    type: cavalry
+    strength: 10
+    track:
+      - { t: "-207-06-20T15:00", at: [13.1340, 43.7350], facing: 100, frontage_m: 60, depth_m: 40, state: formed, note: "Ten, with their drivers (Polybius 11.1.3 and 11.1.12)." }
+      - { t: "-207-06-21T21:10", at: [13.1340, 43.7350], facing: 100, frontage_m: 60, depth_m: 40, state: formed }
+      - { t: "-207-06-21T21:15", at: [13.1340, 43.7350], facing: 300, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-207-06-21T23:50", at: [13.0757, 43.7760], facing: 310, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-207-06-22T01:45", at: [13.0492, 43.7976], facing: 310, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-207-06-22T01:50", at: [13.0480, 43.7985], facing: 240, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-207-06-22T04:50", at: [13.0295, 43.7865], facing: 230, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-207-06-22T06:25", at: [13.0204, 43.7729], facing: 230, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-207-06-22T06:30", at: [13.0199, 43.7722], facing: 80, frontage_m: 100, depth_m: 40, state: formed }
+      - { t: "-207-06-22T08:45", at: [13.0228, 43.7687], facing: 75, frontage_m: 350, depth_m: 25, state: formed, note: "In front of the line (Polybius 11.1.3)." }
+      - { t: "-207-06-22T09:45", at: [13.0228, 43.7687], facing: 75, frontage_m: 350, depth_m: 25, state: moving }
+      - { t: "-207-06-22T10:00", at: [13.0245, 43.7692], facing: 75, frontage_m: 400, depth_m: 25, state: engaged, note: "They throw both armies into confusion, 'just like ships drifting rudderless' (Livy 27.48; Polybius 11.1.9)." }
+      - { t: "-207-06-22T11:30", at: [13.0245, 43.7692], facing: 75, frontage_m: 400, depth_m: 40, state: engaged }
+      - { t: "-207-06-22T12:15", at: [13.0242, 43.7692], facing: 75, frontage_m: 400, depth_m: 40, state: destroyed, note: "Six are dead with their drivers, and four break out and are caught later (Polybius 11.1.12). Livy has their drivers kill most of them with a chisel when they can no longer be held (27.49)." }
+  - id: captives
+    side: carthaginians
+    name: "Captives"
+    short: "Captives"
+    type: crowd
+    strength: 5400
+    track:
+      - { t: "-207-06-22T13:30", at: [13.0202, 43.7644], frontage_m: 200, depth_m: 120, state: captured, note: "5,400 in Livy (27.49)." }
+      - { t: "-207-06-23T12:00", at: [13.0202, 43.7644], frontage_m: 200, depth_m: 120, state: captured, note: "They bring the Roman treasury more than three hundred talents (Polybius 11.3.2). So they were sold, or most of them." }
+      - { t: "-207-06-23T12:10", at: [13.0202, 43.7644], frontage_m: 200, depth_m: 120, state: gone }
+    later: "To whom they were sold and where they went is not told."
+  - id: freed
+    side: romans
+    name: "Roman prisoners set free"
+    short: "Freed Romans"
+    type: crowd
+    strength: 3000
+    track:
+      - { t: "-207-06-22T13:40", at: [13.0231, 43.7635], frontage_m: 150, depth_m: 80, state: formed, note: "More than three thousand Romans whom Hasdrubal's army had taken are found and set free (Livy 27.49)." }
+      - { t: "-207-06-23T12:00", at: [13.0231, 43.7635], frontage_m: 150, depth_m: 80, state: formed }
+      - { t: "-207-06-23T12:10", at: [13.0231, 43.7635], frontage_m: 150, depth_m: 80, state: gone }
+  - id: survivors
+    side: carthaginians
+    name: "Gauls and Ligurians who got away"
+    short: "Survivors"
+    type: crowd
+    track:
+      - { t: "-207-06-23T07:00", at: [12.9650, 43.7600], frontage_m: 150, depth_m: 400, state: moving, note: "In one body, with no leader and no standards (Livy 27.49). Their way is a guess." }
+      - { t: "-207-06-23T12:00", at: [12.9120, 43.7450], frontage_m: 150, depth_m: 400, state: moving }
+      - { t: "-207-06-23T18:00", at: [12.8300, 43.8200], frontage_m: 150, depth_m: 400, state: gone }
+people:
+  - id: hasdrubal
+    name: Hasdrubal
+    role: "Hannibal's brother. He held Spain for Carthage for ten years, slipped away from the Romans there, and has crossed the Alps faster than Hannibal did."
+    side: carthaginians
+    track:
+      - { t: "-207-06-20T15:00", with: spaniards }
+      - { t: "-207-06-22T12:00", with: spaniards }
+      - { t: "-207-06-22T12:20", at: [13.0249, 43.7675] }
+      - { t: "-207-06-22T20:20", at: [13.0249, 43.7675] }
+    events:
+      - { t: "-207-06-21T09:15", kind: action, text: "Riding ahead of his line, he sees old shields that he has not seen before, and lean horses, and more men than usual (Livy 27.47)." }
+      - { t: "-207-06-21T20:00", kind: command, text: "In the consul's camp the bugle has sounded twice. He takes it that both consuls are there and that his brother must have been beaten, and orders a retreat (Livy 27.47)." }
+      - { t: "-207-06-22T12:20", kind: killed, text: "When all is lost he spurs his horse into a Roman cohort and falls fighting (Livy 27.49). Polybius, no friend of his cause, praises him at length (11.2)." }
+  - id: nero
+    name: Gaius Claudius Nero
+    role: "Consul, sent to hold Hannibal in the south."
+    side: romans
+    track:
+      - { t: "-207-06-12T09:00", with: nero-picked }
+      - { t: "-207-06-22T03:55", with: nero-picked }
+      - { t: "-207-06-22T04:00", with: roman-horse }
+      - { t: "-207-06-22T09:00", with: roman-horse }
+      - { t: "-207-06-22T09:20", with: nero-picked }
+      - { t: "-207-06-22T10:40", with: nero-picked }
+      - { t: "-207-06-22T10:46", with: nero-cohorts }
+      - { t: "-207-06-22T14:00", with: nero-cohorts }
+      - { t: "-207-06-22T20:00", with: nero-picked }
+    events:
+      - { t: "-207-06-13T14:00", kind: action, text: "He reads that Hasdrubal wants to meet Hannibal in Umbria. No consul may leave the war he has been given. He writes to the Senate what he is going to do, and does not wait for an answer (Livy 27.43)." }
+      - { t: "-207-06-21T07:00", kind: action, text: "Others in the council want to let his men rest. He begs them to fight at once, before Hannibal finds out that he is gone (Livy 27.46)." }
+      - { t: "-207-06-28T14:00", kind: command, text: "He has Hasdrubal's head, which he has kept and brought with him, thrown down before Hannibal's outposts. African prisoners are shown in their chains (Livy 27.51)." }
+  - id: livius
+    name: Marcus Livius Salinator
+    role: "Consul, sent against Hasdrubal."
+    side: romans
+    track:
+      - { t: "-207-06-20T15:00", with: livius-legions }
+      - { t: "-207-06-23T12:10", with: livius-legions }
+    events:
+      - { t: "-207-06-23T10:00", kind: action, text: "Told that one squadron of horse could wipe out the Gauls and Ligurians who are walking away, he says: 'Let some survive to carry the news of their defeat and our victory' (Livy 27.49)." }
+      - { t: "-207-06-23T12:10", kind: leaves }
+    later: "At the end of the summer he and Nero had one triumph together. Livius rode in the chariot and Nero beside it on a horse, and the crowd praised Nero more (Livy 28.9)."
+  - id: porcius
+    name: Lucius Porcius Licinus
+    role: "Praetor. He had the first army in Hasdrubal's way."
+    side: romans
+    track:
+      - { t: "-207-06-20T15:00", with: porcius-army }
+      - { t: "-207-06-23T12:10", with: porcius-army }
+    events:
+      - { t: "-207-06-23T12:10", kind: leaves }
+  - id: hannibal
+    name: Hannibal
+    role: "Hasdrubal's brother, for eleven years in Italy. He waits near Canusium for news of him."
+    side: carthaginians
+    commander: hannibal
+    track:
+      - { t: "-207-06-12T09:00", at: [16.0900, 41.2150] }
+      - { t: "-207-06-29T12:00", at: [16.0900, 41.2150] }
+    events:
+      - { t: "-207-06-28T15:00", kind: action, text: "Two of the African prisoners are sent to him to tell him everything. He says, so it is told, that he sees the fate of Carthage (Livy 27.51)." }
+    later: "He withdrew to Bruttium, the toe of Italy, and stayed there until Carthage called him home four years later."
+places:
+  - { name: "Canusium", at: [16.0660, 41.2230], text: "Today's Canosa di Puglia." }
+  - { name: "Tarentum", at: [17.2300, 40.4750], text: "Today's Taranto." }
+moments:
+  - t: "-207-06-12T09:00"
+    title: "Six riders with letters"
+    body:
+      - "Hannibal has been in Italy for eleven years. His brother Hasdrubal has crossed the Alps with a second army, faster than anyone expected. The peoples of the mountains, who once fought Hannibal, let him pass and even join him. But then he loses time before the walls of Placentia (Livy 27.39)."
+      - "He sends four Gauls and two Numidians to find his brother. They ride nearly the whole length of Italy, miss the road, and are caught by Romans looking for fodder near Tarentum. Threatened with torture, they say what they carry (Livy 27.43)."
+    facts:
+      - ["Year", "207 BCE, the twelfth of the war"]
+    doubt: "How long it all took is a sketch, reckoned back from the battle and from the six days of the march home."
+    view: { center: [15.6, 41.8], size_km: [430, 400] }
+  - t: "-207-06-13T14:00"
+    title: "Nero slips away"
+    body:
+      - "The consul Gaius Claudius Nero faces Hannibal near Canusium. He now reads that Hasdrubal wants to meet his brother in Umbria. He picks 6,000 foot and 1,000 horse, says that they are going to take a town in Lucania, and in the night turns north instead (Livy 27.43)."
+      - "Hannibal does not notice. In Rome people are terrified. The camp has been left without its general and its best men, with Hannibal next to it (Livy 27.44)."
+    view: { center: [16.0, 41.25], size_km: [60, 46] }
+  - t: "-207-06-16T14:00"
+    title: "Bread by the roadside"
+    body:
+      - "Nero has sent word ahead. All along the way men and women come from the farms with food, animals and carts, and pray for the soldiers. They eat as they walk, day and night, and take only what they need (Livy 27.43 and 27.45)."
+    doubt: "Livy names four districts on the way. The line between them on the map is a guess."
+    view: { center: [14.6, 42.4], size_km: [330, 270] }
+  - t: "-207-06-20T21:15"
+    title: "Two consuls in one camp"
+    body:
+      - "Near Sena, on the Adriatic, the other consul, Marcus Livius, lies half a mile from Hasdrubal. Nero waits behind the hills until it is dark. Then his men come in without a sound, and each shares the tent of a man of his rank, so that the camp need not grow (Livy 27.46)."
+    view: { center: [13.155, 43.728], size_km: [13, 10] }
+  - t: "-207-06-21T09:00"
+    title: "Old shields and lean horses"
+    body:
+      - "Both armies stand in line. Hasdrubal rides forward and sees worn shields that he does not know, and horses thin from a long march. He leads his army back into camp and sends out scouts. They hear one bugle call in the praetor's camp and two in the consul's (Livy 27.47)."
+      - "So both consuls are here. Then what has become of Hannibal? Hasdrubal fears that his brother has been beaten and that he has come too late."
+    view: { center: [13.140, 43.734], size_km: [4.5, 3.5] }
+  - t: "-207-06-21T21:00"
+    title: "A river in the dark"
+    body:
+      - "Hasdrubal has the fires put out and marches off towards the river Metaurus. In the dark both his guides vanish. One hides, and the other swims the river. The army follows the bends of the stream, looking for a ford, and the banks only get higher. Men drop out and sleep where they lie (Livy 27.47)."
+    doubt: "Nobody knows where the battle was fought. The map follows the plan in Kromayer and Veith's atlas, about seven kilometres from the sea. Many now prefer the hills of Montemaggiore, farther up the river."
+    view: { center: [13.080, 43.770], size_km: [15, 11.5] }
+  - t: "-207-06-22T06:00"
+    title: "The Romans catch up"
+    body:
+      - "First comes Nero with all the horse, then the praetor Porcius with the light foot. They charge at the tired column from every side. Hasdrubal stops and begins a camp on a hill above the river. Then Livius arrives with the legions, already in line of battle (Livy 27.48)."
+    view: { center: [13.030, 43.777], size_km: [6.5, 5] }
+  - t: "-207-06-22T09:15"
+    title: "The two lines"
+    body:
+      - "Hardly anyone in Hasdrubal's line is from Carthage. The Spaniards, his old soldiers, are on the right with him. The Ligurians from the mountains round today's Genoa are in the centre, behind ten elephants. The Gauls stand on the left behind a hill, where they need not do much (Livy 27.48)."
+      - "Livius faces the Spaniards, Porcius the centre, and Nero the hill."
+    facts:
+      - ["Hasdrubal's army", "about 30,000, a modern guess"]
+      - ["Roman armies", "about 40,000, a modern guess"]
+    doubt: "Polybius has Hasdrubal himself in the centre behind the elephants (11.1.3)."
+    view: { center: [13.0250, 43.7755], size_km: [4.4, 3.4] }
+  - t: "-207-06-22T10:00"
+    title: "Elephants between two armies"
+    body:
+      - "Hasdrubal attacks the Roman left with all he has. For a long time neither side wins, and both lose many men. The elephants, hit by missiles from both sides, run about between the lines and trample friend and enemy (Polybius 11.1.8-9; Livy 27.48)."
+      - "On the other wing Nero cannot get up the hill to the Gauls."
+    view: { center: [13.0245, 43.7715], size_km: [3, 2.3] }
+  - t: "-207-06-22T10:45"
+    title: "Nero goes round"
+    body:
+      - "Nero takes some of his idle cohorts, leads them behind the whole Roman line to the other end, and falls on the Spaniards from the side and then from behind (Livy 27.48; Polybius 11.1.7-10)."
+      - "Now the fight is lost for Hasdrubal's men. Spaniards and Ligurians are killed where they stand."
+    view: { center: [13.0265, 43.7750], size_km: [4.2, 3.2] }
+  - t: "-207-06-22T12:10"
+    title: "Hasdrubal's death"
+    body:
+      - "Hasdrubal has begged, scolded and brought back men who ran. When there is nothing left to save, he rides into a Roman cohort and dies fighting (Livy 27.49). Polybius holds him up as an example: he had thought beforehand about how to bear defeat (11.2)."
+    view: { center: [13.0225, 43.7690], size_km: [2.4, 1.9] }
+  - t: "-207-06-22T12:50"
+    title: "The Gauls, and the captives"
+    body:
+      - "Last the Romans come to the Gauls. It is noon and hot, and many are asleep in the fields or too tired to lift their shields. They are killed or taken almost without a fight (Livy 27.48). Polybius has many of them drunk on their beds in the camp (11.3.1)."
+      - "The captives and what they fetch are booty. More than three hundred talents of silver go to the Roman treasury for them (Polybius 11.3.2). A few Carthaginians of rank are among them. In the camp more than three thousand Roman prisoners are set free (Livy 27.49)."
+    facts:
+      - ["Dead, Polybius", "at least 10,000 of Hasdrubal's men and 2,000 Romans"]
+      - ["Dead, Livy", "56,000 of Hasdrubal's men and 8,000 Romans and allies"]
+    doubt: "Livy wants the day to make up for Cannae, and his number for the dead is larger than the whole army is thought to have been."
+    view: { center: [13.0195, 43.7710], size_km: [3, 2.3] }
+  - t: "-207-06-23T09:00"
+    title: "'Let some survive'"
+    body:
+      - "Next morning Livius hears that a crowd of Gauls and Ligurians is walking away, without leaders or standards. One squadron could kill them all. 'Let some survive to carry the news of their defeat and our victory,' he says (Livy 27.49)."
+      - "Two days after the battle a rumour of it reaches Rome. People do not dare to believe it. When it is certain, three days of thanksgiving are held (Livy 27.50-51)."
+    view: { center: [12.980, 43.765], size_km: [13, 10] }
+  - t: "-207-06-28T14:00"
+    title: "A head before the outposts"
+    body:
+      - "Nero is back in his camp near Canusium on the sixth day. He has Hasdrubal's head thrown down in front of Hannibal's outposts, and African prisoners led out in chains. Two of them are let go, to tell Hannibal everything (Livy 27.51). That is how he learns that his brother and the army he waited for are gone."
+      - "Hannibal gives up most of what he holds and goes back to Bruttium. The people of Metapontum and many Lucanians have to leave their homes and come with him (Livy 27.51)."
+    doubt: "In Zonaras the head is set on a pole near the camp (9.9). Hannibal had looked for the bodies of Roman generals to bury them, as that of Flaminius after Lake Trasimene (Livy 22.7)."
+    view: { center: [16.06, 41.21], size_km: [16, 12] }
+notes:
+  - "Everything known of this battle comes from the Roman side. Of Polybius' account only pieces are left (11.1-3), without the place and without the march. The letters, Nero's march, the night by the river and the head are in Livy (27.39-51), who wrote about two centuries later, and more briefly in Zonaras (9.9). No Carthaginian, Spaniard, Ligurian or Gaul left a word."
+  - "The place. Neither writer names a spot on the river. The map follows the plan of the atlas of Kromayer and Veith, after Pittaluga and Oehler: the hill of S. Angelo on the right bank. The same atlas shows six more proposals on both banks. Many now look round Montemaggiore, 14 to 15 km from the sea on the same bank. No find has decided it."
+  - "The positions were read by eye from that plan and laid over today's relief, and may be some hundred metres off. The plan shows neither Porcius nor the Ligurians, whom Livy puts in the centre, so they are placed between the wings here by a guess."
+  - "The day. Modern books give 22 or 24 June. None of the ancient texts we read has it. The map takes the 22nd, which fits the heat at midday in Livy. World at War gives only the year. The Roman calendar was not in step with the sun."
+  - "The dates of the letters and of the march north are a sketch. Livy says that Nero went home in six days, and faster than he came."
+  - "Africans fought here too, since Livy has African prisoners. Where they stood nobody says, and they are not drawn."
+  - "Elephants are drawn with the sign for horsemen, because the atlas has none for them."
+  - "World at War's text says that the head was thrown into Hannibal's camp. Livy says before the outposts, and the map follows him."
+sources:
+  - { title: "Livy, History of Rome 27.39-51 and 28.9, trans. Canon Roberts (1905), on Wikisource", url: "https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_27" }
+  - { title: "Polybius, Histories 11.1-3, trans. W. R. Paton (Loeb, 1925), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/11*.html" }
+  - { title: "Zonaras 9.9, in Cassius Dio, Roman History 16, trans. E. Cary (Loeb, 1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/16*.html" }
+  - { title: "J. Kromayer and G. Veith, Schlachten-Atlas zur antiken Kriegsgeschichte, Römische Abteilung 2 (1922), sheet 7, maps 7 and 8, and columns 29-30, at Heidelberg University Library", url: "https://digi.ub.uni-heidelberg.de/diglit/kromayer1922lfg2" }
+  - { title: "Battaglia del Metauro (Wikipedia, in Italian), on the places proposed and the size of the armies", url: "https://it.wikipedia.org/wiki/Battaglia_del_Metauro" }
+  - { title: "Wikipedia, Battle of the Metaurus", url: "https://en.wikipedia.org/wiki/Battle_of_the_Metaurus" }

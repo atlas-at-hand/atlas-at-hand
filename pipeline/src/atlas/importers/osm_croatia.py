@@ -1,4 +1,4 @@
-"""Today's Istria from OpenStreetMap (osm.py reads it), for the shores of the northern Adriatic."""
+"""Today's Dubrovnik and Istria from OpenStreetMap (osm.py reads it), Istria for the shores of the northern Adriatic."""
 
 from atlas.fetch import Download
 

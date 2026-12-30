@@ -188,6 +188,14 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "S29_00_E030",  # Isandlwana and Rorke's Drift
          "N14_00_E039",  # Adwa, east of 39 degrees
          "N19_00_W073",  # The Northern Plain of Saint-Domingue and Vertières
+         "N40_00_E027",  # Granicus
+         "N32_00_E073",  # Hydaspes
+         "N42_00_E021",  # Kosovo
+         "N43_00_E024",  # Nicopolis
+         "N45_00_E018", "N46_00_E018",  # Mohács
+         "N43_00_E012", "N43_00_E013",  # Lake Trasimene and the Metaurus
+         "N34_00_E132",  # Hiroshima
+         "N32_00_E129",  # Nagasaki
          "N33_00_E130", "N33_00_E131", "N34_00_E130", "N34_00_E131",  # Dan-no-ura and Hakata Bay
          "N35_00_E136", "N35_00_E137")  # Okehazama
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]

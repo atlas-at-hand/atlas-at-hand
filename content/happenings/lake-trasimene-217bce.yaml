@@ -1,0 +1,404 @@
+id: lake-trasimene-217bce
+name: Battle of Lake Trasimene
+kind: battle
+summary: >-
+  Hannibal hides an army in the hills above a lake in Etruria. A Roman consul marches past it in the morning fog. In three hours he and some fifteen thousand of his men are dead, and nobody stands between Hannibal and the towns of Umbria.
+checked: true
+war: second-punic-war
+step: 4
+start: "-217-06-20T15:00"
+end: "-217-07-02T18:00"
+view: { center: [12.058, 43.200], size_km: [11, 8.5] }
+sides:
+  - { id: romans, name: "Roman army and its allies", ink: red, polities: [roman-empire] }
+  - { id: carthaginians, name: "Hannibal's army", ink: purple, polities: [carthage, cisalpine-gauls] }
+units:
+  - id: van
+    side: romans
+    name: "Head of the Roman column"
+    short: "Van"
+    type: infantry
+    strength: 6000
+    track:
+      - { t: "-217-06-20T15:00", at: [11.9750, 43.2290], facing: 130, frontage_m: 60, depth_m: 900, state: moving, note: "After Hannibal, past burnt farms (Polybius 3.82.3 and 3.82.10)." }
+      - { t: "-217-06-20T18:30", at: [12.0165, 43.1925], facing: 90, frontage_m: 180, depth_m: 150, state: formed, note: "In camp close to the lake (Polybius 3.83.7)." }
+      - { t: "-217-06-21T04:00", at: [12.0165, 43.1925], facing: 90, frontage_m: 180, depth_m: 150, state: formed }
+      - { t: "-217-06-21T04:05", at: [12.0165, 43.1925], facing: 110, frontage_m: 40, depth_m: 600, state: moving, note: "Out at first light, with no scouts ahead (Livy 22.4)." }
+      - { t: "-217-06-21T04:45", at: [12.0420, 43.1893], facing: 75, frontage_m: 30, depth_m: 1200, state: moving, note: "Through the narrow way between the hills and the lake." }
+      - { t: "-217-06-21T05:25", at: [12.0620, 43.1997], facing: 75, frontage_m: 30, depth_m: 1200, state: moving }
+      - { t: "-217-06-21T05:30", at: [12.0645, 43.2010], facing: 40, frontage_m: 500, depth_m: 120, state: formed, note: "They see only the enemy on the hill in front of them (Livy 22.4)." }
+      - { t: "-217-06-21T05:45", at: [12.0650, 43.2020], facing: 40, frontage_m: 600, depth_m: 100, state: engaged }
+      - { t: "-217-06-21T07:00", at: [12.0655, 43.2060], facing: 20, frontage_m: 500, depth_m: 150, state: engaged, note: "They beat those in front of them and press on, seeing nothing of what happens behind (Polybius 3.84.11-12)." }
+      - { t: "-217-06-21T07:40", at: [12.0665, 43.2130], facing: 10, frontage_m: 200, depth_m: 400, state: moving, note: "Up past the western side of the hill of Tuoro. The way is that of Brizzi and Gambini." }
+      - { t: "-217-06-21T08:25", at: [12.0688, 43.2225], facing: 10, frontage_m: 200, depth_m: 400, state: moving }
+      - { t: "-217-06-21T08:30", at: [12.0690, 43.2235], facing: 190, frontage_m: 300, depth_m: 150, state: formed, note: "On high ground, in fog, listening to the shouts below (Livy 22.6)." }
+      - { t: "-217-06-21T09:15", at: [12.0690, 43.2235], facing: 190, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "-217-06-21T09:20", at: [12.0690, 43.2235], facing: 350, frontage_m: 150, depth_m: 500, state: moving, note: "The fog has lifted and shows them that all is lost. They hurry away (Livy 22.6; Polybius 3.84.13)." }
+      - { t: "-217-06-21T10:55", at: [12.0566, 43.2415], facing: 350, frontage_m: 150, depth_m: 500, state: moving }
+      - { t: "-217-06-21T11:00", at: [12.0560, 43.2425], facing: 180, frontage_m: 300, depth_m: 200, state: formed, note: "In an Etruscan village (Polybius 3.84.13)." }
+      - { t: "-217-06-22T07:00", at: [12.0560, 43.2425], facing: 180, frontage_m: 300, depth_m: 200, state: captured, note: "Surrounded and hungry, they lay down their arms, because Maharbal promises them their lives (Polybius 3.84.14; Livy 22.6)." }
+      - { t: "-217-06-22T07:55", at: [12.0560, 43.2425], facing: 180, frontage_m: 300, depth_m: 200, state: captured }
+      - { t: "-217-06-22T08:00", at: [12.0560, 43.2425], facing: 160, frontage_m: 60, depth_m: 700, state: captured }
+      - { t: "-217-06-22T10:25", at: [12.0657, 43.2053], facing: 160, frontage_m: 60, depth_m: 700, state: captured }
+      - { t: "-217-06-22T10:30", at: [12.0660, 43.2040], facing: 90, frontage_m: 300, depth_m: 200, state: captured }
+      - { t: "-217-06-24T08:00", at: [12.0660, 43.2040], facing: 90, frontage_m: 300, depth_m: 200, state: captured }
+      - { t: "-217-06-24T08:10", at: [12.0660, 43.2040], facing: 90, frontage_m: 300, depth_m: 200, state: gone }
+    later: "Hannibal kept the Romans in chains and let the allies go (Polybius 3.85.3; Livy 22.7). Livy writes elsewhere that he later sold Romans whom nobody ransomed, and that in Achaea alone 1,200 of them were bought free many years after (34.50)."
+  - id: middle
+    side: romans
+    name: "Middle of the Roman column"
+    short: "Legions"
+    type: infantry
+    strength: 10000
+    commander: flaminius
+    track:
+      - { t: "-217-06-20T15:00", at: [11.9680, 43.2360], facing: 130, frontage_m: 60, depth_m: 1200, state: moving }
+      - { t: "-217-06-20T19:10", at: [12.0185, 43.1925], facing: 90, frontage_m: 200, depth_m: 200, state: formed, note: "The army reaches the lake at sunset (Livy 22.4)." }
+      - { t: "-217-06-21T04:15", at: [12.0185, 43.1925], facing: 90, frontage_m: 200, depth_m: 200, state: formed }
+      - { t: "-217-06-21T04:20", at: [12.0185, 43.1925], facing: 110, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-217-06-21T05:10", at: [12.0420, 43.1893], facing: 75, frontage_m: 30, depth_m: 1500, state: moving }
+      - { t: "-217-06-21T05:45", at: [12.0575, 43.1960], facing: 60, frontage_m: 100, depth_m: 1300, state: engaged, note: "Attacked from all sides on the march, before they can form a line or draw their swords (Livy 22.4; Polybius 3.84.1-4)." }
+      - { t: "-217-06-21T05:54", at: [12.0577, 43.1963], facing: 330, frontage_m: 1200, depth_m: 100, state: engaged }
+      - { t: "-217-06-21T06:30", at: [12.0580, 43.1970], facing: 330, frontage_m: 900, depth_m: 250, state: engaged, note: "Livy has each man take his place wherever chance has put him (22.5)." }
+      - { t: "-217-06-21T08:00", at: [12.0595, 43.1955], facing: 330, frontage_m: 700, depth_m: 250, state: engaged, note: "The fight goes on for almost three hours, fiercest round the consul (Livy 22.6)." }
+      - { t: "-217-06-21T08:20", at: [12.0599, 43.1947], facing: 330, frontage_m: 700, depth_m: 250, state: engaged }
+      - { t: "-217-06-21T08:25", at: [12.0600, 43.1945], facing: 150, frontage_m: 700, depth_m: 250, state: routed, note: "The consul is dead, and they run (Livy 22.6)." }
+      - { t: "-217-06-21T09:00", at: [12.0605, 43.1915], facing: 150, frontage_m: 900, depth_m: 200, state: destroyed, note: "About fifteen thousand Romans have fallen in the valley (Polybius 3.84.7; Livy 22.7)." }
+  - id: rear
+    side: romans
+    name: "End of the Roman column"
+    short: "Rear"
+    type: infantry
+    strength: 9000
+    track:
+      - { t: "-217-06-20T15:00", at: [11.9620, 43.2420], facing: 130, frontage_m: 60, depth_m: 1000, state: moving }
+      - { t: "-217-06-20T19:40", at: [12.0175, 43.1910], facing: 90, frontage_m: 200, depth_m: 150, state: formed }
+      - { t: "-217-06-21T04:50", at: [12.0175, 43.1910], facing: 90, frontage_m: 200, depth_m: 150, state: formed }
+      - { t: "-217-06-21T04:55", at: [12.0175, 43.1910], facing: 110, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "-217-06-21T05:45", at: [12.0410, 43.1888], facing: 75, frontage_m: 40, depth_m: 1400, state: engaged, note: "Still in the narrow way, with the hillside on one hand and the lake on the other (Polybius 3.84.8)." }
+      - { t: "-217-06-21T05:52", at: [12.0415, 43.1884], facing: 335, frontage_m: 1200, depth_m: 60, state: engaged }
+      - { t: "-217-06-21T07:30", at: [12.0420, 43.1880], facing: 335, frontage_m: 1100, depth_m: 80, state: engaged }
+      - { t: "-217-06-21T08:10", at: [12.0438, 43.1864], facing: 335, frontage_m: 1100, depth_m: 80, state: engaged }
+      - { t: "-217-06-21T08:15", at: [12.0440, 43.1862], facing: 150, frontage_m: 1100, depth_m: 80, state: routed, note: "Pushed into the lake in a mass. Some try to swim in their armour and drown (Polybius 3.84.9)." }
+      - { t: "-217-06-21T08:55", at: [12.0458, 43.1848], facing: 150, frontage_m: 1100, depth_m: 80, state: routed }
+      - { t: "-217-06-21T09:00", at: [12.0460, 43.1846], facing: 330, frontage_m: 1200, depth_m: 100, state: destroyed, note: "They stand in the water to their necks and beg for their lives, and riders kill them there (Polybius 3.84.10)." }
+  - id: followers
+    side: romans
+    name: "People following the army for booty"
+    short: "Followers"
+    type: crowd
+    track:
+      - { t: "-217-06-20T15:00", at: [11.9560, 43.2470], frontage_m: 60, depth_m: 1500, state: moving, note: "Polybius says that they outnumber the soldiers, and carry chains and fetters for the captives they hope to make (3.82.8)." }
+      - { t: "-217-06-20T20:15", at: [12.0120, 43.1930], frontage_m: 250, depth_m: 250, state: formed }
+      - { t: "-217-06-21T09:00", at: [12.0120, 43.1930], frontage_m: 250, depth_m: 250, state: formed }
+      - { t: "-217-06-21T09:10", at: [12.0120, 43.1930], frontage_m: 250, depth_m: 250, state: gone }
+    later: "No source says what became of them."
+  - id: captives
+    side: romans
+    name: "Prisoners from the valley"
+    short: "Prisoners"
+    type: crowd
+    track:
+      - { t: "-217-06-21T09:10", at: [12.0580, 43.1975], frontage_m: 300, depth_m: 150, state: captured }
+      - { t: "-217-06-21T12:00", at: [12.0650, 43.2025], frontage_m: 300, depth_m: 200, state: captured }
+      - { t: "-217-06-24T08:00", at: [12.0650, 43.2025], frontage_m: 300, depth_m: 200, state: captured, note: "With the men from the village they are more than fifteen thousand (Polybius 3.85.1)." }
+      - { t: "-217-06-24T08:10", at: [12.0650, 43.2025], frontage_m: 300, depth_m: 200, state: gone }
+  - id: africans
+    side: carthaginians
+    name: "Africans, foot from Libya"
+    short: "Africans"
+    type: infantry
+    track:
+      - { t: "-217-06-20T15:00", at: [12.0728, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: formed, note: "In the camp on the hill, with the Spaniards. It is meant to be seen (Polybius 3.83.2; Livy 22.4)." }
+      - { t: "-217-06-21T04:30", at: [12.0728, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: moving }
+      - { t: "-217-06-21T05:10", at: [12.0700, 43.2070], facing: 220, frontage_m: 500, depth_m: 50, state: formed }
+      - { t: "-217-06-21T05:45", at: [12.0685, 43.2050], facing: 220, frontage_m: 500, depth_m: 50, state: engaged }
+      - { t: "-217-06-21T07:00", at: [12.0700, 43.2065], facing: 250, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "-217-06-21T07:50", at: [12.0680, 43.2030], facing: 230, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "-217-06-21T09:00", at: [12.0650, 43.1995], facing: 230, frontage_m: 500, depth_m: 60, state: formed }
+      - { t: "-217-06-21T14:00", at: [12.0728, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-217-06-24T08:00", at: [12.0728, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-217-06-24T08:10", at: [12.0728, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: gone }
+    later: "Hannibal gave them the best of the captured Roman arms (Polybius 3.87.3)."
+  - id: spaniards
+    side: carthaginians
+    name: "Spaniards, foot"
+    short: "Spaniards"
+    type: infantry
+    track:
+      - { t: "-217-06-20T15:00", at: [12.0758, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: formed, note: "In the camp on the hill." }
+      - { t: "-217-06-21T04:30", at: [12.0758, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: moving }
+      - { t: "-217-06-21T05:15", at: [12.0660, 43.2100], facing: 200, frontage_m: 400, depth_m: 50, state: formed }
+      - { t: "-217-06-21T05:45", at: [12.0645, 43.2065], facing: 200, frontage_m: 400, depth_m: 50, state: engaged }
+      - { t: "-217-06-21T06:50", at: [12.0645, 43.2085], facing: 200, frontage_m: 400, depth_m: 50, state: engaged, note: "Pushed aside by the head of the Roman column, as the map has it. Who gave way there is not told." }
+      - { t: "-217-06-21T07:15", at: [12.0616, 43.2085], facing: 200, frontage_m: 400, depth_m: 50, state: engaged }
+      - { t: "-217-06-21T07:20", at: [12.0610, 43.2085], facing: 130, frontage_m: 350, depth_m: 60, state: formed }
+      - { t: "-217-06-21T09:00", at: [12.0610, 43.2060], facing: 150, frontage_m: 400, depth_m: 50, state: formed }
+      - { t: "-217-06-21T16:55", at: [12.0659, 43.2119], facing: 150, frontage_m: 400, depth_m: 50, state: formed }
+      - { t: "-217-06-21T17:00", at: [12.0660, 43.2120], facing: 0, frontage_m: 150, depth_m: 200, state: moving, note: "With Maharbal after those who got away (Polybius 3.84.14)." }
+      - { t: "-217-06-21T20:30", at: [12.0585, 43.2400], facing: 330, frontage_m: 400, depth_m: 60, state: formed }
+      - { t: "-217-06-22T08:30", at: [12.0585, 43.2400], facing: 330, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-217-06-22T10:55", at: [12.0752, 43.2118], facing: 330, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-217-06-22T11:00", at: [12.0758, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-217-06-24T08:00", at: [12.0758, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-217-06-24T08:10", at: [12.0758, 43.2108], facing: 230, frontage_m: 250, depth_m: 150, state: gone }
+  - id: light-foot
+    side: carthaginians
+    name: "Balearic slingers and spearmen"
+    short: "Slingers"
+    type: infantry
+    track:
+      - { t: "-217-06-20T15:00", at: [12.0745, 43.2095], facing: 230, frontage_m: 200, depth_m: 100, state: formed, note: "In camp." }
+      - { t: "-217-06-20T21:25", at: [12.0745, 43.2095], facing: 230, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: "-217-06-20T21:30", at: [12.0745, 43.2095], facing: 90, frontage_m: 100, depth_m: 200, state: moving, note: "Sent round behind the hills on the right (Polybius 3.83.3; Livy 22.4)." }
+      - { t: "-217-06-20T22:25", at: [12.0828, 43.2081], facing: 90, frontage_m: 100, depth_m: 200, state: moving }
+      - { t: "-217-06-20T22:30", at: [12.0835, 43.2080], facing: 200, frontage_m: 500, depth_m: 60, state: formed, note: "Hidden behind the hill of Tuoro. The place is that of Brizzi and Gambini." }
+      - { t: "-217-06-21T05:25", at: [12.0835, 43.2080], facing: 200, frontage_m: 500, depth_m: 60, state: moving }
+      - { t: "-217-06-21T05:50", at: [12.0735, 43.2010], facing: 260, frontage_m: 700, depth_m: 40, state: engaged, note: "Between the hill and the lake, across the road ahead of the Romans." }
+      - { t: "-217-06-21T07:40", at: [12.0690, 43.1985], facing: 250, frontage_m: 700, depth_m: 40, state: engaged }
+      - { t: "-217-06-21T09:00", at: [12.0670, 43.1955], facing: 240, frontage_m: 600, depth_m: 40, state: formed }
+      - { t: "-217-06-21T17:10", at: [12.0670, 43.2079], facing: 240, frontage_m: 600, depth_m: 40, state: formed }
+      - { t: "-217-06-21T17:15", at: [12.0670, 43.2080], facing: 0, frontage_m: 100, depth_m: 200, state: moving, note: "With Maharbal (Polybius 3.84.14)." }
+      - { t: "-217-06-21T20:45", at: [12.0530, 43.2400], facing: 30, frontage_m: 400, depth_m: 40, state: formed }
+      - { t: "-217-06-22T08:30", at: [12.0530, 43.2400], facing: 30, frontage_m: 400, depth_m: 40, state: moving }
+      - { t: "-217-06-22T11:10", at: [12.0738, 43.2104], facing: 30, frontage_m: 400, depth_m: 40, state: moving }
+      - { t: "-217-06-22T11:15", at: [12.0745, 43.2095], facing: 230, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: "-217-06-24T08:00", at: [12.0745, 43.2095], facing: 230, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: "-217-06-24T08:10", at: [12.0745, 43.2095], facing: 230, frontage_m: 200, depth_m: 100, state: gone }
+  - id: celts-valley
+    side: carthaginians
+    name: "Celts on the hills above the valley"
+    short: "Celts"
+    type: infantry
+    track:
+      - { t: "-217-06-20T15:00", at: [12.0690, 43.2085], facing: 230, frontage_m: 250, depth_m: 120, state: formed, note: "Camped by the hill." }
+      - { t: "-217-06-20T21:25", at: [12.0690, 43.2085], facing: 230, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-217-06-20T21:30", at: [12.0690, 43.2085], facing: 300, frontage_m: 100, depth_m: 400, state: moving, note: "To their hiding place by night (Polybius 3.83.4-5)." }
+      - { t: "-217-06-20T22:55", at: [12.0501, 43.2104], facing: 300, frontage_m: 100, depth_m: 400, state: moving }
+      - { t: "-217-06-20T23:00", at: [12.0490, 43.2105], facing: 110, frontage_m: 900, depth_m: 60, state: formed, note: "In a long line under the hills on the left, with the horse (Polybius 3.83.4)." }
+      - { t: "-217-06-21T05:42", at: [12.0490, 43.2105], facing: 130, frontage_m: 900, depth_m: 60, state: moving }
+      - { t: "-217-06-21T05:58", at: [12.0550, 43.2000], facing: 150, frontage_m: 900, depth_m: 60, state: engaged, note: "Down the slope into the side of the column. From the hills they could see one another above the fog (Livy 22.4)." }
+      - { t: "-217-06-21T08:00", at: [12.0565, 43.1985], facing: 150, frontage_m: 900, depth_m: 60, state: engaged, note: "Celts kill the consul (Polybius 3.84.6)." }
+      - { t: "-217-06-21T09:00", at: [12.0580, 43.1950], facing: 150, frontage_m: 900, depth_m: 60, state: formed, note: "Of Hannibal's fifteen hundred dead most are Celts (Polybius 3.85.5)." }
+      - { t: "-217-06-21T13:55", at: [12.0659, 43.2058], facing: 150, frontage_m: 900, depth_m: 60, state: formed }
+      - { t: "-217-06-21T14:00", at: [12.0660, 43.2060], facing: 230, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-217-06-24T08:00", at: [12.0660, 43.2060], facing: 230, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-217-06-24T08:10", at: [12.0660, 43.2060], facing: 230, frontage_m: 250, depth_m: 120, state: gone }
+  - id: celts-defile
+    side: carthaginians
+    name: "Celts above the narrow way"
+    short: "Celts"
+    type: infantry
+    track:
+      - { t: "-217-06-20T15:00", at: [12.0670, 43.2070], facing: 230, frontage_m: 250, depth_m: 120, state: formed, note: "Camped by the hill." }
+      - { t: "-217-06-20T21:10", at: [12.0670, 43.2070], facing: 230, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-217-06-20T21:15", at: [12.0670, 43.2070], facing: 250, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "-217-06-20T23:10", at: [12.0474, 43.1989], facing: 250, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "-217-06-20T23:15", at: [12.0465, 43.1985], facing: 170, frontage_m: 700, depth_m: 60, state: formed, note: "The last of the line stand just at the entrance, between the hillside and the lake (Polybius 3.83.4)." }
+      - { t: "-217-06-21T05:42", at: [12.0465, 43.1985], facing: 170, frontage_m: 700, depth_m: 60, state: moving }
+      - { t: "-217-06-21T05:58", at: [12.0415, 43.1905], facing: 155, frontage_m: 900, depth_m: 40, state: engaged }
+      - { t: "-217-06-21T08:15", at: [12.0425, 43.1885], facing: 155, frontage_m: 1000, depth_m: 40, state: engaged }
+      - { t: "-217-06-21T09:00", at: [12.0430, 43.1878], facing: 155, frontage_m: 1000, depth_m: 40, state: formed }
+      - { t: "-217-06-21T14:25", at: [12.0637, 43.2042], facing: 155, frontage_m: 1000, depth_m: 40, state: formed }
+      - { t: "-217-06-21T14:30", at: [12.0640, 43.2045], facing: 230, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-217-06-24T08:00", at: [12.0640, 43.2045], facing: 230, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-217-06-24T08:10", at: [12.0640, 43.2045], facing: 230, frontage_m: 250, depth_m: 120, state: gone }
+  - id: horse
+    side: carthaginians
+    name: "Numidian, Spanish and Celtic horse"
+    short: "Horse"
+    type: cavalry
+    commander: maharbal
+    track:
+      - { t: "-217-06-20T15:00", at: [12.0640, 43.2110], facing: 230, frontage_m: 400, depth_m: 100, state: formed, note: "Camped by the hill." }
+      - { t: "-217-06-20T21:25", at: [12.0640, 43.2110], facing: 230, frontage_m: 400, depth_m: 100, state: formed }
+      - { t: "-217-06-20T21:30", at: [12.0640, 43.2110], facing: 330, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "-217-06-20T22:25", at: [12.0576, 43.2183], facing: 330, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "-217-06-20T22:30", at: [12.0570, 43.2190], facing: 170, frontage_m: 700, depth_m: 100, state: formed, note: "Hidden in the upper valley, as Brizzi and Gambini have it. Livy hides the horse at the mouth of the narrow way, behind low hills (22.4)." }
+      - { t: "-217-06-21T05:42", at: [12.0570, 43.2190], facing: 170, frontage_m: 300, depth_m: 300, state: moving, note: "Down along the stream of the Macerone." }
+      - { t: "-217-06-21T06:00", at: [12.0605, 43.2025], facing: 200, frontage_m: 500, depth_m: 80, state: engaged }
+      - { t: "-217-06-21T08:00", at: [12.0605, 43.2000], facing: 200, frontage_m: 500, depth_m: 80, state: engaged }
+      - { t: "-217-06-21T08:40", at: [12.0540, 43.1912], facing: 200, frontage_m: 900, depth_m: 60, state: engaged, note: "They ride into the shallow water after those who have fled there (Livy 22.6)." }
+      - { t: "-217-06-21T09:10", at: [12.0540, 43.1915], facing: 200, frontage_m: 900, depth_m: 60, state: formed }
+      - { t: "-217-06-21T16:55", at: [12.0639, 43.2148], facing: 200, frontage_m: 900, depth_m: 60, state: formed }
+      - { t: "-217-06-21T17:00", at: [12.0640, 43.2150], facing: 0, frontage_m: 100, depth_m: 500, state: moving, note: "After the six thousand who got away. Livy has the whole of the horse ride through the night (22.6)." }
+      - { t: "-217-06-21T19:55", at: [12.0562, 43.2466], facing: 0, frontage_m: 100, depth_m: 500, state: moving }
+      - { t: "-217-06-21T20:00", at: [12.0560, 43.2475], facing: 180, frontage_m: 600, depth_m: 60, state: formed }
+      - { t: "-217-06-22T08:30", at: [12.0560, 43.2475], facing: 180, frontage_m: 200, depth_m: 200, state: moving }
+      - { t: "-217-06-22T10:45", at: [12.0600, 43.2080], facing: 230, frontage_m: 400, depth_m: 100, state: formed }
+      - { t: "-217-06-24T08:00", at: [12.0600, 43.2080], facing: 230, frontage_m: 400, depth_m: 100, state: formed }
+      - { t: "-217-06-24T08:10", at: [12.0600, 43.2080], facing: 230, frontage_m: 400, depth_m: 100, state: gone }
+  - id: march
+    side: carthaginians
+    name: "Hannibal's army on the march"
+    short: "Hannibal's army"
+    type: infantry
+    track:
+      - { t: "-217-06-24T08:10", at: [12.0700, 43.2070], facing: 110, frontage_m: 300, depth_m: 1500, state: moving, note: "Through Umbria towards the Adriatic. On the way its men have orders to kill every adult they catch (Polybius 3.86.8-11). The road is a guess." }
+      - { t: "-217-06-27T12:00", at: [12.7150, 42.7450], facing: 150, frontage_m: 600, depth_m: 400, state: engaged, note: "Before Spoletum, a colony that shuts its gates and beats them off with heavy loss (Livy 22.9). The day is a guess." }
+      - { t: "-217-06-28T05:55", at: [12.7150, 42.7450], facing: 150, frontage_m: 600, depth_m: 400, state: engaged }
+      - { t: "-217-06-28T06:00", at: [12.7150, 42.7450], facing: 60, frontage_m: 300, depth_m: 1500, state: moving }
+      - { t: "-217-07-02T12:00", at: [13.8800, 42.9200], facing: 90, frontage_m: 600, depth_m: 600, state: formed, note: "On the coast of Picenum on the tenth day (Polybius 3.86.9). Where they reached it is a guess." }
+      - { t: "-217-07-02T18:00", at: [13.8800, 42.9200], facing: 90, frontage_m: 600, depth_m: 600, state: formed }
+people:
+  - id: hannibal
+    name: Hannibal
+    role: "Commander of the Carthaginian army. In the marshes of the Arno this spring he lost the sight of one eye (Polybius 3.79.12)."
+    side: carthaginians
+    commander: hannibal
+    track:
+      - { t: "-217-06-20T15:00", at: [12.0743, 43.2125] }
+      - { t: "-217-06-21T04:30", at: [12.0743, 43.2125] }
+      - { t: "-217-06-21T05:20", at: [12.0720, 43.2085] }
+      - { t: "-217-06-21T09:30", at: [12.0720, 43.2085] }
+      - { t: "-217-06-21T11:00", at: [12.0743, 43.2125] }
+      - { t: "-217-06-24T08:00", at: [12.0743, 43.2125] }
+      - { t: "-217-06-24T08:10", with: march }
+    events:
+      - { t: "-217-06-21T05:40", kind: command, text: "He gives the signal for all to attack at once, when most of the column is in the valley and its head has met his men (Polybius 3.84.1)." }
+      - { t: "-217-06-22T12:00", kind: action, text: "He tells the men who gave themselves up that Maharbal had no right to promise them anything without asking him (Polybius 3.85.2)." }
+      - { t: "-217-06-23T09:00", kind: action, text: "He has the body of Flaminius looked for, to bury it with honour. It is not found (Livy 22.7)." }
+  - id: maharbal
+    name: Maharbal
+    role: "Officer of Hannibal, commander of horse in Livy. That he led all of it here in the battle is a guess."
+    side: carthaginians
+    track:
+      - { t: "-217-06-20T15:00", with: horse }
+      - { t: "-217-06-24T08:00", with: horse }
+    events:
+      - { t: "-217-06-22T07:00", kind: action, text: "He promises the six thousand their lives if they lay down their arms (Polybius 3.84.14). In Livy each may leave with one garment (22.6)." }
+      - { t: "-217-06-24T08:10", kind: leaves }
+    later: "Hannibal sent him against four thousand horsemen whom the other consul had sent ahead under Gaius Centenius. He killed about half and took the rest the next day (Polybius 3.86.3-5)."
+  - id: flaminius
+    name: Gaius Flaminius
+    role: "Consul. Both writers paint him as rash and vain. He had made his name against the wish of most senators, and the men who wrote Rome's history were on their side."
+    side: romans
+    track:
+      - { t: "-217-06-20T15:00", with: middle }
+    events:
+      - { t: "-217-06-20T15:30", kind: action, text: "His officers have asked him to wait for the other consul. He will not have it said in Rome that he looked on while Etruria burned (Polybius 3.82.4-6)." }
+      - { t: "-217-06-21T06:15", kind: action, text: "Livy has him keep calm, put the ranks in order as well as he can, and go wherever his men are hard pressed (22.5-6). In Polybius he is in dismay (3.84.6)." }
+      - { t: "-217-06-21T08:10", kind: killed, text: "Killed by Celts (Polybius 3.84.6). Livy names the man, a horseman of the Insubres called Ducarius (22.6)." }
+  - id: ducarius
+    name: Ducarius
+    role: "A horseman of the Insubres, a Gallic people round today's Milan. Six years ago Flaminius led an army against them. Only Livy names him."
+    side: carthaginians
+    track:
+      - { t: "-217-06-21T06:00", with: horse }
+      - { t: "-217-06-21T08:00", at: [12.0598, 43.1975] }
+      - { t: "-217-06-21T08:10", at: [12.0594, 43.1957] }
+      - { t: "-217-06-21T08:40", at: [12.0592, 43.1962] }
+    events:
+      - { t: "-217-06-21T08:05", kind: action, text: "'Here is the man who slew our legions and laid waste our city and our lands!' he calls in Livy, and spurs his horse at the consul (22.6)." }
+      - { t: "-217-06-21T09:00", kind: leaves }
+places:
+  - { name: "Spoletum", at: [12.7380, 42.7340], text: "A Roman colony in Umbria, today's Spoleto." }
+moments:
+  - t: "-217-06-20T15:00"
+    title: "Smoke over Etruria"
+    body:
+      - "After the winter in the north Hannibal has led his army through the marshes of the Arno, three nights in the water with nowhere dry to sleep. The Celts had to march behind the others, through mud already trodden to a mire, and lost the most men (Polybius 3.79; Livy 22.2). Hannibal lost an eye."
+      - "Now he burns farms on both sides of the road, where the consul Gaius Flaminius can see the smoke. Flaminius follows him. Behind the soldiers comes a crowd that hopes for booty and has brought chains for the captives (Polybius 3.82)."
+    facts:
+      - ["Year", "217 BCE, the second of the war in Italy"]
+      - ["Roman army", "about 25,000, a modern reckoning"]
+    doubt: "Polybius and Livy blame Flaminius for nearly everything. They wrote for the Rome of the great families, who had been his enemies."
+    view: { center: [12.030, 43.208], size_km: [15, 11.5] }
+  - t: "-217-06-20T18:30"
+    title: "A camp to be seen"
+    body:
+      - "Flaminius reaches Lake Trasimene at sunset and camps by the water (Livy 22.4). Ahead, the road squeezes between the hills and the lake, and then comes out on a small plain. On a hill at the far end stands Hannibal's camp, with his Spaniards and Africans in it (Polybius 3.83.1-2)."
+    doubt: "Where this was is disputed. The map follows Giovanni Brizzi and Ermanno Gambini: the narrow way of Malpasso, and Hannibal's camp on the hill of Tuoro. The lake's northern shore is drawn a little farther out than today, from a level reckoned by Gambini. How far exactly is a guess."
+    view: { center: [12.050, 43.200], size_km: [10, 7.7] }
+  - t: "-217-06-20T21:30"
+    title: "Night on the hills"
+    body:
+      - "In the dark Hannibal moves everyone else. The slingers from the Balearic Islands and the spearmen go round behind the hills on one side. The Celts and the horse line up under the hills on the other, the last of them right by the narrow way (Polybius 3.83.3-5)."
+      - "Flaminius sends out no scouts (Livy 22.4)."
+    view: { center: [12.060, 43.204], size_km: [8, 6.2] }
+  - t: "-217-06-21T04:20"
+    title: "Into the fog"
+    body:
+      - "At first light the Romans march in along the lake. Fog has risen from the water. It lies thick on the plain, and is thinner on the hills, where Hannibal's men can see each other (Livy 22.4)."
+      - "The first men come out on the plain and begin to spread out. They see only the enemy in front."
+  - t: "-217-06-21T05:40"
+    title: "From all sides"
+    body:
+      - "When most of the column is inside, Hannibal gives the signal. They come down from the hills everywhere at once. The Romans hear the shouting before they see anyone. They are struck in front, in the side and from behind, in marching order, before they can form a line (Polybius 3.84.1-4; Livy 22.4)."
+    doubt: "Zonaras has quite another story: the Romans are attacked asleep in their camp at midnight (8.25). The map follows Polybius and Livy."
+  - t: "-217-06-21T06:30"
+    title: "Each man for himself"
+    body:
+      - "Livy writes that ears are of more use than eyes in the fog. Nobody finds his own company. Men who run into a knot of fighters are stopped, and men who go back to fight are swept along by those who flee (22.5)."
+      - "An earthquake throws down large parts of many towns in Italy that day, he adds, and not one man on the field notices it."
+    view: { center: [12.055, 43.197], size_km: [5.5, 4.2] }
+  - t: "-217-06-21T08:00"
+    title: "Flaminius falls"
+    body:
+      - "For almost three hours they have fought, hardest round the consul, whom everyone knows by his armour. Celts kill him (Polybius 3.84.6). Livy tells of a horseman of the Insubres, Ducarius, who knows his face from the war against his people, and rides him down with a lance (22.6)."
+      - "After that the Romans run, some up the hills and more towards the lake."
+  - t: "-217-06-21T08:35"
+    title: "In the lake"
+    body:
+      - "Those caught between the hillside and the water have nowhere to go but in. Some drown as they try to swim in armour. Most wade out until only their heads show. When the riders come after them, they lift their hands and beg for their lives, and are killed (Polybius 3.84.8-10)."
+    view: { center: [12.050, 43.190], size_km: [5.5, 4.2] }
+  - t: "-217-06-21T09:15"
+    title: "Six thousand on a hill"
+    body:
+      - "The head of the column had cut its way through and gone on uphill, blind in the fog, thinking to meet more of the enemy. About six thousand men stand there and listen. Then the sun burns the fog away, and they see the valley (Polybius 3.84.11-13; Livy 22.6)."
+      - "They can help nobody any more, and march off quickly to an Etruscan village."
+    facts:
+      - ["Romans killed", "about 15,000"]
+      - ["Hannibal's dead", "1,500, most of them Celts (Polybius), or 2,500 (Livy)"]
+    doubt: "Livy takes his numbers from Fabius Pictor, who lived through the war (22.7). Which village it was is not known. Remains of one lie near Monte Castelluccio."
+    view: { center: [12.062, 43.215], size_km: [8.5, 6.6] }
+  - t: "-217-06-22T06:30"
+    title: "Maharbal's promise"
+    body:
+      - "Maharbal has surrounded the village with Spaniards, spearmen and horse. The Romans in it have nothing to eat. He promises them their lives, and they lay down their arms (Polybius 3.84.14; Livy 22.6)."
+      - "Hannibal says that Maharbal had no right to promise anything. He keeps the Romans in chains. The Italian allies he sends home without ransom, and tells them again that he fights Rome for the freedom of Italy (Polybius 3.85.1-4)."
+    facts:
+      - ["Prisoners", "more than 15,000 (Polybius)"]
+    doubt: "Livy calls this 'Punic faith', a Roman phrase for a broken word. In Polybius, Hannibal does keep them alive."
+    view: { center: [12.062, 43.222], size_km: [9.5, 7.3] }
+  - t: "-217-06-23T09:00"
+    title: "The dead by the lake"
+    body:
+      - "Hannibal has his own dead picked out and buried, about thirty of high rank with honours. The Celts, who were behind the others in the marsh, have again lost the most (Polybius 3.85.5). He has the body of Flaminius looked for. Nobody finds it (Livy 22.7)."
+      - "In the valley of Sanguineto archaeologists have found pits in which something was burned. Giancarlo Susini took them for graves of the battle. Others think they were lime kilns."
+    view: { center: [12.058, 43.203], size_km: [6.5, 5] }
+  - t: "-217-06-24T17:00"
+    title: "'We have been defeated in a great battle'"
+    body:
+      - "Shortly before sunset the praetor Marcus Pomponius steps out before the crowd in the Forum and says this one sentence. For days women stand at the gates of Rome, more of them than men, and ask everyone who comes in for news of their sons and husbands (Livy 22.7)."
+      - "A few days later comes another blow: four thousand horsemen, sent ahead by the other consul to help Flaminius, have been killed or taken by Maharbal in Umbria. Rome gives all power to one man, the dictator Quintus Fabius Maximus (Polybius 3.86.3-7; Livy 22.8)."
+    doubt: "On which day the news came is not told."
+    view: { center: [12.45, 42.25], size_km: [150, 115] }
+  - t: "-217-06-27T10:00"
+    title: "Spoletum shuts its gates"
+    body:
+      - "Hannibal goes through Umbria and lays the country waste. Before Spoletum he is beaten off with heavy loss. If one colony can do this, Livy has him think, what will Rome cost? (22.9)"
+      - "He turns to Picenum and reaches the Adriatic on the tenth day. The army takes more than it can carry. Polybius writes that its men had orders to kill all adults they caught, as when a town is stormed, and names Hannibal's hatred of Rome as the reason (3.86.8-11). Who these people were, and how many, he does not say."
+      - "No town in Italy has yet gone over to Hannibal (Polybius 3.90.13)."
+    doubt: "Only Livy tells of Spoletum. The other Umbrian towns are not named by either writer."
+    view: { center: [12.95, 42.95], size_km: [185, 140] }
+notes:
+  - "Everything known of this battle comes from the Roman side: Polybius, who wrote about seventy years later, Livy, who wrote about two centuries after it, and Zonaras, who sums up Cassius Dio. Nothing by a Carthaginian, a Celt or an Etruscan is left. The words that Livy gives to Flaminius, Ducarius and others are his own."
+  - "The place. Polybius and Livy describe a narrow way between hills and lake, then a small plain with hills round it. Kromayer looked for it east of Passignano, Nissen, Fuchs and De Sanctis along the whole shore from Monte Gualandro to Montigeto. Susini in 1960, and Brizzi and Gambini in 2008, put it in the valley of Sanguineto west of Tuoro. The map follows the last two, as Italian Wikipedia sums them up. Their own book was not at hand."
+  - "The lake. Susini thought that its shore lay far inland of today's. Finds of Etruscan and Roman things in today's water have shown that it did not. Gambini gives 255 to 256 m above the sea for long stretches of that time, against 257.33 m, from which the level is measured today. The map moves today's northern shore out by about 150 m, which is a guess from that level and the depths near the shore."
+  - "The day is 21 June by the Roman calendar, which modern writers work out from Ovid's Fasti (6.765-768). That calendar was not in step with the sun, so the season is not certain. The map takes the light of late June. The hours are a sketch: first light, 'almost three hours' of fighting (Livy 22.6), and fog until the sun is well up."
+  - "No source numbers either army here. The 25,000 Romans are a modern estimate, and so is the way they are split into three parts on the map. Six thousand is Polybius' figure for those who broke through. Livy has ten thousand get home in the end. The English text we used prints a thousand. The Roman horse is not drawn, because no source says a word about it."
+  - "Livy has a speech of Hannibal at Nola in which a soldier pulled Flaminius from his horse and cut off his head (23.45). It agrees neither with Polybius nor with his own story of Ducarius."
+  - "World at War tells this battle in the same step, with the same month."
+sources:
+  - { title: "Polybius, Histories 3.77-90, trans. W. R. Paton (Loeb, 1922), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html" }
+  - { title: "Livy, History of Rome 22.1-9, trans. Canon Roberts (1905), on Wikisource", url: "https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22" }
+  - { title: "Livy, History of Rome 23.45 and 34.50, trans. Canon Roberts (1905), on Wikisource", url: "https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_34" }
+  - { title: "Zonaras 8.25, in Cassius Dio, Roman History 14, trans. E. Cary (Loeb, 1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/14*.html" }
+  - { title: "Battaglia del lago Trasimeno (Wikipedia, in Italian), on the places proposed", url: "https://it.wikipedia.org/wiki/Battaglia_del_lago_Trasimeno" }
+  - { title: "E. Gambini, Le oscillazioni di livello del lago Trasimeno (1995), as its publisher sums it up", url: "http://www.magionecultura.it/default3.asp?active_page_id=167&id=45" }
+  - { title: "ISPRA, Note illustrative della Carta Geologica d'Italia, sheet 310, Passignano sul Trasimeno", url: "https://www.isprambiente.gov.it/Media/carg/note_illustrative/310_Passignano_sul_Trasimeno.pdf" }
+  - { title: "J. Kromayer and G. Veith, Schlachten-Atlas zur antiken Kriegsgeschichte, Römische Abteilung 1 (1922), sheet 4, map 2, at Heidelberg University Library", url: "https://digi.ub.uni-heidelberg.de/diglit/kromayer1922lfg1" }
+  - { title: "Umbria Tourism, La battaglia del Trasimeno, on the pits", url: "https://www.umbriatourism.it/en/-/la-battaglia-del-trasimeno" }
+  - { title: "Schlacht am Trasimenischen See (Wikipedia, in German), on the picture that the ancient writers give of Flaminius", url: "https://de.wikipedia.org/wiki/Schlacht_am_Trasimenischen_See" }
+  - { title: "Wikipedia, Battle of Lake Trasimene", url: "https://en.wikipedia.org/wiki/Battle_of_Lake_Trasimene" }

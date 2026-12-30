@@ -24,7 +24,7 @@ from atlas.derivations.kyoto.fabric import even
 from atlas.importers.osm import Feature
 
 # Mali takes the town, the Tuareg, Sonni Ali, the Moroccans, and the French: houses changed with each.
-TURNS = (1325, 1433, 1468, 1591, 1894)
+TURNS = (1325, 1433, 1469, 1591, 1894)
 # A house of banco lasted while its family kept it plastered, a hut of matting a generation. Longer spans keep the files small.
 LASTS = (90, 220)
 # Square metres of a lot in the town, and in a village.

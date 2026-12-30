@@ -1,5 +1,5 @@
-"""Today's Kyūshū and Chūgoku in Japan from OpenStreetMap (osm.py reads it), for the grounds of battles. Geofabrik cuts the two
-into two extracts, and the strait of Kanmon lies between them."""
+"""Today's Kyūshū and Chūgoku in Japan from OpenStreetMap (osm.py reads it), for the ground of Dan-no-ura. The strait of Kanmon lies
+between the two extracts of osm_kyushu.py and osm_chugoku.py, and a ground names one source, so this one holds both files."""
 
 from atlas.fetch import Download
 
