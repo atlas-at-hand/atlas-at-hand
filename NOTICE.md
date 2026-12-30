@@ -152,12 +152,31 @@ BY-SA 4.0, and each names its sources.
 
 The shores and river arms through time (`shores/`) are the project's own, CC BY-SA
 4.0, measured by hand off the published maps that `content/shores/` names, for
-the Nile delta mostly those of Stanley and Warne (1998). Those of the Rhine delta
+the Nile delta mostly those of Stanley and Warne (1998). Those of the Po delta are
+traced by script from the maps of Cibin and Stefani (2009) in the notes to sheet
+187 Codigoro of the Geological Map of Italy, © ISPRA, whose site publishes under
+CC BY 4.0, and from Vanio Preti's animation of the delta (Wikimedia Commons, CC
+BY-SA 3.0), and are changed from both. Those of the Rhine delta
 are adapted from the palaeogeographic maps of the Atlas of the Holocene
 Netherlands, version 2.1, by P. Vos, M. van der Meulen, H. Weerts and J.
 Bazelmans, © Rijksdienst voor het Cultureel Erfgoed, TNO and Deltares, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), changed. The old courses of the
+Yellow River down to that of 1194 are traced by a script from "Yellow River
+watercourse changes en.svg" by Stevenliuyi and Esiymbro on Wikimedia Commons, CC
+BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), and changed: set on
+the ground, simplified, smoothed, cut at the shores and joined to other lines.
+Shores from 602 BCE to 1855 and two old lakes follow points read off the same map
+by eye. The shores of 4000 and 2500 BCE there follow points read off a map of
+Wang and others (2020), doi:10.5194/esurf-2020-21, CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
+(https://creativecommons.org/licenses/by/4.0/), changed. For the Indus delta the
+points of the old arms and of the shore of 325 BCE were read by eye off the maps
+in M. R. Haig, The Indus Delta Country (1894), whose copyright has expired. Its
+shores of 1758, 1896, 1953 and 2000 were traced by a script from the zero line
+of the GEBCO_2026 Grid (GEBCO Compilation Group 2026), which is in the public
+domain, and changed. Today's coast, lakes and rivers in them are from ©
+OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
@@ -1251,6 +1270,17 @@ GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
 Constantinople, with the same terms, changed. The texts, landmarks and outlines
 in `content/chan_chan/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Amarna and the valley beside it
+(`amarna/` in a release) are derived from OpenStreetMap and from the buildings
+of the Overture Maps Foundation, which joins data of OpenStreetMap, Google and
+Microsoft. Both are under the Open Database License, and so are these. The
+heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms, changed. The texts, landmarks and
+outlines in `content/amarna/` are the atlas's own. They draw on the pages of the
+Amarna Project, of which no plan or picture was copied.
 
 The houses, roads, river and trees of Caral and the Supe valley (`caral/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture

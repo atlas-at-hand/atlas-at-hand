@@ -670,6 +670,11 @@ export const CITIES = [
     home: { lat: 41.3868, lon: 2.1745, height: 3_600, tilt: 60, heading: 330 },
   },
   {
+    // From the southwest over the river front, along the Royal Road past the two temples, to the bay of cliffs behind them.
+    id: 'amarna', lat: 27.684, lon: 30.88, reach: 13_000,
+    home: { lat: 27.6475, lon: 30.8985, height: 1_900, tilt: 60, heading: 45 },
+  },
+  {
     // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
     id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
     home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },

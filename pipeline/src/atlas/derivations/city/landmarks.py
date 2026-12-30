@@ -123,7 +123,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "giralda", "torreoro", "hispalense", "hemiciclo", "setas",
          "canton", "zhongshan",
          "fleet", "ladies", "transamerica", "sutro", "saddles",
-         "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela"}
+         "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela",
+         "akhet"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -587,6 +588,20 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         if plaza := shape.get("plaza"):
             parts.append(shapely.Point(spot(*plaza[:2])).buffer(plaza[2] / 2))
         return shapely.union_all(parts)
+    if kind == "akhet":
+        # A stela with the rock it is cut from and the ground before it, or a platform with its ramps (web/src/city/amarna.ts).
+        if shape["form"] == "stela":
+            wide = shape["width"] + 2 * (2.6 + shape.get("statues", 1) * 1.5) + 3.6
+            return place.rectangle(*_ahead(x, y, turn, -2.6), wide, 11, turn)
+        if shape["form"] == "tomb":
+            return place.rectangle(*_ahead(x, y, turn, -2), shape["width"] * 3 + 6 + (shape.get("count", 1) - 1) * shape.get("gap", 14), 11, turn)
+        ramps = shape.get("ramps", 4) if shape["form"] == "dais" else 0
+        out = 5 * shape["height"]
+        base = place.rectangle(x, y, shape["width"], shape["depth"], turn)
+        if not ramps:
+            return base
+        return shapely.union_all([base, place.rectangle(x, y, shape["width"] * 0.4, shape["depth"] + 2 * out, turn),
+                                  *([place.rectangle(x, y, shape["width"] + 2 * out, shape["depth"] * 0.4, turn)] if ramps > 2 else [])])
     if kind == "lying":
         return place.rectangle(x, y, shape["length"] * 0.4, shape["length"], turn)
     if kind == "zedi":
@@ -822,6 +837,13 @@ def top(shape: dict) -> float:
         highs.append(shape["height"] + shape.get("plinth", 0))
     if shape["kind"] == "bekhen" and shape.get("masts"):
         highs.append(shape["height"] * 1.22)
+    if shape["kind"] == "akhet" and shape["form"] == "sunlit":
+        # Its gates stand higher than its walls, and the poles before them higher still.
+        highs.append(shape["height"] * (2.1 if shape.get("masts") else 1.6))
+    if shape["kind"] == "akhet" and shape["form"] == "tomb":
+        highs.append(shape["height"] + 2.8)
+    if shape["kind"] == "akhet" and shape.get("kiosk"):
+        highs.append(shape["height"] + 4.6)
     if shape["kind"] == "pirellone":
         highs.append(shape.get("spire", 0))
     if shape["kind"] == "djeser":

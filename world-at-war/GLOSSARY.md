@@ -128,11 +128,11 @@ The clock time of a **Battle**, which its dial turns through without stopping at
 _Avoid_: timeline (that is the year view's)
 
 **Journey**:
-The way a **Commander** went on a **Trip**, **Leg** by leg, each a smooth line, not an arrow, for it was no move in a war: solid by land, dashed by sea or river, flowing the way they went.
+The way a **Commander** went on a **Trip**, **Leg** by leg, each a smooth line, not an arrow, for it was no move in a war: solid by land, dashed by sea or river, dotted by air, flowing the way they went.
 _Avoid_: trail, path, route (as names for it)
 
 **Leg**:
-The part of a **Journey** gone one way, by land, by sea or by river; each leg goes on from where the one before ended.
+The part of a **Journey** gone one way, by land, by sea, by river or by air; each leg goes on from where the one before ended.
 _Avoid_: section, stage (a **Migration** has those)
 
 ## Translations

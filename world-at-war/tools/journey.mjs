@@ -1,4 +1,4 @@
-// A trip's journey (GLOSSARY.md, "Journey"): legs by land, by sea or by river,
+// A trip's journey (GLOSSARY.md, "Journey"): legs by land, sea, river or air,
 // each a smooth curve on the sphere through its points, and a test of where
 // a curve runs over land, so that a voyage keeps off the islands and a march
 // keeps off the sea. The build uses these; tests/unit/journey.mjs checks them.
@@ -79,12 +79,12 @@ export function landTest(topo) {
 /**
  * Where a leg's curve runs where it should not: over land for more than
  * `seaKm` on a voyage by sea, over sea for more than `landKm` on a march by
- * land (a river is not tested). A run at either end, where a port or a town
+ * land (a river and a flight are not tested). A run at either end, where a port or a town
  * lies a little inland or on the shore, counts only beyond `endKm`. Returns
  * the middle of each such run, [lon, lat].
  */
 export function wrongGround(points, by, onLand, { seaKm = 2, landKm = 25, endKm = 10 } = {}) {
-  if (by === 'river') return [];
+  if (by === 'river' || by === 'air') return [];
   const curve = smoothLine(points, 0.0002);
   const want = by === 'land';
   const runs = [];

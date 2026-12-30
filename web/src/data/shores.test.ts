@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Catalogue } from './catalogue';
-import { framesAt, holds, shored, shoresOf } from './shores';
+import { framesAt, holds, inSight, shored, shoresOf, type Shores } from './shores';
 
 const FRAMES = [-19999, -7999, 1000].map((year) => ({ year, path: String(year) }));
 
@@ -29,5 +29,17 @@ describe('shores', () => {
   it('count only in their box', () => {
     expect(holds([29, 29, 33, 32], { lat: 31, lon: 30 })).toBe(true);
     expect(holds([29, 29, 33, 32], { lat: 33, lon: 30 })).toBe(false);
+  });
+
+  it('are in sight close by, and from far up over half the Earth', () => {
+    const boxes = { nile: [28.9, 28.8, 33.6, 32.6], indus: [66.6, 22.6, 72, 26.2], mississippi: [-92.6, 28.4, -88.4, 30.6] };
+    const shores = Object.entries(boxes).map(([name, box]) => ({ index: { name, box } })) as unknown as Shores[];
+    const seen = (lat: number, lon: number, height: number, tilt = 0) => inSight(shores, { lat, lon, height, tilt }).map(({ index }) => index.name);
+    expect(seen(31, 30, 500)).toEqual(['nile']);
+    expect(seen(48, 2, 100_000)).toEqual([]);
+    expect(seen(34, 31, 50_000)).toEqual([]);
+    expect(seen(34, 31, 50_000, 60)).toEqual(['nile']);
+    expect(seen(28, 48, 3_000_000)).toEqual(['nile', 'indus']);
+    expect(seen(28, 48, 20_000_000)).toEqual(['nile', 'indus', 'mississippi']);
   });
 });

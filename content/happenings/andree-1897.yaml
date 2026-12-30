@@ -1,0 +1,338 @@
+id: andree-1897
+name: Andrée’s balloon to the North Pole
+kind: voyage
+checked: false
+summary: >-
+  In July 1897 three Swedes set out from Svalbard for the North Pole in a balloon, the Örnen. It leaks, and it loses its steering ropes in the first
+  minutes. After 65 hours it lies on the ice. The three walk for more than two months over floes that drift under their feet, and land on
+  the island Kvitøya in October. Then nothing is heard of them for 33 years. In 1930 seal hunters find their camp, their diaries and their
+  photographs. How they died is still argued about.
+clock: false
+start: 1897-07-11T12:00
+end: 1930-10-05T18:00
+view: {center: [22, 81], size_km: [1000, 670]}
+sides:
+  - {id: expedition, name: Andrée’s expedition, ink: blue}
+  - {id: hunters, name: Hunters and ships, ink: green}
+
+places:
+  - {name: Virgohamna, at: [10.92, 79.72], text: "The harbour on Danskøya where the balloon house stood."}
+  - {name: Vogelsang, at: [10.75, 79.84]}
+  - {name: Kvitøya, at: [32.6, 80.17], text: "White Island, almost wholly under a glacier. The Swedes call it Vitön. Andrée’s map had it as New Iceland."}
+  - {name: The camp, at: [31.46, 80.088], text: "The bare tongue of land where the camp was found is now called Andréeneset."}
+  - {name: Seven Islands, at: [20.5, 80.68], text: "Sjuøyane. A store of food waited here."}
+  - {name: Cape Flora, at: [49.9, 79.95], text: "On Franz Josef Land. The largest store of food waited here."}
+  - {name: Tromsø, at: [18.96, 69.65]}
+  - {name: Stockholm, at: [18.07, 59.33]}
+
+units:
+  - id: ornen
+    side: expedition
+    name: The Örnen
+    type: balloon
+    commander: andree
+    strength: 3
+    later: "Pieces of its silk were found in the camp on Kvitøya. The three had used it for the floor of their tent."
+    track:
+      - {t: 1897-07-11T12:00, at: [10.92, 79.72]}
+      - {t: 1897-07-11T13:46, at: [10.92, 79.72], note: "The ropes are cut. The balloon dips into the water of the harbour, and the three throw out 207 kg of sand."}
+      - {t: 1897-07-11T14:15, at: [11.0, 79.85], note: "Over the island Vogelsang it goes into a cloud."}
+      - {t: 1897-07-11T15:00, at: [11.8, 80.0]}
+      - {t: 1897-07-11T16:30, at: [12.7, 80.33]}
+      - {t: 1897-07-11T17:36, at: [14.4, 80.93], note: "Four pigeons fly off with messages."}
+      - {t: 1897-07-11T18:30, at: [16.3, 81.34]}
+      - {t: 1897-07-11T20:00, at: [18.5, 81.68]}
+      - {t: 1897-07-11T21:30, at: [21.4, 82.0]}
+      - {t: 1897-07-11T22:30, at: [23.8, 82.13]}
+      - {t: 1897-07-12T00:00, at: [27.0, 82.18]}
+      - {t: 1897-07-12T01:30, at: [28.25, 82.18], note: "No wind. The balloon hangs in the fog."}
+      - {t: 1897-07-12T05:00, at: [28.16, 82.19]}
+      - {t: 1897-07-12T06:30, at: [27.5, 82.2], note: "The wind has turned and drives it back to the west."}
+      - {t: 1897-07-12T09:00, at: [25.8, 82.21]}
+      - {t: 1897-07-12T11:30, at: [23.5, 82.17]}
+      - {t: 1897-07-12T16:00, at: [19.4, 82.29], note: "Heavy with ice from the fog, it bumps over the pack every few minutes. They throw out the large buoy that was meant for the Pole."}
+      - {t: 1897-07-12T19:30, at: [16.2, 82.21]}
+      - {t: 1897-07-12T22:00, at: [15.5, 82.1], note: "A rope has caught under a block of ice. The balloon stands still for 13 hours."}
+      - {t: 1897-07-13T10:55, at: [15.5, 82.1], note: "The rope comes free, and a west wind carries them east."}
+      - {t: 1897-07-13T12:30, at: [16.9, 82.15]}
+      - {t: 1897-07-13T14:00, at: [18.2, 82.2]}
+      - {t: 1897-07-13T17:30, at: [20.9, 82.24]}
+      - {t: 1897-07-13T21:00, at: [23.3, 82.35], note: "They throw out 200 kg, food too. It does not help for long."}
+      - {t: 1897-07-13T23:30, at: [25.0, 82.53]}
+      - {t: 1897-07-14T01:30, at: [26.5, 82.67]}
+      - {t: 1897-07-14T03:00, at: [27.8, 82.7]}
+      - {t: 1897-07-14T04:30, at: [28.6, 82.78]}
+      - {t: 1897-07-14T07:20, at: [29.87, 82.93], note: "The three step out onto the ice, after 65 hours."}
+      - {t: 1897-07-20T12:00, at: [29.5, 82.66], state: disabled}
+      - {t: 1897-07-22T12:00, at: [29.9, 82.62], state: gone}
+  - id: march
+    side: expedition
+    name: Andrée, Strindberg and Frænkel
+    short: The three on the ice
+    type: crowd
+    strength: 3
+    commander: andree
+    track:
+      - {t: 1897-07-14T07:20, at: [29.87, 82.93], note: "Beside the balloon they sort their things and load three sledges and a boat."}
+      - {t: 1897-07-19T12:00, at: [29.5, 82.66]}
+      - {t: 1897-07-22T12:00, at: [29.9, 82.62], note: "They set out for Franz Josef Land. Each pulls a sledge of some 200 kg."}
+      - {t: 1897-07-26T12:00, at: [30.25, 82.6], note: "They throw away food and tools, until each sledge weighs about 140 kg."}
+      - {t: 1897-07-29T12:00, at: [29.8, 82.44]}
+      - {t: 1897-07-31T12:00, at: [29.2, 82.37], note: "Their sums show that the ice has carried them west faster than they walked east."}
+      - {t: 1897-08-02T12:00, at: [28.8, 82.4]}
+      - {t: 1897-08-04T12:00, at: [28.6, 82.28], note: "They give up Franz Josef Land and turn towards the Seven Islands."}
+      - {t: 1897-08-06T12:00, at: [28.7, 82.18]}
+      - {t: 1897-08-09T12:00, at: [29.0, 82.0]}
+      - {t: 1897-08-10T12:00, at: [29.35, 81.94], note: "A small feast, because they have come south of 82°."}
+      - {t: 1897-08-12T12:00, at: [29.8, 81.9]}
+      - {t: 1897-08-16T12:00, at: [30.4, 81.82]}
+      - {t: 1897-08-19T12:00, at: [31.4, 81.76]}
+      - {t: 1897-08-21T12:00, at: [31.4, 81.72], note: "Three bears come to the tent, and are shot. The men eat some of the meat raw."}
+      - {t: 1897-08-23T12:00, at: [31.5, 81.7]}
+      - {t: 1897-08-25T12:00, at: [30.5, 81.74]}
+      - {t: 1897-08-28T12:00, at: [29.5, 81.76], note: "Frænkel gets morphine and opium for his stomach."}
+      - {t: 1897-08-29T12:00, at: [29.6, 81.68]}
+      - {t: 1897-09-01T12:00, at: [29.8, 81.27]}
+      - {t: 1897-09-04T12:00, at: [29.8, 81.18], note: "Strindberg falls into the water with his sledge. Sugar and bread are spoilt."}
+      - {t: 1897-09-06T12:00, at: [29.4, 81.08]}
+      - {t: 1897-09-09T12:00, at: [31.2, 81.2], note: "Frænkel’s foot is so bad that he can only push. The others go back for his sledge."}
+      - {t: 1897-09-12T12:00, at: [30.6, 81.35], note: "They cannot go on against the drift. They will spend the winter on a floe."}
+      - {t: 1897-09-15T12:00, at: [31.9, 80.75], note: "Andrée shoots the first seal."}
+      - {t: 1897-09-17T12:00, at: [32.9, 80.38], note: "Land, the first since 11 July."}
+      - {t: 1897-09-18T12:00, at: [33.75, 80.18], note: "They fly the Swedish flag and drink to the king, whose jubilee it is."}
+      - {t: 1897-09-19T12:00, at: [32.7, 80.0], note: "Three seals in one day. Then a large bear. They have meat until April."}
+      - {t: 1897-09-28T12:00, at: [32.3, 79.97], note: "They move into the house that they have built of snow and water on the floe."}
+      - {t: 1897-10-02T05:30, at: [32.0, 79.98], note: "The floe breaks right beside the wall, with a bang."}
+      - {t: 1897-10-05T12:00, at: [31.46, 80.088], note: "They have landed on Kvitøya with everything."}
+      - {t: 1897-10-17T12:00, at: [31.46, 80.088]}
+      - {t: 1897-11-05T12:00, at: [31.46, 80.088], state: gone}
+  - id: alken
+    side: hunters
+    name: The Alken
+    type: ship
+    track:
+      - {t: 1897-07-14T20:00, at: [20.1, 80.8], note: "A seal hunter from Norway, under the skipper Ole Hansen."}
+      - {t: 1897-07-15T08:00, at: [20.33, 80.73], note: "A strange bird settles in the rigging and is shot. It falls into the sea. Only when the skipper hears from another ship that it may be one of Andrée’s pigeons does he go back, and he finds it."}
+      - {t: 1897-07-17T12:00, at: [20.1, 80.8]}
+      - {t: 1897-07-18T12:00, at: [20.1, 80.8], state: gone}
+  - id: nathorst
+    side: hunters
+    name: Nathorst’s ship, the Antarctic
+    short: The Antarctic
+    type: ship
+    track:
+      - {t: 1898-08-18T08:00, at: [31.0, 80.02]}
+      - {t: 1898-08-19T08:00, at: [31.0, 80.02], note: "The geologist Alfred Nathorst looks for Andrée as well as for rocks. Three of his men go ashore on Kvitøya, for a short time only."}
+      - {t: 1898-08-20T08:00, at: [30.6, 79.9], state: gone}
+  - id: bratvaag
+    side: hunters
+    name: The Bratvaag
+    type: ship
+    commander: horn
+    track:
+      - {t: 1930-08-05T00:00, at: [27.5, 80.3], note: "A seal hunter from Ålesund with three scientists on board. The sea to the east is free of ice, which is rare."}
+      - {t: 1930-08-05T20:00, at: [31.2, 80.05], note: "They anchor off the south-west corner of Kvitøya, to hunt walrus."}
+      - {t: 1930-08-08T12:00, at: [31.2, 80.05], note: "With the bodies and the finds on board they go on hunting."}
+      - {t: 1930-08-22T12:00, at: [33.0, 76.5], note: "They tell another ship, the Terningen, which takes the news to Norway."}
+      - {t: 1930-08-31T15:07, at: [20.787, 70.662]}
+      - {t: 1930-09-01T19:26, at: [19.838, 69.846]}
+      - {t: 1930-09-02T03:42, at: [19.137, 69.763]}
+      - {t: 1930-09-02T08:34, at: [18.938, 69.629]}
+      - {t: 1930-09-02T09:30, at: [18.871, 69.646]}
+      - {t: 1930-09-02T10:00, at: [18.874, 69.661], note: "Tromsø. Reporters from all over Europe are waiting."}
+      - {t: 1930-09-12T12:00, at: [18.99, 69.65], state: gone}
+  - id: isbjorn
+    side: hunters
+    name: The Isbjørn
+    type: ship
+    commander: stubbendorff
+    track:
+      - {t: 1930-09-04T12:00, at: [30.4, 79.7]}
+      - {t: 1930-09-05T10:00, at: [31.2, 80.05], note: "A newspaper has hired her to meet the Bratvaag. She goes to the island instead."}
+      - {t: 1930-09-07T12:00, at: [31.2, 80.05]}
+      - {t: 1930-09-15T13:25, at: [20.621, 70.496]}
+      - {t: 1930-09-16T03:27, at: [19.821, 69.829]}
+      - {t: 1930-09-16T07:49, at: [19.188, 69.779]}
+      - {t: 1930-09-16T10:32, at: [18.971, 69.662]}
+      - {t: 1930-09-16T10:52, at: [18.954, 69.646]}
+      - {t: 1930-09-16T11:20, at: [18.904, 69.629]}
+      - {t: 1930-09-16T12:00, at: [18.874, 69.661], note: "Tromsø."}
+      - {t: 1930-09-20T12:00, at: [18.99, 69.65], state: gone}
+
+people:
+  - id: andree
+    name: Salomon August Andrée
+    role: Leader, an engineer at the patent office in Stockholm, 42 years old
+    side: expedition
+    track:
+      - {t: 1897-07-11T12:00, with: ornen}
+      - {t: 1897-07-14T07:15, with: ornen}
+      - {t: 1897-07-14T07:20, with: march}
+    events:
+      - {t: 1897-10-25T12:00, kind: killed, text: "Andrée’s last notes are from the first days on the island. When he dies, and whether before or after Frænkel, nobody knows."}
+  - id: strindberg
+    name: Nils Strindberg
+    role: Photographer and scientist, 24 years old
+    side: expedition
+    track:
+      - {t: 1897-07-11T12:00, with: ornen}
+      - {t: 1897-07-14T07:15, with: ornen}
+      - {t: 1897-07-14T07:20, with: march}
+    events:
+      - {t: 1897-07-11T14:14, kind: action, text: "Strindberg drops a tin with a farewell to Anna Charlier over Vogelsang. He had meant to drop it earlier, at another place, and people look for it there."}
+      - {t: 1897-10-20T12:00, kind: killed, text: "Strindberg is probably the first to die. The others lay him in a cleft in the rock and cover him with stones. The day is unknown."}
+  - id: fraenkel
+    name: Knut Frænkel
+    role: Engineer and gymnast, 27 years old
+    side: expedition
+    track:
+      - {t: 1897-07-11T12:00, with: ornen}
+      - {t: 1897-07-14T07:15, with: ornen}
+      - {t: 1897-07-14T07:20, with: march}
+    events:
+      - {t: 1897-10-26T12:00, kind: killed, text: "Frænkel dies in the tent. The day is unknown."}
+  - id: horn
+    name: Gunnar Horn
+    role: Geologist, leader of the scientists on the Bratvaag
+    side: hunters
+    track:
+      - {t: 1930-08-05T00:00, with: bratvaag}
+  - id: salen
+    name: Olav Salen
+    role: A seal hunter from Ålesund, 17 years old, on his first trip to the Arctic
+    side: hunters
+    track:
+      - {t: 1930-08-05T00:00, with: bratvaag}
+      - {t: 1930-08-06T13:55, with: bratvaag}
+      - {t: 1930-08-06T14:00, at: [31.462, 80.087], note: "Olav Salen and Karl Tusvik go ashore for drinking water, find the lid of a pot, and then a boat under the snow."}
+      - {t: 1930-08-06T21:55, at: [31.462, 80.087]}
+      - {t: 1930-08-06T22:00, with: bratvaag}
+  - id: tusvik
+    name: Karl Tusvik
+    role: A seal hunter from Sykkylven, 24 years old
+    side: hunters
+    track:
+      - {t: 1930-08-05T00:00, with: bratvaag}
+      - {t: 1930-08-06T13:55, with: bratvaag}
+      - {t: 1930-08-06T14:00, at: [31.464, 80.087]}
+      - {t: 1930-08-06T21:55, at: [31.464, 80.087]}
+      - {t: 1930-08-06T22:00, with: bratvaag}
+  - id: stubbendorff
+    name: Knut Stubbendorff
+    role: A Swedish newspaper reporter
+    side: hunters
+    track:
+      - {t: 1930-09-04T12:00, with: isbjorn}
+
+moments:
+  - t: 1897-07-11T13:46
+    title: “Cut everywhere!”
+    view: {center: [11.0, 79.76], size_km: [60, 40]}
+    body:
+      - "Danskøya, Svalbard, 11 July 1897. A balloon of varnished silk, twenty metres across, stands in a wooden house on the beach. Sailors tear down the front. The wind blows from the south at last. At 1.46 in the afternoon Salomon August Andrée calls “Kapa överallt!”, cut everywhere, and the Örnen, the Eagle, lifts three men towards the North Pole."
+      - "Last summer they waited here for weeks and the wind never came. Then the weather expert Nils Ekholm left the expedition. He had measured that the balloon loses gas through its seams, far too much to reach the Pole. Andrée did not change the balloon. The whole country, the king and Alfred Nobel had paid for it."
+    facts: [["On board", "Andrée, Nils Strindberg and Knut Frænkel"], ["Food", "for more than three months"]]
+  - t: 1897-07-11T14:15
+    title: The ropes stay on the beach
+    view: {center: [13, 80.6], size_km: [420, 280]}
+    body:
+      - "Heavy ropes were to drag over the ice and slow the balloon, so that sails could steer it. Within minutes the balloon dips into the harbour, and the lower parts of the ropes twist off and stay behind. With the sand that they throw out they have lost more than 700 kg. Now the Örnen flies high and goes where the wind goes."
+      - "Strindberg is 24. He is engaged to Anna Charlier, a governess. He drops a tin with a farewell to her over the island Vogelsang. Nobody is known to have looked for it there."
+      - "Above the clouds it is quiet and sunny. They eat, take photographs and send off pigeons."
+    facts: [["Lost with the ropes", "530 kg"], ["Sand thrown out", "207 kg"]]
+  - t: 1897-07-12T22:00
+    title: Caught in the fog
+    view: {center: [21, 82.0], size_km: [420, 280]}
+    body:
+      - "The gas cools in the fog, ice settles on the silk, and the balloon sinks. All day it hits the pack, again and again. In the evening a rope catches under a block of ice, and the balloon stands still. Andrée sends the others to bed and keeps watch."
+      - "“Is it not a little strange to be floating here above the Polar Sea”, he writes. “How soon, I wonder, shall we have followers? Shall we be thought mad, or will our example be followed?” He thinks that they can well face death, having done what they have done."
+  - t: 1897-07-13T12:30
+    title: The one pigeon
+    view: {center: [18, 81.5], size_km: [420, 280]}
+    body:
+      - "Free again, they drift east. On 13 July Andrée writes at half past twelve and lets four more pigeons go. The message reads: 82° 2′ North, 15° 5′ East, good speed to the east. “All well on board.”"
+      - "Two days later hunters on the Alken shoot a bird from their rigging. It is one of these. No other pigeon is known to have arrived. For years this slip of paper and a few buoys are all that the world has."
+    facts: [["Pigeons on board", "36"]]
+  - t: 1897-07-14T07:20
+    title: Down
+    view: {center: [28, 82.7], size_km: [280, 187]}
+    body:
+      - "In the evening they throw out everything they can spare, even food. The balloon rises once more. Early on 14 July they open the valves, and at twenty past seven they step out onto the ice. They are at almost 83° North, 480 km from the place where they started and nearly 800 km from the Pole."
+      - "They stay beside the balloon for a week and pack. There are three sledges and a boat of canvas. Their clothes are of wool. A fur cap each is almost all the fur they have."
+    facts: [["In the air", "65 hours"], ["Landed", "82° 56′ North"]]
+  - t: 1897-07-25T12:00
+    title: Anna’s birthday
+    view: {center: [37, 82.0], size_km: [740, 520]}
+    body:
+      - "On 22 July they leave for Cape Flora on Franz Josef Land, where a large store of food waits, 450 km away. None of them has done this before. The sledges weigh 200 kg and more. They drag them over walls of ice and ferry them across leads, often on hands and knees."
+      - "In the first hour of 25 July they give four cheers for Anna Charlier, who is 26 today. Strindberg writes to her in shorthand that he is well, and that she need not worry."
+    doubt: "The map shows the edge of the ice as it usually lies in late summer. In 1897 there was pack ice all the way that they walked."
+  - t: 1897-08-04T12:00
+    title: The ice goes the other way
+    view: {center: [27, 81.6], size_km: [420, 280]}
+    body:
+      - "On the last day of July they work out where they are. The ice drifts west faster than they walk east. After two weeks of hard work they are farther from their goal than on the day they left. On 4 August they turn to the south-west, towards the Seven Islands."
+      - "Now the drift turns too, and carries them south-east. They live on polar bears, which they shoot from the tent door. All three have diarrhoea, sore feet and cramps. They take opium for it."
+  - t: 1897-09-04T12:00
+    title: Letters for a birthday
+    view: {center: [30, 81.3], size_km: [150, 100]}
+    body:
+      - "On 4 September Strindberg is 25. Andrée wakes him with letters from Anna and from his family, which he has kept hidden all the way. “It was a real pleasure to see how glad he was.” They eat bear steak and drink a toast in lemonade."
+      - "The same day Strindberg and his sledge fall into the water. A week later Frænkel can no longer pull. They decide to let the ice carry them and to build a house on it for the winter."
+  - t: 1897-09-17T12:00
+    title: Land
+    view: {center: [32.5, 80.25], size_km: [150, 100]}
+    body:
+      - "On 17 September they see land for the first time in 68 days, an island that is one white dome of ice. The floe drifts around it. They shoot seals and a bear, and have meat until spring. Andrée writes of a first quarrel, and hopes that “this seed will not grow”."
+      - "On 28 September they move into a house of snow and ice. On 2 October at half past five in the morning the floe breaks along its wall. They gather their things from the pieces. Three days later they are on land."
+  - t: 1897-10-17T12:00
+    title: “Home 7.05 a.m.”
+    view: {center: [31.46, 80.088], size_km: [40, 27]}
+    body:
+      - "They pitch the tent on the only bare ground, below the glacier, and fetch driftwood. Then the diaries stop. Strindberg’s almanac has one more line, for 17 October: home, 7.05 a.m. Where he had been, nobody knows."
+      - "Strindberg is buried in a cleft in the rock, so he did not die last. Andrée and Frænkel are not buried. There is plenty of meat and ammunition, there are matches, and there is fuel in the stove."
+    facts: [["On the ice", "from 14 July to 5 October"]]
+    doubt: "The days of death are unknown. The map shows them within the weeks after the last note, as an estimate."
+  - t: 1898-08-19T08:00
+    title: One kilometre away
+    view: {center: [31.4, 80.1], size_km: [60, 40]}
+    body:
+      - "Ships look for the balloon in Siberia, in Greenland and around Svalbard. On 19 August 1898 three men of a Swedish expedition stand on Kvitøya, about one kilometre from the camp. They see nothing. Nobody has reason to think that the balloon came here."
+      - "Hunters come to the island in some years, for the walrus. The snow keeps the camp covered."
+  - t: 1930-08-06T14:00
+    title: A lid beside the brook
+    view: {center: [31.46, 80.088], size_km: [40, 27]}
+    body:
+      - "The summer of 1930 is so warm that the sea around Kvitøya is open. The Bratvaag hunts walrus here. Two of her crew, Olav Salen, who is 17, and Karl Tusvik, go ashore for a drink of water. They see the lid of a pot, and then a boat sticking out of the snow."
+      - "On a brass hook they read “Andrée’s Polar Exp. 1896”. The skipper Peder Eliassen and the geologist Gunnar Horn come. In the snow lie two dead men, and in Andrée’s jacket is his diary."
+    doubt: "Horn, who was there, gives 6 August. Other accounts have the 5th."
+  - t: 1930-09-05T10:00
+    title: How did they die?
+    view: {center: [31.46, 80.088], size_km: [40, 27]}
+    body:
+      - "On 5 September reporters on the Isbjørn find Frænkel, and tins of film. In Stockholm John Hertzberg saves 93 of the pictures, after 33 years in the ice. Doctors in Tromsø look at what is left of the men, and in Stockholm the bodies are cremated without a closer examination. So the question stays open."
+      - "In 1930 most people think of cold. The explorer Vilhjalmur Stefansson says in 1938 that the stove filled the tent with carbon monoxide. But it was turned off, with paraffin left in it. In 1952 the doctor Ernst Tryde finds trichina worms in the remains of a bear from the camp, and blames the raw meat. Against him speaks that Nansen and Johansen lived on bears for months."
+      - "In 1999 the historian Rolf Kjellström names cold, thirst, exhaustion and despair together. In 2000 the poison expert Mark Personne argues for botulism, a poisoning by bacteria in food. The doctor Bea Uusma finds tears in Strindberg’s clothes in 2013 that a bear most likely made. She thinks that Andrée died alone on the ledge above the tent, with morphine beside him, and leaves open what he wanted with it."
+    doubt: "Lead from the food tins, scurvy, poison from liver and suicide with opium are often named too. We found no scholar who stands for lead. None of the explanations is proven."
+  - t: 1930-10-05T18:00
+    title: Anna Hawtrey comes home
+    view: {center: [18.1, 59.33], size_km: [90, 60]}
+    body:
+      - "On 5 October 1930 the gunboat Svensksund, which took them to Svalbard in 1897, brings the coffins to Stockholm. The crowds are enormous. The three are praised as heroes. Later writers ask why Andrée went at all, when he knew that the balloon leaked, and whether he could still say no."
+      - "Anna Charlier waited for more than ten years. In 1910 she went to America. She taught at a school in New Hampshire, where her English husband Gilbert Hawtrey worked. Now she is given the letters that Strindberg wrote to her on the ice."
+      - "She died in England in 1949. Strindberg’s niece visited her there and said that her husband tried in every way to help her forget, but “Anna could not forget”."
+
+notes:
+  - "The way of the balloon comes from the map in the book of 1930, which was drawn from Andrée’s and Strindberg’s notes. The atlas measured it off that map and compared it with the latitudes in the diaries. The points can be wrong by about 10 km."
+  - "The way over the ice joins the places that the three worked out from the sun. Around Kvitøya the points are moved by some 10 km, because the island lies farther east on their map than on ours."
+  - "The map draws the ice of an average late summer. In 1897 the pack lay over the whole way of the three and around Kvitøya."
+  - "Swedish quotations are translated for the atlas. Times are those of the diaries, in Greenwich time."
+  - "The ships are drawn only near the island and on their way to Tromsø. The Bratvaag went on hunting for weeks, and her way in those weeks is an estimate."
+
+sources:
+  - {title: "Med Örnen mot polen, the diaries and the report on the find, Svenska sällskapet för antropologi och geografi, 1930, on Projekt Runeberg", url: "https://runeberg.org/medornen/"}
+  - {title: "Vilhjalmur Stefansson, Unsolved Mysteries of the Arctic, 1938, on Faded Page", url: "https://www.fadedpage.com/showbook.php?pid=20210256"}
+  - {title: "Wikipedia, Andrée’s Arctic balloon expedition", url: "https://en.wikipedia.org/wiki/Andr%C3%A9e%27s_Arctic_balloon_expedition"}
+  - {title: "Swedish Wikipedia, Andrées polarexpedition", url: "https://sv.wikipedia.org/wiki/Andr%C3%A9es_polarexpedition"}
+  - {title: "Wikipedia, Anna Charlier", url: "https://en.wikipedia.org/wiki/Anna_Charlier"}
+  - {title: "Wikipedia, Nils Strindberg", url: "https://en.wikipedia.org/wiki/Nils_Strindberg"}

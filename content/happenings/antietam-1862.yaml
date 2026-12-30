@@ -1,0 +1,737 @@
+id: antietam-1862
+name: Battle of Antietam
+kind: battle
+summary: >-
+  On 17 September 1862 two armies fight for twelve hours round the village of Sharpsburg in Maryland. Nearly 23,000 men are killed, wounded or missing, more than on any other day of an American war. Nobody clearly wins, but Lee's Confederate army has to go back to Virginia. President Lincoln has waited for such a day. He declares that the slaves of the rebel states will be free. The slaves of Sharpsburg will not.
+checked: true
+war: american-civil-war
+step: 7
+start: 1862-09-16T16:00
+end: 1862-09-22T18:00
+view:
+  center: [-77.7410, 39.4680]
+  size_km: [6.5, 6.5]
+sides:
+  - { id: us, name: "United States Army (Union)", ink: blue, polities: [united-states] }
+  - { id: cs, name: "Confederate army", ink: red, polities: [confederate-states] }
+  - { id: people, name: "People of Sharpsburg", ink: gold }
+
+units:
+  - id: villagers
+    side: people
+    name: "People of Sharpsburg"
+    short: "Townspeople"
+    type: crowd
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7490, 39.4583], facing: 0, frontage_m: 400, depth_m: 120, state: moving, note: "Many leave with what they can carry. Others go down into their cellars" }
+      - { t: 1862-09-16T21:00, at: [-77.7490, 39.4583], facing: 0, frontage_m: 400, depth_m: 120, state: formed }
+      - { t: 1862-09-17T10:15, at: [-77.7490, 39.4583], facing: 0, frontage_m: 400, depth_m: 120, state: formed, note: "Soldiers tell the women and children to leave the town, but shells burst in the street" }
+      - { t: 1862-09-18T21:00, at: [-77.7490, 39.4583], facing: 0, frontage_m: 400, depth_m: 120, state: formed }
+      - { t: 1862-09-22T18:00, at: [-77.7490, 39.4583], facing: 0, frontage_m: 400, depth_m: 120, state: formed, note: "They clean up. Their food, fences, hay and bedding are gone" }
+  - id: doubleday
+    side: us
+    name: "Doubleday's division of Hooker's corps"
+    short: "Doubleday"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7300, 39.4920], facing: 280, frontage_m: 300, depth_m: 300, state: moving, note: "Hooker's corps has crossed the creek in the afternoon" }
+      - { t: 1862-09-16T20:00, at: [-77.7490, 39.4905], facing: 180, frontage_m: 500, depth_m: 250, state: formed }
+      - { t: 1862-09-17T05:06, at: [-77.7490, 39.4905], facing: 180, frontage_m: 500, depth_m: 250, state: formed }
+      - { t: 1862-09-17T05:30, at: [-77.7490, 39.4900], facing: 180, frontage_m: 500, depth_m: 250, state: moving }
+      - { t: 1862-09-17T06:00, at: [-77.7502, 39.4850], facing: 175, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T06:40, at: [-77.7500, 39.4822], facing: 180, frontage_m: 400, depth_m: 150, state: engaged, note: "Gibbon's brigade from Wisconsin and Indiana fights on both sides of the pike" }
+      - { t: 1862-09-17T07:20, at: [-77.7515, 39.4862], facing: 175, frontage_m: 400, depth_m: 200, state: routed, note: "Hood's men throw them back" }
+      - { t: 1862-09-17T09:00, at: [-77.7485, 39.4905], facing: 180, frontage_m: 500, depth_m: 250, state: disabled }
+      - { t: 1862-09-19T08:00, at: [-77.7485, 39.4905], facing: 180, frontage_m: 500, depth_m: 250, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7485, 39.4905], state: gone }
+  - id: ricketts
+    side: us
+    name: "Ricketts's division of Hooker's corps"
+    short: "Ricketts"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7270, 39.4925], facing: 280, frontage_m: 300, depth_m: 300, state: moving }
+      - { t: 1862-09-16T20:00, at: [-77.7430, 39.4895], facing: 190, frontage_m: 450, depth_m: 250, state: formed }
+      - { t: 1862-09-17T05:06, at: [-77.7430, 39.4895], facing: 190, frontage_m: 450, depth_m: 250, state: formed }
+      - { t: 1862-09-17T05:30, at: [-77.7430, 39.4890], facing: 190, frontage_m: 450, depth_m: 250, state: moving }
+      - { t: 1862-09-17T06:00, at: [-77.7441, 39.4845], facing: 185, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T06:40, at: [-77.7443, 39.4828], facing: 185, frontage_m: 400, depth_m: 150, state: engaged, note: "Of the 12th Massachusetts two men in three are hit" }
+      - { t: 1862-09-17T07:20, at: [-77.7412, 39.4866], facing: 190, frontage_m: 400, depth_m: 200, state: routed }
+      - { t: 1862-09-17T09:00, at: [-77.7425, 39.4905], facing: 190, frontage_m: 450, depth_m: 250, state: disabled }
+      - { t: 1862-09-19T08:00, at: [-77.7425, 39.4905], facing: 190, frontage_m: 450, depth_m: 250, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7425, 39.4905], state: gone }
+  - id: meade
+    side: us
+    name: "Meade's division of Hooker's corps, from Pennsylvania"
+    short: "Meade"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7285, 39.4905], facing: 270, frontage_m: 300, depth_m: 300, state: moving }
+      - { t: 1862-09-16T18:30, at: [-77.7440, 39.4850], facing: 200, frontage_m: 400, depth_m: 200, state: engaged, note: "They meet Hood's men at the East Woods in the dusk" }
+      - { t: 1862-09-16T20:36, at: [-77.7440, 39.4850], facing: 200, frontage_m: 400, depth_m: 200, state: engaged }
+      - { t: 1862-09-16T21:00, at: [-77.7462, 39.4880], facing: 180, frontage_m: 450, depth_m: 150, state: formed }
+      - { t: 1862-09-17T06:30, at: [-77.7462, 39.4880], facing: 180, frontage_m: 450, depth_m: 150, state: formed }
+      - { t: 1862-09-17T07:15, at: [-77.7465, 39.4845], facing: 180, frontage_m: 400, depth_m: 120, state: engaged }
+      - { t: 1862-09-17T08:00, at: [-77.7462, 39.4885], facing: 180, frontage_m: 450, depth_m: 150, state: formed }
+      - { t: 1862-09-19T08:00, at: [-77.7462, 39.4885], facing: 180, frontage_m: 450, depth_m: 150, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7462, 39.4885], state: gone }
+  - id: union-guns
+    side: us
+    name: "Heavy guns on the height beyond the creek"
+    short: "Long guns"
+    type: artillery
+    echelon: battalion
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7205, 39.4680], facing: 290, frontage_m: 700, depth_m: 60, state: engaged }
+      - { t: 1862-09-16T19:00, at: [-77.7205, 39.4680], facing: 290, frontage_m: 700, depth_m: 60, state: formed }
+      - { t: 1862-09-17T05:45, at: [-77.7205, 39.4680], facing: 290, frontage_m: 700, depth_m: 60, state: engaged, note: "They reach over three kilometres and fire into the Confederate lines from the side" }
+      - { t: 1862-09-17T17:30, at: [-77.7205, 39.4680], facing: 290, frontage_m: 700, depth_m: 60, state: formed }
+      - { t: 1862-09-19T08:00, at: [-77.7205, 39.4680], facing: 290, frontage_m: 700, depth_m: 60, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7205, 39.4680], state: gone }
+  - id: williams
+    side: us
+    name: "Williams's division of Mansfield's corps"
+    short: "Williams"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T23:00, at: [-77.7200, 39.4920], facing: 270, frontage_m: 200, depth_m: 400, state: moving, note: "They cross the creek about midnight" }
+      - { t: 1862-09-17T02:00, at: [-77.7330, 39.4960], facing: 220, frontage_m: 250, depth_m: 350, state: formed, note: "Half of the corps are recruits who have hardly fired a shot" }
+      - { t: 1862-09-17T06:36, at: [-77.7330, 39.4960], facing: 220, frontage_m: 250, depth_m: 350, state: formed }
+      - { t: 1862-09-17T07:00, at: [-77.7330, 39.4960], facing: 220, frontage_m: 200, depth_m: 350, state: moving }
+      - { t: 1862-09-17T07:40, at: [-77.7440, 39.4850], facing: 220, frontage_m: 450, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T09:00, at: [-77.7470, 39.4820], facing: 230, frontage_m: 500, depth_m: 120, state: engaged, note: "They hold what is left of the corn" }
+      - { t: 1862-09-17T10:30, at: [-77.7440, 39.4860], facing: 220, frontage_m: 450, depth_m: 150, state: formed }
+      - { t: 1862-09-19T08:00, at: [-77.7440, 39.4860], facing: 220, frontage_m: 450, depth_m: 150, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7440, 39.4860], state: gone }
+  - id: greene
+    side: us
+    name: "Greene's division of Mansfield's corps"
+    short: "Greene"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T23:00, at: [-77.7180, 39.4925], facing: 270, frontage_m: 200, depth_m: 300, state: moving }
+      - { t: 1862-09-17T02:00, at: [-77.7300, 39.4975], facing: 220, frontage_m: 250, depth_m: 300, state: formed }
+      - { t: 1862-09-17T06:36, at: [-77.7300, 39.4975], facing: 220, frontage_m: 250, depth_m: 300, state: formed }
+      - { t: 1862-09-17T07:00, at: [-77.7300, 39.4975], facing: 220, frontage_m: 200, depth_m: 300, state: moving }
+      - { t: 1862-09-17T07:50, at: [-77.7425, 39.4820], facing: 230, frontage_m: 400, depth_m: 120, state: engaged }
+      - { t: 1862-09-17T08:45, at: [-77.7448, 39.4765], facing: 250, frontage_m: 350, depth_m: 100, state: engaged, note: "They get to the Dunker Church and hold on there until noon" }
+      - { t: 1862-09-17T10:06, at: [-77.7448, 39.4765], facing: 250, frontage_m: 350, depth_m: 100, state: engaged }
+      - { t: 1862-09-17T10:30, at: [-77.7475, 39.4752], facing: 260, frontage_m: 350, depth_m: 100, state: engaged }
+      - { t: 1862-09-17T12:15, at: [-77.7475, 39.4752], facing: 260, frontage_m: 350, depth_m: 100, state: engaged }
+      - { t: 1862-09-17T12:45, at: [-77.7435, 39.4800], facing: 230, frontage_m: 350, depth_m: 120, state: routed }
+      - { t: 1862-09-17T14:00, at: [-77.7425, 39.4825], facing: 230, frontage_m: 350, depth_m: 120, state: formed }
+      - { t: 1862-09-19T08:00, at: [-77.7425, 39.4825], facing: 230, frontage_m: 350, depth_m: 120, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7425, 39.4825], state: gone }
+  - id: sedgwick
+    side: us
+    name: "Sedgwick's division of Sumner's corps"
+    short: "Sedgwick"
+    type: infantry
+    echelon: division
+    strength: 5400
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7120, 39.4720], facing: 290, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: 1862-09-17T07:20, at: [-77.7120, 39.4720], facing: 290, frontage_m: 400, depth_m: 300, state: moving }
+      - { t: 1862-09-17T07:50, at: [-77.7180, 39.4800], facing: 290, frontage_m: 150, depth_m: 700, state: moving, note: "They wade the creek at Pry's Mill ford" }
+      - { t: 1862-09-17T08:50, at: [-77.7430, 39.4810], facing: 260, frontage_m: 450, depth_m: 220, state: formed }
+      - { t: 1862-09-17T09:15, at: [-77.7500, 39.4785], facing: 260, frontage_m: 450, depth_m: 170, state: engaged, note: "Three lines, one close behind the other. Only the first can shoot" }
+      - { t: 1862-09-17T09:25, at: [-77.7500, 39.4785], facing: 260, frontage_m: 450, depth_m: 170, state: routed, note: "Shot at from three sides, they lose over 2,200 men in less than half an hour" }
+      - { t: 1862-09-17T10:00, at: [-77.7480, 39.4875], facing: 180, frontage_m: 450, depth_m: 250, state: disabled }
+      - { t: 1862-09-19T08:00, at: [-77.7480, 39.4875], facing: 180, frontage_m: 450, depth_m: 250, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7480, 39.4875], state: gone }
+  - id: french
+    side: us
+    name: "French's division of Sumner's corps"
+    short: "French"
+    type: infantry
+    echelon: division
+    strength: 5700
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7105, 39.4700], facing: 290, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: 1862-09-17T07:30, at: [-77.7105, 39.4700], facing: 290, frontage_m: 400, depth_m: 300, state: moving }
+      - { t: 1862-09-17T08:15, at: [-77.7180, 39.4800], facing: 280, frontage_m: 150, depth_m: 700, state: moving }
+      - { t: 1862-09-17T09:15, at: [-77.7395, 39.4770], facing: 200, frontage_m: 450, depth_m: 250, state: moving }
+      - { t: 1862-09-17T09:35, at: [-77.7392, 39.4722], facing: 200, frontage_m: 550, depth_m: 160, state: engaged, note: "One brigade after another comes over the rise and is shot down" }
+      - { t: 1862-09-17T10:30, at: [-77.7390, 39.4730], facing: 200, frontage_m: 550, depth_m: 160, state: engaged, note: "They have lost 1,750 men in under an hour" }
+      - { t: 1862-09-17T12:36, at: [-77.7390, 39.4730], facing: 200, frontage_m: 550, depth_m: 160, state: engaged }
+      - { t: 1862-09-17T13:00, at: [-77.7390, 39.4738], facing: 200, frontage_m: 550, depth_m: 160, state: formed }
+      - { t: 1862-09-19T08:00, at: [-77.7390, 39.4738], facing: 200, frontage_m: 550, depth_m: 160, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7390, 39.4738], state: gone }
+  - id: richardson
+    side: us
+    name: "Richardson's division of Sumner's corps, with the Irish Brigade"
+    short: "Richardson"
+    type: infantry
+    echelon: division
+    strength: 4000
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7110, 39.4680], facing: 290, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: 1862-09-17T09:00, at: [-77.7110, 39.4680], facing: 290, frontage_m: 400, depth_m: 300, state: moving }
+      - { t: 1862-09-17T09:40, at: [-77.7180, 39.4795], facing: 260, frontage_m: 150, depth_m: 600, state: moving }
+      - { t: 1862-09-17T10:30, at: [-77.7352, 39.4718], facing: 210, frontage_m: 450, depth_m: 200, state: engaged, note: "The Irish Brigade goes first, under green flags, and loses 540 men" }
+      - { t: 1862-09-17T12:00, at: [-77.7357, 39.4709], facing: 220, frontage_m: 450, depth_m: 180, state: engaged }
+      - { t: 1862-09-17T12:30, at: [-77.7365, 39.4697], facing: 240, frontage_m: 450, depth_m: 150, state: engaged, note: "Two New York regiments get to the end of the lane and fire along it" }
+      - { t: 1862-09-17T12:50, at: [-77.7385, 39.4685], facing: 230, frontage_m: 450, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T13:15, at: [-77.7365, 39.4712], facing: 210, frontage_m: 450, depth_m: 180, state: formed, note: "Guns drive them back over the lane. General Richardson is dying" }
+      - { t: 1862-09-19T08:00, at: [-77.7365, 39.4712], facing: 210, frontage_m: 450, depth_m: 180, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7365, 39.4712], state: gone }
+  - id: sturgis
+    side: us
+    name: "Sturgis's division of Burnside's corps"
+    short: "Sturgis"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7235, 39.4515], facing: 270, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: 1862-09-17T10:06, at: [-77.7235, 39.4515], facing: 270, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: 1862-09-17T10:30, at: [-77.7262, 39.4512], facing: 270, frontage_m: 350, depth_m: 200, state: formed }
+      - { t: 1862-09-17T11:00, at: [-77.7290, 39.4500], facing: 280, frontage_m: 250, depth_m: 200, state: engaged, note: "A Maryland and a New Hampshire regiment run along the road by the creek and are shot down" }
+      - { t: 1862-09-17T11:30, at: [-77.7275, 39.4510], facing: 270, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: 1862-09-17T12:30, at: [-77.7285, 39.4510], facing: 270, frontage_m: 250, depth_m: 200, state: engaged }
+      - { t: 1862-09-17T12:55, at: [-77.7311, 39.4506], facing: 270, frontage_m: 120, depth_m: 150, state: engaged, note: "The 51st New York and the 51st Pennsylvania rush down the hill to the bridge" }
+      - { t: 1862-09-17T13:05, at: [-77.7335, 39.4508], facing: 280, frontage_m: 250, depth_m: 100, state: engaged }
+      - { t: 1862-09-17T13:30, at: [-77.7345, 39.4510], facing: 280, frontage_m: 350, depth_m: 150, state: formed }
+      - { t: 1862-09-17T15:00, at: [-77.7345, 39.4510], facing: 280, frontage_m: 350, depth_m: 150, state: formed, note: "No cartridges left. They stay by the bridge" }
+      - { t: 1862-09-19T08:00, at: [-77.7345, 39.4510], facing: 280, frontage_m: 350, depth_m: 150, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7345, 39.4510], state: gone }
+  - id: crook
+    side: us
+    name: "Willcox's and Cox's divisions of Burnside's corps"
+    short: "Willcox and Cox"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7225, 39.4545], facing: 270, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: 1862-09-17T10:15, at: [-77.7225, 39.4545], facing: 270, frontage_m: 400, depth_m: 300, state: moving }
+      - { t: 1862-09-17T10:45, at: [-77.7300, 39.4540], facing: 270, frontage_m: 350, depth_m: 150, state: engaged, note: "They miss the bridge and shoot over the creek further up" }
+      - { t: 1862-09-17T13:06, at: [-77.7300, 39.4540], facing: 270, frontage_m: 350, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T13:30, at: [-77.7300, 39.4530], facing: 270, frontage_m: 300, depth_m: 200, state: moving }
+      - { t: 1862-09-17T14:45, at: [-77.7360, 39.4530], facing: 290, frontage_m: 500, depth_m: 180, state: formed }
+      - { t: 1862-09-17T15:00, at: [-77.7360, 39.4530], facing: 290, frontage_m: 500, depth_m: 180, state: moving }
+      - { t: 1862-09-17T15:35, at: [-77.7425, 39.4565], facing: 300, frontage_m: 500, depth_m: 130, state: engaged, note: "In the first gardens of the town" }
+      - { t: 1862-09-17T16:20, at: [-77.7425, 39.4560], facing: 270, frontage_m: 450, depth_m: 130, state: engaged }
+      - { t: 1862-09-17T16:50, at: [-77.7350, 39.4525], facing: 270, frontage_m: 500, depth_m: 200, state: formed }
+      - { t: 1862-09-19T08:00, at: [-77.7350, 39.4525], facing: 270, frontage_m: 500, depth_m: 200, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7350, 39.4525], state: gone }
+  - id: rodman
+    side: us
+    name: "Rodman's division of Burnside's corps"
+    short: "Rodman"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7230, 39.4475], facing: 260, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: 1862-09-17T10:06, at: [-77.7230, 39.4475], facing: 260, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: 1862-09-17T10:30, at: [-77.7230, 39.4475], facing: 220, frontage_m: 150, depth_m: 500, state: moving, note: "They look for a ford through thick brush" }
+      - { t: 1862-09-17T12:30, at: [-77.7318, 39.4405], facing: 270, frontage_m: 150, depth_m: 400, state: moving }
+      - { t: 1862-09-17T13:00, at: [-77.7350, 39.4418], facing: 330, frontage_m: 250, depth_m: 200, state: engaged }
+      - { t: 1862-09-17T14:21, at: [-77.7350, 39.4418], facing: 330, frontage_m: 250, depth_m: 200, state: engaged }
+      - { t: 1862-09-17T14:45, at: [-77.7355, 39.4485], facing: 290, frontage_m: 500, depth_m: 180, state: formed }
+      - { t: 1862-09-17T15:00, at: [-77.7355, 39.4485], facing: 290, frontage_m: 500, depth_m: 180, state: moving }
+      - { t: 1862-09-17T15:35, at: [-77.7425, 39.4515], facing: 290, frontage_m: 500, depth_m: 130, state: engaged, note: "New York Zouaves get close to the road to Harpers Ferry" }
+      - { t: 1862-09-17T15:45, at: [-77.7415, 39.4498], facing: 250, frontage_m: 450, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T16:05, at: [-77.7365, 39.4495], facing: 100, frontage_m: 400, depth_m: 200, state: routed, note: "The recruits of the 16th Connecticut, three weeks in service, break in the high corn" }
+      - { t: 1862-09-17T16:50, at: [-77.7340, 39.4500], facing: 270, frontage_m: 350, depth_m: 200, state: disabled }
+      - { t: 1862-09-19T08:00, at: [-77.7340, 39.4500], facing: 270, frontage_m: 350, depth_m: 200, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7340, 39.4500], state: gone }
+  - id: porter
+    side: us
+    name: "Porter's corps"
+    short: "Porter"
+    type: infantry
+    echelon: corps
+    strength: 10300
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7175, 39.4655], facing: 290, frontage_m: 700, depth_m: 350, state: formed }
+      - { t: 1862-09-17T12:30, at: [-77.7175, 39.4655], facing: 290, frontage_m: 700, depth_m: 350, state: formed, note: "McClellan keeps these men back all day, and 12,000 more under Franklin" }
+      - { t: 1862-09-19T08:00, at: [-77.7175, 39.4655], facing: 290, frontage_m: 700, depth_m: 350, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7175, 39.4655], state: gone }
+  - id: franklin
+    side: us
+    name: "Franklin's corps"
+    short: "Franklin"
+    type: infantry
+    echelon: corps
+    strength: 12000
+    track:
+      - { t: 1862-09-17T09:30, at: [-77.6950, 39.4750], facing: 280, frontage_m: 150, depth_m: 1200, state: moving }
+      - { t: 1862-09-17T12:00, at: [-77.7180, 39.4800], facing: 280, frontage_m: 150, depth_m: 1000, state: moving }
+      - { t: 1862-09-17T12:45, at: [-77.7430, 39.4785], facing: 250, frontage_m: 700, depth_m: 200, state: engaged }
+      - { t: 1862-09-17T14:00, at: [-77.7430, 39.4785], facing: 250, frontage_m: 700, depth_m: 200, state: formed, note: "Ready to attack, but Sumner and McClellan say no" }
+      - { t: 1862-09-19T08:00, at: [-77.7430, 39.4785], facing: 250, frontage_m: 700, depth_m: 200, state: formed }
+      - { t: 1862-09-19T12:00, at: [-77.7430, 39.4785], state: gone }
+  - id: barn
+    side: us
+    name: "Wounded men round the Poffenberger barn"
+    short: "Wounded"
+    type: crowd
+    strength: 300
+    track:
+      - { t: 1862-09-17T07:00, at: [-77.7460, 39.4908], facing: 0, frontage_m: 60, depth_m: 40, state: disabled }
+      - { t: 1862-09-17T09:36, at: [-77.7460, 39.4908], facing: 0, frontage_m: 60, depth_m: 40, state: disabled }
+      - { t: 1862-09-17T10:00, at: [-77.7460, 39.4908], facing: 0, frontage_m: 150, depth_m: 90, state: disabled, note: "By ten o'clock some 300 lie here who cannot be moved" }
+      - { t: 1862-09-17T17:06, at: [-77.7460, 39.4908], facing: 0, frontage_m: 150, depth_m: 90, state: disabled }
+      - { t: 1862-09-17T17:30, at: [-77.7460, 39.4908], facing: 0, frontage_m: 250, depth_m: 150, state: disabled }
+      - { t: 1862-09-19T18:00, at: [-77.7460, 39.4908], facing: 0, frontage_m: 250, depth_m: 150, state: disabled }
+      - { t: 1862-09-22T18:00, at: [-77.7460, 39.4908], state: gone }
+  - id: otto-barn
+    side: us
+    name: "Wounded men of both armies on Otto's farm"
+    short: "Wounded"
+    type: crowd
+    track:
+      - { t: 1862-09-17T18:00, at: [-77.7373, 39.4541], facing: 0, frontage_m: 80, depth_m: 60, state: disabled }
+      - { t: 1862-09-18T08:36, at: [-77.7373, 39.4541], facing: 0, frontage_m: 80, depth_m: 60, state: disabled }
+      - { t: 1862-09-18T09:00, at: [-77.7373, 39.4541], facing: 0, frontage_m: 130, depth_m: 90, state: disabled, note: "They lie on unthreshed wheat in the barn and on the straw in the yard" }
+      - { t: 1862-09-22T18:00, at: [-77.7373, 39.4541], facing: 0, frontage_m: 130, depth_m: 90, state: disabled }
+    later: "After a week an army hospital took them."
+  - id: lawton
+    side: cs
+    name: "Lawton's division of Jackson's corps"
+    short: "Lawton"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T21:00, at: [-77.7465, 39.4800], facing: 10, frontage_m: 550, depth_m: 130, state: formed, note: "In a thin line south of the corn. All night they hear the enemy's men move" }
+      - { t: 1862-09-17T05:21, at: [-77.7465, 39.4800], facing: 10, frontage_m: 550, depth_m: 130, state: formed }
+      - { t: 1862-09-17T05:45, at: [-77.7465, 39.4802], facing: 10, frontage_m: 550, depth_m: 130, state: engaged }
+      - { t: 1862-09-17T06:45, at: [-77.7470, 39.4795], facing: 10, frontage_m: 500, depth_m: 130, state: engaged, note: "The Louisiana brigade goes in with 500 men and loses 323" }
+      - { t: 1862-09-17T07:05, at: [-77.7490, 39.4765], facing: 10, frontage_m: 400, depth_m: 150, state: disabled }
+      - { t: 1862-09-17T09:06, at: [-77.7490, 39.4765], facing: 10, frontage_m: 400, depth_m: 150, state: disabled }
+      - { t: 1862-09-17T09:30, at: [-77.7530, 39.4720], facing: 10, frontage_m: 350, depth_m: 150, state: disabled }
+      - { t: 1862-09-18T22:00, at: [-77.7530, 39.4720], facing: 10, frontage_m: 350, depth_m: 150, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7610, 39.4530], facing: 230, frontage_m: 40, depth_m: 500, state: gone }
+  - id: jones-jr
+    side: cs
+    name: "J. R. Jones's division of Jackson's corps"
+    short: "J. R. Jones"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-16T21:00, at: [-77.7512, 39.4812], facing: 10, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: 1862-09-17T05:45, at: [-77.7512, 39.4812], facing: 10, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T06:40, at: [-77.7508, 39.4802], facing: 40, frontage_m: 400, depth_m: 150, state: engaged, note: "General Starke leads a charge to the pike and is mortally wounded" }
+      - { t: 1862-09-17T07:05, at: [-77.7525, 39.4770], facing: 10, frontage_m: 350, depth_m: 150, state: disabled }
+      - { t: 1862-09-18T22:00, at: [-77.7525, 39.4770], facing: 10, frontage_m: 350, depth_m: 150, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7612, 39.4532], facing: 230, frontage_m: 40, depth_m: 400, state: gone }
+  - id: hood
+    side: cs
+    name: "Hood's division"
+    short: "Hood"
+    type: infantry
+    echelon: division
+    strength: 2300
+    track:
+      - { t: 1862-09-16T18:30, at: [-77.7445, 39.4822], facing: 20, frontage_m: 400, depth_m: 120, state: engaged }
+      - { t: 1862-09-16T22:06, at: [-77.7445, 39.4822], facing: 20, frontage_m: 400, depth_m: 120, state: engaged }
+      - { t: 1862-09-16T22:30, at: [-77.7490, 39.4752], facing: 20, frontage_m: 350, depth_m: 180, state: formed, note: "In reserve in the woods behind the church" }
+      - { t: 1862-09-17T06:50, at: [-77.7490, 39.4752], facing: 20, frontage_m: 350, depth_m: 180, state: moving }
+      - { t: 1862-09-17T07:10, at: [-77.7470, 39.4815], facing: 10, frontage_m: 500, depth_m: 120, state: engaged, note: "Out of the woods and into the corn" }
+      - { t: 1862-09-17T07:50, at: [-77.7465, 39.4805], facing: 30, frontage_m: 400, depth_m: 120, state: engaged }
+      - { t: 1862-09-17T08:30, at: [-77.7500, 39.4745], facing: 20, frontage_m: 250, depth_m: 120, state: disabled, note: "Six men in ten are dead, wounded or lost" }
+      - { t: 1862-09-18T22:00, at: [-77.7500, 39.4745], facing: 20, frontage_m: 250, depth_m: 120, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7608, 39.4528], facing: 230, frontage_m: 40, depth_m: 300, state: gone }
+  - id: stuart
+    side: cs
+    name: "Stuart's guns on the height"
+    short: "Stuart"
+    type: artillery
+    echelon: battalion
+    track:
+      - { t: 1862-09-17T05:30, at: [-77.7572, 39.4868], facing: 100, frontage_m: 350, depth_m: 60, state: engaged }
+      - { t: 1862-09-17T08:30, at: [-77.7572, 39.4868], facing: 100, frontage_m: 350, depth_m: 60, state: moving }
+      - { t: 1862-09-17T09:15, at: [-77.7560, 39.4790], facing: 80, frontage_m: 350, depth_m: 60, state: engaged }
+      - { t: 1862-09-17T17:30, at: [-77.7560, 39.4790], facing: 80, frontage_m: 350, depth_m: 60, state: formed }
+      - { t: 1862-09-18T22:00, at: [-77.7560, 39.4790], facing: 80, frontage_m: 350, depth_m: 60, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7615, 39.4535], state: gone }
+  - id: sd-lee
+    side: cs
+    name: "Colonel S. D. Lee's guns"
+    short: "S. D. Lee"
+    type: artillery
+    echelon: battalion
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7452, 39.4748], facing: 30, frontage_m: 250, depth_m: 50, state: engaged }
+      - { t: 1862-09-16T19:00, at: [-77.7452, 39.4748], facing: 30, frontage_m: 250, depth_m: 50, state: formed }
+      - { t: 1862-09-17T05:30, at: [-77.7452, 39.4748], facing: 30, frontage_m: 250, depth_m: 50, state: engaged, note: "The colonel calls this day artillery hell" }
+      - { t: 1862-09-17T08:40, at: [-77.7452, 39.4748], facing: 30, frontage_m: 250, depth_m: 50, state: moving }
+      - { t: 1862-09-17T09:20, at: [-77.7470, 39.4660], facing: 60, frontage_m: 250, depth_m: 50, state: formed }
+      - { t: 1862-09-17T14:36, at: [-77.7470, 39.4660], facing: 60, frontage_m: 250, depth_m: 50, state: formed }
+      - { t: 1862-09-17T15:00, at: [-77.7470, 39.4590], facing: 130, frontage_m: 250, depth_m: 50, state: engaged }
+      - { t: 1862-09-17T17:30, at: [-77.7470, 39.4590], facing: 130, frontage_m: 250, depth_m: 50, state: formed }
+      - { t: 1862-09-18T22:00, at: [-77.7470, 39.4590], facing: 130, frontage_m: 250, depth_m: 50, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7613, 39.4533], state: gone }
+  - id: hill-dh
+    side: cs
+    name: "D. H. Hill's division"
+    short: "D. H. Hill"
+    type: infantry
+    echelon: division
+    strength: 2500
+    track:
+      - { t: 1862-09-16T21:00, at: [-77.7400, 39.4712], facing: 20, frontage_m: 700, depth_m: 100, state: formed }
+      - { t: 1862-09-17T07:10, at: [-77.7400, 39.4712], facing: 20, frontage_m: 700, depth_m: 100, state: formed, note: "Three of the five brigades go to help Hood and come back shot to pieces" }
+      - { t: 1862-09-17T08:36, at: [-77.7400, 39.4712], facing: 20, frontage_m: 700, depth_m: 100, state: formed }
+      - { t: 1862-09-17T09:00, at: [-77.7392, 39.4708], facing: 25, frontage_m: 560, depth_m: 25, state: formed, note: "They pile up fence rails and lie down in the lane" }
+      - { t: 1862-09-17T09:35, at: [-77.7392, 39.4708], facing: 25, frontage_m: 560, depth_m: 25, state: engaged }
+      - { t: 1862-09-17T12:35, at: [-77.7392, 39.4708], facing: 25, frontage_m: 560, depth_m: 25, state: engaged }
+      - { t: 1862-09-17T12:50, at: [-77.7420, 39.4680], facing: 30, frontage_m: 400, depth_m: 150, state: routed, note: "An officer mishears an order, and five regiments march away" }
+      - { t: 1862-09-17T14:00, at: [-77.7445, 39.4650], facing: 40, frontage_m: 350, depth_m: 120, state: formed }
+      - { t: 1862-09-18T22:00, at: [-77.7445, 39.4650], facing: 40, frontage_m: 350, depth_m: 120, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7609, 39.4529], facing: 230, frontage_m: 40, depth_m: 300, state: gone }
+  - id: anderson
+    side: cs
+    name: "R. H. Anderson's division"
+    short: "R. H. Anderson"
+    type: infantry
+    echelon: division
+    strength: 3400
+    track:
+      - { t: 1862-09-17T07:00, at: [-77.7590, 39.4555], facing: 60, frontage_m: 60, depth_m: 600, state: moving, note: "They have marched all night from Harpers Ferry" }
+      - { t: 1862-09-17T08:00, at: [-77.7540, 39.4585], facing: 60, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: 1862-09-17T09:36, at: [-77.7540, 39.4585], facing: 60, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: 1862-09-17T10:00, at: [-77.7540, 39.4585], facing: 60, frontage_m: 200, depth_m: 300, state: moving }
+      - { t: 1862-09-17T10:30, at: [-77.7392, 39.4690], facing: 25, frontage_m: 500, depth_m: 130, state: engaged, note: "They crowd into Piper's corn and orchard behind the lane" }
+      - { t: 1862-09-17T12:26, at: [-77.7392, 39.4690], facing: 25, frontage_m: 500, depth_m: 130, state: engaged }
+      - { t: 1862-09-17T12:50, at: [-77.7425, 39.4660], facing: 40, frontage_m: 400, depth_m: 200, state: routed }
+      - { t: 1862-09-17T14:00, at: [-77.7440, 39.4632], facing: 50, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: 1862-09-18T22:00, at: [-77.7440, 39.4632], facing: 50, frontage_m: 400, depth_m: 150, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7611, 39.4531], facing: 230, frontage_m: 40, depth_m: 300, state: gone }
+  - id: mclaws
+    side: cs
+    name: "The divisions of McLaws and Walker, and Early's brigade"
+    short: "McLaws and Walker"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1862-09-17T07:00, at: [-77.7600, 39.4550], facing: 60, frontage_m: 60, depth_m: 800, state: moving, note: "McLaws's men have marched through the night" }
+      - { t: 1862-09-17T08:15, at: [-77.7560, 39.4600], facing: 20, frontage_m: 250, depth_m: 250, state: formed }
+      - { t: 1862-09-17T08:45, at: [-77.7560, 39.4600], facing: 20, frontage_m: 200, depth_m: 300, state: moving }
+      - { t: 1862-09-17T09:15, at: [-77.7517, 39.4760], facing: 30, frontage_m: 600, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T09:40, at: [-77.7505, 39.4785], facing: 40, frontage_m: 600, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T10:15, at: [-77.7517, 39.4772], facing: 60, frontage_m: 600, depth_m: 150, state: engaged }
+      - { t: 1862-09-17T13:00, at: [-77.7517, 39.4772], facing: 60, frontage_m: 600, depth_m: 150, state: formed }
+      - { t: 1862-09-18T22:00, at: [-77.7517, 39.4772], facing: 60, frontage_m: 600, depth_m: 150, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7614, 39.4534], facing: 230, frontage_m: 40, depth_m: 500, state: gone }
+  - id: toombs
+    side: cs
+    name: "Toombs's 400 Georgians above the bridge"
+    short: "Toombs"
+    type: infantry
+    echelon: regiment
+    strength: 400
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7329, 39.4502], facing: 90, frontage_m: 300, depth_m: 40, state: formed }
+      - { t: 1862-09-17T10:00, at: [-77.7329, 39.4502], facing: 90, frontage_m: 300, depth_m: 40, state: engaged, note: "Behind trees, stone walls and in an old quarry" }
+      - { t: 1862-09-17T13:00, at: [-77.7329, 39.4502], facing: 90, frontage_m: 300, depth_m: 40, state: moving, note: "They have no cartridges left, and the enemy is over the ford" }
+      - { t: 1862-09-17T14:00, at: [-77.7440, 39.4505], facing: 100, frontage_m: 300, depth_m: 60, state: formed }
+      - { t: 1862-09-17T15:40, at: [-77.7440, 39.4505], facing: 100, frontage_m: 300, depth_m: 60, state: engaged }
+      - { t: 1862-09-17T17:06, at: [-77.7440, 39.4505], facing: 100, frontage_m: 300, depth_m: 60, state: engaged }
+      - { t: 1862-09-17T17:30, at: [-77.7430, 39.4510], facing: 100, frontage_m: 300, depth_m: 60, state: formed }
+      - { t: 1862-09-18T22:00, at: [-77.7430, 39.4510], facing: 100, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7606, 39.4526], facing: 230, frontage_m: 30, depth_m: 200, state: gone }
+  - id: jones-dr
+    side: cs
+    name: "D. R. Jones's division, before the town"
+    short: "D. R. Jones"
+    type: infantry
+    echelon: division
+    strength: 3000
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7422, 39.4570], facing: 110, frontage_m: 900, depth_m: 120, state: formed }
+      - { t: 1862-09-17T15:10, at: [-77.7422, 39.4570], facing: 110, frontage_m: 900, depth_m: 120, state: engaged }
+      - { t: 1862-09-17T15:35, at: [-77.7447, 39.4568], facing: 110, frontage_m: 500, depth_m: 150, state: routed, note: "Pushed back into the streets" }
+      - { t: 1862-09-17T16:15, at: [-77.7430, 39.4570], facing: 110, frontage_m: 600, depth_m: 120, state: engaged }
+      - { t: 1862-09-17T17:30, at: [-77.7430, 39.4570], facing: 110, frontage_m: 600, depth_m: 120, state: formed }
+      - { t: 1862-09-18T22:00, at: [-77.7430, 39.4570], facing: 110, frontage_m: 600, depth_m: 120, state: moving }
+      - { t: 1862-09-19T01:00, at: [-77.7607, 39.4527], facing: 230, frontage_m: 40, depth_m: 400, state: gone }
+  - id: hill-ap
+    side: cs
+    name: "A. P. Hill's division, from Harpers Ferry"
+    short: "A. P. Hill"
+    type: infantry
+    echelon: division
+    strength: 3000
+    track:
+      - { t: 1862-09-17T14:15, at: [-77.7770, 39.4400], facing: 60, frontage_m: 30, depth_m: 1200, state: moving, note: "27 kilometres in about seven hours. Hundreds have dropped out on the way" }
+      - { t: 1862-09-17T15:25, at: [-77.7490, 39.4465], facing: 50, frontage_m: 200, depth_m: 500, state: moving }
+      - { t: 1862-09-17T15:40, at: [-77.7440, 39.4478], facing: 60, frontage_m: 550, depth_m: 130, state: engaged, note: "Some of them wear blue coats from the stores of Harpers Ferry, and the enemy takes them for friends" }
+      - { t: 1862-09-17T16:30, at: [-77.7390, 39.4500], facing: 60, frontage_m: 550, depth_m: 130, state: engaged }
+      - { t: 1862-09-17T17:30, at: [-77.7400, 39.4495], facing: 60, frontage_m: 550, depth_m: 130, state: formed }
+      - { t: 1862-09-19T01:00, at: [-77.7400, 39.4495], facing: 60, frontage_m: 550, depth_m: 130, state: moving, note: "They are the last to cross the river" }
+      - { t: 1862-09-19T06:00, at: [-77.7770, 39.4400], facing: 230, frontage_m: 30, depth_m: 900, state: gone }
+
+people:
+  - id: watson
+    name: "Hilary Watson"
+    role: "Foreman on John Otto's farm, 30 years old, enslaved since he was a baby"
+    side: people
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7377, 39.4547] }
+      - { t: 1862-09-17T06:30, at: [-77.7377, 39.4547] }
+      - { t: 1862-09-17T08:00, at: [-77.7600, 39.4545] }
+      - { t: 1862-09-17T09:00, at: [-77.7770, 39.4395] }
+      - { t: 1862-09-18T07:00, at: [-77.7770, 39.4395] }
+      - { t: 1862-09-18T08:36, at: [-77.7770, 39.4395] }
+      - { t: 1862-09-18T09:00, at: [-77.7377, 39.4547] }
+      - { t: 1862-09-22T18:00, at: [-77.7377, 39.4547] }
+    events:
+      - { t: 1862-09-16T17:00, kind: action, text: "Catches a Confederate soldier who has broken into the house, and asks an officer for a guard" }
+      - { t: 1862-09-17T06:30, kind: action, text: "Takes the horses away from the shells, over the Potomac" }
+      - { t: 1862-09-18T09:00, kind: action, text: "Carries water to the wounded in the barn" }
+    later: "He was free from November 1864, when Maryland ended slavery. He went on working for the Ottos for pay and was a trustee of the school for Black children in Sharpsburg."
+  - id: cook
+    name: "The cook at Delaney's Tavern"
+    role: "An enslaved woman of about 35. Her name is not given"
+    side: people
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7480, 39.4582], indoors: true }
+      - { t: 1862-09-22T18:00, at: [-77.7480, 39.4582], indoors: true }
+    events:
+      - { t: 1862-09-16T17:30, kind: action, text: "Helps to save the tavern when soldiers set its barn on fire" }
+      - { t: 1862-09-17T06:00, kind: action, text: "Brings coffee for General Lee when a shell comes through the wall" }
+      - { t: 1862-09-17T10:30, kind: action, text: "Tries to leave the town, but a shell bursts overhead and she runs back to the cellar" }
+      - { t: 1862-09-19T08:00, kind: action, text: "Hears that the Confederates have gone" }
+  - id: summers
+    name: "Jerry Summers"
+    role: "A boy of fifteen, enslaved on Henry Piper's farm"
+    side: people
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7411, 39.4669] }
+      - { t: 1862-09-16T17:36, at: [-77.7411, 39.4669] }
+      - { t: 1862-09-16T18:00, at: [-77.7480, 39.4650] }
+    events:
+      - { t: 1862-09-16T18:00, kind: leaves, text: "Leaves with the Piper family to be safe" }
+    later: "In 1864 Black soldiers of the Union took him along as a recruit, and Piper got him back. Later he lived as a free man in a house by the sunken road."
+  - id: barton
+    name: "Clara Barton"
+    role: "A clerk from Washington, 40, who brings a wagon of bandages"
+    side: us
+    track:
+      - { t: 1862-09-17T08:00, at: [-77.7250, 39.4950] }
+      - { t: 1862-09-17T09:30, at: [-77.7465, 39.4900] }
+      - { t: 1862-09-18T18:00, at: [-77.7465, 39.4900] }
+    events:
+      - { t: 1862-09-17T09:45, kind: action, text: "Gives linen and wine to surgeons who have nothing left" }
+      - { t: 1862-09-17T12:30, kind: action, text: "A bullet goes through her sleeve and kills the man to whom she gives water" }
+      - { t: 1862-09-18T18:00, kind: leaves }
+    later: "She founded the American Red Cross."
+  - id: mcclellan
+    name: "George B. McClellan"
+    role: "Commander of the Union army"
+    side: us
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7137, 39.4764] }
+      - { t: 1862-09-17T14:00, at: [-77.7137, 39.4764] }
+      - { t: 1862-09-17T14:40, at: [-77.7400, 39.4800] }
+      - { t: 1862-09-17T15:10, at: [-77.7400, 39.4800] }
+      - { t: 1862-09-17T15:45, at: [-77.7137, 39.4764] }
+      - { t: 1862-09-19T10:00, at: [-77.7137, 39.4764] }
+    events:
+      - { t: 1862-09-16T20:00, kind: action, text: "Believes that Lee has far more men than he has" }
+      - { t: 1862-09-17T14:40, kind: action, text: "Rides to the front and forbids another attack in the centre" }
+      - { t: 1862-09-19T10:00, kind: leaves }
+    later: "Lincoln removed him in November, because he would not follow Lee."
+  - id: lee
+    name: "Robert E. Lee"
+    role: "Commander of the Confederate army"
+    side: cs
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7585, 39.4566] }
+      - { t: 1862-09-17T05:30, at: [-77.7585, 39.4566] }
+      - { t: 1862-09-17T06:00, at: [-77.7475, 39.4595] }
+      - { t: 1862-09-17T17:30, at: [-77.7475, 39.4595] }
+      - { t: 1862-09-17T19:00, at: [-77.7585, 39.4566] }
+      - { t: 1862-09-18T22:00, at: [-77.7585, 39.4566] }
+    events:
+      - { t: 1862-09-17T18:30, kind: action, text: "Asks each general about his men. All of them speak against another battle" }
+      - { t: 1862-09-18T22:00, kind: leaves }
+  - id: hooker
+    name: "Joseph Hooker"
+    role: "General of the first Union corps"
+    side: us
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7270, 39.4920] }
+      - { t: 1862-09-16T19:36, at: [-77.7270, 39.4920] }
+      - { t: 1862-09-16T20:00, at: [-77.7465, 39.4898] }
+      - { t: 1862-09-17T05:45, at: [-77.7465, 39.4898] }
+      - { t: 1862-09-17T06:30, at: [-77.7475, 39.4850] }
+      - { t: 1862-09-17T08:26, at: [-77.7475, 39.4850] }
+      - { t: 1862-09-17T08:50, at: [-77.7450, 39.4820] }
+      - { t: 1862-09-17T09:30, at: [-77.7350, 39.4900] }
+    events:
+      - { t: 1862-09-17T08:55, kind: wounded, text: "Shot through the foot. He has ridden a white horse" }
+      - { t: 1862-09-17T09:30, kind: leaves }
+  - id: jackson
+    name: "Thomas J. Jackson, called Stonewall"
+    role: "General on the Confederate left"
+    side: cs
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7508, 39.4745] }
+      - { t: 1862-09-18T22:00, at: [-77.7508, 39.4745] }
+    events:
+      - { t: 1862-09-18T22:00, kind: leaves }
+    later: "Shot by his own men in the dark at Chancellorsville in May 1863, he died."
+  - id: mansfield
+    name: "Joseph K. Mansfield"
+    role: "General of 58, two days in command of his corps"
+    side: us
+    track:
+      - { t: 1862-09-17T02:00, at: [-77.7320, 39.4965] }
+      - { t: 1862-09-17T07:00, at: [-77.7320, 39.4965] }
+      - { t: 1862-09-17T07:40, at: [-77.7430, 39.4845] }
+      - { t: 1862-09-17T09:00, at: [-77.7350, 39.4940] }
+    events:
+      - { t: 1862-09-17T07:45, kind: wounded, text: "Shot in the chest. He dies the next day" }
+      - { t: 1862-09-17T09:00, kind: leaves }
+  - id: burnside
+    name: "Ambrose E. Burnside"
+    role: "General on the Union left"
+    side: us
+    track:
+      - { t: 1862-09-16T16:00, at: [-77.7238, 39.4530] }
+      - { t: 1862-09-17T13:30, at: [-77.7238, 39.4530] }
+      - { t: 1862-09-17T14:30, at: [-77.7338, 39.4515] }
+      - { t: 1862-09-17T16:36, at: [-77.7338, 39.4515] }
+      - { t: 1862-09-17T17:00, at: [-77.7270, 39.4520] }
+      - { t: 1862-09-19T10:00, at: [-77.7270, 39.4520] }
+    events:
+      - { t: 1862-09-17T12:00, kind: command, text: "Gets one order after another to take the bridge at any price" }
+      - { t: 1862-09-19T10:00, kind: leaves }
+  - id: barlow
+    name: "Francis C. Barlow"
+    role: "Colonel of two New York regiments"
+    side: us
+    track:
+      - { t: 1862-09-17T10:30, with: richardson }
+      - { t: 1862-09-17T13:00, at: [-77.7385, 39.4687] }
+      - { t: 1862-09-17T14:30, at: [-77.7365, 39.4720] }
+    events:
+      - { t: 1862-09-17T12:55, kind: wounded, text: "Badly wounded at the head of his men" }
+      - { t: 1862-09-17T14:30, kind: leaves }
+  - id: hill
+    name: "A. P. Hill"
+    role: "Confederate general who comes from Harpers Ferry"
+    side: cs
+    track:
+      - { t: 1862-09-17T14:20, at: [-77.7600, 39.4545] }
+      - { t: 1862-09-17T14:30, at: [-77.7585, 39.4562] }
+      - { t: 1862-09-17T15:00, at: [-77.7585, 39.4562] }
+      - { t: 1862-09-17T15:40, with: hill-ap }
+
+places:
+  - { name: "Antietam cemetery", at: [-77.7414, 39.4590], text: "Here lie 4,776 Union soldiers. It was dedicated in 1867. Most of the Confederate dead lie in Hagerstown, Frederick and Shepherdstown." }
+  - { name: "Tolson's Chapel", at: [-77.7465, 39.4564], text: "The church and school of the Black families of Sharpsburg after the war. Hilary Watson was a trustee of the school." }
+
+moments:
+  - t: 1862-09-16T17:00
+    title: A farm between two armies
+    view: { center: [-77.7380, 39.4600], size_km: [4.6, 4] }
+    body:
+      - "Robert E. Lee has led a Confederate army of some 41,000 men north into Maryland. George McClellan has caught up with him by Antietam Creek with some 87,000. His soldiers found a lost copy of Lee's orders, wrapped round three cigars. Still he waits a whole day."
+      - "The people of Sharpsburg are leaving. The Otto family goes and tells Hilary Watson, their slave, to stay with the house. In a pantry he catches a Confederate soldier who is stealing. \"I was skeered, but he was mo' skeered than I was,\" he says later. About one in nine people here is a slave."
+    doubt: "Watson told this to the writer Clifton Johnson some fifty years later. Johnson spelled the speech of Black people in his own way. The numbers of the armies are from Tilberg's guide."
+  - t: 1862-09-17T06:10
+    title: The cornfield
+    view: { center: [-77.7470, 39.4840], size_km: [2.4, 2.1] }
+    body:
+      - "It has rained in the night. At first light Joseph Hooker's corps comes out of the North Woods with 8,600 men. In front of them is a field of high corn, and the sun shines on bayonets above it. Hooker has his guns fire into the field."
+      - "\"Every stalk of corn in the northern and greater part of the field was cut as closely as could have been done with a knife,\" he writes, \"and the slain lay in rows precisely as they had stood in their ranks a few moments before.\""
+    doubt: "Hooker counts the fallen of the other side here. His own fell in the same field."
+  - t: 1862-09-17T07:12
+    title: Into the corn and back
+    view: { center: [-77.7470, 39.4825], size_km: [2, 1.75] }
+    body:
+      - "The Confederates are close to breaking. Then John Hood's men come out of the woods behind the church. They drive the Union soldiers back through the corn and are shot down in their turn. An officer asks Hood where his division is. \"Dead on the field,\" he says."
+      - "In three hours the two sides cross this field again and again. A third Union attack under Joseph Mansfield takes it once more. Half of his men are recruits, and he is shot when they have hardly begun."
+    doubt: "Bailey's book, which Wikipedia follows, counts that the field changed hands 15 times. Nobody could really count it."
+  - t: 1862-09-17T09:20
+    title: Twenty minutes in the West Woods
+    view: { center: [-77.7495, 39.4785], size_km: [2, 1.75] }
+    body:
+      - "General Edwin Sumner leads 5,400 men over the pike and into the trees beyond. They walk in three long lines, 50 metres apart, and nobody guards their left side."
+      - "Fresh Confederates come from there, from the front and from behind. The men in the back lines cannot shoot without hitting their own. In less than half an hour more than 2,200 of them are dead, wounded or missing."
+  - t: 1862-09-17T10:00
+    title: A barn full of wounded
+    view: { center: [-77.7455, 39.4895], size_km: [1.6, 1.4] }
+    body:
+      - "Behind the front the wounded are carried to farms. A surgeon at one of them has torn up the last sheet in the house. He ties up wounds with green corn leaves. Then Clara Barton comes through the corn with her arms full of linen."
+      - "Two nights ago she got up at one o'clock and drove past ten miles of army wagons to be near the front. A bullet goes through her sleeve and kills the man whom she is holding up. When it gets dark she hangs lanterns in the barn. The surgeon had two inches of candle left."
+    doubt: "Tilberg places her at Joseph Poffenberger's farm. Her own account gives no name, only a house and a barn by a cornfield."
+  - t: 1862-09-17T10:30
+    title: In the cellar
+    view: { center: [-77.7465, 39.4610], size_km: [3, 2.6] }
+    body:
+      - "In Sharpsburg the shells hit houses. The cook at Delaney's Tavern was serving General Lee his breakfast when one came through the wall. Now she sits in the cellar on a chair, with seven or eight others, \"white and black\". \"The cannon sounded jest like thunder, and the small-arms the same as pop-guns.\""
+      - "Word comes that women and children should leave the town. They go out. Wagons with wounded men pass, and blood runs through the boards. A shell bursts over them, and they run back. They eat nothing until night."
+    doubt: "She told it to Clifton Johnson when she was almost 87. He does not give her name."
+  - t: 1862-09-17T11:00
+    title: The sunken road
+    view: { center: [-77.7385, 39.4712], size_km: [1.8, 1.6] }
+    body:
+      - "Between two farms runs a lane that wagons and rain have worn down below the fields. D. H. Hill's Confederates lie in it as in a trench. One Union brigade after another comes over the rise in front and is shot at from 50 metres."
+      - "Among them is the Irish Brigade, most of them immigrants, with green flags. A priest rides along the line and forgives them their sins. They lose 540 men."
+    doubt: "The distance of 50 metres is an estimate from the ground."
+  - t: 1862-09-17T12:40
+    title: The lane breaks
+    view: { center: [-77.7385, 39.4702], size_km: [1.6, 1.4] }
+    body:
+      - "After three hours two New York regiments reach a place from which they can fire along the lane. \"We were shooting them like sheep in a pen,\" one of their sergeants says. An officer mishears an order, and the line turns and runs."
+      - "The middle of Lee's army is open. Some 20,000 Union soldiers stand near and have hardly fought. McClellan does not send them. The dead lie so close that the lane gets a new name, Bloody Lane."
+    facts: [["Union dead, wounded and missing here", "about 3,000"], ["Confederate", "about 2,600"]]
+  - t: 1862-09-17T12:57
+    title: The bridge
+    view: { center: [-77.7315, 39.4500], size_km: [1.6, 1.4] }
+    body:
+      - "In the south General Ambrose Burnside has 12,500 men and must cross the creek. The stone bridge is narrow. About 400 Georgians lie on the steep bank above it. Since ten o'clock every rush has failed."
+      - "At one o'clock two regiments, both with the number 51, run down the hill and over the bridge. They were promised their whiskey back if they took it. More than 500 of Burnside's men are lost here, and fewer than 160 Georgians. Then he needs two more hours to bring up cartridges."
+    doubt: "It is often said that the creek could have been waded anywhere. That is disputed, and one ford that the engineers had chosen had banks too steep to use."
+  - t: 1862-09-17T15:42
+    title: Hill's men come out of the south
+    view: { center: [-77.7430, 39.4520], size_km: [2.6, 2.3] }
+    body:
+      - "Burnside's men are at the first houses of Sharpsburg. If they take the town, Lee cannot get back to the river. At that moment A. P. Hill's division arrives. It has marched 27 kilometres since the morning."
+      - "It strikes the 16th Connecticut in John Otto's corn. These men have been soldiers for three weeks. They break, and the regiments beside them too. Burnside goes back to his bridge. By half past five it is quiet."
+  - t: 1862-09-17T18:15
+    title: The bloodiest day
+    view: { center: [-77.7420, 39.4700], size_km: [6.4, 5.6] }
+    body:
+      - "About one in four of the Union soldiers in the fight has been hit, and almost one in three of the Confederates. No single day in American history has cost more lives in battle."
+      - "In the dark men with lanterns look for friends. Lee asks his generals what to do. All of them want to go back, but he stays one more day."
+    facts: [["Union", "2,108 dead, 12,410 lost in all"], ["Confederate", "1,547 dead, 10,316 lost in all"]]
+    doubt: "Lost means dead, wounded and missing. The number of dead is too low, since many of the wounded died later."
+  - t: 1862-09-18T10:00
+    title: Water in the barn
+    view: { center: [-77.7385, 39.4545], size_km: [1.6, 1.4] }
+    body:
+      - "Nobody attacks. Under a truce both sides fetch their wounded. Hilary Watson had taken the horses over the river. Now he comes home past dead men along the road. Wounded men lie on the wheat in the barn, and he carries water to them. Then he goes into town to find his wife. She is not hurt."
+      - "In the night Lee's army wades the Potomac and is gone. On the farms the food, the hay, the fences and the bedding are gone too. The birds have fled and no cock crows. \"It was a curious silent world,\" says a hired man from a farm nearby."
+    doubt: "The hired man too told his story to Clifton Johnson, some fifty years later."
+  - t: 1862-09-22T12:00
+    title: Forever free
+    view: { center: [-77.7440, 39.4640], size_km: [6, 5.2] }
+    body:
+      - "Lincoln has kept a paper in his desk since July. His ministers told him to wait for a victory. On 22 September he makes it public. Whoever is held as a slave in a state that is still in rebellion on 1 January \"shall be then, thenceforward, and forever free\"."
+      - "From then on the war is also about slavery, and Black men can become soldiers of the Union. Eight Black men from Sharpsburg do."
+      - "But Maryland has not rebelled. For its 87,000 slaves nothing changes, and Hilary Watson goes on working for John Otto as before. They have to wait until November 1864, when Maryland gives itself a new constitution."
+    doubt: "Sharpsburg is shown because its people are the ones for whom nothing changed. Lincoln signed the paper in Washington."
+
+notes:
+  - "The hours are those of Wikipedia and of Frederick Tilberg's guide for the National Park Service. Watches did not agree, and many times are good to half an hour."
+  - "Each block is a division or a corps. Where it stood, and how wide its line was, is estimated from the woods, roads and farms that the reports name. Smaller units, most of the guns and the cavalry are left out, and so is the Union army after 19 September."
+  - "Hilary Watson, the cook and the hired man told their stories to Clifton Johnson, a white writer, who published them in 1915. The quotations keep his spelling."
+  - "The Confederates named the battle after the town, Sharpsburg, and the Union after the creek."
+
+sources:
+  - { title: "The War of the Rebellion, Official Records, series I, volume XIX, part 1 (1887), with Hooker's and Sumner's reports", url: "https://archive.org/details/warofrebellion191unit" }
+  - { title: "Frederick Tilberg, Antietam National Battlefield Site (National Park Service, 1960)", url: "https://www.gutenberg.org/ebooks/55413" }
+  - { title: "Clifton Johnson, Battleground Adventures (1915), with the memories of people of Sharpsburg", url: "https://archive.org/details/battlegroundadve00john" }
+  - { title: "William E. Barton, The Life of Clara Barton (1922), with her own account", url: "https://www.gutenberg.org/ebooks/67505" }
+  - { title: "National Park Service, Slavery and Emancipation in Sharpsburg", url: "https://www.nps.gov/anti/learn/historyculture/slavery-and-emancipation-in-sharpsburg.htm" }
+  - { title: "Wikipedia, Battle of Antietam", url: "https://en.wikipedia.org/wiki/Battle_of_Antietam" }
+  - { title: "Wikipedia, Emancipation Proclamation", url: "https://en.wikipedia.org/wiki/Emancipation_Proclamation" }

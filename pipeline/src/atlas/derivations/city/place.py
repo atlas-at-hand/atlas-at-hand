@@ -643,6 +643,11 @@ SAN_FRANCISCO = City("san_francisco", 37.7900, -122.4200, first=-2999)
 # Collserola, the airport in the delta of the Llobregat, Sant Cugat and Badalona on the rest. A third of the square is the sea.
 BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
 
+# In the fields by the Nile north of the central city, so that the whole bay of Akhetaten with the king's tomb in its wadi, Mallawi and
+# Hermopolis, where the temples' stones went, all lie on the ground. The finer ground lies south-east of the middle, under the city itself from
+# the North Palace to Kom el-Nana. The bay lies 45 to 90 m up and the desert plateau behind its cliffs about 200 m.
+AMARNA = City("amarna", 27.6840, 30.8800, first=-1999, base=50.0, fine=(1900.0, -4000.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

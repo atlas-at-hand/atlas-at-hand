@@ -770,6 +770,41 @@ describe('shapes', () => {
     expect(highest({ kind: 'lying', length: 10 })).toBeLessThan(4);
   });
 
+  it('builds the shapes of Amarna: temples without a roof, their tables, and low walls where the city stood', () => {
+    const corners = (shape: Shape) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      return out.count;
+    };
+    const temple: Shape = { kind: 'akhet', form: 'sunlit', width: 32, depth: 205, height: 6.5, courts: 7, porch: true, masts: 5 };
+    // The poles before the first gate stand higher than the gate, and the gate higher than the walls.
+    expect(highest(temple)).toBeGreaterThan(12);
+    expect(highest(temple)).toBeLessThan(6.5 * 2.1);
+    expect(highest(temple, 'ruin')).toBeLessThan(1);
+    // New blocks show the plan today, and columns that were put up again stand over them.
+    expect(highest(temple, 'floor')).toBeLessThan(1);
+    expect(highest({ ...temple, courts: 2, height: 8.5, columns: 2 }, 'floor')).toBeGreaterThan(7);
+    for (const shape of [
+      { kind: 'akhet', form: 'altars', width: 80, depth: 52, height: 1, gap: 5, stair: true }, { kind: 'akhet', form: 'bridge', width: 62, depth: 9, height: 11 },
+      { kind: 'akhet', form: 'estate', width: 58, depth: 52, height: 5.8, house: [19, 18], silos: 4, shrine: true }, { kind: 'akhet', form: 'village', width: 69, depth: 69, height: 4.4, rows: 6 },
+      { kind: 'akhet', form: 'dais', width: 34, depth: 34, height: 1.8, ramps: 2, kiosk: true }, { kind: 'akhet', form: 'stores', width: 74, depth: 62, height: 3.6, rows: 3 },
+      { kind: 'akhet', form: 'offices', width: 62, depth: 148, height: 4, rows: 4 },
+    ] as Extract<Shape, { kind: 'akhet' }>[]) {
+      const whole = highest(shape);
+      expect(whole, shape.form).toBeGreaterThan(shape.height * 0.9);
+      expect(highest(shape, 'ruin'), shape.form).toBeLessThan(whole * 0.75);
+    }
+    // Graves lie on the slope under them.
+    const field: Shape = { kind: 'akhet', form: 'graves', width: 40, depth: 200, height: 0.6, count: 200 };
+    expect(highest({ ...field, relief: [[0, 0], [5, 5], [10, 10]] })).toBeGreaterThan(9);
+    expect(highest(field)).toBeLessThan(2);
+    // Powder took a stela, but not the cliff around it.
+    const stela: Shape = { kind: 'akhet', form: 'stela', width: 3, depth: 6, height: 4.4, statues: 1 };
+    expect(corners({ ...stela, lost: true })).toBeLessThan(corners(stela));
+    expect(highest({ ...stela, lost: true })).toBeGreaterThan(4);
+    expect(corners({ kind: 'akhet', form: 'graves', width: 80, depth: 330, height: 0.6, count: 600 })).toBeGreaterThan(600 * 20);
+  });
+
   it('sets the gifts of Delphi on their shafts, and leaves a stump of them', () => {
     expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3 })).toBeCloseTo(12.45, 0);
     expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3, stump: 1.1 }, 'ruin')).toBeLessThan(2);
