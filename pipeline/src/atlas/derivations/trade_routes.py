@@ -67,6 +67,8 @@ class Leg(Strict):
     stops: list[Id | Point] = []
     # In place of stops: a river of content/shores, whose course changes with time.
     arm: Text | None = None
+    # A way over water that is land today, where no way by sea can be found: the line runs straight from stop to stop.
+    straight: bool = False
 
     @model_validator(mode="after")
     def _in_order(self) -> "Leg":
@@ -75,6 +77,8 @@ class Leg(Strict):
             raise ValueError("periods must follow each other in time")
         if self.arm is not None and (self.stops or self.way != "river"):
             raise ValueError("an arm is a river, and has no stops")
+        if self.straight and self.way != "sea":
+            raise ValueError("only a way by sea can be straight")
         if self.arm is None and len(self.stops) < 2:
             raise ValueError("a leg has at least 2 stops, or an arm")
         return self
@@ -193,8 +197,8 @@ def course(leg: Leg, places: dict[str, Place]) -> way.Line:
     if leg.arm is not None:
         return shores.arm(leg.arm)
     points = stops(leg, places)
-    if leg.way == "canal":
-        # The rivers of the map have no canals, so one runs from stop to stop.
+    if leg.way == "canal" or leg.straight:
+        # The rivers of the map have no canals, so one runs from stop to stop. So does a way over a sea that is gone.
         return way.smooth(points, 0.0)
     key = hashlib.sha256(json.dumps([CODE, _ground(), _riverbeds() if leg.way == "river" else None, leg.way, points, [isinstance(stop, str) for stop in leg.stops]]).encode()).hexdigest()[:20]
     kept = data_dir() / "derived" / SOURCE_ID / f"{key}.json"
@@ -300,6 +304,8 @@ def misplaced(route: Route, places: dict[str, Place]) -> list[str]:
     """Stops on the wrong side of the coast, by more than a port does."""
     wet, out = way.water(), []
     for leg in route.legs:
+        if leg.straight:
+            continue
         for stop, (lon, lat) in zip(leg.stops, stops(leg, places)):
             r, c, reach = int((90 - lat) * way.PARTS), int((lon + 180) * way.PARTS), 12
             near = wet[max(0, r - reach):r + reach + 1, max(0, c - reach):c + reach + 1]

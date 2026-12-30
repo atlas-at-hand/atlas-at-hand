@@ -555,15 +555,19 @@ class Shores:
 
 def needed(frames: dict[int, np.ndarray], keep: set[int]) -> list[int]:
     """The years whose frames the map needs, since those around them do not give the same water. The ones to `keep` stay."""
-    years = sorted(frames)
-    for year in sorted(frames)[1:-1]:
-        if year in keep:
-            continue
-        i = years.index(year)
-        before, after = years[i - 1], years[i + 1]
+    every = sorted(frames)
+    years = list(every)
+
+    def given(year: int, before: int, after: int) -> bool:
         part = (year - before) / (after - before)
         mean = frames[before] * (1 - part) + frames[after] * part
-        if ((mean > 0) != (frames[year] > 0)).mean() < SAME:
+        return ((mean > 0) != (frames[year] > 0)).mean() < SAME
+
+    for year in every[1:-1]:
+        i = years.index(year)
+        before, after = years[i - 1], years[i + 1]
+        # The years left out before this one lean on the same two.
+        if year not in keep and all(given(other, before, after) for other in every if before < other < after):
             years.remove(year)
     return years
 
