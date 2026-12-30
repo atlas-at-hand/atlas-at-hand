@@ -1,6 +1,6 @@
 # Thessaloniki
 
-Thessaloniki from the village on the mound of Toumba about 2000 BCE, through Cassander's foundation in about 315 BCE, to today: `uv run atlas derive thessaloniki`, after fetching `openstreetmap-greece-2026`, `copernicus-dem-glo-30` and `ghs-built-s-r2023a`.
+Thessaloniki from the village on the mound of Toumba about 1300 BCE, through Cassander's foundation in about 315 BCE, to today: `uv run atlas derive thessaloniki`, after fetching `openstreetmap-greece-2026`, `copernicus-dem-glo-30` and `ghs-built-s-r2023a`.
 
 The middle lies south-east of the old town, so that Toumba, Karabournaki, Therme, the hills of Chortiatis, Sindos and the plain that the rivers made in the west are inside the square.
 

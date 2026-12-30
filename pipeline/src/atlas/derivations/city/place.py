@@ -631,7 +631,7 @@ SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
 # Between the walled city and Kalamaria, so that the port, the old town up to the Heptapyrgion, Toumba and the cape of Karabournaki lie on the finer
 # ground in the middle, and Oraiokastro, the hill forts, Pylaia, Panorama, the fields toward the Axios in the west and the airport at Mikra, 11 km to the
 # south, on the rest. The story begins with the village on the mound of Toumba.
-THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1999)
+THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
