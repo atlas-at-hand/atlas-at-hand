@@ -88,6 +88,12 @@ sources:
     url: https://www.musee-armee.fr/ExpositionAlgerie/pdf/pdf-the-total-conquest-of-algeria.pdf
   - title: "Algeria: colonial rule (Britannica)"
     url: https://www.britannica.com/place/Algeria/Colonial-rule
+  - title: "Charles Henry Churchill, The Life of Abdel Kader, written from his own dictation (1867)"
+    url: https://archive.org/details/lifeofabdelkader00churuoft
+  - title: Enfumades d’Algérie (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Enfumades_d%27Alg%C3%A9rie
+  - title: Traité Desmichels (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Trait%C3%A9_Desmichels
   - title: French Algeria (Wikipedia)
     url: https://en.wikipedia.org/wiki/French_Algeria
 steps:
@@ -144,19 +150,17 @@ steps:
         label: Fleet from Toulon
         via: [[2.6, 38.9], [2.75, 37.8], [2.84, 36.8]]
   - title: Abd al-Qadir’s emirate
-    date: 1832–1837
+    date: 1832–1834
     when: "1832-11"
-    borders: "1837-05-30"
+    borders: "1834-02-26"
     countries: [dz]
+    commanders: [abdelkader]
     body:
       - With the beylik of Oran gone, the tribes of the west looked for a leader of their own. In November 1832 the tribes of the plain of Ghriss near Mascara swore allegiance as emir to Abd al-Qadir, the young son of Muhyi al-Din, a sheikh of the Qadiriyya order who had already led them against the French at Oran. He called for jihad, collected taxes in the name of Islam and imposed his authority on tribes and towns that resisted him. In February 1834 the French commander at Oran, General Desmichels, signed a treaty with him that in the Arabic text recognised him as ruler of the west outside the French towns.
-      - The peace did not last. On 28 June 1835 Abd al-Qadir’s horsemen caught General Trézel’s column in the marshes of the Macta and killed about 500 of its men. Marshal Clauzel answered by burning Mascara, Abd al-Qadir’s capital, in December 1835 and occupying Tlemcen in January 1836, and on 6 July 1836 General Thomas-Robert Bugeaud defeated the emir on the Sikkak river, after which Abd al-Qadir avoided pitched battles. France, which wanted its hands free against Constantine, made peace again. By the Treaty of the Tafna, signed on 30 May 1837, Abd al-Qadir acknowledged French sovereignty over Algiers, the Mitidja, Oran, Arzew and Mostaganem and was left to govern the provinces of Oran and Titteri and much of Algiers, about two-thirds of the country.
-      - Abd al-Qadir used the peace to build a state. He divided his lands into provinces under khalifas, raised a small regular army paid from taxes, and built a line of forts and arsenals on the edge of the high plateaus, at Sebdou south of Tlemcen, Saïda, Tagdemt, Taza and Boghar, out of reach of the coast; Tagdemt became his capital after the loss of Mascara. Some tribes, among them the Douair and Zmela who had served the beys, sided with France.
+      - "There were really two treaties. The first, in French and Arabic, spoke of peace, trade and the return of prisoners. The second was in Arabic only, with the general’s seal. It gave the emir the right to buy arms and powder and put the trade of Arzew in his hands. Desmichels did not tell Paris that he had accepted it. When it came out he was recalled, and each side could say that the other had broken its word."
     facts:
       - [Abd al-Qadir proclaimed emir, "November 1832"]
       - [Desmichels treaty, "26 February 1834"]
-      - [Battle of the Macta, "28 June 1835, about 500 French dead"]
-      - [Treaty of the Tafna, "30 May 1837"]
     markers:
       - kind: capital
         side: abd
@@ -164,12 +168,52 @@ steps:
         date: 1832–1835
         text: Abd al-Qadir’s first capital, near the plain where he was proclaimed emir. Clauzel burned it in December 1835.
         lonlat: [0.14, 35.397]
+      - kind: held
+        side: fr
+        name: Oran
+        date: 1831–1837
+        text: The French base in the west, with the allied Douair and Zmela tribes camped around it.
+        lonlat: [-0.633, 35.697]
+        lp: l
+      - kind: event
+        side: abd
+        name: Tlemcen
+        date: "1833"
+        text: The town accepted the emir. The Kouloughli garrison in its citadel, the Mechouar, did not open the gates to him.
+        lonlat: [-1.315, 34.878]
+        lp: b
+    arrows:
+      - side: abd
+        label: Abd al-Qadir, 1833
+        via: [[0.1, 35.37], [-0.4, 35.15], [-0.95, 34.97], [-1.28, 34.89]]
+  - title: The Macta, Mascara and the Sikkak
+    date: June 1835 – July 1836
+    when: "1835-06-28"
+    borders: "1836-07-06"
+    countries: [dz]
+    commanders: [abdelkader]
+    body:
+      - "The peace did not last. General Trézel, the new commander at Oran, took two tribes under French protection that the emir counted as his subjects, and marched out with about 2,500 men. On 28 June 1835 Abd al-Qadir saw that the column was making for the coast by way of the Macta marshes. As he told his biographer Churchill, he had a thousand horsemen each take a foot soldier up behind them, and so got there first. The French army counted 210 dead, other accounts about 500, and some French officers later spoke of far more."
+      - "Marshal Clauzel answered by burning Mascara, Abd al-Qadir’s capital, in December 1835 and occupying Tlemcen in January 1836. The day after the French had left Mascara the emir rode back to its gates alone. Many of his people had run away and now came to him ashamed. On 6 July 1836 General Thomas-Robert Bugeaud defeated him on the Sikkak river, after which he avoided pitched battles where he could."
+    facts:
+      - [Battle of the Macta, "28 June 1835, 210 to about 500 French dead"]
+      - [Mascara burned, "December 1835"]
+      - [Battle of the Sikkak, "6 July 1836, French victory"]
+    markers:
       - kind: battle
         side: abd
         name: Macta
         date: 28 June 1835
         text: Trézel’s column, retreating towards Arzew through the marshes, was routed by Abd al-Qadir’s cavalry.
         lonlat: [-0.153, 35.789]
+        lp: t
+      - kind: taken
+        side: fr
+        name: Mascara
+        date: December 1835
+        text: Clauzel burned the town and left again. The emir was back the next day.
+        lonlat: [0.14, 35.397]
+        lp: r
       - kind: battle
         side: fr
         name: Sikkak
@@ -177,18 +221,6 @@ steps:
         text: Bugeaud’s victory on the river north of Tlemcen. Abd al-Qadir lost more than 1,000 men and turned to raids and harassment.
         lonlat: [-1.362, 35.08]
         lp: b
-      - kind: treaty
-        name: Treaty of the Tafna
-        date: 30 May 1837
-        text: Signed by Bugeaud and Abd al-Qadir near the mouth of the Tafna. It left the emir most of the interior of western and central Algeria.
-        lonlat: [-1.47, 35.28]
-        lp: l
-      - kind: capital
-        side: abd
-        name: Tagdemt
-        date: 1836–1841
-        text: Abd al-Qadir’s fortified capital near Tiaret, with an arsenal, a mint and workshops.
-        lonlat: [1.22, 35.36]
       - kind: held
         side: fr
         name: Oran
@@ -197,9 +229,57 @@ steps:
         lonlat: [-0.633, 35.697]
         lp: l
     arrows:
+      - side: abd
+        label: Abd al-Qadir
+        phase: 1
+        via: [[-0.02, 35.52], [-0.03, 35.65], [-0.12, 35.76]]
       - side: fr
         label: Clauzel, December 1835
+        phase: 2
         via: [[-0.633, 35.697], [-0.3, 35.6], [0.14, 35.397]]
+      - side: fr
+        label: Bugeaud, 1836
+        phase: 3
+        via: [[-1.45, 35.29], [-1.45, 35.18], [-1.38, 35.1]]
+  - title: The Treaty of the Tafna and the emir’s state
+    date: 1837–1839
+    when: "1837-05-30"
+    borders: "1837-05-30"
+    countries: [dz]
+    commanders: [abdelkader]
+    body:
+      - "France, which wanted its hands free against Constantine, made peace again. By the Treaty of the Tafna, signed on 30 May 1837, Abd al-Qadir was left to govern the provinces of Oran and Titteri and much of Algiers, about two-thirds of the country. France kept Algiers with the Mitidja, Oran, Arzew and Mostaganem."
+      - "The two sides had not signed the same words. In the French text the emir “recognises the sovereignty of France in Africa”. The Arabic says only that he is aware of the power of France there. The French text gave France the land up to the Oued Keddara “and beyond”. The Arabic word was fawq, above. Take any twenty Arabs, the emir wrote to the governor, and ask them if it can mean beyond. His letters from before the treaty show that he had refused to be a vassal, and the historian James McDougall concludes that Bugeaud knew it. Bugeaud also made secret promises that he had no right to make, among them 3,000 rifles."
+      - Abd al-Qadir used the peace to build a state. He divided his lands into provinces under khalifas, raised a small regular army paid from taxes, and built a line of forts and arsenals on the edge of the high plateaus, at Sebdou south of Tlemcen, Saïda, Tagdemt, Taza and Boghar, out of reach of the coast; Tagdemt became his capital after the loss of Mascara. Some tribes, among them the Douair and Zmela who had served the beys, sided with France.
+      - "Not every Muslim wanted him as ruler. The head of the Tijaniyya order at Aïn Madhi, on the edge of the desert, ignored his letters. In June 1838 the emir marched there with some 9,000 men and besieged the little fortress until November. Then its people left under a treaty, and he had the walls pulled down."
+    facts:
+      - [Treaty of the Tafna, "30 May 1837"]
+      - [The two texts, "“recognises the sovereignty” (French), “is aware of the power” (Arabic)"]
+      - [Siege of Aïn Madhi, "June – November 1838"]
+    markers:
+      - kind: treaty
+        name: Treaty of the Tafna
+        date: 30 May 1837
+        text: Signed by Bugeaud and Abd al-Qadir near the mouth of the Tafna. It left the emir most of the interior of western and central Algeria.
+        lonlat: [-1.47, 35.28]
+        lp: t
+      - kind: capital
+        side: abd
+        name: Tagdemt
+        date: 1836–1841
+        text: Abd al-Qadir’s fortified capital near Tiaret, with an arsenal, a mint and workshops.
+        lonlat: [1.22, 35.36]
+      - kind: siege
+        side: abd
+        name: Aïn Madhi
+        date: June – November 1838
+        text: The fortress of the Tijaniyya order, besieged by the emir and then razed.
+        lonlat: [2.30, 33.794]
+        lp: r
+    arrows:
+      - side: abd
+        label: Abd al-Qadir, 1838
+        via: [[1.25, 35.3], [1.6, 34.8], [2.05, 34.25], [2.28, 33.86]]
     areas:
       - style: occupied
         side: abd
@@ -258,6 +338,7 @@ steps:
     when: "1839-11"
     borders: "1843-05-16"
     countries: [dz]
+    commanders: [abdelkader]
     body:
       - Abd al-Qadir answered the march through the Iron Gates by declaring war in November 1839. His horsemen swept into the Mitidja plain behind Algiers, burning the new settler farms and killing settlers, and the French were thrown back on the coast. In February 1841 Bugeaud returned as governor-general with a new method. The army in Algeria grew to more than 100,000 men, about a third of the French army. Instead of heavy columns tied to roads and forts, light columns moved fast across the country in all seasons, and the razzia, the raid on a tribe’s food and wealth, became the main weapon. Troops burned harvests and villages, cut down orchards, seized herds and took women and children as hostages until tribes submitted.
       - In 1841 the French took and destroyed Abd al-Qadir’s fortified towns, Tagdemt in May, Mascara, Boghar, Taza and Saïda, and in 1842 they occupied Tlemcen. Many tribes that could not survive the loss of their crops and animals went over to France. Abd al-Qadir kept the war going from his smala, a moving capital of tents with his family, treasury, officials and the families of his followers, which by some accounts held tens of thousands of people.
@@ -311,20 +392,18 @@ steps:
         label: Aumale
         phase: 3
         via: [[2.75, 36.26], [2.75, 35.6], [2.31, 34.9]]
-  - title: Isly, the caves of the Dahra and Abd al-Qadir’s surrender
-    date: 1844 – December 1847
+  - title: Isly
+    date: 1844
     when: "1844-08-14"
-    borders: "1847-12-23"
+    borders: "1844-09-10"
     countries: [dz, ma]
+    commanders: [abdelkader]
     body:
       - Abd al-Qadir’s raids from Morocco and clashes on the undefined border drew Morocco into the war. On 14 August 1844 Bugeaud, with about 11,000 men, routed a much larger Moroccan army under the sultan’s son on the Isly river near Oujda, while the French navy bombarded Tangier and Mogador. By the Treaty of Tangier in September 1844 the sultan agreed to outlaw Abd al-Qadir.
-      - In April 1845 a new leader, Muhammad ibn Abdallah, called Bou Maza (“the man with the goat”), raised the tribes of the Dahra and the Ouarsenis. In June 1845 the Ouled Riah, driven from their villages by Colonel Aimable Pélissier’s column, took refuge with their families and animals in caves of the Dahra near Nekmaria. When they refused to come out, Pélissier had fires lit at the entrances on 18–19 June; estimates of the dead, men, women and children, range from about 500 to more than 1,000. The news caused an outcry in Paris, but Bugeaud defended Pélissier, and other columns walled up or smoked out caves in the same years.
-      - Abd al-Qadir returned in September 1845. Near the marabout of Sidi Brahim he destroyed the column of Lieutenant-Colonel de Montagnac, about 450 men, on 23–26 September, and for months he raided across western and central Algeria as far as Kabylia. But the tribes were exhausted, the Moroccan sultan turned his troops against him in 1847, and on 23 December 1847, cornered near the border, he surrendered to General Lamoricière at Sidi Brahim, on the promise that he could go to Alexandria or Acre. France broke the promise and held him in France until Louis-Napoléon Bonaparte, soon to be Napoleon III, freed him in October 1852. He settled in Damascus, where in 1860 he sheltered thousands of Christians during the riots, and died there in 1883.
+      - "The emir was near with a few hundred horsemen but took no part in the battle. By the account of his side he had warned the sultan’s son against a heavy camp full of tents and baggage on open ground, and nobody had listened."
     facts:
       - [Battle of Isly, "14 August 1844"]
-      - [Caves of the Dahra, "18–19 June 1845, about 500 to more than 1,000 dead"]
-      - [Battle of Sidi Brahim, "23–26 September 1845"]
-      - [Abd al-Qadir surrenders, "23 December 1847"]
+      - [Treaty of Tangier, "10 September 1844"]
     markers:
       - kind: battle
         side: fr
@@ -333,12 +412,54 @@ steps:
         text: Bugeaud’s army broke the Moroccan cavalry and took its camp. The Franco-Moroccan War ended a month later.
         lonlat: [-1.93, 34.69]
         lp: b
+    arrows:
+      - side: fr
+        label: Bugeaud
+        via: [[-1.6, 34.8], [-1.75, 34.73], [-1.9, 34.69]]
+  - title: The caves of the Dahra
+    date: June 1844 – August 1845
+    when: "1845-06-18"
+    borders: "1845-06-19"
+    countries: [dz]
+    body:
+      - "In April 1845 a new leader, Muhammad ibn Abdallah, called Bou Maza (“the man with the goat”), raised the tribes of the Dahra and the Ouarsenis. French columns went from village to village burning them. People had always hidden in the caves of these hills when soldiers came. In June 1844 General Cavaignac had already had a fire lit at the mouth of a cave where people of the Sbéha had fled, after shots from inside had killed one of his officers. “If these scoundrels withdraw into their caves, do as Cavaignac did,” Bugeaud told his officers. “Smoke them out like foxes.”"
+      - "On 18 June 1845 the Ouled Riah, driven from their villages by Colonel Aimable Pélissier’s column, went into the caves near Nekmaria with their families and their animals. They would come out if the soldiers went away. Pélissier had fires lit at the entrances and kept burning through the night. A soldier wrote home that he had heard the groans of men, women and children. In the morning he saw a man dead on his knees with his hand round the horn of an ox. He had tried to keep it off a woman who held a child in her arms. The soldier writes that 760 bodies were counted. The official report said 500, and a Spanish officer about a thousand."
+      - "In August Colonel de Saint-Arnaud found about 500 people in another cave near Aïn Merane and had every opening closed. He boasted of it in a letter to his brother. “Nobody but me knows that there are 500 brigands under there,” he wrote. A newspaper report on the Ouled Riah was read out in the Chamber of Peers in Paris and caused an outcry, and the minister of war said that he could not justify the deed. Bugeaud defended it, and Pélissier was made a general and later a marshal of France."
+    facts:
+      - [Caves near Nekmaria, "18–19 June 1845, about 500 to more than 1,000 dead"]
+      - [The cave of the Sbéha, "June 1844, number of dead unknown"]
+      - [The closed cave, "August 1845, about 500 dead by Saint-Arnaud’s own account"]
+    markers:
       - kind: event
         side: fr
         name: Caves of the Dahra
         date: 18–19 June 1845
         text: Pélissier’s troops lit fires at the mouths of the caves where the Ouled Riah had taken refuge between Nekmaria and Achaacha. Nearly all inside died.
         lonlat: [0.6, 36.15]
+      - kind: event
+        side: fr
+        name: Aïn Merane
+        date: 8–12 August 1845
+        text: Saint-Arnaud had about 500 people walled up in a cave (marker approximate).
+        lonlat: [0.97, 36.16]
+        lp: r
+    arrows:
+      - side: fr
+        label: Pélissier
+        via: [[1.33, 36.17], [1.05, 36.25], [0.8, 36.22], [0.63, 36.16]]
+  - title: Sidi Brahim and the last ride
+    date: September 1845 – July 1846
+    when: "1845-09-23"
+    borders: "1845-09-26"
+    countries: [dz, ma]
+    commanders: [abdelkader]
+    body:
+      - "Abd al-Qadir returned in September 1845. Near the marabout of Sidi Brahim he destroyed the column of Lieutenant-Colonel de Montagnac, about 450 men, on 23–26 September. A few days later 200 more soldiers gave themselves up near Aïn Témouchent without a fight. For months he raided across western and central Algeria as far as Kabylia, with several French columns behind him. They almost had him near Tiaret in December."
+      - "His prisoners, about 300 men, were kept in his camp on the Moulouya in Morocco. He offered to exchange them, and Bugeaud did not answer. On the night of 24 April 1846, while the emir was hundreds of kilometres away, nearly all of them were killed. One of his lieutenants had given the order. The French held the emir guilty. He said that he had known nothing of it, but in a letter to the king he took the matter on himself, and he blamed the French for refusing every exchange. In July he was back in the camp, and the last eleven prisoners were let go for a ransom."
+    facts:
+      - [Battle of Sidi Brahim, "23–26 September 1845"]
+      - [Prisoners killed, "24 April 1846, nearly 300 men"]
+    markers:
       - kind: battle
         side: abd
         name: Sidi Brahim
@@ -346,6 +467,38 @@ steps:
         text: Montagnac’s column was overwhelmed; about 80 chasseurs held out in the marabout for three days before breaking out, and few of them reached Nemours (Ghazaouet).
         lonlat: [-1.878, 35.01]
         lp: b
+      - kind: event
+        side: abd
+        name: The camp on the Moulouya
+        date: 1845–1847
+        text: The emir’s followers lived here in Morocco, and the French prisoners were killed here (marker approximate).
+        lonlat: [-2.45, 34.95]
+        lp: l
+      - kind: event
+        side: abd
+        name: Aïn Témouchent
+        date: 27 September 1845
+        text: Some 200 French soldiers surrendered near here.
+        lonlat: [-1.14, 35.30]
+        lp: t
+    arrows:
+      - side: abd
+        label: Abd al-Qadir, 1845–1846
+        via: [[-1.75, 34.85], [-0.3, 35.0], [1.5, 35.4], [3.6, 36.1]]
+  - title: The emir’s surrender
+    date: December 1847
+    when: "1847-12-21"
+    borders: "1847-12-23"
+    countries: [dz, ma]
+    commanders: [abdelkader]
+    body:
+      - "The tribes were exhausted, and in 1847 the Moroccan sultan turned his troops against the emir. In December a large Moroccan army came upon his camp of about 5,000 people at Agueddin by the Moulouya. He held it off with his last horsemen until everyone was across the river. On the night of 21 December, in pouring rain, they crossed the Kis into Algeria. He was free to ride into the desert, but the women, the children and the wounded could not have come with him."
+      - "He asked his men, and they left it to him. He would a thousand times rather trust those who had fought him, he said, than the man who had betrayed him. The rain ruined the paper, so he sent the French general Lamoricière only his seal, and the general sent back his own sword as a pledge. On 23 December 1847 Abd al-Qadir surrendered at Sidi Brahim, on the written promise that he and his family would be taken to Alexandria or Acre. He prayed for an hour in the marabout before he rode on with the French. France broke the promise."
+    facts:
+      - [Crossing of the Kis, "21 December 1847"]
+      - [Abd al-Qadir surrenders, "23 December 1847"]
+      - [Promised him, "a passage to Alexandria or Acre"]
+    markers:
       - kind: treaty
         side: fr
         name: Surrender of Abd al-Qadir
@@ -353,13 +506,22 @@ steps:
         text: Abd al-Qadir gave himself up to Lamoricière near Sidi Brahim and the next day formally to the Duke of Aumale at Nemours (Ghazaouet).
         lonlat: [-1.86, 35.094]
         lp: t
+      - kind: battle
+        side: abd
+        name: Agueddin
+        date: December 1847
+        text: The emir held back the sultan’s army while his people crossed the Moulouya (marker approximate).
+        lonlat: [-2.42, 35.0]
+        lp: l
     arrows:
+      - side: ma
+        label: Moroccan army
+        phase: 1
+        via: [[-3.0, 34.95], [-2.75, 34.97], [-2.5, 35.0]]
       - side: abd
-        label: Abd al-Qadir, 1845–1846
-        via: [[-1.75, 34.85], [-0.3, 35.0], [1.5, 35.4], [3.6, 36.1]]
-      - side: fr
-        label: Bugeaud
-        via: [[-1.6, 34.8], [-1.75, 34.73], [-1.9, 34.69]]
+        label: Abd al-Qadir
+        phase: 2
+        via: [[-2.38, 35.0], [-2.2, 35.03], [-2.03, 34.98], [-1.9, 35.05]]
   - title: The oases and the mountains
     date: 1848–1857
     when: "1849-07"
