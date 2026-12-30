@@ -152,7 +152,11 @@ BY-SA 4.0, and each names its sources.
 
 The shores and river arms through time (`shores/`) are the project's own, CC BY-SA
 4.0, measured by hand off the published maps that `content/shores/` names, for
-the Nile delta mostly those of Stanley and Warne (1998). Today's coast, lakes and
+the Nile delta mostly those of Stanley and Warne (1998). Those of the Rhine delta
+are adapted from the palaeogeographic maps of the Atlas of the Holocene
+Netherlands, version 2.1, by P. Vos, M. van der Meulen, H. Weerts and J.
+Bazelmans, © Rijksdienst voor het Cultureel Erfgoed, TNO and Deltares, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 

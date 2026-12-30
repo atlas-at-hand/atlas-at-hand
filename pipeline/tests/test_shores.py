@@ -8,7 +8,7 @@ import shapely
 from pydantic import ValidationError
 
 from atlas import grids
-from atlas.derivations import shores
+from atlas.derivations import shore_maps, shores
 from atlas.handwritten import NOW
 from atlas.paths import SOURCES_DIR
 from atlas.sources import load_source, publication_blockers
@@ -45,7 +45,7 @@ def land(made: shores.Shores, year: int, lon: float, lat: float) -> float:
 
 def test_content_is_sound():
     found = shores.regions()
-    assert "nile-delta" in [region.id for region in found]
+    assert {"nile-delta", "rhine-delta"} <= {region.id for region in found}
     for region in found:
         blocked = [source for source in region.openstreetmap if publication_blockers(load_source(SOURCES_DIR / f"{source}.yaml"))]
         assert not blocked and all((SOURCES_DIR / f"{source}.lock.json").exists() for source in region.openstreetmap)
@@ -203,6 +203,67 @@ def test_a_trade_route_may_follow_an_arm(data, monkeypatch):
     with pytest.raises(ValueError, match="no river"):
         shores.arm("No arm")
     shores.arm.cache_clear()
+
+
+def box(west: float, south: float, east: float, north: float) -> list[tuple[float, float]]:
+    return [(west, south), (east, south), (east, north), (west, north)]
+
+
+@pytest.fixture
+def maps(monkeypatch):
+    """Two maps of the made-up region with the sea in the north. The later one has a gulf, and a dry lake with its bed."""
+    old = [shapely.box(30, 31.5, 32, 32), shapely.box(30.95, 30.95, 31.05, 31.05)]
+    monkeypatch.setitem(shore_maps.MAPS, "old", lambda grid, today: shore_maps.broad(grid.mask(old), grid))
+    monkeypatch.setitem(shore_maps.MAPS, "new", lambda grid, today: grid.mask([old[0], shapely.box(30.2, 31, 30.6, 31.6)]))
+    monkeypatch.setitem(shore_maps.BEDS, "new", lambda grid, today: grid.mask([shapely.box(30.8, 30.8, 31.2, 31.2)]))
+    return [{"year": 1000, "map": "old"}, {"year": 1900, "map": "new"}]
+
+
+def test_a_place_changes_at_once_between_two_maps(data, maps):
+    flood = {"name": "Gulf", "year": 1500, "area": box(30.1, 30.9, 30.7, 31.5)}
+    made = shores.Shores(region(coasts=maps, waters=[], changes=[flood]), data)
+    assert land(made, 1499, 30.4, 31.2) > 0 > land(made, 1500, 30.4, 31.2)
+    slow = shores.Shores(region(coasts=maps, waters=[]), data)
+    assert land(slow, 1500, 30.4, 31.05) > 0 > land(slow, 1900, 30.4, 31.05)
+
+
+def test_a_lake_grows_until_it_is_drained(data, maps):
+    lake = {"name": "Lake", "year": 1600, "drained": True, "area": box(30.75, 30.75, 31.25, 31.25)}
+    edge = (31.15, 31)
+    made = shores.Shores(region(coasts=maps, waters=[], changes=[lake]), data)
+    assert land(made, 1000, *edge) > 0 and land(made, 1200, *edge) > 0 > land(made, 1599, *edge)
+    assert land(made, 1599, 31, 31) < 0 < land(made, 1600, 31, 31)
+    early = shores.Shores(region(coasts=maps, waters=[], changes=[{**lake, "full": 1100}]), data)
+    assert land(early, 1100, *edge) < 0
+
+
+def test_a_dam_is_land_across_the_water(data, maps):
+    dam = {"name": "Dam", "year": 1700, "line": [[30, 31.75], [32, 31.75]]}
+    made = shores.Shores(region(coasts=maps, waters=[], dams=[dam]), data)
+    assert land(made, 1699, 31, 31.75) < 0 < land(made, 1700, 31, 31.75)
+    assert land(made, 1700, 31, 31.9) < 0 and land(made, 1700, 31, 31.6) < 0
+
+
+@pytest.mark.parametrize("changes", [
+    {"changes": [{"name": "Early", "year": 900, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "No bed", "year": 1950, "drained": True, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "Full too late", "year": 1500, "full": 1600, "drained": True, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "Full too early", "year": 1500, "full": 900, "drained": True, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "Not a lake", "year": 1500, "full": 1200, "area": box(30, 30, 31, 31)}]},
+    {"dams": [{"name": "Too early", "year": 1000, "line": [[30, 31], [31, 31]]}]},
+])
+def test_faults_of_changes_are_found(maps, changes):
+    coasts = [*maps, {"year": 2000, "map": "today"}]
+    region(coasts=coasts)
+    with pytest.raises(ValidationError):
+        region(coasts=coasts, **changes)
+
+
+def test_the_files_count_only_on_the_ground_they_know(data):
+    made = shores.Shores(region(known=box(30, 30, 31, 32)), data)
+    counts = made.counts(1000)
+    middle = counts.shape[0] // 2
+    assert counts[middle, round(0.5 * shores.PARTS)] == 1 and counts[middle, round(1.5 * shores.PARTS)] == 0
 
 
 def test_an_estimated_way_stays_out_of_the_water_of_its_time():

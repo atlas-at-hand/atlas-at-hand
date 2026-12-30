@@ -827,3 +827,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
+
+### rce-paleogeography-2.1
+
+- The service of the RCE gives each map as one GeoJSON. It stops answering when several are asked for at once, so fetch one at a time.
+- Each of its layers of watercourses holds those of all dates, so one is enough. They have no names.
+- The class `getijdenzone` is ground that the tide covers. The map of 1850 shows the Haarlemmermeer dry, which it was from 1852. The older maps have the ground of the later polders as land or water of their time, and `droogmakerij` only from 1850 on.

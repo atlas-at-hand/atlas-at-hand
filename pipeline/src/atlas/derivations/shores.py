@@ -168,6 +168,14 @@ class Change(Strict):
     area: Ring
     # A lake that grew until people drained it, whose bed the next coast's map shows.
     drained: bool = False
+    # The year by which that lake was at its largest, if long before the change.
+    full: Year | None = None
+
+    @model_validator(mode="after")
+    def _lake(self) -> Change:
+        if self.full is not None and not (self.drained and self.full < self.year):
+            raise ValueError("only a drained lake was full in a year before the change")
+        return self
 
 
 class Dam(Strict):
@@ -211,6 +219,8 @@ class Region(Strict):
                 raise ValueError(f"{change.name} has no coast before or after it")
             if change.drained and self.after(change.year).map not in shore_maps.BEDS:
                 raise ValueError(f"the coast after {change.name} shows no beds of drained lakes")
+            if change.full is not None and change.full <= self.coasts[self.coasts.index(self.after(change.year)) - 1].year:
+                raise ValueError(f"{change.name} was full before the coast it grew from")
         if any(dam.year <= self.coasts[0].year for dam in self.dams):
             raise ValueError("a dam comes after the first coast")
         return self
@@ -221,8 +231,8 @@ class Region(Strict):
 
     @property
     def sudden(self) -> set[int]:
-        """The years on both sides of a change."""
-        return {year for made in (*self.changes, *self.dams) for year in (made.year - 1, made.year)}
+        """The years on both sides of a change, and those in which a lake was at its largest."""
+        return {year for made in (*self.changes, *self.dams) for year in (made.year - 1, made.year)} | {c.full for c in self.changes if c.full is not None}
 
     @property
     def behind(self) -> list[Side]:
@@ -322,7 +332,7 @@ def _read_today(region: Region, data: Path) -> str:
     wanted = _wanted(region)
     coast, lakes, rivers = [], [], {name: [] for name in wanted["rivers"]}
     for sha256 in wanted["files"]:
-        for feature in osm.read(raw_path(data, sha256), region.box):
+        for feature in osm.read(raw_path(data, sha256), region.box, ("natural", "waterway")):
             kind, line = feature.shape.geom_type, feature.tags
             if line.get("natural") == "coastline" and kind == "LineString":
                 coast.append(feature.shape)

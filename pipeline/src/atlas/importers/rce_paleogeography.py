@@ -32,6 +32,9 @@ WATER = ("buitenwater", "getijdenzone", "wad", "geul", "binnenwater")
 # Beds of lakes that were pumped dry.
 DRAINED = ("droogmakerij",)
 
+# West, south, east and north of the maps, in metres. Beyond them in the west and north lies the North Sea.
+SHEET = (12_784, 305_000, 282_500, 620_000)
+
 
 def to_globe(shape: shapely.Geometry) -> shapely.Geometry:
     """A shape in longitude and latitude."""
