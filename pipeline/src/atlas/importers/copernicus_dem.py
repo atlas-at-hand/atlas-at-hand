@@ -1,4 +1,4 @@
-"""Heights around Istanbul, Athens, Cairo and the capitals still to come, every second of arc (Copernicus DEM GLO-30).
+"""Heights around the cities and under battlefields, every second of arc (Copernicus DEM GLO-30).
 
 It is a model of the surface, with roofs and treetops. Quirks are in the source-import skill.
 """
@@ -129,7 +129,16 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N37_00_W122", "N37_00_W123",  # San Francisco
          "N39_00_E027",  # Pergamon
          "S11_00_W078",  # Caral
-         "N16_00_E033", "N17_00_E033")  # Meroe
+         "N16_00_E033", "N17_00_E033",  # Meroe
+         # Battlefields (derivations/battlegrounds.py)
+         "N49_00_E016",  # Austerlitz
+         "N55_00_E035",  # Borodino
+         "N38_00_E020", "N38_00_E021",  # Lepanto
+         "N36_00_E008",  # Zama
+         "N52_00_E007", "N52_00_E008",  # Kalkriese
+         "N32_00_E035",  # Hattin and Ain Jalut
+         "N29_00_E113", "N29_00_E114", "N30_00_E113", "N30_00_E114",  # Red Cliffs
+         "N34_00_E126")  # Myeongnyang
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

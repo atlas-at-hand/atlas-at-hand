@@ -113,6 +113,8 @@ it('tells the routes that somebody told of from those that are guessed', () => {
   expect(routes({ units: [], people: [walker] }, 0, 10)).toEqual({ guessed: [walker.name], told: [] });
   expect(routes({ units: [], people: [walker] }, 5, 25)).toEqual({ guessed: [walker.name], told: [walker.name] });
   expect(routes({ units: [], people: [{ ...walker, events: [{ m: 0, kind: 'leaves' }] }] }, 0, 10)).toEqual({ guessed: [], told: [] });
+  // A fire spreads, but takes no route.
+  expect(routes({ units: [unit, { ...unit, name: 'Fire', looks: 'fire' }], people: [] }, 0, 20).guessed).toEqual([unit.name]);
 });
 
 it('follows the corners of a way at an even pace', () => {
@@ -165,6 +167,11 @@ it('draws a voyage in short steps, also over the date line', () => {
 it('draws a journey round the corners of its ways, and knows who told of them', () => {
   const way = wayOf([{ m: 0, at: [0, 0], way: [[0, 0.01]], sure: true }, { m: 20, at: [0.01, 0.01] }, { m: 30, at: [0.02, 0.01] }]);
   expect(way.map(({ m, at, sure }) => [Math.round(m), at.map((part) => Number(part.toFixed(6))), sure])).toEqual([[0, [0, 0], true], [10, [0, 0.01], true], [20, [0.01, 0.01], undefined], [30, [0.02, 0.01], undefined]]);
+});
+
+it('draws no way to where a unit comes back after it was gone', () => {
+  const way = wayOf([{ m: 0, at: [0, 0] }, { m: 10, at: [1, 0], state: 'gone' }, { m: 90, at: [30, 0] }, { m: 100, at: [31, 0] }]);
+  expect(way.map(({ m, gone }) => [m, gone])).toEqual([[0, undefined], [10, true], [90, undefined], [100, undefined]]);
 });
 
 it('tells a journey from a walk through a town', () => {
