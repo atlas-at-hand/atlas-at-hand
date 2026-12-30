@@ -283,19 +283,21 @@ export function shopbridge(out: Solids, { width, depth, height, deck, corridor =
 }
 
 /** Giotto's bell tower: a square of white, green and red marble with eight-sided buttresses, and windows that grow from storey to storey. */
-export function giotto(out: Solids, { side, height }: Of<'giotto'>): void {
+export function giotto(out: Solids, { side, height, built = 4 }: Of<'giotto'>): void {
   const body = side * 0.86;
   // The foot with its reliefs, two storeys of narrow windows and the tall belfry.
   const storeys: [number, number, Surface][] = [
     [-3, 0.27, PANELS], [0.27, 0.45, patterned(PANELS, MATERIAL.recessed, body / 2, height * 0.17)], [0.45, 0.63, patterned(PANELS, MATERIAL.recessed, body / 2, height * 0.17)],
     [0.63, 0.96, patterned(PANELS, MATERIAL.arcade, body / 1.6, height * 0.3)],
   ];
-  for (const [low, high, skin] of storeys) {
+  for (const [low, high, skin] of storeys.slice(0, built)) {
     const z = high * height;
     out.box(0, 0, body, body, low < 0 ? low : low * height, z, skin, null);
     out.box(0, 0, body * 1.03, body * 1.03, z - 0.8, z, WHITE).box(0, 0, body * 1.015, body * 1.015, z - 1.5, z - 0.8, GREEN);
   }
-  for (const [x, y] of rectangle(0, 0, side * 0.84, side * 0.84)) out.prism(eight(x, y, side * 0.2), -3, height * 0.97, WHITE);
+  const stands = built < 4 ? (storeys[built - 1]?.[1] ?? 0) : 0.97;
+  for (const [x, y] of rectangle(0, 0, side * 0.84, side * 0.84)) out.prism(eight(x, y, side * 0.2), -3, height * stands, WHITE);
+  if (built < 4) return;
   out.box(0, 0, side * 1.08, side * 1.08, height * 0.96, height, patterned(WHITE, MATERIAL.arcade, 1.4, height * 0.03), RED);
 }
 

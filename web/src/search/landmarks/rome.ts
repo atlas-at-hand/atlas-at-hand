@@ -2,5 +2,5 @@
 
 export default {
   Rome: 'Roma City of Rome', Colosseum: 'Colosseo Flavian Amphitheatre Coliseum', 'Trevi Fountain': 'Fontana di Trevi',
-  'Saint Peter’s': 'St Peter Vatican San Pietro',
+  'Saint Peter’s': 'St Peter Vatican San Pietro', 'Porta Salaria': 'Salarian Gate',
 } satisfies Record<string, string>;

@@ -34,10 +34,11 @@ def year(tags: dict[str, str], at: shapely.Point) -> int | None:
     return 1969
 
 
-def on_land(streets: list[dict], ages: Waters) -> list[dict]:
-    """The streets, with each piece on made ground from the year after that ground was land. What crosses today's water is a bridge."""
+def on_land(streets: list[dict], ages: Waters, first: int = 1896) -> list[dict]:
+    """The streets, with each piece on made ground from the year after that ground was land, for ground made after the year
+    `first`. What crosses today's water is a bridge."""
     shore = ages.today.buffer(4)
-    made = [(until, shapely.STRtree(shapely.get_parts(shape.difference(shore).buffer(-1).buffer(1)))) for until, shape in ages.ages if until > 1896]
+    made = [(until, shapely.STRtree(shapely.get_parts(shape.difference(shore).buffer(-1).buffer(1)))) for until, shape in ages.ages if until > first]
     out = []
     for road in streets:
         # What is left of the road, taken apart from the newest ground to the oldest.

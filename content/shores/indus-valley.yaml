@@ -1,0 +1,107 @@
+# The Indus from Sukkur to Sehwan and the dry bed of the Hakra and the Nara, from 20,000 BCE to today. README.md says how to write such a file.
+# Places are [longitude, latitude]. The river further south and the shore are in indus-delta.yaml. The region has no sea of its own.
+id: indus-valley
+name: Indus valley around Mohenjo-daro
+box: [67.3, 26.15, 70.0, 28.3]
+sea: [south]
+
+note: >-
+  The Indus flows on a low ridge of its own mud, and now and then it breaks out to a lower bed. In the time of Mohenjo-daro it runs beside the city. Later an
+  arm passes Aror, the capital of Sindh, until the river leaves it for the gap between Rohri and Sukkur, by tradition after an earthquake in 962. East of it lies a
+  dry bed, the Hakra and the Nara. Many have taken it for a great river from the Himalaya, the Sarasvati of the Rigveda. Its sediments
+  tell of a smaller one. Giosan and others (2012) find that no large river from the glaciers flowed there in the last ten thousand years,
+  and that the monsoon alone fed it. Clift and others (2012) find that the Yamuna had left it by 10,000 years ago
+  at the latest, and Singh and others (2017) that the Sutlej left it about 8,000 years ago. The water failed step by step as the rains grew weaker, and by about 900 BCE it no longer reached the Nara. Others hold that floods from the
+  foothills still came down it in the time of the Indus cities. In 1858-59 British engineers led water from the Indus into the Nara again.
+
+method: >-
+  At Mohenjo-daro the river follows the atlas's own city, whose README names its sources. Between there and Sehwan the old course is drawn beside today's, since Giosan
+  and others (2012) find the ridge there stable. The bed past Aror follows the hollows that Haig (1894) describes. The Hakra goes by the places where Giosan and others drilled, and the Nara by today's canal,
+  which uses its bed. Today's river, canal and lakes come from OpenStreetMap.
+uncertainty: >-
+  Away from Mohenjo-daro the courses before 963 may be wrong by 10 to 25 km. Flam (1999) puts the Indus of that time west of the city, and the
+  atlas's city has it to the east. When the arm past Aror began is not known, and 500 BCE is an estimate. The year 962 is a tradition. The end of
+  the Hakra is dated by its sediments to within some centuries. The two lakes are older than the first maps, and only today's outlines are known.
+
+sources:
+  - {title: "Giosan and others (2012), Fluvial landscapes of the Harappan civilization, PNAS 109", url: "https://doi.org/10.1073/pnas.1112743109"}
+  - {title: "Clift and others (2012), U-Pb zircon dating evidence for a Pleistocene Sarasvati River and capture of the Yamuna River, Geology 40 (abstract)", url: "https://doi.org/10.1130/G32840.1"}
+  - {title: "Singh and others (2017), Counter-intuitive influence of Himalayan river morphodynamics on Indus Civilisation urban settlements, Nature Communications 8", url: "https://doi.org/10.1038/s41467-017-01643-9"}
+  - {title: "Flam (1999), The prehistoric Indus river system and the Indus civilization in Sindh, Man and Environment 24(2) (abstract)"}
+  - {title: "Haig (1894), The Indus Delta Country", url: "https://archive.org/details/indusdeltacount01haiggoog"}
+  - {title: "Aror (Wikipedia)", url: "https://en.wikipedia.org/wiki/Aror"}
+  - {title: "Nara Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nara_Canal"}
+  - {title: "Lake Manchar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lake_Manchar"}
+
+attribution: "Courses of the Indus and the Hakra by Atlas at hand (CC BY-SA 4.0), after Giosan and others 2012 and Haig 1894, with © OpenStreetMap contributors (ODbL)"
+openstreetmap: [openstreetmap-pakistan-2026]
+cut_rivers: true
+reconstruction_until: 6800 BCE
+
+# No shore: the sea never came this far.
+coasts:
+  - {year: 2000, today: true}
+
+waters:
+  # In the hollow at the foot of the Kirthar hills. Harappan sites lie on Manchar's banks. In dry years both shrink or dry up, as Manchar did in 1958.
+  - {name: Lake Manchar, shapes: [{year: 4000 BCE, today: true, area: [[67.50, 26.30], [67.50, 26.54], [67.84, 26.54], [67.84, 26.30]]}]}
+  - {name: Hamal Lake, shapes: [{year: 4000 BCE, today: true, area: [[67.54, 27.22], [67.54, 27.60], [67.70, 27.60], [67.70, 27.22]]}]}
+
+rivers:
+  # The bed beside the atlas's Mohenjo-daro.
+  - name: Indus past Mohenjo-daro
+    lines: [[[69.6300, 28.3100], [69.4000, 28.2600], [69.1800, 28.2200], [68.9800, 28.1400], [68.8000, 28.0400], [68.6400, 27.9400], [68.5200, 27.8200], [68.4200, 27.7000],
+            [68.3200, 27.6000], [68.2500, 27.5200], [68.2007, 27.4495], [68.1946, 27.4261], [68.1815, 27.4063], [68.1855, 27.3866], [68.1744, 27.3686], [68.1774, 27.3524],
+            [68.1653, 27.3371], [68.1704, 27.3209], [68.1623, 27.3056], [68.1714, 27.2894], [68.1653, 27.2714], [68.1774, 27.2517], [68.1643, 27.2319], [68.1683, 27.2085],
+            [68.1300, 27.1400], [68.1100, 27.0600], [68.0200, 26.9800], [67.9700, 26.8900], [67.9800, 26.7900], [67.9500, 26.6800], [67.9800, 26.5800], [67.9500, 26.4800],
+            [67.9200, 26.4000], [67.9800, 26.3000], [68.0600, 26.2200], [68.1200, 26.1500]]]
+    periods: [[20000 BCE, 1850 BCE]]
+  # The river has moved a few kilometres east of the ruined city.
+  - name: Indus east of Mohenjo-daro
+    lines: [[[69.6300, 28.3100], [69.4000, 28.2600], [69.1800, 28.2200], [68.9800, 28.1400], [68.8000, 28.0400], [68.6400, 27.9400], [68.5200, 27.8200], [68.4200, 27.7000],
+            [68.3200, 27.6000], [68.2500, 27.5200], [68.2442, 27.4495], [68.2320, 27.4234], [68.2401, 27.3991], [68.2250, 27.3758], [68.2341, 27.3524], [68.2189, 27.3272],
+            [68.2280, 27.3020], [68.2148, 27.2759], [68.2260, 27.2499], [68.2128, 27.2274], [68.2189, 27.2085], [68.1300, 27.1400], [68.1100, 27.0600], [68.0200, 26.9800],
+            [67.9700, 26.8900], [67.9800, 26.7900], [67.9500, 26.6800], [67.9800, 26.5800], [67.9500, 26.4800], [67.9200, 26.4000], [67.9800, 26.3000], [68.0600, 26.2200],
+            [68.1200, 26.1500]]]
+    periods: [[1849 BCE, 700]]
+  # A loop of the river comes back to the mound. Later the main river runs through the gap at Sukkur into the same loop.
+  - name: Indus
+    lines: [[[69.6300, 28.3100], [69.4000, 28.2600], [69.1800, 28.2200], [68.9800, 28.1400], [68.8000, 28.0400], [68.6400, 27.9400], [68.5200, 27.8200], [68.4200, 27.7000],
+            [68.3200, 27.6000], [68.2500, 27.5200], [68.2900, 27.4200], [68.3000, 27.3300], [68.2735, 27.2615], [68.2492, 27.2643], [68.2240, 27.2750], [68.2037, 27.2678],
+            [68.1875, 27.2786], [68.1764, 27.2948], [68.1653, 27.3011], [68.1552, 27.2957], [68.1511, 27.2813], [68.1532, 27.2660], [68.1663, 27.2508], [68.1613, 27.2319],
+            [68.1724, 27.2085], [68.1300, 27.1400], [68.1100, 27.0600], [68.0200, 26.9800], [67.9700, 26.8900], [67.9800, 26.7900], [67.9500, 26.6800], [67.9800, 26.5800],
+            [67.9500, 26.4800], [67.9200, 26.4000], [67.9800, 26.3000], [68.0600, 26.2200], [68.1200, 26.1500]]]
+    periods: [[701, 962]]
+  - name: Indus past Aror
+    lines: [[[69.63, 28.31], [69.44, 28.20], [69.30, 28.06], [69.16, 27.94], [69.05, 27.82], [68.97, 27.72], [68.94, 27.64], [68.86, 27.53], [68.74, 27.40], [68.62, 27.26],
+            [68.54, 27.10], [68.48, 26.94], [68.50, 26.78], [68.44, 26.62], [68.50, 26.48], [68.58, 26.36], [68.60, 26.24], [68.66, 26.15]]]
+    periods: [[500 BCE, 962]]
+  # Through the gap between Rohri and Sukkur.
+  - name: Indus
+    openstreetmap: [Indus]
+    area: [[68.20, 28.60], [70.40, 28.60], [70.40, 27.361], [68.20, 27.361]]
+    periods: [[963, 1880]]
+  - name: Indus
+    lines: [[[68.2970, 27.3610], [68.3000, 27.3100], [68.2735, 27.2615], [68.2492, 27.2643], [68.2240, 27.2750], [68.2037, 27.2678], [68.1875, 27.2786], [68.1764, 27.2948],
+            [68.1653, 27.3011], [68.1552, 27.2957], [68.1511, 27.2813], [68.1532, 27.2660], [68.1663, 27.2508], [68.1613, 27.2319], [68.1724, 27.2085], [68.1820, 27.2000]]]
+    periods: [[963, 1880]]
+  - name: Indus
+    openstreetmap: [Indus]
+    area: [[67.60, 28.60], [70.40, 28.60], [70.40, 26.145], [67.60, 26.145]]
+    periods: [[1881, now]]
+  - name: Indus
+    openstreetmap: [Indus]
+    area: [[67.60, 27.200], [68.50, 27.200], [68.50, 26.145], [67.60, 26.145]]
+    periods: [[963, 1880]]
+  # Past Fort Abbas and Derawar. Its sandy sediment ends between about 3400 and 1400 BCE, and dunes then cover much of the bed. The year is a middle.
+  - name: Hakra, a river of the monsoon
+    lines: [[[72.85, 29.20], [72.45, 29.06], [72.05, 28.95], [71.70, 28.80], [71.34, 28.70], [71.00, 28.52], [70.66, 28.38], [70.32, 28.18], [70.00, 27.98], [69.70, 27.84],
+            [69.42, 27.72], [69.20, 27.60], [69.05, 27.48]]]
+    periods: [[20000 BCE, 2000 BCE]]
+  - name: Nara, a river of the monsoon
+    lines: [[[69.05, 27.48], [69.00, 27.30], [68.95, 27.10], [68.97, 26.94], [68.92, 26.74], [68.89, 26.56], [68.90, 26.42], [68.98, 26.28], [69.04, 26.15]]]
+    periods: [[20000 BCE, 900 BCE]]
+  # The old bed, with water from the Indus again.
+  - name: Nara Canal
+    openstreetmap: [Nara Canal]
+    periods: [[1859, now]]

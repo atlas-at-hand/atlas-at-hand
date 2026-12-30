@@ -2,7 +2,7 @@ id: campaigns-of-ahuitzotl
 name: Campaigns of Ahuitzotl
 start: "1486"
 end: "1502"
-tier: C
+tier: B
 summary: "The wars of Ahuitzotl, ruler of Tenochtitlan from 1486 to 1502, who roughly doubled the lands that paid tribute to the Aztec Triple Alliance. He succeeded his brother Tizoc, whose short reign had brought few victories, and began with a campaign against rebel towns in the Huasteca on the Gulf coast, whose captives were sacrificed at the dedication of the enlarged Templo Mayor in 1487; the sources give numbers from about 4,000 to Diego Durán’s 80,400, and modern historians think the higher figures much exaggerated. In the west, in what is now Guerrero, his armies took Teloloapan, Oztoman and Alahuiztlan near the Tarascan frontier and resettled them with colonists from the Valley of Mexico to hold the border. His main wars went south. In Oaxaca the Mexica fought the Mixtec and Zapotec kingdoms, and in the Isthmus of Tehuantepec Cosijoeza, the Zapotec king of Zaachila, allied with the Mixtec, held out in the mountain fortress of Guiengola, near Tehuantepec, through a siege that Zapotec accounts say lasted seven months, in the later 1490s. The war ended in a settlement sealed by Cosijoeza’s marriage to a daughter of Ahuitzotl, and Tehuantepec kept its own kings while Aztec armies used the road through it. Beyond the isthmus Ahuitzotl’s armies conquered Xoconochco (Soconusco) on the Pacific coast of today’s Chiapas, rich in cacao and tropical feathers, and raided into what is now Guatemala; the date of the conquest is given as 1486 in some sources and about 1500 in others. Ahuitzotl died in 1502 and was succeeded by his nephew Moctezuma II."
 countries: [mx]
 sides:
@@ -10,12 +10,17 @@ sides:
     name: Aztec Triple Alliance (Ahuitzotl)
     polities: [aztec-empire]
     ink: red
+    moves: Aztec moves
+    success: Aztec success
   - id: zm
     name: Zapotec and Mixtec kingdoms (Cosijoeza of Zaachila and Tehuantepec)
     polities: [zapotec-kingdoms, mixtec-kingdoms]
     ink: navy
+    moves: Zapotec and Mixtec moves
+    success: Zapotec and Mixtec success
 notes:
   - "The campaigns are known mainly from Mexica annals and the chronicles of Durán and Tezozómoc, written after the Spanish conquest, and for the Isthmus from later Zapotec tradition. Dates and numbers differ between them; the dates here are approximate."
+  - "Two traditions tell the war at Tehuantepec. Durán, who followed Mexica accounts, says that its lords surrendered. Zapotec tradition, written down by the friar Burgoa in the seventeenth century, says that the Aztecs failed before Guiengola and asked for peace. The site of Alahuiztlan is approximate."
 sources:
   - title: Ahuitzotl (Wikipedia)
     url: https://en.wikipedia.org/wiki/Ahuitzotl
@@ -27,3 +32,156 @@ sources:
     url: https://en.wikipedia.org/wiki/Soconusco
   - title: Ahuitzotl (Britannica)
     url: https://www.britannica.com/biography/Ahuitzotl
+  - title: "Diego Durán, Historia de las Indias de Nueva España, volume 1, chapters 41, 44–46 and 50 (Internet Archive, in Spanish)"
+    url: https://archive.org/details/historiadelasind01dur
+  - title: "Hubert Howe Bancroft, The Native Races, volume 5, pages 441–446 (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/45268
+steps:
+  - title: The great temple and the western frontier
+    date: "1486 – about 1490"
+    when: "1487"
+    borders: "1487"
+    countries: [mx]
+    body:
+      - "New rulers of Tenochtitlan opened their reign with a war that brought in captives. Durán sends Ahuitzotl north-west against Chiapa and Xilotepec, which were sacked; other accounts name the Huasteca. In December 1487 the captives died at the dedication of the enlarged Great Temple. Durán says that it went on for four days and gives 80,400 victims, a figure few historians accept."
+      - "Teloloapan in the west had stayed away from the feast. It was subdued and had to send 400 loads of cacao every eighty days. Its neighbours Oztuma and Alahuiztlan refused to submit. Durán writes that all their grown people were killed and 40,200 children and young people shared out among other towns. Some 2,000 settlers were then sent to live there and watch the Tarascan border."
+    facts:
+      - [Killed at the temple in 1487, "80,400 by Durán’s account; other estimates start at about 4,000"]
+      - [Tribute from Teloloapan, "400 loads of cacao every eighty days"]
+    markers:
+      - kind: capital
+        side: az
+        name: Tenochtitlan
+        date: "December 1487"
+        text: The enlarged Great Temple was dedicated here with the killing of captives.
+        lonlat: [-99.133, 19.433]
+        lp: r
+      - kind: taken
+        side: az
+        name: Xilotepec
+        date: "1486"
+        text: "Sacked in Ahuitzotl’s first campaign, by Durán’s account."
+        lonlat: [-99.533, 19.952]
+        lp: l
+      - kind: taken
+        side: az
+        name: Teloloapan
+        date: "After 1487"
+        text: Subdued after it stayed away from the temple feast.
+        lonlat: [-99.871, 18.367]
+        lp: r
+      - kind: taken
+        side: az
+        name: Oztuma
+        date: "After 1487"
+        text: "Its people were killed or carried off, and Mexica settlers held the fort on the Tarascan border."
+        lonlat: [-99.95, 18.26]
+        lp: l
+    arrows:
+      - side: az
+        label: First campaign
+        phase: 1
+        via: [[-99.2, 19.5], [-99.4, 19.62], [-99.5, 19.87]]
+      - side: az
+        label: To the western frontier
+        phase: 2
+        via: [[-99.2, 19.3], [-99.45, 18.9], [-99.82, 18.45]]
+  - title: Guiengola holds out
+    date: "Around 1494–1497"
+    when: "1497"
+    borders: "1497"
+    countries: [mx]
+    body:
+      - "Mexica traders walked the long road through Oaxaca to the cacao and feathers of the far south, and they were also the ruler’s eyes. When traders or spies were killed in Zapotec country, Ahuitzotl sent an army. It took Huaxyacac and Mitla, where priests were carried off, and went on to Tehuantepec on the Pacific."
+      - "Cosijoeza, king of Zaachila, joined with the Mixtecs and shut himself up in Guiengola, a walled city on a mountain. By Zapotec tradition the Aztecs lay before it for seven months, and relief armies were beaten too. Peace came with a marriage between Cosijoeza and Ahuitzotl’s daughter. Durán’s Mexica story knows of no failure and says that Tehuantepec’s lords gave themselves up."
+    facts:
+      - [Zapotec and Mixtec army, "36,000 and 24,000 men by later tradition"]
+      - [Guiengola, "A city of 360 hectares, mapped by laser from the air in recent years"]
+    markers:
+      - kind: held
+        side: zm
+        name: Guiengola
+        date: "Around 1497"
+        text: Mountain city that held out for seven months by Zapotec tradition.
+        lonlat: [-95.323, 16.386]
+        lp: t
+      - kind: taken
+        side: az
+        name: Huaxyacac
+        date: "Around 1494–1497"
+        text: Taken by the Aztec army. Oaxaca grew up here later.
+        lonlat: [-96.72, 17.06]
+        lp: l
+      - kind: taken
+        side: az
+        name: Mitla
+        date: "Around 1494–1497"
+        text: Holy city of the Zapotecs. Its priests were taken to Tenochtitlan.
+        lonlat: [-96.359, 16.927]
+        lp: t
+      - kind: capital
+        side: zm
+        name: Zaachila
+        date: "Around 1497"
+        text: Seat of King Cosijoeza.
+        lonlat: [-96.749, 16.951]
+        lp: b
+    arrows:
+      - side: az
+        label: Aztec army
+        phase: 1
+        via: [[-98.6, 19.1], [-97.6, 18.2], [-96.85, 17.2]]
+      - side: zm
+        label: Cosijoeza
+        phase: 2
+        via: [[-96.65, 16.88], [-96.1, 16.55], [-95.42, 16.38]]
+      - side: az
+        label: Aztec army
+        phase: 2
+        via: [[-96.25, 16.98], [-95.75, 16.85], [-95.2, 16.45]]
+  - title: "Xoconochco, land of cacao"
+    date: "Around 1500"
+    when: "1500"
+    borders: "1500"
+    countries: [mx]
+    body:
+      - "The towns of Xoconochco, far down the Pacific coast, attacked Tehuantepec for having come to terms with the Aztecs, and Tehuantepec asked for help. Ahuitzotl went himself. Durán speaks of 200,000 soldiers, more than any army of the time could have fed on the way."
+      - "Mazatlan, Ayotlan and Xoconochco fell one after the other. Durán writes that many old people, women and children were killed before the ruler stopped it. The towns had to pay in cacao, feathers and jaguar skins. The army would go no further toward Guatemala. Ahuitzotl came home ill, by Durán’s account, and died in 1502."
+    facts:
+      - [Date, "About 1500; some sources say 1486"]
+      - [Distance from Tenochtitlan, "About 800 km as the crow flies"]
+    markers:
+      - kind: taken
+        side: az
+        name: Xoconochco
+        date: "Around 1500"
+        text: Became the most distant province of the empire and paid in cacao.
+        lonlat: [-92.726, 15.316]
+        lp: t
+      - kind: taken
+        side: az
+        name: Mazatlan
+        date: "Around 1500"
+        text: "Town on the coast plain, today’s Mazatán in Chiapas."
+        lonlat: [-92.45, 14.86]
+        lp: b
+      - kind: event
+        name: Tehuantepec
+        date: "Around 1500"
+        text: Asked Ahuitzotl for help against Xoconochco.
+        lonlat: [-95.239, 16.324]
+        lp: l
+    arrows:
+      - side: az
+        label: Ahuitzotl
+        via: [[-98.8, 19.1], [-97.2, 17.7], [-95.5, 16.5], [-94, 16.15], [-92.9, 15.45]]
+outcome:
+  title: An empire to the edge of Guatemala
+  countries: [mx]
+  body:
+    - "Ahuitzotl left his nephew Moctezuma II an empire that reached from the Gulf to the Pacific and far down the coast toward Guatemala. It was a net of towns that paid tribute, and many kept their own lords. Tehuantepec stayed under its Zapotec kings, bound to Tenochtitlan by marriage."
+    - "The price was paid by towns such as Oztuma and Alahuiztlan, whose people were killed or scattered, and by the captives brought to the temple. Every load of cacao was carried north on someone’s back. When the Spaniards came in 1519, they found many towns ready to turn against Tenochtitlan."
+  facts:
+    - [Result, "Aztec victories in the west and far south; a compromise with the Zapotec king"]
+    - [The Aztecs gained, "Tribute from Guerrero, much of Oaxaca and Xoconochco"]
+    - [Killed, "Not known; the chronicles’ figures are doubted"]

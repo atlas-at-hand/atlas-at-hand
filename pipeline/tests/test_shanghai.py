@@ -8,6 +8,7 @@ from atlas.derivations import shanghai
 from atlas.derivations.city import place, shores
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.quarters import Quarter
+from atlas.derivations.seoul import waters
 from atlas.derivations.shanghai import fabric
 
 
@@ -61,3 +62,12 @@ def test_a_house_waits_until_the_creek_under_it_is_filled_and_ends_where_one_is_
     on_creek, on_canal, dry = (Building(shapely.box(x, 50, x + 10, 60), "shikumen", 7, 1900, 1950) for x in (5, 105, 60))
     houses = shanghai._dry([on_creek, on_canal, dry], water)
     assert [(b.start, b.end) for b in houses] == [(1915, 1950), (1900, 1931), (1900, 1950)]
+
+
+def test_the_moat_runs_all_the_way_round_outside_the_wall():
+    geography = place.content("geography")
+    moat = waters._entry(next(e for e in geography["waters"]["entries"] if e["name"] == "The moat"), {})
+    wall = place.line(geography["walls"][0]["points"])
+    assert moat.disjoint(wall)
+    [inner] = moat.interiors
+    assert shapely.Polygon(inner).contains(wall)

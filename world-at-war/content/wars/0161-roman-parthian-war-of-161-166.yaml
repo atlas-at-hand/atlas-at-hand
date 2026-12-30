@@ -2,7 +2,7 @@ id: roman-parthian-war-of-161-166
 name: Roman–Parthian War of 161–166
 start: "161"
 end: "166"
-tier: C
+tier: B
 summary: "The war fought for Rome by the co-emperor Lucius Verus against the Parthian king Vologases IV. In 161 Vologases placed his own candidate on the throne of Armenia and destroyed a Roman army at Elegeia; the governor of Syria was also beaten. Verus arrived in the East in 162. Statius Priscus took the Armenian capital Artaxata in 163, and Avidius Cassius advanced down the Euphrates, defeated the Parthians at Dura-Europos and in 165 sacked Seleucia on the Tigris and burned the royal palace at Ctesiphon. Rome came out with small gains in upper Mesopotamia: Dura-Europos stayed in Roman hands, and a client king was restored at Edessa in Osroene. The returning armies brought with them the Antonine Plague, which spread across the empire."
 countries: [iq, sy, tr, am]
 sides:
@@ -26,3 +26,191 @@ sources:
   - title: Lucius Verus (Wikipedia)
     url: https://en.wikipedia.org/wiki/Lucius_Verus
   - title: Rose Mary Sheldon, Rome’s Wars in Parthia (Vallentine Mitchell, 2010)
+  - title: Cassius Dio, Roman History, book 71, tr. Herbert Baldwin Foster (Project Gutenberg)
+    url: https://www.gutenberg.org/cache/epub/10890/pg10890.txt
+  - title: Historia Augusta, Verus (The Latin Library, in Latin)
+    url: https://www.thelatinlibrary.com/sha/verus.shtml
+  - title: Eutropius, Breviarium, book 8 (The Latin Library, in Latin)
+    url: https://www.thelatinlibrary.com/eutropius/eutropius8.shtml
+  - title: Lucian, The Way to Write History (Internet Sacred Text Archive)
+    url: https://sacred-texts.com/cla/luc/wl2/wl210.htm
+  - title: Antonine Plague (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Antonine_Plague
+steps:
+  - title: A legion lost in three days
+    date: 161–162
+    when: "161"
+    borders: "161"
+    countries: [tr, am, sy]
+    body:
+      - Armenia lay between the two empires, and each wanted a king of its own choice there. When the emperor Antoninus Pius died in March 161, the Parthian king Vologases IV drove out the king whom Rome had approved and put his relative Pacorus on the throne.
+      - Sedatius Severianus, governor of Cappadocia, marched in with one legion. The writer Lucian, who lived then, says that a prophet, Alexander of Abonoteichus, had promised him an easy victory. The Parthian general Chosrhoes trapped him at Elegeia. After three days the legion was destroyed and Severianus had killed himself. The Parthians then crossed the Euphrates and beat the governor of Syria too.
+      - Marcus Aurelius had just begun to rule together with his adopted brother Lucius Verus. He sent three whole legions from the Rhine and the Danube to the East, and in the summer of 162 Verus himself.
+    facts:
+      - [Battle of Elegeia, "161, Parthian victory in three days"]
+      - [Roman dead, "one legion, by a modern estimate 5,000–6,000 men"]
+      - [Sent east, "three legions, from Bonn, Aquincum and Troesmis"]
+    markers:
+      - kind: battle
+        side: par
+        name: Battle of Elegeia
+        date: "161"
+        text: Archers surrounded the legion and shot it down, Cassius Dio writes. The site is thought to lie near Erzurum.
+        lonlat: [41.1, 39.95]
+        lp: t
+      - kind: event
+        side: par
+        name: Artaxata
+        date: "161"
+        text: Pacorus, a kinsman of Vologases, became king of Armenia here.
+        lonlat: [44.55, 39.88]
+        lp: r
+      - kind: event
+        side: rom
+        name: Antioch
+        date: late 162 or 163
+        text: Verus made the city his base. He is said to have enjoyed its theatres and left the war to his generals.
+        lonlat: [36.16, 36.2]
+        lp: l
+    arrows:
+      - phase: 1
+        side: par
+        label: Vologases IV
+        via: [[46.6, 37.6], [45.9, 38.7], [45.0, 39.6]]
+      - phase: 2
+        side: rom
+        label: Severianus
+        via: [[39.6, 40.0], [40.2, 39.75], [40.95, 39.92]]
+      - phase: 2
+        side: par
+        label: Chosrhoes
+        via: [[44.0, 39.9], [42.8, 40.1], [41.4, 39.98]]
+      - phase: 3
+        side: par
+        via: [[40.9, 36.3], [39.6, 36.0], [38.3, 35.9], [37.4, 36.0]]
+  - title: Priscus takes Armenia
+    date: 163–164
+    when: "163"
+    borders: "164"
+    countries: [am, tr, sy]
+    body:
+      - Statius Priscus, called from Britain to replace Severianus, marched into Armenia in 163 and took Artaxata. The next year Rome set up a new capital, Kaine Polis, “new city”, today’s Vagharshapat, and gave the crown to Sohaemus, a Roman senator of Parthian royal blood. A coin of 164 shows Verus on his seat and Sohaemus standing before him.
+      - Meanwhile the Parthians drove Mannus, a friend of Rome, from Edessa in Osroene and put in a king of their own. The Romans fought at Sura on the Euphrates and crossed to take Dausara and Nicephorium. Another force took Anthemusia, near Edessa. Most of 164 went to preparations. In the middle of the war Verus travelled to Ephesus and married Marcus’s daughter Lucilla, who was 13 or 14 years old.
+    facts:
+      - [Artaxata taken, "163"]
+      - [New king of Armenia, "Sohaemus, 164"]
+      - [Across the Euphrates, "Dausara and Nicephorium, by the end of 163"]
+    markers:
+      - kind: taken
+        side: rom
+        name: Artaxata
+        date: "163"
+        text: The old capital fell to Priscus. Coins then called the emperors Armeniacus.
+        lonlat: [44.55, 39.88]
+        lp: b
+      - kind: event
+        side: rom
+        name: Kaine Polis
+        date: "164"
+        text: The new capital at Vagharshapat, held by soldiers from Cappadocia.
+        lonlat: [44.29, 40.16]
+        lp: t
+      - kind: event
+        side: par
+        name: Edessa
+        date: "163"
+        text: Mannus was driven out. Coins of these years carry the head of Vologases.
+        lonlat: [38.79, 37.16]
+        lp: t
+      - kind: battle
+        side: rom
+        name: Sura and Nicephorium
+        date: "163"
+        text: After a fight at Sura on the southern bank the Romans took the towns on the other side.
+        lonlat: [38.78, 35.9]
+        lp: b
+    arrows:
+      - phase: 1
+        side: rom
+        label: Statius Priscus
+        via: [[39.6, 40.03], [41.2, 39.95], [42.9, 40.1], [44.3, 39.95]]
+      - phase: 1
+        side: par
+        via: [[41.2, 37.0], [40.0, 37.1], [39.0, 37.18]]
+      - phase: 2
+        side: rom
+        via: [[37.3, 36.1], [38.1, 35.95], [38.95, 36.0]]
+      - phase: 3
+        side: rom
+        via: [[38.3, 37.75], [38.25, 37.3], [38.42, 36.98]]
+  - title: Seleucia opens its gates
+    date: 165–166
+    when: "165"
+    borders: "166"
+    countries: [iq, sy, tr]
+    body:
+      - In 165 two armies went in. One retook Edessa and Nisibis. The Parthian army broke up at the Tigris, and Chosrhoes swam the river and hid in a cave. The other, under the Syrian Avidius Cassius, followed the Euphrates and won a great battle at Dura-Europos. Lucian makes fun of a historian who wrote that 70,236 enemies died there and only two Romans.
+      - Cassius reached Seleucia on the Tigris, a Greek-speaking city that was among the largest in the world, and the royal city of Ctesiphon across the river. Seleucia received the Romans as friends. The soldiers plundered and burned it all the same, and burned the palace of Vologases. The Historia Augusta says that Cassius broke his word. It also cites a writer who blamed the citizens. Eutropius gives Seleucia 400,000 people. Nobody tells what became of them.
+      - On the way back Cassius lost many men to hunger and disease. In 166 he crossed the Tigris once more and raided Media.
+    facts:
+      - [Battle of Dura-Europos, "165, Roman victory"]
+      - [Seleucia burned, "winter of 165–166"]
+      - [People of Seleucia, "400,000 according to Eutropius, two centuries later"]
+    markers:
+      - kind: taken
+        side: rom
+        name: Nisibis
+        date: "165"
+        text: Besieged and taken after Edessa.
+        lonlat: [41.22, 37.07]
+        lp: t
+      - kind: battle
+        side: rom
+        name: Battle of Dura-Europos
+        date: "165"
+        text: Cassius won, and Dura stayed Roman for the next ninety years.
+        lonlat: [40.73, 34.75]
+        lp: l
+      - kind: taken
+        side: rom
+        name: Seleucia
+        date: winter of 165–166
+        text: Plundered after opening its gates. Soldiers carried the statue of Apollo off to Rome.
+        lonlat: [44.52, 33.09]
+        lp: l
+      - kind: taken
+        side: rom
+        name: Ctesiphon
+        date: winter of 165–166
+        text: The palace of Vologases was destroyed.
+        lonlat: [44.6, 33.1]
+        lp: r
+    arrows:
+      - phase: 1
+        side: rom
+        via: [[38.3, 37.15], [38.85, 37.17], [40.0, 37.05], [41.1, 37.05]]
+      - phase: 2
+        side: par
+        label: Chosrhoes
+        via: [[41.4, 37.05], [42.4, 37.0], [43.3, 36.6]]
+      - phase: 2
+        side: rom
+        label: Avidius Cassius
+        via: [[38.95, 35.95], [40.1, 35.35], [40.65, 34.8]]
+      - phase: 3
+        side: rom
+        via: [[40.8, 34.7], [41.9, 34.2], [43.3, 33.4], [44.4, 33.12]]
+      - phase: 4
+        side: rom
+        via: [[44.7, 33.3], [45.6, 34.1], [46.6, 34.4]]
+outcome:
+  title: A triumph and a plague
+  date: 166 and after
+  body:
+    - Rome won. It kept Dura-Europos and towns along the Euphrates, a garrison at Nisibis and friendly kings in Armenia and at Edessa. Parthia had lost its largest city and its palace but went on under Vologases, and we have no Parthian account of the war. In 166 Verus and Marcus held a triumph in Rome.
+    - The soldiers carried a disease home, perhaps smallpox. Roman writers told that it had escaped from a golden casket that a soldier broke open in Apollo’s temple at Seleucia. The first recorded case is at Smyrna in 165. It came back for some fifteen years and killed far more people than the war. Estimates run from 1.5 to 25 million dead in the empire, and most lie between 5 and 10 million. Verus died in 169, by some accounts of the same disease.
+  facts:
+    - [Result, "Roman victory"]
+    - [Land, "Rome gained Dura-Europos and the Euphrates down to it; Armenia and Osroene had kings friendly to Rome"]
+    - [War dead, "not recorded"]
+    - [Dead of the plague, "estimates of 5–10 million, within a range of 1.5–25 million"]

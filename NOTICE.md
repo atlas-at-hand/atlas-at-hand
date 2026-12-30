@@ -152,12 +152,31 @@ BY-SA 4.0, and each names its sources.
 
 The shores and river arms through time (`shores/`) are the project's own, CC BY-SA
 4.0, measured by hand off the published maps that `content/shores/` names, for
-the Nile delta mostly those of Stanley and Warne (1998). Those of the Rhine delta
+the Nile delta mostly those of Stanley and Warne (1998). Those of the Po delta are
+traced by script from the maps of Cibin and Stefani (2009) in the notes to sheet
+187 Codigoro of the Geological Map of Italy, © ISPRA, whose site publishes under
+CC BY 4.0, and from Vanio Preti's animation of the delta (Wikimedia Commons, CC
+BY-SA 3.0), and are changed from both. Those of the Rhine delta
 are adapted from the palaeogeographic maps of the Atlas of the Holocene
 Netherlands, version 2.1, by P. Vos, M. van der Meulen, H. Weerts and J.
 Bazelmans, © Rijksdienst voor het Cultureel Erfgoed, TNO and Deltares, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), changed. The old courses of the
+Yellow River down to that of 1194 are traced by a script from "Yellow River
+watercourse changes en.svg" by Stevenliuyi and Esiymbro on Wikimedia Commons, CC
+BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), and changed: set on
+the ground, simplified, smoothed, cut at the shores and joined to other lines.
+Shores from 602 BCE to 1855 and two old lakes follow points read off the same map
+by eye. The shores of 4000 and 2500 BCE there follow points read off a map of
+Wang and others (2020), doi:10.5194/esurf-2020-21, CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
+(https://creativecommons.org/licenses/by/4.0/), changed. For the Indus delta the
+points of the old arms and of the shore of 325 BCE were read by eye off the maps
+in M. R. Haig, The Indus Delta Country (1894), whose copyright has expired. Its
+shores of 1758, 1896, 1953 and 2000 were traced by a script from the zero line
+of the GEBCO_2026 Grid (GEBCO Compilation Group 2026), which is in the public
+domain, and changed. Today's coast, lakes and rivers in them are from ©
+OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
@@ -1263,6 +1282,17 @@ changed, and the heights of the ground from the same Copernicus WorldDEM-30 as a
 Constantinople, with the same terms, changed. The texts, landmarks and outlines
 in `content/chan_chan/` are the atlas's own.
 
+The houses, streets, waters, walls and trees of Amarna and the valley beside it
+(`amarna/` in a release) are derived from OpenStreetMap and from the buildings
+of the Overture Maps Foundation, which joins data of OpenStreetMap, Google and
+Microsoft. Both are under the Open Database License, and so are these. The
+heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms, changed. The texts, landmarks and
+outlines in `content/amarna/` are the atlas's own. They draw on the pages of the
+Amarna Project, of which no plan or picture was copied.
+
 The houses, roads, river and trees of Caral and the Supe valley (`caral/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap, Google and Microsoft. Both
@@ -1530,6 +1560,19 @@ many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
 
+The houses, streets, waters and trees of San Francisco (`san_francisco/` in a
+release) are derived from OpenStreetMap, © OpenStreetMap contributors, under the
+Open Database License, and so are these. The outlines, heights and years of the
+houses inside the city come from DataSF of the City and County of San Francisco
+(Open Data Commons Public Domain Dedication and License), changed. The older
+shores come from the surveys of the U.S. Coast Survey, its successors and NOAA's
+National Geodetic Survey, changed, and the heights of the ground from the 3D
+Elevation Program of the U.S. Geological Survey. Both are in the public domain.
+The years and heights of many houses around the bay come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/san_francisco/` are the
+atlas's own, but for the shores in `surveys.yaml`, which are in the public domain.
+
 The houses, streets, streams, reservoirs and trees of Aksum (`aksum/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap and Google Open Buildings.
@@ -1581,3 +1624,43 @@ Centre, CC BY 4.0), changed, and the heights of the ground around the map from
 the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
 changed. The texts, landmarks and outlines in `content/pergamon/` are the
 atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, rivers and trees of Seville (`seville/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines and floors of buildings that OpenStreetMap lacks come from the
+Overture Maps Foundation (Open Database License), which has them from the
+Instituto Geográfico Nacional (España), CC BY 4.0, and Microsoft ML Buildings,
+changed. The heights of the ground come from IGN's terrain model MDT05: "MDT05
+CC BY 4.0 scne.es", changed. The river's courses until the 20th century were
+drawn from the first edition of its Mapa Topográfico Nacional 1:50.000 ("CC BY
+4.0 ign.es") and from its aerial photographs of 1956 and of 1973 to 1986 ("CC BY
+4.0 scne.es"), and those before 1100 after the maps in Borja Barrera and others
+(2018), Boletín Geológico y Minero 129, 371-420. The years of today's houses are
+estimated with GHS-BUILT-S and their heights in part with GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/seville/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Guangzhou (`guangzhou/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation (release 2026-12-16.0), which joins those of OpenStreetMap with
+the outlines of Shi and others (2023), A first high-quality vector data of
+buildings in East Asian countries (CC BY 4.0). Overture offers them under the Open
+Database License, and so are these. The years of many of today's houses and their
+heights come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks, banks of the river and outlines in `content/guangzhou/` are the
+atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, water and trees of Barcelona (`barcelona/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these. The
+years of most of today's houses in the municipality are drawn from the counts of
+buildings by year of construction and the outlines of the census sections of the
+Ajuntament de Barcelona, Open Data BCN (CC BY 4.0), changed. The city names the
+Dirección General del Catastro as the source of the counts. The heights of the
+ground come from the terrain model MDT05 of the Instituto Geográfico Nacional:
+"MDT05 CC BY 4.0 scne.es", changed. The years of the houses beyond the
+municipality, and heights where OpenStreetMap has no floors, come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed. The texts, landmarks and outlines in `content/barcelona/` are
+the atlas's own.

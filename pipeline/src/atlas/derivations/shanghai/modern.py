@@ -66,7 +66,7 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict) -> lis
         before = next(((zones[i - 1][0] if i else year - 60, year) for i, (year, shape) in enumerate(zones) if shape.contains(row.middle)), None)
         known = started(row.tags, own)
         year = known or _year(row, before, height, drawn, own)
-        if not known and height > MIDDLE and (first := next((year for year, area in pudong if area.contains(row.middle)), None)):
+        if not known and (height > MIDDLE or row.shape.area > 2500) and (first := next((year for year, area in pudong if area.contains(row.middle)), None)):
             year = max(year, first + int(own.integers(0, 14)))
         out.append(_dressed(row, year, kind, height, town.contains(row.middle), before is not None and before[1] <= WAR, seed, own))
     return out

@@ -1,0 +1,962 @@
+id: blenheim-1704
+name: Battle of Blenheim
+kind: battle
+summary: >-
+  Marlborough and Prince Eugene surprise a French and Bavarian army behind a small brook on the Danube. By evening its middle is broken, thousands of horsemen are driven into the river, and 10,000 men are shut up in a burning village. The farmers whose villages lie between the lines pay for it with their houses and their harvest.
+checked: true
+war: war-of-the-spanish-succession
+step: 2
+start: 1704-08-12T17:00
+end: 1704-08-14T12:00
+view:
+  center: [10.5950, 48.6420]
+  size_km: [15, 11]
+sides:
+  - { id: allies, name: Marlborough's wing, ink: red, polities: [england, netherlands] }
+  - { id: eugene-wing, name: Prince Eugene's wing, ink: gold, polities: [habsburg, hre, prussia, denmark] }
+  - { id: french, name: French army, ink: blue, polities: [france] }
+  - { id: bavarians, name: Bavarian army, ink: teal, polities: [bavaria] }
+  - { id: villagers, name: People of the villages, ink: brown }
+
+units:
+  # Fires first, so that a click finds the people
+
+  - id: fire-unterglauheim
+    side: villagers
+    name: "Unterglauheim on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T07:30, at: [10.6070, 48.6490], facing: 0, state: engaged, frontage_m: 40, depth_m: 40, note: "The French set fire to Unterglauheim, so that the enemy finds no cover there (allied report of 1704). Only the church is left standing" }
+      - { t: 1704-08-13T08:30, at: [10.6070, 48.6490], facing: 0, frontage_m: 700, depth_m: 117 }
+      - { t: 1704-08-13T13:00, at: [10.6070, 48.6490], facing: 0, state: destroyed, frontage_m: 700, depth_m: 117 }
+      - { t: 1704-08-14T12:00, at: [10.6070, 48.6490], facing: 0, state: gone, frontage_m: 700, depth_m: 117 }
+  - id: fire-weilheim
+    side: villagers
+    name: "Weilheim on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T07:35, at: [10.5877, 48.6535], facing: 0, state: engaged, frontage_m: 40, depth_m: 40, note: "The French burn two farmhouses" }
+      - { t: 1704-08-13T08:15, at: [10.5877, 48.6535], facing: 0, frontage_m: 150, depth_m: 120 }
+      - { t: 1704-08-13T12:00, at: [10.5877, 48.6535], facing: 0, state: destroyed, frontage_m: 150, depth_m: 120 }
+      - { t: 1704-08-14T12:00, at: [10.5877, 48.6535], facing: 0, state: gone, frontage_m: 150, depth_m: 120 }
+  - id: fire-berghausen
+    side: villagers
+    name: "Berghausen on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T07:40, at: [10.5945, 48.6640], facing: 0, state: engaged, frontage_m: 40, depth_m: 40, note: "The French burn Berghausen too" }
+      - { t: 1704-08-13T08:30, at: [10.5945, 48.6640], facing: 0, frontage_m: 200, depth_m: 140 }
+      - { t: 1704-08-13T12:30, at: [10.5945, 48.6640], facing: 0, state: destroyed, frontage_m: 200, depth_m: 140 }
+      - { t: 1704-08-14T12:00, at: [10.5945, 48.6640], facing: 0, state: gone, frontage_m: 200, depth_m: 140 }
+  - id: fire-schwennenbach
+    side: villagers
+    name: "Schwennenbach on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T07:45, at: [10.5755, 48.6612], facing: 0, state: engaged, frontage_m: 40, depth_m: 40, note: "Schwennenbach burns. Eugene's men will have to form up beside it" }
+      - { t: 1704-08-13T08:45, at: [10.5755, 48.6612], facing: 0, frontage_m: 300, depth_m: 220 }
+      - { t: 1704-08-13T13:00, at: [10.5755, 48.6612], facing: 0, state: destroyed, frontage_m: 300, depth_m: 220 }
+      - { t: 1704-08-14T12:00, at: [10.5755, 48.6612], facing: 0, state: gone, frontage_m: 300, depth_m: 220 }
+  - id: fire-wolpertstetten
+    side: villagers
+    name: "Wolpertstetten on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T07:40, at: [10.6145, 48.6608], facing: 0, state: engaged, frontage_m: 40, depth_m: 40, note: "The French set fire to Wolpertstetten" }
+      - { t: 1704-08-13T08:40, at: [10.6145, 48.6608], facing: 0, frontage_m: 220, depth_m: 380 }
+      - { t: 1704-08-13T13:00, at: [10.6145, 48.6608], facing: 0, state: destroyed, frontage_m: 220, depth_m: 380 }
+      - { t: 1704-08-14T12:00, at: [10.6145, 48.6608], facing: 0, state: gone, frontage_m: 220, depth_m: 380 }
+  - id: fire-mills
+    side: villagers
+    name: "Two mills on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T07:40, at: [10.6152, 48.6392], facing: 0, state: engaged, frontage_m: 20, depth_m: 20, note: "The two water mills on the Nebel are set on fire" }
+      - { t: 1704-08-13T08:00, at: [10.6152, 48.6392], facing: 0, frontage_m: 40, depth_m: 60 }
+      - { t: 1704-08-13T10:30, at: [10.6152, 48.6392], facing: 0, state: destroyed, frontage_m: 40, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.6152, 48.6392], facing: 0, state: gone, frontage_m: 40, depth_m: 60 }
+  - id: fire-blindheim
+    side: villagers
+    name: "Blindheim on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T18:15, at: [10.6188, 48.6325], facing: 0, state: engaged, frontage_m: 60, depth_m: 60, note: "The thatched roofs catch fire from the shelling" }
+      - { t: 1704-08-13T19:30, at: [10.6188, 48.6325], facing: 0, frontage_m: 560, depth_m: 480 }
+      - { t: 1704-08-13T21:30, at: [10.6188, 48.6325], facing: 0, state: destroyed, frontage_m: 560, depth_m: 480 }
+      - { t: 1704-08-14T12:00, at: [10.6188, 48.6325], facing: 0, state: gone, frontage_m: 560, depth_m: 480 }
+  - id: fire-oberglauheim
+    side: villagers
+    name: "Oberglauheim on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T18:30, at: [10.5772, 48.6470], facing: 0, state: engaged, frontage_m: 40, depth_m: 40, note: "The troops of Marsin set fire to the village as they leave it" }
+      - { t: 1704-08-13T19:30, at: [10.5772, 48.6470], facing: 0, frontage_m: 400, depth_m: 350 }
+      - { t: 1704-08-13T22:00, at: [10.5772, 48.6470], facing: 0, state: destroyed, frontage_m: 400, depth_m: 350 }
+      - { t: 1704-08-14T12:00, at: [10.5772, 48.6470], facing: 0, state: gone, frontage_m: 400, depth_m: 350 }
+  - id: fire-lutzingen
+    side: villagers
+    name: "Lutzingen on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1704-08-13T18:40, at: [10.5425, 48.6460], facing: 0, state: engaged, frontage_m: 40, depth_m: 40, note: "Lutzingen is set on fire as the Bavarians leave. The parsonage burns with the parish registers" }
+      - { t: 1704-08-13T19:40, at: [10.5425, 48.6460], facing: 0, frontage_m: 380, depth_m: 520 }
+      - { t: 1704-08-13T22:00, at: [10.5425, 48.6460], facing: 0, state: destroyed, frontage_m: 380, depth_m: 520 }
+      - { t: 1704-08-14T12:00, at: [10.5425, 48.6460], facing: 0, state: gone, frontage_m: 380, depth_m: 520 }
+  # Marlborough's wing
+  - id: rowe
+    side: allies
+    name: "Rowe's English brigade, five battalions"
+    short: "Rowe"
+    type: infantry
+    commander: rowe-person
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6720, 48.6735], facing: 230, state: formed, frontage_m: 400, depth_m: 78 }
+      - { t: 1704-08-13T02:30, at: [10.6720, 48.6735], facing: 230, frontage_m: 400, depth_m: 78 }
+      - { t: 1704-08-13T06:00, at: [10.6470, 48.6520], facing: 230, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1704-08-13T07:00, at: [10.6470, 48.6520], facing: 230, frontage_m: 300, depth_m: 150 }
+      - { t: 1704-08-13T09:15, at: [10.6270, 48.6420], facing: 215, state: moving, frontage_m: 450, depth_m: 65 }
+      - { t: 1704-08-13T10:00, at: [10.6215, 48.6385], facing: 215, state: engaged, frontage_m: 450, depth_m: 80, note: "The brigade drives the French from the two mills and lies down under the bank of the brook, within range of six heavy guns" }
+      - { t: 1704-08-13T12:55, at: [10.6215, 48.6385], facing: 215, state: formed, frontage_m: 450, depth_m: 80 }
+      - { t: 1704-08-13T13:05, at: [10.6200, 48.6358], facing: 215, state: engaged, frontage_m: 400, depth_m: 60, note: "They walk 150 yards uphill without firing a shot. At 30 yards the French fire. One man in three falls" }
+      - { t: 1704-08-13T13:20, at: [10.6215, 48.6383], facing: 215, state: routed, frontage_m: 350, depth_m: 100, note: "They run back to the brook, with French horsemen among them. The Hessians save their colours" }
+      - { t: 1704-08-13T13:50, at: [10.6215, 48.6383], facing: 215, state: formed, frontage_m: 350, depth_m: 100 }
+      - { t: 1704-08-13T14:00, at: [10.6203, 48.6360], facing: 215, state: engaged, frontage_m: 400, depth_m: 60, note: "They attack a second time and get into the gardens, but not into the village" }
+      - { t: 1704-08-13T14:20, at: [10.6215, 48.6382], facing: 215, state: formed, frontage_m: 400, depth_m: 80, note: "Marlborough calls off a third attack. From now on they only keep the French inside" }
+      - { t: 1704-08-13T18:30, at: [10.6215, 48.6382], facing: 215, frontage_m: 400, depth_m: 80 }
+      - { t: 1704-08-13T18:50, at: [10.6200, 48.6352], facing: 215, state: engaged, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-13T21:00, at: [10.6200, 48.6352], facing: 215, state: formed, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.6200, 48.6352], facing: 215, frontage_m: 400, depth_m: 60 }
+  - id: ferguson
+    side: allies
+    name: "Ferguson's brigade, Scots and English"
+    short: "Ferguson"
+    type: infantry
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6700, 48.6718], facing: 230, state: formed, frontage_m: 350, depth_m: 120 }
+      - { t: 1704-08-13T02:30, at: [10.6700, 48.6718], facing: 230, frontage_m: 350, depth_m: 120 }
+      - { t: 1704-08-13T06:00, at: [10.6500, 48.6500], facing: 230, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1704-08-13T07:00, at: [10.6500, 48.6500], facing: 230, frontage_m: 300, depth_m: 150 }
+      - { t: 1704-08-13T09:15, at: [10.6300, 48.6400], facing: 215, state: moving, frontage_m: 400, depth_m: 65 }
+      - { t: 1704-08-13T10:00, at: [10.6265, 48.6372], facing: 225, state: formed, frontage_m: 400, depth_m: 80 }
+      - { t: 1704-08-13T12:55, at: [10.6265, 48.6372], facing: 225, frontage_m: 400, depth_m: 80 }
+      - { t: 1704-08-13T13:08, at: [10.6248, 48.6342], facing: 225, state: engaged, frontage_m: 350, depth_m: 60, note: "They go for the barricades between the village and the river, which French dragoons hold on foot" }
+      - { t: 1704-08-13T13:25, at: [10.6265, 48.6370], facing: 225, state: formed, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T13:50, at: [10.6265, 48.6370], facing: 225, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T14:00, at: [10.6250, 48.6344], facing: 225, state: engaged, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T14:20, at: [10.6265, 48.6370], facing: 225, state: formed, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T18:30, at: [10.6265, 48.6370], facing: 225, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T18:50, at: [10.6245, 48.6338], facing: 235, state: engaged, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T21:00, at: [10.6245, 48.6338], facing: 235, state: formed, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.6245, 48.6338], facing: 235, frontage_m: 350, depth_m: 60 }
+  - id: wilkes
+    side: allies
+    name: "Wilkes' Hessian brigade"
+    short: "Hessians"
+    type: infantry
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6755, 48.6750], facing: 230, state: formed, frontage_m: 350, depth_m: 120 }
+      - { t: 1704-08-13T02:30, at: [10.6755, 48.6750], facing: 230, frontage_m: 350, depth_m: 120 }
+      - { t: 1704-08-13T06:00, at: [10.6530, 48.6545], facing: 230, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1704-08-13T07:00, at: [10.6530, 48.6545], facing: 230, frontage_m: 300, depth_m: 150 }
+      - { t: 1704-08-13T09:15, at: [10.6225, 48.6440], facing: 215, state: moving, frontage_m: 400, depth_m: 65 }
+      - { t: 1704-08-13T10:00, at: [10.6170, 48.6405], facing: 205, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1704-08-13T12:55, at: [10.6170, 48.6405], facing: 205, frontage_m: 350, depth_m: 80 }
+      - { t: 1704-08-13T13:10, at: [10.6165, 48.6380], facing: 205, state: engaged, frontage_m: 350, depth_m: 60, note: "The Hessians stand in the wet grass by the water. Their fire turns back the French horsemen" }
+      - { t: 1704-08-13T14:20, at: [10.6165, 48.6380], facing: 205, state: formed, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T18:30, at: [10.6165, 48.6380], facing: 205, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T18:50, at: [10.6150, 48.6352], facing: 170, state: engaged, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T21:00, at: [10.6150, 48.6352], facing: 170, state: formed, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.6150, 48.6352], facing: 170, frontage_m: 350, depth_m: 60 }
+  - id: palmes
+    side: allies
+    name: "Five English squadrons under Palmes"
+    short: "Palmes"
+    type: cavalry
+    track:
+      - { t: 1704-08-13T07:00, at: [10.6330, 48.6500], facing: 220, state: formed, frontage_m: 300, depth_m: 80 }
+      - { t: 1704-08-13T09:15, at: [10.6235, 48.6465], facing: 215, state: moving, frontage_m: 300, depth_m: 80 }
+      - { t: 1704-08-13T13:20, at: [10.6235, 48.6465], facing: 215, state: formed, frontage_m: 300, depth_m: 80 }
+      - { t: 1704-08-13T13:35, at: [10.6130, 48.6395], facing: 215, state: moving, frontage_m: 300, depth_m: 60 }
+      - { t: 1704-08-13T13:42, at: [10.6095, 48.6368], facing: 225, state: engaged, frontage_m: 300, depth_m: 60, note: "Five squadrons ride at eight of the French Gendarmerie and throw them back" }
+      - { t: 1704-08-13T13:55, at: [10.6060, 48.6338], facing: 225, state: engaged, frontage_m: 300, depth_m: 60, note: "They ride too far, into the fire from the hedges of the village" }
+      - { t: 1704-08-13T14:10, at: [10.6125, 48.6400], facing: 215, state: formed, frontage_m: 300, depth_m: 60 }
+      - { t: 1704-08-13T17:05, at: [10.6125, 48.6400], facing: 215, frontage_m: 300, depth_m: 60 }
+      - { t: 1704-08-13T17:20, at: [10.6060, 48.6350], facing: 225, state: engaged, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-13T17:45, at: [10.6000, 48.6270], facing: 210, state: moving, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-13T18:20, at: [10.6060, 48.6280], facing: 60, state: formed, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.6060, 48.6280], facing: 60, frontage_m: 400, depth_m: 60 }
+  - id: churchill
+    side: allies
+    name: "Foot of the centre under Charles Churchill"
+    short: "Churchill's foot"
+    type: infantry
+    commander: churchill-person
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6900, 48.6800], facing: 230, state: formed, frontage_m: 1500, depth_m: 162 }
+      - { t: 1704-08-13T02:30, at: [10.6900, 48.6800], facing: 230, frontage_m: 1500, depth_m: 162 }
+      - { t: 1704-08-13T06:00, at: [10.6530, 48.6610], facing: 235, state: moving, frontage_m: 300, depth_m: 900 }
+      - { t: 1704-08-13T07:30, at: [10.6390, 48.6570], facing: 235, state: moving, frontage_m: 300, depth_m: 900 }
+      - { t: 1704-08-13T09:00, at: [10.6200, 48.6540], facing: 215, state: formed, frontage_m: 1800, depth_m: 130, note: "They wait in lines on the open slope while the French guns fire. Marlborough has prayers read at the head of each regiment (Coxe)" }
+      - { t: 1704-08-13T13:15, at: [10.6200, 48.6540], facing: 215, frontage_m: 1800, depth_m: 130 }
+      - { t: 1704-08-13T14:15, at: [10.6060, 48.6455], facing: 215, state: moving, frontage_m: 1800, depth_m: 98, note: "They cross the Nebel on five bridges of planks and bundled branches" }
+      - { t: 1704-08-13T14:40, at: [10.6020, 48.6435], facing: 215, state: formed, frontage_m: 1800, depth_m: 78 }
+      - { t: 1704-08-13T17:05, at: [10.6020, 48.6435], facing: 215, frontage_m: 1800, depth_m: 78 }
+      - { t: 1704-08-13T17:30, at: [10.5985, 48.6400], facing: 215, state: engaged, frontage_m: 1600, depth_m: 78 }
+      - { t: 1704-08-13T17:50, at: [10.5975, 48.6385], facing: 215, state: formed, frontage_m: 1400, depth_m: 78 }
+      - { t: 1704-08-13T18:20, at: [10.5975, 48.6385], facing: 215, frontage_m: 1400, depth_m: 78 }
+      - { t: 1704-08-13T18:45, at: [10.6110, 48.6350], facing: 110, state: engaged, frontage_m: 700, depth_m: 78, note: "The foot turns left, against the back of Blindheim" }
+      - { t: 1704-08-13T21:00, at: [10.6110, 48.6350], facing: 110, state: formed, frontage_m: 700, depth_m: 78 }
+      - { t: 1704-08-14T12:00, at: [10.6110, 48.6350], facing: 110, frontage_m: 700, depth_m: 78 }
+  - id: horse
+    side: allies
+    name: "Horse of the centre, English, Dutch, Hanoverian and German"
+    short: "Horse of the centre"
+    type: cavalry
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6960, 48.6845], facing: 230, state: formed, frontage_m: 1500, depth_m: 162 }
+      - { t: 1704-08-13T02:30, at: [10.6960, 48.6845], facing: 230, frontage_m: 1500, depth_m: 162 }
+      - { t: 1704-08-13T06:00, at: [10.6640, 48.6650], facing: 235, state: moving, frontage_m: 300, depth_m: 900 }
+      - { t: 1704-08-13T07:30, at: [10.6440, 48.6600], facing: 235, state: moving, frontage_m: 300, depth_m: 900 }
+      - { t: 1704-08-13T09:00, at: [10.6225, 48.6565], facing: 215, state: formed, frontage_m: 2000, depth_m: 130 }
+      - { t: 1704-08-13T14:15, at: [10.6225, 48.6565], facing: 215, frontage_m: 2000, depth_m: 130 }
+      - { t: 1704-08-13T15:00, at: [10.6040, 48.6448], facing: 215, state: moving, frontage_m: 2000, depth_m: 98, note: "They lead their horses over the bridges and through the mud and form up beyond, between the lines of the foot" }
+      - { t: 1704-08-13T15:20, at: [10.6010, 48.6428], facing: 215, state: formed, frontage_m: 2100, depth_m: 98 }
+      - { t: 1704-08-13T17:05, at: [10.6010, 48.6428], facing: 215, frontage_m: 2100, depth_m: 98 }
+      - { t: 1704-08-13T17:15, at: [10.5985, 48.6405], facing: 215, state: engaged, frontage_m: 2100, depth_m: 78, note: "Some eighty squadrons ride forward at a trot, two lines deep" }
+      - { t: 1704-08-13T17:25, at: [10.6000, 48.6420], facing: 215, state: engaged, frontage_m: 2100, depth_m: 78, note: "The first line is pushed back upon its foot" }
+      - { t: 1704-08-13T17:40, at: [10.5930, 48.6350], facing: 215, state: engaged, frontage_m: 1900, depth_m: 98, note: "The second line goes through. The French turn and gallop away" }
+      - { t: 1704-08-13T18:00, at: [10.5960, 48.6275], facing: 200, state: moving, frontage_m: 1500, depth_m: 130 }
+      - { t: 1704-08-13T19:00, at: [10.5850, 48.6260], facing: 230, state: formed, frontage_m: 1500, depth_m: 130 }
+      - { t: 1704-08-13T21:00, at: [10.5850, 48.6260], facing: 230, frontage_m: 1500, depth_m: 130 }
+      - { t: 1704-08-14T12:00, at: [10.5500, 48.6060], facing: 230, state: moving, frontage_m: 1200, depth_m: 130 }
+  - id: danish-horse
+    side: allies
+    name: "Danish horse under the Duke of Württemberg"
+    short: "Danish horse"
+    type: cavalry
+    track:
+      - { t: 1704-08-13T07:30, at: [10.6300, 48.6620], facing: 235, state: moving, frontage_m: 400, depth_m: 130 }
+      - { t: 1704-08-13T09:00, at: [10.6010, 48.6560], facing: 215, state: formed, frontage_m: 700, depth_m: 65 }
+      - { t: 1704-08-13T14:20, at: [10.6010, 48.6560], facing: 215, frontage_m: 700, depth_m: 65 }
+      - { t: 1704-08-13T14:40, at: [10.5930, 48.6490], facing: 215, state: engaged, frontage_m: 600, depth_m: 80, note: "They cross the brook near Oberglauheim and are driven back over it" }
+      - { t: 1704-08-13T14:55, at: [10.5970, 48.6525], facing: 215, state: routed, frontage_m: 600, depth_m: 80 }
+      - { t: 1704-08-13T15:20, at: [10.5970, 48.6525], facing: 215, state: formed, frontage_m: 600, depth_m: 80 }
+      - { t: 1704-08-13T16:00, at: [10.5935, 48.6480], facing: 215, state: moving, frontage_m: 600, depth_m: 80 }
+      - { t: 1704-08-13T17:05, at: [10.5935, 48.6480], facing: 215, state: formed, frontage_m: 600, depth_m: 80 }
+      - { t: 1704-08-13T17:40, at: [10.5860, 48.6410], facing: 215, state: engaged, frontage_m: 600, depth_m: 80 }
+      - { t: 1704-08-13T18:30, at: [10.5790, 48.6340], facing: 230, state: moving, frontage_m: 600, depth_m: 80 }
+      - { t: 1704-08-13T21:00, at: [10.5700, 48.6260], facing: 230, state: formed, frontage_m: 600, depth_m: 80 }
+      - { t: 1704-08-14T12:00, at: [10.5400, 48.6080], facing: 230, state: moving, frontage_m: 600, depth_m: 80 }
+  - id: holstein
+    side: allies
+    name: "Two Dutch brigades under the Prince of Holstein-Beck"
+    short: "Dutch foot"
+    type: infantry
+    commander: holstein-beck
+    track:
+      - { t: 1704-08-13T07:30, at: [10.6260, 48.6610], facing: 235, state: moving, frontage_m: 400, depth_m: 130 }
+      - { t: 1704-08-13T09:00, at: [10.6005, 48.6540], facing: 215, state: formed, frontage_m: 600, depth_m: 78 }
+      - { t: 1704-08-13T15:00, at: [10.6005, 48.6540], facing: 215, frontage_m: 600, depth_m: 78 }
+      - { t: 1704-08-13T15:15, at: [10.5870, 48.6490], facing: 225, state: engaged, frontage_m: 500, depth_m: 80, note: "They have hardly crossed the Nebel when French and Irish battalions come out of the village" }
+      - { t: 1704-08-13T15:30, at: [10.5900, 48.6512], facing: 225, state: routed, frontage_m: 400, depth_m: 78, note: "One regiment, Geer's, is destroyed" }
+      - { t: 1704-08-13T15:50, at: [10.5900, 48.6512], facing: 225, state: formed, frontage_m: 400, depth_m: 78 }
+      - { t: 1704-08-13T16:20, at: [10.5862, 48.6490], facing: 225, state: engaged, frontage_m: 500, depth_m: 80, note: "With Hanoverians beside them they push the French back into Oberglauheim" }
+      - { t: 1704-08-13T17:00, at: [10.5862, 48.6490], facing: 225, state: formed, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-13T18:40, at: [10.5862, 48.6490], facing: 225, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-13T19:00, at: [10.5820, 48.6480], facing: 235, state: formed, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-14T12:00, at: [10.5820, 48.6480], facing: 235, frontage_m: 500, depth_m: 80 }
+  - id: hanoverians
+    side: allies
+    name: "Hanoverian battalions that Marlborough brings up"
+    short: "Hanoverians"
+    type: infantry
+    track:
+      - { t: 1704-08-13T13:30, at: [10.6120, 48.6500], facing: 215, state: formed, frontage_m: 500, depth_m: 65 }
+      - { t: 1704-08-13T15:20, at: [10.6120, 48.6500], facing: 215, frontage_m: 500, depth_m: 65 }
+      - { t: 1704-08-13T15:45, at: [10.5925, 48.6475], facing: 250, state: engaged, frontage_m: 500, depth_m: 80, note: "Marlborough leads them over the brook himself" }
+      - { t: 1704-08-13T16:20, at: [10.5885, 48.6465], facing: 260, state: engaged, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-13T17:00, at: [10.5885, 48.6465], facing: 260, state: formed, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-13T19:00, at: [10.5885, 48.6465], facing: 260, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-14T12:00, at: [10.5885, 48.6465], facing: 260, frontage_m: 500, depth_m: 80 }
+  - id: allied-guns
+    side: allies
+    name: "English and Dutch guns by the high road, under Holcroft Blood"
+    short: "Allied guns"
+    type: artillery
+    track:
+      - { t: 1704-08-13T07:30, at: [10.6400, 48.6545], facing: 230, state: moving, frontage_m: 150, depth_m: 100 }
+      - { t: 1704-08-13T08:00, at: [10.6135, 48.6480], facing: 215, state: engaged, frontage_m: 400, depth_m: 40, note: "Two batteries, one English and one Dutch, open fire beside burning Unterglauheim" }
+      - { t: 1704-08-13T13:00, at: [10.6135, 48.6480], facing: 215, frontage_m: 400, depth_m: 40 }
+      - { t: 1704-08-13T16:00, at: [10.6135, 48.6480], facing: 215, state: formed, frontage_m: 400, depth_m: 40 }
+      - { t: 1704-08-13T16:30, at: [10.6035, 48.6440], facing: 215, state: moving, frontage_m: 400, depth_m: 40 }
+      - { t: 1704-08-13T17:25, at: [10.6000, 48.6412], facing: 215, state: engaged, frontage_m: 300, depth_m: 40, note: "They fire grapeshot at close range into nine French battalions" }
+      - { t: 1704-08-13T17:50, at: [10.6000, 48.6412], facing: 215, state: formed, frontage_m: 300, depth_m: 40 }
+      - { t: 1704-08-13T19:00, at: [10.6120, 48.6370], facing: 160, state: engaged, frontage_m: 300, depth_m: 40 }
+      - { t: 1704-08-13T21:00, at: [10.6120, 48.6370], facing: 160, state: formed, frontage_m: 300, depth_m: 40 }
+      - { t: 1704-08-14T12:00, at: [10.6120, 48.6370], facing: 160, frontage_m: 300, depth_m: 40 }
+  - id: bridge-builders
+    side: allies
+    name: "Engineers at the brook"
+    short: "Bridge builders"
+    type: engineers
+    track:
+      - { t: 1704-08-13T08:30, at: [10.6100, 48.6485], facing: 215, state: formed, frontage_m: 200, depth_m: 40 }
+      - { t: 1704-08-13T09:00, at: [10.6060, 48.6462], facing: 215, state: engaged, frontage_m: 900, depth_m: 40, note: "They lay five crossings of planks and fascines and mend the stone bridge on the high road, under fire" }
+      - { t: 1704-08-13T12:30, at: [10.6060, 48.6462], facing: 215, state: formed, frontage_m: 900, depth_m: 40 }
+      - { t: 1704-08-13T14:15, at: [10.6060, 48.6462], facing: 215, state: gone, frontage_m: 900, depth_m: 40 }
+  # Prince Eugene's wing
+  - id: prussians
+    side: eugene-wing
+    name: "Prussian foot under Anhalt-Dessau"
+    short: "Prussians"
+    type: infantry
+    commander: anhalt
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6800, 48.6860], facing: 230, state: formed, frontage_m: 700, depth_m: 130 }
+      - { t: 1704-08-13T02:30, at: [10.6800, 48.6860], facing: 230, frontage_m: 700, depth_m: 130 }
+      - { t: 1704-08-13T07:00, at: [10.6400, 48.6625], facing: 260, state: moving, frontage_m: 400, depth_m: 500 }
+      - { t: 1704-08-13T09:30, at: [10.6080, 48.6655], facing: 265, state: moving, frontage_m: 300, depth_m: 700, note: "They drag their guns over ditches and through bushes along the foot of the hills, in range of the French batteries" }
+      - { t: 1704-08-13T12:20, at: [10.5720, 48.6640], facing: 230, state: formed, frontage_m: 900, depth_m: 78 }
+      - { t: 1704-08-13T13:00, at: [10.5720, 48.6640], facing: 230, frontage_m: 900, depth_m: 78 }
+      - { t: 1704-08-13T13:35, at: [10.5530, 48.6520], facing: 230, state: engaged, frontage_m: 800, depth_m: 65, note: "They wade the brook and take the first guns before Lutzingen. Then Bavarians and horsemen drive them out" }
+      - { t: 1704-08-13T14:00, at: [10.5700, 48.6625], facing: 230, state: routed, frontage_m: 800, depth_m: 130 }
+      - { t: 1704-08-13T14:30, at: [10.5700, 48.6625], facing: 230, state: formed, frontage_m: 800, depth_m: 130 }
+      - { t: 1704-08-13T15:10, at: [10.5550, 48.6530], facing: 230, state: engaged, frontage_m: 800, depth_m: 130 }
+      - { t: 1704-08-13T15:35, at: [10.5695, 48.6620], facing: 230, state: routed, frontage_m: 800, depth_m: 130 }
+      - { t: 1704-08-13T16:10, at: [10.5695, 48.6620], facing: 230, state: formed, frontage_m: 800, depth_m: 130 }
+      - { t: 1704-08-13T17:30, at: [10.5695, 48.6620], facing: 230, frontage_m: 800, depth_m: 130 }
+      - { t: 1704-08-13T18:10, at: [10.5500, 48.6500], facing: 230, state: engaged, frontage_m: 800, depth_m: 130, note: "On the last attack they take the great battery. Anhalt-Dessau carries a colour in front of them" }
+      - { t: 1704-08-13T18:45, at: [10.5430, 48.6440], facing: 230, state: formed, frontage_m: 800, depth_m: 78 }
+      - { t: 1704-08-13T19:30, at: [10.5300, 48.6400], facing: 240, state: moving, frontage_m: 800, depth_m: 78 }
+      - { t: 1704-08-13T21:00, at: [10.5230, 48.6350], facing: 230, state: formed, frontage_m: 800, depth_m: 78 }
+      - { t: 1704-08-14T12:00, at: [10.5230, 48.6350], facing: 230, frontage_m: 800, depth_m: 78 }
+  - id: danes
+    side: eugene-wing
+    name: "Danish foot under Scholten"
+    short: "Danes"
+    type: infantry
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6860, 48.6890], facing: 230, state: formed, frontage_m: 500, depth_m: 130 }
+      - { t: 1704-08-13T02:30, at: [10.6860, 48.6890], facing: 230, frontage_m: 500, depth_m: 130 }
+      - { t: 1704-08-13T07:00, at: [10.6460, 48.6640], facing: 260, state: moving, frontage_m: 300, depth_m: 500 }
+      - { t: 1704-08-13T09:30, at: [10.6140, 48.6660], facing: 265, state: moving, frontage_m: 200, depth_m: 700 }
+      - { t: 1704-08-13T12:20, at: [10.5620, 48.6690], facing: 235, state: formed, frontage_m: 600, depth_m: 78 }
+      - { t: 1704-08-13T13:00, at: [10.5620, 48.6690], facing: 235, frontage_m: 600, depth_m: 78 }
+      - { t: 1704-08-13T13:35, at: [10.5470, 48.6590], facing: 235, state: engaged, frontage_m: 600, depth_m: 90, note: "They try to clear the French out of the wood beyond Lutzingen" }
+      - { t: 1704-08-13T14:00, at: [10.5600, 48.6680], facing: 235, state: routed, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-13T14:30, at: [10.5600, 48.6680], facing: 235, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-13T15:10, at: [10.5480, 48.6600], facing: 235, state: engaged, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-13T15:35, at: [10.5595, 48.6678], facing: 235, state: routed, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-13T16:10, at: [10.5595, 48.6678], facing: 235, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-13T17:30, at: [10.5595, 48.6678], facing: 235, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-13T18:15, at: [10.5430, 48.6560], facing: 235, state: engaged, frontage_m: 600, depth_m: 90, note: "They win the wood with the bayonet. By the evening 2,401 Danes are dead or wounded" }
+      - { t: 1704-08-13T18:45, at: [10.5360, 48.6530], facing: 235, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-13T21:00, at: [10.5360, 48.6530], facing: 235, frontage_m: 600, depth_m: 90 }
+      - { t: 1704-08-14T12:00, at: [10.5360, 48.6530], facing: 235, frontage_m: 600, depth_m: 90 }
+  - id: imperial-horse
+    side: eugene-wing
+    name: "Imperial horse"
+    short: "Imperial horse"
+    type: cavalry
+    track:
+      - { t: 1704-08-13T07:00, at: [10.6520, 48.6660], facing: 260, state: moving, frontage_m: 300, depth_m: 800 }
+      - { t: 1704-08-13T09:30, at: [10.6190, 48.6650], facing: 265, state: moving, frontage_m: 300, depth_m: 900 }
+      - { t: 1704-08-13T12:20, at: [10.5830, 48.6590], facing: 230, state: formed, frontage_m: 1000, depth_m: 98 }
+      - { t: 1704-08-13T13:10, at: [10.5830, 48.6590], facing: 230, frontage_m: 1000, depth_m: 98 }
+      - { t: 1704-08-13T13:40, at: [10.5690, 48.6500], facing: 230, state: engaged, frontage_m: 1000, depth_m: 65, note: "The first charge breaks a French line. The second line throws them back" }
+      - { t: 1704-08-13T14:00, at: [10.5830, 48.6590], facing: 230, state: routed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T14:40, at: [10.5830, 48.6590], facing: 230, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T15:10, at: [10.5700, 48.6508], facing: 230, state: engaged, frontage_m: 1000, depth_m: 65 }
+      - { t: 1704-08-13T15:30, at: [10.5825, 48.6588], facing: 230, state: routed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T16:10, at: [10.5825, 48.6588], facing: 230, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T17:00, at: [10.5715, 48.6520], facing: 230, state: engaged, frontage_m: 1000, depth_m: 130, note: "They come a third time and turn again. Eugene shoots two men who run, and leaves them for his foot" }
+      - { t: 1704-08-13T17:30, at: [10.5810, 48.6580], facing: 230, state: routed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T18:30, at: [10.5810, 48.6580], facing: 230, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T19:30, at: [10.5550, 48.6420], facing: 235, state: moving, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T21:00, at: [10.5350, 48.6310], facing: 235, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-14T12:00, at: [10.5350, 48.6310], facing: 235, frontage_m: 1000, depth_m: 130 }
+  - id: fugger
+    side: eugene-wing
+    name: "Imperial cuirassiers under Fugger"
+    short: "Fugger's cuirassiers"
+    type: cavalry
+    track:
+      - { t: 1704-08-13T12:20, at: [10.5915, 48.6560], facing: 225, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1704-08-13T15:35, at: [10.5915, 48.6560], facing: 225, frontage_m: 350, depth_m: 80 }
+      - { t: 1704-08-13T15:55, at: [10.5850, 48.6508], facing: 215, state: engaged, frontage_m: 350, depth_m: 60, note: "Eugene, who is hard pressed himself, sends them at Marlborough's request. They ride into the flank of Marsin's horsemen" }
+      - { t: 1704-08-13T16:15, at: [10.5850, 48.6508], facing: 215, state: formed, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T17:40, at: [10.5850, 48.6508], facing: 215, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T18:30, at: [10.5760, 48.6420], facing: 230, state: moving, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-13T21:00, at: [10.5600, 48.6330], facing: 230, state: formed, frontage_m: 350, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.5600, 48.6330], facing: 230, frontage_m: 350, depth_m: 60 }
+  # Tallard's army
+  - id: blindheim-foot
+    side: french
+    name: "Nine French battalions in Blindheim"
+    short: "Garrison of Blindheim"
+    type: infantry
+    commander: clerambault
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6050, 48.6290], facing: 40, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1704-08-13T08:00, at: [10.6050, 48.6290], facing: 40, frontage_m: 900, depth_m: 98 }
+      - { t: 1704-08-13T09:00, at: [10.6185, 48.6335], facing: 30, state: formed, frontage_m: 500, depth_m: 162, note: "They close the gaps between the houses with boards, carts and gates (Coxe)" }
+      - { t: 1704-08-13T13:05, at: [10.6185, 48.6335], facing: 30, state: engaged, frontage_m: 500, depth_m: 162, note: "They hold their fire until the English are 30 yards away" }
+      - { t: 1704-08-13T14:20, at: [10.6185, 48.6335], facing: 30, state: formed, frontage_m: 550, depth_m: 350, note: "Clérambault has called in the reserves without asking Tallard. Now 27 battalions are packed so tightly that most cannot fire" }
+      - { t: 1704-08-13T18:40, at: [10.6185, 48.6335], facing: 30, state: engaged, frontage_m: 550, depth_m: 350 }
+      - { t: 1704-08-13T20:00, at: [10.6182, 48.6320], facing: 30, state: engaged, frontage_m: 400, depth_m: 300, note: "They fight on in the churchyard and among burning houses" }
+      - { t: 1704-08-13T20:50, at: [10.6182, 48.6320], facing: 30, state: captured, frontage_m: 400, depth_m: 300, note: "They lay down their arms. Some smash their muskets, and ensigns bury their colours" }
+      - { t: 1704-08-14T09:00, at: [10.6182, 48.6320], facing: 30, state: captured, frontage_m: 400, depth_m: 300 }
+      - { t: 1704-08-14T12:00, at: [10.6182, 48.6320], facing: 30, state: gone, frontage_m: 400, depth_m: 300 }
+    later: "Most of the French prisoners were shared out among the allies. Their marshal was held in Nottingham for seven years."
+  - id: french-reserve
+    side: french
+    name: "French reserve of eleven battalions"
+    short: "Reserve"
+    type: infantry
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5980, 48.6310], facing: 40, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1704-08-13T08:00, at: [10.5980, 48.6310], facing: 40, frontage_m: 900, depth_m: 98 }
+      - { t: 1704-08-13T09:00, at: [10.6120, 48.6310], facing: 40, state: formed, frontage_m: 700, depth_m: 98 }
+      - { t: 1704-08-13T13:50, at: [10.6120, 48.6310], facing: 40, frontage_m: 700, depth_m: 98 }
+      - { t: 1704-08-13T14:10, at: [10.6170, 48.6320], facing: 40, state: moving, frontage_m: 450, depth_m: 130, note: "Clérambault orders the reserve into the village" }
+      - { t: 1704-08-13T14:20, at: [10.6170, 48.6320], facing: 40, state: gone, frontage_m: 450, depth_m: 130 }
+  - id: dragoons
+    side: french
+    name: "Twelve squadrons of dragoons on foot"
+    short: "Dragoons on foot"
+    type: dragoons
+    track:
+      - { t: 1704-08-13T09:00, at: [10.6245, 48.6325], facing: 45, state: formed, frontage_m: 250, depth_m: 60, note: "Tallard has made them dismount. They stand behind a row of wagons between the village and the river (Coxe)" }
+      - { t: 1704-08-13T13:08, at: [10.6245, 48.6325], facing: 45, state: engaged, frontage_m: 250, depth_m: 60 }
+      - { t: 1704-08-13T14:20, at: [10.6245, 48.6325], facing: 45, state: formed, frontage_m: 250, depth_m: 60 }
+      - { t: 1704-08-13T18:50, at: [10.6245, 48.6325], facing: 45, state: engaged, frontage_m: 250, depth_m: 60 }
+      - { t: 1704-08-13T20:50, at: [10.6245, 48.6325], facing: 45, state: captured, frontage_m: 250, depth_m: 60 }
+      - { t: 1704-08-14T09:00, at: [10.6245, 48.6325], facing: 45, frontage_m: 250, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.6245, 48.6325], facing: 45, state: gone, frontage_m: 250, depth_m: 60 }
+  - id: blindheim-guns
+    side: french
+    name: "Six heavy guns by Blindheim"
+    short: "Heavy guns"
+    type: artillery
+    track:
+      - { t: 1704-08-13T08:00, at: [10.6140, 48.6353], facing: 35, state: engaged, frontage_m: 120, depth_m: 40, note: "The first French guns open fire" }
+      - { t: 1704-08-13T17:40, at: [10.6140, 48.6353], facing: 35, frontage_m: 120, depth_m: 40 }
+      - { t: 1704-08-13T17:50, at: [10.6140, 48.6353], facing: 35, state: captured, frontage_m: 120, depth_m: 40 }
+      - { t: 1704-08-14T12:00, at: [10.6140, 48.6353], facing: 35, frontage_m: 120, depth_m: 40 }
+  - id: gendarmerie
+    side: french
+    name: "Gendarmerie, eight squadrons under Zurlauben"
+    short: "Gendarmerie"
+    type: cavalry
+    commander: zurlauben
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6060, 48.6320], facing: 40, state: formed, frontage_m: 500, depth_m: 65 }
+      - { t: 1704-08-13T08:00, at: [10.6060, 48.6320], facing: 40, frontage_m: 500, depth_m: 65 }
+      - { t: 1704-08-13T09:00, at: [10.6100, 48.6350], facing: 35, state: formed, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-13T13:12, at: [10.6100, 48.6350], facing: 35, frontage_m: 500, depth_m: 80 }
+      - { t: 1704-08-13T13:18, at: [10.6165, 48.6372], facing: 60, state: engaged, frontage_m: 400, depth_m: 60, note: "They ride into the flank of the English and take a colour" }
+      - { t: 1704-08-13T13:28, at: [10.6105, 48.6352], facing: 35, state: formed, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-13T13:38, at: [10.6105, 48.6352], facing: 35, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-13T13:42, at: [10.6090, 48.6362], facing: 35, state: engaged, frontage_m: 400, depth_m: 60 }
+      - { t: 1704-08-13T13:55, at: [10.6040, 48.6325], facing: 35, state: routed, frontage_m: 400, depth_m: 60, note: "Eight squadrons turn before five. Zurlauben will die of his wounds" }
+      - { t: 1704-08-13T15:00, at: [10.6055, 48.6345], facing: 35, state: formed, frontage_m: 400, depth_m: 80 }
+      - { t: 1704-08-13T17:15, at: [10.6055, 48.6345], facing: 35, state: engaged, frontage_m: 400, depth_m: 80 }
+      - { t: 1704-08-13T17:40, at: [10.6010, 48.6290], facing: 200, state: routed, frontage_m: 400, depth_m: 80 }
+      - { t: 1704-08-13T18:00, at: [10.6035, 48.6245], facing: 200, state: routed, frontage_m: 400, depth_m: 80 }
+      - { t: 1704-08-13T18:15, at: [10.6035, 48.6245], facing: 200, state: destroyed, frontage_m: 400, depth_m: 80 }
+  - id: tallard-horse
+    side: french
+    name: "Horse of Tallard"
+    short: "Tallard's horse"
+    type: cavalry
+    commander: tallard
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5880, 48.6340], facing: 40, state: formed, frontage_m: 1700, depth_m: 130 }
+      - { t: 1704-08-13T08:00, at: [10.5880, 48.6340], facing: 40, frontage_m: 1700, depth_m: 130 }
+      - { t: 1704-08-13T09:00, at: [10.5975, 48.6385], facing: 35, state: formed, frontage_m: 1900, depth_m: 130, note: "Many of their horses are sick with glanders, and part of the riders has gone out to fetch fodder" }
+      - { t: 1704-08-13T14:30, at: [10.5975, 48.6385], facing: 35, state: formed, frontage_m: 1800, depth_m: 130 }
+      - { t: 1704-08-13T15:00, at: [10.6000, 48.6405], facing: 35, state: engaged, frontage_m: 1800, depth_m: 130, note: "They charge down the slope again and again before the enemy has formed. Volleys stop them" }
+      - { t: 1704-08-13T15:20, at: [10.5965, 48.6378], facing: 35, state: formed, frontage_m: 1800, depth_m: 130 }
+      - { t: 1704-08-13T17:10, at: [10.5965, 48.6378], facing: 35, frontage_m: 1800, depth_m: 130 }
+      - { t: 1704-08-13T17:20, at: [10.5985, 48.6393], facing: 35, state: engaged, frontage_m: 1800, depth_m: 130 }
+      - { t: 1704-08-13T17:35, at: [10.5950, 48.6365], facing: 35, state: engaged, frontage_m: 1800, depth_m: 130, note: "They fire their pistols from the saddle and do not charge" }
+      - { t: 1704-08-13T17:42, at: [10.5930, 48.6330], facing: 200, state: routed, frontage_m: 1500, depth_m: 300 }
+      - { t: 1704-08-13T18:00, at: [10.5985, 48.6260], facing: 160, state: routed, frontage_m: 900, depth_m: 400, note: "Thousands ride for the Danube. Others are driven down the slope near Blindheim into the water" }
+      - { t: 1704-08-13T18:20, at: [10.6045, 48.6246], facing: 160, state: destroyed, frontage_m: 600, depth_m: 98 }
+  - id: nine-battalions
+    side: french
+    name: "Nine battalions of recruits"
+    short: "Nine battalions"
+    type: infantry
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5920, 48.6300], facing: 40, state: formed, frontage_m: 600, depth_m: 98 }
+      - { t: 1704-08-13T08:00, at: [10.5920, 48.6300], facing: 40, frontage_m: 600, depth_m: 98 }
+      - { t: 1704-08-13T09:00, at: [10.5955, 48.6358], facing: 35, state: formed, frontage_m: 700, depth_m: 65 }
+      - { t: 1704-08-13T17:15, at: [10.5955, 48.6358], facing: 35, state: engaged, frontage_m: 700, depth_m: 65, note: "Alone on the open plain, they fire in good order at horse, foot and guns" }
+      - { t: 1704-08-13T17:50, at: [10.5955, 48.6358], facing: 35, state: destroyed, frontage_m: 500, depth_m: 78, note: "They lie dead in their ranks" }
+  # Marsin and the Elector
+  - id: oberglauheim-foot
+    side: french
+    name: "Fourteen battalions in Oberglauheim, French and Irish"
+    short: "Garrison of Oberglauheim"
+    type: infantry
+    commander: blainville
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5700, 48.6410], facing: 40, state: formed, frontage_m: 800, depth_m: 98 }
+      - { t: 1704-08-13T08:00, at: [10.5700, 48.6410], facing: 40, frontage_m: 800, depth_m: 98 }
+      - { t: 1704-08-13T09:00, at: [10.5775, 48.6478], facing: 40, state: formed, frontage_m: 550, depth_m: 162 }
+      - { t: 1704-08-13T14:35, at: [10.5775, 48.6478], facing: 40, state: engaged, frontage_m: 550, depth_m: 162 }
+      - { t: 1704-08-13T15:12, at: [10.5775, 48.6478], facing: 40, frontage_m: 550, depth_m: 162 }
+      - { t: 1704-08-13T15:20, at: [10.5840, 48.6485], facing: 45, state: engaged, frontage_m: 500, depth_m: 98, note: "The Irish regiments, exiles in French service, run at the Dutch with the bayonet" }
+      - { t: 1704-08-13T15:50, at: [10.5840, 48.6485], facing: 45, frontage_m: 500, depth_m: 98 }
+      - { t: 1704-08-13T16:20, at: [10.5790, 48.6478], facing: 45, state: engaged, frontage_m: 500, depth_m: 98 }
+      - { t: 1704-08-13T17:00, at: [10.5790, 48.6478], facing: 45, state: formed, frontage_m: 500, depth_m: 98 }
+      - { t: 1704-08-13T18:30, at: [10.5790, 48.6478], facing: 45, frontage_m: 500, depth_m: 98 }
+      - { t: 1704-08-13T19:15, at: [10.5560, 48.6380], facing: 240, state: moving, frontage_m: 400, depth_m: 500 }
+      - { t: 1704-08-13T21:00, at: [10.5150, 48.6180], facing: 230, state: moving, frontage_m: 400, depth_m: 500 }
+      - { t: 1704-08-14T06:00, at: [10.4930, 48.5790], facing: 230, state: gone, frontage_m: 400, depth_m: 500 }
+  - id: marsin-horse
+    side: french
+    name: "Horse of Marshal Marsin"
+    short: "Marsin's horse"
+    type: cavalry
+    commander: marsin
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5640, 48.6420], facing: 40, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T08:00, at: [10.5640, 48.6420], facing: 40, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T09:00, at: [10.5690, 48.6455], facing: 40, state: formed, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T13:40, at: [10.5700, 48.6480], facing: 40, state: engaged, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T14:10, at: [10.5690, 48.6460], facing: 40, state: formed, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T15:35, at: [10.5690, 48.6460], facing: 40, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T15:50, at: [10.5830, 48.6470], facing: 70, state: engaged, frontage_m: 700, depth_m: 78, note: "They turn from Eugene and ride for the gap between the two allied wings" }
+      - { t: 1704-08-13T16:15, at: [10.5730, 48.6455], facing: 50, state: formed, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T18:30, at: [10.5730, 48.6455], facing: 50, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T19:15, at: [10.5480, 48.6340], facing: 240, state: moving, frontage_m: 300, depth_m: 600 }
+      - { t: 1704-08-13T21:00, at: [10.5100, 48.6150], facing: 230, state: moving, frontage_m: 300, depth_m: 600 }
+      - { t: 1704-08-14T06:00, at: [10.4910, 48.5760], facing: 230, state: gone, frontage_m: 300, depth_m: 600 }
+  - id: bavarian-horse
+    side: bavarians
+    name: "Bavarian and French horse under the Elector"
+    short: "Bavarian horse"
+    type: cavalry
+    commander: elector
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5480, 48.6430], facing: 45, state: formed, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T08:00, at: [10.5480, 48.6430], facing: 45, frontage_m: 900, depth_m: 130 }
+      - { t: 1704-08-13T09:00, at: [10.5560, 48.6480], facing: 45, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T13:35, at: [10.5600, 48.6505], facing: 45, state: engaged, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T14:10, at: [10.5560, 48.6480], facing: 45, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T15:15, at: [10.5600, 48.6505], facing: 45, state: engaged, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T15:40, at: [10.5560, 48.6480], facing: 45, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T17:05, at: [10.5590, 48.6500], facing: 45, state: engaged, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T17:35, at: [10.5550, 48.6475], facing: 45, state: formed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T18:35, at: [10.5550, 48.6475], facing: 45, frontage_m: 1000, depth_m: 130 }
+      - { t: 1704-08-13T19:15, at: [10.5320, 48.6330], facing: 240, state: moving, frontage_m: 500, depth_m: 600 }
+      - { t: 1704-08-13T21:00, at: [10.5030, 48.6200], facing: 230, state: moving, frontage_m: 500, depth_m: 600 }
+      - { t: 1704-08-14T06:00, at: [10.4905, 48.6000], facing: 230, state: gone, frontage_m: 500, depth_m: 600 }
+  - id: maffei
+    side: bavarians
+    name: "Five Bavarian battalions under Maffei"
+    short: "Maffei"
+    type: infantry
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5400, 48.6440], facing: 45, state: formed, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T08:00, at: [10.5400, 48.6440], facing: 45, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T09:00, at: [10.5455, 48.6480], facing: 45, state: formed, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T13:30, at: [10.5455, 48.6480], facing: 45, state: engaged, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T14:05, at: [10.5455, 48.6480], facing: 45, state: formed, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T15:10, at: [10.5455, 48.6480], facing: 45, state: engaged, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T15:40, at: [10.5455, 48.6480], facing: 45, state: formed, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T18:05, at: [10.5455, 48.6480], facing: 45, state: engaged, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T18:35, at: [10.5380, 48.6430], facing: 230, state: moving, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T19:30, at: [10.5230, 48.6300], facing: 230, state: moving, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-13T21:00, at: [10.5010, 48.6180], facing: 230, state: moving, frontage_m: 500, depth_m: 78 }
+      - { t: 1704-08-14T06:00, at: [10.4905, 48.5980], facing: 230, state: gone, frontage_m: 500, depth_m: 78 }
+  - id: lutzingen-guns
+    side: bavarians
+    name: "Great battery of 16 guns at Lutzingen"
+    short: "Great battery"
+    type: artillery
+    track:
+      - { t: 1704-08-13T09:00, at: [10.5490, 48.6500], facing: 45, state: engaged, frontage_m: 250, depth_m: 40, note: "Sixteen guns fire along the slope that Eugene's men have to come down" }
+      - { t: 1704-08-13T18:10, at: [10.5490, 48.6500], facing: 45, frontage_m: 250, depth_m: 40 }
+      - { t: 1704-08-13T18:15, at: [10.5490, 48.6500], facing: 45, state: captured, frontage_m: 250, depth_m: 40 }
+      - { t: 1704-08-14T12:00, at: [10.5490, 48.6500], facing: 45, frontage_m: 250, depth_m: 40 }
+  - id: rozel
+    side: french
+    name: "Seven French battalions in the wood under Rozel"
+    short: "Rozel"
+    type: infantry
+    track:
+      - { t: 1704-08-13T09:00, at: [10.5400, 48.6580], facing: 55, state: formed, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T13:30, at: [10.5400, 48.6580], facing: 55, state: engaged, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T14:05, at: [10.5400, 48.6580], facing: 55, state: formed, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T15:10, at: [10.5400, 48.6580], facing: 55, state: engaged, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T15:40, at: [10.5400, 48.6580], facing: 55, state: formed, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T18:10, at: [10.5400, 48.6580], facing: 55, state: engaged, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T18:35, at: [10.5330, 48.6480], facing: 230, state: routed, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T19:30, at: [10.5200, 48.6320], facing: 230, state: moving, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-13T21:00, at: [10.5000, 48.6200], facing: 230, state: moving, frontage_m: 600, depth_m: 65 }
+      - { t: 1704-08-14T06:00, at: [10.4905, 48.6020], facing: 230, state: gone, frontage_m: 600, depth_m: 65 }
+  # Those who did not fight
+  - id: villagers-north
+    side: villagers
+    name: "People of the burning villages"
+    short: "Villagers"
+    type: crowd
+    track:
+      - { t: 1704-08-13T07:30, at: [10.6095, 48.6510], facing: 20, state: formed, frontage_m: 120, depth_m: 60, note: "No source read here says where the people of the burnt villages went. The wood is a guess" }
+      - { t: 1704-08-13T08:00, at: [10.6200, 48.6650], facing: 20, state: moving, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-13T21:00, at: [10.6200, 48.6690], facing: 20, state: formed, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-14T09:00, at: [10.6200, 48.6690], facing: 20, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-14T11:00, at: [10.6090, 48.6520], facing: 200, state: moving, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.6090, 48.6520], facing: 200, frontage_m: 120, depth_m: 60 }
+  - id: women
+    side: french
+    name: "Women with the French army"
+    short: "Women of the camp"
+    type: crowd
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5850, 48.6290], facing: 40, state: formed, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-13T17:40, at: [10.5850, 48.6290], facing: 40, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-13T18:10, at: [10.5750, 48.6230], facing: 230, state: routed, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-13T19:00, at: [10.5750, 48.6230], facing: 230, state: captured, frontage_m: 120, depth_m: 60, note: "A later account from Höchstädt lists many coaches in the booty, most of them full of women. What became of the women is not told" }
+      - { t: 1704-08-14T09:00, at: [10.5750, 48.6230], facing: 230, frontage_m: 120, depth_m: 60 }
+      - { t: 1704-08-14T12:00, at: [10.5750, 48.6230], facing: 230, state: gone, frontage_m: 120, depth_m: 60 }
+  - id: townspeople
+    side: villagers
+    name: "People of Höchstädt"
+    short: "People of Höchstädt"
+    type: crowd
+    track:
+      - { t: 1704-08-14T08:00, at: [10.5700, 48.6150], facing: 45, state: formed, frontage_m: 80, depth_m: 40 }
+      - { t: 1704-08-14T09:30, at: [10.5900, 48.6330], facing: 45, state: moving, frontage_m: 200, depth_m: 100, note: "They search the field for money and catch loose mules with their packs still on" }
+      - { t: 1704-08-14T12:00, at: [10.5900, 48.6330], facing: 45, frontage_m: 200, depth_m: 100 }
+
+people:
+  - id: marlborough
+    name: "John Churchill, Duke of Marlborough"
+    role: "Commander of the English and Dutch wing"
+    side: allies
+    commander: marlborough
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6780, 48.6710], note: "From the church tower of Tapfheim he and Eugene look at the enemy's camp through a glass" }
+      - { t: 1704-08-12T18:00, at: [10.6780, 48.6710] }
+      - { t: 1704-08-12T20:00, at: [10.6900, 48.6790] }
+      - { t: 1704-08-13T02:30, at: [10.6900, 48.6790] }
+      - { t: 1704-08-13T06:00, at: [10.6500, 48.6560], note: "At Schwenningen he and Eugene agree on their plan" }
+      - { t: 1704-08-13T07:00, at: [10.6500, 48.6560] }
+      - { t: 1704-08-13T09:00, at: [10.6150, 48.6525] }
+      - { t: 1704-08-13T13:10, at: [10.6150, 48.6525] }
+      - { t: 1704-08-13T14:15, at: [10.6095, 48.6480] }
+      - { t: 1704-08-13T15:20, at: [10.6095, 48.6480] }
+      - { t: 1704-08-13T15:45, at: [10.5925, 48.6483], note: "He crosses the brook himself to save the attack on Oberglauheim" }
+      - { t: 1704-08-13T16:20, at: [10.5925, 48.6483] }
+      - { t: 1704-08-13T16:40, at: [10.6020, 48.6445] }
+      - { t: 1704-08-13T17:05, at: [10.6020, 48.6445] }
+      - { t: 1704-08-13T17:40, at: [10.5960, 48.6380] }
+      - { t: 1704-08-13T18:10, at: [10.5950, 48.6290] }
+      - { t: 1704-08-13T19:00, at: [10.5950, 48.6290], note: "He tears a leaf from a pocketbook, with a tavern bill on its back, and writes to his wife" }
+      - { t: 1704-08-13T21:00, at: [10.6050, 48.6350] }
+      - { t: 1704-08-13T22:00, at: [10.5640, 48.6150], indoors: true, note: "He sleeps for a few hours in a small water mill near Höchstädt" }
+      - { t: 1704-08-14T05:00, at: [10.5640, 48.6150] }
+      - { t: 1704-08-14T12:00, at: [10.5400, 48.5980] }
+    later: "The queen gave him the park of Woodstock and money for a palace, which is called Blenheim after the village. "
+  - id: eugene
+    name: "Prince Eugene of Savoy"
+    role: "Commander of the Imperial wing"
+    side: eugene-wing
+    commander: eugene-of-savoy
+    track:
+      - { t: 1704-08-12T17:00, at: [10.6785, 48.6712] }
+      - { t: 1704-08-12T18:00, at: [10.6785, 48.6712] }
+      - { t: 1704-08-12T20:00, at: [10.6890, 48.6800] }
+      - { t: 1704-08-13T02:30, at: [10.6890, 48.6800] }
+      - { t: 1704-08-13T06:00, at: [10.6502, 48.6563] }
+      - { t: 1704-08-13T07:00, at: [10.6502, 48.6563] }
+      - { t: 1704-08-13T12:20, at: [10.5780, 48.6620] }
+      - { t: 1704-08-13T13:10, at: [10.5780, 48.6620] }
+      - { t: 1704-08-13T13:40, with: imperial-horse }
+      - { t: 1704-08-13T17:30, at: [10.5700, 48.6620], note: "He leaves his horsemen. He wants to fight among brave men, he says, and not among cowards" }
+      - { t: 1704-08-13T18:10, with: prussians }
+  - id: tallard
+    name: "Camille de Tallard"
+    role: "Marshal of France, commanding the right wing"
+    side: french
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5960, 48.6260], indoors: true }
+      - { t: 1704-08-13T07:15, at: [10.5960, 48.6260] }
+      - { t: 1704-08-13T09:00, at: [10.6179, 48.6315], indoors: true, note: "He climbs the church tower of Blindheim with Marsin and the Elector to settle how they will fight" }
+      - { t: 1704-08-13T09:40, at: [10.6179, 48.6315] }
+      - { t: 1704-08-13T10:30, at: [10.6000, 48.6365] }
+      - { t: 1704-08-13T14:00, at: [10.6000, 48.6365] }
+      - { t: 1704-08-13T14:20, at: [10.5700, 48.6440], note: "He rides over to Marsin to ask for troops, and is refused" }
+      - { t: 1704-08-13T14:40, at: [10.5700, 48.6440] }
+      - { t: 1704-08-13T15:00, at: [10.5980, 48.6380] }
+      - { t: 1704-08-13T17:35, at: [10.5980, 48.6380] }
+      - { t: 1704-08-13T18:05, at: [10.6010, 48.6250] }
+      - { t: 1704-08-13T18:15, at: [10.5975, 48.6240] }
+    later: "He was held in Nottingham until 1711."
+    events:
+      - { t: 1704-08-13T18:15, kind: captured, text: "A Hessian officer takes him prisoner near Sonderheim. Marlborough has him put into his own coach" }
+  - id: elector
+    name: "Max Emanuel"
+    role: "Elector of Bavaria"
+    side: bavarians
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5420, 48.6450], indoors: true }
+      - { t: 1704-08-13T07:30, at: [10.5420, 48.6450] }
+      - { t: 1704-08-13T09:00, at: [10.6181, 48.6317], indoors: true }
+      - { t: 1704-08-13T09:40, at: [10.6181, 48.6317] }
+      - { t: 1704-08-13T10:30, with: bavarian-horse }
+    later: "He refused to change sides and had to live abroad for eleven years while others ruled his country."
+  - id: marsin
+    name: "Ferdinand de Marsin"
+    role: "Marshal of France"
+    side: french
+    track:
+      - { t: 1704-08-12T17:00, at: [10.5770, 48.6465], indoors: true }
+      - { t: 1704-08-13T07:30, at: [10.5770, 48.6465] }
+      - { t: 1704-08-13T09:00, at: [10.6177, 48.6317], indoors: true }
+      - { t: 1704-08-13T09:40, at: [10.6177, 48.6317] }
+      - { t: 1704-08-13T10:30, with: marsin-horse }
+  - id: clerambault
+    name: "Marquis de Clérambault"
+    role: "Commander in Blindheim"
+    side: french
+    track:
+      - { t: 1704-08-13T09:00, at: [10.6190, 48.6330] }
+      - { t: 1704-08-13T14:10, at: [10.6190, 48.6330], note: "He calls the reserves into the village without asking anyone" }
+      - { t: 1704-08-13T18:30, at: [10.6190, 48.6330] }
+      - { t: 1704-08-13T18:45, at: [10.6255, 48.6315] }
+      - { t: 1704-08-13T18:55, at: [10.6262, 48.6318] }
+    events:
+      - { t: 1704-08-13T18:55, kind: killed, text: "He drowns in the Danube. Whether he was fleeing or wanted to die is not known" }
+  - id: rowe-person
+    name: "Archibald Rowe"
+    role: "Brigadier, leading the first attack on Blindheim"
+    side: allies
+    track:
+      - { t: 1704-08-13T07:00, with: rowe }
+      - { t: 1704-08-13T13:05, at: [10.6199, 48.6355] }
+    events:
+      - { t: 1704-08-13T13:05, kind: killed, text: "He strikes his sword into the palisade, the signal to fire, and is shot. Two officers die trying to carry him away. He is mortally wounded" }
+  - id: zurlauben
+    name: "Béat Jacques de Zurlauben"
+    role: "Swiss officer, leading the Gendarmerie"
+    side: french
+    track:
+      - { t: 1704-08-13T09:00, with: gendarmerie }
+    later: "He died of his wounds two days later."
+    events:
+      - { t: 1704-08-13T14:50, kind: wounded, text: "He is wounded for the last time in one of his charges" }
+      - { t: 1704-08-13T17:00, kind: leaves }
+  - id: holstein-beck
+    name: "Prince of Holstein-Beck"
+    role: "General of the Dutch foot"
+    side: allies
+    track:
+      - { t: 1704-08-13T09:00, with: holstein }
+      - { t: 1704-08-13T15:25, at: [10.5868, 48.6488] }
+    events:
+      - { t: 1704-08-13T15:25, kind: captured, text: "Badly wounded, he is taken prisoner by the French. Coxe has the wound as mortal" }
+  - id: blainville
+    name: "Marquis de Blainville"
+    role: "Commander in Oberglauheim, a son of the minister Colbert"
+    side: french
+    track:
+      - { t: 1704-08-13T09:00, with: oberglauheim-foot }
+    events:
+      - { t: 1704-08-13T16:15, kind: wounded, text: "He is mortally wounded as his men are pushed back into the village" }
+  - id: anhalt
+    name: "Leopold of Anhalt-Dessau"
+    role: "General of the Prussian foot"
+    side: eugene-wing
+    track:
+      - { t: 1704-08-13T07:00, with: prussians }
+  - id: churchill-person
+    name: "Charles Churchill"
+    role: "General of the foot, Marlborough's brother"
+    side: allies
+    track:
+      - { t: 1704-08-13T07:30, with: churchill }
+  - id: orkney
+    name: "Earl of Orkney"
+    role: "Scottish general"
+    side: allies
+    track:
+      - { t: 1704-08-13T18:45, at: [10.6130, 48.6345] }
+      - { t: 1704-08-13T20:20, at: [10.6165, 48.6330], note: "He has the drums beaten for a parley, and the French accept" }
+      - { t: 1704-08-13T21:00, at: [10.6165, 48.6330] }
+  - id: merode
+    name: "Count of Mérode-Westerloo"
+    role: "Walloon officer in Tallard's army"
+    side: french
+    track:
+      - { t: 1704-08-13T07:00, at: [10.5970, 48.6350], note: "He is one of those whose memoirs tell of the battle from the French side" }
+      - { t: 1704-08-13T09:00, at: [10.5960, 48.6370] }
+      - { t: 1704-08-13T16:50, at: [10.5960, 48.6370] }
+      - { t: 1704-08-13T17:00, at: [10.6130, 48.6325], note: "He tries to lead some battalions out of crowded Blindheim. Clérambault orders them back" }
+      - { t: 1704-08-13T17:10, at: [10.6000, 48.6365] }
+      - { t: 1704-08-13T17:42, at: [10.5930, 48.6330] }
+      - { t: 1704-08-13T18:30, at: [10.5700, 48.6180] }
+    later: "He got away. In his memoirs he blamed the French for having too good an opinion of themselves."
+    events:
+      - { t: 1704-08-13T19:00, kind: leaves }
+  - id: parke
+    name: "Daniel Parke"
+    role: "American colonel, Marlborough's aide"
+    side: allies
+    track:
+      - { t: 1704-08-13T18:50, at: [10.5952, 48.6292] }
+      - { t: 1704-08-13T19:10, at: [10.5952, 48.6292], note: "He takes the note and rides for London" }
+      - { t: 1704-08-13T21:00, at: [10.6800, 48.6712] }
+    later: "The queen offered him 500 pounds for the news. He asked for her portrait instead, and got it (Coxe)."
+    events:
+      - { t: 1704-08-13T21:10, kind: leaves }
+
+moments:
+  # Allied report 1704 (Ivoy); Dillingen archive; English Wikipedia
+  - t: 1704-08-12T17:00
+    title: "The view from a church tower"
+    view: { center: [10.61, 48.645], size_km: [16, 12] }
+    body:
+      - "It is harvest time on the upper Danube. Two generals stand in the church tower of Tapfheim and count tents. Marlborough has marched an army of many nations here from the Low Countries. Prince Eugene has come from the Rhine. Across a brook called the Nebel camp the French and their ally, the Elector of Bavaria."
+      - "The war is about who shall be king of Spain. The farmers here have had soldiers in their houses for two years. In July Marlborough sent 4,000 horsemen to burn villages in Bavaria, to force the Elector to give in. He did not."
+    facts: [["Allies", "about 52,000"], ["French and Bavarians", "50,000 to 60,000"]]
+    doubt: "The French count of their own army is lower than that of the allies."
+  # English Wikipedia, Allied report
+  - t: 1704-08-13T03:00
+    title: "Marching in the dark"
+    view: { center: [10.645, 48.662], size_km: [13, 10] }
+    body:
+      - "At two in the morning the horsemen ride off, at three the foot follows. Eight columns cross the little river Kessel in the dark and the mist."
+      - "The French generals are asleep. Tallard is writing to his king that the enemy will retreat to the north. A part of his horsemen has gone out to fetch fodder."
+    facts: [["Marlborough's wing", "36,000"], ["Eugene's wing", "16,000"]]
+    doubt: "One account has the drums beat at midnight, others give one or two in the morning."
+  # Allied report 1704, Unterglauheim, Merode in English Wikipedia
+  - t: 1704-08-13T07:30
+    title: "The brook begins to burn"
+    view: { center: [10.6, 48.648], size_km: [10, 7.5] }
+    body:
+      - "The mist lifts, and the French see an army in front of them. Guns call the foragers back. Men run for their horses."
+      - "To give the enemy no cover, the French set fire to the villages by the brook: Unterglauheim, Wolpertstetten, Berghausen, Schwennenbach, two farms and two mills. In Unterglauheim only the church is left. No source read here says how many people lived there, or whether they were warned."
+    facts: [["Places set on fire", "4 villages, 2 farms, 2 mills"]]
+    doubt: "The report of the allies tells of the burning. Later local histories have it too."
+  # Belloc, English Wikipedia
+  - t: 1704-08-13T09:00
+    title: "Four hours under fire"
+    view: { center: [10.59, 48.648], size_km: [10, 7.5] }
+    body:
+      - "From the church tower of Blindheim, Tallard, Marsin and the Elector share out the ground. Tallard fills the village on the river with his best foot and keeps the wide field beside it for his horsemen. He wants to let the enemy cross the brook, and then to throw him back into it."
+      - "Marlborough has to wait for Eugene, who is dragging his guns through ditches and bushes to the far end of the line. His men stand in the open for hours, and the guns fire at them. Engineers lay bridges over the mud. It is past noon when a rider reports that Eugene is ready."
+    facts: [["Killed or wounded before the attack", "about 2,000 allies"], ["French and Bavarian guns", "90"], ["Allied guns", "52 to 66"]]
+  # Belloc, English Wikipedia
+  - t: 1704-08-13T13:00
+    title: "A hundred and fifty yards"
+    view: { center: [10.619, 48.636], size_km: [3.6, 2.7] }
+    body:
+      - "English battalions get up from the bank of the Nebel and walk towards Blindheim. Their brigadier, Rowe, has forbidden them to fire until he touches the fence with his sword. The French behind it wait too. At 30 yards they fire. One man in three falls."
+      - "Rowe reaches the fence and is shot. Those who are left run back to the water, with French horsemen among them, until Hessian foot drives the riders off. A second attack takes some gardens, but not the village."
+    facts: [["Fallen in the first volley", "one in three"]]
+  # English Wikipedia with Merode-Westerloo
+  - t: 1704-08-13T14:15
+    title: "Too many men in one village"
+    view: { center: [10.612, 48.636], size_km: [4.6, 3.5] }
+    body:
+      - "The attacks have failed, but they have frightened Clérambault, who commands in Blindheim. Without asking Tallard he calls in the reserves. Now 27 battalions stand in the lanes of one village. An officer writes that they are pressed together so tightly that they cannot fire."
+      - "Outside, eight squadrons of the French king's best horsemen have been beaten by five English ones. Marlborough sees both. He stops the attacks on the village and sends his army over the brook beside it."
+    facts: [["French in Blindheim", "27 battalions and 12 squadrons"], ["Shut in by", "about 5,000 men"]]
+  # English Wikipedia, Allied report 1704
+  - t: 1704-08-13T15:05
+    title: "Lutzingen, a second time"
+    view: { center: [10.558, 48.656], size_km: [5, 3.8] }
+    body:
+      - "At the other end, four miles away, Prussians and Danes fight on the emperor's side. They cross the Nebel towards Lutzingen into the fire of sixteen guns. They have already been beaten back once. Now they go again, and again the horsemen beside them turn round. A dragoon takes aim at Eugene and is cut down in time."
+      - "The two lines halt so close to each other that every man can see the face of his enemy (Coxe). The Elector rides from rank to rank and calls to his men. So does Eugene."
+    doubt: "The accounts put Eugene's attacks at three or four and give few hours. Those shown are estimates."
+  # English Wikipedia; Belloc
+  - t: 1704-08-13T15:20
+    title: "The gap at Oberglauheim"
+    view: { center: [10.587, 48.649], size_km: [4, 3] }
+    body:
+      - "The Prince of Holstein-Beck leads Dutch battalions over the brook towards Oberglauheim. Out of the village come French and Irish regiments. The Irish are exiles who serve the French king. They cut the Dutch down and take the prince."
+      - "Between Marlborough and Eugene there is now a hole, and Marsin's horsemen ride for it. Marlborough brings up Hanoverians himself and asks Eugene for help. Eugene is in trouble too, but he sends his cuirassiers at once. The hole is closed."
+    doubt: "Tallard wrote later that at this moment he saw the hope of victory."
+  # English Wikipedia, Belloc
+  - t: 1704-08-13T16:30
+    title: "The quiet hour"
+    view: { center: [10.6, 48.641], size_km: [7, 5.3] }
+    body:
+      - "There is a pause. Marlborough's horse and foot now stand beyond the brook, line behind line. Against them Tallard has tired riders on sick horses, and nine battalions of recruits."
+      - "All his other foot is in Blindheim. The Count of Mérode-Westerloo tries to lead some battalions out of the village. Clérambault sends them back in."
+    facts: [["Allied centre", "about 81 squadrons, 18 battalions"], ["French centre", "60 to 64 squadrons, 9 battalions"]]
+  # English Wikipedia; Belloc
+  - t: 1704-08-13T17:15
+    title: "Nine battalions"
+    view: { center: [10.598, 48.639], size_km: [4.6, 3.5] }
+    body:
+      - "The allied horsemen ride forward at a trot. The French push the first line back once. When the second comes on, they fire their pistols and turn. Tallard will write that he saw one instant in which the battle was won, had his horsemen not left the line."
+      - "The nine battalions of recruits do not run. They stand in the open field, and nobody comes to help them. Guns are brought up close. They are killed almost to a man, and lie in their ranks."
+    doubt: "Belloc has the last charge towards six. Others put it soon after five."
+  # English Wikipedia; Allied report
+  - t: 1704-08-13T18:00
+    title: "The river"
+    view: { center: [10.602, 48.626], size_km: [3.6, 2.7] }
+    body:
+      - "Thousands of riders gallop for the Danube. It runs here in wide bends, with a marsh beside it. Many try to swim across and drown. Others hide in a wood by the water."
+      - "Tallard is cut off near Sonderheim, between the enemy and the water. He gives his sword to a Hessian officer."
+    facts: [["Drowned", "over 3,000, or most of 2,000"]]
+    doubt: "Nobody counted the drowned."
+  # Allied report 1704, Oberglauheim history, English Wikipedia
+  - t: 1704-08-13T18:35
+    title: "Two more villages"
+    view: { center: [10.558, 48.647], size_km: [6, 4.5] }
+    body:
+      - "On the third or fourth attack the Prussians take the guns of Lutzingen, and the Danes the wood behind it. The Elector and Marsin see that the centre is gone. They draw their men off in good order, and Oberglauheim and Lutzingen go up in flames behind them."
+      - "In the parsonage of Lutzingen the church books burn, with the baptisms, weddings and deaths of two villages. The names of those who lived there that summer burn with them."
+    facts: [["Danish foot, dead and wounded", "2,401"]]
+  # English Wikipedia with Deane and Orkney; Allied report
+  - t: 1704-08-13T19:00
+    title: "Blindheim burns"
+    view: { center: [10.617, 48.6335], size_km: [3.4, 2.6] }
+    body:
+      - "Marlborough is still on his horse. On a slip of paper with a tavern bill on its back he writes to his wife Sarah: 'I have not time to say more, but to beg you will give my duty to the queen, and let her know her army has had a glorious victory.'"
+      - "In Blindheim 10,000 men are shut in, and the houses round them are on fire. An English guardsman, Private Deane, writes that many on both sides burn to death. Their commander has drowned. At last the Earl of Orkney has the drums beaten for a parley. By nine the last regiments have laid down their arms."
+    facts: [["Taken in Blindheim", "about 10,000"]]
+    doubt: "The allied report ends the fight at eight, others at nine. When Marlborough wrote the note is not told. The hour is an estimate."
+  # Dillingen archive; mengele-bau account; German and English Wikipedia; Clodfelter
+  - t: 1704-08-14T09:00
+    title: "The harvest"
+    view: { center: [10.57, 48.62], size_km: [13, 10] }
+    body:
+      - "Some 20,000 men have been killed or wounded. The dead of both armies lie stripped on the stubble (Coxe). People from Höchstädt go out among them, take money from the dead and catch stray mules. French muskets will hang in the farmhouses for generations."
+      - "Dillingen, two hours' walk away, has been plundered by the beaten army. Its people hid in the college of the Jesuits. Now they have to nurse the wounded, and bury some 900 of them. A convent there has lost eight horses, all its grain in the field, and the houses and barns of four of its farmers."
+      - "Bavaria is out of the war and stays under foreign rule for years. In England the queen gives Marlborough a palace, which he names after the village."
+    facts: [["Allied dead and wounded", "about 12,000"], ["French and Bavarian dead and wounded", "about 13,000"], ["Prisoners", "about 14,000"]]
+    doubt: "The losses of the French were never counted. No source read here says how many villagers died."
+notes:
+  - "The day is 13 August in the new calendar, which the Germans and French used. In England it was 2 August."
+  - "The hours follow the English Wikipedia, which rests on Chandler and Churchill, with an allied report printed in London in 1704, William Coxe's Memoirs of Marlborough and Hilaire Belloc's book of 1911. They differ by up to an hour. The places of the units between the hours told, and the widths of their lines, are estimates."
+  - "Of the villages, the allied report names those that burned. What the convent, the parsonage and the town of Dillingen lost comes from the town archive of Dillingen and a village history of Oberglauheim. The way of the villagers into the wood is a guess. No source was found for the people of Blindheim itself."
+  - "The women in the coaches and the townspeople of Höchstädt among the dead come from a later German account that does not name its source."
+  - "Blenheim is the English spelling of Blindheim. The old texts write Plyntheim, Onderklau and Overklau."
+sources:
+  - { title: "A Full and Impartial Relation of the Battle (London 1704), an allied report with a plan by Colonel Ivoy, printed again by Battlefield Anomalies", url: "https://battlefieldanomalies.com/wp-content/uploads/2020/03/Blenheim-flyer-interpretation.pdf" }
+  - { title: "William Coxe, Memoirs of the Duke of Marlborough, volume 1 (Bell edition, London), with letters of Marlborough and the journal of his chaplain Hare", url: "https://archive.org/details/memoirsofdukeofm01coxe" }
+  - { title: "Plan of the glorious battle of Hochstet, engraved by J. Basire for Tindal's History. Bibliothèque nationale de France, on Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Plan_of_the_glorious_battle_of_Hochstet_gained_by_the_allies_on_august_13th_1704_-_For_Mr_Tindal%27s_continuation_of_Mr_Rapin%27s_history_of_England_-_J._Basire_sculp._-_btv1b8443832t.jpg" }
+  - { title: "Hilaire Belloc, The Battle of Blenheim (London 1911)", url: "https://www.gutenberg.org/ebooks/32195" }
+  - { title: "Wikipedia, Battle of Blenheim", url: "https://en.wikipedia.org/wiki/Battle_of_Blenheim" }
+  - { title: "Stadtarchiv Dillingen, Wunder-Jahr 1704", url: "https://stadtarchivdillingen.wordpress.com/2021/10/01/wunder-jahr-1704/" }
+  - { title: "Oberglauheim, Geschichte", url: "http://oberglauheim.eu/geschichte.htm" }
+  - { title: "Verwaltungsgemeinschaft Höchstädt, Unterglauheim", url: "https://www.vg-hoechstaedt.de/index.php/blindheim-leben/blindheim-ortsteile/blindheim-unterglauheim" }
+  - { title: "Ausstellung 1704, Die Schlacht bei Höchstädt", url: "http://www.mengele-bau.de/ausstellung-1704/schlacht_druck.php" }
