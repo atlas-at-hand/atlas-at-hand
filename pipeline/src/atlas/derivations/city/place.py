@@ -624,6 +624,11 @@ NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 # the rest. The hills of the city rise to 283 m, and San Bruno Mountain to 400. Its story begins with the shellmounds of the Ohlone and those before them.
 SAN_FRANCISCO = City("san_francisco", 37.7900, -122.4200, first=-2999)
 
+# On the old town, so that it and Theoderic's mausoleum lie on the finer ground, and Classe with its port and pinewood in the south, the ship
+# canal, Marina di Ravenna and the sea in the east, the pinewood of San Vitale and the lagoons of the north-east on the rest. The ground lies
+# a metre or two above the sea, and in the drained lagoons below it.
+RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

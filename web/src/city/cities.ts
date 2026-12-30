@@ -197,6 +197,11 @@ export const CITIES = [
     home: { lat: 44.4095, lon: 8.9275, height: 3_200, tilt: 62, heading: 15 },
   },
   {
+    // From over the fields in the south, across the old town and its churches to the dock, the pinewoods and the lagoon.
+    id: 'ravenna', lat: 44.417, lon: 12.21, reach: 13_000,
+    home: { lat: 44.4127, lon: 12.2017, height: 2_100, tilt: 60, heading: 5 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
