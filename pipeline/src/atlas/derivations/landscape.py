@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 from affine import Affine
 from PIL import Image, ImageDraw
+from rasterio.features import rasterize
 from scipy.fft import irfft, rfft
 from scipy.ndimage import binary_dilation, binary_opening, distance_transform_edt, gaussian_filter1d, label
 from scipy.spatial import cKDTree
@@ -33,7 +34,7 @@ from scipy.spatial import cKDTree
 from atlas import compressed
 from atlas.catalogue import Product, Snapshot, Uncertainty, ValueClass, Values
 from atlas.chronology import bp_to_astronomical
-from atlas.derivations import farmland, green_sahara, ice_age_desert, ice_age_steppe, reservoirs
+from atlas.derivations import farmland, green_sahara, ice_age_desert, ice_age_steppe, reservoirs, shores
 from atlas.derivations.common import product_common, publish, resolution_m
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
@@ -54,6 +55,10 @@ QUALITY = 82
 # A grid holds the change in a colour as this plus the change.
 ZERO = 128
 LAKE = (34, 66, 88)
+# How much greener than red the shallow water of the Aral Sea is, in bytes.
+GREEN = 8
+# The fewest pixels of the picture that such a lake has. One covers about 2.4 square kilometres there.
+LAKE_PIXELS = 80
 # Red, green and blue together, below which a pixel at the shore is partly sea.
 DARK = 110
 BLACK = 42
@@ -108,7 +113,7 @@ METHOD = (
     "the share of today's farmland that came later, but where trees grew it is no paler than the woods still standing nearby, and where more was, the colour moves to the colour of farmland. In deserts farmland keeps its colour, since most of it lies on river "
     "plains that were green before. Land that the sea "
     "covers today, by the atlas's terrain, has no picture, so its colour is the estimate, blended with the nearest land. Dry "
-    "land below sea level is taken from the picture too. Every date shows "
+    "land below sea level is taken from the picture too. Today's water in the Aral Sea and Lake Sarykamysh, whose shores the atlas draws for every date, gives way to the colour of the ground beside it. Every date shows "
     "the nearest slice, 1,000 years apart, with more of them since 500 CE. Reservoirs give way to the colour of the land around them on dates before their dam (Lehner et al. 2024). Ice comes from the chosen reconstruction, with the corners of its one-degree cells rounded off. Where that ice is still there "
     "today, the satellite picture shows it. "
     "The climate model keeps the southern edge of the Sahara where it is today, so from 22,000 to 15,000 years ago its rain and plants "
@@ -355,6 +360,37 @@ def dry_land(picture: np.ndarray, sea: np.ndarray) -> np.ndarray:
     return out
 
 
+def lake_beds(picture: np.ndarray, heights: np.ndarray, regions: list[shores.Region]) -> np.ndarray:
+    """The water of today in lakes whose shores the atlas draws for every date (`content/shores/`), such as the Aral Sea. The picture needs the
+    ground there, since the lake was larger, smaller or elsewhere on other dates."""
+    out = np.zeros(picture.shape[:2], bool)
+    size = 180 / picture.shape[0]
+    factor = heights.shape[0] // picture.shape[0]
+    for region in regions:
+        if region.natural_earth is None or region.natural_earth.lakes is None:
+            continue
+        west, south, east, north = region.box
+        rows = slice(round((90 - north) / size), round((90 - south) / size))
+        columns = slice(round((west + 180) / size), round((east + 180) / size))
+        here = picture[rows, columns].astype(np.int16)
+        height = mean_blocks(np.asarray(heights[rows.start * factor : rows.stop * factor, columns.start * factor : columns.stop * factor]), factor)
+        transform = Affine(size, 0, columns.start * size - 180, 0, -size, 90 - rows.start * size)
+        inside = lambda ring: rasterize([{"type": "Polygon", "coordinates": [[*ring, ring[0]]]}], height.shape, transform=transform) > 0  # noqa: E731, B023
+        bed = np.zeros(height.shape, bool)
+        for lake in region.levels:
+            highest = max((level for _, level in lake.levels if not isinstance(level, str)), default=None)
+            if highest is not None:
+                bed |= inside(lake.area) & (height <= highest)
+        # Shallow water is green in the picture, more so than any plants that grow there.
+        water = is_water(picture[rows, columns]) | (here[..., 1] > here[..., 0] + GREEN)
+        parts, _ = label(water & bed & inside(region.natural_earth.lakes))
+        # The small lakes of a delta stay.
+        large = np.bincount(parts.ravel()) >= LAKE_PIXELS
+        large[0] = False
+        out[rows, columns] |= binary_dilation(large[parts], np.ones((3, 3)), iterations=3) & bed
+    return out
+
+
 def without_sea(picture: np.ndarray, sea: np.ndarray, present: np.ndarray) -> np.ndarray:
     """Replace the sea with the land that would be there: the colour of land nearby, and further out the estimate."""
     height, width = picture.shape[:2]
@@ -503,7 +539,8 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     heights = np.load(half_minute_path(data_dir, "surface"), mmap_mode="r")
     sea = below_sea(heights, picture.shape[:2])
     dry = dry_land(picture, sea)
-    index = write_picture(root, with_dry(without_sea(picture, sea & ~dry, present), dry, short))
+    gone = (sea & ~dry) | lake_beds(picture, heights, shores.regions())
+    index = write_picture(root, with_dry(without_sea(picture, gone, present), dry, short))
     del picture, short
     sahara = green_sahara.load(data_dir, now, present, heights, farms.share(farmland.PICTURE_YEAR, hyde.IRRIGATED))
 

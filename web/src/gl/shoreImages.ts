@@ -6,9 +6,13 @@ import { PHONE } from './phone';
 import { SHORES } from './shaders';
 import { wrapLongitude } from './view';
 
-/** The shores of a region around a date: its box in degrees, the images of the years before and after it, and how far it lies between them. */
+/** The shores of a region around a date: its box in degrees with the cells of its images to a degree, the images of the years before and after
+ *  it, and how far it lies between them. */
 export interface ShoreScene {
   box: readonly [west: number, south: number, east: number, north: number];
+  cells: number;
+  /** Whether it is a sea or a lake far from the ocean, which the terrain has only as it is today. */
+  inland: boolean;
   before: string;
   after: string;
   turn: number;
@@ -58,11 +62,10 @@ export function claim(held: Sheet['held'], layers: number, keep: ReadonlySet<str
   return null;
 }
 
-/** How large each layer must be for these regions, from the size of the image of one of them, since all have cells of one size. */
-export function sheetSize(boxes: readonly ShoreScene['box'][], [west, , east]: ShoreScene['box'], width: number): [number, number] {
-  const parts = width / (east - west);
-  const side = (degrees: number[]) => Math.ceil((Math.max(...degrees) * parts + 1) / SIDE) * SIDE;
-  return [side(boxes.map((box) => box[2] - box[0])), side(boxes.map((box) => box[3] - box[1]))];
+/** How large each layer must be to hold an image of any of these regions, each side divided by `reduce`. */
+export function sheetSize(regions: readonly Pick<ShoreScene, 'box' | 'cells'>[], reduce: number): [number, number] {
+  const side = (cells: number[]) => Math.ceil((Math.max(...cells) / reduce + 1) / SIDE) * SIDE;
+  return [side(regions.map(({ box, cells }) => (box[2] - box[0]) * cells)), side(regions.map(({ box, cells }) => (box[3] - box[1]) * cells))];
 }
 
 export class ShoreImages {
@@ -118,7 +121,7 @@ export class ShoreImages {
       const image = await loadImage(url);
       const scene = this.scenes.find(({ before, after }) => before === url || after === url);
       // The date or the camera may have moved on.
-      if (scene && this.halve === halved) this.keep(url, image, scene, halved);
+      if (scene && this.halve === halved) this.keep(url, image, halved);
       image.close();
     } catch (error) {
       // The terrain's own shore stays there.
@@ -131,12 +134,12 @@ export class ShoreImages {
     }
   }
 
-  private keep(url: string, image: ImageBitmap, scene: ShoreScene, halved: boolean): void {
+  private keep(url: string, image: ImageBitmap, halved: boolean): void {
     const reduce = halved ? 2 : 1;
     if (!this.sheet || this.halved !== halved) {
       const { gl } = this.device;
       if (this.sheet) gl.deleteTexture(this.sheet.texture);
-      const [width, height] = sheetSize(this.all.map(({ box }) => box), scene.box, image.width / reduce);
+      const [width, height] = sheetSize(this.all, reduce);
       // Two images for each region and as many that the next date brings, but no more than there is room for.
       const layers = Math.min(this.all.length * 4, halved ? FAR_LAYERS : NEAR_LAYERS);
       this.sheet = { texture: this.device.sheets(width, height, layers, LEVELS), width, height, layers, held: new Map() };
