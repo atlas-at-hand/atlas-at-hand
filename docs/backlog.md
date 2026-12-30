@@ -129,6 +129,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Jericho:** published plans for the hippodrome, Kypros, Hisham's Palace and Tulul Abu el-Alayiq. Somebody who knows the place should read the texts on Joshua, the camps and the settlements. *Suggested place.*
 - [ ] **Stories of Yoshitsune, Masashige and Shingen:** Ichi-no-Tani, Chihaya, Minatogawa, Kawanakajima in 1561 and Mikatagahara as battles, and Uesugi Kenshin and Ashikaga Takauji as commanders. Read the Azuma Kagami and the Gyokuyō for Yoshitsune's steps. *Suggested place.*
 - [ ] **Around Kyoto:** Lake Biwa is a slab with four corners, and the trade route to the Inland Sea zigzags over land where boats went down the Yodo. *Suggested place.*
+- [ ] **Names of places that move:** "Mekong Delta" stands over the sea until about 1300 BCE and "Hoabinhian culture" over the Thai bay about 6400 BCE. Such a name needs a period or a place that follows the shore. *Suggested place.*
+- [ ] **The Mekong and the Chao Phraya:** Tonle Sap with its yearly flood, more of Funan's canals after Malleret and Bourdonneau, the Rangsit canals with sourced years, and the river's cuts of 1538, 1608, 1636 and 1722. The Mekong is a line above Long Xuyen and Vinh Long, although it is about 1 km wide there. *Suggested place.*
 
 ## Priority 3: open to everyone
 
