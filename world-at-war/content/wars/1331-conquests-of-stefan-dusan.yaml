@@ -2,9 +2,9 @@ id: conquests-of-stefan-dusan
 name: Conquests of Stefan Dušan
 start: "1330-07-28"
 end: "1355-12-20"
-tier: B
+tier: A
 summary: The expansion of medieval Serbia to its greatest extent under King, later Emperor, Stefan Dušan. After the Serbian victory over Bulgaria at Velbazhd in 1330, Dušan took the throne from his father and, exploiting the Byzantine civil wars, conquered Macedonia, Albania, Epirus and Thessaly. In 1346 he was crowned Emperor of the Serbs and Greeks at Skopje, but his empire broke apart soon after his death in 1355.
-countries: [rs, mk, gr, al, bg, xk, me]
+countries: [rs, mk, gr, al, bg, xk, me, ba, hr, tr]
 sides:
   - id: ser
     name: Serbia
@@ -42,81 +42,234 @@ sources:
     url: https://en.wikipedia.org/wiki/Serbian_Empire
   - title: Dušan’s Code (Wikipedia)
     url: https://en.wikipedia.org/wiki/Du%C5%A1an%27s_Code
+  - title: Стефан Душан (Serbian Wikipedia)
+    url: https://sr.wikipedia.org/wiki/Стефан_Душан
+  - title: Battle of Stephaniana (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Stephaniana
+  - title: "William Miller, Essays on the Latin Orient (1921), on medieval Serbia, Bosnia and Valona (Internet Archive)"
+    url: https://archive.org/details/essaysonlatinori00milluoft
+  - title: "Directorium ad passagium faciendum, 1332, on Albania (Robert Elsie, Texts and Documents of Albanian History)"
+    url: http://www.albanianhistory.net/1332_Making-the-Passage/index.html
 steps:
-  - title: Velbazhd and the conquest of Macedonia
-    date: 1330–1345
+  - title: Velbazhd
+    date: 28 July 1330
     when: "1330-07-28"
-    borders: "1345-09-25"
-    countries: [rs, bg, mk, al, gr, xk]
+    borders: "1330-07-28"
+    countries: [bg, rs, mk]
+    commanders: [stefan-dusan]
     body:
-      - Alarmed by Serbia’s advance into northern Macedonia, the Bulgarian tsar Michael Shishman and the Byzantine emperor Andronikos III agreed to attack it together. Before the Byzantines arrived, King Stefan Dečanski and his son Dušan caught the Bulgarian army near Velbazhd (Kyustendil) on 28 July 1330. The Bulgarians were routed and Michael Shishman was mortally wounded; Dečanski’s nephew Ivan Stefan was put on the Bulgarian throne. The following year nobles eager for southern conquests turned against Dečanski, and Dušan seized power; he was crowned king on 8 September 1331, and his father died in prison at Zvečan soon after.
-      - Dušan made peace with Bulgaria, marrying Helena, the sister of its new tsar Ivan Alexander, and turned south. With the help of the Byzantine rebel Syrgiannes he took Ohrid, Prilep and Strumica, which the Byzantines recognised as Serbian in 1334. When the Byzantine civil war broke out in 1341 he backed first John Kantakouzenos and then the regency in Constantinople, while his armies took Albania except Durrës, the towns of western Macedonia and, on 25 September 1345 after a long siege, Serres.
+      - "Alarmed by Serbia’s advance into northern Macedonia, the Bulgarian tsar Michael Shishman and the Byzantine emperor Andronikos III agreed to attack it together. King Stefan Dečanski of Serbia reached the Bulgarians before the Byzantines did, near Velbazhd, today’s Kyustendil. The two camps talked and made a truce of a day. During the night Dečanski’s son Dušan, the young king, came in with 1,000 armoured horsemen, Catalans and Germans among them, paid men from the wars of the West."
+      - "In the morning the Serbs attacked. The Bulgarians had scattered through the villages to look for food and were routed. Bulgarian historians call it a broken truce. Tsar Michael was wounded and caught. Some say that he died of his wounds. Dušan himself, in the preface to his law code, and the writer Gregory Tsamblak have it that Dušan cut off his head. Bulgaria kept its land, and from then on it kept the peace with Serbia."
     facts:
       - [Battle of Velbazhd, "28 July 1330, Serbian victory"]
-      - [Dušan crowned king, 8 September 1331]
-      - [Serres taken, 25 September 1345]
+      - [Armies, "about 15,000 men on each side, by modern estimates"]
+      - [Dušan’s part, "led the hired horsemen, aged between 18 and 22"]
     markers:
       - kind: battle
         side: ser
         name: Battle of Velbazhd
         date: 28 July 1330
-        text: The Serbs, with German, Catalan and other mercenaries, surprised the Bulgarian army. Tsar Michael Shishman died of his wounds.
+        text: The Serbs, with German, Catalan and other mercenaries, surprised the Bulgarian army. Tsar Michael Shishman was captured and died.
         lonlat: [22.683, 42.283]
+      - kind: event
+        side: ser
+        name: Staro Nagoričane
+        date: July 1330
+        text: The Serbian army heard mass in this church before the battle, and the dead tsar was buried in it afterwards.
+        lonlat: [21.829, 42.198]
+        lp: l
+    arrows:
+      - side: bul
+        label: Michael Shishman
+        via: [[23.33, 42.7], [23.0, 42.45], [22.72, 42.3]]
+      - side: ser
+        label: Dečanski and Dušan
+        via: [[21.85, 42.2], [22.25, 42.18], [22.62, 42.27]]
+  - title: Son against father
+    date: 1331–1332
+    when: "1331-08"
+    borders: "1331-09"
+    countries: [me, al, xk, rs]
+    commanders: [stefan-dusan]
+    body:
+      - "Dečanski went home and built a monastery. His nobles had hoped for more conquests, and Dušan feared that a little half-brother, the son of a Byzantine princess, would be given the throne in his place. In August 1331 he rode with his men from Skadar over the mountains, surprised his father at the palace of Nerodimlje and besieged him in the castle of Petrič nearby. The king gave himself up."
+      - "Dušan was crowned on 8 September 1331. His father was shut up at Zvečan and died there on 11 November. The writer who continued the Serbian Lives of the Kings says only that he died suddenly, when nobody expected it. The Byzantine Nikephoros Gregoras writes that the nobles had him strangled and that Dušan could not stop them. The church made the father a saint, Stefan of Dečani. The son is the only ruler of his family who was never made one. In 1332 he married Helena, the sister of the new Bulgarian tsar."
+    facts:
+      - [Dušan crowned king, 8 September 1331]
+      - [Death of Stefan Dečanski, "11 November 1331, at Zvečan"]
+      - [Peace with Bulgaria, "Dušan married Helena, sister of Tsar Ivan Alexander, 1332"]
+    markers:
+      - kind: event
+        side: ser
+        name: Skadar
+        date: 1331
+        text: Shkodër in today’s Albania, where Dušan lived as young king of Zeta.
+        lonlat: [19.512, 42.068]
+        lp: l
+      - kind: taken
+        side: ser
+        name: Nerodimlje and Petrič
+        date: August 1331
+        text: The king’s palace, and the castle above it in which he was besieged. Dečanski’s wife and small children were caught in the palace.
+        lonlat: [21.08, 42.365]
+        lp: b
       - kind: event
         side: ser
         name: Zvečan
         date: 1331
         text: Dušan imprisoned his father in this castle in northern Kosovo, where he died in November 1331, perhaps murdered.
         lonlat: [20.84, 42.91]
+    arrows:
+      - side: ser
+        label: Dušan
+        via: [[19.55, 42.08], [20.0, 42.13], [20.6, 42.2], [21.0, 42.34]]
+  - title: Syrgiannes and the peace of 1334
+    date: 1334–1335
+    when: "1334"
+    borders: "1335"
+    countries: [mk, gr, rs, xk]
+    commanders: [stefan-dusan]
+    body:
+      - "Syrgiannes, a Byzantine general who had changed sides more than once, fled to Dušan. In 1334 he took town after town in Macedonia for him, some by force and some by promising privileges, because he knew their commanders. The army camped before Thessalonica. On 23 August an officer named Sphrantzes Palaiologos, who had pretended to change sides as well, lured Syrgiannes out of the camp and killed him."
+      - "Three days later Dušan and Andronikos III made peace. Ohrid, Prilep, Strumica and other towns stayed Serbian. Dušan needed the peace, for King Charles of Hungary had marched into Serbia from the north. The Hungarians went back when he came. He had sold land on the coast to Ragusa the year before, and Saxon miners dug the silver that paid his German guard. In 1336 he and the emperor spent a week together at Radovište. What they talked about is not known."
+    facts:
+      - [Peace with Byzantium, 26 August 1334]
+      - [Murder of Syrgiannes, 23 August 1334]
+      - [Ston and Pelješac, "sold to Ragusa in 1333 for 8,000 perpers and a yearly tribute"]
+    markers:
       - kind: taken
         side: ser
         name: Ohrid
         date: 1334
         text: The seat of the old archbishopric, one of the towns the Byzantines recognised as Serbian in the peace of August 1334.
         lonlat: [20.802, 41.117]
+        lp: l
+      - kind: taken
+        side: ser
+        name: Prilep
+        date: 1334
+        text: One of the towns that stayed Serbian in the peace.
+        lonlat: [21.555, 41.346]
+      - kind: taken
+        side: ser
+        name: Strumica
+        date: 1334
+        text: One of the towns Syrgiannes won, on the road to Thessalonica.
+        lonlat: [22.643, 41.437]
+      - kind: event
+        side: byz
+        name: Thessalonica
+        date: 23 August 1334
+        text: Syrgiannes was murdered outside the city, and the Serbs gave up the attack.
+        lonlat: [22.945, 40.64]
+    arrows:
+      - side: ser
+        label: Dušan
+        phase: 1
+        via: [[21.43, 42.0], [21.5, 41.5], [21.2, 41.1], [20.9, 41.12]]
+      - side: ser
+        label: Syrgiannes
+        phase: 1
+        via: [[21.3, 41.0], [21.27, 40.6], [22.0, 40.75], [22.8, 40.7]]
+  - title: The guest at Pristina
+    date: 1342–1343
+    when: "1342-07"
+    borders: "1343"
+    countries: [xk, mk, gr, al]
+    commanders: [stefan-dusan]
+    body:
+      - "In 1341 Byzantium fell into civil war. In July 1342 one of the two emperors, John Kantakouzenos, came to Dušan as a refugee with 2,000 men. They met near Pristina. What they agreed is known from two Byzantines. Kantakouzenos, in the history he wrote as an old man, says that he promised nothing. Gregoras says that each was to keep what he took."
+      - "The other side offered Dušan every town west of Christopolis, today’s Kavala, except Thessalonica, if he handed his guest over, dead or alive. He refused, and his nobles and Queen Helena are said to have spoken for the guest. He went on taking towns for himself. Vodena was won with bribes. When Veria opened its gates to Kantakouzenos in the spring of 1343, Dušan saw that he had fed a rival and changed sides. That summer he also gave a charter to the town of Krujë and called himself king of Albania."
+    facts:
+      - [Meeting near Pristina, July 1342]
+      - [Alliance broken, "summer of 1343"]
+      - [Sources, "Kantakouzenos’s own history, and Nikephoros Gregoras"]
+    markers:
+      - kind: event
+        name: Pauni, near Pristina
+        date: July 1342
+        text: The unwalled village where Dušan received Kantakouzenos.
+        lonlat: [21.2, 42.62]
+        lp: r
+      - kind: taken
+        side: ser
+        name: Vodena
+        date: "1342"
+        text: Today’s Edessa. Dušan bribed some of the townspeople. Kantakouzenos tried to win it from his own ally and failed.
+        lonlat: [22.047, 40.802]
       - kind: taken
         side: ser
         name: Krujë
         date: about 1343
         text: Dušan granted the Albanian town a charter as its ruler. By 1345 he held most of Albania, though not Angevin Durrës.
         lonlat: [19.793, 41.511]
+        lp: l
       - kind: taken
         side: ser
         name: Kastoria
         date: about 1343
         text: The lakeside town in western Macedonia fell to the Serbs during the Byzantine civil war.
         lonlat: [21.267, 40.517]
+        lp: l
+    arrows:
+      - side: ser
+        label: Dušan
+        via: [[21.43, 42.0], [21.7, 41.4], [21.95, 41.0], [22.03, 40.83]]
+      - side: ser
+        via: [[20.7, 42.2], [20.1, 41.95], [19.82, 41.55]]
+  - title: Stephaniana and Serres
+    date: 1344–1345
+    when: "1344-05"
+    borders: "1345-09-25"
+    countries: [gr, mk]
+    commanders: [stefan-dusan]
+    body:
+      - "In May 1344 Dušan’s general Preljub met some 3,000 Turks of Umur of Aydın, friends of Kantakouzenos, who were on their way to their ships. The Turks drew the heavy Serbian horsemen into an ambush and beat them. The Turks went home to Smyrna, and Dušan went on taking towns."
+      - "Serres, a great town on the road from Thessalonica to Constantinople, held out for years. In 1343 its citizens had killed an envoy of Kantakouzenos and hung the four parts of him on their towers. Dušan burned the fields around it. Friends within the town let him in on 24 or 25 September 1345. In November he gave the monks of Mount Athos everything they asked for, and they agreed to pray for him, after the emperor. To the doge of Venice he wrote that he was lord of almost the whole empire of Romania."
+    facts:
+      - [Battle of Stephaniana, "May 1344, Turkish victory"]
+      - [Serres taken, 25 September 1345]
+      - [Charter for Mount Athos, November 1345]
+    markers:
+      - kind: battle
+        side: ott
+        name: Battle of Stephaniana
+        date: May 1344
+        text: Turks of the emirate of Aydın beat Preljub’s horsemen in the hills north-east of Thessalonica.
+        lonlat: [23.55, 40.75]
+        lp: b
       - kind: taken
         side: ser
         name: Serres
         date: 25 September 1345
         text: The great Byzantine town in eastern Macedonia surrendered after a long siege. Dušan proclaimed himself tsar there that Christmas.
         lonlat: [23.55, 41.083]
+      - kind: event
+        side: ser
+        name: Mount Athos
+        date: November 1345
+        text: The monasteries accepted Dušan’s rule. He freed them from taxes and gave them villages, with the peasants in them.
+        lonlat: [24.25, 40.22]
+        lp: r
     arrows:
-      - side: bul
-        label: Michael Shishman
-        phase: 1
-        via: [[23.33, 42.7], [23.0, 42.45], [22.72, 42.3]]
       - side: ser
         label: Dušan
-        phase: 2
-        via: [[21.43, 42.0], [21.3, 41.45], [21.27, 40.6]]
-      - side: ser
-        label: Dušan
-        phase: 3
         via: [[21.6, 41.35], [22.6, 41.25], [23.5, 41.1]]
+      - side: ott
+        label: Umur’s men
+        via: [[24.3, 40.95], [23.95, 40.8], [23.6, 40.76]]
   - title: Emperor of the Serbs and Greeks
-    date: 1346–1355
+    date: 1346
     when: "1346-04-16"
-    borders: "1348"
-    countries: [mk, gr, al, rs, xk, tr, ba]
+    borders: "1346-04-16"
+    countries: [mk, xk, gr, al]
+    commanders: [stefan-dusan]
     body:
-      - On Easter Sunday, 16 April 1346, an assembly at Skopje raised the Serbian archbishopric to a patriarchate with its seat at Peć, and the new patriarch crowned Dušan Emperor of the Serbs and Romans, with the Bulgarian patriarch and monks of Mount Athos present; Constantinople’s patriarch excommunicated him. In 1347–1348, as the Black Death ravaged the Byzantine lands, his armies took Epirus, Aetolia and Thessaly. Dušan made his half-brother Simeon Uroš governor of Epirus and the general Preljub governor of Thessaly. His law code, proclaimed at Skopje in 1349, was meant to bind the many peoples of his realm together.
-      - Dušan’s empire now stretched from the Danube to the Gulf of Corinth, but Thessalonica and Constantinople were beyond him without a fleet, and Venice refused to lend him one. In 1350 Kantakouzenos, now emperor, briefly won back Veria and Edessa with Turkish help. In 1352 a Serbian force sent to help John V against Kantakouzenos was beaten near Didymoteicho by Ottoman troops under Orhan’s son Süleyman. Dušan beat off a Hungarian invasion in 1354 and died, aged about 47, on 20 December 1355. Under his son Uroš V the provinces fell away to their governors.
+      - "Only a patriarch could crown an emperor. On Easter Sunday, 16 April 1346, an assembly at Skopje made the Serbian archbishop a patriarch, and he crowned Dušan. The Bulgarian patriarch, the archbishop of Ohrid and monks of Mount Athos stood by. The title was written “emperor of the Serbs and Greeks” in Serbian and “of the Serbs and Romans” in Greek. In Byzantine eyes there could be only one emperor, and to Kantakouzenos he stayed the king of the Serbs. The patriarch of Constantinople cut him off from the church a few years later. The break was healed in 1375."
+      - "He ruled many peoples. Greek towns kept their laws and their notaries, under a Serbian commander with a garrison, and Serbian bishops took the place of Greek ones. Albanian lords and their light horsemen served in his army. Most people were tied peasants, who worked two days a week for their lords, and there were slaves below them. A Dominican friar who wanted a crusade had written in 1332 that Albanians and Catholics suffered under an unbearable yoke."
     facts:
       - [Coronation at Skopje, 16 April 1346]
-      - [Thessaly taken, "1348"]
-      - [Death of Dušan, 20 December 1355]
+      - [New patriarchate, "at Peć; not recognised by Constantinople until 1375"]
     markers:
       - kind: event
         side: ser
@@ -130,6 +283,27 @@ steps:
         date: "1346"
         text: The monastery became the seat of the new Serbian patriarchate.
         lonlat: [20.266, 42.661]
+        lp: l
+      - kind: event
+        side: byz
+        name: Adrianople
+        date: 21 May 1346
+        text: Kantakouzenos answered a month later and had himself crowned here by the patriarch of Jerusalem.
+        lonlat: [26.556, 41.677]
+  - title: The plague opens Epirus and Thessaly
+    date: 1347–1348
+    when: "1347"
+    borders: "1348"
+    countries: [gr, al]
+    commanders: [stefan-dusan]
+    body:
+      - "The Black Death reached Constantinople in 1347 and went through Thessaly and Epirus that winter. Villages were left empty. In autumn Dušan took Epirus, which had been Byzantine for only a few years and did not love it. He gave it to his half-brother Simeon Uroš. The Byzantine governor of Thessaly, John Angelos, died of the plague in 1348, and within months Preljub had the country, with Serbs and Albanian horsemen. Part of it he took from the Catalans who held Neopatras in the south."
+      - "The Vlachs of Thessaly, herdsmen who speak a language close to Romanian and after whom the land was called Great Vlachia, had served the Byzantines as cavalry, and that corps was dissolved. Albanian clans came down with their flocks into the emptied plains. They stayed, moved on farther south in the next decades, and are among the ancestors of the Arvanites of Greece. Nobody wrote down how the farmers who had survived the plague fared under all this."
+    facts:
+      - [Epirus taken, "autumn 1347 (1346 for Ioannina, by one account)"]
+      - [Thessaly taken, "1348"]
+      - [Dead of the plague, "not counted"]
+    markers:
       - kind: taken
         side: ser
         name: Arta
@@ -142,27 +316,113 @@ steps:
         date: "1348"
         text: Preljub took Thessaly after its Byzantine governor, John Angelos, died of the plague.
         lonlat: [21.767, 39.55]
+      - kind: toll
+        name: Thessaly
+        date: 1347–1348
+        text: The plague emptied villages in the plain before the armies came.
+        lonlat: [22.4, 39.6]
+        lp: r
+    arrows:
+      - side: ser
+        label: Dušan
+        via: [[20.8, 40.9], [20.75, 40.0], [20.98, 39.2]]
+      - side: ser
+        label: Preljub
+        via: [[21.27, 40.5], [21.6, 40.0], [21.75, 39.6]]
+  - title: The law, Bosnia and the lost towns
+    date: 1349–1351
+    when: "1350-10"
+    borders: "1350"
+    countries: [ba, hr, gr, mk, me]
+    commanders: [stefan-dusan]
+    body:
+      - "On 21 May 1349 Dušan proclaimed a law code at Skopje. It told judges to follow the law even against the emperor’s word, and it let a tied peasant sue his lord. It also set the price of killing by rank, forbade peasants to hold meetings on pain of losing their ears, and allowed Catholics no converts. In October 1350 he marched west against Stephen II, the ban of Bosnia, who had taken Hum from Serbia in 1326 and had just raided the coast. The army burned villages and took Hum, but the Bosnians kept to the woods, and the castle of Bobovac is said to have held out."
+      - "Meanwhile Kantakouzenos, now emperor in Constantinople, had landed at Thessalonica with Turkish troops. Many Greeks had been driven out of Veria to make room for Serbs, and those who were left opened the gates to him. He took Vodena by storm. The Turks plundered as far as Skopje. Dušan turned back at once, and in the winter he took Vodena and then Veria again. Hum was soon lost."
+    facts:
+      - [Law code, "21 May 1349 at Skopje; enlarged at Serres in 1353 or 1354"]
+      - [Army sent to Bosnia, "80,000 men by an old account, which is far too many"]
+      - [Hum, "taken in 1350, lost again within months"]
+    markers:
+      - kind: siege
+        side: ser
+        name: Bobovac
+        date: "1350"
+        text: The ban’s castle, where his daughter Elizabeth is said to have been. Dušan had asked for her as a wife for his son. Later she married the king of Hungary.
+        lonlat: [18.243, 44.142]
+        lp: t
+      - kind: taken
+        side: ser
+        name: Hum
+        date: October 1350
+        text: The country behind Ragusa, today’s Herzegovina. Many of its nobles went over to Dušan.
+        lonlat: [17.8, 43.3]
+        lp: l
+      - kind: taken
+        side: byz
+        name: Veria
+        date: "1350"
+        text: The townspeople let Kantakouzenos in. Dušan had the town back within months.
+        lonlat: [22.2, 40.52]
+        lp: b
+      - kind: held
+        side: ser
+        name: Servia
+        date: "1350"
+        text: With 500 men Preljub held this castle on the pass into Thessaly.
+        lonlat: [21.998, 40.187]
+        lp: b
+    arrows:
+      - side: ser
+        label: Dušan, October 1350
+        phase: 1
+        via: [[20.7, 42.75], [19.6, 43.15], [18.6, 43.3], [17.9, 43.35]]
+      - side: byz
+        label: Kantakouzenos
+        phase: 1
+        via: [[22.9, 40.65], [22.5, 40.6], [22.25, 40.53]]
+      - side: ser
+        label: Dušan’s return
+        phase: 2
+        via: [[19.5, 42.5], [20.8, 42.2], [21.5, 41.6], [21.95, 41.0], [22.04, 40.83]]
+  - title: The Ottomans, the Hungarians and the end
+    date: 1352–1355
+    when: "1352-10"
+    borders: "1355-12-20"
+    countries: [gr, tr, rs, mk, xk]
+    commanders: [stefan-dusan]
+    body:
+      - "In 1352 the young emperor John V went to war with Kantakouzenos, and Dušan sent him horsemen, 4,000 by Gregoras and 7,000 by Kantakouzenos. Near Didymoteicho they ran into some 10,000 Ottomans led by Süleyman, the son of Orhan. The Bulgarians who were with them fled into the town. The Serbs fought and most of them were killed. In March 1354 an earthquake broke the walls of Gallipoli, and the Ottomans moved in and stayed."
+      - "Dušan now wrote to the pope. He offered to accept him as head of the church and asked to be made captain of a crusade. King Louis of Hungary was attacking him from the north in those same years. The papal envoy Peter Thomas, who came in 1355, found a very tall and frightening man and no wish to become a Catholic. With the Hungarians at peace the matter was dropped. Dušan died on 20 December 1355, in his forties. Nobody knows of what, or where. Later stories have him marching on Constantinople at the time, and no source of his day says so."
+    facts:
+      - [Battle of Demotika, "October 1352, Ottoman victory"]
+      - [Hungarian attacks, "1353–1354, driven off; peace in May 1355"]
+      - [Death of Dušan, 20 December 1355]
+    markers:
       - kind: battle
         side: ott
         name: Battle of Demotika
         date: "1352"
         text: Ottoman troops fighting for Kantakouzenos routed the Serbian cavalry sent to help John V in Thrace.
         lonlat: [26.5, 41.35]
+      - kind: held
+        side: ser
+        name: Rudnik
+        date: 1353–1354
+        text: Dušan stayed in the hills here and did not come down to fight. The Hungarians went home, weakened by disease.
+        lonlat: [20.5, 44.13]
       - kind: event
         name: Death of Dušan
         date: 20 December 1355
-        text: Dušan died suddenly in his mid-forties and was buried in his monastery of the Holy Archangels near Prizren.
-        lonlat: [20.739, 42.213]
-        lp: l
+        text: He was buried in his monastery of the Holy Archangels near Prizren. In 1927 bones were found in the plundered grave, and since 1968 they have lain in St Mark’s church in Belgrade.
+        lonlat: [20.763, 42.2]
+        lp: b
     arrows:
+      - side: ott
+        label: Süleyman
+        via: [[26.75, 40.5], [26.7, 40.95], [26.58, 41.28]]
       - side: ser
-        label: Preljub
-        phase: 1
-        via: [[21.27, 40.5], [21.6, 40.0], [21.75, 39.6]]
-      - side: ser
-        label: Simeon Uroš
-        phase: 1
-        via: [[20.8, 40.9], [20.75, 40.0], [20.98, 39.2]]
+        label: Serbian cavalry
+        via: [[24.6, 41.05], [25.6, 41.1], [26.4, 41.32]]
 outcome:
   title: Serbia doubled, for one reign
   body:

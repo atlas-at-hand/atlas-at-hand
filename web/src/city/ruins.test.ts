@@ -75,7 +75,9 @@ describe('ruins', () => {
           // The pipeline makes the trace of such a fort, and the fields of Yayoi.
           if (shape.kind === 'bastions' || shape.kind === 'tanbo') continue;
           try {
-            built(shape, look, { turn, own: own !== undefined });
+            const out = built(shape, look, { turn, own: own !== undefined });
+            // The app leaves out a building with a corner that is no number. The pipeline lays the rays of Siena's square in metres.
+            if (shape.kind !== 'conca' && ![...out.bounds(0), ...out.heights(0)].every((edge) => !Number.isNaN(edge))) failed.push(`${city} ${id}, ${look}: a corner is no number`);
           } catch (error) {
             failed.push(`${city} ${id}, ${look}: ${String(error)}`);
           }
