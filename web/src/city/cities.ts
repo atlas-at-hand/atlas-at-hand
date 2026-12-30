@@ -454,6 +454,11 @@ export const CITIES = [
     home: { lat: 51.2085, lon: 3.2262, height: 2_100, tilt: 60, heading: 12 },
   },
   {
+    // From over the Volkhov south of the town, with the Detinets on the left bank and the market on the right.
+    id: 'novgorod', lat: 58.514, lon: 31.28, reach: 13_000,
+    home: { lat: 58.5180, lon: 31.2800, height: 1_700, tilt: 60, heading: 345 },
+  },
+  {
     // From the south-west over the old city, with the Ark on the left and the Kalan minaret in front.
     id: 'bukhara', lat: 39.77, lon: 64.434, reach: 13_000,
     home: { lat: 39.7750, lon: 64.4135, height: 1_900, tilt: 61, heading: 25 },

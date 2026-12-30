@@ -1477,3 +1477,13 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, waters and trees of Veliky Novgorod (`novgorod/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The years and heights of houses without a
+year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed. The streets before the regular plan and the
+places of lost churches follow a plan of the town of 1756, which is in the public
+domain. The texts, landmarks and outlines in `content/novgorod/` are the atlas's
+own.

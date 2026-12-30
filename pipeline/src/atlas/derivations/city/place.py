@@ -588,6 +588,11 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# South of the bridge between the Detinets and the Trade Side, so that the town inside its rampart, Rurikovo Gorodishche, the monasteries of
+# Yuriev and Antoniev and Peryn's hill lie on the finer ground in the middle, and the Volkhov down to Khutyn in the north and the mouth of
+# the river in Lake Ilmen on the rest. The river runs about 18 m up and the hills around reach no more than 40 m.
+NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

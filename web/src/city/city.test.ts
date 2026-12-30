@@ -1367,6 +1367,13 @@ describe('shapes', () => {
     };
     expect(top({ kind: 'onion', width: 25, depth: 33, height: 20, top: 45, domes: 5, dome: 9 })).toBeCloseTo(45, -1);
     expect(top({ kind: 'tented', width: 11, height: 22, top: 62 })).toBeCloseTo(62, -1);
+    // The oldest churches, of Novgorod: domes like helmets, two by the front, and one over a tower for the stairs.
+    expect(top({ kind: 'onion', width: 27, depth: 35, height: 22, top: 38, domes: 5, dome: 7, helm: true, stair: { at: [16, 14], side: 8, dome: 4, top: 30 } })).toBeCloseTo(38, -1);
+    expect(top({ kind: 'onion', width: 18, depth: 26, height: 20, top: 32, domes: 3, helm: true })).toBeCloseTo(32, -1);
+    expect(top({ kind: 'millennium', diameter: 9, height: 15.7 })).toBeCloseTo(15.7, 0);
+    expect(top({ kind: 'zvonnitsa', width: 19, depth: 5, height: 20, arches: 5 })).toBeGreaterThan(19);
+    expect(top({ kind: 'logchurch', width: 9, depth: 9, height: 7, top: 26, tented: true })).toBeCloseTo(26, 0);
+    expect(top({ kind: 'logchurch', width: 20, depth: 20, height: 12, top: 30, domes: 13 })).toBeCloseTo(30, -1);
     expect(top({ kind: 'kremlin', side: 13, height: 40, top: 80, tiers: 3, star: true })).toBeCloseTo(80, 0);
     expect(top({ kind: 'kremlin', side: 18, height: 13.5, round: true })).toBeLessThan(17);
     expect(top({ kind: 'kremlin', side: 8, height: 15, top: 32, tiers: 1, pair: 18 })).toBeCloseTo(32, 0);
