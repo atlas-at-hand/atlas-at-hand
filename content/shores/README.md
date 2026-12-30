@@ -42,7 +42,7 @@ rivers:                                 # from the parting to the sea, cut where
 
 ## Rules
 
-- **Between two years** a shore moves evenly. A change within one year, such as a cut dyke, takes two entries a year apart.
+- **Between two years** a shore moves evenly. A change within one year, such as a cut dyke, takes two entries a year apart. The distances in the files stop at 30 km, so where a shore moves further than about 50 km, write one or two years in between. Otherwise pale ground that is neither land nor sea shows halfway.
 - **From `none` or to `none`** a lake grows from its middle or shrinks to it.
 - **A beach** stays between the sea and a lagoon drawn by hand. Today's water comes as it is.
 - **What is an estimate is said** in `uncertainty`, or in a comment at the entry.
