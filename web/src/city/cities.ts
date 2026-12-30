@@ -654,6 +654,11 @@ export const CITIES = [
     id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
     home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
   },
+  {
+    // From over Honam in the south, across the Pearl River to the old city, with Yuexiu Hill and the hills of Baiyun behind.
+    id: 'guangzhou', lat: 23.123, lon: 113.268, reach: 13_000,
+    home: { lat: 23.1230, lon: 113.2620, height: 3_600, tilt: 58, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

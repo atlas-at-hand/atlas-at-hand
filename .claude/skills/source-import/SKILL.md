@@ -469,6 +469,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The municipality of Shanghai from Geofabrik, as it was on 1 January 2026; its address is under `asia/china/shanghai/`. It has about a fifth of Overture's outlines, and some 300 buildings with a `start_date`. The Huangpu is cut into seven pieces (ids in `content/shanghai/geography.yaml`), and Suzhou Creek is `w8002009`. Small ponds and some creeks have `natural=water` without saying whether they flow.
 
+### openstreetmap-guangdong-2026
+
+- The province of Guangdong from Geofabrik, as it was on 1 January 2026; its address is under `asia/china/guangdong/`. Around Guangzhou it has about 37,500 building outlines, a tenth of Overture's. The Pearl River is several `water=river` relations, and the bridges over it are highway ways that carry the bridge's name.
+
 ### openstreetmap-mazowieckie-2026
 
 - The Masovian voivodeship from Geofabrik, as it was on 1 January 2026 (`mazowieckie-260101.osm.pbf`, 288 MB). In the square of Warsaw it has about 285,000 building outlines, with `building:levels` on 86 percent of them but `start_date` on only about 360, so the years come from rules. The Vistula is many unnamed `water=river` areas. The Old Town walls are `barrier=city_wall` lines, listed by id in `geography.yaml`.
@@ -574,6 +578,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
 - Around Shanghai (`overture-shanghai-2026`) 290,089 outlines come from Shi and others (2023) and 80,606 from OpenStreetMap.
+- Around Guangzhou (`overture-guangzhou-2026`) 391,106 outlines come from Shi and others (2023) and 37,521 from OpenStreetMap. In the villages inside the city the outlines hold whole blocks or nothing, so `xian/gaps.py` fills many hectares.
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 - Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 - Around Delphi, Amfissa and Itea (`overture-delphi-2026`) 15,045 outlines come from Microsoft and 3,548 from OpenStreetMap, none with a year. The programs took ruins for houses, so the outlines inside `sites` of `content/delphi/geography.yaml` are left out.

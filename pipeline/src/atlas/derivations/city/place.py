@@ -635,6 +635,11 @@ SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
+# In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
+# the Thirteen Factories lie on the finer ground, and the Pearl River with Honam, Huangpu's pagoda at Pazhou, Tianhe's
+# towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
+GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

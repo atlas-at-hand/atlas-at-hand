@@ -1439,6 +1439,10 @@ export type Shape =
   | { kind: 'hispalense'; width: number; depth: number; height: number; works?: boolean }
   | { kind: 'hemiciclo'; width: number; reach: number; depth: number; height: number; towers: number }
   | { kind: 'setas'; width: number; depth: number; height: number }
+  /** The Canton Tower: straight tubes between two ovals turned against each other, `width` by `depth` at the foot, up to `height`, and a mast up to `top`. */
+  | { kind: 'canton'; width: number; depth: number; height: number; top: number }
+  /** The Sun Yat-sen Memorial Hall of Guangzhou, a hall of eight sides under blue tiles with four porches. */
+  | { kind: 'zhongshan'; width: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1633,6 +1637,8 @@ export interface CityIndex {
   tide_below?: number;
   /** Where the water is the sea: ground higher than this lies at its own height while it is water, as a loch does. */
   sea_below?: number;
+  /** True where the atlas's landscape has sea on low ground that is land, so the city's own ground shows there from high up too. */
+  lowland?: boolean;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2; half?: string }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */

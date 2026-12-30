@@ -1502,6 +1502,21 @@ describe('shapes', () => {
     expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
   });
 
+  it('draws the Canton Tower in to a waist two thirds up, and the memorial hall of Guangzhou to its point', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape']) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const tower = corners({ kind: 'canton', width: 80, depth: 60, height: 454, top: 604 });
+    const reach = (low: number, high: number) => Math.max(...tower.filter(([, , z]) => z! >= low && z! <= high).map(([x, y]) => Math.hypot(x!, y!)));
+    expect(Math.max(...tower.map(([, , z]) => z!))).toBeCloseTo(604, 0);
+    expect(reach(270, 305)).toBeLessThan(reach(0, 10) * 0.6);
+    expect(reach(270, 305)).toBeLessThan(reach(440, 454) * 0.85);
+    expect(Math.max(...corners({ kind: 'zhongshan', width: 71, height: 52 }).map(([, , z]) => z!))).toBeCloseTo(52, 0);
+  });
+
   it('builds the lighthouse of Alexandria, whole and in ruins, and the tilted roof of its library, as high as their recipes say', () => {
     const corners = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin') => {
       const out = new Solids();

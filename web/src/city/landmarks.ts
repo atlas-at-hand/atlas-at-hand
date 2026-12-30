@@ -74,6 +74,7 @@ import { giralda, hemiciclo, hispalense, setas, torreoro } from './seville';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
+import { canton, zhongshan } from './guangzhou';
 import { motherland, rainbow } from './kyiv';
 import { cantilever } from './neworleans';
 import { logchurch, millennium, zvonnitsa } from './novgorod';
@@ -593,6 +594,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'cilindro': return cilindro(out, shape);
     case 'liburna': return liburna(out, shape);
     case 'refrigerante': return refrigerante(out, shape);
+    case 'canton': return canton(out, shape);
+    case 'zhongshan': return zhongshan(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
