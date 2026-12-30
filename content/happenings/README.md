@@ -28,7 +28,7 @@ units:                           # groups that move together
   - id: senators
     side: others
     name: Senators
-    type: crowd                  # crowd: people on foot, as figures. TYPES in happenings.py has the rest
+    type: crowd                  # crowd: people on foot, as figures. Travellers go by ship, train or aircraft. TYPES in happenings.py has the rest
     commander: brutus            # optional: the id of a person of this file
     strength: 300
     track:                       # where it was. Between two points it moves in a straight line, or along the streets, and its state holds until the next one

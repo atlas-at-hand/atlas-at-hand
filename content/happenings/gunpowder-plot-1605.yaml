@@ -1,0 +1,718 @@
+id: gunpowder-plot-1605
+name: The Gunpowder Plot
+kind: event
+checked: false
+city: london
+streets: true
+passages:   # the bridges over the Fleet, at Ludgate and at Holborn, the Strand, and the yards of the palaces
+  - [[-0.10540, 51.51408], [-0.10270, 51.51405]]
+  - [[-0.10600, 51.51722], [-0.10330, 51.51712]]
+  - [[-0.11110, 51.51382], [-0.11172, 51.51370], [-0.11235, 51.51359], [-0.11276, 51.51345], [-0.11340, 51.51294], [-0.11409, 51.51287], [-0.11594, 51.51240], [-0.11756, 51.51186], [-0.11872, 51.51143], [-0.11918, 51.51132], [-0.12219, 51.51021]]
+  - [[-0.12625, 51.50000], [-0.12590, 51.49840], [-0.12500, 51.49822], [-0.12464, 51.49845], [-0.12464, 51.49850], [-0.12462, 51.49880]]
+  - [[-0.12464, 51.49845], [-0.12490, 51.49868], [-0.12505, 51.49875]]
+  - [[-0.12464, 51.49845], [-0.12455, 51.49868], [-0.12430, 51.49872], [-0.12402, 51.49872]]
+  - [[-0.12470, 51.50060], [-0.12520, 51.50050], [-0.12530, 51.50020], [-0.12538, 51.49980]]
+  - [[-0.07738, 51.52990], [-0.07862, 51.53010], [-0.07930, 51.53020]]
+  - [[-0.12615, 51.50250], [-0.12625, 51.50210], [-0.12625, 51.50160], [-0.12622, 51.50110]]
+  - [[-0.12630, 51.50430], [-0.12600, 51.50440], [-0.12500, 51.50480]]
+summary: >-
+  In 1605 a small group of English Catholics hides 36 barrels of gunpowder under the House of Lords, to kill the king and his Parliament.
+  A letter warns one lord, and on the night before 5 November Guy Fawkes is found beside the powder. Eight men are hanged in January.
+  Catholics who had no part in it live under harder laws for generations.
+start: 1605-09-04T20:00
+end: 1606-01-31T14:00
+view: {center: [-0.1248, 51.4994], height: 700, tilt: 55, heading: -60}
+sides:
+  - {id: plot, name: The plotters, ink: purple}
+  - {id: catholics, name: Catholics outside the plot, ink: blue}
+  - {id: crown, name: The king and his men, ink: red}
+  - {id: others, name: Other people, ink: teal}
+
+places:
+  - {name: House of Lords, at: [-0.12505, 51.49875], text: "The lords met on the upper floor of an old building at the south end of the palace. The vault with the powder was below them, level with the ground. The map shows the palace as one block."}
+  - {name: Percy’s house, at: [-0.12455, 51.49868], text: "A small house against the House of Lords, with a door to the river. The place is an estimate."}
+  - {name: Old Palace Yard, at: [-0.12528, 51.49830], text: "The open yard south of the palace."}
+  - {name: Monteagle’s house, at: [-0.07930, 51.53020], text: "In Hoxton, a village north of London. The exact spot is an estimate."}
+  - {name: Holbeche House, at: [-2.17130, 52.51220], text: "A country house in Staffordshire."}
+  - {name: Hindlip, at: [-2.17860, 52.22550], text: "The house of the Catholic Habington family near Worcester, full of hiding places."}
+  - {name: St Winifred’s Well, at: [-3.22360, 53.27710], text: "A holy spring in Wales, visited by pilgrims since the Middle Ages."}
+
+units:
+  - id: powder-boat
+    side: plot
+    name: A boat by the garden
+    type: ship
+    track:
+      - {t: 1605-09-04T20:05, at: [-0.12310, 51.49900], facing: 250, frontage_m: 3, depth_m: 9, state: moving}
+      - {t: 1605-09-04T20:12, at: [-0.12365, 51.49872], facing: 180, frontage_m: 3, depth_m: 9, note: "A boat ties up by the garden fence behind Percy’s house."}
+      - {t: 1605-09-04T21:00, at: [-0.12365, 51.49872], facing: 180, frontage_m: 3, depth_m: 9, state: moving}
+      - {t: 1605-09-04T21:12, at: [-0.12310, 51.49700], frontage_m: 3, depth_m: 9, state: gone}
+  - id: porters
+    side: plot
+    name: Men between boat and house
+    type: crowd
+    strength: 4
+    track:
+      - {t: 1605-09-04T20:14, at: [-0.12402, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:15, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:17, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:18, at: [-0.12402, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:21, at: [-0.12402, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:22, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:25, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:26, at: [-0.12402, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:29, at: [-0.12402, 51.49872], frontage_m: 4, depth_m: 4, note: "Men go to and fro between the boat and the back door of the house."}
+      - {t: 1605-09-04T20:30, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:33, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:34, at: [-0.12402, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:37, at: [-0.12402, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:38, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4}
+      - {t: 1605-09-04T20:58, at: [-0.12430, 51.49872], frontage_m: 4, depth_m: 4, state: gone}
+  - id: shepherd-boat
+    side: others
+    name: Shepherd’s boat
+    type: ship
+    track:
+      - {t: 1605-09-04T20:02, at: [-0.12180, 51.50450], facing: 200, frontage_m: 3, depth_m: 9, state: moving}
+      - {t: 1605-09-04T20:26, at: [-0.12330, 51.50000], facing: 200, frontage_m: 3, depth_m: 9}
+      - {t: 1605-09-04T20:50, at: [-0.12330, 51.50000], frontage_m: 3, depth_m: 9, state: gone}
+  - id: pilgrims
+    side: catholics
+    name: Pilgrims
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1605-09-19T06:00, at: [-2.88100, 53.07900], frontage_m: 15, depth_m: 30, state: moving, note: "About thirty people set out from Holt, among them ladies who walk barefoot. The day is an estimate."}
+      - {t: 1605-09-19T19:00, at: [-3.22360, 53.27710], frontage_m: 15, depth_m: 15, note: "They come to the holy well and stay for one night."}
+      - {t: 1605-09-20T06:00, at: [-3.22360, 53.27710], state: gone}
+  - id: commissioners
+    side: crown
+    name: Lords who put off the Parliament
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1605-10-03T10:00, at: [-0.12505, 51.49880], frontage_m: 8, depth_m: 12, indoors: true}
+      - {t: 1605-10-03T11:30, at: [-0.12505, 51.49880], frontage_m: 8, depth_m: 12, state: gone}
+  - id: searchers
+    side: crown
+    name: Knyvet’s men
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1605-11-04T23:25, at: [-0.12630, 51.50330], frontage_m: 4, depth_m: 6, state: moving, note: "Sir Thomas Knyvet leaves the palace with a small company. How many he has is an estimate."}
+      - {t: 1605-11-04T23:41, at: [-0.12535, 51.49835], frontage_m: 4, depth_m: 6, state: moving}
+      - {t: 1605-11-04T23:43, at: [-0.12464, 51.49845], frontage_m: 5, depth_m: 5}
+      - {t: 1605-11-05T00:05, at: [-0.12464, 51.49845], frontage_m: 5, depth_m: 5}
+      - {t: 1605-11-05T00:06, at: [-0.12505, 51.49875], frontage_m: 5, depth_m: 5, indoors: true, note: "They turn over the firewood in the vault and find the barrels."}
+      - {t: 1605-11-05T03:14, at: [-0.12505, 51.49875], frontage_m: 5, depth_m: 5, indoors: true}
+      - {t: 1605-11-05T03:15, at: [-0.12464, 51.49845], frontage_m: 5, depth_m: 5, state: moving, note: "They bring their prisoner to the king’s palace."}
+      - {t: 1605-11-05T03:35, at: [-0.12625, 51.50330], frontage_m: 5, depth_m: 5, state: moving}
+      - {t: 1605-11-05T03:40, at: [-0.12600, 51.50440], frontage_m: 5, depth_m: 5, state: gone}
+  - id: street-guard
+    side: crown
+    name: Guard in King’s Street
+    type: crowd
+    strength: 15
+    track:
+      - {t: 1605-11-05T04:30, at: [-0.12630, 51.50200], facing: 0, frontage_m: 8, depth_m: 4, note: "Guards stop everybody in the street between Whitehall and Westminster."}
+      - {t: 1605-11-05T12:00, at: [-0.12630, 51.50200], facing: 0, frontage_m: 8, depth_m: 4, state: gone}
+  - id: riders
+    side: plot
+    name: Catesby, Percy and their riders
+    short: The riders
+    type: cavalry
+    strength: 60
+    track:
+      - {t: 1605-11-05T13:30, at: [-0.67700, 51.98300], frontage_m: 20, depth_m: 40, state: moving, strength: 5, note: "Rookwood catches up with Catesby and the others near Brickhill and tells them that Fawkes is taken."}
+      - {t: 1605-11-05T18:00, at: [-1.16000, 52.30000], strength: 6, note: "They reach Ashby St Ledgers, the house of Catesby’s mother. Rookwood has ridden nearly eighty miles since eleven in the morning.", told: ["at six (Jardine)", "18:00"]}
+      - {t: 1605-11-05T19:00, at: [-1.16000, 52.30000], state: moving}
+      - {t: 1605-11-05T20:00, at: [-1.29000, 52.33800], strength: 100, note: "At Dunchurch Sir Everard Digby waits with gentlemen who were invited to a hunt. When they hear the news, many ride home."}
+      - {t: 1605-11-05T21:45, at: [-1.29000, 52.33800], state: moving, strength: 80}
+      - {t: 1605-11-06T00:30, at: [-1.58500, 52.28200], note: "They break into a stable at Warwick and take fresh horses."}
+      - {t: 1605-11-06T01:00, at: [-1.58500, 52.28200], state: moving}
+      - {t: 1605-11-06T02:00, at: [-1.70000, 52.25000], note: "They fetch weapons from the house of John Grant at Norbrook."}
+      - {t: 1605-11-06T03:30, at: [-1.70000, 52.25000], state: moving}
+      - {t: 1605-11-06T14:00, at: [-2.08440, 52.21430], note: "They come to Huddington, where Robert Winter lives.", told: ["about two o’clock in the afternoon (Jardine)", "14:00"]}
+      - {t: 1605-11-07T06:30, at: [-2.08440, 52.21430], state: moving, strength: 60}
+      - {t: 1605-11-07T12:00, at: [-1.99160, 52.31920], note: "They take weapons and gunpowder from Lord Windsor’s house at Hewell Grange. The people of the village will not join them."}
+      - {t: 1605-11-07T13:30, at: [-1.99160, 52.31920], state: moving}
+      - {t: 1605-11-07T22:00, at: [-2.17130, 52.51220], indoors: true, note: "They reach Holbeche House, wet and tired. In the night more of the servants slip away."}
+      - {t: 1605-11-08T11:50, at: [-2.17130, 52.51220], state: destroyed, strength: 40, note: "Catesby, John Wright and Christopher Wright are dead or dying. Percy is badly wounded. The rest are taken."}
+      - {t: 1605-11-10T12:00, at: [-2.17130, 52.51220], state: gone}
+    later: "Percy died of his wound. The government had the bodies of Catesby and Percy dug up, and their heads set up in London."
+  - id: sheriffs-men
+    side: crown
+    name: The sheriff’s men
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1605-11-08T09:00, at: [-2.08000, 52.45000], frontage_m: 60, depth_m: 60, state: moving, note: "The sheriff of Worcestershire follows with the men of the county. Their number is an estimate."}
+      - {t: 1605-11-08T11:00, at: [-2.16600, 52.51000], frontage_m: 80, depth_m: 40, state: engaged, note: "They surround the house.", told: ["About eleven of the clock (Thomas Winter)", "11:00"]}
+      - {t: 1605-11-08T16:00, at: [-2.16600, 52.51000], state: gone}
+  - id: tower-boat
+    side: crown
+    name: Boat to the Tower
+    type: ship
+    track:
+      - {t: 1605-11-06T08:00, at: [-0.12360, 51.50480], facing: 20, frontage_m: 3, depth_m: 10, state: moving, note: "Fawkes is rowed to the Tower. The hour, and that it was by boat, are estimates."}
+      - {t: 1605-11-06T08:10, at: [-0.11800, 51.50880], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1605-11-06T08:16, at: [-0.11500, 51.50950], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1605-11-06T08:28, at: [-0.10500, 51.50970], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1605-11-06T08:40, at: [-0.09500, 51.50880], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1605-11-06T08:50, at: [-0.08660, 51.50830], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1605-11-06T09:02, at: [-0.07720, 51.50690], frontage_m: 3, depth_m: 10}
+      - {t: 1605-11-06T09:15, at: [-0.07720, 51.50690], frontage_m: 3, depth_m: 10, state: gone}
+  - id: hindlip-searchers
+    side: crown
+    name: Sir Henry Bromley’s men
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1606-01-20T06:30, at: [-2.17860, 52.22600], frontage_m: 60, depth_m: 40, note: "More than a hundred men surround the house at Hindlip and begin to knock on the walls."}
+      - {t: 1606-01-28T12:00, at: [-2.17860, 52.22600], state: gone}
+  - id: trial-boat
+    side: crown
+    name: Boat with the prisoners
+    type: ship
+    track:
+      - {t: 1606-01-27T06:40, at: [-0.07720, 51.50690], facing: 270, frontage_m: 4, depth_m: 12, state: moving, note: "Seven prisoners are rowed from the Tower to Westminster. The hour is an estimate."}
+      - {t: 1606-01-27T06:52, at: [-0.08660, 51.50830], frontage_m: 4, depth_m: 12, state: moving}
+      - {t: 1606-01-27T07:02, at: [-0.09500, 51.50880], frontage_m: 4, depth_m: 12, state: moving}
+      - {t: 1606-01-27T07:14, at: [-0.10500, 51.50970], frontage_m: 4, depth_m: 12, state: moving}
+      - {t: 1606-01-27T07:26, at: [-0.11500, 51.50950], frontage_m: 4, depth_m: 12, state: moving}
+      - {t: 1606-01-27T07:32, at: [-0.11800, 51.50880], frontage_m: 4, depth_m: 12, state: moving}
+      - {t: 1606-01-27T07:42, at: [-0.12180, 51.50450], frontage_m: 4, depth_m: 12, state: moving}
+      - {t: 1606-01-27T07:54, at: [-0.12330, 51.50050], frontage_m: 4, depth_m: 12}
+      - {t: 1606-01-27T08:15, at: [-0.12330, 51.50050], frontage_m: 4, depth_m: 12, state: gone}
+  - id: court
+    side: crown
+    name: Judges and jury
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1606-01-27T08:00, at: [-0.12548, 51.49965], facing: 10, frontage_m: 14, depth_m: 6, indoors: true}
+      - {t: 1606-01-27T16:30, at: [-0.12548, 51.49965], frontage_m: 14, depth_m: 6, state: gone}
+  - id: public
+    side: others
+    name: People who came to listen
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1606-01-27T07:30, at: [-0.12530, 51.50005], facing: 190, frontage_m: 16, depth_m: 30, indoors: true}
+      - {t: 1606-01-27T16:30, at: [-0.12530, 51.50005], frontage_m: 16, depth_m: 30, state: gone}
+  - id: watchmen
+    side: crown
+    name: Men with halberds
+    type: crowd
+    strength: 60
+    track:
+      - {t: 1606-01-30T07:00, at: [-0.09470, 51.51421], facing: 194, frontage_m: 240, depth_m: 3, note: "One householder stands at each door along the way with a halberd, by order of the Lord Mayor.", told: ["from seven", "07:00"]}
+      - {t: 1606-01-30T12:00, at: [-0.09470, 51.51421], facing: 194, frontage_m: 240, depth_m: 3, state: gone}
+  - id: first-hurdles
+    side: plot
+    name: Digby, Robert Winter, Grant and Bates
+    short: Four prisoners
+    type: baggage
+    strength: 4
+    track:
+      - {t: 1606-01-30T08:30, at: [-0.07800, 51.50900], frontage_m: 4, depth_m: 24, state: moving, note: "Four prisoners are drawn from the Tower on wooden frames behind horses."}
+      - {t: 1606-01-30T09:15, at: [-0.09500, 51.51426], frontage_m: 4, depth_m: 24, state: moving}
+      - {t: 1606-01-30T09:30, at: [-0.09965, 51.51428], frontage_m: 6, depth_m: 8}
+      - {t: 1606-01-30T11:30, at: [-0.09965, 51.51428], frontage_m: 6, depth_m: 8, state: destroyed, note: "All four are dead."}
+      - {t: 1606-01-30T13:00, at: [-0.09965, 51.51428], state: gone}
+  - id: churchyard-crowd
+    side: others
+    name: The crowd at St Paul’s
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1606-01-30T08:00, at: [-0.09960, 51.51452], facing: 180, frontage_m: 40, depth_m: 16}
+      - {t: 1606-01-30T12:00, at: [-0.09960, 51.51452], frontage_m: 40, depth_m: 16, state: gone}
+  - id: second-hurdles
+    side: plot
+    name: Thomas Winter, Rookwood, Keyes and Fawkes
+    short: Four prisoners
+    type: baggage
+    strength: 4
+    track:
+      - {t: 1606-01-31T07:45, at: [-0.07800, 51.50900], frontage_m: 4, depth_m: 24, state: moving, note: "The other four are drawn through the whole city, from the Tower to Westminster."}
+      - {t: 1606-01-31T08:20, at: [-0.09500, 51.51426], frontage_m: 4, depth_m: 24, state: moving}
+      - {t: 1606-01-31T08:36, at: [-0.10270, 51.51405], frontage_m: 4, depth_m: 24, state: moving}
+      - {t: 1606-01-31T09:15, at: [-0.12300, 51.50970], frontage_m: 4, depth_m: 24, note: "In the Strand they pass the house where Rookwood’s wife stands at a window."}
+      - {t: 1606-01-31T09:18, at: [-0.12300, 51.50970], frontage_m: 4, depth_m: 24, state: moving}
+      - {t: 1606-01-31T09:50, at: [-0.12528, 51.49838], frontage_m: 6, depth_m: 8}
+      - {t: 1606-01-31T12:00, at: [-0.12528, 51.49838], frontage_m: 6, depth_m: 8, state: destroyed, note: "All four are dead, Fawkes last."}
+      - {t: 1606-01-31T13:30, at: [-0.12528, 51.49838], state: gone}
+  - id: yard-crowd
+    side: others
+    name: The crowd in Old Palace Yard
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1606-01-31T08:30, at: [-0.12525, 51.49812], facing: 0, frontage_m: 40, depth_m: 16}
+      - {t: 1606-01-31T13:00, at: [-0.12525, 51.49812], frontage_m: 40, depth_m: 16, state: gone}
+
+people:
+  - id: stranger
+    name: A stranger
+    role: Tall, by the servant’s account
+    side: others
+    track:
+      - {t: 1605-10-26T18:50, at: [-0.07855, 51.53010]}
+      - {t: 1605-10-26T18:57, at: [-0.07855, 51.53010], note: "Hands a letter to Lord Monteagle’s servant, and says that he must give it into his master’s own hands."}
+    events:
+      - {t: 1605-10-26T18:58, kind: leaves, text: "Goes away in the dark. Nobody finds out who it was."}
+  - id: footman
+    name: Monteagle’s servant
+    side: others
+    track:
+      - {t: 1605-10-26T18:50, at: [-0.07862, 51.53010]}
+      - {t: 1605-10-26T18:58, at: [-0.07862, 51.53010]}
+      - {t: 1605-10-26T18:59, at: [-0.07926, 51.53019], indoors: true}
+      - {t: 1605-10-26T19:14, at: [-0.07926, 51.53019], indoors: true}
+    events:
+      - {t: 1605-10-26T19:15, kind: leaves}
+  - id: shepherd
+    name: John Shepherd
+    role: Servant of the keeper of the Parliament buildings
+    side: others
+    track:
+      - {t: 1605-09-04T20:02, with: shepherd-boat}
+    events:
+      - {t: 1605-09-04T20:30, kind: action, text: "Sees a boat by the garden, and men going in and out of Percy’s back door."}
+      - {t: 1605-09-04T20:45, kind: leaves, text: "Goes to bed ill, and thinks no more of it."}
+    later: "He told the king’s councillors what he had seen after the plot was discovered."
+  - id: fawkes
+    name: Guy Fawkes
+    role: Soldier, called John Johnson
+    side: plot
+    track:
+      - {t: 1605-09-04T20:00, at: [-0.12455, 51.49868], indoors: true}
+      - {t: 1605-09-04T21:10, at: [-0.12455, 51.49868], indoors: true, note: "He keeps the house under the name of John Johnson, Percy’s servant."}
+      - {t: 1605-10-30T14:30, at: [-0.12455, 51.49868], indoors: true}
+      - {t: 1605-10-30T14:50, at: [-0.12455, 51.49868], indoors: true}
+      - {t: 1605-10-30T14:52, at: [-0.12464, 51.49845]}
+      - {t: 1605-10-30T14:53, at: [-0.12505, 51.49875], indoors: true, note: "Looks at the secret marks he has left in the vault. Nobody has touched them."}
+      - {t: 1605-10-30T15:20, at: [-0.12505, 51.49875], indoors: true}
+      - {t: 1605-11-04T14:45, at: [-0.12490, 51.49868], indoors: true}
+      - {t: 1605-11-04T15:20, at: [-0.12490, 51.49868], indoors: true}
+      - {t: 1605-11-04T23:40, at: [-0.12490, 51.49868], indoors: true}
+      - {t: 1605-11-04T23:49, at: [-0.12490, 51.49868], indoors: true}
+      - {t: 1605-11-04T23:50, at: [-0.12464, 51.49850], note: "Stands outside the door, dressed to ride."}
+      - {t: 1605-11-05T00:05, at: [-0.12464, 51.49850]}
+      - {t: 1605-11-05T00:06, with: searchers}
+      - {t: 1605-11-05T03:46, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1605-11-06T07:50, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1605-11-06T08:00, with: tower-boat}
+      - {t: 1605-11-06T09:14, at: [-0.07700, 51.50790], indoors: true}
+      - {t: 1605-11-10T12:00, at: [-0.07700, 51.50790], indoors: true}
+      - {t: 1606-01-27T06:40, with: trial-boat}
+      - {t: 1606-01-27T08:10, at: [-0.12470, 51.50060], indoors: true}
+      - {t: 1606-01-27T08:28, at: [-0.12470, 51.50060], indoors: true}
+      - {t: 1606-01-27T08:32, at: [-0.12542, 51.49982], indoors: true}
+      - {t: 1606-01-27T16:20, at: [-0.12542, 51.49982], indoors: true}
+      - {t: 1606-01-31T07:45, with: second-hurdles}
+    events:
+      - {t: 1605-11-04T15:05, kind: action, text: "Two lords look into the vault. He says that the firewood belongs to his master, Mr Percy."}
+      - {t: 1605-11-05T00:03, kind: captured, text: "Seized outside the vault with matches in his pocket.", told: ["about the midnight next after (the King’s Book)", "23:30", "00:30"]}
+      - {t: 1605-11-06T09:30, kind: action, text: "The king orders that he be tortured, gently first and then by degrees."}
+      - {t: 1605-11-07T12:00, kind: action, text: "Gives his real name."}
+      - {t: 1605-11-09T10:00, kind: action, text: "Names the other plotters, and signs with a hand that can hardly write."}
+      - {t: 1605-11-10T10:00, kind: action, text: "Signs again, in a firmer hand, that all of it is true."}
+      - {t: 1606-01-27T16:25, kind: leaves, text: "Taken back to the Tower."}
+      - {t: 1606-01-31T11:55, kind: killed, text: "Weak from torture and illness, he has to be helped up the ladder, and is hanged."}
+  - id: catesby
+    name: Robert Catesby
+    role: Gentleman, leader of the plot
+    side: plot
+    track:
+      - {t: 1605-09-04T20:20, at: [-0.12452, 51.49864], indoors: true}
+      - {t: 1605-09-04T21:30, at: [-0.12452, 51.49864], indoors: true, note: "That Catesby is in the house on this night is an estimate."}
+    events:
+      - {t: 1605-09-04T21:40, kind: leaves}
+      - {t: 1605-11-04T16:00, kind: action, text: "Rides north from London with John Wright, to be with the hunters at Dunchurch when the news comes."}
+      - {t: 1605-11-08T11:30, kind: action, text: "Killed at Holbeche House by the same shot that wounds Percy."}
+    later: "He was about 33. He had taken part in the Earl of Essex’s rising of 1601 and paid a heavy fine for it."
+  - id: percy
+    name: Thomas Percy
+    role: Kinsman and agent of the Earl of Northumberland
+    side: plot
+    track:
+      - {t: 1605-09-04T20:20, at: [-0.12459, 51.49871], indoors: true}
+      - {t: 1605-09-04T21:30, at: [-0.12459, 51.49871], indoors: true, note: "That Percy is at home on this night is an estimate."}
+    events:
+      - {t: 1605-09-04T21:40, kind: leaves}
+      - {t: 1605-11-05T05:20, kind: action, text: "Flees north from London with Christopher Wright."}
+      - {t: 1605-11-08T11:30, kind: action, text: "Shot at Holbeche House. He dies of the wound a day later."}
+    later: "The Earl of Northumberland, whose rents he had collected, was held in the Tower until 1621, though nobody proved that he had known."
+  - id: garnet
+    name: Henry Garnet
+    role: Head of the Jesuits in England
+    side: catholics
+    track:
+      - {t: 1605-09-19T06:00, with: pilgrims}
+      - {t: 1606-01-20T06:30, at: [-2.17860, 52.22550], indoors: true}
+      - {t: 1606-01-27T12:00, at: [-2.17860, 52.22550], indoors: true, note: "Comes out of the hole behind the chimney after a week. The day is not certain."}
+    events:
+      - {t: 1605-09-20T06:00, kind: leaves}
+      - {t: 1606-01-27T12:05, kind: captured, text: "Taken prisoner with Father Oldcorne."}
+      - {t: 1606-01-28T12:00, kind: leaves, text: "Taken away as a prisoner."}
+    later: "He was tried on 28 March 1606 and hanged on 3 May in St Paul’s churchyard."
+  - id: anne-vaux
+    name: Anne Vaux
+    role: Gentlewoman who rents houses to hide priests
+    side: catholics
+    track:
+      - {t: 1605-09-19T06:00, with: pilgrims}
+    events:
+      - {t: 1605-09-20T06:00, kind: leaves}
+      - {t: 1606-01-27T12:10, kind: action, text: "Garnet is taken. She sets out for London, to be near him."}
+    later: "By March she was in London, and wrote to Garnet in the Tower in orange juice, which shows only when the paper is warmed. She was held there herself from March to August 1606. In 1625 a court convicted her again for keeping away from church. Later she ran a school for Catholic boys in Derbyshire."
+  - id: owen
+    name: Nicholas Owen
+    role: Carpenter who builds hiding places for priests
+    side: catholics
+    track:
+      - {t: 1606-01-20T06:30, at: [-2.17880, 52.22540], indoors: true}
+      - {t: 1606-01-23T09:00, at: [-2.17880, 52.22540], indoors: true, note: "Comes out of his hiding place with another man, starved. They had one apple between them. Sources give the 23rd or the 24th."}
+    events:
+      - {t: 1606-01-23T09:05, kind: captured, text: "Taken prisoner."}
+      - {t: 1606-01-28T12:00, kind: leaves, text: "Taken away as a prisoner."}
+    later: "He died in the Tower in March 1606. The government said that he had killed himself, Catholics that he had been tortured to death."
+  - id: winter
+    name: Thomas Winter
+    role: Gentleman and soldier, in Lord Monteagle’s service
+    side: plot
+    track:
+      - {t: 1605-10-03T10:05, at: [-0.12500, 51.49892], indoors: true}
+      - {t: 1605-10-03T11:20, at: [-0.12500, 51.49892], indoors: true, note: "Watches the faces of the lords to see if they suspect anything."}
+      - {t: 1605-11-05T04:40, at: [-0.11400, 51.51310], indoors: true}
+      - {t: 1605-11-05T05:20, at: [-0.11400, 51.51310], indoors: true}
+      - {t: 1605-11-05T05:42, at: [-0.12640, 51.50550], note: "Finds the gates of the palace guarded."}
+      - {t: 1605-11-05T05:46, at: [-0.12640, 51.50550]}
+      - {t: 1605-11-05T05:51, at: [-0.12630, 51.50225], note: "Stopped by the guard in the middle of King’s Street."}
+      - {t: 1605-11-05T06:00, at: [-0.12630, 51.50225]}
+      - {t: 1606-01-27T06:40, with: trial-boat}
+      - {t: 1606-01-27T08:10, at: [-0.12466, 51.50064], indoors: true}
+      - {t: 1606-01-27T08:28, at: [-0.12466, 51.50064], indoors: true}
+      - {t: 1606-01-27T08:32, at: [-0.12538, 51.49980], indoors: true}
+      - {t: 1606-01-27T16:20, at: [-0.12538, 51.49980], indoors: true}
+      - {t: 1606-01-31T07:45, with: second-hurdles}
+    events:
+      - {t: 1605-10-03T11:30, kind: leaves}
+      - {t: 1605-11-05T06:02, kind: leaves, text: "Fetches his horse and rides after the others."}
+      - {t: 1605-11-08T11:15, kind: action, text: "Shot in the shoulder in the yard of Holbeche House, and taken alive."}
+      - {t: 1606-01-27T16:25, kind: leaves, text: "Taken back to the Tower."}
+      - {t: 1606-01-31T10:10, kind: killed, text: "The first of the four to be hanged."}
+  - id: christopher-wright
+    name: Christopher Wright
+    role: Plotter, once at school with Fawkes
+    side: plot
+    track:
+      - {t: 1605-11-05T04:55, at: [-0.11380, 51.51300]}
+      - {t: 1605-11-05T05:00, at: [-0.11396, 51.51306], indoors: true, note: "Comes to Winter’s room and wakes him.", told: ["About five o’clock (Thomas Winter)", "05:00"]}
+      - {t: 1605-11-05T05:10, at: [-0.11396, 51.51306], indoors: true}
+    events:
+      - {t: 1605-11-05T05:12, kind: leaves, text: "Goes to warn Percy."}
+      - {t: 1605-11-08T11:30, kind: action, text: "Killed at Holbeche House, as is his brother John."}
+  - id: monteagle
+    name: Lord Monteagle
+    role: Catholic lord, now in favour with the king
+    side: crown
+    mounted: true
+    track:
+      - {t: 1605-10-03T10:05, at: [-0.12508, 51.49872], indoors: true}
+      - {t: 1605-10-03T11:25, at: [-0.12508, 51.49872], indoors: true}
+      - {t: 1605-10-26T18:30, at: [-0.07930, 51.53020], indoors: true}
+      - {t: 1605-10-26T19:15, at: [-0.07930, 51.53020], indoors: true}
+      - {t: 1605-10-26T20:05, at: [-0.12600, 51.50440]}
+      - {t: 1605-10-26T20:08, at: [-0.12500, 51.50480], indoors: true, note: "Gives the letter to the Earl of Salisbury in the palace. The hour is an estimate."}
+      - {t: 1605-10-26T21:00, at: [-0.12500, 51.50480], indoors: true}
+      - {t: 1605-11-04T14:50, at: [-0.12535, 51.49835]}
+      - {t: 1605-11-04T14:52, at: [-0.12464, 51.49845]}
+      - {t: 1605-11-04T14:53, at: [-0.12500, 51.49872], indoors: true}
+      - {t: 1605-11-04T15:15, at: [-0.12500, 51.49872], indoors: true}
+      - {t: 1605-11-05T04:50, at: [-0.12640, 51.50480], note: "Rides out to wake the Earl of Northumberland, Percy’s master."}
+      - {t: 1605-11-05T05:00, at: [-0.11310, 51.51290]}
+      - {t: 1605-11-05T05:15, at: [-0.11310, 51.51290]}
+    events:
+      - {t: 1605-10-03T11:30, kind: leaves}
+      - {t: 1605-10-26T19:00, kind: action, text: "A servant brings him a letter that a stranger has handed over in the street.", told: ["at seven of the clock at night (the King’s Book)", "19:00"]}
+      - {t: 1605-10-26T21:02, kind: leaves}
+      - {t: 1605-11-04T15:17, kind: leaves}
+      - {t: 1605-11-05T05:17, kind: leaves}
+    later: "The king rewarded him with land and money. Before the trial Salisbury told the prosecutor to praise him, because people were saying that he had been in the plot himself."
+  - id: salisbury
+    name: Robert Cecil
+    role: Earl of Salisbury, the king’s chief minister
+    side: crown
+    track:
+      - {t: 1605-10-03T10:05, at: [-0.12502, 51.49868], indoors: true}
+      - {t: 1605-10-03T11:25, at: [-0.12502, 51.49868], indoors: true}
+      - {t: 1605-10-26T19:30, at: [-0.12496, 51.50482], indoors: true}
+      - {t: 1605-10-26T21:30, at: [-0.12496, 51.50482], indoors: true}
+      - {t: 1605-11-01T14:30, at: [-0.12540, 51.50424], indoors: true}
+      - {t: 1605-11-01T15:45, at: [-0.12540, 51.50424], indoors: true, note: "Shows the king the letter, alone with him in the gallery."}
+      - {t: 1605-11-05T03:30, at: [-0.12486, 51.50446], indoors: true}
+      - {t: 1605-11-05T07:00, at: [-0.12486, 51.50446], indoors: true}
+      - {t: 1606-01-27T08:00, at: [-0.12552, 51.49964], indoors: true}
+      - {t: 1606-01-27T16:20, at: [-0.12552, 51.49964], indoors: true}
+    events:
+      - {t: 1605-10-03T11:30, kind: leaves}
+      - {t: 1605-10-26T21:32, kind: leaves}
+      - {t: 1605-11-01T15:50, kind: leaves}
+      - {t: 1605-11-05T07:02, kind: leaves}
+      - {t: 1606-01-27T16:25, kind: leaves}
+  - id: king-james
+    name: King James
+    role: King of Scotland, and of England since 1603
+    side: crown
+    track:
+      - {t: 1605-11-01T14:30, at: [-0.12540, 51.50418], indoors: true}
+      - {t: 1605-11-01T15:45, at: [-0.12540, 51.50418], indoors: true}
+      - {t: 1605-11-05T03:40, at: [-0.12494, 51.50444], indoors: true}
+      - {t: 1605-11-05T07:00, at: [-0.12494, 51.50444], indoors: true}
+    events:
+      - {t: 1605-11-01T15:50, kind: leaves}
+      - {t: 1605-11-05T07:02, kind: leaves}
+    later: "He gave his consent to the harder laws of 1606."
+  - id: suffolk
+    name: Earl of Suffolk
+    role: Lord Chamberlain, in charge of the king’s buildings
+    side: crown
+    track:
+      - {t: 1605-10-03T10:05, at: [-0.12510, 51.49866], indoors: true}
+      - {t: 1605-10-03T11:25, at: [-0.12510, 51.49866], indoors: true}
+      - {t: 1605-11-04T14:50, at: [-0.12538, 51.49833]}
+      - {t: 1605-11-04T14:52, at: [-0.12466, 51.49843]}
+      - {t: 1605-11-04T14:53, at: [-0.12503, 51.49870], indoors: true, note: "Looks into the vault and asks whose firewood it is."}
+      - {t: 1605-11-04T15:15, at: [-0.12503, 51.49870], indoors: true}
+    events:
+      - {t: 1605-10-03T11:30, kind: leaves}
+      - {t: 1605-11-04T15:17, kind: leaves}
+  - id: knyvet
+    name: Sir Thomas Knyvet
+    role: Magistrate at Westminster
+    side: crown
+    track:
+      - {t: 1605-11-04T23:25, with: searchers}
+    events:
+      - {t: 1605-11-05T03:40, kind: leaves}
+  - id: rookwood
+    name: Ambrose Rookwood
+    role: Gentleman of Suffolk, about 27
+    side: plot
+    track:
+      - {t: 1606-01-27T06:40, with: trial-boat}
+      - {t: 1606-01-27T08:10, at: [-0.12474, 51.50056], indoors: true}
+      - {t: 1606-01-27T08:28, at: [-0.12474, 51.50056], indoors: true}
+      - {t: 1606-01-27T08:32, at: [-0.12546, 51.49984], indoors: true}
+      - {t: 1606-01-27T16:20, at: [-0.12546, 51.49984], indoors: true}
+      - {t: 1606-01-31T07:45, with: second-hurdles}
+    events:
+      - {t: 1605-11-05T11:00, kind: action, text: "Leaves London, the last of them to go, and rides after the others.", told: ["about eleven (Jardine)", "11:00"]}
+      - {t: 1606-01-27T16:25, kind: leaves, text: "Taken back to the Tower."}
+      - {t: 1606-01-31T10:40, kind: killed, text: "Hanged after Thomas Winter."}
+  - id: elizabeth-rookwood
+    name: Elizabeth Rookwood
+    role: Ambrose Rookwood’s wife
+    side: catholics
+    track:
+      - {t: 1606-01-31T08:50, at: [-0.12335, 51.50995], indoors: true}
+      - {t: 1606-01-31T09:25, at: [-0.12335, 51.50995], indoors: true, note: "Stands at an open window as her husband is drawn past."}
+    events:
+      - {t: 1606-01-31T09:30, kind: leaves}
+  - id: digby
+    name: Sir Everard Digby
+    role: Young landowner, who paid for horses and arms
+    side: plot
+    track:
+      - {t: 1606-01-27T06:40, with: trial-boat}
+      - {t: 1606-01-27T08:10, at: [-0.12478, 51.50062], indoors: true}
+      - {t: 1606-01-27T08:28, at: [-0.12478, 51.50062], indoors: true}
+      - {t: 1606-01-27T08:32, at: [-0.12534, 51.49978], indoors: true}
+      - {t: 1606-01-27T16:20, at: [-0.12534, 51.49978], indoors: true}
+      - {t: 1606-01-30T08:30, with: first-hurdles}
+    events:
+      - {t: 1606-01-27T16:25, kind: leaves, text: "Taken back to the Tower."}
+      - {t: 1606-01-30T09:40, kind: killed, text: "The first of the four to be hanged. He asks forgiveness of God, the king and the country."}
+
+moments:
+  - t: 1605-09-04T20:26
+    title: A boat by the garden
+    view: {center: [-0.12440, 51.49925], height: 400, tilt: 55, heading: -70}
+    body:
+      - "It is the evening of 4 September 1605. John Shepherd comes home by boat, sick and late. He works for the man who looks after the Parliament buildings at Westminster. The tide is high."
+      - "He sees another boat close by the garden, and “men going to and fro the water through the back door that leadeth into Mr. Percy’s lodging”. He is ill, and does not think about it."
+    facts: [["Who tells it", "Shepherd himself, two months later"]]
+    doubt: "Shepherd did not see what the men carried. That it was gunpowder is the conclusion of the historian Samuel Gardiner. A plotter said that they bought new powder about this time, since the first was damp."
+  - t: 1605-09-04T21:05
+    title: Five men and an oath
+    view: {center: [-0.12478, 51.49872], height: 240, tilt: 50, heading: -60}
+    body:
+      - "Sixteen months earlier, five men swore on a prayer book to keep a secret. Robert Catesby leads them. He wants to blow up the House of Lords with the king and all the lords in it. “In that place have they done us all the mischief,” he says."
+      - "Thomas Percy rents this little house against its wall. Guy Fawkes, a soldier from York, lives here as his servant John Johnson. Since the spring they have also rented the vault right under the lords’ chamber, and filled it with powder under a heap of firewood."
+    facts: [["In the plot", "Five at first, thirteen at the end"], ["Powder", "20 barrels, later 36"]]
+    doubt: "Fawkes and Winter confessed that the men first spent months digging a tunnel through the wall. Nothing of it was ever found. In 1897 the Jesuit historian John Gerard doubted that it had existed. Gardiner defended the confessions."
+  - t: 1605-09-19T06:00
+    title: Barefoot to the well
+    view: {center: [-3.05000, 53.18000], size_km: [90, 65]}
+    body:
+      - "In the same month about thirty Catholics walk to St Winifred’s Well in Wales, the ladies barefoot. Anne Vaux is one of them. She rents houses in which priests can hide. Henry Garnet, the head of the Jesuits in England, is with her."
+      - "The law fines Catholics who stay away from the king’s church £20 a month, or takes two thirds of their land. Of 5,560 people convicted this year, only 112 own land. A priest risks his life, and so does whoever shelters him. Searchers go through houses with drawn swords and sound the walls."
+      - "Garnet carries a secret. Another priest has told him of the plot, and heard it in confession himself. Garnet has tried to stop Catesby, he says later. He warns nobody."
+    facts: [["Fines paid, 1604", "Barely over £200"], ["Fines paid, 1605", "More than £6,000"]]
+    doubt: "The day and the way of the pilgrimage are estimates. How much Garnet knew, and whether he was bound to silence, was argued about at his trial and ever since."
+  - t: 1605-10-03T10:30
+    title: The lords above the powder
+    view: {center: [-0.12490, 51.49890], height: 260, tilt: 50, heading: -60}
+    body:
+      - "Two weeks later a few lords come to the chamber to put off the opening of Parliament to 5 November. Robert Cecil, Earl of Salisbury, is there, the king’s chief minister. The powder lies under their feet."
+      - "The plotter Thomas Winter has come along with his master, Lord Monteagle. He watches the lords walk about and talk. They seem to suspect nothing."
+      - "The plan is ready. Fawkes will light a slow match and flee by boat. The others will seize the king’s daughter Elizabeth, who is nine, and make her queen. Catholic lords will die too. “It was a matter of conscience to take away so much blood,” Ambrose Rookwood objects. Catesby talks him round."
+    doubt: "The hour is an estimate."
+  - t: 1605-10-26T18:56
+    title: A letter for Lord Monteagle
+    view: {center: [-0.07860, 51.53000], height: 330, tilt: 50, heading: 0}
+    body:
+      - "It is Saturday 26 October, ten days before Parliament meets. Lord Monteagle is about to have supper in his house at Hoxton. A stranger in the street has given his servant a letter without a name."
+      - "It tells him to stay away. “They shall receive a terrible blow this parliament, and yet they shall not see who hurts them.” Monteagle has it read aloud at the table. The reader, Thomas Ward, knows some of the plotters, and warns them the next day."
+    facts: [["Who wrote it", "Not known"]]
+    doubt: "The plotters suspected Francis Tresham, Monteagle’s brother-in-law, who had joined them two weeks before. Others have named Anne Vaux, Mary Habington, Percy, or Monteagle and the government themselves. No proof has been found for any of them."
+  - t: 1605-10-26T20:03
+    title: What does Cecil know?
+    view: {center: [-0.12590, 51.50490], height: 420, tilt: 52, heading: 60}
+    body:
+      - "Monteagle rides through the dark to the Palace of Whitehall and gives the letter to Salisbury. The king is away hunting. Salisbury shows the letter to a few lords and decides to wait for his return."
+      - "Salisbury has heard before now that Catholics are planning something. His own letters say that he did not know what."
+    doubt: "Some have thought that Salisbury knew it all, or even made the plot himself to ruin the Catholics. Father Gerard argued for it in 1897. Gardiner, who read the same papers, found no proof. Most historians believe that the plot was real, and that Salisbury used it."
+  - t: 1605-10-30T14:48
+    title: The marks have not moved
+    view: {center: [-0.12480, 51.49870], height: 220, tilt: 50, heading: -60}
+    body:
+      - "Four days later Catesby and Winter send Fawkes to the vault. They do not tell him that a letter has betrayed them. He finds his secret marks as he left them, and comes back."
+      - "Then they tell him why. He would have gone just as readily had he known, he says. On the same day they question Tresham, ready to stab him. He swears that he did not write the letter. They decide to go on."
+    doubt: "The hour is an estimate."
+  - t: 1605-11-01T14:45
+    title: The king reads the letter
+    view: {center: [-0.12530, 51.50440], height: 260, tilt: 50, heading: 60}
+    body:
+      - "King James is back from the hunt. On Friday 1 November Salisbury shows him the letter, alone with him in a gallery of the palace. The king reads it twice and thinks of gunpowder."
+      - "He is 39. His own father was murdered in Scotland, in a house that was blown up with powder."
+    doubt: "The official account, called the King’s Book, says that the king alone guessed the meaning. Salisbury wrote to an ambassador that he and the Earl of Suffolk had guessed it first, and let the king find it for himself."
+  - t: 1605-11-04T14:50
+    title: “A very tall and desperate fellow”
+    view: {center: [-0.12490, 51.49865], height: 260, tilt: 50, heading: -40}
+    body:
+      - "It is Monday 4 November, the day before Parliament. Suffolk walks through the buildings with Lord Monteagle, as if to see that all is ready. In the vault they find a great heap of firewood, and a man beside it."
+      - "He says that it belongs to his master, Mr Percy. Suffolk goes away and thinks about it. Percy has a house of his own elsewhere, so why so much wood? The king orders a second search, in the night. Meanwhile Catesby leaves for the north."
+    facts: [["Over the powder", "Over 1,000 pieces of firewood"]]
+  - t: 1605-11-04T23:40
+    title: Booted at midnight
+    view: {center: [-0.12490, 51.49862], height: 260, tilt: 50, heading: -40}
+    body:
+      - "Sir Thomas Knyvet comes with a few men, as if to look for missing wall hangings. Outside the vault stands a man with “his clothes and boots on, at so dead a time of the night”. It is Fawkes. They seize him."
+      - "Under the firewood lie 36 barrels of powder. In his pockets are matches and tinder. If he had been inside, he tells them, he would have blown up himself, the house and all of them."
+    facts: [["Barrels", "36"], ["To be lit", "The next day, with the king in the chamber"]]
+    doubt: "Accounts differ on whether Fawkes was taken outside the door or inside the vault. The King’s Book says outside."
+  - t: 1605-11-05T03:46
+    title: In the king’s bedchamber
+    view: {center: [-0.12500, 51.50440], height: 240, tilt: 50, heading: 60}
+    body:
+      - "Before dawn the councillors gather around the king’s bed, and the prisoner is brought in. He says that his name is John Johnson. He says that he is sorry only to have failed."
+      - "The king asks how he could plan to kill so many, and the royal children too. “Dangerous diseases require a desperate remedy,” he answers. To the Scottish lords he says that he wanted to blow them back to Scotland."
+    doubt: "The King’s Book has the councillors come at about four in the morning. The historian David Jardine puts it at about one."
+  - t: 1605-11-05T05:00
+    title: King’s Street is shut
+    view: {center: [-0.11830, 51.50850], height: 1700, tilt: 50, heading: -40}
+    body:
+      - "At about five Christopher Wright wakes Thomas Winter in his room near the Strand. The matter is discovered, he says. Outside, Lord Monteagle calls at the great houses: “Rise and come along to Essex House!”"
+      - "Winter wants to see for himself. Guards stand at the gate of the palace. In the middle of King’s Street they turn him back. “There is a treason discovered,” somebody says, “in which the King and the Lords shall have been blown up.” He fetches his horse."
+  - t: 1605-11-05T13:30
+    title: Nobody comes
+    view: {center: [-1.40000, 52.24000], size_km: [150, 100]}
+    body:
+      - "The plotters ride north through the mud, changing horses. Percy and John Wright throw their cloaks into a hedge to go faster. At Dunchurch a party of hunters waits with Sir Everard Digby. When they hear what has been done, many ride home."
+      - "Catesby hopes that the Catholics of the Midlands will rise. Landowners shut their doors to him. At Hewell Grange the men of the village say that they are “for King James as well as for God and the country”."
+      - "“Not one man came to take our part, though we had expected so many,” Digby writes later."
+    facts: [["Most riders at any time", "Not over 100"], ["Three days later", "About 40"]]
+    doubt: "The ways and most hours between the houses are estimates. So is the last number."
+  - t: 1605-11-08T07:30
+    title: Powder by the fire
+    view: {center: [-2.15000, 52.50000], size_km: [60, 45]}
+    body:
+      - "It is Friday morning at Holbeche House, three days after the discovery. The gunpowder got wet on the way. The men spread it before the fire to dry, and a spark falls into it. Catesby, Rookwood and Grant are burnt."
+      - "Some take it as a judgment of God. “Woe worth the time that we have seen this day!” says John Wright. At about eleven the sheriff’s men surround the house. “Stand by, Mr. Tom, and we will die together,” Catesby tells Winter."
+      - "One shot hits both Catesby and Percy. The soldier who fired it gets a pension of two shillings a day."
+  - t: 1605-11-09T09:45
+    title: Two signatures
+    view: {center: [-0.07640, 51.50790], height: 420, tilt: 52, heading: 20}
+    body:
+      - "Fawkes has been in the Tower since the 6th. That day the king wrote that “the gentler tortures” were to be used first, and then worse ones by degrees. On the 7th he gave his name. On the 8th he described the plan, and on the 9th he names the others."
+      - "Under this paper he writes only “Guido”, in a hand that shakes. The next day he signs again, and the writing is clearer. By then the men he has named are dead, taken or on the run."
+    facts: [["Name first given", "John Johnson"], ["Days until he named the others", "4"]]
+    doubt: "The King’s Book says that the rack was only shown to him. What a man says under torture proves little by itself. Gardiner trusts the main story because other plotters told the same, and because Fawkes told part of it before the torture. The papers of both men passed through the hands of the government."
+  - t: 1606-01-20T07:00
+    title: Behind the walls of Hindlip
+    view: {center: [-2.17000, 52.23000], size_km: [60, 45]}
+    body:
+      - "The government now hunts the priests as well. On a January morning a hundred men surround Hindlip, a house near Worcester. The carpenter Nicholas Owen has built hiding places into its walls and chimneys. He comes out first, after days with one apple between two men."
+      - "Garnet and Father Oldcorne sit in another hole for over seven days. A tube through the wall of a lady’s room brings them warm drinks. “We were very merry and content within,” Garnet writes. When they come out, they look like two ghosts."
+    facts: [["In hiding", "Seven days and nights, and some hours"]]
+    doubt: "Sources differ by a day or two on when the search began and when each man came out."
+  - t: 1606-01-27T08:27
+    title: Eight men in Westminster Hall
+    view: {center: [-0.12520, 51.50010], height: 330, tilt: 48, heading: -50}
+    body:
+      - "On Monday 27 January eight plotters are tried in Westminster Hall. Seven came from the Tower by boat, and Bates, a servant, from a common prison. The queen and the young prince listen from a hidden place. No witness is called. The court reads out the confessions."
+      - "Digby alone pleads guilty. Rookwood says that he followed Catesby, “whom he loved above any worldly man”. Winter asks to be hanged for his brother and himself. All eight are sentenced to death."
+      - "Digby bows to the lords. If one of them says that he forgives him, he will go more cheerfully to the gallows. “God forgive you, and we do,” they answer."
+    facts: [["Tried", "8"], ["Dead before the trial", "5"]]
+  - t: 1606-01-30T09:17
+    title: St Paul’s churchyard
+    view: {center: [-0.09780, 51.51420], height: 520, tilt: 52, heading: 20}
+    body:
+      - "Three days later four of them are drawn through the streets on wooden frames. An armed man stands at every door. Digby dies first, then Robert Winter, John Grant and Thomas Bates."
+      - "Bates was Catesby’s servant, the only one of them who was not a gentleman. He is sorry, he says. Love of his master made him forget his duty."
+  - t: 1606-01-31T09:13
+    title: At a window in the Strand
+    view: {center: [-0.12270, 51.50980], height: 300, tilt: 50, heading: 0}
+    body:
+      - "The next morning the last four are drawn from the Tower to Westminster. In the Strand Ambrose Rookwood opens his eyes and looks for a window. His wife Elizabeth stands there."
+      - "“Pray for me, pray for me,” he calls. “I will,” she calls back, “and be of good courage and offer thyself wholly to God.”"
+    doubt: "A priest who was in hiding at the time wrote this down. He was not there himself. Another priest gives her words a little differently."
+  - t: 1606-01-31T09:47
+    title: Old Palace Yard
+    view: {center: [-0.12550, 51.49890], height: 330, tilt: 50, heading: 0}
+    body:
+      - "The scaffold stands next to the House of Lords. Thomas Winter goes first, then Rookwood, then Robert Keyes. Guy Fawkes is the last. He is so weak from torture and illness that the hangman has to help him up the ladder."
+      - "They are hanged, and their bodies are cut into quarters, as the law orders for traitors."
+  - t: 1606-01-31T12:30
+    title: What came after for Catholics
+    view: {center: [-0.11000, 51.50600], height: 3600, tilt: 50, heading: 0}
+    body:
+      - "Most English Catholics had no part in the plot, and their priests condemned it. The new laws of 1606 meet all of them. They must take communion in the king’s church once a year, or pay. They may not be lawyers or doctors, and their houses may be searched for weapons."
+      - "Each can be asked to swear that the pope has no power to depose the king. The pope forbids the oath. A Catholic must now disobey one or the other."
+      - "Parliament also orders a yearly service of thanks on 5 November. The law for it stands until 1859. The bonfires are still lit."
+    facts: [["Garnet hanged", "3 May 1606"], ["Oath proclaimed", "22 June 1606"], ["Law on recusants repealed", "1846"]]
+
+notes:
+  - "**Dates** are those of the English calendar of the time, ten days behind most of Europe. The year is counted here from 1 January, though the English year began on 25 March."
+  - "**How we know.** Most of the story comes from the prisoners’ confessions and from the King’s Book, which the government printed within weeks. Both served the king’s case. The Jesuit John Gerard, who was in hiding, wrote the Catholic side."
+  - "**The city.** The map shows the old palace of Westminster as one block. The House of Lords with its vault, Percy’s house, the Star Chamber and the gallows are missing. Houses stand on part of the palace yards. At the Tower only the White Tower and one wall are shown."
+  - "**Estimates.** Hours without a source, the numbers in crowds, the places inside the palaces, Percy’s house and Monteagle’s house are estimates. The ways through the streets are the shortest ones."
+
+sources:
+  - {title: "The King’s Book, the trial, and the confessions of Fawkes and Winter, in Cobbett’s State Trials, vol. 2 (1809)", url: "https://archive.org/details/cobbettscomplete0002unse"}
+  - {title: "David Jardine, Criminal Trials, vol. 2 (1835)", url: "https://archive.org/details/criminaltrials00jardgoog"}
+  - {title: "David Jardine, A Narrative of the Gunpowder Plot (1857)", url: "https://archive.org/details/narrativeofgunpo00jard"}
+  - {title: "Samuel Rawson Gardiner, What Gunpowder Plot Was (1897), which answers Father John Gerard’s book of the same year", url: "https://www.gutenberg.org/ebooks/34606"}
+  - {title: "John Gerard’s narrative, in The Condition of Catholics under James I (1871)", url: "https://www.gutenberg.org/ebooks/35501"}
+  - {title: "Wikipedia: Gunpowder Plot", url: "https://en.wikipedia.org/wiki/Gunpowder_Plot"}
+  - {title: "Wikipedia: Guy Fawkes", url: "https://en.wikipedia.org/wiki/Guy_Fawkes"}
+  - {title: "Wikipedia: Anne Vaux", url: "https://en.wikipedia.org/wiki/Anne_Vaux"}
+  - {title: "Wikipedia: Ambrose Rookwood", url: "https://en.wikipedia.org/wiki/Ambrose_Rookwood"}
+  - {title: "Wikipedia: Nicholas Owen", url: "https://en.wikipedia.org/wiki/Nicholas_Owen_(Jesuit)"}
+  - {title: "Wikipedia: Popish Recusants Act 1605", url: "https://en.wikipedia.org/wiki/Popish_Recusants_Act_1605"}
+  - {title: "Wikipedia: Oath of Allegiance of James I of England", url: "https://en.wikipedia.org/wiki/Oath_of_Allegiance_of_James_I_of_England"}
+  - {title: "Wikipedia: Observance of 5th November Act 1605", url: "https://en.wikipedia.org/wiki/Observance_of_5th_November_Act_1605"}

@@ -1,0 +1,457 @@
+id: siege-of-jerusalem-1099
+name: The siege of Jerusalem, 1099
+kind: siege
+checked: false
+city: jerusalem
+war: first-crusade
+step: 6
+hypothetical: true
+summary: >-
+  After three years on the way, the army of the First Crusade reaches Jerusalem in June 1099. An Egyptian governor holds the city with Arab and Sudanese
+  troops, and Muslims and Jews defend it together. After five weeks of thirst the crusaders climb over the northern wall. They kill thousands of the
+  people inside, whoever they are. Letters from Egypt tell how others are ransomed, and with them their books.
+start: 1099-06-07T07:00
+end: 1100-07-15T18:00
+view: {center: [35.2320, 31.7780], height: 1900, tilt: 50, heading: 20}
+sides:
+  - {id: north, name: Crusaders in the north, ink: red}
+  - {id: south, name: Raymond of Toulouse’s army and the Genoese, ink: orange}
+  - {id: egypt, name: The garrison of the Fatimid caliph, ink: green}
+  - {id: people, name: Muslims and Jews of the city, ink: gold}
+  - {id: christians, name: Christians of the East, ink: teal}
+
+places:
+  - {name: Tower of David, at: [35.22830, 31.77600], text: "The citadel. Its lower half was built by Herod."}
+  - {name: Gate of St Stephen, at: [35.23025, 31.78158], text: "Today the Damascus Gate."}
+  - {name: Where the tower crosses, at: [35.23440, 31.78320], text: "In the north-east, close to today’s Herod’s Gate. The exact place is an estimate."}
+  - {name: Church on Mount Zion, at: [35.22915, 31.77175], text: "Outside the wall. Christians honour it as the place of the Last Supper."}
+  - {name: Ascalon, at: [34.55000, 31.66500], text: "A walled port that stays Egyptian. Today Ashkelon."}
+  - {name: Pool of Siloam, at: [35.23520, 31.77080], text: "The only water near the city that the besiegers can use."}
+
+units:
+  - id: garrison-north
+    side: egypt
+    name: Garrison and townspeople on the northern wall
+    short: Defenders
+    type: infantry
+    track:
+      - {t: 1099-06-07T07:00, at: [35.23085, 31.78195], facing: 319, frontage_m: 170, depth_m: 10}
+      - {t: 1099-07-14T04:00, at: [35.23085, 31.78195], facing: 319, frontage_m: 170, depth_m: 10, state: moving, note: "The defenders see in the morning that the attackers have moved in the dark, and hurry along the wall."}
+      - {t: 1099-07-14T04:40, at: [35.23460, 31.78318], facing: 343, frontage_m: 240, depth_m: 10, state: engaged}
+      - {t: 1099-07-15T12:00, at: [35.23460, 31.78318], facing: 343, state: routed, note: "Smoke drives them off. They leave the wall and run into the lanes."}
+      - {t: 1099-07-15T13:00, at: [35.23480, 31.77990], state: gone}
+  - id: garrison-south
+    side: egypt
+    name: Garrison on the southern wall
+    short: Defenders
+    type: infantry
+    track:
+      - {t: 1099-06-07T07:00, at: [35.22970, 31.77297], facing: 180, frontage_m: 200, depth_m: 10}
+      - {t: 1099-07-14T06:00, at: [35.22970, 31.77297], facing: 180, state: engaged, note: "They have nine or ten machines for each one of the attackers, writes Raymond of Aguilers."}
+      - {t: 1099-07-15T13:00, at: [35.22970, 31.77297], state: routed, note: "They hear that the north has fallen, and make for the citadel."}
+      - {t: 1099-07-15T13:40, at: [35.22860, 31.77600], state: gone}
+  - id: with-the-governor
+    side: egypt
+    name: The governor’s men and others in the citadel
+    short: In the citadel
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1099-07-15T13:45, at: [35.22830, 31.77600], frontage_m: 25, depth_m: 25, indoors: true, note: "Soldiers and some of the townspeople shut themselves into the Tower of David."}
+      - {t: 1099-07-17T21:00, at: [35.22830, 31.77600], frontage_m: 25, depth_m: 25, indoors: true}
+      - {t: 1099-07-17T21:30, at: [35.22700, 31.77640], frontage_m: 12, depth_m: 70, state: moving, note: "They leave for Ascalon by night, under Raymond’s promise, and he keeps it. Some Jews of the city are with them."}
+      - {t: 1099-07-19T18:00, at: [34.55000, 31.66500], frontage_m: 40, depth_m: 40}
+      - {t: 1099-07-25T18:00, at: [34.55000, 31.66500], state: gone}
+
+  - id: normans-flemings
+    side: north
+    name: Normans and Flemings
+    type: infantry
+    track:
+      - {t: 1099-06-07T15:00, at: [35.23000, 31.78480], facing: 190, frontage_m: 300, depth_m: 100, state: moving}
+      - {t: 1099-06-07T18:00, at: [35.23000, 31.78360], facing: 170, frontage_m: 300, depth_m: 90, note: "Robert of Normandy and Robert of Flanders camp by the ruined church of St Stephen."}
+      - {t: 1099-06-13T05:00, at: [35.23000, 31.78360], state: moving}
+      - {t: 1099-06-13T06:00, at: [35.22990, 31.78210], facing: 160, frontage_m: 240, depth_m: 40, state: engaged}
+      - {t: 1099-06-13T11:00, at: [35.22990, 31.78210], state: routed}
+      - {t: 1099-06-13T12:00, at: [35.23000, 31.78360], facing: 170, frontage_m: 300, depth_m: 90, state: formed}
+      - {t: 1099-07-13T22:00, at: [35.23000, 31.78360], state: moving}
+      - {t: 1099-07-14T03:00, at: [35.23270, 31.78440], facing: 170, frontage_m: 130, depth_m: 50, state: engaged}
+      - {t: 1099-07-15T12:30, at: [35.23270, 31.78440], state: moving}
+      - {t: 1099-07-15T14:00, at: [35.23180, 31.77950], facing: 180, frontage_m: 80, depth_m: 40, state: engaged}
+      - {t: 1099-07-16T18:00, at: [35.23180, 31.77950], state: gone}
+  - id: godfreys-men
+    side: north
+    name: Godfrey’s and Tancred’s men
+    short: Godfrey
+    type: infantry
+    track:
+      - {t: 1099-06-07T15:00, at: [35.22350, 31.78300], facing: 160, frontage_m: 260, depth_m: 100, state: moving}
+      - {t: 1099-06-07T18:00, at: [35.22420, 31.77990], facing: 100, frontage_m: 260, depth_m: 100}
+      - {t: 1099-07-13T21:00, at: [35.22420, 31.77990], state: moving, note: "In one night they carry the tower and the machines, in pieces, almost a mile round the city."}
+      - {t: 1099-07-13T22:20, at: [35.22750, 31.78330], facing: 100, frontage_m: 60, depth_m: 150, state: moving}
+      - {t: 1099-07-14T02:00, at: [35.23500, 31.78500], facing: 190, frontage_m: 140, depth_m: 50, state: engaged}
+      - {t: 1099-07-15T12:00, at: [35.23500, 31.78500], state: moving}
+      - {t: 1099-07-15T13:00, at: [35.23480, 31.78120], facing: 180, frontage_m: 90, depth_m: 50, state: engaged}
+      - {t: 1099-07-15T14:00, at: [35.23550, 31.77715], facing: 180, frontage_m: 90, depth_m: 30, state: engaged}
+      - {t: 1099-07-15T18:00, at: [35.23550, 31.77715], facing: 180, state: formed}
+      - {t: 1099-07-16T18:00, at: [35.23550, 31.77715], state: gone}
+  - id: provencals
+    side: south
+    name: Raymond of Toulouse’s army
+    short: Raymond
+    type: infantry
+    track:
+      - {t: 1099-06-07T15:00, at: [35.22200, 31.77900], facing: 160, frontage_m: 260, depth_m: 100, state: moving}
+      - {t: 1099-06-07T18:00, at: [35.22550, 31.77520], facing: 90, frontage_m: 260, depth_m: 90, note: "The largest army camps in the west, but a gully keeps it away from the wall."}
+      - {t: 1099-06-09T07:00, at: [35.22550, 31.77520], state: moving}
+      - {t: 1099-06-09T09:00, at: [35.22900, 31.77080], facing: 0, frontage_m: 260, depth_m: 90, note: "Raymond moves to Mount Zion, to guard its church. Many of his men refuse to follow until he pays them."}
+      - {t: 1099-07-14T05:00, at: [35.22900, 31.77080], facing: 0, state: engaged}
+      - {t: 1099-07-15T13:00, at: [35.22900, 31.77080], state: moving}
+      - {t: 1099-07-15T14:00, at: [35.22960, 31.77480], facing: 0, frontage_m: 130, depth_m: 100, state: formed}
+      - {t: 1099-07-17T22:00, at: [35.22960, 31.77480], state: gone}
+  - id: tower-north
+    side: north
+    name: Godfrey’s tower and the ram
+    type: engineers
+    track:
+      - {t: 1099-07-10T08:00, at: [35.22540, 31.77900], facing: 100, frontage_m: 14, depth_m: 14}
+      - {t: 1099-07-13T21:00, at: [35.22540, 31.77900], state: moving}
+      - {t: 1099-07-13T22:30, at: [35.22860, 31.78340], facing: 100, state: moving}
+      - {t: 1099-07-14T01:00, at: [35.23460, 31.78410], facing: 170, frontage_m: 14, depth_m: 14, state: engaged}
+      - {t: 1099-07-15T09:00, at: [35.23450, 31.78350], facing: 170, state: engaged, note: "They have filled the ditch and broken the outer wall, and roll the tower close. It is covered with hides against fire."}
+      - {t: 1099-07-16T18:00, at: [35.23450, 31.78350], state: gone}
+  - id: tower-south
+    side: south
+    name: Raymond’s tower
+    type: engineers
+    track:
+      - {t: 1099-07-10T08:00, at: [35.22980, 31.77170], facing: 0, frontage_m: 14, depth_m: 14, note: "Raymond pays a coin for every three stones thrown into the ditch before the wall."}
+      - {t: 1099-07-14T05:00, at: [35.22980, 31.77190], facing: 0, state: engaged}
+      - {t: 1099-07-15T11:00, at: [35.22980, 31.77240], facing: 0, state: destroyed, note: "The defenders burn it down, writes Ibn al-Athir. Raymond of Aguilers says that it was badly shaken."}
+      - {t: 1099-07-17T18:00, at: [35.22980, 31.77240], state: gone}
+  - id: fire-south
+    side: south
+    name: The tower burns
+    type: fire
+    track:
+      - {t: 1099-07-15T11:00, at: [35.22980, 31.77240], frontage_m: 15, depth_m: 15}
+      - {t: 1099-07-15T17:00, at: [35.22980, 31.77240], frontage_m: 20, depth_m: 20, state: destroyed}
+  - id: sailors
+    side: south
+    name: Genoese sailors with tools
+    type: baggage
+    track:
+      - {t: 1099-06-19T08:00, at: [34.75250, 32.05400], facing: 120, frontage_m: 40, depth_m: 60, note: "An Egyptian fleet has shut in their ships. They save ropes, hammers, nails and axes."}
+      - {t: 1099-06-19T10:00, at: [34.75250, 32.05400], state: moving}
+      - {t: 1099-06-20T12:00, at: [34.87000, 31.92500], state: moving}
+      - {t: 1099-06-21T18:00, at: [35.22820, 31.77020], facing: 0, frontage_m: 40, depth_m: 40}
+      - {t: 1099-07-15T18:00, at: [35.22820, 31.77020], state: gone}
+  - id: relics
+    side: north
+    name: The barefoot procession
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1099-07-08T08:00, at: [35.22780, 31.77130], frontage_m: 14, depth_m: 220, state: moving, note: "Priests with crosses and relics lead. Knights and foot soldiers follow without shoes."}
+      - {t: 1099-07-08T09:00, at: [35.22380, 31.77850], frontage_m: 14, depth_m: 220, state: moving}
+      - {t: 1099-07-08T09:50, at: [35.22950, 31.78430], frontage_m: 14, depth_m: 220, state: moving}
+      - {t: 1099-07-08T10:40, at: [35.23900, 31.78480], frontage_m: 14, depth_m: 220, state: moving}
+      - {t: 1099-07-08T11:40, at: [35.24480, 31.77930], frontage_m: 60, depth_m: 60, note: "On the Mount of Olives they are told to forgive each other."}
+      - {t: 1099-07-08T14:00, at: [35.24480, 31.77930], state: gone}
+  - id: water-carriers
+    side: north
+    name: Crusaders at the pool
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1099-06-14T08:00, at: [35.23570, 31.77030], frontage_m: 40, depth_m: 30, note: "The spring runs only now and then. When it does, people and animals crush each other to reach it."}
+      - {t: 1099-07-12T18:00, at: [35.23570, 31.77030], state: gone}
+
+  - id: expelled
+    side: christians
+    name: Christians sent out of the city
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1099-06-07T07:00, at: [35.22600, 31.77800], frontage_m: 14, depth_m: 100, state: moving, note: "The governor does not trust them. Most have to leave before the siege begins."}
+      - {t: 1099-06-07T12:00, at: [35.21400, 31.76200], frontage_m: 14, depth_m: 100, state: moving}
+      - {t: 1099-06-07T15:00, at: [35.20900, 31.73500], frontage_m: 40, depth_m: 40}
+      - {t: 1099-06-10T18:00, at: [35.20900, 31.73500], state: gone}
+  - id: townspeople
+    side: people
+    name: People of the city
+    type: crowd
+    strength: 800
+    track:
+      - {t: 1099-06-07T07:00, at: [35.23190, 31.77560], frontage_m: 60, depth_m: 40, note: "Families from the country have come in with their animals."}
+      - {t: 1099-07-15T12:20, at: [35.23190, 31.77560], state: routed}
+      - {t: 1099-07-15T13:30, at: [35.23500, 31.77700], frontage_m: 60, depth_m: 60, state: routed, note: "They run to the great courtyard and into the al-Aqsa mosque."}
+      - {t: 1099-07-15T14:00, at: [35.23570, 31.77615], frontage_m: 50, depth_m: 50, indoors: true}
+      - {t: 1099-07-15T17:00, at: [35.23570, 31.77615], state: gone}
+    later: "Most of those in the mosque are killed. Of the others in the city some are kept as captives, and some leave with the governor."
+  - id: jews
+    side: people
+    name: Jews of the city
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1099-06-07T07:00, at: [35.23380, 31.78170], frontage_m: 30, depth_m: 30, note: "Many of them live in the north-east, behind the wall that will be attacked."}
+      - {t: 1099-07-15T12:10, at: [35.23380, 31.78170], state: routed}
+      - {t: 1099-07-15T12:50, at: [35.23350, 31.78100], state: gone, note: "They flee from the wall. By one account they gather in the synagogue."}
+    later: "Many are killed. Others are taken captive and held for ransom, and some get away to Ascalon."
+  - id: fire-synagogue
+    side: people
+    name: The synagogue burns
+    type: fire
+    track:
+      - {t: 1099-07-15T15:30, at: [35.23350, 31.78060], frontage_m: 15, depth_m: 15}
+      - {t: 1099-07-15T21:00, at: [35.23350, 31.78060], frontage_m: 25, depth_m: 25, state: destroyed}
+  - id: living-captives
+    side: people
+    name: Survivors made to carry the dead
+    short: Survivors
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1099-07-16T08:00, at: [35.23300, 31.77800], frontage_m: 40, depth_m: 40, state: captured}
+      - {t: 1099-07-17T09:00, at: [35.23060, 31.78080], frontage_m: 20, depth_m: 60, state: captured, note: "They have to carry the dead out in front of the gates."}
+      - {t: 1099-07-24T18:00, at: [35.23060, 31.78080], state: gone}
+  - id: refugees
+    side: people
+    name: Refugees from Palestine and Syria
+    short: Refugees
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1099-07-26T08:00, at: [36.29600, 33.50700], frontage_m: 30, depth_m: 30, note: "Refugees come to Damascus."}
+      - {t: 1099-07-28T07:00, at: [36.29600, 33.50700], state: moving}
+      - {t: 1099-08-04T18:00, at: [38.27000, 34.55500], state: moving}
+      - {t: 1099-08-11T18:00, at: [42.40000, 34.40000], state: moving}
+      - {t: 1099-08-17T18:00, at: [44.39450, 33.33850], frontage_m: 30, depth_m: 30, note: "They reach Baghdad, the city of the caliph."}
+      - {t: 1099-08-21T18:00, at: [44.39450, 33.33850], state: gone}
+  - id: ransomed
+    side: people
+    name: Ransomed people at Ascalon
+    short: Ransomed
+    type: crowd
+    strength: 60
+    track:
+      - {t: 1099-08-20T08:00, at: [34.55200, 31.66700], frontage_m: 30, depth_m: 20, note: "The Jews of Ascalon borrow money and buy back whom they can."}
+      - {t: 1100-07-15T18:00, at: [34.55200, 31.66700], frontage_m: 30, depth_m: 20}
+
+people:
+  - id: iftikhar
+    name: Iftikhar ad-Dawla
+    role: Governor for the Fatimid caliph in Cairo
+    side: egypt
+    track:
+      - {t: 1099-06-07T07:00, at: [35.22830, 31.77600], indoors: true, note: "He has the wells outside blocked and the animals driven off."}
+      - {t: 1099-07-15T13:40, at: [35.22830, 31.77600], indoors: true}
+      - {t: 1099-07-15T13:45, with: with-the-governor}
+    events:
+      - {t: 1099-07-15T14:00, kind: action, text: "From the citadel he bargains with Raymond, and gives it up for safe passage."}
+      - {t: 1099-07-20T12:00, kind: leaves}
+    later: "He is named afterwards as governor of Ascalon."
+  - id: raymond
+    name: Raymond of Toulouse
+    role: Count, leader of the largest army
+    side: south
+    track:
+      - {t: 1099-06-07T15:00, with: provencals}
+      - {t: 1099-07-15T14:00, at: [35.22900, 31.77560]}
+      - {t: 1099-07-22T18:00, at: [35.22900, 31.77560]}
+    events:
+      - {t: 1099-07-22T18:00, kind: leaves}
+    later: "He is offered Jerusalem and refuses to be called king there. He dies in 1105 while he besieges Tripoli."
+  - id: godfrey
+    name: Godfrey of Bouillon
+    role: Duke of Lower Lorraine
+    side: north
+    track:
+      - {t: 1099-06-07T15:00, with: godfreys-men}
+      - {t: 1099-07-14T04:00, at: [35.23455, 31.78400], note: "He stands on the top floor of the tower."}
+      - {t: 1099-07-15T12:00, at: [35.23455, 31.78345]}
+      - {t: 1099-07-15T13:00, with: godfreys-men}
+      - {t: 1099-07-15T19:00, at: [35.22990, 31.77810]}
+      - {t: 1099-07-22T18:00, at: [35.22990, 31.77810]}
+    events:
+      - {t: 1099-07-22T11:00, kind: command, text: "The leaders choose him to rule the city."}
+      - {t: 1099-07-22T18:00, kind: leaves}
+    later: "He beats an Egyptian army near Ascalon in August, and dies in Jerusalem a year later. His brother Baldwin has himself crowned king."
+  - id: tancred
+    name: Tancred
+    role: A young Norman from southern Italy
+    side: north
+    track:
+      - {t: 1099-06-07T15:00, with: godfreys-men}
+      - {t: 1099-07-15T14:15, at: [35.23525, 31.77670], note: "He gives his banner to the people on the roof of al-Aqsa, as a sign that they are under his protection."}
+      - {t: 1099-07-16T18:00, at: [35.23525, 31.77670]}
+    events:
+      - {t: 1099-07-16T07:00, kind: action, text: "He hears that the people under his banner have been killed, and is furious."}
+      - {t: 1099-07-16T18:00, kind: leaves}
+  - id: raymond-of-aguilers
+    name: Raymond of Aguilers
+    role: Chaplain of Raymond of Toulouse, who writes a history of the crusade
+    side: south
+    track:
+      - {t: 1099-06-07T15:00, with: provencals}
+      - {t: 1099-07-15T14:30, at: [35.22985, 31.77560]}
+      - {t: 1099-07-16T12:00, at: [35.22985, 31.77560]}
+    events:
+      - {t: 1099-07-16T12:00, kind: leaves}
+  - id: al-harawi
+    name: Abu Sa’d al-Harawi
+    role: A judge from Damascus
+    side: people
+    track:
+      - {t: 1099-07-26T09:00, with: refugees}
+    events:
+      - {t: 1099-08-21T12:00, kind: leaves}
+    later: "The fiery speech that is often quoted as his is a modern retelling. Ibn al-Athir only tells that he and the others wept, and made others weep."
+  - id: abu-l-fadl
+    name: Abu l-Fadl Sahl ben Yusha
+    role: An official of the Egyptian ruler, a Jew with influence in Alexandria
+    side: people
+    track:
+      - {t: 1099-09-10T08:00, at: [34.55180, 31.66680], note: "He bargains with the crusaders for the captives."}
+      - {t: 1100-07-15T18:00, at: [34.55180, 31.66680]}
+
+moments:
+  - t: 1099-06-07T08:00
+    title: The city prepares
+    city_year: 1098
+    view: {center: [35.2318, 31.7775], height: 1400, tilt: 52, heading: 20}
+    body:
+      - "Jerusalem is holy to Jews, Christians and Muslims, and all three live here. For more than four centuries it has had Muslim rulers. Last year the vizier of Egypt took it from Turkish lords, and now his governor, Iftikhar ad-Dawla, hears that an army from the far west is near."
+      - "He has the wells outside made useless and the animals driven off. Most Christians have to leave the city, since he fears that they will help the enemy. Muslims and Jews stay. Country people crowd in behind the walls."
+    doubt: "Ibn al-Athir puts the Egyptian conquest in 1096, most historians in 1098. How many people were in the city nobody wrote down. Estimates run to about 30,000."
+  - t: 1099-06-07T17:00
+    title: The crusaders camp
+    view: {center: [35.2290, 31.7790], height: 2100, tilt: 48, heading: 110}
+    body:
+      - "The same day the crusaders arrive. They left France, the Low Countries, Germany and southern Italy three years ago, because the pope had promised them that their sins would be forgiven. Most who set out are dead or have turned back. Some 12,000 can still fight, and 1,200 to 1,300 of them are knights."
+      - "That is too few to surround the city. The two Roberts, of Normandy and of Flanders, camp in the north, Godfrey and Tancred in the north-west. Raymond of Toulouse soon moves to Mount Zion in the south. The eastern side stays open."
+    facts: [["Fit to fight", "12,000 (Raymond of Aguilers)"], ["Knights", "1,200 to 1,300"]]
+    doubt: "Raymond counts 60,000 fighting men inside. That is far too many."
+  - t: 1099-06-13T06:00
+    title: One ladder
+    view: {center: [35.2300, 31.7820], height: 700, tilt: 54, heading: 160}
+    body:
+      - "Six days later they attack. A hermit on the Mount of Olives has told them that God will give them the wall, even with a single ladder. A single ladder is about what they have, for there is hardly any wood."
+      - "They break through the low outer wall and set the ladder against the high one. Some get to the top and fight there hand to hand. By noon it is over, and many are dead on both sides."
+    doubt: "Fulcher puts the end at noon, Raymond at the third hour, in the middle of the morning."
+  - t: 1099-06-19T09:00
+    title: Thirst, and ships at Jaffa
+    view: {center: [35.0000, 31.9000], height: 75000, tilt: 0, heading: 0}
+    body:
+      - "Water has to be carried ten kilometres in stitched ox hides, and people pay dearly for a foul drink. At the pool of Siloam the sick lie with open mouths and cannot reach the water. Men who go to the springs are ambushed."
+      - "Then news comes that ships from Genoa are at Jaffa. An Egyptian fleet blocks them in the harbour, but the sailors save their tools and climb up to Jerusalem with Guglielmo Embriaco. Captured villagers have to drag tree trunks from the hills, 50 or 60 men to a beam. Now there can be siege towers."
+    doubt: "By a later account the Genoese took their ships apart for the timber. Raymond, who was there, speaks of ropes, hammers and nails, and says that the ships were lost."
+  - t: 1099-07-08T09:30
+    title: Barefoot round the walls
+    view: {center: [35.2330, 31.7790], height: 2100, tilt: 46, heading: 60}
+    body:
+      - "The leaders quarrel over who shall rule the city that they do not have. A priest says that the dead bishop Adhemar has appeared to him: they must fast, make peace and walk round Jerusalem without shoes."
+      - "On a Friday they do it, with crosses, relics and trumpets. The defenders walk along on top of the wall and laugh. They set up crosses, and hit and mock them. On the Mount of Olives enemies in the army embrace each other."
+  - t: 1099-07-13T23:00
+    title: The tower moves in the dark
+    view: {center: [35.2315, 31.7836], height: 900, tilt: 52, heading: 150}
+    body:
+      - "The defenders have seen where Godfrey builds his tower, and have made the wall there higher. So in one night his men take it to pieces and carry it almost a mile to the east, where the ground is level and the wall weaker."
+      - "“You who read this must not think that this was a light undertaking”, writes Raymond of Aguilers. When the sun rises, the people inside cannot believe what they see."
+    doubt: "Raymond has this move in the night before the assault. The Gesta, by an unknown man in the army, puts it a few days earlier."
+  - t: 1099-07-14T09:00
+    title: Fire from both sides
+    view: {center: [35.2344, 31.7834], height: 460, tilt: 56, heading: 200}
+    body:
+      - "On Thursday it begins, in the north and in the south at once. Both sides throw stones, and wood wrapped in burning pitch, wax and sulphur. The defenders have hung up sacks and beams to soften the blows. Muslims and Jews fight side by side here."
+      - "The besiegers fill the ditch and break the outer wall. At night nobody sleeps. The ones fear that the wall will not hold, the others that their towers will burn."
+  - t: 1099-07-15T11:45
+    title: Over the northern wall
+    view: {center: [35.2344, 31.7832], height: 300, tilt: 58, heading: 215}
+    body:
+      - "By Friday noon the attackers want to give up. In the south their tower burns or falls apart. In the north burning arrows set fire to a tower of the wall, and the smoke drives the defenders back. Godfrey’s men cut loose two beams that hang from the wall and make a bridge of them."
+      - "A knight named Lethold is the first across, says the Gesta. More follow, and the defenders run."
+    facts: [["Date", "Friday 15 July 1099"], ["In the Muslim calendar", "22 Sha’ban 492"]]
+    doubt: "Fulcher says noon. The Gesta says the hour at which Jesus died, about three. Ibn al-Athir says morning, and Ibn al-Qalanisi sunset, when the townspeople had come down from the wall."
+  - t: 1099-07-15T13:20
+    title: The governor’s bargain
+    view: {center: [35.2290, 31.7755], height: 620, tilt: 55, heading: 330}
+    body:
+      - "In the south they are still fighting when the news arrives. “Why do you loiter?” Raymond of Toulouse calls to his men. “Lo, the Franks are even now within the city.”"
+      - "The governor has reached the citadel with some of his men. He offers it to Raymond for their lives. Two days later they walk out by night to Ascalon on the coast, and some of the city’s Jews with them. “The Franks honored their word”, writes Ibn al-Athir. Few others are given such a choice."
+    doubt: "Ibn al-Athir lets them hold out for several days. The letter from Ascalon says that people left with the governor on the second and third day."
+  - t: 1099-07-15T14:20
+    title: In the courtyard of the mosques
+    view: {center: [35.2355, 31.7768], height: 420, tilt: 55, heading: 180}
+    body:
+      - "Crowds have fled to the great courtyard, the Haram al-Sharif, and into the al-Aqsa mosque, which the crusaders take for Solomon’s palace or temple. They follow and kill men, women and children. Among the dead are scholars and pious people who had come from far away to live near the holy place."
+      - "Some climb to the roof. Tancred and Gaston of Béarn give them banners as a sign of protection. The next morning other crusaders climb up and kill them all the same."
+      - "Men rode in blood up to their knees and the bridles of their horses, writes Raymond of Aguilers. That is no measurement. He is quoting the Bible, the Book of Revelation, where God’s judgement brings blood “even unto the horse bridles”. He calls it just. The Gesta and Fulcher write of ankles."
+    doubt: "Fulcher was not there. He came to Jerusalem five months later."
+  - t: 1099-07-15T15:40
+    title: The synagogue
+    view: {center: [35.2336, 31.7805], height: 420, tilt: 56, heading: 20}
+    body:
+      - "“The Jews assembled in the synagogue, and the Franks burned it over their heads”, writes Ibn al-Qalanisi in Damascus some decades later. Another Arabic chronicle says only that the synagogue was burnt."
+      - "Letters by Jews from the following months confirm the fire, and do not speak of people inside. They do tell of Jews who were killed in front of the others, of captives, and of some who got away. So the fire is certain. How many died in it is not."
+    doubt: "Where the synagogue stood is not known. The atlas shows it in the north-east, where many Jews lived. What the letter on the fire says was read only as others report it."
+  - t: 1099-07-17T09:00
+    title: How many died?
+    view: {center: [35.2312, 31.7802], height: 760, tilt: 55, heading: 340}
+    body:
+      - "The killing does not end on the first day. On the third, writes Albert of Aachen, who spoke with men who had come home, prisoners who had already been spared are killed too, women and small children among them. Those who still live have to carry the dead out of the gates, where they are burnt in heaps."
+      - "Nobody counted. Ibn al-Athir, more than a century later, gives 70,000 for al-Aqsa alone, more than the whole city can have held. Fulcher gives almost 10,000 there. Ibn al-Arabi, a scholar from Spain who had studied in Jerusalem a few years before, gives 3,000."
+      - "Taking a city by storm often ended in killing in those times. Historians still hold that this went further than was usual."
+    facts: [["Arabic sources", "3,000 to more than 70,000"], ["Fulcher", "almost 10,000 in al-Aqsa"], ["Modern estimates", "3,000 to 10,000"]]
+    doubt: "Albert was read as quoted by others. What modern historians say of Ibn al-Arabi’s number was seen only in summaries of the work of Benjamin Kedar and Konrad Hirschler."
+  - t: 1099-07-22T10:00
+    title: Whose city now?
+    city_year: 1099
+    view: {center: [35.2298, 31.7781], height: 420, tilt: 56, heading: 330}
+    body:
+      - "On the very day of the killing the crusaders had gone to the Holy Sepulchre, weeping for joy. A week later they choose a ruler. Raymond says that he abhors the name of king in this city. Godfrey accepts. By later accounts he will not wear a crown of gold where Jesus wore one of thorns."
+      - "The houses belong to whoever entered them first. Their owners are dead, captive or gone. The Christians of the East had been told that this army came to help them. Now a western priest, Arnulf, becomes patriarch, takes the altars in the church from other clergy, and allows only the Latin rite."
+    doubt: "Raymond of Aguilers tells of the clergy who lost their altars and does not say who they were. That only the Latin rite was allowed was read in an encyclopedia."
+  - t: 1099-08-19T11:00
+    title: Tears in Baghdad
+    view: {center: [44.3945, 33.3388], height: 900, tilt: 54, heading: 30}
+    body:
+      - "Five weeks later refugees from Syria and Palestine are in Baghdad, where the caliph lives, the head of the Sunni Muslims. With them is the judge al-Harawi. It is Ramadan, the month of fasting. On a Friday they stand in the great mosque and tell of men killed, women and children led away and houses robbed. The people weep with them."
+      - "Little follows. The Muslim princes are at war with each other, and that, writes Ibn al-Athir, is how the Franks could take the land."
+    doubt: "He wrote more than a century later. Ibn al-Qalanisi, who was in Damascus, says nothing of such a visit. That the group came by Damascus is likely, since al-Harawi was a judge there. The day and the road through the desert are estimates."
+  - t: 1100-05-15T10:00
+    title: Two hundred and thirty books
+    view: {center: [34.5520, 31.6670], height: 9000, tilt: 40, heading: 60}
+    body:
+      - "In Ascalon, on the coast, six Jewish elders write to Egypt for money. They have ransomed more than 40 people from the crusaders. Twenty of them they still feed. Others have died of cold on the way, at sea or of a plague. A boy of about eight is still a prisoner."
+      - "They have bought books too, 230 Bibles, 100 other volumes and eight scrolls of the Law. All this has cost over 500 dinars, and they owe 200 more. Usually three captives cost a hundred. They thank God that they have not heard of the Germans raping women, “as did the others”."
+      - "The letter lay for centuries in a storeroom of a synagogue in Old Cairo. One of those books may be the Aleppo Codex, a famous copy of the Hebrew Bible."
+    facts: [["Ransomed", "more than 40 people"], ["Books", "330, and 8 scrolls"]]
+    doubt: "The letter was written in the spring or summer of 1100. The day is an estimate. In one translation the 230 Bibles are simply volumes."
+
+notes:
+  - "The crusaders’ own reports come first: Raymond of Aguilers, chaplain of the count of Toulouse, and the Gesta Francorum by an unknown man of the army. Both were there and both write to praise God for the victory. Fulcher of Chartres was in Edessa and came in December. All three were read in the translations of August C. Krey and his time."
+  - "Of the Muslim writers, Ibn al-Qalanisi lived in Damascus at the time and wrote decades later, and Ibn al-Athir was born in 1160. Both were read in translated extracts."
+  - "The letters of Jews were found in the Geniza of Old Cairo. The one from Ascalon, now in Cambridge, was read in the translations of S. D. Goitein and of the Princeton Geniza Project."
+  - "Albert of Aachen, Ralph of Caen and the Syriac chronicle were not read themselves, only what Wikipedia reports of them."
+  - "The days of the arrival, the attacks, the procession and the capture are known. Most hours, the camps to the metre, the ways across the map, the place of the synagogue and of the crossing, and the numbers of figures are estimates."
+  - "The 3D city stands as it was in the year before, and from 22 July on as the crusaders soon changed it. So the citadel that the governor holds, the Tower of David, is missing until then."
+sources:
+  - {title: "The First Crusade: The Accounts of Eyewitnesses and Participants, translated by August C. Krey, 1921", url: "https://archive.org/details/firstcrusadeacco00krey"}
+  - {title: "Siege and capture of Jerusalem: collected accounts, Internet Medieval Sourcebook", url: "https://sourcebooks.web.fordham.edu/source/cde-jlem.asp"}
+  - {title: "The Seizure of Jerusalem as told by Ibn al-Athir, translated extract", url: "https://archive.org/details/IbnAlAthirInCicilianMuslims"}
+  - {title: "Muslim accounts of the conquest of Jerusalem: Ibn al-Qalanisi, translated by H. A. R. Gibb, and Ibn al-Athir", url: "https://sites.uwm.edu/carlin/muslim-accounts-of-the-conquest-of-jerusalem/"}
+  - {title: "Siege of Jerusalem, 1099: extracts from al-Azimi, Ibn al-Qalanisi and others, Center for Online Judaic Studies", url: "http://cojs.org/Siege_of_Jerusalem-_1099/"}
+  - {title: "Letter of the Karaite elders of Ascalon, T-S 20.113 and T-S 10J5.6, Princeton Geniza Project", url: "https://geniza.princeton.edu/documents/1560/"}
+  - {title: "15th July: Jerusalem falls to the armies of the First Crusade, Cambridge University Library", url: "https://genizahfragments.lib.cam.ac.uk/2021/07/15/15th-july-jerusalem-falls-to-the-armies-of-the-first-crusade/"}
+  - {title: "Letter of the Karaite elders of Ascalon, translated by S. D. Goitein (Wikipedia)", url: "https://en.wikipedia.org/wiki/Letter_of_the_Karaite_elders_of_Ascalon"}
+  - {title: "The Bible, King James Version (Revelation 14)", url: "https://www.gutenberg.org/ebooks/10"}
+  - {title: "Siege of Jerusalem (1099) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)"}
+  - {title: "Massacre of Jerusalem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Massacre_of_Jerusalem_(1099)"}
+  - {title: "Iftikhar al-Dawla (Wikipedia)", url: "https://en.wikipedia.org/wiki/Iftikhar_al-Dawla"}
+  - {title: "Al-Afdal Shahanshah (Wikipedia)", url: "https://en.wikipedia.org/wiki/Al-Afdal_Shahanshah"}
+  - {title: "Guglielmo Embriaco (Wikipedia)", url: "https://en.wikipedia.org/wiki/Guglielmo_Embriaco"}
+  - {title: "Arnulf of Chocques (Wikipedia)", url: "https://en.wikipedia.org/wiki/Arnulf_of_Chocques"}
+  - {title: "Aleppo Codex (Wikipedia)", url: "https://en.wikipedia.org/wiki/Aleppo_Codex"}
+  - {title: "Fulcher of Chartres, The Siege of the City of Jerusalem, Internet Medieval Sourcebook", url: "https://sourcebooks.web.fordham.edu/source/fulk2.asp"}
