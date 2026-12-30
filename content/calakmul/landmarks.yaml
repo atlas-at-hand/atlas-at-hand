@@ -1,0 +1,1224 @@
+# The buildings of Calakmul, drawn as simple solids (web/src/city/calakmul.ts for Structure II, tikal.ts for the others and mexico.ts for the ball court). `at` is
+# the middle, `turn` the compass direction the front looks to, and `phases` give how a building looked from one year to another: `whole`
+# painted red over stucco, `grass` a mound under the forest, and `ruin` the bare stone that archaeologists dug out and mended. A phase may
+# have a shape of its own, for the older buildings that lie inside later ones. The places of the numbered structures I to VIII, XIII to XV, XVII and
+# XX, Chan Chi'ich, the painted pyramid and the Northeast Group are read from OpenStreetMap. Where a text says so, the place, the size or the year is an
+# estimate. Entries with `minor` are drawn without a name. The years of digging are rounded: Folan's team worked from 1982 to 1994 and Carrasco's from 1993 on.
+
+- id: structure-ii
+  name: "Structure II"
+  at: [18.10495, -89.81056]
+  turn: 11
+  rank: 1
+  evidence: standing
+  shape: {kind: triada, width: 122, depth: 130, height: 30, tiers: 5, top: 0.66, stair: 24, flights: 3, tops: [{at: [0, -22], size: [52, 40, 15], top: 0.42, shrine: 5, stair: 12}, {at: [0, 22], size: [32, 24, 7], top: 0.72, shrine: 5, comb: 5, stair: 12}, {at: [-29, 22], size: [17, 16, 4], top: 0.75, shrine: 4.5}, {at: [29, 22], size: [17, 16, 4], top: 0.75, shrine: 4.5}]}
+  phases:
+    - [390 BCE, 200 BCE, whole, {kind: triada, width: 92, depth: 92, height: 8, tiers: 2, top: 0.9, stair: 22, tops: [{at: [0, 22], size: [58, 22, 1.6], top: 0.95, shrine: 6, stair: 14}, {at: [-28, -14], size: [18, 26, 2], turn: 90, top: 0.9, shrine: 5}, {at: [28, -14], size: [18, 26, 2], turn: 270, top: 0.9, shrine: 5}]}]
+    - [200 BCE, 435, whole, {kind: triada, width: 120, depth: 118, height: 28, tiers: 4, top: 0.66, stair: 26, tops: [{at: [0, -14], size: [50, 42, 15], top: 0.4, shrine: 5, stair: 14}, {at: [-28, 20], size: [20, 20, 7], turn: 90, top: 0.5, shrine: 3.5}, {at: [28, 20], size: [20, 20, 7], turn: 270, top: 0.5, shrine: 3.5}]}]
+    - [435, 702, whole, {kind: triada, width: 120, depth: 126, height: 28, tiers: 4, top: 0.66, stair: 20, flights: 3, masks: 3, tops: [{at: [0, -20], size: [50, 40, 15], top: 0.42, shrine: 5, stair: 12}, {at: [0, 26], size: [22, 16, 3], top: 0.8, shrine: 5, comb: 4}, {at: [-28, 24], size: [16, 14, 3], top: 0.8, shrine: 4.5}, {at: [28, 24], size: [16, 14, 3], top: 0.8, shrine: 4.5}]}]
+    - [702, 950, whole]
+    - [950, 1988, grass]
+    - [1988, now, ruin]
+  built: "390 BCE to about 725"
+  text: "The greatest pyramid of Calakmul and one of the largest of the Maya, built over itself for some 1,100 years. Sources give it 120 to 140 m a side and 45 to 55 m of height; 50 m are drawn. Inside lie a group of temples of 390 to 250 BC with a stucco frieze 20 m long, and a pyramid that probably had three temples, as at El Mirador. Six great masks looked from its front until the 8th century, when a new front with three stairs hid them. King Yuknoom Yich'aak K'ahk' was buried in it. The years between the stages are rounded."
+  wiki: "Structure_II_of_Calakmul"
+- id: structure-i
+  name: "Structure I"
+  at: [18.10318, -89.80848]
+  turn: 283
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 88, depth: 84, height: 44, tiers: 7, top: 0.3, shrine: 6, stair: 22}
+  phases:
+    - [100, 550, whole, {kind: peten, width: 70, depth: 66, height: 26, tiers: 5, top: 0.38, shrine: 5, stair: 18}]
+    - [550, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "Before 550 to the 8th century"
+  text: "The second great pyramid, 50 m high. It stands on a low hill, so it looks higher than Structure II. It grew over centuries, but the years drawn here are estimates. Lundell named the ruins after the two: ca lak mul, two mounds side by side. In 731 Yuknoom Took' K'awiil set stelae at its foot."
+  wiki: "Calakmul"
+- id: structure-iii
+  name: "Structure III, the Lundell Palace"
+  at: [18.10536, -89.80908]
+  turn: 283
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 24, depth: 16, height: 5, doors: 3, base: 5, comb: 5}
+  phases:
+    - [350, 950, whole]
+    - [950, 1985, grass]
+    - [1985, now, ruin]
+  built: "4th or 5th century"
+  text: "A palace of twelve rooms with three roof combs and two masks on its front, built early in the city's Classic age and hardly changed until the end. Under its floor lay a man of high rank, with three jade masks, from the 4th or 5th century."
+  wiki: "Calakmul"
+- id: structure-iv
+  name: "Structure IV, the platform"
+  at: [18.10647, -89.80976]
+  turn: 281
+  rank: 4
+  evidence: excavated
+  shape: {kind: platform, width: 76, depth: 20, height: 3, colour: red}
+  phases:
+    - [200 BCE, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "From about 200 BCE"
+  text: "A long platform in three steps carries three pyramids in a row. From Structure VI across the plaza the sun rises behind them: at the northern one in June, at the middle one in March and September, and at the southern one in December. Such a pair is called an E-Group."
+  wiki: "Calakmul"
+- id: structure-iv-a
+  name: "Structure IV-A"
+  at: [18.10668, -89.80974]
+  turn: 281
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 18, depth: 22, height: 8, tiers: 3, top: 0.55, shrine: 4.5}
+  phases:
+    - [250, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "By about 600"
+  text: "The sun rises behind it at midsummer, seen from Structure VI. It is a twin of Structure IV-C. Its height is an estimate."
+  wiki: "Calakmul"
+- id: structure-iv-b
+  name: "Structure IV-B"
+  at: [18.10647, -89.80979]
+  turn: 281
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 24, depth: 22, height: 11, tiers: 3, top: 0.55, shrine: 5}
+  phases:
+    - [200 BCE, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "From about 200 BCE"
+  text: "The oldest of the three, over a building from before our era. The sun rises behind it at the equinoxes, seen from Structure VI. Ten stelae stand with it. Its height is an estimate."
+  wiki: "Calakmul"
+- id: structure-iv-c
+  name: "Structure IV-C"
+  at: [18.10626, -89.80983]
+  turn: 281
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 18, depth: 22, height: 8, tiers: 3, top: 0.55, shrine: 4.5}
+  phases:
+    - [250, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "By about 600"
+  text: "The sun rises behind it at midwinter, seen from Structure VI. Its height is an estimate."
+  wiki: "Calakmul"
+- id: structure-v
+  name: "Structure V"
+  at: [18.10595, -89.81045]
+  turn: 11
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 17, depth: 8, height: 4.6, doors: 3, base: 2.6, terrace: [20, 25], colour: red}
+  phases:
+    - [200 BCE, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "From about 200 BCE"
+  text: "A low platform with two houses in the middle of the plaza, where the floor rises by five steps. Ten stelae of 623 to 672 stand around it, so it was a place for remembering the kings. Its core is from before our era."
+  wiki: "Calakmul"
+- id: structure-vi
+  name: "Structure VI"
+  at: [18.1067, -89.81062]
+  turn: 101
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 32, depth: 6, height: 4.6, doors: 5, base: 7, terrace: [37, 23], colour: red}
+  phases:
+    - [200 BCE, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "From about 200 BCE"
+  text: "A pyramid in three tiers with a long narrow house on top. From its stair the sun was seen to rise behind the three temples of Structure IV. An archaeologist checked it on 21 March 1989. Its first year and its height are estimates."
+  wiki: "Calakmul"
+- id: structure-vii
+  name: "Structure VII"
+  at: [18.10732, -89.81014]
+  turn: 191
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 34, depth: 30, height: 14, tiers: 3, top: 0.56, shrine: 5, comb: 5, stair: 12}
+  phases:
+    - [150 BCE, 600, whole, {kind: peten, width: 30, depth: 28, height: 9, tiers: 2, top: 0.6, shrine: 4.5}]
+    - [600, 950, whole]
+    - [950, 1988, grass]
+    - [1988, now, ruin]
+  built: "From about 150 BCE"
+  text: "The temple at the northern end of the plaza, 24 m high with its roof comb. In a grave of the 8th century lay a man with a jade mask and more than 2,000 pieces of jade. Somebody scratched a board for the game of patolli into the floor of the temple. The five stelae before it bear no carving."
+  wiki: "Calakmul"
+- id: structure-viii
+  name: "Structure VIII"
+  at: [18.10737, -89.80974]
+  turn: 191
+  rank: 3
+  evidence: excavated
+  shape: {kind: vaulted, width: 11, depth: 6, height: 4, doors: 1, base: 2.5, terrace: [19, 14], colour: red}
+  phases:
+    - [600, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "By about 700"
+  text: "A small building at the corner of the plaza, which its diggers think was for watching the sky. Its years are estimates."
+  wiki: "Calakmul"
+- id: structure-xiv
+  name: "Structure XIV"
+  at: [18.10726, -89.81205]
+  turn: 283
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 24, depth: 10, height: 5, doors: 5, base: 4.5, terrace: [31, 21], colour: red}
+  phases:
+    - [600, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 700"
+  text: "The gate of the Great Acropolis: whoever came from the Great Plaza had to pass this house of two long rooms. At its western stair stands Stela 61, the last one here with a date."
+  wiki: "Calakmul"
+- id: structure-xiii
+  name: "Structure XIII"
+  at: [18.10811, -89.81259]
+  turn: 193
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 36, depth: 30, height: 10, tiers: 5, top: 0.6, shrine: 5, stair: 11}
+  phases:
+    - [600, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 700"
+  text: "A pyramid in five tiers on the north side of the acropolis. On its stair stands a stela of 751 with a queen, whose name is lost. Its height is an estimate."
+  wiki: "Calakmul"
+- id: ball-court
+  name: "Ball court"
+  at: [18.10742, -89.8127]
+  turn: 13
+  rank: 2
+  evidence: excavated
+  shape: {kind: ballcourt, length: 34, width: 22, height: 3}
+  phases:
+    - [731, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "After 731"
+  text: "The ball court of the Great Acropolis, built after 731, with open ends. Its size is an estimate."
+  wiki: "Calakmul"
+- id: slab-of-the-prisoners
+  name: "Slab of the Prisoners"
+  at: [18.10736, -89.81303]
+  turn: 103
+  rank: 3
+  evidence: standing
+  shape: {kind: platform, width: 6.4, depth: 5.2, height: 0.6, colour: stone}
+  phases:
+    - [600, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "7th or 8th century"
+  text: "Bare rock, 6.4 by 5.2 m, carved with six or seven men whose arms are tied behind their backs. Their names once stood beside them and can no longer be read. The city set its captives out in stone where the ball players and guests of the acropolis walked. Its year is an estimate."
+  wiki: "Calakmul"
+- id: structure-xii
+  name: "Structure XII"
+  at: [18.10705, -89.81328]
+  turn: 193
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 26, depth: 7, height: 4.6, doors: 5, base: 2, colour: red}
+  phases:
+    - [600, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 700"
+  text: "It parts the two plazas of the Great Acropolis. A very late stela stands on its north side. Its place, size and years are estimates here."
+  wiki: "Calakmul"
+- id: structure-xv
+  name: "Structure XV"
+  at: [18.10656, -89.81234]
+  turn: 291
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 28, depth: 22, height: 9, tiers: 6, top: 0.66, shrine: 5, stair: 9}
+  phases:
+    - [600, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 700"
+  text: "A temple in six tiers with rounded corners, with a house of two rooms and three doors on top. Three graves of nobles were found in it. Its height is an estimate."
+  wiki: "Calakmul"
+- id: structure-xvii
+  name: "Structure XVII"
+  at: [18.10611, -89.81286]
+  turn: 13
+  rank: 3
+  evidence: excavated
+  shape: {kind: vaulted, width: 26, depth: 9, height: 4.8, doors: 6, base: 4, terrace: [34, 18], colour: red}
+  phases:
+    - [600, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 790"
+  text: "It closes the South Plaza of the Great Acropolis, with six doors to the plaza and two behind. At its foot stands a stela of 790."
+  wiki: "Calakmul"
+- id: structure-xx
+  name: "Structure XX"
+  at: [18.10778, -89.81392]
+  turn: 103
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 48, depth: 12, height: 5, doors: 7, base: 3.6, terrace: [52, 24], colour: red}
+  phases:
+    - [600, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 700"
+  text: "A stair 3.6 m high and a house with seven doors: the only known way from the plazas of the Great Acropolis to the homes behind it."
+  wiki: "Calakmul"
+- id: noble-court-1
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10616, -89.81636]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 56, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [500, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-2
+  name: "Court of the nobles"
+  minor: true
+  at: [18.106, -89.8156]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 57, depth: 59, height: 4.6, base: 1.4, court: true, colour: white}
+  phases:
+    - [584, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-3
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10583, -89.81486]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 60, depth: 62, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [668, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-4
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10699, -89.81695]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 65, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [548, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-5
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10682, -89.8162]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 57, depth: 56, height: 4.6, base: 1.4, court: true, colour: white}
+  phases:
+    - [632, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-6
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10666, -89.81544]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 60, depth: 59, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [512, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-7
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10649, -89.8147]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 62, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [596, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-8
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10764, -89.81679]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 57, depth: 65, height: 4.6, base: 1.4, court: true, colour: white}
+  phases:
+    - [680, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-9
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10748, -89.81604]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 60, depth: 56, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [560, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-10
+  name: "Court of the nobles"
+  at: [18.10731, -89.81528]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 59, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [644, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-11
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10715, -89.81454]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 57, depth: 62, height: 4.6, base: 1.4, court: true, colour: white}
+  phases:
+    - [524, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-12
+  name: "Court of the nobles"
+  minor: true
+  at: [18.1083, -89.81663]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 60, depth: 65, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [608, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-13
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10814, -89.81588]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 56, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [692, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-14
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10797, -89.81512]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 57, depth: 59, height: 4.6, base: 1.4, court: true, colour: white}
+  phases:
+    - [572, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-15
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10896, -89.81647]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 60, depth: 62, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [656, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-16
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10879, -89.81572]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 65, height: 4.6, base: 1.4, court: true, colour: red}
+  phases:
+    - [536, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: noble-court-17
+  name: "Court of the nobles"
+  minor: true
+  at: [18.10863, -89.81496]
+  turn: 103
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 57, depth: 56, height: 4.6, base: 1.4, court: true, colour: white}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "About 70 houses around 17 courts stood behind the Great Acropolis, on an area of 350 by 400 m. Few of them are dug out. As many courts are drawn here, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: house-north-of-xx
+  name: "House by the wall"
+  at: [18.10829, -89.81417]
+  turn: 193
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 30, depth: 12, height: 4.6, doors: 5, base: 1.2}
+  phases:
+    - [650, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 750"
+  text: "A house between Structure XX and the long wall, dug out and mended. Its years are estimates."
+  wiki: "Calakmul"
+- id: house-behind-xx
+  name: "House behind Structure XX"
+  at: [18.10765, -89.81428]
+  turn: 103
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 14, depth: 8, height: 4.4, doors: 2, base: 1}
+  phases:
+    - [650, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 750"
+  text: "A small house on the way to the courts of the nobles, dug out and mended. Its years are estimates."
+  wiki: "Calakmul"
+- id: house-north-xiii
+  name: "House at the northern edge"
+  at: [18.10844, -89.81331]
+  turn: 193
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 20, depth: 8, height: 4.4, doors: 3, base: 1}
+  phases:
+    - [650, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "By about 750"
+  text: "One of the houses whose back walls were part of the long wall. Its years are estimates."
+  wiki: "Calakmul"
+- id: chan-chich
+  name: "Chan Chi'ich"
+  at: [18.10836, -89.80863]
+  turn: 186
+  rank: 3
+  evidence: excavated
+  shape: {kind: vaulted, width: 37, depth: 33, height: 4.4, base: 1.2, court: true, colour: white}
+  phases:
+    - [600, 950, whole]
+    - [950, 2004, grass]
+    - [2004, now, ruin]
+  built: "By about 700"
+  text: "A compound of homes around a yard, whose rooms have benches of many forms for sitting and sleeping. Its years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-1
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10588, -89.80911]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 43, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [420, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-2
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10575, -89.8084]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 58, depth: 45, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [530, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-3
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10562, -89.80768]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 62, depth: 47, height: 4.6, base: 1.6, court: true, colour: white}
+  phases:
+    - [640, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-4
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10644, -89.809]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 49, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [486, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-5
+  name: "Court of the Small Acropolis"
+  at: [18.1063, -89.80828]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 58, depth: 43, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [596, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-6
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10617, -89.80757]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 62, depth: 45, height: 4.6, base: 1.6, court: true, colour: white}
+  phases:
+    - [442, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-7
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.107, -89.80888]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 47, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [552, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-8
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10687, -89.80817]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 58, depth: 49, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [662, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-9
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10674, -89.80745]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 62, depth: 43, height: 4.6, base: 1.6, court: true, colour: white}
+  phases:
+    - [508, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-10
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10756, -89.80877]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 54, depth: 45, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [618, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-11
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10742, -89.80805]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 58, depth: 47, height: 4.6, base: 1.6, court: true, colour: red}
+  phases:
+    - [464, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: small-acropolis-court-12
+  name: "Court of the Small Acropolis"
+  minor: true
+  at: [18.10729, -89.80734]
+  turn: 191
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 62, depth: 49, height: 4.6, base: 1.6, court: true, colour: white}
+  phases:
+    - [574, 950, whole]
+    - [950, now, grass]
+  built: "5th to 8th century"
+  text: "The Small Acropolis, east of the Great Plaza, has 10 to 13 courts with the homes of rich families on 250 by 300 m. Twelve are drawn, in rows; their places, sizes and years are estimates."
+  wiki: "Calakmul"
+- id: southwest-court-1
+  name: "Court of the Southwest Group"
+  at: [18.10385, -89.81307]
+  turn: 11
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 50, depth: 46, height: 4.6, base: 2, court: true}
+  phases:
+    - [500, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "The Southwest Group covers 300 by 400 m around an aguada of its own. No inscription has been found in it. The courts drawn here stand for it; their places and years are estimates."
+  wiki: "Calakmul"
+- id: southwest-court-2
+  name: "Court of the Southwest Group"
+  minor: true
+  at: [18.10349, -89.81241]
+  turn: 11
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 44, depth: 40, height: 4.6, base: 2, court: true}
+  phases:
+    - [540, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "The Southwest Group covers 300 by 400 m around an aguada of its own. No inscription has been found in it. The courts drawn here stand for it; their places and years are estimates."
+  wiki: "Calakmul"
+- id: southwest-court-3
+  name: "Court of the Southwest Group"
+  minor: true
+  at: [18.10313, -89.81326]
+  turn: 11
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 48, depth: 44, height: 4.6, base: 2, court: true}
+  phases:
+    - [580, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "The Southwest Group covers 300 by 400 m around an aguada of its own. No inscription has been found in it. The courts drawn here stand for it; their places and years are estimates."
+  wiki: "Calakmul"
+- id: southwest-court-4
+  name: "Court of the Southwest Group"
+  minor: true
+  at: [18.10277, -89.8125]
+  turn: 11
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 44, depth: 42, height: 4.6, base: 2, court: true}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "6th to 8th century"
+  text: "The Southwest Group covers 300 by 400 m around an aguada of its own. No inscription has been found in it. The courts drawn here stand for it; their places and years are estimates."
+  wiki: "Calakmul"
+- id: chiik-nahb
+  name: "Painted pyramid of Chiik Nahb"
+  at: [18.10876, -89.8106]
+  turn: 181
+  rank: 1
+  evidence: excavated
+  shape: {kind: peten, width: 15, depth: 15, height: 6.5, tiers: 3, top: 0.5, shrine: 0, stair: 4, radial: true}
+  phases:
+    - [620, 700, whole, {kind: peten, width: 11, depth: 11, height: 4.7, tiers: 3, top: 0.5, stair: 3.6, radial: true}]
+    - [700, 950, whole]
+    - [950, 2004, grass]
+    - [2004, now, ruin]
+  built: "Murals 620 to 700"
+  text: "A small pyramid with four stairs, 11 m wide and 4.7 m high. On its tiers, people serve maize gruel and tamales and offer salt, tobacco and pots, each with a caption such as maize gruel person. About a third of them are women. It is the best picture we have of the work of ordinary Maya. Later layers hid and saved it, and archaeologists found it in 2004. The murals are closed to visitors."
+  wiki: "Calakmul"
+- id: market-row-1
+  name: "Row of the market"
+  minor: true
+  at: [18.10884, -89.81122]
+  turn: 96
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 78, depth: 5, height: 4, doors: 10, base: 0.5, thatch: true}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "7th century"
+  text: "Low platforms in long rows from north to south fill the square around the painted pyramid. Many scholars take them for the stalls of a market. Others are less sure. The six rows and their roofs of palm leaves are a reconstruction."
+  wiki: "Calakmul"
+- id: market-row-2
+  name: "Row of the market"
+  at: [18.10882, -89.81103]
+  turn: 96
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 78, depth: 5, height: 4, doors: 10, base: 0.5, thatch: true}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "7th century"
+  text: "Low platforms in long rows from north to south fill the square around the painted pyramid. Many scholars take them for the stalls of a market. Others are less sure. The six rows and their roofs of palm leaves are a reconstruction."
+  wiki: "Calakmul"
+- id: market-row-3
+  name: "Row of the market"
+  minor: true
+  at: [18.10881, -89.81085]
+  turn: 96
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 60, depth: 5, height: 4, doors: 10, base: 0.5, thatch: true}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "7th century"
+  text: "Low platforms in long rows from north to south fill the square around the painted pyramid. Many scholars take them for the stalls of a market. Others are less sure. The six rows and their roofs of palm leaves are a reconstruction."
+  wiki: "Calakmul"
+- id: market-row-4
+  name: "Row of the market"
+  minor: true
+  at: [18.10876, -89.81034]
+  turn: 276
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 60, depth: 5, height: 4, doors: 10, base: 0.5, thatch: true}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "7th century"
+  text: "Low platforms in long rows from north to south fill the square around the painted pyramid. Many scholars take them for the stalls of a market. Others are less sure. The six rows and their roofs of palm leaves are a reconstruction."
+  wiki: "Calakmul"
+- id: market-row-5
+  name: "Row of the market"
+  at: [18.10874, -89.81016]
+  turn: 276
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 78, depth: 5, height: 4, doors: 10, base: 0.5, thatch: true}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "7th century"
+  text: "Low platforms in long rows from north to south fill the square around the painted pyramid. Many scholars take them for the stalls of a market. Others are less sure. The six rows and their roofs of palm leaves are a reconstruction."
+  wiki: "Calakmul"
+- id: market-row-6
+  name: "Row of the market"
+  minor: true
+  at: [18.10872, -89.80998]
+  turn: 276
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 78, depth: 5, height: 4, doors: 10, base: 0.5, thatch: true}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "7th century"
+  text: "Low platforms in long rows from north to south fill the square around the painted pyramid. Many scholars take them for the stalls of a market. Others are less sure. The six rows and their roofs of palm leaves are a reconstruction."
+  wiki: "Calakmul"
+- id: chiik-nahb-walk
+  name: "Painted walk of the water birds"
+  at: [18.10951, -89.81052]
+  turn: 6
+  rank: 3
+  evidence: excavated
+  shape: {kind: platform, width: 150, depth: 9, height: 1.8, colour: red}
+  phases:
+    - [620, 950, whole]
+    - [950, now, grass]
+  built: "7th century"
+  text: "The long northern front of Chiik Nahb, some 200 m, was painted with water plants, turtles and birds. Three quarters of it are drawn; its exact place is an estimate."
+  wiki: "Calakmul"
+- id: chiik-nahb-gate
+  name: "Southern house of Chiik Nahb"
+  at: [18.1083, -89.81082]
+  turn: 191
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 20, depth: 10, height: 4.4, doors: 3, base: 1.2}
+  phases:
+    - [620, 950, whole]
+    - [950, 2004, grass]
+    - [2004, now, ruin]
+  built: "7th century"
+  text: "A house at the southern edge of the square, on the way to the Great Plaza. Its years are estimates."
+  wiki: "Calakmul"
+- id: northeast-e1
+  name: "Northeast Group, Structure E1"
+  at: [18.1088, -89.8031]
+  turn: 287
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 36, depth: 30, height: 9, tiers: 4, top: 0.55, shrine: 5, stair: 11}
+  phases:
+    - [500, 950, whole]
+    - [950, 2004, grass]
+    - [2004, now, ruin]
+  built: "By about 690"
+  text: "A temple 800 m from the plaza, on a wide platform. A stela of 692 stands in this group, from the reign of Yuknoom Yich'aak K'ahk', of whom no stela stands in the middle of the city. Its height and first year are estimates."
+  wiki: "Calakmul"
+- id: northeast-north
+  name: "Northeast Group, northern house"
+  at: [18.10988, -89.80327]
+  turn: 167
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 26, depth: 11, height: 4.6, doors: 4, base: 1.6}
+  phases:
+    - [550, 950, whole]
+    - [950, 2004, grass]
+    - [2004, now, ruin]
+  built: "By about 700"
+  text: "A long house in the north of the group, dug out and mended. Its years are estimates."
+  wiki: "Calakmul"
+- id: northeast-court
+  name: "Northeast Group, court"
+  at: [18.10936, -89.80271]
+  turn: 257
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 46, depth: 40, height: 4.6, base: 1.8, court: true, colour: white}
+  phases:
+    - [550, 950, whole]
+    - [950, now, grass]
+  built: "By about 700"
+  text: "A court of the group, which has platforms of 68 by 75 and 70 by 58 m. Its place and years are estimates."
+  wiki: "Calakmul"
+- id: house-on-the-path
+  name: "House on the way to the Northeast Group"
+  at: [18.11053, -89.80499]
+  turn: 203
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 14, depth: 9, height: 4.4, doors: 2, base: 1}
+  phases:
+    - [650, 950, whole]
+    - [950, 2004, grass]
+    - [2004, now, ruin]
+  built: "By about 750"
+  text: "A small house by the northeastern aguada, beside today's path. Its years are estimates."
+  wiki: "Calakmul"
+- id: stela-114
+  name: "Stela 114"
+  at: [18.10566, -89.81092]
+  turn: 11
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 2.6, rows: 1, altars: false}
+  phases:
+    - [435, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "435"
+  text: "The oldest stela known here, of 435. Its long text is hard to read and probably tells of a king who took his seat in 411. Its rulers used another emblem than the snake. It was moved to the foot of Structure II in the city's own time. The place drawn is approximate."
+  wiki: "Calakmul"
+- id: stela-43
+  name: "Stela 43"
+  at: [18.10548, -89.80995]
+  turn: 11
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 2.6, rows: 1, altars: false}
+  phases:
+    - [514, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "514"
+  text: "Of 514. It names a lord with the title of holy man of Chatahn, which kings of the snake did not use. It was found in a vaulted room at the foot of Structure II. After it no dated stone is known here for 109 years."
+  wiki: "Calakmul"
+- id: stelae-of-702
+  name: "Stelae of 702"
+  at: [18.10561, -89.81043]
+  turn: 11
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 45, depth: 5, count: 5, spacing: 9, height: 3.4, rows: 1, altars: false}
+  phases:
+    - [702, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "702"
+  text: "Yuknoom Took' K'awiil had seven stelae set up in 702, seven years after the defeat by Tikal. Five of them stand before Structure II."
+  wiki: "Calakmul"
+- id: stelae-28-29
+  name: "Stelae 28 and 29"
+  at: [18.1061, -89.81042]
+  turn: 11
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 10, depth: 5, count: 2, spacing: 5, height: 3, rows: 1, altars: false}
+  phases:
+    - [623, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "623"
+  text: "A king and a queen side by side, of 623. Their names have worn away. Pairs of a king and his wife are common here and rare at Tikal."
+  wiki: "Calakmul"
+- id: stelae-of-yuknoom
+  name: "Stelae of Yuknoom Ch'een"
+  at: [18.10579, -89.81048]
+  turn: 191
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 22.0, depth: 5, count: 5, spacing: 4.4, height: 3, rows: 1, altars: false}
+  phases:
+    - [657, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "657"
+  text: "Yuknoom Ch'een, called the Great, had 18 stelae carved, more than any king here before him. Those on the south side of Structure V are of 657 to 672."
+  wiki: "Calakmul"
+- id: stelae-iv
+  name: "Stelae before Structure IV"
+  at: [18.10651, -89.80998]
+  turn: 281
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 36.0, depth: 5, count: 10, spacing: 3.6, height: 2.8, rows: 1, altars: false}
+  phases:
+    - [721, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "721"
+  text: "Ten stelae belong to the middle temple. The year drawn for them is an estimate."
+  wiki: "Calakmul"
+- id: stelae-vi
+  name: "Stelae before Structure VI"
+  at: [18.10667, -89.81042]
+  turn: 101
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 14, depth: 5, count: 2, spacing: 7, height: 3, rows: 1, altars: false}
+  phases:
+    - [721, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "721"
+  text: "Two stelae of 721, from the reign of Yuknoom Took' K'awiil."
+  wiki: "Calakmul"
+- id: stelae-vii
+  name: "Plain stelae"
+  at: [18.10712, -89.81018]
+  turn: 191
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 27.5, depth: 5, count: 5, spacing: 5.5, height: 2.6, rows: 1, altars: false}
+  phases:
+    - [750, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "750"
+  text: "Five stelae without any carving, set up late before Structure VII. The year is an estimate."
+  wiki: "Calakmul"
+- id: stela-1
+  name: "Stela 1"
+  at: [18.10725, -89.80976]
+  turn: 191
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 3.4, rows: 1, altars: true}
+  phases:
+    - [700, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "700"
+  text: "A tall stela with its altar before Structure VIII. Its year is an estimate."
+  wiki: "Calakmul"
+- id: stelae-of-731
+  name: "Stelae of 731"
+  at: [18.10329, -89.809]
+  turn: 283
+  rank: 2
+  evidence: standing
+  shape: {kind: estelas, width: 49, depth: 5, count: 7, spacing: 7, height: 3.8, rows: 1, altars: false}
+  phases:
+    - [731, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "731"
+  text: "Seven stelae for the end of a k'atun, a time of about 20 years, set up in 731 by Yuknoom Took' K'awiil. Stela 51, the best kept of the city, shows him, and Stela 54 one of his wives. Thieves sawed Stela 51 apart in the 1960s. It came back and is in the museum in Mexico City now. Stela 89 of the same year stood higher up on the pyramid and is in a museum in Cologne. How the seven stood is an estimate."
+  wiki: "Calakmul"
+- id: stelae-59-60
+  name: "Stelae 59 and 60"
+  at: [18.10722, -89.81187]
+  turn: 103
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 16, depth: 5, count: 2, spacing: 8, height: 3, rows: 1, altars: false}
+  phases:
+    - [760, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "760"
+  text: "Two stelae at the eastern stair of the gate house. Their year is an estimate."
+  wiki: "Calakmul"
+- id: stela-88
+  name: "Stela 88"
+  at: [18.10791, -89.81263]
+  turn: 193
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 3, rows: 1, altars: false}
+  phases:
+    - [751, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "751"
+  text: "A queen of 751, dressed as a ruler. Her name is lost. The stela that was to stand beside it, with the king, was never finished."
+  wiki: "Calakmul"
+- id: stelae-57-58
+  name: "Stelae 57 and 58"
+  at: [18.10806, -89.81227]
+  turn: 193
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 10, depth: 5, count: 2, spacing: 5, height: 4.2, rows: 1, altars: false}
+  phases:
+    - [771, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "771"
+  text: "A tall pair of 771, set up by King B'olon K'awiil."
+  wiki: "Calakmul"
+- id: stela-80
+  name: "Stela 80"
+  at: [18.10624, -89.81283]
+  turn: 13
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 3, rows: 1, altars: false}
+  phases:
+    - [790, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "790"
+  text: "Of 790. The name of the king can no longer be read."
+  wiki: "Calakmul"
+- id: stela-84
+  name: "Stela 84"
+  at: [18.10652, -89.81004]
+  turn: 281
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 2, rows: 1, altars: false}
+  phases:
+    - [905, 950, whole]
+    - [950, 1994, grass]
+    - [1994, now, ruin]
+  built: "905"
+  text: "One of the last. Its signs only look like writing: whoever carved it could not write. It is dated to about 889 or to the early 10th century."
+  wiki: "Calakmul"
+- id: stela-91
+  name: "Stela 91"
+  at: [18.10714, -89.81325]
+  turn: 13
+  rank: 4
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 2, rows: 1, altars: false}
+  phases:
+    - [905, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "905"
+  text: "Like Stela 84 a late stone with signs that say nothing, on the north side of Structure XII. It is dated to about 889 or to the early 10th century."
+  wiki: "Calakmul"
+- id: stela-61
+  name: "Stela 61"
+  at: [18.1073, -89.81221]
+  turn: 283
+  rank: 2
+  evidence: standing
+  shape: {kind: estelas, width: 4.5, depth: 5, count: 1, spacing: 4.5, height: 1.7, rows: 1, altars: false}
+  phases:
+    - [909, 950, whole]
+    - [950, 2000, grass]
+    - [2000, now, ruin]
+  built: "909"
+  text: "The last dated stone of the city, small and clumsy. Its short date is of 909, or perhaps of 899. It names Aj Took', the last ruler we know."
+  wiki: "Calakmul"
+- id: stela-105
+  name: "Stelae of the Northeast Group"
+  at: [18.10886, -89.80331]
+  turn: 287
+  rank: 3
+  evidence: standing
+  shape: {kind: estelas, width: 12, depth: 5, count: 2, spacing: 6, height: 3, rows: 1, altars: false}
+  phases:
+    - [692, 950, whole]
+    - [950, 2004, grass]
+    - [2004, now, ruin]
+  built: "692"
+  text: "Stones of the reign of Yuknoom Yich'aak K'ahk', one of them of 692. In 695 Tikal beat his army."
+  wiki: "Calakmul"
