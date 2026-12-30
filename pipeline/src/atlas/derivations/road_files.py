@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 from collections import defaultdict
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from math import floor
 from pathlib import Path
@@ -28,6 +29,8 @@ class Level:
 
 
 FAR, NEAR = Level(0.015, 1_000), Level(0.0007, 10_000)
+# Ends shorter than this are about a pixel where the far file still shows, and they are 40% of it.
+FAR_SHORTEST_KM = 1.0
 
 @dataclass(frozen=True)
 class Road:
@@ -52,6 +55,15 @@ def lengths(line: np.ndarray) -> np.ndarray:
     steps = np.diff(np.radians(line), axis=0)
     across = np.cos(np.radians((line[1:, 1] + line[:-1, 1]) / 2))
     return np.append(0, np.cumsum(np.hypot(steps[:, 0] * across, steps[:, 1]) * 6371.0088))
+
+
+def whole_lengths(lines: Sequence[np.ndarray]) -> np.ndarray:
+    """The kilometres of each line, all at once."""
+    size = np.array([len(line) for line in lines])
+    far = lengths(np.concatenate(lines))
+    last = np.cumsum(size) - 1
+    # The steps from one line to the next count for neither.
+    return far[last] - far[last - size + 1]
 
 
 def packed(line: tuple[tuple[float, float], ...], level: Level) -> list[int]:
@@ -98,6 +110,37 @@ def write_roads(id: str, kept: list[Road], places: dict[int, np.ndarray], releas
         "parts": {"far": FAR.parts, "near": NEAR.parts}, "boxes": entries,
     })
     return first_year, last_year
+
+
+def unpacked(line: list[int], level: Level) -> np.ndarray:
+    """The points of a line that `packed` made."""
+    return np.cumsum(np.array(line).reshape(-1, 2), axis=0) / level.parts
+
+
+def cut_again(folder: Path, areas: list[shapely.Polygon], cut: Callable[[list, shapely.LineString], list[tuple[int, int, shapely.LineString]]]) -> int:
+    """Changes the roads that a release has already, where they lie in one of `areas`, and leaves the files of all other boxes as they are.
+
+    `cut` gets a line of the near file and its shape, and gives the parts to keep, each with its years. Gives how many boxes changed.
+    """
+    index, far = (json.loads((folder / name).read_text()) for name in ("index.json", "far.json"))
+    changed = 0
+    for place, entry in enumerate(index["boxes"]):
+        if not any(area.intersects(shapely.box(*entry["box"])) for area in areas):
+            continue
+        path = folder.parent / entry["path"]
+        rows = json.loads(path.read_text())
+        lines = [(row, part) for row in rows for part in cut(row, shapely.LineString(unpacked(row[3], NEAR)))]
+        near = [[row[0], first, last, packed(line.coords, NEAR), *row[4:]] for row, (first, last, line) in lines]
+        near = [row for row in near if len(row[3]) > 2]
+        if near == rows:
+            continue
+        km = whole_lengths([shapely.get_coordinates(line) for _, (_, _, line) in lines]) if lines else []
+        write_json(path, near)
+        small = [[row[0], first, last, packed(line.coords, FAR)] for (row, (first, last, line)), long in zip(lines, km) if long >= FAR_SHORTEST_KM]
+        far[place] = [row for row in small if len(row[3]) > 2]
+        changed += 1
+    write_json(folder / "far.json", far)
+    return changed
 
 
 def write_json(path: Path, value: object) -> None:

@@ -27,10 +27,11 @@ class Feature:
     shape: BaseGeometry
 
 
-def _geometry(blob: bytes) -> BaseGeometry:
+def _geometry(blob: bytes) -> BaseGeometry | None:
+    """The shape, or None for one that is broken, such as a ring of two points."""
     if blob[:2] != b"GP":
         raise ValueError("not a shape of a GeoPackage")
-    return shapely.force_2d(shapely.from_wkb(blob[8 + _ENVELOPE[blob[3] >> 1 & 7]:]))
+    return shapely.force_2d(shapely.from_wkb(blob[8 + _ENVELOPE[blob[3] >> 1 & 7]:], on_invalid="ignore"))
 
 
 class Archive:
@@ -49,6 +50,7 @@ class Archive:
             rows = base.execute('SELECT * FROM "{}"'.format(table.replace('"', '""')))
             fields = [c[0] for c in rows.description]
             at = fields.index(column)
-            return [Feature({f: v for f, v in zip(fields, row, strict=True) if f != column}, _geometry(row[at])) for row in rows if row[at]]
+            return [Feature({f: v for f, v in zip(fields, row, strict=True) if f != column}, shape)
+                    for row in rows if row[at] for shape in (_geometry(row[at]),) if shape is not None]
         finally:
             base.close()

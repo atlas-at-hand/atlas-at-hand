@@ -30,14 +30,17 @@ const GREEN_ROOF: Surface = { ...S.lead, colour: [74, 112, 86] };
 const RED_STAR: Surface = { ...S.lead, colour: [176, 32, 40] };
 const CREAM: Surface = { ...S.travertine, colour: [224, 210, 180] };
 
+/** The outline of a dome like a helmet: how high, and how wide against its drum. */
+const HELMET: [number, number][] = [[0, 1.04], [0.16, 1.12], [0.34, 1.08], [0.52, 0.9], [0.7, 0.6], [0.86, 0.26], [1, 0.04]];
+
 /** An onion dome on a drum with windows, and its cross: from `low` up, `r` the drum's radius. Returns the top. */
-function onion(out: Solids, x: number, y: number, low: number, r: number, surface: Surface, drum = r * 2.2, wall: Surface = WALLS.white): number {
+function onion(out: Solids, x: number, y: number, low: number, r: number, surface: Surface, drum = r * 2.2, wall: Surface = WALLS.white, helm = false): number {
   out.round(x, y, low - 1, low + drum, r, r, patterned(wall, MATERIAL.windows, Math.max(1.2, r * 0.7), drum * 0.9), 12);
   out.round(x, y, low + drum, low + drum + r * 0.25, r * 1.08, r * 1.08, wall, 12);
-  // The bulb is wider than its drum and ends in a point.
-  const profile: [number, number][] = [[0, 0.95], [0.12, 1.18], [0.3, 1.3], [0.48, 1.2], [0.64, 0.9], [0.78, 0.52], [0.9, 0.22], [1, 0.05]];
+  // The bulb is wider than its drum and ends in a point. The older dome is a helmet, hardly wider than its drum.
+  const profile: [number, number][] = helm ? HELMET : [[0, 0.95], [0.12, 1.18], [0.3, 1.3], [0.48, 1.2], [0.64, 0.9], [0.78, 0.52], [0.9, 0.22], [1, 0.05]];
   const base = low + drum + r * 0.25;
-  const high = r * 2.5;
+  const high = r * (helm ? 1.9 : 2.5);
   for (let i = 0; i + 1 < profile.length; i++) {
     const [[a, ra], [b, rb]] = [profile[i]!, profile[i + 1]!];
     out.round(x, y, base + a * high, base + b * high, r * ra, r * rb, surface, 16);
@@ -77,7 +80,7 @@ function gables(out: Solids, width: number, depth: number, z: number, count: num
 }
 
 /** A Russian church: a block with apses at the back, gables on its sides, and onions on drums. */
-export function onionChurch(out: Solids, { width, depth, height, top, domes = 1, dome, gilt = 'gold', wall = 'white', apses = 3, belfry, refectory }: Of<'onion'>): void {
+export function onionChurch(out: Solids, { width, depth, height, top, domes = 1, dome, gilt = 'gold', crown = gilt, wall = 'white', apses = 3, belfry, refectory, stair, helm }: Of<'onion'>): void {
   const face = WALLS[wall];
   const skin = GILT[gilt];
   const roof = wall === 'red' || gilt === 'green' ? GREEN_ROOF : { ...S.lead, colour: [150, 156, 160] as const };
@@ -101,13 +104,20 @@ export function onionChurch(out: Solids, { width, depth, height, top, domes = 1,
   const middle: [number, number] = [0, -depth * 0.06];
   const lift = height + Math.min(width, depth) * 0.12;
   const drum = Math.max(r * 1.6, (top - lift - r * 3.6) * 0.75);
-  onion(out, ...middle, lift, r, skin, drum, face);
+  onion(out, ...middle, lift, r, GILT[crown], drum, face, helm);
+  // Three domes: the middle one and two over the corners by the front, as the oldest churches of Novgorod have them.
+  if (domes === 3) for (const side of [-1, 1]) onion(out, side * width * 0.32, depth * 0.34, lift, r * 0.7, skin, drum * 0.7, face, helm);
+  if (stair) {
+    const [x, y] = stair.at;
+    out.box(x, y, stair.side, stair.side, -3, height, walls, null).hip(x, y, stair.side, stair.side, height, stair.side * 0.12, roof, 0.3);
+    onion(out, x, y, height, stair.dome / 2, skin, Math.max(stair.dome * 0.6, stair.top - height - stair.dome * 1.8), face, helm);
+  }
   if (domes >= 5) {
-    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) onion(out, sx * width * 0.29, middle[1] + sy * depth * 0.27, lift, r * 0.66, skin, drum * 0.75, face);
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) onion(out, sx * width * 0.29, middle[1] + sy * depth * 0.27, lift, r * 0.66, skin, drum * 0.75, face, helm);
   }
   if (domes > 5) {
     // Small onions over the chapels at the corners, lower down.
-    for (const [sx, sy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) onion(out, sx * width * 0.47, sy * depth * 0.47, height * 0.82, r * 0.4, skin, r * 0.6, face);
+    for (const [sx, sy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) onion(out, sx * width * 0.47, sy * depth * 0.47, height * 0.82, r * 0.4, skin, r * 0.6, face, helm);
   }
   if (belfry) bell(out, belfry.at[0], belfry.at[1], belfry.side, belfry.height, face, skin, belfry.tent ?? false);
 }
