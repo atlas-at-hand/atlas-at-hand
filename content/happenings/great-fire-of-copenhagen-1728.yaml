@@ -1,0 +1,702 @@
+id: great-fire-of-copenhagen-1728
+name: The great fire of Copenhagen
+kind: event
+checked: false
+city: copenhagen
+streets: true
+summary: >-
+  In October 1728 a fire that begins with a candle on a loft burns for about 60 hours and destroys more than a quarter of Copenhagen,
+  nearly half of its medieval town. Up to 15,000 people lose their homes. The university’s library burns, and with it
+  old Icelandic books that existed nowhere else. Others are carried out of a professor’s house just in time.
+start: 1728-10-20T19:30
+end: 1728-11-05T18:00
+view: {center: [12.5745, 55.6793], height: 1700, tilt: 55, heading: 20}
+sides:
+  - {id: fire, name: The fire, ink: orange}
+  - {id: people, name: People of Copenhagen, ink: blue}
+  - {id: learned, name: The university, ink: green}
+  - {id: crown, name: The king and his men, ink: red}
+
+places:
+  - {name: Gammeltorv, at: [12.57190, 55.67815], text: "The old market square, with the town hall on its south side."}
+  - {name: Store Kannikestræde, at: [12.57420, 55.68015], text: "The street where most professors lived."}
+  - {name: The King’s Garden, at: [12.57900, 55.68480], text: "The park of Rosenborg Castle."}
+  - {name: The weigh house, at: [12.57760, 55.67700], text: "By the canal. Here the fire stopped in the south."}
+
+units:
+  # Each is a quarter that burns, inside the burnt area on Joachim Hassing's map of 1728. The hours follow Jón Ólafsson where he names one, and are estimates otherwise.
+  - id: fire-start
+    side: fire
+    name: The fire
+    type: fire
+    track:
+      - {t: 1728-10-20T19:30, at: [12.56866, 55.67668], facing: 0, frontage_m: 14, depth_m: 14, state: engaged, note: "Hay or wood shavings on a loft catch fire from a candle.", told: ["Between 7 and 8 o’clock in the evening (Jón Ólafsson)", "19:00", "20:00"]}
+      - {t: 1728-10-20T20:00, at: [12.56870, 55.67670], frontage_m: 40, depth_m: 40}
+      - {t: 1728-10-20T21:00, at: [12.56890, 55.67685], frontage_m: 90, depth_m: 80}
+      - {t: 1728-10-21T06:00, at: [12.56890, 55.67685], frontage_m: 100, depth_m: 80, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.56890, 55.67685], state: gone}
+  - id: fire-vestergade
+    side: fire
+    name: Vestergade
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-20T20:15, at: [12.56900, 55.67700], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1728-10-20T21:00, at: [12.56940, 55.67735], frontage_m: 150, depth_m: 110, note: "Vestergade begins to burn at its western end.", told: ["about 9 o’clock (Jón Ólafsson)", "20:45", "21:15"]}
+      - {t: 1728-10-20T23:30, at: [12.56985, 55.67755], frontage_m: 250, depth_m: 150}
+      - {t: 1728-10-21T09:00, at: [12.56985, 55.67755], frontage_m: 260, depth_m: 150, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.56985, 55.67755], state: gone}
+  - id: fire-studiestraede
+    side: fire
+    name: Studiestræde
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-20T21:30, at: [12.56920, 55.67830], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1728-10-21T00:00, at: [12.56960, 55.67865], frontage_m: 160, depth_m: 110}
+      - {t: 1728-10-21T04:00, at: [12.57010, 55.67890], frontage_m: 230, depth_m: 150, note: "The fire spreads along Studiestræde.", told: ["4 o’clock in the night (Jón Ólafsson)", "04:00"]}
+      - {t: 1728-10-21T09:00, at: [12.57040, 55.67905], frontage_m: 280, depth_m: 180}
+      - {t: 1728-10-21T12:00, at: [12.57040, 55.67905], frontage_m: 290, depth_m: 180, state: destroyed, told: ["until 12 o’clock (Jón Ólafsson)", "12:00"]}
+      - {t: 1728-10-23T09:00, at: [12.57040, 55.67905], state: gone}
+  - id: fire-brewer
+    side: fire
+    name: The second fire
+    type: fire
+    track:
+      - {t: 1728-10-20T22:30, at: [12.57085, 55.68055], facing: 0, frontage_m: 14, depth_m: 14, state: engaged, note: "A second fire breaks out, at a brewer’s in Nørregade.", told: ["between 10 and 11 o’clock (Jón Ólafsson)", "22:00", "23:00"]}
+      - {t: 1728-10-21T02:00, at: [12.57080, 55.68060], frontage_m: 80, depth_m: 110}
+      - {t: 1728-10-21T08:00, at: [12.57060, 55.68090], frontage_m: 110, depth_m: 250}
+      - {t: 1728-10-21T15:00, at: [12.57060, 55.68090], frontage_m: 110, depth_m: 260, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57060, 55.68090], state: gone}
+  - id: fire-petri
+    side: fire
+    name: Saint Peter’s
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T08:00, at: [12.57085, 55.68000], facing: 0, frontage_m: 30, depth_m: 30, state: engaged, note: "A stack of firewood against the church wall catches first, and then Saint Peter’s, the church of the Germans.", told: ["until 8 o’clock in the morning (Jón Ólafsson)", "08:00"]}
+      - {t: 1728-10-21T11:00, at: [12.57085, 55.68000], frontage_m: 90, depth_m: 70}
+      - {t: 1728-10-21T18:00, at: [12.57085, 55.68000], frontage_m: 90, depth_m: 70, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57085, 55.68000], state: gone}
+  - id: fire-blasen
+    side: fire
+    name: The corner by Gammeltorv
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T08:30, at: [12.57226, 55.67862], facing: 0, frontage_m: 40, depth_m: 30, state: engaged, note: "The wine cellar Blasen is blown up to save Our Lady’s. The blast spreads the fire instead."}
+      - {t: 1728-10-21T10:30, at: [12.57245, 55.67875], frontage_m: 100, depth_m: 50}
+      - {t: 1728-10-21T18:00, at: [12.57245, 55.67875], frontage_m: 100, depth_m: 50, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57245, 55.67875], state: gone}
+  - id: fire-frue
+    side: fire
+    name: Our Lady’s
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T09:00, at: [12.57225, 55.67940], facing: 0, frontage_m: 26, depth_m: 26, state: engaged, note: "Smoke pours out of the bell windows and is drawn in again, “as when a man breathes”."}
+      - {t: 1728-10-21T09:22, at: [12.57260, 55.67940], frontage_m: 70, depth_m: 40, note: "The spire falls into Nørregade.", told: ["between 9¼ and 9½ (Jón Ólafsson)", "09:15", "09:30"]}
+      - {t: 1728-10-21T11:00, at: [12.57270, 55.67938], frontage_m: 110, depth_m: 60}
+      - {t: 1728-10-21T20:00, at: [12.57270, 55.67938], frontage_m: 110, depth_m: 60, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57270, 55.67938], state: gone}
+  - id: fire-university
+    side: fire
+    name: The university
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T10:00, at: [12.57240, 55.67985], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "The university’s buildings burn, all but the little hall of its council.", told: ["all at the same time, 10 o’clock (Jón Ólafsson)", "10:00"]}
+      - {t: 1728-10-21T13:00, at: [12.57265, 55.67995], frontage_m: 140, depth_m: 90}
+      - {t: 1728-10-21T20:00, at: [12.57265, 55.67995], frontage_m: 140, depth_m: 90, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57265, 55.67995], state: gone}
+  - id: fire-townhall
+    side: fire
+    name: The town hall
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T09:40, at: [12.57230, 55.67760], facing: 0, frontage_m: 40, depth_m: 40, state: engaged, note: "The town hall and the royal orphanage burn."}
+      - {t: 1728-10-21T13:00, at: [12.57240, 55.67760], frontage_m: 130, depth_m: 90}
+      - {t: 1728-10-21T20:00, at: [12.57240, 55.67760], frontage_m: 130, depth_m: 90, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57240, 55.67760], state: gone}
+  - id: fire-fiolstraede
+    side: fire
+    name: Along the ramparts
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T09:30, at: [12.57180, 55.68080], facing: 0, frontage_m: 50, depth_m: 60, state: engaged}
+      - {t: 1728-10-21T16:00, at: [12.57220, 55.68160], frontage_m: 180, depth_m: 300, note: "Here the storm drives the fire fastest, along the foot of the ramparts."}
+      - {t: 1728-10-22T00:00, at: [12.57220, 55.68160], frontage_m: 190, depth_m: 310, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57220, 55.68160], state: gone}
+  - id: fire-kannike
+    side: fire
+    name: Store Kannikestræde
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T11:00, at: [12.57345, 55.68010], facing: 0, frontage_m: 50, depth_m: 70, state: engaged, note: "The fire comes down the street of the professors."}
+      - {t: 1728-10-21T14:30, at: [12.57335, 55.68015], frontage_m: 80, depth_m: 90}
+      - {t: 1728-10-21T16:00, at: [12.57395, 55.68020], frontage_m: 130, depth_m: 120}
+      - {t: 1728-10-21T18:30, at: [12.57440, 55.68030], frontage_m: 190, depth_m: 170}
+      - {t: 1728-10-21T23:00, at: [12.57440, 55.68030], frontage_m: 200, depth_m: 180, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57440, 55.68030], state: gone}
+  - id: fire-skindergade
+    side: fire
+    name: Skindergade
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T10:30, at: [12.57350, 55.67885], facing: 0, frontage_m: 50, depth_m: 40, state: engaged}
+      - {t: 1728-10-21T16:00, at: [12.57460, 55.67900], frontage_m: 200, depth_m: 160}
+      - {t: 1728-10-22T02:00, at: [12.57460, 55.67900], frontage_m: 210, depth_m: 170, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57460, 55.67900], state: gone}
+  - id: fire-vimmelskaftet
+    side: fire
+    name: Vimmelskaftet
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T12:00, at: [12.57420, 55.67805], facing: 0, frontage_m: 50, depth_m: 40, state: engaged}
+      - {t: 1728-10-21T20:00, at: [12.57520, 55.67810], frontage_m: 220, depth_m: 120}
+      - {t: 1728-10-22T06:00, at: [12.57520, 55.67810], frontage_m: 230, depth_m: 120, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57520, 55.67810], state: gone}
+  - id: fire-rosenborggade
+    side: fire
+    name: North of the Round Tower
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T13:00, at: [12.57370, 55.68270], facing: 0, frontage_m: 60, depth_m: 80, state: engaged}
+      - {t: 1728-10-21T18:00, at: [12.57440, 55.68290], frontage_m: 250, depth_m: 260, note: "The fire reaches the wooden fence of the King’s Garden."}
+      - {t: 1728-10-22T06:00, at: [12.57440, 55.68290], frontage_m: 260, depth_m: 270, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57440, 55.68290], state: gone}
+  - id: fire-knuth
+    side: fire
+    name: Count Knuth’s house
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T08:00, at: [12.57670, 55.68335], facing: 0, frontage_m: 14, depth_m: 14, state: engaged, note: "Far ahead of the great fire, Count Knuth’s house burns.", told: ["Thursday 8 o’clock (Jón Ólafsson)", "08:00"]}
+      - {t: 1728-10-21T14:00, at: [12.57670, 55.68335], frontage_m: 30, depth_m: 30}
+      - {t: 1728-10-22T00:00, at: [12.57660, 55.68315], frontage_m: 90, depth_m: 90}
+      - {t: 1728-10-22T10:00, at: [12.57660, 55.68315], frontage_m: 90, depth_m: 100, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57660, 55.68315], state: gone}
+  - id: fire-reformed
+    side: fire
+    name: The Reformed Church
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T23:30, at: [12.57560, 55.68365], facing: 0, frontage_m: 30, depth_m: 30, state: engaged}
+      - {t: 1728-10-22T00:00, at: [12.57550, 55.68372], frontage_m: 80, depth_m: 80, note: "The Reformed Church burns.", told: ["at that time, 12 o’clock at night (Jón Ólafsson)", "23:30", "00:30"]}
+      - {t: 1728-10-22T10:00, at: [12.57550, 55.68372], frontage_m: 90, depth_m: 90, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57550, 55.68372], state: gone}
+  - id: fire-trinitatis
+    side: fire
+    name: Trinity Church
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T16:30, at: [12.57590, 55.68150], facing: 0, frontage_m: 24, depth_m: 20, state: engaged}
+      - {t: 1728-10-21T17:00, at: [12.57605, 55.68157], frontage_m: 50, depth_m: 24, note: "The church begins to burn in earnest. The library lies in its loft.", told: ["already 5 o’clock (Jón Ólafsson)", "17:00"]}
+      - {t: 1728-10-21T22:00, at: [12.57610, 55.68158], frontage_m: 80, depth_m: 34, note: "The flames break through the roof.", told: ["about 10 o’clock or a little before (Jón Ólafsson)", "21:30", "22:00"]}
+      - {t: 1728-10-22T08:00, at: [12.57610, 55.68158], frontage_m: 80, depth_m: 34, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57610, 55.68158], state: gone}
+  - id: fire-ulfeldt
+    side: fire
+    name: Ulfeldt’s Square
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T16:00, at: [12.57570, 55.67985], facing: 0, frontage_m: 40, depth_m: 40, state: engaged, note: "The houses around Ulfeldt’s Square burn.", told: ["4 o’clock in the afternoon (Jón Ólafsson)", "16:00"]}
+      - {t: 1728-10-21T20:00, at: [12.57640, 55.67955], frontage_m: 190, depth_m: 200, note: "The Church of the Holy Ghost burns. Its bells play a hymn before the tower falls.", told: ["about 8 o’clock in the evening (Jón Ólafsson)", "19:45", "20:15"]}
+      - {t: 1728-10-22T06:00, at: [12.57640, 55.67955], frontage_m: 200, depth_m: 210, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57640, 55.67955], state: gone}
+  - id: fire-landemaerket
+    side: fire
+    name: Landemærket
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-21T19:00, at: [12.57680, 55.68200], facing: 0, frontage_m: 50, depth_m: 60, state: engaged}
+      - {t: 1728-10-22T00:00, at: [12.57740, 55.68245], frontage_m: 170, depth_m: 220}
+      - {t: 1728-10-22T14:00, at: [12.57740, 55.68245], frontage_m: 180, depth_m: 220, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57740, 55.68245], state: gone}
+  - id: fire-moentergade
+    side: fire
+    name: Møntergade
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-22T02:00, at: [12.57850, 55.68210], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1728-10-22T14:00, at: [12.57950, 55.68210], frontage_m: 210, depth_m: 180, note: "Poul Fechtel’s hospital for the poor in Møntergade burns, with some of those who live in it."}
+      - {t: 1728-10-22T23:00, at: [12.57990, 55.68200], frontage_m: 240, depth_m: 200}
+      - {t: 1728-10-23T06:00, at: [12.57990, 55.68200], frontage_m: 240, depth_m: 200, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57990, 55.68200], state: gone}
+  - id: fire-klareboderne
+    side: fire
+    name: Klareboderne
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-22T05:00, at: [12.57730, 55.68085], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1728-10-22T15:00, at: [12.57830, 55.68090], frontage_m: 170, depth_m: 170}
+      - {t: 1728-10-22T23:00, at: [12.57840, 55.68080], frontage_m: 190, depth_m: 190}
+      - {t: 1728-10-23T06:00, at: [12.57840, 55.68080], frontage_m: 190, depth_m: 190, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57840, 55.68080], state: gone}
+  - id: fire-koebmagergade
+    side: fire
+    name: Købmagergade
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-22T08:00, at: [12.57760, 55.68020], facing: 0, frontage_m: 50, depth_m: 50, state: engaged}
+      - {t: 1728-10-22T18:00, at: [12.57800, 55.67995], frontage_m: 120, depth_m: 130}
+      - {t: 1728-10-23T05:00, at: [12.57800, 55.67995], frontage_m: 120, depth_m: 130, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57800, 55.67995], state: gone}
+  - id: fire-raadhusstraede
+    side: fire
+    name: Rådhusstræde
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-22T08:00, at: [12.57400, 55.67705], facing: 0, frontage_m: 40, depth_m: 50, state: engaged, note: "Rådhusstræde burns, right across from the square Vandkunsten.", told: ["about 8 o’clock (Jón Ólafsson)", "07:45", "08:15"]}
+      - {t: 1728-10-22T13:00, at: [12.57460, 55.67725], frontage_m: 130, depth_m: 120}
+      - {t: 1728-10-23T04:00, at: [12.57460, 55.67725], frontage_m: 130, depth_m: 120, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57460, 55.67725], state: gone}
+  - id: fire-kompagnistraede
+    side: fire
+    name: Læderstræde
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-22T10:30, at: [12.57570, 55.67735], facing: 0, frontage_m: 50, depth_m: 40, state: engaged}
+      - {t: 1728-10-22T19:00, at: [12.57640, 55.67755], frontage_m: 170, depth_m: 130}
+      - {t: 1728-10-23T05:00, at: [12.57640, 55.67755], frontage_m: 170, depth_m: 130, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57640, 55.67755], state: gone}
+  - id: fire-magstraede
+    side: fire
+    name: Magstræde and Snaregade
+    named: false
+    type: fire
+    track:
+      - {t: 1728-10-22T12:00, at: [12.57530, 55.67660], facing: 0, frontage_m: 30, depth_m: 24, state: engaged, note: "A soap works in Magstræde catches fire."}
+      - {t: 1728-10-22T18:30, at: [12.57600, 55.67672], frontage_m: 180, depth_m: 70, note: "The last houses by the canal burn, close to the weigh house.", told: ["between 6 and 7 (Jón Ólafsson)", "18:00", "19:00"]}
+      - {t: 1728-10-23T05:00, at: [12.57600, 55.67672], frontage_m: 190, depth_m: 70, state: destroyed}
+      - {t: 1728-10-23T09:00, at: [12.57600, 55.67672], state: gone}
+
+  - id: firemen
+    side: people
+    name: Firemen
+    type: crowd
+    strength: 50
+    track:
+      - {t: 1728-10-20T19:55, at: [12.56950, 55.67632], frontage_m: 10, depth_m: 18, state: engaged, note: "They come with their pumps and barrels, but in the narrow streets they cannot turn them round."}
+      - {t: 1728-10-20T21:00, at: [12.56950, 55.67632], frontage_m: 10, depth_m: 18, note: "Someone takes water from the gutters. It is full of dirt, and the hoses clog and burst."}
+      - {t: 1728-10-20T22:14, at: [12.56950, 55.67632], frontage_m: 10, depth_m: 18}
+      - {t: 1728-10-20T22:20, at: [12.57165, 55.67795], frontage_m: 18, depth_m: 14, state: engaged, note: "They try to hold the fire at Gammeltorv."}
+      - {t: 1728-10-21T04:00, at: [12.57165, 55.67795], frontage_m: 18, depth_m: 14, note: "Many have gone home to save what they own."}
+      - {t: 1728-10-21T04:55, at: [12.57165, 55.67795], frontage_m: 18, depth_m: 14}
+      - {t: 1728-10-21T05:00, at: [12.57165, 55.67950], frontage_m: 6, depth_m: 24, strength: 20, state: engaged, note: "The few who are left wet the roofs on the east side of Nørregade, and hold the fire there for three hours."}
+      - {t: 1728-10-21T08:00, at: [12.57165, 55.67950], state: gone}
+  - id: onlookers
+    side: people
+    name: People on Gammeltorv
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1728-10-20T20:30, at: [12.57195, 55.67825], frontage_m: 50, depth_m: 30, note: "Some help, some are moving their things, and some have only come to look. Nobody gets through."}
+      - {t: 1728-10-21T01:00, at: [12.57195, 55.67825], frontage_m: 50, depth_m: 30, state: gone}
+  - id: at-norreport
+    side: people
+    name: People from the northern streets
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1728-10-21T07:30, at: [12.57160, 55.68310], facing: 60, frontage_m: 50, depth_m: 12, note: "They stand at the gate with their belongings and want to get up on the ramparts, away from the houses."}
+      - {t: 1728-10-21T08:27, at: [12.57160, 55.68310], facing: 60, frontage_m: 50, depth_m: 12, state: moving, note: "The crown prince lets them go up."}
+      - {t: 1728-10-21T08:31, at: [12.57060, 55.68300], facing: 60, frontage_m: 130, depth_m: 12, state: formed}
+      - {t: 1728-10-23T09:00, at: [12.57060, 55.68300], facing: 60, frontage_m: 130, depth_m: 12, note: "They have slept here for two nights, under the open sky."}
+      - {t: 1728-10-24T12:00, at: [12.57060, 55.68300], state: gone}
+  - id: west-rampart
+    side: people
+    name: People on the ramparts
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1728-10-20T23:00, at: [12.56640, 55.67890], facing: 60, frontage_m: 90, depth_m: 12, note: "People from the streets around Vestergade sit on the rampart with what they could carry."}
+      - {t: 1728-10-24T12:00, at: [12.56640, 55.67890], facing: 60, frontage_m: 90, depth_m: 12, state: gone, note: "Some have lain here for up to four nights."}
+  - id: garden
+    side: people
+    name: People in the King’s Garden
+    type: crowd
+    strength: 500
+    track:
+      - {t: 1728-10-21T18:00, at: [12.57960, 55.68420], frontage_m: 110, depth_m: 70, note: "They come in as far as there is room."}
+      - {t: 1728-10-23T10:00, at: [12.57960, 55.68420], frontage_m: 110, depth_m: 70, note: "The king has bread and beer given out to the poor. Who gets none gets twelve shillings."}
+      - {t: 1728-10-24T12:00, at: [12.57960, 55.68420], state: gone}
+  - id: students
+    side: learned
+    name: Students of Regensen
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1728-10-21T14:30, at: [12.57560, 55.68098], facing: 15, frontage_m: 6, depth_m: 26, state: engaged, note: "They tear the roof off their college’s chapel and four rooms by the gate, so that the fire finds no wood there."}
+      - {t: 1728-10-21T17:30, at: [12.57560, 55.68098], facing: 15, frontage_m: 6, depth_m: 26, note: "Their street is on fire. The chapel stands."}
+      - {t: 1728-10-21T18:00, at: [12.57560, 55.68098], state: gone}
+  - id: book-cart
+    side: learned
+    name: Cart with manuscripts
+    type: baggage
+    track:
+      - {t: 1728-10-21T10:00, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9, note: "The cart stands before Árni Magnússon’s door. His household carries out books, papers and furniture."}
+      - {t: 1728-10-21T10:50, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9, state: moving, note: "The first load leaves. Where it goes is not told."}
+      - {t: 1728-10-21T10:58, at: [12.57740, 55.68060], frontage_m: 4, depth_m: 9, state: gone}
+      - {t: 1728-10-21T11:50, at: [12.57740, 55.68060], frontage_m: 4, depth_m: 9, state: moving}
+      - {t: 1728-10-21T11:58, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9}
+      - {t: 1728-10-21T12:30, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9, state: moving}
+      - {t: 1728-10-21T12:38, at: [12.57740, 55.68060], frontage_m: 4, depth_m: 9, state: gone}
+      - {t: 1728-10-21T13:20, at: [12.57740, 55.68060], frontage_m: 4, depth_m: 9, state: moving}
+      - {t: 1728-10-21T13:28, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9}
+      - {t: 1728-10-21T14:10, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9, state: moving}
+      - {t: 1728-10-21T14:18, at: [12.57740, 55.68060], frontage_m: 4, depth_m: 9, state: gone}
+      - {t: 1728-10-21T14:55, at: [12.57740, 55.68060], frontage_m: 4, depth_m: 9, state: moving}
+      - {t: 1728-10-21T15:03, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9}
+      - {t: 1728-10-21T15:45, at: [12.57428, 55.68013], frontage_m: 4, depth_m: 9, state: moving, note: "The last load leaves. It is the fourth or fifth."}
+      - {t: 1728-10-21T15:53, at: [12.57740, 55.68060], frontage_m: 4, depth_m: 9, state: gone}
+  - id: human-chain
+    side: people
+    name: The chain by the canal
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1728-10-22T12:00, at: [12.57712, 55.67685], facing: 330, frontage_m: 110, depth_m: 5, state: engaged, note: "Everybody who comes by must help, whatever their rank. They pass water from the canal from hand to hand."}
+      - {t: 1728-10-22T18:00, at: [12.57712, 55.67685], facing: 330, frontage_m: 110, depth_m: 5, note: "They stand “as close as a wall”."}
+      - {t: 1728-10-23T02:00, at: [12.57712, 55.67685], state: gone}
+  - id: foot-guards
+    side: crown
+    name: Foot guards
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1728-10-22T19:00, at: [12.57890, 55.67935], facing: 330, frontage_m: 12, depth_m: 40, state: engaged, note: "The soldiers have waited in a field for a night and a day. At last they are allowed to help, and are worn out already."}
+      - {t: 1728-10-23T05:00, at: [12.57890, 55.67935], facing: 330, frontage_m: 12, depth_m: 40, state: formed, note: "The fire in Købmagergade is beaten."}
+      - {t: 1728-10-23T09:00, at: [12.57890, 55.67935], state: gone}
+  - id: sailors
+    side: crown
+    name: Castle guard and sailors
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1728-10-22T21:25, at: [12.57930, 55.67690], frontage_m: 10, depth_m: 30, state: moving, note: "The castle guard and 200 sailors are sent to Hyskenstræde. The sailors are told that whoever stays away will die for it."}
+      - {t: 1728-10-22T21:35, at: [12.57740, 55.67825], facing: 200, frontage_m: 10, depth_m: 26, state: engaged, note: "They pull down houses to stop the fire."}
+      - {t: 1728-10-23T05:00, at: [12.57740, 55.67825], facing: 200, frontage_m: 10, depth_m: 26, state: formed}
+      - {t: 1728-10-23T09:00, at: [12.57740, 55.67825], state: gone}
+  - id: leaving
+    side: people
+    name: People on their way out of town
+    type: crowd
+    strength: 250
+    track:
+      - {t: 1728-10-23T07:30, at: [12.56800, 55.67625], facing: 250, frontage_m: 8, depth_m: 60, state: moving, note: "The gates are open. Many cannot bear another night outdoors and walk to the villages."}
+      - {t: 1728-10-23T07:47, at: [12.55600, 55.67330], facing: 250, frontage_m: 8, depth_m: 60, state: gone}
+
+people:
+  - id: child
+    name: A boy of seven
+    role: Son of the sutler Peder Rasmussen and Anne Iversdatter
+    side: people
+    track:
+      - {t: 1728-10-20T19:30, at: [12.56866, 55.67668], indoors: true, note: "He has gone up to the loft with a candle, to look for a toy. His parents say so afterwards."}
+      - {t: 1728-10-20T19:40, at: [12.56866, 55.67668], indoors: true, note: "He stands on the stairs and cries. The flame has struck him in the face."}
+      - {t: 1728-10-20T19:48, at: [12.56866, 55.67668], indoors: true}
+      - {t: 1728-10-20T19:50, at: [12.56895, 55.67655]}
+    events:
+      - {t: 1728-10-20T20:05, kind: leaves}
+    later: "What became of him we have not found. The story of the candle and the toy comes from his parents, who had been making candles that day and had good reason to blame a child."
+  - id: jon
+    name: Jón Ólafsson of Grunnavík
+    role: Icelandic student of 22 or 23, scribe to Árni Magnússon
+    side: learned
+    track:
+      - {t: 1728-10-20T20:45, at: [12.57428, 55.68011]}
+      - {t: 1728-10-20T20:52, at: [12.57215, 55.67938], indoors: true, note: "From the tower of Our Lady’s he sees Vestergade begin to burn.", told: ["about 9 o’clock", "20:45", "21:15"]}
+      - {t: 1728-10-20T21:26, at: [12.57215, 55.67938], indoors: true}
+      - {t: 1728-10-20T21:30, at: [12.57423, 55.67995], indoors: true}
+      - {t: 1728-10-21T10:00, at: [12.57423, 55.67995], indoors: true}
+      - {t: 1728-10-21T10:02, at: [12.57412, 55.68009], note: "He helps to carry out the manuscripts."}
+      - {t: 1728-10-21T16:05, at: [12.57412, 55.68009]}
+    events:
+      - {t: 1728-10-21T16:10, kind: leaves}
+    later: "He writes down what he saw that winter, in Icelandic. A part of the Saga of the Slayings on the Heath burns, the old parchment and his own new copy of it. He writes down from memory what stood in it, and nothing else is left of that part. He dies in 1779."
+  - id: arni
+    name: Árni Magnússon
+    role: Professor from Iceland, who has collected its old books all his life
+    side: learned
+    track:
+      - {t: 1728-10-20T20:00, at: [12.57423, 55.67995], indoors: true, note: "He does not believe that the fire will come so far."}
+      - {t: 1728-10-21T09:35, at: [12.57423, 55.67995], indoors: true, note: "He hears that the tower of Our Lady’s is burning, a few hundred metres away. Now he begins to clear his house."}
+      - {t: 1728-10-21T10:05, at: [12.57418, 55.68009]}
+      - {t: 1728-10-21T15:55, at: [12.57418, 55.68009], note: "His house takes fire, with books still inside. “There are the books that are not to be had anywhere else in the world”, he says.", told: ["about 4 o’clock (Jón Ólafsson)", "15:45", "16:15"]}
+    events:
+      - {t: 1728-10-21T16:10, kind: leaves}
+    later: "He and his wife Mette Fischer have to move three times in a year. He dies on 7 January 1730 and leaves his collection to the university. Today the manuscripts are divided between Copenhagen and Reykjavík."
+  - id: finnur
+    name: Finnur Jónsson
+    role: Icelandic student
+    side: learned
+    track:
+      - {t: 1728-10-21T10:02, at: [12.57436, 55.68014], note: "He helps Árni Magnússon to load."}
+      - {t: 1728-10-21T16:05, at: [12.57436, 55.68014]}
+    events:
+      - {t: 1728-10-21T16:10, kind: leaves}
+    later: "He becomes a bishop."
+  - id: sponneck
+    name: Georg von Sponneck
+    role: Commandant of the town
+    side: crown
+    track:
+      - {t: 1728-10-20T20:15, at: [12.56915, 55.67640], note: "He does not dare to open the gate without the king’s word, though the moat outside is full of water."}
+      - {t: 1728-10-20T22:00, at: [12.56915, 55.67640], note: "He strikes at people who are pumping water, firemen among them. One after another they slip away home."}
+      - {t: 1728-10-21T08:00, at: [12.57175, 55.68318], note: "He forbids people to bring their goods up on the ramparts, and strikes some of them."}
+      - {t: 1728-10-21T08:25, at: [12.57175, 55.68318]}
+    events:
+      - {t: 1728-10-20T22:10, kind: leaves}
+      - {t: 1728-10-21T08:30, kind: leaves}
+  - id: maltster
+    name: A maltster
+    role: Works for a brewer in Nørregade. His name is not told
+    side: people
+    track:
+      - {t: 1728-10-20T21:20, at: [12.57085, 55.68055], indoors: true, note: "He is throwing down malt from the loft, and hears noise in the street."}
+      - {t: 1728-10-20T21:30, at: [12.57105, 55.68055], note: "He runs out to ask about the fire. A stump of candle still burns on a beam in the loft."}
+      - {t: 1728-10-20T21:35, at: [12.57175, 55.67840], note: "The firemen seize him and put him to work."}
+      - {t: 1728-10-20T22:20, at: [12.57175, 55.67840], note: "He remembers the candle and tells them. They do not believe him and do not let him go."}
+      - {t: 1728-10-20T23:00, at: [12.57175, 55.67840]}
+    events:
+      - {t: 1728-10-20T23:05, kind: leaves}
+  - id: envoy
+    name: The envoy of Lüneburg
+    role: Diplomat from Germany
+    side: people
+    mounted: true
+    track:
+      - {t: 1728-10-20T23:00, at: [12.57215, 55.67805], note: "He looks on from his horse, and says that in this way they will never master the fire."}
+      - {t: 1728-10-21T00:30, at: [12.57215, 55.67805]}
+    events:
+      - {t: 1728-10-21T00:30, kind: leaves}
+  - id: king
+    name: Frederik IV
+    role: King of Denmark and Norway
+    side: crown
+    mounted: true
+    track:
+      - {t: 1728-10-20T23:35, at: [12.57960, 55.67770], note: "He rides around the fire, through the streets and up on the ramparts."}
+      - {t: 1728-10-20T23:40, at: [12.57260, 55.67830]}
+      - {t: 1728-10-21T00:10, at: [12.57260, 55.67830]}
+      - {t: 1728-10-21T09:15, at: [12.57340, 55.67800], note: "From Nygade he sees the spire of Our Lady’s fall."}
+      - {t: 1728-10-21T09:35, at: [12.57340, 55.67800]}
+      - {t: 1728-10-22T21:00, at: [12.57760, 55.67850], note: "A merchant of Hyskenstræde runs up to his horse. If my house burns, he says, the Church of Saint Nicholas goes too, and with it the rest of the town."}
+      - {t: 1728-10-22T21:10, at: [12.57760, 55.67850], note: "The king turns his horse and rides to the castle."}
+      - {t: 1728-10-22T21:17, at: [12.57930, 55.67690]}
+      - {t: 1728-10-23T10:00, at: [12.57900, 55.68440], note: "He is there when bread and beer are given out."}
+      - {t: 1728-10-23T11:30, at: [12.57900, 55.68440]}
+    events:
+      - {t: 1728-10-21T00:10, kind: leaves}
+      - {t: 1728-10-21T09:35, kind: leaves}
+      - {t: 1728-10-22T21:20, kind: command, text: "The lieutenant is to take the castle guard to Hyskenstræde at once."}
+      - {t: 1728-10-22T21:25, kind: leaves}
+      - {t: 1728-10-23T11:30, kind: leaves}
+    later: "He lays down that every year on 23 October the town shall thank God that the fire ended. The day is kept until 1770. He dies in October 1730."
+  - id: prince
+    name: Crown Prince Christian
+    role: The king’s son
+    side: crown
+    mounted: true
+    track:
+      - {t: 1728-10-21T08:05, at: [12.57200, 55.68300], note: "He rides a little behind the commandant and sees him strike people."}
+      - {t: 1728-10-21T08:25, at: [12.57200, 55.68300], note: "He gives everybody leave to save themselves as best they can."}
+      - {t: 1728-10-22T12:00, at: [12.57790, 55.67722], note: "He is in command by the water.", told: ["Friday noon and afternoon (Jón Ólafsson)", "11:00", "13:00"]}
+      - {t: 1728-10-22T18:30, at: [12.57790, 55.67722]}
+    events:
+      - {t: 1728-10-21T08:35, kind: leaves}
+      - {t: 1728-10-22T18:30, kind: leaves}
+    later: "As King Christian VI he lets people build with timber again in 1731, and the rebuilding gains speed."
+  - id: holberg
+    name: Ludvig Holberg
+    role: Professor, and writer of comedies
+    side: learned
+    track:
+      - {t: 1728-10-22T07:00, at: [12.57775, 55.68045], indoors: true}
+      - {t: 1728-10-22T09:30, at: [12.57790, 55.68020], note: "He has to leave his home in Købmagergade before the fire."}
+      - {t: 1728-10-22T09:33, at: [12.57920, 55.67860]}
+    events:
+      - {t: 1728-10-22T09:45, kind: leaves}
+    later: "He lives until 1754."
+  - id: arnholt
+    name: General Arnholt
+    role: Commands the foot guards
+    side: crown
+    track:
+      - {t: 1728-10-22T19:00, with: foot-guards}
+    events:
+      - {t: 1728-10-23T08:50, kind: leaves}
+  - id: barfod
+    name: Barfod
+    role: Adjutant of the town
+    side: crown
+    track:
+      - {t: 1728-10-22T20:00, at: [12.58130, 55.68265], note: "He has all the houses next to his own pulled down. So the fire in Gothersgade comes to an end here."}
+      - {t: 1728-10-23T05:00, at: [12.58130, 55.68265]}
+    events:
+      - {t: 1728-10-23T05:00, kind: leaves}
+  - id: mother
+    name: A mother and her newborn child
+    role: Her name is not told
+    side: people
+    track:
+      - {t: 1728-10-23T04:00, at: [12.57000, 55.68250], note: "Out on the ramparts, in the last hours of the fire, she gives birth."}
+      - {t: 1728-10-23T14:00, at: [12.57000, 55.68250], note: "The queen sends her six rixdollars."}
+    events:
+      - {t: 1728-10-23T16:00, kind: leaves}
+
+moments:
+  - t: 1728-10-20T19:45
+    title: A candle on a loft
+    city_year: 1727
+    view: {center: [12.5690, 55.6769], height: 420, tilt: 55, heading: 40}
+    body:
+      - "It is Wednesday evening, 20 October 1728. A storm blows from the south-west. In a house by the western gate of Copenhagen lives a couple who sell food and drink, and they have been making candles all day."
+      - "Their boy of seven has gone up to the loft with a light, they say later, to look for a toy. The light falls into hay or wood shavings. The grown-ups shut the door and try to put out the fire by themselves. When they can no longer hide it, the roof is in flames."
+    facts: [["People in the town, about", "70,000"]]
+    doubt: "The story is that of the parents. Many thought it more likely that they had been careless with their candles. Reports of the hour lie between six and half past eight."
+  - t: 1728-10-20T20:40
+    title: No water
+    view: {center: [12.5697, 55.6773], height: 520, tilt: 55, heading: 40}
+    body:
+      - "The watchmen shout and the storm bell rings. The firemen come at once, but the streets here are too narrow for their pumps. And there is hardly any water. The commandant, Georg von Sponneck, has used it to fill a newly dug lake outside the walls, and the town has gone short for two weeks."
+      - "The moat is just outside the gate. Sponneck does not dare to open it without the king’s word. People scoop up water from the gutters, and the dirt bursts the hoses. By the time the gate is opened, the fire runs before the wind."
+    doubt: "Jón Ólafsson, whom we follow here, is hard on the men in charge, and tells some things only as rumour. Later writers say that Sponneck feared his soldiers would run away through an open gate."
+  - t: 1728-10-20T20:58
+    title: Seen from the church tower
+    view: {center: [12.5712, 55.6786], height: 700, tilt: 60, heading: 235}
+    body:
+      - "Half an hour later a young Icelander stands in the tower of Our Lady’s, the main church. Jón Ólafsson came to Copenhagen two years ago to copy old books for a professor. From up here he sees Vestergade begin to burn."
+      - "The sky is like a flaming cloud. Sparks longer than a finger fly as thick as snow, all the way to the Round Tower. The square below him is so full of people and carts that nobody can pass. What he sees in these days he writes down in the winter. Most of what we tell here comes from him."
+  - t: 1728-10-20T22:35
+    title: The second fire
+    view: {center: [12.5715, 55.6794], height: 750, tilt: 56, heading: 15}
+    body:
+      - "Between ten and eleven a second fire breaks out in Nørregade, north of the first. A workman was on a brewer’s loft when he heard the noise, and ran out to ask. The firemen seized him and made him help. It took him a while to remember the candle he had left burning on a beam. They did not believe him, and did not let him go."
+      - "Around midnight the wind turns to the west. Now it drives both fires straight across the town."
+  - t: 1728-10-21T08:05
+    title: Keep off the ramparts
+    view: {center: [12.5714, 55.6824], height: 600, tilt: 55, heading: 0}
+    body:
+      - "On Thursday morning the west of the town is gone. By the northern gate, Nørreport, stands a crowd with chests and bedding. They want to get up on the ramparts, where there is nothing to burn. The commandant forbids it, and strikes at them."
+      - "The crown prince, who rides behind him, sees it. He gives everybody leave to save themselves as they can. For two to four nights people will lie up there under the open sky."
+      - "Whole companies of soldiers have been waiting all night in a field for orders. They will wait all day too."
+  - t: 1728-10-21T09:20
+    title: The spire falls
+    view: {center: [12.5726, 55.6791], height: 520, tilt: 60, heading: 350}
+    body:
+      - "To save Our Lady’s, soldiers blow up the wine cellar on the corner of Gammeltorv. The powder goes off while men are still carrying it in, and some of them are killed. The heat of the blast sets the spire on fire. A little after nine it falls into Nørregade. The king sees it from the next street."
+      - "“The Lord will surely keep his temple”, people had said, and brought their goods here for safety. All of it burns with the church, and so does the library of the bishop, who is away in the country."
+    facts: [["Value of the bishop’s books, people said", "14,000 to 16,000 rixdollars"]]
+  - t: 1728-10-21T10:15
+    title: Town hall and university
+    view: {center: [12.5728, 55.6787], height: 800, tilt: 56, heading: 10}
+    body:
+      - "An hour later the university burns on one side of the church, and the town hall and the orphanage on the other. The town’s archive is lost, and so is the money that was kept for children without parents. Some whisper that not all of it burned."
+      - "One of the university’s buildings is left standing between the ruins, the small medieval hall of its council, the Consistorium. It is still there today."
+  - t: 1728-10-21T13:35
+    title: Books that are nowhere else
+    view: {center: [12.5746, 55.6802], height: 420, tilt: 58, heading: 340}
+    body:
+      - "In Store Kannikestræde, two streets from the church, lives the professor for whom Jón works. Árni Magnússon, an Icelander too, has spent his life collecting the old books of his country, on parchment, with sagas and laws. He did not believe that the fire would reach him. Only when the church tower burned did he begin to clear his house."
+      - "Jón, another student named Finnur Jónsson and the servants load a cart four or five times. At about four the house takes fire. Nearly all the parchments are out. Most of the printed books, many copies and Árni’s own notes are not."
+    facts: [["Parchment manuscripts saved, about", "400"], ["Lost", "12"]]
+    doubt: "Where the carts went is not told, and their hours here are a guess. The numbers are those that scholars give today. Árni himself believed that he had lost much more."
+  - t: 1728-10-21T17:15
+    title: The library over the church
+    view: {center: [12.5757, 55.6813], height: 480, tilt: 60, heading: 20}
+    body:
+      - "At the end of the same street stand the Round Tower and Trinity Church. At four the fire crosses the street, and at five the church burns in earnest. The university’s library lies in its loft. It smoulders inside for hours, and at about ten the flames break through the roof."
+      - "With it goes the parchment called Kringla, one of the best copies of the sagas of Norway’s kings. The tower is all brick and does not burn. What stood on top does, the instruments of the astronomers Tycho Brahe and Ole Rømer. One of the globes rolls out against the iron railing."
+      - "Across the street the students have torn the roof off the chapel of their college. It stays unharmed."
+    facts: [["Books lost in the library, about", "30,000 to 35,000"]]
+    doubt: "Some say that Árni’s own collection lay in this loft too. It was brought here only after his death. Of Kringla one leaf is left, and copies that were made before the fire."
+  - t: 1728-10-21T20:00
+    title: The bells play a hymn
+    view: {center: [12.5766, 55.6794], height: 520, tilt: 58, heading: 10}
+    body:
+      - "Three hours later the fire has also come down to the Church of the Holy Ghost. Its bells play by clockwork on the hour. At eight they play the hymn “Turn away thy wrath, Lord God, in mercy”, and then the tower falls."
+      - "Its priest has taken his furniture to safety, and carried all his money into the church. He drives away with little."
+  - t: 1728-10-22T00:00
+    title: Fire up to the King’s Garden
+    view: {center: [12.5762, 55.6826], height: 900, tilt: 55, heading: 20}
+    body:
+      - "At midnight everything burns from the western gate to Gothersgade. The Reformed Church stands in flames. A queen from Germany had founded it for the followers of Calvin, who were few in this Lutheran town. Across the street the fence of the King’s Garden is torn down, for fear that the fire will run along it to Rosenborg Castle."
+      - "The park has filled with people. Those who can pay go out to the island of Amager or on board ships. Carters ask twice the usual price for a chest, and some would rather drive off with an empty cart. Food is not to be had for money. Many things are stolen."
+  - t: 1728-10-22T12:20
+    title: As close as a wall
+    view: {center: [12.5764, 55.6771], height: 620, tilt: 58, heading: 330}
+    body:
+      - "On Friday morning the wind turns to the north and drives the fire down to the canal. On the other side lies the king’s castle. At noon a soap works in Magstræde catches fire."
+      - "Now there is an order to things at last. The crown prince leads the work at the water. Everybody who passes must take a place in the line, whatever their rank. They stand as close as a wall and hand up water from the canal, and wet sails are spread over the houses on the castle’s side."
+  - t: 1728-10-22T17:00
+    title: Møntergade and Klareboderne
+    view: {center: [12.5788, 55.6812], height: 650, tilt: 56, heading: 0}
+    body:
+      - "On the same afternoon the streets east of Købmagergade burn. In Møntergade stands a hospital for the poor, and some of those who live there cannot get out. In the short street Klareboderne, people say, 19 have died."
+      - "Ludvig Holberg, whose comedies the whole town knows, has had to leave his home close by."
+    doubt: "Nobody counted the dead. The parish registers and other papers name some. Later historians think that they were few for so large a fire."
+  - t: 1728-10-22T21:12
+    title: The merchant and the king
+    view: {center: [12.5779, 55.6777], height: 560, tilt: 58, heading: 340}
+    body:
+      - "At night the fire reaches Hyskenstræde, close to Amagertorv. A merchant runs up to the king’s horse. If this house burns, he says, the rest of the town goes with it. The king rides to the castle and sends its guard, and 200 sailors."
+      - "All over the edge of the fire they now do what was not done on Wednesday, and pull down houses that do not yet burn. The foot guards hold Købmagergade. Towards morning the storm drops, and the fire finds no more to take."
+    facts: [["Houses pulled down to stop the fire", "36"]]
+  - t: 1728-10-23T10:15
+    title: What is left
+    city_year: 1728
+    view: {center: [12.5750, 55.6797], height: 1500, tilt: 52, heading: 15}
+    body:
+      - "On Saturday morning the gates are opened, and whoever can walks out to the villages. In the King’s Garden bread and beer are given out to the poor. On the rampart a woman has had a child in the last hours of the fire."
+      - "More than a quarter of the town is gone, and almost half of the old part. 8,749 people have found shelter in the houses that stand, on lofts and in cellars and with strangers. In the cellars of the ruins it smoulders until Christmas."
+    facts: [["Plots burned", "1,227 of about 4,500"], ["Buildings, about", "1,600"], ["Without a home", "up to 15,000"], ["Breweries before and after", "82 and 22"]]
+    doubt: "The plots were listed at once, and that count is good. The number of the homeless is an estimate of historians. Another one is 14,000 to 20,000."
+  - t: 1728-10-29T12:00
+    title: Somebody must have done it
+    view: {center: [12.5785, 55.6800], height: 1300, tilt: 52, heading: 10}
+    body:
+      - "On the 26th the king offers free lodging in the villages near the town, and royal wagons take 406 poor people there. But the town is afraid. A light in a window is enough for a cry of fire. Merchants of Hamburg are said to have paid for it, as revenge for a ban on trade. 36 people are arrested, and nearly all turn out to be innocent."
+      - "Others blame the Jews. On 29 October, it is said, eleven of them are questioned and two are tortured. They confess nothing. Jón Ólafsson finds the charge absurd, for they lost houses and goods like everybody else."
+  - t: 1728-11-05T12:00
+    title: Rebuilding by rule
+    city_year: 1737
+    view: {center: [12.5735, 55.6790], height: 1100, tilt: 55, heading: 30}
+    body:
+      - "Two weeks after the fire the king names a commission. The main streets shall be 12 to 15 metres wide and the side streets 10, and the houses of brick. The owners protest. They do not want to give up ground, and few can pay for brick. In January 1731 the new king, Christian VI, lets them build with timber too."
+      - "The map now shows the town of 1737, when most of it stands again. Few streets have grown wider. The two crooked lanes where the fire began have become one straight street, Frederiksberggade. It is the western end of today’s Strøget. In 1731 the town also gets a fire insurance, its first."
+    facts: [["Owners who lost their plot to creditors", "619, about half of them"]]
+
+notes:
+  - "The main witness is Jón Ólafsson of Grunnavík, a student and scribe of 22 or 23. He wrote his account in Icelandic the following winter. We read it in the Danish translation that Chr. Bruun printed in 1866, and the English words here are ours. He repeats rumours too, and says so."
+  - "The hours with a source are those that he gives. All others are estimates, and so are the ways that people take and the numbers of figures on the map."
+  - "The outer edge of the burnt area follows the map that Joachim Hassing drew in the same year. How the fire spread inside it is estimated from the hours at which single streets and churches burned."
+  - "Where Árni Magnússon’s carts went, where Holberg’s house stood in Købmagergade and where people lay on the ramparts are guesses."
+  - "The dates are those of the calendar of today, which Denmark had used since 1700."
+
+sources:
+  - {title: "Jón Ólafsson, Et Øienvidnes Beretning om Kjøbenhavns Ildebrand, October 1728, ed. Chr. Bruun, in Danske Samlinger, 2nd series I, 1866", url: "https://slaegtsbibliotek.dk/924770.pdf"}
+  - {title: "Handritin heima, Brand i København og Árni Magnússons håndskriftsamling", url: "https://www.handritinheima.is/dk/sagan/ritmenning/eldur.htm"}
+  - {title: "Joachim Hassing, map of the burnt area, 1728", url: "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavnsbrand1728400dpi.jpg"}
+  - {title: "Wikipedia, Københavns brand 1728", url: "https://da.wikipedia.org/wiki/K%C3%B8benhavns_brand_1728"}
+  - {title: "Wikipedia, Copenhagen Fire of 1728", url: "https://en.wikipedia.org/wiki/Copenhagen_Fire_of_1728"}
+  - {title: "Wikipedia, Árni Magnússon", url: "https://en.wikipedia.org/wiki/%C3%81rni_Magn%C3%BAsson"}
+  - {title: "Wikipedia, Jón Ólafsson of Grunnavík", url: "https://en.wikipedia.org/wiki/J%C3%B3n_%C3%93lafsson_of_Grunnav%C3%ADk"}
+  - {title: "Wikipedia, Heimskringla", url: "https://en.wikipedia.org/wiki/Heimskringla"}
+  - {title: "Wikipedia, Reformed Church, Copenhagen", url: "https://en.wikipedia.org/wiki/Reformed_Church,_Copenhagen"}
