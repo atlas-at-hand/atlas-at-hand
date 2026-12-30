@@ -684,6 +684,11 @@ OSAKA = City("osaka", 34.6550, 135.5000, first=-3999, fine=(900.0, 2800.0))
 # traders of Vaise in the 6th century BCE.
 LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
 
+# On the ground just north of the Great Plaza, so that the acropolises, the great reservoir 2 km to the north and the swamp's edge lie on the finer
+# ground, and the seasonal stream around the city, the swamp El Laberinto and the first kilometres of the causeways on the rest. The
+# swamp lies some 210 m up and the plaza about 240 m. The story begins with the first houses of about 550 BCE.
+CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

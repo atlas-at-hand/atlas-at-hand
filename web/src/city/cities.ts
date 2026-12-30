@@ -707,6 +707,11 @@ export const CITIES = [
     home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
   },
   {
+    // From over the north-east of the plaza, across it to Structure II, with the great swamp behind on the right.
+    id: 'calakmul', lat: 18.107, lon: -89.809, reach: 13_000,
+    home: { lat: 18.1056, lon: -89.8102, height: 1_300, tilt: 60, heading: 200 },
+  },
+  {
     // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
     id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
     home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },
