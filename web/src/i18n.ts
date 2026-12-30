@@ -436,6 +436,7 @@ const en = {
   'cityEnterText.ur': 'See Ur up close, from a village of reeds and the royal graves to the ziggurat of the moon god, the desert mound and Nasiriyah today.',
   'cityEnterText.knossos': 'See the palace of Knossos rise and burn, and Chandax become Candia and Heraklion, up close.',
   'cityEnterText.troy': 'See the nine cities of Troy rise one on another, its bay fill with silt, and the excavators open the hill, up close.',
+  'cityEnterText.volubilis': 'See Volubilis grow from a Berber town into a Roman one, fall in an earthquake, become the Walila of Idris I and come out of the ground again, up close.',
   'cityEnterText.pergamon': 'See Pergamon rise on its steep rock under the Attalid kings, spread into the plain under Rome, shrink behind Byzantine walls and become Bergama, up close.',
   'cityEnterText.olympia': 'See Olympia grow from a mound and an altar of ash to temples, stadiums and a camp of tens of thousands every fourth summer, vanish under river mud and come out again, up close.',
   'cityEnterText.york': 'See York as a fortress of the legions, as Viking Jórvík, as a walled city round its minster and as a town of railways and chocolate, up close.',

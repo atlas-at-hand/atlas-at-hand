@@ -666,6 +666,11 @@ export const CITIES = [
     home: { lat: 15.3235, lon: 76.4680, height: 3_600, tilt: 58, heading: 345 },
   },
   {
+    // From the south-west over the forum and the arch, along the main street to the Zerhoun.
+    id: 'volubilis', lat: 34.07, lon: -5.548, reach: 13_000,
+    home: { lat: 34.0738, lon: -5.5540, height: 1_300, tilt: 58, heading: 35 },
+  },
+  {
     // From over the town, up the steep southern and western sides of the hill to the theatre and Trajan's temple.
     id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
     home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },

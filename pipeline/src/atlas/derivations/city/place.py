@@ -682,6 +682,11 @@ GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 # North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
 # and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
 DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)
+# Between the ruins of Volubilis and Moulay Idriss Zerhoun on its two hills 3 km to the south-east, nearer to the ruins, so that both lie on
+# the finer ground, and the Zerhoun mountains with their villages in the north and east, and the plain with the sites of the Roman camps
+# towards Meknes in the south on the rest. The town lies some 370 to 420 m up, the plain below at 250 to 350 and the mountain reaches 1,100 m.
+# The story begins with the first town of the 3rd century BCE.
+VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 

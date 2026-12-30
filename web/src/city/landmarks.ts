@@ -10,6 +10,7 @@ import { olympian } from './olympia';
 import { ragusan } from './dubrovnik';
 import { pergamene } from './pergamon';
 import { eboracan } from './york';
+import { volubilitan } from './volubilis';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
@@ -592,6 +593,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'ratsturm': return ratsturm(out, shape);
     case 'schraegseil': return schraegseil(out, shape);
     case 'kranhaus': return kranhaus(out, shape);
+    case 'volubilitan': return volubilitan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'pergamene': return pergamene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'olympian': return olympian(out, shape, look, seedOf(landmark));
     case 'eboracan': return eboracan(out, shape, look, seedOf(landmark));

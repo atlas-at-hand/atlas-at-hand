@@ -1741,3 +1741,15 @@ years and heights of what was built after 1975 come from GHS-BUILT-S and
 GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/york/` are the atlas's
 own, under CC BY-SA 4.0.
+
+The houses, streets, streams, olive groves and trees of Volubilis and Moulay
+Idriss Zerhoun (`volubilis/` in a release) are derived from Overture Maps'
+buildings theme, which holds data from OpenStreetMap and Microsoft, and from
+OpenStreetMap. They are offered under the Open Database License as well. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, and the years and heights of many of today's
+houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), all changed. Places of houses and walls were read by
+eye from the plan on the site of the Volubilis project (sitedevolubilis.org) and
+from plans on Wikimedia Commons, and drawn anew. The texts, landmarks and outlines
+in `content/volubilis/` are the atlas's own, under CC BY-SA 4.0.
