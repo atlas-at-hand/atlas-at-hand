@@ -2,6 +2,7 @@
 // that plays it lies over the map (PlayerBar).
 
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import type { Field } from '../happenings/field/field';
 import { around, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes, type Note, routeAt, routes } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
 import { dayAt, formatDay, formatHour, formatTime } from '../happenings/time';
@@ -39,8 +40,8 @@ export function HappeningLinks({ entries, onOpen }: { entries: readonly Happenin
 interface Props {
   happening: Happening;
   player: Player;
-  /** What a battlefield's relief is made from. Null without one. */
-  relief: string | null;
+  /** The ground of a battle, where it has one. */
+  ground: Pick<Field, 'relief' | 'about' | 'sources'> | null;
   /** The person or the unit that is chosen on the map. */
   actor: string | null;
   onActor: (id: string | null) => void;
@@ -50,7 +51,7 @@ interface Props {
   onClose: () => void;
 }
 
-export function HappeningPanel({ happening, player, relief, actor, onActor, onMoment, onOpen, onClose }: Props) {
+export function HappeningPanel({ happening, player, ground, actor, onActor, onMoment, onOpen, onClose }: Props) {
   const at = useSyncExternalStore(player.subscribe, () => player.moment);
   // The notes change when the clock passes one, so that their number tells when to write them again.
   const { moments } = happening;
@@ -192,11 +193,16 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
       <details>
         <summary>{t('happeningAbout')}</summary>
         {happening.notes.map((note, i) => <p key={i}>{note}</p>)}
-        {relief !== null && <p>{t('happeningRelief', { source: relief })}</p>}
+        {ground?.about ? (
+          <>
+            <h4>{t('happeningGround')}</h4>
+            {ground.about.map((text, i) => <p key={i}>{text}</p>)}
+          </>
+        ) : ground && <p>{t('happeningRelief', { source: ground.relief })}</p>}
         {!happening.checked && <p>{t('happeningDraft')}</p>}
         <h4>{t('warSources')}</h4>
         <ul>
-          {happening.sources.map(({ title, url }, i) => <li key={i}>{url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</li>)}
+          {[...happening.sources, ...(ground?.sources ?? [])].map(({ title, url }, i) => <li key={i}>{url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</li>)}
         </ul>
       </details>
     </section>
