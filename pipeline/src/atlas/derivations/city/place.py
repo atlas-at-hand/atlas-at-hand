@@ -668,8 +668,8 @@ THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 
 # On the ground just north of the Great Plaza, so that the acropolises, the great reservoir 2 km to the north and the swamp's edge lie on the finer
 # ground, and the seasonal stream around the city, the swamp El Laberinto and the first kilometres of the causeways on the rest. The
-# swamp lies some 210 m up and the plaza about 240 m. The story begins shortly before the first houses of about 550 BCE.
-CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-599, low=100.0, base=240.0)
+# swamp lies some 210 m up and the plaza about 240 m. The story begins with the first houses of about 550 BCE.
+CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
