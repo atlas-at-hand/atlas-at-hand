@@ -1535,3 +1535,17 @@ the City of the Ethiopians" (1911, public domain) and in the nomination of the
 site to UNESCO's World Heritage List, as facts, without copying the plans. The
 texts, landmarks and outlines in `content/meroe/` are the atlas's own, under
 CC BY-SA 4.0.
+
+The houses, streets, streams, fields and trees of Pergamon (`pergamon/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The ancient
+buildings, walls, streets and terraces and the contour lines of the hill follow
+the "Digital Map of Pergamon 2.0" by B. Ludwig, D. Stappmanns and F. Pirson,
+German Archaeological Institute (https://doi.org/10.34780/fkop9jry, CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/), changed. The years of many of
+today's houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground around the map from
+the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
+changed. The texts, landmarks and outlines in `content/pergamon/` are the
+atlas's own, under CC BY-SA 4.0.

@@ -115,7 +115,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "supe",
          "aksumite",
          "gopura", "mandapa", "koil", "salu", "dibba", "aramane", "kamal", "gajashala", "snana", "kaval", "ratha", "murti", "kalyani",
-         "kushite", "meroitic"}
+         "kushite", "meroitic",
+         "pergamene"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -162,7 +163,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "sanlorenzo", "ligure", "ferraris",
          "supe",
          "gopura", "mandapa", "koil", "salu", "dibba", "aramane", "kamal", "gajashala", "snana", "kaval", "ratha", "kalyani",
-         "kushite", "meroitic"}
+         "kushite", "meroitic",
+         "pergamene"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -217,7 +219,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "supe": 3,
           "aksumite": 2,
           "gopura": 3, "mandapa": 2, "koil": 4, "salu": 1, "dibba": 5, "aramane": 3, "kamal": 3, "gajashala": 3, "snana": 3, "kaval": 1, "ratha": 2, "murti": 2,
-          "kushite": 2, "meroitic": 1}
+          "kushite": 2, "meroitic": 1,
+          "pergamene": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).

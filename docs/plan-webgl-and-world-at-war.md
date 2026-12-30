@@ -1642,6 +1642,16 @@ Novgorod on the Volkhov, from the farms by Lake Ilmen in 750 to today in 33 stag
 - **Speed:** on the build machine while the map turns over the middle, in a large sharp window and with other work running: 57 frames a second today (8 ms and 3.9 million triangles) and in 1450 (9 ms and 5.9 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 2 to 4 minutes, by how much other work runs beside it.
 
+## The city of Pergamon (2026-12-30)
+
+The capital of the Attalid kings on its rock above the Kaikos, today's Bergama, from a village of 700 BCE to today in 31 stages: Xenophon's soldiers, the temple of Athena, Philetairos and the treasure, Attalos and the Galatians, the city of Eumenes, the altar and the library, the pressure pipe, the will of the last king, Mithridates, the first temple for a living emperor, Trajan's temple, the city in the plain, the Asklepieion, the earthquake and the Goths, the church in the Red Hall, the wall of old stones, the sack of 716, the town of the 13th century, the beys of Karasi, Bayezid's mosque, inns and baths, the small town of 1637, the Karaosmanoğlu, Humann and the altar, Dörpfeld, war and exchange, Wiegand, the columns set up again with the reservoir, and the World Heritage.
+
+- **What is known:** 115 landmarks. The ancient buildings, walls, main streets and terraces stand where the Digital Map of Pergamon 2.0 of the German Archaeological Institute (CC BY 4.0) has them, and those of Bergama on their outlines in OpenStreetMap. Two new shapes draw the Great Altar and the Red Hall. Today's 21,037 houses are Overture's outlines.
+- **The ground:** `derivations/pergamon/relief.py` takes it from the map's contour lines, which say only their last digit, and finds the rest from the satellites' heights. Nineteen terraces with their walls are cut into the hill by hand. The valley under the reservoir of 1988 is a second ground, for the first time also in the finer middle (`ground_before.inner`).
+- **What is estimated:** every house from before our time and how full each quarter was, the walls between their known stretches, both Byzantine walls, the grids of streets on the eastern slope and in the plain, the lanes, most heights, and the floor of the drowned valley. How many people lived here is debated, up to 200,000.
+- **Known flaws:** the ground does not change with time but for that valley, so the hollows of the theatres are there before them. The rivers are drawn 20 metres wide and more, so that they show. The temple of Augustus and Roma is missing, because its place is not known.
+- **Size:** 8 MB on disk for all dates. Deriving takes 3 to 4 minutes with other cities being built beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

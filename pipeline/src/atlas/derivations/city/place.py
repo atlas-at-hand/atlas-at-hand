@@ -597,6 +597,9 @@ MEROE = City("meroe", 16.9380, 33.7300, first=-949, low=200.0, base=355.0)
 # which lies north-west of the middle for them, and Era de Pando in the west and Peñico up the valley in the south-east on the rest. Áspero on
 # the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
 CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
+# At the western foot of the city hill, so that the acropolis, the Roman lower city, the Asklepieion and the burial mounds lie on the finer
+# ground, and the plain of the Bakırçay, the ancient Kaikos, the hills of the Kozak plateau and the villages around on the rest.
+PERGAMON = City("pergamon", 39.1250, 27.1790, first=-699)
 
 # North of the great church, so that the stelae, the palaces of the west, Beta Giyorgis with its early settlement and today's town lie on the finer
 # ground in the middle, and the quarries of Gobedra, the university, the reservoir of Mai Nigus in the west and the airport in the east on the rest.
