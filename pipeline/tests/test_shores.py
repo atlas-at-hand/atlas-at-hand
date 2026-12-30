@@ -139,6 +139,9 @@ def test_frames_that_say_nothing_new_are_left_out():
     frames = {0: row, 10: row + 1, 20: row + 2, 30: row - 2}
     assert shores.needed(frames, set()) == [0, 20, 30]
     assert shores.needed(frames, {10}) == [0, 10, 20, 30]
+    # A lake that dries at once and stays dry: its last dry year may go only if the first one still comes out dry.
+    dried = {year: np.full((10, 10), metres) for year, metres in ((1991, -6000), (1994, 30_000), (2000, 30_000), (2003, 4000), (2008, 2000))}
+    assert shores.needed(dried, set()) == [1991, 2000, 2008]
 
 
 def test_the_sea_lies_to_the_right_of_its_coastline():
