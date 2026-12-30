@@ -12,4 +12,6 @@ export default {
   'Vajdahunyad Castle': 'Vajdahunyad vára', 'Hungarian National Museum': 'Magyar Nemzeti Múzeum', 'Invalids\' House': 'Invalidus-ház Városháza City Hall',
   'Puskás Ferenc Stadium': 'Puskás Aréna Népstadion People\'s Stadium', 'Nyugati Railway Station': 'Nyugati pályaudvar Western Station', 'Keleti Railway Station': 'Keleti pályaudvar Eastern Station',
   'Dominican Convent on Margaret Island': 'Domonkos kolostor Margitsziget', 'Elisabeth Lookout': 'Erzsébet-kilátó János-hegy', 'Stalin Monument': 'Sztálin-szobor',
+  'Hungarian Radio': 'Magyar Rádió Radio Building Bródy Sándor utca', 'Corvin Cinema': 'Corvin mozi Corvin köz Corvin Passage', 'Kilián Barracks': 'Kilián laktanya Mária Terézia laktanya',
+  'Party Headquarters on Köztársaság Square': 'Köztársaság téri pártház II. János Pál pápa tér', 'Statue of József Bem': 'Bem József szobor Bem tér',
 } satisfies Record<string, string>;
