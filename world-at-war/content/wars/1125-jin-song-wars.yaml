@@ -28,7 +28,7 @@ notes:
   - "Dates are given as the sources give them, converted from the Chinese calendar to the Julian calendar. Sources sometimes give the Chinese month and day with a Western year, so a few dates differ by a month or more between accounts: the Battle of Yancheng, fought on the 8th day of the 7th month of 1140, appears as “8 July” in some sources and as 21 August in others."
   - "The Jin princes and generals had Jurchen names and Chinese names: Wuzhu is Wanyan Zongbi, Nianhan is Wanyan Zonghan, Walibu is Wanyan Zongwang, Loushi is Wanyan Loushi. The Song capital Kaifeng was then called Bianjing (Dongjing); Lin’an is Hangzhou, Jiankang is Nanjing."
   - "Troop numbers in the Song and Jin histories are often far apart (the Jin army at Huangtiandang was 100,000 men in the History of Song and 4,000 in the History of Jin) and are given here as the sources report them."
-  - "Yue Fei became one of China’s best-known national heroes, and Qin Hui its archetypal traitor, long after the war. Modern historians debate how decisive his victories of 1140 were and whether the Song could have recovered the north; the story here keeps to the events."
+  - "Yue Fei became one of China’s best-known national heroes, and Qin Hui its archetypal traitor, long after the war. What is told of Yue Fei goes back for the most part to a book that his grandson Yue Ke wrote about 60 years after his death to clear his name, and the History of Song copied it. Modern historians debate how decisive his victories of 1140 were, how close he came to Kaifeng, and whether the Song could have recovered the north."
 sources:
   - title: Jin–Song wars (Wikipedia)
     url: https://en.wikipedia.org/wiki/Jin%E2%80%93Song_Wars
@@ -64,6 +64,14 @@ sources:
     url: https://en.wikipedia.org/wiki/Treaty_of_Shaoxing
   - title: Treaty of Shaoxing (Wikipedia, Chinese)
     url: https://zh.wikipedia.org/wiki/%E7%B4%B9%E8%88%88%E5%92%8C%E8%AD%B0
+  - title: "History of Song, chapter 365, life of Yue Fei (Wikisource, in Chinese)"
+    url: https://zh.wikisource.org/wiki/宋史/卷365
+  - title: "History of Jin, chapter 77, life of Wuzhu (Zongbi) (Wikisource, in Chinese)"
+    url: https://zh.wikisource.org/wiki/金史/卷77
+  - title: "Bi Yuan, Xu Zizhi Tongjian, chapters 102–124 (Wikisource, in Chinese)"
+    url: https://zh.wikisource.org/wiki/續資治通鑑/卷102
+  - title: Yue Fei’s northern campaigns (Wikipedia, Chinese)
+    url: https://zh.wikipedia.org/wiki/岳飛北伐
 steps:
   - title: The first siege of Kaifeng
     date: November 1125 – March 1126
@@ -173,15 +181,70 @@ steps:
         label: Captives taken north
         phase: 2
         via: [[114.350, 34.850], [116.380, 39.900], [119.200, 41.600], [123.000, 43.500], [126.960, 45.470]]
+  - title: Kaifeng without an emperor
+    date: summer 1127 – early 1130
+    when: "1128-12"
+    borders: "1128-12"
+    countries: [cn]
+    commanders: [yue-fei]
+    view:
+      center: [115.3, 34.6]
+      size: [780, 560]
+    body:
+      - "The Jin had gone home with their captives, and the ruined capital was Song again. Its governor, Zong Ze, was almost 70. He wrote to Gaozong more than twenty times and asked him to come back. He also took in the armed bands of Henan and Hebei, some of them robbers and some of them farmers who had lost everything. One of his officers was Yue Fei, a farmer’s son of 24 who had lost his post for telling the emperor to turn north. Zong Ze died in the summer of 1128."
+      - "His successor Du Chong was feared by his own men, and the bands left. When the Jin came again in the winter of 1128 he had the dikes of the Yellow River cut to stop them. The Jin went round. The water ran south-east across the plain into the Si and the Huai. No count of the drowned and the homeless has come down to us. The histories have one sentence for it, that the river has not gone back since. From then until 1855 the river, or most of it, reached the sea south of Shandong and not north of it."
+      - "In January 1129 Yue Fei fought off a large band before the south gate of Kaifeng, with 800 men by the History of Song. That autumn Du Chong gave the city up and marched to the Yangtze. Yue Fei told him that whoever took one foot off this soil would need hundreds of thousands of men to win it back, and went with him. In Kaifeng there was nothing left to eat. Fewer than 10,000 men fit to fight were there when the Jin took it in early 1130."
+    facts:
+      - [Zong Ze governor of Kaifeng, "summer 1127 – summer 1128"]
+      - [Dikes of the Yellow River cut, "winter of 1128, on the orders of Du Chong"]
+      - [New course of the river, "to the Huai, until 1855"]
+      - [Kaifeng taken again, "early 1130"]
+    markers:
+      - kind: held
+        side: song
+        name: Kaifeng
+        date: 1127–1130
+        text: The ruined capital was held first by Zong Ze and then by Du Chong, and fell for the second time early in 1130.
+        lonlat: [114.350, 34.797]
+        lp: l
+      - kind: event
+        side: song
+        name: Dikes cut
+        date: winter 1128
+        text: Du Chong let the Yellow River out here to stop the Jin. The place is approximate, near today’s Huaxian.
+        lonlat: [114.700, 35.450]
+        lp: t
+      - kind: battle
+        side: song
+        name: Xinxiang
+        date: autumn 1127
+        text: Yue Fei crossed the river with Wang Yan’s small army, took the town, and then quarrelled with Wang Yan and left him.
+        lonlat: [113.880, 35.300]
+        lp: l
+      - kind: event
+        side: none
+        name: The Huai
+        date: from 1128
+        text: The Yellow River reached the sea by this way until 1855.
+        lonlat: [118.500, 33.850]
+    arrows:
+      - side: none
+        label: The Yellow River’s new way (approximate)
+        via: [[114.700, 35.450], [115.800, 35.250], [116.600, 34.900], [117.180, 34.260], [118.200, 33.950], [119.000, 33.620]]
+      - side: song
+        label: Du Chong leaves
+        via: [[114.350, 34.750], [115.700, 33.600], [117.300, 32.600], [118.700, 32.100]]
   - title: Across the Yangtze
     date: 1128 – summer 1130
     when: "1130-01-22"
     borders: "1130-01-22"
     countries: [cn]
+    commanders: [yue-fei]
     body:
-      - Gaozong did not stay in the north. His court moved to Yangzhou in late 1127, while the old general Zong Ze held Kaifeng and rallied the volunteer bands of Henan and Hebei until his death in 1128. In February 1129 Jin cavalry raided Yangzhou and the emperor escaped across the Yangtze to Hangzhou only just in time. There two officers of his guard, Miao Fu and Liu Zhengyan, forced him to abdicate in April; loyal generals, Han Shizhong among them, restored him within a month.
+      - Gaozong did not stay in the north. His court moved to Yangzhou in late 1127, while Zong Ze held Kaifeng. In February 1129 Jin cavalry raided Yangzhou and the emperor escaped across the Yangtze to Hangzhou only just in time. There two officers of his guard, Miao Fu and Liu Zhengyan, forced him to abdicate in April; loyal generals, Han Shizhong among them, restored him within a month.
       - In the winter of 1129 Wuzhu (Wanyan Zongbi) led a Jin army across the Huai and the Yangtze. The Song commander Du Chong surrendered Jiankang (Nanjing); Hangzhou fell on 22 January 1130 and Yuezhou (Shaoxing) on 4 February. Gaozong fled from Mingzhou (Ningbo) by sea and spent weeks on ships off the coast of Taizhou and Wenzhou, while a Jin squadron sent after him was turned back by a Song fleet. Wuzhu, far from his bases, withdrew in the spring, burning and looting Hangzhou as he left.
-      - On the way back Han Shizhong, with about 8,000 men and a fleet, met the Jin army on the Yangtze near Zhenjiang, his wife Liang Hongyu beating the drums. He drove Wuzhu’s boats into Huangtiandang, a dead-end stretch of water downstream from Jiankang, and blocked its mouth for 48 days. The Jin dug a channel to escape towards Jiankang and finally, on a windless day, set the Song sails alight with fire arrows and broke out to the north. Yue Fei, then a young commander, retook Jiankang, and the Jin did not cross the Yangtze again for thirty years.
+      - On the way back Han Shizhong, with about 8,000 men and a fleet, met the Jin army on the Yangtze near Zhenjiang, his wife Liang Hongyu beating the drums. He drove Wuzhu’s boats into Huangtiandang, a dead-end stretch of water downstream from Jiankang, and blocked its mouth for 48 days. The Jin dug a channel to escape towards Jiankang and finally, on a windless day, set the Song sails alight with fire arrows and broke out to the north. The Jin did not cross the Yangtze again for thirty years.
+      - Yue Fei, then 26, had fought the Jin at the crossing of Majiadu while his commander Du Chong stayed behind the walls of Jiankang and then went over to them. Other soldiers of the broken army lived by plunder. Yue Fei took his men to the hills of Yixing and forbade it, even when they had nothing to eat, and people fled to his camp. In June 1130 the Jin set fire to Jiankang and left, and he fell on the last of them at the river crossing. The city he marched into was ash. In late 1130 he had to give up Taizhou, north of the river, and held the Jin off with his horsemen while the people of the town crossed to the sandbanks in the Yangtze.
     facts:
       - [Jin raid on Yangzhou, "February 1129"]
       - [Hangzhou taken, "22 January 1130"]
@@ -192,7 +255,7 @@ steps:
         side: jin
         name: Jiankang (Nanjing)
         date: late 1129
-        text: Surrendered to Wuzhu by the Song commander Du Chong. Retaken by Yue Fei in 1130.
+        text: Surrendered to Wuzhu by the Song commander Du Chong. The Jin burned it when they left in June 1130, and Yue Fei marched in.
         lonlat: [118.780, 32.050]
         lp: l
       - kind: taken
@@ -227,6 +290,13 @@ steps:
         date: February 1129
         text: Gaozong’s court, here since 1127, fled across the Yangtze when Jin cavalry raided the city.
         lonlat: [119.430, 32.390]
+      - kind: event
+        side: song
+        name: Yixing
+        date: 1129–1130
+        text: Yue Fei’s camp. People who had fled from the war were safe here, and they hung up his picture.
+        lonlat: [119.820, 31.360]
+        lp: r
     arrows:
       - side: jin
         label: Wuzhu
@@ -302,7 +372,7 @@ steps:
     countries: [cn]
     body:
       - The Jin did not want to govern the Chinese lands between the Yellow River and the Huai themselves. In the autumn of 1130 they made Liu Yu, a Song prefect of Jinan who had gone over to them in 1128, emperor of Qi (often called Da Qi, “Great Qi”), with his capital first at Daming and from 1132 at Kaifeng. Qi ruled Henan, Shandong and Shaanxi under Jin protection, raised its own armies and fought the Song alongside the Jin.
-      - In November 1133 the Qi general Li Cheng took Xiangyang, the key to the middle Yangtze. In 1134 Yue Fei, now in command at Ezhou (Wuchang), retook it with six prefectures around it. A joint Qi and Jin offensive towards the Yangtze in the winter of 1134 ended when news came of the death of the Jin emperor Taizong early in 1135. In the same year Yue Fei ended the rising of Yang Yao, whose followers had held the shores of Lake Dongting since 1130.
+      - In November 1133 the Qi general Li Cheng took Xiangyang, the key to the middle Yangtze, and lost it again to Yue Fei the next summer. A joint Qi and Jin offensive towards the Yangtze in the winter of 1134 ended when news came of the death of the Jin emperor Taizong early in 1135.
       - A second Qi invasion of the Huainan region in late 1136 was defeated, and in 1137 a Song general, Li Qiong, killed his superior and went over to Qi with tens of thousands of men. But the Jin court had lost faith in Liu Yu. In December 1137 it abolished Qi, made Liu Yu a prince and took over his lands directly. Gaozong, who had made Hangzhou his residence under the name Lin’an, “temporary peace”, declared it the capital in 1138.
     facts:
       - [Qi founded, "autumn 1130"]
@@ -328,13 +398,6 @@ steps:
         date: "1134"
         text: Taken by the Qi general Li Cheng in November 1133 and retaken by Yue Fei the next year.
         lonlat: [112.120, 32.010]
-      - kind: event
-        side: song
-        name: Ezhou (Wuchang)
-        date: 1134–1141
-        text: Yue Fei’s headquarters on the middle Yangtze.
-        lonlat: [114.300, 30.550]
-        lp: b
       - kind: capital
         side: song
         name: Lin’an (Hangzhou)
@@ -342,29 +405,141 @@ steps:
         text: Declared the Song capital in 1138, though officially only a “temporary residence”.
         lonlat: [120.170, 30.250]
     arrows:
-      - side: song
-        label: Yue Fei
-        via: [[114.300, 30.550], [113.300, 30.950], [112.580, 31.170], [112.120, 31.980]]
+      - side: qi
+        label: Li Cheng, 1133
+        via: [[114.350, 34.750], [113.300, 33.700], [112.500, 32.700], [112.150, 32.080]]
     areas:
       - style: occupied
         side: qi
         label: Lands of Qi under Jin protection (approximate)
         atoms: [CN-HA, CN-SD, CN-SN, CN-AH~huaibei, CN-JS~huaibei]
+  - title: Yue Fei takes Xiangyang
+    date: June – August 1134
+    when: "1134-07"
+    borders: "1134-08"
+    countries: [cn]
+    commanders: [yue-fei]
+    view:
+      center: [112.9, 31.8]
+      size: [520, 420]
+    body:
+      - "In late 1133 Li Cheng, once a bandit and now a general of Qi, had taken Xiangyang and the towns around it, and with them the road from the north to the middle Yangtze. Gaozong ordered Yue Fei, who was 31, to win them back and to go no farther than the old border of his prefectures. He had about 35,000 men."
+      - "He crossed the Yangtze at Ezhou in early summer and stormed Yingzhou on the way. About 7,000 of its defenders were killed. Li Cheng left Xiangyang without a siege, then came back and drew up his cavalry on the river bank, where it had no room, and his foot soldiers on the open plain. Yue Fei sent spearmen against the horses and horsemen against the foot. Many were pushed into the river and drowned. By the seventh month Suizhou, Dengzhou, Tangzhou and Xinyang were taken too. It was the first large piece of land the Southern Song had won back."
+      - "There was not much left to win. The six prefectures had been fought over for eight years. For a hundred li at a time nobody lived there, thorns grew over the roads, and there were tigers and wolves. Yue Fei asked the court to lend the people who were left oxen and grain and to cancel their debts. His soldiers farmed part of the empty land themselves."
+    facts:
+      - [Yue Fei’s army, "about 35,000"]
+      - [Killed at Yingzhou, "about 7,000, by the Song reports"]
+      - [Prefectures retaken, "Xiangyang, Ying, Sui, Deng, Tang and Xinyang"]
+    markers:
+      - kind: event
+        side: song
+        name: Ezhou (Wuchang)
+        date: 1134–1141
+        text: Yue Fei’s headquarters on the middle Yangtze.
+        lonlat: [114.300, 30.550]
+        lp: b
+      - kind: taken
+        side: song
+        name: Yingzhou
+        date: June 1134
+        text: Stormed by Yue Fei’s army. Today Zhongxiang.
+        lonlat: [112.580, 31.170]
+        lp: l
+      - kind: taken
+        side: song
+        name: Xiangyang
+        date: June 1134
+        text: Taken by the Qi general Li Cheng in late 1133 and retaken by Yue Fei.
+        lonlat: [112.120, 32.010]
+        lp: l
+      - kind: taken
+        side: song
+        name: Dengzhou
+        date: August 1134
+        text: Taken after a battle with a Qi and Jin army.
+        lonlat: [112.090, 32.690]
+        lp: l
+      - kind: taken
+        side: song
+        name: Suizhou
+        date: June 1134
+        text: Taken by the officers Zhang Xian and Niu Gao.
+        lonlat: [113.370, 31.720]
+      - kind: taken
+        side: song
+        name: Xinyang
+        date: August 1134
+        text: The last of the six prefectures to be taken.
+        lonlat: [114.070, 32.130]
+    arrows:
+      - side: song
+        label: Yue Fei
+        via: [[114.300, 30.550], [113.300, 30.950], [112.620, 31.150], [112.300, 31.600], [112.130, 31.980]]
+      - side: song
+        via: [[112.120, 32.050], [112.150, 32.400], [112.100, 32.650]]
+  - title: The rising on Lake Dongting
+    date: 1130–1135
+    when: "1135-07"
+    borders: "1135-07"
+    countries: [cn]
+    commanders: [yue-fei]
+    view:
+      center: [112.7, 29.2]
+      size: [520, 420]
+    body:
+      - "Not every enemy of the Song came from the north. In early 1130, as bandits and beaten soldiers plundered Hunan, a man named Zhong Xiang rose at Dingzhou. The law that divides noble from humble and rich from poor is not a good law, he said. In his, all would be made equal. He called himself King of Chu, and was caught and killed within weeks. His followers went on under a young man known as Yang Yao. They farmed the shores of Lake Dongting in spring and summer, paid no taxes and lived in stockades on the water. They had tall ships driven by wheels that men turned with their feet. For five years the Song generals could not beat them, and one of them let his soldiers plunder the villages instead."
+      - "Yue Fei came in the spring of 1135, and it was a dry year. He had the roads to the lake closed, so that no food came in, set prisoners free and sent them home, and gave posts to leaders who changed sides. Then he had the channels blocked with rafts and sent rotten wood and grass down the water, in which the wheels stuck. Yang Yao jumped into the lake, was pulled out and was beheaded. The History of Song says that it took eight days. Other records make it about two weeks."
+      - "The old and the weak, more than 100,000 people, were sent home with some rice, and 50,000 to 60,000 men had to join the army. Nothing that the followers of Zhong Xiang and Yang Yao wrote is left. The court calls them bandits, and what they wanted is known only from the people who put them down."
+    facts:
+      - [Rising of Zhong Xiang, "early 1130"]
+      - [Yang Yao killed, "summer 1135"]
+      - [Taken into Yue Fei’s army, "50,000–60,000 men"]
+      - [Sent home, "more than 100,000 old and weak people"]
+    markers:
+      - kind: event
+        side: none
+        name: Dingzhou
+        date: "1130"
+        text: Zhong Xiang rose here. Today Changde.
+        lonlat: [111.690, 29.040]
+        lp: l
+      - kind: battle
+        side: song
+        name: Lake Dongting
+        date: summer 1135
+        text: Yue Fei’s soldiers stopped the wheel ships with rafts and rotten wood and took the stockades.
+        lonlat: [112.600, 29.000]
+      - kind: event
+        side: song
+        name: Tanzhou (Changsha)
+        date: "1135"
+        text: The chief councillor Zhang Jun directed the campaign from here. The Jin had sacked the city in 1130.
+        lonlat: [112.980, 28.200]
+        lp: b
+    arrows:
+      - side: song
+        label: Yue Fei
+        via: [[112.980, 28.250], [112.450, 28.550], [111.780, 28.950]]
+      - side: song
+        via: [[111.800, 29.060], [112.150, 29.100], [112.500, 29.030]]
   - title: Shunchang, Yancheng and the twelve plaques
     date: 1139–1140
     when: "1140-08-21"
     borders: "1140-08-21"
     countries: [cn]
+    commanders: [yue-fei]
     body:
       - In 1138 Gaozong’s chief minister Qin Hui negotiated a peace. Gaozong would call himself a vassal of the Jin, and in 1139 the Jin handed Henan and Shaanxi, the former lands of Qi, back to the Song. The peace did not last. At the Jin court Wuzhu and his allies overthrew the ministers who had made it, and in the early summer of 1140 Jin armies marched back into Henan and Shaanxi and retook them within weeks.
-      - Liu Qi, on his way to take up a post at Kaifeng, stopped at Shunchang (Fuyang) with fewer than 20,000 men, fortified the town and beat off attacks by Wuzhu’s much larger army in June. Yue Fei then marched north from Ezhou with the largest Song army. On the 8th day of the 7th month, in August 1140, Wuzhu attacked his camp at Yancheng with infantry and his heavy cavalry and was driven off; a few days later Yue Fei’s son Yue Yun beat the Jin again at Yingchang (Xuchang). Yue Fei’s forces reached Zhuxianzhen, about 20 km from Kaifeng, and his officers took Zhengzhou and Luoyang.
-      - The court did not want a war of reconquest. Gaozong feared the power of his generals, and the return of his captive mother depended on peace. Tradition says Yue Fei received twelve orders to withdraw in one day, sent on gold-lettered plaques. He obeyed, and the towns he had taken fell back to the Jin. The western armies under Wu Lin and the eastern army of Han Shizhong also returned to their bases.
+      - Liu Qi, on his way to take up a post at Kaifeng, stopped at Shunchang (Fuyang) with fewer than 20,000 men, fortified the town and beat off attacks by Wuzhu’s much larger army in June. Yue Fei then marched north from Ezhou with the largest Song army. An official, Li Ruoxu, met him with the emperor’s order to stop, let him go on and took the blame for it. His officers took Zhengzhou and Luoyang. On 21 August 1140 Wuzhu attacked his camp at Yancheng with infantry and heavy cavalry and was driven off. A few days later Yang Zaixing and 300 horsemen met the Jin army at the Xiaoshang bridge and died there, and Yue Fei’s son Yue Yun, who was 21, beat the Jin again at Yingchang (Xuchang).
+      - How far Yue Fei came is disputed. His grandson writes that 500 of his horsemen scattered an army of 100,000 at Zhuxianzhen, about 20 km from Kaifeng, and that Wuzhu was about to leave the city. No other source of the time has such a battle. The historian Deng Guangming held that it never took place and that Yue Fei stood alone at the end of a long road, while others think that there was some fight. The History of Jin says only that Yue Fei’s armies withdrew and Henan was quiet again.
+      - The court did not want a war of reconquest. Gaozong feared the power of his generals, and the return of his captive mother depended on peace. Tradition says Yue Fei received twelve orders to withdraw in one day, sent on gold-lettered plaques. That too comes from his grandson. On 2 September he left Yancheng. People stood in front of his horse and wept. They had brought his soldiers food, they said, and the Jin knew it. He waited five days so that all who wished could go south with him, and they were given empty land by the Han river. The towns he had taken fell back to the Jin, and the bands in the hills north of the Yellow River that had risen for him were left to themselves. The western armies under Wu Lin and the eastern army of Han Shizhong also returned to their bases.
     facts:
       - [Jin return Henan and Shaanxi, "1139"]
       - [Jin reoccupation, "May–June 1140"]
       - [Battle of Shunchang, "June 1140, Song victory"]
-      - [Battle of Yancheng, "August 1140, Song victory"]
-      - [Battle of Yingchang, "August 1140, Song victory"]
+      - [Battle of Yancheng, "21 August 1140, Song victory"]
+      - [Battle of Yingchang, "late August 1140, Song victory"]
+      - [Yue Fei withdraws, "from 2 September 1140"]
     markers:
       - kind: siege
         side: song
@@ -375,7 +550,7 @@ steps:
       - kind: battle
         side: song
         name: Yancheng
-        date: August 1140
+        date: 21 August 1140
         text: Wuzhu attacked Yue Fei’s camp with infantry and armoured cavalry and was beaten back. The Song histories give him 100,000 infantry and 15,000 horse; modern estimates are far lower.
         lonlat: [114.000, 33.590]
         lp: l
@@ -387,10 +562,10 @@ steps:
         lonlat: [113.850, 34.030]
         lp: l
       - kind: event
-        side: song
+        side: none
         name: Zhuxianzhen
         date: "1140"
-        text: Yue Fei’s farthest advance, about 20 km south of Kaifeng. Here he received the orders to withdraw.
+        text: Yue Fei’s farthest advance by the account of his grandson, about 20 km from Kaifeng. Whether there was a battle here is doubted.
         lonlat: [114.290, 34.620]
       - kind: held
         side: jin
@@ -410,14 +585,15 @@ steps:
         via: [[114.300, 30.550], [114.100, 32.130], [114.360, 33.010], [114.000, 33.560]]
       - side: song
         phase: 3
-        via: [[114.000, 33.590], [113.850, 34.000], [114.290, 34.590]]
+        via: [[114.000, 33.590], [113.950, 33.800], [113.860, 34.000]]
   - title: The peace of Shaoxing
     date: 1141–1142
     when: "1142-10-11"
     borders: "1142-10-11"
     countries: [cn]
+    commanders: [yue-fei]
     body:
-      - Early in 1141 Wuzhu crossed the Huai again. A Song army under Yang Qizhong and Liu Qi defeated him at Zhegao, north of the Chao lake, in March, though the Jin took Haozhou before they withdrew. In the spring Gaozong and Qin Hui took the armies away from their great generals by promoting Han Shizhong, Zhang Jun and Yue Fei to the Bureau of Military Affairs at court. Yue Fei, who had spoken against the peace, was dismissed and in the autumn arrested on charges of plotting rebellion. Asked for proof, Qin Hui is said to have answered “mo xu you”, “perhaps there was”, a phrase that came to mean a trumped-up charge. On 27 January 1142 Yue Fei was killed in prison in Lin’an, and his son Yue Yun and his officer Zhang Xian were executed.
+      - Early in 1141 Wuzhu crossed the Huai again. A Song army under Yang Qizhong and Liu Qi defeated him at Zhegao, north of the Chao lake, in March, though the Jin took Haozhou before they withdrew. In the spring Gaozong and Qin Hui took the armies away from their great generals by promoting Han Shizhong, Zhang Jun and Yue Fei to the Bureau of Military Affairs at court. Yue Fei, who had spoken against the peace, was dismissed and in the autumn arrested on charges of plotting rebellion. Asked for proof, Qin Hui is said to have answered “mo xu you”, “perhaps there was”, a phrase that came to mean a trumped-up charge. On 27 January 1142 Yue Fei was killed in prison in Lin’an at the age of 38, and his son Yue Yun and his officer Zhang Xian were beheaded. His family was sent to the far south. Liu Yunsheng, a man without any office who wrote to the court that Yue Fei was innocent, was arrested and died in prison.
       - The peace was agreed in the 11th month of 1141 and ratified when a Jin envoy came to Lin’an on 11 October 1142. The border ran along the middle of the Huai River and in the west to the Dasan Pass; the Song gave up Tang and Deng prefectures and about half of Shang and Qin. The Song emperor called himself a vassal and was invested by the Jin emperor, and the Song paid 250,000 taels of silver and 250,000 bolts of silk a year. In return the Jin sent back Gaozong’s mother, the empress dowager Wei, with the coffin of Huizong; she left Wuguocheng on 1 May 1142 and reached Lin’an in September.
       - The peace held for almost twenty years and gave the Southern Song a long period of growth in the Yangtze valley and the south. Gaozong’s successor Xiaozong cleared Yue Fei’s name in 1162, and his tomb and temple by the West Lake in Hangzhou became a place of pilgrimage, with kneeling iron statues of Qin Hui, his wife and two of his associates before it.
     facts:

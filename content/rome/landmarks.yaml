@@ -32,7 +32,7 @@
    text: "Three of its columns have stood alone since at least the 15th century.", wiki: "Temple_of_Castor_and_Pollux,_Rome"}
 - {id: vesta, name: Temple of Vesta, at: [41.89169, 12.4862], turn: 90, rank: 2, evidence: excavated,
    shape: {kind: tholos, diameter: 14.5, height: 15, columns: 20},
-   phases: [[600 BCE, 500, whole], [500, 1549, ruin], [1930, now, ruin]], built: "an old sanctuary, its last building from about 191",
+   phases: [[600 BCE, 64, whole], [64, 66, ruin], [66, 500, whole], [500, 1549, ruin], [1930, now, ruin]], built: "an old sanctuary, burnt in the fire of 64 and rebuilt, its last building from about 191",
    text: "The Vestals kept the city’s fire burning here until 394. What stands was put together again in 1930.", wiki: Temple_of_Vesta}
 - {id: vestals, name: House of the Vestals, at: [41.89133, 12.48672], turn: 115, rank: 3, evidence: excavated,
    shape: {kind: court, width: 46, depth: 104, height: 12, porch: 9, ground: grass},
@@ -124,8 +124,8 @@
    shape: {kind: temple, width: 24, depth: 42, podium: 5, column: 14, front: 6}, phases: [[28 BCE, 363, whole]], built: "28 BCE",
    text: "Augustus built it beside his own house. It burnt down in 363.", wiki: Temple_of_Apollo_Palatinus}
 - {id: domus-tiberiana, name: Domus Tiberiana, at: [41.89027, 12.48615], turn: 42, rank: 3, evidence: excavated,
-   shape: {kind: palace, width: 120, depth: 150, height: 20, courts: 1, wing: 34, colour: brick}, phases: [[60, 700, whole], [700, 1550, ruin]],
-   built: "under Nero, on older houses", text: "The oldest of the palaces on the hill. The Farnese gardens were laid out over it in the 16th century.", wiki: Domus_Tiberiana}
+   shape: {kind: palace, width: 120, depth: 150, height: 20, courts: 1, wing: 34, colour: brick}, phases: [[60, 64, whole], [64, 66, ruin], [66, 700, whole], [700, 1550, ruin]],
+   built: "under Nero, on older houses, and again after the fire of 64", text: "The oldest of the palaces on the hill. The Farnese gardens were laid out over it in the 16th century.", wiki: Domus_Tiberiana}
 - {id: domus-flavia, name: Flavian Palace, at: [41.88881, 12.48661], turn: 42, rank: 1, evidence: excavated,
    shape: {kind: palace, width: 78, depth: 150, height: 26, courts: 1, wing: 24, colour: marble}, phases: [[92, 700, whole], [700, now, ruin]],
    built: "92", text: "The state rooms of the emperors, planned by the architect Rabirius. The word palace comes from the name of this hill.", wiki: Flavian_Palace}
@@ -274,6 +274,9 @@
    shape: {kind: rotunda, diameter: 25, height: 23, dome: 9}, phases: [[310, 1828, whole], [1828, now, ruin]], built: "early 4th century", text: "A hall with ten sides in a garden. Its dome fell in 1828.", wiki: Temple_of_Minerva_Medica_(nymphaeum)}
 - {id: porta-maggiore, name: Porta Maggiore, at: [41.89144, 12.51518], turn: 116, rank: 2, evidence: standing,
    shape: {kind: arch, width: 32, depth: 6.2, height: 24, openings: 3}, phases: [[52, now, whole]], built: "52", text: "Two aqueducts crossed two roads here. The arch became a gate of the city wall in the 270s.", wiki: Porta_Maggiore}
+- {id: porta-salaria, name: Porta Salaria, at: [41.9106, 12.4988], turn: 25, rank: 2, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 7, height: 12, tower: 7}, phases: [[275, 1871, whole], [1873, 1921, whole]], built: "about 275, strengthened about 400",
+   text: "The gate of the Salt Road, with one passage between two round towers. Alaric’s Goths came in here in 410. It was hit by guns in 1870, pulled down, rebuilt in 1873 and taken away for traffic in 1921.", wiki: Porta_Salaria}
 - {id: porta-san-sebastiano, name: Porta San Sebastiano, at: [41.87349, 12.50153], turn: 165, rank: 2, evidence: standing,
    shape: {kind: block, width: 33, depth: 17, height: 22, style: brick}, phases: [[275, now, whole]], built: "275, strengthened about 400", text: "The gate of the Appian Way, the largest one left in the Aurelian Walls.", wiki: Porta_San_Sebastiano}
 - {id: porta-san-paolo, name: Porta San Paolo, at: [41.87637, 12.4817], turn: 195, rank: 3, evidence: standing,
@@ -323,13 +326,13 @@
 - {id: lorenzo, name: Saint Lawrence Outside the Walls, at: [41.90255, 12.52095], turn: 256, rank: 3, evidence: standing,
    shape: {kind: church, width: 28, depth: 80, height: 18, brick: true, tower: {x: 17, y: -5, side: 6, height: 33}}, phases: [[580, now, whole]], built: "about 580 and 1216, restored after the bombs of 1943", text: "Two churches, joined back to back.", wiki: Basilica_of_Saint_Lawrence_outside_the_Walls}
 - {id: croce, name: Santa Croce in Gerusalemme, at: [41.88822, 12.51586], turn: 294, rank: 3, evidence: standing,
-   shape: {kind: church, width: 27, depth: 66, height: 21, tower: {x: 16, y: 18, side: 6, height: 40}}, phases: [[325, now, whole]], built: "about 325, its front 1744", text: "A hall of an imperial palace made into a church for relics from Jerusalem.", wiki: Santa_Croce_in_Gerusalemme}
+   shape: {kind: church, width: 27, depth: 66, height: 21, tower: {x: 16, y: 18, side: 6, height: 40}}, phases: [[325, 1144, whole, {kind: church, width: 27, depth: 66, height: 21, brick: true}], [1144, now, whole]], built: "about 325, its tower about 1144 and its front 1744", text: "A hall of an imperial palace made into a church for relics from Jerusalem.", wiki: Santa_Croce_in_Gerusalemme}
 - {id: stefano-rotondo, name: Santo Stefano Rotondo, at: [41.88466, 12.49673], turn: 320, rank: 3, evidence: standing,
    shape: {kind: rotunda, diameter: 23, height: 21, aisle: 10}, phases: [[470, now, whole]], built: "about 470", text: "The oldest round church in the city.", wiki: Santo_Stefano_al_Monte_Celio}
 - {id: clemente, name: San Clemente, at: [41.88932, 12.49757], turn: 103, rank: 3, evidence: standing,
    shape: {kind: church, width: 24, depth: 42, height: 15, atrium: 22}, phases: [[392, now, whole]], built: "before 392, this church about 1108", text: "A church on top of an older one, which stands on Roman houses and a room for the god Mithras.", wiki: Basilica_of_San_Clemente_al_Laterano}
 - {id: trastevere, name: Santa Maria in Trastevere, at: [41.88943, 12.46948], turn: 92, rank: 2, evidence: standing,
-   shape: {kind: church, width: 28, depth: 58, height: 18, transept: 36, tower: {x: 10, y: 27, side: 5.5, height: 36}}, phases: [[340, now, whole]], built: "about 340, rebuilt in about 1140", text: "One of the oldest churches of the city, with gold mosaics of the 12th century.", wiki: Santa_Maria_in_Trastevere}
+   shape: {kind: church, width: 28, depth: 58, height: 18, transept: 36, tower: {x: 10, y: 27, side: 5.5, height: 36}}, phases: [[340, 1140, whole, {kind: church, width: 28, depth: 58, height: 18, brick: true}], [1140, now, whole]], built: "about 340, rebuilt in about 1140", text: "One of the oldest churches of the city, with gold mosaics of the 12th century.", wiki: Santa_Maria_in_Trastevere}
 - {id: metella, name: Tomb of Caecilia Metella, at: [41.85218, 12.52087], turn: 60, rank: 2, evidence: standing,
    shape: {kind: rotunda, diameter: 29.5, height: 12, dome: 7}, phases: [[25 BCE, now, whole]], built: "about 25 BCE", text: "The best known tomb on the Appian Way. A family of barons made it the tower of a castle in 1303.", wiki: Tomb_of_Caecilia_Metella}
 - {id: maxentius-circus, name: Circus of Maxentius, at: [41.85469, 12.52243], turn: 93, rank: 2, evidence: excavated,

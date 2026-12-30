@@ -21,6 +21,7 @@ test('a voyage over land and a march over the sea are found, not their ends', ()
   const onLand = ([lon]) => lon > 10 && lon < 12;
   assert.equal(wrongGround([[8, 0], [14, 0]], 'sea', onLand).length, 1);
   assert.equal(wrongGround([[8, 0], [14, 0]], 'river', onLand).length, 0);
+  assert.equal(wrongGround([[8, 0], [14, 0]], 'air', onLand).length, 0);
   // A port a little inland at either end is no fault, but one far inland is.
   assert.equal(wrongGround([[10.05, 0], [8, 1], [10.05, 2]], 'sea', onLand).length, 0);
   assert.equal(wrongGround([[8, 0], [11.9, 0]], 'sea', onLand).length, 1);

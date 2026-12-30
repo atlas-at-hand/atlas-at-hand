@@ -2,18 +2,22 @@ id: mercenary-war
 name: Mercenary War
 start: "-241"
 end: "-237"
-tier: C
-summary: "The rising of Carthage’s unpaid mercenary army after the First Punic War, joined by the Libyan towns subject to Carthage, which brought the city close to ruin. About 20,000 mercenaries brought back from Sicily, Libyans, Iberians, Gauls and others, quarrelled over their pay and in 241 BCE took up arms under Spendius, a runaway Campanian slave, and Mathos, a Libyan; most of the Libyan countryside joined them, and they besieged Utica and Hippo Acra and cut off Carthage by land. After the failure of Hanno the Great, Hamilcar Barca took command, defeated the rebels at the river Bagradas and, about 238 BCE, trapped Spendius’s army in a pass called the Saw and destroyed it. Mathos was beaten near Leptis Minor in 237 BCE and executed in Carthage. Both sides committed atrocities. Rome stayed formally neutral but took Sardinia from Carthage in 238 or 237 BCE, when the mercenaries there asked for its protection."
+tier: B
+summary: "The rising of Carthage’s unpaid mercenary army after the First Punic War, joined by the Libyan towns subject to Carthage, which brought the city close to ruin. About 20,000 mercenaries brought back from Sicily, Libyans, Iberians, Gauls and others, quarrelled over their pay and in 241 BCE took up arms under Spendius, a runaway Campanian slave, and Mathos, a Libyan; most of the Libyan countryside joined them, and they besieged Utica and Hippo Acra and cut off Carthage by land. After the failure of Hanno the Great, Hamilcar Barca took command, defeated the rebels at the river Bagradas and, about 238 BCE, trapped Spendius’s army in a pass called the Saw and destroyed it. Mathos was beaten near Leptis Minor in 238 or 237 BCE and executed in Carthage. Both sides committed atrocities. Rome stayed formally neutral but took Sardinia from Carthage in 238 or 237 BCE, when the mercenaries there asked for its protection."
 countries: [tn]
 sides:
   - id: car
     name: Carthage
     polities: [carthage]
     ink: purple
+    moves: Carthaginian moves
+    success: Carthaginian success
   - id: mer
     name: Mercenaries and Libyans
     polities: [carthaginian-mercenaries]
     ink: orange
+    moves: Rebel moves
+    success: Rebel success
 notes:
   - The war is known almost only from Polybius (1.65–88), who calls it the “Truceless War”; it is the setting of Flaubert’s novel Salammbô.
 sources:
@@ -22,3 +26,209 @@ sources:
   - title: "Polybius, Histories, book 1, 65–88 (LacusCurtius)"
     url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/1*.html
   - title: "Dexter Hoyos, Truceless War: Carthage’s Fight for Survival, 241 to 237 BC (Brill, 2007)"
+  - title: "Polybius, Histories, translated by Evelyn S. Shuckburgh, book 1, 65–88 (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/44125
+  - title: "Battle of the Bagradas River (240 BC) (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_the_Bagradas_River_(240_BC)
+  - title: "Battle of the Saw (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_the_Saw
+  - title: "Siege of Tunis (238 BC) (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Siege_of_Tunis_(238_BC)
+steps:
+  - title: An unpaid army turns on Carthage
+    date: 241 – early 240 BCE
+    when: "-241"
+    borders: "-241"
+    countries: [tn]
+    body:
+      - "Carthage had just lost Sicily to Rome after 23 years of war. It brought home more than 20,000 hired soldiers, Libyans, Iberians, Gauls, Ligurians, Balearic slingers and Greeks, and sent them inland to Sicca because it could not pay them. When Hanno asked them to take less than they were owed, they marched to Tunis. Gisco, whom they trusted, came with money, but the talks broke down over the Libyans’ pay. Spendius, a runaway slave from Campania, and Mathos, a Libyan, had him seized."
+      - "Mathos sent word to the Libyan towns, and nearly all of them rose. During the war with Rome Carthage had taken half of the farmers’ harvest and doubled the taxes of the towns, and it had jailed those who could not pay. Polybius writes that the women gave up their jewellery to pay the soldiers. The rebels held Tunis and besieged Utica and Hippo, which had stayed loyal. Early in 240 Hanno broke into their camp at Utica with elephants, but they came back while his men rested, and drove him out."
+    facts:
+      - [Soldiers back from Sicily, "More than 20,000"]
+      - [Libyans who joined, "Up to 70,000 by Polybius’s figure"]
+      - [Hanno’s elephants, "About 100"]
+      - [Coins of the rebels, "Stamped “of the Libyans” in Greek"]
+    markers:
+      - kind: event
+        side: mer
+        name: Sicca
+        date: 241 BCE
+        text: The army waited here for its pay, in today’s El Kef.
+        lonlat: [8.71, 36.18]
+        lp: b
+      - kind: taken
+        side: mer
+        name: Tunis
+        date: 241 BCE
+        text: The mutineers camped here, within sight of Carthage.
+        lonlat: [10.17, 36.79]
+        lp: b
+      - kind: siege
+        side: mer
+        name: Utica
+        date: 241–240 BCE
+        text: Spendius besieged the city. Hanno came to its help and was beaten.
+        lonlat: [10.06, 37.06]
+        lp: l
+      - kind: siege
+        side: mer
+        name: Hippo
+        date: 241–240 BCE
+        text: Besieged at the same time, on the site of today’s Bizerte.
+        lonlat: [9.87, 37.27]
+        lp: l
+      - kind: capital
+        side: car
+        name: Carthage
+        date: 240 BCE
+        text: Cut off by land, but not by sea.
+        lonlat: [10.325, 36.853]
+        lp: r
+    arrows:
+      - side: mer
+        label: From Sicca to Tunis
+        phase: 1
+        via: [[8.73, 36.2], [9.2, 36.42], [9.7, 36.62], [10.12, 36.77]]
+      - side: mer
+        label: To Utica and Hippo
+        phase: 2
+        via: [[10.13, 36.82], [9.98, 36.95], [9.92, 37.1], [9.88, 37.23]]
+      - side: car
+        label: Hanno
+        phase: 3
+        via: [[10.31, 36.88], [10.2, 36.98], [10.09, 37.05]]
+  - title: Hamilcar breaks out, and the war without mercy
+    date: 240 – 239 BCE
+    when: "-240"
+    borders: "-240"
+    countries: [tn]
+    view:
+      center: [10.0, 36.92]
+      size: [120, 85]
+    body:
+      - "Hamilcar Barca, who had led the army in Sicily, took command of 10,000 men and 70 elephants. The rebels held the one bridge over the river Bagradas. He crossed at night over the sandbar that the wind threw up at the river’s mouth, and beat two rebel columns that hurried towards him. In the hills he was then surrounded, until the Numidian prince Naravas came over to him with 2,000 horsemen. He won again, and let the prisoners join him or go home."
+      - "The rebels’ leaders feared that this mildness would empty their ranks. They had Gisco and some 700 other prisoners mutilated and killed, and Hamilcar answered by having his prisoners trampled by elephants. From then on neither side spared anyone. Meanwhile the garrison of Sardinia rose too, and Utica and Hippo killed their Carthaginian soldiers and changed sides. The rebels besieged Carthage itself. Hiero of Syracuse sent food, and Rome let its merchants supply the city and forbade them to trade with the rebels."
+    facts:
+      - [Rebels at the Bagradas, "Up to 25,000"]
+      - [Their losses there, "6,000 killed and 2,000 captured"]
+      - [Lost in the battle in the hills, "10,000 killed and 4,000 captured by Polybius’s figure"]
+      - [Prisoners killed with Gisco, "About 700"]
+    markers:
+      - kind: battle
+        side: car
+        name: Bagradas
+        date: 240 BCE
+        text: Hamilcar turned an apparent retreat into an attack and beat Spendius.
+        lonlat: [10.1, 36.94]
+        lp: l
+      - kind: battle
+        side: car
+        name: Naravas joins Hamilcar (approximate)
+        date: 240 BCE
+        text: The Numidian horsemen decided the battle. Its place is not known.
+        lonlat: [9.72, 36.72]
+        lp: l
+      - kind: taken
+        side: mer
+        name: Utica and Hippo
+        date: 239 BCE
+        text: Both cities went over to the rebels.
+        lonlat: [10.06, 37.06]
+        lp: t
+      - kind: siege
+        side: mer
+        name: Carthage
+        date: 239–238 BCE
+        text: The rebels cut the city off by land. Food came by sea.
+        lonlat: [10.325, 36.853]
+        lp: r
+    arrows:
+      - side: car
+        label: Hamilcar
+        phase: 1
+        via: [[10.31, 36.88], [10.26, 36.96], [10.2, 37.0], [10.11, 36.95]]
+      - side: mer
+        label: Spendius
+        phase: 1
+        via: [[10.05, 37.03], [10.02, 36.99], [10.07, 36.95]]
+      - side: car
+        label: Into the hills
+        phase: 2
+        via: [[10.07, 36.92], [9.92, 36.84], [9.76, 36.74]]
+      - side: mer
+        label: Mathos
+        phase: 3
+        via: [[9.84, 37.12], [9.93, 37.0], [10.06, 36.87], [10.25, 36.85]]
+  - title: The Saw, Tunis and Leptis
+    date: 238 – 237 BCE
+    when: "-238"
+    borders: "-238"
+    countries: [tn]
+    body:
+      - "Hamilcar’s horsemen cut the rebels’ supplies, and they had to give up the siege. Spendius took a large army into the hills to wear Hamilcar down, but was shut in at a place called the Saw. His men starved, and Polybius writes that they ate their prisoners and slaves. Their leaders went to ask for terms and were kept as hostages. The army, which knew nothing of the terms, took up arms and was destroyed."
+      - "Hamilcar had Spendius crucified in front of Tunis. Mathos broke out, caught the general Hannibal and hung him on the same cross. Hanno and Hamilcar, who were rivals, then made peace and took every citizen who could bear arms to Leptis Minor, where they beat the last rebel army. Mathos was led through Carthage and tortured to death. Utica and Hippo held out a little longer, because they had killed Carthaginians and expected no mercy."
+    facts:
+      - [Trapped at the Saw, "40,000 or 50,000, as the accounts are read"]
+      - [Killed there, "More than 40,000 by Polybius’s figure"]
+      - [Last battle, "Late 238 or 237 BCE"]
+      - [Rebels at Leptis, "Perhaps 30,000"]
+    markers:
+      - kind: battle
+        side: car
+        name: The Saw (approximate)
+        date: 238 BCE
+        text: The rebels starved in a ring of trenches and were then cut down. Its place is not known.
+        lonlat: [10.05, 36.38]
+        lp: l
+      - kind: siege
+        side: mer
+        name: Tunis
+        date: 238 BCE
+        text: Mathos broke through one of the two camps that besieged him.
+        lonlat: [10.17, 36.79]
+        lp: l
+      - kind: battle
+        side: car
+        name: Leptis Minor
+        date: 238 or 237 BCE
+        text: The last rebel army was beaten near the city, by today’s Lamta.
+        lonlat: [10.87, 35.67]
+        lp: b
+      - kind: taken
+        side: car
+        name: Utica and Hippo
+        date: 238 or 237 BCE
+        text: The two cities surrendered last.
+        lonlat: [10.06, 37.06]
+        lp: l
+    arrows:
+      - side: mer
+        label: Spendius
+        phase: 1
+        via: [[10.15, 36.74], [10.02, 36.6], [10.03, 36.44]]
+      - side: car
+        label: Hamilcar
+        phase: 2
+        via: [[10.1, 36.42], [10.24, 36.56], [10.2, 36.73]]
+      - side: mer
+        label: Mathos
+        phase: 3
+        via: [[10.22, 36.77], [10.5, 36.45], [10.62, 36.0], [10.84, 35.72]]
+      - side: car
+        label: Hanno and Hamilcar
+        phase: 3
+        via: [[10.35, 36.82], [10.75, 36.5], [10.78, 36.05], [10.92, 35.75]]
+outcome:
+  title: Carthage survives and loses Sardinia
+  # Sardinia went to Rome, which is not a side in this war
+  land: false
+  countries: [tn, it]
+  body:
+    - "Polybius gives the war three years and four months. The Libyan towns came back under Carthage, and what they had to pay is not recorded. Tens of thousands of soldiers and farmers were dead. The only long account is by Polybius, a Greek who wrote about a century later and disliked hired soldiers, and nothing survives from the rebels themselves except their coins."
+    - "Rome had refused the mutineers of Sardinia in 240, but in 238 or 237 it accepted their call and took the island. When Carthage protested, Rome called its fleet an act of war and asked for 1,200 talents more. Polybius thought this was unjust and the main cause of the next war. Hamilcar left for Spain to win new land and silver, and took his young son Hannibal with him."
+  facts:
+    - [Result, "Carthage put down the rising"]
+    - [Land, "Libya was held; Sardinia and Corsica were lost to Rome"]
+    - [Length, "3 years and 4 months, by Polybius"]
+    - [Dead, "Tens of thousands (an estimate from Polybius’s figures)"]
+    - [Extra payment to Rome, "1,200 talents of silver"]
