@@ -1,0 +1,469 @@
+id: gustav-iii-1792
+name: The murder of Gustav III
+kind: event
+city: stockholm
+streets: true
+summary: >-
+  Late on 16 March 1792 King Gustav III of Sweden goes to a masked ball in the opera house that he built. He has just read a letter
+  that warns him. In the crowd on the stage a former officer, Jacob Johan Anckarström, shoots him in the back. Nobles who hate the
+  king’s power are behind it. The king lives for thirteen days. Anckarström alone pays with his life.
+start: 1792-03-16T14:00
+end: 1792-05-14T14:00
+view: {center: [18.0705, 59.3285], height: 1200, tilt: 48, heading: 0}
+sides:
+  - {id: king, name: "The king and his court", ink: blue}
+  - {id: plot, name: The conspirators, ink: red}
+  - {id: people, name: "Guests and townspeople", ink: teal}
+  - {id: police, name: Police and soldiers, ink: navy}
+
+passages:   # inside the opera house and the palace, whose rooms and doors the 3D city lacks
+  - [[18.06990, 59.32972], [18.07066, 59.32966], [18.07090, 59.32972]]
+  - [[18.06980, 59.32960], [18.07024, 59.32961], [18.07100, 59.32961]]
+  - [[18.07014, 59.32955], [18.07042, 59.32949], [18.07090, 59.32951]]
+  - [[18.07024, 59.32972], [18.07024, 59.32951]]
+  - [[18.07044, 59.32972], [18.07044, 59.32948]]
+  - [[18.07068, 59.32972], [18.07068, 59.32948]]
+  - [[18.07082, 59.32972], [18.07082, 59.32950]]
+  - [[18.07059, 59.32653], [18.07092, 59.32664], [18.07057, 59.32691], [18.07090, 59.32709], [18.07112, 59.32719], [18.07130, 59.32726]]
+places:
+  - {name: Pechlin’s house, at: [18.07680, 59.32922], text: "Probably here, on Blasieholmen. The house was pulled down in 1911."}
+  - {name: Anckarström’s rooms, at: [18.06170, 59.33440], text: "He rents a room in a house on the courtyard, at today’s Gamla Brogatan 21."}
+  - {name: The state bedchamber, at: [18.07112, 59.32719], text: "In the palace. The spot shown is estimated."}
+  - {name: The prison Smedjegården, at: [18.05583, 59.33611]}
+  - {name: Riddarhustorget, at: [18.06560, 59.32580], text: "The square before the House of Nobility."}
+  - {name: Hötorget, at: [18.06300, 59.33485]}
+  - {name: Nytorget, at: [18.08260, 59.31440]}
+  - {name: The gallows hill, at: [18.09167, 59.29886], text: "The place of execution beyond the south gate, in today’s Hammarbyhöjden."}
+
+units:
+  - id: guests
+    side: people
+    name: The guests in masks
+    type: crowd
+    track:
+      - {t: 1792-03-16T22:30, at: [18.07075, 59.32960], frontage_m: 18, depth_m: 20, facing: 90, indoors: true, note: "The ball opens. Whoever buys a ticket may come.", told: ["at half past ten in the evening (the notice in the newspaper)", "22:30"]}
+      - {t: 1792-03-17T03:30, at: [18.07075, 59.32960], frontage_m: 18, depth_m: 20, facing: 90, indoors: true, state: gone, note: "The last of them have given their names and may go."}
+  - id: coach
+    side: king
+    name: The king’s coach
+    type: baggage
+    track:
+      - {t: 1792-03-16T22:15, at: [18.06980, 59.32960], frontage_m: 4, depth_m: 8, facing: 180, note: "It waits before the opera house."}
+      - {t: 1792-03-17T01:00, at: [18.06980, 59.32960], frontage_m: 4, depth_m: 8, facing: 180, state: moving, note: "It drives at a walk, with guards on foot around it. Each jolt hurts the king."}
+      - {t: 1792-03-17T01:15, at: [18.07059, 59.32653], frontage_m: 4, depth_m: 8, state: formed}
+      - {t: 1792-03-17T01:40, at: [18.07059, 59.32653], frontage_m: 4, depth_m: 8, state: gone}
+  - id: soldiers
+    side: police
+    name: Soldiers in the theatre
+    type: infantry
+    track:
+      - {t: 1792-03-17T00:20, at: [18.07055, 59.32960], frontage_m: 16, depth_m: 3, facing: 90, indoors: true, note: "They march in with fixed bayonets and form a ring around the guests."}
+      - {t: 1792-03-17T03:30, at: [18.07055, 59.32960], frontage_m: 16, depth_m: 3, facing: 90, indoors: true, state: gone}
+  - id: crowd-riddarhus
+    side: people
+    name: The crowd at Riddarhustorget
+    type: crowd
+    track:
+      - {t: 1792-04-19T10:00, at: [18.06590, 59.32562], frontage_m: 40, depth_m: 24, facing: 300, note: "The people cheer at each stroke and shout “Good! Hit well!” They collect money for the man with the rods."}
+      - {t: 1792-04-19T13:00, at: [18.06590, 59.32562], frontage_m: 40, depth_m: 24, state: gone}
+  - id: crowd-gallows
+    side: people
+    name: The crowd at the gallows hill
+    type: crowd
+    track:
+      - {t: 1792-04-27T09:30, at: [18.09130, 59.29915], frontage_m: 80, depth_m: 30, facing: 150}
+      - {t: 1792-04-27T12:30, at: [18.09130, 59.29915], frontage_m: 80, depth_m: 30, state: gone}
+  - id: ring-gallows
+    side: police
+    name: The foot guards
+    type: infantry
+    strength: 400
+    track:
+      - {t: 1792-04-27T09:30, at: [18.09160, 59.29895], frontage_m: 60, depth_m: 3, facing: 150, note: "They stand in a ring around the scaffold. It is the regiment in which Anckarström once served."}
+      - {t: 1792-04-27T12:30, at: [18.09160, 59.29895], frontage_m: 60, depth_m: 3, state: gone}
+  - id: cart
+    side: police
+    name: The executioner’s cart and its guard
+    type: baggage
+    track:
+      - {t: 1792-04-27T08:55, at: [18.05583, 59.33590], frontage_m: 4, depth_m: 12, facing: 160}
+      - {t: 1792-04-27T09:00, at: [18.05583, 59.33590], frontage_m: 4, depth_m: 12, state: moving, note: "Two hundred men of the guards go with it through the town.", told: ["at nine o’clock (Gjörwell)", "09:00"]}
+      - {t: 1792-04-27T10:40, at: [18.09150, 59.29900], frontage_m: 4, depth_m: 12, state: formed, note: "The hour is an estimate."}
+      - {t: 1792-04-27T12:30, at: [18.09150, 59.29900], frontage_m: 4, depth_m: 12, state: gone}
+  - id: funeral
+    side: king
+    name: The funeral
+    type: crowd
+    track:
+      - {t: 1792-05-14T13:00, at: [18.06445, 59.32467], frontage_m: 14, depth_m: 30, facing: 90, indoors: true, note: "Hundreds of candles burn in the church. An orchestra and choir of about a hundred perform music by Joseph Martin Kraus. The hour is an estimate."}
+      - {t: 1792-05-14T14:00, at: [18.06445, 59.32467], frontage_m: 14, depth_m: 30, facing: 90, indoors: true}
+
+people:
+  - id: gustav
+    name: Gustav III
+    role: King of Sweden
+    side: king
+    track:
+      - {t: 1792-03-16T20:00, at: [18.07280, 59.32625], indoors: true, told: ["at eight (Svenskt biografiskt handlexikon)", "20:00"]}
+      - {t: 1792-03-16T22:00, at: [18.07280, 59.32625], indoors: true}
+      - {t: 1792-03-16T22:15, at: [18.07022, 59.32960], indoors: true}
+      - {t: 1792-03-16T23:25, at: [18.07022, 59.32960], indoors: true}
+      - {t: 1792-03-16T23:27, at: [18.07036, 59.32960], indoors: true}
+      - {t: 1792-03-16T23:43, at: [18.07036, 59.32960], indoors: true}
+      - {t: 1792-03-16T23:45, at: [18.07080, 59.32964], indoors: true}
+      - {t: 1792-03-16T23:52, at: [18.07042, 59.32950], indoors: true}
+      - {t: 1792-03-16T23:56, at: [18.07070, 59.32951], indoors: true}
+      - {t: 1792-03-17T00:04, at: [18.07070, 59.32951], indoors: true}
+      - {t: 1792-03-17T00:08, at: [18.07024, 59.32962], indoors: true}
+      - {t: 1792-03-17T00:55, at: [18.07024, 59.32962], indoors: true}
+      - {t: 1792-03-17T01:00, with: coach}
+      - {t: 1792-03-17T01:20, at: [18.07059, 59.32653]}
+      - {t: 1792-03-17T01:26, at: [18.07112, 59.32719], indoors: true}
+      - {t: 1792-03-29T10:55, at: [18.07112, 59.32719], indoors: true}
+    events:
+      - {t: 1792-03-16T20:05, kind: arrives, text: "He has come in from his country house at Haga and sees two French comedies in the court theatre by the palace."}
+      - {t: 1792-03-16T23:00, kind: action, text: "He reads a letter in French, without a name. Somebody begs him to put off “this cursed ball”. He puts it in his pocket."}
+      - {t: 1792-03-16T23:42, kind: action, text: "He has stood for nearly a quarter of an hour in the lit oval window over the hall. “That would have been the time to shoot,” he says. “Come, let us go down.”"}
+      - {t: 1792-03-16T23:46, kind: action, text: "He comes down to the stage in a black silk cloak, a hat and a small white mask. The stars of his orders show on his chest.", told: ["about a quarter to twelve (von Essen)", "23:40", "23:50"]}
+      - {t: 1792-03-16T23:57, kind: wounded, text: "Shot in the back above the left hip. He cries: “Aj, aj, je suis blessé!” Everybody at court speaks French."}
+      - {t: 1792-03-17T00:25, kind: action, text: "To his friend Armfelt he says: “Would you ever have believed that I would be wounded from behind?”"}
+      - {t: 1792-03-17T01:22, kind: action, text: "He is carried up the palace stairs in a chair, and greets and thanks the people around him."}
+      - {t: 1792-03-19T12:00, kind: action, text: "He is told that a plot has been found. He does not want to know the names."}
+      - {t: 1792-03-29T10:55, kind: killed, text: "He dies of his wound, 46 years old. The hour is an estimate."}
+  - id: essen
+    name: Hans Henric von Essen
+    role: The king’s equerry
+    side: king
+    track:
+      - {t: 1792-03-16T22:20, at: [18.07026, 59.32956], indoors: true}
+      - {t: 1792-03-16T23:25, at: [18.07026, 59.32956], indoors: true}
+      - {t: 1792-03-16T23:27, at: [18.07038, 59.32957], indoors: true}
+      - {t: 1792-03-16T23:43, at: [18.07038, 59.32957], indoors: true}
+      - {t: 1792-03-16T23:45, at: [18.07080, 59.32961], indoors: true}
+      - {t: 1792-03-16T23:52, at: [18.07044, 59.32948], indoors: true}
+      - {t: 1792-03-16T23:56, at: [18.07073, 59.32953], indoors: true}
+      - {t: 1792-03-17T00:04, at: [18.07073, 59.32953], indoors: true}
+      - {t: 1792-03-17T00:08, at: [18.07027, 59.32960], indoors: true}
+      - {t: 1792-03-17T00:55, at: [18.07027, 59.32960], indoors: true}
+    events:
+      - {t: 1792-03-16T23:15, kind: action, text: "The king shows him the letter. He begs him to stay upstairs, or at least to put on a coat of mail."}
+      - {t: 1792-03-16T23:58, kind: action, text: "He leads the king to a bench, puts out the glowing cloth with his hand and shouts that the doors must be shut."}
+      - {t: 1792-03-17T00:55, kind: leaves}
+  - id: tigerstedt
+    name: Carl Magnus Tigerstedt
+    role: Page
+    side: king
+    track:
+      - {t: 1792-03-16T22:55, at: [18.07014, 59.32955], indoors: true}
+      - {t: 1792-03-16T23:05, at: [18.07014, 59.32955], indoors: true}
+    events:
+      - {t: 1792-03-16T22:58, kind: action, text: "He brings a letter to the table. A confectioner’s errand boy has handed it in."}
+      - {t: 1792-03-16T23:05, kind: leaves}
+  - id: anckarstrom
+    name: Jacob Johan Anckarström
+    role: Former officer, 29 years old
+    side: plot
+    track:
+      - {t: 1792-03-16T17:00, at: [18.06170, 59.33440], indoors: true}
+      - {t: 1792-03-16T22:30, at: [18.06170, 59.33440], indoors: true}
+      - {t: 1792-03-16T22:47, at: [18.06995, 59.32972]}
+      - {t: 1792-03-16T22:50, at: [18.07062, 59.32966], indoors: true}
+      - {t: 1792-03-16T23:46, at: [18.07062, 59.32966], indoors: true}
+      - {t: 1792-03-16T23:56, at: [18.07066, 59.32949], indoors: true}
+      - {t: 1792-03-17T00:06, at: [18.07066, 59.32949], indoors: true}
+      - {t: 1792-03-17T00:12, at: [18.07052, 59.32970], indoors: true}
+      - {t: 1792-03-17T02:30, at: [18.07052, 59.32970], indoors: true}
+      - {t: 1792-03-17T02:33, at: [18.06995, 59.32972]}
+      - {t: 1792-03-17T02:52, at: [18.06170, 59.33440], indoors: true}
+      - {t: 1792-03-17T10:45, at: [18.06170, 59.33440], indoors: true}
+      - {t: 1792-04-19T10:00, at: [18.06562, 59.32574]}
+      - {t: 1792-04-19T12:30, at: [18.06562, 59.32574]}
+      - {t: 1792-04-25T10:00, at: [18.05583, 59.33611], indoors: true}
+      - {t: 1792-04-25T12:00, at: [18.05583, 59.33611], indoors: true}
+      - {t: 1792-04-27T09:00, with: cart}
+      - {t: 1792-04-27T10:45, at: [18.09167, 59.29886]}
+      - {t: 1792-04-27T11:15, at: [18.09167, 59.29886]}
+    events:
+      - {t: 1792-03-16T17:30, kind: action, text: "He loads two pistols with balls, shot and tacks, and files a barb on a butcher’s knife."}
+      - {t: 1792-03-16T22:32, kind: action, text: "He and Horn have put on black cloaks and white masks in his room. They walk to the opera."}
+      - {t: 1792-03-16T23:57, kind: action, text: "He gets behind the king, takes the pistol from his breast pocket, holds it to the king’s back and fires. He is astonished that the king does not fall, and drops the pistol and the knife."}
+      - {t: 1792-03-17T00:02, kind: action, text: "He shouts that there is a fire, wants to get out and cannot. He leaves the second pistol above the stairs."}
+      - {t: 1792-03-17T02:28, kind: action, text: "He takes off his mask and jokes with the chief of police: “Surely you do not suspect me?” “Certainly not,” says Liljensparre."}
+      - {t: 1792-03-17T10:30, kind: captured, text: "He is arrested at home and confesses at the first hearing. For days he says that he acted alone. The hour is an estimate."}
+      - {t: 1792-03-17T10:45, kind: leaves}
+      - {t: 1792-04-19T10:05, kind: action, text: "He stands for two hours in an iron collar before the House of Nobility and is then beaten with rods. The hour is an estimate."}
+      - {t: 1792-04-19T12:30, kind: leaves}
+      - {t: 1792-04-25T11:00, kind: action, text: "His wife is let in to him for half an hour."}
+      - {t: 1792-04-25T12:00, kind: leaves}
+      - {t: 1792-04-27T11:15, kind: killed, text: "Beheaded by the executioner Jonas Bergman. His last words are a prayer. The hour is an estimate."}
+      - {t: 1792-04-27T12:30, kind: leaves}
+  - id: horn
+    name: Claes Fredrik Horn
+    role: Count
+    side: plot
+    track:
+      - {t: 1792-03-16T22:20, at: [18.06176, 59.33436], indoors: true}
+      - {t: 1792-03-16T22:30, at: [18.06176, 59.33436], indoors: true}
+      - {t: 1792-03-16T22:47, at: [18.06992, 59.32968]}
+      - {t: 1792-03-16T22:50, at: [18.07066, 59.32963], indoors: true}
+      - {t: 1792-03-17T00:14, at: [18.07066, 59.32963], indoors: true}
+      - {t: 1792-03-17T00:17, at: [18.06992, 59.32968]}
+    events:
+      - {t: 1792-03-17T00:14, kind: action, text: "He asks a guard to let him out. The adjutant Klingspor, who suspects nothing, allows it."}
+      - {t: 1792-03-17T00:17, kind: leaves}
+    later: "The pistols were his. He confessed, was condemned to death, and was sent out of the country for life instead."
+  - id: ribbing
+    name: Adolph Ribbing
+    role: Count, former officer
+    side: plot
+    track:
+      - {t: 1792-03-16T23:00, at: [18.07090, 59.32972], indoors: true}
+      - {t: 1792-03-17T02:00, at: [18.07090, 59.32972], indoors: true}
+    events:
+      - {t: 1792-03-16T23:02, kind: arrives, text: "He once fought a duel with von Essen, whom the king had helped to marry the woman Ribbing loved."}
+      - {t: 1792-03-17T02:00, kind: leaves}
+    later: "He too was banished. He lived in France and never regretted the murder."
+  - id: pechlin
+    name: Carl Fredrik Pechlin
+    role: General, 71 years old
+    side: plot
+    track:
+      - {t: 1792-03-16T14:00, at: [18.07680, 59.32922], indoors: true}
+      - {t: 1792-03-17T12:00, at: [18.07680, 59.32922], indoors: true}
+    events:
+      - {t: 1792-03-16T14:10, kind: action, text: "He has guests to dinner and talks of what must happen once the king is out of the way."}
+      - {t: 1792-03-17T12:00, kind: leaves}
+    later: "He never confessed. He was locked up to make him confess, first at Karlsten and then in the fortress of Varberg, and died there in 1796."
+  - id: lilliehorn
+    name: Carl Pontus Lilliehorn
+    role: Lieutenant colonel of the guards
+    side: plot
+    track:
+      - {t: 1792-03-17T09:00, at: [18.07090, 59.32709], indoors: true}
+      - {t: 1792-03-17T09:20, at: [18.07090, 59.32709], indoors: true}
+    events:
+      - {t: 1792-03-17T09:05, kind: action, text: "He kisses the hand of the wounded king and curses the villain who did it. It was he who wrote the letter. His mother was the king’s wet nurse. The day and hour are estimates."}
+      - {t: 1792-03-17T09:20, kind: leaves}
+    later: "The errand boy led the police to him. He named many others, was banished and became a teacher in Germany."
+  - id: pollet
+    name: Carl Fredrik Pollet
+    role: Captain
+    side: people
+    track:
+      - {t: 1792-03-16T23:50, at: [18.07046, 59.32951], indoors: true}
+      - {t: 1792-03-16T23:52, at: [18.07046, 59.32951], indoors: true}
+      - {t: 1792-03-16T23:56, at: [18.07067, 59.32952], indoors: true}
+      - {t: 1792-03-17T00:30, at: [18.07067, 59.32952], indoors: true}
+    events:
+      - {t: 1792-03-16T23:52, kind: action, text: "He is on his way home when the king stops him for a talk. So he walks back with him, half a step behind."}
+      - {t: 1792-03-16T23:57, kind: action, text: "The shot passes close by his side. He shouts for the doors to be shut and runs to the entrance."}
+      - {t: 1792-03-17T00:30, kind: leaves}
+  - id: ornberg
+    name: Örnberg
+    role: Trumpeter in the court orchestra
+    side: people
+    track:
+      - {t: 1792-03-16T22:35, at: [18.07058, 59.32958], indoors: true}
+      - {t: 1792-03-17T02:30, at: [18.07058, 59.32958], indoors: true}
+    events:
+      - {t: 1792-03-16T23:56, kind: action, text: "From his seat he sees men in black cloaks and white masks close around the king."}
+      - {t: 1792-03-17T00:40, kind: action, text: "A mask asks him what the man who fired looked like. “Very much like you, sir.” The stranger offers him money for a drink. He turns his back."}
+      - {t: 1792-03-17T02:30, kind: leaves}
+  - id: gjorwell
+    name: Mrs Gjörwell
+    role: The librarian’s wife, a guest
+    side: people
+    track:
+      - {t: 1792-03-16T22:45, at: [18.07084, 59.32954], indoors: true}
+      - {t: 1792-03-17T02:15, at: [18.07084, 59.32954], indoors: true}
+    events:
+      - {t: 1792-03-16T23:20, kind: action, text: "She likes to laugh, but tonight she cannot cheer anybody up. She finds “a gloomy and threatening silence” among the masks."}
+      - {t: 1792-03-17T02:15, kind: leaves}
+  - id: liljensparre
+    name: Nils Henric Liljensparre
+    role: Chief of police
+    side: police
+    track:
+      - {t: 1792-03-17T00:20, at: [18.07068, 59.32960], indoors: true}
+      - {t: 1792-03-17T03:30, at: [18.07068, 59.32960], indoors: true}
+    events:
+      - {t: 1792-03-17T00:30, kind: action, text: "He sits at a table in the middle of the hall. Two pistols and a knife lie on it. One by one the guests take off their masks and give their names."}
+      - {t: 1792-03-17T03:30, kind: leaves}
+      - {t: 1792-03-17T08:30, kind: action, text: "He calls in all the gunsmiths of the town. One of them knows the pistols. He mended them for Captain Anckarström two weeks ago."}
+  - id: armfelt
+    name: Gustaf Mauritz Armfelt
+    role: The king’s friend
+    side: king
+    track:
+      - {t: 1792-03-17T00:20, at: [18.07028, 59.32964], indoors: true}
+      - {t: 1792-03-17T00:55, at: [18.07028, 59.32964], indoors: true}
+      - {t: 1792-03-17T09:00, at: [18.07122, 59.32722], indoors: true}
+      - {t: 1792-03-29T11:30, at: [18.07122, 59.32722], indoors: true}
+      - {t: 1792-05-14T13:00, at: [18.06430, 59.32464], indoors: true}
+      - {t: 1792-05-14T14:00, at: [18.06430, 59.32464], indoors: true}
+    events:
+      - {t: 1792-03-17T00:21, kind: arrives, text: "He comes late to the ball and hears the news at the door. His knees give way."}
+      - {t: 1792-03-17T00:55, kind: leaves}
+      - {t: 1792-03-17T10:00, kind: action, text: "He holds the king’s hand while the surgeon looks for the bullets."}
+      - {t: 1792-03-29T11:30, kind: leaves}
+  - id: theel
+    name: Theel
+    role: The king’s surgeon
+    side: king
+    track:
+      - {t: 1792-03-17T09:50, at: [18.07102, 59.32714], indoors: true}
+      - {t: 1792-03-29T11:30, at: [18.07102, 59.32714], indoors: true}
+    events:
+      - {t: 1792-03-17T10:05, kind: action, text: "He can take out only a few small tacks. The two balls sit too deep. The hour is an estimate."}
+      - {t: 1792-03-29T11:30, kind: leaves}
+  - id: sofia-magdalena
+    name: Sofia Magdalena
+    role: The queen
+    side: king
+    track:
+      - {t: 1792-03-17T02:00, at: [18.07130, 59.32726], indoors: true}
+      - {t: 1792-03-17T02:30, at: [18.07130, 59.32726], indoors: true}
+      - {t: 1792-03-29T10:45, at: [18.07130, 59.32726], indoors: true}
+      - {t: 1792-03-29T11:15, at: [18.07130, 59.32726], indoors: true}
+    events:
+      - {t: 1792-03-17T02:05, kind: action, text: "Armfelt has brought her to the bed. She takes her husband’s hand between hers: “So hateful! How cruel and low!” The hour is an estimate."}
+      - {t: 1792-03-17T02:30, kind: leaves}
+      - {t: 1792-03-29T10:50, kind: action, text: "She tries to get in to her dying husband. His brother Duke Karl goes down on his knees to stop her."}
+      - {t: 1792-03-29T11:15, kind: leaves}
+  - id: gustaviana
+    name: Gustaviana Löwen
+    role: Anckarström’s wife
+    side: people
+    track:
+      - {t: 1792-04-25T11:00, at: [18.05588, 59.33608], indoors: true, told: ["on Wednesday before noon (Gjörwell)", "08:00", "12:00"]}
+      - {t: 1792-04-25T11:30, at: [18.05588, 59.33608], indoors: true}
+    events:
+      - {t: 1792-04-25T11:05, kind: action, text: "She throws herself on him and hides her face. “Look up, look at me, my Stava,” he says. They talk of the children, who may keep what he owned."}
+      - {t: 1792-04-25T11:30, kind: leaves}
+    later: "She and the children took the name Löwenström. The family gave money for a hospital, which kept that name."
+
+moments:
+  - t: 1792-03-16T14:00
+    title: Dinner at the old general’s
+    view: {center: [18.0735, 59.3292], height: 850, tilt: 48, heading: 0}
+    body:
+      - "It is Friday. Twenty years ago Gustav III took power from the parties of the parliament. Three years ago he took more, by a law that let commoners buy the land and hold most of the posts that had been for nobles alone. He also began a war with Russia without asking anybody. Many nobles call him a tyrant."
+      - "At General Pechlin’s table some of them talk about a new constitution. Three younger men go further. Count Ribbing, Count Horn and the former officer Anckarström agreed yesterday on Horn’s estate that the king shall die tonight. Anckarström has tried before, at the theatre and at two other balls."
+    facts: [["Anckarström’s grudge", "a charge of spying and sedition in 1790, never proved"], ["The commoners", "gained by the same laws that the nobles hated"]]
+    doubt: "All dates here are of our own calendar, which Sweden has used since 1753. Who sat at Pechlin’s table that day is known only from hearings, and he denied it all."
+  - t: 1792-03-16T22:55
+    title: A letter at supper
+    view: {center: [18.0702, 59.3295], height: 360, tilt: 50, heading: 60}
+    body:
+      - "Nine hours later the king has supper with five men of his court in his rooms in the opera house. Below them the ball has begun. A page brings a letter in French, without a name."
+      - "“Robbers do not love lanterns,” it says. “Nothing serves murder better than night and disguise.” The writer begs him to put off the ball. He admits that he dislikes the king’s rule. The king has had many such warnings. “Shall they believe that I am afraid?” he asks."
+    facts: [["At the table", "von Essen, Löwenhielm, de Besche, Borgenstierna and Stiernblad"]]
+    doubt: "The writer was Lilliehorn, who was in the plot himself. Some said that his conscience moved him, others that he wanted to be safe whatever happened. The hour of the supper is an estimate."
+  - t: 1792-03-16T23:27
+    title: The oval window
+    view: {center: [18.0704, 59.3295], height: 320, tilt: 48, heading: 50}
+    body:
+      - "Half an hour later the king stands in a window above the hall, where everybody can see him. Nothing happens. He takes von Essen’s arm and goes down the small stairs to the stage, which is one floor with the hall tonight."
+      - "“The letter must have lied,” he says. There are too few people here for a murder, he thinks. They walk once around, look into the foyer, and meet Captain Pollet on the stairs. When they come back, the crowd between the wings has grown."
+    facts: [["At the ball", "anybody with a ticket and a mask"]]
+    doubt: "What the king said about the letter is in the diary of his sister-in-law Hedvig Elisabet Charlotta, who was not there."
+  - t: 1792-03-16T23:55
+    title: The shot
+    view: {center: [18.0707, 59.3295], height: 260, tilt: 46, heading: 40}
+    body:
+      - "Ten minutes have passed since he came down. Von Essen goes in front to make room. The king turns his head to talk to Pollet. Men in black cloaks and white masks are all around. Anckarström gets behind him, holds a pistol to his back and fires."
+      - "The noise is dull, and the music plays on. The king is still standing. His cloak glows where the shot went in. Somebody shouts that the house is on fire, and people push to the doors. Von Essen and Pollet call out to shut them."
+    facts: [["In the pistol", "two balls, shot and tacks"], ["The wound", "above the left hip, near the spine"]]
+    doubt: "Von Essen says that they came down about a quarter to twelve. A newspaper puts the shot itself at that time. Others put it after midnight. “Bonsoir, beau masque”, good evening, fair mask, is what a conspirator is said to have called. The hearings do not have it. A book of 1792 has “god natt, mask”."
+  - t: 1792-03-17T00:15
+    title: Take off your masks
+    view: {center: [18.0703, 59.3295], height: 360, tilt: 50, heading: 40}
+    body:
+      - "Twenty minutes later the king lies on a sofa upstairs, awake and talking. Twelve to twenty people got out before the doors were shut. Soldiers stand around the rest. Horn talks his way out. The others wait."
+      - "Chief of police Liljensparre writes down every name. The conspirators had counted on a dead king and wild confusion, in which they would seize power. Nothing of the kind happens. Each of them now thinks only of himself. Anckarström walks up and down, tired out, and is let go like all the others."
+    facts: [["On the floor", "two pistols and a knife with a barb"]]
+    doubt: "The hours of this night are estimates from here on."
+  - t: 1792-03-17T01:00
+    title: Home at a walk
+    view: {center: [18.0700, 59.3283], height: 620, tilt: 48, heading: 180}
+    body:
+      - "An hour after the shot the king is carried down to his coach. It crosses the wooden bridges to the palace at walking pace. Guards go beside it."
+      - "At the palace he is carried up in a chair. “I am like the pope himself,” he jokes. “They carry me in procession.” The town gates are guarded, and patrols go through the streets."
+    facts: [["The way", "about 350 metres, as the map shows it"]]
+    doubt: "One book has him carried in the chair all the way. The coach is in the memoirs of people who knew the court."
+  - t: 1792-03-17T08:30
+    title: The gunsmith
+    view: {center: [18.0640, 59.3338], height: 700, tilt: 48, heading: 0}
+    body:
+      - "It is Saturday morning. Liljensparre has sent for every gunsmith in the town. One of them knows the pistols, because he mended them two weeks ago for Captain Anckarström. A few hours later Anckarström is in prison. He confesses at once, and says that he had no helpers."
+      - "Another trail starts with the errand boy who brought the letter. It leads to Lilliehorn, who weeps, sings psalms and gives names. When Liljensparre speaks of Anckarström’s children, he breaks down too. In the end nearly a hundred people are locked up. Baron Bielke, one of the planners, takes poison and dies on 22 March."
+    facts: [["From shot to arrest", "less than a day"]]
+    doubt: "The gunsmith’s name is not in the works that we read. The hours are estimates."
+  - t: 1792-03-22T12:00
+    title: The sickroom
+    view: {center: [18.0712, 59.3269], height: 420, tilt: 50, heading: 0}
+    body:
+      - "Nearly a week has gone by. The king lies in the state bedchamber, which is so cold that the men on watch wrap themselves in furs. One paper lamp burns at night. He keeps asking what time it is. In the churches people pray for him."
+      - "Old enemies among the nobles come to say how they hate the deed, and he receives them. He has asked not to be told the names of the guilty. One enemy, Count Hamilton, believes that even this is theatre. The Danish envoy writes home that he thinks the whole attack was staged."
+    facts: [["For the wound", "the surgeon took out a few tacks, no more"]]
+    doubt: "What a visitor saw in this room depended on what he thought of the king. Friends wrote of courage, and Hamilton of vanity."
+  - t: 1792-03-29T10:30
+    title: “I am so sleepy”
+    view: {center: [18.0712, 59.3269], height: 380, tilt: 48, heading: 0}
+    body:
+      - "On the eleventh day the king got worse. The wound has poisoned his blood, and his lungs are inflamed. On 29 March, a Thursday, he says that he is so sleepy and will try to rest a little. Then he dies."
+      - "His son is thirteen. The king’s brother Duke Karl will rule for him. The masked balls are forbidden. There will not be another in the opera house until 1821."
+    facts: [["Between shot and death", "13 days"], ["The king’s age", "46"]]
+    doubt: "The hour is an estimate. Many believed that he had been poisoned as well. Nobody has shown it."
+  - t: 1792-04-19T10:00
+    title: Three squares
+    view: {center: [18.0657, 59.3256], height: 330, tilt: 48, heading: 330}
+    body:
+      - "Three weeks later the court has given its sentence. Anckarström is to stand in an iron collar on three squares, on three days. After two hours each time he is beaten with rods. The first is Riddarhustorget, before the house where the nobles meet. Then come Hötorget and Nytorget."
+      - "He walks up almost proudly. At the second stroke he whimpers, and at the third he screams. The crowd cheers and collects money for the man who beats him. The librarian Gjörwell, who has known him since he was a child, cannot bear to stay. On the third day people throw dirt, and Anckarström weeps on the way back."
+    facts: [["Collected for the beater", "22 riksdaler, it is said"]]
+    doubt: "Only the first square is played on the map. The hours are estimates."
+  - t: 1792-04-25T10:55
+    title: Half an hour
+    view: {center: [18.0560, 59.3360], height: 420, tilt: 48, heading: 0}
+    body:
+      - "Six days later, on Wednesday, Anckarström’s wife Gustaviana is allowed to see him once. He has asked for his death to be this week. He tells her that he is a child of God now, and talks about how the children should be brought up. She is shaken, but weeps little. After half an hour the guards remind them of the time."
+    facts: [["Married", "in 1783"], ["The family’s property", "left to the wife and children"]]
+    doubt: "Gjörwell tells it. We do not know who told him."
+  - t: 1792-04-27T09:00
+    title: Out through the south gate
+    view: {center: [18.0740, 59.3180], height: 5200, tilt: 40, heading: 0}
+    body:
+      - "On Friday he eats two cutlets, bread and a bowl of milk. At nine he climbs onto the executioner’s cart. He sits backwards, with a prayer book in his hands, and greets people whom he knows in the windows. The cart crosses the whole town."
+      - "At the gallows hill he kneels with two priests on spruce twigs, embraces them and lies down. The executioner cuts off his right hand and his head. His body is left on wheels, to frighten others. The great crowd is silent now."
+    facts: [["The guard", "200 men on the way, 400 at the scaffold"]]
+    doubt: "The cart’s way through the town is an estimate. The hour of his death is not in the works that we read."
+  - t: 1792-05-14T13:00
+    title: Who paid
+    view: {center: [18.0648, 59.3245], height: 420, tilt: 50, heading: 0}
+    body:
+      - "Two and a half weeks later the king is buried on Riddarholmen, in a church made to look like a dark grove of cypresses. His friend Armfelt throws himself on the coffin and has to be pulled away."
+      - "Duke Karl has the inquiry stopped. “I cut off the whole tangle,” he says. Horn, Ribbing and Lilliehorn are condemned and then sent out of the country, because the dying king wished it, says the duke. Armfelt, who sat by the bed, denies that. A song from the countryside knows better than the court: the nobles murdered King Gustav."
+    facts: [["Put to death", "one"], ["Sent out of the country", "Horn, Ribbing, Lilliehorn and others"]]
+    doubt: "The king’s friends were angry at the mild sentences. Whether he had asked for mercy for all but Anckarström, only the duke could say."
+
+notes:
+  - "All dates are of the Gregorian calendar, which Sweden took up in 1753."
+  - "The printed records of the court of appeal of 1792 hold the hearings of von Essen, Pollet, Anckarström and others. We could not open the book itself. We read von Essen’s hearing as the Royal Armoury prints it, and the others in the quotations on Swedish Wikipedia. Gjörwell, Nordin, Armfelt, Schröderheim and Hamilton are quoted from Carl Grimberg’s history."
+  - "The conspirators’ words come from hearings, where each tried to save himself, and from Ribbing’s memoirs."
+  - "Quotations are our own English after the Swedish."
+  - "The size of the opera house in the 3D city is an estimate, and so are the places of people inside it. The palace on the west side of the square was still being built, but its walls stood. People inside a house are not drawn as figures."
+  - "Where no hour is named as told, it is an estimate. So are all ways through the town."
+sources:
+  - {title: "Skottet på Operan, with von Essen’s hearing and the diary of Hedvig Elisabet Charlotta (Livrustkammaren, SHM)", url: "https://sverigeshistoria.se/lektioner/skottet-pa-operan/"}
+  - {title: "Mordet på Gustav III (Swedish Wikipedia), with quotations from the records of Svea hovrätt, 1792", url: "https://sv.wikipedia.org/wiki/Mordet_p%C3%A5_Gustav_III"}
+  - {title: "Carl Grimberg, Svenska folkets underbara öden, volume 7 (Project Runeberg)", url: "https://runeberg.org/sfubon/7/0464.html"}
+  - {title: "Anckarström, Svenskt biografiskt handlexikon, 1906 (Project Runeberg)", url: "https://runeberg.org/sbh/ancstrjj.html"}
+  - {title: "Stockholms blodbestänkta jord, 1874 (Project Runeberg)", url: "https://runeberg.org/sthlmblod/0083.html"}
+  - {title: "Frans Hedberg, Gustaf III:s operahus, 1891 (Project Runeberg)", url: "https://runeberg.org/fhg3opera/0037.html"}
+  - {title: "Jacob Johan Anckarström (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Jacob_Johan_Anckarstr%C3%B6m"}
+  - {title: "Gustav III:s begravning (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Gustav_III:s_begravning"}
+  - {title: "Sofia Magdalena av Danmark (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Sofia_Magdalena_av_Danmark"}
+  - {title: "Carl Fredrik Pechlin (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Carl_Fredrik_Pechlin"}
+  - {title: "Carl Pontus Lilliehorn (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Carl_Pontus_Lilliehorn"}
+  - {title: "Assassination of Gustav III (Wikipedia)", url: "https://en.wikipedia.org/wiki/Assassination_of_Gustav_III"}

@@ -85,7 +85,7 @@ Memory outside the GPU, which the measuring script does not count, all devices:
 
 In Chromium as an iPhone 13 the page's process held 312 MB in Constantinople instead of 366. The pictures are the same pixel for pixel.
 
-The images of `content/shores/` (`web/src/gl/shoreImages.ts`) came after these measurements. All regions share one array whose layers are as large as the largest region. With the Nile delta and Mesopotamia that is 1525 × 950 cells in RG16F, so on a phone 31 MB for the 4 layers near the ground and 15 MB for the 8 half-size layers further up. With the Nile alone it was 24 MB near the ground. These are calculated from the sizes, not measured.
+The images of `content/shores/` (`web/src/gl/shoreImages.ts`) came after these measurements. All regions share one array whose layers are as large as the largest region. With the Nile delta and Mesopotamia that is 1525 × 950 cells in RG16F, so on a phone 31 MB for the 4 layers near the ground and 15 MB for the 8 half-size layers further up. With the Nile alone it was 24 MB near the ground. The coast of Jiangsu at the old mouths of the Yellow River is the largest region since, and takes a layer to 2112 × 1024 cells: 46 MB near the ground and 29 MB for 10 layers further up. A phone shows the two nearest regions close by and the five nearest from further up (`nearest`), and other devices eight. These are calculated from the sizes, not measured.
 
 ## To do
 

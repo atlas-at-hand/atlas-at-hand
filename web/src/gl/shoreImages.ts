@@ -4,6 +4,7 @@
 import { type Device, loadImage, type Program } from './device';
 import { PHONE } from './phone';
 import { SHORES } from './shaders';
+import { wrapLongitude } from './view';
 
 /** The shores of a region around a date: its box in degrees, the images of the years before and after it, and how far it lies between them. */
 export interface ShoreScene {
@@ -15,10 +16,11 @@ export interface ShoreScene {
 
 /** Layers for the images as they are, where the camera is near, and for those of half the size, further up. */
 const NEAR_LAYERS = PHONE ? 4 : 8;
-const FAR_LAYERS = PHONE ? 10 : 16;
+const FAR_LAYERS = PHONE ? 10 : 20;
 /** The sides of a layer are a multiple of this, so that its mipmap levels halve without a rest. */
 const SIDE = 64;
 const LEVELS = 7;
+const RAD = Math.PI / 180;
 
 interface Sheet {
   texture: WebGLTexture;
@@ -27,6 +29,19 @@ interface Sheet {
   layers: number;
   /** Which layer holds an image, and how large that is. The one that was wanted longest ago comes first. */
   held: Map<string, { layer: number; width: number; height: number }>;
+}
+
+/** The angle in degrees between a place and the nearest corner or side of a box, 0 inside it. */
+export function degreesAway([west, south, east, north]: ShoreScene['box'], { lat, lon }: { lat: number; lon: number }): number {
+  // How far east or west of the box the place lies, the short way round the Earth.
+  const aside = Math.max(0, Math.abs(wrapLongitude(lon - (west + east) / 2)) - (east - west) / 2) * RAD;
+  const [a, b] = [lat * RAD, Math.min(north, Math.max(south, lat)) * RAD];
+  return (2 * Math.asin(Math.min(1, Math.sqrt(Math.sin((a - b) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(aside / 2) ** 2)))) / RAD;
+}
+
+/** The regions, the one closest to a place first. */
+export function nearest<S extends Pick<ShoreScene, 'box'>>(scenes: readonly S[], place: { lat: number; lon: number }): S[] {
+  return scenes.map((scene) => ({ scene, away: degreesAway(scene.box, place) })).sort((a, b) => a.away - b.away).map(({ scene }) => scene);
 }
 
 const urlsOf = (scenes: readonly ShoreScene[]) => [...new Set(scenes.flatMap(({ before, after }) => [before, after]))];

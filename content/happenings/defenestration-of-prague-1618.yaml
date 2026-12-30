@@ -1,0 +1,520 @@
+id: defenestration-of-prague-1618
+name: The Defenestration of Prague
+kind: event
+checked: false
+city: prague
+war: thirty-years-war
+step: 1
+streets: true
+summary: >-
+  In May 1618 Protestant nobles of Bohemia meet in Prague, though their king has forbidden it. On the third day they throw two of his
+  Catholic governors and a secretary out of a window of the castle. All three live. What the nobles call the punishment of two bad advisers
+  turns into a revolt, and the revolt into the Thirty Years’ War.
+start: 1618-05-21T07:30
+end: 1618-07-01T12:00
+view: {center: [14.4110, 50.0885], height: 1900, tilt: 50, heading: -40}
+sides:
+  - {id: estates, name: The Protestant estates, ink: blue}
+  - {id: regents, name: The king’s governors, ink: gold}
+  - {id: people, name: People of Prague, ink: teal}
+
+places:
+  - {name: Carolinum, at: [14.42290, 50.08608], text: "The university’s oldest building. The Protestant estates meet in its large hall."}
+  - {name: Vladislav Hall, at: [14.40180, 50.09062], text: "The great hall of the old royal palace."}
+  - {name: Bohemian Chancellery, at: [14.40153, 50.09034], text: "Two rooms on the first floor of the Louis Wing, on the same level as the Vladislav Hall. The kingdom is governed from here."}
+  - {name: Lobkowicz house, at: [14.40455, 50.09155], text: "Home of the chancellor Zdeněk of Lobkowicz, who is in Vienna, and of his wife Polyxena."}
+  - {name: Black Tower, at: [14.40503, 50.09193], text: "The castle’s old east gate, used as a prison."}
+  - {name: House of the Smiřický family, at: [14.40440, 50.08878], text: "On the Lesser Town Square. It was later called U Montágů."}
+  - {name: Old Town Square, at: [14.42090, 50.08760]}
+  - {name: Ferry, at: [14.41180, 50.08968], text: "It crossed the river near today’s Klárov. The place of its landing is an estimate."}
+
+# The Charles Bridge, ways inside the palace, the way from the yard along the foot of the castle wall to the back gate, and the ferry. All are estimates.
+passages:
+  - [[14.40690, 50.08724], [14.40715, 50.08717], [14.40868, 50.08686], [14.41014, 50.08663], [14.41204, 50.08641], [14.41354, 50.08619], [14.41395, 50.08612]]
+  - [[14.40075, 50.09050], [14.40100, 50.09058], [14.40125, 50.09062], [14.40150, 50.09058], [14.40180, 50.09062]]
+  - [[14.40150, 50.09058], [14.40152, 50.09046], [14.40153, 50.09034]]
+  - [[14.40180, 50.09062], [14.40192, 50.09055], [14.40182, 50.09043]]
+  - [[14.40166, 50.09046], [14.40190, 50.09053], [14.40215, 50.09058], [14.40232, 50.09058], [14.40282, 50.09070], [14.40345, 50.09092], [14.40395, 50.09110], [14.40450, 50.09130], [14.40500, 50.09145], [14.40533, 50.09155], [14.40545, 50.09182], [14.40530, 50.09196]]
+  - [[14.40455, 50.09155], [14.40462, 50.09175]]
+  - [[14.41160, 50.08978], [14.41180, 50.08968], [14.41480, 50.08940]]
+
+units:
+  - id: assembly
+    side: estates
+    name: The Protestant estates
+    short: Estates
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1618-05-21T07:30, at: [14.42290, 50.08608], frontage_m: 14, depth_m: 12, indoors: true, note: "Lords, knights and men of a few towns meet in the Carolinum. Preachers open the day with prayers."}
+      - {t: 1618-05-21T10:25, at: [14.42290, 50.08608], frontage_m: 14, depth_m: 12, note: "They set out for the castle to hear the king’s letter."}
+      - {t: 1618-05-21T10:42, at: [14.41050, 50.08658], frontage_m: 7, depth_m: 60}
+      - {t: 1618-05-21T11:00, at: [14.40153, 50.09034], frontage_m: 9, depth_m: 8, indoors: true, note: "They do not all fit into the Chancellery. The door stays open, and many listen from outside.", told: ["about the eleventh hour (Josef Veselý)", "10:45", "11:15"]}
+      - {t: 1618-05-21T12:15, at: [14.40153, 50.09034], frontage_m: 9, depth_m: 8, state: gone, note: "They ask for a copy of the letter and promise an answer for the next day."}
+      - {t: 1618-05-22T07:30, at: [14.42290, 50.08608], frontage_m: 14, depth_m: 12, indoors: true, note: "They meet again in the Carolinum."}
+      - {t: 1618-05-22T11:30, at: [14.42290, 50.08608], frontage_m: 14, depth_m: 12, state: gone, note: "They agree to go to the Chancellery together the next morning and ask who advised the king."}
+      - {t: 1618-05-23T07:45, at: [14.42290, 50.08608], frontage_m: 14, depth_m: 12, indoors: true, note: "They gather in the Carolinum for the third day."}
+      - {t: 1618-05-23T08:13, at: [14.42290, 50.08608], frontage_m: 14, depth_m: 12}
+      - {t: 1618-05-23T08:15, at: [14.42225, 50.08641], frontage_m: 8, depth_m: 50, note: "More than 150 men set out in carriages, on horses and on foot, most of them armed.", told: ["after eight in the morning (Josef Pekař)", "08:00", "09:00"]}
+      - {t: 1618-05-23T08:33, at: [14.41050, 50.08658], frontage_m: 7, depth_m: 60, note: "They cross the Charles Bridge."}
+      - {t: 1618-05-23T08:41, at: [14.40445, 50.08815], frontage_m: 8, depth_m: 50, note: "They cross the Lesser Town Square and climb to the castle."}
+      - {t: 1618-05-23T08:56, at: [14.39820, 50.08952], frontage_m: 8, depth_m: 50, note: "They come through the castle gate."}
+      - {t: 1618-05-23T09:02, at: [14.40180, 50.09062], frontage_m: 40, depth_m: 10, indoors: true, note: "They fill the Vladislav Hall."}
+      - {t: 1618-05-23T09:15, at: [14.40180, 50.09062], frontage_m: 40, depth_m: 10}
+      - {t: 1618-05-23T09:16, at: [14.40125, 50.09062], frontage_m: 10, depth_m: 12, indoors: true, note: "They go into the Green Room. Chosen men keep the townspeople out."}
+      - {t: 1618-05-23T09:50, at: [14.40125, 50.09062], frontage_m: 10, depth_m: 12, note: "They rise from their seats and go to the Chancellery, and people of the town push in with them."}
+      - {t: 1618-05-23T09:52, at: [14.40153, 50.09034], frontage_m: 9, depth_m: 8, indoors: true}
+      - {t: 1618-05-23T11:30, at: [14.40153, 50.09034], frontage_m: 9, depth_m: 8, note: "They leave the Chancellery with much noise."}
+      - {t: 1618-05-23T11:32, at: [14.40180, 50.09062], frontage_m: 40, depth_m: 10, indoors: true}
+      - {t: 1618-05-23T12:10, at: [14.40180, 50.09062], frontage_m: 40, depth_m: 10, state: gone, note: "They agree that nobody may leave Prague, and that all will meet here at eight the next morning."}
+      - {t: 1618-05-24T08:00, at: [14.40180, 50.09062], frontage_m: 40, depth_m: 10, indoors: true, note: "They meet in the castle and call themselves a diet of the kingdom.", told: ["at eight o’clock (Pavel Skála)", "08:00"]}
+      - {t: 1618-05-24T12:00, at: [14.40180, 50.09062], frontage_m: 40, depth_m: 10, state: gone}
+
+  - id: deputies
+    side: estates
+    name: Six deputies
+    type: crowd
+    strength: 6
+    track:
+      - {t: 1618-05-22T08:40, at: [14.42225, 50.08641], frontage_m: 3, depth_m: 4, note: "Two men of each estate go to the castle to ask about the guards."}
+      - {t: 1618-05-22T08:55, at: [14.41050, 50.08658], frontage_m: 3, depth_m: 4}
+      - {t: 1618-05-22T09:15, at: [14.40153, 50.09034], frontage_m: 3, depth_m: 4, indoors: true, note: "They ask if the guards have orders to seize Count Thurn."}
+      - {t: 1618-05-22T09:45, at: [14.40153, 50.09034], frontage_m: 3, depth_m: 4}
+      - {t: 1618-05-22T10:05, at: [14.41050, 50.08658], frontage_m: 3, depth_m: 4}
+      - {t: 1618-05-22T10:20, at: [14.42225, 50.08641], frontage_m: 3, depth_m: 4, state: gone, note: "They bring the answer back to the Carolinum."}
+
+  - id: retinue
+    side: estates
+    name: Armed servants of the nobles
+    short: Armed servants
+    type: crowd
+    track:
+      - {t: 1618-05-23T08:18, at: [14.42185, 50.08664], frontage_m: 6, depth_m: 25, note: "Servants with swords and guns walk behind their lords."}
+      - {t: 1618-05-23T08:37, at: [14.41050, 50.08658], frontage_m: 6, depth_m: 25}
+      - {t: 1618-05-23T09:06, at: [14.40078, 50.09052], frontage_m: 14, depth_m: 8, note: "They wait in the yard between the cathedral and the palace."}
+      - {t: 1618-05-23T11:15, at: [14.40078, 50.09052], frontage_m: 14, depth_m: 8, note: "They hear shouting, and some run through the hall to the wall above the yard."}
+      - {t: 1618-05-23T11:18, at: [14.40182, 50.09043], frontage_m: 8, depth_m: 2, facing: 300, note: "They see the three men below. Those behind call to them to shoot, and they fire."}
+      - {t: 1618-05-23T11:28, at: [14.40182, 50.09043], frontage_m: 8, depth_m: 2, note: "They take the men on the ground for dead and go."}
+      - {t: 1618-05-23T11:38, at: [14.39850, 50.08965], frontage_m: 8, depth_m: 6, note: "Thurn’s men take over the castle gates."}
+      - {t: 1618-05-23T17:00, at: [14.39850, 50.08965], frontage_m: 8, depth_m: 6, state: gone}
+
+  - id: rescuers
+    side: regents
+    name: Servants who carry Slavata
+    short: Slavata’s bearers
+    type: crowd
+    strength: 4
+    track:
+      - {t: 1618-05-23T11:31, at: [14.40170, 50.09047], frontage_m: 2, depth_m: 3, note: "Servants reach the hurt man once the shooting is over."}
+      - {t: 1618-05-23T11:36, at: [14.40170, 50.09047], frontage_m: 2, depth_m: 3, note: "They carry him along the foot of the castle wall to the back gate by the Black Tower."}
+      - {t: 1618-05-23T11:46, at: [14.40455, 50.09155], frontage_m: 2, depth_m: 3, indoors: true, note: "They bring him up St George’s Street into the Lobkowicz house."}
+      - {t: 1618-05-23T13:00, at: [14.40455, 50.09155], frontage_m: 2, depth_m: 3, state: gone}
+
+  - id: townspeople
+    side: people
+    name: Townspeople
+    type: crowd
+    track:
+      - {t: 1618-05-21T07:30, at: [14.42185, 50.08664], frontage_m: 8, depth_m: 25, note: "People fill the streets around the Carolinum. The meeting was announced from the pulpits, in Czech and in German."}
+      - {t: 1618-05-21T13:00, at: [14.42185, 50.08664], frontage_m: 8, depth_m: 25, state: gone}
+      - {t: 1618-05-22T07:30, at: [14.42185, 50.08664], frontage_m: 8, depth_m: 25, note: "Young men stand around the Carolinum. Word goes round that they will march on the castle."}
+      - {t: 1618-05-22T20:00, at: [14.42185, 50.08664], frontage_m: 8, depth_m: 25, state: gone}
+      - {t: 1618-05-23T12:30, at: [14.42085, 50.08765], frontage_m: 70, depth_m: 40, note: "A great crowd runs together on the Old Town Square. It is ready to storm the monasteries and the Jewish Town."}
+      - {t: 1618-05-23T16:30, at: [14.42085, 50.08765], frontage_m: 70, depth_m: 40, state: gone, note: "The crowd breaks up. No house has been plundered."}
+
+  - id: horsemen
+    side: estates
+    name: Lords and knights on horseback
+    short: Horsemen
+    type: cavalry
+    strength: 400
+    track:
+      - {t: 1618-05-23T13:15, at: [14.42130, 50.08770], frontage_m: 40, depth_m: 25, facing: 250, note: "About 400 horses of the nobles stand on the Old Town Square."}
+      - {t: 1618-05-23T16:30, at: [14.42130, 50.08770], frontage_m: 40, depth_m: 25, state: gone}
+
+  - id: jewish-town
+    side: people
+    name: Families of the Jewish Town
+    type: crowd
+    track:
+      - {t: 1618-05-22T12:00, at: [14.41790, 50.08985], frontage_m: 60, depth_m: 50, indoors: true, note: "Jewish and Catholic shopkeepers have shut their shops for safety."}
+      - {t: 1618-05-23T12:30, at: [14.41790, 50.08985], frontage_m: 60, depth_m: 50, indoors: true, note: "The crowd on the square, 300 metres away, talks of storming their quarter."}
+      - {t: 1618-05-23T17:00, at: [14.41790, 50.08985], frontage_m: 60, depth_m: 50, state: gone, note: "Nobody has broken in."}
+
+  - id: directors
+    side: estates
+    name: The thirty directors
+    short: Directors
+    type: headquarters
+    strength: 30
+    track:
+      - {t: 1618-05-24T12:00, at: [14.40180, 50.09062], frontage_m: 20, depth_m: 8, indoors: true, note: "Ten lords, ten knights and ten townsmen take over the government."}
+      - {t: 1618-07-01T12:00, at: [14.40180, 50.09062], frontage_m: 20, depth_m: 8, indoors: true}
+
+  - id: congregation
+    side: people
+    name: A Sunday congregation
+    type: crowd
+    track:
+      - {t: 1618-07-01T08:30, at: [14.42268, 50.08772], frontage_m: 16, depth_m: 30, indoors: true, note: "In the Týn church, as in the others, the people hear why the nobles did what they did."}
+      - {t: 1618-07-01T12:00, at: [14.42268, 50.08772], frontage_m: 16, depth_m: 30, indoors: true}
+
+people:
+  - id: thurn
+    name: Heinrich Matthias of Thurn
+    role: Count, one of the defenders whom the Protestants elected
+    side: estates
+    mounted: true
+    track:
+      - {t: 1618-05-21T07:30, with: assembly}
+      - {t: 1618-05-22T07:45, with: assembly, note: "He says that the king has called him to Vienna, and that he fears for his neck."}
+      - {t: 1618-05-22T11:30, at: [14.42225, 50.08641], note: "He tells the lawyer Martin Fruwein that some enemies must go out of the window. Fruwein takes it for a joke."}
+      - {t: 1618-05-22T16:30, at: [14.42225, 50.08641]}
+      - {t: 1618-05-22T16:46, at: [14.41050, 50.08658]}
+      - {t: 1618-05-22T17:00, at: [14.40440, 50.08878], indoors: true, note: "He comes to the secret meeting in the Smiřický house."}
+      - {t: 1618-05-22T19:00, at: [14.40440, 50.08878], indoors: true}
+      - {t: 1618-05-23T07:45, with: assembly}
+      - {t: 1618-05-23T11:32, at: [14.40125, 50.09062]}
+      - {t: 1618-05-23T12:00, at: [14.40125, 50.09062], note: "He walks out into the yard and mounts his horse."}
+      - {t: 1618-05-23T12:15, at: [14.40462, 50.09178], note: "He asks Lady Polyxena to hand over the two governors. She refuses."}
+      - {t: 1618-05-23T12:30, at: [14.40462, 50.09178]}
+      - {t: 1618-05-23T12:55, at: [14.40445, 50.08815], note: "He rides through the Lesser Town and tells the people to keep the peace."}
+      - {t: 1618-05-23T13:03, at: [14.41050, 50.08658]}
+      - {t: 1618-05-23T13:20, at: [14.42090, 50.08755], note: "“Go back to your crafts and to your day’s work,” he tells the crowd. “We have nothing against the Catholics.”"}
+      - {t: 1618-05-23T14:30, at: [14.42090, 50.08755], note: "He rides on to the New Town."}
+      - {t: 1618-05-23T14:45, at: [14.42040, 50.07870]}
+      - {t: 1618-05-23T15:15, at: [14.42040, 50.07870]}
+      - {t: 1618-05-23T15:30, at: [14.42090, 50.08755]}
+      - {t: 1618-05-23T16:30, at: [14.42090, 50.08755]}
+      - {t: 1618-05-24T08:00, with: assembly}
+      - {t: 1618-05-24T12:00, at: [14.40180, 50.09062], indoors: true, note: "The estates give him the command of their army."}
+    events:
+      - {t: 1618-05-22T19:00, kind: leaves}
+      - {t: 1618-05-23T16:30, kind: leaves}
+      - {t: 1618-05-24T14:00, kind: leaves}
+    later: "He led the army of the estates close to Vienna twice in 1619. After the defeat of 1620 he fled and fought on against the Habsburgs, at last for Sweden. He died in Pernau, today Pärnu in Estonia, in 1640. He wrote a defence of what he had done, and Slavata’s memoirs answer it."
+
+  - id: smiricky
+    name: Albrecht Jan Smiřický
+    role: Young lord, the richest in the country
+    side: estates
+    track:
+      - {t: 1618-05-22T16:30, at: [14.40440, 50.08878], indoors: true, note: "The secret meeting is held in his house."}
+      - {t: 1618-05-22T19:00, at: [14.40440, 50.08878], indoors: true}
+      - {t: 1618-05-23T08:41, with: assembly}
+      - {t: 1618-05-23T11:35, at: [14.40180, 50.09062], indoors: true}
+      - {t: 1618-05-24T12:00, with: directors}
+    events:
+      - {t: 1618-05-22T19:00, kind: leaves}
+      - {t: 1618-05-23T11:12, kind: action, text: "He is one of the five who throw Martinice out."}
+      - {t: 1618-05-23T11:16, kind: action, text: "He leads the young men who throw the secretary out as well."}
+      - {t: 1618-05-23T12:10, kind: leaves}
+      - {t: 1618-07-01T12:00, kind: leaves}
+    later: "He raised a regiment with his own money. He died of tuberculosis at the end of 1618, aged 23. Relatives fought over his estates, and after the defeat of the revolt a kinsman on the emperor’s side got them, the later general Albrecht von Wallenstein."
+
+  - id: vilem
+    name: Vilém of Lobkowicz the Elder
+    role: Protestant lord
+    side: estates
+    track:
+      - {t: 1618-05-21T07:30, with: assembly}
+      - {t: 1618-05-21T11:30, at: [14.40180, 50.09062], indoors: true, note: "He borrows the letter and looks with others at the king’s signature. They suspect that it was written in Prague."}
+      - {t: 1618-05-21T12:15, at: [14.40180, 50.09062], indoors: true}
+      - {t: 1618-05-23T07:45, with: assembly}
+      - {t: 1618-05-23T11:04, at: [14.40125, 50.09062], indoors: true, note: "He says that he sat here with the two old lords while it happened. Slavata and Martinice say that he helped to throw Martinice out."}
+      - {t: 1618-05-23T11:40, at: [14.40125, 50.09062], indoors: true}
+      - {t: 1618-05-23T11:44, at: [14.40078, 50.09052]}
+      - {t: 1618-05-23T11:51, at: [14.39820, 50.08952], note: "He drives away with the two old lords in a carriage."}
+    events:
+      - {t: 1618-05-21T12:15, kind: leaves}
+      - {t: 1618-05-23T08:33, kind: action, text: "On the bridge Colonna of Fels tells him that some will fly out of the windows today. So he tells the court three years later."}
+      - {t: 1618-05-23T11:52, kind: leaves}
+    later: "The emperor’s court of 1621 questioned him about the window. He denied to the end that he had helped, and he kept his head."
+
+  - id: schlick
+    name: Joachim Andreas Schlick
+    role: Count, a leader of the Lutherans
+    side: estates
+    track:
+      - {t: 1618-05-21T07:30, with: assembly}
+      - {t: 1618-05-22T08:40, with: deputies}
+      - {t: 1618-05-22T10:20, with: assembly, note: "He proposes that they all go to the Chancellery together."}
+      - {t: 1618-05-23T07:45, with: assembly}
+      - {t: 1618-05-24T12:00, with: directors}
+    events:
+      - {t: 1618-05-22T11:30, kind: leaves}
+      - {t: 1618-05-23T10:35, kind: action, text: "In tears he shouts at the two governors: “You worthless Jesuit lads! We are not old women.”"}
+      - {t: 1618-05-23T12:10, kind: leaves}
+      - {t: 1618-07-01T12:00, kind: leaves}
+    later: "In March 1621 he wrote that Thurn had shamefully deceived him and many innocent lords. He was the first of 27 men whom the emperor had put to death on the Old Town Square on 21 June 1621."
+
+  - id: roupov
+    name: Václav Vilém of Roupov
+    role: Lord in charge of the taxes, a skilled speaker
+    side: estates
+    track:
+      - {t: 1618-05-23T07:45, with: assembly}
+      - {t: 1618-05-24T12:00, with: directors, note: "He becomes president of the directors."}
+    events:
+      - {t: 1618-05-23T10:45, kind: action, text: "He speaks with reason, and lists what the two governors did against the Protestants at the diets."}
+      - {t: 1618-05-23T12:10, kind: leaves}
+      - {t: 1618-07-01T12:00, kind: leaves}
+
+  - id: slavata
+    name: Vilém Slavata
+    role: Governor and chief judge
+    side: regents
+    track:
+      - {t: 1618-05-21T10:30, at: [14.40151, 50.09031], indoors: true}
+      - {t: 1618-05-21T12:20, at: [14.40151, 50.09031], indoors: true}
+      - {t: 1618-05-22T09:00, at: [14.40151, 50.09031], indoors: true}
+      - {t: 1618-05-22T10:00, at: [14.40151, 50.09031], indoors: true}
+      - {t: 1618-05-23T07:45, at: [14.40062, 50.09082], indoors: true, note: "He walks in the procession at the cathedral."}
+      - {t: 1618-05-23T08:27, at: [14.40062, 50.09082]}
+      - {t: 1618-05-23T08:30, at: [14.40151, 50.09031], indoors: true}
+      - {t: 1618-05-23T11:13, at: [14.40159, 50.09040], indoors: true, note: "He holds on to the window frame with his right hand."}
+      - {t: 1618-05-23T11:14, at: [14.40168, 50.09047], note: "He falls, and strikes the stone sill of the window below.", told: ["between the 15th and the 16th hour on the whole clock (a report quoted by Josef Petráň)", "10:45", "11:50"]}
+      - {t: 1618-05-23T11:36, with: rescuers}
+      - {t: 1618-05-23T11:46, at: [14.40453, 50.09157], indoors: true, note: "He is put to bed in the Lobkowicz house."}
+      - {t: 1618-07-01T12:00, at: [14.40453, 50.09157], indoors: true}
+    events:
+      - {t: 1618-05-21T12:20, kind: leaves}
+      - {t: 1618-05-22T10:00, kind: leaves}
+      - {t: 1618-05-23T10:20, kind: action, text: "He says that he never forced a merchant to change his faith, and knows of no cruelty by his captain at Telč."}
+      - {t: 1618-05-23T11:15, kind: wounded, text: "He bleeds from the head and is choking in his cloak."}
+      - {t: 1618-05-24T12:00, kind: action, text: "He gives his word in writing that he will stay."}
+    later: "He stayed in the Lobkowicz house, began his memoirs there and sent secret news to Vienna. In 1619 he was allowed to go to the baths of Teplice, and left the country from there. He was chancellor of Bohemia from 1628 and died in 1652. His memoirs are the fullest account of the day."
+
+  - id: martinice
+    name: Jaroslav Bořita of Martinice
+    role: Governor and marshal
+    side: regents
+    track:
+      - {t: 1618-05-21T10:30, at: [14.40154, 50.09030], indoors: true}
+      - {t: 1618-05-21T12:20, at: [14.40154, 50.09030], indoors: true}
+      - {t: 1618-05-22T09:00, at: [14.40154, 50.09030], indoors: true}
+      - {t: 1618-05-22T10:00, at: [14.40154, 50.09030], indoors: true}
+      - {t: 1618-05-23T07:45, at: [14.40065, 50.09080], indoors: true}
+      - {t: 1618-05-23T08:27, at: [14.40065, 50.09080]}
+      - {t: 1618-05-23T08:30, at: [14.40154, 50.09030], indoors: true}
+      - {t: 1618-05-23T11:11, at: [14.40159, 50.09040], indoors: true, note: "Five men lift him off the floor. He has asked for a priest to hear his confession."}
+      - {t: 1618-05-23T11:12, at: [14.40166, 50.09045], note: "He falls head first, in his black cloak and with his sword, and calls “Jesus, Mary!”"}
+      - {t: 1618-05-23T11:20, at: [14.40167, 50.09046], note: "He crawls to Slavata and rubs balm under his nose. When they shoot, he lies still beside him."}
+      - {t: 1618-05-23T11:30, at: [14.40167, 50.09046], note: "He gets up and limps along the wall to the back of the Lobkowicz house."}
+      - {t: 1618-05-23T11:40, at: [14.40458, 50.09152], indoors: true, note: "He climbs a ladder and gets in through a window into the servants’ room."}
+      - {t: 1618-05-23T21:40, at: [14.40458, 50.09152], note: "He leaves in disguise."}
+      - {t: 1618-05-23T22:00, at: [14.40900, 50.09330]}
+    events:
+      - {t: 1618-05-21T12:20, kind: leaves}
+      - {t: 1618-05-22T10:00, kind: leaves}
+      - {t: 1618-05-23T11:22, kind: wounded, text: "Three bullets touch him. One stays under the skin of his hand."}
+      - {t: 1618-05-23T22:00, kind: leaves, text: "He gets out of Prague, on his way to Bavaria."}
+    later: "He reached Munich and later lived in Passau. The estates took his lands and declared him an enemy of the country. The emperor made him a count in 1621. He died in Prague in 1649."
+
+  - id: fabricius
+    name: Philipp Fabricius
+    role: Secretary of the Chancellery
+    side: regents
+    track:
+      - {t: 1618-05-21T10:30, at: [14.40156, 50.09033], indoors: true, note: "He reads the king’s letter aloud, word by word."}
+      - {t: 1618-05-21T12:20, at: [14.40156, 50.09033], indoors: true}
+      - {t: 1618-05-23T08:30, at: [14.40156, 50.09033], indoors: true}
+      - {t: 1618-05-23T11:15, at: [14.40159, 50.09040], indoors: true, note: "He tells them that they are laying hands on servants of the king, and asks Count Schlick to protect him."}
+      - {t: 1618-05-23T11:16, at: [14.40164, 50.09044], note: "He lands almost unhurt. “What have I done to them, that they threw me out too?”"}
+      - {t: 1618-05-23T11:17, at: [14.40164, 50.09044], note: "He runs before the shooting starts."}
+      - {t: 1618-05-23T11:36, at: [14.41180, 50.08968], note: "He takes the ferry to the Old Town."}
+      - {t: 1618-05-23T11:44, at: [14.41480, 50.08940]}
+      - {t: 1618-05-23T12:05, at: [14.42820, 50.08728], note: "He leaves for Vienna. His way through the town is an estimate."}
+    events:
+      - {t: 1618-05-21T12:20, kind: leaves}
+      - {t: 1618-05-23T12:05, kind: leaves, text: "He sets out for Vienna."}
+    later: "The emperor rewarded him in 1623 with the name “of Hohenfall”, of the high fall. He bought lands taken from the rebels."
+
+  - id: sternberg
+    name: Adam of Sternberg
+    role: Chief burgrave, the highest of the governors
+    side: regents
+    track:
+      - {t: 1618-05-21T10:30, at: [14.40148, 50.09033], indoors: true}
+      - {t: 1618-05-21T12:20, at: [14.40148, 50.09033], indoors: true}
+      - {t: 1618-05-22T09:00, at: [14.40148, 50.09033], indoors: true, note: "“Seize Count Thurn, our dearest uncle and brother-in-law? May God forbid it!”"}
+      - {t: 1618-05-22T10:00, at: [14.40148, 50.09033], indoors: true}
+      - {t: 1618-05-23T07:45, at: [14.40060, 50.09080], indoors: true}
+      - {t: 1618-05-23T08:27, at: [14.40060, 50.09080]}
+      - {t: 1618-05-23T08:30, at: [14.40148, 50.09033], indoors: true}
+      - {t: 1618-05-23T11:02, at: [14.40148, 50.09033], note: "Men take him by the hand and lead him out. He resists, because he thinks that he is going to prison."}
+      - {t: 1618-05-23T11:04, at: [14.40125, 50.09062], indoors: true}
+      - {t: 1618-05-23T11:40, at: [14.40125, 50.09062]}
+      - {t: 1618-05-23T11:44, at: [14.40078, 50.09052]}
+      - {t: 1618-05-23T11:51, at: [14.39820, 50.08952], note: "He is taken home in a carriage. Martinice, who was thrown out, is married to his daughter."}
+    events:
+      - {t: 1618-05-21T12:20, kind: leaves}
+      - {t: 1618-05-22T10:00, kind: leaves}
+      - {t: 1618-05-23T10:05, kind: action, text: "He says that a councillor’s oath forbids him to tell what he advised the king."}
+      - {t: 1618-05-23T11:52, kind: leaves}
+
+  - id: depolt
+    name: Děpolt of Lobkowicz
+    role: Governor and grand prior of the Knights of Malta
+    side: regents
+    track:
+      - {t: 1618-05-23T07:45, at: [14.40058, 50.09082], indoors: true}
+      - {t: 1618-05-23T08:27, at: [14.40058, 50.09082]}
+      - {t: 1618-05-23T08:30, at: [14.40150, 50.09036], indoors: true}
+      - {t: 1618-05-23T11:02, at: [14.40150, 50.09036], note: "He is led out with Sternberg. Vilém of Lobkowicz is his nephew."}
+      - {t: 1618-05-23T11:04, at: [14.40123, 50.09060], indoors: true}
+      - {t: 1618-05-23T11:40, at: [14.40123, 50.09060]}
+      - {t: 1618-05-23T11:44, at: [14.40078, 50.09052]}
+      - {t: 1618-05-23T11:51, at: [14.39820, 50.08952]}
+    events:
+      - {t: 1618-05-23T11:52, kind: leaves}
+
+  - id: polyxena
+    name: Polyxena of Lobkowicz
+    role: Wife of the chancellor
+    side: regents
+    track:
+      - {t: 1618-05-23T08:00, at: [14.40452, 50.09160], indoors: true, note: "She is at home. Her husband is in Vienna with the king."}
+      - {t: 1618-05-23T22:00, at: [14.40452, 50.09160], indoors: true}
+    events:
+      - {t: 1618-05-23T11:41, kind: action, text: "She takes the two governors in and has them nursed."}
+      - {t: 1618-05-23T12:20, kind: action, text: "She refuses to hand them over to Count Thurn, and he goes."}
+      - {t: 1618-05-23T22:00, kind: leaves}
+
+moments:
+  - t: 1618-05-21T08:00
+    title: A meeting that the king forbade
+    view: {center: [14.4226, 50.0864], height: 330, tilt: 52, heading: 150}
+    body:
+      - "Prague is the capital of Bohemia, but its king, the emperor Matthias, lives in Vienna and rules through governors. He is a Catholic, and most of the Bohemian nobles are Protestants. In 1609 a letter of the king before him, the Letter of Majesty, promised freedom of faith to all."
+      - "Now they quarrel over what it means. A Protestant church at Hrob has been torn down and another at Broumov ordered shut, because they stood on land of the Catholic Church. The Protestants asked the king for help, and he threatened their leaders and forbade them to meet again. They meet all the same, in the hall of the university."
+    facts: [["The estates", "Lords, knights and free towns. Most towns stay away, Prague among them."]]
+  - t: 1618-05-21T11:03
+    title: The letter from Vienna
+    view: {center: [14.4016, 50.0905], height: 330, tilt: 50, heading: -30}
+    body:
+      - "Two messengers call the nobles up to the castle. In the Chancellery the secretary Philipp Fabricius reads out a new letter of the king, dated 16 May. It is friendly in tone. The meeting shall be put off, and nobody’s rights are to suffer."
+      - "The nobles do not trust it. Some carry the paper into the great hall next door and look at the signature. They believe that the governors in Prague write such letters and send them to Vienna only to be signed."
+    doubt: "They were partly wrong. The historian Josef Pekař found that the sharp order against the meeting was written in Vienna, by the king’s minister Cardinal Khlesl."
+  - t: 1618-05-22T07:45
+    title: An oath for Count Thurn
+    view: {center: [14.4226, 50.0864], height: 330, tilt: 52, heading: 150}
+    body:
+      - "On Tuesday Count Heinrich Matthias of Thurn rises in the Carolinum. The king has ordered him to Vienna, he says. If he goes, he does not know how he will come back. All the others raise two fingers and swear to stand by him."
+      - "Thurn came to Bohemia only some twelve years ago and speaks better German than Czech. In 1609 he helped to win the Letter of Majesty. In 1617 he voted against the king’s heir, the strict Catholic Ferdinand. He then lost his well-paid post as burgrave of Karlštejn, and Martinice got it."
+  - t: 1618-05-22T09:10
+    title: “Our dearest uncle”
+    view: {center: [14.4016, 50.0905], height: 330, tilt: 50, heading: -30}
+    body:
+      - "There is talk that the castle guards have orders to seize Thurn. Six deputies go up and ask. The chief burgrave, Adam of Sternberg, is shocked. Would he arrest his dearest uncle and brother-in-law? The captain of the castle says that there are more guards because of the church processions of this week."
+      - "Nearly all these men are related. On both sides stand cousins, uncles and brothers-in-law."
+    doubt: "No source shows if an arrest was planned."
+  - t: 1618-05-22T17:00
+    title: The house on the Lesser Town Square
+    view: {center: [14.4044, 50.0886], height: 300, tilt: 52, heading: 0}
+    body:
+      - "A few men meet in secret in the house of the young lord Albrecht Jan Smiřický, below the castle. They want a deed that cannot be taken back, before the others lose heart. Tomorrow the governors Slavata and Martinice shall be thrown out of a window."
+      - "The window is not a whim. A crowd in Prague did this to its councillors in 1419. A paper of 1609 threatens everybody who breaks the religious peace with the same."
+    doubt: "Nobody ever admitted to having been there. Thurn, Smiřický, Václav Budovec and Ulrich Kinsky are named most often. The hour is an estimate."
+  - t: 1618-05-23T08:30
+    title: Over the bridge
+    view: {center: [14.4105, 50.0868], height: 420, tilt: 58, heading: -62}
+    body:
+      - "On Wednesday morning the estates set out from the Carolinum, more than 150 men with their armed servants, through the Old Town and over the Charles Bridge. Most of them believe that they are going to ask a question."
+      - "On the bridge, Vilém of Lobkowicz says later, a friend of Thurn’s rode up beside him and told him that some men would fly out of the windows. Lobkowicz asked where that had been decided. The other shook his head and rode on."
+  - t: 1618-05-23T09:03
+    title: The Green Room
+    view: {center: [14.4014, 50.0905], height: 300, tilt: 48, heading: -30}
+    body:
+      - "Four governors wait in the Chancellery. It is not an office day, but they have come from the morning procession and had the furniture carried out to make room. They seem to expect that the nobles will give in."
+      - "The nobles gather in the great hall and then in the Green Room beside it. Before they have settled what to say, Thurn gets up from the table and calls on everybody to come with him."
+  - t: 1618-05-23T09:53
+    title: Who advised the king?
+    view: {center: [14.4015, 50.09040], height: 210, tilt: 45, heading: -35}
+    body:
+      - "The room is full, and people of the town have pushed in behind the nobles. A speaker reads out the question. Did the governors advise the king to write the letter that threatens the Protestants? Sternberg answers that their oath forbids them to say."
+      - "Now everybody shouts. Slavata is said to drive Protestant merchants out of his town, and Martinice to force his peasants to go to mass. Both deny it. “You worthless Jesuit lads,” cries Count Schlick in tears."
+    facts: [["Governors present", "4 of 10"]]
+    doubt: "Most of what we know of these words comes from Slavata, who was the accused, and from Pavel Skála, an official of the rebels."
+  - t: 1618-05-23T11:00
+    title: The verdict
+    body:
+      - "Somebody asks if the two are enemies of the faith and of the peace. Nobody answers. Then a verdict is read out that was brought along ready-written, and this time all shout yes. It does not name a punishment."
+      - "The two older governors, Sternberg and Děpolt of Lobkowicz, are led out of the room. They struggle, because they think that they are going to prison. “To the Black Tower with them,” some call about the other two, and others, “Out of the window!”"
+  - t: 1618-05-23T11:10
+    title: Out of the window
+    view: {center: [14.40166, 50.09046], height: 125, tilt: 38, heading: -112}
+    body:
+      - "Martinice is first. Five men lift him up and throw him out of a side window that looks east. Thurn pushes Slavata forward. “Noble lords, here you have the other!” Slavata clings to the frame until somebody hits his fingers with the hilt of a dagger."
+      - "The secretary Fabricius was not part of the plan. Some young men throw him after the others."
+    facts: [["Height of the window", "15.6 metres, measured from the room that is most likely"], ["Other figures", "16 to 21 metres in books"]]
+    doubt: "A report puts it between the 15th and the 16th hour. Clocks in Prague counted from sunset, so that is about eleven in the morning. For long the window was looked for one floor higher."
+  - t: 1618-05-23T11:17
+    title: They are alive
+    body:
+      - "All three move. Fabricius gets up and runs down to the river. Slavata bleeds from the head, caught in his cloak. Martinice crawls to him with a small bottle of balm."
+      - "From the windows nobody can see the foot of the wall, and the shots from there hit nothing. Servants of the nobles run out on the wall above the yard and fire down. Three bullets touch Martinice. He lies still, and the servants go. “The dogs have had enough,” one calls."
+  - t: 1618-05-23T11:38
+    title: Lady Polyxena’s house
+    view: {center: [14.4037, 50.0912], height: 380, tilt: 50, heading: -25}
+    body:
+      - "At the other end of the castle lives Polyxena of Lobkowicz, the wife of the chancellor. Martinice climbs through a back window of her house on a ladder. Servants carry Slavata in through the gate by the Black Tower."
+      - "Thurn comes and asks for the two men. She refuses, and he does not insist."
+    doubt: "Jesuits in Prague wrote that Thurn even saw the two that day, and that they begged for their lives. The accounts of Slavata and Martinice do not have this from him."
+  - t: 1618-05-23T13:22
+    title: “Go back to your work”
+    view: {center: [14.4207, 50.0878], height: 330, tilt: 52, heading: 60}
+    body:
+      - "The news empties the workshops. On the Old Town Square a great crowd is ready to storm the monasteries and the Jewish Town, two streets away, where the shops have been shut since yesterday."
+      - "Some 400 horses of the nobles stand on the square. Thurn rides about among the people. He has nothing against the Catholics, he says, only against those who wanted to break the Letter of Majesty, and he sends the people back to their work. This time nobody is robbed or killed."
+    facts: [["Seven years earlier", "In 1611 a crowd in Prague killed the friars of Our Lady of the Snows"]]
+  - t: 1618-05-23T21:00
+    title: Angels, paper or stones
+    view: {center: [14.4030, 50.0909], height: 420, tilt: 50, heading: -30}
+    body:
+      - "That night Martinice leaves Prague in disguise. Why is he alive? Fabricius and other Catholics thank the Virgin Mary. A woman is said to have seen her catch the men in a sky-blue cloak. The Protestant Pavel Skála calls that a tale, and says that they fell on the sweepings of the office. Two years later Václav Budovec tells Turkish envoys of a big heap of paper."
+      - "Slavata, who was there, says no. “Not softly on papers, but hard on the stones that lay under the window.” The famous dung heap comes from later pamphlets."
+    facts: [["A doctor’s view", "Jaromír Tesař, an expert on falls: the ground sloped steeply, so the bodies slid instead of stopping. Thick clothes helped."], ["Digging", "Archaeologists found no rubbish heap there"]]
+  - t: 1618-05-24T08:00
+    title: Thirty directors
+    view: {center: [14.4016, 50.0906], height: 450, tilt: 50, heading: -30}
+    body:
+      - "On Ascension Day the estates meet in the castle and elect a government of thirty directors, ten from each estate. Václav Vilém of Roupov is its president, and Smiřický and Schlick are members. Thurn gets the army."
+      - "Two days later they write to the king that they remain his loyal subjects and have only punished two disturbers of the peace. At the same time they keep the taxes that belong to him."
+  - t: 1618-06-10T10:00
+    title: Money for soldiers
+    view: {center: [14.4110, 50.0885], height: 1700, tilt: 50, heading: -40}
+    body:
+      - "The directors raise soldiers, and they have no money. Early in June they demand taxes, loans and grain, and take the property of their enemies. The Jesuits are ordered out of Prague this year. Few lords want to pay for the revolt themselves."
+      - "Peasants, who are most of the people in Bohemia, have not been asked. Soldiers live off the land, and in the south of the country it is laid waste before the winter is over."
+    doubt: "The day of this moment is an estimate, and so is the exact time at which the Jesuits left."
+  - t: 1618-07-01T09:00
+    title: Read out in every church
+    view: {center: [14.4212, 50.0876], height: 420, tilt: 52, heading: 60}
+    body:
+      - "Early in July the directors order that their defence be read from the pulpits every Sunday, so that the common people learn “the true causes of this rising”. The king sends no pardon. He sends an army, and in November it loses a first battle at Lomnice."
+      - "In 1619 the estates depose the next king, Ferdinand, and elect another. In 1620 they are beaten on the White Mountain outside Prague, and in June 1621 the emperor has 27 of them put to death on this square. The war goes on elsewhere until 1648."
+    facts: [["The kinsman who gained", "Albrecht von Wallenstein stayed with the emperor and got the estates of the Smiřický family"]]
+    doubt: "The first Sunday in July is an estimate. The source says early July."
+
+notes:
+  - "Checked against texts that quote the witnesses, and not against the full memoirs of Slavata or the History of Pavel Skála, which we could not read whole. Most quotations come from the Czech radio series Toulky českou minulostí by Josef Veselý, which cites both and the historian Josef Petráň, and are our translation from the Czech."
+  - "Slavata, Martinice and Fabricius were the victims, and Skála was an official of the rebels. Many of the others spoke only in 1621, when their lives were at stake. All of them had a reason to tell it their way."
+  - "Dates are those of the new calendar, which Bohemia used. Where no hour is quoted, it is an estimate, and so are all ways through the town."
+  - "The 3D city shows the yard under the window as lower and more closed than it was. The wall from which the servants fired is drawn there as part of the palace, at its full height."
+sources:
+  - {title: "Josef Pekař, Bílá hora, chapter Cestou k Bílé Hoře (Czech Wikisource)", url: "https://cs.wikisource.org/wiki/B%C3%ADl%C3%A1_Hora_(Peka%C5%99)/Cestou_k_B%C3%ADl%C3%A9_Ho%C5%99e"}
+  - {title: "Josef Veselý, Toulky českou minulostí 404, with quotations from Pavel Skála and Vilém Slavata (Czech Radio)", url: "https://dvojka.rozhlas.cz/404-schuzka-pripravne-prace-k-vyhazovani-7939335"}
+  - {title: "The same, 405: in the Chancellery", url: "https://dvojka.rozhlas.cz/405-schuzka-z-okna-ven-7939332"}
+  - {title: "The same, 406: the window, the fall and the doctor’s view", url: "https://dvojka.rozhlas.cz/406-schuzka-praha-defenestrace-poradove-cislo-3-7939329"}
+  - {title: "The same, 407: who did it, and the afternoon", url: "https://dvojka.rozhlas.cz/407-schuzka-po-padu-7939326"}
+  - {title: "The same, 408: the directors", url: "https://dvojka.rozhlas.cz/408-schuzka-loajalni-rebelanti-7939323"}
+  - {title: "Pražská defenestrace (1618)", url: "https://cs.wikipedia.org/wiki/Pra%C5%BEsk%C3%A1_defenestrace_(1618)"}
+  - {title: "Defenestrations of Prague", url: "https://en.wikipedia.org/wiki/Defenestrations_of_Prague"}
+  - {title: "Heinrich Matthias von Thurn", url: "https://de.wikipedia.org/wiki/Heinrich_Matthias_von_Thurn"}
+  - {title: "Vilém Slavata z Chlumu a Košumberka", url: "https://cs.wikipedia.org/wiki/Vil%C3%A9m_Slavata_z_Chlumu_a_Ko%C5%A1umberka"}
+  - {title: "Jaroslav Bořita z Martinic", url: "https://cs.wikipedia.org/wiki/Jaroslav_Bo%C5%99ita_z_Martinic"}
+  - {title: "Filip Fabricius", url: "https://cs.wikipedia.org/wiki/Filip_Fabricius"}
+  - {title: "České stavovské povstání", url: "https://cs.wikipedia.org/wiki/%C4%8Cesk%C3%A9_stavovsk%C3%A9_povst%C3%A1n%C3%AD"}
+  - {title: "Klementinum, for the year in which the Jesuits were expelled", url: "https://cs.wikipedia.org/wiki/Klementinum"}
+  - {title: "Church of Our Lady of the Snows, for 1611", url: "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Snows_(Prague)"}

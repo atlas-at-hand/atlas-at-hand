@@ -99,7 +99,7 @@ TYPES: dict[str, tuple[str, float, float]] = {
     "cavalry": ("land", 150, 40), "dragoons": ("land", 100, 30), "artillery": ("land", 80, 30), "baggage": ("land", 100, 60),
     "engineers": ("land", 60, 30), "armour": ("land", 300, 200), "headquarters": ("land", 40, 40), "crowd": ("crowd", 40, 40),
     "ship": ("ship", 15, 55), "carrier": ("ship", 30, 250), "submarine": ("ship", 8, 95), "galley": ("ship", 6, 40),
-    "landing-craft": ("ship", 9, 50), "aircraft": ("air", 30, 30),
+    "landing-craft": ("ship", 9, 50), "aircraft": ("air", 30, 30), "balloon": ("air", 20, 20),
     # No people: a quarter on fire, whose ground lies burnt once it is `destroyed`, and a chain or a bridge on floats.
     "fire": ("fire", 100, 100), "floats": ("floats", 400, 4),
     # A wave of the sea: as wide as its crest, and as deep as the middle of the crest runs ahead of its ends.

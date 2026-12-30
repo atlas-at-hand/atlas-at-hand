@@ -2,7 +2,7 @@ id: chickasaw-wars
 name: Chickasaw Wars
 start: "1736-03"
 end: "1740"
-tier: C
+tier: B
 summary: "Two French campaigns against the Chickasaw, whose towns stood near today’s Tupelo, Mississippi. The Chickasaw traded with the British of Carolina, raided French traffic on the Mississippi and had taken in Natchez refugees after the Natchez War, and Governor Jean-Baptiste Le Moyne de Bienville of Louisiana, encouraged by the Choctaw, set out to crush them. In 1736 two armies were to meet at the Chickasaw towns. The northern one, French troops and Illinois and other allied warriors from the Illinois country under Pierre d’Artaguiette, arrived first and attacked the village of Ogoula Tchetoka on 25 March 1736; it was routed, and d’Artaguiette, the Jesuit Antoine Sénat, François-Marie Bissot de Vincennes and other prisoners were burned to death. Bienville, coming up the Tombigbee from Mobile with about 1,200 French soldiers and Choctaw warriors, attacked the fortified town of Ackia on 26 May 1736 and was beaten off with heavy losses. In 1739 Bienville gathered a larger army, with troops and allied warriors from Canada and the Illinois country under Charles Le Moyne de Longueuil and Pierre-Joseph Céloron de Blainville, at Fort de l’Assomption on the Chickasaw Bluffs (today’s Memphis), but sickness and the impossibility of hauling his artillery through the forest stopped him, and in the spring of 1740 Céloron made a peace with the Chickasaw that left them undefeated. The Chickasaw remained allies of the British, and Choctaw and Chickasaw raids on each other went on until France left North America in 1763."
 countries: [us]
 sides:
@@ -30,3 +30,126 @@ sources:
     url: https://en.wikipedia.org/wiki/Chickasaw_Campaign_of_1739
   - title: Chickasaw Village Site (Natchez Trace Parkway, National Park Service)
     url: https://www.nps.gov/places/chickasaw-village-site.htm
+  - title: Battle of Ackia (Mississippi Encyclopedia)
+    url: https://mississippiencyclopedia.org/entries/battle-of-ackia/
+  - title: Fort Tombecbe (Encyclopedia of Alabama)
+    url: https://encyclopediaofalabama.org/article/fort-tombecbe/
+  - title: "Le Moyne de Bienville, Jean-Baptiste (Dictionary of Canadian Biography)"
+    url: https://www.biographi.ca/en/bio/le_moyne_de_bienville_jean_baptiste_3E.html
+  - title: "Céloron de Blainville, Pierre-Joseph (Dictionary of Canadian Biography)"
+    url: https://www.biographi.ca/en/bio/celoron_de_blainville_pierre_joseph_3E.html
+steps:
+  - title: Ogoula Tchetoka
+    date: "February – March 1736"
+    when: "1736-03-25"
+    borders: "1736-03-25"
+    countries: [us]
+    body:
+      - "The Chickasaw lived in fortified towns on the prairie around today’s Tupelo. They bought guns from the British and shut the Mississippi to French boats. They had also taken in the Natchez, whose own country the French had destroyed, and would not hand them over. Governor Bienville planned to strike from north and south together at the end of March."
+      - "The northern force came first. Pierre d’Artaguiette had 130 Frenchmen and 366 Illinois, Miami, Quapaw and Iroquois. On 25 March he attacked a village that looked as if it stood alone, and several hundred Chickasaw came running from the others. The French broke. Of 21 captured, 19 were burned, d’Artaguiette among them. An enslaved Chickasaw woman was one of those who told of it later."
+    facts:
+      - [Northern force, "130 French and 366 allies; another source gives 140 and 266"]
+      - [Captured, "21 French, of whom 19 were killed"]
+    markers:
+      - kind: battle
+        side: chi
+        name: Ogoula Tchetoka (approximate)
+        date: "25 March 1736"
+        text: Chickasaw village in today’s north-west Tupelo. The French were routed.
+        lonlat: [-88.76, 34.29]
+        lp: r
+      - kind: event
+        side: fr
+        name: Fort de Chartres
+        date: "February 1736"
+        text: "French post in the Illinois country, from which d’Artaguiette set out."
+        lonlat: [-90.158, 38.085]
+        lp: r
+    arrows:
+      - side: fr
+        label: D’Artaguiette
+        via: [[-90.1, 37.95], [-89.4, 36.8], [-90, 35.25], [-89.4, 34.75], [-88.85, 34.32]]
+  - title: Ackia
+    date: "April – May 1736"
+    when: "1736-05-26"
+    borders: "1736-05-26"
+    countries: [us]
+    body:
+      - "Bienville was two months late and did not know that the northern army was gone. The Chickasaw knew his plan from papers they had taken from d’Artaguiette. He rowed up the Tombigbee with 544 Europeans and 45 Africans, and 600 Choctaw joined him on the way."
+      - "On 26 May the Chickasaw sent out men to talk of peace, and the Choctaw shot two of them. The chief of Ackia had been the best friend the French had among the Chickasaw. The French then went up the hill at Ackia in close ranks behind thick mats. The Chickasaw fired from loopholes in log forts and half-buried houses. After some three hours the French went back down, carried their wounded to the boats and left."
+    facts:
+      - [French losses, "About 100 killed and 100 wounded; Bienville admitted 60 to 70 in all"]
+      - [Choctaw losses, "22 killed or wounded"]
+    markers:
+      - kind: held
+        side: chi
+        name: Ackia
+        date: "26 May 1736"
+        text: "Hill town in today’s south Tupelo, now under a housing estate."
+        lonlat: [-88.72, 34.21]
+        lp: r
+      - kind: event
+        side: fr
+        name: Fort Tombecbé
+        date: "April 1736"
+        text: Built as a depot for the campaign.
+        lonlat: [-88.118, 32.698]
+        lp: r
+      - kind: event
+        side: fr
+        name: Mobile
+        date: "March 1736"
+        text: The southern army gathered here.
+        lonlat: [-88.04, 30.69]
+        lp: r
+    arrows:
+      - side: fr
+        label: Bienville
+        phase: 1
+        via: [[-88, 30.9], [-87.95, 31.8], [-88.12, 32.65], [-88.45, 33.6], [-88.49, 33.98]]
+      - side: fr
+        label: Overland
+        phase: 2
+        via: [[-88.5, 34], [-88.6, 34.12], [-88.69, 34.19]]
+  - title: The army at the bluffs
+    date: "August 1739 – April 1740"
+    when: "1740-03"
+    borders: "1740-03"
+    countries: [us]
+    body:
+      - "For the second war France sent siege guns and men from Europe and Canada. By autumn 1739 some 1,200 Europeans and 2,400 Native and Black soldiers were camped at Fort de l’Assomption, on the site of Memphis. They never found a road fit for the guns. Fever and hunger killed about 500 of the Europeans during the winter."
+      - "In March 1740 the Canadian officer Céloron went ahead with a few hundred men, most of them Native allies. The Chickasaw took them for the first of the whole army and talked. Peace was made. They gave up some of the Natchez, who were sent into slavery. The French abandoned their fort and went home."
+    facts:
+      - [French army, "About 1,200 Europeans and 2,400 Native and Black soldiers"]
+      - [Died of disease, "About 500 Europeans"]
+    markers:
+      - kind: event
+        side: fr
+        name: Fort de l’Assomption
+        date: "August 1739 – March 1740"
+        text: "The French base at today’s Memphis, given up after one winter."
+        lonlat: [-90.074, 35.122]
+        lp: l
+      - kind: treaty
+        side: chi
+        name: Chickasaw towns
+        date: "March 1740"
+        text: The Chickasaw made peace and kept their country.
+        lonlat: [-88.74, 34.25]
+        lp: r
+    arrows:
+      - side: fr
+        label: Céloron
+        via: [[-89.95, 35.08], [-89.5, 34.85], [-88.85, 34.32]]
+outcome:
+  title: The Chickasaw unbeaten
+  countries: [us]
+  land: false  # no land changed hands; the Chickasaw kept their country
+  body:
+    - "France spent more than three times Louisiana’s yearly budget on the second campaign and got a paper peace. Bienville asked to be called home. The Chickasaw still held their towns and the river bluffs, and British traders still came."
+    - "The war went on by other hands. For twenty years more the French set the Choctaw on the Chickasaw and their fields, and hunger and small attacks wore the nation down more than the two armies had. Its numbers shrank, but when France gave up Louisiana in 1763 the Chickasaw had not been beaten."
+  facts:
+    - [Result, "Both French campaigns failed; the Chickasaw kept their country"]
+    - [Land, "None changed hands"]
+    - [Dead, "At least 600 Europeans, most of them from disease; Chickasaw losses not known"]
+    - [Treaties, "Peace made at the Chickasaw towns, March 1740"]
