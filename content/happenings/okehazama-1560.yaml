@@ -1,0 +1,612 @@
+id: okehazama-1560
+name: "Battle of Okehazama"
+kind: battle
+summary: "Imagawa Yoshimoto, the strongest lord on the coast road, has come to free two castles on the border of Owari. Oda Nobunaga attacks him with fewer than 2,000 men just after a storm, and Yoshimoto dies. That it was a surprise from behind is a later tale."
+checked: false
+war: battle-of-okehazama
+step: 2
+start: 1560-06-11T17:00
+end: 1560-06-16T14:00
+view: {center: [136.968, 35.067], size_km: [6.6, 5.4]}
+sides:
+  - {id: oda, name: "Oda", ink: blue}
+  - {id: imagawa, name: "Imagawa", ink: red}
+  - {id: people, name: "Townspeople", ink: gold}
+  - {id: fires, name: "Fires", ink: orange}
+units:
+  - id: yoshimoto-main
+    side: imagawa
+    name: "Yoshimoto’s own men"
+    short: "Yoshimoto’s men"
+    type: infantry
+    track:
+      - {t: 1560-06-11T17:00, at: [137.02180, 35.06720], state: formed, note: "The main army rests at Kutsukake.", frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T07:30, at: [137.02180, 35.06720], state: moving, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T08:28, at: [137.00850, 35.06250], state: moving, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T09:22, at: [136.99500, 35.06050], state: moving, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T10:05, at: [136.98500, 35.05720], state: moving, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T10:30, at: [136.98000, 35.05400], state: moving, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T10:40, at: [136.97960, 35.05400], state: formed, facing: 315, note: "The main army rests on a hill called Okehazama-yama. Which hill that was is not known.", frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T14:05, at: [136.97960, 35.05400], state: engaged, facing: 315, note: "The men in front run into those behind.", frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T14:18, at: [136.98120, 35.05350], state: routed, facing: 100, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T15:00, at: [136.99200, 35.05250], state: routed, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T16:00, at: [137.00600, 35.05600], state: routed, frontage_m: 420, depth_m: 240}
+      - {t: 1560-06-12T17:30, at: [137.02300, 35.06500], state: gone, frontage_m: 420, depth_m: 240}
+  - id: imagawa-front
+    side: imagawa
+    name: "The Imagawa in front"
+    short: "Imagawa front"
+    type: infantry
+    track:
+      - {t: 1560-06-11T17:00, at: [137.02450, 35.06550], state: formed, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T06:00, at: [137.02450, 35.06550], state: moving, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T06:54, at: [137.00850, 35.06250], state: moving, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T07:39, at: [136.99500, 35.06050], state: moving, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T08:15, at: [136.98500, 35.05720], state: moving, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T08:45, at: [136.97600, 35.05850], state: moving, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T09:15, at: [136.96850, 35.06280], state: moving, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T09:30, at: [136.96800, 35.06320], state: formed, facing: 320, note: "The front of the army looks north-west, towards Nobunaga’s forts.", frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T11:55, at: [136.96800, 35.06320], state: engaged, facing: 320, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T12:25, at: [136.96800, 35.06320], state: formed, facing: 320, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T14:00, at: [136.96800, 35.06320], state: engaged, facing: 320, note: "They fall back like water when it is thrown, writes Ota.", told: ["at the hour of the sheep (Ota)", "13:00", "15:00"], frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T14:06, at: [136.97020, 35.06120], state: routed, facing: 320, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T14:25, at: [136.97700, 35.05600], state: routed, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T15:10, at: [136.98900, 35.05000], state: routed, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T16:10, at: [137.00300, 35.05300], state: routed, frontage_m: 480, depth_m: 150}
+      - {t: 1560-06-12T17:30, at: [137.02000, 35.06400], state: gone, frontage_m: 480, depth_m: 150}
+  - id: guard
+    side: imagawa
+    name: "Yoshimoto’s guard"
+    short: "Guard"
+    type: cavalry
+    strength: 300
+    track:
+      - {t: 1560-06-12T14:12, at: [136.98060, 35.05520], state: moving, facing: 20, note: "About 300 riders close round Yoshimoto and fall back.", frontage_m: 70, depth_m: 45}
+      - {t: 1560-06-12T14:22, at: [136.98220, 35.05680], state: engaged, facing: 250, note: "They turn and fight, four or five times.", frontage_m: 70, depth_m: 45}
+      - {t: 1560-06-12T14:32, at: [136.98220, 35.05820], state: engaged, facing: 250, frontage_m: 70, depth_m: 45}
+      - {t: 1560-06-12T14:42, at: [136.98110, 35.05970], state: engaged, facing: 250, strength: 50, note: "About 50 are left.", frontage_m: 70, depth_m: 45}
+      - {t: 1560-06-12T14:55, at: [136.98110, 35.05970], state: destroyed, frontage_m: 70, depth_m: 45}
+  - id: mikawa
+    side: imagawa
+    name: "Motoyasu’s men of Mikawa"
+    short: "Motoyasu’s men"
+    type: infantry
+    commander: motoyasu
+    track:
+      - {t: 1560-06-11T17:00, at: [137.01900, 35.06720], state: formed, note: "The men of Mikawa march in front of the army.", frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T19:00, at: [137.01900, 35.06720], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T19:28, at: [137.00850, 35.06250], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T19:59, at: [136.99500, 35.06050], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T20:24, at: [136.98500, 35.05720], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T20:50, at: [136.97500, 35.05320], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T21:11, at: [136.96600, 35.05450], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T21:35, at: [136.95600, 35.05650], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T21:56, at: [136.94850, 35.06050], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T22:15, at: [136.94050, 35.06200], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-11T22:30, at: [136.93750, 35.06400], state: formed, facing: 90, note: "They bring rice into Odaka castle.", told: ["on the night of the 18th (Ota)", "19:00", "23:59"], frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-12T02:40, at: [136.93750, 35.06400], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-12T03:10, at: [136.94400, 35.06400], state: engaged, facing: 70, note: "They attack the fort of Marune. Ota has it timed by the tide, so that no help can come.", frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-12T07:00, at: [136.94460, 35.06420], state: formed, facing: 70, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-12T09:30, at: [136.94460, 35.06420], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-12T10:00, at: [136.93750, 35.06400], state: formed, facing: 90, note: "Ota: worn out by the forts, they rest their horses at Odaka.", frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-12T23:00, at: [136.93750, 35.06400], state: moving, note: "They leave in the dark.", frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-13T00:40, at: [136.95600, 35.04400], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-13T03:00, at: [137.00500, 35.02300], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-13T06:00, at: [137.08500, 35.00000], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-13T09:00, at: [137.15850, 34.98350], state: formed, note: "Daiju-ji, the temple of the Matsudaira family. Imagawa men still hold the castle.", frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-16T10:00, at: [137.15850, 34.98350], state: moving, frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-16T11:30, at: [137.15890, 34.95700], state: formed, note: "Motoyasu moves into the castle of his fathers.", frontage_m: 210, depth_m: 90}
+      - {t: 1560-06-16T14:00, at: [137.15890, 34.95700], state: formed, frontage_m: 210, depth_m: 90}
+  - id: rice
+    side: imagawa
+    name: "The rice for Odaka"
+    short: "Rice"
+    type: baggage
+    named: false
+    track:
+      - {t: 1560-06-11T17:00, at: [137.01750, 35.06600], state: formed, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T19:05, at: [137.01750, 35.06600], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T19:29, at: [137.00850, 35.06250], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T20:02, at: [136.99500, 35.06050], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T20:28, at: [136.98500, 35.05720], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T20:54, at: [136.97500, 35.05320], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T21:16, at: [136.96600, 35.05450], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T21:41, at: [136.95600, 35.05650], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T22:02, at: [136.94850, 35.06050], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T22:22, at: [136.94050, 35.06200], state: moving, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-11T22:36, at: [136.93660, 35.06380], state: formed, frontage_m: 30, depth_m: 60}
+      - {t: 1560-06-12T06:00, at: [136.93660, 35.06380], state: gone, frontage_m: 30, depth_m: 60}
+  - id: asahina
+    side: imagawa
+    name: "Asahina Yasutomo’s men"
+    short: "Asahina"
+    type: infantry
+    track:
+      - {t: 1560-06-11T17:00, at: [137.02350, 35.07050], state: formed, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-11T21:00, at: [137.02350, 35.07050], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-11T22:05, at: [137.00850, 35.06250], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-11T22:56, at: [136.99500, 35.06050], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-11T23:35, at: [136.98500, 35.05720], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T00:16, at: [136.97500, 35.05320], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T00:49, at: [136.96600, 35.05450], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T01:27, at: [136.95600, 35.05650], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T02:00, at: [136.94850, 35.06050], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T02:20, at: [136.94780, 35.06500], state: moving, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T03:10, at: [136.94480, 35.06880], state: engaged, facing: 305, note: "They attack the fort of Washizu.", frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T07:20, at: [136.94300, 35.06970], state: formed, facing: 330, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T15:30, at: [136.94300, 35.06970], state: formed, frontage_m: 200, depth_m: 80}
+      - {t: 1560-06-12T18:00, at: [136.94300, 35.06970], state: gone, frontage_m: 200, depth_m: 80}
+  - id: narumi
+    side: imagawa
+    name: "Garrison of Narumi"
+    short: "Narumi"
+    type: infantry
+    commander: okabe
+    track:
+      - {t: 1560-06-11T17:00, at: [136.95040, 35.08160], state: formed, facing: 90, note: "Okabe Motonobu holds the castle for Yoshimoto, with three of Nobunaga’s forts round him.", frontage_m: 90, depth_m: 45}
+      - {t: 1560-06-16T14:00, at: [136.95040, 35.08160], state: formed, facing: 90, frontage_m: 90, depth_m: 45}
+  - id: odaka
+    side: imagawa
+    name: "Garrison of Odaka"
+    short: "Odaka"
+    type: infantry
+    track:
+      - {t: 1560-06-11T17:00, at: [136.93540, 35.06460], state: formed, facing: 90, frontage_m: 60, depth_m: 50}
+      - {t: 1560-06-16T14:00, at: [136.93540, 35.06460], state: formed, frontage_m: 60, depth_m: 50}
+  - id: marune
+    side: oda
+    name: "Garrison of Marune"
+    short: "Marune"
+    type: infantry
+    track:
+      - {t: 1560-06-11T17:00, at: [136.94530, 35.06440], state: formed, facing: 260, frontage_m: 36, depth_m: 28}
+      - {t: 1560-06-12T03:10, at: [136.94530, 35.06440], state: engaged, facing: 250, frontage_m: 36, depth_m: 28}
+      - {t: 1560-06-12T06:50, at: [136.94530, 35.06440], state: destroyed, frontage_m: 36, depth_m: 28}
+  - id: washizu
+    side: oda
+    name: "Garrison of Washizu"
+    short: "Washizu"
+    type: infantry
+    track:
+      - {t: 1560-06-11T17:00, at: [136.94250, 35.07000], state: formed, facing: 200, frontage_m: 40, depth_m: 32}
+      - {t: 1560-06-12T03:10, at: [136.94250, 35.07000], state: engaged, facing: 130, frontage_m: 40, depth_m: 32}
+      - {t: 1560-06-12T07:10, at: [136.94250, 35.07000], state: destroyed, frontage_m: 40, depth_m: 32}
+  - id: fire-marune
+    side: fires
+    name: "Marune burns"
+    short: "Fire"
+    type: fire
+    named: false
+    track:
+      - {t: 1560-06-12T06:55, at: [136.94530, 35.06450], frontage_m: 18, depth_m: 14}
+      - {t: 1560-06-12T08:30, at: [136.94530, 35.06450], frontage_m: 36, depth_m: 28}
+      - {t: 1560-06-12T12:00, at: [136.94530, 35.06450], state: destroyed, frontage_m: 18, depth_m: 14}
+  - id: fire-washizu
+    side: fires
+    name: "Washizu burns"
+    short: "Fire"
+    type: fire
+    named: false
+    track:
+      - {t: 1560-06-12T07:12, at: [136.94250, 35.07010], frontage_m: 18, depth_m: 14}
+      - {t: 1560-06-12T08:30, at: [136.94250, 35.07010], frontage_m: 40, depth_m: 32}
+      - {t: 1560-06-12T12:00, at: [136.94250, 35.07010], state: destroyed, frontage_m: 18, depth_m: 14}
+  - id: tange
+    side: oda
+    name: "Garrison of Tange"
+    short: "Tange"
+    type: infantry
+    named: false
+    track:
+      - {t: 1560-06-11T17:00, at: [136.95350, 35.08660], state: formed, facing: 250, frontage_m: 45, depth_m: 35}
+      - {t: 1560-06-16T14:00, at: [136.95350, 35.08660], state: formed, frontage_m: 45, depth_m: 35}
+  - id: zenshoji
+    side: oda
+    name: "Garrison of Zensho-ji"
+    short: "Zensho-ji"
+    type: infantry
+    named: false
+    track:
+      - {t: 1560-06-11T17:00, at: [136.95790, 35.08170], state: formed, facing: 250, frontage_m: 45, depth_m: 35}
+      - {t: 1560-06-16T14:00, at: [136.95790, 35.08170], state: formed, frontage_m: 45, depth_m: 35}
+  - id: nakajima
+    side: oda
+    name: "Garrison of Nakajima"
+    short: "Nakajima"
+    type: infantry
+    named: false
+    track:
+      - {t: 1560-06-11T17:00, at: [136.95380, 35.07690], state: formed, facing: 330, frontage_m: 45, depth_m: 35}
+      - {t: 1560-06-16T14:00, at: [136.95380, 35.07690], state: formed, frontage_m: 45, depth_m: 35}
+  - id: oda-men
+    side: oda
+    name: "Nobunaga’s men"
+    short: "Nobunaga’s men"
+    type: infantry
+    strength: 200
+    track:
+      - {t: 1560-06-12T07:20, at: [136.90930, 35.12680], state: formed, facing: 170, strength: 200, note: "Six riders and about 200 men on foot are with him at Atsuta.", told: ["at the hour of the dragon (Ota)", "07:00", "09:00"], frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T07:50, at: [136.90930, 35.12680], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T08:04, at: [136.91950, 35.13050], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T08:18, at: [136.93000, 35.12750], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T08:34, at: [136.94150, 35.12350], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T08:48, at: [136.95050, 35.11850], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T09:06, at: [136.95850, 35.10900], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T09:19, at: [136.95750, 35.10050], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T09:31, at: [136.95550, 35.09300], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T09:40, at: [136.95400, 35.08720], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T09:55, at: [136.95400, 35.08720], state: moving, note: "The fort of Tange. More men join on the way.", frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T10:15, at: [136.95720, 35.08260], state: formed, facing: 160, note: "The fort of Zensho-ji. He draws up his men here.", frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T12:25, at: [136.95720, 35.08220], state: moving, strength: 2000, frontage_m: 60, depth_m: 260, note: "A path between deep paddies, one rider wide."}
+      - {t: 1560-06-12T12:50, at: [136.95480, 35.07680], state: formed, facing: 150, strength: 2000, frontage_m: 140, depth_m: 120, note: "Nakajima. Ota: with all who had come, fewer than 2,000 men."}
+      - {t: 1560-06-12T13:10, at: [136.95560, 35.07450], state: moving, frontage_m: 90, depth_m: 240}
+      - {t: 1560-06-12T13:25, at: [136.95920, 35.07160], state: moving, frontage_m: 90, depth_m: 240}
+      - {t: 1560-06-12T13:35, at: [136.96400, 35.06680], state: formed, facing: 140, frontage_m: 300, depth_m: 130, note: "At the foot of the hill the shower begins, from behind them."}
+      - {t: 1560-06-12T14:00, at: [136.96550, 35.06550], state: engaged, facing: 140, frontage_m: 330, depth_m: 120, note: "“Now attack!” Nobunaga shouts, spear in hand, when the sky clears.", told: ["at the hour of the sheep (Ota)", "13:00", "15:00"]}
+      - {t: 1560-06-12T14:12, at: [136.97300, 35.05900], state: engaged, facing: 130, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T14:25, at: [136.97920, 35.05640], state: engaged, facing: 75, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T14:45, at: [136.98060, 35.05800], state: engaged, facing: 60, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T15:20, at: [136.98400, 35.05600], state: engaged, facing: 120, frontage_m: 420, depth_m: 60}
+      - {t: 1560-06-12T16:00, at: [136.98000, 35.05650], state: moving, frontage_m: 90, depth_m: 240}
+      - {t: 1560-06-12T16:50, at: [136.96400, 35.06900], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T17:20, at: [136.95720, 35.08260], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T19:20, at: [136.90930, 35.12680], state: moving, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-12T22:30, at: [136.84450, 35.21400], state: formed, frontage_m: 110, depth_m: 60}
+      - {t: 1560-06-16T14:00, at: [136.84450, 35.21400], state: formed, frontage_m: 110, depth_m: 60}
+  - id: sassa-men
+    side: oda
+    name: "Sassa and Senshu’s men"
+    short: "Sassa, Senshu"
+    type: infantry
+    strength: 300
+    commander: sassa
+    track:
+      - {t: 1560-06-12T10:20, at: [136.95500, 35.07520], state: formed, facing: 140, frontage_m: 90, depth_m: 40}
+      - {t: 1560-06-12T11:35, at: [136.95500, 35.07520], state: moving, note: "About 300 men go forward on their own when they see Nobunaga arrive.", frontage_m: 90, depth_m: 40}
+      - {t: 1560-06-12T11:58, at: [136.96520, 35.06580], state: engaged, facing: 140, frontage_m: 90, depth_m: 40}
+      - {t: 1560-06-12T12:20, at: [136.96520, 35.06580], state: routed, facing: 320, note: "Both leaders and about 50 riders are killed. The others run back.", frontage_m: 90, depth_m: 40}
+      - {t: 1560-06-12T12:45, at: [136.95600, 35.07420], state: formed, facing: 140, strength: 250, frontage_m: 90, depth_m: 40}
+      - {t: 1560-06-12T13:12, at: [136.95600, 35.07420], state: gone, frontage_m: 90, depth_m: 40}
+  - id: boats-1
+    side: imagawa
+    name: "Hattori Sakyo’s boats"
+    short: "Hattori’s boats"
+    type: ship
+    strength: 250
+    track:
+      - {t: 1560-06-12T07:30, at: [136.87000, 35.08500], state: moving, note: "About 1,000 boats, Ota writes, spread over the water like young spiders.", frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T10:30, at: [136.92400, 35.06850], state: formed, facing: 100, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T14:50, at: [136.92400, 35.06850], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T15:20, at: [136.91000, 35.08000], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T16:20, at: [136.90300, 35.11900], state: formed, facing: 40, note: "The boats land at Atsuta to burn the town. The townsmen rush out and kill some dozens.", frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T17:10, at: [136.90300, 35.11900], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T18:30, at: [136.87000, 35.09500], state: gone, frontage_m: 60, depth_m: 240}
+  - id: boats-2
+    side: imagawa
+    name: "Boats of Hattori Sakyo"
+    short: "Boats"
+    type: ship
+    strength: 250
+    named: false
+    track:
+      - {t: 1560-06-12T07:30, at: [136.86600, 35.08640], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T10:30, at: [136.92160, 35.06962], state: formed, facing: 100, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T14:50, at: [136.92160, 35.06962], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T15:20, at: [136.90600, 35.08140], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T16:20, at: [136.89980, 35.11956], state: formed, facing: 40, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T17:10, at: [136.89980, 35.11956], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T18:30, at: [136.86600, 35.09640], state: gone, frontage_m: 60, depth_m: 240}
+  - id: boats-3
+    side: imagawa
+    name: "Boats of Hattori Sakyo"
+    short: "Boats"
+    type: ship
+    strength: 250
+    named: false
+    track:
+      - {t: 1560-06-12T07:30, at: [136.86650, 35.08340], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T10:30, at: [136.92190, 35.06722], state: formed, facing: 100, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T14:50, at: [136.92190, 35.06722], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T15:20, at: [136.90650, 35.07840], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T16:20, at: [136.90020, 35.11836], state: formed, facing: 40, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T17:10, at: [136.90020, 35.11836], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T18:30, at: [136.86650, 35.09340], state: gone, frontage_m: 60, depth_m: 240}
+  - id: boats-4
+    side: imagawa
+    name: "Boats of Hattori Sakyo"
+    short: "Boats"
+    type: ship
+    strength: 250
+    named: false
+    track:
+      - {t: 1560-06-12T07:30, at: [136.86200, 35.08520], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T10:30, at: [136.91920, 35.06866], state: formed, facing: 100, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T14:50, at: [136.91920, 35.06866], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T15:20, at: [136.90200, 35.08020], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T16:20, at: [136.89660, 35.11908], state: formed, facing: 40, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T17:10, at: [136.89660, 35.11908], state: moving, frontage_m: 60, depth_m: 240}
+      - {t: 1560-06-12T18:30, at: [136.86200, 35.09520], state: gone, frontage_m: 60, depth_m: 240}
+  - id: raiders
+    side: imagawa
+    name: "Raiders from the boats"
+    short: "Raiders"
+    type: infantry
+    named: false
+    track:
+      - {t: 1560-06-12T16:24, at: [136.90480, 35.12120], state: moving, frontage_m: 90, depth_m: 35}
+      - {t: 1560-06-12T16:32, at: [136.90660, 35.12260], state: engaged, facing: 30, frontage_m: 90, depth_m: 35}
+      - {t: 1560-06-12T16:50, at: [136.90600, 35.12210], state: routed, facing: 215, frontage_m: 90, depth_m: 35}
+      - {t: 1560-06-12T17:06, at: [136.90400, 35.12040], state: gone, frontage_m: 90, depth_m: 35}
+  - id: townsmen
+    side: people
+    name: "Townsmen of Atsuta"
+    short: "Townsmen"
+    type: crowd
+    track:
+      - {t: 1560-06-12T15:40, at: [136.90760, 35.12460], state: formed, facing: 210, frontage_m: 90, depth_m: 50}
+      - {t: 1560-06-12T16:28, at: [136.90760, 35.12460], state: moving, frontage_m: 90, depth_m: 50}
+      - {t: 1560-06-12T16:34, at: [136.90700, 35.12310], state: engaged, facing: 210, frontage_m: 90, depth_m: 50}
+      - {t: 1560-06-12T17:05, at: [136.90640, 35.12260], state: formed, facing: 210, frontage_m: 90, depth_m: 50}
+      - {t: 1560-06-12T21:00, at: [136.90760, 35.12460], state: gone, frontage_m: 90, depth_m: 50}
+people:
+  - id: nobunaga
+    name: "Oda Nobunaga"
+    role: "Lord of half of Owari"
+    side: oda
+    commander: oda-nobunaga
+    mounted: true
+    later: "He made peace with Motoyasu, took Kyoto in 1568 and ruled central Japan until one of his own generals turned on him in 1582."
+    track:
+      - {t: 1560-06-11T17:00, at: [136.84360, 35.21660]}
+      - {t: 1560-06-12T04:40, at: [136.84360, 35.21660]}
+      - {t: 1560-06-12T07:18, at: [136.90870, 35.12620]}
+      - {t: 1560-06-12T07:49, at: [136.90870, 35.12620]}
+      - {t: 1560-06-12T07:51, with: oda-men}
+      - {t: 1560-06-12T15:58, with: oda-men}
+      - {t: 1560-06-12T16:00, at: [136.98000, 35.05650]}
+      - {t: 1560-06-12T16:40, at: [136.95720, 35.08260]}
+      - {t: 1560-06-12T17:40, at: [136.90930, 35.12680]}
+      - {t: 1560-06-12T19:10, at: [136.84360, 35.21660]}
+      - {t: 1560-06-16T14:00, at: [136.84360, 35.21660]}
+    events:
+      - {t: 1560-06-12T04:40, kind: action, text: "He dances a verse of the Atsumori, puts on his armour, eats standing and rides out. Five pages follow.", told: ["towards daybreak (Ota)", "03:30", "05:00"]}
+      - {t: 1560-06-12T12:27, kind: command, text: "His elders hold his horse by the reins and beg him not to go down to Nakajima. He shakes them off."}
+      - {t: 1560-06-12T19:10, kind: arrives, text: "He is home before dark, with Yoshimoto’s head carried in front of his horse.", told: ["within the day (Ota)", "15:30", "19:30"]}
+  - id: yoshimoto
+    name: "Imagawa Yoshimoto"
+    role: "Lord of Suruga, Totomi and Mikawa"
+    side: imagawa
+    mounted: true
+    track:
+      - {t: 1560-06-11T17:00, at: [137.02180, 35.06860]}
+      - {t: 1560-06-12T07:30, at: [137.02180, 35.06860]}
+      - {t: 1560-06-12T10:40, at: [136.97940, 35.05430]}
+      - {t: 1560-06-12T14:10, at: [136.97940, 35.05430]}
+      - {t: 1560-06-12T14:14, with: guard}
+      - {t: 1560-06-12T14:46, with: guard}
+      - {t: 1560-06-12T14:48, at: [136.98090, 35.05990]}
+    events:
+      - {t: 1560-06-12T12:10, kind: action, text: "He is pleased about the two forts and has three songs sung.", told: ["at the hour of the horse (Ota)", "11:00", "13:00"]}
+      - {t: 1560-06-12T14:48, kind: killed, text: "Hattori Koheita comes at him, and he cuts him across the knee. Mori Shinsuke throws him down and takes his head."}
+  - id: motoyasu
+    name: "Matsudaira Motoyasu"
+    role: "Young lord of Mikawa, 17, in Yoshimoto’s service"
+    side: imagawa
+    commander: tokugawa-ieyasu
+    mounted: true
+    later: "Nobunaga’s ally for twenty years. As Tokugawa Ieyasu he became shogun in 1603, and his family ruled Japan until 1868."
+    track:
+      - {t: 1560-06-11T17:00, with: mikawa}
+      - {t: 1560-06-16T14:00, with: mikawa}
+    events:
+      - {t: 1560-06-12T03:10, kind: action, text: "Ota has him in red armour, at the head of the army."}
+      - {t: 1560-06-12T19:30, kind: action, text: "A man of his uncle, who is on Nobunaga’s side, tells him that Yoshimoto is dead. He sends scouts to make sure."}
+  - id: sakuma
+    name: "Sakuma Morishige"
+    role: "Commander of Marune, called Daigaku"
+    side: oda
+    track:
+      - {t: 1560-06-11T17:00, at: [136.94530, 35.06440]}
+      - {t: 1560-06-12T06:40, at: [136.94530, 35.06440]}
+    events:
+      - {t: 1560-06-12T06:45, kind: killed, text: "Killed when the fort falls."}
+  - id: sassa
+    name: "Sassa Hayato-no-sho"
+    role: "Captain under Nobunaga"
+    side: oda
+    mounted: true
+    track:
+      - {t: 1560-06-12T10:20, with: sassa-men}
+      - {t: 1560-06-12T12:14, with: sassa-men}
+      - {t: 1560-06-12T12:16, at: [136.96520, 35.06580]}
+    events:
+      - {t: 1560-06-12T12:16, kind: killed, text: "Killed in the attack that nobody seems to have ordered."}
+  - id: senshu
+    name: "Senshu Shiro"
+    role: "Of the family of head priests of Atsuta"
+    side: oda
+    mounted: true
+    track:
+      - {t: 1560-06-12T10:20, with: sassa-men}
+      - {t: 1560-06-12T12:14, with: sassa-men}
+      - {t: 1560-06-12T12:17, at: [136.96480, 35.06610]}
+    events:
+      - {t: 1560-06-12T12:17, kind: killed, text: "Killed beside Sassa."}
+  - id: koheita
+    name: "Hattori Koheita"
+    role: "One of Nobunaga’s horse guards"
+    side: oda
+    track:
+      - {t: 1560-06-12T12:50, with: oda-men}
+      - {t: 1560-06-12T14:40, at: [136.98030, 35.05950]}
+      - {t: 1560-06-12T16:00, at: [136.98030, 35.05950]}
+      - {t: 1560-06-12T16:05, with: oda-men}
+      - {t: 1560-06-16T14:00, with: oda-men}
+    events:
+      - {t: 1560-06-12T14:46, kind: wounded, text: "Yoshimoto’s sword cuts his knee."}
+  - id: mori
+    name: "Mori Shinsuke"
+    role: "One of Nobunaga’s horse guards"
+    side: oda
+    track:
+      - {t: 1560-06-12T12:50, with: oda-men}
+      - {t: 1560-06-12T14:40, at: [136.98060, 35.06020]}
+      - {t: 1560-06-12T16:00, at: [136.98060, 35.06020]}
+      - {t: 1560-06-12T16:05, with: oda-men}
+      - {t: 1560-06-16T14:00, with: oda-men}
+  - id: okabe
+    name: "Okabe Motonobu"
+    role: "Commander of Narumi castle"
+    side: imagawa
+    later: "He gave up the castle in return for Yoshimoto’s head. On his way home he attacked the castle of Kariya and killed its lord."
+    track:
+      - {t: 1560-06-11T17:00, with: narumi}
+      - {t: 1560-06-16T14:00, with: narumi}
+  - id: kuroza
+    name: "Shimokata Kurozaemon"
+    role: "Yoshimoto’s attendant, who carries his whip and shooting glove"
+    side: imagawa
+    track:
+      - {t: 1560-06-11T17:00, at: [137.02220, 35.06830]}
+      - {t: 1560-06-12T07:30, at: [137.02220, 35.06830]}
+      - {t: 1560-06-12T10:40, at: [136.97970, 35.05450]}
+      - {t: 1560-06-12T15:58, at: [136.97970, 35.05450]}
+      - {t: 1560-06-12T16:05, with: oda-men}
+      - {t: 1560-06-16T14:00, with: oda-men}
+    events:
+      - {t: 1560-06-12T15:00, kind: captured, text: "He is taken alive."}
+      - {t: 1560-06-13T10:00, kind: action, text: "He names the heads that he knows, and Nobunaga’s men write the names on them."}
+places:
+  - {name: "Kiyosu", at: [136.84360, 35.21660], text: "Nobunaga’s castle, about 24 km from the field."}
+  - {name: "Okazaki", at: [137.15890, 34.95620], text: "The castle of Motoyasu’s family, held by officers of the Imagawa."}
+  - {name: "Daiju-ji", at: [137.15850, 34.98440], text: "The temple of Motoyasu’s family, north of Okazaki."}
+  - {name: "Memorial in Toyoake", at: [136.98090, 35.05990], text: "One of two places that claim to be where Yoshimoto died. Our map follows it, without proof."}
+  - {name: "Memorial in Nagoya", at: [136.97120, 35.05520], text: "The other place, a park 1 km to the west."}
+moments:
+  - t: 1560-06-11T18:00
+    title: "Two castles cut off"
+    view: {center: [136.975, 35.068], size_km: [10.5, 8]}
+    body:
+      - "Narumi and Odaka lie in Owari, but their lord went over to the Imagawa. Oda Nobunaga has put five small forts round them, so that no food gets in. The sea comes up to the foot of both castles at high tide."
+      - "Imagawa Yoshimoto holds three provinces to the east. He has come with a large army to break the ring, and tonight he is at Kutsukake. Nobunaga, 25, does not even hold all of Owari."
+    facts:
+      - ["Imagawa, by Ota Gyuichi", "45,000"]
+      - ["Imagawa, in most modern books", "25,000"]
+      - ["Nobunaga in the field, by Ota", "fewer than 2,000"]
+    doubt: "Nobody knows how many men Yoshimoto had. 25,000 is an estimate that the army’s general staff made much later, and some historians think that even this is too high. Our map gives no number for them."
+  - t: 1560-06-11T21:30
+    title: "Rice for Odaka"
+    view: {center: [136.957, 35.063], size_km: [5.6, 4.4]}
+    body:
+      - "Matsudaira Motoyasu is 17 and has grown up at Yoshimoto’s court, half ward and half hostage. In the dark he takes a train of rice past the forts into Odaka. We know him as Tokugawa Ieyasu, the first of the last line of shoguns."
+      - "In Kiyosu Nobunaga’s elders wait for orders. He chats about everyday things and sends them home, because it is late. “When luck runs out, the mirror of wisdom clouds over,” they say, and laugh at him."
+    doubt: "Later books say that Yoshimoto was on his way to Kyoto to rule Japan. His orders from the year before do not mention Kyoto, and many historians think that he only wanted the border castles."
+  - t: 1560-06-12T04:00
+    title: "Before sunrise"
+    view: {center: [136.9425, 35.0668], size_km: [2.6, 2.2]}
+    body:
+      - "Motoyasu’s men attack the fort of Marune, and Asahina Yasutomo’s the fort of Washizu. Ota writes that they chose the hour of the tide, when no help can come along the shore."
+      - "The news reaches Kiyosu towards daybreak. Nobunaga dances and sings a verse of the Atsumori: “A man’s fifty years, beside the world below, are a dream.” He calls for the shell horn and his armour, eats on his feet, and rides out with five pages."
+    facts:
+      - ["The five pages", "Iwamuro, Hasegawa, Sawaki, Yamaguchi, Kato"]
+    doubt: "Motoyasu’s part at Marune comes from later books. Ota says that he wore himself out at the two forts."
+  - t: 1560-06-12T07:40
+    title: "Smoke in the south"
+    view: {center: [136.936, 35.102], size_km: [9, 8.6]}
+    body:
+      - "From the shrine of Atsuta Nobunaga sees smoke in the south-east. Marune and Washizu have fallen. Sakuma Morishige is dead, and so are most of the men who were with him."
+      - "Nobunaga has six riders and about 200 men on foot. The short way along the shore is under water, so they run round by the upper road, from fort to fort, and more men join them."
+  - t: 1560-06-12T10:50
+    title: "The hill of Okehazama"
+    view: {center: [136.967, 35.0675], size_km: [5.2, 4.6]}
+    body:
+      - "Yoshimoto rests with his army on a hill that Ota calls Okehazama-yama. He travels in a lacquered palanquin. Part of his army stands in front of him and looks towards the forts. Motoyasu’s men are at Odaka, worn out."
+      - "Nobunaga draws up his men at Zensho-ji, 3 km away. From these hills each side can see the other."
+    doubt: "Which hill it was is not known. We draw the camp on the one that Owada Tetsuo proposes. Fujimoto Masayuki puts the fight nearer to Nakajima."
+  - t: 1560-06-12T12:05
+    title: "Three songs"
+    view: {center: [136.969, 35.0635], size_km: [4, 3.4]}
+    body:
+      - "When Sassa Hayato-no-sho and Senshu Shiro see Nobunaga come, they go at the Imagawa with some 300 men. Both are killed, and about 50 riders with them. Ota does not say who gave the order, or whether anybody did."
+      - "Yoshimoto hears of it at noon. “Not even gods and demons can stand against my spear point,” he says, takes his ease and has three songs sung."
+  - t: 1560-06-12T12:40
+    title: "A path for one horse"
+    view: {center: [136.9565, 35.0775], size_km: [2.4, 2]}
+    body:
+      - "Nobunaga wants to go down to Nakajima. The path runs between deep paddies, one rider behind the other, in plain sight of the enemy. His elders hold on to his reins and call out to him to stop. He goes."
+      - "There he tells his men that the enemy ate last night, marched all night and is tired out from the forts, while they are fresh. He is wrong. Those men are at Odaka, and the ones in front of him have rested. “Take no spoils,” he says. “Leave the heads.”"
+    doubt: "The speech is Ota’s. He served Nobunaga later on, and he has his lord quote old wisdom before a battle."
+  - t: 1560-06-12T13:45
+    title: "The shower"
+    view: {center: [136.967, 35.0655], size_km: [2.8, 2.4]}
+    body:
+      - "They have reached the foot of the hill when a sudden shower breaks. It hits like stones and ice, Ota writes, the enemy in the face and Nobunaga’s men in the back. By the pass of Kutsukake a camphor tree that two or three men could just reach round falls over."
+      - "People said afterwards that the god of Atsuta had gone to war. For a while nobody can see far."
+  - t: 1560-06-12T14:06
+    title: "“Now attack!”"
+    view: {center: [136.972, 35.0605], size_km: [2.8, 2.4]}
+    body:
+      - "The sky clears. Nobunaga takes his spear and shouts. His men come on black with wet, and the Imagawa in front fall back like water that is thrown. Bows, spears, guns, banners and flags lie about. Yoshimoto’s palanquin is left behind."
+      - "Ota calls Okehazama a place of low valleys and deep paddies, of ups and downs and thick growth. Nobody gets away easily."
+  - t: 1560-06-12T14:42
+    title: "Three hundred, then fifty"
+    view: {center: [136.9812, 35.058], size_km: [1.3, 1.1]}
+    body:
+      - "“That is his guard. Go for it!” About 300 riders have closed round Yoshimoto and fall back with him to the east. Four or five times they turn and fight. Now there are about 50. Nobunaga is off his horse and fights on foot among the young men."
+      - "Hattori Koheita comes at Yoshimoto and is cut across the knee. Mori Shinsuke throws Yoshimoto down and takes his head. He was 42 by the count of the time."
+    doubt: "Ota does not name the spot. A temple text of 1587 calls it Dengaku-kubo. One park in Toyoake and one in Nagoya show the place. Our map takes the first, because Ota has the attack go east."
+  - t: 1560-06-12T15:10
+    title: "Was it a surprise from behind?"
+    view: {center: [136.968, 35.066], size_km: [5.4, 4.8]}
+    body:
+      - "For three centuries people read that Nobunaga crept round through the hills and fell on a drunken camp in a hollow. This is how Oze Hoan told it in the early 17th century, and the army’s general staff put it in its history. A man called Yanada was said to have found out where Yoshimoto was."
+      - "Ota tells it differently. Nobunaga goes to Nakajima, which the enemy can see, and attacks uphill from the front. Fujimoto Masayuki went back to this text, and today many reject the older tale."
+    facts:
+      - ["Oze Hoan, later the usual tale", "a way round, a surprise"]
+      - ["Ota Gyuichi", "from the front, after the rain"]
+      - ["Koyo gunkan", "while the Imagawa plunder"]
+      - ["Others today", "while the Imagawa march home"]
+    doubt: "Ota was in Nobunaga’s service, but he does not say that he was there, and his text gives the wrong year. No letter of Nobunaga about the day is known."
+  - t: 1560-06-12T16:36
+    title: "The townsmen of Atsuta"
+    view: {center: [136.9065, 35.1222], size_km: [1.8, 1.5]}
+    body:
+      - "All morning the boats of Hattori Sakyo, a priest and lord from the river mouths who sides with Yoshimoto, lay below Odaka and did nothing. On the way home they land at Atsuta to burn the town."
+      - "The townsmen let them come close, then run out and kill some dozens. In the hills the hunt goes on. Men who do not know the country stick in the paddies and crawl. The young ones bring Nobunaga two or three heads each. He says that he will look at them all in Kiyosu."
+    doubt: "Ota gives no hour for the landing."
+  - t: 1560-06-12T20:00
+    title: "Motoyasu hears of it"
+    view: {center: [136.943, 35.066], size_km: [3, 2.6]}
+    body:
+      - "At Odaka nobody knows for certain. In the evening a man comes from Motoyasu’s uncle Mizuno Nobumoto, who is on the other side, and says that Yoshimoto is dead and that he should go. Motoyasu sends out scouts first. Late at night he leaves the castle."
+      - "He has been in Yoshimoto’s hands since he was a boy. Tonight nobody is left who can tell him what to do."
+    doubt: "This part comes from the books of the Tokugawa, written long after, as the Japanese Wikipedia tells them."
+  - t: 1560-06-13T10:00
+    title: "The heads"
+    view: {center: [136.844, 35.215], size_km: [62, 46]}
+    body:
+      - "In Kiyosu they look at more than 3,000 heads. Shimokata Kurozaemon, who carried Yoshimoto’s whip and glove, has been taken alive. He tells them the names that he knows. Nobunaga gives him a sword and sends him home to Suruga with ten priests and his master’s head."
+      - "Ota names some who chose to die. Yamada Shin’emon turned his horse round when he heard. Matsui, lord of Futamata, fell with 200 of his people. Nobody wrote down who the others were."
+    facts:
+      - ["Heads, by Ota", "more than 3,000"]
+      - ["A list in a temple", "2,753 Imagawa, about 990 Oda"]
+    doubt: "The list belongs to the temple Chofuku-ji and is much younger than the battle. Some hold it to be false."
+  - t: 1560-06-16T12:00
+    title: "A castle thrown away"
+    view: {center: [137.05, 35.06], size_km: [70, 50]}
+    body:
+      - "Motoyasu has waited in his family’s temple until the Imagawa men left Okazaki. “If the castle is thrown away, I will pick it up,” he is said to have said. He is lord in his own house for the first time."
+      - "Within two years he makes peace with Nobunaga, and the two stay allies until Nobunaga dies. The Imagawa lose Mikawa first, and nine years later everything. Nobunaga has a mound raised for Yoshimoto by the road, and a thousand sutras read. He keeps his sword."
+notes:
+  - "The main source is the first book of the chronicle of Nobunaga by Ota Gyuichi, who served him. We read it in Japanese, and the translations are our own. Ota wrote decades later, for the winner. He gives a wrong year, 1552, and few historians believe his 45,000. The nearest thing to an account from the other side is the Mikawa monogatari, by one of Ieyasu’s men, from the early 17th century. We know it only through the Japanese Wikipedia."
+  - "Ota gives the night of the rice, daybreak, and the hours of the dragon (about 8), the horse (noon) and the sheep (about 2 in the afternoon). Every other time is an estimate, and so are the places of the armies, their width and all roads."
+  - "The war is told in two steps of its own in World at War, and this story belongs to the second. Nobunaga’s campaigns there begin in 1568."
+  - "Dates are in the Julian calendar. The 19th day of the 5th month of Eiroku 3 is 12 June, or 22 June in the calendar of today."
+  - "What the villagers of Okehazama saw and lost is not in the sources that we read."
+sources:
+  - {title: "Ota Gyuichi, Shincho koki, first book (Japanese Wikisource)", url: "https://ja.wikisource.org/wiki/信長公記/我自刊我書"}
+  - {title: "Battle of Okehazama (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/桶狭間の戦い"}
+  - {title: "Imagawa Yoshimoto (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/今川義元"}
+  - {title: "Odaka castle (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/大高城"}
+  - {title: "Kutsukake castle (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/沓掛城"}
+  - {title: "Daiju-ji (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/大樹寺"}

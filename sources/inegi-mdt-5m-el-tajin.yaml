@@ -1,0 +1,30 @@
+id: inegi-mdt-5m-el-tajin
+name: INEGI's terrain models of 5 metres, El Tajín and Papantla
+version: Ten charts of 1:10,000 (F14D75C1 to C4, E1, E2, F1 and F2, edition of 2011, and F14D65E3 and E4, edition of 2016), as served in December 2026
+reviewed_on: 2026-12-30
+url: https://www.inegi.org.mx/app/geo2/elevacionesmex/
+doi:
+  unknown: INEGI gives none. Each chart has its own number in INEGI's catalogue, which the importer lists.
+citation: >-
+  INEGI, Instituto Nacional de Estadística y Geografía (2011 and 2016). Modelo Digital de Elevación tipo terreno con
+  resolución de 5 m, cartas F14D75C1 to F14D75F2, F14D65E3 and F14D65E4. https://www.inegi.org.mx/app/geo2/elevacionesmex/.
+licence: Términos de Libre Uso de la Información del INEGI
+licence_url: https://www.inegi.org.mx/inegi/terminos.html
+# The terms let anyone copy, share, adapt and sell the information, also commercially, if they name INEGI as the source.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: Mexico. The atlas fetches the ten charts that INEGI has within 13 kilometres of El Tajín. None covers the land north-east, east and west of them.
+temporal_coverage: The editions are of 2011 and 2016. The charts do not say when the ground was measured.
+time_slices: One
+bp_epoch: not_applicable
+grid_spacing: 5 metres
+cell_registration: centre
+horizontal_crs: UTM zone 14 north on ITRF92 (2011) or ITRF2008 (2016), within a metre of EPSG:32614
+vertical_reference: Metres above mean sea level. The metadata name the North American Vertical Datum of 1988.
+method: >-
+  INEGI's catalogue says "from data of remote sensors on satellites and aircraft". The files lie in its folder for laser
+  points (LiDAR). INEGI classified and filtered out buildings and trees and gridded the ground.
+uncertainty: >-
+  Not stated per chart. INEGI warns of errors in shadows, on steep slopes and under dense trees and fields. INEGI's
+  program took the pyramids of El Tajín for buildings and left nearly all of them out. Of Building 5 the lower platform is left.
