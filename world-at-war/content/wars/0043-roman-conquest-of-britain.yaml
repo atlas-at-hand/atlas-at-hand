@@ -20,6 +20,7 @@ sides:
     success: British success
 notes:
   - The war is known mainly from Tacitus (his Annals and his life of his father-in-law Agricola) and Cassius Dio. The sites of the battles against Caratacus, against Boudica and at Mons Graupius are not known; the markers show places often suggested. The figures Tacitus gives for the dead of the Boudican revolt (70,000 Romans and Britons on the Roman side, 80,000 Britons in the last battle) are not reliable.
+  - The Boudican revolt is dated to 61 by Tacitus, who names the consuls of that year. Many historians put its start in 60, because so much happened before the winter was over. Agricola served on the staff of Suetonius Paulinus in those years, so Tacitus could ask someone who had been there. Dio wrote more than a century later.
 sources:
   - title: Roman conquest of Britain (Wikipedia)
     url: https://en.wikipedia.org/wiki/Roman_conquest_of_Britain
@@ -36,6 +37,24 @@ sources:
     url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/14B*.html
   - title: Tacitus, Histories, book 1, chapters 1–49 (LacusCurtius)
     url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Histories/1A*.html
+  - title: Boudican revolt (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Boudican_revolt
+  - title: Cassius Dio, Roman History, book 62 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/62*.html
+  - title: Tacitus, Agricola (Project Gutenberg)
+    url: https://www.gutenberg.org/ebooks/7524
+  - title: The great fire of Colchester (Colchester Archaeological Trust)
+    url: https://catuk.org/the-great-fire-of-colchester/
+  - title: Boudican destruction debris at the Williams & Griffin site (Colchester Archaeological Trust)
+    url: https://catuk.org/the-trust-excavates-boudican-destruction-debris-at-williams-griffin-site/
+  - title: Writing tablet of 8 January 57 from London (Roman Inscriptions of Britain)
+    url: https://romaninscriptionsofbritain.org/inscriptions/TabLondBloomberg44
+  - title: Writing tablet of 21 October 62 from London (Roman Inscriptions of Britain)
+    url: https://romaninscriptionsofbritain.org/inscriptions/TabLondBloomberg45
+  - title: Tombstone of Classicianus (Roman Inscriptions of Britain)
+    url: https://romaninscriptionsofbritain.org/inscriptions/12
+  - title: Venta Icenorum (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Venta_Icenorum
 steps:
   - title: The invasion of 43
     date: 43 CE
@@ -107,18 +126,50 @@ steps:
       - side: rom
         label: Vespasian
         via: [[0.0, 51.0], [-1.3, 50.75], [-2.4, 50.7], [-3.5, 50.72]]
-  - title: Boudica
+  - title: The king’s will
+    date: 60 or 61 CE
+    when: "60"
+    borders: "60"
+    countries: [gb]
+    commanders: [boudica]
+    body:
+      - "Prasutagus, king of the Iceni in what is now Norfolk, had lived in peace with Rome. He left his kingdom to the emperor Nero and to his own two daughters, hoping that half would be safe if Rome got the other half. When he died, centurions plundered the kingdom and slaves of the officials his house. His widow Boudica was flogged and their daughters were raped. The leading families lost their land. The king’s relatives were treated as slaves."
+      - "Their neighbours the Trinovantes had lost their farms years before. The veterans settled at Camulodunum had driven them out and called them captives and slaves. Britons were chosen as priests for the temple of the dead emperor Claudius there, and had to pay for its cult until they were ruined. Cassius Dio tells of money too. The procurator Decianus Catus wanted back what Claudius had given to the chiefs, and Seneca, Nero’s adviser, called in huge loans all at once."
+      - "The governor, Suetonius Paulinus, was far away in the west. Boudica’s people and the Trinovantes took up arms."
+    facts:
+      - [Heirs of Prasutagus, "Nero and the king’s two daughters, whose names no one wrote down"]
+      - [Seneca’s loans, "40,000,000 sesterces (Dio)"]
+      - [Year, "61 by Tacitus; many historians put the start in 60"]
+    markers:
+      - kind: event
+        side: bri
+        name: Land of the Iceni
+        date: 60 or 61 CE
+        text: Where Prasutagus and Boudica lived is not known.
+        lonlat: [0.95, 52.65]
+        lp: r
+      - kind: event
+        side: rom
+        name: Camulodunum
+        date: from 49 CE
+        text: A colony of Roman veterans on land taken from the Trinovantes.
+        lonlat: [0.9, 51.89]
+        lp: r
+    areas:
+      - style: contested
+        side: bri
+        label: Iceni and Trinovantes in revolt
+        atoms: [GB-NFK, GB-SFK, GB-ESS]
+  - title: Mona
     date: 60 or 61 CE
     when: "60"
     borders: "60"
     countries: [gb]
     body:
-      - "When Prasutagus, king of the Iceni, died, leaving his kingdom to the emperor Nero jointly with his two daughters, Roman officials seized it all; his widow Boudica was flogged and her daughters raped. The Iceni rose, and the Trinovantes, whose land had been taken for the veterans of Camulodunum, joined them. While the governor Gaius Suetonius Paulinus was attacking the druids’ stronghold on Mona (Anglesey), the rebels burned Camulodunum, where the last defenders died in the temple of Claudius, and routed part of the Ninth Legion."
-      - "Paulinus rode to Londinium but judged it could not be held; the town was burned, and then Verulamium. In a narrow valley somewhere in the Midlands, with about 10,000 men, he faced a far larger British army and destroyed it. Boudica died soon after, by poison or illness. The lands of the rebels were laid waste, and Nero considered giving up Britain; a new procurator, Julius Classicianus, argued for a milder policy, and Paulinus was replaced."
+      - "Mona, now Anglesey, was full of people who had fled from the Romans. Suetonius Paulinus had flat boats built for the shallow strait, and the horsemen waded or swam beside their horses. On the beach stood armed men, and women in black with torches ran between them. Druids raised their hands to the sky and cursed. The soldiers stood still with fright, Tacitus writes, until their general shouted at them."
+      - "Then they killed everyone in their way. A garrison was put on the island and the holy groves were cut down. Tacitus says that the druids sacrificed prisoners there. We have only the Roman word for that. While the trees were falling, a message came that the province behind them had risen."
     facts:
-      - [Leader of the revolt, "Boudica, queen of the Iceni"]
-      - [Towns destroyed, "Camulodunum, Londinium, Verulamium"]
-      - [Battle of Watling Street, "60 or 61 CE, Roman victory"]
+      - [Roman commander, "Gaius Suetonius Paulinus, governor"]
     markers:
       - kind: battle
         side: rom
@@ -126,44 +177,158 @@ steps:
         date: 60 CE
         text: Paulinus crossed the Menai Strait and destroyed the druids’ sacred groves.
         lonlat: [-4.35, 53.25]
+    arrows:
+      - side: rom
+        label: Suetonius Paulinus
+        via: [[-2.9, 53.18], [-3.5, 53.25], [-3.95, 53.23], [-4.2, 53.2]]
+  - title: Camulodunum
+    date: 60 or 61 CE
+    when: "61"
+    borders: "61"
+    countries: [gb]
+    commanders: [boudica]
+    body:
+      - "Camulodunum, now Colchester, had a theatre, a senate house and a temple, and no wall. The veterans asked the procurator Catus for help, and he sent some 200 men who were poorly armed. Nobody moved the old people, the women and the children out in time."
+      - "The town was plundered and burned in the first rush. Those who had got into the temple of Claudius held out for two. The Ninth Legion under Petilius Cerialis came to help and met the rebels on the road. Its foot soldiers were killed, and Cerialis got away with the horsemen. Catus took a ship to Gaul."
+      - "The fire is still there, a red and black layer under the streets of Colchester, in places more than a metre deep. In it lie scorched beds, dates and figs. Under the floor of one house was a box of gold and silver jewellery that somebody had hidden in a hurry. Nobody came back for it. Human bones are rare in the layer, so where most of the dead lie is not known."
+    facts:
+      - [Help sent, "about 200 men"]
+      - [Temple of Claudius, "taken after two days"]
+      - [Ninth Legion, "its foot soldiers destroyed (Tacitus)"]
+    markers:
       - kind: taken
         side: bri
         name: Camulodunum
-        date: 60 CE
+        date: 60 or 61 CE
         text: The Roman colony was burned and its last defenders killed in the temple of Claudius.
         lonlat: [0.9, 51.89]
+        lp: r
+      - kind: battle
+        side: bri
+        name: Defeat of the Ninth Legion
+        date: 60 or 61 CE
+        text: The legion was beaten on its way to Camulodunum. The place is not known.
+        lonlat: [0.45, 52.1]
+        lp: l
+    arrows:
+      - side: bri
+        label: Boudica
+        phase: 1
+        via: [[1.0, 52.6], [1.1, 52.3], [1.02, 52.05], [0.92, 51.92]]
+      - side: rom
+        label: Cerialis
+        phase: 2
+        via: [[-0.3, 52.6], [-0.15, 52.35], [0.15, 52.2], [0.4, 52.12]]
+    areas:
+      - style: contested
+        side: bri
+        label: Iceni and Trinovantes in revolt
+        atoms: [GB-NFK, GB-SFK, GB-ESS]
+  - title: Londinium and Verulamium
+    date: 60 or 61 CE
+    when: "61"
+    borders: "61"
+    countries: [gb]
+    commanders: [boudica]
+    body:
+      - "Paulinus reached Londinium before Boudica did. It was a town of traders, little more than ten years old. A writing tablet dated 8 January 57 records what one freed slave there owed another for goods. The governor had too few soldiers and gave the town up. People wept and begged him to stay. He took along those who could keep up with the march. Many women, the old, and people who would not leave their homes stayed behind, and were killed."
+      - "Verulamium, near today’s St Albans, was next. Its people were Britons who had made friends with Rome. Tacitus gives 70,000 dead in the three towns, and Dio 80,000 in two. The towns had nothing like that many people. Tacitus writes that the rebels took no prisoners and sold none. Dio describes tortures of noble women. He wrote more than a century later, and nothing found in the ground bears him out."
+      - "Red burnt clay lies under the City of London too. On 21 October 62 a man there wrote a contract for twenty loads of provisions from Verulamium. People had come back and were trading."
+    facts:
+      - [Killed in the towns, "70,000 (Tacitus) or 80,000 (Dio); not believable"]
+      - [Towns destroyed, "Camulodunum, Londinium, Verulamium"]
+    markers:
       - kind: taken
         side: bri
         name: Londinium
-        date: 60 CE
+        date: 60 or 61 CE
         text: Abandoned by Paulinus, the trading town was burned with those who stayed.
         lonlat: [-0.09, 51.51]
         lp: b
       - kind: taken
         side: bri
         name: Verulamium
-        date: 60 CE
+        date: 60 or 61 CE
         text: The town of the Catuvellauni, allies of Rome, was destroyed.
         lonlat: [-0.36, 51.75]
         lp: l
+    arrows:
+      - side: rom
+        label: Suetonius Paulinus
+        phase: 1
+        via: [[-4.1, 53.22], [-3.0, 53.1], [-2.6, 52.7], [-1.6, 52.6], [-0.9, 52.05], [-0.4, 51.72], [-0.12, 51.54]]
+      - side: bri
+        label: Boudica
+        phase: 2
+        via: [[0.86, 51.87], [0.45, 51.72], [0.1, 51.56], [-0.06, 51.52]]
+      - side: bri
+        phase: 3
+        via: [[-0.11, 51.53], [-0.22, 51.62], [-0.33, 51.73]]
+    areas:
+      - style: contested
+        side: bri
+        label: Iceni and Trinovantes in revolt
+        atoms: [GB-NFK, GB-SFK, GB-ESS]
+  - title: The last battle
+    date: 60 or 61 CE
+    when: "61"
+    borders: "61"
+    countries: [gb]
+    commanders: [boudica]
+    body:
+      - "Paulinus had about 10,000 men. The Second Legion had not come, although he had ordered it to. He chose a narrow gap with a wood behind him. Boudica drove from people to people in a chariot with her daughters in front of her. Tacitus and Dio both give her a long speech, and both made theirs up. The Britons had brought their families, who watched from wagons at the edge of the field."
+      - "The Romans threw their javelins and pushed forward in a wedge. The Britons ran and could not get past their own wagons. The soldiers killed the women too, and the draught animals. Tacitus reports nearly 80,000 dead Britons and 400 Romans. Dio lets 230,000 Britons fight until late in the day, and many of them escape. These figures are not worth much."
+      - "Boudica took poison, says Tacitus. Dio says that she fell ill and died, and that her people mourned her and gave her a costly burial. Neither her grave nor the battlefield has been found. Mancetter in Warwickshire is named most often, and there are half a dozen other places."
+    facts:
+      - [Roman army, "about 10,000 (Tacitus)"]
+      - [Killed, "about 80,000 Britons and 400 Romans (Tacitus); not reliable"]
+      - [Boudica’s death, "poison (Tacitus) or illness (Dio)"]
+    markers:
       - kind: battle
         side: rom
         name: Battle of Watling Street
         date: 60 or 61 CE
         text: Paulinus’s outnumbered army destroyed Boudica’s host; the site is unknown, Mancetter is one suggestion.
         lonlat: [-1.53, 52.57]
+        lp: l
     arrows:
       - side: bri
         label: Boudica
-        via: [[1.0, 52.6], [0.95, 52.1], [0.9, 51.9], [0.3, 51.6], [-0.09, 51.52], [-0.35, 51.74]]
+        via: [[-0.37, 51.77], [-0.7, 52.0], [-1.0, 52.25], [-1.45, 52.53]]
       - side: rom
         label: Suetonius Paulinus
-        via: [[-4.3, 53.2], [-3.0, 53.1], [-1.6, 52.6], [-0.4, 51.6]]
-    areas:
-      - style: contested
-        side: bri
-        label: Iceni and Trinovantes in revolt
-        atoms: [GB-NFK, GB-SFK, GB-ESS]
+        via: [[-2.5, 52.72], [-2.1, 52.68], [-1.62, 52.6]]
+  - title: Hunger
+    date: 61–62 CE
+    when: "61-10"
+    borders: "61-10"
+    countries: [gb]
+    body:
+      - "Nero sent 2,000 legionaries, eight cohorts and 1,000 horsemen from Germany. The army stayed in tents through the season and burned and killed among every people that had joined the rising or had only wavered. The famine did more. The Iceni had left their fields unsown that spring, Tacitus writes, because they counted on taking Roman grain."
+      - "The new procurator, Julius Classicianus, came from Gaul. He wrote to Rome that there would be no peace as long as Paulinus was in charge. Nero sent a freed slave, Polyclitus, to look into it, and the Britons were amazed that a general should bow to such a man. Paulinus kept his post until he lost a few ships, and then he was replaced. The new governor, Petronius Turpilianus, left the Britons alone. Classicianus died in London. His tombstone, put up by his wife Julia Pacata, was found in pieces near the Tower."
+      - "How many starved nobody wrote down. The Iceni got a Roman town, Venta, small and poor, and its streets were laid out only two generations later. What became of Boudica’s daughters is not known."
+    facts:
+      - [Reinforcements, "2,000 legionaries, 8 cohorts and 1,000 horsemen"]
+      - [Dead of the famine, "not counted"]
+    markers:
+      - kind: event
+        side: rom
+        name: Venta Icenorum
+        date: 2nd century CE
+        text: The later Roman town of the Iceni, at Caistor St Edmund near Norwich.
+        lonlat: [1.29, 52.58]
+        lp: b
+      - kind: event
+        side: rom
+        name: Londinium
+        date: from 61 CE
+        text: Classicianus worked for a milder rule and was buried here.
+        lonlat: [-0.09, 51.51]
+        lp: b
+    arrows:
+      - side: rom
+        label: Troops from Germany
+        via: [[4.3, 52.0], [3.2, 51.75], [2.0, 51.5], [1.45, 51.33]]
   - title: The Brigantes and Wales
     date: 69–78 CE
     when: "69"
