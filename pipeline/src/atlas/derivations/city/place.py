@@ -588,10 +588,15 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# Caral on its terrace above the Supe, with Chupacigarro, Miraya, Lurihuasi, Pueblo Nuevo, Cerro Colorado and Allpacoto on the finer ground,
+# which lies north-west of the middle for them, and Era de Pando in the west and Peñico up the valley in the south-east on the rest. Áspero on
+# the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
+CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
+
 # On the old town, so that it and Theoderic's mausoleum lie on the finer ground, and Classe with its port and pinewood in the south, the ship
 # canal, Marina di Ravenna and the sea in the east, the pinewood of San Vitale and the lagoons of the north-east on the rest. The ground lies
 # a metre or two above the sea, and in the drained lagoons below it.
-RAVENNA = City("ravenna", 44.4170, 12.2100, first=-499)
+RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.

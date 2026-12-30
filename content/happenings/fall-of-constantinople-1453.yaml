@@ -1,0 +1,694 @@
+id: fall-of-constantinople-1453
+name: The fall of Constantinople
+kind: siege
+checked: false
+city: constantinople
+war: fall-of-constantinople
+step: 4
+summary: >-
+  For more than seven weeks in the spring of 1453 the army of the young Ottoman sultan Mehmed II besieges Constantinople, the last great city of the
+  Roman Empire of the East. A few thousand Greeks, Venetians, Genoese and Turks defend some 20 kilometres of walls. On the morning of 29 May
+  the walls are stormed. Most of the people who live there are led away as slaves.
+start: 1453-04-05T06:00
+end: 1453-05-30T18:00
+view: {center: [28.9500, 41.0200], height: 7000, tilt: 45, heading: 0}
+sides:
+  - {id: city, name: The city and its emperor, ink: purple}
+  - {id: italians, name: Venetians and Genoese in the city, ink: blue}
+  - {id: ottomans, name: The Ottoman army and fleet, ink: green}
+  - {id: people, name: People of the city, ink: gold}
+
+places:
+  - {name: The Mesoteichion, at: [28.92980, 41.02380], text: "“The middle of the wall”, where it dips into the valley of a small stream, the Lycus. It is the weakest stretch of the land walls."}
+  - {name: Gate of St Romanus, at: [28.92500, 41.01950], text: "Today Topkapı, the Cannon Gate. The sources may also mean a smaller gate further north by this name."}
+  - {name: Gate of Charisius, at: [28.93450, 41.02850], text: "The Adrianople Gate, today Edirnekapı, on the highest ground of the walls."}
+  - {name: Kerkoporta, at: [28.93700, 41.03170], text: "Near here, by most accounts, was the small gate that one chronicler says was left open."}
+  - {name: Caligaria, at: [28.94000, 41.03420], text: "The quarter of the bootmakers. The wall here has no ditch, and so the miners dig here."}
+  - {name: The Tower of Christ, at: [28.97421, 41.02563], text: "Today the Galata Tower."}
+  - {name: Pera, at: [28.97300, 41.02430], text: "Also called Galata: a walled town of the Genoese, which stays neutral."}
+  - {name: The Double Columns, at: [29.00500, 41.04100], text: "Where the Ottoman fleet anchors, near today’s Beşiktaş."}
+
+units:
+  - id: chain
+    side: city
+    name: The chain
+    type: floats
+    track:
+      - {t: 1453-04-05T06:00, at: [28.97880, 41.01915], facing: 65, frontage_m: 745, note: "An iron chain on wooden floats closes the Golden Horn, the city’s harbour."}
+      - {t: 1453-05-29T09:30, at: [28.97880, 41.01915], facing: 65, frontage_m: 745, state: destroyed, note: "Sailors hack the boom apart with axes to get out."}
+      - {t: 1453-05-30T18:00, at: [28.97880, 41.01915]}
+  - id: barrel-bridge
+    side: ottomans
+    name: The bridge of barrels
+    type: floats
+    track:
+      - {t: 1453-05-19T06:00, at: [28.94480, 41.04350], facing: 340, frontage_m: 260, note: "The Ottomans tie barrels together and lay planks over them."}
+      - {t: 1453-05-30T18:00, at: [28.94480, 41.04350], facing: 340, frontage_m: 260}
+
+  - id: rumelians
+    side: ottomans
+    name: Troops of Rumelia under Karaca
+    short: Rumelia
+    type: infantry
+    track:
+      - {t: 1453-04-05T06:00, at: [28.90500, 41.04200], facing: 130, frontage_m: 500, depth_m: 90, state: moving}
+      - {t: 1453-04-06T07:30, at: [28.92950, 41.03370], facing: 130, frontage_m: 550, depth_m: 90}
+      - {t: 1453-05-29T01:30, at: [28.93250, 41.03180], facing: 130, frontage_m: 550, depth_m: 70, state: engaged}
+      - {t: 1453-05-29T05:00, at: [28.93250, 41.03180], state: moving}
+      - {t: 1453-05-29T06:00, at: [28.94200, 41.02900], facing: 120, frontage_m: 300, depth_m: 100}
+      - {t: 1453-05-30T18:00, at: [28.94200, 41.02900], state: gone}
+  - id: anatolians
+    side: ottomans
+    name: Troops of Anatolia under Ishak and Mahmud
+    short: Anatolia
+    type: infantry
+    track:
+      - {t: 1453-04-05T06:00, at: [28.89000, 41.01500], facing: 100, frontage_m: 900, depth_m: 120, state: moving}
+      - {t: 1453-04-06T07:30, at: [28.91650, 41.00800], facing: 92, frontage_m: 1500, depth_m: 100}
+      - {t: 1453-05-29T01:30, at: [28.91950, 41.00800], facing: 92, frontage_m: 1500, depth_m: 80, state: engaged}
+      - {t: 1453-05-29T07:00, at: [28.91950, 41.00800], frontage_m: 1500, depth_m: 80, state: formed}
+      - {t: 1453-05-30T18:00, at: [28.91950, 41.00800], state: gone}
+  - id: janissaries
+    side: ottomans
+    name: Janissaries
+    type: infantry
+    track:
+      - {t: 1453-04-05T06:00, at: [28.89500, 41.03200], facing: 115, frontage_m: 350, depth_m: 100, state: moving, note: "The sultan’s own foot soldiers. As boys most were taken from Christian families, brought up as Muslims and trained for him."}
+      - {t: 1453-04-06T07:30, at: [28.92280, 41.02770], facing: 128, frontage_m: 450, depth_m: 90}
+      - {t: 1453-04-18T20:30, at: [28.92280, 41.02770], facing: 128, frontage_m: 350, depth_m: 60, state: moving}
+      - {t: 1453-04-18T20:50, at: [28.92820, 41.02490], facing: 128, frontage_m: 260, depth_m: 50, state: engaged, note: "They attack the broken wall by night.", told: ["at about the second hour of the night (Barbaro)", "20:00", "21:30"]}
+      - {t: 1453-04-19T00:50, at: [28.92820, 41.02490], facing: 128, frontage_m: 260, depth_m: 50, state: moving, note: "They draw back. Barbaro counts at least 200 dead among them, and none in the city.", told: ["at the sixth hour of the night (Barbaro)", "00:00", "01:30"]}
+      - {t: 1453-04-19T01:20, at: [28.92280, 41.02770], facing: 128, frontage_m: 450, depth_m: 90}
+      - {t: 1453-05-29T02:45, at: [28.92500, 41.02660], facing: 128, frontage_m: 400, depth_m: 90, state: moving}
+      - {t: 1453-05-29T03:00, at: [28.92835, 41.02475], facing: 128, frontage_m: 350, depth_m: 60, state: engaged, note: "Now the sultan sends his best troops, rested, against defenders who have fought for hours."}
+      - {t: 1453-05-29T04:30, at: [28.92900, 41.02430], facing: 128, frontage_m: 200, depth_m: 50, state: moving, note: "They are over the wall.", told: ["at sunrise (Barbaro)", "04:15", "05:00"]}
+      - {t: 1453-05-29T05:00, at: [28.93500, 41.02200], facing: 110, frontage_m: 120, depth_m: 150, state: moving}
+      - {t: 1453-05-29T06:00, at: [28.94750, 41.02050], facing: 120, frontage_m: 60, depth_m: 200, state: moving}
+      - {t: 1453-05-29T07:30, at: [28.97300, 41.00950], facing: 90, frontage_m: 60, depth_m: 200, state: moving}
+      - {t: 1453-05-29T07:50, at: [28.97750, 41.00850], facing: 90, frontage_m: 80, depth_m: 60, note: "They break the doors of Hagia Sophia with axes."}
+      - {t: 1453-05-30T18:00, at: [28.97750, 41.00850], state: gone}
+  - id: first-wave
+    side: ottomans
+    name: Christians and others made to attack first
+    short: First wave
+    type: infantry
+    track:
+      - {t: 1453-05-29T00:30, at: [28.92550, 41.02700], facing: 128, frontage_m: 400, depth_m: 80, state: moving}
+      - {t: 1453-05-29T01:15, at: [28.92825, 41.02480], facing: 128, frontage_m: 350, depth_m: 50, state: engaged, note: "They have to carry the ladders. Those who turn back are cut down by the men behind them.", told: ["three hours before daybreak (Barbaro)", "00:45", "01:45"]}
+      - {t: 1453-05-29T02:00, at: [28.92825, 41.02480], facing: 128, frontage_m: 300, depth_m: 50, state: routed}
+      - {t: 1453-05-29T02:20, at: [28.92500, 41.02900], state: gone}
+  - id: second-wave
+    side: ottomans
+    name: Anatolian troops
+    short: Second wave
+    type: infantry
+    track:
+      - {t: 1453-05-29T01:45, at: [28.92300, 41.02520], facing: 110, frontage_m: 350, depth_m: 80, state: moving}
+      - {t: 1453-05-29T02:05, at: [28.92800, 41.02450], facing: 128, frontage_m: 330, depth_m: 60, state: engaged}
+      - {t: 1453-05-29T02:55, at: [28.92800, 41.02450], facing: 128, frontage_m: 330, depth_m: 60, state: moving}
+      - {t: 1453-05-29T03:15, at: [28.92200, 41.02450], facing: 128, frontage_m: 350, depth_m: 80, state: formed}
+      - {t: 1453-05-29T04:45, at: [28.92200, 41.02450], facing: 128, frontage_m: 350, depth_m: 80, state: moving}
+      - {t: 1453-05-29T05:20, at: [28.93200, 41.01800], facing: 120, frontage_m: 200, depth_m: 120, note: "Soldiers spread through the streets. A small flag on a door says that a house is taken."}
+      - {t: 1453-05-30T18:00, at: [28.93200, 41.01800], state: gone}
+  - id: great-gun
+    side: ottomans
+    name: The great gun
+    type: artillery
+    track:
+      - {t: 1453-04-11T08:00, at: [28.92560, 41.02640], facing: 128, frontage_m: 60, depth_m: 30, state: engaged, note: "The largest gun throws stone balls of about 1,200 pounds, by Barbaro’s reckoning."}
+      - {t: 1453-05-29T04:30, at: [28.92560, 41.02640], facing: 128, state: formed}
+      - {t: 1453-05-30T18:00, at: [28.92560, 41.02640], state: gone}
+  - id: guns-romanus
+    side: ottomans
+    name: Guns by St Romanus
+    short: Guns
+    type: artillery
+    track:
+      - {t: 1453-04-11T08:00, at: [28.92120, 41.02180], facing: 125, frontage_m: 80, depth_m: 30, state: engaged}
+      - {t: 1453-05-29T04:30, at: [28.92120, 41.02180], facing: 125, state: formed}
+      - {t: 1453-05-30T18:00, at: [28.92120, 41.02180], state: gone}
+  - id: guns-palace
+    side: ottomans
+    name: Guns before the palace
+    short: Guns
+    type: artillery
+    track:
+      - {t: 1453-04-11T08:00, at: [28.93480, 41.03560], facing: 120, frontage_m: 80, depth_m: 30, state: engaged}
+      - {t: 1453-05-29T04:30, at: [28.93480, 41.03560], facing: 120, state: formed}
+      - {t: 1453-05-30T18:00, at: [28.93480, 41.03560], state: gone}
+  - id: zaganos
+    side: ottomans
+    name: Troops of Zaganos behind Pera
+    short: Zaganos
+    type: infantry
+    track:
+      - {t: 1453-04-06T07:30, at: [28.96800, 41.03650], facing: 180, frontage_m: 400, depth_m: 80}
+      - {t: 1453-05-30T18:00, at: [28.96800, 41.03650], facing: 180, frontage_m: 400, depth_m: 80}
+  - id: siege-tower
+    side: ottomans
+    name: The wooden tower
+    type: engineers
+    track:
+      - {t: 1453-05-18T04:30, at: [28.92390, 41.01980], facing: 128, frontage_m: 14, depth_m: 14, note: "In one night they build a tower on the edge of the ditch, higher than the outer wall. The defenders only see it in the morning.", told: ["in the morning (Barbaro)", "04:00", "08:00"]}
+      - {t: 1453-05-19T03:00, at: [28.92390, 41.01980], state: gone}
+  - id: miners
+    side: ottomans
+    name: Miners
+    type: engineers
+    track:
+      - {t: 1453-05-10T06:00, at: [28.93820, 41.03560], facing: 130, frontage_m: 30, depth_m: 20, note: "Miners dig under the wall. Many of them come from the silver mines of Serbia."}
+      - {t: 1453-05-25T18:00, at: [28.93820, 41.03560], state: gone}
+
+  - id: fleet-one
+    side: ottomans
+    name: The Ottoman fleet
+    type: galley
+    commander: baltoglu
+    track:
+      - {t: 1453-04-12T08:00, at: [28.99800, 41.00600], facing: 20, state: moving, note: "The fleet comes up from the Sea of Marmara. Barbaro counts 145 ships, most of them rowing boats.", told: ["between the second and third hours (Barbaro)", "06:30", "08:30"]}
+      - {t: 1453-04-12T12:00, at: [29.00700, 41.03850], facing: 220, told: ["At the seventh hour of the day (Barbaro)", "11:30", "13:00"], note: "It anchors at the Double Columns."}
+      - {t: 1453-04-20T10:00, at: [29.00700, 41.03850], facing: 200, state: moving}
+      - {t: 1453-04-20T10:40, at: [28.99150, 41.01550], facing: 250, state: engaged, note: "The admiral’s galley rams the stern of the emperor’s ship and does not let go."}
+      - {t: 1453-04-20T13:20, at: [28.99150, 41.01550], facing: 60, state: moving}
+      - {t: 1453-04-20T14:30, at: [29.00700, 41.03850], facing: 220}
+      - {t: 1453-05-29T03:15, at: [29.00700, 41.03850], facing: 220, state: moving, note: "The fleet rows to the chain, finds it well defended, and goes round the point to the sea walls.", told: ["One hour before dawn (Barbaro)", "02:45", "03:45"]}
+      - {t: 1453-05-29T04:00, at: [28.98900, 41.01950], facing: 200, state: moving}
+      - {t: 1453-05-29T05:30, at: [28.97800, 41.00050], facing: 300}
+      - {t: 1453-05-30T18:00, at: [28.97800, 41.00050], facing: 300}
+  - id: fleet-two
+    side: ottomans
+    name: Ottoman galleys
+    named: false
+    type: galley
+    track:
+      - {t: 1453-04-12T08:05, at: [28.99900, 41.00500], facing: 20, state: moving}
+      - {t: 1453-04-12T12:00, at: [29.00830, 41.03920], facing: 220}
+      - {t: 1453-04-20T10:02, at: [29.00830, 41.03920], facing: 200, state: moving}
+      - {t: 1453-04-20T10:45, at: [28.99020, 41.01680], facing: 190, state: engaged}
+      - {t: 1453-04-20T13:20, at: [28.99020, 41.01680], facing: 60, state: moving}
+      - {t: 1453-04-20T14:35, at: [29.00830, 41.03920], facing: 220}
+      - {t: 1453-05-29T03:15, at: [29.00830, 41.03920], facing: 220, state: moving}
+      - {t: 1453-05-29T04:02, at: [28.98980, 41.01850], facing: 200, state: moving}
+      - {t: 1453-05-29T05:32, at: [28.97000, 40.99950], facing: 330}
+      - {t: 1453-05-30T18:00, at: [28.97000, 40.99950], facing: 330}
+  - id: fleet-three
+    side: ottomans
+    name: Ottoman galleys
+    named: false
+    type: galley
+    track:
+      - {t: 1453-04-12T08:10, at: [29.00000, 41.00400], facing: 20, state: moving}
+      - {t: 1453-04-12T12:00, at: [29.00600, 41.03780], facing: 220}
+      - {t: 1453-04-20T10:04, at: [29.00600, 41.03780], facing: 200, state: moving}
+      - {t: 1453-04-20T10:45, at: [28.99200, 41.01380], facing: 280, state: engaged}
+      - {t: 1453-04-20T13:20, at: [28.99200, 41.01380], facing: 60, state: moving}
+      - {t: 1453-04-20T14:35, at: [29.00600, 41.03780], facing: 220}
+      - {t: 1453-05-29T03:15, at: [29.00600, 41.03780], facing: 220, state: moving}
+      - {t: 1453-05-29T04:04, at: [28.99050, 41.01750], facing: 200, state: moving}
+      - {t: 1453-05-29T05:35, at: [28.96000, 40.99980], facing: 350}
+      - {t: 1453-05-30T18:00, at: [28.96000, 40.99980], facing: 350}
+  - id: fleet-four
+    side: ottomans
+    name: Ottoman galleys
+    named: false
+    type: galley
+    track:
+      - {t: 1453-04-12T08:15, at: [29.00100, 41.00300], facing: 20, state: moving}
+      - {t: 1453-04-12T12:00, at: [29.00950, 41.03990], facing: 220}
+      - {t: 1453-04-20T10:06, at: [29.00950, 41.03990], facing: 200, state: moving}
+      - {t: 1453-04-20T10:50, at: [28.99280, 41.01500], facing: 270, state: engaged}
+      - {t: 1453-04-20T13:20, at: [28.99280, 41.01500], facing: 60, state: moving}
+      - {t: 1453-04-20T14:40, at: [29.00950, 41.03990], facing: 220}
+      - {t: 1453-05-30T18:00, at: [29.00950, 41.03990], facing: 220}
+
+  - id: hill-one
+    side: ottomans
+    name: Ships dragged over the hill
+    type: galley
+    track:
+      - {t: 1453-04-22T05:00, at: [28.98650, 41.02950], facing: 315, state: moving, note: "Great numbers of men drag the first ship up from the shore over greased logs. The sail is up and the oars beat the air, for show."}
+      - {t: 1453-04-22T07:30, at: [28.97900, 41.03500], facing: 270, state: moving}
+      - {t: 1453-04-22T09:00, at: [28.96850, 41.03550], facing: 220, state: moving}
+      - {t: 1453-04-22T09:40, at: [28.96120, 41.03050], facing: 200, note: "It slides into the Golden Horn, behind the chain."}
+      - {t: 1453-04-28T03:00, at: [28.96120, 41.03050], facing: 160, state: engaged}
+      - {t: 1453-04-28T04:45, at: [28.96120, 41.03050], facing: 160, state: formed}
+      - {t: 1453-05-29T03:30, at: [28.96120, 41.03050], facing: 220, state: moving}
+      - {t: 1453-05-29T04:00, at: [28.95350, 41.03150], facing: 220, state: engaged}
+      - {t: 1453-05-29T05:30, at: [28.95350, 41.03150], facing: 220, state: formed}
+      - {t: 1453-05-30T18:00, at: [28.95350, 41.03150], facing: 220}
+  - id: hill-two
+    side: ottomans
+    name: Ships dragged over the hill
+    named: false
+    type: galley
+    track:
+      - {t: 1453-04-22T06:00, at: [28.98650, 41.02950], facing: 315, state: moving}
+      - {t: 1453-04-22T08:30, at: [28.97900, 41.03500], facing: 270, state: moving}
+      - {t: 1453-04-22T10:00, at: [28.96850, 41.03550], facing: 220, state: moving}
+      - {t: 1453-04-22T10:40, at: [28.96000, 41.03120], facing: 200}
+      - {t: 1453-04-28T03:00, at: [28.96000, 41.03120], facing: 160, state: engaged}
+      - {t: 1453-04-28T04:45, at: [28.96000, 41.03120], facing: 160, state: formed}
+      - {t: 1453-05-29T03:30, at: [28.96000, 41.03120], facing: 220, state: moving}
+      - {t: 1453-05-29T04:00, at: [28.95150, 41.03270], facing: 220, state: engaged}
+      - {t: 1453-05-29T05:30, at: [28.95150, 41.03270], facing: 220, state: formed}
+      - {t: 1453-05-30T18:00, at: [28.95150, 41.03270], facing: 220}
+  - id: hill-three
+    side: ottomans
+    name: Ships dragged over the hill
+    named: false
+    type: galley
+    track:
+      - {t: 1453-04-22T07:00, at: [28.98650, 41.02950], facing: 315, state: moving}
+      - {t: 1453-04-22T09:30, at: [28.97900, 41.03500], facing: 270, state: moving}
+      - {t: 1453-04-22T11:00, at: [28.96850, 41.03550], facing: 220, state: moving}
+      - {t: 1453-04-22T11:40, at: [28.95880, 41.03190], facing: 200}
+      - {t: 1453-05-30T18:00, at: [28.95880, 41.03190], facing: 200}
+
+  - id: genoese
+    side: italians
+    name: Giustiniani’s men
+    type: infantry
+    commander: giustiniani
+    strength: 700
+    track:
+      - {t: 1453-04-05T06:00, at: [28.92940, 41.02470], facing: 308, frontage_m: 260, depth_m: 14, note: "700 men, 400 of them in armour, hold the outer wall at its weakest place."}
+      - {t: 1453-04-18T20:50, at: [28.92940, 41.02470], facing: 308, state: engaged}
+      - {t: 1453-04-19T00:50, at: [28.92940, 41.02470], facing: 308, state: formed}
+      - {t: 1453-05-29T01:15, at: [28.92940, 41.02470], facing: 308, state: engaged}
+      - {t: 1453-05-29T04:15, at: [28.92940, 41.02470], facing: 308, state: routed, note: "Their leader is hurt and leaves. They follow him through the gate into the city."}
+      - {t: 1453-05-29T04:45, at: [28.93500, 41.02250], state: gone}
+  - id: emperors-men
+    side: city
+    name: The emperor’s men
+    type: infantry
+    commander: constantine
+    track:
+      - {t: 1453-04-05T06:00, at: [28.92710, 41.02240], facing: 308, frontage_m: 260, depth_m: 14}
+      - {t: 1453-04-18T20:50, at: [28.92710, 41.02240], facing: 308, state: engaged}
+      - {t: 1453-04-19T00:50, at: [28.92710, 41.02240], facing: 308, state: formed}
+      - {t: 1453-05-29T01:15, at: [28.92760, 41.02290], facing: 308, state: engaged}
+      - {t: 1453-05-29T04:35, at: [28.92760, 41.02290], state: destroyed}
+      - {t: 1453-05-30T06:00, at: [28.92760, 41.02290], state: gone}
+  - id: bocchiardi
+    side: italians
+    name: Men of the Bocchiardi brothers
+    short: Bocchiardi
+    type: infantry
+    track:
+      - {t: 1453-04-05T06:00, at: [28.93480, 41.02980], facing: 308, frontage_m: 180, depth_m: 14}
+      - {t: 1453-05-29T01:30, at: [28.93480, 41.02980], facing: 308, state: engaged}
+      - {t: 1453-05-29T05:00, at: [28.93480, 41.02980], state: moving, note: "They see that they are surrounded, and cut their way to the harbour."}
+      - {t: 1453-05-29T06:15, at: [28.95600, 41.02650], state: gone}
+  - id: venetians
+    side: italians
+    name: Venetians at the palace
+    type: infantry
+    commander: minotto
+    track:
+      - {t: 1453-04-05T06:00, at: [28.94100, 41.03570], facing: 300, frontage_m: 200, depth_m: 14}
+      - {t: 1453-05-29T01:30, at: [28.94100, 41.03570], facing: 300, state: engaged}
+      - {t: 1453-05-29T06:00, at: [28.94100, 41.03570], state: captured}
+      - {t: 1453-05-29T12:00, at: [28.94100, 41.03570], state: gone}
+  - id: orhans-men
+    side: city
+    name: Orhan’s Turks
+    type: infantry
+    commander: orhan
+    track:
+      - {t: 1453-04-05T06:00, at: [28.95600, 41.00420], facing: 170, frontage_m: 150, depth_m: 10, note: "They guard a part of the sea wall."}
+      - {t: 1453-05-29T05:30, at: [28.95600, 41.00420], facing: 170, state: engaged}
+      - {t: 1453-05-29T08:00, at: [28.95600, 41.00420], state: destroyed}
+      - {t: 1453-05-29T14:00, at: [28.95600, 41.00420], state: gone}
+
+  - id: boom-one
+    side: italians
+    name: Ships along the chain
+    type: ship
+    track:
+      - {t: 1453-04-09T08:00, at: [28.97880, 41.01790], facing: 65, note: "Nine or ten large ships lie along the chain, with their bows towards the enemy."}
+      - {t: 1453-05-29T10:00, at: [28.97880, 41.01790], facing: 65, state: captured}
+      - {t: 1453-05-30T18:00, at: [28.97880, 41.01790]}
+  - id: boom-two
+    side: italians
+    name: Ships along the chain
+    named: false
+    type: ship
+    track:
+      - {t: 1453-04-09T08:00, at: [28.97770, 41.01945], facing: 65}
+      - {t: 1453-05-29T10:00, at: [28.97770, 41.01945], facing: 65, state: moving}
+      - {t: 1453-05-29T10:40, at: [28.99300, 41.02300], facing: 30, state: moving}
+      - {t: 1453-05-29T11:10, at: [29.00200, 41.03500], facing: 40}
+      - {t: 1453-05-29T12:10, at: [29.00200, 41.03500], facing: 210, state: moving}
+      - {t: 1453-05-29T13:00, at: [28.99300, 41.01400], facing: 200, state: moving}
+      - {t: 1453-05-29T14:00, at: [28.97500, 40.98000], state: gone}
+  - id: boom-three
+    side: italians
+    name: Ships along the chain
+    named: false
+    type: ship
+    track:
+      - {t: 1453-04-09T08:00, at: [28.97670, 41.02100], facing: 65}
+      - {t: 1453-05-29T10:00, at: [28.97670, 41.02100], facing: 65, state: moving}
+      - {t: 1453-05-29T10:45, at: [28.99300, 41.02400], facing: 30, state: moving}
+      - {t: 1453-05-29T11:15, at: [29.00050, 41.03450], facing: 40}
+      - {t: 1453-05-29T12:12, at: [29.00050, 41.03450], facing: 210, state: moving}
+      - {t: 1453-05-29T13:05, at: [28.99200, 41.01300], facing: 200, state: moving}
+      - {t: 1453-05-29T14:05, at: [28.97300, 40.98100], state: gone}
+  - id: trevisan
+    side: italians
+    name: Venetian galleys
+    type: galley
+    track:
+      - {t: 1453-04-05T06:00, at: [28.97220, 41.02030], facing: 80}
+      - {t: 1453-04-20T21:00, at: [28.97220, 41.02030], facing: 90, state: moving, note: "In the dark two galleys go out with trumpets blowing, to sound like twenty, and tow the four ships in."}
+      - {t: 1453-04-20T21:25, at: [28.98650, 41.01820], facing: 90}
+      - {t: 1453-04-20T21:45, at: [28.98650, 41.01820], facing: 280, state: moving}
+      - {t: 1453-04-20T22:15, at: [28.97220, 41.02030], facing: 80}
+      - {t: 1453-04-28T02:45, at: [28.97220, 41.02030], facing: 310, state: moving}
+      - {t: 1453-04-28T03:05, at: [28.96550, 41.02500], facing: 320, state: moving}
+      - {t: 1453-04-28T03:20, at: [28.96330, 41.02720], facing: 320, state: engaged, note: "Trevisan’s galley is hit twice and barely gets back."}
+      - {t: 1453-04-28T04:45, at: [28.96330, 41.02720], facing: 130, state: moving}
+      - {t: 1453-04-28T05:00, at: [28.96550, 41.02500], facing: 130, state: moving}
+      - {t: 1453-04-28T05:20, at: [28.97220, 41.02030], facing: 80}
+      - {t: 1453-05-29T09:40, at: [28.97220, 41.02030], facing: 80, state: moving, note: "They leave with as many people as they can take."}
+      - {t: 1453-05-29T10:30, at: [28.99200, 41.02200], facing: 30, state: moving}
+      - {t: 1453-05-29T11:00, at: [29.00100, 41.03600], facing: 40, note: "They wait for others who may still come."}
+      - {t: 1453-05-29T12:00, at: [29.00100, 41.03600], facing: 210, state: moving, told: ["until midday (Barbaro)", "11:30", "12:30"], note: "A strong north wind carries them out to sea."}
+      - {t: 1453-05-29T12:50, at: [28.99350, 41.01500], facing: 200, state: moving}
+      - {t: 1453-05-29T13:50, at: [28.97700, 40.98000], state: gone}
+  - id: coco-fusta
+    side: italians
+    name: Jacomo Coco’s boat
+    type: galley
+    commander: coco
+    track:
+      - {t: 1453-04-28T02:30, at: [28.97150, 41.02060], facing: 310, state: moving, note: "Ships padded with sacks of wool, and small boats full of pitch, row out to burn the Ottoman ships.", told: ["Two hours before daybreak (Barbaro)", "02:00", "03:00"]}
+      - {t: 1453-04-28T02:48, at: [28.96550, 41.02530], facing: 320, state: moving}
+      - {t: 1453-04-28T03:00, at: [28.96300, 41.02870], facing: 320, state: destroyed, note: "Coco rows ahead of everybody. The second cannon ball sinks his boat with all on board, 72 oarsmen among them."}
+      - {t: 1453-04-28T12:00, at: [28.96300, 41.02870], state: gone}
+  - id: grain-ship
+    side: city
+    name: The emperor’s grain ship
+    type: ship
+    track:
+      - {t: 1453-04-20T08:00, at: [28.97400, 40.98700], facing: 50, state: moving, note: "Three ships from Genoa and one of the emperor’s, loaded with grain, come up with a south wind.", told: ["at the third hour (Barbaro)", "07:00", "09:00"]}
+      - {t: 1453-04-20T10:00, at: [28.99080, 41.01450], facing: 0, state: moving, note: "Below the city’s point the wind drops, and they lie still."}
+      - {t: 1453-04-20T10:40, at: [28.99060, 41.01490], facing: 0, state: engaged}
+      - {t: 1453-04-20T13:20, at: [28.99040, 41.01530], facing: 330, state: formed}
+      - {t: 1453-04-20T21:40, at: [28.98700, 41.01750], facing: 290, state: moving}
+      - {t: 1453-04-20T22:20, at: [28.96850, 41.02200], facing: 290}
+      - {t: 1453-05-29T10:00, at: [28.96850, 41.02200], state: captured}
+      - {t: 1453-05-30T18:00, at: [28.96850, 41.02200]}
+  - id: genoa-ships
+    side: italians
+    name: Ships from Genoa
+    type: ship
+    track:
+      - {t: 1453-04-20T08:00, at: [28.97300, 40.98550], facing: 50, state: moving}
+      - {t: 1453-04-20T10:00, at: [28.99000, 41.01380], facing: 0, state: moving}
+      - {t: 1453-04-20T10:40, at: [28.98990, 41.01410], facing: 0, state: engaged}
+      - {t: 1453-04-20T13:20, at: [28.98980, 41.01450], facing: 330, state: formed}
+      - {t: 1453-04-20T21:42, at: [28.98700, 41.01680], facing: 290, state: moving}
+      - {t: 1453-04-20T22:25, at: [28.96950, 41.02100], facing: 290}
+      - {t: 1453-05-29T10:00, at: [28.96950, 41.02100], facing: 80, state: moving}
+      - {t: 1453-05-29T10:50, at: [28.99400, 41.02300], facing: 180, state: moving}
+      - {t: 1453-05-29T12:30, at: [28.98000, 40.98300], state: gone}
+
+  - id: menders
+    side: people
+    name: People who mend the wall
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1453-04-12T19:00, at: [28.93080, 41.02380], facing: 308, frontage_m: 120, depth_m: 30, note: "Every night men, women, children and priests close the gaps with beams, brushwood and barrels of earth."}
+      - {t: 1453-05-29T04:20, at: [28.93080, 41.02380], state: routed}
+      - {t: 1453-05-29T04:45, at: [28.93700, 41.02200], state: gone}
+  - id: procession
+    side: people
+    name: The procession
+    type: crowd
+    strength: 500
+    track:
+      - {t: 1453-05-28T10:00, at: [28.97600, 41.00920], frontage_m: 20, depth_m: 140, state: moving, note: "Orthodox and Catholics carry the holy images through the city together and sing."}
+      - {t: 1453-05-28T12:30, at: [28.94800, 41.02030], frontage_m: 20, depth_m: 140, state: moving}
+      - {t: 1453-05-28T14:00, at: [28.93200, 41.02280], frontage_m: 30, depth_m: 100}
+      - {t: 1453-05-28T15:30, at: [28.93200, 41.02280], frontage_m: 20, depth_m: 140, state: moving}
+      - {t: 1453-05-28T19:00, at: [28.97900, 41.00870], frontage_m: 40, depth_m: 40, indoors: true, note: "The great church is full for the last evening service. Many had stayed away since it was shared with the Catholics."}
+      - {t: 1453-05-28T22:00, at: [28.97900, 41.00870], state: gone}
+  - id: sheltering
+    side: people
+    name: People in Hagia Sophia
+    type: crowd
+    strength: 2000
+    track:
+      - {t: 1453-05-29T06:00, at: [28.98000, 41.00857], frontage_m: 60, depth_m: 60, indoors: true, note: "Women, children, monks and nuns lock themselves into the great church."}
+      - {t: 1453-05-29T09:25, at: [28.98000, 41.00857], frontage_m: 60, depth_m: 60, indoors: true}
+      - {t: 1453-05-29T09:30, at: [28.97850, 41.00870], frontage_m: 14, depth_m: 160, state: moving, note: "They are tied together with ropes and scarves, in long lines, whoever they are, and led away."}
+      - {t: 1453-05-29T12:30, at: [28.94800, 41.02030], frontage_m: 14, depth_m: 200, state: moving}
+      - {t: 1453-05-29T15:00, at: [28.92450, 41.02780], frontage_m: 120, depth_m: 80, note: "In the camp they are shared out and sold."}
+      - {t: 1453-05-30T18:00, at: [28.92450, 41.02780]}
+  - id: at-the-harbour
+    side: people
+    name: People at the harbour
+    type: crowd
+    strength: 500
+    track:
+      - {t: 1453-05-29T06:30, at: [28.97000, 41.01700], frontage_m: 160, depth_m: 20, note: "People run to the shore. Some swim out to the ships. Many are left behind."}
+      - {t: 1453-05-29T11:00, at: [28.97000, 41.01700], state: captured}
+      - {t: 1453-05-29T12:30, at: [28.97000, 41.01700], state: gone}
+  - id: sultans-train
+    side: ottomans
+    name: The sultan and his guard
+    type: cavalry
+    commander: mehmed
+    track:
+      - {t: 1453-04-05T06:00, at: [28.88800, 41.03400], facing: 110, frontage_m: 60, depth_m: 60, state: moving}
+      - {t: 1453-04-06T07:30, at: [28.91950, 41.02950], facing: 128, frontage_m: 80, depth_m: 40}
+      - {t: 1453-04-20T09:30, at: [28.91950, 41.02950], facing: 60, frontage_m: 20, depth_m: 60, state: moving}
+      - {t: 1453-04-20T11:15, at: [28.98230, 41.02660], facing: 150, frontage_m: 40, depth_m: 20, note: "The sultan watches the sea fight from the shore and shouts orders to his ships."}
+      - {t: 1453-04-20T13:20, at: [28.98230, 41.02660], facing: 300, frontage_m: 20, depth_m: 60, state: moving}
+      - {t: 1453-04-20T16:00, at: [28.91950, 41.02950], facing: 128, frontage_m: 80, depth_m: 40}
+      - {t: 1453-05-29T01:00, at: [28.92400, 41.02790], facing: 128, frontage_m: 80, depth_m: 40}
+      - {t: 1453-05-29T13:30, at: [28.92400, 41.02790], facing: 60, frontage_m: 20, depth_m: 60, state: moving}
+      - {t: 1453-05-29T14:00, at: [28.93420, 41.02880], facing: 120, frontage_m: 14, depth_m: 80, state: moving, note: "He rides in through the Gate of Charisius."}
+      - {t: 1453-05-29T14:35, at: [28.94750, 41.02050], frontage_m: 14, depth_m: 80, state: moving}
+      - {t: 1453-05-29T15:15, at: [28.97780, 41.00850], facing: 90, frontage_m: 30, depth_m: 30, note: "At Hagia Sophia he gets off his horse."}
+      - {t: 1453-05-30T18:00, at: [28.97780, 41.00850], facing: 90, frontage_m: 30, depth_m: 30}
+
+people:
+  - id: constantine
+    name: Constantine XI
+    role: Roman emperor of the East, 49
+    side: city
+    track:
+      - {t: 1453-04-05T06:00, with: emperors-men}
+      - {t: 1453-05-28T19:30, at: [28.97830, 41.00840], note: "After the service he asks those around him to forgive him."}
+      - {t: 1453-05-28T20:30, at: [28.97830, 41.00840]}
+      - {t: 1453-05-28T23:30, with: emperors-men, note: "He rides round the posts once more. The gates behind the men at the outer wall are locked, so that nobody can go back."}
+    events:
+      - {t: 1453-05-29T04:35, kind: killed, text: "He is killed near the breach. Nobody who saw it lived to tell."}
+    later: "Where he was buried is not known. Barbaro heard that he was seen among the dead, and also that he had hanged himself."
+  - id: giustiniani
+    name: Giovanni Giustiniani
+    role: Captain from Genoa, in command of the land walls
+    side: italians
+    track:
+      - {t: 1453-04-05T06:00, with: genoese, note: "He came in January with two ships and 700 men whom he pays himself."}
+      - {t: 1453-05-29T04:10, at: [28.92960, 41.02450]}
+      - {t: 1453-05-29T05:20, at: [28.97000, 41.01950]}
+      - {t: 1453-05-29T05:30, with: genoa-ships}
+    events:
+      - {t: 1453-05-29T04:05, kind: wounded, text: "He is badly wounded, and asks for the gate behind him to be opened."}
+    later: "He dies of the wound within days, on the island of Chios or on the way there. His epitaph stood there in a church."
+  - id: mehmed
+    name: Mehmed II
+    role: Ottoman sultan, 21
+    side: ottomans
+    track:
+      - {t: 1453-04-05T06:00, with: sultans-train}
+    events:
+      - {t: 1453-04-21T08:00, kind: command, text: "He takes the command from his admiral, who had to tell him that four ships got through a whole fleet."}
+      - {t: 1453-05-28T12:00, kind: command, text: "He rides along the lines. The city is to be theirs for three days, all but its walls and buildings."}
+    later: "He makes the city his capital and brings in people from all over his empire, many of them by force."
+  - id: baltoglu
+    name: Baltaoğlu Süleyman
+    role: Admiral of the Ottoman fleet
+    side: ottomans
+    track:
+      - {t: 1453-04-12T08:00, with: fleet-one}
+    events:
+      - {t: 1453-04-20T12:00, kind: wounded, text: "A stone hits him in the eye. His own men threw it, one chronicler says."}
+      - {t: 1453-04-21T09:00, kind: leaves, text: "He loses his office and all that he owns."}
+  - id: barbaro
+    name: Nicolò Barbaro
+    role: Ship’s surgeon from Venice, who keeps a diary
+    side: italians
+    track:
+      - {t: 1453-04-05T06:00, with: trevisan}
+    later: "He reaches Venice. His diary gives a day and an hour for almost everything. He has no good word for the Turks, and few for the Genoese and the Greeks."
+  - id: coco
+    name: Jacomo Coco
+    role: Master of a Venetian galley
+    side: italians
+    track:
+      - {t: 1453-04-28T02:30, with: coco-fusta}
+    events:
+      - {t: 1453-04-28T03:00, kind: killed, text: "He drowns with his crew."}
+  - id: minotto
+    name: Girolamo Minotto
+    role: Head of the Venetians in the city
+    side: italians
+    track:
+      - {t: 1453-04-05T06:00, with: venetians}
+      - {t: 1453-05-29T06:00, at: [28.94110, 41.03560]}
+    events:
+      - {t: 1453-05-29T06:00, kind: captured, text: "He is taken prisoner at the palace."}
+      - {t: 1453-05-29T12:00, kind: leaves}
+    later: "The sultan has him beheaded."
+  - id: orhan
+    name: Orhan
+    role: Ottoman prince in exile, who fights for the emperor
+    side: city
+    track:
+      - {t: 1453-04-05T06:00, with: orhans-men}
+      - {t: 1453-05-29T07:50, at: [28.95600, 41.00420]}
+    events:
+      - {t: 1453-05-29T08:00, kind: killed, text: "He jumps from the wall, so that the sultan does not get him alive."}
+  - id: sphrantzes
+    name: George Sphrantzes
+    role: The emperor’s friend and secretary
+    side: city
+    track:
+      - {t: 1453-04-05T06:00, at: [28.97650, 41.01080], indoors: true, note: "In secret he adds up the lists of men who can fight: 4,773 Greeks and some 200 foreigners. The emperor tells him to keep it to himself."}
+      - {t: 1453-05-29T00:00, at: [28.97650, 41.01080], indoors: true}
+      - {t: 1453-05-29T03:00, at: [28.94950, 41.02500], note: "The emperor has sent him to look after another part of the city."}
+      - {t: 1453-05-29T07:00, at: [28.94950, 41.02500]}
+    events:
+      - {t: 1453-05-29T07:00, kind: captured, text: "He is made a slave, and so are his wife and children."}
+      - {t: 1453-05-29T12:00, kind: leaves}
+    later: "Somebody buys him free on 1 September. The sultan buys their children from their first owner. Their mother is left behind alone."
+
+moments:
+  - t: 1453-04-06T08:00
+    title: The army before the walls
+    city_year: 1452
+    view: {center: [28.9240, 41.0245], height: 3600, tilt: 58, heading: 85}
+    body:
+      - "Of the Roman Empire of the East little is left but its capital, Constantinople, and a part of southern Greece. The Ottoman sultan rules the land on both sides of the straits. Mehmed II is 21 and wants the city for himself."
+      - "In April he arrives with tens of thousands of men. Among them are Christians from the Balkans, whose lords have to send troops. Behind the walls live perhaps 50,000 people. Under 9,000 of them can fight, along a line of some 20 kilometres."
+    facts: [["Ottoman army, by eyewitnesses", "160,000 to 300,000"], ["By historians today", "50,000 to 80,000"], ["Defenders, by the emperor’s own count", "4,973"], ["By Archbishop Leonard", "9,000"]]
+    doubt: "Barbaro puts the army’s arrival on 5 April, and the emperor’s secretary Sphrantzes on 4 April. The numbers on both sides differ from one witness to the next."
+  - t: 1453-04-09T09:00
+    title: A chain across the harbour
+    view: {center: [28.9775, 41.0205], height: 1500, tilt: 57, heading: 20}
+    body:
+      - "The walls along the harbour, the Golden Horn, are low and there are not enough men for them. So a chain on wooden floats closes its mouth, from the city to the walls of Pera on the other side. Ten big ships lie behind it."
+      - "Pera belongs to Genoa and calls itself neutral. Its merchants trade with the sultan’s camp, and some of its men cross over in secret and help to defend the city."
+    doubt: "Parts of a chain are shown in Istanbul’s museums. Where exactly it was fixed is not known."
+  - t: 1453-04-12T07:30
+    title: The guns at the Mesoteichion
+    view: {center: [28.9285, 41.0245], height: 750, tilt: 60, heading: 100}
+    body:
+      - "The land walls have kept out every army for a thousand years. They were not built against guns. A gunfounder named Orban, probably a Hungarian, had first offered his services to the emperor, who could not pay him. Now he works for the sultan. His largest gun takes hours to load and fires seven times a day."
+      - "Most shots fall on the lowest stretch, where a stream runs into the city. When bales of wool do not help, the defenders build a fence of beams, brushwood and barrels of earth where the wall was. Each night men, women, children and priests mend what the day has broken."
+    facts: [["Largest stone ball, by Barbaro", "about 1,200 pounds"], ["Shots of the great gun", "7 by day, 1 at night"]]
+  - t: 1453-04-18T20:55
+    title: The first assault
+    view: {center: [28.9288, 41.0245], height: 480, tilt: 60, heading: 100}
+    body:
+      - "Two hours after sunset the sultan sends his foot soldiers against the broken wall, with drums and shouting that carry across the water to Asia. The gap is narrow, and numbers do not help. After four hours they go back."
+      - "Barbaro saw soldiers walk up to the wall to carry off their dead, and be shot, and others come for them."
+  - t: 1453-04-20T11:00
+    title: Four ships in a calm
+    view: {center: [28.9875, 41.0190], height: 1900, tilt: 57, heading: 10}
+    body:
+      - "Four tall ships with grain and soldiers sail up from the south. Just below the city the wind dies. The whole Ottoman fleet rows out and closes around them. From the walls the people look on, and from the other shore the sultan, who shouts and rides his horse into the shallows."
+      - "The tall ships are like towers. For two or three hours their crews throw down stones and spears. Then the fleet gives up."
+    doubt: "Kritovoulos, who wrote for the sultan, says that a south wind came up in the evening and carried the ships to the chain. Barbaro says that two galleys towed them in by night, as shown here. That the sultan rode into the water comes from the chroniclers whom the historian Edwin Pears follows. Barbaro and Kritovoulos do not have it."
+  - t: 1453-04-22T08:20
+    title: Ships over the hill
+    view: {center: [28.9755, 41.0335], height: 1400, tilt: 57, heading: 0}
+    body:
+      - "The chain holds. So the sultan has a road of greased logs laid over the hill behind Pera, and drags some 70 of his smaller ships across it, from the Bosporus into the Golden Horn. Sails are set and the oars move, for show."
+      - "Now there is an enemy fleet inside the harbour. The defenders have to take men from the land walls to guard the shore."
+    facts: [["Ships, by Barbaro", "72"], ["By Kritovoulos", "67"]]
+    doubt: "The way is not certain. Barbaro has the road begin at the anchorage and gives it three miles, Kritovoulos about a mile. The map shows a short way over the hill, as the historian Edwin Pears argues."
+  - t: 1453-04-28T02:50
+    title: The attempt to burn them
+    view: {center: [28.9640, 41.0265], height: 1200, tilt: 57, heading: -10}
+    body:
+      - "The Venetians want to burn the ships at once. It takes days to agree on a plan. Two hours before daybreak they row out, with ships wrapped in sacks of wool. Jacomo Coco does not wait for the others. The second shot sinks him, and his oarsmen drown."
+      - "Those who swim to the wrong shore are killed the next morning in sight of the walls. The defenders then kill their Turkish prisoners, 260 according to one chronicle."
+    doubt: "Barbaro has everyone on the boat drown. Others tell of about forty men who swam ashore. He also says that the Genoese of Pera betrayed the plan. He is a Venetian and blames the Genoese for much."
+  - t: 1453-05-18T05:00
+    title: A tower, tunnels and a bridge
+    view: {center: [28.9330, 41.0290], height: 2300, tilt: 58, heading: 70}
+    body:
+      - "In May the attackers try everything. A tower of beams and camel skins stands at the ditch one morning. The next night the defenders blow it up. Serbian miners dig under the wall. John Grant, an engineer in the emperor’s service, listens for them, digs towards them and burns their props. Many suffocate."
+      - "Food is short in the city. A small ship has gone out to find the fleet that Venice promised. It comes back alone on 23 May. The crew could have fled, but thought that they owed the emperor an answer."
+    doubt: "Barbaro says that the bridge of barrels over the upper harbour was never put across, Kritovoulos that troops used it."
+  - t: 1453-05-22T20:30
+    title: The moon goes dark
+    view: {center: [28.9640, 41.0180], height: 6500, tilt: 50, heading: -10}
+    body:
+      - "On the evening of 22 May the full moon rises as a thin sickle. It is an eclipse. The people know an old saying that the city will fall when the moon gives a sign."
+      - "In those days they carry their holiest image of Mary through the streets. It slips from the bearers’ hands. Then hail and rain break loose, so that children are swept off their feet. In the camp the sultan’s old vizier Halil advises him to give up. Others advise one more assault, and he follows them."
+    doubt: "Kritovoulos tells of the image and the hail, three or four days before the end."
+  - t: 1453-05-28T14:00
+    title: The last day
+    view: {center: [28.9530, 41.0165], height: 4200, tilt: 55, heading: -20}
+    body:
+      - "On Monday the guns rest, and in the camp it is quiet. Everybody understands what that means. The bells ring. Women and children carry stones up to the walls, to be thrown down. Greeks and Italians walk through the city behind the holy images."
+      - "The evening service in Hagia Sophia brings together people who had quarrelled for years over the union with the pope’s church. The emperor asks everyone for forgiveness. Then the men go to the walls, and the gates behind them are locked."
+    doubt: "The emperor’s long farewell speech comes from Archbishop Leonard and from a chronicle under the name of Sphrantzes that was much enlarged later. His own short account does not have it."
+  - t: 1453-05-29T01:20
+    title: Three waves in the dark
+    view: {center: [28.9284, 41.0246], height: 600, tilt: 60, heading: 100}
+    body:
+      - "Three hours before daybreak it begins, along the whole wall and hardest at the Mesoteichion. In front go men who count for little: Christians who had to come, and others who hope for loot. They carry the ladders. Whoever runs back is killed by the guards behind."
+      - "When they are used up, trained troops from Anatolia come, and then the janissaries. The defenders are the same all the time, and there is nobody to take their place."
+    doubt: "Barbaro gives the time. Kritovoulos has the assault begin the afternoon before."
+  - t: 1453-05-29T04:05
+    title: Giustiniani leaves the wall
+    view: {center: [28.9292, 41.0246], height: 420, tilt: 60, heading: 100}
+    body:
+      - "Before dawn a shot from the great gun tears open the fence. Three hundred men get in and are thrown out again. Then Giustiniani, who has led the defence from the first day, is wounded. The emperor begs him to stay. He has himself carried to his ship, and his men go with him."
+      - "The line breaks. At sunrise the janissaries are over the fence."
+    facts: [["Wounded, by Kritovoulos", "in the chest"], ["By Leonard", "under the arm"], ["By Chalkokondyles", "in the hand"], ["By Barbaro", "not at all, he fled"]]
+    doubt: "Did he desert, or was he dying? Venetians and Greeks blamed him. He was dead within days, so the wound was real."
+  - t: 1453-05-29T04:32
+    title: The open gate, and the emperor
+    view: {center: [28.9310, 41.0262], height: 1400, tilt: 58, heading: 80}
+    body:
+      - "Flags go up on towers further north. One chronicler, Doukas, explains it with a small gate, the Kerkoporta, that somebody forgot to close. Some fifty men got in there, he writes, and the defenders panicked when they saw them."
+      - "Constantine XI is killed in the crush by the wall. No witness describes how. With him ends an empire that counted its rulers back to Augustus."
+    doubt: "Doukas was not in the city. Barbaro, Sphrantzes, Leonard and Kritovoulos, three of whom were, do not mention an open gate. Where the Kerkoporta was is not certain either."
+  - t: 1453-05-29T07:30
+    title: The people of the city
+    view: {center: [28.9760, 41.0110], height: 1300, tilt: 57, heading: -10}
+    body:
+      - "The soldiers expect an army inside and at first kill everyone they meet. When they see that there is none, they begin to take prisoners, who are worth money. Thousands have fled into Hagia Sophia, the greatest church, and barred the doors. The doors are broken down. Masters and servants, nuns and children are tied to each other and led out to the camp."
+      - "Others stand on the shore and call to the ships. At midday the Venetian galleys leave with a north wind. Behind them, families are divided among strangers. Women and children suffer most."
+    facts: [["Killed, by Kritovoulos", "nearly 4,000"], ["Led away as slaves, by Kritovoulos", "a little over 50,000"], ["By Leonard", "60,000"], ["By historians today", "about 30,000"]]
+  - t: 1453-05-29T14:10
+    title: The sultan rides in
+    view: {center: [28.9420, 41.0235], height: 1900, tilt: 57, heading: 110}
+    body:
+      - "In the afternoon Mehmed enters. At Hagia Sophia he has a prayer said, and from then on the church is a mosque. Kritovoulos, a Greek who later served him, writes that he wept at the sight of the plundered streets: “What a city we have given over to plunder and destruction!”"
+      - "Pera opens its gates without a fight. Sphrantzes and his family are among the slaves. The sultan then has people brought from all parts of his empire to fill the empty streets, and Constantinople becomes the capital of the Ottomans."
+    doubt: "Some sources have him enter only on the next day or later."
+
+notes:
+  - "The hours in quotation marks are Barbaro’s. He counts the hours of the night from sunset and those of the day from sunrise. We have turned them into hours by the clock, with daybreak at a quarter past four and sunrise at half past four at the end of May, which is an estimate."
+  - "The dates are those of the Julian calendar, which everybody here used."
+  - "The outlines of the troops stand for where they were, not for how many they were, and each ship on the map stands for many. Who stood where follows Barbaro, Kritovoulos and the historian Edwin Pears. Within a stretch of wall, the places are estimates."
+  - "Barbaro was there and hated the Turks. Kritovoulos wrote for the sultan, some years later. Sphrantzes, the emperor’s secretary, left only a few pages. We have read Leonard of Chios, Doukas, Tetaldi, Chalkokondyles and the longer chronicle under the name of Sphrantzes only as Pears reports them."
+  - "Of the ordinary soldiers and the people of the city, none has left an account that we know of."
+  - "The 3D city shows Constantinople as it was in 1452, with houses in only a part of the land inside its walls."
+sources:
+  - {title: "Nicolò Barbaro, Diary of the siege, translated by J. R. Jones, extract", url: "https://deremilitari.org/2016/08/the-siege-of-constantinople-in-1453-according-to-nicolo-barbaro/"}
+  - {title: "Kritovoulos, History of Mehmed the Conqueror, translated by C. T. Riggs, 1954, extract", url: "https://deremilitari.org/2016/08/the-siege-of-constantinople-in-1453-according-to-kritovoulos/"}
+  - {title: "George Sphrantzes, Chronicon Minus, translated by M. Philippides, 1980, extract", url: "https://deremilitari.org/2016/08/the-siege-of-constantinople-in-1453-according-to-george-sphrantzes/"}
+  - {title: "Edwin Pears, The Destruction of the Greek Empire, 1903", url: "https://archive.org/details/destructionofgre00pear"}
+  - {title: "Wikipedia: Fall of Constantinople", url: "https://en.wikipedia.org/wiki/Fall_of_Constantinople"}
+  - {title: "Wikipedia: Walls of Constantinople", url: "https://en.wikipedia.org/wiki/Walls_of_Constantinople"}
