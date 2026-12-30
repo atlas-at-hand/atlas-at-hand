@@ -6,7 +6,7 @@ import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './m
 /** The version of tiles, and of tiles with stands of closed woods. */
 const [VERSION, STANDS_VERSION] = [1, 2];
 /** What a tree looks like, by the number a tile stores: buildings.TREES in the pipeline has the same names in the same order. */
-export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch'] as const;
+export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch', 'boulder'] as const;
 export const TREE = Object.fromEntries(TREE_KINDS.map((name, i) => [name, i])) as Record<(typeof TREE_KINDS)[number], number>;
 const [HIP, RING, MANSARD] = [1, 2, 3];
 

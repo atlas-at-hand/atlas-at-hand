@@ -231,7 +231,7 @@ def placed(shape: Shape, box: Box, features: list[osm.Feature]) -> BaseGeometry:
         return shapely.line_merge(lines) if lines.geom_type == "MultiLineString" else lines
     if shape.sea:
         coast = [f.shape for f in features if f.tags.get("natural") == "coastline" and f.shape.geom_type == "LineString"]
-        area = sea(coast, box, narrow=0)
+        area = sea(coast, box, narrow=0, simpler=0)
     else:
         area = shapely.Polygon(shape.polygon) if shape.polygon else asked(shape, features)
     return shapely.make_valid(area).union(_rings(shape.plus)).difference(_rings(shape.minus)).intersection(window)

@@ -127,7 +127,7 @@ def villages(standing: list[Building], site: BaseGeometry, geography: dict, seed
         at = b.shape.centroid
         if b.start < 1930 or not 40 < b.shape.area < 400 or b.kind in ("mosque", "farm", "hall") or rng.random() > 0.06:
             continue
-        if site.contains(at) or filled.contains(at) or grown.contains(at) or at.y < -5000 and at.x < -3000:
+        if site.contains(at) or filled.contains(at) or grown.contains(at):
             continue
         cell = (int(at.x // 1000), int(at.y // 1000))
         if cell not in cells:

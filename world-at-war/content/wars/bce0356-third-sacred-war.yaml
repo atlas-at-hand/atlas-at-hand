@@ -2,7 +2,7 @@ id: third-sacred-war
 name: Third Sacred War
 start: "-356"
 end: "-346"
-tier: C
+tier: B
 summary: "The war over the sanctuary of Delphi that brought Philip II of Macedon into the affairs of southern Greece. In 357 BCE the Amphictyonic Council, which ran the sanctuary, fined the Phocians, at the urging of Thebes, for farming sacred land. Instead of paying, the Phocian general Philomelus seized Delphi in 356 BCE and used its treasures to hire mercenaries. Philomelus fell in battle in 354 BCE, but his successor Onomarchus beat Philip twice in Thessaly in 353 BCE. In 352 BCE Philip defeated and killed Onomarchus at the Crocus Field, though Athens blocked his way south at Thermopylae. The war dragged on until the Phocians, their money spent, surrendered to Philip in 346 BCE, after Athens and Philip had made the Peace of Philocrates. Phocis was disarmed, its towns broken up into villages, and Philip took its two seats on the Amphictyonic Council."
 countries: [gr]
 sides:
@@ -10,11 +10,16 @@ sides:
     name: Phocis, with Athens and Sparta
     polities: [phocis, athens, sparta]
     ink: orange
+    moves: Phocian moves
+    success: Phocian success
   - id: amp
     name: Thebes, Thessaly and Macedon
     polities: [thebes, macedon]
     ink: blue
+    moves: Moves of Thebes, Thessaly and Macedon
+    success: Success of Thebes, Thessaly and Macedon
 notes:
+  - Historians date Philip’s two campaigns in Thessaly to 353 and 352 BCE, as here, or a year earlier. The same is true of the battle of Neon, 354 or 355 BCE.
   - The main source is Diodorus Siculus (16.23–60), whose chronology is confused; Demosthenes and Aeschines give the Athenian side of the peace of 346 BCE. Athens and Sparta helped Phocis with troops and money but took little part in the fighting.
 sources:
   - title: Third Sacred War (Wikipedia)
@@ -23,3 +28,193 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Crocus_Field
   - title: "John Buckler, Philip II and the Sacred War (Brill, 1989)"
   - title: "N. G. L. Hammond and G. T. Griffith, A History of Macedonia, vol. 2 (Oxford, 1979)"
+  - title: "Diodorus Siculus, Library of History, book 16 (ToposText)"
+    url: https://topostext.org/work/134
+  - title: "Justin, Epitome of the Philippic History of Pompeius Trogus, books 7–10 (attalus.org)"
+    url: https://www.attalus.org/translate/justin10.html
+  - title: Peace of Philocrates (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Peace_of_Philocrates
+steps:
+  - title: The Phocians take Delphi
+    date: 356–354 BCE
+    when: "-356"
+    borders: "-355"
+    countries: [gr]
+    body:
+      - Delphi lay in the land of the Phocians, but a council of twelve peoples, the Amphictyons, ran its sanctuary. In 357 BCE Thebes had the council fine the Phocians for ploughing sacred land, more than they could pay. Philomelus persuaded them not to wait for the punishment. In the summer of 356 BCE he seized Delphi. Sparta and Athens took his side. Most of the council’s members declared a sacred war.
+      - Philomelus promised to leave the treasures alone, and then used them to pay 10,000 mercenaries. Both sides killed prisoners. In 354 BCE he was beaten at Neon, below Mount Parnassus, and threw himself off a cliff rather than be caught. His colleague Onomarchus melted down offerings of bronze and iron for weapons and gold and silver for coins, and raised an army twice as large.
+    facts:
+      - [Delphi seized, "about July 356 BCE"]
+      - [Battle of Neon, "354 BCE, Theban victory; Philomelus dead"]
+      - [Army of Onomarchus, "20,000 foot and 500 horse"]
+    markers:
+      - kind: taken
+        side: pho
+        name: Delphi
+        date: 356 BCE
+        text: The Phocians seize the oracle of Apollo and the treasures that Greek cities had given to it.
+        lonlat: [22.5, 38.48]
+        lp: l
+      - kind: battle
+        side: amp
+        name: Battle of Neon
+        date: 354 BCE
+        text: The Thebans and their allies beat Philomelus on the slopes of Parnassus.
+        lonlat: [22.67, 38.58]
+        lp: r
+      - kind: capital
+        side: amp
+        name: Thebes
+        text: The city behind the fine, and the leader of the war against the Phocians.
+        lonlat: [23.32, 38.32]
+        lp: b
+    arrows:
+      - side: amp
+        label: Thebans
+        via: [[23.25, 38.36], [22.95, 38.48], [22.75, 38.57]]
+  - title: Philip is beaten in Thessaly
+    date: 353 BCE
+    when: "-353"
+    borders: "-353"
+    countries: [gr]
+    commanders: [philip-ii-of-macedon]
+    body:
+      - The cities of Thessaly were at odds with the tyrants of Pherae, and Larissa called in Philip. Lycophron of Pherae called in the Phocians. Philip drove off a first force of 7,000 men. Then Onomarchus came with his whole army and beat him twice. In one of the battles he had catapults hidden above a slope, Polyaenus says, and their stones fell among the Macedonians as they climbed.
+      - Many of Philip’s men were killed, and others deserted. He had trouble making the rest obey. He took them home for the winter and is said to have remarked that he had not fled, but had drawn back like a ram to butt harder.
+    facts:
+      - [Phocian army, "20,000 foot and 500 horse"]
+      - [Two battles in Thessaly, "353 BCE, Phocian victories; the places are not known"]
+    markers:
+      - kind: event
+        side: amp
+        name: Larissa
+        date: 353 BCE
+        text: Its ruling family asks Philip for help against Pherae.
+        lonlat: [22.42, 39.64]
+        lp: l
+      - kind: battle
+        side: pho
+        name: Onomarchus defeats Philip
+        date: 353 BCE
+        text: Two Phocian victories in Thessaly. Where they were fought is not known, and the marker is only roughly placed.
+        lonlat: [22.5, 39.4]
+        lp: l
+      - kind: capital
+        side: pho
+        name: Pherae
+        date: 353 BCE
+        text: City of the tyrant Lycophron, the ally of the Phocians.
+        lonlat: [22.74, 39.38]
+        lp: r
+    arrows:
+      - side: amp
+        label: Philip II
+        phase: 1
+        via: [[22.52, 40.7], [22.5, 40.2], [22.6, 39.9], [22.43, 39.68], [22.48, 39.45]]
+      - side: pho
+        label: Onomarchus
+        phase: 2
+        via: [[22.55, 38.6], [22.45, 38.85], [22.35, 39.1], [22.47, 39.36]]
+      - side: amp
+        phase: 3
+        via: [[22.55, 39.45], [22.6, 39.7], [22.72, 39.95], [22.62, 40.25], [22.6, 40.65]]
+  - title: The Crocus Field
+    date: 352 BCE
+    when: "-352"
+    borders: "-352"
+    countries: [gr]
+    commanders: [philip-ii-of-macedon]
+    body:
+      - Philip came back the next year and had the Thessalians join him, with their many horsemen. He took Pagasae, the harbour of Pherae. Onomarchus hurried north again with 20,000 foot and 500 horse. Philip had about as many foot and 3,000 horse. He made his men wear laurel, Apollo’s plant, as if they were the god’s avengers.
+      - They met on the plain by the gulf that later writers call the Crocus Field. The Thessalian horsemen decided the battle. An Athenian fleet was sailing past, and the beaten Phocians threw off their armour and tried to swim to the ships. More than 6,000 were killed and 3,000 captured. Philip hung up the body of Onomarchus and had the prisoners drowned, the punishment for robbing a temple.
+      - Pherae surrendered, and the Thessalians made Philip head of their league for life. With that he had the best cavalry in Greece. He marched on to Thermopylae, but the Athenians had reached the pass first, and he turned back.
+    facts:
+      - [Battle of the Crocus Field, "352 BCE, victory of Philip and the Thessalians"]
+      - [Armies, "20,000 foot on each side; 3,000 horse against 500"]
+      - [Killed and drowned, "over 6,000 and 3,000 Phocians and mercenaries (Diodorus)"]
+    markers:
+      - kind: battle
+        side: amp
+        name: Battle of the Crocus Field
+        date: 352 BCE
+        text: Philip and the Thessalian cavalry destroy the Phocian army by the gulf. The exact place is not known.
+        lonlat: [22.78, 39.2]
+        lp: b
+      - kind: taken
+        side: amp
+        name: Pagasae
+        date: 352 BCE
+        text: The harbour of Pherae falls to Philip, perhaps before the battle.
+        lonlat: [22.93, 39.34]
+        lp: r
+      - kind: held
+        side: pho
+        name: Thermopylae
+        date: 352 BCE
+        text: An Athenian force holds the pass, and Philip does not try to break through.
+        lonlat: [22.54, 38.8]
+        lp: b
+    arrows:
+      - side: amp
+        label: Philip II
+        phase: 1
+        via: [[22.45, 39.75], [22.6, 39.5], [22.75, 39.36], [22.78, 39.25]]
+      - side: pho
+        label: Onomarchus
+        phase: 1
+        via: [[22.45, 38.88], [22.6, 39.0], [22.74, 39.14]]
+      - side: amp
+        phase: 2
+        via: [[22.7, 39.15], [22.45, 39.0], [22.42, 38.88], [22.48, 38.83]]
+  - title: Phocis surrenders
+    date: 346 BCE
+    when: "-346"
+    borders: "-346"
+    countries: [gr]
+    commanders: [philip-ii-of-macedon]
+    body:
+      - The war dragged on for six years, with raids on both sides and many small towns destroyed. By 346 BCE the treasure of Delphi was nearly spent. Athens, tired of war with Philip, sent envoys to Pella, Demosthenes and Aeschines among them. The Athenians swore to a peace in April. Philip put off his own oath. He kept envoys from half of Greece waiting and let each side think that he would favour it.
+      - He swore at last in Pherae, when his troops were close to Thermopylae. The Phocian general Phalaecus held the pass. In July he gave it up in return for free passage for himself and his 8,000 mercenaries. The Phocians had no army left and surrendered to Philip.
+      - He left the sentence to the council. The towns of Phocis were broken up into villages of at most fifty houses, and the Phocians gave up their arms and horses and had to pay back the treasure at sixty talents a year. Some on the council had wanted the men thrown off a cliff. Macedon got the two votes that the Phocians had held, and Philip presided at the games in Delphi that autumn.
+    facts:
+      - [Peace of Philocrates, "sworn in Athens in April 346 BCE"]
+      - [Surrender of Phalaecus, "July 346 BCE"]
+      - [Fine laid on the Phocians, "60 talents a year"]
+    markers:
+      - kind: taken
+        side: amp
+        name: Thermopylae
+        date: July 346 BCE
+        text: Phalaecus hands the pass to Philip and leaves with his men.
+        lonlat: [22.54, 38.8]
+        lp: t
+      - kind: event
+        side: amp
+        name: Delphi
+        date: autumn 346 BCE
+        text: Philip takes the seats of the Phocians on the council and presides at the Pythian Games.
+        lonlat: [22.5, 38.48]
+        lp: l
+      - kind: toll
+        side: pho
+        name: Phocis
+        date: 346 BCE
+        text: The walls of the towns come down, and their people are moved into villages.
+        lonlat: [22.75, 38.55]
+        lp: r
+    arrows:
+      - side: amp
+        label: Philip II
+        via: [[22.74, 39.35], [22.6, 39.05], [22.42, 38.9], [22.5, 38.82]]
+outcome:
+  title: Philip at the centre of Greece
+  body:
+    - The sanctuary was free, and the victor was a king from the north whom many Greeks did not count as one of them. Philip had won the war with one battle and one bargain. He was now head of the Thessalian League and a member of the council of Delphi, and held Thermopylae through his allies. Thebes, which had started the war, got back the towns it had lost to the Phocians and little more.
+    - The Phocians paid most. They kept their land, but not their towns, their arms or their voice in Delphi. The money that they had spent, by one ancient estimate 10,000 talents, had gone to mercenaries, and only a small part of it ever came back. Athens and Sparta, their allies, were not punished.
+  facts:
+    - [Result, "Victory of Philip, Thebes and Thessaly"]
+    - [Phocis lost, "Its towns, arms, horses and two votes on the council; it kept its land"]
+    - [Macedon won, "Thessaly, through its league (352 BCE), and two votes at Delphi"]
+    - [Killed, "At the Crocus Field over 6,000, with 3,000 more drowned (Diodorus)"]
+    - [Temple treasure spent, "about 10,000 talents"]
+    - [Peace, "Peace of Philocrates between Athens and Philip, and the surrender of Phocis, both 346 BCE"]

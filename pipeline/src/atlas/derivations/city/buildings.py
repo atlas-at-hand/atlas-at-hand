@@ -79,9 +79,10 @@ GABLED = ("swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", 
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.
 FLAT, HIP, RING, MANSARD = 0, 1, 2, 3
-# What a tree looks like: a broad-leaved tree, a stone pine, a cypress, an olive, a palm, a spruce, a Scots pine, a birch.
+# What a tree looks like: a broad-leaved tree, a stone pine, a cypress, an olive, a palm, a spruce, a Scots pine, a birch. A boulder of
+# granite is stored as a tree too (vijayanagara/trees.py). It cannot be in a stand of closed woods, whose kinds have three bits each.
 # TREE_KINDS in web/src/city/tiles.ts has the same names in the same order.
-TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3, "palm": 4, "spruce": 5, "scots": 6, "birch": 7}
+TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3, "palm": 4, "spruce": 5, "scots": 6, "birch": 7, "boulder": 8}
 # Coordinates at the edge of a tile may pass it by this much, as a building belongs to the tile of its middle.
 LIMIT = 32_000
 
