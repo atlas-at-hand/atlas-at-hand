@@ -1736,6 +1736,17 @@ Akhetaten, the city that Akhenaten built for the Aten in an empty bay of the des
 - **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 1337 BCE (4.1 ms and 0.4 million triangles) and 56 today (5.5 ms, 0.5 million), with other work running. It has not been measured on a real phone.
 - **Size:** 7 MB on disk for all dates. Deriving takes about two minutes.
 
+## The city of Dubrovnik (2026-12-30)
+
+Dubrovnik, once Ragusa, from the settlement on the rock in late antiquity to today in 33 stages: the cove between the rock and the wooded slope, the first fort and church, the siege of 866, the filling of the cove, the statute of 1272, the fire of 1296, the Black Death, the quarantine of 1377 on the islets off Cavtat, the ban on the slave trade of 1416, the aqueduct, the walls against cannon, the Kaše, the ghetto of 1546, the ships of Gruž, the Lazareti, the earthquake of 1667, the even houses of the Placa, the baroque cathedral, the end of the Republic, the tram, the hotels, the siege of 1991 and 1992, the new roofs and the cruise ships.
+
+- **What is known:** 119 landmarks, most of those that stand on their outlines in OpenStreetMap. The walls and towers lie where they lie today, and their stages follow the years in the books. One new shape (`ragusan`) draws the round towers, Lovrijenac, the palaces with porticos, the churches, the fountains, the Lazareti, a cruise ship and the tram.
+- **What is estimated:** how the rock and the shore lay before the 13th century, which historians dispute, and when the cove was filled. The walls before about 1250. The year of nearly every house. Inside the walls each of today's lots has a history drawn by chance, with shares that follow the books: wood until 1412, the earthquakes of 1520 and 1667, and the roofs of 1991 (`content/dubrovnik/README.md`).
+- **Known flaws:** the model of the ground has 30 metre cells and counts roofs as ground, so inside the walls the ground is an estimate that can be wrong by five metres. The steps of the steep streets are not drawn. The Hotel Imperial of 1897 has today's larger outline. The ships in the old harbour are too much alike, and the port ground of Gruž is greener than it should be.
+- **Shared code:** a new style of house, `ragusan`, stands at the end of both lists.
+- **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 1600 and today (3.6 ms and 2 million triangles), with other work running. It has not been measured on a real phone.
+- **Size:** 5 MB on disk for all dates. Deriving took 82 to 196 seconds, as much other work ran beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
