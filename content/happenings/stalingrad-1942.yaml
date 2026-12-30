@@ -1,0 +1,920 @@
+id: stalingrad-1942
+name: Battle of Stalingrad
+kind: battle
+summary: >-
+  A city of factories along the Volga is bombed with its people still in it, and fought over house by house for three months. Then the Red Army surrounds the Germans who hold it. Hundreds of thousands die on both sides, many of them of hunger and cold.
+checked: false
+war: second-world-war
+step: 19
+start: 1942-08-23T14:00
+end: 1943-02-02T18:00
+view: {center: [44.53, 48.735], size_km: [28, 24]}
+sides:
+  - {id: ru, name: Soviet Union, ink: red}
+  - {id: civ, name: People of the city, ink: gold}
+  - {id: de, name: Germany, ink: slate}
+  - {id: ro, name: Romania, ink: blue}
+  - {id: it, name: Italy, ink: green}
+  - {id: hu, name: Hungary, ink: purple}
+  - {id: hr, name: Croatia, ink: magenta}
+units:
+  # --- fires, first, so that a click finds the people
+  - id: fire-centre
+    side: civ
+    name: Fire in the city centre
+    type: fire
+    named: false
+    track:
+      - {t: 1942-08-23T15:18, at: [44.5150, 48.7130], facing: 305, frontage_m: 900, depth_m: 600, state: engaged}
+      - {t: 1942-08-23T23:00, at: [44.5150, 48.7130], facing: 305, frontage_m: 2600, depth_m: 1200, state: engaged}
+      - {t: 1942-08-27T12:00, at: [44.5150, 48.7130], facing: 305, frontage_m: 2600, depth_m: 1200, state: destroyed}
+      - {t: 1942-09-10T12:00, at: [44.5150, 48.7130], state: gone}
+  - id: fire-south
+    side: civ
+    name: Fire in the southern suburbs
+    type: fire
+    named: false
+    track:
+      - {t: 1942-08-23T15:40, at: [44.4760, 48.6880], facing: 310, frontage_m: 600, depth_m: 400, state: engaged}
+      - {t: 1942-08-24T06:00, at: [44.4760, 48.6880], facing: 310, frontage_m: 2400, depth_m: 900, state: engaged}
+      - {t: 1942-08-27T12:00, at: [44.4760, 48.6880], facing: 310, frontage_m: 2400, depth_m: 900, state: destroyed}
+      - {t: 1942-09-10T12:00, at: [44.4760, 48.6880], state: gone}
+  - id: fire-oil
+    side: civ
+    name: Burning oil tanks by the river
+    short: Oil tanks
+    type: fire
+    track:
+      - {t: 1942-08-23T16:30, at: [44.5510, 48.7390], frontage_m: 200, depth_m: 200, state: engaged, note: "Burning oil runs from the tanks and spreads on the Volga."}
+      - {t: 1942-08-23T23:00, at: [44.5510, 48.7390], frontage_m: 600, depth_m: 500, state: engaged}
+      - {t: 1942-08-28T12:00, at: [44.5510, 48.7390], frontage_m: 600, depth_m: 500, state: destroyed}
+      - {t: 1942-09-10T12:00, at: [44.5510, 48.7390], state: gone}
+  # --- people of the city
+  - id: ferry-crowd
+    side: civ
+    name: People waiting for the ferry
+    short: At the ferry
+    type: crowd
+    track:
+      - {t: 1942-08-23T19:00, at: [44.5265, 48.7062], facing: 120, frontage_m: 300, depth_m: 50, state: formed}
+      - {t: 1942-08-24T08:00, at: [44.5265, 48.7062], facing: 120, frontage_m: 500, depth_m: 60, state: formed, note: "Women with children and bundles, and the wounded, wait for a place on the boats under air attack."}
+      - {t: 1942-09-12T18:00, at: [44.5265, 48.7062], facing: 120, frontage_m: 400, depth_m: 60, state: formed}
+      - {t: 1942-09-14T12:00, at: [44.5265, 48.7062], state: gone}
+  - id: boats
+    side: ru
+    name: Ferries and boats of the Volga
+    short: Boats
+    type: ship
+    track:
+      - {t: 1942-08-23T19:00, at: [44.5400, 48.7020], facing: 300, frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1942-08-24T08:00, at: [44.5330, 48.7040], facing: 300, frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1942-08-24T09:00, at: [44.5430, 48.7010], facing: 120, frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1942-09-12T18:00, at: [44.5330, 48.7040], facing: 300, frontage_m: 40, depth_m: 60, state: moving, note: "One ferry brings two tanks and General Chuikov, and takes refugees and wounded back."}
+      - {t: 1942-09-14T19:00, at: [44.5430, 48.7010], facing: 300, frontage_m: 40, depth_m: 60, state: moving, note: "The boats bring Rodimtsev's division over under fire."}
+      - {t: 1942-09-26T06:00, at: [44.5430, 48.7010], state: gone, note: "Since 13 September they have taken some 52,000 wounded and civilians over to the east bank."}
+  - id: cellars
+    side: civ
+    name: Families in the cellars
+    short: In the cellars
+    type: crowd
+    track:
+      - {t: 1942-08-24T06:00, at: [44.5290, 48.7185], frontage_m: 120, depth_m: 60, state: formed, indoors: true, note: "Those who have not got away live in cellars, sewers and dug-outs in the river bank."}
+      - {t: 1943-02-02T18:00, at: [44.5290, 48.7185], frontage_m: 60, depth_m: 40, state: formed, indoors: true}
+  # --- the defenders
+  - id: aa-north
+    side: ru
+    name: 1077th Anti-Aircraft Regiment
+    short: "1077"
+    type: artillery
+    echelon: regiment
+    track:
+      - {t: 1942-08-23T14:00, at: [44.5950, 48.8260], facing: 330, frontage_m: 4500, depth_m: 1200, state: formed}
+      - {t: 1942-08-23T14:30, at: [44.5950, 48.8260], facing: 330, frontage_m: 4500, depth_m: 1200, state: formed, note: "A warning comes: tanks from the north-west."}
+      - {t: 1942-08-23T15:30, at: [44.5950, 48.8260], facing: 330, frontage_m: 4500, depth_m: 1200, state: engaged, note: "The crews turn their barrels down and fire at the tanks."}
+      - {t: 1942-08-24T18:00, at: [44.5950, 48.8260], facing: 330, frontage_m: 4500, depth_m: 1200, state: destroyed, note: "The regiment has lost 35 guns."}
+      - {t: 1942-08-26T06:00, at: [44.5950, 48.8260], state: gone}
+    later: "What was left of it fought on in the north of the city, and the regiment served until the end of the war."
+  - id: workers
+    side: ru
+    name: Workers of the Tractor Factory under arms
+    short: Workers
+    type: infantry
+    track:
+      - {t: 1942-08-23T18:00, at: [44.6080, 48.8090], facing: 330, frontage_m: 1500, depth_m: 200, state: formed, note: "Workers with rifles, and tanks straight from the factory, go to the edge of the city."}
+      - {t: 1942-08-29T06:00, at: [44.6080, 48.8120], facing: 330, frontage_m: 1500, depth_m: 200, state: engaged}
+      - {t: 1942-09-01T06:00, at: [44.6080, 48.8120], state: gone}
+  - id: gorokhov
+    side: ru
+    name: Gorokhov's group at Rynok and Spartanovka
+    short: Gorokhov
+    type: infantry
+    echelon: brigade
+    track:
+      - {t: 1942-09-01T06:00, at: [44.6400, 48.8260], facing: 330, frontage_m: 2500, depth_m: 1200, state: engaged}
+      - {t: 1942-10-15T12:00, at: [44.6440, 48.8260], facing: 300, frontage_m: 2000, depth_m: 1000, state: engaged, note: "Cut off from the rest of the army, with the river behind it."}
+      - {t: 1942-11-24T06:00, at: [44.6440, 48.8260], facing: 300, frontage_m: 2000, depth_m: 1000, state: engaged}
+      - {t: 1943-02-02T18:00, at: [44.6440, 48.8260], facing: 300, frontage_m: 2000, depth_m: 1000, state: formed}
+  - id: ru-64
+    side: ru
+    name: 64th Army
+    short: 64 A
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1942-09-10T06:00, at: [44.4280, 48.6050], facing: 285, frontage_m: 14000, depth_m: 3000, state: formed}
+      - {t: 1943-01-20T06:00, at: [44.4280, 48.6050], facing: 330, frontage_m: 14000, depth_m: 3000, state: formed}
+      - {t: 1943-01-26T06:00, at: [44.4720, 48.6830], facing: 45, frontage_m: 4000, depth_m: 1500, state: engaged}
+      - {t: 1943-01-31T06:00, at: [44.5040, 48.7010], facing: 45, frontage_m: 1800, depth_m: 400, state: engaged}
+      - {t: 1943-02-02T18:00, at: [44.5040, 48.7010], facing: 45, frontage_m: 1800, depth_m: 400, state: formed}
+  - id: ru-13g
+    side: ru
+    name: 13th Guards Rifle Division
+    short: 13 Gds
+    type: infantry
+    echelon: division
+    strength: 10000
+    commander: rodimtsev
+    track:
+      - {t: 1942-09-14T17:00, at: [44.5620, 48.7060], facing: 300, frontage_m: 600, depth_m: 300, state: moving}
+      - {t: 1942-09-14T21:00, at: [44.5290, 48.7110], facing: 300, frontage_m: 900, depth_m: 300, state: engaged, note: "The first men jump from the boats and climb the bank into the burning centre."}
+      - {t: 1942-09-15T18:00, at: [44.5250, 48.7165], facing: 300, frontage_m: 3500, depth_m: 300, state: engaged}
+      - {t: 1942-09-27T06:00, at: [44.5320, 48.7170], facing: 300, frontage_m: 2200, depth_m: 300, state: engaged, note: "Most of those who crossed are dead or wounded. The rest hold a strip along the river."}
+      - {t: 1943-01-26T06:00, at: [44.5320, 48.7170], facing: 300, frontage_m: 2200, depth_m: 300, state: engaged}
+      - {t: 1943-01-31T06:00, at: [44.5290, 48.7175], facing: 300, frontage_m: 1800, depth_m: 300, state: engaged}
+      - {t: 1943-02-02T18:00, at: [44.5250, 48.7150], facing: 300, frontage_m: 2200, depth_m: 400, state: formed}
+  - id: ru-284
+    side: ru
+    name: 284th Rifle Division
+    short: "284"
+    type: infantry
+    echelon: division
+    commander: batyuk
+    track:
+      - {t: 1942-09-22T06:00, at: [44.5430, 48.7400], facing: 290, frontage_m: 2200, depth_m: 500, state: engaged}
+      - {t: 1942-09-28T06:00, at: [44.5410, 48.7420], facing: 290, frontage_m: 2000, depth_m: 500, state: engaged, note: "Holds the eastern slope of Mamayev Kurgan, while the Germans hold the top."}
+      - {t: 1943-01-26T06:00, at: [44.5410, 48.7420], facing: 290, frontage_m: 2000, depth_m: 500, state: engaged}
+      - {t: 1943-02-02T18:00, at: [44.5360, 48.7430], facing: 290, frontage_m: 2000, depth_m: 500, state: formed}
+  - id: ru-37g
+    side: ru
+    name: 37th Guards Rifle Division
+    short: 37 Gds
+    type: infantry
+    echelon: division
+    commander: zholudev
+    track:
+      - {t: 1942-10-04T06:00, at: [44.5880, 48.7980], facing: 300, frontage_m: 2200, depth_m: 500, state: engaged}
+      - {t: 1942-10-14T08:00, at: [44.5880, 48.7980], facing: 300, frontage_m: 2200, depth_m: 500, state: engaged, note: "Three German divisions and more than a thousand aircraft fall on it."}
+      - {t: 1942-10-15T06:00, at: [44.6060, 48.7950], facing: 300, frontage_m: 1200, depth_m: 500, state: destroyed, note: "The division has almost ceased to exist."}
+      - {t: 1942-10-18T06:00, at: [44.6060, 48.7950], state: gone}
+  - id: ru-138
+    side: ru
+    name: 138th Rifle Division
+    short: "138"
+    type: infantry
+    echelon: division
+    commander: lyudnikov
+    track:
+      - {t: 1942-10-16T23:00, at: [44.5980, 48.7800], facing: 300, frontage_m: 1500, depth_m: 500, state: engaged, note: "Crosses the river at night to the gun factory."}
+      - {t: 1942-11-11T06:30, at: [44.5940, 48.7760], facing: 300, frontage_m: 700, depth_m: 300, state: engaged, note: "Alone on a strip of bank, cut off on both sides, with ice floes on the river behind it."}
+      - {t: 1942-12-23T06:00, at: [44.5940, 48.7760], facing: 300, frontage_m: 700, depth_m: 300, state: engaged}
+      - {t: 1943-02-02T18:00, at: [44.5880, 48.7830], facing: 300, frontage_m: 1500, depth_m: 500, state: formed}
+  - id: ru-39g
+    side: ru
+    name: 39th Guards Rifle Division
+    short: 39 Gds
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-09-28T06:00, at: [44.5600, 48.7560], facing: 300, frontage_m: 2000, depth_m: 700, state: engaged, note: "In the halls of the Red October steelworks."}
+      - {t: 1942-11-11T06:00, at: [44.5670, 48.7540], facing: 300, frontage_m: 1800, depth_m: 400, state: engaged}
+      - {t: 1943-02-02T18:00, at: [44.5620, 48.7570], facing: 300, frontage_m: 1800, depth_m: 600, state: formed}
+  - id: pavlov-house
+    side: ru
+    name: Garrison of Pavlov's House
+    short: Pavlov's House
+    type: infantry
+    echelon: platoon
+    strength: 25
+    commander: afanasyev
+    track:
+      - {t: 1942-09-27T22:00, at: [44.5314, 48.7160], facing: 300, frontage_m: 40, depth_m: 15, state: formed, indoors: true, note: "Four men under Sergeant Pavlov slip into a block of flats and find families in the cellar."}
+      - {t: 1942-11-24T22:00, at: [44.5314, 48.7160], facing: 300, frontage_m: 40, depth_m: 15, state: engaged, indoors: true, note: "The garrison leaves the house to join an attack."}
+      - {t: 1942-11-26T06:00, at: [44.5314, 48.7160], state: gone}
+  - id: elevator
+    side: ru
+    name: Guardsmen and marines in the grain elevator
+    short: Elevator
+    type: infantry
+    strength: 50
+    track:
+      - {t: 1942-09-17T22:00, at: [44.4801, 48.6861], facing: 240, frontage_m: 60, depth_m: 30, state: formed, indoors: true, note: "Eighteen marines join the 30 or so men in the tower."}
+      - {t: 1942-09-18T06:00, at: [44.4801, 48.6861], facing: 240, frontage_m: 60, depth_m: 30, state: engaged, indoors: true, note: "Ten attacks fail on this one day."}
+      - {t: 1942-09-20T20:00, at: [44.4801, 48.6861], facing: 240, frontage_m: 60, depth_m: 30, state: engaged, indoors: true, note: "The last men break out in the dark."}
+      - {t: 1942-09-22T06:00, at: [44.4801, 48.6861], state: gone}
+  # --- the attackers in the city
+  - id: de-16pz
+    side: de
+    name: 16th Panzer Division
+    short: 16 Pz
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-08-23T14:00, at: [44.4300, 48.8900], facing: 95, frontage_m: 2500, depth_m: 1200, state: moving, note: "It left the Don at dawn and has driven 60 km across the steppe."}
+      - {t: 1942-08-23T16:00, at: [44.6050, 48.8520], facing: 120, frontage_m: 3500, depth_m: 1200, state: engaged, note: "Its first tanks reach the high bank of the Volga."}
+      - {t: 1942-10-14T08:00, at: [44.6150, 48.8450], facing: 170, frontage_m: 5000, depth_m: 1200, state: engaged}
+      - {t: 1942-11-19T22:00, at: [44.6150, 48.8450], facing: 170, frontage_m: 5000, depth_m: 1200, state: engaged}
+      - {t: 1942-11-21T06:00, at: [44.6150, 48.8450], state: gone, note: "It is called away to the Don, short of petrol."}
+  - id: de-71
+    side: de
+    name: 71st Infantry Division
+    short: "71"
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-09-13T06:00, at: [44.4550, 48.7270], facing: 110, frontage_m: 4000, depth_m: 500, state: engaged}
+      - {t: 1942-09-14T15:00, at: [44.5045, 48.7145], facing: 110, frontage_m: 2500, depth_m: 500, state: engaged, note: "Reaches the main station."}
+      - {t: 1942-09-27T06:00, at: [44.5160, 48.7110], facing: 110, frontage_m: 2500, depth_m: 500, state: engaged}
+      - {t: 1943-01-26T06:00, at: [44.5150, 48.7100], facing: 250, frontage_m: 2000, depth_m: 500, state: engaged}
+      - {t: 1943-01-31T06:00, at: [44.5150, 48.7090], facing: 250, frontage_m: 600, depth_m: 500, state: captured}
+      - {t: 1943-02-02T06:00, at: [44.5150, 48.7090], state: gone}
+  - id: de-295
+    side: de
+    name: 295th Infantry Division
+    short: "295"
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-09-13T06:00, at: [44.4850, 48.7540], facing: 110, frontage_m: 3000, depth_m: 500, state: engaged}
+      - {t: 1942-09-15T06:00, at: [44.5260, 48.7440], facing: 110, frontage_m: 2500, depth_m: 500, state: engaged, note: "Takes the top of Mamayev Kurgan. It changes hands many times."}
+      - {t: 1943-01-25T06:00, at: [44.5260, 48.7430], facing: 110, frontage_m: 2500, depth_m: 500, state: engaged}
+      - {t: 1943-01-26T12:00, at: [44.5230, 48.7330], facing: 330, frontage_m: 1200, depth_m: 500, state: engaged}
+      - {t: 1943-01-31T06:00, at: [44.5230, 48.7330], state: gone}
+  - id: de-south
+    side: de
+    name: XLVIII Panzer Corps
+    short: XLVIII Pz
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1942-09-13T06:00, at: [44.4350, 48.6780], facing: 80, frontage_m: 6000, depth_m: 500, state: engaged}
+      - {t: 1942-09-20T12:00, at: [44.4735, 48.6870], facing: 80, frontage_m: 3500, depth_m: 500, state: engaged}
+      - {t: 1942-09-26T06:00, at: [44.4850, 48.6930], facing: 80, frontage_m: 3500, depth_m: 500, state: formed, note: "The southern city is in German hands."}
+      - {t: 1942-10-01T06:00, at: [44.4850, 48.6930], state: gone}
+  - id: de-factory
+    side: de
+    name: 14th Panzer and 305th Infantry Divisions
+    short: 14 Pz + 305
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-10-14T06:00, at: [44.5720, 48.8010], facing: 110, frontage_m: 3000, depth_m: 600, state: formed}
+      - {t: 1942-10-14T08:00, at: [44.5720, 48.8010], facing: 110, frontage_m: 3000, depth_m: 600, state: engaged}
+      - {t: 1942-10-15T06:00, at: [44.6080, 48.7990], facing: 110, frontage_m: 2000, depth_m: 600, state: engaged, note: "Through the Tractor Factory to the Volga."}
+      - {t: 1942-11-11T06:30, at: [44.5855, 48.7785], facing: 110, frontage_m: 2500, depth_m: 600, state: engaged}
+      - {t: 1943-01-26T06:00, at: [44.5830, 48.7830], facing: 110, frontage_m: 2500, depth_m: 600, state: engaged}
+      - {t: 1943-01-28T06:00, at: [44.5830, 48.7830], state: gone}
+  - id: hr-369
+    side: hr
+    name: 369th Croatian Regiment
+    short: 369 Cro
+    type: infantry
+    echelon: regiment
+    track:
+      - {t: 1942-09-27T06:00, at: [44.5480, 48.7600], facing: 110, frontage_m: 1000, depth_m: 500, state: engaged, note: "Volunteers from Croatia and Bosnia fight by the steelworks, among the Germans."}
+      - {t: 1943-01-26T06:00, at: [44.5480, 48.7600], facing: 110, frontage_m: 600, depth_m: 400, state: engaged}
+      - {t: 1943-01-28T06:00, at: [44.5480, 48.7600], state: gone}
+  # --- prisoners
+  - id: dulag
+    side: ru
+    name: Soviet prisoners of war in Dulag 205
+    short: Dulag 205
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1942-09-27T08:00, at: [44.1700, 48.8000], frontage_m: 300, depth_m: 300, state: captured, note: "The German army sets up a transit camp in the open by the village of Alekseyevka, meant for 1,200 men."}
+      - {t: 1942-12-05T08:00, at: [44.1700, 48.8000], frontage_m: 300, depth_m: 300, state: captured, note: "The surrounded army stops feeding its prisoners."}
+      - {t: 1943-01-20T08:00, at: [44.1700, 48.8000], frontage_m: 80, depth_m: 80, state: captured, note: "Soviet troops find a few hundred men alive."}
+      - {t: 1943-01-24T08:00, at: [44.1700, 48.8000], state: gone}
+  - id: de-prisoners
+    side: de
+    name: Prisoners of the 6th Army
+    short: Prisoners
+    type: crowd
+    strength: 91000
+    track:
+      - {t: 1943-01-31T09:00, at: [44.5110, 48.7050], facing: 215, frontage_m: 40, depth_m: 1500, state: captured}
+      - {t: 1943-01-31T20:00, at: [44.4600, 48.6700], facing: 215, frontage_m: 40, depth_m: 3000, state: captured, note: "Columns walk south through the snow to Beketovka."}
+      - {t: 1943-02-02T18:00, at: [44.4300, 48.6000], facing: 215, frontage_m: 300, depth_m: 1500, state: captured}
+  # --- the ring, on the plain map
+  - id: de-6a
+    side: de
+    name: 6th Army
+    short: 6 A
+    type: infantry
+    echelon: army
+    commander: paulus
+    track:
+      - {t: 1942-11-19T06:00, at: [44.0500, 48.8800], facing: 0, frontage_m: 70000, depth_m: 8000, state: formed}
+      - {t: 1942-11-22T06:00, at: [44.0500, 48.8800], facing: 0, frontage_m: 70000, depth_m: 8000, state: formed}
+      - {t: 1942-11-23T16:00, at: [43.9400, 48.7600], facing: 270, frontage_m: 30000, depth_m: 5000, state: formed, note: "Between 250,000 and 330,000 people are shut in. This block is the western front of the pocket."}
+      - {t: 1943-01-10T08:05, at: [43.9400, 48.7600], facing: 270, frontage_m: 30000, depth_m: 5000, state: engaged}
+      - {t: 1943-01-17T06:00, at: [44.2400, 48.7650], facing: 270, frontage_m: 22000, depth_m: 4000, state: engaged, note: "The western half of the pocket is lost, with the airfield at Pitomnik."}
+      - {t: 1943-01-22T06:00, at: [44.4050, 48.7550], facing: 270, frontage_m: 17000, depth_m: 2500, state: engaged}
+      - {t: 1943-01-26T06:00, at: [44.4900, 48.7400], state: gone, note: "The pocket is cut in two."}
+  - id: de-6a-north
+    side: de
+    name: 6th Army, the northern front of the pocket
+    short: 6 A north
+    type: infantry
+    echelon: corps
+    track:
+      - {t: 1942-11-23T16:00, at: [44.2400, 48.9000], facing: 0, frontage_m: 40000, depth_m: 5000, state: formed}
+      - {t: 1943-01-10T08:05, at: [44.2400, 48.9000], facing: 0, frontage_m: 40000, depth_m: 5000, state: engaged}
+      - {t: 1943-01-17T06:00, at: [44.4000, 48.8800], facing: 0, frontage_m: 20000, depth_m: 4000, state: engaged}
+      - {t: 1943-01-21T18:00, at: [44.4400, 48.8500], state: gone}
+  - id: de-6a-south
+    side: de
+    name: 6th Army and part of the 4th Panzer Army, the southern front of the pocket
+    short: 6 A south
+    type: infantry
+    echelon: corps
+    track:
+      - {t: 1942-11-23T16:00, at: [44.1400, 48.6000], facing: 180, frontage_m: 31000, depth_m: 5000, state: formed}
+      - {t: 1943-01-10T08:05, at: [44.1400, 48.6000], facing: 180, frontage_m: 31000, depth_m: 5000, state: engaged}
+      - {t: 1943-01-17T06:00, at: [44.3400, 48.6600], facing: 180, frontage_m: 16000, depth_m: 4000, state: engaged}
+      - {t: 1943-01-21T18:00, at: [44.4200, 48.6900], state: gone}
+  - id: de-xi
+    side: de
+    name: XI Corps, the northern pocket
+    short: XI
+    type: infantry
+    echelon: corps
+    commander: strecker
+    track:
+      - {t: 1943-01-26T12:00, at: [44.5850, 48.7950], facing: 270, frontage_m: 4500, depth_m: 2500, state: engaged}
+      - {t: 1943-02-02T07:00, at: [44.5950, 48.7980], facing: 270, frontage_m: 2000, depth_m: 1500, state: captured, note: "All fighting will cease, says the last order. Weapons are to be destroyed."}
+      - {t: 1943-02-02T18:00, at: [44.5950, 48.7980], facing: 270, frontage_m: 2000, depth_m: 1500, state: captured}
+  - id: ro-3
+    side: ro
+    name: 3rd Romanian Army
+    short: 3 Rom
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1942-11-19T06:00, at: [42.4000, 49.4500], facing: 10, frontage_m: 138000, depth_m: 8000, state: formed}
+      - {t: 1942-11-19T08:50, at: [42.4000, 49.4500], facing: 10, frontage_m: 138000, depth_m: 8000, state: engaged, note: "Most of its anti-tank guns are too small to stop a T-34."}
+      - {t: 1942-11-20T06:00, at: [42.4000, 49.3300], facing: 10, frontage_m: 90000, depth_m: 8000, state: routed}
+      - {t: 1942-11-25T06:00, at: [42.1000, 48.9500], facing: 45, frontage_m: 60000, depth_m: 8000, state: formed}
+      - {t: 1942-12-16T06:00, at: [42.0000, 48.9000], facing: 45, frontage_m: 60000, depth_m: 8000, state: formed}
+      - {t: 1942-12-28T06:00, at: [41.3000, 48.3000], state: gone}
+  - id: ro-lascar
+    side: ro
+    name: General Lascăr's group
+    short: Lascăr
+    type: infantry
+    echelon: division
+    commander: lascar
+    track:
+      - {t: 1942-11-20T06:00, at: [42.8300, 49.3700], facing: 0, frontage_m: 25000, depth_m: 12000, state: engaged, note: "Surrounded, it goes on fighting near Raspopinskaya."}
+      - {t: 1942-11-23T22:00, at: [42.8300, 49.3700], facing: 0, frontage_m: 15000, depth_m: 8000, state: captured}
+      - {t: 1942-11-25T06:00, at: [42.8300, 49.3700], state: gone}
+  - id: ro-4
+    side: ro
+    name: 4th Romanian Army
+    short: 4 Rom
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1942-11-19T06:00, at: [44.4800, 48.1800], facing: 90, frontage_m: 90000, depth_m: 7000, state: formed}
+      - {t: 1942-11-20T10:00, at: [44.4800, 48.1800], facing: 90, frontage_m: 90000, depth_m: 7000, state: engaged}
+      - {t: 1942-11-21T06:00, at: [44.2000, 48.0500], facing: 60, frontage_m: 70000, depth_m: 7000, state: routed}
+      - {t: 1942-12-01T06:00, at: [43.5000, 47.6500], facing: 45, frontage_m: 70000, depth_m: 7000, state: formed}
+      - {t: 1942-12-24T06:00, at: [43.7000, 47.7000], facing: 45, frontage_m: 70000, depth_m: 7000, state: engaged}
+      - {t: 1942-12-29T06:00, at: [43.0000, 47.4000], state: gone}
+  - id: ru-5t
+    side: ru
+    name: 5th Tank Army
+    short: 5 Tk A
+    type: armour
+    echelon: army
+    track:
+      - {t: 1942-11-19T06:00, at: [42.5500, 49.6200], facing: 180, frontage_m: 35000, depth_m: 8000, state: formed}
+      - {t: 1942-11-19T07:20, at: [42.5500, 49.6200], facing: 180, frontage_m: 35000, depth_m: 8000, state: engaged, note: "The guns open fire in fog, on the codeword Siren."}
+      - {t: 1942-11-20T06:00, at: [42.6500, 49.3300], facing: 160, frontage_m: 30000, depth_m: 8000, state: engaged}
+      - {t: 1942-11-22T06:00, at: [42.9500, 48.9000], facing: 150, frontage_m: 40000, depth_m: 8000, state: engaged}
+      - {t: 1942-11-24T06:00, at: [42.8000, 48.6500], facing: 225, frontage_m: 90000, depth_m: 8000, state: formed}
+      - {t: 1943-01-05T06:00, at: [42.8000, 48.6000], state: gone}
+  - id: ru-26tk
+    side: ru
+    name: XXVI Tank Corps
+    short: XXVI Tk
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1942-11-19T13:00, at: [42.6500, 49.4500], facing: 160, frontage_m: 6000, depth_m: 8000, state: moving}
+      - {t: 1942-11-20T06:00, at: [42.8500, 49.1500], facing: 140, frontage_m: 6000, depth_m: 8000, state: moving}
+      - {t: 1942-11-22T06:00, at: [43.4600, 48.7000], facing: 110, frontage_m: 5000, depth_m: 6000, state: engaged, note: "A small group with two captured German tanks drives up to the bridge at Kalach and takes it."}
+      - {t: 1942-11-23T14:00, at: [43.5300, 48.7000], facing: 90, frontage_m: 6000, depth_m: 6000, state: formed}
+      - {t: 1942-11-28T06:00, at: [43.5300, 48.7000], state: gone}
+  - id: ru-4tk
+    side: ru
+    name: IV Tank Corps
+    short: IV Tk
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1942-11-19T14:00, at: [43.0500, 49.2500], facing: 160, frontage_m: 6000, depth_m: 8000, state: moving}
+      - {t: 1942-11-21T18:00, at: [43.4500, 48.8800], facing: 140, frontage_m: 6000, depth_m: 8000, state: moving}
+      - {t: 1942-11-23T16:00, at: [43.7700, 48.6700], facing: 130, frontage_m: 5000, depth_m: 5000, state: formed, note: "Green flares go up from both sides, and the ring is closed."}
+      - {t: 1942-11-28T06:00, at: [43.7700, 48.6700], state: gone}
+  - id: ru-4mk
+    side: ru
+    name: IV Mechanised Corps
+    short: IV Mech
+    type: armour
+    echelon: corps
+    commander: volsky
+    track:
+      - {t: 1942-11-20T10:00, at: [44.5800, 48.2800], facing: 300, frontage_m: 6000, depth_m: 8000, state: moving}
+      - {t: 1942-11-21T18:00, at: [44.0800, 48.4200], facing: 300, frontage_m: 6000, depth_m: 8000, state: moving}
+      - {t: 1942-11-23T16:00, at: [43.8200, 48.6300], facing: 320, frontage_m: 5000, depth_m: 5000, state: formed}
+      - {t: 1942-11-30T06:00, at: [43.7500, 48.5000], facing: 180, frontage_m: 5000, depth_m: 5000, state: formed}
+      - {t: 1942-12-12T06:00, at: [43.7500, 48.5000], facing: 180, frontage_m: 5000, depth_m: 5000, state: formed}
+      - {t: 1942-12-15T06:00, at: [43.4500, 48.1000], facing: 180, frontage_m: 10000, depth_m: 6000, state: engaged, note: "It fights the relief column on the steppe round Verkhnekumsky for days."}
+      - {t: 1942-12-20T06:00, at: [43.6000, 48.1800], state: gone}
+  - id: ru-south
+    side: ru
+    name: 57th and 51st Armies
+    short: 57 + 51 A
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1942-11-19T06:00, at: [44.6500, 48.1800], facing: 270, frontage_m: 80000, depth_m: 7000, state: formed}
+      - {t: 1942-11-20T10:00, at: [44.6500, 48.1800], facing: 270, frontage_m: 80000, depth_m: 7000, state: engaged, note: "They attack some hours late, because of the fog."}
+      - {t: 1942-11-23T16:00, at: [44.0500, 48.2000], facing: 240, frontage_m: 70000, depth_m: 7000, state: engaged}
+      - {t: 1942-12-12T06:00, at: [43.6500, 47.8500], facing: 220, frontage_m: 60000, depth_m: 6000, state: formed}
+      - {t: 1942-12-19T06:00, at: [44.1500, 47.9500], facing: 270, frontage_m: 50000, depth_m: 6000, state: engaged}
+      - {t: 1942-12-28T06:00, at: [43.4000, 47.6500], facing: 240, frontage_m: 50000, depth_m: 6000, state: moving}
+      - {t: 1943-01-05T06:00, at: [42.8000, 47.4000], state: gone}
+  - id: ru-don
+    side: ru
+    name: Don Front (seven armies)
+    short: Don Front
+    type: infantry
+    echelon: army
+    strength: 281000
+    commander: rokossovsky
+    track:
+      - {t: 1942-11-19T06:00, at: [43.7500, 49.1200], facing: 170, frontage_m: 90000, depth_m: 7000, state: formed}
+      - {t: 1942-11-23T16:00, at: [43.7500, 49.0600], facing: 170, frontage_m: 80000, depth_m: 7000, state: engaged}
+      - {t: 1942-11-30T06:00, at: [43.7800, 48.8000], facing: 90, frontage_m: 44000, depth_m: 5000, state: formed}
+      - {t: 1943-01-10T08:05, at: [43.7800, 48.8000], facing: 90, frontage_m: 44000, depth_m: 5000, state: engaged, note: "Nearly 7,000 guns and mortars open fire on the pocket."}
+      - {t: 1943-01-17T06:00, at: [44.1500, 48.7700], facing: 90, frontage_m: 32000, depth_m: 5000, state: engaged}
+      - {t: 1943-01-22T06:00, at: [44.3300, 48.7600], facing: 90, frontage_m: 22000, depth_m: 3500, state: engaged}
+      - {t: 1943-01-26T06:00, at: [44.5000, 48.7580], facing: 90, frontage_m: 3000, depth_m: 1200, state: engaged, note: "Tanks from the west meet guardsmen of the 62nd Army by Mamayev Kurgan."}
+      - {t: 1943-02-02T18:00, at: [44.5600, 48.7870], facing: 60, frontage_m: 4000, depth_m: 900, state: formed}
+  - id: de-relief
+    side: de
+    name: LVII Panzer Corps, the relief column
+    short: LVII Pz
+    type: armour
+    echelon: corps
+    commander: hoth
+    track:
+      - {t: 1942-12-12T05:00, at: [43.2000, 47.6800], facing: 35, frontage_m: 25000, depth_m: 7000, state: moving}
+      - {t: 1942-12-14T06:00, at: [43.4500, 48.0200], facing: 35, frontage_m: 20000, depth_m: 7000, state: engaged}
+      - {t: 1942-12-19T18:00, at: [43.8000, 48.1500], facing: 20, frontage_m: 15000, depth_m: 7000, state: engaged, note: "The river Myshkova, 48 km from the pocket, is as far as it gets."}
+      - {t: 1942-12-23T18:00, at: [43.8000, 48.1500], facing: 20, frontage_m: 15000, depth_m: 7000, state: engaged, note: "One of its three panzer divisions is taken away to mend the front on the Don."}
+      - {t: 1942-12-28T06:00, at: [43.2000, 47.6500], facing: 45, frontage_m: 25000, depth_m: 7000, state: moving}
+      - {t: 1943-01-02T06:00, at: [42.7000, 47.4500], state: gone}
+  - id: ru-2g
+    side: ru
+    name: 2nd Guards Army
+    short: 2 Gds A
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1942-12-18T06:00, at: [43.8500, 48.3000], facing: 200, frontage_m: 40000, depth_m: 6000, state: formed}
+      - {t: 1942-12-24T06:00, at: [43.7500, 48.1800], facing: 210, frontage_m: 40000, depth_m: 6000, state: engaged}
+      - {t: 1942-12-28T06:00, at: [43.2500, 47.7800], facing: 220, frontage_m: 40000, depth_m: 6000, state: moving}
+      - {t: 1943-01-05T06:00, at: [42.6000, 47.6000], state: gone}
+  - id: it-8
+    side: it
+    name: 8th Italian Army
+    short: 8 It
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1942-11-19T06:00, at: [40.6000, 49.9000], facing: 25, frontage_m: 200000, depth_m: 8000, state: formed}
+      - {t: 1942-12-16T08:00, at: [40.6000, 49.9000], facing: 25, frontage_m: 200000, depth_m: 8000, state: engaged, note: "The Cosseria and Ravenna divisions take the first blow, and the front on the Don breaks."}
+      - {t: 1942-12-19T06:00, at: [40.5000, 49.6000], facing: 25, frontage_m: 150000, depth_m: 8000, state: routed}
+      - {t: 1942-12-30T06:00, at: [39.7000, 49.7000], facing: 90, frontage_m: 100000, depth_m: 8000, state: formed}
+      - {t: 1943-01-14T06:00, at: [39.6000, 50.0000], facing: 60, frontage_m: 90000, depth_m: 8000, state: engaged, note: "The Alpine Corps still holds its line on the Don, and is about to be surrounded."}
+      - {t: 1943-01-20T06:00, at: [38.7000, 50.2000], facing: 270, frontage_m: 20000, depth_m: 8000, state: routed, note: "Tens of thousands walk west through the snow."}
+      - {t: 1943-01-31T06:00, at: [37.0000, 50.4000], state: gone}
+  - id: ru-saturn
+    side: ru
+    name: South-Western Front, the attack called Little Saturn
+    short: SW Front
+    type: armour
+    echelon: army
+    track:
+      - {t: 1942-12-16T06:00, at: [40.9000, 50.0500], facing: 200, frontage_m: 120000, depth_m: 8000, state: formed}
+      - {t: 1942-12-16T08:00, at: [40.9000, 50.0500], facing: 200, frontage_m: 120000, depth_m: 8000, state: engaged}
+      - {t: 1942-12-24T06:00, at: [41.1000, 48.9000], facing: 180, frontage_m: 120000, depth_m: 8000, state: engaged, note: "Its tanks reach the airfield of Tatsinskaya, from which aircraft supply the pocket."}
+      - {t: 1943-01-05T06:00, at: [40.9000, 48.8000], state: gone}
+  - id: hu-2
+    side: hu
+    name: 2nd Hungarian Army
+    short: 2 Hun
+    type: infantry
+    echelon: army
+    commander: jany
+    track:
+      - {t: 1942-11-19T06:00, at: [39.0500, 51.1500], facing: 80, frontage_m: 190000, depth_m: 7000, state: formed}
+      - {t: 1943-01-13T06:00, at: [39.0500, 51.1500], facing: 80, frontage_m: 190000, depth_m: 7000, state: engaged, note: "The attack comes across the frozen Don."}
+      - {t: 1943-01-17T06:00, at: [38.6000, 51.0500], facing: 80, frontage_m: 120000, depth_m: 7000, state: routed}
+      - {t: 1943-01-28T06:00, at: [37.8000, 51.0000], state: gone}
+  - id: hu-labour
+    side: hu
+    name: Jewish forced labourers with the Hungarian army
+    short: Labourers
+    type: crowd
+    strength: 17000
+    track:
+      - {t: 1942-11-19T06:00, at: [38.9000, 50.9500], frontage_m: 1500, depth_m: 1500, state: formed}
+      - {t: 1943-01-13T06:00, at: [38.9000, 50.9500], frontage_m: 1500, depth_m: 1500, state: formed, note: "Men without weapons who are forced to work for the army."}
+      - {t: 1943-01-17T06:00, at: [38.5000, 50.9500], frontage_m: 800, depth_m: 3000, state: routed}
+      - {t: 1943-01-28T06:00, at: [37.8000, 50.9000], state: gone}
+  - id: ru-voronezh
+    side: ru
+    name: Voronezh Front
+    short: Voronezh Fr
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1943-01-12T06:00, at: [39.3500, 51.1000], facing: 270, frontage_m: 190000, depth_m: 7000, state: formed}
+      - {t: 1943-01-13T06:00, at: [39.3500, 51.1000], facing: 270, frontage_m: 190000, depth_m: 7000, state: engaged}
+      - {t: 1943-01-17T06:00, at: [38.9500, 51.0500], facing: 270, frontage_m: 150000, depth_m: 7000, state: engaged}
+      - {t: 1943-01-28T06:00, at: [38.2000, 51.0000], state: gone}
+people:
+  - id: chuikov
+    name: Vasily Chuikov
+    role: Commander of the 62nd Army, from 12 September
+    side: ru
+    track:
+      - {t: 1942-09-12T18:00, with: boats}
+      - {t: 1942-09-12T19:00, at: [44.5190, 48.7030]}
+      - {t: 1942-09-12T23:00, at: [44.5360, 48.7415]}
+      - {t: 1942-09-14T03:00, at: [44.5360, 48.7415]}
+      - {t: 1942-09-14T04:30, at: [44.5080, 48.7030], indoors: true}
+      - {t: 1942-09-17T22:00, at: [44.5080, 48.7030]}
+      - {t: 1942-09-18T06:00, at: [44.5630, 48.7470]}
+      - {t: 1942-10-16T06:00, at: [44.5870, 48.7650]}
+      - {t: 1942-10-18T06:00, at: [44.5480, 48.7340], indoors: true}
+      - {t: 1943-02-02T18:00, at: [44.5480, 48.7340]}
+    events:
+      - {t: 1942-09-12T19:00, kind: arrives, text: "He drives through dead streets and can find nobody who knows where his headquarters is."}
+      - {t: 1942-09-14T04:30, kind: action, text: "Moves his command post to a bunker by the Tsaritsa before dawn."}
+    later: "He led the same army, under a new name, to Berlin. He is buried on Mamayev Kurgan."
+  - id: rodimtsev
+    name: Aleksandr Rodimtsev
+    role: Commander of the 13th Guards Rifle Division
+    side: ru
+    track:
+      - {t: 1942-09-14T17:00, with: ru-13g}
+  - id: pavlov
+    name: Yakov Pavlov
+    role: Sergeant, 13th Guards Rifle Division
+    side: ru
+    track:
+      - {t: 1942-09-27T22:00, with: pavlov-house}
+    events:
+      - {t: 1942-11-26T06:00, kind: leaves}
+  - id: afanasyev
+    name: Ivan Afanasyev
+    role: Lieutenant, who commanded the house
+    side: ru
+    track:
+      - {t: 1942-10-01T22:00, with: pavlov-house}
+    events:
+      - {t: 1942-11-26T06:00, kind: leaves}
+  - id: batyuk
+    name: Nikolai Batyuk
+    role: Commander of the 284th Rifle Division
+    side: ru
+    track:
+      - {t: 1942-09-22T06:00, with: ru-284}
+    events:
+      - {t: 1942-11-18T06:00, kind: leaves}
+  - id: zholudev
+    name: Viktor Zholudev
+    role: Commander of the 37th Guards Rifle Division
+    side: ru
+    track:
+      - {t: 1942-10-04T06:00, with: ru-37g}
+    events:
+      - {t: 1942-10-18T06:00, kind: leaves}
+  - id: lyudnikov
+    name: Ivan Lyudnikov
+    role: Commander of the 138th Rifle Division
+    side: ru
+    track:
+      - {t: 1942-10-16T23:00, with: ru-138}
+    events:
+      - {t: 1942-11-18T06:00, kind: leaves}
+  - id: klimenko
+    name: Nadya Klimenko
+    role: Signaller of the 62nd Army
+    side: ru
+    track:
+      - {t: 1942-09-02T08:00, at: [44.1540, 48.6620]}
+      - {t: 1942-09-02T18:00, at: [44.1540, 48.6620]}
+    events:
+      - {t: 1942-09-02T12:00, kind: action, text: "Alone at a post near Basargino station she reports by telephone until German soldiers walk up to her. Nobody ever learned what became of her."}
+      - {t: 1942-09-02T18:00, kind: leaves}
+  - id: zhukov
+    name: Georgy Zhukov
+    role: Deputy to Stalin as commander-in-chief
+    side: ru
+    track:
+      - {t: 1942-11-10T08:00, at: [44.4700, 48.5700]}
+      - {t: 1942-11-13T08:00, at: [44.4700, 48.5700]}
+    events:
+      - {t: 1942-11-10T12:00, kind: command, text: "Goes over the plan of the great counter-attack with the commanders, whom he and Vasilevsky have been visiting since the start of the month."}
+      - {t: 1942-11-13T08:00, kind: leaves}
+  - id: rokossovsky
+    name: Konstantin Rokossovsky
+    role: Commander of the Don Front
+    side: ru
+    track:
+      - {t: 1942-11-19T06:00, with: ru-don}
+  - id: volsky
+    name: Vasily Volsky
+    role: Commander of the IV Mechanised Corps
+    side: ru
+    track:
+      - {t: 1942-11-20T10:00, with: ru-4mk}
+    events:
+      - {t: 1942-12-20T06:00, kind: leaves}
+  - id: paulus
+    name: Friedrich Paulus
+    role: Commander of the 6th Army
+    side: de
+    track:
+      - {t: 1942-09-12T08:00, at: [43.5740, 48.8510]}
+      - {t: 1942-11-21T12:00, at: [43.5740, 48.8510]}
+      - {t: 1942-11-22T14:00, at: [44.3900, 48.7800], indoors: true}
+      - {t: 1943-01-21T12:00, at: [44.3900, 48.7800]}
+      - {t: 1943-01-23T12:00, at: [44.4900, 48.7000]}
+      - {t: 1943-01-26T12:00, at: [44.5145, 48.7075], indoors: true}
+      - {t: 1943-01-31T08:30, at: [44.5145, 48.7075]}
+      - {t: 1943-01-31T14:00, at: [44.4300, 48.5880]}
+    events:
+      - {t: 1942-11-22T18:00, kind: command, text: "Reports that his army is surrounded and asks for freedom to act."}
+      - {t: 1943-01-31T07:30, kind: captured, text: "Taken in the cellar of the department store, a field marshal since the day before."}
+    later: "In captivity he signed appeals against Hitler that were broadcast to German troops, and he gave evidence at the trials in Nuremberg."
+  - id: hoth
+    name: Hermann Hoth
+    role: Commander of the 4th Panzer Army
+    side: de
+    track:
+      - {t: 1942-12-12T05:00, with: de-relief}
+    events:
+      - {t: 1943-01-02T06:00, kind: leaves}
+  - id: strecker
+    name: Karl Strecker
+    role: Commander of the XI Corps
+    side: de
+    track:
+      - {t: 1943-01-26T12:00, with: de-xi}
+    events:
+      - {t: 1943-02-02T07:00, kind: captured, text: "Stops the fighting after one of his officers has gone to speak with the Russians."}
+  - id: lascar
+    name: Mihail Lascăr
+    role: Romanian general
+    side: ro
+    track:
+      - {t: 1942-11-20T06:00, with: ro-lascar}
+    events:
+      - {t: 1942-11-23T22:00, kind: captured, text: "He had refused to surrender before his men were overrun."}
+      - {t: 1942-11-25T06:00, kind: leaves}
+  - id: jany
+    name: Gusztáv Jány
+    role: Commander of the 2nd Hungarian Army
+    side: hu
+    track:
+      - {t: 1942-11-19T06:00, at: [38.6000, 50.9500]}
+      - {t: 1943-01-17T06:00, at: [38.3000, 51.0000]}
+    events:
+      - {t: 1943-01-28T06:00, kind: leaves}
+moments:
+  - t: 1942-08-23T14:00
+    title: A Sunday in a full city
+    view: {center: [44.53, 48.735], size_km: [30, 26]}
+    body:
+      - "Stalingrad lies along the high bank of the Volga for more than 20 km, a city of wooden houses, new squares and three great factories. The Tractor Factory now builds tanks. Hitler's armies are driving for the oil of the Caucasus, and the 6th Army is to take this city and block the river."
+      - "The city has not been evacuated. In July party officials resolved to fight what they called evacuation moods, and people could leave only with papers. Some 100,000 have crossed the river. At least 300,000 are still here, among them many who had fled from other places."
+    facts:
+      - ["People in the city before the war", "about 445,000 in 1939"]
+      - ["Taken across the Volga by 23 August", "about 100,000"]
+    doubt: "Estimates of how many lived here in August run from 400,000 to 900,000. It is often said that Stalin himself forbade people to leave, but no such order is known."
+  - t: 1942-08-23T15:18
+    title: The bombing
+    view: {center: [44.515, 48.715], size_km: [14, 11]}
+    body:
+      - "In the afternoon the bombers come, wave after wave, into the night. They drop fire bombs on streets of wooden houses. The waterworks and telephones fail in the first hours. Oil from burning tanks runs down the bank and burns on the river."
+      - "It goes on for days. Nine out of ten homes are gone within the week."
+    facts:
+      - ["On 23 August", "about 1,600 flights and 1,000 tons of bombs, on the city and on the front before it"]
+    doubt: "The dead are usually given as 40,000, and by some as 70,000. The city's defence committee reported 955 dead and 1,181 wounded on 26 August, which must be far too few. The historian Richard Overy thinks the high figures exaggerated. Nobody made a full count."
+  - t: 1942-08-23T16:00
+    title: The gunners by the Tractor Factory
+    view: {center: [44.610, 48.830], size_km: [12, 9]}
+    body:
+      - "German tanks have driven 60 km from the Don in one day, and nobody stands in their way but the anti-aircraft guns. The crews of the 1077th Regiment aim at the tanks instead of the sky. Many of them are young women, volunteers just out of school. They work the range-finders, the telephones and some of the guns."
+      - "They fire until their guns are knocked out one by one. By the evening the tanks stand on the Volga. A German division history remembers its surprise at finding women among the crews."
+    facts:
+      - ["Guns lost", "35"]
+      - ["Lost in the two days, by one report", "18 killed, 46 wounded and 74 missing"]
+      - ["By another", "148 killed, 19 of them women"]
+    doubt: "Legend has a regiment of girls alone that destroyed 83 tanks. Most of its soldiers were men, and one battery claimed 28 tanks. The German papers that could tell are lost."
+  - t: 1942-08-24T08:00
+    title: Across the river
+    view: {center: [44.533, 48.704], size_km: [5, 3.6]}
+    body:
+      - "Now the order comes to take women, children and the wounded across. The boats cross by day and night, and aircraft dive on them. Some people wait for days on the bank. Others go back to their cellars, because they fear the crossing more, or have old parents who cannot be moved."
+      - "Skilled workers, officials and men who can be soldiers often go before mothers with children."
+    doubt: "One modern account puts those who crossed in the following weeks at about 300,000. We found no count behind it."
+  - t: 1942-09-12T18:30
+    title: Chuikov takes over
+    view: {center: [44.530, 48.708], size_km: [6, 4.4]}
+    body:
+      - "Three weeks later the Germans stand at the edge of the city from end to end. General Vasily Chuikov crosses to take command of the 62nd Army, which has some 20,000 men and 90 tanks to hold it with. From his ferry he sees the landing stage fill with people who have come out of trenches with bundles and samovars. The children no longer cry, he writes, but only whimper and trail their hands in the water."
+      - "He knows that German aircraft rule the sky. So he orders his men to stay so close to the enemy that the bombers cannot hit one without the other."
+    doubt: "Chuikov wrote for Soviet readers in 1959. He says much about courage and little about the men his own side punished for falling back. Records tell of 203 arrested in his army and 49 of them shot."
+  - t: 1942-09-14T19:00
+    title: One night to save the centre
+    view: {center: [44.525, 48.717], size_km: [7, 5]}
+    body:
+      - "German infantry has broken through to the main station and fires on the landing stage. Staff officers and clerks hold the last streets. After dark the 13th Guards Division crosses under fire, 10,000 men. More than a thousand of them have no rifle. They climb the bank and attack at once."
+      - "They save the landing stage. On Mamayev Kurgan, an old burial mound from which one sees the whole city, the fighting goes back and forth for months. Snow does not stay on it."
+    facts:
+      - ["Height of the hill on army maps", "102 m"]
+  - t: 1942-09-20T12:00
+    title: The grain elevator
+    view: {center: [44.480, 48.687], size_km: [4, 3]}
+    body:
+      - "In the south some fifty guardsmen and marines hold a tower of concrete full of grain. The wheat burns. There is no water, not even to cool the machine guns. On this day tanks fire into it from close by, and at night the last men break out."
+      - "For the people in the cellars around it the elevator is food. Children crawl there for scorched grain."
+    doubt: "This is the tale of the marines' commander, Andrey Khozyaynov, as Chuikov printed it. Chuikov also prints the diary of a German soldier, Wilhelm Hoffman, who fought there."
+  - t: 1942-09-27T22:00
+    title: A house and its cellar
+    view: {center: [44.530, 48.716], size_km: [2.4, 1.7]}
+    body:
+      - "The front now runs through single houses. Four men under Sergeant Yakov Pavlov slip into a block of flats by the river. In the cellar they find families. Lieutenant Ivan Afanasyev and some 25 men then hold the house for 58 days."
+      - "It became the most famous house of the war, and it carries Pavlov's name, though Afanasyev commanded. Some of the men who had been there disagreed with the story told of it. The last of the garrison died in Uzbekistan in 2015."
+    facts:
+      - ["Civilians left in the city in February", "between 1,500 and 10,000"]
+  - t: 1942-10-14T08:00
+    title: The factories
+    view: {center: [44.592, 48.793], size_km: [8, 6]}
+    body:
+      - "This is the heaviest day. After more than a thousand flights by bombers, three divisions with tanks attack the Tractor Factory. Until this morning its workers were repairing tanks inside."
+      - "Next day the Germans reach the river and cut the 62nd Army in two. Chuikov's men hold a strip of bank that is in places a few hundred metres wide."
+    facts:
+      - ["37th Guards Division", "almost wiped out in two days"]
+  - t: 1942-11-11T06:30
+    title: The last attack
+    view: {center: [44.585, 48.770], size_km: [7, 5]}
+    body:
+      - "The Germans hold nine tenths of the city. They attack once more behind the gun factory and cut off Colonel Lyudnikov's division on a piece of bank some 700 m long. Ice floes drift down the Volga, and boats can hardly get through."
+      - "Neither side has the strength to finish. Chuikov does not know why he is sent so few men and shells. Others know. For two months armies have been gathering on the steppe on both sides of the city."
+  - t: 1942-11-19T08:50
+    title: Uranus, from the north
+    view: {center: [43.40, 48.95], size_km: [260, 200]}
+    body:
+      - "The German army has crowded into the city and left its long flanks to its allies. In the fog 3,500 guns open fire on the 3rd Romanian Army. It has asked again and again for anti-tank guns. Each division has six that can stop a modern tank. By the afternoon Soviet tanks are through."
+      - "Many Romanians flee. Others do not. General Mihail Lascăr's group is surrounded and fights on for four days."
+    facts:
+      - ["Plan", "talked over by Stalin, Zhukov and Vasilevsky from 12 September"]
+      - ["Romanians killed, wounded and missing by February", "between 109,000 and 159,000"]
+  - t: 1942-11-20T10:00
+    title: And from the south
+    view: {center: [44.05, 48.45], size_km: [150, 115]}
+    body:
+      - "A day later the southern arm breaks through the 4th Romanian Army on the open steppe between the lakes. The two arms race for each other behind the German army. Kitchens, workshops, hospitals and headquarters are in their way, and flee."
+  - t: 1942-11-23T16:00
+    title: The ring closes
+    view: {center: [43.95, 48.72], size_km: [90, 68]}
+    body:
+      - "Yesterday morning a small Soviet group took the bridge at Kalach. It drove up with two captured German tanks, and the guards let it through. Today at about four in the afternoon the two arms meet near the village of Sovetsky. They fire green flares so as not to shoot at each other."
+      - "Inside is the whole 6th Army, with two Romanian divisions, a Croatian regiment and tens of thousands of Soviet citizens in German service, called Hiwis. Many of them came out of the prison camps. If the Red Army catches them it will treat them as traitors."
+    facts:
+      - ["People in the pocket", "250,000 to 330,000"]
+      - ["Hiwis among them", "40,000 to 65,000"]
+  - t: 1942-12-05T08:00
+    title: The camp at Alekseyevka
+    view: {center: [44.20, 48.77], size_km: [60, 45]}
+    body:
+      - "Hitler forbids the army to break out. Göring has promised to feed it from the air. It needs at least 300 tons a day, and gets about 100."
+      - "Also in the pocket are the Soviet prisoners of war. In a camp called Dulag 205 more than 5,000 sit behind wire on open ground meant for 1,200. From this day the army gives them nothing more to eat. When Soviet troops come in January they find a few hundred alive."
+    facts:
+      - ["Dead in Dulag 205", "up to 4,500, by the Soviet inquiry of 23 January 1943"]
+    doubt: "Where the camp lies on our map is an estimate, near today's Rossoshka."
+  - t: 1942-12-16T08:00
+    title: The Italians on the Don
+    view: {center: [41.60, 49.45], size_km: [330, 250]}
+    body:
+      - "In the south tanks under General Hoth have been fighting their way towards the pocket since 12 December. Then the Red Army strikes far to the north-west, where the 8th Italian Army holds the frozen Don. The Italians have few guns that can stop a tank. After some days of fighting their front breaks."
+      - "Tens of thousands walk back across the snow. The Alpine Corps farther up the river stays where it is, and its turn comes in January."
+    facts:
+      - ["Italians killed or missing, August to February", "87,795"]
+      - ["Wounded or frostbitten", "34,474"]
+  - t: 1942-12-19T18:00
+    title: Forty-eight kilometres
+    view: {center: [43.90, 48.35], size_km: [130, 100]}
+    body:
+      - "Hoth's tanks reach the little river Myshkova. One of Paulus's officers wrote that the tanks in the pocket had fuel for 30 km. Hitler does not allow the army to leave, and Paulus does not try it against his word."
+      - "Four days later the relief column has to turn back, because the front on the Don has fallen in. On Christmas Eve Soviet tanks drive on to the airfield of Tatsinskaya, from which the pocket is supplied."
+    doubt: "Who was to blame that the army did not try to break out, Hitler, Manstein or Paulus, was argued over for decades afterwards."
+  - t: 1943-01-10T08:05
+    title: The pocket shrinks
+    view: {center: [44.15, 48.76], size_km: [80, 60]}
+    body:
+      - "Soviet envoys have offered terms: food, care for the wounded and a return home after the war. The army has refused. Now nearly 7,000 guns open fire, and seven armies attack from all sides."
+      - "The men in the pocket are starving, and typhus and other diseases spread among them. Over a week the western half of the pocket is lost."
+    facts:
+      - ["Attackers", "about 281,000 men"]
+      - ["Soviet losses in the first three days", "26,000 men"]
+  - t: 1943-01-14T06:00
+    title: The Hungarians
+    view: {center: [39.20, 50.75], size_km: [300, 230]}
+    body:
+      - "Far up the Don the 2nd Hungarian Army breaks as well. It was sent to hold 200 km with old guns, in cold of 30 degrees below zero. With it are thousands of men, most of them Jews, whom Hungary has forced to work for the army without weapons."
+      - "South of it the Italian Alpine Corps is cut off in the same days. Its last men fight their way out on 26 January."
+    facts:
+      - ["Hungarian army", "about 200,000 soldiers and 17,000 labourers"]
+      - ["Losses", "about 100,000 dead, 35,000 wounded and 60,000 prisoners"]
+    doubt: "These are the usual figures, and together they are almost the whole army. Another count has 143,000 lost, 80,000 of them dead or missing."
+  - t: 1943-01-22T06:00
+    title: The last airfield
+    view: {center: [44.44, 48.755], size_km: [30, 23]}
+    body:
+      - "Pitomnik fell on 16 January and Gumrak falls now. No aircraft can land any more. Some 12,000 wounded lie untended. Six days later the army stops giving the wounded any food."
+      - "Paulus reports that his men have neither food nor ammunition, and asks what orders he is to give them. Hitler answers that surrender is out of the question."
+  - t: 1943-01-26T08:00
+    title: The armies meet at the hill
+    view: {center: [44.535, 48.752], size_km: [12, 9]}
+    body:
+      - "Tanks coming from the west meet men of the 13th Guards Division on the slopes north of Mamayev Kurgan. The men of the 62nd Army have stood with their backs to the river since September. The pocket is now two, one around Red Square and one by the factories."
+  - t: 1943-01-31T07:00
+    title: The department store
+    view: {center: [44.514, 48.708], size_km: [2.4, 1.7]}
+    body:
+      - "Paulus sits in the cellar of the Univermag, the great shop on Red Square. Yesterday Hitler made him a field marshal. No German field marshal has ever been taken alive, and he understands the hint. At a quarter past six his radio reports that the Russians are at the door."
+      - "He lets himself be led away. He says that he has not surrendered but was surprised, and will give no order to those who still fight in the north."
+  - t: 1943-02-02T09:00
+    title: Silence
+    view: {center: [44.590, 48.795], size_km: [8, 6]}
+    body:
+      - "By the Tractor Factory General Strecker stops the fighting, against his orders. It is the end of the battle. Soviet soldiers have lost more here than anybody: some 480,000 dead or missing and 650,000 wounded or sick since July."
+      - "Out of the ruins come the people of the city who have lived in it all this time. One count finds 1,515. Another finds 9,796, and among them 994 children."
+    facts:
+      - ["Red Army, killed or missing", "478,741"]
+      - ["Civilian dead in the city", "from 40,000 to 235,000, by different counts"]
+    doubt: "The two counts of survivors come from the historians Craig and Beevor and may cover different parts of the city. The number of dead civilians is not known."
+  - t: 1943-02-02T14:00
+    title: Those who did not come home
+    view: {center: [44.47, 48.65], size_km: [26, 20]}
+    body:
+      - "About 91,000 men go into captivity, Germans, Romanians and Croats, starved, frostbitten and full of lice with typhus. They are marched to camps such as Beketovka. Some 85,000 of them die within months, most of wounds, typhus, cold and hunger."
+      - "About 6,000 lived to go home. The last German prisoners in the Soviet Union came back in 1956. The Soviet prisoners who died in Dulag 205 got a monument in 1968."
+    facts:
+      - ["Dead in the camp of Beketovka by June 1943", "27,078"]
+      - ["Returned", "about 6,000 of 91,000"]
+    doubt: "How many were already dying when they were taken cannot be told."
+notes:
+  - "Times are Moscow's where the sources say so. German reports ran an hour or two behind."
+  - "Where each division stood is drawn from descriptions and is rough, above all on the steppe. Units that came and went are mostly left out, and of the seven armies of the Don Front one block is drawn."
+  - "From 23 November three blocks stand for the three fronts of the pocket. In truth the ring was closed all round, with the city as its eastern side."
+  - "The width of a block is that of its front. In the city many divisions had only a few hundred men left."
+  - "Chuikov gives no date for Nadya Klimenko's last report. The day drawn is the one on which German troops reached Basargino. Where General Zhukov met the commanders in November is an estimate too."
+  - "The losses of both sides are disputed. Where two figures are given, both have good sources behind them."
+sources:
+  - {title: "Wikipedia, Battle of Stalingrad", url: "https://en.wikipedia.org/wiki/Battle_of_Stalingrad"}
+  - {title: "Википедия, Сталинградская битва", url: "https://ru.wikipedia.org/wiki/Сталинградская_битва"}
+  - {title: "Vasily Chuikov, The Battle for Stalingrad (1964)", url: "https://archive.org/details/vasily-chuikov-book"}
+  - {title: "Earl Ziemke and Magna Bauer, Moscow to Stalingrad: Decision in the East (Washington 1987)", url: "https://archive.org/details/MoscowToStalingradDecisionInTheEast"}
+  - {title: "Wikipedia, Bombing of Stalingrad", url: "https://en.wikipedia.org/wiki/Bombing_of_Stalingrad"}
+  - {title: "Wikipedia, 1077th Anti-Aircraft Regiment", url: "https://en.wikipedia.org/wiki/1077th_Anti-Aircraft_Regiment"}
+  - {title: "Википедия, 1077-й зенитный артиллерийский полк", url: "https://ru.wikipedia.org/wiki/1077-й_зенитный_артиллерийский_полк"}
+  - {title: "Wikipedia, Battle of Stalingrad's impacts on civilians", url: "https://en.wikipedia.org/wiki/Battle_of_Stalingrad%27s_impacts_on_civilians"}
+  - {title: "Wikipedia, Pavlov's House", url: "https://en.wikipedia.org/wiki/Pavlov%27s_House"}
+  - {title: "Wikipedia, Operation Uranus", url: "https://en.wikipedia.org/wiki/Operation_Uranus"}
+  - {title: "Wikipedia, Operation Winter Storm", url: "https://en.wikipedia.org/wiki/Operation_Winter_Storm"}
+  - {title: "Wikipedia, Italian Army in Russia", url: "https://en.wikipedia.org/wiki/Italian_Army_in_Russia"}
+  - {title: "Wikipedia, Hungarian Second Army", url: "https://en.wikipedia.org/wiki/Second_Army_(Hungary)"}
+  - {title: "Wikipedia, Operation Koltso", url: "https://en.wikipedia.org/wiki/Operation_Koltso"}
+  - {title: "Википедия, Дулаг-205", url: "https://ru.wikipedia.org/wiki/Дулаг-205"}
+  - {title: "Wikipedia, German prisoners of war in the Soviet Union", url: "https://en.wikipedia.org/wiki/German_prisoners_of_war_in_the_Soviet_Union"}

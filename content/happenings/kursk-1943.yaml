@@ -1,0 +1,519 @@
+id: kursk-1943
+name: Battle of Kursk
+kind: battle
+summary: >-
+  In July 1943 Germany makes its last great attack in the east, against a bulge in the front around the city of Kursk. The Red Army has known for months and has dug in. The close view is the field of Prokhorovka on 12 July, where a Soviet tank army charges and loses hundreds of tanks.
+checked: false
+war: second-world-war
+step: 24
+start: 1943-07-04T18:00
+end: 1943-07-17T20:00
+view: {center: [36.2, 51.6], size_km: [330, 260]}
+sides:
+  - {id: ru, name: Soviet Union, ink: red}
+  - {id: civ, name: Civilians, ink: gold}
+  - {id: de, name: Germany, ink: slate}
+units:
+  # --- the wide map
+  - id: diggers
+    side: civ
+    name: Civilians who dug the defences
+    short: Diggers
+    type: crowd
+    track:
+      - {t: 1943-07-04T18:00, at: [36.6000, 51.6000], frontage_m: 8000, depth_m: 8000, state: formed, note: "More than 300,000 people of the region have dug trenches and tank ditches since April."}
+      - {t: 1943-07-05T01:00, at: [36.6000, 51.6000], state: gone}
+  - id: ru-central
+    side: ru
+    name: Central Front (13th Army and its neighbours)
+    short: Central Front
+    type: infantry
+    echelon: army
+    commander: rokossovsky
+    track:
+      - {t: 1943-07-04T18:00, at: [36.2300, 52.3700], facing: 0, frontage_m: 60000, depth_m: 6000, state: formed}
+      - {t: 1943-07-05T02:20, at: [36.2300, 52.3700], facing: 0, frontage_m: 60000, depth_m: 6000, state: engaged, note: "Its guns open fire before the Germans do."}
+      - {t: 1943-07-07T06:00, at: [36.2300, 52.2400], facing: 0, frontage_m: 60000, depth_m: 6000, state: engaged}
+      - {t: 1943-07-12T06:00, at: [36.2300, 52.2400], facing: 0, frontage_m: 60000, depth_m: 6000, state: formed}
+      - {t: 1943-07-17T20:00, at: [36.2300, 52.3500], facing: 0, frontage_m: 60000, depth_m: 6000, state: moving}
+  - id: ru-307
+    side: ru
+    name: 307th Rifle Division at Ponyri
+    short: "307"
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1943-07-05T18:00, at: [36.2980, 52.3080], facing: 0, frontage_m: 6000, depth_m: 1800, state: formed}
+      - {t: 1943-07-06T06:00, at: [36.2980, 52.3080], facing: 0, frontage_m: 6000, depth_m: 1800, state: engaged}
+      - {t: 1943-07-07T18:00, at: [36.2980, 52.3000], facing: 0, frontage_m: 5000, depth_m: 1800, state: engaged, note: "Half of the town is lost, then taken back in part."}
+      - {t: 1943-07-12T06:00, at: [36.2980, 52.3000], state: gone}
+  - id: de-9
+    side: de
+    name: 9th Army
+    short: 9 A
+    type: armour
+    echelon: army
+    commander: model
+    track:
+      - {t: 1943-07-04T18:00, at: [36.2300, 52.5500], facing: 180, frontage_m: 55000, depth_m: 7000, state: formed}
+      - {t: 1943-07-05T05:30, at: [36.2300, 52.5500], facing: 180, frontage_m: 55000, depth_m: 7000, state: engaged}
+      - {t: 1943-07-07T06:00, at: [36.2300, 52.4200], facing: 180, frontage_m: 45000, depth_m: 7000, state: engaged, note: "In a week it gains 8 to 12 km."}
+      - {t: 1943-07-12T06:00, at: [36.2300, 52.4200], facing: 180, frontage_m: 45000, depth_m: 7000, state: formed, note: "Its rear is attacked, and it has to send troops back."}
+      - {t: 1943-07-17T20:00, at: [36.2300, 52.5500], facing: 180, frontage_m: 55000, depth_m: 7000, state: formed}
+  - id: ru-kutuzov
+    side: ru
+    name: Western and Bryansk Fronts, the attack called Kutuzov
+    short: Kutuzov
+    type: armour
+    echelon: army
+    track:
+      - {t: 1943-07-11T18:00, at: [36.6000, 53.4500], facing: 200, frontage_m: 90000, depth_m: 9000, state: formed}
+      - {t: 1943-07-12T06:00, at: [36.6000, 53.4500], facing: 200, frontage_m: 90000, depth_m: 9000, state: engaged, note: "They attack towards Orel, behind the German 9th Army."}
+      - {t: 1943-07-17T20:00, at: [36.4500, 53.2500], facing: 200, frontage_m: 90000, depth_m: 9000, state: engaged}
+  - id: ru-voronezh
+    side: ru
+    name: Voronezh Front (6th Guards Army and 1st Tank Army)
+    short: Voronezh Front
+    type: infantry
+    echelon: army
+    commander: vatutin
+    track:
+      - {t: 1943-07-04T18:00, at: [36.2300, 50.8700], facing: 190, frontage_m: 60000, depth_m: 7000, state: formed}
+      - {t: 1943-07-05T05:00, at: [36.2300, 50.8700], facing: 190, frontage_m: 60000, depth_m: 7000, state: engaged}
+      - {t: 1943-07-09T18:00, at: [36.1500, 51.1300], facing: 180, frontage_m: 42000, depth_m: 7000, state: engaged}
+      - {t: 1943-07-17T20:00, at: [36.1500, 51.1300], facing: 180, frontage_m: 42000, depth_m: 7000, state: formed}
+  - id: ru-69
+    side: ru
+    name: 7th Guards and 69th Armies
+    short: 7 Gds + 69 A
+    type: infantry
+    echelon: army
+    track:
+      - {t: 1943-07-04T18:00, at: [36.8800, 50.5600], facing: 260, frontage_m: 45000, depth_m: 6000, state: formed}
+      - {t: 1943-07-05T05:00, at: [36.8800, 50.5600], facing: 260, frontage_m: 45000, depth_m: 6000, state: engaged}
+      - {t: 1943-07-11T18:00, at: [36.9900, 50.7900], facing: 260, frontage_m: 40000, depth_m: 6000, state: engaged}
+      - {t: 1943-07-17T20:00, at: [36.9900, 50.7900], facing: 260, frontage_m: 40000, depth_m: 6000, state: engaged}
+  - id: de-48
+    side: de
+    name: XLVIII Panzer Corps
+    short: XLVIII Pz
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1943-07-04T18:00, at: [36.1500, 50.7100], facing: 10, frontage_m: 28000, depth_m: 6000, state: formed}
+      - {t: 1943-07-05T05:00, at: [36.1500, 50.7100], facing: 10, frontage_m: 28000, depth_m: 6000, state: engaged, note: "200 new Panther tanks attack here. Many break down or stick in the minefields."}
+      - {t: 1943-07-09T18:00, at: [36.2200, 50.9700], facing: 0, frontage_m: 25000, depth_m: 6000, state: engaged}
+      - {t: 1943-07-17T20:00, at: [36.2200, 50.9700], facing: 0, frontage_m: 25000, depth_m: 6000, state: formed}
+  - id: de-ss
+    side: de
+    name: II SS Panzer Corps
+    short: II SS Pz
+    type: armour
+    echelon: corps
+    commander: hausser
+    track:
+      - {t: 1943-07-04T18:00, at: [36.4200, 50.6800], facing: 10, frontage_m: 16000, depth_m: 6000, state: formed}
+      - {t: 1943-07-05T05:00, at: [36.4200, 50.6800], facing: 10, frontage_m: 16000, depth_m: 6000, state: engaged}
+      - {t: 1943-07-08T18:00, at: [36.4800, 50.9300], facing: 20, frontage_m: 16000, depth_m: 6000, state: engaged, note: "It has broken through two of the Soviet belts."}
+      - {t: 1943-07-10T12:00, at: [36.5400, 50.9500], facing: 45, frontage_m: 16000, depth_m: 6000, state: engaged}
+      - {t: 1943-07-11T05:00, at: [36.5400, 50.9500], state: gone, note: "Its three divisions are drawn one by one from here on."}
+  - id: de-3
+    side: de
+    name: III Panzer Corps
+    short: III Pz
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1943-07-04T18:00, at: [36.6200, 50.5400], facing: 60, frontage_m: 25000, depth_m: 6000, state: formed}
+      - {t: 1943-07-05T05:00, at: [36.6200, 50.5400], facing: 60, frontage_m: 25000, depth_m: 6000, state: engaged, note: "It should cover the right flank, but it is held up at the Donets."}
+      - {t: 1943-07-12T01:00, at: [36.8000, 50.8200], facing: 0, frontage_m: 14000, depth_m: 6000, state: engaged, note: "In the night it crosses the northern Donets at Rzhavets."}
+      - {t: 1943-07-17T20:00, at: [36.7800, 50.8600], facing: 0, frontage_m: 14000, depth_m: 6000, state: formed}
+  - id: ru-5gta-march
+    side: ru
+    name: 5th Guards Tank Army on the march
+    short: 5 Gds Tk A
+    type: armour
+    echelon: army
+    commander: rotmistrov
+    track:
+      - {t: 1943-07-06T23:00, at: [39.0000, 50.9500], facing: 270, frontage_m: 12000, depth_m: 30000, state: moving, note: "Hundreds of tanks drive west from the reserve, more than 300 km in three days."}
+      - {t: 1943-07-09T23:00, at: [36.9000, 51.0800], facing: 270, frontage_m: 14000, depth_m: 12000, state: formed}
+      - {t: 1943-07-11T05:00, at: [36.9000, 51.0800], state: gone}
+  # --- the field of Prokhorovka
+  - id: ditch-fire
+    side: ru
+    name: Burning tanks along the ditch
+    short: Burning tanks
+    type: fire
+    named: false
+    track:
+      - {t: 1943-07-12T09:00, at: [36.6510, 51.0170], facing: 60, frontage_m: 300, depth_m: 100, state: engaged}
+      - {t: 1943-07-12T09:40, at: [36.6510, 51.0170], facing: 60, frontage_m: 1300, depth_m: 220, state: engaged}
+      - {t: 1943-07-12T20:00, at: [36.6510, 51.0170], facing: 60, frontage_m: 1300, depth_m: 220, state: destroyed}
+  - id: de-lah
+    side: de
+    name: SS Division Leibstandarte
+    short: Leibstandarte
+    type: armour
+    echelon: division
+    track:
+      - {t: 1943-07-11T05:00, at: [36.6150, 50.9880], facing: 45, frontage_m: 4000, depth_m: 700, state: engaged}
+      - {t: 1943-07-11T16:00, at: [36.6420, 51.0030], facing: 45, frontage_m: 3500, depth_m: 700, state: formed, note: "It has crossed the ditch and taken the hill, ahead of its neighbours on both sides."}
+      - {t: 1943-07-12T08:30, at: [36.6420, 51.0030], facing: 45, frontage_m: 3500, depth_m: 700, state: engaged}
+      - {t: 1943-07-12T18:00, at: [36.6400, 51.0010], facing: 45, frontage_m: 3500, depth_m: 700, state: engaged}
+      - {t: 1943-07-13T06:00, at: [36.6400, 51.0010], facing: 45, frontage_m: 3500, depth_m: 700, state: formed}
+      - {t: 1943-07-17T14:00, at: [36.6400, 51.0010], facing: 225, frontage_m: 3500, depth_m: 700, state: moving, note: "Ordered back to Belgorod, and then to Italy."}
+      - {t: 1943-07-17T19:00, at: [36.5600, 50.9200], state: gone}
+  - id: ribbentrop-company
+    side: de
+    name: Seven Panzer IVs of Ribbentrop's company
+    short: 7 tanks
+    type: armour
+    echelon: company
+    strength: 7
+    commander: ribbentrop
+    track:
+      - {t: 1943-07-11T18:00, at: [36.6500, 51.0110], facing: 45, frontage_m: 300, depth_m: 150, state: formed}
+      - {t: 1943-07-12T08:35, at: [36.6500, 51.0110], facing: 45, frontage_m: 300, depth_m: 150, state: moving}
+      - {t: 1943-07-12T08:50, at: [36.6640, 51.0160], facing: 45, frontage_m: 400, depth_m: 150, state: engaged, note: "On the slope of the hill it stands face to face with the first wave."}
+      - {t: 1943-07-12T10:30, at: [36.6500, 51.0100], facing: 45, frontage_m: 300, depth_m: 150, state: engaged}
+      - {t: 1943-07-12T20:00, at: [36.6500, 51.0100], state: gone}
+  - id: peiper
+    side: de
+    name: Infantry of Leibstandarte on Hill 252.2
+    short: On the hill
+    type: infantry
+    echelon: battalion
+    track:
+      - {t: 1943-07-11T16:00, at: [36.6690, 51.0160], facing: 45, frontage_m: 900, depth_m: 250, state: formed}
+      - {t: 1943-07-12T08:40, at: [36.6690, 51.0160], facing: 45, frontage_m: 900, depth_m: 250, state: engaged, note: "The tanks roll over its trenches."}
+      - {t: 1943-07-12T11:30, at: [36.6570, 51.0080], facing: 45, frontage_m: 900, depth_m: 250, state: engaged}
+      - {t: 1943-07-12T20:00, at: [36.6570, 51.0080], state: gone}
+  - id: tigers
+    side: de
+    name: Four Tiger tanks
+    short: 4 Tigers
+    type: armour
+    strength: 4
+    track:
+      - {t: 1943-07-12T06:00, at: [36.6280, 51.0130], facing: 30, frontage_m: 300, depth_m: 150, state: formed}
+      - {t: 1943-07-12T12:00, at: [36.6260, 51.0170], facing: 30, frontage_m: 300, depth_m: 150, state: engaged, note: "They hold up a Soviet tank brigade for three hours."}
+      - {t: 1943-07-12T20:00, at: [36.6280, 51.0130], state: gone}
+  - id: de-reich
+    side: de
+    name: SS Division Das Reich
+    short: Das Reich
+    type: armour
+    echelon: division
+    track:
+      - {t: 1943-07-11T05:00, at: [36.6000, 50.9480], facing: 80, frontage_m: 5500, depth_m: 1000, state: engaged}
+      - {t: 1943-07-12T08:30, at: [36.6100, 50.9500], facing: 80, frontage_m: 5500, depth_m: 1000, state: engaged, note: "It is attacked itself and cannot advance as planned. Some of its tanks are captured T-34s."}
+      - {t: 1943-07-14T18:00, at: [36.6250, 50.9450], facing: 90, frontage_m: 5500, depth_m: 1000, state: engaged}
+      - {t: 1943-07-17T14:00, at: [36.6250, 50.9450], facing: 225, frontage_m: 5500, depth_m: 1000, state: moving}
+      - {t: 1943-07-17T19:00, at: [36.5600, 50.9150], state: gone}
+  - id: de-totenkopf
+    side: de
+    name: SS Division Totenkopf
+    short: Totenkopf
+    type: armour
+    echelon: division
+    track:
+      - {t: 1943-07-11T05:00, at: [36.5400, 51.0150], facing: 10, frontage_m: 4000, depth_m: 1100, state: engaged}
+      - {t: 1943-07-11T18:00, at: [36.5500, 51.0370], facing: 20, frontage_m: 3500, depth_m: 1100, state: formed, note: "It has crossed the Psel, and its tanks are on the far bank."}
+      - {t: 1943-07-12T09:30, at: [36.5500, 51.0370], facing: 20, frontage_m: 3500, depth_m: 1100, state: engaged}
+      - {t: 1943-07-12T14:00, at: [36.5700, 51.0490], facing: 20, frontage_m: 3500, depth_m: 1100, state: engaged, note: "Takes Hill 226.6."}
+      - {t: 1943-07-12T21:00, at: [36.5850, 51.0780], facing: 45, frontage_m: 2500, depth_m: 1100, state: engaged, note: "Its tanks reach the road from Kartashevka to Prokhorovka."}
+      - {t: 1943-07-13T21:00, at: [36.5650, 51.0450], facing: 20, frontage_m: 3500, depth_m: 1100, state: formed, note: "It has had to give up the road again."}
+      - {t: 1943-07-17T14:00, at: [36.5500, 51.0200], facing: 200, frontage_m: 3500, depth_m: 1100, state: moving}
+      - {t: 1943-07-17T19:00, at: [36.5200, 50.9300], state: gone}
+  - id: ru-18
+    side: ru
+    name: XVIII Tank Corps
+    short: XVIII Tk
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1943-07-12T05:45, at: [36.6980, 51.0500], facing: 235, frontage_m: 2500, depth_m: 800, state: formed}
+      - {t: 1943-07-12T08:30, at: [36.6980, 51.0500], facing: 235, frontage_m: 2500, depth_m: 800, state: moving}
+      - {t: 1943-07-12T09:15, at: [36.6600, 51.0310], facing: 235, frontage_m: 2200, depth_m: 800, state: engaged}
+      - {t: 1943-07-12T18:00, at: [36.6050, 51.0170], facing: 235, frontage_m: 2000, depth_m: 800, state: engaged, note: "Two of its brigades break in between Leibstandarte and Totenkopf."}
+      - {t: 1943-07-12T21:00, at: [36.6250, 51.0310], facing: 235, frontage_m: 3000, depth_m: 800, state: formed}
+      - {t: 1943-07-17T20:00, at: [36.6250, 51.0310], facing: 235, frontage_m: 3000, depth_m: 800, state: formed}
+  - id: ru-29
+    side: ru
+    name: XXIX Tank Corps
+    short: XXIX Tk
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1943-07-12T05:45, at: [36.7100, 51.0290], facing: 235, frontage_m: 2500, depth_m: 800, state: formed}
+      - {t: 1943-07-12T08:30, at: [36.7100, 51.0290], facing: 235, frontage_m: 2500, depth_m: 800, state: moving, note: "Paratroopers ride on the hulls of its tanks."}
+      - {t: 1943-07-12T09:00, at: [36.6760, 51.0170], facing: 235, frontage_m: 2200, depth_m: 800, state: engaged}
+      - {t: 1943-07-12T13:00, at: [36.6760, 51.0190], facing: 235, frontage_m: 2200, depth_m: 800, state: engaged, note: "By Rotmistrov's own account it loses 60 of every 100 tanks today."}
+      - {t: 1943-07-12T21:00, at: [36.6860, 51.0240], facing: 235, frontage_m: 2500, depth_m: 800, state: formed}
+      - {t: 1943-07-17T20:00, at: [36.6860, 51.0240], facing: 235, frontage_m: 2500, depth_m: 800, state: formed}
+  - id: ru-31b
+    side: ru
+    name: Tanks of the 31st Tank Brigade
+    short: 31st Bde
+    type: armour
+    echelon: brigade
+    track:
+      - {t: 1943-07-12T09:00, at: [36.6680, 51.0240], facing: 235, frontage_m: 600, depth_m: 400, state: engaged}
+      - {t: 1943-07-12T09:45, at: [36.6460, 51.0200], facing: 235, frontage_m: 600, depth_m: 300, state: engaged}
+      - {t: 1943-07-12T10:30, at: [36.6130, 50.9900], facing: 235, frontage_m: 500, depth_m: 300, state: engaged, note: "Some tanks get through to the Komsomolets farm and fire on the German guns."}
+      - {t: 1943-07-12T13:00, at: [36.6130, 50.9900], facing: 235, frontage_m: 500, depth_m: 300, state: destroyed}
+      - {t: 1943-07-13T06:00, at: [36.6130, 50.9900], state: gone}
+  - id: ru-9gab
+    side: ru
+    name: 9th Guards Airborne Division
+    short: 9 Gds Abn
+    type: airborne
+    echelon: division
+    track:
+      - {t: 1943-07-11T05:00, at: [36.6750, 51.0170], facing: 235, frontage_m: 2500, depth_m: 350, state: engaged}
+      - {t: 1943-07-11T16:00, at: [36.7230, 51.0400], facing: 235, frontage_m: 4500, depth_m: 350, state: formed, note: "Guards Prokhorovka from fresh trenches."}
+      - {t: 1943-07-17T20:00, at: [36.7230, 51.0400], facing: 235, frontage_m: 4500, depth_m: 350, state: formed}
+  - id: ru-2tk
+    side: ru
+    name: II and II Guards Tank Corps
+    short: II + II Gds Tk
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1943-07-11T05:00, at: [36.6700, 50.9650], facing: 265, frontage_m: 6000, depth_m: 900, state: engaged}
+      - {t: 1943-07-12T11:00, at: [36.6550, 50.9600], facing: 265, frontage_m: 6000, depth_m: 900, state: engaged}
+      - {t: 1943-07-14T18:00, at: [36.6900, 50.9500], facing: 265, frontage_m: 6000, depth_m: 900, state: engaged, note: "It is driven out of Belenikhino house by house."}
+      - {t: 1943-07-17T20:00, at: [36.6900, 50.9500], facing: 265, frontage_m: 6000, depth_m: 900, state: formed}
+  - id: ru-33gc
+    side: ru
+    name: 42nd, 52nd and 95th Guards Rifle Divisions
+    short: Guards rifles
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1943-07-11T05:00, at: [36.5700, 51.0550], facing: 200, frontage_m: 8000, depth_m: 700, state: engaged}
+      - {t: 1943-07-12T14:00, at: [36.6100, 51.0750], facing: 225, frontage_m: 7000, depth_m: 700, state: engaged}
+      - {t: 1943-07-12T21:00, at: [36.6200, 51.0900], facing: 225, frontage_m: 7000, depth_m: 700, state: engaged}
+      - {t: 1943-07-13T21:00, at: [36.5900, 51.0680], facing: 210, frontage_m: 7000, depth_m: 700, state: engaged}
+      - {t: 1943-07-17T20:00, at: [36.5900, 51.0680], facing: 210, frontage_m: 7000, depth_m: 700, state: formed}
+  - id: ru-5mk
+    side: ru
+    name: V Guards Mechanised Corps, in reserve
+    short: V Gds Mech
+    type: armour
+    echelon: corps
+    track:
+      - {t: 1943-07-12T05:45, at: [36.7450, 51.0750], facing: 225, frontage_m: 2500, depth_m: 900, state: formed}
+      - {t: 1943-07-13T06:00, at: [36.6700, 51.0900], facing: 240, frontage_m: 2500, depth_m: 900, state: engaged, note: "Two of its brigades push Totenkopf back from the road."}
+      - {t: 1943-07-17T20:00, at: [36.6500, 51.0850], facing: 240, frontage_m: 2500, depth_m: 900, state: formed}
+  - id: trufanov
+    side: ru
+    name: General Trufanov's group, sent south
+    short: Trufanov
+    type: armour
+    echelon: brigade
+    track:
+      - {t: 1943-07-12T07:00, at: [36.7750, 51.0550], facing: 180, frontage_m: 1200, depth_m: 900, state: moving, note: "Half of the army's reserve leaves before the battle has begun, because German tanks have crossed the Donets behind it."}
+      - {t: 1943-07-12T15:00, at: [36.8250, 50.9300], facing: 180, frontage_m: 5000, depth_m: 900, state: engaged}
+      - {t: 1943-07-17T20:00, at: [36.8250, 50.9500], facing: 200, frontage_m: 5000, depth_m: 900, state: formed}
+people:
+  - id: zhukov
+    name: Georgy Zhukov
+    role: Deputy to Stalin as commander-in-chief
+    side: ru
+    track:
+      - {t: 1943-07-04T18:00, at: [36.3000, 52.0000]}
+      - {t: 1943-07-06T06:00, at: [36.3000, 52.0000]}
+      - {t: 1943-07-10T06:00, at: [36.8000, 53.6000]}
+      - {t: 1943-07-12T22:00, at: [36.8000, 53.6000]}
+      - {t: 1943-07-14T06:00, at: [36.3000, 51.2500]}
+      - {t: 1943-07-17T20:00, at: [36.3000, 51.2500]}
+    events:
+      - {t: 1943-07-05T02:20, kind: command, text: "Has the guns open fire before the German attack begins."}
+      - {t: 1943-07-14T06:00, kind: arrives, text: "Stalin has sent him to the Voronezh Front after the losses at Prokhorovka."}
+  - id: rokossovsky
+    name: Konstantin Rokossovsky
+    role: Commander of the Central Front
+    side: ru
+    track:
+      - {t: 1943-07-04T18:00, at: [36.2500, 52.0300]}
+      - {t: 1943-07-17T20:00, at: [36.2500, 52.0300]}
+    events:
+      - {t: 1943-07-06T12:00, kind: command, text: "Has most of his remaining tanks dug in."}
+  - id: vatutin
+    name: Nikolai Vatutin
+    role: Commander of the Voronezh Front
+    side: ru
+    track:
+      - {t: 1943-07-04T18:00, at: [36.2800, 51.2300]}
+      - {t: 1943-07-17T20:00, at: [36.2800, 51.2300]}
+    events:
+      - {t: 1943-07-11T10:00, kind: command, text: "Orders his armies to attack the next morning."}
+  - id: vasilevsky
+    name: Aleksandr Vasilevsky
+    role: Chief of the General Staff
+    side: ru
+    track:
+      - {t: 1943-07-11T16:30, at: [36.7080, 51.0360]}
+      - {t: 1943-07-11T21:00, at: [36.7080, 51.0360]}
+    events:
+      - {t: 1943-07-11T17:00, kind: action, text: "Out with Rotmistrov to look at the ground, he sees that the tanks ahead are German."}
+      - {t: 1943-07-11T21:00, kind: leaves}
+  - id: rotmistrov
+    name: Pavel Rotmistrov
+    role: Commander of the 5th Guards Tank Army
+    side: ru
+    track:
+      - {t: 1943-07-06T23:00, with: ru-5gta-march}
+      - {t: 1943-07-11T04:00, with: ru-5gta-march}
+      - {t: 1943-07-11T16:30, at: [36.7130, 51.0390]}
+      - {t: 1943-07-17T20:00, at: [36.7130, 51.0390]}
+    events:
+      - {t: 1943-07-12T08:30, kind: command, text: "Has the word sent by radio: Stal, stal, stal. Steel."}
+      - {t: 1943-07-12T21:30, kind: action, text: "Stalin berates him by telephone for the losses."}
+  - id: model
+    name: Walter Model
+    role: Commander of the 9th Army
+    side: de
+    track:
+      - {t: 1943-07-04T18:00, with: de-9}
+  - id: hausser
+    name: Paul Hausser
+    role: Commander of the II SS Panzer Corps
+    side: de
+    track:
+      - {t: 1943-07-04T18:00, with: de-ss}
+      - {t: 1943-07-11T04:00, with: de-ss}
+      - {t: 1943-07-11T12:00, at: [36.5500, 50.9600]}
+      - {t: 1943-07-17T14:00, at: [36.5500, 50.9600]}
+    events:
+      - {t: 1943-07-17T14:00, kind: leaves}
+  - id: ribbentrop
+    name: Rudolf von Ribbentrop
+    role: Commander of a tank company, son of Hitler's foreign minister
+    side: de
+    track:
+      - {t: 1943-07-11T18:00, with: ribbentrop-company}
+    events:
+      - {t: 1943-07-12T20:00, kind: leaves}
+places:
+  - {at: [36.185, 51.727], name: Kursk}
+  - {at: [36.079, 52.969], name: Orel}
+  - {at: [36.581, 50.603], name: Belgorod}
+  - {at: [36.298, 52.318], name: Ponyri}
+moments:
+  - t: 1943-07-04T18:00
+    title: The bulge
+    view: {center: [36.3, 51.7], size_km: [330, 270]}
+    body:
+      - "Around the city of Kursk the front bends far to the west. The German plan, called Citadel, is plain on any map: one army from the north, one from the south, and all who are inside are caught."
+      - "The Soviet leaders have learned of it from their agents and scouts. General Zhukov has persuaded Stalin to wait for the blow and then strike back. More than 300,000 civilians have dug trenches and tank ditches, belt behind belt. Hitler has put the attack off again and again to wait for new tanks."
+    facts:
+      - ["Soviet forces in the bulge", "about 1,300,000 men and 3,600 tanks"]
+      - ["Soviet mines", "503,993 against tanks and 439,348 against people"]
+  - t: 1943-07-05T02:20
+    title: The guns before dawn
+    view: {center: [36.25, 52.40], size_km: [110, 85]}
+    body:
+      - "The Soviet commanders expect the attack this morning. In the night their guns open fire on the places where they expect the Germans to gather. It costs the Germans some time, and less than was hoped."
+      - "At half past five General Model's 9th Army attacks. It gets some 10 km into the first belt and then sticks among mines and guns."
+    doubt: "Accounts give the time of the first Soviet shells as about two o'clock. How much harm they did is argued over."
+  - t: 1943-07-05T06:00
+    title: From the south
+    view: {center: [36.45, 50.80], size_km: [120, 92]}
+    body:
+      - "The stronger blow comes from Belgorod, under General Hoth and General Kempf. In the evening the tanks of the SS are through the first belt. They had meant to be through the second."
+      - "Overhead thousands of aircraft fight. More are shot down on this day than on any other single day of any war, by one reckoning."
+    facts:
+      - ["Aircraft lost on 5 July, by one count", "176 Soviet and 26 German"]
+  - t: 1943-07-07T12:00
+    title: Ponyri
+    view: {center: [36.26, 52.31], size_km: [40, 31]}
+    body:
+      - "In the north all turns on a small railway town and on the heights by Olkhovatka to the west of it. The Germans take half of Ponyri house by house. Then the fighting goes back and forth, for days. The soldiers call it a little Stalingrad."
+      - "After 10 July Model's army gets no farther."
+    facts:
+      - ["Farthest German gain in the north", "8 to 12 km"]
+  - t: 1943-07-08T12:00
+    title: The reserve is called up
+    view: {center: [37.70, 51.00], size_km: [230, 175]}
+    body:
+      - "In the south the Germans have broken two belts, and General Vatutin has spent his reserves. Stalin's staff sends him two armies that it had kept for later. General Rotmistrov's 5th Guards Tank Army drives more than 300 km in three days."
+      - "It arrives almost whole. But its officers have never seen the ground on which they are to fight."
+  - t: 1943-07-11T16:30
+    title: The hill before Prokhorovka
+    view: {center: [36.665, 51.015], size_km: [13, 10]}
+    body:
+      - "The SS corps has turned north-east, towards the railway station of Prokhorovka. On this day the division Leibstandarte crosses a tank ditch more than four metres deep and takes the state farm Oktyabrsky and Hill 252.2 behind it."
+      - "Rotmistrov is out with Marshal Vasilevsky to look at the ground. They see tanks coming and find that they are German. The enemy already holds the field from which the Soviet attack was to start next morning. All plans have to be made again in one night."
+    doubt: "The meeting with the tanks is Rotmistrov's own story."
+  - t: 1943-07-12T06:00
+    title: Two plans for one morning
+    view: {center: [36.65, 51.02], size_km: [22, 17]}
+    body:
+      - "Vatutin wants to smash the SS corps today. In the south other German tanks have crossed the Donets in the night, and Rotmistrov has to send half of his reserve against them."
+      - "The Germans mean to wait in the centre until Totenkopf has gone round Prokhorovka north of the river Psel. Their outposts hear many engines."
+    facts:
+      - ["German tanks and assault guns fit for use", "294, and 15 of them Tigers"]
+      - ["Soviet tanks and guns facing them", "about 616"]
+  - t: 1943-07-12T08:35
+    title: Steel
+    view: {center: [36.675, 51.022], size_km: [8, 6]}
+    body:
+      - "After a short bombardment the word goes out by radio: steel, steel, steel. The tanks roll down the slope between the railway and the river at full speed, with infantry on their hulls. Rotmistrov wants them close, because the German guns reach farther."
+      - "On the hill the first Germans are overrun. A company of seven tanks comes over a bridge across the ditch and sees them: fifteen, then thirty, then forty, its commander remembers, and then too many to count."
+    facts:
+      - ["Soviet tanks and guns in the attack", "about 500, 430 of them in the first wave"]
+  - t: 1943-07-12T09:45
+    title: The ditch
+    view: {center: [36.655, 51.014], size_km: [4.5, 3.4]}
+    body:
+      - "At the foot of the hill runs the ditch that Soviet hands dug to stop German tanks. The charging crews come on it too late. Some tanks crash in. Others drive along its edge to look for a way over, with their sides to the German guns."
+      - "Smoke hides the field. German aircraft attack from above, and Soviet ones are hardly seen. Rotmistrov's men report that their own air cover was missing until one o'clock."
+    doubt: "The line of the ditch on our ground is a guess."
+  - t: 1943-07-12T14:00
+    title: On both wings
+    view: {center: [36.62, 51.01], size_km: [20, 15]}
+    body:
+      - "A few Soviet tanks break through as far as the farm Komsomolets and are lost among the German guns. South of the railway two more tank corps attack Das Reich and keep it from advancing. By the river two brigades push in between the German divisions in the evening."
+      - "North of the river Totenkopf takes Hill 226.6 and reaches the road behind Prokhorovka. It cannot stay there."
+  - t: 1943-07-12T21:00
+    title: Who counted the tanks
+    view: {center: [36.65, 51.015], size_km: [15, 11]}
+    body:
+      - "Neither side has done what it set out to do. The Germans have not taken Prokhorovka, and the tank army has not destroyed the SS corps. It has paid far more. Its staff wrote off 334 tanks and guns for 12 to 16 July. The historian Valery Zamulin added up its units' reports and found 340 knocked out or damaged on this one day."
+      - "Rotmistrov wrote that the Germans had lost 350 to 400 tanks, 70 of them Tigers. Soviet books made of it the greatest tank battle in history, with 1,200 tanks or more. The Germans' own papers show that their corps had only 15 Tigers there. Ben Wheatley went through its lists and air photographs and found at most 16 vehicles lost for good from 11 to 20 July."
+    facts:
+      - ["Soviet dead and missing on 12 July (Zamulin)", "1,505"]
+      - ["Killed, wounded and missing of the SS corps on 12 July", "842"]
+      - ["Tanks of both sides around Prokhorovka", "about 910"]
+    doubt: "The two armies counted in different ways. The Germans held the field for days and could tow their damaged tanks away, perhaps 60 to 80 of them, and listed as lost only what was past repair. Karsten Heinz Schönbach wrote in 2025 that German reports hid many wrecks as tanks waiting for repair, which never came."
+  - t: 1943-07-13T12:00
+    title: Citadel is called off
+    view: {center: [36.4, 52.0], size_km: [420, 320]}
+    body:
+      - "The Western Allies landed in Sicily three days ago. Yesterday the Red Army attacked in the north towards Orel, behind Model's army. Hitler calls his field marshals and ends the operation. Manstein thinks that he is close to winning in the south and may go on for a few days."
+      - "At Prokhorovka attack and counter-attack go on, with little change."
+  - t: 1943-07-17T14:00
+    title: After the battle
+    view: {center: [36.62, 51.00], size_km: [24, 18]}
+    body:
+      - "The SS corps is ordered back. It has come 35 km from its start, and none of it can be held."
+      - "Women served here too. Two medics, Mariya Borovichenko and Zinaida Mareseva, were named Heroes of the Soviet Union after their deaths. The church built at Prokhorovka in 1995 has the names of 7,000 dead on its walls."
+      - "Germany never again made a great attack in the east. On 5 August the Red Army freed Orel and Belgorod, and on 23 August Kharkov."
+    facts:
+      - ["Soviet killed, wounded and sick, 5 to 23 July", "177,877"]
+      - ["German killed, wounded and missing in Citadel", "54,182"]
+notes:
+  - "German and Soviet accounts use different clocks, which ran an hour or two apart, and later books mix them. The hours of 12 July are those most often given, and may be off by as much."
+  - "On the wide map one block stands for an army or a corps, and most armies are left out. Places on the field of Prokhorovka follow the farms, hills and villages that the sources name, and are estimates between them."
+  - "Where the headquarters of Zhukov, Rokossovsky, Vatutin, Vasilevsky and Hausser are drawn is an estimate."
+  - "By some accounts Leibstandarte still held Hill 252.2 in the evening, though it had given up the farm beside it."
+sources:
+  - {title: "Wikipedia, Battle of Kursk", url: "https://en.wikipedia.org/wiki/Battle_of_Kursk"}
+  - {title: "Wikipedia, Battle of Prokhorovka", url: "https://en.wikipedia.org/wiki/Battle_of_Prokhorovka"}
+  - {title: "Википедия, Прохоровское сражение", url: "https://ru.wikipedia.org/wiki/Прохоровское_сражение"}
+  - {title: "Ben Wheatley, Citadel, Prokhorovka and Kharkov: The armoured losses of the II SS Panzer Korps Sonderverbände (Journal of Intelligence History, 2021)", url: "https://ueaeprints.uea.ac.uk/id/eprint/81739"}
+  - {title: "David Glantz, Soviet Defensive Tactics at Kursk, July 1943 (Fort Leavenworth 1986)", url: "https://archive.org/details/soviet-defensive-tactics-at-kursk-july-1943-1986"}
+  - {title: "Earl Ziemke, Stalingrad to Berlin: The German Defeat in the East (Washington 1968)", url: "https://archive.org/details/StalingradToBerlinTheGermanDefeatInTheEast"}
