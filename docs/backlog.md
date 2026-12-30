@@ -77,6 +77,9 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
 - [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
 - [ ] **The Snapphanar,** the peasants who fought Swedish rule in Scania, in the Scanian War and its story. *Suggested place.*
+- [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
+- [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
+- [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
 
 ## Priority 3: open to everyone
 
