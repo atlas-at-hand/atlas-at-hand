@@ -857,3 +857,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The map is a set of vector layers in metres on a grid of its own: x is the easting in UTM zone 35N less 515,471, and y the northing less 4,330,665. `importers/pergamon_map.py` reads them.
 - Its contour lines have no heights, only a layer for the tens, the fives, the even and the odd metres. `derivations/pergamon/relief.py` finds each line's height from the Copernicus model, which lies about 1.6 metres lower than the numbers printed on the map. The lines were drawn from a grid of about 30 metres, so they need smoothing.
 - The repository, its API and the README in the archive say CC BY 4.0. The institute's blog asked readers of an older version to write before publishing it, and that page could not be read on 2026-12-29.
+
+### openstreetmap-bosnia-herzegovina-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Sarajevo only 92 of 34,142 buildings carry a `start_date`, so the ground of 1914 in `content/battlefields/sarajevo-1914.yaml` shows today's houses and says so.
+- The old bridges are areas with their names, such as the Latin Bridge (w543582059). The governor's residence, the Konak, has no name, and the quay and the streets have the names of today.
