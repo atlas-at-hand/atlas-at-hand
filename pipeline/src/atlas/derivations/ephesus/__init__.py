@@ -35,6 +35,9 @@ NAMES = [{"name": "Çukuriçi Höyük", "until": -2745}, {"name": "Perhaps Apasa
 # Country houses of the Greek and Roman city, and of the Ottoman plain: when they began and ended, how many, and the length of their sides.
 FARMS = (((-420, -200, 260, 615), 260, (11, 20)), ((1450, 1700, 1850, 1960), 70, (8, 13)))
 
+# Kuşadası and its hills, where the towns of the geography are the only old houses.
+KUSADASI = shapely.box(-2 * place.HALF, -2 * place.HALF, -3000, -5000)
+
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, "
     "the rest is a plain reconstruction. The city's walls and those buildings that OpenStreetMap lacks follow a plan of Marsyas on "
@@ -114,7 +117,7 @@ def _ephesus(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     old = fabric.towns(geography, heights)
     town = shapely.union_all([place.area(t["area"]) for t in geography["towns"]]).buffer(40)
     countryside = quarters.farms(waters.today.union(old_bay), town, FARMS)
-    made = on_land(landmarks.cleared([*old, *countryside, *fabric.villages(standing, site, geography)], [*taken, *squares, *strips]), wet)
+    made = on_land(landmarks.cleared([*old, *countryside, *fabric.villages(standing, site.union(KUSADASI), geography)], [*taken, *squares, *strips]), wet)
     houses = [*standing, *landmarks.replaced(made, standing)]
     # The wide paved streets are painted on the ground too, because the slopes hide parts of the strips the map lays on them.
     paving = [(place.line(s["points"]).buffer(s["width"] / 2 + 2), place.year(s["from"]), place.year(s["to"]))
