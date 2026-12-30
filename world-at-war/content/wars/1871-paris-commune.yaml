@@ -2,17 +2,21 @@ id: paris-commune
 name: Paris Commune
 start: "1871-03-18"
 end: "1871-05-28"
-tier: C
+tier: B
 summary: The revolutionary government that ruled Paris from 18 March to 28 May 1871, after France’s defeat in the Franco-Prussian War. When Adolphe Thiers’s government sent troops to remove the National Guard’s cannon from Montmartre on 18 March, crowds and guardsmen stopped them, two generals were shot dead, and the government withdrew to Versailles. A council elected on 26 March took power as the Commune. It separated church and state, suspended rents and let workers take over workshops their owners had left, while short-lived communes in Lyon, Marseille and other cities were soon put down. The army, rebuilt under Marshal Patrice de MacMahon with soldiers freed from German captivity, entered Paris on 21 May. In the “Bloody Week” that followed, Communards burned the Tuileries Palace and the Hôtel de Ville and shot about a hundred hostages, among them the Archbishop of Paris, while government troops killed Communards in the street fighting and in mass executions. Estimates of the Communards killed range from about 7,000 to 20,000; the army lost 877 dead from April to May. Over 43,000 people were taken prisoner, and some 13,500 were convicted, many of them deported to New Caledonia, until an amnesty in 1880.
 countries: [fr]
 sides:
   - id: com
     name: Paris Commune
     ink: red
+    moves: Commune moves
+    success: Commune success
   - id: gov
     name: French government at Versailles
     polities: [france]
     ink: blue
+    moves: Government moves
+    success: Government success
 notes:
   - The Franco-Prussian War, told separately, ended with the Treaty of Frankfurt on 10 May 1871. German troops still held the forts north and east of Paris during the fighting and did not take part.
   - Some of the last Communards were shot against a wall in Père Lachaise cemetery, now known as the Communards’ Wall (Mur des Fédérés).
@@ -23,3 +27,154 @@ sources:
     url: https://en.wikipedia.org/wiki/Semaine_sanglante
   - title: Communards’ Wall (Wikipedia)
     url: https://en.wikipedia.org/wiki/Communards%27_Wall
+  - title: Semaine sanglante (Wikipedia, in French)
+    url: https://fr.wikipedia.org/wiki/Semaine_sanglante
+steps:
+  - title: The cannon on Montmartre
+    date: 18 March – 20 May 1871
+    when: "1871-03-18"
+    borders: "1871-04-03"
+    view:
+      center: [2.24, 48.845]
+      size: [30, 21]
+    body:
+      - Paris had starved through a winter of siege. Its National Guard, some 390,000 men on paper, had kept its cannon. Before dawn on 18 March soldiers came to take them from Montmartre. The horses to pull the guns were late, a crowd gathered, and the soldiers refused an order to fire. Two generals were shot by a mob. Thiers took 40,000 troops to Versailles, and the city was left to the Guard.
+      - About half the voters took part in the election of 26 March. The Commune cancelled the rent owed for the siege, forbade night work in bakeries and gave workers back tools they had pawned. Women could not vote or sit on the council, but they ran clubs, schools and ambulances. On 3 April 27,000 guardsmen marched on Versailles in three columns, sure that the soldiers would again not fire. They did, and shot prisoners as well. In answer the Commune took hostages.
+    facts:
+      - [Election of 26 March, "about 233,000 votes from 485,000 voters"]
+      - [March on Versailles, "27,000 guardsmen, 3 April 1871"]
+    markers:
+      - kind: event
+        side: com
+        name: Montmartre
+        date: 18 March 1871
+        text: Generals Lecomte and Clément-Thomas were shot here in the afternoon.
+        lonlat: [2.343, 48.887]
+        lp: r
+      - kind: event
+        side: com
+        name: Hôtel de Ville
+        date: 28 March 1871
+        text: Paris’s city hall, seat of the Commune.
+        lonlat: [2.352, 48.857]
+        lp: r
+      - kind: capital
+        side: gov
+        name: Versailles
+        date: from 18 March 1871
+        text: Seat of the government and the National Assembly.
+        lonlat: [2.13, 48.805]
+        lp: b
+      - kind: held
+        side: gov
+        name: Mont-Valérien
+        date: 21 March 1871
+        text: The fort above the western suburbs. The Guard neglected to occupy it, and the army took it.
+        lonlat: [2.213, 48.872]
+        lp: t
+      - kind: siege
+        side: gov
+        name: Fort d’Issy
+        date: April – 8 May 1871
+        text: Shelled for weeks. When its garrison left, the way to the city wall was open.
+        lonlat: [2.272, 48.818]
+        lp: b
+    arrows:
+      - side: com
+        phase: 1
+        via: [[2.27, 48.885], [2.22, 48.885], [2.16, 48.87]]
+      - side: com
+        label: National Guard
+        phase: 1
+        via: [[2.27, 48.835], [2.22, 48.825], [2.17, 48.812]]
+      - side: com
+        phase: 1
+        via: [[2.3, 48.82], [2.25, 48.795], [2.2, 48.785]]
+  - title: Bloody Week
+    date: 21–28 May 1871
+    when: "1871-05-21"
+    borders: "1871-05-21"
+    view:
+      center: [2.32, 48.864]
+      size: [18, 12]
+    body:
+      - On Sunday 21 May the army learned that nobody guarded the wall at Point-du-Jour. By four in the morning 50,000 soldiers were inside. About 900 barricades went up, but each quarter fought for itself, and the soldiers broke through the walls of houses to get round them. They shot prisoners from the first day, 300 of them at the Madeleine and 42 men with several women on the spot where the generals had died.
+      - Retreating guardsmen set fire to the Tuileries, the Hôtel de Ville and dozens of other buildings. On 24 May they shot the archbishop and five other hostages, and on 26 May 47 priests, gendarmes and others in the Rue Haxo. The fighting moved east, into the poor quarters. It ended on 28 May, a day after soldiers had taken the cemetery of Père Lachaise among the tombs and shot their prisoners against its wall.
+    facts:
+      - [Army in the city, "50,000 men by the first morning, five to one"]
+      - [Hostages killed, "63 by one count, about 100 by another"]
+    markers:
+      - kind: taken
+        side: gov
+        name: Point-du-Jour
+        date: 21 May 1871
+        text: The unguarded stretch of wall where the army came in.
+        lonlat: [2.258, 48.838]
+        lp: r
+      - kind: taken
+        side: gov
+        name: Montmartre
+        date: 23 May 1871
+        text: The 85 cannon still stood here, without powder.
+        lonlat: [2.343, 48.887]
+        lp: t
+      - kind: event
+        side: com
+        name: The Tuileries
+        date: 23 May 1871
+        text: The royal palace burned for two days.
+        lonlat: [2.329, 48.863]
+        lp: l
+      - kind: event
+        side: com
+        name: Hôtel de Ville
+        date: 24 May 1871
+        text: Burned by its defenders.
+        lonlat: [2.352, 48.857]
+        lp: b
+      - kind: event
+        side: com
+        name: Rue Haxo
+        date: 26 May 1871
+        text: Ten priests, 35 policemen and two civilians were killed here by guardsmen and an armed crowd.
+        lonlat: [2.402, 48.874]
+        lp: r
+      - kind: taken
+        side: gov
+        name: Père Lachaise
+        date: 27 May 1871
+        text: About 200 men held the cemetery until cannon broke its gates.
+        lonlat: [2.394, 48.861]
+        lp: b
+    arrows:
+      - side: gov
+        phase: 1
+        via: [[2.245, 48.837], [2.27, 48.845], [2.292, 48.853]]
+      - side: gov
+        label: Government army
+        phase: 2
+        via: [[2.29, 48.872], [2.31, 48.885], [2.336, 48.888]]
+      - side: gov
+        phase: 2
+        via: [[2.302, 48.851], [2.322, 48.847], [2.342, 48.847]]
+      - side: gov
+        phase: 3
+        via: [[2.345, 48.845], [2.357, 48.84], [2.37, 48.852]]
+      - side: gov
+        phase: 4
+        via: [[2.35, 48.888], [2.37, 48.886], [2.384, 48.878], [2.392, 48.866]]
+outcome:
+  title: Counting the dead
+  land: false  # both sides were French, and the map draws all of it as France
+  view:
+    center: [2.3, 48.86]
+    size: [70, 52]
+  body:
+    - The government won. How many it killed is still argued over. The historian Robert Tombs counts 6,000 to 7,000 Communard dead in the cemetery records, about 1,400 of them executed. Jacques Rougerie thinks 10,000 likely, and Michèle Audin more, up to 15,000. Prosper-Olivier Lissagaray, who fought on the barricades, wrote 20,000. The army lost 877 dead.
+    - More than 43,000 people were marched to Versailles, among them 1,054 women and 615 children under 16, and kept in crowded camps. Over half were let go without trial. Military courts convicted some 13,500 and shot 25. Thousands went to prison or to New Caledonia, and thousands more into exile, until the amnesty of 1880. Socialists and anarchists all over the world have since looked to the Commune as a model.
+  facts:
+    - [Result, "Government victory"]
+    - [Land, "Paris back under the government at Versailles"]
+    - [Communards killed, "estimates from 6,000 to 20,000"]
+    - [Army’s losses, "877 dead, 6,454 wounded, 183 missing"]
+    - [Convicted, "about 13,500 of 15,895 tried"]

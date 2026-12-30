@@ -79,6 +79,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Red_Turban_invasions_of_Goryeo
   - title: New History of Yuan, chapters 25–26 (Wikisource, Chinese)
     url: https://zh.wikisource.org/wiki/%E6%96%B0%E5%85%83%E5%8F%B2/%E5%8D%B7025
+  - title: "Ming shi, chapter 1, annals of Hongwu (in Chinese)"
+    url: https://zh.wikisource.org/wiki/明史/卷1
+  - title: "Ming shi, chapter 2, annals of Hongwu (in Chinese)"
+    url: https://zh.wikisource.org/wiki/明史/卷2
 steps:
   - title: The Yellow River and the rising of 1351
     date: 1344 – autumn 1351
@@ -182,6 +186,7 @@ steps:
     when: "1352-10"
     borders: "1354-11-28"
     countries: [cn]
+    commanders: [zhu-yuanzhang]
     body:
       - Toghto took the field himself. In the autumn of 1352 he retook Xuzhou after a short siege; the city was sacked and, the histories say, many of its people were killed. The rebel leaders Peng Da and Zhao Junyong escaped to Haozhou, where Guo Zixing held out. A Yuan army besieged Haozhou in the winter of 1352–1353, but gave up after its commander, Jia Lu, the engineer of the river works, died in camp. Among the defenders was Zhu Yuanzhang, a 24-year-old former novice monk from a poor family of the district, most of whom had died in the famine of 1344. He had joined Guo Zixing on 15 April 1352, married his adopted daughter, the future Empress Ma, and in 1353–1354 recruited his own troops and took Chuzhou.
       - On the coast a new rising cut the Grand Canal. Zhang Shicheng, a boatman who carried salt for the state monopoly near Taizhou, rose with his brothers and a few followers in 1353 and within weeks had more than 10,000 men. He took Taizhou, Xinghua and Gaoyou, and early in 1354 proclaimed himself king of a state he called Great Zhou.
@@ -233,6 +238,7 @@ steps:
     when: "1355-03-16"
     borders: "1356-04-10"
     countries: [cn]
+    commanders: [zhu-yuanzhang]
     body:
       - Liu Futong found Han Lin’er, the son of Han Shantong, and on 16 March 1355 proclaimed him emperor of a restored Song dynasty at Bozhou, with the title Lesser Prince of Light. The new Song claimed to continue the dynasty the Mongols had overthrown in 1279; many rebel leaders on the Huai and the Yangtze accepted its titles while acting on their own.
       - Guo Zixing died in 1355, and Zhu Yuanzhang soon commanded his army. With the boats of the lake fleets of Chaohu, whose leaders joined him, he crossed the Yangtze in July 1355 and took Taiping. Two attacks on Jiqing (Nanjing) failed, and in the second Guo Zixing’s son and brother-in-law were killed, leaving Zhu in sole command. In March 1356 the Yuan commander Chen Zhaoxian went over to him with about 36,000 men, and on 10 April Zhu took Jiqing and renamed it Yingtian. The Song court made him its governor of the region south of the Yangtze.
@@ -379,11 +385,60 @@ steps:
       - side: rt
         phase: 3
         via: [[116.185, 42.358], [118.50, 42.10], [120.70, 41.70], [123.12, 41.28]]
+  - title: Zhu Yuanzhang goes to Wuzhou
+    date: May 1357 – June 1359
+    when: "1359-01"
+    borders: "1359-01"
+    countries: [cn]
+    commanders: [zhu-yuanzhang]
+    body:
+      - While the Song armies fought the Yuan in the north, Zhu Yuanzhang widened his hold on the south. In May 1357 he went in person to take Ningguo, whose Yuan garrison gave up. His generals took Changzhou, Huizhou and Yangzhou in the same year, and he had fields laid out for the soldiers to feed them. He held the Yangtze from Taiping down to Jiangyin, between Chen Youliang upstream and Zhang Shicheng in the delta.
+      - In the winter of 1358 his general Hu Dahai was stuck before Wuzhou, today Jinhua, and Zhu came himself. The Yuan commander of the region sent carts of war through the hills to relieve the town. Zhu said that carts were no use on such narrow roads, and had them met and beaten at Meihua Gate. Wuzhou surrendered in January 1359. He opened the grain stores for the poor, and called thirteen scholars to explain the classics and the histories to him.
+      - "He stayed until June. “We take a town by war, but we calm a land by kindness,” he told his generals. He said that he could not hide his joy whenever he heard that one of them had taken a town without killing. The words come from the official history of his dynasty, which had reason to remember them. In 1360 scholars from eastern Zhejiang entered his service, among them Liu Ji, who advised him in his wars, and Song Lian, who taught his heir."
+    facts:
+      - [Ningguo taken, "May 1357"]
+      - [Wuzhou (Jinhua) surrenders, "January 1359"]
+      - [Back in Yingtian, "26 June 1359"]
+    markers:
+      - kind: taken
+        side: ming
+        name: Ningguo (Xuancheng)
+        date: May 1357
+        text: Zhu Yuanzhang led the attack himself, and the garrison surrendered.
+        lonlat: [118.75, 30.95]
+        lp: l
+      - kind: taken
+        side: ming
+        name: Wuzhou (Jinhua)
+        date: January 1359
+        text: Surrendered after its relief was beaten. Zhu opened the grain stores and stayed until June.
+        lonlat: [119.65, 29.08]
+      - kind: capital
+        side: ming
+        name: Yingtian (Nanjing)
+        date: "1359"
+        text: Zhu’s seat since 1356.
+        lonlat: [118.78, 32.06]
+      - kind: capital
+        side: wu
+        name: Pingjiang (Suzhou)
+        date: "1359"
+        text: The seat of Zhang Shicheng, whose raids kept Zhu’s garrisons on the Yangtze busy.
+        lonlat: [120.62, 31.30]
+    arrows:
+      - side: ming
+        label: Zhu Yuanzhang
+        phase: 1
+        via: [[118.76, 32.0], [118.7, 31.5], [118.74, 31.02]]
+      - side: ming
+        phase: 2
+        via: [[118.74, 30.9], [118.45, 30.2], [118.5, 29.8], [119.1, 29.4], [119.6, 29.12]]
   - title: Chen Youliang and the battle of Longwan
     date: 1357–1362
     when: "1360-06"
     borders: "1360-06-30"
     countries: [cn]
+    commanders: [zhu-yuanzhang]
     body:
       - On the middle Yangtze, Tianwan was now in the hands of its generals. In 1357 Ni Wenjun tried to murder Xu Shouhui and seize the throne; he failed and was killed by his own officer Chen Youliang, the son of a fisherman, who took over his army. Chen conquered Anqing and much of Jiangxi in 1358–1359, while another Tianwan general, Ming Yuzhen, led an army up the river into Sichuan, where he later founded his own state of Xia. In December 1359 Chen had Xu Shouhui’s guards killed at Jiangzhou and kept the emperor in his power.
       - In June 1360 Chen’s fleet took Taiping from Zhu Yuanzhang. At Caishi nearby he had Xu Shouhui killed and proclaimed himself emperor of Han, then sailed on down the river towards Yingtian (Nanjing), hoping that Zhang Shicheng would attack from the east. Zhang did not move. Zhu Yuanzhang had an officer who had known Chen, Kang Maocai, send him a letter offering to open the way and to meet him at a wooden bridge outside the city.
@@ -445,6 +500,7 @@ steps:
     when: "1362-07"
     borders: "1362-12-01"
     countries: [cn]
+    commanders: [zhu-yuanzhang]
     body:
       - In the north the Yuan dynasty now lived on the strength of its regional commanders, who raised their own troops and taxes. The strongest was Chaghan Temür, who after taking Kaifeng moved into Shandong in 1361. The Red Turban leader Tian Feng submitted to him, Jinan was retaken, and the last rebels were shut up in Yidu. In the summer of 1362 Tian Feng and Wang Shicheng murdered Chaghan Temür when he visited their camp outside the city. His nephew and adopted son, Köke Temür, known in Chinese as Wang Baobao, took over his army, stormed Yidu at the end of 1362 and executed the murderers. Shandong was in Yuan hands again.
       - The Song of Han Lin’er was by then a shadow. Early in 1363 Zhang Shicheng, nominally a Yuan subject, sent his general Lü Zhen against its last base at Anfeng, and Liu Futong was killed, according to most accounts. Zhu Yuanzhang, against the advice of his officers, marched north, drove off the attackers and took Han Lin’er to Chuzhou, where he lived under Zhu’s protection.
@@ -499,10 +555,12 @@ steps:
     when: "1363-08-30"
     borders: "1363-10-04"
     countries: [cn]
+    commanders: [zhu-yuanzhang]
     body:
       - While Zhu Yuanzhang was away at Anfeng, Chen Youliang built a fleet of great tower ships, painted red and several decks high, and in June 1363 sailed with his whole army, 600,000 men according to the Ming histories, to retake Hongdu (Nanchang). Zhu’s nephew Zhu Wenzheng and the general Deng Yu held the city, by the count of the Ming histories for 85 days, repairing the walls as fast as they were breached.
       - Zhu came to its relief with an army usually given as about 100,000 men, in smaller and handier ships. His fleet entered the lake at Hukou, Chen lifted the siege, and from 30 August the fleets fought in the south-east of the lake near Kanglang Mountain. Both sides used gunpowder weapons as well as bows and fire arrows. Chen had lashed his big ships together into battle lines; on 31 August, when the wind turned, Zhu sent fire ships into them and burned several hundred. After more fighting Zhu blockaded the narrow outlet of the lake to the Yangtze.
       - After a month, short of food, Chen tried to break out on 4 October 1363. In the running fight he was killed by an arrow, and most of his army surrendered. His son Chen Li escaped to Wuchang and surrendered in March 1364. On 4 February 1364 Zhu proclaimed himself king of Wu, still using the reign title of the Song. Lake Poyang, one of the largest naval battles in history by the number of men engaged, left him master of the middle Yangtze.
+      - Zhu had been on the lake himself. His ship ran aground and was nearly taken. During the battle Chen killed his prisoners, while Zhu, by the Ming history, sent his back with their wounds dressed. In November 1363 he went on to besiege Wuchang in person, and he came back in March to receive its surrender.
     facts:
       - [Siege of Hongdu (Nanchang), "June – August 1363"]
       - [Battle of Lake Poyang, "30 August – 4 October 1363, victory of Zhu Yuanzhang"]
@@ -624,10 +682,12 @@ steps:
     when: "1368-09-14"
     borders: "1368-09-14"
     countries: [cn]
+    commanders: [zhu-yuanzhang]
     body:
       - In November 1367, with Suzhou taken, Zhu Yuanzhang sent Xu Da and Chang Yuchun north with about 250,000 men. A proclamation drafted for him by the scholar Song Lian called on the people of the north to expel the Mongols and restore Chinese rule, while promising that Mongols and Semu who accepted the new order would be treated as his subjects. Shandong was taken in the winter, and on 23 January 1368 Zhu proclaimed himself emperor at Yingtian, naming his dynasty Ming, the “radiant”, and his reign Hongwu.
       - In the spring the Ming armies took Henan. Kaifeng surrendered, a Yuan army was defeated near Luoyang, and Feng Sheng took the Tong Pass, closing the road from Shaanxi. The Yuan commanders were divided; Köke Temür, deprived of his command the year before and at odds with the court and with Li Siqi, held Shanxi with the strongest Yuan army but did not reach the capital in time.
       - In August Xu Da marched north along the Grand Canal by Linqing, Dezhou and Zhigu (Tianjin), and on 10 September took Tongzhou, east of Dadu. That night Toghon Temür left the capital with his empresses, the heir apparent and the court through the Jiande Gate, heading for Shangdu. On 14 September 1368 the Ming army entered Dadu; Prince Temür Buqa, left to defend it, was killed, and the city was renamed Beiping, “the north pacified”. The Yuan court lived on in Mongolia, and the wars with it are told in the Ming campaigns against the Northern Yuan.
+      - The emperor went to the front once, to Kaifeng, where he stayed from May to August 1368. When he left he forbade his generals to burn, plunder or kill without need, because the princes of the Yuan were guilty, he said, but not the people. He came back in the autumn, when Dadu had fallen. Kaifeng was now called Beijing, the northern capital, a name that Dadu got a generation later.
     facts:
       - [Northern expedition sets out, "November 1367, about 250,000 men"]
       - [Ming dynasty proclaimed, "23 January 1368, at Yingtian (Nanjing)"]

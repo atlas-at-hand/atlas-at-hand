@@ -1,0 +1,680 @@
+id: pharsalus-48bce
+name: "Battle of Pharsalus"
+kind: battle
+summary: >-
+  Caesar's hungry army meets Pompey's, twice its size, in the plains of Thessaly. Romans fight Romans over who will rule them. Pompey trusts in his seven thousand horsemen, and Caesar has hidden six cohorts to meet them.
+checked: true
+war: caesars-civil-war
+step: 3
+start: "-48-08-08T17:00"
+end: "-48-08-10T12:00"
+view: { center: [22.36400, 39.38300], size_km: [12, 8.5] }
+sides:
+  - { id: pompey, name: "Pompey and the Senate", ink: blue, polities: [roman-empire] }
+  - { id: caesar, name: "Caesar", ink: red, polities: [roman-empire] }
+units:
+  - id: first-third
+    side: pompey
+    name: "First and Third legions"
+    short: "First and Third"
+    type: infantry
+    commander: domitius
+    track:
+      - { t: "-48-08-08T17:00", at: [22.32905, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-48-08-09T06:00", at: [22.32905, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:30", at: [22.34532, 39.37059], facing: 80, frontage_m: 600, depth_m: 130, state: formed, note: "On the left. Caesar had once handed both to Pompey on the Senate's order (Civil Wars 3.88)." }
+      - { t: "-48-08-09T09:45", at: [22.34532, 39.37059], facing: 80, frontage_m: 600, depth_m: 130, state: formed }
+      - { t: "-48-08-09T10:00", at: [22.34532, 39.37059], facing: 80, frontage_m: 600, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T10:50", at: [22.34509, 39.37055], facing: 80, frontage_m: 600, depth_m: 130, state: engaged, note: "Attacked in front, on the flank and from behind, they go on fighting (3.93)." }
+      - { t: "-48-08-09T11:09", at: [22.34509, 39.37055], facing: 80, frontage_m: 600, depth_m: 130 }
+      - { t: "-48-08-09T11:15", at: [22.34467, 39.37031], facing: 330, frontage_m: 700, depth_m: 300, state: routed }
+      - { t: "-48-08-09T12:10", at: [22.33474, 39.38835], facing: 330, frontage_m: 700, depth_m: 300, state: routed }
+      - { t: "-48-08-09T13:20", at: [22.33009, 39.39285], facing: 320, frontage_m: 700, depth_m: 300, state: routed }
+      - { t: "-48-08-09T14:15", at: [22.31617, 39.41192], facing: 140, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "-48-08-09T15:54", at: [22.31617, 39.41192], facing: 140, frontage_m: 300, depth_m: 150 }
+      - { t: "-48-08-09T16:00", at: [22.31617, 39.41192], facing: 30, frontage_m: 150, depth_m: 400, state: moving }
+      - { t: "-48-08-09T17:30", at: [22.32700, 39.42900], facing: 30, frontage_m: 150, depth_m: 400 }
+      - { t: "-48-08-09T19:00", at: [22.33721, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: formed }
+      - { t: "-48-08-10T05:30", at: [22.33721, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+      - { t: "-48-08-10T12:00", at: [22.33721, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+    later: "Caesar took most of the soldiers whom he captured into his own legions (Plutarch, Caesar 46)."
+  - id: legions-left
+    side: pompey
+    name: "Pompey's legions, between left and centre"
+    short: "Pompey's legions"
+    type: infantry
+    named: false
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33114, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-48-08-09T06:00", at: [22.33114, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:30", at: [22.34663, 39.36482], facing: 80, frontage_m: 600, depth_m: 130, state: formed }
+      - { t: "-48-08-09T09:45", at: [22.34663, 39.36482], facing: 80, frontage_m: 600, depth_m: 130, state: formed }
+      - { t: "-48-08-09T10:00", at: [22.34663, 39.36482], facing: 80, frontage_m: 600, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T11:15", at: [22.34652, 39.36480], facing: 80, frontage_m: 600, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T11:25", at: [22.34617, 39.36475], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T12:20", at: [22.33068, 39.38808], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T13:20", at: [22.33149, 39.39285], facing: 320, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T14:15", at: [22.31734, 39.41246], facing: 140, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "-48-08-09T15:54", at: [22.31734, 39.41246], facing: 140, frontage_m: 300, depth_m: 150 }
+      - { t: "-48-08-09T16:00", at: [22.31734, 39.41246], facing: 30, frontage_m: 150, depth_m: 400, state: moving }
+      - { t: "-48-08-09T17:30", at: [22.32700, 39.42900], facing: 30, frontage_m: 150, depth_m: 400 }
+      - { t: "-48-08-09T19:00", at: [22.33860, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: formed }
+      - { t: "-48-08-10T05:30", at: [22.33860, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+      - { t: "-48-08-10T12:00", at: [22.33860, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+  - id: syrian-legions
+    side: pompey
+    name: "Legions from Syria"
+    short: "Legions from Syria"
+    type: infantry
+    commander: scipio
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33323, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-48-08-09T06:00", at: [22.33323, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:30", at: [22.34794, 39.35905], facing: 80, frontage_m: 600, depth_m: 130, state: formed, note: "In the centre, under Scipio (3.88)." }
+      - { t: "-48-08-09T09:45", at: [22.34794, 39.35905], facing: 80, frontage_m: 600, depth_m: 130, state: formed }
+      - { t: "-48-08-09T10:00", at: [22.34794, 39.35905], facing: 80, frontage_m: 600, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T11:15", at: [22.34783, 39.35903], facing: 80, frontage_m: 600, depth_m: 130, state: engaged, note: "Caesar's third line, which has not fought yet, now comes against them (3.94)." }
+      - { t: "-48-08-09T11:25", at: [22.34749, 39.35898], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T12:20", at: [22.33219, 39.38808], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T13:20", at: [22.33288, 39.39285], facing: 320, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T14:15", at: [22.31850, 39.41300], facing: 140, frontage_m: 300, depth_m: 150, state: formed, note: "On high hills behind the camp, without water (3.95, 3.97)." }
+      - { t: "-48-08-09T15:54", at: [22.31850, 39.41300], facing: 140, frontage_m: 300, depth_m: 150 }
+      - { t: "-48-08-09T16:00", at: [22.31850, 39.41300], facing: 30, frontage_m: 150, depth_m: 400, state: moving, note: "Along the ridges towards Larisa (3.97)." }
+      - { t: "-48-08-09T17:30", at: [22.32700, 39.42900], facing: 30, frontage_m: 150, depth_m: 400 }
+      - { t: "-48-08-09T19:00", at: [22.34000, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: formed, note: "They stop when they see Caesar's men drawn up ahead (3.97)." }
+      - { t: "-48-08-10T05:30", at: [22.34000, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured, note: "They come down and throw away their weapons. Caesar spares them (3.98)." }
+      - { t: "-48-08-10T12:00", at: [22.34000, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+  - id: legions-right
+    side: pompey
+    name: "Pompey's legions, between centre and right"
+    short: "Pompey's legions"
+    type: infantry
+    named: false
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33509, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-48-08-09T06:00", at: [22.33509, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:30", at: [22.34905, 39.35417], facing: 80, frontage_m: 430, depth_m: 130, state: formed }
+      - { t: "-48-08-09T09:45", at: [22.34905, 39.35417], facing: 80, frontage_m: 430, depth_m: 130, state: formed }
+      - { t: "-48-08-09T10:00", at: [22.34905, 39.35417], facing: 80, frontage_m: 430, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T11:15", at: [22.34894, 39.35415], facing: 80, frontage_m: 430, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T11:25", at: [22.34860, 39.35410], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T12:20", at: [22.33370, 39.38808], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T13:20", at: [22.33428, 39.39285], facing: 320, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T14:15", at: [22.31966, 39.41354], facing: 140, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "-48-08-09T15:54", at: [22.31966, 39.41354], facing: 140, frontage_m: 300, depth_m: 150 }
+      - { t: "-48-08-09T16:00", at: [22.31966, 39.41354], facing: 30, frontage_m: 150, depth_m: 400, state: moving }
+      - { t: "-48-08-09T17:30", at: [22.32700, 39.42900], facing: 30, frontage_m: 150, depth_m: 400 }
+      - { t: "-48-08-09T19:00", at: [22.34140, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: formed }
+      - { t: "-48-08-10T05:30", at: [22.34140, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+      - { t: "-48-08-10T12:00", at: [22.34140, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+  - id: cilician-spanish
+    side: pompey
+    name: "Legion from Cilicia and cohorts from Spain"
+    short: "Cilicia and Spain"
+    type: infantry
+    commander: lentulus
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33695, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-48-08-09T06:00", at: [22.33695, 39.39096], facing: 120, frontage_m: 180, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:30", at: [22.34988, 39.35053], facing: 80, frontage_m: 340, depth_m: 130, state: formed, note: "On the right, by a stream with steep banks. Pompey thinks them his strongest, with the two legions on the left (3.88)." }
+      - { t: "-48-08-09T09:45", at: [22.34988, 39.35053], facing: 80, frontage_m: 340, depth_m: 130, state: formed }
+      - { t: "-48-08-09T10:00", at: [22.34988, 39.35053], facing: 80, frontage_m: 340, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T11:15", at: [22.34977, 39.35051], facing: 80, frontage_m: 340, depth_m: 130, state: engaged }
+      - { t: "-48-08-09T11:25", at: [22.34942, 39.35046], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T12:20", at: [22.33521, 39.38808], facing: 330, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T13:20", at: [22.33567, 39.39285], facing: 320, frontage_m: 650, depth_m: 300, state: routed }
+      - { t: "-48-08-09T14:15", at: [22.32083, 39.41408], facing: 140, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "-48-08-09T15:54", at: [22.32083, 39.41408], facing: 140, frontage_m: 300, depth_m: 150 }
+      - { t: "-48-08-09T16:00", at: [22.32083, 39.41408], facing: 30, frontage_m: 150, depth_m: 400, state: moving }
+      - { t: "-48-08-09T17:30", at: [22.32700, 39.42900], facing: 30, frontage_m: 150, depth_m: 400 }
+      - { t: "-48-08-09T19:00", at: [22.34279, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: formed }
+      - { t: "-48-08-10T05:30", at: [22.34279, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+      - { t: "-48-08-10T12:00", at: [22.34279, 39.44146], facing: 40, frontage_m: 260, depth_m: 160, state: captured }
+  - id: pompey-horse-1
+    side: pompey
+    name: "Pompey's horsemen"
+    short: "Pompey's horse"
+    type: cavalry
+    strength: 3500
+    commander: labienus
+    named: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33201, 39.38681], facing: 120, frontage_m: 300, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.33201, 39.38681], facing: 120, frontage_m: 300, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:45", at: [22.34426, 39.37630], facing: 80, frontage_m: 560, depth_m: 160, state: formed, note: "Almost all the horsemen stand on the left wing, 7,000 of them (3.84, 3.88)." }
+      - { t: "-48-08-09T10:15", at: [22.34426, 39.37630], facing: 80, frontage_m: 560, depth_m: 160, state: moving, note: "All charge at once (3.93)." }
+      - { t: "-48-08-09T10:25", at: [22.35180, 39.37788], facing: 80, frontage_m: 560, depth_m: 160, state: engaged }
+      - { t: "-48-08-09T10:38", at: [22.35314, 39.37770], facing: 95, frontage_m: 560, depth_m: 160, state: engaged, note: "They push Caesar's horsemen back and begin to ride round his line, squadron by squadron (3.93)." }
+      - { t: "-48-08-09T10:46", at: [22.35265, 39.37781], facing: 350, frontage_m: 560, depth_m: 160, state: routed, note: "Not one of them stands his ground (3.93)." }
+      - { t: "-48-08-09T11:30", at: [22.34107, 39.39966], facing: 350, frontage_m: 560, depth_m: 160, state: routed }
+      - { t: "-48-08-09T12:30", at: [22.37511, 39.41300], facing: 350, frontage_m: 560, depth_m: 160, state: formed, note: "On the highest hills (3.93)." }
+      - { t: "-48-08-09T16:00", at: [22.37511, 39.41300], facing: 10, frontage_m: 560, depth_m: 160, state: moving }
+      - { t: "-48-08-09T18:00", at: [22.39500, 39.48500], facing: 10, frontage_m: 560, depth_m: 160, state: gone }
+  - id: pompey-horse-2
+    side: pompey
+    name: "Pompey's horsemen"
+    short: "Pompey's horse"
+    type: cavalry
+    strength: 3500
+    named: false
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33288, 39.38681], facing: 120, frontage_m: 300, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.33288, 39.38681], facing: 120, frontage_m: 300, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:45", at: [22.34305, 39.38162], facing: 80, frontage_m: 560, depth_m: 160, state: formed }
+      - { t: "-48-08-09T10:15", at: [22.34305, 39.38162], facing: 80, frontage_m: 560, depth_m: 160, state: moving }
+      - { t: "-48-08-09T10:25", at: [22.35059, 39.38321], facing: 80, frontage_m: 560, depth_m: 160, state: engaged }
+      - { t: "-48-08-09T10:38", at: [22.35193, 39.38302], facing: 95, frontage_m: 560, depth_m: 160, state: engaged }
+      - { t: "-48-08-09T10:46", at: [22.35143, 39.38314], facing: 350, frontage_m: 560, depth_m: 160, state: routed }
+      - { t: "-48-08-09T11:30", at: [22.33986, 39.40498], facing: 350, frontage_m: 560, depth_m: 160, state: routed }
+      - { t: "-48-08-09T12:30", at: [22.38178, 39.41300], facing: 350, frontage_m: 560, depth_m: 160, state: formed }
+      - { t: "-48-08-09T16:00", at: [22.38178, 39.41300], facing: 10, frontage_m: 560, depth_m: 160, state: moving }
+      - { t: "-48-08-09T18:00", at: [22.39500, 39.48500], facing: 10, frontage_m: 560, depth_m: 160, state: gone }
+  - id: river-horse
+    side: pompey
+    name: "Horsemen by the river"
+    short: "Horse by the river"
+    type: cavalry
+    strength: 600
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33788, 39.38699], facing: 120, frontage_m: 120, depth_m: 60, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.33788, 39.38699], facing: 120, frontage_m: 120, depth_m: 60, state: moving }
+      - { t: "-48-08-09T08:45", at: [22.35032, 39.34857], facing: 80, frontage_m: 80, depth_m: 100, state: formed, note: "600, along the Enipeus (Frontinus 2.3.22). Caesar does not mention them." }
+      - { t: "-48-08-09T11:19", at: [22.35032, 39.34857], facing: 80, frontage_m: 80, depth_m: 100 }
+      - { t: "-48-08-09T11:25", at: [22.35032, 39.34857], facing: 300, frontage_m: 80, depth_m: 100, state: routed }
+      - { t: "-48-08-09T13:30", at: [22.30000, 39.39500], facing: 300, frontage_m: 80, depth_m: 100, state: routed }
+      - { t: "-48-08-09T15:00", at: [22.28300, 39.43000], facing: 300, frontage_m: 80, depth_m: 100, state: gone }
+  - id: archers
+    side: pompey
+    name: "Archers and slingers"
+    short: "Archers"
+    type: infantry
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33416, 39.38681], facing: 120, frontage_m: 250, depth_m: 80, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.33416, 39.38681], facing: 120, frontage_m: 250, depth_m: 80, state: moving }
+      - { t: "-48-08-09T08:45", at: [22.34129, 39.37845], facing: 80, frontage_m: 900, depth_m: 60, state: formed, note: "All of them stand here, with the horsemen (3.88)." }
+      - { t: "-48-08-09T10:15", at: [22.34129, 39.37845], facing: 80, frontage_m: 900, depth_m: 60, state: moving }
+      - { t: "-48-08-09T10:30", at: [22.34847, 39.37852], facing: 80, frontage_m: 900, depth_m: 60, state: engaged, note: "They pour forward after the horsemen (3.93)." }
+      - { t: "-48-08-09T10:48", at: [22.34859, 39.37854], facing: 80, frontage_m: 900, depth_m: 60, state: engaged, note: "The horsemen have fled and left them without cover, and they are killed (3.93)." }
+      - { t: "-48-08-09T11:10", at: [22.34859, 39.37854], facing: 80, frontage_m: 900, depth_m: 60, state: destroyed }
+    later: "They were men from the peoples of the East, whom nobody counted among the dead (Appian 2.82)."
+  - id: allies
+    side: pompey
+    name: "Allies from Greece and the East"
+    short: "Allies"
+    type: infantry
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33591, 39.39465], facing: 120, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "-48-08-09T06:45", at: [22.33591, 39.39465], facing: 120, frontage_m: 400, depth_m: 150, state: moving }
+      - { t: "-48-08-09T09:00", at: [22.34221, 39.35936], facing: 80, frontage_m: 1500, depth_m: 120, state: formed, note: "Soldiers sent by kings and cities from Macedonia to Syria. Pompey keeps most of them outside the line (Appian 2.75)." }
+      - { t: "-48-08-09T10:59", at: [22.34221, 39.35936], facing: 80, frontage_m: 1500, depth_m: 120 }
+      - { t: "-48-08-09T11:05", at: [22.34221, 39.35936], facing: 330, frontage_m: 1200, depth_m: 300, state: routed, note: "They run at the first sign of trouble and plunder their own camp (Appian 2.80)." }
+      - { t: "-48-08-09T12:00", at: [22.33707, 39.39015], facing: 330, frontage_m: 1200, depth_m: 300, state: routed }
+      - { t: "-48-08-09T13:20", at: [22.33184, 39.39556], facing: 330, frontage_m: 1200, depth_m: 300, state: routed }
+      - { t: "-48-08-09T15:30", at: [22.29500, 39.42500], facing: 330, frontage_m: 1200, depth_m: 300, state: routed }
+      - { t: "-48-08-09T17:00", at: [22.28300, 39.45000], facing: 330, frontage_m: 1200, depth_m: 300, state: gone }
+    later: "Caesar told his men to spare the Italians and strike the allies (Appian 2.80). No writer gives the number of their dead."
+  - id: camp-guard
+    side: pompey
+    name: "Guards of the camp"
+    short: "Camp guards"
+    type: infantry
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33184, 39.39375], facing: 150, frontage_m: 400, depth_m: 60, state: formed, note: "Seven cohorts, with Thracians and other allies (3.88, 3.95)." }
+      - { t: "-48-08-09T12:15", at: [22.33300, 39.38853], facing: 160, frontage_m: 800, depth_m: 50, state: engaged, note: "The Thracians and other allies defend the rampart hardest (3.95)." }
+      - { t: "-48-08-09T13:09", at: [22.33300, 39.38853], facing: 160, frontage_m: 800, depth_m: 50 }
+      - { t: "-48-08-09T13:15", at: [22.33300, 39.38853], facing: 330, frontage_m: 800, depth_m: 50, state: routed }
+      - { t: "-48-08-09T14:15", at: [22.32141, 39.41120], facing: 330, frontage_m: 800, depth_m: 50, state: formed }
+      - { t: "-48-08-09T16:00", at: [22.32141, 39.41120], facing: 330, frontage_m: 800, depth_m: 50, state: moving }
+      - { t: "-48-08-09T19:00", at: [22.34349, 39.44065], facing: 40, frontage_m: 260, depth_m: 120, state: formed }
+      - { t: "-48-08-10T05:30", at: [22.34349, 39.44065], facing: 40, frontage_m: 260, depth_m: 120, state: captured }
+      - { t: "-48-08-10T12:00", at: [22.34349, 39.44065], facing: 40, frontage_m: 260, depth_m: 120, state: captured }
+  - id: servants
+    side: pompey
+    name: "Servants and slaves in Pompey's camp"
+    short: "Servants"
+    type: crowd
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33439, 39.39222], facing: 0, frontage_m: 220, depth_m: 120, state: formed }
+      - { t: "-48-08-09T08:00", at: [22.33439, 39.39222], facing: 0, frontage_m: 220, depth_m: 120, state: formed, note: "They deck tents with laurel and prepare a banquet for the evening (Appian 2.69)." }
+      - { t: "-48-08-09T12:40", at: [22.33439, 39.39222], facing: 0, frontage_m: 220, depth_m: 120, state: formed, note: "The camp is stormed around them. Asinius Pollio, who was there, says that most of the dead were servants killed here (Plutarch, Caesar 46)." }
+      - { t: "-48-08-09T13:30", at: [22.33439, 39.39222], facing: 0, frontage_m: 220, depth_m: 120, state: destroyed }
+    later: "Nobody wrote down who they were. They had been laying the tables for a feast of victory (Appian 2.69)."
+  - id: tenth
+    side: caesar
+    name: "Tenth Legion"
+    short: "Tenth"
+    type: infantry
+    commander: sulla
+    named: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.39575, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.39575, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving, note: "Tents are already struck for a march when the news comes that Pompey's army is forming up (3.85; Plutarch, Pompey 68)." }
+      - { t: "-48-08-09T08:50", at: [22.35323, 39.37213], facing: 260, frontage_m: 440, depth_m: 80, state: formed, note: "On the right, where Caesar himself stands (3.89)." }
+      - { t: "-48-08-09T09:58", at: [22.35323, 39.37213], facing: 260, frontage_m: 440, depth_m: 80, state: moving, note: "At the trumpet they run forward with javelins ready (3.90, 3.93)." }
+      - { t: "-48-08-09T10:03", at: [22.34945, 39.37161], facing: 260, frontage_m: 440, depth_m: 80, state: formed }
+      - { t: "-48-08-09T10:06", at: [22.34945, 39.37161], facing: 260, frontage_m: 440, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:10", at: [22.34631, 39.37118], facing: 260, frontage_m: 440, depth_m: 80, state: engaged, note: "They throw their javelins and draw their swords (3.93)." }
+      - { t: "-48-08-09T11:14", at: [22.34631, 39.37118], facing: 260, frontage_m: 440, depth_m: 80 }
+      - { t: "-48-08-09T11:20", at: [22.34591, 39.37112], facing: 330, frontage_m: 440, depth_m: 80, state: moving }
+      - { t: "-48-08-09T12:15", at: [22.32777, 39.38717], facing: 345, frontage_m: 190, depth_m: 90, state: engaged, note: "In the noon heat, after hours of fighting, they storm the camp (3.95)." }
+      - { t: "-48-08-09T13:20", at: [22.32893, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+      - { t: "-48-08-09T15:44", at: [22.32893, 39.39015], facing: 345, frontage_m: 190, depth_m: 90 }
+      - { t: "-48-08-09T15:50", at: [22.32893, 39.39015], facing: 60, frontage_m: 150, depth_m: 250, state: moving, note: "Four legions go with Caesar by an easier way, to cut the enemy off (3.97). Which four is not told." }
+      - { t: "-48-08-09T17:15", at: [22.35600, 39.40800], facing: 60, frontage_m: 150, depth_m: 250 }
+      - { t: "-48-08-09T18:30", at: [22.35400, 39.44700], facing: 240, frontage_m: 450, depth_m: 90, state: formed, note: "They have marched four miles, and are drawn up across the way (3.97)." }
+      - { t: "-48-08-09T19:30", at: [22.35200, 39.44900], facing: 215, frontage_m: 360, depth_m: 60, state: formed, note: "Worn out, they still dig a line between the hill and the river in the dark, so that the enemy gets no water (3.97)." }
+      - { t: "-48-08-10T12:00", at: [22.35200, 39.44900], facing: 215, frontage_m: 360, depth_m: 60, state: formed }
+  - id: caesar-2
+    side: caesar
+    name: "Caesar's legions, between right and centre"
+    short: "Caesar's legions"
+    type: infantry
+    named: false
+    track:
+      - { t: "-48-08-08T17:00", at: [22.39737, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.39737, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:50", at: [22.35430, 39.36742], facing: 260, frontage_m: 540, depth_m: 80, state: formed }
+      - { t: "-48-08-09T09:58", at: [22.35430, 39.36742], facing: 260, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:03", at: [22.35052, 39.36690], facing: 260, frontage_m: 540, depth_m: 80, state: formed }
+      - { t: "-48-08-09T10:06", at: [22.35052, 39.36690], facing: 260, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:10", at: [22.34738, 39.36647], facing: 260, frontage_m: 540, depth_m: 80, state: engaged }
+      - { t: "-48-08-09T11:14", at: [22.34738, 39.36647], facing: 260, frontage_m: 540, depth_m: 80 }
+      - { t: "-48-08-09T11:20", at: [22.34698, 39.36642], facing: 330, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T12:15", at: [22.32998, 39.38717], facing: 345, frontage_m: 190, depth_m: 90, state: engaged }
+      - { t: "-48-08-09T13:20", at: [22.33068, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+      - { t: "-48-08-09T15:44", at: [22.33068, 39.39015], facing: 345, frontage_m: 190, depth_m: 90 }
+      - { t: "-48-08-09T15:50", at: [22.33068, 39.39015], facing: 60, frontage_m: 150, depth_m: 250, state: moving }
+      - { t: "-48-08-09T17:15", at: [22.35600, 39.40800], facing: 60, frontage_m: 150, depth_m: 250 }
+      - { t: "-48-08-09T18:30", at: [22.35330, 39.44781], facing: 240, frontage_m: 450, depth_m: 90, state: formed }
+      - { t: "-48-08-09T19:30", at: [22.34816, 39.44954], facing: 215, frontage_m: 360, depth_m: 60, state: formed }
+      - { t: "-48-08-10T12:00", at: [22.34816, 39.44954], facing: 215, frontage_m: 360, depth_m: 60, state: formed }
+  - id: caesar-3
+    side: caesar
+    name: "Caesar's legions, centre"
+    short: "Caesar's legions"
+    type: infantry
+    commander: calvinus
+    named: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.39900, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.39900, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:50", at: [22.35545, 39.36236], facing: 260, frontage_m: 540, depth_m: 80, state: formed, note: "In the centre, under Domitius Calvinus (3.89)." }
+      - { t: "-48-08-09T09:58", at: [22.35545, 39.36236], facing: 260, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:03", at: [22.35167, 39.36185], facing: 260, frontage_m: 540, depth_m: 80, state: formed, note: "Halfway they see that the enemy is not coming to meet them. They stop by themselves and get their breath back (3.93)." }
+      - { t: "-48-08-09T10:06", at: [22.35167, 39.36185], facing: 260, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:10", at: [22.34853, 39.36141], facing: 260, frontage_m: 540, depth_m: 80, state: engaged }
+      - { t: "-48-08-09T11:14", at: [22.34853, 39.36141], facing: 260, frontage_m: 540, depth_m: 80 }
+      - { t: "-48-08-09T11:20", at: [22.34813, 39.36136], facing: 330, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T12:15", at: [22.33219, 39.38717], facing: 345, frontage_m: 190, depth_m: 90, state: engaged }
+      - { t: "-48-08-09T13:20", at: [22.33242, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+      - { t: "-48-08-09T15:44", at: [22.33242, 39.39015], facing: 345, frontage_m: 190, depth_m: 90 }
+      - { t: "-48-08-09T15:50", at: [22.33242, 39.39015], facing: 60, frontage_m: 150, depth_m: 250, state: moving }
+      - { t: "-48-08-09T17:15", at: [22.35600, 39.40800], facing: 60, frontage_m: 150, depth_m: 250 }
+      - { t: "-48-08-09T18:30", at: [22.35260, 39.44862], facing: 240, frontage_m: 450, depth_m: 90, state: formed }
+      - { t: "-48-08-09T19:30", at: [22.34432, 39.45008], facing: 215, frontage_m: 360, depth_m: 60, state: formed }
+      - { t: "-48-08-10T12:00", at: [22.34432, 39.45008], facing: 215, frontage_m: 360, depth_m: 60, state: formed }
+  - id: caesar-4
+    side: caesar
+    name: "Caesar's legions, between centre and left"
+    short: "Caesar's legions"
+    type: infantry
+    named: false
+    track:
+      - { t: "-48-08-08T17:00", at: [22.40063, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.40063, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:50", at: [22.35660, 39.35730], facing: 260, frontage_m: 540, depth_m: 80, state: formed }
+      - { t: "-48-08-09T09:58", at: [22.35660, 39.35730], facing: 260, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:03", at: [22.35282, 39.35679], facing: 260, frontage_m: 540, depth_m: 80, state: formed }
+      - { t: "-48-08-09T10:06", at: [22.35282, 39.35679], facing: 260, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:10", at: [22.34968, 39.35636], facing: 260, frontage_m: 540, depth_m: 80, state: engaged }
+      - { t: "-48-08-09T11:14", at: [22.34968, 39.35636], facing: 260, frontage_m: 540, depth_m: 80 }
+      - { t: "-48-08-09T11:20", at: [22.34928, 39.35630], facing: 330, frontage_m: 540, depth_m: 80, state: moving }
+      - { t: "-48-08-09T12:15", at: [22.33439, 39.38717], facing: 345, frontage_m: 190, depth_m: 90, state: engaged }
+      - { t: "-48-08-09T13:20", at: [22.33416, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+      - { t: "-48-08-10T12:00", at: [22.33416, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+  - id: ninth-eighth
+    side: caesar
+    name: "Ninth and Eighth legions"
+    short: "Ninth and Eighth"
+    type: infantry
+    commander: antony
+    named: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.40225, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.40225, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:50", at: [22.35773, 39.35233], facing: 260, frontage_m: 500, depth_m: 80, state: formed, note: "On the left. Both have lost so many men at Dyrrhachium that together they make almost one legion (3.89)." }
+      - { t: "-48-08-09T09:58", at: [22.35773, 39.35233], facing: 260, frontage_m: 500, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:03", at: [22.35395, 39.35182], facing: 260, frontage_m: 500, depth_m: 80, state: formed }
+      - { t: "-48-08-09T10:06", at: [22.35395, 39.35182], facing: 260, frontage_m: 500, depth_m: 80, state: moving }
+      - { t: "-48-08-09T10:10", at: [22.35081, 39.35138], facing: 260, frontage_m: 500, depth_m: 80, state: engaged }
+      - { t: "-48-08-09T11:14", at: [22.35081, 39.35138], facing: 260, frontage_m: 500, depth_m: 80 }
+      - { t: "-48-08-09T11:20", at: [22.35041, 39.35133], facing: 330, frontage_m: 500, depth_m: 80, state: moving }
+      - { t: "-48-08-09T12:15", at: [22.33660, 39.38717], facing: 345, frontage_m: 190, depth_m: 90, state: engaged }
+      - { t: "-48-08-09T13:20", at: [22.33591, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+      - { t: "-48-08-10T12:00", at: [22.33591, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+  - id: third-line
+    side: caesar
+    name: "Caesar's third line"
+    short: "Third line"
+    type: infantry
+    named: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.39970, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.39970, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:50", at: [22.35824, 39.36201], facing: 260, frontage_m: 2300, depth_m: 40, state: formed, note: "Behind the others, with orders not to move until Caesar gives the sign with a flag (3.89)." }
+      - { t: "-48-08-09T11:05", at: [22.35824, 39.36201], facing: 260, frontage_m: 2300, depth_m: 40, state: moving, note: "Now they come up, fresh, in place of the tired men (3.94)." }
+      - { t: "-48-08-09T11:15", at: [22.34897, 39.36074], facing: 260, frontage_m: 2300, depth_m: 40, state: engaged }
+      - { t: "-48-08-09T11:30", at: [22.34829, 39.36065], facing: 260, frontage_m: 1500, depth_m: 40, state: formed }
+      - { t: "-48-08-09T16:00", at: [22.34829, 39.36065], facing: 260, frontage_m: 1500, depth_m: 40, state: formed, note: "Some of the legions go back to Caesar's own camp (3.97). That it was these is a guess." }
+      - { t: "-48-08-09T16:05", at: [22.34829, 39.36065], facing: 80, frontage_m: 200, depth_m: 300, state: moving }
+      - { t: "-48-08-09T18:00", at: [22.39900, 39.36936], facing: 260, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: "-48-08-10T12:00", at: [22.39900, 39.36936], facing: 260, frontage_m: 300, depth_m: 200, state: formed }
+  - id: fourth-line
+    side: caesar
+    name: "Fourth line, six cohorts"
+    short: "Fourth line"
+    type: infantry
+    strength: 3000
+    named: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.40283, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.40283, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:50", at: [22.35489, 39.37519], facing: 260, frontage_m: 420, depth_m: 60, state: formed, note: "Taken out of the third line and set behind the right wing where the enemy cannot see them. Caesar tells them that the day depends on them (3.89). Plutarch and Appian give them 3,000 men." }
+      - { t: "-48-08-09T10:32", at: [22.35489, 39.37519], facing: 260, frontage_m: 420, depth_m: 60 }
+      - { t: "-48-08-09T10:38", at: [22.35489, 39.37519], facing: 300, frontage_m: 420, depth_m: 60, state: moving, note: "At Caesar's sign they run forward (3.93). Plutarch has them thrust at the riders' faces, as he told them to (Caesar 45)." }
+      - { t: "-48-08-09T10:42", at: [22.35334, 39.37681], facing: 330, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "-48-08-09T10:47", at: [22.35308, 39.37696], facing: 330, frontage_m: 500, depth_m: 60, state: moving }
+      - { t: "-48-08-09T10:55", at: [22.34869, 39.37809], facing: 290, frontage_m: 500, depth_m: 60, state: engaged, note: "Against the archers and slingers (3.93)." }
+      - { t: "-48-08-09T11:02", at: [22.34740, 39.37700], facing: 240, frontage_m: 500, depth_m: 60, state: moving }
+      - { t: "-48-08-09T11:10", at: [22.34383, 39.37404], facing: 190, frontage_m: 450, depth_m: 60, state: engaged, note: "Round the end of Pompey's line and into its back (3.93)." }
+      - { t: "-48-08-09T11:30", at: [22.34316, 39.37230], facing: 330, frontage_m: 450, depth_m: 60, state: moving }
+      - { t: "-48-08-09T12:15", at: [22.33881, 39.38717], facing: 345, frontage_m: 190, depth_m: 90, state: engaged }
+      - { t: "-48-08-09T13:20", at: [22.33765, 39.39015], facing: 345, frontage_m: 190, depth_m: 90, state: formed }
+      - { t: "-48-08-09T15:44", at: [22.33765, 39.39015], facing: 345, frontage_m: 190, depth_m: 90 }
+      - { t: "-48-08-09T15:50", at: [22.33765, 39.39015], facing: 60, frontage_m: 150, depth_m: 250, state: moving }
+      - { t: "-48-08-09T17:15", at: [22.35600, 39.40800], facing: 60, frontage_m: 150, depth_m: 250 }
+      - { t: "-48-08-09T18:30", at: [22.35191, 39.44943], facing: 240, frontage_m: 450, depth_m: 90, state: formed }
+      - { t: "-48-08-09T19:30", at: [22.34048, 39.45062], facing: 215, frontage_m: 360, depth_m: 60, state: formed }
+      - { t: "-48-08-10T12:00", at: [22.34048, 39.45062], facing: 215, frontage_m: 360, depth_m: 60, state: formed }
+  - id: caesar-horse
+    side: caesar
+    name: "Caesar's horsemen"
+    short: "Caesar's horse"
+    type: cavalry
+    strength: 1000
+    named: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.39517, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: formed }
+      - { t: "-48-08-09T06:30", at: [22.39517, 39.36936], facing: 260, frontage_m: 150, depth_m: 120, state: moving }
+      - { t: "-48-08-09T08:50", at: [22.35231, 39.37722], facing: 260, frontage_m: 520, depth_m: 60, state: formed, note: "A thousand against seven (3.84). Light foot soldiers fight among them (3.84)." }
+      - { t: "-48-08-09T10:25", at: [22.35231, 39.37722], facing: 260, frontage_m: 520, depth_m: 60, state: engaged, note: "They cannot hold the charge and draw back step by step (3.93)." }
+      - { t: "-48-08-09T10:36", at: [22.35521, 39.37899], facing: 260, frontage_m: 520, depth_m: 60, state: moving }
+      - { t: "-48-08-09T10:42", at: [22.35602, 39.37955], facing: 260, frontage_m: 520, depth_m: 60, state: formed }
+      - { t: "-48-08-09T10:55", at: [22.35602, 39.37955], facing: 350, frontage_m: 520, depth_m: 60, state: moving }
+      - { t: "-48-08-09T12:30", at: [22.34800, 39.40300], facing: 300, frontage_m: 520, depth_m: 60, state: moving }
+      - { t: "-48-08-09T14:00", at: [22.32600, 39.40500], facing: 300, frontage_m: 520, depth_m: 60, state: engaged, note: "They hunt those who flee from the camp to the hills (3.99)." }
+      - { t: "-48-08-09T15:30", at: [22.33000, 39.40200], facing: 300, frontage_m: 520, depth_m: 60, state: formed }
+      - { t: "-48-08-09T16:10", at: [22.33000, 39.40200], facing: 300, frontage_m: 520, depth_m: 60, state: moving }
+      - { t: "-48-08-09T19:00", at: [22.36000, 39.45200], facing: 200, frontage_m: 520, depth_m: 60, state: formed }
+      - { t: "-48-08-10T10:00", at: [22.36000, 39.45200], facing: 200, frontage_m: 520, depth_m: 60, state: moving }
+      - { t: "-48-08-10T12:00", at: [22.37900, 39.48300], facing: 200, frontage_m: 520, depth_m: 60, state: gone }
+  - id: caesar-camp
+    side: caesar
+    name: "Seven cohorts in Caesar's camp"
+    short: "Camp guards"
+    type: infantry
+    track:
+      - { t: "-48-08-08T17:00", at: [22.40074, 39.36738], facing: 260, frontage_m: 300, depth_m: 60, state: formed, note: "Seven cohorts guard the camp (3.89). Appian has 2,000 of the oldest men (2.75)." }
+      - { t: "-48-08-10T12:00", at: [22.40074, 39.36738], facing: 260, frontage_m: 300, depth_m: 60, state: formed }
+people:
+  - id: caesar
+    name: "Julius Caesar"
+    role: "He refused to give up his army, and has been at war with Pompey and most of the Senate for a year and a half. Our fullest account is his own."
+    side: caesar
+    commander: julius-caesar
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.39900, 39.36900] }
+      - { t: "-48-08-09T06:30", at: [22.39900, 39.36900] }
+      - { t: "-48-08-09T08:50", at: [22.35415, 39.37225] }
+      - { t: "-48-08-09T11:00", at: [22.35415, 39.37225] }
+      - { t: "-48-08-09T11:30", at: [22.34797, 39.36930] }
+      - { t: "-48-08-09T12:15", at: [22.33184, 39.38645] }
+      - { t: "-48-08-09T13:30", at: [22.33300, 39.39096] }
+      - { t: "-48-08-09T15:50", at: [22.33300, 39.39096] }
+      - { t: "-48-08-09T17:15", at: [22.35550, 39.40800] }
+      - { t: "-48-08-09T18:30", at: [22.35600, 39.44600] }
+      - { t: "-48-08-10T10:00", at: [22.35600, 39.44600] }
+      - { t: "-48-08-10T12:00", at: [22.37900, 39.48300] }
+    events:
+      - { t: "-48-08-09T06:45", kind: command, text: "His scouts bring word that Pompey's men are coming down. He calls off the march and has a purple tunic hung before his tent, the sign for battle (Plutarch, Pompey 68)." }
+      - { t: "-48-08-09T09:10", kind: command, text: "He sees the mass of horsemen facing his right and takes six cohorts from the third line to meet them (3.89)." }
+      - { t: "-48-08-09T11:30", kind: command, text: "He sends heralds along the ranks: spare your countrymen (Appian 2.80)." }
+      - { t: "-48-08-09T13:30", kind: action, text: "'They would have it so,' he says at the sight of the dead, as Asinius Pollio remembers it (Plutarch, Caesar 46)." }
+      - { t: "-48-08-10T06:00", kind: command, text: "He tells the prisoners to stand up, and his soldiers not to hurt or rob them (3.98)." }
+      - { t: "-48-08-10T12:00", kind: leaves, text: "He rides on to Larisa." }
+    later: "He reached Egypt just after Pompey had been killed there (Plutarch, Caesar 48). Four years later he was murdered himself."
+  - id: pompey
+    name: "Pompey the Great"
+    role: "The commander of the Senate's army. He would rather have gone on starving Caesar out, but the senators in his camp pressed him to fight (Plutarch, Pompey 67-68)."
+    side: pompey
+    commander: pompey
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33300, 39.39150] }
+      - { t: "-48-08-09T06:30", at: [22.33300, 39.39150] }
+      - { t: "-48-08-09T08:30", at: [22.34395, 39.37040] }
+      - { t: "-48-08-09T10:55", at: [22.34395, 39.37040] }
+      - { t: "-48-08-09T11:40", at: [22.33370, 39.39204] }
+      - { t: "-48-08-09T13:10", at: [22.33370, 39.39204] }
+      - { t: "-48-08-09T13:20", at: [22.33068, 39.39583] }
+      - { t: "-48-08-09T15:00", at: [22.28500, 39.42500] }
+      - { t: "-48-08-09T16:00", at: [22.28400, 39.48800] }
+    events:
+      - { t: "-48-08-09T09:20", kind: command, text: "He tells his men to stand still and take the charge where they are (3.92)." }
+      - { t: "-48-08-09T10:55", kind: action, text: "He sees his horsemen in flight, leaves the line and rides to the camp (3.94)." }
+      - { t: "-48-08-09T13:10", kind: action, text: "'What, even to my quarters?' He takes off his general's dress and rides out by the rear gate (Plutarch, Caesar 45; 3.96)." }
+      - { t: "-48-08-09T16:00", kind: leaves, text: "With a few companions, for Larisa and the sea." }
+    later: "He crossed to Egypt to ask the young king Ptolemy for help. The king's men had him stabbed as he came ashore on 28 September 48 BCE."
+  - id: labienus
+    name: "Titus Labienus"
+    role: "Commander of Pompey's horsemen (Plutarch, Pompey 68). He was Caesar's best officer in Gaul, at Alesia too, and left him when the war began."
+    side: pompey
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", with: pompey-horse-1 }
+      - { t: "-48-08-09T18:00", with: pompey-horse-1 }
+    events:
+      - { t: "-48-08-09T06:15", kind: action, text: "He has sworn not to come back to camp unless they win (3.87)." }
+      - { t: "-48-08-09T18:00", kind: leaves }
+    later: "He fought on against Caesar in Africa."
+  - id: scipio
+    name: "Metellus Scipio"
+    role: "Pompey's father-in-law. He commands the centre (3.88)."
+    side: pompey
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", with: syrian-legions }
+      - { t: "-48-08-09T13:30", with: syrian-legions }
+    events:
+      - { t: "-48-08-09T13:30", kind: leaves }
+    later: "He led the war in Africa and killed himself after the defeat at Thapsus in 46 BCE."
+  - id: domitius
+    name: "Lucius Domitius Ahenobarbus"
+    role: "He commands Pompey's left wing in Plutarch and Appian. Caesar had spared him the year before (Plutarch, Caesar 34)."
+    side: pompey
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", with: first-third }
+      - { t: "-48-08-09T13:20", with: first-third }
+      - { t: "-48-08-09T14:00", at: [22.32450, 39.40450] }
+      - { t: "-48-08-10T12:00", at: [22.32450, 39.40450] }
+    events:
+      - { t: "-48-08-09T14:00", kind: killed, text: "He is on his way from the camp to the hills. His strength fails him, and horsemen kill him (3.99)." }
+  - id: lentulus
+    name: "Lucius Cornelius Lentulus"
+    role: "He was consul the year before. Appian gives him the right wing (2.76). Plutarch puts Pompey himself there."
+    side: pompey
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", with: cilician-spanish }
+      - { t: "-48-08-09T13:20", with: cilician-spanish }
+      - { t: "-48-08-09T15:30", at: [22.28500, 39.42500] }
+    events:
+      - { t: "-48-08-09T15:30", kind: leaves }
+    later: "He followed Pompey to Egypt, was arrested by the king and killed in prison (3.104)."
+  - id: brutus
+    name: "Marcus Junius Brutus"
+    role: "A young nobleman on Pompey's side."
+    side: pompey
+    track:
+      - { t: "-48-08-08T17:00", at: [22.33009, 39.39150] }
+      - { t: "-48-08-09T13:00", at: [22.33009, 39.39150] }
+      - { t: "-48-08-09T13:30", at: [22.32812, 39.39375] }
+      - { t: "-48-08-10T08:00", at: [22.32812, 39.39375] }
+    events:
+      - { t: "-48-08-09T17:00", kind: action, text: "Caesar has been worried because nobody could find him. He is glad to see him unhurt, and pardons him (Plutarch, Caesar 46). When he was found is a guess." }
+      - { t: "-48-08-10T08:00", kind: leaves }
+    later: "He was one of those who murdered Caesar on 15 March 44 BCE."
+  - id: crastinus
+    name: "Gaius Crastinus"
+    role: "A veteran. The year before he was first centurion of the Tenth Legion (3.91)."
+    side: caesar
+    track:
+      - { t: "-48-08-08T17:00", with: tenth }
+      - { t: "-48-08-09T09:57", at: [22.35305, 39.37238] }
+      - { t: "-48-08-09T10:08", at: [22.34608, 39.37142] }
+      - { t: "-48-08-10T12:00", at: [22.34608, 39.37142] }
+    events:
+      - { t: "-48-08-09T09:57", kind: action, text: "'Today, General, I will give you occasion to thank me alive or dead.' He is the first to run, with some 120 volunteers behind him (3.91)." }
+      - { t: "-48-08-09T10:20", kind: killed, text: "Killed by a sword thrust in the face (3.99)." }
+    later: "Caesar had a tomb of his own built for him, beside the common grave (Appian 2.82)."
+  - id: antony
+    name: "Mark Antony"
+    role: "He commands Caesar's left wing (3.89)."
+    side: caesar
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", with: ninth-eighth }
+      - { t: "-48-08-10T12:00", with: ninth-eighth }
+    later: "Seventeen years later he lost the last of these wars himself, at Actium."
+  - id: calvinus
+    name: "Gnaeus Domitius Calvinus"
+    role: "He commands Caesar's centre (3.89)."
+    side: caesar
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", with: caesar-3 }
+      - { t: "-48-08-10T12:00", with: caesar-3 }
+  - id: sulla
+    name: "Publius Sulla"
+    role: "He commands Caesar's right wing (3.89)."
+    side: caesar
+    mounted: true
+    track:
+      - { t: "-48-08-08T17:00", with: tenth }
+      - { t: "-48-08-09T15:45", with: tenth }
+      - { t: "-48-08-09T15:55", at: [22.33300, 39.38970] }
+      - { t: "-48-08-10T12:00", at: [22.33300, 39.38970] }
+places:
+  - { name: "Pharsalus", at: [22.38500, 39.29500], text: "The town that gave the battle its name. Kromayer put the fighting between it and the river." }
+  - { name: "Ktouri", at: [22.28350, 39.36450], text: "A hill that F. L. Lucas took for Old Pharsalus. In his plan the battle is north-west of here." }
+  - { name: "Krini", at: [22.35300, 39.38400], text: "Village of today. Morgan looks for Old Pharsalus on the hill east of it." }
+moments:
+  - t: "-48-08-08T17:00"
+    title: "Two Roman armies"
+    body:
+      - "Caesar has crossed the Rubicon, and Rome is at war with itself. A month ago Pompey beat him at Dyrrhachium on the Adriatic coast. Caesar marched into Thessaly, where the corn is nearly ripe, to feed his men (3.81). On the way he let them plunder the Greek town of Gomphi, which had shut its gates on him (3.80)."
+      - "Pompey has followed. His camp is on a hill and he can wait. The senators around him cannot. They already quarrel over who will get Caesar's offices, and send people to Rome to rent houses (Plutarch, Caesar 42)."
+    facts: [["Pompey", "about 45,000 on foot, 7,000 horsemen"], ["Caesar", "about 22,000 on foot, 1,000 horsemen"]]
+    doubt: "Where the battle was fought is disputed. The map follows John Morgan, who in 1983 put it north of the river Enipeus. Others look for it south of the river, just outside Pharsalus. The notes say more. The numbers are Caesar's own."
+    view: { center: [22.36400, 39.38300], size_km: [12, 8.5] }
+  - t: "-48-08-09T06:30"
+    title: "The march is called off"
+    body:
+      - "Caesar has offered battle day after day, and Pompey has always stayed close to his hill. This morning Caesar gives up. The tents come down, and the army is to move to a place with more food (3.85)."
+      - "Then he sees that Pompey's men have come farther out from their camp than usual. 'We must put off our march,' he says, and turns his men round (3.85)."
+  - t: "-48-08-09T09:15"
+    title: "The lines"
+    body:
+      - "Pompey has a river with steep banks on his right. That lets him mass nearly all his horsemen, archers and slingers on his left. They are to ride round Caesar's army and break it from behind before the foot soldiers even meet (3.86, 3.88)."
+      - "Caesar sees it. He takes six cohorts from his third line and hides them behind his right wing, as a fourth. The day's victory, he tells them, depends on them (3.89)."
+    facts: [["Pompey's line", "110 cohorts"], ["Caesar's line", "80 cohorts"]]
+    doubt: "The writers do not agree on who commanded where on Pompey's side. Caesar has Pompey himself on the left. Plutarch and Appian put Domitius there, and Plutarch has Pompey on the right."
+    view: { center: [22.34969, 39.36954], size_km: [7.4, 5.4] }
+  - t: "-48-08-09T09:45"
+    title: "Countrymen"
+    body:
+      - "On both sides stand Romans and Italians, with the same weapons and the same language. Appian and Dio, who wrote long afterwards, let them stand for a time in silence with bowed heads, and some weep (Appian 2.77; Dio 41.58)."
+      - "Dio imagines what comes next. Men will know each other, call each other by name, and give those who kill them messages to take home (41.59)."
+      - "Behind Pompey's line wait men from Greece, Thrace, Asia, Syria and many other places, sent by their kings and cities. It is not their quarrel."
+    doubt: "Caesar says nothing of any hesitation. He writes that his soldiers were burning to fight (3.90)."
+  - t: "-48-08-09T09:58"
+    title: "The charge that stopped halfway"
+    body:
+      - "A veteran called Crastinus runs out first, with 120 volunteers. 'This one battle alone remains,' he tells them (3.91). Caesar's whole line follows with javelins raised."
+      - "Pompey has told his men to stand still, so that the enemy will arrive out of breath. But Caesar's soldiers have done this many times. Halfway they stop without an order, rest a moment and then run on. The lines meet, and both draw their swords (3.92-93)."
+  - t: "-48-08-09T10:25"
+    title: "Seven thousand horsemen"
+    body:
+      - "Now Pompey's horsemen charge all together, and the archers run after them. Caesar's thousand riders are pushed back. The squadrons begin to swing round the end of his line (3.93)."
+    view: { center: [22.34912, 39.37724], size_km: [4.8, 3.6] }
+  - t: "-48-08-09T10:39"
+    title: "The fourth line"
+    body:
+      - "Caesar gives the sign. The six hidden cohorts run straight at the horsemen, who turn at once and flee to the highest hills. The archers and slingers are left with nobody to cover them, and are killed (3.93)."
+      - "Plutarch says that Caesar had told his men to thrust at the riders' faces, because these young nobles would fear for their looks (Caesar 45). Caesar does not write that."
+  - t: "-48-08-09T11:08"
+    title: "The line breaks"
+    body:
+      - "The six cohorts go on round the end of Pompey's line and attack it from behind. In front Caesar sends in his third line, which has not fought yet. Pompey's men cannot stand this and run (3.93-94)."
+      - "Pompey has already gone. When he saw his horsemen flee he rode to his tent without a word (3.94; Plutarch, Caesar 45). In Appian, Caesar's heralds now call out to spare fellow Romans and strike only the foreign allies, and many of these are killed (2.80)."
+    view: { center: [22.34969, 39.36954], size_km: [7.4, 5.4] }
+  - t: "-48-08-09T12:15"
+    title: "The camp"
+    body:
+      - "It is noon and very hot, but Caesar drives his tired men on to storm the camp. The guards defend it, the Thracians and other allies hardest of all (3.95)."
+      - "Inside they find tables laid with silver, floors of fresh turf and tents hung with ivy (3.96). Asinius Pollio, one of Caesar's officers, says that most of the dead of this day were servants, killed when the camp was taken (Plutarch, Caesar 46). Nobody wrote down their names."
+      - "Pompey takes off his general's dress and gallops out by the rear gate (3.96)."
+    doubt: "Caesar claims 15,000 of the enemy dead. Pollio, who was there, counted 6,000 soldiers. Neither says how many servants and allies died, and Appian writes that no number was reported for the allies (2.82)."
+    view: { center: [22.33300, 39.39285], size_km: [4.4, 3.3] }
+  - t: "-48-08-09T14:20"
+    title: "Hills without water"
+    body:
+      - "Thousands have fled from the camp up the hills behind it. There is no water there, so they move on along the ridges towards Larisa. Caesar begs his men not to stop and plunder. He leaves some legions behind, and with four he takes an easier way to cut them off (3.97)."
+    doubt: "Which hills these were depends on where the battle was. Here they are those behind Morgan's site, and the ways are guesses."
+    view: { center: [22.33000, 39.40900], size_km: [7.6, 5.6] }
+  - t: "-48-08-09T19:00"
+    title: "Cut off from the river"
+    body:
+      - "After four miles Caesar draws up his men across the way. The others stop on a hill with a river at its foot. It is getting dark and his soldiers have fought and marched since morning, but they dig a line between the hill and the water (3.97)."
+      - "Those on the hill send people to ask for terms. A few senators slip away in the night (3.97)."
+    view: { center: [22.34400, 39.44700], size_km: [4.6, 3.4] }
+  - t: "-48-08-10T05:30"
+    title: "Pardon"
+    body:
+      - "At daybreak they come down and throw away their weapons. They fall to the ground in tears. Caesar tells them to get up, promises them their lives, and forbids his men to hurt or rob anybody (3.98)."
+      - "Many are taken into his army. Brutus is pardoned too (Plutarch, Caesar 46). Dio adds a darker note. Caesar had those senators and knights killed whom he had spared once before, except for some whose friends asked for their lives (41.62)."
+    facts: [["Caesar's dead, by his own count", "200 soldiers and 30 centurions"], ["Appian knows of others who say", "1,200"], ["Surrendered", "more than 24,000 (Caesar)"]]
+  - t: "-48-08-10T10:00"
+    title: "After Pharsalus"
+    body:
+      - "Caesar rides on to Larisa the same day (3.98). Pompey has passed through it in the night and gone on to the sea, where a grain ship takes him aboard (3.96). He sails to Egypt to ask for help, and is killed as he goes ashore."
+      - "The war goes on for three more years in Egypt, Africa and Spain. Caesar gives the Thessalians, on whose fields it was fought, their freedom (Plutarch, Caesar 48)."
+    view: { center: [22.36400, 39.38300], size_km: [12, 8.5] }
+notes:
+  - "Numbers in brackets without a name are chapters of Caesar's Civil Wars. He won, and he wrote to justify himself. Appian, Plutarch and Dio wrote one to three centuries later. Appian and Plutarch both used Asinius Pollio, who was at the battle and whose history is lost."
+  - "The place is not known. Four ancient writers call it Old Pharsalus, and nobody is sure where that was. The map follows John Morgan (1983): Pompey's camp near the village of Avra, Old Pharsalus near Krini, and the battle between there and the river. Only the summary in Wikipedia was at hand, not his article."
+  - "Appian puts the armies between the town of Pharsalus and the Enipeus (2.75), which is south of the river. Johannes Kromayer drew the battle there. Georg Veith, who made the atlas with him, saw the ground in 1923 and found the north bank possible too. He wrote that full certainty cannot be had."
+  - "The date is that of the Roman calendar, which ran ahead of the seasons. Caesar writes that the crops were nearly ripe (3.81)."
+  - "Caesar gives noon for the storming of the camp and nightfall for the last march. All other hours are estimates, as are the camps, the length of the lines and the ways of those who fled."
+sources:
+  - { title: "Caesar, The Civil Wars 3.80-85, trans. A. G. Peskett (Loeb, 1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Civil_Wars/3C*.html" }
+  - { title: "Caesar, The Civil Wars 3.86-104, trans. A. G. Peskett (Loeb, 1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Civil_Wars/3D*.html" }
+  - { title: "Appian, The Civil Wars 2.64-82, trans. H. White (Loeb, 1913), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/2*.html" }
+  - { title: "Plutarch, Life of Caesar 34, 42-48, trans. B. Perrin (Loeb, 1919), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html" }
+  - { title: "Plutarch, Life of Pompey 67-73, trans. B. Perrin (Loeb, 1917), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Pompey*.html" }
+  - { title: "Cassius Dio, Roman History 41.58-62, trans. E. Cary (Loeb, 1916), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/41*.html" }
+  - { title: "Frontinus, Stratagems 2.3.22, trans. C. E. Bennett (Loeb, 1925), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/Strategemata/2*.html" }
+  - { title: "J. Kromayer and G. Veith, Schlachten-Atlas zur antiken Kriegsgeschichte, Römische Abteilung 4 (1924), sheet 20", url: "https://digi.ub.uni-heidelberg.de/diglit/kromayer1924lfg3" }
+  - { title: "Battle of Pharsalus (Wikipedia), for the dispute about the site and Morgan's proposal", url: "https://en.wikipedia.org/wiki/Battle_of_Pharsalus" }

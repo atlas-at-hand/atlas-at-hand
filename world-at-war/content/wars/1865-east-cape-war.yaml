@@ -2,7 +2,7 @@ id: east-cape-war
 name: East Cape War
 start: "1865-03-02"
 end: "1866-10"
-tier: C
+tier: B
 summary: "A series of campaigns in 1865–1866 on the East Coast and in the Bay of Plenty and Hawke’s Bay, as the Pai Mārire faith spread from Taranaki. At Ōpōtiki on 2 March 1865 Pai Mārire followers led by Kereopa Te Rau killed the missionary Carl Völkner, whom they suspected of spying for the government, and in July the interpreter James Fulloon was killed at Whakatāne; colonial forces landed at Ōpōtiki in September. Among Ngāti Porou the faith split the iwi, and loyal leaders such as Rāpata Wahawaha and Mōkena Kōhere fought the Pai Mārire pā at Pukemaire and Hungahunga-toroa. In November 1865 colonial troops and kūpapa besieged Waerenga-a-Hika near Tūranga (Gisborne), where over 100 defenders died and about 400 surrendered; many, Te Kooti among them, were sent without trial to the Chatham Islands. The attack on Ōmarunui, near Napier, in October 1866 ended the campaigns. Land at Ōpōtiki and Tūranga was confiscated, and the Crown apologised to the affected iwi in later settlements."
 countries: [nz]
 sides:
@@ -20,6 +20,8 @@ sides:
     success: Colonial and allied success
 notes:
   - "The Waitangi Tribunal estimated in 2004 that the wars and imprisonment of 1865–1869 cost Rongowhakaata and neighbouring iwi a very high share of their adult men; the Crown apologised in its settlements with Te Whakatōhea, Rongowhakaata and others."
+  - "Colonial officers and newspapers wrote most of the reports, and often counted Māori dead by guess. The iwi’s side was heard by the Waitangi Tribunal, and lives on in songs such as Tuirina Wehi’s “Waerenga-a-Hika”. Within Ngāti Porou the war is also remembered as a war between relatives."
+  - "Walter Gudgeon wrote in 1879 that Rāpata Wahawaha shot prisoners of his own hapū at Pukepapa. Monty Soutar, a historian of Ngāti Porou, found nothing in the records of the time to support it."
 sources:
   - title: East Cape War (Wikipedia)
     url: https://en.wikipedia.org/wiki/East_Cape_War
@@ -27,3 +29,169 @@ sources:
     url: https://en.wikipedia.org/wiki/Carl_V%C3%B6lkner
   - title: Pai Mārire (Wikipedia)
     url: https://en.wikipedia.org/wiki/Pai_M%C4%81rire
+  - title: Rāpata Wahawaha (Wikipedia)
+    url: https://en.wikipedia.org/wiki/R%C4%81pata_Wahawaha
+  - title: Te Whakatōhea (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Whakat%C5%8Dhea
+steps:
+  - title: Ōpōtiki and the death of Völkner
+    date: "March – October 1865"
+    when: "1865-03-02"
+    borders: "1865-03-02"
+    countries: [nz]
+    view: {center: [177.220, -37.998], size: [59, 46]}
+    body:
+      - "Te Ua Haumēne of Taranaki sent two men, Patara and Kereopa Te Rau, to carry Pai Mārire to the east coast in peace. Kereopa had lost his family in the British attack on Rangiaowhia in 1864 and held missionaries to blame. At Ōpōtiki many of Te Whakatōhea took up the new faith. They believed that their own missionary, Carl Völkner, was spying for the government. He came back against their warning and was hanged on 2 March 1865."
+      - "In July followers of the faith killed the government’s interpreter James Fulloon at Whakatāne. The government declared martial law and landed about 500 men at Ōpōtiki on 7 and 8 September. They fought Te Whakatōhea at Te Tarata on 4 October and drove them into the Waioeka gorge. Soldiers looted and burned, made the church a fort, and stayed."
+    facts:
+      - [Government force, "About 500 men, landed 7–8 September 1865"]
+      - [Te Tarata, "4 October 1865; about 35 Māori and 3 of the colonial force killed"]
+    markers:
+      - kind: event
+        side: pm
+        name: Ōpōtiki
+        date: "2 March 1865"
+        text: "Carl Völkner was hanged near his church. The colonial force made the church a fort in September."
+        lonlat: [177.287, -38.005]
+        lp: t
+      - kind: event
+        side: pm
+        name: Whakatāne
+        date: "22 July 1865"
+        text: "James Fulloon and two of a ship’s crew were killed."
+        lonlat: [176.99, -37.955]
+        lp: t
+      - kind: battle
+        side: cr
+        name: Te Tarata (approximate)
+        date: "4 October 1865"
+        text: "A new pā of Te Whakatōhea. Its people broke out after dark through the ring around them."
+        lonlat: [177.3, -38.06]
+        lp: r
+      - kind: event
+        side: pm
+        name: Waimana
+        date: "20 October 1865"
+        text: "A raid up this valley missed Kereopa and killed people he was travelling with."
+        lonlat: [177.08, -38.145]
+        lp: l
+    arrows:
+      - side: cr
+        phase: 1
+        label: Landing, September
+        via: [[177.45, -37.85], [177.36, -37.93], [177.297, -37.985]]
+      - side: cr
+        phase: 2
+        label: Up the valley
+        via: [[177.288, -38.015], [177.293, -38.04], [177.299, -38.055]]
+  - title: Ngāti Porou against Ngāti Porou
+    date: "June – November 1865"
+    when: "1865-11-22"
+    borders: "1865-11-22"
+    countries: [nz]
+    view: {center: [178.270, -38.120], size: [100, 180]}
+    body:
+      - "Pai Mārire split Ngāti Porou in two. Chiefs such as Mōkena Kōhere feared that the government would take the land if their people joined it, and asked for guns and soldiers. From June to October relatives fought each other in the Waiapu valley. Rāpata Wahawaha led one side’s war parties. At Hungahungatoroa in October about 500 people of the other side gave up when they were promised their lives."
+      - "The last stand was farther south, near Tūranga, today’s Gisborne. Hundreds of men, women and children had taken shelter at Waerenga-a-Hika. The government sent an ultimatum and then laid siege from 16 to 22 November with some 200 settlers and 300 Māori. On the 19th a body of defenders came out and was shot down. The commander wrote that they carried a white flag, which he took for a trick. After a cannon fired twice, about 400 people surrendered."
+    facts:
+      - [Waerenga-a-Hika, "16–22 November 1865; more than 100 defenders and 11 besiegers killed"]
+      - [Prisoners, "About 400; many shipped to the Chatham Islands without trial"]
+    markers:
+      - kind: battle
+        side: cr
+        name: Pukemaire (approximate)
+        date: "3 – 8 October 1865"
+        text: "Main Pai Mārire pā in the Waiapu valley, left empty after an attack in heavy rain."
+        lonlat: [178.4, -37.8]
+        lp: r
+      - kind: taken
+        side: cr
+        name: Hungahungatoroa (approximate)
+        date: "October 1865"
+        text: "About 20 people were killed and some 500 gave up. They had to swear loyalty to the Queen."
+        lonlat: [178.28, -37.67]
+        lp: l
+      - kind: battle
+        side: cr
+        name: Tokomaru Bay
+        date: "August 1865"
+        text: "Hēnare Pōtae and Rāpata Wahawaha took two Pai Mārire pā near here."
+        lonlat: [178.3, -38.133]
+        lp: r
+      - kind: siege
+        side: cr
+        name: Waerenga-a-Hika
+        date: "16 – 22 November 1865"
+        text: "A fortified village beside a mission station. It fell after a week."
+        lonlat: [177.92, -38.6]
+        lp: l
+    arrows:
+      - side: cr
+        phase: 1
+        label: Colonial troops, July
+        via: [[178.62, -37.55], [178.6, -37.7], [178.49, -37.785]]
+      - side: cr
+        phase: 2
+        label: To Tūranga, November
+        via: [[178.52, -37.85], [178.5, -38.2], [178.3, -38.6], [178.03, -38.69]]
+  - title: Waikaremoana and Ōmarunui
+    date: "December 1865 – October 1866"
+    when: "1866-10-12"
+    borders: "1866-10-12"
+    countries: [nz]
+    view: {center: [176.995, -39.169], size: [99, 110]}
+    body:
+      - "Some of the defeated went inland to Lake Waikaremoana. A force of 520, most of them Ngāti Kahungunu and Ngāti Porou, followed in January 1866 and beat them at Onepoto by the lake. They burned at least ten villages. After the fight Rāpata Wahawaha shot four captured chiefs."
+      - "In September about 100 people of Ngāti Hineuru and others came down towards Napier. The government’s agent, Donald McLean, had invited their chiefs to talk about peace, and they wrote to him that they wished to meet. McLean saw a threat. At dawn on 12 October some 180 settlers and 200 Māori surrounded the village of Ōmarunui, where the party was staying. They gave it an hour to surrender and opened fire. A second group was ambushed at Pētane the same day."
+    facts:
+      - [Onepoto, "January 1866; 25 to 60 Pai Mārire people and 14 of the government’s force killed"]
+      - [Ōmarunui and Pētane, "12 October 1866; about 31 and 12 of Ngāti Hineuru’s party killed, 2 of the government’s force"]
+    markers:
+      - kind: battle
+        side: cr
+        name: Onepoto
+        date: "January 1866"
+        text: "An ambush above the lake that turned into a defeat for those who had laid it."
+        lonlat: [177.12, -38.8]
+        lp: t
+      - kind: battle
+        side: cr
+        name: Ōmarunui
+        date: "12 October 1866"
+        text: "A village without walls, attacked at dawn."
+        lonlat: [176.79, -39.538]
+        lp: b
+      - kind: battle
+        side: cr
+        name: Pētane
+        date: "12 October 1866"
+        text: "The chief Te Rangihiroa and eleven others were killed in a narrow pass."
+        lonlat: [176.845, -39.4]
+        lp: t
+      - kind: event
+        side: cr
+        name: Napier
+        date: "October 1866"
+        text: "Settlers’ town and Donald McLean’s seat."
+        lonlat: [176.912, -39.493]
+        lp: r
+    arrows:
+      - side: cr
+        label: From Wairoa
+        via: [[177.39, -39.02], [177.3, -38.92], [177.15, -38.82]]
+      - side: pm
+        label: Ngāti Hineuru
+        via: [[176.6, -39.17], [176.72, -39.29], [176.83, -39.385]]
+outcome:
+  title: Exile, and land taken from whole peoples
+  borders: "1867-01"
+  countries: [nz]
+  view: {center: [177.610, -38.544], size: [250, 310]}
+  land: false  # the iwi own no land on the map, which draws New Zealand as one colony
+  body:
+    - "The government’s side won, and in much of the region that meant one part of an iwi over another. The government confiscated land around Ōpōtiki in January 1866 and north of Napier in January 1867, from people of both sides. Ngāti Porou kept theirs. Mokomoko of Te Whakatōhea had given himself up on the promise that his people would not be punished. He was hanged in Auckland in 1866 with others for Völkner’s death, and pardoned in 1992."
+    - "Prisoners were sent to the Chatham Islands without trial. One of them, Te Kooti, had fought on the government’s side at Waerenga-a-Hika and was accused of helping the enemy. In 1868 he led the exiles home, and a new war began. The Waitangi Tribunal estimated that Tūranga lost 43 percent of its men between 1865 and 1869. In 2013 the Crown apologised for the attack at Ōmarunui and agreed to pay 23 million dollars."
+  facts:
+    - [Result, "Victory of the colony and its Māori allies"]
+    - [Te Whakatōhea and Ngāti Hineuru lost, "Their best land, by confiscation in 1866 and 1867"]
+    - [Killed, "No exact count; an estimated 43 percent of Tūranga’s men by 1869, the next war included"]
