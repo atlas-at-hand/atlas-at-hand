@@ -11,11 +11,12 @@ from atlas import grids
 from atlas.derivations import shores
 from atlas.handwritten import NOW
 from atlas.paths import SOURCES_DIR
-from atlas.sources import load_source
+from atlas.sources import load_source, publication_blockers
 
 BOX = (30.0, 30.0, 32.0, 32.0)
 REGION = {
     "id": "made-up", "name": "Made up", "box": BOX, "note": "A delta.", "method": "Drawn.", "uncertainty": "Large.", "sources": [{"title": "A book"}],
+    "attribution": "Us", "openstreetmap": ["openstreetmap-egypt-2026"],
     "reconstruction_until": "8000 BCE",
     "coasts": [{"year": "6000 BCE", "line": [[30, 31], [32, 31]]}, {"year": 1000, "line": [[30, 31.5], [32, 31.5]]},
                {"year": 1900, "today": True, "moved": [[30.5, 0], [31, 10], [31.5, 0]]}, {"year": 2000, "today": True}],
@@ -43,7 +44,14 @@ def land(made: shores.Shores, year: int, lon: float, lat: float) -> float:
 
 
 def test_content_is_sound():
-    assert [found.id for found in shores.regions()] == ["nile-delta"]
+    found = shores.regions()
+    assert "nile-delta" in [region.id for region in found]
+    for region in found:
+        blocked = [source for source in region.openstreetmap if publication_blockers(load_source(SOURCES_DIR / f"{source}.yaml"))]
+        assert not blocked and all((SOURCES_DIR / f"{source}.lock.json").exists() for source in region.openstreetmap)
+    # Where two regions overlap, the map could show only one of them.
+    boxes = [shapely.box(*region.box) for region in found]
+    assert not any(a.intersects(b) for i, a in enumerate(boxes) for b in boxes[:i])
 
 
 @pytest.mark.parametrize("changes", [
@@ -51,6 +59,8 @@ def test_content_is_sound():
     {"coasts": [{"year": 1000}]},
     {"rivers": [{"name": "Arm", "periods": [[1, 2]]}]},
     {"reconstruction_until": 1},
+    {"sea": []},
+    {"openstreetmap": []},
 ])
 def test_faults_are_found(changes):
     with pytest.raises(ValidationError):
@@ -65,6 +75,32 @@ def test_the_coast_moves_evenly_between_its_years(data):
     assert land(made, 1900, 31, 31.55) > 0 > land(made, 2000, 31, 31.55)
 
 
+def turned(shape, side: str):
+    """A shape of the made-up region with its northern sea turned to another side."""
+    def turn(points: np.ndarray) -> np.ndarray:
+        x, y = points[:, 0] - 31, points[:, 1] - 31
+        return np.column_stack({"south": (x, -y), "west": (-y, x), "east": (y, x)}[side]) + 31
+    return shapely.make_valid(shapely.transform(shape, turn))
+
+
+@pytest.mark.parametrize("side", ["south", "west", "east"])
+def test_the_sea_may_lie_on_any_side(data, side):
+    path = data / "derived" / "shores" / "made-up.json"
+    raw = json.loads(path.read_text())
+    path.write_text(json.dumps({**raw, **{key: shapely.to_wkt(turned(shapely.from_wkt(raw[key]), side)) for key in ("sea", "lakes")}}))
+    places = {"south": lambda at, out: [at, 31 - out], "west": lambda at, out: [31 - out, at], "east": lambda at, out: [31 + out, at]}[side]
+    coasts = [{"year": "6000 BCE", "line": [places(at, 0) for at in (30, 32)]}, *REGION["coasts"][2:]]
+    made = shores.Shores(region(sea=[side], coasts=coasts, waters=[]), data)
+    assert land(made, -5999, *places(31, 0.1)) < 0 < land(made, -5999, *places(31, -0.1))
+    assert land(made, 1900, *places(31, 0.55)) > 0 > land(made, 2000, *places(31, 0.55))
+    model = np.ones(made.grid.shape)
+    # The last sea of the reconstruction lies on that side, and a lake of its own on the other.
+    rim = {"south": np.s_[-60:, :], "west": np.s_[:, :60], "east": np.s_[:, -60:]}[side]
+    model[rim] = -1
+    made.from_model({(-19999, -7999): model})
+    assert land(made, -7999, *places(31, 0.9)) < 0 < land(made, -7999, *places(31, 0.5))
+
+
 def test_lakes_come_and_go(data):
     made = shores.Shores(region(), data)
     assert land(made, 999, 31, 31) > 0 and land(made, 1250, 31, 31) < 0 and land(made, 1500, 31, 31) < -5_000 and land(made, 1501, 31, 31) > 0
@@ -77,6 +113,13 @@ def test_a_beach_stays_before_a_lagoon(data):
     column = made.land(1000)[:, shores.PARTS]
     lat = made.grid.lat
     assert column[np.abs(lat - 31.4).argmin()] < 0 and column[np.abs(lat - 31.497).argmin()] > 0 and column[np.abs(lat - 31.55).argmin()] < 0
+
+
+def test_a_bay_is_open_and_islands_are_dry(data):
+    bay = [{"name": "Bay", "open": True, "shapes": [{"year": 1000, "area": [[30.5, 31.2], [31.5, 31.2], [31.5, 31.7], [30.5, 31.7]]}]}]
+    coasts = [{"year": 1000, "line": [[30, 31.5], [32, 31.5]], "islands": [[[30.9, 31.7], [31.1, 31.7], [31.1, 31.9], [30.9, 31.9]]]}]
+    made = shores.Shores(region(waters=bay, coasts=coasts), data)
+    assert all(land(made, 1000, 31, lat) < 0 for lat in (31.4, 31.497, 31.55)) and land(made, 1000, 31, 31.8) > 0
 
 
 def test_the_ice_age_sea_is_the_reconstructions_own(data):
@@ -96,6 +139,9 @@ def test_frames_that_say_nothing_new_are_left_out():
     frames = {0: row, 10: row + 1, 20: row + 2, 30: row - 2}
     assert shores.needed(frames, set()) == [0, 20, 30]
     assert shores.needed(frames, {10}) == [0, 10, 20, 30]
+    # A lake that dries at once and stays dry: its last dry year may go only if the first one still comes out dry.
+    dried = {year: np.full((10, 10), metres) for year, metres in ((1991, -6000), (1994, 30_000), (2000, 30_000), (2003, 4000), (2008, 2000))}
+    assert shores.needed(dried, set()) == [1991, 2000, 2008]
 
 
 def test_the_sea_lies_to_the_right_of_its_coastline():
@@ -110,6 +156,50 @@ def test_only_undated_rivers_wholly_inside_are_replaced():
              "rivers": [{"arcs": [[0]], "n": "in"}, {"arcs": [[1]], "n": "out"}, {"arcs": [[2]], "n": "dated", "w": 3}], "lakes": [{"arcs": [[[0, ~0]]], "n": "lake"}],
              "marshes": [{"kind": kind, "n": f"{kind} {y}", "w": 9, "rings": [[[31, y], [31.5, y], [31, y + 0.5]]]} for kind in ("delta", "marsh") for y in (31, 40)]}
     assert [shape["n"] for shape in shores.replaced(water, [BOX])] == ["in", "lake", "delta 31"]
+
+
+def test_rivers_that_go_on_outside_end_at_the_box():
+    water = {"scale": [0.01, 0.01], "translate": [0, 0], "arcs": [[[3100, 3100], [0, 50]], [[3100, 3150], [0, 100]], [[3100, 3250], [0, 100]], [[4000, 4000], [1, 1]]],
+             "rivers": [{"arcs": [[0], [1], [2]], "n": "through", "r": 3}, {"arcs": [[3]], "n": "away"}, {"arcs": [[1]], "n": "dated", "w": 3}], "lakes": []}
+    assert shores.cut_rivers(water, []) == [] and len(water["rivers"]) == 3
+    assert [river["n"] for river in shores.cut_rivers(water, [BOX])] == ["through"]
+    cut = water["rivers"][3]
+    assert (cut["n"], cut["r"], cut["cut"]) == ("through", 3, True)
+    points = np.concatenate([np.cumsum(np.array(water["arcs"][a]), axis=0) for part in cut["arcs"] for a in part])
+    # The arc across the edge is cut at 32 N, and the one that lies outside stays as it is.
+    assert points[:, 1].min() == 3200 and [2] in cut["arcs"] and len(water["arcs"]) == 5
+
+
+def test_a_dated_river_inside_a_box_is_hidden_only_with_the_others_there():
+    def water() -> dict:
+        arcs = [[[3050, 3050], [10, 0]], [[3050, 3050], [500, 0]]]
+        return {"scale": [0.01, 0.01], "translate": [0, 0], "arcs": arcs, "lakes": [], "marshes": [],
+                "rivers": [{"n": "canal", "arcs": [[0]], "w": 1}, {"n": "drowned later", "arcs": [[1]], "w": 2}]}
+    assert shores.replaced(water(), [BOX]) == []
+    assert [river["n"] for river in shores.cut_rivers(water(), [BOX])] == ["canal"]
+
+
+def test_a_river_may_have_only_a_part_of_its_course(data, monkeypatch):
+    lines = [np.array([(30.5, 30.1), (30.5, 31.0)]), np.array([(30.5, 31.0), (30.5, 31.9)])]
+    lower, = shores.within(lines, [(30, 30.5), (31, 30.5), (31, 32), (30, 32)])
+    assert sorted(lower[[0, -1], 1]) == [30.5, 31.9]
+    assert shores.within(lines, [(31, 30), (32, 30), (32, 31)]) == []
+    monkeypatch.setattr(shores, "regions", lambda: [region(rivers=[
+        {"name": "Lower arm", "openstreetmap": ["Arm"], "area": [(30, 31), (31, 31), (31, 32), (30, 32)], "periods": [("600 BCE", "now")]}])])
+    monkeypatch.setattr(shores, "data_dir", lambda: data)
+    shores.arm.cache_clear()
+    assert sorted(shores.arm("Lower arm"), key=lambda point: point[1])[0] == (30.5, 31.0)
+    shores.arm.cache_clear()
+
+
+def test_todays_water_is_read_again_only_after_a_change(data, monkeypatch):
+    monkeypatch.setattr(shores, "regions", lambda: [region()])
+    path = data / "derived" / "shores" / "made-up.json"
+    path.write_text(json.dumps({**json.loads(path.read_text()), "from": shores._wanted(region())}))
+    kept = path.read_bytes()
+    shores.today(None, None, data, "r")
+    assert path.read_bytes() == kept
+    assert shores._wanted(region()) != shores._wanted(region(box=(30, 30, 32, 31.9)))
 
 
 def test_files(data):
