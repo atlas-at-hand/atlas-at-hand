@@ -30,6 +30,7 @@ from atlas.sources import SourceRecord, publication_blockers
 
 SOURCE_ID = "happenings"
 CONTENT = REPO / "content" / "happenings"
+GROUNDS = REPO / "content" / "battlefields"
 WARS = REPO / "world-at-war" / "content" / "wars"
 COMMANDERS = REPO / "world-at-war" / "content" / "commanders"
 # In a story with `streets`, the ways between the points of its tracks. happening_ways.py finds them.
@@ -262,6 +263,48 @@ class Place(Strict):
     text: Text | None = None
 
 
+class Span(Strict):
+    """Something that is there from one time to another, or before the story begins and after it ends. `basis` says how that is known."""
+
+    from_: Time | None = Field(None, alias="from")
+    until: Time | None = None
+    basis: Text
+
+    @model_validator(mode="after")
+    def _in_order(self) -> "Span":
+        if self.from_ is not None and self.until is not None and self.from_ >= self.until:
+            raise ValueError("it must begin before it ends")
+        return self
+
+
+class Line(Span):
+    """A wall or a trench that people built. web/src/happenings/works.ts draws it."""
+
+    id: Id
+    side: Id
+    name: Text
+    # A wall or a rampart, or else a trench or a ditch.
+    kind: Literal["wall", "trench"]
+    # Where it runs: its corners, or the names of lines in the battle's own ground, whose places and times it takes.
+    points: Annotated[list[Point], Field(min_length=2)] | None = None
+    ground: Annotated[list[Text], Field(min_length=1)] | None = None
+    # False only for one that was measured, such as a trench built again on its old place.
+    estimate: bool = True
+
+    @model_validator(mode="after")
+    def _one(self) -> "Line":
+        if (self.points is None) == (self.ground is None):
+            raise ValueError("a line has either `points` or `ground`")
+        return self
+
+
+class Snow(Span):
+    """Snow on the ground around a place. Its edge is soft, since nobody drew it."""
+
+    center: Point
+    radius_km: Annotated[float, Field(gt=0, le=2000)]
+
+
 class Happening(Strict):
     id: Id
     name: Text
@@ -286,6 +329,8 @@ class Happening(Strict):
     units: list[Unit] = []
     people: list[Person] = []
     places: list[Place] = []
+    lines: list[Line] = []
+    snow: list[Snow] = []
     # Whether its people keep to the streets of its city, and the yards and alleys that the city lacks, as lines.
     streets: bool = False
     passages: list[Annotated[list[Point], Field(min_length=2)]] = []
@@ -299,7 +344,7 @@ class Happening(Strict):
         if self.start >= self.end:
             wrong.append("it must begin before it ends")
         sides, units, people = [s.id for s in self.sides], [u.id for u in self.units], [p.id for p in self.people]
-        ids = [*units, *people]
+        ids = [*units, *people, *(line.id for line in self.lines)]
         wrong += [f"{id} is used twice" for id in {i for i in [*ids] if ids.count(i) > 1} | {i for i in sides if sides.count(i) > 1}]
         for who in [*self.units, *self.people]:
             times = [p.t for p in who.track]
@@ -309,6 +354,7 @@ class Happening(Strict):
             wrong += [f"{unit.id}: no type {unit.type}"] if unit.type not in TYPES else []
             wrong += [f"{unit.id}: no person {unit.commander}"] if unit.commander not in (None, *people) else []
             wrong += [f"{unit.id}: no side {p.side}" for p in unit.track if p.side is not None and p.side not in sides]
+        wrong += [f"{line.id}: no side {line.side}" for line in self.lines if line.side not in sides]
         wrong += [f"{person.id}: no unit {p.with_}" for person in self.people for p in person.track if p.with_ is not None and p.with_ not in units]
         times = [m.t for m in self.moments]
         if any(a >= b for a, b in zip(times, times[1:])):
@@ -394,6 +440,8 @@ def strangers(one: Happening) -> list[str]:
         steps = _steps(files[0].read_text()) if files else 0
         if one.step is not None and one.step > steps:
             faults.append(f"{one.id}: World at War has no step {one.step} of {one.war}")
+    drawn = _lines_of_ground(one)
+    faults += [f"{one.id}: {line.id}: the ground in content/battlefields has no line {name!r}" for line in one.lines for name in line.ground or [] if name not in drawn]
     faults += ahead_of_time(one)
     known = ways(one) if one.streets else {}
     faults += [f"{one.id}: {who} has no way for {ways_of(a, b)} yet: run atlas.derivations.happening_ways" for a, b, [(who, *_), *_] in stretches(one) if one.streets and ways_of(a, b) not in known]
@@ -420,6 +468,18 @@ def ahead_of_time(one: Happening) -> list[str]:
     faults += [f"{one.id}: {who.id} leaves with what came later ({event.text!r}): put it in `later`"
                for who in one.people for event in who.events if event.kind == "leaves" and event.text and FATE.search(event.text)]
     return faults
+
+
+def _lines_of_ground(one: Happening) -> dict[str, list[tuple[int | None, int | None]]]:
+    """The lines that a story may take from its battle's own ground (battlegrounds.py), by name, with the times between which each part stands."""
+    path = GROUNDS / f"{one.id}.yaml"
+    if not any(line.ground for line in one.lines) or not path.exists():
+        return {}
+    found: dict[str, list] = {}
+    for part in yaml.load(path.read_text(), READER)["features"]:
+        if part["kind"] in ("earthwork", "ditch", "wall"):
+            found.setdefault(part.get("name"), []).append(tuple(_minute(part[end]) if end in part else None for end in ("from", "until")))
+    return found
 
 
 def _steps(war: str) -> int:
@@ -475,6 +535,15 @@ def written(one: Happening) -> dict:
     onward = lambda track: [known.get(ways_of(p.at, q.at)) if p.at and q and q.at else None for p, q in zip(track, [*track[1:], None])]
     unit_point = lambda p, state, way: _some(m=p.t - since, at=p.at, way=way, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
                                         state=None if state == "formed" else state, strength=p.strength, indoors=p.indoors, note=p.note, side=p.side, sure=p.route and True, **_time(p))
+    span = lambda s: {"from": None if s.from_ is None else s.from_ - since, "until": None if s.until is None else s.until - since}
+    grounds = _lines_of_ground(one)
+
+    def stands(line: Line) -> dict:
+        """From its first part to its last, where the ground says it."""
+        starts, ends = zip(*(times for name in line.ground or [] for times in grounds[name])) if line.ground else ((), ())
+        return span(line.model_copy(update={"from_": line.from_ if line.from_ or not starts or None in starts else min(starts),
+                                            "until": line.until if line.until or not ends or None in ends else max(ends)}))
+
     carried = lambda values, first: list(itertools.accumulate([first, *values], lambda before, value: before if value is None else value))[1:]
     timed = [p for who in [*one.units, *one.people] for p in [*who.track, *getattr(who, "events", [])]]
     views = carried((m.view for m in one.moments), one.view)
@@ -493,6 +562,9 @@ def written(one: Happening) -> dict:
             "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at, **_time(e)) for e in p.events],
         } for p in one.people],
         "places": [_some(name=p.name, at=p.at, text=p.text) for p in one.places],
+        **_some(lines=[{**_some(id=line.id, side=line.side, name=line.name, kind=line.kind, at=line.points, ground=line.ground, basis=line.basis.rstrip("."), **stands(line)),
+                        **({} if line.estimate else {"measured": True})} for line in one.lines],
+                snow=[_some(at=s.center, radius=s.radius_km, basis=s.basis.rstrip("."), **span(s)) for s in one.snow]),
         "moments": [_some(m=m.t - since, title=m.title, view=_view(view), cityYear=year, body=m.body, facts=m.facts, doubt=m.doubt)
                     for m, view, year in zip(one.moments, views, carried((m.city_year for m in one.moments), None))],
         "notes": one.notes, "sources": [_some(title=s.title, url=s.url) for s in one.sources],

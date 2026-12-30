@@ -2,11 +2,11 @@
 // sites draw it (site/map.js), in the colours of the landscape around it.
 
 import { cover, trees } from './covers';
-import type { Feature, Field, GroundKind, Line } from './field';
+import { type Feature, type Field, type GroundKind, isThere, type Line } from './field';
 import { drawHouses } from './houses';
 import type { Pen } from './pen';
 
-const C = {
+const COLOURS = {
   land: '#8f8f62', water: '#3f6377', shore: '#2f4d5e', stream: '#4d7488', reeds: '#54747a', shoal: 'rgb(214 200 160 / 55%)',
   roof: '#a8674a', roofEdge: '#6b3d2a', yard: '#a89f7d', stone: '#c9c1b0', stoneEdge: '#5b5346', square: '#b8ad8f', village: '#a08a69', burnt: '#5d5650',
   road: '#cdbf9c', roadEdge: '#7d6f50', hedge: '#3f5629', fence: '#6b5d43', earth: '#75623f', rail: '#3b3a38', contour: 'rgb(60 45 20 / 26%)',
@@ -16,9 +16,13 @@ const ITALIC = new Set(['hill', 'stream', 'river', 'depth', 'shoal', 'cape', 'wo
 const NAMELESS = new Set(['burnt', 'block', 'street', 'square', 'gate', 'church', 'castle', 'moat', 'wall', 'building', 'fence']);
 const LARGE = new Set(['town', 'hill', 'river', 'beach', 'depth', 'shoal', 'cape', 'island']);
 
-export const isThere = ({ from, until }: Pick<Feature, 'from' | 'until'>, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
+/** The colours that differ under snow: trodden roads, and roofs that show through a little. */
+const WINTER: Partial<typeof COLOURS> = { roof: '#d8cfc9', yard: '#e2e2e0', square: '#dedbd5', village: '#cfc6ba', road: '#b9ad98', stream: '#8ba2ae', contour: 'rgb(60 60 70 / 20%)' };
+/** Snow over the fields, through which their furrows still show, and in the woods. */
+const SNOW = { open: 'rgb(238 241 245 / 86%)', woods: 'rgb(238 241 245 / 48%)' };
 
-export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, minute: number, quick = false): void {
+export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, minute: number, { quick = false, snow = false } = {}): void {
+  const C = snow ? { ...COLOURS, ...WINTER } : COLOURS;
   const { context, scale } = pen;
   const features = field.features.filter((feature) => isThere(feature, minute));
   const grounds = field.areas.filter((area) => isThere(area, minute));
@@ -45,10 +49,14 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     pen.fill(rings, kinds.get(kind)!);
   }
   areas('fields', 'rgb(160 150 100 / 50%)');
+  if (snow) pen.fill([whole], SNOW.open);
   areas('water', C.water, C.shore);
   lines('depth', (one) => pen.stroke(one.lines, 'rgb(200 220 230 / 40%)', 0.8, { dash: [5, 4] }));
   areas('shoal', C.shoal);
-  for (const one of features) if (one.kind === 'marsh' && one.rings && pen.sees(one.rings, 2)) pen.fill(one.rings, cover(pen, 'marsh'));
+  for (const one of features) if (one.kind === 'marsh' && one.rings && pen.sees(one.rings, 2)) {
+    pen.fill(one.rings, cover(pen, 'marsh'));
+    if (snow) pen.fill(one.rings, SNOW.woods);
+  }
 
   if (relief) {
     const [[x0, y1], [x1, y0]] = [pen.at(...low), pen.at(...high)];
@@ -62,8 +70,11 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     if (!main && scale < 0.06) continue;
     pen.stroke(rings.filter((ring) => pen.sees([ring], 1)), C.contour, main ? 1.1 : 0.6);
   }
-  for (const { kind, rings } of grounds) if (kind === 'woods' && pen.sees(rings, 4)) trees(pen, rings, quick);
-  for (const one of features) if (one.kind === 'woods' && one.rings && pen.sees(one.rings, 4)) trees(pen, one.rings, quick);
+  for (const { kind, rings } of [...grounds, ...features]) {
+    if (kind !== 'woods' || !rings || !pen.sees(rings, 4)) continue;
+    trees(pen, rings, quick);
+    if (snow) pen.fill(rings, SNOW.woods);
+  }
 
   areas('town', C.village, C.roofEdge, 1.2);
   areas('village', C.village, C.roofEdge, 0.8);
@@ -119,7 +130,7 @@ function mark({ context: g, scale }: Pen, kind: string, x: number, y: number): v
   g.setLineDash([]);
   g.lineWidth = 1.4;
   g.strokeStyle = '#2b2419';
-  g.fillStyle = C.stone;
+  g.fillStyle = COLOURS.stone;
   const box = (half: number) => {
     g.fillRect(x - half, y - half, half * 2, half * 2);
     g.strokeRect(x - half, y - half, half * 2, half * 2);
@@ -187,9 +198,9 @@ const point = (line: Line, part: number): [number, number] => {
   return [line[i]!, line[i + 1]!];
 };
 
-/** The names of a field, the most important first. */
-export function labelsOf({ areas, features }: Field, minute: number): Label[] {
-  const there = features.filter((feature) => isThere(feature, minute));
+/** The names of a field, the most important first, `without` those that the story itself writes. */
+export function labelsOf({ areas, features }: Field, minute: number, without: readonly string[] = []): Label[] {
+  const there = features.filter((feature) => isThere(feature, minute) && !without.includes(feature.name ?? ''));
   const settlements = new Map<string, Line[]>();
   for (const { kind, settlement, rings } of there) {
     if (kind === 'block' && settlement && rings) settlements.set(settlement, [...(settlements.get(settlement) ?? []), rings[0]!]);

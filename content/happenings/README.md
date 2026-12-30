@@ -47,6 +47,17 @@ people:
     later: "..."                 # optional, for a unit too: what became of them after the story. Their card tells it
     events:                      # killed, wounded and captured mark the person. leaves takes them off the map, with or without a text
       - {t: -44-03-15T11:46, kind: killed, text: "Killed with 23 wounds."}
+lines:                           # optional: walls and trenches that people built, drawn in the ink of their side
+  - id: siege-wall
+    side: romans
+    name: The Roman siege wall
+    kind: wall                   # or trench
+    from: 0070-06-03T08:00       # optional, as is until. Without them it stands all the while
+    points: [[35.2270, 31.7806], [35.2305, 31.7840]]   # or ground: [The inner line], names in the battle's file in content/battlefields/
+    estimate: true               # the default. false only where the line was measured
+    basis: "How its place is known, without a full stop"
+snow:                            # optional: snow on the ground around a place
+  - {from: 1942-11-19T06:00, until: 1943-02-03T00:00, center: [44.3, 48.7], radius_km: 250, basis: "Who tells of it, and what is estimated"}
 moments:                         # what the reader steps through, 6 to 15, or more for a story of several nights
   - t: -44-03-15T11:40
     title: The murder
@@ -75,6 +86,8 @@ sources:
 - **Where only the places are known,** write `hypothetical: true`, and `route: told` on the point where a stretch begins whose way a source does tell. Where only the years are known, write `days: false`: `t` still needs a day, but nobody sees it.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
 - **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. Water in the streets is one of the type `flood`, a soft patch over the ground that is flooded, drawn fainter while its state is `routed` and the water runs off. Its outline is always an estimate, so say so in the notes. List them before the people, so that a click finds the people first.
+- **A wall or a trench** that somebody built during the story, or before it, is an entry of `lines`, and not a row of units. Its place follows what the sources say of its course, and the map writes "(estimate)" behind its name. `estimate: false` is only for one that was measured, such as a trench built again on its old place. Where the battle's own ground in `content/battlefields/` already has the line, name it with `ground`, so that it is drawn once and its times come from there. The panel tells the `basis` of each.
+- **Snow** lies where a source says that it does, and not only because it was winter. `from` and `until` say when, and the `basis` says which of it is an estimate. The map whitens the land around `center`, with a soft edge, and the whole ground of a battle. Over a state's colour it is faint.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets

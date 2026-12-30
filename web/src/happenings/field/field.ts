@@ -53,6 +53,8 @@ export interface Field {
   sources?: { title: string; url?: string }[];
 }
 
+export const isThere = ({ from, until }: Pick<Feature, 'from' | 'until'>, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
+
 export type FieldIndex = Record<string, Pick<Field, 'center' | 'box'>>;
 
 const RAD = Math.PI / 180;

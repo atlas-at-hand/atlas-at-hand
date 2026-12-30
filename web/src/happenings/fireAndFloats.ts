@@ -22,6 +22,10 @@ const placeAt = ({ spot, right, ahead, half }: Ground, across: number, along: nu
   y: spot.y + right.y * across * half[0] + ahead.y * along * half[1],
 });
 
+/** How far a ground reaches from its middle on the screen, to the sides and up and down. */
+export const reachOf = ({ right, ahead, half }: Ground): [across: number, along: number] =>
+  [Math.abs(right.x) * half[0] + Math.abs(ahead.x) * half[1], Math.abs(right.y) * half[0] + Math.abs(ahead.y) * half[1]];
+
 /** The size on the screen of the box around a ground, in square pixels. */
 const roomOf = ({ right, ahead, half }: Ground) => Math.abs(right.x * ahead.y - right.y * ahead.x) * half[0] * half[1] * 4;
 

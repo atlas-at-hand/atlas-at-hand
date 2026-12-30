@@ -66,6 +66,11 @@ test('translated names are in the language index, details in translated bucket f
   }
 });
 
+test('a life whose years are estimates says so', () => {
+  const life = (id) => commanders.find((c) => c.id === id).ca;
+  assert.deepEqual([life('han-xin'), life('zenobia'), life('julius-caesar')], ['s', 'se', undefined]);
+});
+
 test('every commander has steps, and a file in every language with the same trips', () => {
   const tagged = new Set([...details.values()].flatMap((d) => d.steps.flatMap((s) => s.m || [])));
   const listed = new Set(wars.flatMap((w) => w.cm || []));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flamesOf, floatsOf, type Ground } from './fireAndFloats';
+import { flamesOf, floatsOf, type Ground, reachOf } from './fireAndFloats';
 
 /** A ground of 200 by 100 m, seen from above at one metre to a pixel. */
 const ground: Ground = { spot: { x: 500, y: 300 }, right: { x: 1, y: 0 }, ahead: { x: 0, y: -1 }, half: [100, 50] };
@@ -17,6 +17,12 @@ describe('a fire', () => {
     expect(many(5)).toBeLessThan(many(50));
     expect(many(5000)).toBe(many(50_000));
   });
+});
+
+it('knows how far a ground reaches, so that its middle may lie off the screen', () => {
+  expect(reachOf(ground)).toEqual([100, 50]);
+  // Turned by a quarter, its length runs up and down.
+  expect(reachOf({ ...ground, right: { x: 0, y: 1 }, ahead: { x: 1, y: 0 } })).toEqual([50, 100]);
 });
 
 describe('a line of floats', () => {

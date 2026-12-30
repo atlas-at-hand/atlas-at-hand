@@ -131,6 +131,7 @@ export class GlobeMap {
   private scene: RegionScene | null = null;
   private roads: readonly RoadScene[] = [];
   private shores: readonly ShoreScene[] = [];
+  private snow: (Place & { radius: number }) | null = null;
   private city: CityScene | null = null;
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
@@ -230,6 +231,13 @@ export class GlobeMap {
   setDots(dots: Dot[]): void {
     this.dots = dots;
     if (this.gpu) this.fillDots(this.gpu);
+    this.redraw();
+  }
+
+  /** Show snow on the land around a place, `radius` in kilometres, or none. */
+  setSnow(snow: (Place & { radius: number }) | null): void {
+    if (snow === null && this.snow === null) return;
+    this.snow = snow;
     this.redraw();
   }
 
@@ -647,6 +655,8 @@ export class GlobeMap {
         gl.uniform2fv(pass.at('dams'), layer.dams);
         gl.uniform1i(pass.at('iced'), layer.iced ? 1 : 0);
         gl.uniform1f(pass.at('todays'), layer.todays);
+        const { snow } = this;
+        gl.uniform3f(pass.at('snowfall'), ...(snow ? [(snow.lon * Math.PI) / 180, (snow.lat * Math.PI) / 180, (snow.radius * 1000) / EARTH_RADIUS_M] as const : [0, 0, 0] as const));
         break;
       }
       case 'coast':

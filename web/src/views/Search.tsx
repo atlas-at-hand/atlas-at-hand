@@ -9,7 +9,7 @@ import type { FoundPlace } from '../search/places';
 import { type Polity, yearOf } from '../regions/timeline';
 import type { Story } from '../state/mapState';
 import { happeningDetail } from './HappeningPanel';
-import { warYears, written } from './words';
+import { lifeYears, warYears, written } from './words';
 
 interface Props {
   /** Null while it loads, and before the reader has come to the search. */
@@ -49,7 +49,7 @@ function about({ group, to, war, written: date, commander, happening }: Entry, p
       const { spans } = to as FoundState;
       return formatSpan(spans[0]![0], spans.at(-1)![1], { locale, eraLabels, today: t('warOngoing'), circa: String });
     }
-    case 'commanders': return formatSpan(commander!.born, commander!.died, { locale, eraLabels, today: '', circa: String });
+    case 'commanders': return lifeYears(commander!);
     case 'wars': return warYears(war!);
     case 'steps': return `${war!.name}, ${written(date!)}`;
   }

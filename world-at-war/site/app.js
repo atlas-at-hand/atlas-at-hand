@@ -60,9 +60,10 @@ function el(tag, attrs, parent) {
   return e;
 }
 const yearOf = yearOfKey;
+/** Which ends of a war or of a commander's life are approximate. */
+const roughOf = ({ ca }) => ({ start: ca?.includes('s'), end: ca?.includes('e') });
 function fmtYears(w) {
-  const approximate = { start: w.ca?.includes('s'), end: w.ca?.includes('e') };
-  return formatYears(yearOf(w.sk), w.end === 'ongoing' ? null : yearOf(w.ek), approximate);
+  return formatYears(yearOf(w.sk), w.end === 'ongoing' ? null : yearOf(w.ek), roughOf(w));
 }
 
 
@@ -1101,7 +1102,7 @@ const commanderName = (id) => commanderById.get(id)?.name || id;
 for (const c of COMMANDERS) {
   const o = document.createElement('option');
   o.value = c.id;
-  o.textContent = t('commanderOption', { commander: c.name, years: formatYears(yearOf(c.b), yearOf(c.d)) });
+  o.textContent = t('commanderOption', { commander: c.name, years: formatYears(yearOf(c.b), yearOf(c.d), roughOf(c)) });
   commanderEl.appendChild(o);
 }
 commanderEl.closest('label').hidden = !COMMANDERS.length;

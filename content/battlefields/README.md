@@ -34,6 +34,7 @@ sources: [{title: ..., url: ...}]
 - **One way of saying where:** `at` for a point, `at` with `across_m` for a rough area (`turn` in degrees clockwise), `line`, `polygon`, `osm` for OpenStreetMap's features by name or number, or `sea: true` for the sea beside today's coastline.
 - **Old shores:** `plus` adds areas to a water or a wood, as sea that is land today, and `minus` takes some off, as a harbour that was land. Contours and shading stop at the water.
 - **`from` and `until`** let a thing or a cover come or go during the battle, with times as in the happening.
+- **Snow, and whose a siege line is,** stand in the happening (`snow` and `lines` there). It can take the line's place from here by its name.
 - **`settlement`** names the town of a `block` of houses. A town of more than 12 blocks gets closed rows of houses along its streets.
 - **Kinds** are in `AREAS`, `LINES` and `POINTS` of `battlegrounds.py`. `hill`, `cape`, `sector` and `island` are names alone.
 - **Order counts.** `areas` lie below `features`.

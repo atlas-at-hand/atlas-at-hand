@@ -5,12 +5,15 @@ import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { t } from '../i18n';
 import { INKS } from '../wars/looks';
-import { drawFire, drawFlood, drawFloats } from './fireAndFloats';
+import type { Field } from './field/field';
+import { drawFire, drawFlood, drawFloats, reachOf } from './fireAndFloats';
 import { goesFar, guesses, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 import { drawWave } from './wave';
+import { drawWork, worksAt } from './works';
 
 type Spot = { x: number; y: number };
+type Box = [left: number, top: number, right: number, bottom: number];
 
 /** A unit on the screen. `right` and `ahead` are a metre on the ground to its right and to its front, in pixels. */
 interface PlacedUnit {
@@ -39,8 +42,8 @@ const FIGURES = { most: 70, metres: 1.75, least: 9 };
 /** A person's own figure is a little larger, to stand out in a crowd. */
 const PERSON = 1.4;
 const PIN = 11;
-/** Where a pin may stand over its person, the best place first: to the side and up, in pixels. */
-const PINS: readonly (readonly [number, number])[] = [30, 54, 78, 102].flatMap((up) => [0, 25, -25, 50, -50, 75, -75].map((side) => [side, up] as const));
+/** Where a pin may stand over its person, the best place first: to the side and up, in pixels. Below only where the player's bar or others cover all of these. */
+const PINS: readonly (readonly [number, number])[] = [30, 54, 78, 102, -30, -54].flatMap((up) => [0, 25, -25, 50, -50, 75, -75].map((side) => [side, up] as const));
 /** How long a unit's trail goes back: this part of the stretch between two moments. */
 const TRAIL = 0.45;
 /** How many minutes the trail of somebody on foot goes back at most. */
@@ -63,6 +66,10 @@ export class ActorLayer {
   /** The place that each pin took last, which it keeps while that is free. */
   private readonly pins = new Map<string, number>();
   private frame = 0;
+  /** What the player's bar and the camera's buttons cover. The buttons come and go with the city below. */
+  private covered: Box[] = [];
+  private readonly over: { bar: HTMLElement | null; buttons: HTMLElement | null } = { bar: null, buttons: null };
+  private readonly sized: ResizeObserver;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -70,9 +77,18 @@ export class ActorLayer {
     private readonly player: Player,
     private readonly dark: boolean,
     private chosen: string | null,
+    /** The battle's own ground, once it has loaded, for the lines that a story takes from it. */
+    private readonly field: Field | null = null,
   ) {
     this.context = canvas.getContext('2d')!;
     this.units = new Map(player.happening.units.map((unit) => [unit.id, unit]));
+    this.over.bar = this.find('.player');
+    this.sized = new ResizeObserver(() => {
+      this.measure();
+      this.draw();
+    });
+    // The bar's place changes with the map's size, and its height with its text.
+    for (const element of [this.over.bar, canvas]) if (element) this.sized.observe(element);
     this.stops = [
       map.follow((view) => {
         this.view = view;
@@ -91,6 +107,7 @@ export class ActorLayer {
 
   destroy(): void {
     cancelAnimationFrame(this.frame);
+    this.sized.disconnect();
     this.stops.forEach((stop) => stop());
     this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
   }
@@ -98,6 +115,14 @@ export class ActorLayer {
   choose(id: string | null): void {
     this.chosen = id;
     this.draw();
+  }
+
+  private find(selector: string): HTMLElement | null {
+    return this.canvas.parentElement?.querySelector<HTMLElement>(selector) ?? null;
+  }
+
+  private measure(): void {
+    this.covered = Object.values(this.over).flatMap((one) => (one ? [[one.offsetLeft, one.offsetTop, one.offsetLeft + one.offsetWidth, one.offsetTop + one.offsetHeight]] : []));
   }
 
   /** The person or the unit at a place of the map that was clicked. */
@@ -151,20 +176,26 @@ export class ActorLayer {
     context.lineJoin = 'round';
     const at = projector(view);
     const spotOf = ([lon, lat]: readonly [number, number]) => at({ lon, lat, altitude: this.map.groundAt({ lon, lat }) });
-    const inside = ({ x, y }: Spot) => x > -200 && y > -200 && x < width + 200 && y < height + 200;
+    const inside = ({ x, y }: Spot, [across, along] = [0, 0]) => x + across > -200 && y + along > -200 && x - across < width + 200 && y - along < height + 200;
     const { happening, minute } = this.player;
 
     this.blocks = [];
     for (const unit of happening.units) {
       const standing = unitAt(unit, minute);
       const spot = standing && spotOf(standing.at);
-      if (standing && spot && inside(spot)) this.blocks.push(this.placed(unit, standing, spot, at, metresPerPixel(view)));
+      if (!standing || !spot) continue;
+      // Of a wide one the middle may lie off the screen while its flames or its men are on it.
+      const block = this.placed(unit, standing, spot, at, metresPerPixel(view));
+      if (inside(spot, reachOf(block))) this.blocks.push(block);
     }
     // A battle has too many units for their whole ways.
     // Close up between houses, a way through the whole country would hide the one just walked.
     const near = happening.streets === true && metresPerPixel(view) < NEAR;
     const far = new Set(near ? [] : happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter((unit) => !lies(unit) && goesFar(unit.track)) : []);
     for (const block of this.blocks) if (!far.has(block.unit) && !lies(block.unit)) this.trail(block, spotOf);
+    const works = worksAt(happening, this.field, minute).map(({ work, lines }) => ({ work, lines: lines.map((line) => line.map(spotOf)) }));
+    const paper = this.dark ? '#0f151c' : '#fdfdfb';
+    for (const { work, lines } of works) drawWork(context, work.kind, lines, this.ink(work.side), paper);
     this.voyage(far, spotOf, metresPerPixel(view));
     // What lies on the ground first, and then those further back.
     for (const block of [...this.blocks].sort((a, b) => Number(lies(b.unit)) - Number(lies(a.unit)) || a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
@@ -179,7 +210,7 @@ export class ActorLayer {
       const spot = spotOf(place);
       if (spot && inside(spot) && !places.some((other) => Math.hypot(other.spot.x - spot.x, other.spot.y - spot.y) < 12)) places.push({ name, spot });
     }
-    this.names({ width, height }, places);
+    this.names({ width, height }, places, works.map(({ work, lines }) => ({ name: work.measured ? work.name : t('workEstimated', { name: work.name }), spots: lines.flat().filter((spot) => spot !== null) })));
   }
 
   private placed(unit: Unit, standing: Standing, spot: Spot, at: ReturnType<typeof projector>, perPixel: number): PlacedUnit {
@@ -452,7 +483,13 @@ export class ActorLayer {
       found.push({ person, spot, ink: this.ink(person.side), dead: standing.fate?.kind === 'killed', indoors: standing.indoors });
     }
     const taken: Spot[] = [];
-    const free = (pin: Spot) => taken.every((other) => Math.hypot(other.x - pin.x, other.y - pin.y) > PIN * 2 + 2) && pin.x > PIN && pin.x < width - PIN && pin.y > PIN && pin.y < height - PIN;
+    const buttons = this.find('.camera-buttons');
+    if (buttons !== this.over.buttons) {
+      this.over.buttons = buttons;
+      this.measure();
+    }
+    const clear = ({ x, y }: Spot) => this.covered.every(([left, top, right, bottom]) => x < left - PIN || x > right + PIN || y < top - PIN || y > bottom + PIN);
+    const free = (pin: Spot) => clear(pin) && taken.every((other) => Math.hypot(other.x - pin.x, other.y - pin.y) > PIN * 2 + 2) && pin.x > PIN && pin.x < width - PIN && pin.y > PIN && pin.y < height - PIN;
     this.people = found.map((one) => {
       const pinAt = (i: number): Spot => ({ x: one.spot.x + PINS[i]![0], y: one.spot.y - PINS[i]![1] });
       const kept = this.pins.get(one.person.id) ?? 0;
@@ -475,7 +512,7 @@ export class ActorLayer {
       context.lineWidth = width;
       context.beginPath();
       context.moveTo(spot.x, spot.y - tall * (dead ? 0.1 : 0.9));
-      context.lineTo(pin.x, pin.y + PIN);
+      context.lineTo(pin.x, pin.y + (pin.y < spot.y ? PIN : -PIN));
       context.stroke();
     }
     // On the roof of the house a figure would seem to stand outside.
@@ -509,10 +546,9 @@ export class ActorLayer {
   }
 
   /** Names beside the pins and the units, and of the story's own places, where there is room: the chosen one first. */
-  private names({ width, height }: View['viewport'], places: readonly { name: string; spot: Spot }[]): void {
+  private names({ width, height }: View['viewport'], places: readonly { name: string; spot: Spot }[], works: readonly { name: string; spots: Spot[] }[]): void {
     const { context } = this;
-    type Box = [left: number, top: number, right: number, bottom: number];
-    const taken: Box[] = this.people.map(({ pin }) => [pin.x - PIN, pin.y - PIN, pin.x + PIN, pin.y + PIN]);
+    const taken: Box[] = [...this.covered, ...this.people.map(({ pin }): Box => [pin.x - PIN, pin.y - PIN, pin.x + PIN, pin.y + PIN])];
     context.textBaseline = 'middle';
     context.textAlign = 'left';
     const [paper, ink] = this.dark ? ['rgb(15 21 28 / 88%)', '#e6eaee'] : ['rgb(255 255 255 / 90%)', '#1c232b'];
@@ -546,6 +582,11 @@ export class ActorLayer {
       const under = Math.max(Math.abs(right.y) * half[0], Math.abs(ahead.y) * half[1]) + 12;
       const text = named(unit.short !== undefined && this.blocks.length > 12 ? unit.short : unit.name, standing.indoors);
       put(text, '500 11px system-ui, sans-serif', (long) => [{ x: spot.x + reach, y: spot.y }, { x: spot.x - reach - long, y: spot.y }, { x: spot.x - long / 2, y: spot.y + under }]);
+    }
+    for (const { name, spots } of works) {
+      const seen = spots.filter(({ x, y }) => x > 0 && y > 0 && x < width && y < height);
+      put(name, '600 11px system-ui, sans-serif', (long) => [0.5, 0.25, 0.75, 0.1, 0.9].map((part) => seen[Math.floor(seen.length * part)]).filter((spot) => spot !== undefined)
+        .flatMap(({ x, y }) => [{ x: x + 12, y }, { x: x - 12 - long, y }, { x: x - long / 2, y: y - 18 }, { x: x - long / 2, y: y + 18 }]));
     }
     for (const { name, spot } of places) put(name, 'italic 500 11px system-ui, sans-serif', (long) => [{ x: spot.x - long / 2, y: spot.y + 12 }, { x: spot.x - long / 2, y: spot.y - 12 }]);
   }

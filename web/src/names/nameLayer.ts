@@ -329,13 +329,13 @@ export class NameLayer {
     return image;
   }
 
-  /** What a step of a war, the credits and the date already cover. */
+  /** What a step of a war, the credits, the date and the player's bar already cover. */
   private obstacles(): Box[] {
     const view = this.view;
     if (!view) return [];
     const frame = this.canvas.parentElement!;
     const { left, top } = frame.getBoundingClientRect();
-    const boxes = [...frame.querySelectorAll('.ring, .marker text, .arrow-name text, .credits, .view-label, .marker-card, .camera-buttons')]
+    const boxes = [...frame.querySelectorAll('.ring, .marker text, .arrow-name text, .credits, .view-label, .marker-card, .camera-buttons, .player')]
       .filter((element) => getComputedStyle(element).visibility !== 'hidden')
       .map((element) => element.getBoundingClientRect())
       .map((box): Box => [box.left - left, box.top - top, box.right - left, box.bottom - top]);
