@@ -74,6 +74,24 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **York's ground and railways.** The heights come from OS Terrain 50, because the LIDAR server of the Environment Agency refused in December 2026. The station of 1841 has no rails into its hall, and the Rowntree works is one plain block. *Suggested place.*
 - [ ] **Beijing's landmarks placed by hand** may stand a few hundred metres off, as ten gates did until December 2026. *Suggested place.*
 - [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
+- [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
+- [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
+- [ ] **The Snapphanar,** the peasants who fought Swedish rule in Scania, in the Scanian War and its story. *Suggested place.*
+- [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
+- [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
+- [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
+- [ ] **The lakes of the Sylhet basin and Chalan Beel** in Bengal through time. *Suggested place.*
+- [ ] **A drawn ground for Takashima**, where the Mongol fleet lay in 1281, and the Gyokuyo and Conlan's translation of the invasion scrolls read for the Japanese battles. *Suggested place.*
+- [ ] **Giáp, Atatürk and Tōgō against their biographies.** The texts come mostly from Wikipedia. Currey, Mango, Kinross, Falk and Ogasawara are still unread. *Suggested place.*
+- [ ] **Nine happenings whose war step has other dates or places**, by a rough comparison: Actium, Blenheim, Bouvines, Joan of Arc, Poltava, the sack of Rome, the Stockholm bloodbath, Zama and Zhang Qian. Look at each and correct the step or the story. *Suggested place.*
+- [ ] **State names in French and Swedish.** `map.yaml` in World at War's translations lacks 678 names of states, 919 strings of commanders, 410 notes on peoples and some 230 capitals in each language, so maps show them in English. *Suggested place.*
+- [ ] **104 wars with commanders lack French and Swedish**, 3,442 strings in each language. The Muslim conquest of the Levant, Caesar's civil war and Red Cliffs lack the most. Some older French files, such as those of the Napoleonic wars and the Great Northern War, are raw machine translation and leave sentences out. *Suggested place.*
+- [ ] **El Tajín's six missing ball courts and its terrace walls**, once an open source gives their places. *Suggested place.*
+- [ ] **Volubilis: the forts of Aïn Schkor and Sidi Moussa** and the third court by the river, once a plan gives their places. *Suggested place.*
+- [ ] **Osaka: the first castle's own moats**, the grounds of Expo '70 and Kansai Airport. *Suggested place.*
+- [ ] **Lyon: the traboules**, better roofs from LiDAR HD, and more states of the Rhône between 1770 and 1860. *Suggested place.*
+- [ ] **Dublin: bare ground between Prince's Street and Middle Abbey Street**, and the Grand Canal broken at Mount Street. *Suggested place.*
+- [ ] **Garibaldi, Dessalines and Romanos: better places** for Cormier, Tyropoion and Larissa, and the date of São José do Norte. *Suggested place.*
 
 ## Priority 3: open to everyone
 

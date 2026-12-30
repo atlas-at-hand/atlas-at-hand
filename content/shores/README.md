@@ -14,12 +14,14 @@ sources: [{title: ..., url: ...}]       # works that say it, never invented
 attribution: ...                        # the credit on the map
 openstreetmap: [openstreetmap-egypt-2026]   # the extracts with today's water, as ids of sources/
 cut_rivers: true                        # Natural Earth's rivers that go on outside end at the box, and `rivers` below has them inside it
+wide_rivers: true                       # today's water also holds the rivers that OpenStreetMap draws as areas, for rivers some kilometres wide
 reconstruction_until: 8000 BCE          # until then the sea of the terrain's own reconstruction shows
 
 coasts:                                 # in order of time
   - year: 2500 BCE
     line: [[28.9, 30.83], ...]          # the shore from west to east, or from south to north where the first side of `sea` is east or west
     islands: [[[...], ...]]             # land before it, if there is any
+    creeks: [[[...], ...]]              # ground in which today's water, if wider than 600 metres, cuts into the land. For `today` too
   - year: 1800
     today: true                         # OpenStreetMap's coast
     moved: [[30.28, 0], [30.37, 1.5]]   # kilometres out to sea from today's, at some longitudes, or latitudes beside an eastern or western sea
@@ -36,7 +38,7 @@ waters:                                 # lakes, lagoons and bays
   - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it, and `traced: true` for outlines traced from a map, which then get no made-up bends
     shapes:
       - {year: 1200 BCE, area: none}
-      - {year: 600 BCE, area: [[29.51, 30.90], ...]}
+      - {year: 600 BCE, area: [[29.51, 30.90], ...]}   # with `islands: [[[...], ...]]` for land inside it
       - {year: 1990, today: true, area: [...]}   # OpenStreetMap's water inside the area
 
 levels:                                 # lakes that fill a hollow up to a level, in metres above today's sea
