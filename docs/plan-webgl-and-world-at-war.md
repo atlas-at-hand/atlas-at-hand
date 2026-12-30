@@ -1796,6 +1796,18 @@ From villages, salt pans and pearl boats in 700 to today in 31 stages: the state
 - **Speed** on the build machine while the map turns over Central, in a window of 1,400 by 900 at double sharpness: 60 frames a second in 1904 (3.8 ms and 3.2 million triangles) and today (3.8 ms, 3.0 million). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes 3 and a half minutes, or 5 with other work beside it.
 
+## The city of Jericho (2026-12-30)
+
+The oasis below the sea, from the camps at its spring about 10,000 BCE to today in 45 stages: the tower and the wall, the plastered skulls, the walled towns of the Bronze Age, the walls in the Book of Joshua and what the diggers found, Judah, the winter palaces of the Hasmoneans and of Herod with their pools and balsam, the churches and synagogues of Ericha, Hisham's Palace and the two earthquakes, sugar, the shrine of Moses, the Ottoman village, the camps of 1948, 1967, the handover of 1994, the trench of 2001 and the World Heritage list.
+
+- **What is known:** 65 landmarks. The outline of the mound is OpenStreetMap's, and the sizes of the tower, the first wall, the Hasmonean palace and pools, Herod's first two palaces and the bath hall are published ones. Today's 15,626 houses are Overture's outlines.
+- **The ground:** `derivations/jericho/relief.py` makes nine ages, in which the mound grows from the plain to 17 metres. An entry of `ground_before` can now be a `patch` of the finer ground, so eight more ages take 0.2 MB. A house on the mound stands on the ground of its own age (`Building.ground`).
+- **The oasis:** the blue of the land picture is how near a place lies to a spring, and the shader lets the green grow and shrink with the year (`oasis` and `withered` in ages.ts).
+- **Below the sea:** heights, water, camera and shadows work at -450 metres. The world's landscape has blue wedges along the line of 0 metres west of the city, because `dry_land` in `derivations/landscape.py` marks only cells below zero. The city covers them up to about 30 km, and they show above that.
+- **What is estimated:** the height of the mound in each age, most lines of the walls, every house before today's, how far the water reached, the channels, the hippodrome, Kypros, the great pool, the sunken garden, the plan of Hisham's Palace, the sugar mill, and the Dead Sea before 1930.
+- **Known flaws:** the Dead Sea has one level for all ages before 1935, so the end of Lake Lisan is not shown. The house of the skulls stands without its roof, to show them. The cliffs of the Mount of Temptation are smoother than in truth, so its monastery stands on a slope.
+- **Size:** 7 MB on disk for all dates. Deriving takes about two minutes with other work running beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
