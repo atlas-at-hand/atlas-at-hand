@@ -1,0 +1,545 @@
+id: crecy-1346
+name: Battle of Crécy
+kind: battle
+summary: >-
+  An English army that has plundered northern France turns and waits on a hillside. Tired crossbowmen, proud horsemen and then townsmen on foot come at it piece by piece until deep in the night, and most of them die.
+checked: false
+war: hundred-years-war
+step: 2
+start: "1346-08-26T07:30"
+end: "1346-08-28T12:00"
+view: { center: [1.89887, 50.25908], size_km: [5.4, 3.8] }
+sides:
+  - { id: english, name: "Edward III's army", ink: red, polities: [england] }
+  - { id: french, name: "Philip VI's army and allies", ink: navy, polities: [france] }
+  - { id: country, name: "Country people", ink: slate }
+units:
+  - id: wagon-park
+    side: english
+    name: "Wagon park with the horses"
+    short: "Wagons"
+    type: baggage
+    track:
+      - { t: "1346-08-26T07:30", at: [1.88682, 50.26230], facing: 127, frontage_m: 260, depth_m: 200, state: formed, note: "Carts and wagons stand in a ring beside a wood, with one way in, and all the horses inside (Jean le Bel; Froissart)." }
+      - { t: "1346-08-28T08:00", at: [1.88682, 50.26230], facing: 127, frontage_m: 260, depth_m: 200, state: moving }
+      - { t: "1346-08-28T11:00", at: [1.88120, 50.28900], facing: 127, frontage_m: 260, depth_m: 200, state: moving }
+      - { t: "1346-08-28T11:55", at: [1.88000, 50.29850], facing: 127, frontage_m: 260, depth_m: 200, state: gone }
+  - id: prince-men
+    side: english
+    name: "Prince's division, men-at-arms on foot"
+    short: "Prince's men"
+    type: infantry
+    track:
+      - { t: "1346-08-26T07:30", at: [1.89112, 50.26146], facing: 127, frontage_m: 266.0, depth_m: 50, state: formed }
+      - { t: "1346-08-26T08:00", at: [1.89112, 50.26146], facing: 127, frontage_m: 266.0, depth_m: 50, state: moving }
+      - { t: "1346-08-26T08:40", at: [1.89516, 50.25861], facing: 127, frontage_m: 380, depth_m: 25, state: formed, note: "In front, under the prince of Wales with the earl of Warwick (Froissart; Jean le Bel)." }
+      - { t: "1346-08-26T15:00", at: [1.89516, 50.25861], facing: 127, frontage_m: 380, depth_m: 25, state: formed, note: "They get up from the grass 'fair and easily without any haste' (Froissart)." }
+      - { t: "1346-08-26T17:15", at: [1.89516, 50.25861], facing: 127, frontage_m: 380, depth_m: 25, state: engaged }
+      - { t: "1346-08-26T18:10", at: [1.89516, 50.25861], facing: 127, frontage_m: 380, depth_m: 25, state: engaged, note: "Hand to hand with the French who get through. Fresh men keep coming in place of the tired (le Baker)." }
+      - { t: "1346-08-26T21:00", at: [1.89516, 50.25861], facing: 127, frontage_m: 380, depth_m: 25, state: formed, note: "They lean on lances and swords among the dead and catch their breath (le Baker)." }
+      - { t: "1346-08-27T09:30", at: [1.89516, 50.25861], facing: 127, frontage_m: 380, depth_m: 25, state: formed }
+      - { t: "1346-08-27T10:30", at: [1.89011, 50.26105], facing: 127, frontage_m: 380, depth_m: 25, state: moving }
+      - { t: "1346-08-27T12:00", at: [1.88652, 50.26323], facing: 127, frontage_m: 380, depth_m: 25, state: formed }
+      - { t: "1346-08-28T08:00", at: [1.88652, 50.26323], facing: 127, frontage_m: 380, depth_m: 25, state: moving }
+      - { t: "1346-08-28T10:30", at: [1.87928, 50.28800], facing: 127, frontage_m: 380, depth_m: 25, state: moving }
+      - { t: "1346-08-28T11:40", at: [1.88000, 50.29850], facing: 127, frontage_m: 380, depth_m: 25, state: gone }
+  - id: northampton-men
+    side: english
+    name: "Second division, men-at-arms on foot"
+    short: "Northampton"
+    type: infantry
+    track:
+      - { t: "1346-08-26T07:30", at: [1.89313, 50.26407], facing: 127, frontage_m: 230.99999999999997, depth_m: 50, state: formed }
+      - { t: "1346-08-26T08:00", at: [1.89313, 50.26407], facing: 127, frontage_m: 230.99999999999997, depth_m: 50, state: moving }
+      - { t: "1346-08-26T08:40", at: [1.89896, 50.26275], facing: 127, frontage_m: 330, depth_m: 25, state: formed, note: "On one wing, under the earls of Northampton and Arundel, ready to help the prince (Froissart)." }
+      - { t: "1346-08-26T15:00", at: [1.89896, 50.26275], facing: 127, frontage_m: 330, depth_m: 25, state: formed }
+      - { t: "1346-08-26T17:15", at: [1.89896, 50.26275], facing: 127, frontage_m: 330, depth_m: 25, state: engaged }
+      - { t: "1346-08-26T18:10", at: [1.89896, 50.26275], facing: 127, frontage_m: 330, depth_m: 25, state: engaged, note: "They come to help the prince's division, which 'was time' (Froissart)." }
+      - { t: "1346-08-26T21:00", at: [1.89896, 50.26275], facing: 127, frontage_m: 330, depth_m: 25, state: formed }
+      - { t: "1346-08-27T09:30", at: [1.89896, 50.26275], facing: 127, frontage_m: 330, depth_m: 25, state: formed }
+      - { t: "1346-08-27T10:30", at: [1.89391, 50.26518], facing: 127, frontage_m: 330, depth_m: 25, state: moving }
+      - { t: "1346-08-27T12:00", at: [1.88943, 50.26660], facing: 127, frontage_m: 330, depth_m: 25, state: formed }
+      - { t: "1346-08-28T08:00", at: [1.88943, 50.26660], facing: 127, frontage_m: 330, depth_m: 25, state: moving }
+      - { t: "1346-08-28T10:30", at: [1.88517, 50.28800], facing: 127, frontage_m: 330, depth_m: 25, state: moving }
+      - { t: "1346-08-28T11:40", at: [1.88000, 50.29850], facing: 127, frontage_m: 330, depth_m: 25, state: gone }
+  - id: archers-right
+    side: english
+    name: "Archers on the Crécy side"
+    short: "Archers"
+    type: infantry
+    track:
+      - { t: "1346-08-26T07:30", at: [1.89030, 50.25942], facing: 127, frontage_m: 182.0, depth_m: 90, state: formed }
+      - { t: "1346-08-26T08:00", at: [1.89030, 50.25942], facing: 127, frontage_m: 182.0, depth_m: 90, state: moving }
+      - { t: "1346-08-26T08:40", at: [1.89312, 50.25554], facing: 127, frontage_m: 260, depth_m: 45, state: formed, note: "The archers stand at the sides of the army like wings, so as to shoot into the flanks of whoever attacks (le Baker)." }
+      - { t: "1346-08-26T15:00", at: [1.89312, 50.25554], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-26T17:15", at: [1.89312, 50.25554], facing: 127, frontage_m: 260, depth_m: 45, state: engaged, note: "They take one step forward and shoot. 'It seemed snow' (Froissart)." }
+      - { t: "1346-08-26T18:10", at: [1.89312, 50.25554], facing: 127, frontage_m: 260, depth_m: 45, state: engaged }
+      - { t: "1346-08-26T21:00", at: [1.89312, 50.25554], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-27T09:30", at: [1.89312, 50.25554], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-27T10:30", at: [1.88807, 50.25798], facing: 127, frontage_m: 260, depth_m: 45, state: moving }
+      - { t: "1346-08-27T12:00", at: [1.88509, 50.26068], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-28T08:00", at: [1.88509, 50.26068], facing: 127, frontage_m: 260, depth_m: 45, state: moving }
+      - { t: "1346-08-28T10:30", at: [1.87528, 50.28800], facing: 127, frontage_m: 260, depth_m: 45, state: moving }
+      - { t: "1346-08-28T11:40", at: [1.88000, 50.29850], facing: 127, frontage_m: 260, depth_m: 45, state: gone }
+  - id: archers-left
+    side: english
+    name: "Archers on the Wadicourt side"
+    short: "Archers"
+    type: infantry
+    track:
+      - { t: "1346-08-26T07:30", at: [1.89594, 50.26481], facing: 127, frontage_m: 182.0, depth_m: 90, state: formed }
+      - { t: "1346-08-26T08:00", at: [1.89594, 50.26481], facing: 127, frontage_m: 182.0, depth_m: 90, state: moving }
+      - { t: "1346-08-26T08:40", at: [1.90282, 50.26438], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-26T15:00", at: [1.90282, 50.26438], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-26T17:15", at: [1.90282, 50.26438], facing: 127, frontage_m: 260, depth_m: 45, state: engaged, note: "They 'finish the rain of bolts with a hail of arrows' (le Baker)." }
+      - { t: "1346-08-26T18:10", at: [1.90282, 50.26438], facing: 127, frontage_m: 260, depth_m: 45, state: engaged }
+      - { t: "1346-08-26T21:00", at: [1.90282, 50.26438], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-27T09:30", at: [1.90282, 50.26438], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-27T10:30", at: [1.89777, 50.26681], facing: 127, frontage_m: 260, depth_m: 45, state: moving }
+      - { t: "1346-08-27T12:00", at: [1.89276, 50.26779], facing: 127, frontage_m: 260, depth_m: 45, state: formed }
+      - { t: "1346-08-28T08:00", at: [1.89276, 50.26779], facing: 127, frontage_m: 260, depth_m: 45, state: moving }
+      - { t: "1346-08-28T10:30", at: [1.88861, 50.28800], facing: 127, frontage_m: 260, depth_m: 45, state: moving }
+      - { t: "1346-08-28T11:40", at: [1.88000, 50.29850], facing: 127, frontage_m: 260, depth_m: 45, state: gone }
+  - id: foot
+    side: english
+    name: "Welsh and English foot with spears and knives"
+    short: "Foot"
+    type: infantry
+    track:
+      - { t: "1346-08-26T07:30", at: [1.89210, 50.26274], facing: 127, frontage_m: 125.99999999999999, depth_m: 60, state: formed }
+      - { t: "1346-08-26T08:00", at: [1.89210, 50.26274], facing: 127, frontage_m: 125.99999999999999, depth_m: 60, state: moving }
+      - { t: "1346-08-26T08:40", at: [1.89702, 50.26064], facing: 127, frontage_m: 180, depth_m: 30, state: formed, note: "Welshmen on foot stand with the prince's division (Froissart; Jean le Bel)." }
+      - { t: "1346-08-26T15:00", at: [1.89702, 50.26064], facing: 127, frontage_m: 180, depth_m: 30, state: formed }
+      - { t: "1346-08-26T17:15", at: [1.89702, 50.26064], facing: 127, frontage_m: 180, depth_m: 30, state: engaged, note: "They have orders to go for the horses with their spears (Villani)." }
+      - { t: "1346-08-26T18:10", at: [1.89702, 50.26064], facing: 127, frontage_m: 180, depth_m: 30, state: engaged, note: "They go in among the fallen riders with long knives and kill lords and squires. The king is displeased, since dead men pay no ransom (Froissart)." }
+      - { t: "1346-08-26T21:00", at: [1.89702, 50.26064], facing: 127, frontage_m: 180, depth_m: 30, state: formed }
+      - { t: "1346-08-27T09:30", at: [1.89702, 50.26064], facing: 127, frontage_m: 180, depth_m: 30, state: formed }
+      - { t: "1346-08-27T10:30", at: [1.89197, 50.26308], facing: 127, frontage_m: 180, depth_m: 30, state: moving }
+      - { t: "1346-08-27T12:00", at: [1.88794, 50.26489], facing: 127, frontage_m: 180, depth_m: 30, state: formed }
+      - { t: "1346-08-28T08:00", at: [1.88794, 50.26489], facing: 127, frontage_m: 180, depth_m: 30, state: moving }
+      - { t: "1346-08-28T10:30", at: [1.88217, 50.28800], facing: 127, frontage_m: 180, depth_m: 30, state: moving }
+      - { t: "1346-08-28T11:40", at: [1.88000, 50.29850], facing: 127, frontage_m: 180, depth_m: 30, state: gone }
+  - id: king-men
+    side: english
+    name: "King's division, in reserve"
+    short: "Edward"
+    type: infantry
+    commander: edward
+    track:
+      - { t: "1346-08-26T07:30", at: [1.88689, 50.26161], facing: 127, frontage_m: 210.0, depth_m: 60, state: formed }
+      - { t: "1346-08-26T08:00", at: [1.88689, 50.26161], facing: 127, frontage_m: 210.0, depth_m: 60, state: moving }
+      - { t: "1346-08-26T08:40", at: [1.88998, 50.25796], facing: 127, frontage_m: 300, depth_m: 30, state: formed, note: "Below the windmill, where the king keeps watch (Froissart)." }
+      - { t: "1346-08-26T15:00", at: [1.88998, 50.25796], facing: 127, frontage_m: 300, depth_m: 30, state: formed }
+      - { t: "1346-08-26T17:15", at: [1.88998, 50.25796], facing: 127, frontage_m: 300, depth_m: 30, state: engaged }
+      - { t: "1346-08-26T18:10", at: [1.88998, 50.25796], facing: 127, frontage_m: 300, depth_m: 30, state: engaged }
+      - { t: "1346-08-26T21:00", at: [1.88998, 50.25796], facing: 127, frontage_m: 300, depth_m: 30, state: formed }
+      - { t: "1346-08-27T09:30", at: [1.88998, 50.25796], facing: 127, frontage_m: 300, depth_m: 30, state: formed }
+      - { t: "1346-08-27T10:30", at: [1.88493, 50.26039], facing: 127, frontage_m: 300, depth_m: 30, state: moving }
+      - { t: "1346-08-27T12:00", at: [1.88182, 50.26298], facing: 127, frontage_m: 300, depth_m: 30, state: formed, note: "The army has moved half a mile away from the dead. It rests, gives thanks and counts its own (le Baker)." }
+      - { t: "1346-08-28T08:00", at: [1.88182, 50.26298], facing: 127, frontage_m: 300, depth_m: 30, state: moving }
+      - { t: "1346-08-28T10:30", at: [1.87617, 50.28800], facing: 127, frontage_m: 300, depth_m: 30, state: moving }
+      - { t: "1346-08-28T11:40", at: [1.88000, 50.29850], facing: 127, frontage_m: 300, depth_m: 30, state: gone }
+  - id: genoese
+    side: french
+    name: "Crossbowmen from Genoa and other Italian towns"
+    short: "Crossbowmen"
+    type: infantry
+    commander: doria
+    track:
+      - { t: "1346-08-26T13:00", at: [1.90150, 50.20100], facing: 20, frontage_m: 60, depth_m: 500, state: moving, note: "On foot from Abbeville with crossbows on their backs, a march of six leagues (Froissart)." }
+      - { t: "1346-08-26T14:45", at: [1.92300, 50.22700], facing: 20, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1346-08-26T15:20", at: [1.92750, 50.23800], facing: 20, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1346-08-26T16:00", at: [1.91387, 50.25015], facing: 307, frontage_m: 600, depth_m: 60, state: formed, note: "'We have more need of rest,' they tell their captains (Froissart)." }
+      - { t: "1346-08-26T16:40", at: [1.91429, 50.25051], facing: 307, frontage_m: 600, depth_m: 60, state: moving }
+      - { t: "1346-08-26T17:05", at: [1.90220, 50.25713], facing: 307, frontage_m: 700, depth_m: 40, state: moving, note: "Three times they leap and shout. The English do not stir (Froissart)." }
+      - { t: "1346-08-26T17:15", at: [1.90007, 50.25816], facing: 307, frontage_m: 700, depth_m: 40, state: engaged, note: "They shoot. Their bolts fall short (le Baker)." }
+      - { t: "1346-08-26T17:27", at: [1.90018, 50.25810], facing: 307, frontage_m: 700, depth_m: 40, state: routed, note: "Many throw down their crossbows or cut the strings, and turn back (Froissart)." }
+      - { t: "1346-08-26T17:36", at: [1.90310, 50.25670], facing: 307, frontage_m: 700, depth_m: 120, state: routed, note: "They run into the horsemen who are charging, and are ridden down (Froissart; Jean le Bel; le Baker)." }
+      - { t: "1346-08-26T18:10", at: [1.90243, 50.25702], facing: 307, frontage_m: 700, depth_m: 120, state: destroyed }
+      - { t: "1346-08-26T21:00", at: [1.90243, 50.25702], facing: 307, frontage_m: 700, depth_m: 120, state: destroyed }
+  - id: alencon-horse
+    side: french
+    name: "Horsemen of Alençon and Flanders"
+    short: "Alençon"
+    type: cavalry
+    commander: alencon
+    track:
+      - { t: "1346-08-26T13:45", at: [1.90150, 50.20100], facing: 20, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1346-08-26T15:30", at: [1.92400, 50.22800], facing: 20, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1346-08-26T16:20", at: [1.91738, 50.24790], facing: 307, frontage_m: 700, depth_m: 120, state: formed }
+      - { t: "1346-08-26T17:20", at: [1.91443, 50.24988], facing: 307, frontage_m: 800, depth_m: 120, state: moving, note: "The lords cannot wait. They set off without order, one in front of the other (Jean le Bel)." }
+      - { t: "1346-08-26T17:36", at: [1.90301, 50.25573], facing: 307, frontage_m: 800, depth_m: 120, state: engaged, note: "They ride over the crossbowmen in their way. From behind, the cries sound as if the English were dying (le Baker)." }
+      - { t: "1346-08-26T17:50", at: [1.89662, 50.25836], facing: 307, frontage_m: 500, depth_m: 90, state: engaged, note: "Barbed arrows madden the horses. Some will not go on, some rear, some turn their tails to the enemy (Jean le Bel)." }
+      - { t: "1346-08-26T18:05", at: [1.89936, 50.25681], facing: 307, frontage_m: 500, depth_m: 90, state: engaged }
+      - { t: "1346-08-26T18:20", at: [1.89603, 50.25831], facing: 307, frontage_m: 500, depth_m: 90, state: engaged, note: "The two counts have ridden round the archers and reach the prince's men (Froissart)." }
+      - { t: "1346-08-26T18:50", at: [1.89614, 50.25825], facing: 307, frontage_m: 500, depth_m: 90, state: destroyed, note: "Both counts are dead by now, and most of their men (Froissart)." }
+      - { t: "1346-08-26T21:00", at: [1.89614, 50.25825], facing: 307, frontage_m: 500, depth_m: 90, state: destroyed }
+  - id: bohemians
+    side: french
+    name: "King John's company from Bohemia and Luxembourg"
+    short: "King John"
+    type: cavalry
+    commander: john
+    track:
+      - { t: "1346-08-26T14:00", at: [1.90150, 50.20100], facing: 20, frontage_m: 40, depth_m: 200, state: moving }
+      - { t: "1346-08-26T15:45", at: [1.92500, 50.23000], facing: 20, frontage_m: 40, depth_m: 200, state: moving }
+      - { t: "1346-08-26T16:30", at: [1.92147, 50.25212], facing: 307, frontage_m: 150, depth_m: 50, state: formed }
+      - { t: "1346-08-26T18:30", at: [1.91936, 50.25257], facing: 307, frontage_m: 150, depth_m: 50, state: moving, note: "They tie their bridles together so as not to lose the blind king (Froissart)." }
+      - { t: "1346-08-26T18:45", at: [1.89876, 50.25958], facing: 307, frontage_m: 90, depth_m: 40, state: engaged }
+      - { t: "1346-08-26T19:05", at: [1.89836, 50.25954], facing: 307, frontage_m: 90, depth_m: 40, state: destroyed, note: "All of them die around their king (Froissart)." }
+      - { t: "1346-08-26T21:00", at: [1.89836, 50.25954], facing: 307, frontage_m: 90, depth_m: 40, state: destroyed }
+  - id: second-line
+    side: french
+    name: "Horsemen of Lorraine and Blois"
+    short: "Lorraine"
+    type: cavalry
+    track:
+      - { t: "1346-08-26T14:30", at: [1.90150, 50.20100], facing: 20, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1346-08-26T16:20", at: [1.92700, 50.23600], facing: 20, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1346-08-26T17:10", at: [1.92442, 50.25238], facing: 307, frontage_m: 600, depth_m: 110, state: formed }
+      - { t: "1346-08-26T17:55", at: [1.92088, 50.25386], facing: 307, frontage_m: 600, depth_m: 110, state: moving }
+      - { t: "1346-08-26T18:15", at: [1.90175, 50.26242], facing: 307, frontage_m: 450, depth_m: 80, state: engaged, note: "One attack follows another. Le Baker counts fifteen before midnight." }
+      - { t: "1346-08-26T18:35", at: [1.90828, 50.25960], facing: 307, frontage_m: 450, depth_m: 80, state: moving }
+      - { t: "1346-08-26T18:55", at: [1.90169, 50.26222], facing: 307, frontage_m: 450, depth_m: 80, state: engaged }
+      - { t: "1346-08-26T19:20", at: [1.90755, 50.25973], facing: 307, frontage_m: 450, depth_m: 80, state: moving }
+      - { t: "1346-08-26T19:45", at: [1.90062, 50.26161], facing: 307, frontage_m: 450, depth_m: 80, state: engaged }
+      - { t: "1346-08-26T20:20", at: [1.90073, 50.26156], facing: 307, frontage_m: 450, depth_m: 80, state: destroyed, note: "Closed in by Englishmen and Welshmen, with the count of Blois and the duke of Lorraine among the dead (Froissart)." }
+      - { t: "1346-08-26T21:30", at: [1.90073, 50.26156], facing: 307, frontage_m: 450, depth_m: 80, state: destroyed }
+  - id: philip-horse
+    side: french
+    name: "King Philip's division"
+    short: "Philip"
+    type: cavalry
+    commander: philip
+    track:
+      - { t: "1346-08-26T14:50", at: [1.90150, 50.20100], facing: 20, frontage_m: 60, depth_m: 900, state: moving }
+      - { t: "1346-08-26T17:00", at: [1.92700, 50.23600], facing: 20, frontage_m: 60, depth_m: 900, state: moving }
+      - { t: "1346-08-26T17:45", at: [1.92272, 50.24870], facing: 307, frontage_m: 700, depth_m: 130, state: formed, note: "They wait behind the fight, and cannot see how it goes." }
+      - { t: "1346-08-26T19:00", at: [1.91879, 50.25059], facing: 307, frontage_m: 700, depth_m: 130, state: moving }
+      - { t: "1346-08-26T19:20", at: [1.90089, 50.25810], facing: 307, frontage_m: 500, depth_m: 100, state: engaged, note: "In Villani the king himself charges and drives the English back to their wagons. In Jean le Bel he never gets as far as the fight." }
+      - { t: "1346-08-26T20:30", at: [1.90560, 50.25583], facing: 307, frontage_m: 500, depth_m: 100, state: engaged }
+      - { t: "1346-08-26T20:50", at: [1.90827, 50.25511], facing: 307, frontage_m: 500, depth_m: 100, state: routed, note: "Knights without masters and masters without knights ride off in small troops, into a night so dark that they know no village (Jean le Bel)." }
+      - { t: "1346-08-26T22:00", at: [1.93619, 50.24445], facing: 110, frontage_m: 900, depth_m: 700, state: routed }
+      - { t: "1346-08-26T23:30", at: [1.95639, 50.23471], facing: 110, frontage_m: 900, depth_m: 700, state: gone }
+  - id: king-escort
+    side: french
+    name: "The king and sixty riders"
+    short: "Escort"
+    type: cavalry
+    named: false
+    track:
+      - { t: "1346-08-26T20:35", at: [1.90925, 50.25519], facing: 60, frontage_m: 30, depth_m: 30, state: moving, note: "Not more than sixty are left around the king (Froissart)." }
+      - { t: "1346-08-26T21:10", at: [1.93300, 50.25300], facing: 60, frontage_m: 30, depth_m: 30, state: moving }
+      - { t: "1346-08-26T21:30", at: [1.94700, 50.26150], facing: 60, frontage_m: 30, depth_m: 30, state: moving }
+      - { t: "1346-08-26T22:10", at: [1.98700, 50.27550], facing: 60, frontage_m: 30, depth_m: 30, state: formed, note: "At the closed gate of Labroye." }
+      - { t: "1346-08-26T23:50", at: [1.98700, 50.27550], facing: 60, frontage_m: 30, depth_m: 30, state: moving, note: "After a drink they ride on to Amiens with guides who know the country (Froissart)." }
+      - { t: "1346-08-27T00:15", at: [1.98900, 50.27000], facing: 60, frontage_m: 30, depth_m: 30, state: gone }
+  - id: commons
+    side: french
+    name: "Townsmen on foot, on the road from Abbeville"
+    short: "Townsmen"
+    type: crowd
+    strength: 4000
+    track:
+      - { t: "1346-08-26T15:00", at: [1.90000, 50.19800], facing: 20, frontage_m: 80, depth_m: 700, state: moving, note: "The roads from Abbeville are full of them. Near the enemy they draw their swords and shout 'Down with them!' (Froissart)." }
+      - { t: "1346-08-26T17:30", at: [1.92250, 50.22650], facing: 20, frontage_m: 80, depth_m: 700, state: moving }
+      - { t: "1346-08-26T18:30", at: [1.92700, 50.23600], facing: 330, frontage_m: 200, depth_m: 500, state: formed, note: "Few of them ever come near the fight." }
+      - { t: "1346-08-26T21:00", at: [1.92700, 50.23600], facing: 330, frontage_m: 200, depth_m: 500, state: routed }
+      - { t: "1346-08-26T22:30", at: [1.92000, 50.23300], facing: 330, frontage_m: 1200, depth_m: 500, state: formed, note: "They sleep in woods, in ditches and under hedges, without news of king or lords (Jean le Bel)." }
+      - { t: "1346-08-27T06:45", at: [1.92000, 50.23300], facing: 330, frontage_m: 1200, depth_m: 500, state: formed, note: "They see soldiers come through the fog and wait for them, thinking that they are their own (Jean le Bel)." }
+      - { t: "1346-08-27T06:55", at: [1.92000, 50.23300], facing: 330, frontage_m: 1200, depth_m: 500, state: routed, note: "The English cut them down 'like wolves among sheep' (Jean le Bel)." }
+      - { t: "1346-08-27T08:30", at: [1.91300, 50.21500], facing: 200, frontage_m: 900, depth_m: 900, state: destroyed }
+      - { t: "1346-08-28T11:00", at: [1.91300, 50.21500], facing: 200, frontage_m: 900, depth_m: 900, state: destroyed }
+  - id: sunday-sortie
+    side: english
+    name: "Five hundred lances and two thousand archers"
+    short: "Patrol"
+    type: cavalry
+    track:
+      - { t: "1346-08-27T05:50", at: [1.89971, 50.25979], facing: 150, frontage_m: 200, depth_m: 60, state: moving, note: "Sent out to see whether the French are gathering again (Froissart)." }
+      - { t: "1346-08-27T06:45", at: [1.91500, 50.24000], facing: 150, frontage_m: 500, depth_m: 80, state: engaged }
+      - { t: "1346-08-27T08:00", at: [1.91200, 50.22000], facing: 200, frontage_m: 700, depth_m: 100, state: engaged, note: "They chase and kill for as far as three leagues (Northburgh's letter)." }
+      - { t: "1346-08-27T08:30", at: [1.91300, 50.21700], facing: 200, frontage_m: 700, depth_m: 100, state: moving }
+      - { t: "1346-08-27T09:30", at: [1.89859, 50.26034], facing: 127, frontage_m: 300, depth_m: 60, state: formed, note: "Back in time for the king to come from mass (Jean le Bel; Froissart)." }
+      - { t: "1346-08-27T10:15", at: [1.89213, 50.26232], facing: 127, frontage_m: 300, depth_m: 60, state: gone }
+  - id: country-people
+    side: country
+    name: "People of the villages"
+    short: "Villagers"
+    type: crowd
+    strength: 300
+    track:
+      - { t: "1346-08-28T09:30", at: [1.89250, 50.25200], facing: 30, frontage_m: 80, depth_m: 40, state: moving, note: "The king has had a truce of three days cried in the country, so that people may come and bury the dead (Froissart)." }
+      - { t: "1346-08-28T10:20", at: [1.90038, 50.25767], facing: 307, frontage_m: 500, depth_m: 200, state: formed, note: "They search the field." }
+      - { t: "1346-08-28T12:00", at: [1.90038, 50.25767], facing: 307, frontage_m: 500, depth_m: 200, state: formed }
+people:
+  - id: edward
+    name: "Edward III"
+    role: "King of England. He claims the crown of France through his mother, and stands on land that was hers."
+    side: english
+    track:
+      - { t: "1346-08-26T07:30", at: [1.88807, 50.25888] }
+      - { t: "1346-08-26T08:40", at: [1.89448, 50.25894] }
+      - { t: "1346-08-26T09:30", at: [1.89852, 50.26296] }
+      - { t: "1346-08-26T10:20", at: [1.88781, 50.25664] }
+      - { t: "1346-08-26T21:10", at: [1.88781, 50.25664] }
+      - { t: "1346-08-26T21:40", at: [1.89454, 50.25869] }
+      - { t: "1346-08-27T09:30", at: [1.89454, 50.25869] }
+      - { t: "1346-08-27T12:00", with: king-men }
+      - { t: "1346-08-28T11:40", with: king-men }
+    events:
+      - { t: "1346-08-26T08:40", kind: action, text: "He rides along the ranks on a small horse with a white rod in his hand, and laughs and jokes with the men (Froissart; Jean le Bel)." }
+      - { t: "1346-08-26T10:20", kind: action, text: "He stands on a small hill with a windmill (Froissart)." }
+      - { t: "1346-08-26T18:32", kind: command, text: "'Let him win his spurs' is his answer to the men who ask help for the prince (Froissart)." }
+      - { t: "1346-08-26T21:40", kind: action, text: "He comes down from the hill, his helmet still unworn, and embraces his son (Froissart)." }
+      - { t: "1346-08-27T18:00", kind: action, text: "He stands in black at the funeral service for the king of Bohemia (le Baker; Villani)." }
+      - { t: "1346-08-28T11:45", kind: leaves }
+    later: "He marched north and laid siege to Calais, which gave up after eleven months."
+  - id: prince
+    name: "Edward, Prince of Wales"
+    role: "The king's eldest son, sixteen years old. The first division fights under his name."
+    side: english
+    track:
+      - { t: "1346-08-26T07:30", with: prince-men }
+      - { t: "1346-08-28T11:40", with: prince-men }
+    events:
+      - { t: "1346-08-26T18:24", kind: action, text: "Pressed so hard that he fights on his knees (le Baker)." }
+      - { t: "1346-08-28T11:45", kind: leaves }
+    later: "Later writers called him the Black Prince. Ten years after Crécy he took a king of France prisoner at Poitiers."
+  - id: northburgh
+    name: "Michael Northburgh"
+    role: "A clerk in the king's household. His letter from the army is one of the first reports."
+    side: english
+    track:
+      - { t: "1346-08-26T07:30", at: [1.88768, 50.25974] }
+      - { t: "1346-08-28T08:00", at: [1.88768, 50.25974] }
+      - { t: "1346-08-28T11:00", with: wagon-park }
+    events:
+      - { t: "1346-08-28T11:50", kind: leaves }
+  - id: cobham
+    name: "Reginald Cobham"
+    role: "A knight with the prince. He has the dead counted."
+    side: english
+    track:
+      - { t: "1346-08-26T07:30", with: prince-men }
+      - { t: "1346-08-27T09:30", with: prince-men }
+      - { t: "1346-08-27T10:30", at: [1.89999, 50.25854] }
+      - { t: "1346-08-27T13:00", at: [1.90238, 50.25907] }
+      - { t: "1346-08-27T17:30", at: [1.89704, 50.25827] }
+      - { t: "1346-08-27T19:00", with: king-men }
+      - { t: "1346-08-28T11:40", with: king-men }
+    events:
+      - { t: "1346-08-27T10:30", kind: action, text: "He goes over the field with heralds, who know the coats of arms, and clerks write down the names (Jean le Bel; Froissart)." }
+      - { t: "1346-08-28T11:45", kind: leaves }
+  - id: philip
+    name: "Philip VI"
+    role: "King of France, of the house of Valois."
+    side: french
+    mounted: true
+    track:
+      - { t: "1346-08-26T14:50", with: philip-horse }
+      - { t: "1346-08-26T20:30", with: philip-horse }
+      - { t: "1346-08-26T20:35", with: king-escort }
+      - { t: "1346-08-27T00:10", with: king-escort }
+    events:
+      - { t: "1346-08-26T16:10", kind: command, text: "He orders his army to halt for the night. Nobody obeys (Jean le Bel; Froissart)." }
+      - { t: "1346-08-26T17:30", kind: command, text: "'Slay these rascals,' he says of the crossbowmen (Froissart)." }
+      - { t: "1346-08-26T19:40", kind: wounded, text: "An arrow hits him in the face (Wynkeley's letter)." }
+      - { t: "1346-08-26T22:12", kind: action, text: "'Open your gate quickly, for this is the fortune of France' (Froissart)." }
+      - { t: "1346-08-27T00:15", kind: leaves }
+    later: "He reached Amiens in the morning. He could not save Calais the next year."
+  - id: hainault
+    name: "John of Hainault"
+    role: "He rides beside King Philip to guard him. He later told his friend Jean le Bel what he saw."
+    side: french
+    mounted: true
+    track:
+      - { t: "1346-08-26T14:50", with: philip-horse }
+      - { t: "1346-08-26T20:30", with: philip-horse }
+      - { t: "1346-08-26T20:35", with: king-escort }
+      - { t: "1346-08-27T00:10", with: king-escort }
+    events:
+      - { t: "1346-08-26T20:35", kind: action, text: "He takes the king's horse by the bridle and leads him off (Froissart)." }
+      - { t: "1346-08-27T00:15", kind: leaves }
+  - id: bazeilles
+    name: "The Monk of Bazeilles"
+    role: "A knight of the king of Bohemia, with a name for courage. Jean le Bel's editors give his name as Alard."
+    side: french
+    mounted: true
+    track:
+      - { t: "1346-08-26T14:30", at: [1.91500, 50.24300] }
+      - { t: "1346-08-26T14:50", at: [1.91500, 50.24300] }
+      - { t: "1346-08-26T15:20", at: [1.92350, 50.22750] }
+      - { t: "1346-08-26T15:45", with: bohemians }
+      - { t: "1346-08-26T16:30", with: bohemians }
+    events:
+      - { t: "1346-08-26T15:20", kind: action, text: "He advises the king to camp and to fight in the morning (Jean le Bel; Froissart)." }
+      - { t: "1346-08-26T18:20", kind: leaves }
+  - id: doria
+    name: "Anton Doria"
+    role: "Leads the crossbowmen together with Carlo Grimaldi (Villani)."
+    side: french
+    track:
+      - { t: "1346-08-26T13:00", with: genoese }
+      - { t: "1346-08-26T17:36", with: genoese }
+    events:
+      - { t: "1346-08-26T17:50", kind: leaves }
+    later: "Villani lists both captains among the dead."
+  - id: alencon
+    name: "Charles, Count of Alençon"
+    role: "The king's brother."
+    side: french
+    mounted: true
+    track:
+      - { t: "1346-08-26T13:45", with: alencon-horse }
+      - { t: "1346-08-26T18:40", with: alencon-horse }
+    events:
+      - { t: "1346-08-26T16:05", kind: action, text: "'A man is well at ease to be charged with such a sort of rascals,' he says of the tired crossbowmen (Froissart)." }
+      - { t: "1346-08-26T18:40", kind: killed, text: "Killed among the prince's men." }
+  - id: flanders
+    name: "Louis, Count of Flanders"
+    role: "His own towns are allied with the English."
+    side: french
+    mounted: true
+    track:
+      - { t: "1346-08-26T13:45", with: alencon-horse }
+      - { t: "1346-08-26T18:45", with: alencon-horse }
+    events:
+      - { t: "1346-08-26T18:45", kind: killed, text: "Killed under his own banner (Froissart)." }
+  - id: john
+    name: "John, King of Bohemia"
+    role: "Count of Luxembourg too. He has fought all over Europe and has gone blind."
+    side: french
+    mounted: true
+    track:
+      - { t: "1346-08-26T14:00", with: bohemians }
+      - { t: "1346-08-26T19:00", with: bohemians }
+    events:
+      - { t: "1346-08-26T18:30", kind: command, text: "'Bring me so far forward, that I may strike one stroke with my sword' (Froissart)." }
+      - { t: "1346-08-26T19:00", kind: killed, text: "Killed with the knights who led him." }
+    later: "The English washed his body and gave him a king's funeral. His son had him buried in Luxembourg."
+  - id: charles
+    name: "Charles of Bohemia"
+    role: "King John's son. A group of German princes has elected him king this summer."
+    side: french
+    mounted: true
+    track:
+      - { t: "1346-08-26T14:00", with: bohemians }
+      - { t: "1346-08-26T16:30", with: bohemians }
+      - { t: "1346-08-26T17:20", at: [1.92206, 50.25262] }
+      - { t: "1346-08-26T18:45", at: [1.92093, 50.25316] }
+    events:
+      - { t: "1346-08-26T18:50", kind: leaves, text: "He sees that things go badly and rides off, 'I cannot tell you which way' (Froissart)." }
+    later: "Villani has him flee with three wounds. As Charles IV he became emperor and made Prague his capital."
+moments:
+  - t: "1346-08-26T08:00"
+    title: "An English army stops running"
+    body:
+      - "King Edward III of England landed in Normandy in July. His army has burnt and robbed its way almost to Paris, and then hurried north with the French behind it. Two days ago it waded through the mouth of the Somme. Now it is on land that came to Edward from his mother, and here he stops."
+      - "On Saturday morning his men come out of their huts by the forest. The wagons are set in a ring beside a wood, with the horses inside and one way in. So everybody will fight on foot, lords too."
+    facts: [["English", "perhaps 7,000 to 15,000 (modern estimates)"], ["French", "far more, and nobody knows how many"]]
+    doubt: "The place is in dispute. The map shows the slope between Crécy and Wadicourt, where tradition puts the battle. In 2015 Michael Livingston argued that it was fought south of the town, on a hill by the forest towards Domvast. The king's own household wrote 'under the forest of Crécy' that day. Other historians hold to the old field. No dig has settled it."
+    view: { center: [1.89157, 50.26259], size_km: [5.2, 3.6] }
+  - t: "1346-08-26T10:00"
+    title: "Holes in the grass"
+    body:
+      - "Edward rides along the ranks with a white rod in his hand and jokes with the men, until even a coward would have grown bold, writes Jean le Bel. Nobody may leave his place to rob the dead, or he hangs."
+      - "The archers stand at the sides, like wings. In front the men dig many small holes, one foot deep and one foot wide, to trip the horses (le Baker). Then they eat and drink and lie down on the ground, each with his helmet and bow beside him (Froissart)."
+    doubt: "Froissart has three divisions with about 1,800 men-at-arms, 5,200 archers and some Welsh foot in the first. Jean le Bel has more than twice as many, and Villani 30,000 archers."
+    view: { center: [1.89415, 50.26135], size_km: [3.2, 2.2] }
+  - t: "1346-08-26T15:15"
+    title: "Six leagues on foot"
+    body:
+      - "King Philip VI left Abbeville after sunrise. By mid-afternoon his army is strung out along the roads. First come crossbowmen from Genoa and other Italian towns, hired men who have walked all day with their weapons. Behind them ride the lords, and behind the lords come the townsmen on foot, who fill every way between Abbeville and Crécy."
+      - "Four knights have ridden ahead to look at the English. One of them, called the Monk of Bazeilles, tells the king to stop: it will be late before all are here, the men are tired, and the English will still be there in the morning."
+    view: { center: [1.91500, 50.22900], size_km: [6.6, 4.6] }
+  - t: "1346-08-26T16:10"
+    title: "Nobody will stop"
+    body:
+      - "The king agrees and has it called out: halt the banners. Those in front stop. Those behind say that they will not stop before they are as far forward as the first, and ride on. So the first move on too. 'It was all pride and envy,' writes Jean le Bel, who had it from a lord at the king's side."
+      - "The crossbowmen say that they are in no state to fight. The count of Alençon, the king's brother, calls them rascals who fail when they are needed (Froissart)."
+    view: { center: [1.90869, 50.25546], size_km: [5.4, 3.7] }
+  - t: "1346-08-26T16:45"
+    title: "Rain, and crows"
+    body:
+      - "A heavy shower comes down with thunder, and crows fly over both armies. Then the sun comes out low in the west. It shines into the eyes of the French and on the backs of the English (Froissart)."
+      - "The crossbowmen are sent forward across the little valley. The big shields behind which they reload are still with the baggage. Three times they stop, leap and shout all together, to frighten the men on the slope. Those stand still and say nothing."
+    doubt: "Villani and Froissart both have the birds and the rain. A story of the time says that the rain also slackened the strings of the crossbows. Modern historians do not agree on it."
+    view: { center: [1.90229, 50.25675], size_km: [3.8, 2.6] }
+  - t: "1346-08-26T17:15"
+    title: "'It seemed snow'"
+    body:
+      - "They shoot, and their bolts fall short (le Baker). The English archers take one step forward. For every bolt three arrows come back (Villani), so thick that it looks like snow (Froissart). The English also have a few guns. Villani writes that it was 'as if God thundered'."
+      - "Many crossbowmen drop their weapons or cut the strings, and turn round."
+    doubt: "Villani wrote in Florence, from letters. Guns are not in Jean le Bel, nor in the version of Froissart used here. Iron balls that would fit such guns have been found on the traditional field."
+    view: { center: [1.89814, 50.25920], size_km: [2.4, 1.7] }
+  - t: "1346-08-26T17:32"
+    title: "Ridden down by their own side"
+    body:
+      - "The French lords take the retreat for treason or cowardice. 'Slay these rascals,' says the king in Froissart. The horsemen charge straight through the men on foot who fight for them."
+      - "Caught between the horses and the English, the crossbowmen cannot flee. They fall over one another 'like pigs in a heap' (Jean le Bel). Those who ride behind hear the screams, take them for dying Englishmen, and press on harder (le Baker)."
+    facts: [["Crossbowmen", "2,000 to 6,000 (modern estimates); 6,000 in Villani, 15,000 in Froissart"]]
+    view: { center: [1.90038, 50.25767], size_km: [2.6, 1.8] }
+  - t: "1346-08-26T18:12"
+    title: "The prince on his knees"
+    body:
+      - "The French come up the slope again and again, fifteen times by le Baker's count. Alençon and the count of Flanders ride round the archers and reach the division of the prince of Wales. He is sixteen. For a while he fights on his knees."
+      - "His men send to the king, who watches from the windmill. Is my son dead, or hurt, or on the ground? No, but hard pressed. Then send no more to me while he is alive, says the king: 'let him this day win his spurs'."
+    doubt: "The famous answer is Froissart's, who was a child at the time and wrote for noble readers. Le Baker says that the king did send help, twenty knights, and that they found the prince and his men resting on piles of the dead."
+    view: { center: [1.89448, 50.25894], size_km: [2.0, 1.4] }
+  - t: "1346-08-26T18:38"
+    title: "The blind king"
+    body:
+      - "King John of Bohemia cannot see the battle. He asks for his son Charles, and nobody knows where he is. Then he asks his knights to take him so far forward that he can strike one blow. They tie their bridles together, set him in front and ride in."
+      - "They are found the next day, all dead, the horses still tied to each other (Froissart)."
+    doubt: "Jean le Bel spoke with knights of this company. In his version the king ordered it on pain of death. A stone cross on the road to Fontaine is said to mark where he fell, but its link with the battle is only tradition."
+    view: { center: [1.89994, 50.25924], size_km: [2.4, 1.7] }
+  - t: "1346-08-26T19:40"
+    title: "Long knives"
+    body:
+      - "The sun has set. New troops still arrive and charge into the dark, over ground covered with horses and men. Many die in the crush without a wound (le Baker)."
+      - "Foot soldiers from Wales and England go in among the fallen with spears and big knives. Villani says that they were told to stab the horses. They kill earls and squires alike as they lie there. King Edward is angry about it, since he would rather have had prisoners (Froissart). No quarter is given on either side: the French, too, have raised the banner that means death to all (le Baker)."
+    doubt: "The writers do not agree how long it went on. The fight ends at evensong in Froissart, two hours after dark in Villani and at midnight in Jean le Bel."
+    view: { center: [1.89859, 50.26034], size_km: [2.2, 1.5] }
+  - t: "1346-08-26T21:20"
+    title: "'The fortune of France'"
+    body:
+      - "King Philip has lost his horse and has been hit in the face by an arrow. John of Hainault takes his bridle and leads him away with some sixty riders. At the castle of Labroye the gate is shut. Who knocks so late? 'Open your gate quickly, for this is the fortune of France.' The king drinks something and rides on to Amiens (Froissart)."
+      - "The others wander off in small groups. They have not eaten all day, and do not know the country or whether their brothers are alive (Jean le Bel). Many are robbed and killed on the way by the country people, their own king's subjects (Villani). Those people have had two armies on their land. The French had carried off all stores of food so that the English should find none, and bands of peasants had fought with English foragers."
+    view: { center: [1.93300, 50.26300], size_km: [7.6, 5.3] }
+  - t: "1346-08-27T06:20"
+    title: "Fog"
+    body:
+      - "On Sunday morning the fog is so thick that nobody can see across a field. Townsmen from Rouen, Beauvais and elsewhere have slept under hedges and in ditches. Others are only now on their way from Abbeville and Saint-Riquier, and have not heard that there was a battle."
+      - "They see soldiers coming and wait for them, because they think that these are friends. They are English. In Froissart four times as many common people die this morning as in the whole battle on Saturday."
+    facts: [["Killed on Sunday", "2,000 (Northburgh); more than 7,000 (Froissart)"]]
+    view: { center: [1.91200, 50.24100], size_km: [6.2, 4.3] }
+  - t: "1346-08-27T11:00"
+    title: "Who is counted"
+    body:
+      - "Heralds walk over the field with Reginald Cobham and look for coats of arms. They write a name on each lord. Michael Northburgh, a clerk in the army, reports 1,542 men-at-arms, 'without the commons and the foot'. About the rest le Baker writes: 'nobody cared to count them'."
+      - "The wounded who are poor get their wounds dressed and some money, and are sent away (Villani). In the evening the king of Bohemia is washed in warm water, wrapped in clean linen and given a service with the king of England beside him."
+    facts: [["French dead", "1,542 men-at-arms (Northburgh); about 1,200 knights and 15,000 others (Jean le Bel); 20,000 (Villani)"], ["English dead", "fewer than 40 (le Baker); 3 knights (Jean le Bel); 2 knights, a squire and some Welshmen (Wynkeley)"]]
+    doubt: "Only Villani tells of the wounded who were sent away. The low number of English dead comes from the winners."
+    view: { center: [1.89662, 50.26016], size_km: [3.2, 2.2] }
+  - t: "1346-08-28T10:00"
+    title: "Three days to bury the dead"
+    body:
+      - "On Monday the English march off to the north. The king has a truce of three days cried in the country, so that the people of the villages can come and bury the dead (Froissart). Where the graves are, nobody knows today."
+      - "Edward goes on to Calais, and after eleven months of siege the town is his. It stays English for two hundred years. In England Crécy became the tale of the archer who beat the knight, and in Bohemia and Luxembourg that of the blind king. Most writers of the time called the men from Genoa cowards or traitors."
+    view: { center: [1.89634, 50.25917], size_km: [4.6, 3.2] }
+notes:
+  - "Read for this: Jean le Bel, who wrote from what John of Hainault and ten or twelve of his knights told him; Froissart, who built on Jean le Bel and on English veterans, in Lord Berners' old translation; Geoffrey le Baker, an Oxfordshire clerk whose chronicle ends in 1356; and Giovanni Villani of Florence, who died in 1348. The letters of Northburgh and Wynkeley from the army are used as the editor of le Baker quotes them."
+  - "The hours are estimates. The sources have the French in sight after nones, in the early afternoon, and the fight from about vespers or sunset until late in the evening. The sun set at about a quarter to seven."
+  - "Where each troop stood is a guess on the traditional field. That the archers stood at the sides is le Baker's. Le Bel has the king's division between the two others, and Froissart puts him on a windmill hill."
+  - "The way of the French is a guess too. The number of 4,000 for the townsmen and 300 for the villagers only sets how many figures are drawn."
+  - "Historians differ on the field. Livingston's reasons, as The Medieval Review sums them up: the armies could not have marched as far as the old site, the hill there is too small for the ring of wagons, and it has no ditch. Cassini's map of 1757 chose it because of a windmill."
+  - "Dates are in the Julian calendar."
+sources:
+  - { title: "Jean Froissart on the Battle of Crécy, trans. John Bourchier, Lord Berners (edition of 1908), on De Re Militari", url: "https://deremilitari.org/2024/05/the-battle-of-crecy-1346-according-to-jean-froissart/" }
+  - { title: "Chronique de Jean le Bel, ed. J. Viard and E. Déprez, vol. 2 (Paris 1905), pp. 99-109", url: "https://archive.org/details/le-bel-chronique-de-jean-le-bel-v-2" }
+  - { title: "Chronicon Galfridi le Baker de Swynebroke, ed. E. M. Thompson (Oxford 1889), pp. 81-86, with letters and the king's itinerary in the notes, pp. 252-262", url: "https://archive.org/details/chronicongalfrid00bakeuoft" }
+  - { title: "Giovanni Villani, Nuova cronica, book 13, chapters 67 and 68, on Wikisource", url: "https://it.wikisource.org/wiki/Nuova_Cronica/Libro_tredecimo" }
+  - { title: "The Medieval Review 16.07.09, on M. Livingston and K. DeVries, The Battle of Crécy: A Casebook (2015)", url: "https://scholarworks.iu.edu/journals/index.php/tmr/article/view/22362" }
+  - { title: "Battlefield Atlas, Crécy, on the dispute about the site", url: "https://battlefieldatlas.app/battles/crecy/" }
+  - { title: "Wikipedia, Battle of Crécy", url: "https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy" }
