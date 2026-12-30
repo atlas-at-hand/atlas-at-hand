@@ -1501,3 +1501,12 @@ Overture offers them under the Open Database License, and so are these. The
 heights of the ground come from the same Copernicus WorldDEM-30 as at
 Constantinople, with the same terms, changed. The texts, landmarks, ways and
 outlines in `content/aksum/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, canals, waters, boulders and trees of Vijayanagara at Hampi
+(`vijayanagara/` in a release) are derived from OpenStreetMap and from the
+buildings of the Overture Maps Foundation (release 2026-12-16.0), which joins
+data of OpenStreetMap, Google Open Buildings (CC BY 4.0) and Microsoft. Overture
+offers them under the Open Database License, and so are these. The heights of the
+ground come from the same Copernicus WorldDEM-30 as at Constantinople, with the
+same terms, changed. The texts, landmarks and outlines in `content/vijayanagara/`
+are the atlas's own, under CC BY-SA 4.0.

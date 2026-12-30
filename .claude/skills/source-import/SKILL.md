@@ -837,3 +837,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-mississippi-2026
 
 - Its coastline ends at 88.33 W, just past the border with Alabama. A box that reaches farther gets a coastline that does not close, and `shores.sea` then takes the land for sea.
+
+### openstreetmap-india-south-2026
+
+- Geofabrik cuts India into zones, and `southern-zone` holds Karnataka, Andhra Pradesh, Telangana, Tamil Nadu, Kerala and Puducherry. Around Hampi it has the outlines of most ruins, but only 2,223 of the 99,000 houses, so those come from Overture (`overture-vijayanagara-2026`, 91,303 from Google and 5,780 from Microsoft).
+- Farmland around Hampi is hardly mapped, so `derivations/vijayanagara/land.py` takes level ground without houses or rock as fields. The old course of the Tungabhadra under the reservoir is still there as a line (`w164754264`, `w30735013`), and the reservoir is a relation (`r1593736`).

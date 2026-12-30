@@ -1233,6 +1233,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'conca', rays: [ray(-40), ray(0), ray(40)] })).toBeCloseTo(6, 0);
   });
 
+  it('builds the temples, palaces, baths and tanks of Vijayanagara as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'gopura', width: 27, depth: 19, height: 50 }, 50], [{ kind: 'mandapa', width: 20, depth: 20, height: 6 }, 6],
+      [{ kind: 'koil', width: 84, depth: 176, height: 6, cloister: 6, gates: [{ side: 'front', width: 27, depth: 19, height: 50 }], parts: [{ as: 'shrine', at: [0, -72], size: [13, 13, 7], top: 17 }, { as: 'hall', at: [0, -28], size: [26, 26, 7] }] }, 50],
+      [{ kind: 'salu', length: 300, width: 30, deep: 8, height: 4.6 }, 4.6], [{ kind: 'dibba', tiers: [[40, 40, 5], [31, 31, 4]], pavilion: 14 }, 23],
+      [{ kind: 'aramane', width: 40, depth: 36, height: 27, plinth: 2.6, storeys: 3 }, 27], [{ kind: 'kamal', width: 17, height: 14 }, 14],
+      [{ kind: 'gajashala', width: 85, depth: 11, height: 14, bays: 11 }, 14], [{ kind: 'snana', width: 27, height: 7 }, 7], [{ kind: 'kaval', width: 10, height: 15 }, 15],
+      [{ kind: 'ratha', width: 4.6, depth: 6.6, height: 6, tower: 10 }, 10], [{ kind: 'murti', height: 6.7, of: 'narasimha' }, 6.7],
+      [{ kind: 'kalyani', width: 60, depth: 34, deep: 4.5 }, 0],
+    ] as const) expect([shape.kind, Math.abs(highest(shape as unknown as Parameters<typeof highest>[0]) - top) < 3]).toEqual([shape.kind, true]);
+    // The palaces of wood are gone, and only their platforms of stone stand.
+    expect(highest({ kind: 'aramane', width: 40, depth: 36, height: 27, plinth: 2.6, storeys: 3 }, 'floor')).toBeLessThan(4);
+  });
+
   it('builds Genoa’s lighthouse, cathedral, gates, bridges and port as high as their recipes say', () => {
     for (const [shape, top] of [
       [{ kind: 'lanterna', side: 9, lower: 40, height: 77 }, 77], [{ kind: 'lanterna', side: 8, lower: 24, height: 40, merlons: true }, 40],

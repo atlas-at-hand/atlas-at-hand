@@ -42,6 +42,22 @@ export interface Dome {
 /** The glaze of a dome or a minaret in Isfahan, or bare brick. */
 export type Glaze = 'turquoise' | 'blue' | 'cream' | 'brick' | 'green';
 
+/** A gate tower in a side of a temple's court, `along` metres to the right of its middle as one sees it from outside. */
+export interface KoilGate {
+  side: 'front' | 'back' | 'left' | 'right';
+  width: number;
+  depth: number;
+  height: number;
+  along?: number;
+}
+/** What stands in a temple's court, in metres from its middle. `top` is the height of a shrine's tower, or of that on a chariot. */
+export interface KoilPart {
+  as: 'shrine' | 'hall' | 'closed' | 'gopura' | 'pool' | 'chariot';
+  at: [x: number, y: number];
+  size: [width: number, depth: number, height: number];
+  top?: number;
+}
+
 export type Shape =
   | { kind: 'temple'; width: number; depth: number; podium: number; column: number; front: number; around?: boolean; standing?: number }
   | { kind: 'tholos'; diameter: number; height: number; columns: number }
@@ -1339,6 +1355,30 @@ export type Shape =
       kind: 'aksumite'; form: 'stela' | 'fallen' | 'field' | 'palace' | 'basilica' | 'zion' | 'tombs' | 'slab' | 'door' | 'thrones' | 'rooms'; width: number; depth: number; height: number;
       storeys?: number; count?: number; side?: number; thatch?: boolean; level?: boolean;
     }
+  /**
+   * Vijayanagara (vijayanagara.ts). A gate tower of a temple, a hall of pillars in one or more `storeys`, and a temple in its court with a
+   * wall `height` high, or with none in the open. `stepped` shrines have pyramids of stone and the others towers of brick.
+   */
+  | { kind: 'gopura'; width: number; depth: number; height: number }
+  | { kind: 'mandapa'; width: number; depth: number; height: number; base?: number; closed?: boolean; storeys?: number; /** Washed with lime while it was whole. */ lime?: boolean }
+  | { kind: 'koil'; width: number; depth: number; height: number; gates?: KoilGate[]; cloister?: number; parts?: KoilPart[]; stepped?: boolean }
+  /** Rows of open shops, `deep` metres deep, along both sides of a street `width` wide. `standing` is the share that a ruin keeps. */
+  | { kind: 'salu'; length: number; width: number; deep: number; height: number; standing?: number }
+  /** A platform in `tiers` of stone, with a `pavilion` of wood so many metres high on it. `facing` is of green stone on its front. */
+  | { kind: 'dibba'; tiers: [width: number, depth: number, height: number][]; pavilion?: number; facing?: boolean }
+  /** A palace of wood in `storeys` on a platform of stone `plinth` metres high, with two `wings` so wide around a yard. */
+  | { kind: 'aramane'; width: number; depth: number; height: number; plinth: number; storeys?: number; wings?: number }
+  /** The Lotus Mahal, and the stables of the elephants with so many `bays`. */
+  | { kind: 'kamal'; width: number; height: number }
+  | { kind: 'gajashala'; width: number; depth: number; height: number; bays: number }
+  /** A bath whose `pool` is that share of its width, square or with eight `sides`, and a watch tower. */
+  | { kind: 'snana'; width: number; height: number; sides?: 8; pool?: number; dry?: boolean }
+  | { kind: 'kaval'; width: number; height: number; sides?: 4 | 8 }
+  /** A shrine like a chariot, once with a `tower` of brick up to that height, and a figure cut from one boulder. */
+  | { kind: 'ratha'; width: number; depth: number; height: number; tower?: number }
+  | { kind: 'murti'; height: number; of: 'narasimha' | 'ganesha' | 'linga' | 'nandi' }
+  /** A tank with steps, `deep` metres deep, which the pipeline digs out. `water` is the share of its depth that is full. */
+  | { kind: 'kalyani'; width: number; depth: number; deep: number; water?: number; pavilion?: number; walk?: number; rim?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1414,7 +1454,7 @@ export interface Line {
   height: number;
   /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides, and `loess` a bare one.
    * `rampart` is a rampart of bastions: a brick face with a parapet on the ditch's side, a flat grass top and a grass slope behind. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess' | 'rampart' | 'laterite';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'turf' | 'loess' | 'rampart' | 'laterite';
   /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
   ditch?: [side: 1 | -1, width: number];
   span?: number;

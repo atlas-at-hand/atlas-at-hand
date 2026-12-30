@@ -599,6 +599,12 @@ CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fi
 # farmers of Kidane Mehret in the 8th century BCE.
 AKSUM = City("aksum", 14.1300, 38.7200, first=-720, low=1450.0, base=2130.0)
 
+# South-west of Hampi, so that the Virupaksha and Vitthala temples, the Royal Centre, Kamalapura and Anegundi lie on the finer ground,
+# around `fine`, and Hospet, the lake and dam of the Tungabhadra 12 km to the west, Krishnadevaraya's tank between the Sandur hills and
+# the canals down the river on the rest. The river lies about 440 m up and the hills reach 1,000 m. Its story begins with the people who
+# lived among the boulders in the late Stone Age.
+VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, base=460.0, fine=(3200.0, 1900.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
