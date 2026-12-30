@@ -2,7 +2,7 @@ id: oromo-expansion
 name: Oromo expansion
 start: "1522"
 end: "1618"
-tier: C
+tier: B
 summary: "The great movement of the Oromo from their homelands in the southern highlands, around the lakes and the Bale and Borana country, into much of what is now central, western and eastern Ethiopia in the 16th and early 17th centuries. The Oromo had no kings; they were organised in the gadaa system, in which age-sets of men took over leadership and warfare every eight years, and each gadaa period was expected to make its own raid (butta). The monk Bahrey, writing in about 1593 and the main written source, names the gadaa periods from Melbah (1522–1530) on, and his dates are the basis of the usual chronology, although some are questioned. Early raids reached Bale and Dawaro and returned home; from the 1550s the Oromo began to settle the lands they took. The Borana groups moved west and north into Shewa, Damot, Gojjam and the Gibe region, the Barentu east and north-east against Adal, Harar, Fatagar, Wollo and Angot. Both the Christian empire and the Muslim sultanate of Adal had been weakened by their war of 1529–1543, and neither could stop them: the emir Nur ibn Mujahid built the wall of Harar against Oromo raids, and the emperors Gelawdewos, Sarsa Dengel and Susenyos fought them for decades, while Sarsa Dengel and Susenyos also enlisted Oromo groups as allies and settled them in Gojjam and Begemder. The Ethiopian kingdom lost Fatagar, Bale, Dawaro and much of Shewa, and the Harari population fell sharply. Over time many Oromo adopted Christianity or Islam and settled as farmers, and Oromo lords became powerful at the Gondar court. Oromo historians such as Asafa Jalata count twelve butta wars between 1522 and 1618 and describe them as a recovery as well as an expansion, into lands lost to earlier Christian and Muslim conquests; the movement continued in places after that, and the Macha reached Ennarea in the early 18th century. Older works call these events the “Galla invasions”, using a name the Oromo reject; historians now speak of the Oromo expansion or migrations."
 countries: [et]
 sides:
@@ -10,14 +10,20 @@ sides:
     name: Oromo (Borana and Barentu groups)
     polities: [oromo-gadaa]
     ink: olive
+    moves: Oromo moves
+    success: Oromo success
   - id: et
     name: Ethiopian Empire
     polities: [ethiopia]
     ink: gold
+    moves: Ethiopian moves
+    success: Ethiopian success
   - id: ad
     name: Adal Sultanate (Harar)
     polities: [adal]
     ink: green
+    moves: Adal moves
+    success: Adal success
 notes:
   - The Oromo kept no written records of the period. Its history rests on Bahrey’s History of the Galla (about 1593), Ethiopian royal chronicles, Portuguese and Arabic writings and Oromo oral tradition, which do not always agree on dates or on whether particular movements were raids or settlement.
 sources:
@@ -31,3 +37,198 @@ sources:
     url: https://en.wikipedia.org/wiki/Oromo_people
   - title: "Asafa Jalata, “Oromo peoplehood: historical and cultural overview” (University of Tennessee)"
     url: https://trace.tennessee.edu/server/api/core/bitstreams/0880910d-5b1b-4459-8cb6-5504268de103/content
+  - title: "Mohammed Hassen, The Oromo of Ethiopia: A History 1570–1860 (Cambridge, 1990)"
+    url: https://archive.org/details/oromoahistory
+  - title: Gelawdewos (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Gelawdewos
+  - title: Nur ibn Mujahid (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Nur_ibn_Mujahid
+  - title: Sarsa Dengel (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Sarsa_Dengel
+  - title: Susenyos I (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Susenyos_I
+steps:
+  - title: Raids from the Wabi Shebelle
+    date: 1522–1554
+    when: "1522"
+    borders: "1545-06-01"
+    countries: [et]
+    body:
+      - "The Oromo were herders without kings. Every eight years a new age-set took over leadership and war, and Bahrey, a monk of the 1590s, dated their advance by these gadaa periods. The first, Melbah (1522–1530), raided the province of Bale and went home. The next crossed the Wabi Shebelle. Until 1554, Bahrey writes, the warriors returned after every campaign to a safe area near that river, where women, children and herds had stayed."
+      - "The Christian empire and the sultanate of Adal were fighting each other at the same time, until the imam Ahmad ibn Ibrahim fell in 1543. The Oromo struck by night, avoided the emperor’s guns and drew off before he could answer. In 1545 they beat Adal Mabraq, a famous regiment of the emperor Gelawdewos, in the lowlands of Dawaro. The next gadaa took the whole province and began to raid Fatagar. Conquered people were often adopted into Oromo clans and joined the next campaign."
+    facts:
+      - [First raids on Bale, "Melbah gadaa, 1522–1530"]
+      - [Regiment beaten in Dawaro, "1545"]
+      - [All of Dawaro overrun, "Bifole gadaa, 1546–1554"]
+    markers:
+      - kind: event
+        side: or
+        name: Bale (approximate)
+        date: 1522–1530
+        text: The first raids that Bahrey names reached this province and turned back.
+        lonlat: [40.5, 7.0]
+        lp: l
+      - kind: event
+        side: or
+        name: Safe area on the Wabi Shebelle (approximate)
+        date: 1530s–1554
+        text: Families and herds stayed near the river while the warriors were away.
+        lonlat: [41.4, 7.6]
+        lp: r
+      - kind: battle
+        side: or
+        name: Dawaro (approximate)
+        date: "1545"
+        text: The Kilole gadaa beat the emperor’s regiment Adal Mabraq in the lowlands of the province.
+        lonlat: [40.6, 8.5]
+        lp: r
+    arrows:
+      - side: or
+        label: Melbah and Mudena
+        phase: 1
+        via: [[39.7, 5.3], [40.1, 6.1], [40.45, 6.85]]
+      - side: or
+        label: Kilole and Bifole
+        phase: 2
+        via: [[41.2, 7.65], [40.9, 8.0], [40.65, 8.35]]
+      - side: or
+        label: First raids on Fatagar
+        phase: 3
+        via: [[40.45, 8.6], [39.9, 8.8], [39.35, 8.9]]
+    areas:
+      - style: outline
+        side: or
+        label: Oromo country about 1522 (approximate)
+        polygon: [[38.3, 6.0], [39.2, 6.4], [40.2, 6.1], [40.6, 5.2], [39.8, 4.4], [38.6, 4.5], [38.0, 5.2]]
+  - title: Both rivals broken
+    date: 1554–1570
+    when: "1559"
+    borders: "1559-03-22"
+    countries: [et]
+    body:
+      - "From 1554 the Oromo stayed in the lands that they took. The Michelle gadaa destroyed the emperor’s Jan Amora corps in Fatagar and made that province its base. In March 1559 the emir of Harar, Nur ibn Mujahid, marched into Fatagar and killed Gelawdewos in battle. On the way home his own army was destroyed by the Oromo at a place called Hazalo. The Oromo had kept out of the way while their two rivals fought."
+      - "Nur had a wall built around Harar, which still stands. Famine and plague followed the war, and he died of the plague in the late 1560s. The new emperor, Minas, moved his court west of the Blue Nile and in effect gave up the provinces east of it. From about this time the Oromo also fought on horseback, and other groups reached Angot and Amhara in the north."
+    facts:
+      - [Gelawdewos killed in Fatagar, "22 March 1559"]
+      - [Nur’s army destroyed at Hazalo, "1559"]
+      - [Horses in general use, "Bahrey credits the Harmufa gadaa, 1562–1570"]
+    markers:
+      - kind: battle
+        side: ad
+        name: Fatagar (approximate)
+        date: 22 March 1559
+        text: Emir Nur of Harar defeated and killed the emperor Gelawdewos.
+        lonlat: [39.3, 8.95]
+        lp: t
+      - kind: battle
+        side: or
+        name: Hazalo (approximate)
+        date: "1559"
+        text: The Oromo destroyed Nur’s army on its way home. The place is not known.
+        lonlat: [40.8, 8.95]
+        lp: b
+      - kind: held
+        side: ad
+        name: Harar
+        date: 1550s–1560s
+        text: Nur’s wall kept the town out of Oromo hands, but its country was lost and its people went hungry.
+        lonlat: [42.118, 9.314]
+        lp: r
+    arrows:
+      - side: ad
+        label: Emir Nur
+        phase: 1
+        via: [[41.95, 9.35], [40.7, 9.35], [39.45, 9.05]]
+      - side: or
+        label: Michelle gadaa
+        phase: 1
+        via: [[40.3, 8.2], [39.8, 8.45], [39.35, 8.7]]
+      - side: or
+        label: Towards Harar
+        phase: 2
+        via: [[41.3, 7.9], [41.8, 8.5], [42.05, 9.15]]
+      - side: or
+        label: Towards Amhara and Angot
+        phase: 3
+        via: [[40.0, 9.4], [40.0, 10.5], [39.7, 11.6]]
+    areas:
+      - style: occupied
+        side: or
+        label: Lost to the Oromo by about 1570 (approximate)
+        polygon: [[38.6, 6.9], [38.7, 8.0], [39.0, 9.1], [39.9, 9.3], [41.0, 9.0], [41.9, 8.9], [41.8, 7.8], [40.8, 6.8], [39.6, 6.6]]
+  - title: Across Shewa and Damot to Gojjam
+    date: 1570–1618
+    when: "1572"
+    borders: "1586-01-01"
+    countries: [et]
+    body:
+      - "The emperor Sarsa Dengel beat the Oromo near Lake Zway in about 1572 and drove them from the province of Waj for a time, but he spent much of his strength on wars elsewhere and on slave raids among his own non-Christian subjects. In the late 1570s he withdrew the eastern regiments. The next gadaa, Birmaji, made shields of ox-hide as tall as a man, against which the poisoned arrows of the Maya archers were useless, and overran Damot. Christians fled across the Blue Nile to Gojjam, and most of those who stayed were adopted by the Oromo."
+      - "The emperor surprised and beat a large band in Gojjam in 1586, and the kingdom of Ennarya in the south-west held its frontier. East of the river little could be won back. The emperor Susenyos (1607–1632) had lived among the Oromo as a boy. He fought some groups, killing 12,000 at Ebenat in January 1608 by his chronicle’s count, and enlisted others, to whom he gave land in Gojjam and Begemder."
+    facts:
+      - [Sarsa Dengel’s victory near Lake Zway, "c. 1572"]
+      - [Damot overrun, "Birmaji gadaa, 1578–1586"]
+      - [Battle of Ebenat, "17 January 1608"]
+    markers:
+      - kind: battle
+        side: et
+        name: Lake Zway
+        date: c. 1572
+        text: Sarsa Dengel drove the Oromo out of the province of Waj, but only for a few years.
+        lonlat: [38.75, 8.0]
+        lp: r
+      - kind: taken
+        side: or
+        name: Damot (approximate)
+        date: 1578–1586
+        text: The province south of the Blue Nile became the base of the Macha Oromo.
+        lonlat: [37.3, 9.2]
+        lp: b
+      - kind: battle
+        side: et
+        name: Gojjam (approximate)
+        date: "1586"
+        text: Sarsa Dengel surprised an Oromo band that was holding its ceremonies here.
+        lonlat: [37.6, 10.5]
+        lp: l
+      - kind: battle
+        side: et
+        name: Ebenat
+        date: 17 January 1608
+        text: Susenyos beat a large Oromo force. His chronicle counted 12,000 dead.
+        lonlat: [38.08, 12.17]
+        lp: r
+    arrows:
+      - side: or
+        label: Borana (Tulama and Macha)
+        phase: 1
+        via: [[39.1, 8.7], [38.5, 9.0], [37.5, 9.15]]
+      - side: or
+        label: Raids on Gojjam
+        phase: 2
+        via: [[37.35, 9.45], [37.45, 9.95], [37.58, 10.35]]
+      - side: or
+        label: Towards Ennarya
+        phase: 2
+        via: [[37.1, 9.0], [36.8, 8.7], [36.6, 8.35]]
+      - side: et
+        label: Susenyos
+        phase: 3
+        via: [[37.6, 11.0], [37.95, 11.5], [38.06, 12.0]]
+    areas:
+      - style: occupied
+        side: or
+        label: Lost to the Oromo by about 1600 (approximate)
+        polygon: [[36.6, 8.8], [36.5, 9.6], [37.3, 9.8], [38.3, 9.9], [39.3, 9.7], [39.9, 10.8], [40.3, 10.6], [40.4, 9.4], [41.9, 8.9], [41.8, 7.8], [40.8, 6.8], [39.6, 6.6], [38.6, 6.9], [38.2, 8.2], [37.3, 8.5]]
+outcome:
+  title: A new map of the Horn
+  land: false                # the Oromo lands have no owner on the map, since the Oromo had no single state
+  countries: [et]
+  body:
+    - "There was no peace, because there was no single enemy to sign one. The Christian empire lost Bale, Dawaro, Fatagar, Waj, Damot and much of Shewa, and its centre moved for good to the country around Lake Tana. Adal ended as a power. Harar lived on behind its wall, and in 1577 its rulers moved the capital to Aussa in the desert."
+    - "The number of dead is not known. Peoples such as the Gafat were driven out or absorbed, and refugees crowded into Gojjam and Ennarya. Many more people changed their name than their home: whole communities were adopted, and Oromo became the language of a large part of the Horn. Mohammed Hassen stresses that slave raids and garrisons of the empire had already emptied some provinces. Oromo groups turned to farming, took up Christianity or Islam and later founded kingdoms of their own in the Gibe country."
+  facts:
+    - [Result, "Lasting Oromo settlement from Harar to the Blue Nile"]
+    - [Ethiopia lost, "Bale, Dawaro, Fatagar, Waj, Damot and much of Shewa"]
+    - [Adal lost, "Its western lands and its power; the walled town of Harar survived"]
+    - [Losses, "Not known"]
+    - [Treaties, "None"]
