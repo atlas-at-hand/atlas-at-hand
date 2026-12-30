@@ -1,0 +1,125 @@
+# The land of Calakmul by hand (pipeline/src/atlas/derivations/calakmul). Places are latitude and longitude. The plazas have the sizes that
+# Enríquez and Rodríguez (2005) give, laid between the buildings that OpenStreetMap maps. The published maps of the city are not open, so
+# nothing was traced from them. What is placed by a description says so.
+
+# Levels built into the ground (tikal/relief.py), in metres above or below the northern half of the Great Plaza, later ones over earlier
+# ones. The southern half lies 1.2 m higher, the Great Acropolis 3 to 6 m, and the stair up to its houses is 3.6 m high. The others are estimates.
+levels:
+  - {name: Chiik Nahb, height: -2.5, area: [[18.10805, -89.81147], [18.10789, -89.80991], [18.10937, -89.80975], [18.10952, -89.81130]]}
+  - {name: Small Acropolis, height: 1.5, area: [[18.10542, -89.80969], [18.10499, -89.80737], [18.10764, -89.80683], [18.10807, -89.80915]]}
+  - {name: Residential quarter, height: 7, area: [[18.10607, -89.81762], [18.10537, -89.81444], [18.10874, -89.81362], [18.10944, -89.81680]]}
+  - {name: Great Acropolis, height: 4, area: [[18.10629, -89.81432], [18.10583, -89.81224], [18.10798, -89.81172], [18.10844, -89.81380]]}
+  - {name: Plaza of the Jaguar, height: 0.5, area: [[18.10643, -89.81191], [18.10624, -89.81089], [18.10757, -89.81062], [18.10776, -89.81164]]}
+  - {name: Great Plaza, height: 0, area: [[18.10626, -89.81084], [18.10607, -89.80980], [18.10711, -89.80958], [18.10730, -89.81062]]}
+  - {name: Great Plaza in the south, height: 1.2, area: [[18.10566, -89.81105], [18.10540, -89.80966], [18.10600, -89.80954], [18.10626, -89.81093]]}
+
+# Water by years (angkor/waters.py). `dig` says how far a pond lies below the ground around it. No river or spring runs here: the rain of
+# half a year filled 13 reservoirs, of which five are drawn. The first two are OpenStreetMap's outlines, and the first still holds water.
+# When each was dug is not known, so the years are estimates.
+waters:
+  river: 1994
+  ponds: 1994
+  others: 1994
+  entries:
+    - {name: Great Aguada, from: 300 BCE, to: now, dig: 2, rough: 3, area: [[18.12556, -89.81770], [18.12409, -89.81764], [18.12392, -89.81725], [18.12393, -89.81663], [18.12372, -89.81582], [18.12405, -89.81571], [18.12486, -89.81606], [18.12541, -89.81593], [18.12556, -89.81614], [18.12576, -89.81754]]}
+    - {name: Northeastern Aguada, from: 100 BCE, to: 1000, dig: 2, rough: 3, area: [[18.10958, -89.80645], [18.10937, -89.80632], [18.10942, -89.80578], [18.10933, -89.80544], [18.10951, -89.80528], [18.11018, -89.80519], [18.11026, -89.80577], [18.11012, -89.80615], [18.10988, -89.80638]]}
+    - {name: Eastern Aguada, from: 200, to: 1000, dig: 2, rough: 3, area: [[18.10740, -89.80467], [18.10739, -89.80488], [18.10723, -89.80507], [18.10698, -89.80517], [18.10674, -89.80515], [18.10660, -89.80500], [18.10661, -89.80479], [18.10677, -89.80460], [18.10702, -89.80450], [18.10726, -89.80453]]}
+    - {name: Aguada behind Structure IV, from: 200, to: 950, dig: 2.5, rough: 2, area: [[18.10792, -89.80919], [18.10797, -89.80925], [18.10798, -89.80935], [18.10794, -89.80946], [18.10786, -89.80953], [18.10778, -89.80953], [18.10773, -89.80947], [18.10773, -89.80937], [18.10777, -89.80926], [18.10785, -89.80919]]}
+    - {name: Aguada of the Southwest Group, from: 300, to: 950, dig: 2.5, rough: 2, area: [[18.10260, -89.81364], [18.10269, -89.81376], [18.10268, -89.81394], [18.10259, -89.81411], [18.10245, -89.81421], [18.10231, -89.81420], [18.10223, -89.81408], [18.10223, -89.81390], [18.10232, -89.81373], [18.10247, -89.81363]]}
+
+# Floors of white stucco over limestone, each a rectangle. They are drawn as low platforms. Their first years are estimates.
+plazas:
+  - {name: Great Plaza, from: 350 BCE, to: 950, area: [[18.10626, -89.81078], [18.10609, -89.80985], [18.10711, -89.80964], [18.10728, -89.81057]]}
+  - {name: Great Plaza in the south, from: 350 BCE, to: 950, area: [[18.10566, -89.81103], [18.10541, -89.80968], [18.10600, -89.80956], [18.10625, -89.81091]]}
+  - {name: Plaza of the Jaguar, from: 400, to: 950, area: [[18.10644, -89.81189], [18.10626, -89.81090], [18.10756, -89.81064], [18.10774, -89.81162]]}
+  - {name: North Plaza of the Great Acropolis, from: 400, to: 950, area: [[18.10735, -89.81395], [18.10696, -89.81214], [18.10776, -89.81194], [18.10816, -89.81375]]}
+  - {name: South Plaza of the Great Acropolis, from: 400, to: 950, area: [[18.10630, -89.81385], [18.10600, -89.81246], [18.10687, -89.81225], [18.10718, -89.81363]]}
+  - {name: Residential quarter, from: 500, to: 950, area: [[18.10608, -89.81754], [18.10543, -89.81458], [18.10871, -89.81378], [18.10936, -89.81675]]}
+  - {name: Small Acropolis, from: 420, to: 950, area: [[18.10567, -89.80955], [18.10526, -89.80736], [18.10750, -89.80690], [18.10791, -89.80909]]}
+  - {name: Chiik Nahb, from: 450, to: 950, area: [[18.10811, -89.81139], [18.10797, -89.80998], [18.10931, -89.80983], [18.10945, -89.81124]]}
+
+# How the houses lay (tikal/fabric.py): `groups` of houses around a court in each square kilometre of dry land up to `until` metres
+# from the Great Plaza at the height of the city, and the share of them lived in by year. The survey of Folan and others (1995) counts 975 buildings on
+# the 1.75 square kilometres of the centre and 6,250 on 30 square kilometres, which makes some 60 groups in a square kilometre. Farther
+# out nobody has published a count. In the 9th century the villages around the city lost nine tenths of their people (Braswell and others 2004).
+settled:
+  - {until: 1200, groups: 72, stone: 0.3, levels: [["600 BCE", 0.0], ["540 BCE", 0.03], ["390 BCE", 0.1], ["200 BCE", 0.25], [1, 0.34], [150, 0.3], [250, 0.34], [435, 0.45], [550, 0.55], [636, 0.7], [700, 1.0], [760, 1.0], [810, 0.85], [850, 0.6], [900, 0.35], [950, 0.08], [1000, 0.0]]}
+  - {until: 3100, groups: 58, stone: 0.08, levels: [["540 BCE", 0.0], ["390 BCE", 0.06], ["200 BCE", 0.16], [1, 0.24], [150, 0.2], [250, 0.24], [435, 0.35], [550, 0.45], [636, 0.65], [700, 1.0], [760, 1.0], [810, 0.75], [850, 0.35], [900, 0.1], [950, 0.02], [1000, 0.0]]}
+  - {until: 6200, groups: 24, stone: 0.04, levels: [["450 BCE", 0.0], ["200 BCE", 0.1], [1, 0.16], [150, 0.12], [250, 0.16], [435, 0.25], [550, 0.4], [636, 0.6], [700, 1.0], [760, 1.0], [810, 0.65], [850, 0.22], [900, 0.05], [950, 0.0]]}
+  - {until: 13000, groups: 15, stone: 0.02, levels: [["450 BCE", 0.0], ["200 BCE", 0.1], [1, 0.16], [150, 0.12], [250, 0.16], [435, 0.25], [550, 0.4], [636, 0.6], [700, 1.0], [760, 1.0], [810, 0.65], [850, 0.22], [900, 0.05], [950, 0.0]]}
+
+# The share of the forest on dry land that was cut by year, at distances from the Great Plaza, and the years between which it came back
+# (tikal/trees.py). The numbers are estimates.
+clearing:
+  years: ["550 BCE", "390 BCE", "200 BCE", 150, 435, 636, 700, 760]
+  shares:
+    - {at: 0, cut: [0.05, 0.3, 0.65, 0.78, 0.86, 0.92, 0.96, 0.98]}
+    - {at: 1500, cut: [0.02, 0.12, 0.35, 0.5, 0.65, 0.78, 0.9, 0.92]}
+    - {at: 3500, cut: [0.0, 0.05, 0.16, 0.28, 0.42, 0.58, 0.74, 0.78]}
+    - {at: 7000, cut: [0.0, 0.02, 0.07, 0.14, 0.24, 0.36, 0.52, 0.56]}
+    - {at: 13000, cut: [0.0, 0.0, 0.03, 0.08, 0.15, 0.25, 0.38, 0.42]}
+  back: [860, 960, 1080]
+
+# Ground cleared again for diggers and visitors, from a year on. The forest was left standing between the ruins, so these are small.
+open:
+  - {name: Great Plaza, from: 1994, area: [[18.10651, -89.81046], [18.10644, -89.81009], [18.10709, -89.80996], [18.10716, -89.81033]]}
+  - {name: Foot of Structure II, from: 1988, area: [[18.10567, -89.81085], [18.10551, -89.81000], [18.10574, -89.80995], [18.10590, -89.81080]]}
+  - {name: Foot of Structure I, from: 1994, area: [[18.10303, -89.80918], [18.10298, -89.80896], [18.10356, -89.80882], [18.10361, -89.80904]]}
+  - {name: North Plaza of the Great Acropolis, from: 2000, area: [[18.10743, -89.81363], [18.10725, -89.81280], [18.10769, -89.81270], [18.10787, -89.81352]]}
+  - {name: South Plaza of the Great Acropolis, from: 2000, area: [[18.10644, -89.81343], [18.10628, -89.81270], [18.10663, -89.81261], [18.10679, -89.81335]]}
+  - {name: Chiik Nahb, from: 2004, area: [[18.10851, -89.81087], [18.10846, -89.81040], [18.10891, -89.81035], [18.10896, -89.81082]]}
+  - {name: Parking ground of the visitors, from: 1994, area: [[18.11462, -89.80107], [18.11444, -89.80057], [18.11482, -89.80043], [18.11499, -89.80093]]}
+  - {name: Hotel, from: 2024, area: [[18.18410, -89.74768], [18.18329, -89.74766], [18.18332, -89.74661], [18.18413, -89.74664]]}
+  - {name: Landing ground of the helicopters, from: 1994, area: [[18.12373, -89.81562], [18.12373, -89.81525], [18.12409, -89.81525], [18.12409, -89.81562]]}
+
+# The wall in the north of the centre, 6 m high, 1.89 m thick and about 1 km long, with several entrances (Folan and others 1995). The middle
+# piece lies where OpenStreetMap has two dug-out stretches of it. The rest of its course, its gaps and its years are estimates.
+walls:
+  - {name: Wall in the east, from: 600, to: 950, width: 2.5, height: 6, surface: stone, points: [[18.10858, -89.81217], [18.10876, -89.81316], [18.10883, -89.81352]]}
+  - {name: Wall in the east, from: 950, to: now, width: 5, height: 2, surface: bank, points: [[18.10858, -89.81217], [18.10876, -89.81316], [18.10883, -89.81352]]}
+  - {name: Wall in the middle, from: 600, to: 950, width: 2.5, height: 6, surface: stone, points: [[18.10885, -89.81362], [18.10892, -89.81411], [18.10898, -89.81466]]}
+  - {name: Wall in the middle, from: 950, to: now, width: 5, height: 2, surface: bank, points: [[18.10885, -89.81362], [18.10892, -89.81411], [18.10898, -89.81466]]}
+  - {name: Wall in the west, from: 600, to: 950, width: 2.5, height: 6, surface: stone, points: [[18.10901, -89.81473], [18.10925, -89.81562], [18.10936, -89.81668]]}
+  - {name: Wall in the west, from: 950, to: now, width: 5, height: 2, surface: bank, points: [[18.10901, -89.81473], [18.10925, -89.81562], [18.10936, -89.81668]]}
+  - {name: Wall over the swamp, from: 600, to: 950, width: 2.5, height: 6, surface: stone, points: [[18.10936, -89.81676], [18.10916, -89.81725], [18.10835, -89.81752], [18.10736, -89.81756]]}
+  - {name: Wall over the swamp, from: 950, to: now, width: 5, height: 2, surface: bank, points: [[18.10936, -89.81676], [18.10916, -89.81725], [18.10835, -89.81752], [18.10736, -89.81756]]}
+
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# The raised ways of packed stone. Eight are described, two within the centre and six that lead out of it. Four are drawn, as straight lines from
+# where the articles let them begin, in the direction they give: Sacbe 3 for 8 km to the north-east, Sacbe 4 for 24 km to the south-east, Sacbe 5
+# from the Great Aguada west over the swamp, and Sacbe 6 towards El Mirador, 38 km away. The courses of the others are not told. The
+# width is an estimate, and so are the years: nobody has dated them, but they may be as old as El Mirador.
+causeways:
+  - {name: Sacbe 3, from: 200 BCE, to: 950, width: 12, points: [[18.10997, -89.80247], [18.13533, -89.77777], [18.16095, -89.75174]]}
+  - {name: Sacbe 4, from: 200 BCE, to: 950, width: 12, points: [[18.10556, -89.80962], [18.10432, -89.80841], [18.10324, -89.80732], [18.10106, -89.80503], [18.06293, -89.76549], [18.02155, -89.72389], [17.99185, -89.69364]]}
+  - {name: Sacbe 5, from: 200 BCE, to: 950, width: 12, points: [[18.12463, -89.81808], [18.12048, -89.85821], [18.11506, -89.93106]]}
+  - {name: Sacbe 6, from: 200 BCE, to: 950, width: 12, points: [[18.10569, -89.81097], [18.10520, -89.81127], [18.10403, -89.81148], [18.10250, -89.81184], [18.10017, -89.81297], [18.04495, -89.83075], [17.99098, -89.84758]]}
+
+# The canal of 280 m between two small aguadas in the north, whose place between these two is an estimate, and the trail of the chicle gatherers, a guess.
+streets:
+  - {name: Canal between the aguadas, from: 200, to: 950, width: 4, surface: water, points: [[18.10936, -89.80557], [18.10835, -89.80529], [18.10738, -89.80498]]}
+  - {name: Trail of the chicle gatherers, from: 1925, to: 1982, width: 3, surface: earth, points: [[18.19060, -89.93017], [18.16275, -89.87525], [18.13937, -89.83928], [18.12598, -89.81676], [18.11599, -89.81297], [18.10988, -89.81127], [18.10754, -89.81032]]}
+
+quarters:
+  - {name: Great Plaza, at: [18.10633, -89.81015], kind: quarter, from: 350 BCE, to: now}
+  - {name: Great Acropolis, at: [18.10718, -89.81302], kind: quarter, from: 400, to: now}
+  - {name: Small Acropolis, at: [18.10664, -89.8082], kind: quarter, from: 300, to: now}
+  - {name: Chiik Nahb, at: [18.10916, -89.81061], kind: quarter, from: 450, to: now}
+  - {name: Plaza of the Jaguar, at: [18.10696, -89.81132], kind: quarter, from: 400, to: now}
+  - {name: Residential quarter of the Great Acropolis, at: [18.10736, -89.81562], kind: quarter, from: 450, to: now}
+  - {name: Southwest Group, at: [18.10322, -89.81326], kind: quarter, from: 300, to: now}
+  - {name: Northeast Group, at: [18.10943, -89.80318], kind: quarter, from: 300, to: now}
+  - {name: Great Aguada, at: [18.12475, -89.81677], kind: water, from: 300 BCE, to: now}
+  - {name: Northeastern Aguada, at: [18.1098, -89.80578], kind: water, from: 100 BCE, to: now}
+  - {name: El Laberinto swamp, at: [18.1016, -89.84874], kind: water, from: 600 BCE, to: now}
+  - {name: Stream around the city, at: [18.1088, -89.82679], kind: water, from: 600 BCE, to: now}
+  - {name: The long wall, at: [18.10916, -89.81524], kind: quarter, from: 600, to: now}
+  - {name: Sacbe 3, at: [18.13533, -89.77777], kind: quarter, from: 200 BCE, to: now}
+  - {name: Sacbe 4, at: [18.06293, -89.76549], kind: quarter, from: 200 BCE, to: now}
+  - {name: Sacbe 5, at: [18.12048, -89.85821], kind: quarter, from: 200 BCE, to: now}
+  - {name: Sacbe 6, at: [18.04495, -89.83075], kind: quarter, from: 200 BCE, to: now}
+  - {name: Entrance of the ruins, at: [18.11419, -89.80096], kind: quarter, from: 1994, to: now}
+  - {name: Hotel in the reserve, at: [18.18371, -89.74715], kind: quarter, from: 2024, to: now}

@@ -75,10 +75,11 @@ def cut(clearing: dict, x: np.ndarray, y: np.ndarray, rank: np.ndarray, middle: 
 
 
 def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple], water, fields: list, seed: int = 869,
-           ridges: tuple = RIDGE, swamps: tuple = SWAMP, middle: tuple[float, float] = MIDDLE) -> np.ndarray:
+           ridges: tuple = RIDGE, swamps: tuple = SWAMP, middle: tuple[float, float] = MIDDLE, close: float | None = None) -> np.ndarray:
     """Stands of trees for buildings.write. `buildings` holds every house, `taken` areas with the years in which no tree
     grew there, `water` the ponds of today and before, and `fields` the open land of today. The trees are as high as
-    `ridges` says where `land` is dry, and as `swamps` says elsewhere. The forest is cut around `middle` first."""
+    `ridges` says where `land` is dry, and as `swamps` says elsewhere. The forest is cut around `middle` first.
+    With `close`, every tree stands for itself up to about that many metres, with an uneven edge, instead of in a square."""
     rng = np.random.default_rng(seed)
     rank = _patches(rng)
     first = place.here().first - 11
@@ -96,7 +97,7 @@ def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple
         edge = place.HALF * 0.97
         xs, ys = np.meshgrid(np.arange(-edge, edge, side), np.arange(-edge, edge, side))
         x, y = xs.ravel(), ys.ravel()
-        near = np.maximum(np.abs(x), np.abs(y)) < NEAR
+        near = np.maximum(np.abs(x), np.abs(y)) < NEAR if close is None else np.hypot(x, y) < close * (0.8 + 0.4 * _at(rank, x, y))
         x, y = x[near == inside], y[near == inside]
         x, y = x + rng.uniform(-side, side, len(x)) * 0.12, y + rng.uniform(-side, side, len(y)) * 0.12
         ridge = relief.sample(land, x, y)

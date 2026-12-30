@@ -1,0 +1,1218 @@
+id: fire-of-moscow-1812
+name: The fire of Moscow
+kind: event
+checked: false
+city: moscow
+streets: true
+passages:   # bridges and gates that the 3D city lacks: over the Moskva at Dorogomilovo and south of the Kremlin, over the Yauza, and the ways into the Kremlin
+  - [[37.5722, 55.7491], [37.5768, 55.7488]]
+  - [[37.6121, 55.7476], [37.6130, 55.7456]]
+  - [[37.6130, 55.7429], [37.6145, 55.7415]]
+  - [[37.6455, 55.7496], [37.6462, 55.7482]]
+  - [[37.6126, 55.7524], [37.6148, 55.7522]]
+  - [[37.6213, 55.7525], [37.6226, 55.7530]]
+  - [[37.6178, 55.7545], [37.6188, 55.7551]]
+  - [[37.6108, 55.7492], [37.6127, 55.7489]]
+  - [[37.6179, 55.7496], [37.6180, 55.7489]]
+war: french-invasion-of-russia
+step: 4
+summary: >-
+  In September 1812 the Russian army gives up Moscow without a fight, and most of its people leave. Hours after the French come in, the city begins to burn.
+  In four days about two thirds of its houses are gone. Several thousand people have stayed, and thousands of wounded Russian soldiers could not be moved.
+  Napoleon waits five weeks for an offer of peace that does not come, and has the Kremlin mined as he goes.
+start: 1812-09-13T16:00
+end: 1824-09-14T12:00
+view: {center: [37.6170, 55.7520], height: 5200, tilt: 55, heading: 0}
+sides:
+  - {id: fire, name: The fire, ink: orange}
+  - {id: city, name: People in the city, ink: blue}
+  - {id: russia, name: The Russian army and governor, ink: green}
+  - {id: france, name: Napoleon’s army, ink: purple}
+
+places:
+  - {name: Fili, at: [37.51016, 55.75070], text: "A village west of the city. The Russian generals meet here in a peasant’s house."}
+  - {name: Poklonnaya Hill, at: [37.51900, 55.73850], text: "The hill on the road from Smolensk where travellers bow to the city. The place is approximate, since the hill has mostly been dug away."}
+  - {name: Dorogomilovo Gate, at: [37.54500, 55.74400], text: "The western way into the city, through a customs rampart."}
+  - {name: Rostopchin’s house, at: [37.62900, 55.76310], text: "The governor’s own house on the Lubyanka. The place is approximate."}
+  - {name: Tverskaya Square, at: [37.61040, 55.76180], text: "In front of the palace of the city’s governor. The French soldiers call it the Place du Gouvernement."}
+  - {name: The bazaar, at: [37.62280, 55.75490], text: "Rows of merchants’ shops beside Red Square."}
+  - {name: Foundling Home, at: [37.63520, 55.75030], text: "A huge house by the river for children without parents."}
+  - {name: Yauza Bridge, at: [37.64580, 55.74890], text: "The way out of the city to the east and to Ryazan."}
+  - {name: Petrovsky Palace, at: [37.55250, 55.79330], text: "A palace of the tsars on the road to Petersburg."}
+  - {name: Lefortovo, at: [37.68600, 55.76550], text: "The quarter of the summer palace and the big military hospital."}
+  - {name: Petrovsky Monastery, at: [37.61400, 55.76700], text: "A monastery on the boulevard. The place where the men were shot is approximate."}
+  - {name: Kaluga Gate, at: [37.61100, 55.72900], text: "The way out to the south."}
+
+units:
+  # Each is a quarter that burns. The sources name a few hours. The rest, and every outline, is an estimate.
+  - id: fire-bazaar
+    side: fire
+    name: The bazaar
+    type: fire
+    track:
+      - {t: 1812-09-14T18:00, at: [37.62220, 55.75490], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "The first fire that the soldiers see is in the bazaar, the rows of merchants’ shops beside the Kremlin."}
+      - {t: 1812-09-15T06:00, at: [37.62320, 55.75520], frontage_m: 300, depth_m: 260}
+      - {t: 1812-09-16T06:00, at: [37.62320, 55.75520], frontage_m: 300, depth_m: 260, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.62320, 55.75520], state: gone}
+  - id: fire-solyanka
+    side: fire
+    name: Solyanka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-14T20:30, at: [37.63850, 55.75280], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "Around the Solyanka, north of the Foundling Home, a second fire begins the same evening."}
+      - {t: 1812-09-15T10:00, at: [37.64000, 55.75350], frontage_m: 330, depth_m: 260}
+      - {t: 1812-09-16T08:00, at: [37.64000, 55.75350], frontage_m: 330, depth_m: 260, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.64000, 55.75350], state: gone}
+  - id: fire-yauza
+    side: fire
+    name: Beyond the Yauza
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-14T21:30, at: [37.64750, 55.74620], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "Fire breaks out beyond the little river Yauza."}
+      - {t: 1812-09-15T12:00, at: [37.64800, 55.74550], frontage_m: 330, depth_m: 280}
+      - {t: 1812-09-16T10:00, at: [37.64800, 55.74550], frontage_m: 330, depth_m: 280, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.64800, 55.74550], state: gone}
+  - id: fire-kitai-north
+    side: fire
+    name: Nikolskaya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-15T04:00, at: [37.62400, 55.75680], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-15T20:00, at: [37.62500, 55.75750], frontage_m: 380, depth_m: 280}
+      - {t: 1812-09-16T14:00, at: [37.62500, 55.75750], frontage_m: 380, depth_m: 280, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.62500, 55.75750], state: gone}
+  - id: fire-kitai-south
+    side: fire
+    name: Varvarka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-15T11:00, at: [37.62700, 55.75240], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T02:00, at: [37.62850, 55.75250], frontage_m: 360, depth_m: 260}
+      - {t: 1812-09-16T20:00, at: [37.62850, 55.75250], frontage_m: 360, depth_m: 260, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.62850, 55.75250], state: gone}
+  - id: fire-island-east
+    side: fire
+    name: South bank, east
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-15T20:00, at: [37.63000, 55.74700], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T04:00, at: [37.62900, 55.74700], frontage_m: 300, depth_m: 110}
+      - {t: 1812-09-16T20:00, at: [37.62900, 55.74700], frontage_m: 300, depth_m: 110, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.62900, 55.74700], state: gone}
+  - id: fire-island-west
+    side: fire
+    name: South bank, opposite the Kremlin
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-15T23:00, at: [37.62150, 55.74670], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "The south bank opposite the Kremlin burns."}
+      - {t: 1812-09-16T08:00, at: [37.62000, 55.74670], frontage_m: 360, depth_m: 100}
+      - {t: 1812-09-17T00:00, at: [37.62000, 55.74670], frontage_m: 360, depth_m: 100, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.62000, 55.74670], state: gone}
+  - id: fire-pokrovka
+    side: fire
+    name: Pokrovka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-15T21:00, at: [37.64200, 55.75780], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T08:00, at: [37.64400, 55.75800], frontage_m: 546, depth_m: 429}
+      - {t: 1812-09-17T04:00, at: [37.64400, 55.75800], frontage_m: 546, depth_m: 429, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.64400, 55.75800], state: gone}
+  - id: fire-taganka
+    side: fire
+    name: Taganka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-15T22:00, at: [37.65300, 55.74400], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T12:00, at: [37.65600, 55.74250], frontage_m: 546, depth_m: 429}
+      - {t: 1812-09-17T10:00, at: [37.65600, 55.74250], frontage_m: 546, depth_m: 429, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.65600, 55.74250], state: gone}
+  - id: fire-zam-north
+    side: fire
+    name: Zamoskvorechye, north
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T01:00, at: [37.62700, 55.74300], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T11:00, at: [37.62600, 55.74250], frontage_m: 624, depth_m: 494, note: "Zamoskvorechye, the merchants’ quarter south of the river, burns from end to end."}
+      - {t: 1812-09-17T08:00, at: [37.62600, 55.74250], frontage_m: 624, depth_m: 494, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.62600, 55.74250], state: gone}
+  - id: fire-zam-east
+    side: fire
+    name: Zamoskvorechye, east
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T04:00, at: [37.63300, 55.74050], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T15:00, at: [37.63300, 55.73900], frontage_m: 546, depth_m: 494}
+      - {t: 1812-09-17T14:00, at: [37.63300, 55.73900], frontage_m: 546, depth_m: 494, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.63300, 55.73900], state: gone}
+  - id: fire-zam-west
+    side: fire
+    name: Zamoskvorechye, west
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T05:00, at: [37.61700, 55.74000], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T17:00, at: [37.61650, 55.73850], frontage_m: 546, depth_m: 468}
+      - {t: 1812-09-17T16:00, at: [37.61650, 55.73850], frontage_m: 546, depth_m: 468, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.61650, 55.73850], state: gone}
+  - id: fire-zam-south
+    side: fire
+    name: Zamoskvorechye, south
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T10:00, at: [37.62400, 55.73650], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T00:00, at: [37.62500, 55.73450], frontage_m: 624, depth_m: 494}
+      - {t: 1812-09-17T20:00, at: [37.62500, 55.73450], frontage_m: 624, depth_m: 494, state: destroyed}
+      - {t: 1812-09-18T12:00, at: [37.62500, 55.73450], state: gone}
+  - id: fire-red-gate
+    side: fire
+    name: Red Gate
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T03:00, at: [37.65300, 55.76150], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T16:00, at: [37.65300, 55.76300], frontage_m: 520, depth_m: 468}
+      - {t: 1812-09-17T12:00, at: [37.65300, 55.76300], frontage_m: 520, depth_m: 468, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.65300, 55.76300], state: gone}
+  - id: fire-prechistenka
+    side: fire
+    name: Prechistenka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T03:30, at: [37.60150, 55.74400], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T14:00, at: [37.59850, 55.74350], frontage_m: 572, depth_m: 442}
+      - {t: 1812-09-17T08:00, at: [37.59850, 55.74350], frontage_m: 572, depth_m: 442, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.59850, 55.74350], state: gone}
+  - id: fire-volkhonka
+    side: fire
+    name: Volkhonka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T09:00, at: [37.60600, 55.74820], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "The quarter west of the Kremlin takes fire. Pashkov House, a palace on its hill, burns too."}
+      - {t: 1812-09-16T16:00, at: [37.60550, 55.74750], frontage_m: 300, depth_m: 280}
+      - {t: 1812-09-17T06:00, at: [37.60550, 55.74750], frontage_m: 300, depth_m: 280, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.60550, 55.74750], state: gone}
+  - id: fire-ostozhenka
+    side: fire
+    name: Ostozhenka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T08:00, at: [37.59750, 55.73950], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-16T20:00, at: [37.59500, 55.73900], frontage_m: 546, depth_m: 390}
+      - {t: 1812-09-17T14:00, at: [37.59500, 55.73900], frontage_m: 546, depth_m: 390, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.59500, 55.73900], state: gone}
+  - id: fire-mokhovaya
+    side: fire
+    name: Mokhovaya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T10:00, at: [37.61050, 55.75450], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "The university burns."}
+      - {t: 1812-09-16T19:00, at: [37.60850, 55.75500], frontage_m: 320, depth_m: 300}
+      - {t: 1812-09-17T10:00, at: [37.60850, 55.75500], frontage_m: 320, depth_m: 300, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.60850, 55.75500], state: gone}
+  - id: fire-arbat
+    side: fire
+    name: Arbat
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T11:00, at: [37.59900, 55.75100], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "The Arbat burns, the street by which the French came in."}
+      - {t: 1812-09-16T22:00, at: [37.59500, 55.75050], frontage_m: 572, depth_m: 442}
+      - {t: 1812-09-17T14:00, at: [37.59500, 55.75050], frontage_m: 572, depth_m: 442, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.59500, 55.75050], state: gone}
+  - id: fire-nikitskaya
+    side: fire
+    name: Nikitskaya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T12:00, at: [37.60400, 55.75800], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T00:00, at: [37.60100, 55.75750], frontage_m: 546, depth_m: 442}
+      - {t: 1812-09-17T16:00, at: [37.60100, 55.75750], frontage_m: 546, depth_m: 442, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.60100, 55.75750], state: gone}
+  - id: fire-povarskaya
+    side: fire
+    name: Povarskaya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T14:00, at: [37.59500, 55.75500], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T03:00, at: [37.59200, 55.75500], frontage_m: 546, depth_m: 442}
+      - {t: 1812-09-17T18:00, at: [37.59200, 55.75500], frontage_m: 546, depth_m: 442, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.59200, 55.75500], state: gone}
+  - id: fire-smolenskaya
+    side: fire
+    name: Smolenskaya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T15:00, at: [37.58700, 55.74750], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T04:00, at: [37.58500, 55.74700], frontage_m: 468, depth_m: 494}
+      - {t: 1812-09-17T18:00, at: [37.58500, 55.74700], frontage_m: 468, depth_m: 494, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.58500, 55.74700], state: gone}
+  - id: fire-boulevard
+    side: fire
+    name: Tverskoy Boulevard
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T12:30, at: [37.60000, 55.76300], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "Fire reaches the Tverskoy Boulevard. The trees begin to burn."}
+      - {t: 1812-09-17T02:00, at: [37.60000, 55.76450], frontage_m: 494, depth_m: 390}
+      - {t: 1812-09-17T20:00, at: [37.60000, 55.76450], frontage_m: 494, depth_m: 390, state: destroyed}
+      - {t: 1812-09-18T07:00, at: [37.60000, 55.76450], state: gone}
+  - id: fire-tverskaya
+    side: fire
+    name: Upper Tverskaya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-17T01:00, at: [37.60000, 55.76900], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T12:00, at: [37.59900, 55.77050], frontage_m: 572, depth_m: 494}
+      - {t: 1812-09-18T04:00, at: [37.59900, 55.77050], frontage_m: 572, depth_m: 494, state: destroyed}
+      - {t: 1812-09-18T18:00, at: [37.59900, 55.77050], state: gone}
+  - id: fire-petrovka
+    side: fire
+    name: Petrovka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-17T03:00, at: [37.61400, 55.76900], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T16:00, at: [37.61450, 55.77050], frontage_m: 546, depth_m: 442}
+      - {t: 1812-09-18T06:00, at: [37.61450, 55.77050], frontage_m: 546, depth_m: 442, state: destroyed}
+      - {t: 1812-09-18T18:00, at: [37.61450, 55.77050], state: gone}
+  - id: fire-presnya
+    side: fire
+    name: Presnya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-17T02:00, at: [37.58000, 55.75600], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T14:00, at: [37.57900, 55.75450], frontage_m: 494, depth_m: 416}
+      - {t: 1812-09-18T04:00, at: [37.57900, 55.75450], frontage_m: 494, depth_m: 416, state: destroyed}
+      - {t: 1812-09-18T18:00, at: [37.57900, 55.75450], state: gone}
+  - id: fire-sretenka
+    side: fire
+    name: Sretenka
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-17T08:00, at: [37.62750, 55.76900], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-17T20:00, at: [37.62850, 55.77000], frontage_m: 520, depth_m: 468}
+      - {t: 1812-09-18T10:00, at: [37.62850, 55.77000], frontage_m: 520, depth_m: 468, state: destroyed}
+      - {t: 1812-09-19T12:00, at: [37.62850, 55.77000], state: gone}
+  - id: fire-meshchanskaya
+    side: fire
+    name: Meshchanskaya
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-17T14:00, at: [37.63000, 55.77600], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1812-09-18T02:00, at: [37.63000, 55.77850], frontage_m: 520, depth_m: 494}
+      - {t: 1812-09-18T18:00, at: [37.63000, 55.77850], frontage_m: 520, depth_m: 494, state: destroyed}
+      - {t: 1812-09-19T18:00, at: [37.63000, 55.77850], state: gone}
+  - id: fire-kuznetsky
+    side: fire
+    name: Kuznetsky Bridge
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-17T20:00, at: [37.62150, 55.76200], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "The shopping street at the Kuznetsky Bridge burns in the night."}
+      - {t: 1812-09-18T02:00, at: [37.62350, 55.76250], frontage_m: 260, depth_m: 220}
+      - {t: 1812-09-18T10:00, at: [37.62350, 55.76250], frontage_m: 260, depth_m: 220, state: destroyed}
+      - {t: 1812-09-19T12:00, at: [37.62350, 55.76250], state: gone}
+  - id: fire-troitskaya
+    side: fire
+    name: Troitskaya Tower
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-16T12:20, at: [37.61453, 55.75228], facing: 0, frontage_m: 14, depth_m: 14, state: engaged, note: "Sparks set the Troitskaya Tower beside the arsenal on fire. The guards put it out."}
+      - {t: 1812-09-16T15:30, at: [37.61453, 55.75228], frontage_m: 14, depth_m: 14, state: gone}
+  - id: fire-coach-house
+    side: fire
+    name: The coach builder’s house
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-17T22:10, at: [37.62360, 55.76840], facing: 0, frontage_m: 14, depth_m: 14, state: engaged}
+      - {t: 1812-09-17T22:50, at: [37.62360, 55.76840], frontage_m: 40, depth_m: 35, note: "The coach builder’s house burns, and then the stable beside it."}
+      - {t: 1812-09-18T06:00, at: [37.62360, 55.76840], frontage_m: 40, depth_m: 35, state: destroyed}
+      - {t: 1812-09-18T18:00, at: [37.62360, 55.76840], state: gone}
+  - id: fire-summer-palace
+    side: fire
+    name: The summer palace
+    named: false
+    type: fire
+    track:
+      - {t: 1812-09-19T22:00, at: [37.68600, 55.76550], facing: 0, frontage_m: 40, depth_m: 30, state: engaged, note: "The tsars’ summer palace on the Yauza burns, so quickly that nobody can save it."}
+      - {t: 1812-09-20T02:00, at: [37.68600, 55.76550], frontage_m: 140, depth_m: 90}
+      - {t: 1812-09-20T12:00, at: [37.68600, 55.76550], frontage_m: 140, depth_m: 90, state: destroyed}
+      - {t: 1812-09-21T12:00, at: [37.68600, 55.76550], state: gone}
+  - id: fire-kremlin-river
+    side: fire
+    name: The Kremlin’s river wall
+    named: false
+    type: fire
+    track:
+      - {t: 1812-10-23T00:20, at: [37.61361, 55.74815], facing: 0, frontage_m: 50, depth_m: 40, state: engaged, note: "The Vodovzvodnaya Tower at the corner by the river is blown to pieces."}
+      - {t: 1812-10-23T02:00, at: [37.61361, 55.74815], frontage_m: 60, depth_m: 40}
+      - {t: 1812-10-23T05:00, at: [37.61361, 55.74815], state: gone}
+  - id: fire-kremlin-arsenal
+    side: fire
+    name: The arsenal
+    named: false
+    type: fire
+    track:
+      - {t: 1812-10-23T00:32, at: [37.61650, 55.75430], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "Part of the arsenal goes up, and the top of the Nikolskaya Tower with it."}
+      - {t: 1812-10-23T03:00, at: [37.61650, 55.75430], frontage_m: 120, depth_m: 80}
+      - {t: 1812-10-23T08:00, at: [37.61650, 55.75430], state: gone}
+  - id: fire-kremlin-palace
+    side: fire
+    name: The palace
+    named: false
+    type: fire
+    track:
+      - {t: 1812-10-23T00:10, at: [37.61640, 55.75030], facing: 0, frontage_m: 40, depth_m: 30, state: engaged, note: "The palace in which Napoleon lived has been set on fire."}
+      - {t: 1812-10-23T03:00, at: [37.61640, 55.75030], frontage_m: 110, depth_m: 60}
+      - {t: 1812-10-23T12:00, at: [37.61640, 55.75030], state: gone}
+  - id: fire-belfry
+    side: fire
+    name: The belfry beside Ivan the Great
+    named: false
+    type: fire
+    track:
+      - {t: 1812-10-23T00:45, at: [37.61850, 55.75080], facing: 0, frontage_m: 40, depth_m: 30, state: engaged, note: "The belfry beside the tower of Ivan the Great falls. The tower itself stands."}
+      - {t: 1812-10-23T04:00, at: [37.61850, 55.75080], state: gone}
+
+  - id: council
+    side: russia
+    name: The generals
+    type: headquarters
+    track:
+      - {t: 1812-09-13T16:00, at: [37.51000, 55.75040], indoors: true, frontage_m: 12, depth_m: 8, note: "About ten generals sit down in the main room of a peasant’s house."}
+      - {t: 1812-09-13T18:00, at: [37.51000, 55.75040], indoors: true, state: gone}
+  - id: petitioners
+    side: city
+    name: People who ask for carts
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1812-09-13T20:30, at: [37.62914, 55.76277], facing: 0, frontage_m: 25, depth_m: 10, note: "People of every rank come to the governor’s house all night. Some ask for a cart, others for money, because they cannot pay for one."}
+      - {t: 1812-09-14T05:30, at: [37.62920, 55.76270], state: gone}
+  - id: fire-engines
+    side: russia
+    name: The fire brigade
+    type: baggage
+    track:
+      - {t: 1812-09-14T05:00, at: [37.62650, 55.76050], facing: 120, frontage_m: 8, depth_m: 120, state: moving, note: "By order of the governor the firemen leave for Vladimir. They take all 64 fire engines with them."}
+      - {t: 1812-09-14T06:00, at: [37.66900, 55.74800]}
+      - {t: 1812-09-14T06:08, at: [37.67500, 55.74600], state: gone}
+  - id: wounded-carts
+    side: russia
+    name: Wounded on carts
+    type: baggage
+    track:
+      - {t: 1812-09-14T06:00, at: [37.68800, 55.76300], facing: 180, frontage_m: 8, depth_m: 220, state: moving, note: "The carts with the wounded set out for Kolomna. Those who can walk follow on foot.", told: ["about six in the morning (Rostopchin)", "05:30", "06:30"]}
+      - {t: 1812-09-14T07:15, at: [37.66900, 55.73450]}
+      - {t: 1812-09-14T07:40, at: [37.67700, 55.72700], state: gone}
+    later: "Rostopchin says that over 20,000 left in this way."
+  - id: yard-crowd
+    side: city
+    name: The crowd in the yard
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1812-09-14T09:30, at: [37.62914, 55.76277], facing: 0, frontage_m: 35, depth_m: 14, note: "A crowd has come to the governor’s house. He has promised the people a last battle, and they want to know what will happen."}
+      - {t: 1812-09-14T10:15, at: [37.62914, 55.76277], frontage_m: 30, depth_m: 14}
+      - {t: 1812-09-14T10:40, at: [37.62920, 55.76270], state: gone}
+  - id: russian-army
+    side: russia
+    name: The Russian army
+    short: Russian army
+    type: infantry
+    track:
+      - {t: 1812-09-14T07:00, at: [37.55600, 55.74570], facing: 80, frontage_m: 14, depth_m: 260, state: moving, note: "The army marches through the city, from one side to the other."}
+      - {t: 1812-09-14T07:40, at: [37.58600, 55.74950]}
+      - {t: 1812-09-14T08:40, at: [37.61600, 55.74850]}
+      - {t: 1812-09-14T09:50, at: [37.64560, 55.74940]}
+      - {t: 1812-09-14T15:40, at: [37.64956, 55.74604], note: "Hour after hour the regiments cross the Yauza by the same bridge as the carts and the families."}
+      - {t: 1812-09-14T16:50, at: [37.66900, 55.73450]}
+      - {t: 1812-09-14T17:10, at: [37.67700, 55.72700], state: gone}
+  - id: refugees
+    side: city
+    name: People who leave
+    type: crowd
+    track:
+      - {t: 1812-09-14T12:00, at: [37.63950, 55.75030], facing: 110, frontage_m: 14, depth_m: 90, note: "Families, carts and servants on foot wait their turn at the Yauza Bridge."}
+      - {t: 1812-09-14T15:20, at: [37.64350, 55.75010]}
+      - {t: 1812-09-14T16:20, at: [37.66000, 55.74000]}
+      - {t: 1812-09-14T16:45, at: [37.66900, 55.73450], state: gone}
+  - id: refugees-north
+    side: city
+    name: People on the road to Yaroslavl
+    short: Leaving north
+    type: crowd
+    track:
+      - {t: 1812-09-14T14:00, at: [37.63300, 55.77400], facing: 10, frontage_m: 14, depth_m: 110, note: "Thousands leave by the northern gates, on foot and on carts."}
+      - {t: 1812-09-14T16:30, at: [37.63710, 55.78600]}
+      - {t: 1812-09-14T17:10, at: [37.63894, 55.78950], note: "As it gets dark the people on the road see smoke behind them."}
+      - {t: 1812-09-14T17:55, at: [37.64300, 55.80500], state: gone}
+  - id: rearguard
+    side: russia
+    name: The Russian rear guard
+    type: cavalry
+    track:
+      - {t: 1812-09-14T14:30, at: [37.55600, 55.74570], facing: 80, frontage_m: 16, depth_m: 120, state: moving, note: "General Miloradovich has told the French that he will fight in every street unless they let the last troops go. They agree."}
+      - {t: 1812-09-14T15:15, at: [37.59603, 55.75056]}
+      - {t: 1812-09-14T16:00, at: [37.63969, 55.74982]}
+      - {t: 1812-09-14T17:00, at: [37.66900, 55.73450]}
+      - {t: 1812-09-14T17:20, at: [37.67700, 55.72700], state: gone}
+
+  - id: murat-cavalry
+    side: france
+    name: Murat’s cavalry
+    type: cavalry
+    track:
+      - {t: 1812-09-14T14:00, at: [37.54000, 55.74300], facing: 80, frontage_m: 18, depth_m: 90}
+      - {t: 1812-09-14T15:10, at: [37.54000, 55.74300], state: moving}
+      - {t: 1812-09-14T16:00, at: [37.60100, 55.75120], note: "The first French riders come along the Arbat. The street is empty."}
+      - {t: 1812-09-14T16:25, at: [37.61184, 55.75323], note: "Some armed townsmen have shut themselves in the Kremlin. The French fire cannon at the gate."}
+      - {t: 1812-09-14T16:50, at: [37.61184, 55.75323]}
+      - {t: 1812-09-14T18:00, at: [37.66900, 55.73450], state: gone}
+  - id: old-guard
+    side: france
+    name: Bourgogne’s regiment of the Guard
+    short: Guard
+    type: infantry
+    track:
+      - {t: 1812-09-14T14:00, at: [37.52200, 55.73950], facing: 60, frontage_m: 14, depth_m: 90, note: "The soldiers see the domes and forget how tired they are."}
+      - {t: 1812-09-14T14:50, at: [37.52200, 55.73950], state: moving}
+      - {t: 1812-09-14T15:30, at: [37.55600, 55.74570], note: "The regiment marches in with its band playing. Nobody comes out to look."}
+      - {t: 1812-09-14T16:45, at: [37.61069, 55.76154], frontage_m: 60, depth_m: 40, state: formed, note: "The regiment camps on the square in front of the governor’s palace."}
+      - {t: 1812-09-15T09:00, at: [37.61069, 55.76154], state: moving, note: "Most of the regiment moves to the Kremlin.", told: ["at nine in the morning (Bourgogne)", "09:00"]}
+      - {t: 1812-09-15T09:40, at: [37.61700, 55.75180], frontage_m: 50, depth_m: 30, state: formed}
+      - {t: 1812-09-16T17:20, at: [37.61700, 55.75180], state: gone}
+  - id: escort
+    side: france
+    name: Napoleon’s staff
+    short: Staff
+    type: cavalry
+    track:
+      - {t: 1812-09-14T14:00, at: [37.51900, 55.73850], facing: 70, frontage_m: 20, depth_m: 12}
+      - {t: 1812-09-14T14:45, at: [37.51900, 55.73850]}
+      - {t: 1812-09-14T15:00, at: [37.54400, 55.74380]}
+      - {t: 1812-09-14T17:30, at: [37.54400, 55.74380]}
+      - {t: 1812-09-14T17:45, at: [37.55500, 55.74530]}
+      - {t: 1812-09-14T18:00, at: [37.55500, 55.74530], state: gone}
+      - {t: 1812-09-15T06:00, at: [37.55500, 55.74530]}
+      - {t: 1812-09-15T06:40, at: [37.59603, 55.75056]}
+      - {t: 1812-09-15T06:55, at: [37.61112, 55.74910]}
+      - {t: 1812-09-15T07:03, at: [37.61560, 55.75020]}
+      - {t: 1812-09-15T07:30, at: [37.61560, 55.75020], state: gone}
+      - {t: 1812-09-16T16:30, at: [37.61720, 55.74990], state: moving}
+      - {t: 1812-09-16T16:50, at: [37.61720, 55.74990]}
+      - {t: 1812-09-16T17:05, at: [37.61500, 55.74830]}
+      - {t: 1812-09-16T17:40, at: [37.60376, 55.74873]}
+      - {t: 1812-09-16T18:10, at: [37.58100, 55.74880]}
+      - {t: 1812-09-16T18:30, at: [37.55800, 55.75000]}
+      - {t: 1812-09-16T19:10, at: [37.51500, 55.77200]}
+      - {t: 1812-09-16T19:45, at: [37.55250, 55.79250], note: "By nightfall Napoleon is at the Petrovsky Palace, outside the city."}
+      - {t: 1812-09-16T20:00, at: [37.55250, 55.79250], state: gone}
+      - {t: 1812-10-19T06:00, at: [37.61560, 55.75020], state: moving}
+      - {t: 1812-10-19T07:00, at: [37.61100, 55.72900]}
+      - {t: 1812-10-19T07:40, at: [37.60000, 55.71000], state: gone}
+  - id: kremlin-guard
+    side: france
+    name: Guards who stay in the Kremlin
+    short: Kremlin guard
+    type: infantry
+    track:
+      - {t: 1812-09-16T12:00, at: [37.61600, 55.75200], facing: 320, frontage_m: 40, depth_m: 20, state: engaged, note: "Soldiers beat out the sparks with brooms and wet cloths. The gunpowder waggons of the Guard stand in the yard."}
+      - {t: 1812-09-18T09:00, at: [37.61600, 55.75200], state: formed}
+      - {t: 1812-10-19T05:00, at: [37.61600, 55.75200], state: gone}
+  - id: governor-guard
+    side: france
+    name: The guard at the governor’s palace
+    short: Guard
+    type: infantry
+    strength: 15
+    track:
+      - {t: 1812-09-15T09:00, at: [37.61080, 55.76158], facing: 90, frontage_m: 12, depth_m: 4, state: formed}
+      - {t: 1812-09-24T12:00, at: [37.61080, 55.76160], state: gone}
+  - id: household
+    side: city
+    name: The Yakovlev household
+    short: Household
+    type: crowd
+    track:
+      - {t: 1812-09-16T12:40, at: [37.59834, 55.75993], facing: 20, frontage_m: 10, depth_m: 8, note: "Their house has caught fire. The family and its servants set out together."}
+      - {t: 1812-09-16T12:53, at: [37.60150, 55.76250], note: "They reach the stone house of old Pavel Golokhvastov. Fire comes from all its windows. They sit down on the benches in the garden behind it."}
+      - {t: 1812-09-16T19:00, at: [37.60150, 55.76250]}
+      - {t: 1812-09-16T19:07, at: [37.60550, 55.76330], indoors: true, note: "They throw themselves down in a house that still stands. After less than an hour somebody shouts from the street that it is on fire."}
+      - {t: 1812-09-16T20:15, at: [37.60550, 55.76330], indoors: true}
+      - {t: 1812-09-16T20:26, at: [37.60997, 55.76191], note: "They sit down in the street, in a corner of Tverskaya Square."}
+      - {t: 1812-09-18T20:00, at: [37.61000, 55.76200], note: "They are given a room in the governor’s palace."}
+      - {t: 1812-09-24T09:00, at: [37.61000, 55.76200], state: moving, note: "They leave the city with a pass. The sick old man, the mother and the nurse with the baby ride in an open carriage, and the rest walk."}
+      - {t: 1812-09-24T09:50, at: [37.58300, 55.77700], state: gone}
+    later: "They spend the winter in a village. Old Golokhvastov dies in a peasant’s hut."
+  - id: foundlings
+    side: city
+    name: The children
+    type: crowd
+    strength: 586
+    track:
+      - {t: 1812-09-14T12:00, at: [37.63520, 55.75030], indoors: true, frontage_m: 60, depth_m: 30, note: "The older children have been sent away. Babies, small children and the sick have stayed, 586 of them by the director’s list."}
+      - {t: 1812-10-24T12:00, at: [37.63520, 55.75030], indoors: true, state: gone}
+  - id: foundling-staff
+    side: city
+    name: The people of the house
+    short: Staff
+    type: crowd
+    track:
+      - {t: 1812-09-16T19:00, at: [37.63274, 55.75080], facing: 300, frontage_m: 60, depth_m: 8, note: "They pull down wooden fences and wet the window frames. Some French gendarmes help them."}
+      - {t: 1812-09-17T08:00, at: [37.63280, 55.75080], state: gone}
+  - id: wounded-seventeen
+    side: russia
+    name: Seventeen wounded men
+    short: Wounded
+    type: crowd
+    strength: 17
+    track:
+      - {t: 1812-09-17T21:00, at: [37.62360, 55.76840], indoors: true, frontage_m: 12, depth_m: 8, note: "Wounded Russian soldiers lie on beds of reeds in a coach builder’s house."}
+      - {t: 1812-09-17T22:15, at: [37.62360, 55.76840], indoors: true}
+      - {t: 1812-09-17T22:25, at: [37.62390, 55.76850], indoors: true, note: "The French soldiers carry them into a stable."}
+      - {t: 1812-09-17T22:50, at: [37.62390, 55.76846], state: destroyed, note: "The stable burns too. Nobody reaches them in time."}
+      - {t: 1812-09-18T06:00, at: [37.62390, 55.76850], state: gone}
+  - id: bourgogne-prisoners
+    side: city
+    name: Thirty-two prisoners
+    short: Prisoners
+    type: crowd
+    strength: 32
+    track:
+      - {t: 1812-09-20T02:30, at: [37.68000, 55.76450], facing: 260, frontage_m: 6, depth_m: 24}
+      - {t: 1812-09-20T03:20, at: [37.65700, 55.76000], note: "The column halts, because the street is blocked."}
+      - {t: 1812-09-20T03:50, at: [37.65700, 55.76000]}
+      - {t: 1812-09-20T05:00, at: [37.61650, 55.75170], note: "The prisoners reach the Kremlin.", told: ["at five o’clock in the morning (Bourgogne)", "05:00"]}
+      - {t: 1812-09-20T06:00, at: [37.61650, 55.75170], state: gone}
+    later: "Most of them are shot in the afternoon of the same day."
+  - id: accused
+    side: city
+    name: Thirty men from Khamovniki
+    short: Accused
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1812-09-24T08:00, at: [37.58850, 55.73500], facing: 20, frontage_m: 6, depth_m: 20, note: "Soldiers lead thirty men out of the barracks where they were locked up. Nobody has questioned them."}
+      - {t: 1812-09-24T09:15, at: [37.61380, 55.76620], frontage_m: 24, depth_m: 4, note: "They have to stand along the wall of the Petrovsky Monastery."}
+      - {t: 1812-09-24T09:50, at: [37.61380, 55.76620], frontage_m: 14, depth_m: 4, state: captured, note: "Thirteen have been counted off from the right and shot. The seventeen others are told that they may go."}
+      - {t: 1812-09-24T10:20, at: [37.61380, 55.76620], state: gone}
+  - id: firing-squad
+    side: france
+    name: The firing squad
+    type: infantry
+    track:
+      - {t: 1812-09-24T09:00, at: [37.61370, 55.76580], facing: 0, frontage_m: 30, depth_m: 4, state: formed}
+      - {t: 1812-09-24T10:20, at: [37.61370, 55.76580], state: gone}
+  - id: gardens
+    side: city
+    name: People who look for food
+    short: Looking for food
+    type: crowd
+    track:
+      - {t: 1812-09-21T08:00, at: [37.62300, 55.74520], facing: 0, frontage_m: 60, depth_m: 25, note: "People come out of cellars and ruins and dig up what vegetables are left in the gardens."}
+      - {t: 1812-10-18T18:00, at: [37.62300, 55.74520], state: gone}
+  - id: proclamation-readers
+    side: city
+    name: Readers of the proclamation
+    short: Readers
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1812-10-01T10:00, at: [37.58150, 55.76010], facing: 0, frontage_m: 16, depth_m: 8, note: "Whoever can read tells the others what the paper on the wall says."}
+      - {t: 1812-10-01T14:00, at: [37.58150, 55.76010], state: gone}
+  - id: sappers
+    side: france
+    name: Carpenters at the tower
+    short: Carpenters
+    type: engineers
+    track:
+      - {t: 1812-10-04T09:00, at: [37.61900, 55.75020], facing: 330, frontage_m: 30, depth_m: 10, note: "Carpenters of the army are to take the great gilded cross down from the tower of Ivan the Great."}
+      - {t: 1812-10-04T15:00, at: [37.61900, 55.75020], note: "The cross comes loose and falls by its own weight. The chains almost drag the men down with it."}
+      - {t: 1812-10-04T18:00, at: [37.61900, 55.75020], state: gone}
+  - id: grand-army
+    side: france
+    name: Napoleon’s army
+    type: infantry
+    track:
+      - {t: 1812-10-19T05:00, at: [37.61350, 55.74500], facing: 190, frontage_m: 14, depth_m: 260, state: moving, note: "The army leaves by the Kaluga road."}
+      - {t: 1812-10-19T06:30, at: [37.61100, 55.73050]}
+      - {t: 1812-10-19T15:00, at: [37.61050, 55.72750], note: "From morning to evening the columns go by, three or four carts beside each other."}
+      - {t: 1812-10-19T17:30, at: [37.59500, 55.70200], state: gone}
+  - id: loot-carts
+    side: france
+    name: Carts and carriages with loot
+    short: Loot
+    type: baggage
+    track:
+      - {t: 1812-10-19T07:00, at: [37.61650, 55.74250], facing: 200, frontage_m: 16, depth_m: 180, state: moving}
+      - {t: 1812-10-19T08:30, at: [37.61150, 55.73250], note: "Carts, wheelbarrows and fine coaches carry furs, silver, pictures and books."}
+      - {t: 1812-10-19T16:30, at: [37.61100, 55.72950]}
+      - {t: 1812-10-19T18:30, at: [37.59800, 55.70700], state: gone}
+  - id: french-of-moscow
+    side: city
+    name: French families of Moscow
+    short: French families
+    type: crowd
+    track:
+      - {t: 1812-10-19T08:00, at: [37.61803, 55.74295], facing: 200, frontage_m: 10, depth_m: 60, note: "French shopkeepers, actors and teachers who lived in Moscow leave with the army, with their children. They fear what will happen when the Russians return."}
+      - {t: 1812-10-19T09:30, at: [37.61227, 55.73400]}
+      - {t: 1812-10-19T16:00, at: [37.61130, 55.73020]}
+      - {t: 1812-10-19T18:00, at: [37.60000, 55.71000], state: gone}
+    later: "Few of them can have lived through the retreat in the winter. Bourgogne tells of a mother with two daughters who froze and starved on the road."
+  - id: mortier-rear
+    side: france
+    name: Mortier’s last troops
+    short: Mortier
+    type: infantry
+    track:
+      - {t: 1812-10-22T20:00, at: [37.61600, 55.75150], facing: 240, frontage_m: 40, depth_m: 20, note: "The last French troops have filled cellars and towers of the Kremlin with gunpowder."}
+      - {t: 1812-10-22T22:00, at: [37.61600, 55.75150], state: moving}
+      - {t: 1812-10-22T23:30, at: [37.57600, 55.74880]}
+      - {t: 1812-10-23T00:15, at: [37.54500, 55.74400], state: gone}
+  - id: cossacks
+    side: russia
+    name: Cossacks
+    type: cavalry
+    track:
+      - {t: 1812-10-23T07:30, at: [37.58300, 55.77700], facing: 140, frontage_m: 14, depth_m: 90, state: moving, note: "Cossacks under General Ilovaisky ride in from the north."}
+      - {t: 1812-10-23T08:30, at: [37.62080, 55.75370], frontage_m: 40, depth_m: 20, state: formed, note: "They reach Red Square. The French are gone."}
+      - {t: 1812-10-24T18:00, at: [37.62080, 55.75370], state: gone}
+  - id: peasants
+    side: city
+    name: Peasants with carts
+    short: Peasants
+    type: baggage
+    track:
+      - {t: 1812-10-23T12:00, at: [37.62600, 55.75030], facing: 300, frontage_m: 10, depth_m: 60, note: "Peasants from the villages have come with carts to carry off what is left."}
+      - {t: 1812-10-24T10:00, at: [37.62600, 55.75030], state: moving, note: "The police load the carts with dead bodies before they let them go."}
+      - {t: 1812-10-24T10:30, at: [37.64500, 55.74970]}
+      - {t: 1812-10-24T13:00, at: [37.66900, 55.73450], state: gone}
+  - id: new-square
+    side: city
+    name: People of the new city
+    short: Passers-by
+    type: crowd
+    track:
+      - {t: 1824-09-14T09:00, at: [37.61900, 55.75850], facing: 0, frontage_m: 60, depth_m: 30, note: "People walk on a square that was not there before the fire."}
+      - {t: 1824-09-14T12:00, at: [37.61900, 55.75850], state: gone}
+
+people:
+  - id: kutuzov
+    name: Mikhail Kutuzov
+    role: Commander of the Russian army, 65
+    side: russia
+    mounted: true
+    track:
+      - {t: 1812-09-13T16:00, at: [37.51010, 55.75045], indoors: true, note: "He asks his generals one question: fight here, or give up Moscow?"}
+      - {t: 1812-09-13T18:00, at: [37.51010, 55.75045], indoors: true, note: "He gives the order to retreat."}
+      - {t: 1812-09-13T23:30, at: [37.51010, 55.75045], indoors: true, note: "In the night his adjutant hears him weep."}
+      - {t: 1812-09-14T13:00, at: [37.51010, 55.75045]}
+      - {t: 1812-09-14T13:40, at: [37.55600, 55.74590]}
+      - {t: 1812-09-14T14:10, at: [37.58597, 55.74958]}
+      - {t: 1812-09-14T15:00, at: [37.63894, 55.75052]}
+      - {t: 1812-09-14T15:08, at: [37.64500, 55.74990]}
+      - {t: 1812-09-14T15:40, at: [37.64500, 55.74990]}
+      - {t: 1812-09-14T16:30, at: [37.66900, 55.73450]}
+    events:
+      - {t: 1812-09-13T23:50, kind: leaves}
+      - {t: 1812-09-14T16:30, kind: leaves}
+    later: "South of the city he turns his army to the west and blocks the way to the untouched south. He follows Napoleon to the border, and dies in April 1813."
+  - id: rostopchin
+    name: Fyodor Rostopchin
+    role: Governor of Moscow, 49
+    side: russia
+    mounted: true
+    track:
+      - {t: 1812-09-13T20:00, at: [37.62900, 55.76310], indoors: true, note: "An officer brings Kutuzov’s letter. The army will leave Moscow.", told: ["around 8 in the evening", "19:30", "20:30"]}
+      - {t: 1812-09-13T21:00, at: [37.62900, 55.76310], indoors: true, note: "He orders the police to take away the fire engines, and the archbishop to take away the holiest icons."}
+      - {t: 1812-09-14T09:55, at: [37.62900, 55.76310], indoors: true}
+      - {t: 1812-09-14T10:00, at: [37.62900, 55.76290], note: "He comes out to the crowd in his yard and has a prisoner brought to him.", told: ["at about 10 o’clock", "09:30", "10:30"]}
+      - {t: 1812-09-14T10:20, at: [37.62900, 55.76290], note: "He mounts his horse and rides out of the yard without looking back."}
+      - {t: 1812-09-14T10:35, at: [37.61650, 55.76680], note: "He waits on a boulevard for news. All the way he has seen a woman with a child at a window, and an old man in a dressing gown."}
+      - {t: 1812-09-14T14:50, at: [37.61650, 55.76680]}
+      - {t: 1812-09-14T15:20, at: [37.64420, 55.75020], note: "At the Yauza Bridge he meets Kutuzov. He gives all the money in his pockets to ten wounded officers who beg."}
+      - {t: 1812-09-14T15:45, at: [37.64420, 55.75020]}
+      - {t: 1812-09-14T16:30, at: [37.66900, 55.73450], note: "As he passes the city gate he hears three cannon shots from the Kremlin."}
+    events:
+      - {t: 1812-09-14T16:35, kind: leaves}
+    later: "He burns his own country house at Voronovo before the French reach it. In 1823, in Paris, he denies in print that he had Moscow burned."
+  - id: vereshchagin
+    name: Mikhail Vereshchagin
+    role: Merchant’s son and translator, 22
+    side: city
+    track:
+      - {t: 1812-09-14T10:02, at: [37.62910, 55.76280], note: "He is brought out of prison. In June he translated a speech of Napoleon’s from a German newspaper and showed it to people he knew."}
+    events:
+      - {t: 1812-09-14T10:12, kind: killed, text: "He is cut down with sabres, and the crowd falls upon him. No court has sentenced him to death."}
+      - {t: 1812-09-16T04:00, kind: leaves}
+  - id: mouton
+    name: Mouton
+    role: French fencing master
+    side: city
+    track:
+      - {t: 1812-09-14T10:02, at: [37.62893, 55.76284]}
+      - {t: 1812-09-14T10:18, at: [37.62893, 55.76284], note: "Rostopchin lets him go and tells him to report to his countrymen that only one Russian was a traitor. He walks off with his prayer book in his hands."}
+    events:
+      - {t: 1812-09-14T10:18, kind: leaves}
+  - id: napoleon
+    name: Napoleon
+    role: Emperor of the French, 43
+    side: france
+    commander: napoleon
+    mounted: true
+    track:
+      - {t: 1812-09-14T14:00, with: escort, note: "“There, at last, is that famous city!” he says. Then he adds: “It was high time!”"}
+      - {t: 1812-09-14T15:20, with: escort, note: "He waits at the rampart for the city’s great men to bring him the keys. Nobody comes."}
+      - {t: 1812-09-14T17:50, at: [37.55520, 55.74560], indoors: true, note: "He spends the night in the suburb, outside the gate of the inner city."}
+      - {t: 1812-09-15T05:55, at: [37.55520, 55.74560], indoors: true}
+      - {t: 1812-09-15T06:00, with: escort}
+      - {t: 1812-09-15T07:15, at: [37.61640, 55.75030], indoors: true, note: "He moves into the palace of the tsars in the Kremlin."}
+      - {t: 1812-09-16T05:00, at: [37.61640, 55.75030], indoors: true, note: "The light of the fire wakes him. He walks from window to window."}
+      - {t: 1812-09-16T16:25, at: [37.61640, 55.75030], indoors: true}
+      - {t: 1812-09-16T16:32, with: escort, note: "The gates are blocked by fire. His men find a small postern that leads down to the river."}
+      - {t: 1812-09-16T19:55, at: [37.55250, 55.79330], indoors: true}
+      - {t: 1812-09-18T09:00, at: [37.55250, 55.79330], indoors: true}
+      - {t: 1812-09-18T11:00, at: [37.61640, 55.75030], indoors: true, note: "He is back in the Kremlin, which has not burned."}
+      - {t: 1812-09-20T10:00, at: [37.61640, 55.75030], indoors: true, note: "He writes to Tsar Alexander, and complains that Rostopchin has burned the city."}
+      - {t: 1812-10-19T05:50, at: [37.61640, 55.75030], indoors: true}
+      - {t: 1812-10-19T06:00, with: escort, note: "He leaves Moscow."}
+    events:
+      - {t: 1812-09-16T20:00, kind: action, text: "From the palace he sees the whole city as one fire. “This forebodes great misfortunes to us”, he says the next morning."}
+      - {t: 1812-10-19T07:40, kind: leaves}
+    later: "The Russians bar his way to the south. He has to go back by the road on which he came, through a country already stripped bare, in the winter."
+  - id: bourgogne
+    name: Adrien Bourgogne
+    role: Sergeant in Napoleon’s Guard, 26
+    side: france
+    track:
+      - {t: 1812-09-14T14:00, with: old-guard}
+      - {t: 1812-09-14T16:20, with: old-guard, note: "A lady at a window gives him a piece of black bread full of straw. He gives her a bit of his white bread."}
+      - {t: 1812-09-15T09:00, at: [37.61090, 55.76180], note: "He stays at the governor’s palace with fifteen men."}
+      - {t: 1812-09-15T10:00, at: [37.61090, 55.76180], note: "A general orders him to have a young man killed who was caught with a torch.", told: ["About ten o’clock", "09:45", "10:15"]}
+      - {t: 1812-09-16T00:40, at: [37.61090, 55.76180]}
+      - {t: 1812-09-16T01:00, at: [37.62903, 55.76000], note: "He goes out with friends to see the city, and gets lost among falling houses."}
+      - {t: 1812-09-16T01:45, at: [37.62903, 55.76000]}
+      - {t: 1812-09-16T02:00, at: [37.63750, 55.75650], note: "They meet a rabbi whose synagogue is burning. He speaks German, and agrees to lead them to the Kremlin."}
+      - {t: 1812-09-16T03:00, at: [37.63750, 55.75650]}
+      - {t: 1812-09-16T03:20, at: [37.62900, 55.75174], note: "They rest in a cellar near the river, with wine, sugar and preserved fruit."}
+      - {t: 1812-09-16T06:10, at: [37.62900, 55.75174]}
+      - {t: 1812-09-16T06:30, at: [37.61633, 55.75283], note: "They have breakfast with friends, leaning against the big cannon at the arsenal."}
+      - {t: 1812-09-16T12:10, at: [37.61633, 55.75283], note: "Burning pieces of wood fall among the gunpowder waggons."}
+      - {t: 1812-09-16T12:30, at: [37.61633, 55.75283]}
+      - {t: 1812-09-16T23:00, at: [37.61090, 55.76180], indoors: true, note: "After hours in the burning streets he is back at the governor’s palace.", told: ["at eleven o’clock at night", "23:00"]}
+      - {t: 1812-09-17T20:30, at: [37.61090, 55.76180], note: "He is sent out with ten men to find food."}
+      - {t: 1812-09-17T21:30, at: [37.62310, 55.76792], note: "In a coach builder’s house his men find wounded Russians, who fall on their knees and beg for their lives."}
+      - {t: 1812-09-17T22:45, at: [37.62310, 55.76792]}
+      - {t: 1812-09-17T23:20, at: [37.61090, 55.76180]}
+      - {t: 1812-09-20T02:30, with: bourgogne-prisoners, note: "He marches behind 32 prisoners. He has orders to kill whoever does not follow."}
+      - {t: 1812-09-20T05:30, with: bourgogne-prisoners, note: "He keeps back two tailors, a father and his son, so that they are not shot."}
+    events:
+      - {t: 1812-09-16T12:30, kind: leaves}
+      - {t: 1812-09-18T00:00, kind: leaves}
+      - {t: 1812-09-20T06:00, kind: leaves}
+      - {t: 1812-09-27T21:00, kind: action, text: "He and his friends hold a costume ball. The two tailors come as Chinese, and two Russian women who wash for the soldiers as French marquises."}
+      - {t: 1812-10-19T16:00, kind: action, text: "He leaves with a heavy knapsack: silver pictures, a dress of Chinese silk, a woman’s riding cloak and a piece of the cross of Ivan the Great."}
+    later: "He lives through the retreat and writes his memoirs years later. He keeps a coat that the two tailors made for him."
+  - id: young-man
+    name: A young man in a sheepskin
+    role: His name is not known
+    side: city
+    track:
+      - {t: 1812-09-15T10:05, at: [37.61054, 55.76186], note: "A general has caught him with a torch, setting fire to the palace where the general lodges."}
+    events:
+      - {t: 1812-09-15T10:20, kind: killed, text: "Bourgogne’s men are told to kill him with their bayonets. They do not want to, and in the end one of them fires."}
+      - {t: 1812-09-16T08:00, kind: leaves}
+  - id: his-wife
+    name: The woman who sits with him
+    role: His wife, or a relation
+    side: city
+    track:
+      - {t: 1812-09-15T14:00, at: [37.61068, 55.76188], note: "She sits on the ground with the dead man’s head on her lap and strokes his face. She does not weep."}
+      - {t: 1812-09-15T16:00, at: [37.61068, 55.76188]}
+    events:
+      - {t: 1812-09-15T16:00, kind: leaves}
+  - id: rabbi
+    name: The rabbi
+    role: Bourgogne does not give his name
+    side: city
+    track:
+      - {t: 1812-09-16T01:45, at: [37.63755, 55.75653], note: "His people had brought all they owned into the synagogue, to keep it safe. He sees it burn."}
+      - {t: 1812-09-16T03:00, at: [37.63755, 55.75653]}
+      - {t: 1812-09-16T03:20, at: [37.62900, 55.75174]}
+      - {t: 1812-09-16T06:10, at: [37.62900, 55.75174]}
+      - {t: 1812-09-16T06:30, at: [37.61635, 55.75284]}
+      - {t: 1812-09-16T12:30, at: [37.61635, 55.75284]}
+      - {t: 1812-09-16T14:00, at: [37.61635, 55.75284]}
+    events:
+      - {t: 1812-09-16T14:00, kind: leaves}
+      - {t: 1812-09-16T18:00, kind: action, text: "He finds the street where he lived burned to the ground, and faints. He thinks that his family is dead. The soldiers go on without him."}
+  - id: yakovlev
+    name: Ivan Yakovlev
+    role: Landowner, 45
+    side: city
+    track:
+      - {t: 1812-09-14T15:30, at: [37.59860, 55.75980], indoors: true, note: "The coach is packed, and the family is still at breakfast. The cook comes in: the enemy is at the Dorogomilovo Gate."}
+      - {t: 1812-09-16T12:35, at: [37.59860, 55.75980], indoors: true}
+      - {t: 1812-09-16T12:40, with: household}
+      - {t: 1812-09-17T06:00, at: [37.60997, 55.76195], note: "An officer takes away all the men to put out fires."}
+      - {t: 1812-09-17T06:08, at: [37.60700, 55.76480]}
+      - {t: 1812-09-17T18:00, at: [37.60700, 55.76480], note: "He meets an Italian officer and speaks to him in Italian. The officer sets a guard over his family."}
+      - {t: 1812-09-17T18:30, with: household}
+      - {t: 1812-09-20T10:30, at: [37.61660, 55.75040], indoors: true, note: "He stands before Napoleon in a worn hunting coat, unwashed and unshaven. Napoleon will let the family go if he carries a letter to the tsar."}
+      - {t: 1812-09-20T11:30, at: [37.61660, 55.75040], indoors: true}
+      - {t: 1812-09-20T12:15, with: household}
+    events:
+      - {t: 1812-09-24T09:50, kind: leaves}
+    later: "The tsar has the letter taken from him, keeps him under arrest for about a month, and never answers it."
+  - id: vera
+    name: Vera Artamonovna
+    role: Nurse of the Yakovlev family
+    side: city
+    track:
+      - {t: 1812-09-16T12:40, with: household}
+    events:
+      - {t: 1812-09-16T20:15, kind: action, text: "She wraps the baby in the cloth of a billiard table, against the night wind."}
+      - {t: 1812-09-24T09:50, kind: leaves}
+    later: "She tells the story to the boy again and again when he goes to sleep. As a man he writes it down, half in her words."
+  - id: herzen
+    name: Alexander Herzen
+    role: Five months old
+    side: city
+    track:
+      - {t: 1812-09-16T12:40, with: household}
+    events:
+      - {t: 1812-09-16T14:00, kind: action, text: "A soldier tears him from the wet nurse and rips his swaddling cloths open, to see if money is hidden in them."}
+      - {t: 1812-09-24T09:50, kind: leaves}
+    later: "He becomes one of Russia’s best known writers, and an enemy of serfdom and of the tsars."
+  - id: golokhvastov
+    name: Pavel Golokhvastov
+    role: An old relation of the Yakovlevs
+    side: city
+    track:
+      - {t: 1812-09-16T12:40, with: household}
+    events:
+      - {t: 1812-09-16T14:10, kind: wounded, text: "A soldier wants his fur coat. When he does not let go, the soldier cuts him across the face."}
+      - {t: 1812-09-24T09:50, kind: leaves}
+  - id: natalya
+    name: Natalya Konstantinovna
+    role: Servant of the Yakovlevs
+    side: city
+    track:
+      - {t: 1812-09-16T12:40, with: household}
+    events:
+      - {t: 1812-09-16T21:10, kind: action, text: "She takes the hungry baby to some soldiers who are eating, says “manger” and scolds them. They laugh, and give her bread soaked in water for him."}
+      - {t: 1812-09-24T09:50, kind: leaves}
+  - id: tutolmin
+    name: Ivan Tutolmin
+    role: Director of the Foundling Home, about 60
+    side: city
+    track:
+      - {t: 1812-09-14T12:00, at: [37.63520, 55.75030], indoors: true, note: "He has stayed with the children who could not be moved."}
+      - {t: 1812-09-16T18:55, at: [37.63520, 55.75030], indoors: true}
+      - {t: 1812-09-16T19:00, at: [37.63300, 55.75060]}
+      - {t: 1812-09-17T08:00, at: [37.63300, 55.75060]}
+      - {t: 1812-09-17T08:04, at: [37.63520, 55.75030], indoors: true}
+      - {t: 1812-09-18T12:00, at: [37.63520, 55.75030], indoors: true}
+      - {t: 1812-09-18T12:40, at: [37.61670, 55.75020], indoors: true, note: "Napoleon receives him for half an hour. He may send a report to the empress, if he adds that Napoleon wants peace."}
+      - {t: 1812-09-18T13:10, at: [37.61670, 55.75020], indoors: true}
+      - {t: 1812-09-18T13:50, at: [37.63520, 55.75030], indoors: true}
+      - {t: 1812-10-23T20:00, at: [37.63520, 55.75030], indoors: true, note: "When the Russians come back, the children in his house are starving. The corridors are full of the dead."}
+      - {t: 1812-10-24T12:00, at: [37.63520, 55.75030], indoors: true}
+    events:
+      - {t: 1812-10-19T09:00, kind: action, text: "The French leave their sick in his house, some 3,000 men. About 2,000 of them die there."}
+      - {t: 1812-10-24T12:00, kind: leaves}
+    later: "He dies in 1815. His gravestone says that he shared his last food with those who found shelter with him."
+  - id: swiss-teacher
+    name: A teacher from near Zurich
+    role: Seventeen years in Moscow. His name is not known
+    side: city
+    track:
+      - {t: 1812-09-20T02:30, with: bourgogne-prisoners}
+      - {t: 1812-09-20T03:25, at: [37.65690, 55.76010], note: "He recognises the place where his house stood by its stove, and finds his wife and his son there. Both are dead."}
+      - {t: 1812-09-20T04:00, at: [37.65690, 55.76010], note: "Bourgogne tells him to hide in the cellar, and marches on without him."}
+    events:
+      - {t: 1812-09-20T04:10, kind: leaves}
+  - id: shalikov
+    name: Pyotr Shalikov
+    role: Writer, 44, who could not leave
+    side: city
+    track:
+      - {t: 1812-10-01T10:15, at: [37.58160, 55.76020], note: "He reads the proclamation of the new city government, and sees no face that it cheers."}
+      - {t: 1812-10-01T14:00, at: [37.58160, 55.76020]}
+      - {t: 1812-10-22T23:00, at: [37.58100, 55.75980], indoors: true}
+      - {t: 1812-10-23T00:30, at: [37.58100, 55.75980], indoors: true, note: "The windows shake, and the ground seems to move. The sky is red."}
+      - {t: 1812-10-23T09:00, at: [37.58100, 55.75980], indoors: true, note: "The sun comes out after a stormy night. The French are gone, to the last man. He can hardly believe it."}
+    events:
+      - {t: 1812-10-01T14:00, kind: leaves}
+      - {t: 1812-10-23T10:00, kind: leaves}
+    later: "His account is printed in Moscow in 1813."
+  - id: benckendorff
+    name: Alexander von Benckendorff
+    role: Russian officer
+    side: russia
+    mounted: true
+    track:
+      - {t: 1812-09-14T16:30, at: [37.63680, 55.78610], note: "He stands at the northern gate with his Cossacks. Thousands of people push past him with their carts."}
+      - {t: 1812-09-14T17:10, at: [37.63680, 55.78610]}
+      - {t: 1812-10-23T17:30, at: [37.61000, 55.76180]}
+      - {t: 1812-10-23T18:00, at: [37.62079, 55.75349], note: "He is to keep order. He and his few men can hardly make their way through the dead people and horses in the streets."}
+      - {t: 1812-10-24T18:00, at: [37.62079, 55.75349]}
+    events:
+      - {t: 1812-09-14T17:10, kind: leaves}
+      - {t: 1812-10-24T18:00, kind: leaves}
+
+moments:
+  - t: 1812-09-13T16:00
+    title: A peasant’s house at Fili
+    city_year: 1811
+    view: {center: [37.5105, 55.7509], height: 700, tilt: 58, heading: 40}
+    body:
+      - "Napoleon has marched into Russia with the largest army that Europe has seen. Six days ago the two armies fought at Borodino, 120 kilometres west of Moscow, and tens of thousands were killed or wounded. Now the Russian generals sit in a peasant’s house at Fili, just outside the city. Their commander, Mikhail Kutuzov, asks whether they should fight once more, or give up Moscow."
+      - "Some want to fight. Kutuzov decides for the army and against the city. With the loss of Moscow, he says, Russia is not yet lost. In the night his adjutant hears him weep."
+    facts: [["People in Moscow before the war", "about 270,000"]]
+    doubt: "Nobody wrote down the council word for word. What each general said is told in several ways."
+  - t: 1812-09-13T20:30
+    title: The governor’s night
+    view: {center: [37.6290, 55.7625], height: 650, tilt: 57, heading: 0}
+    body:
+      - "At about eight in the evening Fyodor Rostopchin, the governor of Moscow, learns from a letter that the city will be given up. Nobody had asked him to the council. For weeks he has told the people in his posters that the city would be defended."
+      - "All night people come to his house for a cart, or for money to hire one. A police officer stands there in tears with his child of three, whom the mother has forgotten as she fled. Rostopchin orders the police to be gone by dawn, and to take all the fire engines with them."
+    facts: [["Fire engines taken away", "64"]]
+    doubt: "The number is from his memoirs. In a pamphlet of 1823 he wrote of 96 engines and 2,100 firemen."
+  - t: 1812-09-14T06:00
+    title: The wounded
+    view: {center: [37.6830, 55.7600], height: 3000, tilt: 52, heading: 10}
+    body:
+      - "Moscow is full of wounded soldiers. At six in the morning those who can be moved set out for the town of Kolomna, on thousands of peasants’ carts and on foot. Rostopchin counts over 20,000."
+      - "The weakest stay behind in the hospitals. The Russian army leaves the French a note that commends them to their humanity."
+    facts: [["Left behind, by Rostopchin", "about 2,000"], ["Left behind, by the historian Vladimir Zemtsov", "10,000 to 15,000"]]
+    doubt: "How many were left, and how many of them died in the fire, is disputed to this day. Older French books say that 15,000 burned. Zemtsov, whom we know only from summaries, thinks that at least 8,000 died or were driven off as prisoners."
+  - t: 1812-09-14T10:04
+    title: Somebody to blame
+    view: {center: [37.6291, 55.7628], height: 420, tilt: 58, heading: 0}
+    body:
+      - "A crowd stands in Rostopchin’s yard. He had called the people to a last battle, and there is none. He has a prisoner brought out, Mikhail Vereshchagin, a merchant’s son of 22. In June the young man had translated a speech of Napoleon’s from a German newspaper and shown it to friends."
+      - "Rostopchin calls him the one traitor in Moscow and tells two sergeants to cut him down. The crowd kills him. The governor then lets a French fencing master go, mounts his horse and rides away."
+    doubt: "Rostopchin writes in his memoirs that the Senate had condemned Vereshchagin to death. The sentence was 25 strokes of the whip and hard labour in Siberia. Ségur says that the crowd killed him, Rostopchin speaks only of his two sergeants."
+  - t: 1812-09-14T14:00
+    title: “Moscow! Moscow!”
+    view: {center: [37.5300, 55.7420], height: 2600, tilt: 66, heading: 70}
+    body:
+      - "At two in the afternoon the first French soldiers reach the hill where travellers bow to the city. Before them lie hundreds of gilded domes in the sun. They clap their hands and shout its name. They have marched for twelve weeks, and most of those who set out are not here any more."
+      - "Napoleon rides up. He expects the great men of the city to come out and hand it over to him. For two hours he waits."
+    doubt: "Philippe de Ségur, who was on Napoleon’s staff, tells it so. His book came out in 1824 and paints in strong colours. Gaspard Gourgaud, another officer of the staff, wrote against it."
+  - t: 1812-09-14T15:20
+    title: One bridge for everybody
+    view: {center: [37.6460, 55.7485], height: 900, tilt: 56, heading: 30}
+    body:
+      - "On the other side of the city soldiers, carts and families press over the bridge across the Yauza. Rostopchin meets Kutuzov here. “I can assure you that I shall not leave Moscow without giving battle”, says Kutuzov, who has been leaving it all day. Rostopchin does not answer."
+      - "Ten wounded officers on foot stop the governor and beg for money, since they have nothing. He gives them what he has in his pockets."
+      - "Most of those who had a carriage, or a village to go to, left days ago. Those who stay are mostly servants who guard their masters’ houses, craftsmen, the old, the sick, and foreigners."
+    facts: [["People who stayed, by the police", "about 6,200"], ["By Vladimir Zemtsov", "over 10,000"]]
+    doubt: "The words are from Rostopchin’s memoirs, and he hated Kutuzov."
+  - t: 1812-09-14T15:55
+    title: Breakfast at the Yakovlevs’
+    view: {center: [37.6010, 55.7540], height: 2300, tilt: 57, heading: 20}
+    body:
+      - "Ivan Yakovlev is a landowner who puts everything off. His coach is packed, and the family sits at the table when the cook comes in, pale: the enemy is at the gate. French dragoons already ride down the street. The youngest child is five months old. He is Alexander Herzen, who will be a famous writer, and he has the story from his nurse, Vera Artamonovna."
+      - "Sergeant Adrien Bourgogne marches in with Napoleon’s Guard, behind a band. No one looks out of a window. At last he sees three ladies. One gives him a piece of bread, as black as coal and full of straw."
+  - t: 1812-09-14T19:00
+    title: Fire in the bazaar
+    view: {center: [37.6290, 55.7540], height: 2300, tilt: 60, heading: 20}
+    body:
+      - "The Guard has hardly put down its packs on the governor’s square when smoke rises over the bazaar, the rows of shops beside the Kremlin. The soldiers think that looters have been careless. In the evening it burns on the Solyanka too, and beyond the Yauza."
+      - "Marshal Mortier, whom Napoleon has made governor, has the order: no plundering. He looks for the fire engines, and there are none."
+    doubt: "Sources do not agree on the hour or on the first place that burned. The hours and edges of each fire on this map are estimates."
+  - t: 1812-09-15T06:53
+    title: Napoleon in the Kremlin
+    view: {center: [37.6140, 55.7510], height: 1100, tilt: 60, heading: 50}
+    body:
+      - "Napoleon has slept in the suburb. In the early morning he rides along the empty Arbat. In one window he sees a chemist with his family, and a wounded French general who lodges there. At the gate of the Kremlin, the old fortress of the tsars, he looks up. “Those are proud walls!”"
+      - "He moves into the palace. His men put out what fires they can. In many houses the clocks are still going, as if the owners were at home."
+    doubt: "Armand de Caulaincourt, Napoleon’s master of the horse, wrote of the clocks. We have read him only in quotations."
+  - t: 1812-09-15T14:00
+    title: A torch, a shot, a woman
+    view: {center: [37.6107, 55.7618], height: 380, tilt: 57, heading: 20}
+    body:
+      - "Bourgogne has stayed at the governor’s palace with fifteen men. In the morning a general brought him a young man in a sheepskin, caught with a torch, and ordered him to have the man killed with bayonets. The soldiers did not want to. The general stayed until it was done."
+      - "Now a woman sits on the square with the dead man’s head on her lap. She strokes his face and kisses him, and does not weep. Bourgogne takes her into the guardroom. She makes him understand that she will wait here for three days, for the dead man to come back to life."
+    doubt: "We know this only from Bourgogne. Nobody asked the young man what he was doing."
+  - t: 1812-09-16T02:00
+    title: The wind
+    view: {center: [37.6260, 55.7520], height: 4200, tilt: 60, heading: 0}
+    body:
+      - "In the night a gale has come up. At three in the morning the fire, which had seemed almost beaten, breaks out again on all sides. Most of Moscow is built of wood."
+      - "Bourgogne and his friends have gone to look at the city and are lost among the falling houses. They meet a rabbi, who tears his beard before his burning synagogue. His people had carried all that they owned there, to keep it safe. He leads them to the Kremlin in the end. Later that day he finds his own street burned to the ground."
+  - t: 1812-09-16T09:00
+    title: Who set Moscow on fire?
+    view: {center: [37.6180, 55.7500], height: 5600, tilt: 55, heading: 0}
+    body:
+      - "The French are sure: the Russians themselves, by order of Rostopchin. They catch men with torches, some of them policemen. Rostopchin has written before that the people would rather turn the city to ashes than give it up, and he has taken away the fire engines. A police officer, Voronenko, later reports that he was ordered to burn what he could, and did so until ten in the evening of the 14th."
+      - "The Russian government blames the French. Soldiers break into dark houses with candles and torches, and light camp fires in the yards of a wooden city. Rostopchin first seems proud of the fire, and in 1823 denies it. He says that some owners burned what was theirs: the carriage makers, their own street."
+    facts: [["How long it burned", "from 14 to 18 September, in places until the 20th"]]
+    doubt: "Historians still disagree. Many name several causes together: orders of the governor, single people who acted on their own, plunderers with open fire, and the gale. Nobody has found a written order."
+  - t: 1812-09-16T12:45
+    title: Masters and servants together
+    view: {center: [37.6015, 55.7615], height: 1200, tilt: 58, heading: 10}
+    body:
+      - "The Yakovlevs’ house is burning. They set out for the stone house of an old relation, Pavel Golokhvastov, masters and servants all together. “There was no difference then”, says Vera, the nurse. On the boulevard the trees are catching fire. When they arrive, flames come from every window. They sit down on the benches in his garden."
+      - "Drunken soldiers climb in. One cuts old Golokhvastov across the face for his fur coat. Another tears the baby’s cloths open to look for money. Later the servant Platon kills a dragoon who wants to take a horse, and now they are truly afraid."
+    doubt: "Herzen wrote it down some forty years later, as his nurse told it. She gives no dates. The day and the way are estimates."
+  - t: 1812-09-16T16:30
+    title: Out by a back door
+    view: {center: [37.6120, 55.7505], height: 1500, tilt: 60, heading: 10}
+    body:
+      - "At noon sparks fell on the Kremlin, where the Guard’s gunpowder stands in the yard, and a tower began to burn. All day Napoleon has gone from window to window. “What a tremendous spectacle! It is their own work! So many palaces!” Now he agrees to go."
+      - "All gates are closed by fire. His men find a small door down to the river, and then only one street, narrow and burning. The guide does not know the way any more. Soldiers who were plundering there recognise the emperor and lead him out. By nightfall he is at the Petrovsky Palace outside the city."
+    doubt: "Ségur, who was with him, tells it, and he loved a grand scene. The way through the city is an estimate."
+  - t: 1812-09-16T21:30
+    title: The children by the river
+    view: {center: [37.6335, 55.7510], height: 850, tilt: 58, heading: 35}
+    body:
+      - "The Foundling Home is a great house for children whom nobody could keep. The older ones have been sent away. The babies, the little ones and the sick are still here, with the director, Ivan Tutolmin. To the west, north and east of them everything burns."
+      - "His people pull down the fences and wet the window frames all night. Some French gendarmes work beside them. The house does not burn."
+    facts: [["Babies in the house", "275"], ["Children from one to twelve", "207"], ["Sick children", "104"], ["People in the house altogether", "about 1,125"]]
+    doubt: "The numbers are from a list that Tutolmin gave Napoleon two days later. We have not read his own report, only what others tell from it."
+  - t: 1812-09-16T22:15
+    title: Tverskaya Square
+    view: {center: [37.6103, 55.7618], height: 520, tilt: 57, heading: 330}
+    body:
+      - "The Yakovlevs have been driven from one more house. They sit in the street, in a corner of the square where Marshal Mortier has his quarters and where his soldiers fight the fire. The baby screams. His wet nurse has no more milk."
+      - "Natalya Konstantinovna, a servant, sees some soldiers eating. She walks up to them with the child, says “manger” and calls them names that they do not understand. They laugh, and soak bread in water for him. They give her a crust too."
+      - "At dawn an officer takes all the men away to put out fires. The women sit there alone until dusk."
+  - t: 1812-09-17T21:30
+    title: Seventeen men on beds of reeds
+    view: {center: [37.6237, 55.7684], height: 420, tilt: 57, heading: 20}
+    body:
+      - "The army may now take what it needs, since the city is lost anyway. Bourgogne is sent out for food with ten men. In a coach builder’s house they come upon seventeen wounded Russian soldiers, who fall on their knees and beg for their lives."
+      - "Then men with torches set the house on fire. The French carry the wounded into a stable and leave. They have hardly gone when they hear cries. The stable has caught fire too."
+      - "In many other houses wounded men lie in the same way. General Yermolov, as he left the city, heard them groan."
+    doubt: "We know this only from Bourgogne, and the place in the city is a guess."
+  - t: 1812-09-18T12:00
+    title: Stoves and chimneys
+    city_year: 1812
+    view: {center: [37.6170, 55.7510], height: 5200, tilt: 56, heading: 0}
+    body:
+      - "It has rained, and the fire is dying down. Napoleon rides back to the Kremlin. Between the stoves and chimneys of the burned houses his soldiers camp in the mud. They sit on silk sofas, feed their fires with mahogany furniture and picture frames, and eat horse meat. All that is left is open to whoever comes."
+      - "At noon he receives Ivan Tutolmin. He may send a report about the children to the empress, if he adds that Napoleon wishes for peace."
+    facts: [["Houses before the fire", "9,151"], ["Houses burned", "6,496"], ["Shops burned", "8,251"], ["Churches burned", "122 of 329"]]
+    doubt: "Other counts of the houses differ. Books and manuscripts burned too, among them the only old copy of the “Tale of Igor’s Campaign”."
+  - t: 1812-09-20T03:20
+    title: A teacher finds his house
+    view: {center: [37.6572, 55.7601], height: 480, tilt: 57, heading: 260}
+    body:
+      - "Two nights later Bourgogne comes back from the summer palace of the tsars, which has burned as well. He marches behind 32 prisoners. Some are convicts, some policemen, some townspeople. All are to be shot. One man in a green cloak weeps and speaks good French. He is a teacher from near Zurich who has lived here for seventeen years."
+      - "When the column halts, he knows the place by the stove that still stands. It was his house. By the cellar door lies his wife, and in the cellar his son. Bourgogne leaves him there and marches on. He also hides two of the others, a tailor and his son, who from then on sew for the company."
+    doubt: "Marshal Mortier’s letter of 18 September already speaks of the summer palace as lost. Bourgogne gives a later night."
+  - t: 1812-09-20T10:30
+    title: A letter for the tsar
+    view: {center: [37.6166, 55.7508], height: 520, tilt: 57, heading: 20}
+    body:
+      - "Ivan Yakovlev is brought before Napoleon. He wears an old hunting coat, dirty boots and a beard of several days. He asks for a pass out of the city. Napoleon scolds Rostopchin for the fire and says that he wants peace. Yakovlev may go if he takes a letter to the tsar."
+      - "Four days later the family leaves, with others who pass themselves off as servants. In Petersburg the letter is taken from him and he is locked up for about a month. The tsar does not answer, as he will not answer the next offer, which General Lauriston brings to Kutuzov on 5 October."
+    doubt: "Herzen gives no dates. The letter bears the date of 20 September."
+  - t: 1812-09-24T09:15
+    title: Thirteen from the right
+    view: {center: [37.6138, 55.7665], height: 400, tilt: 57, heading: 20}
+    body:
+      - "Thirty men are led from the barracks at Khamovniki to the wall of a monastery on the boulevard. No one has asked them anything. An officer counts thirteen from the right and has them shot. The others may go. The dead are hung on lamp posts, with a sign in French and Russian that says that they set fire to Moscow."
+      - "After the French had left, Rostopchin spoke with three who lived: a prince’s servant, a sweeper of the Kremlin and a watchman of a shop."
+    facts: [["Shot as fire raisers, by French reports", "up to 400"]]
+    doubt: "The number is disputed, and so is the date of this day. A military court sat on 24 September. Rostopchin published the story in 1823 to clear his own name."
+  - t: 1812-10-01T10:15
+    title: To live in the ashes
+    view: {center: [37.5820, 55.7600], height: 900, tilt: 57, heading: 80}
+    body:
+      - "Pyotr Shalikov, a writer, could not leave in time. He reads a proclamation on a wall in Presnya. The French have set up a city council of merchants and foreigners. It is to look for food, help the poor and open markets. No face brightens, he writes. Everybody thinks of hunger."
+      - "People live in cellars and churches. They dig cabbages out of the gardens. Women sew shirts for the soldiers from stolen linen. Some are paid and some are not, he says, depending on how honest the man is."
+      - "In a rich man’s house that did not burn, French actors play comedies for the officers."
+    facts: [["Members of the city council", "25"]]
+  - t: 1812-10-04T14:30
+    title: The cross of Ivan the Great
+    view: {center: [37.6182, 55.7509], height: 450, tilt: 60, heading: 330}
+    body:
+      - "Many churches have become stables and stores. In the Kremlin the army melts down the gold and silver from the icons, and an officer reports how much there is."
+      - "Napoleon wants a trophy for Paris, the great gilded cross on the tower of Ivan the Great. Ravens circle around it and scream while the carpenters work. Then the cross falls under its own weight. Bourgogne gets a small piece of it."
+    facts: [["Melted down by 4 October", "19 Russian pounds of gold and 200 of silver"]]
+    doubt: "No source that we have read gives the day on which the cross came down."
+  - t: 1812-10-19T08:00
+    title: The army leaves
+    view: {center: [37.6130, 55.7350], height: 1900, tilt: 57, heading: 340}
+    body:
+      - "Napoleon has waited for five weeks. The first snow has fallen, and yesterday the Russians beat his cavalry south of the city. Now the army goes, with some 100,000 soldiers who can fight. Bourgogne sees carts three and four beside each other, for miles, loaded with furs, pictures and books."
+      - "French people of Moscow walk along with their children. For years they were teachers, actors and shopkeepers here, and now they do not dare to stay. Few of them can have come home."
+    facts: [["People in the column, by Ségur", "about 140,000"]]
+  - t: 1812-10-23T00:50
+    title: The Kremlin blows up
+    view: {center: [37.6170, 55.7515], height: 1100, tilt: 60, heading: 10}
+    body:
+      - "Napoleon has ordered the Kremlin destroyed. Marshal Mortier leaves last, and in the night the mines go off. In Presnya the windows shake in Shalikov’s room, and he thinks that the earth will open. The sky is red."
+      - "A tower by the river is gone, others are broken, part of the arsenal falls, and so does the belfry beside Ivan the Great. The tower itself stands, with a crack. Many barrels of powder did not go off."
+    doubt: "Shalikov, who was there, gives the night before 23 October. Other books give one of the nights before."
+  - t: 1812-10-23T17:45
+    title: Coming back
+    view: {center: [37.6240, 55.7525], height: 1300, tilt: 57, heading: 330}
+    body:
+      - "Cossacks rode in this morning. In the evening Alexander von Benckendorff, a Russian officer, has to make his way through dead people and horses. Peasants from the villages have come with carts to take what is left, and so do people of the city. In the big houses Russian wounded lie among the dead."
+      - "At the Foundling Home hundreds of children are starving, and some 3,000 sick Frenchmen have been left there. Most of these will die. Over the next weeks the police burn and bury the dead, and the owners come back to look for the place where their house was."
+    facts: [["Dead people found in the city", "11,959"], ["Dead horses", "12,546"]]
+    doubt: "The numbers are those of the police chief. They do not tell how many of the dead were soldiers, Russian or French, and how many were townspeople."
+  - t: 1824-09-14T10:00
+    title: Twelve years later
+    city_year: 1825
+    view: {center: [37.6185, 55.7560], height: 1500, tilt: 60, heading: 10}
+    body:
+      - "Moscow has been built up again. A commission drew new squares and streets, and the architect Osip Bove had to approve the front of every house. The moat of the Kremlin is filled in, a garden lies under its walls, and a new theatre is almost ready. In some streets burnt walls stood until a few years ago."
+      - "Many small owners could not pay for a new house and had to sell. In a nursery a boy begs his old nurse: tell me once more how the French came to Moscow. “You have heard it so often”, says Vera Artamonovna, “and it is time to sleep.” Then she tells it."
+    doubt: "The talk in the nursery is from Herzen’s memoirs. It has no date, and in 1824 he was already twelve."
+
+notes:
+  - "Dates are those of the calendar that Western Europe used, and that we use today. Russia still counted twelve days less. For a Russian the French came in on 2 September and left on 7 October."
+  - "Four people who were there tell much of this story: the governor Fyodor Rostopchin, the French sergeant Adrien Bourgogne, Philippe de Ségur of Napoleon’s staff, and the Moscow writer Pyotr Shalikov. All had something to defend. Rostopchin wanted to clear his name, Bourgogne wrote years later, Ségur loved a grand scene, and Shalikov wrote for Russian readers in 1813."
+  - "Most of those who stayed were servants, craftsmen and poor people, and few of them could write. The historian who gathered their stories in the 1870s was Tatyana Tolycheva. We could not find her collection to read. Vera Artamonovna’s story stands here for them."
+  - "The outline of each fire, its hour and the way of the people are estimates. The area that burned follows the 3D city, whose map of the damage was made for it."
+  - "The 3D city shows the year 1811 until the fire is over, and then the burnt city of 1812. It knows only years, not days. So the parts of the Kremlin that were blown up in October are already missing in September."
+  - "The sources disagree on the night in which the summer palace burned and on the night in which the Kremlin was blown up. We say so where it matters."
+  - "Ségur was read in the English translation at Project Gutenberg, Bourgogne in the English edition of 1899, and Rostopchin’s memoirs in the Russian translation from the French of 1889. We have not read Caulaincourt’s memoirs, Tutolmin’s report or the studies of Vladimir Zemtsov, and know them from others who quote them."
+sources:
+  - {title: "Philippe de Ségur, History of the Expedition to Russia, books 8 and 9", url: "https://www.gutenberg.org/ebooks/18113"}
+  - {title: "Memoirs of Sergeant Bourgogne, 1812–1813, London 1899", url: "https://archive.org/details/memoirsofsergean00bour"}
+  - {title: "Fyodor Rostopchin, Notes on the year 1812 (in Russian)", url: "http://az.lib.ru/r/rostopchin_f_w/text_0190.shtml"}
+  - {title: "Fyodor Rostopchin, The Truth about the Fire of Moscow, 1823 (in Russian)", url: "https://ru.wikisource.org/wiki/Правда_о_пожаре_Москвы"}
+  - {title: "Pyotr Shalikov, Historical Account of the Stay of the French in Moscow in 1812, 1813 (in Russian)", url: "https://ru.wikisource.org/wiki/Историческое_известие_о_пребывании_в_Москве_французов_1812_года_(Шаликов)"}
+  - {title: "Alexander Herzen, My Past and Thoughts, part 1, chapter 1 (in Russian)", url: "http://az.lib.ru/g/gercen_a_i/text_0090.shtml"}
+  - {title: "Alexander von Benckendorff, Notes (in Russian)", url: "http://militera.lib.ru/memo/russian/benkendorf_ah/01.html"}
+  - {title: "Arthur Chuquet (ed.), Lettres de 1812, with letters of Marshal Mortier and the report of Saint-Didier (in French)", url: "https://archive.org/details/lettresde181201chuquoft"}
+  - {title: "Fire of Moscow (1812) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"}
+  - {title: "Московский пожар (1812) (Wikipedia, in Russian)", url: "https://ru.wikipedia.org/wiki/Московский_пожар_(1812)"}
+  - {title: "French occupation of Moscow (Wikipedia)", url: "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"}
+  - {title: "Совет в Филях (Wikipedia, in Russian)", url: "https://ru.wikipedia.org/wiki/Совет_в_Филях"}
+  - {title: "Верещагин, Михаил Николаевич (Wikipedia, in Russian)", url: "https://ru.wikipedia.org/wiki/Верещагин,_Михаил_Николаевич"}
+  - {title: "Тутолмин, Иван Акинфиевич (Wikipedia, in Russian)", url: "https://ru.wikipedia.org/wiki/Тутолмин,_Иван_Акинфиевич"}
+  - {title: "Воспитательный дом в Москве (Wikipedia, in Russian)", url: "https://ru.wikipedia.org/wiki/Воспитательный_дом_в_Москве"}
+  - {title: "Бове, Осип Иванович (Wikipedia, in Russian)", url: "https://ru.wikipedia.org/wiki/Бове,_Осип_Иванович"}
