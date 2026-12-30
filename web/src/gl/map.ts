@@ -51,6 +51,8 @@ export interface CityScene {
   year: number;
   /** The landmark to light up. */
   landmark: string | null;
+  /** Whether snow and ice lie on it, as in a story of a hard winter. */
+  frozen?: boolean;
 }
 
 export interface MapEvents {
@@ -285,7 +287,7 @@ export class GlobeMap {
       holdCity(this, false);
     }
     if (!city) holdCity(this, false);
-    if (city) this.gpu?.city?.show(city.year, city.landmark);
+    if (city) this.gpu?.city?.show(city);
     this.redraw();
   }
 
@@ -463,7 +465,7 @@ export class GlobeMap {
       const layer = await CityLayer.create(gpu.device, city, scene.url, this.url, () => this.redraw(), fail);
       if (this.gpu !== gpu || this.destroyed || this.city?.id !== city.id || this.cityMade !== made) return layer.destroy();
       gpu.city = layer;
-      if (this.city) layer.show(this.city.year, this.city.landmark);
+      if (this.city) layer.show(this.city);
     } catch (error) {
       fail(error);
     } finally {

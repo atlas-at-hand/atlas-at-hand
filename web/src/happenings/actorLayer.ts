@@ -192,11 +192,11 @@ export class ActorLayer {
     // Close up between houses, a way through the whole country would hide the one just walked.
     const near = happening.streets === true && metresPerPixel(view) < NEAR;
     const far = new Set(near ? [] : happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter((unit) => !lies(unit) && goesFar(unit.track)) : []);
-    for (const block of this.blocks) if (!far.has(block.unit) && !lies(block.unit)) this.trail(block, spotOf);
+    for (const block of this.blocks) if (happening.ways !== false && !far.has(block.unit) && !lies(block.unit)) this.trail(block, spotOf);
     const works = worksAt(happening, this.field, minute).map(({ work, lines }) => ({ work, lines: lines.map((line) => line.map(spotOf)) }));
     const paper = this.dark ? '#0f151c' : '#fdfdfb';
     for (const { work, lines } of works) drawWork(context, work.kind, lines, this.ink(work.side), paper);
-    this.voyage(far, spotOf, metresPerPixel(view));
+    if (happening.ways !== false) this.voyage(far, spotOf, metresPerPixel(view));
     // What lies on the ground first, and then those further back.
     for (const block of [...this.blocks].sort((a, b) => Number(lies(b.unit)) - Number(lies(a.unit)) || a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
     this.placePeople(spotOf, inside, { width, height });

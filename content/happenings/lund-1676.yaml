@@ -1,0 +1,595 @@
+id: lund-1676
+name: The battle of Lund
+kind: battle
+checked: false
+war: scanian-war
+step: 3
+summary: >-
+  Scania was Danish until 1658 and has been Swedish for 18 years. In 1676 the king of Denmark comes to take it back. On a frozen morning in
+  December two young kings race for the hills north of Lund. The fight lasts until dark and sways three times. Afterwards farmers bury more
+  than 8,000 bodies, more than all the people of the town.
+start: 1676-12-03T10:00
+end: 1676-12-08T12:00
+view: {center: [13.2000, 55.7500], size_km: [13, 11]}
+sides:
+  - {id: swedes, name: The Swedish army, ink: blue, polities: [sweden]}
+  - {id: danes, name: The Danish army, ink: red, polities: [denmark]}
+  - {id: sailors, name: Dutch sailors, ink: orange}
+  - {id: scanians, name: People of Scania, ink: brown}
+
+places:
+  - {name: The Danish camp, at: [13.2370, 55.7590], text: "Up to 17,000 people have lived here for a month: soldiers, traders, wives, children and people who fled. The village of Håstad was pulled down for its wood."}
+  - {name: The Swedish camp, at: [13.1955, 55.7985], text: "By the village of Lilla Harrie. Many lie sick here. The earlier camp, at Bårslöv, was so foul that the soldiers called it the Dung Camp."}
+  - {name: Svenstorp, at: [13.2517, 55.7658], text: "A manor of 1596, where Christian V has his quarters."}
+  - {name: Lund, at: [13.1935, 55.7038], text: "A town of about 1,800 people inside an old earthen wall, with a cathedral, a bishop and a young university that is closed because of the war."}
+
+units:
+  - id: harrie-fire
+    side: swedes
+    name: Fire in the Swedish camp
+    named: false
+    type: fire
+    track:
+      - {t: 1676-12-04T04:20, at: [13.1975, 55.7990], frontage_m: 60, depth_m: 50, state: engaged, note: "As the army leaves, huts in its camp catch fire. The glow can be seen from afar."}
+      - {t: 1676-12-04T06:30, at: [13.1975, 55.7990], frontage_m: 160, depth_m: 110, state: engaged}
+      - {t: 1676-12-04T08:00, at: [13.1975, 55.7990], frontage_m: 160, depth_m: 110, state: destroyed}
+      - {t: 1676-12-04T20:00, at: [13.1975, 55.7990], frontage_m: 160, depth_m: 110, state: gone}
+  - id: vallkarra-fire
+    side: danes
+    name: Fire in Vallkärra
+    named: false
+    type: fire
+    track:
+      - {t: 1676-12-04T16:05, at: [13.1747, 55.7398], frontage_m: 25, depth_m: 25, state: engaged, note: "Bibow’s men set fire to a wooden building in front of the church, to keep the Swedes off."}
+      - {t: 1676-12-04T17:00, at: [13.1745, 55.7402], frontage_m: 180, depth_m: 120, state: engaged, note: "The fire has spread to the village."}
+      - {t: 1676-12-04T21:00, at: [13.1745, 55.7402], frontage_m: 200, depth_m: 140, state: destroyed}
+      - {t: 1676-12-08T12:00, at: [13.1745, 55.7402], frontage_m: 200, depth_m: 140, state: destroyed}
+
+  # The people who are not soldiers.
+  - id: sick
+    side: swedes
+    name: The sick in the Swedish camp
+    type: crowd
+    track:
+      - {t: 1676-12-03T10:00, at: [13.1935, 55.7982], frontage_m: 160, depth_m: 90, note: "Weeks of rain, hunger and dysentery have left many unable to walk. They stay behind."}
+      - {t: 1676-12-08T12:00, at: [13.1935, 55.7982], frontage_m: 160, depth_m: 90}
+  - id: camp-people
+    side: danes
+    name: Traders, families and servants in the Danish camp
+    short: Camp people
+    type: crowd
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2420, 55.7600], frontage_m: 420, depth_m: 260, note: "Among them are country people who have fled to the army."}
+      - {t: 1676-12-04T10:50, at: [13.2420, 55.7600], frontage_m: 420, depth_m: 260, state: routed, note: "Danish riders come back at a gallop, and the Swedes behind them. How many of the people here are killed, no source used here tells."}
+      - {t: 1676-12-04T12:30, at: [13.2700, 55.7720], frontage_m: 500, depth_m: 300, state: gone}
+  - id: townspeople
+    side: scanians
+    name: The people of Lund
+    type: crowd
+    strength: 1800
+    track:
+      - {t: 1676-12-03T10:00, at: [13.1932, 55.7025], frontage_m: 300, depth_m: 300, indoors: true, note: "The town has seen both armies come and go this year."}
+      - {t: 1676-12-04T08:40, at: [13.1932, 55.7025], frontage_m: 300, depth_m: 300, indoors: true, note: "The first shots fall outside the north gate."}
+      - {t: 1676-12-04T19:00, at: [13.1932, 55.7025], frontage_m: 300, depth_m: 300, indoors: true, note: "Prisoners and wounded men are brought into their houses."}
+      - {t: 1676-12-08T12:00, at: [13.1932, 55.7025], frontage_m: 300, depth_m: 300, indoors: true}
+    later: "In the summer of 1678 the retreating Danish army set fire to the town. About every fourth house burned. The peace of 1679 was signed in Lund, and Scania has been Swedish since."
+  - id: farmers
+    side: scanians
+    name: Farmers sent to the field
+    type: crowd
+    track:
+      - {t: 1676-12-07T09:00, at: [13.1700, 55.7330], frontage_m: 220, depth_m: 120, note: "Farmers have to gather the dead and dig in ground that is frozen. Most of the burying is done in January."}
+      - {t: 1676-12-08T12:00, at: [13.1700, 55.7330], frontage_m: 220, depth_m: 120}
+    later: "In spring, when the snow melted, the thin layer of earth washed off. The farmers had to bury the dead a second time."
+
+  # The Swedes.
+  - id: sw-right
+    side: swedes
+    name: The Swedish right wing
+    short: Right wing
+    type: cavalry
+    strength: 1500
+    commander: ascheberg
+    track:
+      - {t: 1676-12-03T10:00, at: [13.1900, 55.8000], facing: 200, frontage_m: 500, depth_m: 150}
+      - {t: 1676-12-04T03:00, at: [13.1900, 55.8000], facing: 200, frontage_m: 500, depth_m: 150, state: moving}
+      - {t: 1676-12-04T04:00, at: [13.1545, 55.7930], facing: 180, frontage_m: 60, depth_m: 500, state: moving, note: "The riders are the first to cross the ice."}
+      - {t: 1676-12-04T05:30, at: [13.1790, 55.7640], facing: 160, frontage_m: 450, depth_m: 180, state: formed}
+      - {t: 1676-12-04T07:30, at: [13.1790, 55.7640], facing: 160, frontage_m: 450, depth_m: 180, state: moving}
+      - {t: 1676-12-04T09:15, at: [13.1935, 55.7225], facing: 90, frontage_m: 650, depth_m: 160, state: formed}
+      - {t: 1676-12-04T10:00, at: [13.1935, 55.7225], facing: 90, frontage_m: 650, depth_m: 160, state: engaged, note: "The king’s guards are cut down almost to the last man. For a while the five squadrons of Nils Bielke fight alone."}
+      - {t: 1676-12-04T10:30, at: [13.2010, 55.7240], facing: 70, frontage_m: 650, depth_m: 180, state: engaged}
+      - {t: 1676-12-04T11:10, at: [13.2320, 55.7560], facing: 35, frontage_m: 700, depth_m: 400, state: moving, note: "They ride through the enemy’s camp. Some stop there to plunder."}
+      - {t: 1676-12-04T11:50, at: [13.2240, 55.7750], facing: 330, frontage_m: 800, depth_m: 400, state: engaged}
+      - {t: 1676-12-04T12:40, at: [13.1790, 55.7885], facing: 280, frontage_m: 700, depth_m: 400, state: engaged}
+      - {t: 1676-12-04T13:20, at: [13.1700, 55.7860], facing: 180, frontage_m: 300, depth_m: 150, state: formed, note: "The horses are worn out. About nine squadrons can still follow the king."}
+      - {t: 1676-12-04T13:35, at: [13.1700, 55.7860], facing: 180, frontage_m: 300, depth_m: 150, state: moving, strength: 900}
+      - {t: 1676-12-04T14:20, at: [13.1830, 55.7365], facing: 160, frontage_m: 350, depth_m: 120, state: engaged, note: "They come from Vallkärra into the rear of the Danes."}
+      - {t: 1676-12-04T15:00, at: [13.1800, 55.7330], facing: 140, frontage_m: 350, depth_m: 120, state: engaged, note: "Bielke holds them together between a stone wall and a small bog. Nearly every officer round him is hit."}
+      - {t: 1676-12-04T15:25, at: [13.1860, 55.7280], facing: 120, frontage_m: 350, depth_m: 120, state: engaged}
+      - {t: 1676-12-04T15:50, at: [13.1950, 55.7290], facing: 60, frontage_m: 500, depth_m: 250, state: engaged}
+      - {t: 1676-12-04T17:00, at: [13.1960, 55.7250], frontage_m: 400, depth_m: 200, facing: 180, state: moving}
+      - {t: 1676-12-04T19:00, at: [13.2300, 55.7570], frontage_m: 500, depth_m: 250, facing: 180, state: formed, note: "Many spend the night in the empty Danish camp."}
+      - {t: 1676-12-08T12:00, at: [13.2300, 55.7570], frontage_m: 500, depth_m: 250, facing: 180}
+  - id: sw-foot
+    side: swedes
+    name: The Swedish foot
+    type: pike
+    strength: 1650
+    commander: schultz
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2010, 55.7985], facing: 200, frontage_m: 450, depth_m: 120}
+      - {t: 1676-12-04T03:30, at: [13.2010, 55.7985], facing: 200, frontage_m: 450, depth_m: 120, state: moving}
+      - {t: 1676-12-04T04:40, at: [13.1545, 55.7930], facing: 180, frontage_m: 60, depth_m: 400, state: moving}
+      - {t: 1676-12-04T05:30, at: [13.1700, 55.7690], facing: 160, frontage_m: 450, depth_m: 120, state: formed}
+      - {t: 1676-12-04T08:00, at: [13.1700, 55.7690], facing: 160, frontage_m: 450, depth_m: 120, state: moving}
+      - {t: 1676-12-04T10:25, at: [13.1795, 55.7315], facing: 55, frontage_m: 700, depth_m: 100, state: formed}
+      - {t: 1676-12-04T10:40, at: [13.1840, 55.7335], facing: 55, frontage_m: 700, depth_m: 100, state: engaged, note: "Colonel Ashton, who leads the guns, and Colonel Mörner are killed. All the Swedish guns are lost."}
+      - {t: 1676-12-04T11:20, at: [13.1800, 55.7300], facing: 60, frontage_m: 650, depth_m: 120, state: engaged}
+      - {t: 1676-12-04T11:50, at: [13.1850, 55.7220], facing: 30, frontage_m: 500, depth_m: 120, state: moving}
+      - {t: 1676-12-04T12:15, at: [13.1905, 55.7180], facing: 20, frontage_m: 500, depth_m: 100, state: formed, strength: 1000, note: "Ten battalions have become five or six."}
+      - {t: 1676-12-04T13:15, at: [13.1905, 55.7180], facing: 20, frontage_m: 500, depth_m: 100, state: engaged, note: "The guards charge with lowered pikes. Then Danish riders strike their side."}
+      - {t: 1676-12-04T14:00, at: [13.1925, 55.7108], facing: 10, frontage_m: 450, depth_m: 80, state: formed, strength: 700, note: "They stand below the town wall. Powder is running out."}
+      - {t: 1676-12-04T15:10, at: [13.1925, 55.7108], facing: 10, frontage_m: 450, depth_m: 80, state: moving, note: "They go forward along the road to Kävlinge."}
+      - {t: 1676-12-04T15:30, at: [13.1890, 55.7205], facing: 20, frontage_m: 450, depth_m: 90, state: engaged}
+      - {t: 1676-12-04T16:10, at: [13.1800, 55.7370], facing: 320, frontage_m: 300, depth_m: 90, state: engaged}
+      - {t: 1676-12-04T17:00, at: [13.1800, 55.7370], facing: 320, frontage_m: 300, depth_m: 90, state: moving}
+      - {t: 1676-12-04T18:30, at: [13.1915, 55.7125], facing: 0, frontage_m: 350, depth_m: 90, state: formed}
+      - {t: 1676-12-08T12:00, at: [13.1915, 55.7125], facing: 0, frontage_m: 350, depth_m: 90}
+  - id: sw-second
+    side: swedes
+    name: Riders between the foot
+    short: Second line
+    type: cavalry
+    strength: 750
+    track:
+      - {t: 1676-12-04T04:50, at: [13.1545, 55.7940], facing: 180, frontage_m: 60, depth_m: 250, state: moving}
+      - {t: 1676-12-04T05:35, at: [13.1690, 55.7710], facing: 160, frontage_m: 350, depth_m: 80, state: formed}
+      - {t: 1676-12-04T08:05, at: [13.1690, 55.7710], facing: 160, frontage_m: 350, depth_m: 80, state: moving}
+      - {t: 1676-12-04T10:28, at: [13.1755, 55.7295], facing: 55, frontage_m: 450, depth_m: 80, state: formed}
+      - {t: 1676-12-04T11:00, at: [13.1870, 55.7310], facing: 30, frontage_m: 450, depth_m: 90, state: engaged, note: "Riders in the second line of the foot are unusual. Now they save it. They ride into the gaps between the Danish battalions."}
+      - {t: 1676-12-04T12:15, at: [13.1935, 55.7150], facing: 10, frontage_m: 350, depth_m: 80, state: formed}
+      - {t: 1676-12-04T13:30, at: [13.1955, 55.7185], facing: 10, frontage_m: 350, depth_m: 80, state: engaged}
+      - {t: 1676-12-04T14:00, at: [13.1965, 55.7112], facing: 10, frontage_m: 350, depth_m: 70, state: formed}
+      - {t: 1676-12-04T15:10, at: [13.1965, 55.7112], facing: 10, frontage_m: 350, depth_m: 70, state: moving}
+      - {t: 1676-12-04T15:25, at: [13.2035, 55.7195], facing: 330, frontage_m: 450, depth_m: 100, state: engaged}
+      - {t: 1676-12-04T16:20, at: [13.2020, 55.7420], facing: 0, frontage_m: 500, depth_m: 250, state: engaged}
+      - {t: 1676-12-04T17:30, at: [13.1985, 55.7150], facing: 0, frontage_m: 350, depth_m: 80, state: formed}
+      - {t: 1676-12-08T12:00, at: [13.1985, 55.7150], facing: 0, frontage_m: 350, depth_m: 80}
+  - id: sw-left
+    side: swedes
+    name: The Swedish left wing
+    short: Left wing
+    type: cavalry
+    strength: 1900
+    track:
+      - {t: 1676-12-04T05:00, at: [13.1545, 55.7950], facing: 180, frontage_m: 60, depth_m: 500, state: moving, note: "The left wing is the last to cross."}
+      - {t: 1676-12-04T06:00, at: [13.1620, 55.7720], facing: 160, frontage_m: 500, depth_m: 150, state: formed}
+      - {t: 1676-12-04T08:10, at: [13.1620, 55.7720], facing: 160, frontage_m: 500, depth_m: 150, state: moving}
+      - {t: 1676-12-04T10:30, at: [13.1745, 55.7365], facing: 40, frontage_m: 500, depth_m: 150, state: formed, note: "The ground is trampled mud and half of the riders are not up yet."}
+      - {t: 1676-12-04T10:45, at: [13.1745, 55.7365], facing: 20, frontage_m: 500, depth_m: 150, state: engaged}
+      - {t: 1676-12-04T11:20, at: [13.1700, 55.7310], facing: 20, frontage_m: 450, depth_m: 200, state: routed}
+      - {t: 1676-12-04T11:45, at: [13.1735, 55.7290], facing: 30, frontage_m: 350, depth_m: 120, state: formed, strength: 1200, note: "They rally behind a stone wall by the church of Nöbbelöv."}
+      - {t: 1676-12-04T12:15, at: [13.1805, 55.7195], facing: 20, frontage_m: 400, depth_m: 120, state: formed}
+      - {t: 1676-12-04T13:15, at: [13.1805, 55.7195], facing: 20, frontage_m: 400, depth_m: 120, state: engaged, note: "They fight behind the walls of the country road."}
+      - {t: 1676-12-04T14:00, at: [13.1865, 55.7105], facing: 350, frontage_m: 350, depth_m: 100, state: formed}
+      - {t: 1676-12-04T15:10, at: [13.1865, 55.7105], facing: 350, frontage_m: 350, depth_m: 100, state: moving}
+      - {t: 1676-12-04T15:30, at: [13.1820, 55.7225], facing: 30, frontage_m: 400, depth_m: 120, state: engaged}
+      - {t: 1676-12-04T16:20, at: [13.1700, 55.7400], facing: 330, frontage_m: 350, depth_m: 150, state: engaged}
+      - {t: 1676-12-04T17:30, at: [13.1840, 55.7140], facing: 0, frontage_m: 350, depth_m: 100, state: formed}
+      - {t: 1676-12-08T12:00, at: [13.1840, 55.7140], facing: 0, frontage_m: 350, depth_m: 100}
+  - id: karelians
+    side: swedes
+    name: Burghausen’s dragoons from Karelia
+    short: Karelian dragoons
+    type: dragoons
+    strength: 300
+    track:
+      - {t: 1676-12-04T10:32, at: [13.1690, 55.7385], facing: 20, frontage_m: 170, depth_m: 60, state: formed, note: "Men from eastern Finland. They fight on foot, without pikes against horses."}
+      - {t: 1676-12-04T10:45, at: [13.1690, 55.7385], facing: 20, frontage_m: 170, depth_m: 60, state: engaged}
+      - {t: 1676-12-04T11:25, at: [13.1690, 55.7385], facing: 20, frontage_m: 150, depth_m: 60, state: destroyed, note: "Surrounded. Most are killed, Colonel Burghausen too. While they hold out, others get away. Their number is an estimate."}
+      - {t: 1676-12-08T12:00, at: [13.1690, 55.7385], facing: 20, frontage_m: 150, depth_m: 60, state: destroyed}
+
+  # The Danes.
+  - id: dk-left
+    side: danes
+    name: The Danish left wing
+    short: Left wing
+    type: cavalry
+    strength: 2800
+    commander: arenstorff
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2280, 55.7560], facing: 340, frontage_m: 700, depth_m: 150}
+      - {t: 1676-12-04T07:45, at: [13.2280, 55.7560], facing: 340, frontage_m: 700, depth_m: 150, state: moving, note: "The alarm comes to a camp half asleep."}
+      - {t: 1676-12-04T09:30, at: [13.2085, 55.7245], facing: 265, frontage_m: 700, depth_m: 170, state: formed}
+      - {t: 1676-12-04T10:00, at: [13.2030, 55.7235], facing: 265, frontage_m: 700, depth_m: 170, state: engaged}
+      - {t: 1676-12-04T10:32, at: [13.2070, 55.7270], facing: 50, frontage_m: 700, depth_m: 250, state: routed}
+      - {t: 1676-12-04T11:05, at: [13.2380, 55.7620], facing: 20, frontage_m: 900, depth_m: 500, state: routed}
+      - {t: 1676-12-04T11:40, at: [13.2230, 55.7790], facing: 300, frontage_m: 900, depth_m: 300, state: routed, note: "The river bars the way. The ice breaks under horses and men, and many drown."}
+      - {t: 1676-12-04T12:35, at: [13.1700, 55.7925], facing: 280, frontage_m: 600, depth_m: 300, state: routed}
+      - {t: 1676-12-04T14:00, at: [13.0800, 55.7990], facing: 280, frontage_m: 500, depth_m: 400, state: routed}
+      - {t: 1676-12-04T15:00, at: [13.0250, 55.8080], facing: 290, frontage_m: 500, depth_m: 400, state: gone, note: "They ride for Landskrona. Nobody brings them back to the field."}
+  - id: dk-rallied
+    side: danes
+    name: Danish riders on the left
+    type: cavalry
+    strength: 700
+    track:
+      - {t: 1676-12-04T12:15, at: [13.2045, 55.7265], facing: 200, frontage_m: 350, depth_m: 100, state: formed, note: "Squadrons that stayed, or were sent from the other wing, make a new left wing. Their number is an estimate."}
+      - {t: 1676-12-04T13:15, at: [13.2045, 55.7265], facing: 200, frontage_m: 350, depth_m: 100, state: moving}
+      - {t: 1676-12-04T13:30, at: [13.2010, 55.7195], facing: 200, frontage_m: 350, depth_m: 100, state: engaged}
+      - {t: 1676-12-04T14:15, at: [13.2010, 55.7205], facing: 200, frontage_m: 350, depth_m: 100, state: formed}
+      - {t: 1676-12-04T15:20, at: [13.2010, 55.7205], facing: 200, frontage_m: 350, depth_m: 100, state: engaged}
+      - {t: 1676-12-04T15:40, at: [13.2040, 55.7330], facing: 0, frontage_m: 350, depth_m: 200, state: routed}
+      - {t: 1676-12-04T16:40, at: [13.1780, 55.7850], facing: 320, frontage_m: 350, depth_m: 250, state: gone}
+  - id: dk-foot
+    side: danes
+    name: The Danish foot
+    type: pike
+    strength: 5000
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2380, 55.7590], facing: 340, frontage_m: 900, depth_m: 160}
+      - {t: 1676-12-04T08:15, at: [13.2380, 55.7590], facing: 340, frontage_m: 900, depth_m: 160, state: moving}
+      - {t: 1676-12-04T10:20, at: [13.1960, 55.7365], facing: 235, frontage_m: 900, depth_m: 150, state: formed}
+      - {t: 1676-12-04T10:40, at: [13.1895, 55.7355], facing: 235, frontage_m: 900, depth_m: 150, state: engaged}
+      - {t: 1676-12-04T11:15, at: [13.1915, 55.7355], facing: 235, frontage_m: 900, depth_m: 180, state: engaged}
+      - {t: 1676-12-04T12:15, at: [13.1945, 55.7265], facing: 200, frontage_m: 800, depth_m: 150, state: formed, strength: 4000}
+      - {t: 1676-12-04T13:15, at: [13.1945, 55.7265], facing: 200, frontage_m: 800, depth_m: 150, state: moving}
+      - {t: 1676-12-04T13:25, at: [13.1925, 55.7212], facing: 200, frontage_m: 800, depth_m: 150, state: engaged}
+      - {t: 1676-12-04T14:15, at: [13.1920, 55.7200], facing: 200, frontage_m: 800, depth_m: 150, state: formed}
+      - {t: 1676-12-04T14:30, at: [13.1910, 55.7230], facing: 330, frontage_m: 800, depth_m: 150, state: engaged, note: "They have to face two ways."}
+      - {t: 1676-12-04T15:20, at: [13.1910, 55.7230], facing: 200, frontage_m: 800, depth_m: 160, state: engaged}
+      - {t: 1676-12-04T15:45, at: [13.1930, 55.7270], facing: 0, frontage_m: 800, depth_m: 300, state: routed}
+      - {t: 1676-12-04T16:15, at: [13.1930, 55.7300], facing: 0, frontage_m: 900, depth_m: 500, state: captured, note: "Those who lay down their weapons are taken to Lund, to the old abbey and the houses of the burghers. A list of January has 1,325 men and 176 officers."}
+      - {t: 1676-12-04T19:00, at: [13.1930, 55.7300], state: gone}
+  - id: sailors
+    side: sailors
+    name: Dutch sailors with muskets
+    short: Dutch sailors
+    type: infantry
+    strength: 1300
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2450, 55.7560], facing: 340, frontage_m: 350, depth_m: 100, note: "Seamen of Admiral Tromp’s fleet, landed to fight as foot soldiers."}
+      - {t: 1676-12-04T08:20, at: [13.2450, 55.7560], facing: 340, frontage_m: 350, depth_m: 100, state: moving}
+      - {t: 1676-12-04T10:30, at: [13.2000, 55.7385], facing: 235, frontage_m: 350, depth_m: 90, state: formed}
+      - {t: 1676-12-04T12:15, at: [13.1965, 55.7290], facing: 200, frontage_m: 350, depth_m: 90, state: formed}
+      - {t: 1676-12-04T13:20, at: [13.1955, 55.7245], facing: 200, frontage_m: 350, depth_m: 90, state: engaged}
+      - {t: 1676-12-04T14:30, at: [13.1955, 55.7250], facing: 0, frontage_m: 350, depth_m: 90, state: formed}
+      - {t: 1676-12-04T15:25, at: [13.1955, 55.7250], facing: 0, frontage_m: 350, depth_m: 90, state: engaged}
+      - {t: 1676-12-04T15:50, at: [13.1960, 55.7270], facing: 0, frontage_m: 330, depth_m: 100, state: destroyed, note: "Swedish horsemen ride into them. Some sources say that only 47 live."}
+      - {t: 1676-12-08T12:00, at: [13.1960, 55.7270], facing: 0, frontage_m: 330, depth_m: 100, state: destroyed}
+  - id: dk-guns
+    side: danes
+    name: Danish guns
+    type: artillery
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2340, 55.7600], facing: 340, frontage_m: 500, depth_m: 60, note: "51 guns. The Swedes have 12."}
+      - {t: 1676-12-04T08:15, at: [13.2340, 55.7600], facing: 340, frontage_m: 500, depth_m: 60, state: moving}
+      - {t: 1676-12-04T10:20, at: [13.1935, 55.7360], facing: 235, frontage_m: 700, depth_m: 40, state: engaged}
+      - {t: 1676-12-04T12:20, at: [13.1935, 55.7255], facing: 200, frontage_m: 600, depth_m: 40, state: formed}
+      - {t: 1676-12-04T13:10, at: [13.1935, 55.7255], facing: 200, frontage_m: 600, depth_m: 40, state: engaged}
+      - {t: 1676-12-04T15:40, at: [13.1935, 55.7255], facing: 200, frontage_m: 600, depth_m: 40, state: captured}
+      - {t: 1676-12-06T12:00, at: [13.1935, 55.7255], facing: 200, frontage_m: 600, depth_m: 40, state: gone}
+  - id: sw-guns
+    side: swedes
+    name: Swedish guns
+    type: artillery
+    track:
+      - {t: 1676-12-04T04:45, at: [13.1545, 55.7920], facing: 180, frontage_m: 30, depth_m: 200, state: moving, note: "Wooden bridges are laid on the ice for the guns and wagons."}
+      - {t: 1676-12-04T10:28, at: [13.1810, 55.7325], facing: 55, frontage_m: 500, depth_m: 30, state: engaged}
+      - {t: 1676-12-04T10:50, at: [13.1810, 55.7325], facing: 55, frontage_m: 500, depth_m: 30, state: captured, note: "The Danes take the guns and turn them round."}
+      - {t: 1676-12-04T15:40, at: [13.1810, 55.7325], facing: 55, frontage_m: 500, depth_m: 30, state: gone}
+  - id: dk-right
+    side: danes
+    name: The Danish right wing
+    short: Right wing
+    type: cavalry
+    strength: 3000
+    commander: friedrich
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2470, 55.7620], facing: 340, frontage_m: 700, depth_m: 150}
+      - {t: 1676-12-04T08:10, at: [13.2470, 55.7620], facing: 340, frontage_m: 700, depth_m: 150, state: moving}
+      - {t: 1676-12-04T10:25, at: [13.1855, 55.7440], facing: 225, frontage_m: 650, depth_m: 170, state: formed}
+      - {t: 1676-12-04T10:42, at: [13.1770, 55.7400], facing: 215, frontage_m: 700, depth_m: 170, state: engaged, note: "They swing round and strike the Swedes from the side."}
+      - {t: 1676-12-04T11:30, at: [13.1745, 55.7360], facing: 200, frontage_m: 650, depth_m: 200, state: engaged}
+      - {t: 1676-12-04T12:15, at: [13.1830, 55.7285], facing: 190, frontage_m: 600, depth_m: 150, state: formed, strength: 2300, note: "They do not follow the beaten Swedes. This gives those an hour to breathe."}
+      - {t: 1676-12-04T13:15, at: [13.1830, 55.7285], facing: 190, frontage_m: 600, depth_m: 150, state: moving}
+      - {t: 1676-12-04T13:25, at: [13.1825, 55.7225], facing: 190, frontage_m: 550, depth_m: 150, state: engaged}
+      - {t: 1676-12-04T14:20, at: [13.1840, 55.7265], facing: 340, frontage_m: 550, depth_m: 150, state: engaged, note: "They turn about to meet the king of Sweden."}
+      - {t: 1676-12-04T15:25, at: [13.1845, 55.7260], facing: 340, frontage_m: 550, depth_m: 160, state: engaged}
+      - {t: 1676-12-04T15:45, at: [13.1810, 55.7350], facing: 340, frontage_m: 550, depth_m: 300, state: routed}
+      - {t: 1676-12-04T16:30, at: [13.1600, 55.7560], facing: 320, frontage_m: 500, depth_m: 400, state: routed}
+      - {t: 1676-12-04T17:30, at: [13.1080, 55.7880], facing: 300, frontage_m: 400, depth_m: 400, state: gone}
+  - id: bibow
+    side: danes
+    name: Bibow’s men of the king’s regiment
+    short: Bibow’s men
+    type: musketeers
+    strength: 300
+    track:
+      - {t: 1676-12-04T15:45, at: [13.1850, 55.7330], facing: 320, frontage_m: 120, depth_m: 40, state: moving}
+      - {t: 1676-12-04T16:02, at: [13.1757, 55.7403], facing: 150, frontage_m: 75, depth_m: 45, state: engaged, note: "About 300 men hold the walled churchyard of Vallkärra."}
+      - {t: 1676-12-04T17:00, at: [13.1757, 55.7403], facing: 150, frontage_m: 75, depth_m: 45, state: moving}
+      - {t: 1676-12-04T17:40, at: [13.1500, 55.7560], facing: 310, frontage_m: 60, depth_m: 80, state: gone, note: "In the dark many get away towards Landskrona."}
+
+people:
+  - id: karl
+    name: Charles XI
+    role: King of Sweden, 21 years old
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1676-12-03T10:00, at: [13.1905, 55.7958], indoors: true, note: "He takes communion in the church of Lilla Harrie. In a letter to his mother he writes that they must win or die."}
+      - {t: 1676-12-03T12:30, at: [13.1905, 55.7958], indoors: true}
+      - {t: 1676-12-03T13:30, at: [13.1965, 55.7990]}
+      - {t: 1676-12-04T03:00, at: [13.1900, 55.7995]}
+      - {t: 1676-12-04T04:05, at: [13.1540, 55.7905]}
+      - {t: 1676-12-04T05:30, at: [13.1785, 55.7632]}
+      - {t: 1676-12-04T07:30, at: [13.1785, 55.7632]}
+      - {t: 1676-12-04T09:15, at: [13.1940, 55.7235]}
+      - {t: 1676-12-04T10:00, at: [13.1940, 55.7235], note: "In the smoke he gives an order to a squadron, and finds that it is Danish."}
+      - {t: 1676-12-04T10:32, with: sw-right}
+      - {t: 1676-12-04T14:35, with: sw-right, note: "He rides with Ascheberg, Dahlbergh and a few others through a gap in the Danish lines."}
+      - {t: 1676-12-04T14:50, at: [13.1960, 55.7118], note: "He reaches his men below the town. They had thought him dead."}
+      - {t: 1676-12-04T15:10, at: [13.1960, 55.7118]}
+      - {t: 1676-12-04T15:35, at: [13.1850, 55.7250]}
+      - {t: 1676-12-04T16:10, at: [13.1785, 55.7383]}
+      - {t: 1676-12-04T17:00, at: [13.1785, 55.7383]}
+      - {t: 1676-12-04T19:00, at: [13.1940, 55.7047], indoors: true, note: "He takes a room in the bishop’s house by the cathedral."}
+      - {t: 1676-12-08T12:00, at: [13.1940, 55.7047], indoors: true}
+    later: "He kept 4 December as a day of prayer for the rest of his life. He ruled Sweden without the great nobles, had the army rebuilt on the farms, and died in 1697, aged 41."
+  - id: christian
+    name: Christian V
+    role: King of Denmark and Norway, 30 years old
+    side: danes
+    mounted: true
+    track:
+      - {t: 1676-12-03T10:00, at: [13.2517, 55.7658], indoors: true}
+      - {t: 1676-12-04T07:45, at: [13.2517, 55.7658], indoors: true}
+      - {t: 1676-12-04T09:30, at: [13.2105, 55.7250], note: "He rides with his left wing."}
+      - {t: 1676-12-04T10:25, at: [13.2105, 55.7250]}
+      - {t: 1676-12-04T11:10, at: [13.2010, 55.7375], note: "His left wing has fled. He comes to the foot. Where he was between then and the end is not certain."}
+      - {t: 1676-12-04T12:15, at: [13.1965, 55.7300]}
+      - {t: 1676-12-04T15:15, at: [13.1965, 55.7300]}
+      - {t: 1676-12-04T16:15, at: [13.1775, 55.7900]}
+      - {t: 1676-12-04T17:30, at: [13.0800, 55.8000]}
+    events:
+      - {t: 1676-12-04T15:20, kind: action, text: "When he may be cut off, he rides north towards the river."}
+      - {t: 1676-12-04T17:30, kind: leaves, text: "He rides on to Landskrona, which the Danes hold."}
+    later: "He came back to Scania in 1677 and besieged Malmö in vain. The peace of 1679 gave him nothing. He died in 1699."
+  - id: helmfelt
+    name: Simon Grundel-Helmfelt
+    role: Swedish field marshal, 59 years old
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1676-12-03T10:00, at: [13.1908, 55.7960], indoors: true, note: "He has his doubts about so bold a plan."}
+      - {t: 1676-12-04T02:30, at: [13.1908, 55.7960], indoors: true}
+      - {t: 1676-12-04T03:00, with: sw-right}
+      - {t: 1676-12-04T17:00, with: sw-right}
+      - {t: 1676-12-04T18:30, at: [13.1930, 55.7060], indoors: true}
+      - {t: 1676-12-08T12:00, at: [13.1930, 55.7060], indoors: true}
+    events:
+      - {t: 1676-12-04T16:00, kind: action, text: "He orders the killing to stop. Whoever lays down his weapons shall live."}
+    later: "He was killed at the battle of Landskrona on 14 July 1677."
+  - id: ascheberg
+    name: Rutger von Ascheberg
+    role: Swedish general of horse, born in Courland
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1676-12-04T03:00, with: sw-right}
+      - {t: 1676-12-04T14:35, with: sw-right}
+      - {t: 1676-12-04T14:50, at: [13.1970, 55.7119]}
+      - {t: 1676-12-04T15:10, at: [13.1970, 55.7119]}
+      - {t: 1676-12-04T15:25, at: [13.2035, 55.7190], note: "He leads most of the horse against the left of the Danes."}
+      - {t: 1676-12-04T16:20, at: [13.2020, 55.7410]}
+      - {t: 1676-12-04T17:30, at: [13.1985, 55.7145]}
+      - {t: 1676-12-08T12:00, at: [13.1985, 55.7145]}
+    later: "He became the first governor-general of the provinces taken from Denmark."
+  - id: dahlbergh
+    name: Erik Dahlbergh
+    role: Quartermaster general
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1676-12-03T14:00, at: [13.1540, 55.7915], note: "He and Ascheberg test the ice of the river and choose this place."}
+      - {t: 1676-12-03T15:00, at: [13.1540, 55.7915]}
+      - {t: 1676-12-04T03:00, with: sw-right}
+      - {t: 1676-12-04T10:32, with: sw-right}
+      - {t: 1676-12-04T10:45, at: [13.1860, 55.7265]}
+      - {t: 1676-12-04T12:15, at: [13.1910, 55.7165]}
+      - {t: 1676-12-04T12:35, at: [13.1910, 55.7165], note: "He rides off with Bengt Rosenhane to look for the king."}
+      - {t: 1676-12-04T13:20, at: [13.1690, 55.7850]}
+      - {t: 1676-12-04T13:35, with: sw-right}
+      - {t: 1676-12-04T14:35, with: sw-right}
+      - {t: 1676-12-04T14:50, at: [13.1950, 55.7119]}
+      - {t: 1676-12-04T15:30, at: [13.1890, 55.7212]}
+      - {t: 1676-12-04T19:00, at: [13.1944, 55.7048], indoors: true}
+      - {t: 1676-12-08T12:00, at: [13.1944, 55.7048], indoors: true}
+    events:
+      - {t: 1676-12-08T12:00, kind: action, text: "He is about to write the first of his accounts of the battle."}
+    later: "His last account, of 1690, was read and changed by the king himself. Most of what is told of this day goes back to it."
+  - id: fersen
+    name: Otto Wilhelm von Fersen
+    role: Swedish general, leader of the vanguard
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1676-12-04T03:30, at: [13.1700, 55.7900]}
+      - {t: 1676-12-04T07:00, at: [13.1820, 55.7580]}
+      - {t: 1676-12-04T08:35, at: [13.1970, 55.7215]}
+    events:
+      - {t: 1676-12-04T08:50, kind: wounded, text: "Badly wounded in the fight for the hills."}
+      - {t: 1676-12-04T10:00, kind: leaves, text: "He is carried off the field, and falls into Danish hands."}
+  - id: arenstorff
+    name: Carl von Arenstorff
+    role: Danish general, commander of the army under the king
+    side: danes
+    mounted: true
+    track:
+      - {t: 1676-12-04T07:45, at: [13.2300, 55.7570]}
+      - {t: 1676-12-04T08:35, at: [13.2010, 55.7225]}
+    events:
+      - {t: 1676-12-04T08:50, kind: wounded, text: "Shot in the first minutes. The Danes lose the man who leads them."}
+      - {t: 1676-12-04T10:00, kind: leaves, text: "He is carried off the field."}
+    later: "He died in Copenhagen on 10 December."
+  - id: friedrich
+    name: Friedrich von Arenstorff
+    role: His brother, commander of the right wing, then of the army
+    side: danes
+    mounted: true
+    track:
+      - {t: 1676-12-04T08:10, with: dk-right}
+      - {t: 1676-12-04T17:30, with: dk-right}
+    events:
+      - {t: 1676-12-04T17:30, kind: leaves}
+    later: "In 1678 he led the Danish retreat through Scania, which burned farms and towns, Lund among them."
+  - id: schultz
+    name: Martin Schultz
+    role: Swedish general, commander of the foot
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1676-12-04T03:30, with: sw-foot}
+      - {t: 1676-12-08T12:00, with: sw-foot}
+    events:
+      - {t: 1676-12-04T12:00, kind: action, text: "With the king gone, he draws up what is left of the army in front of Lund."}
+  - id: galle
+    name: Johan Galle
+    role: Swedish general, commander of the left wing
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1676-12-04T05:00, with: sw-left}
+      - {t: 1676-12-04T10:45, with: sw-left}
+      - {t: 1676-12-04T10:55, at: [13.1735, 55.7370]}
+      - {t: 1676-12-08T12:00, at: [13.1735, 55.7370]}
+    events:
+      - {t: 1676-12-04T10:55, kind: killed, text: "Killed early in the fight of his wing."}
+  - id: spegel
+    name: Haquin Spegel
+    role: The king’s preacher
+    side: swedes
+    track:
+      - {t: 1676-12-03T10:00, at: [13.1902, 55.7956], indoors: true, note: "He holds the service for the first Sunday of Advent."}
+      - {t: 1676-12-03T12:30, at: [13.1902, 55.7956], indoors: true}
+    events:
+      - {t: 1676-12-03T12:30, kind: leaves}
+    later: "On 30 January 1677 he noted in his diary what the farmers had reported: more than 8,000 dead buried on the field and round it. He later became archbishop of Uppsala."
+
+moments:
+  - t: 1676-12-03T10:00
+    title: Two camps and a river
+    view: {center: [13.2100, 55.7780], size_km: [8, 6.5]}
+    body:
+      - "Two armies have lain on either side of the Kävlinge river for more than three weeks. In the south, before Lund, is that of Denmark. In the north, by the village of Lilla Harrie, is that of Sweden. Rain, hunger and dysentery have killed men on both sides."
+      - "The people who live here have fed them both. Until 1658 Scania was a part of Denmark. In June King Christian V came back and asked them for a new oath, and many gave it gladly. Now they wait to see who wins. What the war did to them is told in “The farmers of Scania and the Snapphanar”."
+      - "It is Advent Sunday. In the church Charles XI, 21 years old, takes communion. He will cross the river tonight, since it has frozen."
+    facts:
+      - [Swedish army, "7,000 to 8,000 men, 12 guns"]
+      - [Danish army, "11,000 to 13,000 men, 51 guns"]
+  - t: 1676-12-04T04:00
+    title: Over the ice
+    view: {center: [13.1650, 55.7870], size_km: [6, 5]}
+    body:
+      - "At four in the morning the first Swedish riders lead their horses over the frozen river, some way west of their camp. The foot comes next, and boards are laid on the ice for the guns. The sick stay behind."
+      - "Behind them huts in the camp have caught fire. Still nobody in the Danish camp gives the alarm. By half past five the whole army is across and stands by the church of Stångby."
+    facts:
+      - [Date, "4 December 1676 in the calendar of both countries, 14 December in today’s"]
+    doubt: "The ford was called Rinnebäcksvad. Its place on the map is an estimate."
+  - t: 1676-12-04T07:45
+    title: The race for the hills
+    view: {center: [13.2050, 55.7420], size_km: [7, 6]}
+    body:
+      - "Charles wanted to fall on the sleeping camp from the side. His scouts report ditches, banks and stone walls all the way. So he turns south, for the low hills outside Lund. He who holds them can see and shoot over the plain."
+      - "Only after half past seven do the Danes know that the Swedes have crossed. The Dutch sailors in their camp have to be given their muskets first. Then both armies march for the same hills, side by side, a few kilometres apart."
+  - t: 1676-12-04T08:35
+    title: First at the windmill
+    view: {center: [13.2000, 55.7200], size_km: [3, 2.4]}
+    body:
+      - "The first riders meet by the windmills north of the town. General Fersen, who leads the Swedes, is badly wounded. So is Carl von Arenstorff, who leads the Danish army under the king."
+      - "The Swedes are pushed back, and get help just in time. They keep the hills. For the Danes the wound matters more: the man who knows the plan is carried away, and orders begin to go astray."
+  - t: 1676-12-04T10:00
+    title: Two kings
+    view: {center: [13.2010, 55.7230], size_km: [3, 2.4]}
+    body:
+      - "Charles stands with his right wing, Christian with his left. They are less than a kilometre apart. The Danes ride down from higher ground. The Swedish king’s own guards are cut down almost to the last man."
+      - "The five squadrons of Nils Bielke stay together and fight on. When more Swedes have climbed over the walls behind them, the Danish wing breaks. At half past ten it is in flight."
+  - t: 1676-12-04T10:42
+    title: On the other wing
+    view: {center: [13.1810, 55.7360], size_km: [3.2, 2.6]}
+    body:
+      - "Two kilometres to the north-west it goes the other way. The Swedish foot comes down to the frozen brook of Vallkärra, and the Danish guns silence theirs. Colonels fall, and all the guns are lost."
+      - "Beside them Danish horsemen ride into the open side of the Swedish left wing. Its general, Johan Galle, is killed. Dragoons from Karelia fight on foot until hardly any are left."
+    facts:
+      - [Swedish guns lost, "all of them, for the moment"]
+  - t: 1676-12-04T11:30
+    title: The king is gone
+    view: {center: [13.2150, 55.7720], size_km: [7, 5.6]}
+    body:
+      - "Charles does not know this. He hunts the beaten wing for eight kilometres, through its camp and on to the river. There the ice breaks, by the mill of Krutmöllan and at other places. Many men and horses drown."
+      - "The camp is full of tents, food and people, and some of his riders stop to plunder. For more than two hours the army at Lund has no king."
+    doubt: "Writers have argued ever since whether the chase won the battle or nearly lost it."
+  - t: 1676-12-04T12:20
+    title: A pause
+    view: {center: [13.1930, 55.7210], size_km: [3.4, 2.7]}
+    body:
+      - "At noon both sides stop. A quarter of the Swedes are dead or wounded. General Schultz lines up the rest before the town. He has no guns left, and does not know if his king is alive."
+      - "A Danish captain rides out and calls for a duel. A Swedish captain, Bernhard von Liewen, kills him between the lines. The French ambassador thinks the day is lost and leaves for Malmö, and many wounded men go the same way. Erik Dahlbergh rides north to find the king."
+  - t: 1676-12-04T13:20
+    title: Back to the town wall
+    view: {center: [13.1925, 55.7185], size_km: [3, 2.4]}
+    body:
+      - "At a quarter past one the Danish guns open fire, and the whole line comes on. The Swedish guards run at them with their pikes and win back a few guns. Then riders strike them from the side."
+      - "Step by step the Swedes are pushed to the old wall of Lund. In the houses behind it 1,800 people can hear all this."
+  - t: 1676-12-04T14:20
+    title: Nine squadrons
+    view: {center: [13.1880, 55.7270], size_km: [3.6, 2.9]}
+    body:
+      - "Horsemen come out of the north, from Vallkärra. It takes both sides a while to see who they are. Charles has gathered some nine squadrons, on tired horses, and rides into the back of the Danes."
+      - "His attacks fail one after the other. At last he takes a few men and gallops straight through a gap between the enemy’s lines. On the other side are his own soldiers, who had given him up."
+  - t: 1676-12-04T15:20
+    title: The end of it
+    view: {center: [13.1920, 55.7245], size_km: [3.4, 2.7]}
+    body:
+      - "The sun is about to set. The Swedes come out from under the wall in three columns, while Bielke holds on in the Danish rear. Attacked from several sides, the Danish army falls apart within half an hour."
+      - "The Dutch sailors do not know how to stand against horses, and nearly all are killed. Old Field Marshal Helmfelt then orders that whoever gives up his weapon shall live. King Christian is already on his way to the river."
+    doubt: "That sailors had not learned to fight in the open is a guess at why so many of them died. Some sources let 47 of 1,300 survive."
+  - t: 1676-12-04T16:10
+    title: The churchyard of Vallkärra
+    view: {center: [13.1765, 55.7395], size_km: [1.6, 1.3]}
+    body:
+      - "Some 300 men of the Danish king’s regiment have reached the village of Vallkärra. They shut themselves in behind the churchyard wall and set fire to the building in front of it. Smoke and narrow lanes keep the Swedes off."
+      - "While they hold out, others escape. By five it is dark, and the village is burning. What became of those who lived there, the sources used here do not say."
+  - t: 1676-12-04T19:00
+    title: The night
+    view: {center: [13.1930, 55.7160], size_km: [3, 2.4]}
+    body:
+      - "Thousands of wounded men lie on the field, and it freezes hard. Surgeons work through the night, but many die in the cold. Swedes and Danes who have lost their way sleep in the same barns."
+      - "In Lund the prisoners are put into the old abbey and the houses of the burghers. Nearly 2,000 wounded Swedes are taken to Malmö, which has little food for its own."
+    facts:
+      - [Prisoners, "1,500 to 2,000 Danes, about 70 Swedes"]
+  - t: 1676-12-07T10:00
+    title: Counting the dead
+    view: {center: [13.1810, 55.7260], size_km: [6, 5]}
+    body:
+      - "Farmers from the villages round Lund have to gather the dead, who have been stripped by plunderers, and dig graves in frozen ground. By the end of January they report more than 8,000."
+      - "If all of them fell on this day, nearly half of those who fought were killed. For that Lund is often called the bloodiest battle in the North. Newer research doubts it. The farmers also buried those who had died of hunger, sickness and wounds in both camps. Then 3,000 to 4,000 fell in the battle itself, which is terrible enough."
+      - "Sthen Jacobsen, a priest of Scania, wrote down what the Swedes themselves said: Lund was a murder and not a battle."
+    facts:
+      - [Counted and buried, "8,357 to 8,993, by three accounts"]
+      - [Killed in the battle, "3,000 to 4,000 (Kennet Stark)"]
+    doubt: "The farmers’ work is shown here on 7 December. When it began is not known."
+
+notes:
+  - "Told after the long Swedish Wikipedia article on the battle, which draws on Björlin, Jensen, Rystad and Stade, Isacson, Wahlöö and Larsson, and Harrison Lindbergh. These books were not read for this story."
+  - "Nearly everything known about the course of the day comes from the winners, above all from Erik Dahlbergh and Nils Bielke. The Danish accounts explain a defeat, and their best witnesses spoke at the trials of Danish officers."
+  - "The hours are rough. The places of wings and lines are put on the map after hills, villages and roads that the accounts name. The ways between them, the widths of the lines and the numbers at each hour are estimates."
+  - "Dates are those of the Julian calendar, which both kingdoms used. Today’s calendar is ten days ahead."
+sources:
+  - {title: "Wikipedia (Swedish), Slaget vid Lund", url: "https://sv.wikipedia.org/wiki/Slaget_vid_Lund"}
+  - {title: "Wikipedia, Battle of Lund", url: "https://en.wikipedia.org/wiki/Battle_of_Lund"}
+  - {title: "Wikipedia (Swedish), Skånska kriget", url: "https://sv.wikipedia.org/wiki/Sk%C3%A5nska_kriget"}
+  - {title: "Wikipedia (Swedish), Simon Grundel-Helmfelt", url: "https://sv.wikipedia.org/wiki/Simon_Grundel-Helmfelt"}
+  - {title: "Wikipedia (Swedish), Lund", url: "https://sv.wikipedia.org/wiki/Lund"}

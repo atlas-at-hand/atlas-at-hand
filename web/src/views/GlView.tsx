@@ -171,7 +171,7 @@ export function GlView(props: Props) {
   useEffect(() => map?.setRegions(regions), [map, regions]);
   useEffect(() => map?.setRoads(roads), [map, roads]);
   useEffect(() => map?.setShores(shores), [map, shores]);
-  useEffect(() => map?.setCity(city), [map, city?.id, city?.url, city?.year, city?.landmark]);
+  useEffect(() => map?.setCity(city), [map, city?.id, city?.url, city?.year, city?.landmark, city?.frozen]);
   useEffect(() => map?.setWaiting(waiting), [map, waiting]);
   useEffect(() => {
     if (!map) return;

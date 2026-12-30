@@ -184,6 +184,8 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N49_00_E005",  # Verdun
          "N51_00_E012",  # Breitenfeld
          "N49_00_E004",  # Rocroi
+         "N54_00_E009", "N54_00_E010", "N54_00_E011", "N54_00_E012", "N55_00_E009", "N55_00_E010", "N55_00_E011",  # The march across the Belts
+         "N55_00_E013",  # Lund
          "N52_00_W001", "N52_00_W002",  # Naseby
          "S29_00_E030",  # Isandlwana and Rorke's Drift
          "N14_00_E039",  # Adwa, east of 39 degrees

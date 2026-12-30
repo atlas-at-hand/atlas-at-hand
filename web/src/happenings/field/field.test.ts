@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
+import { COVERS } from './covers';
 import { labelsOf } from './drawField';
-import { type Field, isThere, toLonLat, toMetres } from './field';
+import { type Field, GROUNDS, isThere, toLonLat, toMetres } from './field';
 import { housesFor } from './houses';
 
 const square = (x: number, y: number, size: number) => [x, y, x + size, y, x + size, y + size, x, y + size];
@@ -34,4 +35,11 @@ it('lines a block with the same houses each time, none beyond its walls by more 
   expect(houses.length).toBeGreaterThan(15);
   expect(housesFor(ring, true)).toEqual(houses);
   expect(houses.flatMap(({ walls }) => walls).every((at) => at > -0.01 && at < 80.01)).toBe(true);
+});
+
+it('draws a cover for every kind of ground, ice paler than water', () => {
+  const light = (hex: string) => [1, 3, 5].reduce((sum, at) => sum + parseInt(hex.slice(at, at + 2), 16), 0);
+  expect(GROUNDS.filter((kind) => !COVERS[kind])).toEqual([]);
+  expect(light(COVERS.ice[0])).toBeGreaterThan(light(COVERS.flooded[0]) + 100);
+  expect(light(COVERS.snow[0])).toBeGreaterThan(light(COVERS.ice[0]));
 });

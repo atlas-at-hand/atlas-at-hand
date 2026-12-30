@@ -167,6 +167,10 @@ export interface Happening extends HappeningEntryWithoutCount {
   streets?: true;
   /** Its times are those that people reported, or else marked as estimates. */
   reported?: true;
+  /** Its groups stand for many people over a country and years, and lines from place to place would say nothing. */
+  ways?: false;
+  /** Snow lies on its 3D city, and ice on the water. */
+  frozen?: true;
   view: HappeningView;
   sides: { id: string; name: string; ink: Ink }[];
   units: Unit[];

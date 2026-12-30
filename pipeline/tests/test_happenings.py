@@ -62,6 +62,7 @@ def test_days_follow_the_calendar_of_their_time():
     ({"people": [{**EVENT["people"][0], "commander": "nobody"}]}, "no commander nobody"),
     ({"id": "another"}, "named after it"),
     ({"days": False}, "no hours"),
+    ({"city": None, "frozen": True}, "frozen is a city"),
     ({"units": [{**EVENT["units"][0], "track": [{"t": "-44-03-15T10:00", "at": [12.48, 41.89], "route": "told"}]}]}, "a route is told only"),
     ({"lines": [{**WALL, "side": "two"}]}, "no side two"),
     ({"lines": [{**WALL, "id": "guests"}]}, "guests is used twice"),
@@ -92,12 +93,19 @@ def test_walls_trenches_and_snow_have_their_times(tmp_path, monkeypatch):
     assert not faults
     story = happenings.written(found[0])
     wall, ditch = story["lines"]
-    assert wall == {"id": "wall", "side": "one", "name": "A wall", "kind": "wall", "at": WALL["points"], "basis": "Its course is a guess", "from": 33 * 60, "until": None}
+    assert wall == {"id": "wall", "side": "one", "name": "A wall", "kind": "wall", "at": [(12.48, 41.89), (12.49, 41.89)], "basis": "Its course is a guess", "from": 33 * 60}
     # The ditch stands from its first part on, and its second part is never taken away.
-    assert (ditch["ground"], ditch["from"], ditch["until"], ditch["measured"]) == (["Ditch"], 32 * 60, None, True)
-    assert story["snow"] == [{"at": [12.48, 41.89], "radius": 30, "basis": "It snowed", "from": None, "until": 24 * 60}]
+    assert (ditch["ground"], ditch["from"], ditch.get("until"), ditch["measured"]) == (["Ditch"], 32 * 60, None, True)
+    assert story["snow"] == [{"at": (12.48, 41.89), "radius": 30, "basis": "It snowed", "until": 24 * 60}]
     plain = happenings.written(made(tmp_path, monkeypatch)[0][0])
     assert "lines" not in plain and "snow" not in plain
+
+
+def test_a_story_may_have_a_frozen_city_and_no_ways(tmp_path, monkeypatch):
+    found, faults = made(tmp_path, monkeypatch, frozen=True, ways=False)
+    story, plain = happenings.written(found[0]), happenings.written(made(tmp_path, monkeypatch)[0][0])
+    assert not faults and (story["frozen"], story["ways"]) == (True, False)
+    assert "frozen" not in plain and "ways" not in plain
 
 
 @pytest.mark.parametrize("event, right", [
