@@ -1,7 +1,7 @@
 // Everything of a city but its houses, as triangles: landmarks, walls, bridges, aqueducts and streets.
 
 import { addLandmark, addLine } from './landmarks';
-import type { CityIndex, Way } from './model';
+import { type CityIndex, type Phase, shownIn, type Way } from './model';
 import { SOLID_STRIDE, Solids } from './solids';
 import { MOST_CORNERS } from './tiles';
 
@@ -15,6 +15,8 @@ export interface Run {
   z: number;
   reach: number;
   landmark: string | null;
+  /** The phases of a landmark that does not show in every year between them (`every` in model.ts). */
+  phases?: Phase[];
   /** A wall, a bank, a bridge or an aqueduct along a line, which `linesBelow` can hide from high up. */
   along?: boolean;
 }
@@ -61,6 +63,9 @@ export interface WayPart {
 }
 
 export const standsIn = (year: number, { from, to }: { from: number; to: number }): boolean => year >= from && year < to;
+
+/** Whether a landmark that comes and goes, or any other thing, shows in a year of its group. */
+export const runShows = (year: number, { phases }: Pick<Run, 'phases'>): boolean => !phases || phases.some((phase) => shownIn(year, phase));
 
 export const WAY_STRIDE = 24;
 
@@ -137,7 +142,7 @@ export class CitySolids {
     const scratch = new Solids();
     const first: Uint8Array[] = [];
     let bytes = 0;
-    const run = (landmark: string | null, years: { from: number; to: number }[], adds: ((out: Solids) => void)[], along = false) => {
+    const run = (landmark: string | null, years: { from: number; to: number; every?: number }[], adds: ((out: Solids) => void)[], along = false) => {
       const box = [Infinity, Infinity, -Infinity, -Infinity];
       let [low, high] = [Infinity, -Infinity];
       for (const add of adds) {
@@ -155,7 +160,7 @@ export class CitySolids {
       const [x0, y0, x1, y1] = box as [number, number, number, number];
       this.runs.push({
         landmark, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (low + high) / 2, reach: Math.hypot(x1 - x0, y1 - y0) / 2,
-        from: Math.min(...years.map((s) => s.from)), to: Math.max(...years.map((s) => s.to)), ...(along ? { along } : {}),
+        from: Math.min(...years.map((s) => s.from)), to: Math.max(...years.map((s) => s.to)), ...(along ? { along } : {}), ...(years.some((s) => s.every) ? { phases: (years as Phase[]).map(({ from, to, look, every }) => ({ from, to, look, ...(every ? { every } : {}) })) } : {}),
       });
     };
     for (const landmark of index.landmarks) run(landmark.id, landmark.phases, phaseAdders(landmark));

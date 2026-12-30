@@ -2,9 +2,9 @@ id: skanderbegs-rebellion
 name: Skanderbeg’s rebellion
 start: "1443-11-28"
 end: "1479-04-25"
-tier: B
+tier: A
 summary: The Albanian revolt against the Ottomans led by Gjergj Kastrioti, called Skanderbeg, a former Ottoman commander who seized Krujë in 1443. With the League of Lezhë, and later with help from Naples, the papacy and Venice, he held the mountains of northern and central Albania for a quarter of a century, beating several Ottoman armies and twice seeing sultans fail before Krujë. After his death in 1468 the struggle went on under Venetian leadership until Krujë fell in 1478 and Venice gave up Shkodër in 1479.
-countries: [al, mk, me]
+countries: [al, mk, me, rs, xk, it]
 sides:
   - id: alb
     name: Skanderbeg and the Albanian lords
@@ -26,6 +26,8 @@ sides:
     success: Ottoman success
 notes:
   - The main narrative source, Marin Barleti’s life of Skanderbeg written about forty years after his death, is a heroic biography, and its figures for Ottoman armies and losses, often repeated, are much exaggerated. Modern estimates are given here where they exist; Ottoman, Venetian and Ragusan documents give a more sober picture.
+  - "Barleti made up speeches and letters for his hero. In 1742 the priest Giammaria Biemmi added the work of an “Antivarino”, a man of Bar who had been there, and in the 1930s Franz Babinger and Kurt Ohly showed that Biemmi had invented it. The usual date of the League of Lezhë comes from him, and many books still use his details."
+  - "Schmitt’s book is known here only through its closing chapter in English. It set off a fierce quarrel in Albania in 2008, because it calls the revolt a war of mountain people under a man with a blood feud, and not a rising of the nation."
   - The League of Lezhë was a loose alliance of noble families. Several of its members, including Skanderbeg’s own nephew Hamza, changed sides at times, and Venice fought against Skanderbeg in 1447–1448 before becoming his ally in 1463.
 sources:
   - title: Skanderbeg (Wikipedia)
@@ -46,33 +48,67 @@ sources:
     url: https://en.wikipedia.org/wiki/Treaty_of_Gaeta
   - title: Treaty of Constantinople (1479) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Constantinople_(1479)
+  - title: "Oliver Jens Schmitt, Scanderbeg: an Uprising and its Leader, 2008, closing chapter in English (Robert Elsie, Texts and Documents of Albanian History)"
+    url: http://www.albanianhistory.net/2008_Schmitt_Scanderbeg/index.html
+  - title: "Fior Jonima, The Destruction of Albania, 1470 (Robert Elsie, Texts and Documents of Albanian History)"
+    url: http://www.albanianhistory.net/1470_Jonima/index.html
+  - title: "George Merula, The Siege of Shkodra, 1474 (Robert Elsie, Texts and Documents of Albanian History)"
+    url: http://www.albanianhistory.net/1474_Merula/index.html
+  - title: Arbëreshë people (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Arb%C3%ABresh%C3%AB_people
 steps:
-  - title: Krujë and the League of Lezhë
-    date: 1443–1450
+  - title: From Niš to Krujë
+    date: November 1443 – March 1444
     when: "1443-11-28"
-    borders: "1450-10"
-    countries: [al, mk]
-    commanders: [mehmed-ii]
+    borders: "1443-11-28"
+    countries: [rs, mk, al]
+    commanders: [skanderbeg]
     body:
-      - Skanderbeg, son of the Albanian lord Gjon Kastrioti, had been sent to the Ottoman court as a hostage and rose high in the sultan’s service. In November 1443, during the Hungarian crusade, he left the Ottoman army with a few hundred Albanians, and on 28 November he took Krujë, his family’s old stronghold, with a forged order from the sultan. He returned to Christianity and raised a red flag with a black double-headed eagle. On 2 March 1444, at Venetian-held Lezhë, the leading Albanian families formed an alliance under his command, known as the League of Lezhë.
-      - On 29 June 1444 Skanderbeg defeated an Ottoman army at Torvioll, using a force hidden in the woods to fall on its flank, and in 1446 he won again at Otonetë. A quarrel over the inheritance of the fortress of Dagnum led to war with Venice in 1447–1448, while the Ottomans took the border fortress of Svetigrad in 1448 and Berat in 1450. In May 1450 Murad II himself, with his son Mehmed, besieged Krujë. While Vrana Konti held the castle, Skanderbeg harried the besiegers from the mountains, and in the autumn, after costly assaults had failed, Murad withdrew.
+      - "George Kastrioti had been in the sultan’s service for 20 years, first as a hostage and then as Iskender Bey, Skanderbeg, an officer with land of his own. In November 1443 the army he rode with was beaten near Niš by the Hungarians of John Hunyadi. He left it with some 300 Albanians and rode home by way of Dibra. On 28 November he took Krujë with an order in the sultan’s name, forced from a captured secretary. He became a Christian again. Barleti says that Muslims in the castle who would not do the same were killed."
+      - "On 2 March 1444 the lords of northern and central Albania met at Lezhë, a Venetian town, and agreed to fight together under his command. Later writers call it the League of Lezhë. The meeting is known only from books written about 70 years afterwards, and the date from a book of 1742 that has been shown to be partly forged. The historian Oliver Jens Schmitt does not doubt that they met. He doubts that they ever gave up command of their own men."
     facts:
       - [Krujë seized, 28 November 1443]
-      - [League of Lezhë, 2 March 1444]
-      - [First siege of Krujë, "May – autumn 1450, Ottomans withdraw"]
+      - [League of Lezhë, "2 March 1444, by a late and doubtful source"]
+      - [What they fought for, "Schmitt names revenge for a murdered father, and “ancient freedoms”, without taxes or the sultan’s judges"]
     markers:
+      - kind: event
+        side: alb
+        name: Niš
+        date: November 1443
+        text: The Ottoman army was beaten near here, and Skanderbeg left it.
+        lonlat: [21.896, 43.321]
       - kind: taken
         side: alb
         name: Krujë
         date: 28 November 1443
         text: Skanderbeg took the town with a forged letter from the sultan to its governor and made it his capital.
         lonlat: [19.793, 41.511]
+        lp: b
       - kind: treaty
         side: alb
         name: Lezhë
         date: 2 March 1444
         text: The Albanian lords met in this Venetian town and agreed to fight the Ottomans under Skanderbeg.
         lonlat: [19.644, 41.782]
+        lp: l
+    arrows:
+      - side: alb
+        label: Skanderbeg
+        via: [[21.85, 43.25], [21.5, 42.65], [21.0, 42.05], [20.45, 41.7], [20.05, 41.6], [19.83, 41.52]]
+  - title: Torvioll and the war of the border
+    date: 1444–1446
+    when: "1444-06-29"
+    borders: "1444-08-15"
+    countries: [al, mk]
+    commanders: [skanderbeg]
+    body:
+      - "On 29 June 1444 Skanderbeg beat the first Ottoman army sent against him, at a place called Torvioll. Some look for it north of Peshkopi and some near Tirana. A part of his men hid in the woods and fell on the enemy’s back. In 1445 and 1446 he beat two more. These are the battles of which Barleti gives numbers and speeches, some 60 years later, and he even made up letters between the hero and the sultan. Ottoman chronicles do not mention them."
+      - "They were small wars. By Schmitt’s reckoning Skanderbeg could mostly count on two or three thousand men, herdsmen and farmers of Mat, Dibra and the hills around Krujë. He paid them with plunder, and they took it from the villages of the plains, Christian ones as well. Many on the other side were Albanians too, Muslims and Christians, and the townspeople kept their gates shut."
+    facts:
+      - [Torvioll, "29 June 1444, Albanian victory"]
+      - [Mokra and Otonetë, "10 October 1445 and 27 September 1446, Albanian victories"]
+      - [Skanderbeg’s men, "usually 2,000 to 3,000, often fewer (Schmitt)"]
+    markers:
       - kind: battle
         side: alb
         name: Torvioll
@@ -81,10 +117,51 @@ steps:
         lonlat: [20.367, 41.767]
       - kind: battle
         side: alb
+        name: Mokra
+        date: 10 October 1445
+        text: An Ottoman army that was following the crusaders’ defeat with an attack on Albania was turned back. The site is not certain.
+        lonlat: [20.75, 41.6]
+        lp: r
+      - kind: battle
+        side: alb
         name: Otonetë
         date: 27 September 1446
         text: An Ottoman army invading through the Black Drin valley was beaten near Debar.
         lonlat: [20.533, 41.517]
+        lp: b
+    arrows:
+      - side: ott
+        via: [[21.4, 41.95], [20.95, 41.85], [20.45, 41.78]]
+      - side: alb
+        label: Skanderbeg
+        via: [[19.83, 41.54], [20.05, 41.68], [20.3, 41.76]]
+  - title: Two enemies at once
+    date: 1447–1448
+    when: "1447-12"
+    borders: "1448"
+    countries: [al, me, mk, xk]
+    commanders: [skanderbeg]
+    body:
+      - "The lord of Dagnum had been murdered around 1445. His mother gave the castle to Venice, and the Albanian lords claimed it. In 1447 Skanderbeg went to war with the republic over it. Venice promised 100 ducats a year for life to anyone who would kill him. In the summer of 1448, while he beat a Venetian army on the Drin, Sultan Murad II took his border castle Svetigrad. The well had been fouled or cut off. Barleti tells of a dead dog in the water that the men would not drink from."
+      - "Venice made peace in October, promised 1,400 ducats a year and kept the castle. Skanderbeg then set out to join Hunyadi, who was marching on Kosovo. The Serbian despot George Branković, the sultan’s vassal, would not let him through. Skanderbeg burned Serbian villages and killed people there. When he came, Hunyadi had already lost."
+    facts:
+      - [Battle of the Drin, "23 July 1448, Albanian victory over Venice"]
+      - [Svetigrad, "besieged from 14 May, surrendered on 31 July 1448"]
+      - [Peace with Venice, "Lezhë, 4 October 1448"]
+    markers:
+      - kind: siege
+        side: ven
+        name: Dagnum
+        date: 1447–1448
+        text: The castle on the Drin over which the war began. The Albanians besieged it in vain.
+        lonlat: [19.64, 42.0]
+        lp: r
+      - kind: battle
+        side: alb
+        name: Battle of the Drin
+        date: 23 July 1448
+        text: Skanderbeg beat the troops of Venetian Shkodër. Many of the soldiers there were Albanians as well.
+        lonlat: [19.53, 41.98]
         lp: b
       - kind: taken
         side: ott
@@ -93,36 +170,80 @@ steps:
         text: The garrison of this frontier fortress gave up after the Ottomans spoiled its water supply.
         lonlat: [20.6, 41.45]
         lp: r
+      - kind: toll
+        side: alb
+        name: Branković’s villages
+        date: autumn 1448
+        text: Skanderbeg’s men burned and killed here because the despot had closed the road.
+        lonlat: [20.95, 42.4]
+    arrows:
+      - side: alb
+        label: Skanderbeg
+        phase: 1
+        via: [[19.8, 41.55], [19.72, 41.75], [19.55, 41.93]]
+      - side: ott
+        label: Murad II
+        phase: 1
+        via: [[21.35, 41.05], [20.85, 41.2], [20.65, 41.4]]
+      - side: alb
+        phase: 2
+        via: [[20.1, 41.75], [20.5, 42.1], [20.9, 42.33]]
+  - title: Murad II before Krujë
+    date: 1450
+    when: "1450-05"
+    borders: "1450-10"
+    countries: [al, mk]
+    commanders: [skanderbeg, mehmed-ii]
+    body:
+      - "In the spring of 1450 Murad II came with his main army and his son Mehmed. The women and children of Krujë were sent to the Venetian towns and the crops around it were burned. Vrana Konti held the castle on its rock with a few thousand men, among them Slavs, Italians, Frenchmen and Germans. Murad had cannon cast on the spot. Skanderbeg stayed outside in the mountains and raided the camp by night. Venetian merchants sold food to both sides."
+      - "Assaults and mines failed, and at the end of October the sultan went home before the snow. It was the victory that made Skanderbeg known in Europe, and it had cost him nearly everything. The other lords had made their peace with Murad, his land was burned, and on 14 October he had offered Krujë to Venice, because he could no longer hold it. Venice said no."
+    facts:
+      - [First siege of Krujë, "May to 26 October 1450; the Ottomans withdrew"]
+      - [Garrison, "1,500 to 4,000 men, by different accounts"]
+      - [Ottoman army, "tens of thousands; the 100,000 of the old books is an invention"]
+    markers:
       - kind: held
         side: alb
         name: Krujë
         date: May – autumn 1450
         text: Murad II’s siege failed. Vrana Konti commanded the garrison while Skanderbeg attacked the Ottoman supply lines.
         lonlat: [19.793, 41.511]
+      - kind: taken
+        side: ott
+        name: Berat
+        date: "1450"
+        text: An Ottoman troop climbed the walls at night and killed the garrison.
+        lonlat: [19.945, 40.705]
+        lp: r
     arrows:
       - side: ott
         label: Murad II
         via: [[21.0, 41.35], [20.6, 41.43], [20.15, 41.45], [19.85, 41.5]]
-  - title: Albulena and the later sieges
-    date: 1451–1467
-    when: "1451-03"
-    borders: "1467-04-23"
-    countries: [al, mk, it]
-    commanders: [mehmed-ii]
+  - title: The vassal of Naples
+    date: 1451–1455
+    when: "1451-03-26"
+    borders: "1455"
+    countries: [al, it]
+    commanders: [skanderbeg]
     body:
-      - Short of money after the siege, Skanderbeg allied with King Alfonso V of Naples by the Treaty of Gaeta in March 1451, accepting him as overlord in return for troops and supplies. In 1455 he lost much of his cavalry in a surprise attack while besieging Berat, and in 1456 his nephew Hamza, who had lost hope of succeeding him, went over to the Ottomans. In 1457 a large Ottoman army under Isa Bey and Hamza ravaged the lowlands and camped at Albulena (Ujëbardha), between Lezhë and Krujë. Having hidden in the mountains for weeks, Skanderbeg fell on the camp on 2 September and routed the army. Pope Calixtus III named him captain-general of the Holy See.
-      - After an expedition to Italy in 1460–1462 to help Alfonso’s son Ferdinand against his rivals, and a short-lived truce with Mehmed in the spring of 1463, Skanderbeg returned to war later that year, now allied with Venice. In 1466 Mehmed II besieged Krujë in person and, when it held, built the fortress of Elbasan in the plain to keep it under pressure. Skanderbeg, back from seeking aid in Rome and Naples, attacked the besiegers with Lekë Dukagjini in April 1467; their commander Ballaban Pasha was killed on 23 April, and the siege was broken. Mehmed came back that summer and laid waste much of the country, but Krujë still held.
+      - "Skanderbeg had no money left. By a treaty signed at Gaeta on 26 March 1451 he became the vassal of Alfonso V, king of Aragon and Naples. Krujë and his other castles now belonged to the king, who sent grain, guns and a hundred or so Catalan and Neapolitan soldiers to sit in them. A month later Skanderbeg married Andronika, called Donika, the daughter of the strongest Albanian lord, Gjergj Arianiti."
+      - "With Neapolitan guns and gunners he besieged Berat in 1455. The garrison asked for a truce, and he rode off with a part of the army. In July a relief army under Isa Bey fell on the men who had stayed. Some 5,000 were killed, most of the men from Naples among them. The townspeople of Berat, Albanians like the besiegers, had not lifted a hand for him. The families of the dead, the Muzaka and the Thopia, did not forget it."
     facts:
       - [Treaty of Gaeta, "26 March 1451"]
-      - [Battle of Albulena, "2 September 1457, Albanian victory"]
-      - [Second siege of Krujë, "June 1466 – 23 April 1467"]
+      - [Married, "21 April 1451, to Donika Arianiti"]
+      - [Dead at Berat, "5,000 to 6,000 by the accounts of the time"]
     markers:
-      - kind: battle
+      - kind: treaty
+        name: Gaeta
+        date: 26 March 1451
+        text: Skanderbeg’s envoys signed for him. He was to swear homage in person when he could.
+        lonlat: [13.57, 41.213]
+      - kind: event
         side: alb
-        name: Albulena
-        date: 2 September 1457
-        text: Skanderbeg surprised the Ottoman camp in the plain of Ujëbardha and took its baggage and standards. Hamza Kastrioti was captured.
-        lonlat: [19.718, 41.602]
+        name: Ardenica
+        date: 21 April 1451
+        text: By tradition Skanderbeg and Donika were married in this monastery.
+        lonlat: [19.593, 40.819]
         lp: l
       - kind: battle
         side: ott
@@ -130,40 +251,153 @@ steps:
         date: "1455"
         text: Skanderbeg’s siege of the castle ended when an Ottoman relief force caught his cavalry resting by the Osum river.
         lonlat: [19.958, 40.702]
+    arrows:
+      - side: alb
+        label: Skanderbeg
+        phase: 1
+        via: [[19.8, 41.48], [19.8, 41.1], [19.93, 40.76]]
+      - side: ott
+        label: Isa Bey
+        phase: 2
+        via: [[20.9, 40.95], [20.5, 40.7], [20.02, 40.69]]
+  - title: Kinsmen change sides
+    date: 1456–1457
+    when: "1457-09-02"
+    borders: "1457"
+    countries: [al, mk]
+    commanders: [skanderbeg]
+    body:
+      - "After Berat his commander Moisi Golemi went over to the Ottomans, led an army against him in 1456, was beaten and came back. Skanderbeg gave him his command again. That year a son, Gjon, was born to him. His nephew Hamza, who had fought beside him from the first day, could no longer hope to inherit, and he too went to the sultan."
+      - "In 1457 Hamza returned with Isa Bey and a large army. Skanderbeg’s men went off into the mountains in small groups. All summer the Ottomans plundered the plain, and it was said that he had fled. On 2 September he fell on their camp by the Mat, at Albulena. The army broke up and Hamza was caught. Skanderbeg did not kill him but sent him to prison in Naples. Pope Calixtus III made Skanderbeg captain-general of his crusade, with little money and few ships behind it."
+    facts:
+      - [Battle of Albulena, "2 September 1457, Albanian victory"]
+      - [Ottoman losses, "15,000 to 30,000 dead in the books; nobody counted them"]
+      - [Captain-general of the pope, 23 December 1457]
+    markers:
+      - kind: battle
+        side: alb
+        name: Oranik
+        date: May 1456
+        text: Skanderbeg beat the army that Moisi Golemi had led against him from Dibra.
+        lonlat: [20.5, 41.55]
+        lp: r
+      - kind: battle
+        side: alb
+        name: Albulena
+        date: 2 September 1457
+        text: Skanderbeg surprised the Ottoman camp in the plain of Ujëbardha and took its baggage and standards. Hamza Kastrioti was captured.
+        lonlat: [19.718, 41.602]
+        lp: l
+    arrows:
+      - side: ott
+        label: Isa Bey and Hamza
+        phase: 1
+        via: [[20.75, 41.6], [20.3, 41.58], [20.0, 41.62], [19.76, 41.63]]
+      - side: alb
+        label: Skanderbeg
+        phase: 2
+        via: [[19.88, 41.5], [19.82, 41.56], [19.74, 41.6]]
+  - title: Truce, crusade and Vaikal
+    date: 1461–1465
+    when: "1463-08-20"
+    borders: "1463"
+    countries: [al, mk]
+    commanders: [skanderbeg]
+    body:
+      - "In 1461 Skanderbeg made a truce with Mehmed II and went to fight in Italy for the king of Naples. Two years later Venice was at war with the sultan and Pope Pius II was calling for a crusade. The pope is said to have meant to crown Skanderbeg king. Skanderbeg let the archbishop of Durrës persuade him to break the peace that he had sworn at Skopje that April. In September 1464 he raided as far as Ohrid. The pope had died in Ancona a month before, and no crusaders came."
+      - "Ballaban Pasha now commanded on the border, an Albanian taken as a boy, whose family had served the Kastrioti. In 1465 he caught Moisi Golemi and seven other captains at Vaikal. They were killed slowly at Constantinople, and Skanderbeg had his prisoners killed in return. The two sides burned one another’s villages in Dibra that year and the next."
+    facts:
+      - [Truce with Mehmed II, "April 1461; peace, April 1463"]
+      - [Alliance with Venice, 20 August 1463]
+      - [Ohrid, "14 or 15 September 1464, Albanian victory"]
+      - [Vaikal, "April 1465; losses on both sides"]
+    markers:
+      - kind: battle
+        side: alb
+        name: Ohrid
+        date: September 1464
+        text: Skanderbeg and Venetian troops lured the garrison out of the town and beat it.
+        lonlat: [20.8, 41.12]
+        lp: r
+      - kind: battle
+        side: ott
+        name: Vaikal
+        date: April 1465
+        text: Skanderbeg kept the field, but Ballaban carried off his best captains.
+        lonlat: [20.45, 41.48]
+        lp: t
+    arrows:
+      - side: alb
+        label: Skanderbeg
+        phase: 1
+        via: [[20.05, 41.5], [20.45, 41.3], [20.74, 41.16]]
+      - side: ott
+        label: Ballaban
+        phase: 2
+        via: [[20.95, 41.2], [20.72, 41.35], [20.5, 41.46]]
+  - title: The two summers of Mehmed II
+    date: 1466–1467
+    when: "1466-06"
+    borders: "1467-04-23"
+    countries: [al, mk]
+    commanders: [skanderbeg, mehmed-ii]
+    body:
+      - "In 1466 Mehmed II came himself. Krujë held again, under Tanush Thopia. Skanderbeg hid in the mountains, and the sultan made war on the country. The historian Tursun Beg, who was with him, writes with pride of valleys filled with dead and of captives sold for 3,000 to 4,000 akçe each. In about a month a fortress was built at Elbasan. On the way home the people of Ohrid were moved to Constantinople with their archbishop, because they were not trusted. Ships full of refugees crossed to Italy."
+      - "Skanderbeg went to Rome and Naples for help and came back with little. With Lekë Dukagjini and Venetian troops he broke the blockade of Krujë in April 1467. Ballaban was killed. Mehmed was back that summer. Fior Jonima of Shkodër counted ten armies and bands in two years, Ottoman and Albanian, that robbed, burned and carried people off. “This country was turned into a wasteland”, he wrote in 1470, and only a few villages had been built again."
+    facts:
+      - [Second siege of Krujë, "June 1466 – 23 April 1467"]
+      - [Garrison of Krujë, "4,400 men, by Barleti’s count, among them Venetians and Neapolitans"]
+      - [Dead and captives, "Oruç writes of 7,500 killed or caught, Barleti of 8,000 killed in Dibra"]
+    markers:
       - kind: taken
         side: ott
         name: Elbasan
         date: "1466"
         text: Mehmed II built this fortress in a few weeks to cut Albania in two and support the blockade of Krujë.
         lonlat: [20.081, 41.111]
+        lp: r
       - kind: held
         side: alb
         name: Krujë
         date: 1466–1467
         text: Twice besieged, in 1466 and 1467; Ballaban Pasha was killed when Skanderbeg attacked the besiegers.
         lonlat: [19.793, 41.511]
+        lp: l
+      - kind: toll
+        side: ott
+        name: Dibra
+        date: summer 1466
+        text: Villagers who had fled to the hills were hunted down, killed or sold.
+        lonlat: [20.4, 41.63]
+      - kind: toll
+        side: ott
+        name: Ohrid
+        date: autumn 1466
+        text: Townspeople were taken to Constantinople with Archbishop Dorotheos.
+        lonlat: [20.8, 41.115]
+        lp: r
     arrows:
-      - side: alb
-        label: Skanderbeg
-        phase: 1
-        via: [[19.85, 41.75], [19.76, 41.65], [19.72, 41.61]]
       - side: ott
-        label: Mehmed II
+        label: Mehmed II, 1466
+        phase: 1
+        via: [[21.0, 41.15], [20.6, 41.45], [20.2, 41.55], [19.87, 41.52]]
+      - side: alb
+        label: Skanderbeg, April 1467
         phase: 2
-        via: [[21.0, 41.12], [20.5, 41.12], [20.1, 41.12], [19.85, 41.45]]
-  - title: The fall of Krujë and Shkodër
-    date: 1468–1479
+        via: [[19.68, 41.77], [19.8, 41.65], [19.8, 41.56]]
+  - title: Death at Lezhë, and the ships to Italy
+    date: 1468
     when: "1468-01-17"
-    borders: "1479-04-25"
-    countries: [al, me]
-    commanders: [mehmed-ii]
+    borders: "1468-01-17"
+    countries: [al, it]
+    commanders: [skanderbeg]
     body:
-      - In January 1468 Skanderbeg called the remaining Albanian lords to Lezhë to plan the war, but he fell ill, perhaps with malaria, and died there on 17 January, aged about 62. His widow and young son fled to Italy, and Venice took over Krujë and carried on the war with the help of Albanian and Montenegrin lords such as Lekë Dukagjini and Ivan Crnojević. In 1474 the Ottomans besieged Venetian Shkodër for three months without success.
-      - In 1477 Ottoman troops blockaded Krujë, and in September they routed a Venetian and Albanian relief army. Starving, the town surrendered on 15 or 16 June 1478, and many of its defenders are said to have been killed despite promises of safety. Mehmed II then besieged Shkodër in person; its small garrison beat off five great assaults in July, so the sultan took the nearby forts of Žabljak, Drisht and Lezhë, left an army to blockade the town and went home. In the peace of 25 January 1479 Venice gave up Shkodër, and in April its surviving defenders sailed for Venice. Of Venetian Albania only Durrës and a few coastal places were left.
+      - "In January 1468 Skanderbeg called the lords who were left to Lezhë, caught a fever and died there on the 17th, aged about 62. An Ottoman band was already in the country around Shkodër, and a report of those weeks says that 8,000 people were carried off as slaves. The young widow, her son Gjon, who was about 12, and their followers sailed to Naples, where the king gave them land. Venice took over Krujë."
+      - "Many others left in the next 20 years, from the coast villages and the burned hills. The first groups had stayed in Apulia as soldiers after 1461. Kings and landowners gave the newcomers land in Molise, Apulia, Calabria and Sicily. Their descendants, the Arbëreshë, still live in about 50 places there. Many speak an old form of Albanian, and they kept songs of Skanderbeg when in Albania he was half forgotten."
     facts:
-      - [Death of Skanderbeg, 17 January 1468]
-      - [Fall of Krujë, "15 or 16 June 1478"]
-      - [Shkodër handed over, April 1479]
+      - [Death of Skanderbeg, "17 January 1468, at Lezhë"]
+      - [Carried off, "8,000 people, by a report of the time"]
+      - [Arbëreshë today, "about 50 places in seven regions of southern Italy, some 100,000 people"]
     markers:
       - kind: event
         side: alb
@@ -171,7 +405,45 @@ steps:
         date: 17 January 1468
         text: Skanderbeg died here and was buried in the cathedral of St Nicholas. Lezhë fell to the Ottomans in 1478.
         lonlat: [19.644, 41.782]
+        lp: t
+      - kind: event
+        name: Ururi
+        date: after 1461
+        text: One of the Albanian villages of Molise.
+        lonlat: [15.014, 41.814]
         lp: l
+      - kind: event
+        name: San Pietro in Galatina
+        date: after 1468
+        text: Later the seat of Skanderbeg’s son, as a duke of the kingdom of Naples.
+        lonlat: [18.17, 40.176]
+        lp: b
+      - kind: event
+        name: Calabria
+        date: 1468–1500
+        text: Most Arbëreshë villages lie in the hills here.
+        lonlat: [16.4, 39.65]
+        lp: l
+    arrows:
+      - side: alb
+        label: Refugees
+        via: [[19.45, 41.6], [18.7, 41.45], [17.4, 41.35], [16.3, 41.4]]
+      - side: alb
+        via: [[19.3, 40.6], [18.9, 40.3], [18.55, 40.15]]
+  - title: The fall of Krujë and Shkodër
+    date: 1474–1479
+    when: "1474-05"
+    borders: "1479-04-25"
+    countries: [al, me]
+    commanders: [mehmed-ii]
+    body:
+      - "Venice carried on the war with the help of Albanian and Montenegrin lords such as Lekë Dukagjini and Ivan Crnojević. In 1474 the Ottomans besieged Venetian Shkodër for three months. They failed, but 3,000 of the 6,000 people who had taken refuge in the castle are said to have died, most of them of thirst."
+      - In 1477 Ottoman troops blockaded Krujë, and in September they routed a Venetian and Albanian relief army. Starving, the town surrendered on 15 or 16 June 1478, and many of its defenders are said to have been killed despite promises of safety. Mehmed II then besieged Shkodër in person; its small garrison beat off five great assaults in July, so the sultan took the nearby forts of Žabljak, Drisht and Lezhë, left an army to blockade the town and went home. In the peace of 25 January 1479 Venice gave up Shkodër, and in April its surviving defenders sailed for Venice. Of Venetian Albania only Durrës and a few coastal places were left.
+    facts:
+      - [First siege of Shkodër, "May to August 1474, held by Venice"]
+      - [Fall of Krujë, "15 or 16 June 1478"]
+      - [Shkodër handed over, April 1479]
+    markers:
       - kind: taken
         side: ott
         name: Krujë
@@ -182,8 +454,9 @@ steps:
         side: ven
         name: Shkodër
         date: May 1478 – April 1479
-        text: The defenders of Rozafa castle beat off every assault and were blockaded until Venice ceded the town by treaty.
+        text: The defenders of Rozafa castle beat off every assault and were blockaded until Venice ceded the town by treaty. The later historian Barleti was one of them.
         lonlat: [19.512, 42.068]
+        lp: l
       - kind: taken
         side: ott
         name: Drisht
