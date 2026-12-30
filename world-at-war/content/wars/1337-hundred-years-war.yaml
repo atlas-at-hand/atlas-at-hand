@@ -75,20 +75,41 @@ sources:
     url: https://www.persee.fr/doc/keryl_1275-6229_2006_act_17_1_1130
   - title: The Final March to Agincourt, 19–24 October 1415 (Agincourt600)
     url: https://www.agincourt600.com/2015/10/20/19-24-october-the-final-march-to-agincourt/
+  - title: Thiérache campaign (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Thi%C3%A9rache_campaign
+  - title: Sieges of Vannes (1342) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Sieges_of_Vannes_(1342)
+  - title: Battle of Calais (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Calais
+  - title: Battle of Winchelsea (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Winchelsea
+  - title: Reims campaign (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Reims_campaign
+  - title: "W. J. Ashley, Edward III and his Wars, 1327–1360, 1887: extracts from the chronicles (Internet Archive)"
+    url: https://archive.org/details/edwardiiihiswar00ashl
+  - title: Loire Campaign (1429) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Loire_Campaign_(1429)
+  - title: March to Reims (Wikipedia)
+    url: https://en.wikipedia.org/wiki/March_to_Reims
+  - title: Siege of Compiègne (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Compi%C3%A8gne
+  - title: "T. Douglas Murray (ed.), Jeanne d’Arc, Maid of Orleans, 1902: both trials in English (Internet Archive)"
+    url: https://archive.org/details/jeannedarcmaidof028754mbp
 steps:
-  - title: Sluys and the claim to the throne
-    date: 1337–1340
-    when: "1337-05-24"
-    borders: "1340-09-25"
-    countries: [fr, gb, be, nl]
+  - title: Allies, and a march without a battle
+    date: 1337–1339
+    when: "1339-09-20"
+    borders: "1339-10-23"
+    countries: [fr, gb, be]
+    commanders: [edward-iii]
     body:
       - When Charles IV of France died in 1328 without a son, the French nobles chose his cousin Philip of Valois as king, passing over Edward III of England, whose claim came through his mother Isabella, Charles’s sister. Edward, who was also Duke of Aquitaine, did homage to Philip VI for Gascony. But quarrels over the duchy, French help for the Scots and Edward’s shelter of Philip’s enemy Robert of Artois led Philip to confiscate Gascony on 24 May 1337. Edward bought allies in the Low Countries and the Empire, and French and Genoese galleys raided the English coast, burning much of Southampton in October 1338.
-      - Flanders depended on English wool, but its count was loyal to France. In 1338 the cloth towns, led by Jacob van Artevelde of Ghent, took control of the county and came to terms with Edward. At Ghent on 26 January 1340 Edward took the title King of France, so that the Flemish could support him without breaking their oath to the French crown. On 24 June he attacked the French fleet gathered in the Zwin estuary at Sluys. Its ships, chained together in three lines, were taken one by one; most were captured, both French commanders died, and some 16,000–20,000 men were killed or drowned.
-      - That summer Edward and his allies besieged Tournai, while a Flemish army under Robert of Artois was routed outside Saint-Omer. Tournai held out, Edward ran out of money, and on 25 September 1340 the two kings agreed the Truce of Esplechin. Sluys gave England command of the Channel, but the war had settled nothing.
+      - Edward landed at Antwerp in July 1338 with an army that he could not pay, and it was more than a year before his allies would march. On 20 September 1339 he came before Cambrai, a city of the Empire with a French garrison. It would not open its gates. In October he left it and crossed into France.
+      - His army marched on a wide front and burned the villages of the Thiérache on its way, so that the country people lost their homes and stores before the winter. On 23 October the armies of the two kings stood near Buironfosse and La Capelle, ready to fight, and neither would attack. Froissart tells that a hare started up in front of the French, that the men behind took the shouting for the battle, and that the squires knighted in haste that day were called knights of the hare from then on. Both armies went home. Edward had no battle, no town and enormous debts.
     facts:
       - [Gascony confiscated, 24 May 1337]
-      - [Battle of Sluys, "24 June 1340, English victory"]
-      - [Truce of Esplechin, 25 September 1340]
+      - [Siege of Cambrai, "20 September – about 9 October 1339"]
+      - [Burned, "villages in a strip of country some 30 kilometres wide"]
     markers:
       - kind: taken
         side: fra
@@ -96,6 +117,50 @@ steps:
         date: October 1338
         text: French and Genoese raiders landed, sacked the town and burned much of it, one of a series of raids on the English south coast in 1338–1340.
         lonlat: [-1.404, 50.903]
+      - kind: event
+        side: eng
+        name: Antwerp
+        date: July 1338
+        text: Edward landed here and made the town his base. His third son, Lionel, was born here in November.
+        lonlat: [4.4, 51.22]
+      - kind: siege
+        side: fra
+        name: Cambrai
+        date: September–October 1339
+        text: The bishop had let in French soldiers. Edward’s assaults on the gates failed.
+        lonlat: [3.235, 50.176]
+        lp: l
+      - kind: event
+        name: La Capelle
+        date: 23 October 1339
+        text: The two kings’ armies faced each other all day and did not fight.
+        lonlat: [3.91, 49.975]
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[4.4, 51.2], [4.42, 50.93], [3.95, 50.45], [3.52, 50.35], [3.26, 50.2]]
+      - side: eng
+        label: Through the Thiérache
+        phase: 2
+        via: [[3.2, 50.15], [3.17, 49.97], [3.5, 49.86], [3.88, 49.96]]
+      - side: fra
+        label: Philip VI
+        phase: 2
+        via: [[2.93, 49.93], [3.29, 49.85], [3.6, 49.9], [3.82, 49.95]]
+  - title: Sluys and the claim to the throne
+    date: "1340"
+    when: "1340-01-26"
+    borders: "1340-09-25"
+    countries: [fr, gb, be, nl]
+    commanders: [edward-iii]
+    body:
+      - Flanders depended on English wool, but its count was loyal to France. In 1338 the cloth towns, led by Jacob van Artevelde of Ghent, took control of the county and came to terms with Edward. At Ghent on 26 January 1340 Edward took the title King of France, so that the Flemish could support him without breaking their oath to the French crown. On 24 June he attacked the French fleet gathered in the Zwin estuary at Sluys. Its ships, chained together in three lines, were taken one by one; most were captured, both French commanders died, and some 16,000–20,000 men were killed or drowned.
+      - That summer Edward and his allies besieged Tournai, while a Flemish army under Robert of Artois was routed outside Saint-Omer. Tournai held out, Edward ran out of money, and on 25 September 1340 the two kings agreed the Truce of Esplechin. Sluys gave England command of the Channel, but the war had settled nothing.
+    facts:
+      - [Battle of Sluys, "24 June 1340, English victory"]
+      - [Truce of Esplechin, 25 September 1340]
+    markers:
       - kind: event
         side: eng
         name: Ghent
@@ -133,19 +198,75 @@ steps:
         label: Robert of Artois
         phase: 2
         via: [[3.2, 50.95], [2.7, 50.82], [2.29, 50.75]]
-  - title: Crécy and Calais
-    date: 1341–1347
-    when: "1341-04-30"
-    borders: "1347-09-28"
+  - title: The king’s winter in Brittany
+    date: 1341–1343
+    when: "1342-10-06"
+    borders: "1343-01-19"
     countries: [fr, gb]
+    commanders: [edward-iii]
     body:
-      - The truce did not hold for long. In 1341 the death of Duke John III of Brittany without children set off a war of succession there, with France backing Charles of Blois, husband of the duke’s niece, and England backing the duke’s half-brother John of Montfort; it went on, with English garrisons in Brittany, until 1364. In 1345 Henry of Grosmont, Earl of Derby, won back much of the Dordogne and Garonne valleys for Edward and beat a larger French force at Auberoche. The next spring Philip’s son John, Duke of Normandy, besieged Aiguillon on the Garonne.
+      - The truce did not hold for long. In 1341 the death of Duke John III of Brittany without children set off a war of succession there. France backed Charles of Blois, husband of the duke’s niece, and England the duke’s half-brother John of Montfort. When John was taken prisoner, his wife Joanna of Flanders held Hennebont for him until an English fleet came. The war went on, with English garrisons in Brittany, until 1364.
+      - On 6 October 1342 Edward sailed for Brittany himself, was three weeks at sea in bad weather and landed at Brest. He marched to Vannes and tried to storm it on 29 November, but the town held. In a letter to his son he called it the best in Brittany after Nantes. His men plundered the country round it, and small forces rode as far as Nantes, Rennes and Dinan.
+      - In January the French king’s son John came with a larger army, and winter closed in on both. Two cardinals sent by the pope arranged a truce at Malestroit on 19 January 1343. Edward’s ships met storms again on the way home, and he did not reach England until 1 March.
+    facts:
+      - [Assault on Vannes, "29 November 1342, beaten off"]
+      - [Truce of Malestroit, "19 January 1343, for three years"]
+      - [Kept by the English, "garrisons in Brittany, Brest among them"]
+    markers:
+      - kind: event
+        side: eng
+        name: Hennebont
+        date: "1342"
+        text: Joanna of Flanders led the defence of the town against Charles of Blois until Walter Manny’s English ships came up the river.
+        lonlat: [-3.28, 47.805]
+        lp: l
+      - kind: event
+        side: eng
+        name: Brest
+        date: 26 October 1342
+        text: The king came ashore here after three weeks of storms.
+        lonlat: [-4.486, 48.391]
+      - kind: siege
+        side: fra
+        name: Vannes
+        date: November 1342 – January 1343
+        text: Taken and lost four times in one year. By the truce it was given to the pope’s cardinals to keep.
+        lonlat: [-2.76, 47.66]
+        lp: b
+      - kind: treaty
+        name: Malestroit
+        date: 19 January 1343
+        text: The truce was agreed in the priory of the Magdalene, between the two armies.
+        lonlat: [-2.38, 47.81]
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[-4.4, 48.4], [-3.9, 48.25], [-3.3, 48.05], [-2.8, 47.72]]
+      - side: eng
+        label: Raids
+        phase: 2
+        via: [[-2.7, 47.7], [-2.1, 47.95], [-2.0, 48.4]]
+      - side: eng
+        phase: 2
+        via: [[-2.65, 47.65], [-2.1, 47.45], [-1.62, 47.24]]
+      - side: fra
+        label: John of Normandy
+        phase: 3
+        via: [[-0.6, 47.5], [-1.5, 48.0], [-2.2, 47.95]]
+  - title: Crécy
+    date: 1345–1346
+    when: "1346-07-12"
+    borders: "1346-08-26"
+    countries: [fr, gb]
+    commanders: [edward-iii]
+    body:
+      - In 1345 Henry of Grosmont, Earl of Derby, won back much of the Dordogne and Garonne valleys for Edward and beat a larger French force at Auberoche. The next spring Philip’s son John, Duke of Normandy, besieged Aiguillon on the Garonne.
       - On 12 July 1346 Edward landed with some 10,000–15,000 men at Saint-Vaast-la-Hougue in the Cotentin. His army burned and plundered its way across Normandy, stormed and sacked Caen on 26 July and marched up the Seine to within sight of Paris before turning north. With Philip’s army in pursuit it forced the ford of Blanchetaque across the tidal Somme on 24 August. Two days later Edward drew up his army on a slope near Crécy-en-Ponthieu, his men-at-arms on foot and his archers on the flanks.
-      - Late on 26 August the French attacked before they were fully formed. Their Genoese crossbowmen were shot down by English and Welsh longbowmen, and charge after charge of mounted knights broke against the English line until nightfall. By one count more than 1,500 French knights and squires died, among them the blind King John of Bohemia. Edward went on to besiege Calais, which held out for eleven months; Philip came to relieve it but withdrew, and the starving town surrendered on 3 August 1347. Edward expelled most of its people and settled English in their place. A truce followed in September 1347, and the next year the Black Death reached France and England.
+      - Late on 26 August the French attacked before they were fully formed. Their Genoese crossbowmen were shot down by English and Welsh longbowmen, and charge after charge of mounted knights broke against the English line until nightfall. By one count more than 1,500 French knights and squires died, among them the blind King John of Bohemia.
     facts:
       - [Battle of Crécy, "26 August 1346, English victory"]
-      - [Siege of Calais, "4 September 1346 – 3 August 1347"]
-      - [Battle of Neville’s Cross, "17 October 1346, David II of Scotland captured"]
+      - [English army, "about 10,000–15,000 men"]
     markers:
       - kind: event
         side: eng
@@ -172,12 +293,6 @@ steps:
         date: 26 August 1346
         text: Philip VI was wounded and escaped. The battle showed how effective massed longbowmen could be against mounted knights.
         lonlat: [1.888, 50.256]
-      - kind: siege
-        side: eng
-        name: Calais
-        date: 4 September 1346 – 3 August 1347
-        text: The town held out until starved into surrender. Tradition has six leading burghers offering their lives to save the townspeople, spared at Queen Philippa’s plea; Calais stayed English until 1558.
-        lonlat: [1.853, 50.958]
     arrows:
       - side: eng
         label: Edward III
@@ -187,21 +302,105 @@ steps:
         label: Edward III
         phase: 2
         via: [[2.03, 48.93], [2.08, 49.43], [1.75, 50.16], [1.88, 50.24]]
-      - side: eng
-        label: To Calais
-        phase: 3
-        via: [[1.92, 50.28], [1.72, 50.6], [1.85, 50.93]]
       - side: fra
         label: Philip VI
         phase: 2
         via: [[2.36, 48.94], [2.3, 49.9], [1.84, 50.11], [1.88, 50.24]]
+  - title: The siege of Calais
+    date: 1346–1347
+    when: "1346-09-04"
+    borders: "1347-09-28"
+    countries: [fr, gb]
+    commanders: [edward-iii]
+    view:
+      center: [2.1, 50.62]
+      size: [230, 170]
+    body:
+      - Edward marched on along the coast and on 4 September 1346 sat down before Calais. He could not storm it, for it had double walls and marsh all round, so he built a town of timber outside it with streets and a market, and stayed for eleven months. In Scotland David II kept his alliance with France and marched into England, and on 17 October he was beaten and captured at Neville’s Cross near Durham.
+      - The captain of Calais sent some 1,700 poor men, women and children out of the town so that the food would last. Froissart tells that Edward gave them a meal and a little money and let them pass. Until April French ships still brought in supplies. Then the English built a fort at the harbour mouth, and by June the captain wrote to his king that the food was gone.
+      - Philip came with an army at the end of July 1347, found the ways through the marsh blocked, and withdrew. The town surrendered on 3 August. Edward expelled most of its people and settled English in their place. A truce followed in September 1347, and the next year the Black Death reached France and England.
+    facts:
+      - [Siege of Calais, "4 September 1346 – 3 August 1347"]
+      - [Battle of Neville’s Cross, "17 October 1346, David II of Scotland captured"]
+      - [English rule in Calais, "until 1558"]
+    markers:
+      - kind: siege
+        side: eng
+        name: Calais
+        date: 4 September 1346 – 3 August 1347
+        text: The town held out until starved into surrender. Tradition has six leading burghers offering their lives to save the townspeople, spared at Queen Philippa’s plea; Calais stayed English until 1558.
+        lonlat: [1.853, 50.958]
+      - kind: event
+        side: fra
+        name: Sangatte
+        date: 27 July – 1 August 1347
+        text: Philip’s army camped on the heights here, in sight of the town, and left again without a battle.
+        lonlat: [1.76, 50.935]
+        lp: l
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[1.92, 50.28], [1.72, 50.6], [1.85, 50.93]]
+      - side: fra
+        label: Philip VI
+        phase: 2
+        via: [[2.78, 50.29], [2.4, 50.6], [1.95, 50.82], [1.78, 50.92]]
+  - title: Gold for Calais, and a fight at sea
+    date: 1349–1350
+    when: "1350-01-01"
+    borders: "1350-08-29"
+    countries: [fr, gb]
+    commanders: [edward-iii]
+    body:
+      - Geoffroi de Charny, a French knight known for a book on chivalry, offered Aimeric of Pavia, who commanded a tower of Calais castle, 20,000 écus to let the French in on New Year’s Eve 1349. Aimeric told Edward. The king crossed with his eldest son and about 900 men, in secret, and fought next morning on foot under the banner of Walter Manny, so that the French did not know whom they faced. They had about 5,500 men. Many were drowned in the marsh, and Charny was taken.
+      - Froissart tells that the king fought hand to hand with Eustace de Ribemont, gave the prisoners supper that evening, and put a chaplet of pearls from his own head on Ribemont’s head.
+      - That summer Castilian ships in French pay took English merchantmen in the Channel and threw their crews overboard. On 29 August 1350 Edward attacked them off Winchelsea on their way home from Flanders. His own ship sprang a leak when it rammed a taller one, and he and his men had to climb aboard the enemy before it sank. The English took between 14 and 26 ships and threw the men they found into the sea. Attacks on English shipping went on all the same.
+    facts:
+      - [Fight at Calais, "1 January 1350, English victory"]
+      - [Battle of Winchelsea, "29 August 1350, English victory"]
+      - [English fleet at Winchelsea, "50 ships"]
+    markers:
+      - kind: battle
+        side: eng
+        name: Calais
+        date: 1 January 1350
+        text: The first Frenchmen paid their gold at the gate tower and were seized. The others were attacked at daybreak outside the walls.
+        lonlat: [1.853, 50.958]
+        lp: r
+      - kind: naval
+        side: eng
+        name: Battle of Winchelsea
+        date: 29 August 1350
+        text: People watched from the cliffs. The battle is also called Les Espagnols sur Mer, the Spaniards at sea.
+        lonlat: [0.85, 50.82]
+        lp: b
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[1.36, 51.12], [1.6, 51.05], [1.82, 50.98]]
+      - side: fra
+        label: Charny
+        phase: 1
+        via: [[2.25, 50.75], [2.05, 50.85], [1.88, 50.93]]
+      - side: eng
+        label: Edward III
+        phase: 2
+        via: [[1.4, 51.25], [1.42, 51.08], [1.15, 50.93], [0.92, 50.84]]
+      - side: fra
+        label: Castilian fleet
+        phase: 2
+        via: [[3.2, 51.42], [2.2, 51.15], [1.5, 50.95], [0.95, 50.79]]
   - title: Poitiers and a captive king
     date: 1355–1357
     when: "1355-10-05"
     borders: "1357-03-23"
     countries: [fr, gb]
+    commanders: [edward-iii]
     body:
       - After the plague the war went on in raids, sieges and fights between garrisons, and in 1350 John II succeeded Philip VI. In October 1355 Edward, Prince of Wales, the Black Prince, led an Anglo-Gascon army from Bordeaux on a great raid, a chevauchée, across Languedoc to Narbonne on the Mediterranean. It burned the lower town of Carcassonne and hundreds of villages and returned to Bordeaux in December laden with loot. Such raids were meant to ruin the French king’s lands and revenues, show his subjects he could not protect them and draw him into battle.
+      - Edward III crossed to Calais himself that autumn and marched out on 2 November 1355, burning villages as far as Hesdin. King John was nearby with his army, but the two could not agree where to fight. After some ten days Edward was back in Calais, and then he heard that the Scots had taken the town of Berwick.
       - In August 1356 the prince marched north from Bergerac towards the Loire, while Henry of Grosmont, now Duke of Lancaster, raided Normandy. Finding the Loire crossings held near Tours, the prince turned back south, and King John caught up with him near Poitiers. On 19 September about 6,000 Anglo-Gascons, fighting on foot behind hedges and marshy ground, met an attack by some 14,000–16,000 French. They threw back several assaults; then, as the king’s own division attacked, a small mounted force came round the French rear and the army broke. John and his youngest son Philip were taken, with some 2,000 knights and men-at-arms.
       - The prince took his royal prisoner to Bordeaux, where a two-year truce was agreed in March 1357, and then to London. In France the defeat discredited the nobility and the crown. The king’s son Charles, the dauphin, ruled as lieutenant, facing the Estates-General in Paris, a rival in his cousin Charles II of Navarre, and bands of unemployed soldiers who lived off the countryside.
     facts:
@@ -239,11 +438,21 @@ steps:
         date: 19 September 1356
         text: Fought near Nouaillé, south-east of the city. John II fought on foot until he was surrounded and gave himself up.
         lonlat: [0.403, 46.522]
+      - kind: event
+        side: eng
+        name: Hesdin
+        date: November 1355
+        text: The farthest point of Edward III’s short raid from Calais.
+        lonlat: [2.038, 50.373]
     arrows:
       - side: eng
         label: Black Prince, 1355
         phase: 1
         via: [[-0.4, 44.6], [0.2, 43.6], [1.45, 43.35], [3.0, 43.18]]
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[1.87, 50.93], [2.2, 50.72], [2.06, 50.41]]
       - side: eng
         label: Black Prince, 1356
         phase: 2
@@ -256,19 +465,17 @@ steps:
         label: John II
         phase: 3
         via: [[1.48, 48.45], [1.33, 47.59], [0.85, 46.8], [0.45, 46.54]]
-  - title: The Jacquerie and the Treaty of Brétigny
-    date: 1358–1360
+  - title: The Jacquerie
+    date: "1358"
     when: "1358-02-22"
-    borders: "1360-10-24"
-    countries: [fr, gb]
+    borders: "1358-06-10"
+    countries: [fr]
     body:
       - In Paris Étienne Marcel, provost of the merchants, led the Estates’ demands for reform, and on 22 February 1358 his followers murdered two of the dauphin’s marshals in front of him. The dauphin left the city. In late May the peasants of the Beauvaisis rose against the nobles, whom they blamed for the defeat and for the plundering of the countryside. Bands of rebels, the Jacques, burned manor houses and killed noble families. On 9–10 June the nobles struck back. Charles of Navarre routed the main rebel army near Mello, and knights relieved the fortified market of Meaux; thousands of peasants were killed in the reprisals. Marcel was killed in Paris on 31 July.
-      - In London King John agreed to treaties ceding half his kingdom, but the Estates-General rejected the second of them in May 1359. Edward landed at Calais in October with one of the largest armies of the war and besieged Reims, where he probably meant to be crowned, from December to January. The city held. He moved into Burgundy, whose duke paid him to leave, and then towards Paris, but the dauphin would not fight. On 13 April 1360, near Chartres, a violent hailstorm killed many men and horses in the English army, a day remembered as Black Monday.
-      - At Brétigny near Chartres a treaty was drawn up on 8 May 1360 and ratified at Calais on 24 October. Edward was to give up his claim to the French throne, and John to give up sovereignty over an enlarged Aquitaine, which Edward would hold outright, with Calais, Guînes and Ponthieu. John’s ransom was set at three million gold écus. The two renunciations were put in a separate agreement that was never carried out, which left both kings grounds to reopen the war. John went home, but when a son left as a hostage broke his parole, he returned to captivity in London and died there in 1364.
+      - In London King John agreed to treaties ceding half his kingdom, but the Estates-General rejected the second of them in May 1359. Edward made ready to fetch by force what he had been promised.
     facts:
       - [Jacquerie, "late May – June 1358"]
-      - [Treaty of Brétigny, "8 May 1360, ratified at Calais 24 October 1360"]
-      - [Ransom of John II, three million gold écus]
+      - [Second Treaty of London, "rejected in Paris in May 1359"]
     markers:
       - kind: event
         name: Paris
@@ -285,6 +492,21 @@ steps:
         date: 9 June 1358
         text: Rebels and armed Parisians attacked the market quarter, where the dauphin’s wife and many noblewomen had taken refuge. Knights led by Gaston Fébus and the Captal de Buch drove them off with great slaughter.
         lonlat: [2.888, 48.96]
+  - title: Reims, Black Monday and Brétigny
+    date: 1359–1360
+    when: "1359-10-28"
+    borders: "1360-10-24"
+    countries: [fr, gb]
+    commanders: [edward-iii]
+    body:
+      - Edward landed at Calais on 28 October 1359 with one of the largest armies of the war and a baggage train that carried hand mills and ovens. It rained for weeks. He besieged Reims, where he probably meant to be crowned, from early December until 11 January, and the city held. Among the English taken prisoner on this march was Geoffrey Chaucer, later the poet, and the king paid £16 towards his ransom.
+      - He moved into Burgundy, whose duke bought him off in March for 200,000 gold moutons, and then towards Paris, burning the villages south of the city in Holy Week. The dauphin would not fight. On 13 April 1360, near Chartres, a violent hailstorm killed many men and horses in the English army, a day remembered as Black Monday. Froissart writes that the king turned towards the church of Our Lady of Chartres and vowed to make peace.
+      - At Brétigny near Chartres a treaty was drawn up on 8 May 1360 and ratified at Calais on 24 October. Edward was to give up his claim to the French throne, and John to give up sovereignty over an enlarged Aquitaine, which Edward would hold outright, with Calais, Guînes and Ponthieu. John’s ransom was set at three million gold écus. The two renunciations were put in a separate agreement that was never carried out, which left both kings grounds to reopen the war. John went home, but when a son left as a hostage broke his parole, he returned to captivity in London and died there in 1364.
+    facts:
+      - [Siege of Reims, "early December 1359 – 11 January 1360"]
+      - [Treaty of Brétigny, "8 May 1360, ratified at Calais 24 October 1360"]
+      - [Ransom of John II, three million gold écus]
+    markers:
       - kind: siege
         side: fra
         name: Reims
@@ -301,19 +523,28 @@ steps:
         date: 24 October 1360
         text: The two kings ratified the treaty at Calais, and John was released on payment of the first part of his ransom.
         lonlat: [1.856, 50.948]
+      - kind: treaty
+        side: eng
+        name: Guillon
+        date: 10 March 1360
+        text: Philip of Rouvres, the young Duke of Burgundy, promised the money here, and Edward promised to spare his land for three years.
+        lonlat: [4.09, 47.51]
     arrows:
       - side: eng
         label: Edward III
         phase: 1
-        via: [[1.86, 50.93], [2.3, 50.0], [3.6, 49.4], [4.0, 49.27]]
+        via: [[1.86, 50.93], [2.7, 50.4], [3.3, 49.95], [4.0, 49.3]]
       - side: eng
         label: Edward III
         phase: 2
-        via: [[4.03, 49.24], [4.09, 47.55], [2.9, 48.3], [2.33, 48.78]]
+        via: [[4.05, 49.23], [4.3, 48.8], [3.95, 48.0], [4.07, 47.55]]
+      - side: eng
+        phase: 3
+        via: [[4.02, 47.5], [3.3, 47.75], [2.6, 48.35], [2.25, 48.63]]
       - side: eng
         label: To Chartres
-        phase: 3
-        via: [[2.33, 48.78], [1.9, 48.6], [1.6, 48.44]]
+        phase: 4
+        via: [[2.22, 48.62], [1.9, 48.4], [1.6, 48.42]]
     areas:
       - style: gained
         side: eng
@@ -529,19 +760,17 @@ steps:
         label: Clarence
         phase: 3
         via: [[0.2, 48.0], [0.05, 47.75], [-0.08, 47.56]]
-  - title: Verneuil, Orléans and Reims
+  - title: Verneuil and the siege of Orléans
     date: 1423–1429
     when: "1423-07-31"
-    borders: "1429-07-17"
+    borders: "1429-02-12"
     countries: [fr, gb]
     body:
       - Henry’s brother John, Duke of Bedford, governed Lancastrian France as regent for the infant Henry VI, in alliance with Burgundy. Charles VII, mocked as the “king of Bourges”, held the lands south of the Loire, and Scotland sent him thousands of soldiers. The allies won at Cravant in 1423, and on 17 August 1424 at Verneuil Bedford destroyed a Franco-Scottish army in one of the bloodiest battles of the war; some 6,000 French and Scots were killed, among them the earls of Douglas and Buchan. The English went on to conquer Maine.
-      - In October 1428 the English laid siege to Orléans, which guarded the crossings of the Loire. The Earl of Salisbury was killed by a cannon shot early in the siege, and in February 1429 John Fastolf beat off an attack on a supply convoy at Rouvray, the Battle of the Herrings. In March a peasant girl from Domrémy, Joan of Arc, who said that the voices of saints had sent her to drive out the English and have the dauphin crowned, won over Charles at Chinon. She entered Orléans with a relief convoy on 29 April, the French took the English forts one by one, and on 8 May the English abandoned the siege.
-      - In June the French took Jargeau, Meung and Beaugency, and on 18 June they caught the English army in the open at Patay before its archers could set their stakes; John Talbot was among those captured. Charles then marched through enemy-held Champagne, where Troyes and Châlons opened their gates, and on 17 July 1429 he was crowned in Reims Cathedral, with Joan beside him. An attack on Paris that September failed.
+      - In October 1428 the English laid siege to Orléans, which guarded the crossings of the Loire. The Earl of Salisbury was killed by a cannon shot early in the siege, and in February 1429 John Fastolf beat off an attack on a supply convoy at Rouvray, the Battle of the Herrings. The English had too few men to close the ring of forts round the city, but food grew short, and the citizens offered to hand the city over to the Duke of Burgundy. Bedford refused.
     facts:
       - [Battle of Verneuil, "17 August 1424, English victory"]
       - [Siege of Orléans, "12 October 1428 – 8 May 1429"]
-      - [Coronation of Charles VII, "17 July 1429, Reims"]
     markers:
       - kind: battle
         side: eng
@@ -569,40 +798,7 @@ steps:
         text: Fastolf’s wagons, carrying salt fish for Lent, were drawn up as a fort, and the French and Scots attack on them failed.
         lonlat: [1.733, 48.067]
         lp: t
-      - kind: battle
-        side: fra
-        name: Battle of Patay
-        date: 18 June 1429
-        text: The French vanguard under La Hire and Poton de Xaintrailles charged before the English were ready, and the archers bore most of the losses. Joan was with the main army, behind.
-        lonlat: [1.705, 48.03]
-        lp: b
-      - kind: event
-        side: fra
-        name: Chinon
-        date: March 1429
-        text: Joan met Charles in the castle and convinced him and his theologians, who questioned her at Poitiers, to let her go to Orléans.
-        lonlat: [0.244, 47.168]
-      - kind: event
-        side: fra
-        name: Reims
-        date: 17 July 1429
-        text: Charles was anointed and crowned in the cathedral, the traditional place for French coronations, deep in territory held by his enemies.
-        lonlat: [4.034, 49.254]
-      - kind: held
-        side: eng
-        name: Paris
-        date: 8 September 1429
-        text: An attack on the walls by Charles’s army failed, and Joan was wounded by a crossbow bolt.
-        lonlat: [2.352, 48.857]
     arrows:
-      - side: fra
-        label: Joan of Arc
-        phase: 2
-        via: [[0.24, 47.17], [1.33, 47.59], [1.88, 47.89]]
-      - side: fra
-        label: Charles VII
-        phase: 3
-        via: [[2.63, 47.69], [3.57, 47.8], [4.08, 48.3], [4.03, 49.24]]
       - side: eng
         label: Salisbury
         phase: 1
@@ -612,25 +808,348 @@ steps:
         side: eng
         label: Held for Henry VI, early 1429
         atoms: [FR-14, FR-27, FR-50, FR-61, FR-76, FR-72, FR-53, FR-28, FR-75, FR-77, FR-78, FR-91, FR-92, FR-93, FR-94, FR-95, FR-60, FR-80, FR-02, FR-51, FR-10]
-  - title: Joan’s death, Arras and Paris
-    date: 1430–1436
-    when: "1430-05-23"
-    borders: "1436-04-13"
+  - title: The relief of Orléans
+    date: April–May 1429
+    when: "1429-04-27"
+    borders: "1429-05-08"
     countries: [fr, gb]
+    commanders: [joan-of-arc]
+    view:
+      center: [1.7, 47.76]
+      size: [150, 110]
     body:
-      - On 23 May 1430 Joan was captured by Burgundian troops during a sortie from Compiègne, and John of Luxembourg, in whose hands she was held, sold her to the English. A church court at Rouen, led by Pierre Cauchon, Bishop of Beauvais, tried her for heresy, and she was burned in the city’s market place on 30 May 1431, aged about 19. Henry VI, aged ten, was crowned king of France in Notre-Dame in Paris that December, but the Lancastrian cause was weakening, and Philip the Good was tiring of the alliance.
-      - At a peace congress at Arras in 1435 the English would not give up the claim to the French throne and left. On 21 September, a week after Bedford died at Rouen, Philip made a separate peace with Charles VII, who disowned the murder at Montereau and ceded the towns on the Somme and the counties of Mâcon and Auxerre; Philip was released from homage for life. Risings broke out in Normandy, and the French took Dieppe and Harfleur. On 13 April 1436 the Constable, Arthur de Richemont, entered Paris with Burgundian help after the townspeople rose against the English garrison, which withdrew into the Bastille and was allowed to leave. Philip’s attempt to take Calais that summer failed.
+      - A peasant girl from Domrémy, Joan of Arc, about 17 years old, said that the voices of saints had sent her to drive out the English and have the dauphin crowned. Charles let theologians question her at Poitiers for three weeks and then gave her armour, a standard and a place with the army that took food to Orléans from Blois. She wrote to the English, telling them to go home. She was angry to find that the captains had led her along the south bank, away from the main English forts. On the evening of 29 April she rode into the city.
+      - She was given little say in the captains’ plans. On 4 May she woke to the noise of an attack on the fort of Saint-Loup, rode out, and found it nearly over. On 6 May the French took the fort of the Augustins across the river, and on 7 May they attacked the Tourelles at the head of the bridge. She was among the first at the ladders when a crossbow bolt hit her above the breast. Towards evening Jean of Orléans, called the Bastard, wanted to stop. He testified in 1456 that she asked him to wait, prayed for a short while in a vineyard and came back with her standard, and that the soldiers then took the fort. The English captain William Glasdale and many others drowned when a bridge gave way under them.
+      - On 8 May the English drew up for battle and marched off, and Joan would not have them attacked on a Sunday. At her trial she said that she had carried the standard so as to kill nobody, and that she had never killed anyone. How much the relief owed to her is disputed. The English were few and the captains knew their work, but both sides said afterwards that the change began with her.
     facts:
-      - [Execution of Joan of Arc, "30 May 1431, Rouen"]
-      - [Treaty of Arras, "21 September 1435, Burgundy makes peace with Charles VII"]
-      - [Paris retaken, 13 April 1436]
+      - [Joan in Orléans, "29 April – 9 May 1429"]
+      - [Forts taken, "Saint-Loup 4 May, the Augustins 6 May, the Tourelles 7 May"]
+      - [Her army, "10,000 or 12,000 men, she said at her trial; probably far fewer"]
     markers:
+      - kind: event
+        side: fra
+        name: Blois
+        date: 27 April 1429
+        text: The convoy set out from here. Joan had the soldiers confess and tried to send away the women who followed the army.
+        lonlat: [1.335, 47.587]
+        lp: l
+      - kind: siege
+        side: fra
+        name: Orléans
+        date: 29 April – 8 May 1429
+        text: The storming of the Tourelles, the fort at the bridge, on 7 May decided the siege.
+        lonlat: [1.909, 47.903]
+      - kind: event
+        side: eng
+        name: Meung-sur-Loire
+        date: 8 May 1429
+        text: Part of the English army withdrew here and held the bridge.
+        lonlat: [1.697, 47.825]
+        lp: t
+    arrows:
+      - side: fra
+        label: Joan of Arc
+        phase: 1
+        via: [[1.35, 47.57], [1.65, 47.68], [1.98, 47.82], [2.03, 47.88], [1.93, 47.91]]
+      - side: eng
+        label: English retreat
+        phase: 2
+        via: [[1.88, 47.92], [1.8, 47.9], [1.71, 47.84]]
+    areas:
+      - style: occupied
+        side: eng
+        label: Held for Henry VI, early 1429
+        atoms: [FR-14, FR-27, FR-50, FR-61, FR-76, FR-72, FR-53, FR-28, FR-75, FR-77, FR-78, FR-91, FR-92, FR-93, FR-94, FR-95, FR-60, FR-80, FR-02, FR-51, FR-10]
+  - title: The Loire and Patay
+    date: June 1429
+    when: "1429-06-11"
+    borders: "1429-06-18"
+    countries: [fr, gb]
+    commanders: [joan-of-arc]
+    view:
+      center: [1.85, 47.95]
+      size: [130, 100]
+    body:
+      - Joan wanted to lead Charles to Reims at once. His council first sent an army under the young Duke of Alençon to clear the English from the towns on the Loire, and she went with it. At Jargeau on 12 June she was climbing a ladder with her standard when a stone broke on her helmet and knocked her down. She got up and called the men on. The Earl of Suffolk was taken, and many English prisoners were killed on the way to Orléans.
+      - The French took the bridge at Meung on 15 June and Beaugency on 18 June. The Constable, Arthur de Richemont, who was out of favour with the king, came with his men although Charles had forbidden it, and Alençon thought of leaving. Joan persuaded him to accept the help.
+      - An English army under John Talbot and John Fastolf had come too late. On 18 June the French vanguard caught it near Patay before its archers could set their stakes. More than 2,000 English were killed, most of them archers, and Talbot was captured. The French lost few. Joan rode with the main army and came when the fight was over. Her page testified that she saw a Frenchman beat down an English prisoner, got off her horse, held the dying man’s head and had him confessed.
+    facts:
+      - [Jargeau taken, 12 June 1429]
+      - [Battle of Patay, "18 June 1429, French victory"]
+      - [English killed at Patay, "more than 2,000 of about 5,000"]
+    markers:
+      - kind: taken
+        side: fra
+        name: Jargeau
+        date: 11–12 June 1429
+        text: Stormed on the second day. In the trial Joan said she had told the garrison that they could leave in their doublets with their lives.
+        lonlat: [2.122, 47.867]
+      - kind: taken
+        side: fra
+        name: Meung-sur-Loire
+        date: 15 June 1429
+        text: The French took the bridge and left the castle and the town to the English garrison.
+        lonlat: [1.697, 47.825]
+        lp: t
+      - kind: taken
+        side: fra
+        name: Beaugency
+        date: 16–18 June 1429
+        text: The garrison surrendered at midnight and was allowed to leave.
+        lonlat: [1.633, 47.777]
+        lp: l
+      - kind: battle
+        side: fra
+        name: Battle of Patay
+        date: 18 June 1429
+        text: The French vanguard under La Hire and Poton de Xaintrailles charged before the English were ready, and the archers bore most of the losses. Joan was with the main army, behind.
+        lonlat: [1.705, 48.03]
+        lp: l
+    arrows:
+      - side: fra
+        label: Alençon and Joan
+        phase: 1
+        via: [[1.93, 47.89], [2.03, 47.87], [2.1, 47.865]]
+      - side: fra
+        phase: 2
+        via: [[1.9, 47.88], [1.77, 47.82], [1.65, 47.77]]
+      - side: eng
+        label: Talbot and Fastolf
+        phase: 3
+        via: [[1.8, 48.2], [1.72, 48.0], [1.69, 47.86]]
+      - side: fra
+        phase: 4
+        via: [[1.64, 47.8], [1.63, 47.92], [1.69, 48.01]]
+    areas:
+      - style: occupied
+        side: eng
+        label: Held for Henry VI, early 1429
+        atoms: [FR-14, FR-27, FR-50, FR-61, FR-76, FR-72, FR-53, FR-28, FR-75, FR-77, FR-78, FR-91, FR-92, FR-93, FR-94, FR-95, FR-60, FR-80, FR-02, FR-51, FR-10]
+  - title: The march to Reims
+    date: June–July 1429
+    when: "1429-06-29"
+    borders: "1429-07-17"
+    countries: [fr]
+    commanders: [joan-of-arc]
+    body:
+      - The army gathered at Gien and left on 29 June for Reims, through country that obeyed Henry VI and the Duke of Burgundy. Many in the council thought it reckless. Auxerre stayed shut but sold the army food. Troyes, where the treaty of 1420 had taken Charles’s inheritance away, had a garrison of some 500 men and refused.
+      - After five days before Troyes the soldiers had nothing to eat but beans and ears of corn, and the council talked of turning back. Joan asked for a few days more. She had the ditch filled with wood and guns set in place, and the Bastard of Orléans testified that two or three experienced captains together would not have thought of what she did that night. On 9 July the citizens opened their gates. Châlons did so on 14 July.
+      - On Sunday 17 July 1429 Charles VII was anointed in Reims Cathedral. Joan stood near him with her standard. When her judges asked why, she answered that it had shared the toil, and it was right that it should share the honour. Her father had come to Reims, and that month the king freed her village from taxes at her request.
+    facts:
+      - [Troyes surrendered, 9 July 1429]
+      - [Coronation of Charles VII, "17 July 1429, Reims"]
+    markers:
+      - kind: event
+        side: fra
+        name: Gien
+        date: 29 June 1429
+        text: The army set out from here. Many poorer gentlemen served without pay, as archers.
+        lonlat: [2.63, 47.69]
+        lp: l
+      - kind: event
+        side: bur
+        name: Auxerre
+        date: 1–3 July 1429
+        text: The Burgundian town made a truce, sold food and kept its gates shut.
+        lonlat: [3.573, 47.798]
+        lp: b
+      - kind: taken
+        side: fra
+        name: Troyes
+        date: 5–9 July 1429
+        text: Surrendered without a fight once the guns were in place. The garrison was let go.
+        lonlat: [4.079, 48.3]
+      - kind: event
+        side: fra
+        name: Châlons
+        date: 14 July 1429
+        text: The bishop brought the king the keys. Joan met people from her own village here.
+        lonlat: [4.365, 48.957]
+      - kind: event
+        side: fra
+        name: Reims
+        date: 17 July 1429
+        text: Charles was anointed and crowned in the cathedral, the traditional place for French coronations, deep in territory held by his enemies.
+        lonlat: [4.034, 49.254]
+        lp: l
+    arrows:
+      - side: fra
+        label: Charles VII and Joan
+        phase: 1
+        via: [[2.65, 47.7], [3.1, 47.8], [3.55, 47.81], [3.73, 48.0], [4.06, 48.28]]
+      - side: fra
+        phase: 2
+        via: [[4.1, 48.32], [4.2, 48.65], [4.35, 48.93]]
+      - side: fra
+        phase: 3
+        via: [[4.35, 48.98], [4.25, 49.13], [4.05, 49.24]]
+    areas:
+      - style: occupied
+        side: eng
+        label: Held for Henry VI, early 1429
+        atoms: [FR-14, FR-27, FR-50, FR-61, FR-76, FR-72, FR-53, FR-28, FR-75, FR-77, FR-78, FR-91, FR-92, FR-93, FR-94, FR-95, FR-60, FR-80, FR-02, FR-51, FR-10]
+  - title: Joan before Paris
+    date: August–September 1429
+    when: "1429-08-15"
+    borders: "1429-09-08"
+    countries: [fr, gb]
+    commanders: [joan-of-arc]
+    body:
+      - Joan wanted to go straight on to Paris. Charles moved from town to town in Champagne and Picardy, which opened their gates to him, and meanwhile bargained with the Duke of Burgundy, who promised much and used the time to send soldiers to Paris. In the middle of August the French and the Duke of Bedford’s English stood opposite each other at Montépilloy near Senlis for two days, and neither would attack the other’s stakes and wagons.
+      - On 8 September, the feast of the birth of the Virgin, Joan, Alençon and others attacked the Porte Saint-Honoré. She was testing the depth of the water in the second ditch when a crossbow bolt went through her thigh. She lay there until after dark and would not leave until others carried her away. Next day she wanted to try again, but Charles had the bridge at Saint-Denis taken down and called the army off. It went back to the Loire and was disbanded.
+      - A clerk in Paris wrote in his journal that the attackers had come on a holy day behind “a creature in the form of a woman”. At her trial she said that no voice had told her to attack Paris. The nobles had wanted a show of arms, and she had meant to go further and cross the ditches.
+    facts:
+      - [Attack on Paris, "8 September 1429, beaten off"]
+      - [Paris garrison, "about 3,000 soldiers, and the citizens"]
+    markers:
+      - kind: event
+        name: Montépilloy
+        date: 14–16 August 1429
+        text: Two days of skirmishes and heat. Then Bedford went back to Paris and Charles to Crépy.
+        lonlat: [2.7, 49.21]
+      - kind: taken
+        side: fra
+        name: Compiègne
+        date: 18 August 1429
+        text: The town went over to Charles and stayed on his side.
+        lonlat: [2.823, 49.415]
+        lp: t
+      - kind: event
+        side: fra
+        name: Saint-Denis
+        date: 26 August – 13 September 1429
+        text: Joan left a suit of armour in the abbey, as wounded soldiers did.
+        lonlat: [2.36, 48.936]
+        lp: r
+      - kind: held
+        side: eng
+        name: Paris
+        date: 8 September 1429
+        text: An attack on the walls by Charles’s army failed, and Joan was wounded by a crossbow bolt.
+        lonlat: [2.352, 48.857]
+        lp: l
+    arrows:
+      - side: fra
+        label: Charles VII and Joan
+        phase: 1
+        via: [[4.0, 49.27], [3.35, 49.37], [3.4, 49.05], [2.95, 49.2], [2.75, 49.22]]
+      - side: eng
+        label: Bedford
+        phase: 1
+        via: [[2.4, 48.89], [2.55, 49.08], [2.66, 49.2]]
+      - side: fra
+        phase: 2
+        via: [[2.8, 49.4], [2.58, 49.2], [2.38, 48.95]]
+  - title: Saint-Pierre-le-Moûtier and La Charité
+    date: October–December 1429
+    when: "1429-11-04"
+    borders: "1429-11-04"
+    countries: [fr]
+    commanders: [joan-of-arc]
+    body:
+      - The council parted Joan from Alençon, who wanted to take her to Normandy, and sent her against Perrinet Gressart on the upper Loire, a captain of mercenaries who held La Charité for Burgundy and for himself. She wanted to go to the Paris region. The soldiers, she said at her trial, told her that it was better to go to La Charité first.
+      - Saint-Pierre-le-Moûtier was stormed on about 4 November. Her steward Jean d’Aulon testified that the first attack failed and that he found her before the wall with four or five men. When he asked why she did not retreat, she took off her helmet and said that fifty thousand of her people were with her. Then she called for bundles of wood to fill the ditch, and the town fell.
+      - She had to write to the towns of the region to beg for gunpowder. Her letter to Riom of 9 November bears the oldest signature of hers that survives. The siege of La Charité began late in November and was given up after about a month of cold, without money or food, and the guns were left behind. In December Charles made her and her family noble. She never had an army of the king’s to go with again.
+    facts:
+      - [Saint-Pierre-le-Moûtier, "taken about 4 November 1429"]
+      - [Siege of La Charité, "about a month, given up in December 1429"]
+    markers:
+      - kind: event
+        side: fra
+        name: Bourges
+        date: October 1429
+        text: Joan stayed for three weeks in the house of Marguerite La Touroulde, who testified in 1456 that she gave freely to the poor.
+        lonlat: [2.399, 47.083]
+        lp: l
+      - kind: taken
+        side: fra
+        name: Saint-Pierre-le-Moûtier
+        date: 4 November 1429
+        text: The date is the usual one, but no record of the day survives.
+        lonlat: [3.119, 46.792]
+      - kind: siege
+        side: bur
+        name: La Charité-sur-Loire
+        date: November–December 1429
+        text: Gressart had held the town since 1423 and kept it. It was strong and well supplied.
+        lonlat: [3.02, 47.178]
+    arrows:
+      - side: fra
+        label: Joan and Charles d’Albret
+        phase: 1
+        via: [[2.45, 47.05], [2.75, 46.87], [3.09, 46.79]]
+      - side: fra
+        phase: 2
+        via: [[3.13, 46.83], [3.12, 47.0], [3.04, 47.15]]
+  - title: Joan’s last campaign and Compiègne
+    date: March–May 1430
+    when: "1430-05-23"
+    borders: "1430-05-23"
+    countries: [fr]
+    commanders: [joan-of-arc]
+    body:
+      - The truce with Burgundy ran out at Easter 1430, and the duke set out to take Compiègne, whose people refused to be handed over to him. Joan had left the court at Sully late in March, it seems without a word to the king, with a few hundred men, many of them Italian mercenaries. At Melun in Easter week, she told her judges, her voices said that she would be captured before St John’s Day in June.
+      - At Lagny her men and others beat a band of Burgundian plunderers. She wanted to exchange their captain, Franquet d’Arras, for a Paris innkeeper. The man had died, and she let the bailiff of Senlis try Franquet and behead him. Her judges counted it against her. She said that he had confessed to murder, theft and treason.
+      - In the night to 23 May she rode from Crépy into Compiègne. Towards evening she led a sortie over the bridge against the Burgundian camp at Margny. It drove them back twice. Then more Burgundians and English came from the sides. She stayed with the rearguard, the drawbridge went up, and an archer, a Burgundian chronicler writes, pulled her off her horse by her coat. Whether the captain of the town shut her out on purpose has been argued ever since. Most historians think that he had to save the town. It held out, and in October the siege was lifted.
+    facts:
+      - [Captured, "23 May 1430, before Compiègne"]
+      - [Taken with her, "her brother Pierre and her steward Jean d’Aulon"]
+    markers:
+      - kind: event
+        side: fra
+        name: Melun
+        date: Easter week 1430
+        text: The town had thrown out its Burgundian garrison. Joan said that her voices spoke to her here on the ditches.
+        lonlat: [2.655, 48.54]
+      - kind: battle
+        side: fra
+        name: Lagny-sur-Marne
+        date: April 1430
+        text: Franquet d’Arras and some 300 to 400 men were beaten near the town after a hard fight.
+        lonlat: [2.71, 48.878]
+        lp: l
+      - kind: event
+        side: bur
+        name: Soissons
+        date: 18 May 1430
+        text: The captain kept Joan’s soldiers out and soon afterwards sold the town to the Duke of Burgundy.
+        lonlat: [3.324, 49.381]
       - kind: event
         side: bur
         name: Compiègne
         date: 23 May 1430
         text: Joan was pulled from her horse outside the walls as she covered the retreat of a sortie against the besieging Burgundians.
         lonlat: [2.823, 49.415]
+        lp: t
+    arrows:
+      - side: fra
+        label: Joan of Arc
+        phase: 1
+        via: [[2.4, 47.78], [2.6, 48.2], [2.66, 48.52]]
+      - side: fra
+        phase: 2
+        via: [[2.67, 48.57], [2.72, 48.86]]
+      - side: fra
+        phase: 3
+        via: [[2.72, 48.9], [2.62, 49.2], [2.8, 49.39]]
+      - side: bur
+        label: Philip the Good
+        phase: 3
+        via: [[2.94, 49.93], [3.0, 49.58], [2.84, 49.44]]
+  - title: Joan’s death, Arras and Paris
+    date: 1431–1436
+    when: "1431-01-09"
+    borders: "1436-04-13"
+    countries: [fr, gb]
+    commanders: [joan-of-arc]
+    body:
+      - John of Luxembourg, in whose hands Joan was held, sold her to the English. A church court at Rouen, led by Pierre Cauchon, Bishop of Beauvais, tried her for heresy, and she was burned in the city’s market place on 30 May 1431, aged about 19. Henry VI, aged ten, was crowned king of France in Notre-Dame in Paris that December, but the Lancastrian cause was weakening, and Philip the Good was tiring of the alliance.
+      - At a peace congress at Arras in 1435 the English would not give up the claim to the French throne and left. On 21 September, a week after Bedford died at Rouen, Philip made a separate peace with Charles VII, who disowned the murder at Montereau and ceded the towns on the Somme and the counties of Mâcon and Auxerre; Philip was released from homage for life. Risings broke out in Normandy, and the French took Dieppe and Harfleur. On 13 April 1436 the Constable, Arthur de Richemont, entered Paris with Burgundian help after the townspeople rose against the English garrison, which withdrew into the Bastille and was allowed to leave. Philip’s attempt to take Calais that summer failed.
+    facts:
+      - [Execution of Joan of Arc, "30 May 1431, Rouen"]
+      - [Treaty of Arras, "21 September 1435, Burgundy makes peace with Charles VII"]
+      - [Paris retaken, 13 April 1436]
+    markers:
       - kind: event
         side: eng
         name: Rouen
