@@ -761,6 +761,11 @@ export const CITIES = [
     id: 'abydos', lat: 26.205, lon: 31.945, reach: 13_000,
     home: { lat: 26.1862, lon: 31.9165, height: 1_500, tilt: 60, heading: 235 },
   },
+  {
+    // From over the mouth of the Vieux-Port, between its two forts, up the harbour to the Canebière, with the hill of the Garde on the right.
+    id: 'marseille', lat: 43.295, lon: 5.376, reach: 13_000,
+    home: { lat: 43.2952, lon: 5.3700, height: 1_700, tilt: 62, heading: 95 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

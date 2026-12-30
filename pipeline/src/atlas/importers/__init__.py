@@ -236,6 +236,9 @@ from atlas.importers import (
     osm_chugoku,
     osm_kyushu,
     osm_talas,
+    osm_provence,
+    ign_ground_marseille,
+    bd_topo_marseille,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -263,6 +266,9 @@ DOWNLOADS = {
     ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
     ghsl_height.SOURCE_ID: ghsl_height.DOWNLOADS,
     ice7g_na.SOURCE_ID: ice7g_na.DOWNLOADS,
+    osm_provence.SOURCE_ID: osm_provence.DOWNLOADS,
+    ign_ground_marseille.SOURCE_ID: ign_ground_marseille.DOWNLOADS,
+    bd_topo_marseille.SOURCE_ID: bd_topo_marseille.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
     ign_ground_lyon.SOURCE_ID: ign_ground_lyon.DOWNLOADS,
     bd_topo_lyon.SOURCE_ID: bd_topo_lyon.DOWNLOADS,

@@ -1045,3 +1045,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The zips are packed anew at each download, so their checksums differ though the heights inside are the same. The lock holds those of the first download. A square that answers 404 can be there a minute later: run the fetch again.
 - The service that cuts out areas (WCS) answers 429 after a few requests.
 - Between surveys of different years a new building can be missing. Lead roofs, water and glass often have no height.
+
+### ign-bd-topo-marseille-2026
+
+- IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
+- `date_d_apparition` is what an owner told the tax office. Before 1914 most years are round, and a third of the buildings have none. North of the Vieux-Port some houses of the 1950s have the years of the quarter that was blown up in 1943.
+- Leave out greenhouses (`Serre`) and outbuildings (`Annexe`) by `nature` and `usage_1`. The heights are of the eaves.
+
+### ign-rge-alti-marseille
+
+- As `ign-rge-alti-paris`, every 10 metres. The sea has the height 0 or no data.
+
+### openstreetmap-provence-2026
+
+- Geofabrik's extract of Provence-Alpes-Côte d'Azur as it was on 1 January 2026. The sea is only the coastline, not an area. The buildings come from the cadastre and few have a year, so the houses are taken from BD TOPO.

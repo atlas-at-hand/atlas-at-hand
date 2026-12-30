@@ -1901,3 +1901,15 @@ changed. The years of many of today's houses come from GHS-BUILT-S R2023A
 landmarks and outlines in `content/oxford/` are the atlas's own, under CC BY-SA
 4.0. They follow the descriptions of the Victoria County History of Oxfordshire,
 whose maps are not copied.
+
+The houses, streets, coast, walls and trees of Marseille (`marseille/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. Today's houses with their heights and years come from BD TOPO,
+and the heights of the ground from RGE ALTI, both by IGN, the French national
+institute of geographic and forest information, as served in December 2026,
+under the Licence Ouverte 2.0
+(https://www.etalab.gouv.fr/licence-ouverte-open-licence/), changed. The years of
+some houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/marseille/` are the atlas's own, written from the articles of the French
+and the English Wikipedia (CC BY-SA 4.0) that each landmark names.

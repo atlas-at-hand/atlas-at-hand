@@ -488,6 +488,7 @@ const en = {
   'cityEnterText.abydos': 'See Abydos in Upper Egypt through 6,000 years, up close: the tombs of the first kings, the town and temple of Osiris, the chapels of the pilgrims, the temples of Seti I and Ramesses II, and the villages on the ruins today.',
   'cityEnterText.calakmul': 'See Calakmul grow around one of the largest pyramids of the Maya, become the seat of the snake kings who beat Tikal and were beaten by it, and go back to the forest, up close.',
   'cityEnterText.oxford': 'See Oxford grow from a ford for oxen into a walled town, a university of halls and colleges, a king\'s capital in war and a city of car makers, up close.',
+  'cityEnterText.marseille': 'See Marseille grow from the harbour of the Greeks who founded Massalia about 600 BCE into the port of the galleys, the docks of the 19th century and the city of today, while the sea draws back from its old shore, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

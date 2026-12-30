@@ -43,6 +43,7 @@ import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, m
 import { aperture, dougong, helix, jinmao, pearl } from './shanghai';
 import { calatrava, catalana, collserola, gaudi, sagrada, vela } from './barcelona';
 import { gull, hangers, junk, knoll, pans, prisms } from './hongkong';
+import { marseillais } from './marseille';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { kushite, meroitic } from './meroe';
@@ -652,6 +653,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'krahnen': return krahnen(out, shape);
     case 'quad': return quad(out, shape, landmark);
     case 'camera': return camera(out, shape);
+    case 'marseillais': return marseillais(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

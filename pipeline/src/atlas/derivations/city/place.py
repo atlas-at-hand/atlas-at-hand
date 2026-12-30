@@ -700,6 +700,11 @@ CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0
 # meadows lie 55 to 58 m up, the gravel under the town 60 to 65, and the hills around reach 165. The story begins with the ford.
 OXFORD = City("oxford", 51.7560, -1.2680, first=700, base=60.0)
 
+# On the water of the Vieux-Port, so that the Greek town, Saint-Victor, the hill of the Garde, the Canebière and La Joliette lie on the
+# finer ground in the middle, and If, Frioul, L'Estaque, Mazargues, the Unité d'habitation and the first calanques on the rest. The
+# airport at Marignane and Aubagne lie beyond. The story begins with the Greeks, about 600 BCE.
+MARSEILLE = City("marseille", 43.2950, 5.3760, first=-599)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
