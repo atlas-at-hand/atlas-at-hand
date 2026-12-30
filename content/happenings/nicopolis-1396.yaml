@@ -1,0 +1,462 @@
+id: nicopolis-1396
+name: "Battle of Nicopolis"
+kind: battle
+summary: >-
+  Knights from France and Burgundy have crossed Europe to drive back the Ottomans. They besiege a town on the Danube with King Sigismund of Hungary, and insist on charging first when Sultan Bayezid arrives. A boy of sixteen who was there has told what came after.
+checked: false
+war: crusade-of-nicopolis
+step: 2
+start: "1396-09-12T09:00"
+end: "1396-09-27T12:00"
+view: { center: [24.9080, 43.6780], size_km: [8.5, 7.0] }
+sides:
+  - { id: crusade, name: "Crusaders from France and Burgundy", ink: blue, polities: [france, burgundy] }
+  - { id: hungary, name: "King Sigismund and his allies", ink: olive, polities: [hungary, wallachia, malta, venice] }
+  - { id: ottoman, name: "Sultan Bayezid and his vassals", ink: teal, polities: [ottoman, serbia] }
+  - { id: people, name: "Prisoners and hostages", ink: slate }
+units:
+  - id: garrison
+    side: ottoman
+    name: "Garrison of Nicopolis"
+    short: "Garrison"
+    type: infantry
+    commander: dogan
+    track:
+      - { t: "1396-09-12T09:00", at: [24.8915, 43.7030], facing: 180, frontage_m: 250, depth_m: 180, state: formed }
+      - { t: "1396-09-27T12:00", at: [24.8915, 43.7030], facing: 180, frontage_m: 250, depth_m: 180, state: formed }
+  - id: fleet
+    side: hungary
+    name: "Ships on the Danube"
+    short: "Ships"
+    type: galley
+    track:
+      - { t: "1396-09-12T09:00", at: [24.9000, 43.7125], facing: 80, state: formed }
+      - { t: "1396-09-25T14:55", at: [24.9000, 43.7125], facing: 80, state: moving, note: "They push off, overfull. Whoever clings to the sides is beaten on the hands until he lets go (Schiltberger)." }
+      - { t: "1396-09-25T16:30", at: [24.9560, 43.7225], state: gone }
+  - id: french-vanguard
+    side: crusade
+    name: "French vanguard"
+    short: "Vanguard"
+    type: cavalry
+    commander: eu
+    track:
+      - { t: "1396-09-12T09:00", at: [24.8760, 43.6940], facing: 60, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1396-09-25T08:30", at: [24.8760, 43.6940], facing: 60, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1396-09-25T09:20", at: [24.8850, 43.6740], facing: 90, frontage_m: 300, depth_m: 250, state: moving }
+      - { t: "1396-09-25T09:50", at: [24.9130, 43.6765], facing: 175, frontage_m: 700, depth_m: 120, state: formed }
+      - { t: "1396-09-25T10:10", at: [24.9130, 43.6765], facing: 175, frontage_m: 700, depth_m: 120, state: moving, note: "They ride off without waiting for the king's men." }
+      - { t: "1396-09-25T10:25", at: [24.9140, 43.6680], facing: 175, frontage_m: 700, depth_m: 120, state: engaged }
+      - { t: "1396-09-25T10:45", at: [24.9145, 43.6612], facing: 175, frontage_m: 700, depth_m: 120, state: engaged, note: "Horses run onto the stakes. Riders get down and pull the stakes out under a rain of arrows." }
+      - { t: "1396-09-25T11:20", at: [24.9150, 43.6572], facing: 175, frontage_m: 600, depth_m: 140, state: engaged }
+      - { t: "1396-09-25T11:50", at: [24.9165, 43.6475], facing: 175, frontage_m: 550, depth_m: 150, state: engaged }
+      - { t: "1396-09-25T12:35", at: [24.9165, 43.6480], facing: 175, frontage_m: 450, depth_m: 150, state: destroyed }
+  - id: french-main
+    side: crusade
+    name: "Main body, French and Burgundians"
+    short: "Nevers"
+    type: cavalry
+    commander: nevers
+    track:
+      - { t: "1396-09-12T09:00", at: [24.8730, 43.6900], facing: 60, frontage_m: 450, depth_m: 300, state: formed }
+      - { t: "1396-09-25T08:40", at: [24.8730, 43.6900], facing: 60, frontage_m: 450, depth_m: 300, state: moving }
+      - { t: "1396-09-25T09:30", at: [24.8850, 43.6730], facing: 90, frontage_m: 350, depth_m: 300, state: moving }
+      - { t: "1396-09-25T10:00", at: [24.9125, 43.6790], facing: 175, frontage_m: 800, depth_m: 150, state: formed }
+      - { t: "1396-09-25T10:15", at: [24.9125, 43.6790], facing: 175, frontage_m: 800, depth_m: 150, state: moving }
+      - { t: "1396-09-25T10:50", at: [24.9140, 43.6640], facing: 175, frontage_m: 750, depth_m: 150, state: engaged }
+      - { t: "1396-09-25T11:25", at: [24.9145, 43.6598], facing: 175, frontage_m: 650, depth_m: 180, state: engaged }
+      - { t: "1396-09-25T11:55", at: [24.9160, 43.6500], facing: 175, frontage_m: 600, depth_m: 180, state: engaged }
+      - { t: "1396-09-25T12:45", at: [24.9155, 43.6510], facing: 175, frontage_m: 450, depth_m: 180, state: captured, note: "Those who still live give themselves up." }
+      - { t: "1396-09-25T14:30", at: [24.9155, 43.6510], state: gone }
+  - id: sigismund-men
+    side: hungary
+    name: "Sigismund's men, Germans and Hospitallers"
+    short: "Sigismund"
+    type: cavalry
+    commander: sigismund
+    track:
+      - { t: "1396-09-12T09:00", at: [24.9110, 43.6950], facing: 330, frontage_m: 500, depth_m: 350, state: formed }
+      - { t: "1396-09-25T09:20", at: [24.9110, 43.6950], facing: 170, frontage_m: 500, depth_m: 350, state: moving }
+      - { t: "1396-09-25T10:20", at: [24.9120, 43.6845], facing: 175, frontage_m: 900, depth_m: 200, state: formed }
+      - { t: "1396-09-25T12:10", at: [24.9120, 43.6845], facing: 175, frontage_m: 900, depth_m: 200, state: moving }
+      - { t: "1396-09-25T12:35", at: [24.9130, 43.6715], facing: 175, frontage_m: 900, depth_m: 200, state: engaged }
+      - { t: "1396-09-25T13:05", at: [24.9135, 43.6680], facing: 175, frontage_m: 850, depth_m: 200, state: engaged }
+      - { t: "1396-09-25T13:35", at: [24.9135, 43.6690], facing: 150, frontage_m: 700, depth_m: 220, state: engaged }
+      - { t: "1396-09-25T13:50", at: [24.9130, 43.6720], facing: 350, frontage_m: 600, depth_m: 300, state: routed, note: "The king's banner is down. Everybody makes for the river." }
+      - { t: "1396-09-25T14:25", at: [24.9100, 43.6960], facing: 350, frontage_m: 400, depth_m: 400, state: routed }
+      - { t: "1396-09-25T14:50", at: [24.9080, 43.7082], facing: 350, frontage_m: 500, depth_m: 150, state: routed, note: "Many are killed on the hill on their way down, and many drown (Schiltberger)." }
+      - { t: "1396-09-25T16:00", at: [24.9080, 43.7082], state: gone }
+  - id: transylvanians
+    side: hungary
+    name: "Transylvanians"
+    type: cavalry
+    commander: laczkovits
+    track:
+      - { t: "1396-09-12T09:00", at: [24.9270, 43.6990], facing: 300, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1396-09-25T09:20", at: [24.9270, 43.6990], facing: 170, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1396-09-25T10:20", at: [24.9020, 43.6835], facing: 175, frontage_m: 500, depth_m: 150, state: formed }
+      - { t: "1396-09-25T12:05", at: [24.9020, 43.6835], facing: 175, frontage_m: 500, depth_m: 150, state: moving, note: "They give the day up for lost and ride away." }
+      - { t: "1396-09-25T13:10", at: [24.9330, 43.7050], facing: 30, frontage_m: 350, depth_m: 200, state: moving }
+      - { t: "1396-09-25T13:40", at: [24.9440, 43.7100], state: gone }
+  - id: wallachians
+    side: hungary
+    name: "Wallachians"
+    type: cavalry
+    commander: mircea
+    track:
+      - { t: "1396-09-12T09:00", at: [24.9330, 43.6930], facing: 300, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1396-09-25T09:20", at: [24.9330, 43.6930], facing: 170, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1396-09-25T10:20", at: [24.9240, 43.6840], facing: 175, frontage_m: 500, depth_m: 150, state: formed }
+      - { t: "1396-09-25T12:05", at: [24.9240, 43.6840], facing: 175, frontage_m: 500, depth_m: 150, state: moving }
+      - { t: "1396-09-25T13:00", at: [24.9390, 43.7040], facing: 30, frontage_m: 350, depth_m: 200, state: moving }
+      - { t: "1396-09-25T13:30", at: [24.9480, 43.7095], state: gone }
+    later: "On their way home through Wallachia they left nothing to eat for those who came behind them."
+  - id: akinji
+    side: ottoman
+    name: "Light horsemen"
+    type: cavalry
+    track:
+      - { t: "1396-09-25T08:30", at: [24.9170, 43.6560], facing: 355, frontage_m: 900, depth_m: 120, state: formed }
+      - { t: "1396-09-25T10:00", at: [24.9145, 43.6660], facing: 355, frontage_m: 1100, depth_m: 100, state: formed }
+      - { t: "1396-09-25T10:28", at: [24.9145, 43.6655], facing: 355, frontage_m: 1100, depth_m: 100, state: routed, note: "They give way to both sides. Behind them the stakes come into view." }
+      - { t: "1396-09-25T10:45", at: [24.9320, 43.6580], facing: 355, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "1396-09-25T12:00", at: [24.9320, 43.6580], facing: 355, frontage_m: 400, depth_m: 250, state: moving }
+      - { t: "1396-09-25T13:00", at: [24.9260, 43.6720], facing: 300, frontage_m: 500, depth_m: 200, state: engaged }
+      - { t: "1396-09-25T14:40", at: [24.9140, 43.7000], facing: 340, frontage_m: 500, depth_m: 200, state: engaged }
+      - { t: "1396-09-25T18:00", at: [24.9250, 43.6950], facing: 340, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "1396-09-27T12:00", at: [24.9250, 43.6950], facing: 340, frontage_m: 400, depth_m: 250, state: formed }
+  - id: foot
+    side: ottoman
+    name: "Foot soldiers with bows"
+    short: "Foot"
+    type: infantry
+    strength: 12000
+    track:
+      - { t: "1396-09-25T08:30", at: [24.9145, 43.6578], facing: 355, frontage_m: 1300, depth_m: 150, state: formed }
+      - { t: "1396-09-25T10:35", at: [24.9145, 43.6578], facing: 355, frontage_m: 1300, depth_m: 150, state: engaged }
+      - { t: "1396-09-25T11:20", at: [24.9080, 43.6560], facing: 355, frontage_m: 900, depth_m: 200, state: routed }
+      - { t: "1396-09-25T11:50", at: [24.9040, 43.6580], facing: 355, frontage_m: 700, depth_m: 200, state: formed }
+      - { t: "1396-09-25T12:15", at: [24.9040, 43.6580], facing: 355, frontage_m: 700, depth_m: 200, state: moving }
+      - { t: "1396-09-25T12:35", at: [24.9120, 43.6675], facing: 355, frontage_m: 850, depth_m: 150, state: engaged }
+      - { t: "1396-09-25T13:05", at: [24.9120, 43.6665], facing: 355, frontage_m: 800, depth_m: 150, state: destroyed, note: "'They were all trampled upon and destroyed', writes Schiltberger, who puts their number at 12,000." }
+  - id: sipahis
+    side: ottoman
+    name: "Heavy horsemen, the sipahis"
+    short: "Sipahis"
+    type: cavalry
+    track:
+      - { t: "1396-09-25T08:30", at: [24.9175, 43.6375], facing: 355, frontage_m: 1300, depth_m: 250, state: formed, note: "They wait behind the crest, where the crusaders cannot see them." }
+      - { t: "1396-09-25T11:45", at: [24.9175, 43.6375], facing: 355, frontage_m: 1300, depth_m: 250, state: moving }
+      - { t: "1396-09-25T11:55", at: [24.9170, 43.6445], facing: 355, frontage_m: 1300, depth_m: 200, state: engaged }
+      - { t: "1396-09-25T12:45", at: [24.9165, 43.6460], facing: 355, frontage_m: 1200, depth_m: 200, state: moving }
+      - { t: "1396-09-25T13:15", at: [24.9145, 43.6635], facing: 355, frontage_m: 1100, depth_m: 200, state: engaged }
+      - { t: "1396-09-25T13:50", at: [24.9140, 43.6680], facing: 355, frontage_m: 1000, depth_m: 200, state: moving }
+      - { t: "1396-09-25T14:40", at: [24.9080, 43.6980], facing: 355, frontage_m: 700, depth_m: 200, state: engaged }
+      - { t: "1396-09-25T18:00", at: [24.9120, 43.6830], facing: 355, frontage_m: 700, depth_m: 250, state: formed }
+      - { t: "1396-09-27T12:00", at: [24.9120, 43.6830], facing: 355, frontage_m: 700, depth_m: 250, state: formed }
+  - id: serbs
+    side: ottoman
+    name: "Serbian knights of Stefan Lazarević"
+    short: "Serbs"
+    type: cavalry
+    strength: 1500
+    commander: stefan
+    track:
+      - { t: "1396-09-25T08:30", at: [24.9330, 43.6410], facing: 340, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "1396-09-25T13:00", at: [24.9330, 43.6410], facing: 340, frontage_m: 400, depth_m: 150, state: moving }
+      - { t: "1396-09-25T13:30", at: [24.9205, 43.6675], facing: 300, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: "1396-09-25T14:10", at: [24.9190, 43.6750], facing: 340, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "1396-09-27T12:00", at: [24.9190, 43.6750], facing: 340, frontage_m: 400, depth_m: 150, state: formed }
+  - id: hostages
+    side: people
+    name: "Hostages from Rahovo"
+    short: "Hostages"
+    type: crowd
+    strength: 1000
+    track:
+      - { t: "1396-09-12T09:00", at: [24.8690, 43.6960], frontage_m: 220, depth_m: 130, state: captured }
+      - { t: "1396-09-24T19:00", at: [24.8690, 43.6960], frontage_m: 220, depth_m: 130, state: destroyed, note: "The crusaders kill them all." }
+      - { t: "1396-09-25T08:00", at: [24.8690, 43.6960], state: gone }
+  - id: prisoners
+    side: people
+    name: "Captured crusaders"
+    short: "Prisoners"
+    type: crowd
+    strength: 3000
+    track:
+      - { t: "1396-09-25T17:00", at: [24.9190, 43.6900], frontage_m: 350, depth_m: 150, state: captured }
+      - { t: "1396-09-26T07:00", at: [24.9190, 43.6900], frontage_m: 350, depth_m: 150, state: captured, note: "They are led before the sultan, two, three and five on one rope." }
+      - { t: "1396-09-26T08:00", at: [24.9060, 43.6880], frontage_m: 350, depth_m: 150, state: captured }
+      - { t: "1396-09-26T18:00", at: [24.9060, 43.6880], frontage_m: 250, depth_m: 120, state: captured }
+      - { t: "1396-09-27T12:00", at: [24.9060, 43.6880], frontage_m: 250, depth_m: 120, state: captured }
+people:
+  - id: sigismund
+    name: "Sigismund"
+    role: "King of Hungary, 28 years old. He has asked all Christendom for help."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: sigismund-men }
+      - { t: "1396-09-25T13:50", with: sigismund-men }
+      - { t: "1396-09-25T14:35", at: [24.8990, 43.7092] }
+      - { t: "1396-09-25T14:45", with: fleet }
+    events:
+      - { t: "1396-09-25T09:00", kind: command, text: "He asks the French to wait two hours, until his scouts know more." }
+      - { t: "1396-09-25T14:35", kind: action, text: "Friends bring him to a boat. 'We lost the day by the pride and vanity of these French', he says to the master of the Hospitallers (Froissart)." }
+      - { t: "1396-09-25T16:30", kind: leaves }
+    later: "He sailed by Constantinople and came home by sea. He became emperor in 1433."
+  - id: nevers
+    name: "John of Nevers"
+    role: "Heir of Burgundy and head of the French crusade, 25 years old."
+    side: crusade
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: french-main }
+      - { t: "1396-09-25T12:45", with: french-main }
+      - { t: "1396-09-25T17:00", at: [24.9100, 43.6872] }
+      - { t: "1396-09-27T12:00", at: [24.9100, 43.6872] }
+    events:
+      - { t: "1396-09-25T12:45", kind: captured, text: "His bodyguard lie down on the ground and beg for his life." }
+      - { t: "1396-09-26T08:30", kind: action, text: "He asks the sultan to spare men whom he names. Twelve lords of his country are set aside." }
+    later: "Ransomed in 1397. He became duke of Burgundy, called the Fearless."
+  - id: eu
+    name: "Philip of Artois"
+    role: "Count of Eu and constable of France, the highest officer of its army."
+    side: crusade
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: french-vanguard }
+      - { t: "1396-09-25T12:35", with: french-vanguard }
+      - { t: "1396-09-25T17:00", at: [24.9103, 43.6870] }
+      - { t: "1396-09-27T12:00", at: [24.9103, 43.6870] }
+    events:
+      - { t: "1396-09-24T15:00", kind: action, text: "'To take up the rear is to dishonour us', he says, and claims the first place." }
+      - { t: "1396-09-25T12:35", kind: captured, text: "Taken prisoner." }
+    later: "He died in captivity in June 1397, before the ransom was paid."
+  - id: coucy
+    name: "Enguerrand of Coucy"
+    role: "The most experienced of the French lords."
+    side: crusade
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: french-main }
+      - { t: "1396-09-25T12:45", with: french-main }
+      - { t: "1396-09-25T17:00", at: [24.9097, 43.6871] }
+      - { t: "1396-09-27T12:00", at: [24.9097, 43.6871] }
+    events:
+      - { t: "1396-09-25T11:25", kind: action, text: "He and Vienne want to stop, rest and wait for the king." }
+      - { t: "1396-09-25T12:45", kind: captured, text: "Taken prisoner." }
+    later: "He died in captivity in February 1397."
+  - id: vienne
+    name: "Jean de Vienne"
+    role: "Admiral of France. As the oldest knight he carries the banner."
+    side: crusade
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: french-vanguard }
+      - { t: "1396-09-25T12:25", with: french-vanguard }
+    events:
+      - { t: "1396-09-25T12:25", kind: killed, text: "Killed after many wounds, while he calls his countrymen together again." }
+  - id: mircea
+    name: "Mircea"
+    role: "Prince of Wallachia, north of the Danube. He has fought the sultan before."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: wallachians }
+      - { t: "1396-09-25T13:30", with: wallachians }
+    events:
+      - { t: "1396-09-25T08:00", kind: action, text: "He comes back from scouting with a thousand men. He has seen twenty banners (Schiltberger)." }
+      - { t: "1396-09-25T13:30", kind: leaves }
+    later: "He beat back Ottoman armies in 1397 and in 1400."
+  - id: laczkovits
+    name: "Stephen Laczkovits"
+    role: "Leads the men of Transylvania."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: transylvanians }
+      - { t: "1396-09-25T13:40", with: transylvanians }
+    events:
+      - { t: "1396-09-25T13:40", kind: leaves }
+  - id: bayezid
+    name: "Bayezid I"
+    role: "Ottoman sultan since the death of his father on the field of Kosovo in 1389. He is called the Thunderbolt."
+    side: ottoman
+    mounted: true
+    track:
+      - { t: "1396-09-25T08:30", at: [24.9165, 43.6350] }
+      - { t: "1396-09-25T12:50", at: [24.9165, 43.6350] }
+      - { t: "1396-09-25T13:15", at: [24.9150, 43.6590] }
+      - { t: "1396-09-25T14:30", at: [24.9150, 43.6590] }
+      - { t: "1396-09-25T16:30", at: [24.9130, 43.6900] }
+      - { t: "1396-09-25T17:30", at: [24.9140, 43.6620] }
+      - { t: "1396-09-26T07:00", at: [24.9075, 43.6865] }
+      - { t: "1396-09-27T12:00", at: [24.9075, 43.6865] }
+    events:
+      - { t: "1396-09-25T17:30", kind: action, text: "He walks over the field, sees how many of his men are dead, and swears that he will avenge them (Schiltberger)." }
+      - { t: "1396-09-26T16:30", kind: command, text: "His counsellors kneel and beg him to stop, for the sake of God. He stops (Schiltberger)." }
+    later: "Timur defeated him at Ankara in 1402 and took him prisoner."
+  - id: stefan
+    name: "Stefan Lazarević"
+    role: "Prince of Serbia, still very young. His father Lazar died at Kosovo fighting Bayezid's father. Now he serves Bayezid."
+    side: ottoman
+    mounted: true
+    track:
+      - { t: "1396-09-25T08:30", with: serbs }
+      - { t: "1396-09-27T12:00", with: serbs }
+    events:
+      - { t: "1396-09-25T13:30", kind: action, text: "He rides at the king's banner and throws it down (Schiltberger)." }
+  - id: dogan
+    name: "Doğan Bey"
+    role: "Holds Nicopolis for the sultan."
+    side: ottoman
+    track:
+      - { t: "1396-09-12T09:00", with: garrison }
+      - { t: "1396-09-27T12:00", with: garrison }
+  - id: schiltberger
+    name: "Hans Schiltberger"
+    role: "A boy from near Munich, 'scarcely sixteen'. He is runner to the knight Lienhart Richartinger."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: sigismund-men }
+      - { t: "1396-09-25T14:25", with: sigismund-men }
+      - { t: "1396-09-25T17:00", with: prisoners }
+      - { t: "1396-09-26T10:00", at: [24.9040, 43.6865] }
+      - { t: "1396-09-27T12:00", at: [24.9040, 43.6865] }
+    events:
+      - { t: "1396-09-25T12:50", kind: action, text: "A shot kills his lord's horse. He gives him his own, and catches one that belonged to the Turks." }
+      - { t: "1396-09-25T14:25", kind: captured, text: "He does not reach the river, and is taken prisoner." }
+      - { t: "1396-09-26T10:00", kind: action, text: "When it is his turn to die, the sultan's son sees him. He is led away to the other boys." }
+    later: "He served Bayezid, then Timur and Timur's heirs, and saw much of Asia. He came home in 1427 and had his story written down."
+  - id: richartinger
+    name: "Lienhart Richartinger"
+    role: "A Bavarian knight, and Schiltberger's lord."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1396-09-12T09:00", with: sigismund-men }
+      - { t: "1396-09-25T13:50", with: sigismund-men }
+    events:
+      - { t: "1396-09-25T13:50", kind: killed, text: "Killed in the fight, some time after the boy gave him his horse." }
+  - id: greiff
+    name: "Hans Greiff"
+    role: "A nobleman from Bavaria."
+    side: hungary
+    track:
+      - { t: "1396-09-25T17:00", with: prisoners }
+      - { t: "1396-09-26T11:00", at: [24.9068, 43.6872] }
+    events:
+      - { t: "1396-09-26T11:00", kind: killed, text: "'Stand firm', he calls to those who wait to die. Then he kneels, and is beheaded with four others on the same rope (Schiltberger)." }
+places:
+  - { name: "Camp of the French", at: [24.8740, 43.6930], text: "Where the camps lay is a guess." }
+  - { name: "Crest", at: [24.9170, 43.6440], text: "The French climb to it and find the sultan's best horsemen." }
+moments:
+  - t: "1396-09-12T10:00"
+    title: "A town on a cliff"
+    body:
+      - "An army from half of Europe reaches Nicopolis. The Ottomans took this town three years ago. It has strong walls above and below a cliff on the Danube, and a commander, Doğan Bey, who is sure that his sultan will come. The crusaders have brought no siege machines. So they surround the town, close the river with ships, and wait for hunger to do the work."
+      - "King Sigismund of Hungary has called them, because the Ottomans now stand at his border. The French and Burgundians came by way of Vienna and Buda, with many feasts on the road. They mean to go on to Constantinople, and then to Jerusalem."
+    facts: [["Each side", "perhaps 15,000 to 20,000 men, or fewer (modern estimates)"], ["Schiltberger's count", "16,000 Christians, 200,000 Turks"]]
+    doubt: "Schiltberger, a young servant in the army, says that the siege lasted sixteen days. Others make it two weeks."
+    view: { center: [24.8990, 43.7030], size_km: [6.0, 4.2] }
+  - t: "1396-09-20T12:00"
+    title: "What happened at Rahovo"
+    body:
+      - "In a corner of the French camp a thousand people sit under guard. They are from Rahovo, up the river, today's Oryahovo. The town had opened its gates to King Sigismund, who promised that they would keep their lives and their goods. The French said that they had already won it by force, so that his promise did not count. They plundered it, killed many and burnt it. These people were kept as hostages, Turks and Bulgarians both."
+      - "Meanwhile there are feasts and games. Nobody posts guards. One French marshal says that whoever spreads rumours of the Turks will have his ears cut off."
+    view: { center: [24.8760, 43.6950], size_km: [3.4, 2.4] }
+  - t: "1396-09-24T15:00"
+    title: "Who rides first?"
+    body:
+      - "The rumours are true. Sultan Bayezid has been closing in on Constantinople. He has marched here faster than anyone thought possible. Sigismund's scouts have seen him near Tarnovo, and the king calls the leaders together."
+      - "He and Mircea, the prince of Wallachia, know this enemy. In front will come light troops who are there to tire you out, they say. Let the Wallachian foot soldiers deal with those, and keep the knights for the sultan's best men. The count of Eu will not hear of it. Ride behind peasants? Whoever goes in front of him insults him."
+    doubt: "Froissart and other French chroniclers tell of the quarrel, and blame the pride of their own knights. The young Schiltberger tells the same story from the king's side."
+    view: { center: [24.8950, 43.6952], size_km: [5.0, 3.5] }
+  - t: "1396-09-24T18:40"
+    title: "The hostages"
+    body:
+      - "Word comes that the sultan is only hours away. The camp is drunk, and then in a panic. Nobody can be spared to guard the people of Rahovo. So the crusaders kill them."
+      - "Even chroniclers on their own side called it a barbarous thing to do. Within two days it is their own turn to stand bound and wait."
+    doubt: "Some accounts put this in the morning of the battle."
+    view: { center: [24.8720, 43.6950], size_km: [2.6, 1.8] }
+  - t: "1396-09-25T09:00"
+    title: "Two hours"
+    body:
+      - "Monday morning. The king sends to the French once more and asks for two hours, until he knows where the enemy is and how strong. Coucy and old Admiral Vienne think that he is right. The count of Eu says that the king only wants the honour of the day for himself. The younger knights call the old ones afraid. 'When truth and reason cannot be heard, then must rule presumption', says Vienne."
+      - "The French knights ride out on their own. The Hungarians, Germans and Hospitallers form up behind them, with Transylvanians and Wallachians on the wings."
+    view: { center: [24.9050, 43.6846], size_km: [6.3, 4.4] }
+  - t: "1396-09-25T10:15"
+    title: "The charge"
+    body:
+      - "All they can see is light horsemen in front of a slope. The knights ride at them, and the horsemen scatter to left and right. This is going well."
+      - "Behind them stand rows of sharpened stakes, as high as a horse's belly. Behind the stakes stand thousands of archers."
+    view: { center: [24.9140, 43.6716], size_km: [4.6, 3.8] }
+  - t: "1396-09-25T10:45"
+    title: "On foot among the stakes"
+    body:
+      - "Horses are caught on the points. Others fall under the arrows, for 'the Turks aimed at horses only', Schiltberger writes. Knights climb down and pull out stakes with their hands, so that the others can get through. They reach the archers and cut into them, and the foot soldiers break."
+    view: { center: [24.9140, 43.6619], size_km: [3.2, 2.2] }
+  - t: "1396-09-25T11:25"
+    title: "Up the hill"
+    body:
+      - "Now stop, say Coucy and Vienne. Let the men rest, and wait for the Hungarians. The younger ones think that the battle is won, and that the sultan's camp lies over the crest. They go on up the slope. More than half have no horse any more. They climb in heavy armour."
+      - "At the top there is no camp. There are the sipahis, the sultan's heavy horsemen, rested and in good order."
+    view: { center: [24.9170, 43.6520], size_km: [4.3, 3.8] }
+  - t: "1396-09-25T12:00"
+    title: "Taken"
+    body:
+      - "Trumpets, drums, and the sultan's horsemen come down on them. Some knights run back down the slope. The rest fight on, 'no frothing boar nor enraged wolf more fiercely', as a chronicler has it. Vienne falls with the banner. The guards of young John of Nevers lie down on the ground to beg for his life."
+    view: { center: [24.9160, 43.6503], size_km: [2.8, 1.9] }
+  - t: "1396-09-25T12:10"
+    title: "Horses without riders"
+    body:
+      - "Down on the plain the others cannot see what has happened. They see horses come back without riders. The Transylvanians and the Wallachians take the battle for lost and leave it. They have to live beside the sultan afterwards."
+      - "King Sigismund goes forward with those he has left."
+    doubt: "Whether this was treason, good sense or panic was argued over from then on. When in the battle it happened is not clear."
+    view: { center: [24.9150, 43.6794], size_km: [5.4, 3.8] }
+  - t: "1396-09-25T12:45"
+    title: "A boy gives away his horse"
+    body:
+      - "Sigismund's men run into the Ottoman foot soldiers, who have formed again, and ride them down. In the crowd a shot kills the horse of a Bavarian knight. His runner, Hans Schiltberger, 'scarcely sixteen years old', rides up and gives him his own. He finds another that belonged to the Turks."
+      - "The king goes on against the horsemen. For a moment, the boy believed, the sultan himself was about to flee."
+    view: { center: [24.9135, 43.6690], size_km: [2.8, 1.9] }
+  - t: "1396-09-25T13:25"
+    title: "The Serbs decide it"
+    body:
+      - "Then new knights ride in from the side, Christians, on the sultan's side. They are Serbs under Stefan Lazarević. His father was killed on the field of Kosovo by the men of the sultan he now serves, and his sister is the sultan's wife. He goes straight for the king's banner and throws it down."
+    facts: [["The Serbs", "1,500 (modern accounts), 15,000 (Schiltberger)"]]
+    view: { center: [24.9160, 43.6700], size_km: [2.8, 1.9] }
+  - t: "1396-09-25T14:20"
+    title: "At the river"
+    body:
+      - "Hermann of Cilli and the burgrave of Nuremberg get the king to a boat, and from there to a ship. Thousands follow down the steep hill to the Danube. The ships are soon so full that those on board strike the hands of those who hold on to the sides. Many drown."
+      - "'We lost the day by the pride and vanity of these French', Sigismund says to the master of the Hospitallers. So Froissart tells it."
+    view: { center: [24.9050, 43.7040], size_km: [3.6, 2.5] }
+  - t: "1396-09-26T08:00"
+    title: "Three on one rope"
+    body:
+      - "The sultan has seen how many of his men are dead. He orders that everyone who has prisoners must bring them, and kill them. The great lords are set aside, since they will bring ransom. The others are led up on ropes. Schiltberger is one of three. His two companions are beheaded. Then the sultan's son sees how young he is. Nobody under twenty is to be killed."
+      - "It goes on from morning until evening. At last the sultan's own counsellors fall on their knees and beg him to stop."
+    facts: [["Killed", "10,000 (Schiltberger)"], ["Killed", "about 300 to 3,000 (modern estimates)"]]
+    doubt: "Whether the murder of the people from Rahovo was a reason too, Schiltberger does not say. He speaks only of the sultan's grief for his own dead."
+    view: { center: [24.9075, 43.6880], size_km: [2.6, 1.8] }
+  - t: "1396-09-27T09:00"
+    title: "Who came home"
+    body:
+      - "The princes cost 200,000 florins and are free the next year. A few die before that. Of the common soldiers who got across the river, many starve or are robbed in the autumn woods. The son of a German prince reaches his father's door in beggar's rags, and dies days later."
+      - "Schiltberger is locked in a tower at Gallipoli with 300 others. One day King Sigismund's ship sails past, and the guards lead the prisoners to the shore and mock the king. He serves the sultan and then other rulers, as far as Central Asia, and comes home after thirty-one years. No crusade on this scale came to the Balkans for nearly fifty years."
+    view: { center: [24.9050, 43.6975], size_km: [8.0, 5.6] }
+notes:
+  - "Hans Schiltberger is the one eyewitness whose own account is used here, in J. B. Telfer's translation of 1879. He had it written down after 1427, from memory. The French side comes from Froissart and other chroniclers, mostly as Wikipedia and modern books retell them."
+  - "'Out of the welter of different versions, a coherent account is not to be had', wrote the historian Barbara Tuchman. The order of events follows her and Schiltberger."
+  - "The hours are guesses. Froissart says that the battle lasted three hours."
+  - "No source gives the exact place. The map puts the charge on the slope 5 km south of the town, since the accounts speak of a slope with level ground at its top. World at War's marker lies a few kilometres to the west, in the valley of the Osam."
+  - "The date is 25 September 1396 in the Julian calendar, as in World at War. Some books give the 28th."
+  - "The numbers of hostages and prisoners set how many figures are drawn."
+sources:
+  - { title: "J. Schiltberger on the battle, trans. J. B. Telfer, on De Re Militari", url: "https://deremilitari.org/2025/01/the-battle-of-nicopolis-1396-according-to-johann-schiltberger/" }
+  - { title: "J. Schiltberger, Bondage and Travels, trans. J. B. Telfer, with notes (1879)", url: "https://www.gutenberg.org/files/52569/52569-h/52569-h.htm" }
+  - { title: "Wikipedia, Battle of Nicopolis", url: "https://en.wikipedia.org/wiki/Battle_of_Nicopolis" }
+  - { title: "Wikipedia, Schlacht bei Nikopolis", url: "https://de.wikipedia.org/wiki/Schlacht_bei_Nikopolis" }
+  - { title: "Wikipedia, Bataille de Nicopolis", url: "https://fr.wikipedia.org/wiki/Bataille_de_Nicopolis" }
