@@ -1,10 +1,18 @@
 id: algiers-expedition
 name: Algiers Expedition
+<<<<<<< HEAD
 start: "1541-10-18"
 end: "1541-11-23"
 tier: B
 summary: Emperor Charles V’s attempt to take Algiers, the corsair base ruled for the Ottomans by Hasan Agha, Hayreddin Barbarossa’s deputy. Charles sailed late in the year, against the advice of his admiral Andrea Doria, with a fleet of over 500 sails gathered at Majorca and some 24,000 German, Spanish and Italian soldiers, joined by Knights of Malta; Hernán Cortés, the conqueror of Mexico, came as a volunteer. The army landed east of the city on 23 October, but on the night of 24–25 October a violent storm drenched the troops’ powder, wrecked many ships on the shore and allowed the defenders to make a fierce sortie, which the knights did most to hold off at the Bab Azoun gate. Doria gathered what was left of the fleet at Cape Matifou, and the army re-embarked and sailed to Spanish Bougie, from where Charles left for Spain in late November. About 150 ships were lost, with many soldiers and sailors, and so many were taken prisoner that slaves were said to be sold in Algiers for almost nothing. The defeat left the corsairs of Algiers secure for the rest of the century.
 countries: [dz, es, it, mt]
+=======
+start: "1541-10-19"
+end: "1541-11"
+tier: B
+summary: Emperor Charles V’s attempt to take Algiers, the corsair base ruled for the Ottomans by Hasan Agha, Hayreddin Barbarossa’s deputy. Charles sailed late in the year, against the advice of his admiral Andrea Doria, with a fleet of over 500 sails gathered at Majorca and some 24,000 German, Spanish and Italian soldiers, joined by Knights of Malta; Hernán Cortés, the conqueror of Mexico, came as a volunteer. The army landed east of the city on 23 October, but on the night of 24–25 October a violent storm drenched the troops’ powder, wrecked many ships on the shore and allowed the defenders to make a fierce sortie, held off at the Bab Azoun gate largely by the knights. Doria gathered what was left of the fleet at Cape Matifou, and the army re-embarked and sailed to Spanish Bougie, from where Charles left for Spain in late November. About 150 ships were lost, with many soldiers and sailors, and so many were taken prisoner that slaves were said to be sold in Algiers for almost nothing. The defeat left the corsairs of Algiers secure for the rest of the century.
+countries: [dz, es, it, mt, tr]
+>>>>>>> origin/sw-batch-10
 sides:
   - id: ch
     name: Charles V and his allies
@@ -14,10 +22,15 @@ sides:
     success: Success for Charles V and his allies
   - id: ot
     name: Algiers and the Ottomans
-    polities: [algeria, ottoman]
+    polities: [algiers-regency, ottoman]
     ink: teal
+<<<<<<< HEAD
     moves: Algerian moves
     success: Algerian success
+=======
+    moves: Moves by Algiers and the Ottomans
+    success: Success for Algiers and the Ottomans
+>>>>>>> origin/sw-batch-10
 notes:
   - Dates are Julian. Figures for the size of the expedition and its losses vary between sources.
   - Charles V’s earlier and more successful expedition against Tunis in 1535 has its own entry.
@@ -28,6 +41,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Hasan_Agha
   - title: Regency of Algiers (Wikipedia)
     url: https://en.wikipedia.org/wiki/Regency_of_Algiers
+<<<<<<< HEAD
   - title: Jornada de Argel (Spanish Wikipedia)
     url: https://es.wikipedia.org/wiki/Jornada_de_Argel
   - title: "Diego de Haedo, Topographia e historia general de Argel (1612), on Cid Butica (in Spanish)"
@@ -121,10 +135,50 @@ steps:
       - [Embarked, "31 October – 2 November 1541"]
       - [Charles V at Bougie, "4–23 November 1541"]
     markers:
+=======
+  - title: Jornada de Argel, 1541 (Spanish Wikipedia, largely after Prudencio de Sandoval)
+    url: https://es.wikipedia.org/wiki/Jornada_de_Argel
+  - title: "Francisco López de Gómara, La conquista de México (1552), 1987 edition"
+    url: https://archive.org/details/lopez-de-gomara-francisco.-la-conquista-de-mexico-ocr-1987
+  - title: "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (written by 1568)"
+    url: https://archive.org/details/diaz-del-castillo-bernal.-historia-verdadera-de-la-conquista-de-la-nueva-espana-ocr-2007
+steps:
+  - title: The storm at Algiers
+    date: October – November 1541
+    when: "1541-10-25"
+    borders: "1541-10-25"
+    countries: [dz, es, it, mt, tr]
+    commanders: [hernan-cortes]
+    body:
+      - "Algiers lived from the sea. Its captains took ships and raided the coasts of Spain and Italy, and thousands of captured Christians worked there as slaves. Many of its people had been driven out of Spain themselves. They were Muslims from Granada and other parts of the south, whom the Spanish kings had forced to become Christians or leave. Hasan Agha, a eunuch from Sardinia who had become a Muslim, governed the city while Hayreddin Barbarossa served the sultan in the east."
+      - "Charles V had taken Tunis six years earlier and wanted Algiers too. The pope and his admiral Andrea Doria warned him that autumn was too late for the open coast of Africa. He sailed all the same. The fleets met at Majorca and carried some 24,000 soldiers from Spain, Italy and Germany. The sea was so rough that they waited for days in the lee of the capes. On 23 October the army landed on the beach east of the city. Hasan Agha had perhaps 800 Turkish soldiers and 5,000 other fighters behind the walls, and he refused to give up."
+      - "On the evening of 24 October a storm broke. The soldiers stood in the rain without tents, and their powder was wet. At dawn the defenders came out and drove them back in confusion, until the Knights of Malta held them at the Bab Azoun gate. Along the shore the anchors dragged, and about 150 ships were wrecked with their food and guns."
+      - "Hernán Cortés had come as a volunteer with two of his sons. One was Martín, his heir. The other was Luis by Gómara’s account, and Malintzin’s son Martín by Bernal Díaz’s. Their galley was wrecked, and he lost five great emeralds. When the council of war decided to leave, nobody had asked him. Gómara, who was there, writes that Cortés offered to take the city with the men who were left. The soldiers liked the idea and the seamen did not, and the emperor probably never heard of it. Díaz writes that some said that he had been left out because they knew he would object."
+      - "The army killed its horses for food and walked back along the shore for three days, across rivers in flood, to Cape Matifou, where Doria had gathered the ships that were left. Even there not all found room. Another storm drove the fleet to Bougie, a Spanish fort. Charles reached Cartagena at the beginning of December."
+    facts:
+      - [Army of Charles V, "about 24,000 soldiers"]
+      - [Defenders, "about 6,000 to 10,000; the sources differ"]
+      - [Ships wrecked, "about 150"]
+    markers:
+      - kind: event
+        side: ch
+        name: Majorca
+        date: October 1541
+        text: The fleets from Italy and Spain gathered here and sailed for Africa on 18 October.
+        lonlat: [2.65, 39.57]
+      - kind: held
+        side: ot
+        name: Algiers
+        date: 23–26 October 1541
+        text: Hasan Agha refused to give up the city, and its people and garrison held it.
+        lonlat: [3.06, 36.785]
+        lp: l
+>>>>>>> origin/sw-batch-10
       - kind: event
         side: ch
         name: Cape Matifou
         date: 29 October – 2 November 1541
+<<<<<<< HEAD
         text: What was left of the army went on board here.
         lonlat: [3.24, 36.81]
         lp: t
@@ -153,4 +207,39 @@ outcome:
     - [Ships, "About 150 lost"]
     - [Killed, "Never counted; 8,000 by later writers, 12,000 by a Turkish chronicler"]
     - [Guns, "100 to 200 recovered from the wrecks by Algiers"]
+=======
+        text: The army boarded what was left of the fleet here.
+        lonlat: [3.24, 36.81]
+      - kind: event
+        side: ch
+        name: Bougie
+        date: November 1541
+        text: Storms held the fleet for weeks at this Spanish fort, where there was little to eat.
+        lonlat: [5.08, 36.75]
+      - kind: event
+        side: ch
+        name: Cartagena
+        date: December 1541
+        text: Charles V landed here on his way home.
+        lonlat: [-0.98, 37.6]
+        lp: l
+    arrows:
+      - side: ch
+        label: Charles V
+        phase: 1
+        via: [[2.55, 39.45], [2.7, 38.4], [3.05, 37.3], [3.12, 36.86]]
+      - side: ch
+        phase: 2
+        via: [[3.28, 36.9], [4.0, 37.1], [5.05, 36.85]]
+outcome:
+  title: Algiers stays free of Spain
+  body:
+    - "Algiers had held. A Turkish chronicler wrote that Berbers of the country round about killed 12,000 of the invaders, and so many were caught that a slave was said to cost no more than an onion in Algiers. The sultan made Hasan Agha governor of the province in his own right. More than a hundred guns that the army left behind went onto the city walls. The victory made the town’s name. Its ships went on taking prisoners on the coasts of Spain and Italy, as Spanish and Maltese galleys took them on the coasts of Africa."
+    - "Charles V never led another campaign in Africa. The dead were not counted. Estimates for the expedition run from about 4,000 to 12,000 soldiers and sailors, and one source gives 200 for the defenders. Spain kept Bougie until 1555."
+  facts:
+    - [Result, "Victory of Algiers; Charles V withdrew"]
+    - [Charles V lost, "about 150 ships, with most of the guns, horses and food"]
+    - [Killed, "4,000 to 12,000 of the expedition by different estimates; perhaps 200 of the defenders"]
+    - [Enslaved, "Many of the shipwrecked and stragglers; no number is known"]
+>>>>>>> origin/sw-batch-10
     - [Treaties, "None"]

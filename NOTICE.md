@@ -189,6 +189,18 @@ Constantinople, changed. Today's coast, lakes and rivers in all these regions ar
 from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
+The shores of the Pearl River delta of 5000, 3000, 1000 and 250 BCE and of 1350
+(`shores/pearl-river-delta/`) are traced by a script from figure 6 of Y. Tang and
+others (2023), Holocene Evolution of the Pearl River Delta, Journal of Marine
+Science and Engineering 11, 1986, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), and changed: set on the ground,
+simplified, smoothed, without narrow channels, and with other land at Zhuhai and
+Macau. Those of 800 to 1949 begin from the same lines. The shores of the Thermaic
+Gulf (`shores/thermaic-gulf/`) are drawn by hand after texts, and no map was
+traced for them. Today's coast and rivers in both are from © OpenStreetMap
+contributors and stay under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/).
+
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
 4.0, drawn after the works that `content/battlefields/` names. Its relief is made
 from Copernicus WorldDEM-30, with the same notice as at Constantinople, changed.
@@ -1737,6 +1749,13 @@ traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struc
 (1905). The course of the walls and the harbour that are gone follows Struck and
 the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
 and outlines are the atlas's own, under CC BY-SA 4.0.
+
+The ruins' places, paths, streams, road and two reservoirs of Calakmul (`calakmul/`
+in a release) are derived from OpenStreetMap, and are offered under the Open
+Database License as well. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed. No plan of the city
+was traced, because none is under an open licence. The texts, landmarks and
+outlines in `content/calakmul/` are the atlas's own, under CC BY-SA 4.0.
 
 The houses, streets, water and trees of Dubrovnik (`dubrovnik/` in a release) are
 derived from OpenStreetMap under the Open Database License, and so are these. The
