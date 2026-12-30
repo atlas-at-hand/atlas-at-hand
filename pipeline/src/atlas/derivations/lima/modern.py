@@ -18,7 +18,7 @@ from atlas.derivations import city
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, dice, number, started
-from atlas.derivations.mexico_city.modern import _cleaned, front
+from atlas.derivations.mexico_city.modern import DETAIL, _cleaned, front
 from atlas.derivations.mexico_city.work import spread
 from atlas.fetch import raw_path
 from atlas.importers import overture
@@ -32,8 +32,9 @@ KEPT, COLONIAL, REBUILT = 0.3, (1750, 1900), (1890, 1950, 2010)
 TOWER = 40
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], source: str = SOURCE_ID) -> list[today.Outline]:
-    """Every building of today but the landmarks', on the city's plane. Another city gives its own `source`."""
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source: str = SOURCE_ID, detail: tuple = DETAIL) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane. Another city gives its own `source`, and its own `detail`
+    where its houses are smaller."""
     path = raw_path(data_dir, city.lock(source).get(overture.FILE).sha256)
     tags = {f.id: f.tags for f in features if "building" in f.tags}
     houses = [h for h in overture.read(path) if not h.underground]
@@ -52,7 +53,7 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str], source: s
         jobs.append((house.id, osm, own, shape))
     # Cleaning the outlines takes long, so it is spread over processes, in parts that keep their order.
     size = -(-len(jobs) // 64)
-    return [row for part in spread(lambda i: _cleaned(jobs[i * size:(i + 1) * size]), 64) for row in part]
+    return [row for part in spread(lambda i: _cleaned(jobs[i * size:(i + 1) * size], detail), 64) for row in part]
 
 
 def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, waters, seed: int = 1746) -> list[Building]:

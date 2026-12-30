@@ -448,6 +448,7 @@ const en = {
   'cityEnterText.cologne': 'See Cologne grow from the altar of the Ubii into a Roman colony, a city of churches behind its great wall, the ruins of 1945 and today, with its cathedral in every stage of 632 years, up close.',
   'cityEnterText.delphi': 'See the oracle of Apollo at Delphi through 6,000 years: temples that burn and rise again, the gifts along the Sacred Way, the village on the ruins and the great dig, up close.',
   'cityEnterText.milan': 'See Milan grow from a village of the Insubres to a capital of Rome, fall to Barbarossa, raise its cathedral and castle, and lose and find its canals, up close.',
+  'cityEnterText.caral': 'See Caral, one of the oldest cities of the Americas, rise on a desert terrace above a green valley, with its stepped pyramids and sunken round plazas, sink under sand and be dug out again, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
