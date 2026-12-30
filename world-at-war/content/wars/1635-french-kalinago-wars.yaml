@@ -2,7 +2,7 @@ id: french-kalinago-wars
 name: French–Kalinago wars
 start: "1635-06"
 end: "1660-03-31"
-tier: C
+tier: B
 summary: "The wars in which French colonists took Guadeloupe, Martinique and Grenada from the Kalinago (Island Caribs) between 1635 and 1660. The Compagnie des Îles de l’Amérique, founded under Cardinal Richelieu, sent Charles Liénard de l’Olive and Jean du Plessis to Guadeloupe with 554 people in June 1635; short of food, they turned on the Kalinago, and a war of raids and reprisals lasted until a peace of 1640, after which the Kalinago withdrew from most of the island. On Martinique, settled from Saint Kitts by Pierre Belain d’Esnambuc in September 1635, his nephew Jacques Dyel du Parquet agreed a truce in 1637 that left the Kalinago the windward side, the Cabesterre. In 1649 du Parquet landed on Grenada, where an agreement with the Kalinago leader Kairouane soon gave way to five years of war; in 1650 or 1651 Kalinago fighters cornered at Sauteurs in the north threw themselves from the cliff rather than surrender, and by 1654 Kalinago resistance on the island had been crushed. Kalinago from Saint Vincent and Dominica attacked Martinique and Saint Lucia in 1654–1657, and after du Parquet’s death in 1658 the colonists drove the remaining Kalinago from the Cabesterre. On 31 March 1660, at Basse-Terre on Guadeloupe, the French governor Charles Houël and English representatives signed a treaty with Kalinago leaders that left them Dominica and Saint Vincent, which became their last refuges; the English and French later broke it."
 countries: [fr, gd, lc, dm, vc]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: French colonists (the Compagnie des Îles de l’Amérique and the proprietary governors du Parquet and Houël)
     polities: [france, french-west-indies]
     ink: blue
+    moves: French moves
+    success: French success
   - id: kal
     name: Kalinago of the Lesser Antilles
     polities: [kalinago]
     ink: olive
+    moves: Kalinago moves
+    success: Kalinago success
 notes:
   - "The wars are known almost only from French missionaries and officials, above all the Dominican Jean-Baptiste du Tertre and Raymond Breton, who lived among the Kalinago of Dominica; dates, numbers and the terms of the treaties vary between their accounts, and no Kalinago account survives from the period."
   - The Kalinago on Saint Vincent were by then mixing with Africans who had escaped slavery or survived shipwrecks, the ancestors of the Garifuna; the British wars against them on that island are told in the First and Second Carib Wars.
@@ -32,3 +36,162 @@ sources:
     url: https://en.wikipedia.org/wiki/History_of_Grenada
   - title: Tessa Murphy, Negotiating Native Dominion (Omohundro Institute, PDF)
     url: https://oieahc.wm.edu/wp-content/uploads/MURPHY_Negotiating-Native-Dominion.pdf
+  - title: "Jean-Baptiste du Tertre, Histoire générale des Antilles, volume 1, 1667 (Internet Archive, in French)"
+    url: https://archive.org/details/histoiregenerale00dute_0
+  - title: Histoire de la Martinique (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Histoire_de_la_Martinique
+  - title: Charles Liénard de L’Olive (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Charles_Li%C3%A9nard_de_L%27Olive
+steps:
+  - title: Guadeloupe and Martinique
+    date: "1635 – 1640"
+    when: "1636-01-26"
+    borders: "1636-01-26"
+    countries: [fr, dm]
+    body:
+      - "In June 1635 some 550 French settlers landed on Guadeloupe with food for two months. The Kalinago fed them at first. L’Olive, one of the two leaders, wanted their gardens. On 26 January 1636 he killed the old chief Yance and burned his village. The Kalinago fought back with raids by canoe from Dominica. Peace came in 1640, under a new governor, Aubert."
+      - "Other settlers had built a fort at Saint-Pierre on Martinique. Some 1,500 Kalinago from four islands came to drive them out, by du Tertre’s count, and fled when a cannon fired into the crowd. A truce of 1637 gave the French the sheltered west and left the Kalinago the windward side, called Cabesterre."
+    facts:
+      - [Settlers on Martinique, "100 or 150 in 1635, about 1,000 in 1640"]
+      - [Kalinago on Martinique in 1645, "About 400, by a missionary’s count"]
+    markers:
+      - kind: event
+        side: fr
+        name: Pointe Allègre
+        date: "28 June 1635"
+        text: Landing place of the first French settlers on Guadeloupe.
+        lonlat: [-61.75, 16.37]
+        lp: l
+      - kind: event
+        side: fr
+        name: Rivière-Sens
+        date: "26 January 1636"
+        text: L’Olive killed Chief Yance here and burned his village.
+        lonlat: [-61.725, 15.985]
+        lp: l
+      - kind: held
+        side: fr
+        name: Saint-Pierre
+        date: "1635 or 1636"
+        text: "The fort’s cannon drove off some 1,500 Kalinago."
+        lonlat: [-61.177, 14.742]
+        lp: l
+      - kind: event
+        side: kal
+        name: Dominica
+        date: "From 1636"
+        text: "Refuge of the Kalinago who left Guadeloupe, and a base for their raids."
+        lonlat: [-61.35, 15.42]
+        lp: r
+    arrows:
+      - side: kal
+        label: Kalinago canoes
+        via: [[-61.45, 15.25], [-61.4, 15], [-61.25, 14.8]]
+      - side: kal
+        label: Raids from Dominica
+        via: [[-61.42, 15.65], [-61.5, 15.8], [-61.6, 15.95]]
+    areas:
+      - style: outline
+        side: kal
+        label: Left to the Kalinago in 1637
+        polygon: [[-61.12, 14.87], [-61.03, 14.82], [-60.99, 14.78], [-60.96, 14.74], [-60.88, 14.77], [-60.93, 14.67], [-60.88, 14.61], [-60.83, 14.54], [-60.82, 14.44], [-60.88, 14.47], [-60.93, 14.56], [-61, 14.65], [-61.07, 14.75], [-61.15, 14.82]]
+  - title: Grenada
+    date: "1649 – 1654"
+    when: "1650-05-30"
+    borders: "1650-05-30"
+    countries: [gd, vc]
+    body:
+      - "In March 1649 du Parquet, governor of Martinique, landed 203 men on Grenada. Du Tertre says that the chief Kairouane gave him the island for knives, glass beads and brandy. An early settler tells it another way. The Kalinago asked why he had set foot on their land without leave, and told him to stay in the place they gave him."
+      - "War began within eight months, and 300 more Frenchmen came. They surprised the Kalinago on a hill in the north. Du Tertre counts forty killed there and forty who covered their eyes and leapt from the cliff. The French then burned houses and gardens, and in a dawn attack on the east coast killed women and children too. In 1654 some 1,100 fighters from other islands came to help, and still the French stayed."
+    facts:
+      - [The leap at Sauteurs, "About forty people, in 1650 or 1651"]
+      - [Kalinago relief of 1654, "About 1,110 fighters in 24 canoes, by a settler’s count"]
+    markers:
+      - kind: taken
+        side: fr
+        name: Sauteurs
+        date: "1650 or 1651"
+        text: French name for the cliff from which the last defenders leapt.
+        lonlat: [-61.639, 12.226]
+        lp: t
+      - kind: event
+        side: fr
+        name: French fort
+        date: "March 1649"
+        text: "First French settlement, by today’s St George’s."
+        lonlat: [-61.752, 12.045]
+        lp: l
+      - kind: event
+        side: kal
+        name: Saint Vincent
+        date: "1650–1654"
+        text: Kalinago from here and from Dominica came to help Grenada.
+        lonlat: [-61.2, 13.25]
+        lp: r
+    arrows:
+      - side: fr
+        label: From Martinique
+        via: [[-61.4, 13.6], [-61.75, 12.95], [-61.82, 12.2]]
+      - side: kal
+        label: Kalinago relief
+        via: [[-61.2, 13.1], [-61.3, 12.75], [-61.52, 12.3]]
+  - title: Martinique’s east coast is taken
+    date: "1654 – 1658"
+    when: "1658"
+    borders: "1658"
+    countries: [fr, dm, vc, lc]
+    body:
+      - "In 1654 Kalinago from several islands landed on Martinique, and those of the Cabesterre joined them. People enslaved on the plantations rose at the same time. Du Parquet was shut up in his fort until four Dutch ships from Brazil happened to come in and put 300 soldiers ashore. A peace was sworn in late 1657."
+      - "Du Parquet died in January 1658. The colonists wanted the good land of the Cabesterre for sugar, and that year more than 600 of them marched there, blessed by the island’s priests. Many Kalinago were killed. The rest crossed to Dominica and Saint Vincent. An English-language account places the expulsion in 1660."
+    facts:
+      - [French force in 1658, "More than 600 colonists"]
+      - [People of Martinique in 1660, "5,263 in the census, 2,683 of them enslaved Africans"]
+    markers:
+      - kind: held
+        side: fr
+        name: Saint-Pierre
+        date: "1654"
+        text: Du Parquet’s fort nearby was saved by soldiers from four Dutch ships.
+        lonlat: [-61.177, 14.742]
+        lp: l
+      - kind: taken
+        side: fr
+        name: Cabesterre
+        date: "1658"
+        text: "The Kalinago side of the island since 1637, taken by the colonists."
+        lonlat: [-60.965, 14.74]
+        lp: r
+    arrows:
+      - side: kal
+        label: Landings of 1654
+        phase: 1
+        via: [[-61.25, 15.3], [-61.08, 15.1], [-60.98, 14.86]]
+      - side: fr
+        label: "Colonists, 1658"
+        phase: 2
+        via: [[-61.15, 14.72], [-61.07, 14.68], [-60.99, 14.72]]
+      - side: kal
+        label: Flight to Dominica
+        phase: 3
+        via: [[-60.9, 14.83], [-60.85, 15.2], [-61.1, 15.45]]
+      - side: kal
+        label: Flight to Saint Vincent
+        phase: 3
+        via: [[-60.85, 14.68], [-60.72, 14.1], [-60.85, 13.5], [-61.1, 13.3]]
+    areas:
+      - style: occupied
+        side: fr
+        label: Taken from the Kalinago in 1658
+        polygon: [[-61.12, 14.87], [-61.03, 14.82], [-60.99, 14.78], [-60.96, 14.74], [-60.88, 14.77], [-60.93, 14.67], [-60.88, 14.61], [-60.83, 14.54], [-60.82, 14.44], [-60.88, 14.47], [-60.93, 14.56], [-61, 14.65], [-61.07, 14.75], [-61.15, 14.82]]
+outcome:
+  title: Two islands left
+  countries: [fr, gd, dm, vc]
+  taken_from: kal
+  body:
+    - "On 31 March 1660 about fifteen Kalinago chiefs met the French and English at Governor Houël’s house on Guadeloupe. Both powers promised to leave Dominica and Saint Vincent to them, and it is the first written treaty between Kalinago and Europeans that is known. No one from Grenada was there."
+    - "France had Guadeloupe, Martinique and Grenada, and a small post on Saint Lucia since 1650. It filled the islands with enslaved Africans to grow sugar. Some Kalinago stayed on. A priest met thirty of them at a funeral on Martinique’s east coast in 1694. French planters were asking for their destruction by 1679, and in the eighteenth century Britain took both the islands that had been promised them. Their descendants still live on Dominica and Saint Vincent."
+  facts:
+    - [Result, "French conquest of three islands; two left to the Kalinago"]
+    - [The Kalinago lost, "Guadeloupe, Martinique and Grenada, and with time Saint Lucia"]
+    - [Killed, "No total in the sources read"]
+    - [Treaties, "Basse-Terre, 31 March 1660"]

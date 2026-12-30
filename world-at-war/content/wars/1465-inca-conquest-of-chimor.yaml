@@ -2,7 +2,7 @@ id: inca-conquest-of-chimor
 name: Inca conquest of Chimor
 start: "1465"
 end: "1470"
-tier: C
+tier: B
 summary: "The conquest of Chimor, the kingdom of the Chimú on the north coast of Peru, by the Incas around 1465–1470. Chimor, ruled from the great adobe city of Chan Chan near present-day Trujillo, controlled some 1,000 km of the coast, from the far north of Peru to near Lima, and was the strongest rival of the expanding Inca state. According to the chronicles, the Inca prince Topa Inca Yupanqui, commanding his father Pachacuti’s armies, marched on Chimor from the highlands of Cajamarca; by some accounts the Incas also cut the irrigation canals on which the coastal valleys depended. The Chimú king Minchançaman was defeated and taken to Cusco, along with the kingdom’s goldsmiths and other craftsmen, whose skills the Incas valued. The Incas broke Chimor up into smaller provinces under local lords and moved its treasures to Cusco, though Chimú culture lived on."
 countries: [pe, ec]
 sides:
@@ -20,6 +20,7 @@ sides:
     success: Chimú success
 notes:
   - "The date follows the usual chronology of the Inca rulers, which is uncertain; Britannica gives 1465–1470, and some accounts credit Pachacuti rather than Topa Inca with the final campaign."
+  - "The Chimú left no written account. What is told here comes from Spanish and Inca authors of the sixteenth and early seventeenth centuries, who disagree about who led the war and from which side the Incas came."
 sources:
   - title: Chimor (Wikipedia)
     url: https://en.wikipedia.org/wiki/Chimor
@@ -29,3 +30,107 @@ sources:
     url: https://www.britannica.com/topic/Chimu
   - title: Chan Chan (Britannica)
     url: https://www.britannica.com/place/Chan-Chan
+  - title: "Pedro Sarmiento de Gamboa, History of the Incas, 1572 (Project Gutenberg, 1907 translation)"
+    url: https://www.gutenberg.org/ebooks/20218
+  - title: "Pedro de Cieza de León, The Second Part of the Chronicle of Peru, chapter 58 (Internet Archive, 1883 translation)"
+    url: https://archive.org/details/secondpartchron00markgoog
+  - title: "Garcilaso de la Vega, Royal Commentaries of the Yncas, volume 2, book VI, chapters 32–33 (Internet Archive, 1871 translation)"
+    url: https://archive.org/details/firstpartofroyal02vega
+  - title: Minchançaman (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Minchancaman
+steps:
+  - title: A raid on Cajamarca
+    date: "Around 1465"
+    when: "1465"
+    borders: "1459"  # before the border event of about 1460 gives Cajamarca to the Incas
+    countries: [pe]
+    body:
+      - "Chimor ruled the desert coast from Tumbes to near Lima. Its valleys lived on long canals that brought water down from the mountains. The capital, Chan Chan, was a city of adobe with perhaps 20,000 to 30,000 people. In the highlands above, the lord of Cajamarca was an ally of the Chimú king."
+      - "Sarmiento de Gamboa, who questioned Inca nobles in the 1570s, says that the Inca Pachacuti sent his brother Capac Yupanqui north with orders not to go beyond a set point. He went on to Cajamarca, beat its lord and his Chimú ally, and took a great treasure. Pachacuti had him killed on the way home."
+    facts:
+      - [People of Chan Chan, "20,000–30,000 in one estimate, 100,000 in an older one"]
+      - [Main source, "Sarmiento de Gamboa, from Inca witnesses, 1572"]
+    markers:
+      - kind: battle
+        side: inca
+        name: Cajamarca
+        date: "Around 1465"
+        text: Capac Yupanqui beat the lord of Cajamarca and his Chimú ally. It became the Incas’ base in the north.
+        lonlat: [-78.518, -7.158]
+        lp: r
+      - kind: capital
+        side: chimu
+        name: Chan Chan
+        date: "Around 1465"
+        text: "Capital of Chimor, near today’s Trujillo."
+        lonlat: [-79.074, -8.106]
+        lp: l
+      - kind: capital
+        side: inca
+        name: Cusco
+        date: "Around 1465"
+        text: Capital of the Incas.
+        lonlat: [-71.978, -13.517]
+        lp: r
+    arrows:
+      - side: inca
+        label: Capac Yupanqui
+        via: [[-72.2, -13.4], [-74.2, -13.1], [-75.7, -11.4], [-77.3, -9.5], [-78.3, -7.4]]
+  - title: Topa Inca in the Chimú valleys
+    date: "Around 1465–1470"
+    when: "1468"
+    borders: "1468"
+    countries: [pe, ec]
+    body:
+      - "Pachacuti’s son Topa Inca led the main war. Sarmiento has him work from Cajamarca and send troops along the coast to Chan Chan. Cieza de León has him march down from Tumbes in the north and nearly lose a battle in the Chimú valley. In Garcilaso’s version the prince comes from the south, fights at Paramonga and Santa and has to call for 20,000 more men."
+      - "Some accounts say that the Incas cut off the water in the mountains, which would have starved the valleys. Garcilaso writes that women and children were carried off as slaves. A later friar, Calancha, gives 6,000 dead on the two sides at Paramonga. In the end the king, Minchançaman, submitted."
+    facts:
+      - [Inca reinforcements, "20,000 men, by Garcilaso’s account"]
+      - [Year of the conquest, "Given as anything from 1462 to 1476"]
+    markers:
+      - kind: taken
+        side: inca
+        name: Chan Chan
+        date: "Around 1470"
+        text: The Chimú king submitted. Gold and silver from his palace went to the Incas.
+        lonlat: [-79.074, -8.106]
+        lp: l
+      - kind: battle
+        name: Paramonga
+        date: "Around 1465–1470"
+        text: Fighting here is told by Garcilaso only. Cieza says that the Incas ordered a fortress built here after the war.
+        lonlat: [-77.841, -10.653]
+        lp: r
+      - kind: battle
+        name: Santa valley
+        date: "Around 1465–1470"
+        text: In Garcilaso’s version the Chimú held the Inca army here until fresh troops came.
+        lonlat: [-78.62, -8.97]
+        lp: l
+      - kind: held
+        side: inca
+        name: Cajamarca
+        date: "Around 1465–1470"
+        text: The Inca base in the highlands.
+        lonlat: [-78.518, -7.158]
+        lp: r
+    arrows:
+      - side: inca
+        label: From the north (Cieza)
+        via: [[-80.35, -3.7], [-80.3, -5.1], [-79.6, -6.6], [-79, -7.85]]
+      - side: inca
+        label: From Cajamarca (Sarmiento)
+        via: [[-78.6, -7.25], [-78.8, -7.6], [-78.95, -7.98]]
+      - side: inca
+        label: From the south (Garcilaso)
+        via: [[-76.8, -12.1], [-77.5, -11], [-78.1, -9.7], [-78.85, -8.3]]
+outcome:
+  title: "Goldsmiths to Cusco, a kingdom divided"
+  countries: [pe, ec]
+  body:
+    - "The Incas won the whole north coast and with it their last strong rival in Peru. Minchançaman was taken to live in Cusco, and one of his sons, Chumun Caur, ruled in his place, married to an Inca’s daughter. Tribute went to Cajamarca. Chimú metalworkers were moved to Cusco to work for the court."
+    - "Later Incas broke the kingdom into small lordships, and a revolt under Huayna Capac is said to have been put down with the burning of Chan Chan. The coast people kept their language and crafts."
+  facts:
+    - [Result, "Inca victory; end of Chimor as an independent kingdom"]
+    - [Chimor lost, "The whole coast from Tumbes to near Lima"]
+    - [Killed, "Not known; 6,000 at Paramonga by Calancha’s late account"]
