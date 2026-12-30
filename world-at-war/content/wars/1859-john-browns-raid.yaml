@@ -2,7 +2,7 @@ id: john-browns-raid
 name: John Brown’s raid on Harpers Ferry
 start: "1859-10-16"
 end: "1859-10-18"
-tier: C
+tier: B
 summary: "An armed attempt by the abolitionist John Brown to start a war of liberation against slavery. On the night of 16 October 1859 Brown and 21 men, 16 white and five Black (Osborne Perry Anderson, Shields Green, John Anthony Copeland, Lewis Sheridan Leary and Dangerfield Newby, who hoped to free his enslaved wife and children), crossed the Potomac from their base at the Kennedy Farm in Maryland and seized the federal armory, arsenal and rifle works at Harpers Ferry, Virginia (now West Virginia). They meant to arm enslaved people who joined them and carry the fight south through the Appalachians, but few joined. They took hostages, among them Lewis Washington, a great-grandnephew of George Washington; the first man they killed was Heyward Shepherd, a free Black railway baggage master. Militia from Virginia and Maryland trapped the raiders in the armory’s engine house, and on the morning of 18 October a company of US Marines sent from Washington under Colonel Robert E. Lee, with Lieutenant J. E. B. Stuart, stormed it. Ten raiders were killed, among them two of Brown’s sons, and the raiders killed four townspeople and a Marine. Brown was tried by Virginia for treason against the state, murder and inciting enslaved people to rebel, and was hanged at Charles Town on 2 December 1859; six of his men were hanged after him, and five escaped. The raid deepened the divide between North and South: many Northerners came to see Brown as a martyr against slavery, while white Southerners saw proof of an abolitionist plot to raise a rebellion of the enslaved, and secessionists used it a year later."
 countries: [us]
 sides:
@@ -34,3 +34,111 @@ sources:
     url: https://encyclopediavirginia.org/entries/brown-john-1800-1859/
   - title: John Brown and Harpers Ferry (Library of Virginia)
     url: https://lva.virginia.gov/exhibits/deathliberty/johnbrown/index.htm
+  - title: Osborne P. Anderson, A Voice from Harper’s Ferry (1861), quoted in John Brown’s raiders (Wikipedia)
+    url: https://en.wikipedia.org/wiki/John_Brown%27s_raiders
+  - title: Robert E. Lee Day by Day (Lee Family Archive)
+    url: https://www.leefamilyarchive.org/robert-e-lee-day-by-day
+steps:
+  - title: The night at Harpers Ferry
+    date: 16–17 October 1859
+    when: "1859-10-16"
+    borders: "1859-10-16"
+    countries: [us]
+    view:
+      center: [-77.780, 39.340]
+      size: [40, 30]
+    body:
+      - "For three months John Brown had gathered men and weapons at the Kennedy Farm, a rented house in the hills of Maryland. He had 198 rifles, and 950 pikes for people who had never held a gun. He meant to take the weapons works at Harpers Ferry, wait for enslaved people from the farms around to join him, and lead them south along the mountains. On the night of 16 October he left three men behind and crossed the Potomac bridge with the rest. They cut the telegraph wires and took the armory from a single watchman."
+      - "A party went out to the farms of Lewis Washington and John Allstadt, took the owners hostage and told the people they enslaved that they were free. At the bridge the raiders shot Heyward Shepherd, a free Black man who worked at the station and had come out to see what was happening. He was the first to die. Brown held up the night train to Baltimore and then let it go, and its conductor telegraphed the alarm."
+      - "How many of the enslaved helped is disputed. Colonel Robert E. Lee reported that they “gave him no voluntary assistance”. Osborne Anderson, the one Black raider who got away, wrote that people on the farms met them with joy and came “without impressing or coaxing”. Those who were caught had every reason to say that they had been forced. A newspaper counted about 25 who helped. Two of them, one held by Washington and one by Allstadt, died for it."
+    facts:
+      - [Raiders, "22 with Brown; three stayed at the farm"]
+      - [Pikes brought, "950"]
+      - [Enslaved people who helped, "About 25 by one newspaper; Lee said none did so freely"]
+    markers:
+      - kind: event
+        side: jb
+        name: Kennedy Farm
+        date: July – October 1859
+        text: The rented farmhouse in Maryland where Brown’s men hid by day and drilled at night.
+        lonlat: [-77.713, 39.380]
+      - kind: taken
+        side: jb
+        name: Harpers Ferry
+        date: 16–17 October 1859
+        text: The raiders took the armory, the arsenal, the rifle works and both bridges.
+        lonlat: [-77.730, 39.323]
+      - kind: event
+        side: jb
+        name: Beallair
+        date: 17 October 1859
+        text: The farm of Lewis Washington, who was taken hostage here in the night (place approximate).
+        lonlat: [-77.800, 39.325]
+        lp: l
+    arrows:
+      - side: jb
+        label: Brown
+        phase: 1
+        via: [[-77.713, 39.380], [-77.722, 39.350], [-77.729, 39.324]]
+      - side: jb
+        phase: 2
+        via: [[-77.735, 39.322], [-77.765, 39.318], [-77.798, 39.324]]
+  - title: The engine house and the marines
+    date: 17–18 October 1859
+    when: "1859-10-18"
+    borders: "1859-10-16"
+    countries: [us]
+    commanders: [robert-e-lee]
+    view:
+      center: [-77.400, 39.150]
+      size: [130, 95]
+    body:
+      - "By noon on 17 October militia from the towns around had taken both bridges. Brown shut himself in the armory’s fire-engine house with some of his men, the freed people and his chief hostages. Militiamen shot his son Watson when he came out under a white flag. The raiders killed townspeople, among them the mayor, Fontaine Beckham. Beckham’s will freed a family of five whom he had enslaved. Many of the militiamen were drunk by evening."
+      - "The only federal troops near Washington were the marines at the Navy Yard, about a hundred men under Lieutenant Israel Greene. President Buchanan sent them by train, and gave the command to Lee, who was on leave at Arlington and came in civilian clothes. Lee arrived at about ten that night."
+      - "At dawn on the 18th he offered the attack to the militia, whose officers declined. Lieutenant J. E. B. Stuart took a demand for surrender to the door. Brown refused, and Stuart waved his hat. The marines broke in the door with a ladder. It was over in three minutes. One marine, Luke Quinn, and two raiders were killed, and Greene cut Brown down with his sword. The hostages were freed. Lee called the raid “the attempt of a fanatic or madman” and went back to Washington that night."
+    facts:
+      - [Marines, "About 100 under Israel Greene"]
+      - [Raiders killed, "10"]
+      - [Others killed, "Four townspeople, Heyward Shepherd among them, one marine and two enslaved men"]
+    markers:
+      - kind: battle
+        side: us
+        name: Harpers Ferry
+        date: 18 October 1859
+        text: Marines under Lee broke into the engine house and took Brown and the last of his men.
+        lonlat: [-77.730, 39.323]
+      - kind: event
+        side: us
+        name: Washington
+        date: 17 October 1859
+        text: The marines left by the afternoon train. Lee followed from Arlington.
+        lonlat: [-77.020, 38.890]
+      - kind: event
+        side: us
+        name: Charles Town
+        date: 17 October 1859
+        text: Militia from here were among the first to reach the bridges. Brown was jailed and tried here.
+        lonlat: [-77.860, 39.289]
+        lp: l
+    arrows:
+      - side: us
+        label: Lee and the marines
+        phase: 2
+        via: [[-77.010, 38.895], [-76.850, 39.080], [-76.760, 39.230], [-77.100, 39.330], [-77.420, 39.360], [-77.600, 39.310], [-77.722, 39.322]]
+      - side: us
+        label: Militia
+        phase: 1
+        via: [[-77.860, 39.289], [-77.800, 39.300], [-77.740, 39.320]]
+outcome:
+  title: The hangings, and a country divided
+  date: October 1859 – March 1860
+  borders: "1859-10-16"
+  body:
+    - "Virginia tried Brown within two weeks. The jury found him guilty of treason against the state, murder and inciting the enslaved to revolt. He told the court that if he had done as much for the rich and powerful, every man there would have thought it worth a reward. He was hanged at Charles Town on 2 December 1859. That morning he had written that “the crimes of this guilty, land: will never be purged away; but with Blood”. Lee was back at Harpers Ferry with four companies to keep order. The actor John Wilkes Booth, who would kill Lincoln, was in the crowd."
+    - "Four more raiders were hanged on 16 December, among them Shields Green, who had escaped from slavery, and John Anthony Copeland, a free Black man from Ohio. Two followed in March 1860. Five got away. In the months after the raid many fires burned on farms in the county, some of them on those of jurors."
+    - "In some Northern cities flags flew at half-mast on the day Brown died. The Republican party kept its distance. White Southerners were told that no enslaved person had helped him, and felt relief. When they read how the North praised him, relief turned into what the historian James McPherson called “unreasoning fury”. Seventeen months after the raid the country was at war."
+  facts:
+    - [Result, "The raid failed; slavery in Virginia was untouched"]
+    - [Hanged, "Brown on 2 December 1859 and six of his men by March 1860"]
+    - [Escaped, "Five raiders, one of them Black: Osborne Anderson"]
+    - [Land, "None changed hands"]
