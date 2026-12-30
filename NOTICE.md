@@ -1227,6 +1227,16 @@ changed, and the heights of the ground from the same Copernicus WorldDEM-30 as a
 Constantinople, with the same terms, changed. The texts, landmarks and outlines
 in `content/chan_chan/` are the atlas's own.
 
+The houses, roads, river and trees of Caral and the Supe valley (`caral/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Google and Microsoft. Both
+are under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms, changed. The texts, landmarks and outlines in `content/caral/` are the
+atlas's own.
+
 The houses, streets, river and trees of Quito (`quito/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps
 Foundation, which joins data of OpenStreetMap, Google and Microsoft. Both are

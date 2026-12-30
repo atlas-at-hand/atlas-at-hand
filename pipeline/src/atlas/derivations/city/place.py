@@ -588,6 +588,10 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# Caral on its terrace above the Supe, with Chupacigarro, Miraya, Lurihuasi, Pueblo Nuevo, Cerro Colorado and Allpacoto on the finer ground,
+# which lies north-west of the middle for them, and Era de Pando in the west and Peñico up the valley in the south-east on the rest. Áspero on
+# the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
+CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
 # At the western foot of the city hill, so that the acropolis, the Roman lower city, the Asklepieion and the burial mounds lie on the finer
 # ground, and the plain of the Bakırçay, the ancient Kaikos, the hills of the Kozak plateau and the villages around on the rest.
 PERGAMON = City("pergamon", 39.1250, 27.1790, first=-699)

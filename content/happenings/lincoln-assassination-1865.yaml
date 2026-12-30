@@ -1,0 +1,787 @@
+id: lincoln-assassination-1865
+name: The murder of Abraham Lincoln
+kind: event
+city: washington
+streets: true
+war: american-civil-war
+step: 14
+summary: >-
+  On the evening of 14 April 1865, five days after the main army of the South has surrendered, the actor John Wilkes Booth shoots
+  President Abraham Lincoln in a theatre in Washington. A friend of Booth attacks the Secretary of State in his bed. Lincoln dies the
+  next morning. Booth flees on horseback, by rowing boat and in a farm wagon, and soldiers find him twelve days later in a barn in
+  Virginia.
+start: 1865-04-14T12:00
+end: 1865-04-26T08:30
+view: {center: [-77.0285, 38.8975], height: 1500, tilt: 45, heading: 0}
+sides:
+  - {id: president, name: "The president, his guests and helpers", ink: blue}
+  - {id: plot, name: Booth and his helpers, ink: red}
+  - {id: people, name: Witnesses and bystanders, ink: teal}
+  - {id: army, name: Soldiers and detectives, ink: navy}
+passages:
+  - [[-77.02545, 38.89674], [-77.02499, 38.89674], [-77.02499, 38.89735]]
+
+places:
+  - {name: Alley behind the theatre, at: [-77.02505, 38.89690], text: "It leads north to F Street. Several Black families live beside it."}
+  - {name: Seward’s house, at: [-77.03495, 38.89950], text: "The home of the Secretary of State, on the east side of Lafayette Square. A court building stands there today."}
+  - {name: Petersen’s house, at: [-77.02620, 38.89677], text: "A boarding house of the German tailor William Petersen. It still stands."}
+  - {name: Kirkwood House, at: [-77.02800, 38.89545], text: "The hotel where Vice President Johnson lives, at the corner of Twelfth Street and Pennsylvania Avenue."}
+  - {name: Mary Surratt’s boarding house, at: [-77.02013, 38.89963], text: "604 H Street. The house still stands and is a restaurant."}
+  - {name: Navy Yard bridge, at: [-76.98900, 38.87050], text: "A long wooden bridge over the Anacostia. Soldiers guard it at night."}
+  - {name: Surrattsville, at: [-76.89754, 38.76479], text: "Mary Surratt owns the tavern here and lets it to John Lloyd. The place is called Clinton today."}
+  - {name: Dr Mudd’s farm, at: [-76.82667, 38.60944]}
+  - {name: Bryantown, at: [-76.84424, 38.54781]}
+  - {name: Rich Hill, at: [-76.95083, 38.48167], text: "The farm of Samuel Cox, a supporter of the South."}
+  - {name: The pines, at: [-76.98100, 38.46600], text: "A thicket about two miles from Cox’s house. The spot shown is estimated."}
+  - {name: Dent’s Meadow, at: [-76.99900, 38.41500], text: "A small valley on the Potomac, about a mile and a half north of Pope’s Creek. The spot shown is estimated."}
+  - {name: Nanjemoy Creek, at: [-77.11400, 38.42500], text: "Still in Maryland, and upriver."}
+  - {name: Cleydael, at: [-77.13389, 38.31306], text: "The summer house of Dr Richard Stuart, the richest man of the county."}
+  - {name: Port Conway, at: [-77.18609, 38.17735], text: "The ferry over the Rappahannock leaves here for Port Royal."}
+  - {name: Bowling Green, at: [-77.34700, 38.04985]}
+  - {name: Garrett’s farm, at: [-77.22738, 38.14141], text: "A tobacco farm. Nothing of the house is left."}
+  - {name: Belle Plain, at: [-77.31900, 38.33700], text: "A landing on Potomac Creek."}
+
+units:
+  - id: carriage
+    side: president
+    name: The president’s carriage
+    type: baggage
+    track:
+      - {t: 1865-04-14T20:05, at: [-77.03650, 38.89860], frontage_m: 4, depth_m: 8, note: "Abraham and Mary Lincoln are late. The play has begun."}
+      - {t: 1865-04-14T20:08, at: [-77.03650, 38.89860], frontage_m: 4, depth_m: 8, state: moving}
+      - {t: 1865-04-14T20:13, at: [-77.03360, 38.90010], frontage_m: 4, depth_m: 8, state: formed, note: "They stop at 15th and H Streets for two young guests, Clara Harris and Major Henry Rathbone."}
+      - {t: 1865-04-14T20:20, at: [-77.03360, 38.90010], frontage_m: 4, depth_m: 8, state: moving, told: ["at about twenty minutes past 8 o’clock (Major Rathbone)", "20:20"]}
+      - {t: 1865-04-14T20:30, at: [-77.02600, 38.89668], frontage_m: 4, depth_m: 8, state: formed, note: "Ford’s Theatre, in Tenth Street."}
+      - {t: 1865-04-14T20:36, at: [-77.02600, 38.89668], frontage_m: 4, depth_m: 8, state: gone}
+  - id: audience
+    side: people
+    name: The audience
+    type: crowd
+    track:
+      - {t: 1865-04-14T20:00, at: [-77.02570, 38.89668], frontage_m: 14, depth_m: 14, facing: 90, indoors: true, note: "They watch Our American Cousin, a comedy."}
+      - {t: 1865-04-14T22:17, at: [-77.02570, 38.89668], frontage_m: 14, depth_m: 14, state: routed, indoors: true, note: "People call for water and for a surgeon. Then everybody pushes towards the doors."}
+      - {t: 1865-04-14T22:22, at: [-77.02600, 38.89700], frontage_m: 12, depth_m: 80, facing: 0, state: formed, note: "The street fills with people from the theatre. Others come running."}
+      - {t: 1865-04-15T07:35, at: [-77.02600, 38.89700], frontage_m: 12, depth_m: 80, state: gone, note: "The crowd learns that Lincoln is dead."}
+  - id: door-guard
+    side: army
+    name: Guard at the door
+    type: infantry
+    strength: 20
+    track:
+      - {t: 1865-04-14T23:05, at: [-77.02606, 38.89662], frontage_m: 12, depth_m: 2, facing: 90, note: "“A double guard was stationed at the door and on the sidewalk, to repress the crowd,” writes Gideon Welles, the Secretary of the Navy.", told: ["a little past eleven, when he came (Gideon Welles, diary)", "23:00", "23:20"]}
+      - {t: 1865-04-15T09:00, at: [-77.02606, 38.89662], frontage_m: 12, depth_m: 2, state: gone}
+  - id: mourners
+    side: people
+    name: Mourners before the White House
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1865-04-15T09:30, at: [-77.03650, 38.89895], frontage_m: 70, depth_m: 14, facing: 180, note: "Several hundred Black people, most of them women and children, stand in the cold rain and weep.", told: ["after breakfast (Gideon Welles, diary)", "08:30", "11:00"]}
+      - {t: 1865-04-15T18:00, at: [-77.03650, 38.89895], frontage_m: 70, depth_m: 14, state: gone}
+  - id: riders
+    side: plot
+    name: Booth and Herold on horseback
+    named: false
+    type: cavalry
+    strength: 2
+    track:
+      - {t: 1865-04-14T23:20, at: [-76.93500, 38.82600], frontage_m: 4, depth_m: 4, note: "Booth and Herold have met on the road and ride on together."}
+      - {t: 1865-04-14T23:21, at: [-76.93500, 38.82600], frontage_m: 4, depth_m: 4, state: moving}
+      - {t: 1865-04-15T00:00, at: [-76.89754, 38.76479], frontage_m: 4, depth_m: 4, state: formed, note: "At Surratt’s tavern Herold fetches a gun and whisky. Booth stays on his horse.", told: ["Just about midnight on Friday (John Lloyd, who kept the tavern)", "00:00"]}
+      - {t: 1865-04-15T00:05, at: [-76.89754, 38.76479], frontage_m: 4, depth_m: 4, state: moving, told: ["they did not remain at my house more than five minutes (John Lloyd)", "00:00", "00:05"]}
+      - {t: 1865-04-15T02:00, at: [-76.86800, 38.70400], frontage_m: 4, depth_m: 4, state: moving}
+      - {t: 1865-04-15T04:00, at: [-76.82667, 38.60944], frontage_m: 4, depth_m: 4, state: formed, note: "They knock at Dr Samuel Mudd’s door.", told: ["about 4 o’clock on Saturday morning (Dr Mudd, as Colonel Wells heard it)", "04:00"]}
+      - {t: 1865-04-15T15:30, at: [-76.82667, 38.60944], frontage_m: 4, depth_m: 4, state: moving, note: "Booth and Herold ride away on a path towards the swamp.", told: ["between 3 and 4 o’clock (Dr Mudd, as the detective Williams heard it)", "15:00", "16:00"]}
+      - {t: 1865-04-15T19:00, at: [-76.86680, 38.55170], frontage_m: 4, depth_m: 4, state: moving, note: "Booth and Herold lose their way in Zekiah Swamp."}
+      - {t: 1865-04-15T21:00, at: [-76.86400, 38.53600], frontage_m: 4, depth_m: 4, state: formed, note: "They ask Oswald Swann, who lives beside the swamp, to show them the way to Samuel Cox."}
+      - {t: 1865-04-15T21:20, at: [-76.86400, 38.53600], frontage_m: 4, depth_m: 4, state: moving}
+      - {t: 1865-04-16T01:00, at: [-76.92580, 38.49360], frontage_m: 4, depth_m: 4, state: moving}
+      - {t: 1865-04-16T04:00, at: [-76.95083, 38.48167], frontage_m: 4, depth_m: 4, state: formed, note: "Rich Hill. Cox comes out and talks with Booth apart from Swann.", told: ["about four o’clock that morning (Samuel Cox, as Thomas Jones retells it)", "04:00"]}
+      - {t: 1865-04-16T05:00, at: [-76.95083, 38.48167], frontage_m: 4, depth_m: 4, state: moving}
+      - {t: 1865-04-16T05:40, at: [-76.98100, 38.46600], frontage_m: 4, depth_m: 4, state: formed, note: "Cox’s overseer hides Booth and Herold among young pines. They have no fire and no roof."}
+      - {t: 1865-04-20T20:30, at: [-76.98100, 38.46600], frontage_m: 4, depth_m: 4, state: moving, note: "Booth rides Jones’s horse. Herold and Jones go on foot."}
+      - {t: 1865-04-20T21:45, at: [-76.98700, 38.42600], frontage_m: 4, depth_m: 4, state: formed, note: "They stop near Jones’s house, and he brings food out. Booth asks to go in for some hot coffee. Jones dares not.", told: ["between nine and ten o’clock (Thomas Jones)", "21:00", "22:00"]}
+      - {t: 1865-04-20T22:05, at: [-76.98700, 38.42600], frontage_m: 4, depth_m: 4, state: moving}
+      - {t: 1865-04-20T22:30, at: [-76.99850, 38.41500], frontage_m: 4, depth_m: 4, state: gone}
+  - id: boat
+    side: plot
+    name: The rowing boat
+    type: galley
+    track:
+      - {t: 1865-04-20T22:30, at: [-77.00100, 38.41400], frontage_m: 2, depth_m: 4, note: "A flat-bottomed boat, twelve feet long. Booth sits in the stern with an oar to steer, and Herold rows."}
+      - {t: 1865-04-20T22:35, at: [-77.00100, 38.41400], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-21T00:30, at: [-77.03990, 38.41080], frontage_m: 2, depth_m: 4, state: moving, note: "Booth and Herold drift the wrong way in the dark. Booth writes that gunboats chased them."}
+      - {t: 1865-04-21T02:40, at: [-77.09500, 38.39000], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-21T04:00, at: [-77.11160, 38.39310], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-21T05:30, at: [-77.11670, 38.40970], frontage_m: 2, depth_m: 4, state: formed, note: "Nanjemoy Creek. By daylight Herold sees that they are still in Maryland."}
+      - {t: 1865-04-22T19:45, at: [-77.11670, 38.40970], frontage_m: 2, depth_m: 4, state: moving, note: "After sunset they try again."}
+      - {t: 1865-04-22T21:00, at: [-77.11160, 38.39310], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-22T23:00, at: [-77.07000, 38.40400], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-23T00:30, at: [-77.03000, 38.40800], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-23T02:00, at: [-76.99590, 38.39200], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-23T03:30, at: [-76.99800, 38.36500], frontage_m: 2, depth_m: 4, state: moving}
+      - {t: 1865-04-23T05:15, at: [-77.03650, 38.34850], frontage_m: 2, depth_m: 4, state: formed, note: "The mouth of Gambo Creek, in Virginia at last."}
+      - {t: 1865-04-23T06:00, at: [-77.03650, 38.34850], frontage_m: 2, depth_m: 4, state: gone}
+  - id: steamer
+    side: army
+    name: The steamer John S. Ide
+    type: ship
+    track:
+      - {t: 1865-04-24T15:00, at: [-77.02550, 38.86000], frontage_m: 8, depth_m: 45, note: "About 25 cavalrymen and their horses are on board."}
+      - {t: 1865-04-24T15:10, at: [-77.02550, 38.86000], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T15:50, at: [-77.03610, 38.79100], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T16:30, at: [-77.03460, 38.71700], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T16:55, at: [-77.08240, 38.69500], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T17:25, at: [-77.13350, 38.65970], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T17:45, at: [-77.12500, 38.62800], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T18:15, at: [-77.18510, 38.60480], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T19:00, at: [-77.24580, 38.55370], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T19:35, at: [-77.27770, 38.50730], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T20:45, at: [-77.26770, 38.40290], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T21:20, at: [-77.24470, 38.35010], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T21:35, at: [-77.27350, 38.34040], frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1865-04-24T22:00, at: [-77.31670, 38.34560], frontage_m: 8, depth_m: 45, state: formed, told: ["about 10 o’clock the same evening (the detective Baker)", "22:00"], note: "The horsemen land at Belle Plain."}
+      - {t: 1865-04-24T23:00, at: [-77.31670, 38.34560], frontage_m: 8, depth_m: 45, state: gone}
+  - id: troopers
+    side: army
+    name: Men of the 16th New York Cavalry
+    type: cavalry
+    strength: 25
+    track:
+      - {t: 1865-04-24T22:20, at: [-77.31900, 38.33700], frontage_m: 20, depth_m: 12, note: "They ride through the night and knock at door after door."}
+      - {t: 1865-04-24T22:30, at: [-77.31900, 38.33700], frontage_m: 20, depth_m: 12, state: moving}
+      - {t: 1865-04-25T06:00, at: [-77.27000, 38.26500], frontage_m: 20, depth_m: 12, state: formed, note: "They eat breakfast at a house near the Rappahannock, then search in two parties."}
+      - {t: 1865-04-25T07:30, at: [-77.27000, 38.26500], frontage_m: 20, depth_m: 12, state: moving}
+      - {t: 1865-04-25T15:30, at: [-77.18609, 38.17735], frontage_m: 20, depth_m: 12, state: formed, note: "At the ferry of Port Conway a fisherman, William Rollins, knows Booth’s photograph.", told: ["about 3 or 4 o’clock in the afternoon (the detective Baker)", "15:00", "16:00"]}
+      - {t: 1865-04-25T16:15, at: [-77.18609, 38.17735], frontage_m: 20, depth_m: 12, state: moving}
+      - {t: 1865-04-25T17:15, at: [-77.19109, 38.17180], frontage_m: 20, depth_m: 12, state: moving}
+      - {t: 1865-04-25T17:50, at: [-77.22900, 38.14300], frontage_m: 20, depth_m: 12, state: moving, note: "They ride past Garrett’s gate. Booth and Herold watch them from the wood."}
+      - {t: 1865-04-25T23:00, at: [-77.34700, 38.04985], frontage_m: 20, depth_m: 12, state: formed, note: "In Bowling Green they find Willie Jett in bed in the hotel."}
+      - {t: 1865-04-25T23:40, at: [-77.34700, 38.04985], frontage_m: 20, depth_m: 12, state: moving, note: "They turn back, and Jett has to show the way."}
+      - {t: 1865-04-26T02:00, at: [-77.22738, 38.14121], frontage_m: 40, depth_m: 30, state: engaged, told: ["about 2 o’clock in the morning (Conger, May 1865)", "02:00"], note: "They ride up to Garrett’s farm and surround house and barn."}
+      - {t: 1865-04-26T03:30, at: [-77.22738, 38.14121], frontage_m: 40, depth_m: 30, state: formed}
+      - {t: 1865-04-26T08:30, at: [-77.22738, 38.14121], frontage_m: 40, depth_m: 30, state: formed}
+
+people:
+  - id: abraham-lincoln
+    name: Abraham Lincoln
+    role: President of the United States, 56 years old
+    side: president
+    track:
+      - {t: 1865-04-14T19:30, at: [-77.03650, 38.89775], indoors: true}
+      - {t: 1865-04-14T20:01, at: [-77.03650, 38.89775], indoors: true}
+      - {t: 1865-04-14T20:06, with: carriage}
+      - {t: 1865-04-14T20:33, with: carriage}
+      - {t: 1865-04-14T20:36, at: [-77.02560, 38.89662], indoors: true, note: "When he comes into his box the actors stop, the band plays “Hail to the Chief”, and the audience cheers."}
+      - {t: 1865-04-14T22:33, at: [-77.02560, 38.89662], indoors: true, note: "Soldiers and doctors carry Lincoln down the stairs and out."}
+      - {t: 1865-04-14T22:37, at: [-77.02600, 38.89670]}
+      - {t: 1865-04-14T22:41, at: [-77.02620, 38.89677], indoors: true, note: "Lincoln lies in a small back room. He is so tall that they lay him across the bed."}
+      - {t: 1865-04-15T07:22, at: [-77.02620, 38.89677], indoors: true}
+    events:
+      - {t: 1865-04-14T22:15, kind: wounded, text: "Shot in the back of the head."}
+      - {t: 1865-04-15T07:22, kind: killed, text: "Lincoln dies without waking.", told: ["at twenty-two minutes past seven (Gideon Welles, diary)", "07:22"]}
+    later: "A train carried his coffin home by way of the great cities, and crowds stood along the line. He is buried in Springfield, Illinois."
+  - id: mary-lincoln
+    name: Mary Lincoln
+    role: The president’s wife
+    side: president
+    track:
+      - {t: 1865-04-14T19:30, at: [-77.03655, 38.89772], indoors: true}
+      - {t: 1865-04-14T20:01, at: [-77.03655, 38.89772], indoors: true}
+      - {t: 1865-04-14T20:06, with: carriage}
+      - {t: 1865-04-14T20:33, with: carriage}
+      - {t: 1865-04-14T20:36, at: [-77.02558, 38.89664], indoors: true}
+      - {t: 1865-04-14T22:34, at: [-77.02558, 38.89664], indoors: true}
+      - {t: 1865-04-14T22:42, at: [-77.02617, 38.89677], indoors: true, note: "Mary Lincoln waits in the front room. About once an hour she goes to her husband’s bed."}
+      - {t: 1865-04-15T08:30, at: [-77.02617, 38.89677], indoors: true}
+    events:
+      - {t: 1865-04-15T08:30, kind: leaves}
+  - id: clara-harris
+    name: Clara Harris
+    role: A senator’s daughter, guest of the Lincolns
+    side: president
+    track:
+      - {t: 1865-04-14T20:12, at: [-77.03355, 38.90009]}
+      - {t: 1865-04-14T20:15, with: carriage}
+      - {t: 1865-04-14T20:33, with: carriage}
+      - {t: 1865-04-14T20:36, at: [-77.02557, 38.89666], indoors: true}
+      - {t: 1865-04-14T22:34, at: [-77.02557, 38.89666], indoors: true}
+      - {t: 1865-04-14T22:42, at: [-77.02616, 38.89678], indoors: true, note: "Clara Harris stays with Mary Lincoln."}
+      - {t: 1865-04-15T07:30, at: [-77.02616, 38.89678], indoors: true}
+    events:
+      - {t: 1865-04-15T07:30, kind: leaves}
+  - id: rathbone
+    name: Major Henry Rathbone
+    role: Officer, engaged to Clara Harris
+    side: president
+    track:
+      - {t: 1865-04-14T20:12, at: [-77.03357, 38.90011]}
+      - {t: 1865-04-14T20:15, with: carriage}
+      - {t: 1865-04-14T20:33, with: carriage}
+      - {t: 1865-04-14T20:36, at: [-77.02556, 38.89663], indoors: true}
+      - {t: 1865-04-14T22:34, at: [-77.02556, 38.89663], indoors: true, note: "Rathbone leads Mary Lincoln across the street, though his arm bleeds badly."}
+      - {t: 1865-04-14T22:43, at: [-77.02619, 38.89678], indoors: true}
+      - {t: 1865-04-14T23:10, at: [-77.02619, 38.89678], indoors: true, note: "Rathbone faints from the loss of blood and is taken home."}
+    events:
+      - {t: 1865-04-14T22:16, kind: wounded, text: "He grips the man with the pistol and is cut to the bone in his left arm."}
+      - {t: 1865-04-14T23:12, kind: leaves}
+  - id: booth
+    name: John Wilkes Booth
+    role: Well-known actor, 26 years old
+    side: plot
+    mounted: true
+    track:
+      - {t: 1865-04-14T12:00, at: [-77.02594, 38.89672], note: "Booth sits on the steps of Ford’s Theatre and reads a letter that has come for him.", told: ["about 12 o’clock (Clay Ford, treasurer of the theatre)", "12:00"]}
+      - {t: 1865-04-14T12:30, at: [-77.02594, 38.89672], told: ["He staid there perhaps half an hour (Clay Ford)", "12:30"]}
+      - {t: 1865-04-14T21:28, at: [-77.02499, 38.89730]}
+      - {t: 1865-04-14T21:30, at: [-77.02538, 38.89674], note: "Booth leads his horse to the back door and calls for “Ned” Spangler, a stagehand.", told: ["Between 9 and 10 o’clock (John Miles and Joseph Burroughs)", "21:00", "22:00"]}
+      - {t: 1865-04-14T21:34, at: [-77.02550, 38.89674], indoors: true}
+      - {t: 1865-04-14T21:58, at: [-77.02550, 38.89674], indoors: true}
+      - {t: 1865-04-14T22:02, at: [-77.02578, 38.89652], indoors: true, note: "In the saloon next door Booth drinks a glass of whisky, then some water.", told: ["a little after 10 o’clock (Peter Taltavul, the saloon keeper)", "22:01", "22:10"]}
+      - {t: 1865-04-14T22:06, at: [-77.02578, 38.89652], indoors: true, note: "Booth goes back into the theatre and asks the doorkeeper the time."}
+      - {t: 1865-04-14T22:12, at: [-77.02566, 38.89662], indoors: true, note: "Booth shows a card to the president’s messenger and slips into the passage behind the box."}
+      - {t: 1865-04-14T22:15, at: [-77.02561, 38.89663], indoors: true}
+      - {t: 1865-04-14T22:16, at: [-77.02550, 38.89670], indoors: true, note: "Booth jumps down to the stage, catches a spur in a flag, and runs out past the actor Harry Hawk."}
+      - {t: 1865-04-14T22:17, at: [-77.02538, 38.89674], note: "Booth hits the boy who holds his horse, and rides off.", route: told}
+      - {t: 1865-04-14T22:18, at: [-77.02499, 38.89735]}
+      - {t: 1865-04-14T22:19, at: [-77.02400, 38.89735]}
+      - {t: 1865-04-14T22:21, at: [-77.02400, 38.89380]}
+      - {t: 1865-04-14T22:25, at: [-77.01510, 38.89190]}
+      - {t: 1865-04-14T22:29, at: [-77.00900, 38.88770]}
+      - {t: 1865-04-14T22:37, at: [-76.99130, 38.88350]}
+      - {t: 1865-04-14T22:43, at: [-76.99040, 38.87270], note: "Booth gives the guard his own name. He says that he is going home and was waiting for the moon.", told: ["At about half-past 10 or 11 o’clock (Sergeant Silas Cobb, on guard)", "22:30", "23:00"]}
+      - {t: 1865-04-14T22:47, at: [-76.99040, 38.87270]}
+      - {t: 1865-04-14T22:50, at: [-76.98760, 38.86850]}
+      - {t: 1865-04-14T22:58, at: [-76.97400, 38.86600], note: "On Good Hope Hill Booth asks a man on the road whether a rider has gone ahead.", told: ["about 11 o’clock (Polk Gardiner, whom he asked)", "22:50", "23:10"]}
+      - {t: 1865-04-14T23:20, with: riders}
+      - {t: 1865-04-15T04:05, with: riders}
+      - {t: 1865-04-15T04:10, at: [-76.82665, 38.60946], indoors: true, note: "Dr Mudd cuts the boot open and sets the broken bone, just above the ankle."}
+      - {t: 1865-04-15T15:25, at: [-76.82665, 38.60946], indoors: true}
+      - {t: 1865-04-15T15:30, with: riders}
+      - {t: 1865-04-20T22:28, with: riders}
+      - {t: 1865-04-20T22:32, with: boat}
+      - {t: 1865-04-21T06:00, with: boat}
+      - {t: 1865-04-21T07:00, at: [-77.11200, 38.42800], indoors: true, note: "Booth and Herold hide on a farm that a friend of Herold rents. Booth writes in his diary."}
+      - {t: 1865-04-22T19:00, at: [-77.11200, 38.42800], indoors: true}
+      - {t: 1865-04-22T19:40, with: boat}
+      - {t: 1865-04-23T05:20, with: boat}
+      - {t: 1865-04-23T06:30, at: [-77.04200, 38.34500], note: "Booth waits near the creek while Herold looks for help."}
+      - {t: 1865-04-23T16:00, at: [-77.04200, 38.34500]}
+      - {t: 1865-04-23T20:00, at: [-77.13389, 38.31306], note: "At Cleydael Dr Stuart gives them supper, but no bed and no treatment."}
+      - {t: 1865-04-23T21:00, at: [-77.13389, 38.31306]}
+      - {t: 1865-04-23T21:30, at: [-77.13900, 38.30900], indoors: true, note: "The cabin of William Lucas."}
+      - {t: 1865-04-24T06:30, at: [-77.13900, 38.30900], indoors: true, note: "Lucas’s son Charley drives them in the family’s wagon."}
+      - {t: 1865-04-24T09:30, at: [-77.18600, 38.17745], told: ["about 9½ o’clock in the morning (William Rollins, as Baker heard it)", "09:30"], note: "Booth waits in the wagon at the ferry of Port Conway."}
+      - {t: 1865-04-24T12:30, at: [-77.18600, 38.17745]}
+      - {t: 1865-04-24T13:15, at: [-77.19109, 38.17180], note: "Booth crosses the Rappahannock on the horse of a Confederate officer."}
+      - {t: 1865-04-24T13:45, at: [-77.19109, 38.17180]}
+      - {t: 1865-04-24T15:00, at: [-77.22738, 38.14141], indoors: true, told: ["In the afternoon (John Garrett)", "13:00", "18:00"], note: "The Garretts take Booth in as Boyd, a wounded soldier of the South."}
+      - {t: 1865-04-25T17:35, at: [-77.22738, 38.14141]}
+      - {t: 1865-04-25T17:42, at: [-77.22500, 38.14300], note: "Booth hides in the wood when the cavalry comes past."}
+      - {t: 1865-04-25T20:00, at: [-77.22500, 38.14300]}
+      - {t: 1865-04-25T20:08, at: [-77.22738, 38.14141]}
+      - {t: 1865-04-25T21:30, at: [-77.22690, 38.14110], indoors: true, note: "Booth and Herold lie down in the tobacco barn. The Garretts lock it."}
+      - {t: 1865-04-26T03:20, at: [-77.22690, 38.14110], indoors: true}
+      - {t: 1865-04-26T03:30, at: [-77.22738, 38.14141], note: "Booth lies on the porch and cannot move his arms and legs."}
+      - {t: 1865-04-26T07:00, at: [-77.22738, 38.14141]}
+    events:
+      - {t: 1865-04-14T12:32, kind: leaves}
+      - {t: 1865-04-26T03:15, kind: wounded, text: "Shot through the neck by Sergeant Boston Corbett.", told: ["about fifteen minutes past 3 (Conger)", "03:15"]}
+      - {t: 1865-04-26T07:00, kind: killed, text: "Booth dies.", told: ["about 7 o’clock in the morning (Sergeant Corbett)", "07:00"]}
+    later: "He was buried in secret in Washington. In 1869 his family was allowed to bury him in Baltimore."
+  - id: herold
+    name: David Herold
+    role: Former druggist’s clerk, 22 years old, who knows the country roads
+    side: plot
+    mounted: true
+    track:
+      - {t: 1865-04-14T16:15, at: [-77.03080, 38.89580], note: "Herold hires a roan horse and promises to bring it back by eight or nine.", told: ["At a quarter past 4 (John Fletcher, foreman of the stable)", "16:15"]}
+      - {t: 1865-04-14T16:30, at: [-77.03080, 38.89580]}
+      - {t: 1865-04-14T22:04, at: [-77.03513, 38.89945]}
+      - {t: 1865-04-14T22:14, at: [-77.03513, 38.89945], note: "Herold rides off when he hears screams from the house."}
+      - {t: 1865-04-14T22:21, at: [-77.03200, 38.89650], note: "Fletcher shouts that he wants his horse back. Herold turns and gallops away."}
+      - {t: 1865-04-14T22:23, at: [-77.03200, 38.89732], note: "Herold turns east into F Street.", told: ["about twenty-five minutes past 10 (Fletcher)", "22:23", "22:27"]}
+      - {t: 1865-04-14T22:27, at: [-77.02400, 38.89735]}
+      - {t: 1865-04-14T22:52, at: [-76.99040, 38.87270], note: "Herold tells the guard that his name is Smith. He is let through too.", told: ["In perhaps five or seven, or, at the outside, ten minutes after the first rider (Sergeant Cobb)", "22:35", "23:10"]}
+      - {t: 1865-04-14T22:54, at: [-76.99040, 38.87270]}
+      - {t: 1865-04-14T22:56, at: [-76.98760, 38.86850]}
+      - {t: 1865-04-14T23:04, at: [-76.97400, 38.86600]}
+      - {t: 1865-04-14T23:20, with: riders}
+      - {t: 1865-04-15T04:05, with: riders}
+      - {t: 1865-04-15T04:10, at: [-76.82669, 38.60942], indoors: true}
+      - {t: 1865-04-15T15:25, at: [-76.82669, 38.60942], indoors: true}
+      - {t: 1865-04-15T15:30, with: riders}
+      - {t: 1865-04-20T22:28, with: riders}
+      - {t: 1865-04-20T22:32, with: boat}
+      - {t: 1865-04-21T06:00, with: boat}
+      - {t: 1865-04-21T07:00, at: [-77.11190, 38.42790], indoors: true}
+      - {t: 1865-04-22T19:00, at: [-77.11190, 38.42790], indoors: true}
+      - {t: 1865-04-22T19:40, with: boat}
+      - {t: 1865-04-23T05:20, with: boat}
+      - {t: 1865-04-23T07:30, at: [-77.03600, 38.33600], note: "Herold asks Elizabeth Quesenberry for horses. She sends food."}
+      - {t: 1865-04-23T15:00, at: [-77.03600, 38.33600]}
+      - {t: 1865-04-23T16:00, at: [-77.04190, 38.34490]}
+      - {t: 1865-04-23T20:00, at: [-77.13380, 38.31300]}
+      - {t: 1865-04-23T21:00, at: [-77.13380, 38.31300]}
+      - {t: 1865-04-23T21:30, at: [-77.13905, 38.30895], indoors: true}
+      - {t: 1865-04-24T06:30, at: [-77.13905, 38.30895], indoors: true}
+      - {t: 1865-04-24T09:30, at: [-77.18610, 38.17740]}
+      - {t: 1865-04-24T12:30, at: [-77.18610, 38.17740], note: "Herold tells three Confederate soldiers: “We are the assassinators of the President.”"}
+      - {t: 1865-04-24T13:15, at: [-77.19100, 38.17175]}
+      - {t: 1865-04-24T13:45, at: [-77.19100, 38.17175]}
+      - {t: 1865-04-24T15:00, at: [-77.22900, 38.14300], note: "Herold leaves Booth at Garrett’s farm and goes on with the three soldiers."}
+      - {t: 1865-04-24T18:00, at: [-77.32500, 38.07000]}
+      - {t: 1865-04-25T09:00, at: [-77.32500, 38.07000]}
+      - {t: 1865-04-25T10:00, at: [-77.34700, 38.04985], note: "Herold spends some hours in Bowling Green."}
+      - {t: 1865-04-25T14:00, at: [-77.34700, 38.04985]}
+      - {t: 1865-04-25T16:00, at: [-77.22732, 38.14146], note: "Herold comes back to Booth.", told: ["about four o’clock in the afternoon (Herold)", "16:00"]}
+      - {t: 1865-04-25T17:35, at: [-77.22732, 38.14146]}
+      - {t: 1865-04-25T17:42, at: [-77.22495, 38.14305]}
+      - {t: 1865-04-25T17:55, at: [-77.22495, 38.14305]}
+      - {t: 1865-04-25T18:05, at: [-77.22732, 38.14146]}
+      - {t: 1865-04-25T21:28, at: [-77.22732, 38.14146]}
+      - {t: 1865-04-25T21:30, at: [-77.22685, 38.14108], indoors: true}
+      - {t: 1865-04-26T02:55, at: [-77.22685, 38.14108], indoors: true}
+      - {t: 1865-04-26T03:00, at: [-77.22700, 38.14130]}
+      - {t: 1865-04-26T08:30, at: [-77.22700, 38.14130]}
+    events:
+      - {t: 1865-04-14T16:31, kind: leaves}
+      - {t: 1865-04-26T02:58, kind: captured, text: "Herold gives himself up."}
+    later: "Hanged in Washington on 7 July 1865, with Powell, Atzerodt and Mary Surratt."
+  - id: powell
+    name: Lewis Powell
+    role: Former soldier of the South, about 20 years old, who calls himself Payne
+    side: plot
+    mounted: true
+    track:
+      - {t: 1865-04-14T22:04, at: [-77.03511, 38.89950]}
+      - {t: 1865-04-14T22:06, at: [-77.03498, 38.89950], indoors: true, note: "Powell holds up a small packet and says that the doctor has sent medicine."}
+      - {t: 1865-04-14T22:16, at: [-77.03492, 38.89950], indoors: true}
+      - {t: 1865-04-14T22:18, at: [-77.03511, 38.89950], note: "Powell comes out without his hat, gets on a horse and rides north at a walk."}
+      - {t: 1865-04-14T22:21, at: [-77.03380, 38.90130], note: "At I Street Powell spurs his horse, and Bell loses him."}
+      - {t: 1865-04-17T23:43, at: [-77.01990, 38.89980]}
+      - {t: 1865-04-17T23:45, at: [-77.02010, 38.89962], indoors: true, note: "Powell rings at Mary Surratt’s door with a pickaxe on his shoulder, while soldiers are searching the house."}
+      - {t: 1865-04-18T00:10, at: [-77.02010, 38.89962], indoors: true}
+    events:
+      - {t: 1865-04-14T22:22, kind: leaves}
+      - {t: 1865-04-17T23:50, kind: captured, text: "The soldiers do not believe that he has come to dig a gutter at midnight."}
+      - {t: 1865-04-18T00:10, kind: leaves}
+    later: "Hanged on 7 July 1865."
+  - id: atzerodt
+    name: George Atzerodt
+    role: Carriage repairer from Port Tobacco, born in Germany
+    side: plot
+    track:
+      - {t: 1865-04-14T22:10, at: [-77.02790, 38.89570], indoors: true, note: "Atzerodt has a room in the vice president’s hotel. He drinks at the bar and does nothing."}
+      - {t: 1865-04-14T22:20, at: [-77.02790, 38.89570], indoors: true}
+    events:
+      - {t: 1865-04-14T22:20, kind: leaves}
+    later: "Arrested on 20 April at his cousin’s house. Hanged on 7 July 1865."
+  - id: johnson
+    name: Andrew Johnson
+    role: Vice president
+    side: president
+    track:
+      - {t: 1865-04-14T22:00, at: [-77.02796, 38.89558], indoors: true, note: "Johnson is asleep in his hotel."}
+      - {t: 1865-04-15T10:00, at: [-77.02796, 38.89558], indoors: true}
+      - {t: 1865-04-15T11:00, at: [-77.02796, 38.89558], indoors: true}
+    events:
+      - {t: 1865-04-14T22:28, kind: action, text: "Leonard Farwell, who was in the theatre, runs to the hotel and beats on Johnson’s door.", told: ["between 10 and half-past 10 (Leonard Farwell)", "22:16", "22:30"]}
+      - {t: 1865-04-15T11:00, kind: leaves}
+  - id: mary-surratt
+    name: Mary Surratt
+    role: Widow who keeps the boarding house where the plotters meet
+    side: plot
+    mounted: true
+    track:
+      - {t: 1865-04-14T14:40, at: [-77.01990, 38.89980], note: "Mary Surratt drives out with her lodger Louis Weichmann. She has a small parcel from Booth.", told: ["At half-past 2 o’clock (Weichmann)", "14:30", "14:45"]}
+      - {t: 1865-04-14T15:25, at: [-76.99040, 38.87270]}
+      - {t: 1865-04-14T15:30, at: [-76.98760, 38.86850]}
+      - {t: 1865-04-14T17:00, at: [-76.89754, 38.76479], note: "Mary Surratt meets John Lloyd at the tavern that she lets to him.", told: ["about 5 o’clock (John Lloyd)", "17:00"]}
+      - {t: 1865-04-14T18:10, at: [-76.89754, 38.76479]}
+      - {t: 1865-04-14T19:50, at: [-76.98760, 38.86850]}
+      - {t: 1865-04-14T19:55, at: [-76.99040, 38.87270]}
+      - {t: 1865-04-14T20:40, at: [-77.01990, 38.89980], told: ["about half-past 8 or 9 (Weichmann)", "20:30", "21:00"]}
+      - {t: 1865-04-14T20:42, at: [-77.02013, 38.89963], indoors: true}
+      - {t: 1865-04-18T00:10, at: [-77.02013, 38.89963], indoors: true}
+    events:
+      - {t: 1865-04-17T23:40, kind: captured, text: "Soldiers arrest everybody in the house."}
+      - {t: 1865-04-18T00:10, kind: leaves}
+    later: "Hanged on 7 July 1865, the first woman whom the government of the United States put to death. Five of her nine judges had asked for mercy. How much she knew is still disputed."
+  - id: burroughs
+    name: “Peanuts” Burroughs
+    role: Joseph Burroughs, odd-job boy at the theatre
+    side: people
+    track:
+      - {t: 1865-04-14T21:36, at: [-77.02526, 38.89677], note: "Burroughs holds Booth’s horse. He lies down on a carpenter’s bench."}
+      - {t: 1865-04-14T22:25, at: [-77.02526, 38.89677]}
+    events:
+      - {t: 1865-04-14T22:17, kind: wounded, text: "Knocked down with the handle of a knife."}
+      - {t: 1865-04-14T22:25, kind: leaves}
+  - id: anderson
+    name: Mary Jane Anderson
+    role: She lives in the alley, right behind the theatre
+    side: people
+    track:
+      - {t: 1865-04-14T21:20, at: [-77.02512, 38.89680], indoors: true}
+      - {t: 1865-04-14T22:20, at: [-77.02512, 38.89680], indoors: true}
+      - {t: 1865-04-14T22:22, at: [-77.02534, 38.89672], note: "Anderson tells Spangler that the man on the horse had called him. He denies it."}
+      - {t: 1865-04-14T22:40, at: [-77.02534, 38.89672]}
+    events:
+      - {t: 1865-04-14T22:17, kind: action, text: "From her window she sees Booth come out with something glittering in his hand. The horse is gone “like a flash of lightning”."}
+      - {t: 1865-04-14T22:40, kind: leaves}
+    later: "She was one of several Black witnesses at the trial in May 1865."
+  - id: leale
+    name: Dr Charles Leale
+    role: Army surgeon, 23 years old, in the audience
+    side: president
+    track:
+      - {t: 1865-04-14T20:00, at: [-77.02568, 38.89668], indoors: true, note: "Leale has come to see Lincoln. He sits about twelve metres from the box."}
+      - {t: 1865-04-14T22:17, at: [-77.02568, 38.89668], indoors: true}
+      - {t: 1865-04-14T22:19, at: [-77.02561, 38.89661], indoors: true, note: "Leale finds the wound and gets Lincoln to breathe again. He says: “His wound is mortal; it is impossible for him to recover.”"}
+      - {t: 1865-04-14T22:33, at: [-77.02561, 38.89661], indoors: true}
+      - {t: 1865-04-14T22:37, at: [-77.02601, 38.89671]}
+      - {t: 1865-04-14T22:41, at: [-77.02621, 38.89676], indoors: true}
+      - {t: 1865-04-15T07:40, at: [-77.02621, 38.89676], indoors: true, note: "Leale has held Lincoln’s hand, so that he would know he had a friend."}
+    events:
+      - {t: 1865-04-15T07:40, kind: leaves}
+  - id: seward
+    name: William Seward
+    role: Secretary of State
+    side: president
+    track:
+      - {t: 1865-04-14T20:00, at: [-77.03490, 38.89950], indoors: true, note: "Seward has been in bed since his carriage accident on 5 April, with a broken arm and jaw. His daughter Fanny and a soldier, George Robinson, sit with him."}
+      - {t: 1865-04-15T10:00, at: [-77.03490, 38.89950], indoors: true}
+    events:
+      - {t: 1865-04-14T22:14, kind: wounded, text: "Stabbed in the face and neck. His sons Frederick and Augustus, the nurse Robinson and a messenger are hurt too.", told: ["a little after 10 o’clock (Sergeant Robinson, the nurse)", "22:01", "22:20"]}
+      - {t: 1865-04-15T10:00, kind: leaves}
+    later: "All five wounded people in the house lived. Seward was Secretary of State until 1869."
+  - id: bell
+    name: William Bell
+    role: Servant at Seward’s door, 19 or 20 years old
+    side: people
+    track:
+      - {t: 1865-04-14T22:03, at: [-77.03500, 38.89952], indoors: true}
+      - {t: 1865-04-14T22:13, at: [-77.03500, 38.89952], indoors: true, note: "Bell runs out for help and shouts “Murder!”"}
+      - {t: 1865-04-14T22:15, at: [-77.03510, 38.89900]}
+      - {t: 1865-04-14T22:18, at: [-77.03512, 38.89942], note: "Bell follows the rider on foot and points him out to the soldiers."}
+      - {t: 1865-04-14T22:21, at: [-77.03382, 38.90127]}
+      - {t: 1865-04-14T22:24, at: [-77.03382, 38.90127]}
+    events:
+      - {t: 1865-04-14T22:24, kind: leaves}
+    later: "He picked Powell out of a room full of men on the night after the arrest."
+  - id: fletcher
+    name: John Fletcher
+    role: Foreman of the stable that let Herold his horse
+    side: people
+    mounted: true
+    track:
+      - {t: 1865-04-14T22:18, at: [-77.03190, 38.89620], note: "Fletcher is looking for his roan horse, which should have been back an hour ago."}
+      - {t: 1865-04-14T22:24, at: [-77.03195, 38.89660]}
+      - {t: 1865-04-14T22:28, at: [-77.03080, 38.89580], note: "Fletcher saddles a horse and goes after Herold."}
+      - {t: 1865-04-14T22:38, at: [-77.03080, 38.89580], route: told}
+      - {t: 1865-04-14T22:39, at: [-77.02970, 38.89550], route: told}
+      - {t: 1865-04-14T22:40, at: [-77.02970, 38.89610], route: told}
+      - {t: 1865-04-14T22:43, at: [-77.02400, 38.89610], route: told}
+      - {t: 1865-04-14T22:45, at: [-77.02400, 38.89380], route: told}
+      - {t: 1865-04-14T22:53, at: [-77.00900, 38.88770]}
+      - {t: 1865-04-14T23:10, at: [-76.99040, 38.87270], note: "The guard says that Fletcher may cross, but not come back before morning. He turns round."}
+      - {t: 1865-04-14T23:15, at: [-76.99040, 38.87270]}
+      - {t: 1865-04-14T23:50, at: [-77.01510, 38.89190], note: "Fletcher looks at his watch.", told: ["it wanted ten minutes to 12 (Fletcher)", "23:50"]}
+      - {t: 1865-04-15T00:20, at: [-77.03200, 38.89620], note: "At another stable Fletcher hears that Lincoln has been shot."}
+    events:
+      - {t: 1865-04-15T00:25, kind: leaves}
+  - id: cobb
+    name: Sergeant Silas Cobb
+    role: Commander of the guard on the bridge
+    side: army
+    track:
+      - {t: 1865-04-14T22:00, at: [-76.99045, 38.87275], note: "The rule is that nobody crosses the bridge after nine."}
+      - {t: 1865-04-14T23:30, at: [-76.99045, 38.87275]}
+    events:
+      - {t: 1865-04-14T23:30, kind: leaves}
+  - id: mudd
+    name: Dr Samuel Mudd
+    role: Doctor and tobacco farmer
+    side: plot
+    mounted: true
+    track:
+      - {t: 1865-04-15T04:00, at: [-76.82670, 38.60948], indoors: true}
+      - {t: 1865-04-15T13:00, at: [-76.82670, 38.60948], indoors: true, note: "Mudd rides out to find a carriage for his patient. There is none to be had."}
+      - {t: 1865-04-15T14:15, at: [-76.84424, 38.54781], note: "Bryantown is full of soldiers. Everybody there speaks of the murder."}
+      - {t: 1865-04-15T15:30, at: [-76.84424, 38.54781]}
+      - {t: 1865-04-15T17:00, at: [-76.82667, 38.60944]}
+    events:
+      - {t: 1865-04-15T17:30, kind: leaves}
+    later: "Sentenced to prison for life. He nursed the sick there during an epidemic of yellow fever and was pardoned in 1869."
+  - id: swann
+    name: Oswald Swann
+    role: Free Black man who lives beside the swamp
+    side: people
+    mounted: true
+    track:
+      - {t: 1865-04-15T20:50, at: [-76.86390, 38.53600]}
+      - {t: 1865-04-15T21:20, with: riders}
+      - {t: 1865-04-16T04:20, with: riders}
+    events:
+      - {t: 1865-04-16T04:30, kind: leaves, text: "Swann goes home with twelve dollars for his trouble."}
+    later: "He told the soldiers where he had taken the two strangers. A servant of Cox, called Mary, swore that he was wrong, and Cox went free."
+  - id: jones
+    name: Thomas Jones
+    role: Farmer who smuggled letters over the Potomac for the South
+    side: plot
+    mounted: true
+    track:
+      - {t: 1865-04-16T09:10, at: [-76.98700, 38.42600], told: ["a little after nine (Jones)", "09:01", "09:30"], note: "On Easter Sunday Cox sends his son to fetch Jones."}
+      - {t: 1865-04-16T10:30, at: [-76.95083, 38.48167]}
+      - {t: 1865-04-16T11:30, at: [-76.95083, 38.48167]}
+      - {t: 1865-04-16T12:00, at: [-76.98090, 38.46590], note: "Jones whistles the signal, and Herold leads him to Booth, who lies on the ground under a blanket."}
+      - {t: 1865-04-16T13:00, at: [-76.98090, 38.46590]}
+      - {t: 1865-04-20T19:00, at: [-76.94050, 38.41400], note: "At Allen’s Fresh Jones hears cavalrymen say that they are off to search another county."}
+      - {t: 1865-04-20T19:20, at: [-76.94050, 38.41400]}
+      - {t: 1865-04-20T20:20, at: [-76.98090, 38.46590]}
+      - {t: 1865-04-20T20:30, with: riders}
+      - {t: 1865-04-20T22:25, with: riders}
+      - {t: 1865-04-20T22:32, at: [-76.99860, 38.41510], note: "Jones shows Booth by candlelight which way to steer by the compass, and pushes the boat off."}
+      - {t: 1865-04-20T22:50, at: [-76.99860, 38.41510]}
+    events:
+      - {t: 1865-04-16T13:30, kind: leaves}
+      - {t: 1865-04-20T22:50, kind: leaves}
+    later: "Arrested, he said nothing and was set free. In 1893 he told the whole story in a book."
+  - id: lucas
+    name: William Lucas
+    role: Free Black man who lives with his family in a cabin near Cleydael
+    side: people
+    track:
+      - {t: 1865-04-23T19:00, at: [-77.13900, 38.30905], indoors: true}
+      - {t: 1865-04-23T21:25, at: [-77.13900, 38.30905], indoors: true, note: "Lucas does not want the two men in his house. Booth draws a knife."}
+      - {t: 1865-04-23T21:40, at: [-77.13890, 38.30912], note: "Lucas and his family have to spend the night outside."}
+      - {t: 1865-04-24T06:40, at: [-77.13890, 38.30912]}
+    events:
+      - {t: 1865-04-24T06:40, kind: leaves}
+  - id: jett
+    name: Willie Jett
+    role: Soldier of the beaten Confederate army
+    side: people
+    mounted: true
+    track:
+      - {t: 1865-04-24T11:30, at: [-77.18620, 38.17750]}
+      - {t: 1865-04-24T12:30, at: [-77.18620, 38.17750]}
+      - {t: 1865-04-24T13:15, at: [-77.19115, 38.17185], note: "Jett asks two families in Port Royal to take in a wounded man. One says no, and nobody is home at the other."}
+      - {t: 1865-04-24T13:45, at: [-77.19115, 38.17185]}
+      - {t: 1865-04-24T15:00, at: [-77.22900, 38.14305]}
+      - {t: 1865-04-24T19:00, at: [-77.34700, 38.04985]}
+      - {t: 1865-04-25T23:40, at: [-77.34700, 38.04985], note: "Jett tells Conger where Booth is."}
+      - {t: 1865-04-25T23:41, with: troopers}
+      - {t: 1865-04-26T08:30, with: troopers}
+  - id: garrett
+    name: John Garrett
+    role: The farmer’s eldest son, just back from the war
+    side: people
+    track:
+      - {t: 1865-04-24T14:30, at: [-77.22735, 38.14138], indoors: true}
+      - {t: 1865-04-25T21:30, at: [-77.22735, 38.14138], indoors: true}
+      - {t: 1865-04-25T21:35, at: [-77.22700, 38.14095], indoors: true, note: "John Garrett and his brother sleep in the corn house, because they fear that the strangers will steal their horses."}
+      - {t: 1865-04-26T02:10, at: [-77.22700, 38.14095], indoors: true}
+      - {t: 1865-04-26T02:13, at: [-77.22730, 38.14135], note: "The soldiers threaten to hang his father. John Garrett tells them where the two men are."}
+      - {t: 1865-04-26T08:30, at: [-77.22730, 38.14135]}
+  - id: corbett
+    name: Sergeant Boston Corbett
+    role: Soldier of the 16th New York Cavalry
+    side: army
+    track:
+      - {t: 1865-04-24T22:21, with: troopers}
+      - {t: 1865-04-26T02:15, at: [-77.22682, 38.14100], note: "Corbett stands at a crack in the wall of the barn."}
+      - {t: 1865-04-26T03:20, at: [-77.22682, 38.14100]}
+      - {t: 1865-04-26T03:40, with: troopers}
+      - {t: 1865-04-26T08:30, with: troopers}
+
+moments:
+  - t: 1865-04-14T12:05
+    title: A letter at the theatre
+    view: {center: [-77.0256, 38.8967], height: 420, tilt: 52, heading: 50}
+    body:
+      - "It is Good Friday. After four years of civil war the main army of the slave states has surrendered, and Washington has been celebrating for days. John Wilkes Booth, a famous young actor, comes to Ford’s Theatre for his post."
+      - "The theatre has just heard that President Lincoln is coming tonight, with General Grant. Booth hates Lincoln and wanted the South to win. For months he and a few helpers have planned to kidnap the president. Now he decides to kill him."
+    facts: [["The war", "Four years, at least 620,000 dead soldiers"], ["The play", "Our American Cousin, a comedy"]]
+    doubt: "Clay Ford, who saw him there, only thinks it very likely that Booth heard the news at the theatre. In his diary Booth writes that he had tried for six months to capture Lincoln."
+  - t: 1865-04-14T17:02
+    title: A parcel for the tavern
+    view: {center: [-76.955, 38.830], size_km: [34, 24]}
+    body:
+      - "Mary Surratt, a widow, keeps a boarding house in the city, where Booth’s helpers meet. This afternoon she drives to a tavern that she owns in the country. She gives the man who rents it, John Lloyd, a parcel from Booth. In it is a field glass."
+      - "Lloyd swears later that she also told him to have the “shooting irons” ready, as somebody would call for them that night. Two carbines have lain hidden in the tavern for weeks. She says that she only came about a debt."
+    doubt: "Lloyd admitted that he had drunk a good deal that day, and he was himself in danger. His words helped to hang her. Historians still argue about how much she knew."
+  - t: 1865-04-14T20:15
+    title: The Lincolns are late
+    view: {center: [-77.0297, 38.8980], height: 1150, tilt: 48, heading: 15}
+    body:
+      - "The Grants have declined and gone to see their children. On the way to the theatre the Lincolns pick up two young guests, Clara Harris and her fiancé, Major Henry Rathbone."
+      - "The play has already begun when they arrive. The actors stop, the band plays, and people stand up and cheer. Charles Leale, a young army surgeon in the audience, thinks that the president looks sad."
+  - t: 1865-04-14T21:32
+    title: The horse in the alley
+    view: {center: [-77.0252, 38.8968], height: 300, tilt: 48, heading: -30}
+    body:
+      - "Booth brings a hired horse to the back door of the theatre and calls for Edman Spangler, a stagehand who often works for him. Spangler is busy with the scenery and passes the horse on to a boy, Joseph Burroughs. The boy lies down on a bench and waits."
+      - "Mary Jane Anderson and Mary Ann Turner live in the alley. They watch from their houses. The horse stamps on the stones all the while."
+    doubt: "Four people told the court when Booth came. One said between seven and eight, one about nine, and two between nine and ten. The map follows the last two, who worked in the theatre."
+  - t: 1865-04-14T22:03
+    title: A glass of whisky
+    view: {center: [-77.0257, 38.8966], height: 300, tilt: 48, heading: 40}
+    body:
+      - "Booth has given each helper his task: Lewis Powell is to kill Secretary of State Seward, and George Atzerodt Vice President Johnson. Everything is to happen at about the same time."
+      - "Now Booth drinks a whisky in the saloon beside the theatre. He walks in and out past the doorkeeper, whom he knows well, and asks what time it is. Then he goes up the stairs."
+  - t: 1865-04-14T22:07
+    title: Medicine for Mr Seward
+    view: {center: [-77.0346, 38.8998], height: 380, tilt: 48, heading: 60}
+    body:
+      - "Seward is in bed after a carriage accident. A tall stranger says that he brings medicine from the doctor. William Bell, the young servant at the door, tells him that nobody may go up. The man, Lewis Powell, goes up all the same."
+      - "Seward’s son Frederick stops him on the landing. Powell strikes him down with his pistol and pushes into the bedroom with a knife. Seward’s daughter, his other son and the nurse, a wounded soldier, are all in the way. Bell runs out shouting for help and follows Powell on foot until he gallops off."
+    facts: [["Wounded in the house", "5"], ["Killed", "None"]]
+    doubt: "The nurse says “a little after 10 o’clock”. Whether it was before or after the shot in the theatre is not known. Nobody in the house saw Herold outside. That he led Powell here and fled is how historians put the evidence together."
+  - t: 1865-04-14T22:15
+    title: The shot
+    view: {center: [-77.0254, 38.8968], height: 320, tilt: 50, heading: -35}
+    body:
+      - "Only one actor is on the stage, and the audience is laughing. Booth steps into the box behind the president and shoots him in the head. Rathbone tries to hold him and is stabbed in the arm."
+      - "Booth jumps down to the stage. Many hear him shout “Sic semper tyrannis”, Latin for “thus always to tyrants”. Most people think at first that it belongs to the play. He runs out of the back door, strikes the boy with the horse and is gone."
+    facts: [["From the shot to the leap", "Not more than 30 seconds, says Rathbone"]]
+    doubt: "No witness at the trial looked at a clock. They say ten, a little after ten and about half past ten, and historians mostly say 22:15. Rathbone heard “Freedom!” from Booth. Booth writes that he broke his leg in the leap. Dr Mudd heard from him that his horse had fallen."
+  - t: 1865-04-14T22:34
+    title: Across the street
+    view: {center: [-77.0259, 38.8969], height: 280, tilt: 48, heading: 0}
+    body:
+      - "Leale is the first doctor in the box. He finds no pulse, opens Lincoln’s mouth and works his arms until he breathes again. The White House is too far for a dying man, so soldiers carry him out into the street."
+      - "A man with a candle calls from the house opposite: “Bring him in here!” It is a boarding house. They lay the president across the bed in a small back room, since he is too tall for it."
+    doubt: "How long he lay in the theatre is not known. The minutes shown here are estimated."
+  - t: 1865-04-14T22:42
+    title: Two riders at the bridge
+    view: {center: [-77.0030, 38.8810], height: 3600, tilt: 35, heading: 0}
+    body:
+      - "No alarm has reached the bridge over the Anacostia. Nobody may cross after nine, but Sergeant Cobb thinks that the well-dressed rider is all right. Booth even gives his real name. Some minutes later a second man, who calls himself Smith, is let through too. He is David Herold."
+      - "A third rider comes after them. John Fletcher only wants his hired horse back. He is told that he could cross, but not return, and he gives up. Without knowing it, he is the first man to hunt them."
+    doubt: "Booth’s way through the city is not known. The map takes a likely one. Fletcher named his streets himself. Cobb puts the first rider at “half-past 10 or 11”."
+  - t: 1865-04-14T23:30
+    title: The long night
+    view: {center: [-77.0260, 38.8969], height: 260, tilt: 45, heading: 0}
+    body:
+      - "Doctors, ministers and friends crowd into the little house. All say that Lincoln cannot live. In the next room Edwin Stanton, the Secretary of War, hears witnesses, writes orders and starts the hunt for the murderers."
+      - "Mary Lincoln waits in the front room and goes to her husband about once an hour. Their son Robert stands by the bed. Outside a crowd waits all night. Black people, many of whom were enslaved a few years ago, are the larger part of it by morning, writes the minister Gideon Welles."
+  - t: 1865-04-15T00:01
+    title: Midnight at the tavern
+    view: {center: [-76.89, 38.76], size_km: [48, 34]}
+    body:
+      - "Herold and Booth have met on the dark road. At the tavern Lloyd gives them a carbine, cartridges and the field glass. Booth cannot carry a gun, for his leg is broken."
+      - "Before they ride on, he says to Lloyd: “I am pretty certain that we have assassinated the President and Secretary Seward.”"
+    facts: [["From the theatre", "About 20 km"], ["Stop", "Five minutes at most"]]
+  - t: 1865-04-15T04:02
+    title: The doctor’s house
+    view: {center: [-76.86, 38.66], size_km: [48, 34]}
+    body:
+      - "Booth is in great pain. They leave the straight road to the river and ride to Dr Samuel Mudd, who has met Booth before. Mudd sets the leg and gives him a bed. A servant makes him a crutch."
+      - "Mudd tells the soldiers later that he did not know the patient, who hid his face behind a shawl. He gives them the boot that he cut off. Inside stands “J. Wilkes”."
+    doubt: "Mudd says that he had met Booth only once, in November. A witness told the court of another meeting in Washington, and Mudd admitted it in prison. Whether he knew that night what Booth had done is not known."
+  - t: 1865-04-15T07:15
+    title: Lincoln dies
+    view: {center: [-77.0260, 38.8969], height: 300, tilt: 45, heading: 0}
+    body:
+      - "It is a grey morning with rain. At 7:22 Lincoln stops breathing. He never woke. A minister says a prayer."
+      - "He is the first president of the United States to be murdered. Four days earlier, in his last speech, he had said that he would like some Black men to have the vote."
+    doubt: "Stanton is often quoted with the words “Now he belongs to the ages”. According to others he said “to the angels”."
+  - t: 1865-04-15T10:30
+    title: In the rain before the White House
+    view: {center: [-77.0365, 38.8986], height: 420, tilt: 45, heading: 0}
+    body:
+      - "This morning the Chief Justice gives Andrew Johnson the oath as president. Atzerodt, who was to kill him, had walked away and got drunk."
+      - "Before the White House several hundred Black people, most of them women and children, stand weeping in the rain all day. Gideon Welles writes that they “seemed not to know what was to be their fate since their great benefactor was dead”. It moves him more than almost anything else."
+    facts: [["Freed by the end of slavery", "About 4 million people"]]
+  - t: 1865-04-15T15:35
+    title: Lost in the swamp
+    view: {center: [-76.89, 38.55], size_km: [44, 31]}
+    body:
+      - "In Bryantown Mudd sees soldiers and hears what has happened. Before he is home again, or just as he comes, Booth and Herold ride off. They avoid the village and lose their way in Zekiah Swamp."
+      - "Oswald Swann, a free Black man, leads them through the night to the house of Samuel Cox. Cox sends for a man who has carried secret post over the river for the South all through the war."
+    doubt: "Mudd let a day go by before he told anybody of his visitors. Jones has Booth reach Cox at four in the morning, and the map follows him. Others say about midnight or one. Cox always denied that he let them into his house. Swann said that he did."
+  - t: 1865-04-16T12:00
+    title: Four days among the pines
+    view: {center: [-76.965, 38.450], size_km: [24, 17]}
+    body:
+      - "Thomas Jones finds the two men on the cold ground in a thicket. Thousands of soldiers search the country, so he tells them to lie still. Every day he brings food and newspapers. Booth never tires of the papers, though they condemn what he has done."
+      - "Herold shoots the horses, so that they do not betray them. In the village an officer offers a fortune for Booth. Jones is poor and says nothing."
+    facts: [["The reward", "100,000 dollars, for Booth, Herold and John Surratt"]]
+  - t: 1865-04-17T23:42
+    title: A man with a pickaxe
+    view: {center: [-77.0200, 38.8997], height: 320, tilt: 48, heading: 0}
+    body:
+      - "Three days after the murder soldiers come to Mary Surratt’s boarding house to arrest everybody in it. At that moment a tall man with a pickaxe rings the bell. He says that she has hired him to dig a gutter. She swears that she has never seen him."
+      - "In the night William Bell is shown a room full of men. He walks up to the stranger, lays a finger on his lip and says that this is the man. It is Lewis Powell."
+    doubt: "Mary Surratt’s eyes were poor, her friends said in court. Her son John had been one of the plotters and was in the north when Lincoln was killed. He fled over the sea."
+  - t: 1865-04-20T21:50
+    title: The river at last
+    view: {center: [-77.055, 38.400], size_km: [26, 18]}
+    body:
+      - "When the cavalry has ridden off to another county, Jones fetches the two men in the dark. His freed servant Henry Woodland has fished every day with a small boat and hidden it as he was told. Jones lights a candle under a coat, shows Booth the compass course to Virginia and pushes them off."
+      - "The Potomac is some three kilometres wide here. The two men lose their way and land at dawn on the wrong shore."
+    doubt: "Jones, who wrote 28 years afterwards, says that it was Friday, 21 April. Booth’s diary, headed “Friday 21”, already tells of the failed night. The map therefore shows Thursday, as most historians do."
+  - t: 1865-04-21T08:00
+    title: Hunted like a dog
+    view: {center: [-77.075, 38.400], size_km: [26, 18]}
+    body:
+      - "On a farm by Nanjemoy Creek Booth writes in his diary. He has been “hunted like a dog”, and he does not understand why: “And why; For doing what Brutus was honored for.”"
+      - "On the next night they row again, and reach Virginia. Booth expects to be welcomed as a hero there."
+    facts: [["In the open since the murder", "7 days"]]
+  - t: 1865-04-23T19:30
+    title: No bed for the night
+    view: {center: [-77.090, 38.325], size_km: [22, 15]}
+    body:
+      - "Friends of the South give them food and pass them on. Dr Richard Stuart, a rich man, does not want to know who they are. He gives them supper and sends them away. Booth writes him a bitter letter and encloses a few dollars for the meal."
+      - "They end at the cabin of William Lucas, a free Black man. Booth threatens him with a knife, and the family has to sit outside all night. In the morning they pay his son Charley to drive them to the next river."
+  - t: 1865-04-24T12:30
+    title: The ferry at Port Conway
+    view: {center: [-77.205, 38.160], size_km: [14, 10]}
+    body:
+      - "Three young soldiers of the beaten Southern army ride up to the ferry. Herold is afraid of being left behind and tells them who the lame man is. They help him over the river."
+      - "One of them, Willie Jett, finds a place for him with the farmer Richard Garrett. The family believe that he is a wounded soldier called Boyd. The next day he plays with the children."
+    doubt: "The fisherman Rollins had them at the ferry at half past nine in the morning. Herold and most books say about noon. The map lets them wait."
+  - t: 1865-04-25T15:35
+    title: The photograph
+    view: {center: [-77.265, 38.115], size_km: [30, 21]}
+    body:
+      - "About 25 horsemen have come down the Potomac by steamer, since their chief is sure that Booth has crossed the river. They ask at every house. At the ferry William Rollins knows Booth’s picture, except for the moustache, and says that Willie Jett went with him."
+      - "They ride on to find Jett, straight past Garrett’s farm. Booth hides in the wood. The Garretts no longer trust their guests. They let them sleep in the tobacco barn and turn the key."
+  - t: 1865-04-26T02:15
+    title: The barn
+    view: {center: [-77.240, 38.130], size_km: [14, 10]}
+    body:
+      - "At night the soldiers pull Jett out of bed, and he leads them back. They threaten to hang old Garrett from a tree, until his son tells them about the barn. Herold comes out with his hands up. Booth asks for a fair fight."
+      - "The detective Conger sets fire to the hay. Through a gap in the boards Sergeant Boston Corbett sees Booth move with his gun in his hand, and shoots."
+    facts: [["The hunt", "12 days"], ["Soldiers", "About 25"]]
+    doubt: "The hours differ. In 1865 Conger said that they came at two. Two years later he said twelve or one, and Baker said twelve. Conger first believed that Booth had shot himself. Whether Corbett broke an order is told both ways."
+  - t: 1865-04-26T07:00
+    title: “Useless, useless”
+    body:
+      - "Booth cannot move. He asks them to tell his mother that he died for his country. At the end he has his hands lifted up, looks at them and says: “Useless, useless.” He dies about seven in the morning."
+      - "Eight people are tried by a court of officers. Herold, Powell, Atzerodt and Mary Surratt are hanged in July. Four men go to prison, and the three who live are pardoned in 1869. Slavery ends everywhere in the United States in December 1865."
+    doubt: "What Lincoln would have done as president after the war, nobody can say."
+
+notes:
+  - "The times come from the witnesses at the trial of May 1865, from a second trial in 1867 and from the diary of Gideon Welles. The witnesses mostly guessed the hour. Where they disagree, the text says so. All other times are estimated, above all inside the theatre, on the roads and on the river."
+  - "At the trial several Black witnesses spoke, among them Mary Jane Anderson and William Bell. The court’s record prints “colored” behind their names. Many others who saw or helped the fugitives were never heard, or lied out of fear. Thomas Jones wrote only in 1893, when nobody could punish him any longer."
+  - "The ways through the city and all roads beyond it are likely ones, drawn from place to place. Only Fletcher named his streets. The spots of the pine thicket, Dent’s Meadow, Jones’s and Quesenberry’s houses and the Lucas cabin are estimated from descriptions."
+  - "Words in quotation marks were written down by witnesses, some of them years later."
+sources:
+  - {title: "Benn Pitman, The Assassination of President Lincoln and the Trial of the Conspirators (1865)", url: "https://archive.org/details/assassinationofp01pitm"}
+  - {title: "Trial of John H. Surratt, volume 1 (1867)", url: "https://archive.org/details/trialofjohnhsurr01surr"}
+  - {title: "Diary of Gideon Welles, volume 2 (1911)", url: "https://archive.org/details/diaryofgideonwel02well"}
+  - {title: "Charles A. Leale, Lincoln’s Last Hours (1909)", url: "https://archive.org/details/addressesdeliver4197mili"}
+  - {title: "Thomas A. Jones, J. Wilkes Booth (1893)", url: "https://archive.org/details/jwilkesboothacco00jone"}
+  - {title: "National Park Service, the diary of John Wilkes Booth", url: "https://www.nps.gov/foth/learn/historyculture/thoughts-from-an-assassin-the-journal-of-john-wilkes-booth.htm"}
+  - {title: "National Park Service, The Assassin’s Escape", url: "https://www.nps.gov/foth/learn/historyculture/the-assassin-s-escape.htm"}
+  - {title: "David Herold’s statement of 27 April 1865, transcribed", url: "https://rogerjnorton.com/LincolnDiscussionSymposium/thread-581-post-85339.html"}
+  - {title: "Dave Taylor, Following the Escape Route (LincolnConspirators.com)", url: "https://lincolnconspirators.com/2013/08/"}
+  - {title: "Wikipedia, Assassination of Abraham Lincoln", url: "https://en.wikipedia.org/wiki/Assassination_of_Abraham_Lincoln"}
+  - {title: "Wikipedia, State funeral of Abraham Lincoln", url: "https://en.wikipedia.org/wiki/State_funeral_of_Abraham_Lincoln"}
+  - {title: "Wikipedia, John Wilkes Booth", url: "https://en.wikipedia.org/wiki/John_Wilkes_Booth"}
+  - {title: "Wikipedia, Lewis Powell", url: "https://en.wikipedia.org/wiki/Lewis_Powell_(conspirator)"}
+  - {title: "Wikipedia, Mary Surratt", url: "https://en.wikipedia.org/wiki/Mary_Surratt"}
+  - {title: "Wikipedia, Samuel Mudd", url: "https://en.wikipedia.org/wiki/Samuel_Mudd"}
