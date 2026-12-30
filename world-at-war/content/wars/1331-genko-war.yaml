@@ -2,7 +2,7 @@ id: genko-war
 name: Genkō War
 start: "1331-06-05"
 end: "1333-07-17"
-tier: B
+tier: A
 summary: "The war in which Emperor Go-Daigo and the warriors who rallied to him overthrew the Kamakura shogunate and the Hōjō family that had ruled it as regents for more than a century. Go-Daigo, determined to rule in person rather than through retired emperors or the shogunate, was betrayed by an adviser in 1331, fled to the mountain temple of Kasagi and was captured; Kamakura enthroned his rival Kōgon and exiled him to the Oki Islands in 1332. His son Prince Morinaga and Kusunoki Masashige, a warrior of Kawachi, kept up the fight, and Masashige’s defence of Chihaya against a huge besieging army in 1333 encouraged risings across the country. Go-Daigo escaped from Oki and raised his banner at Mount Senjō in Hōki. The shogunate sent Ashikaga Takauji, head of a great Minamoto branch family, against him, but Takauji changed sides and took Rokuhara, the shogunate’s headquarters in Kyoto, on 19 June 1333. Days later Nitta Yoshisada rose in Kōzuke, defeated the Hōjō armies on the plains of Musashi and broke into Kamakura, where the regent Hōjō Takatoki and some 800 of his family and followers killed themselves on 4 July 1333. The shogunate’s headquarters in Kyushu fell three days later, and Go-Daigo returned to Kyoto to begin the Kenmu Restoration."
 countries: [jp]
 sides:
@@ -32,6 +32,12 @@ sources:
     url: https://en.wikipedia.org/wiki/Siege_of_Kamakura_(1333)
   - title: Kusunoki Masashige (Wikipedia)
     url: https://en.wikipedia.org/wiki/Kusunoki_Masashige
+  - title: 千早城の戦い (Siege of Chihaya, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/千早城の戦い
+  - title: 楠木正成 (Kusunoki Masashige, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/楠木正成
+  - title: 太平記 (Taiheiki, books 3 and 7, Japanese Wikisource)
+    url: https://ja.wikisource.org/wiki/太平記
   - title: Go-Daigo (Britannica)
     url: https://www.britannica.com/biography/Go-Daigo
   - title: Kenmu Restoration (Wikipedia)
@@ -42,13 +48,15 @@ steps:
     when: "1331-10"
     borders: "1331"
     countries: [jp]
+    commanders: [kusunoki-masashige]
     body:
       - "By the early fourteenth century the Hōjō regents ruled through puppet shōguns, and the imperial family was split between two rival lines that took turns on the throne under Kamakura’s supervision. Many warriors were impoverished by the cost of guarding the coast after the Mongol invasions and by the division of their lands among heirs, and armed bands the documents call akutō, “evil bands”, defied estate owners and officials. Go-Daigo, who came to the throne in 1318, wanted to rule in person and to keep the throne in his own line. A first plot was discovered in 1324; in the spring of 1331 one of his closest advisers, Yoshida Sadafusa, revealed a second one to the shogunate’s deputies at Rokuhara on 5 June 1331."
-      - In the eighth month Go-Daigo slipped out of the palace, reportedly in women’s clothes, and took refuge with the regalia in the temple on Mount Kasagi above the Kizu River, while Kusunoki Masashige rose in his support at his fort of Akasaka in Kawachi. The shogunate’s armies, among them Ashikaga Takauji and Nitta Yoshisada, took Kasagi in the ninth month; Go-Daigo fled and was captured. Masashige held Akasaka with stratagems such as a false outer wall that collapsed on the attackers, then burned the fort in the tenth month and disappeared. Kamakura put Kōgon of the rival line on the throne, executed several of Go-Daigo’s advisers, and in 1332 exiled him to the Oki Islands.
+      - In the eighth month Go-Daigo slipped out of the palace, reportedly in women’s clothes, and took refuge with the regalia in the temple on Mount Kasagi above the Kizu River, while Kusunoki Masashige rose in his support at his fort of Akasaka in Kawachi. The shogunate’s armies, among them Ashikaga Takauji and Nitta Yoshisada, took Kasagi in the ninth month; Go-Daigo fled and was captured. Kamakura put Kōgon of the rival line on the throne, executed several of Go-Daigo’s advisers, and in 1332 exiled him to the Oki Islands.
+      - "The Taiheiki says that Go-Daigo found Masashige through a dream of a great tree. Papers of the time show that the two were in touch months earlier, and that officials called him an akutō. Four armies went against his fort at Akasaka, a wall and a ditch on a low hill. The Taiheiki has 300,000 men attack 500, and has the defenders drop a false outer wall on them and pour boiling water. A modern estimate is about 10,000 against 500. On 21 November 1331 the fort fell. Masashige had burned it and gone."
     facts:
       - [Plot revealed, "5 June 1331"]
       - [Fall of Kasagi, "ninth month of 1331"]
-      - [Fall of Akasaka, "tenth month of 1331"]
+      - [Fall of Akasaka, "21 November 1331"]
       - [Go-Daigo exiled to Oki, "1332"]
     markers:
       - kind: event
@@ -68,9 +76,9 @@ steps:
       - kind: siege
         side: kam
         name: Akasaka
-        date: tenth month of 1331
+        date: October – 21 November 1331
         text: Kusunoki Masashige’s fort in Kawachi. He held off the shogunate’s armies for weeks, then burned it and slipped away.
-        lonlat: [135.628, 34.449]
+        lonlat: [135.6186, 34.4597]
         lp: l
       - kind: event
         side: gdl
@@ -90,27 +98,122 @@ steps:
       - side: kam
         phase: 3
         via: [[135.775, 34.985], [135.680, 34.750], [135.635, 34.460]]
-  - title: Chihaya, Mount Senjō and the fall of Rokuhara
-    date: 1332–1333
-    when: "1333-06-19"
-    borders: "1333"
+  - title: Masashige comes back
+    date: winter 1332–1333
+    when: "1333-02-04"
+    borders: "1333-02-04"
     countries: [jp]
+    commanders: [kusunoki-masashige]
+    view:
+      center: [135.64, 34.72]
+      size: [92, 88]
     body:
-      - "At the end of 1332 Masashige reappeared and retook Akasaka, and Prince Morinaga, who had given up his post as head of the Tendai school to fight, raised troops at Yoshino and sent out orders calling the warriors to arms. In early 1333 Kamakura sent a great army against them. Yoshino and upper Akasaka fell, but Masashige held Chihaya, a mountain fort on Mount Kongō, for about three months with a small garrison, using rocks, fire, raids on the besiegers’ camps and, the Taiheiki says, armoured straw dummies to draw their arrows. The news of the siege spread across Japan; Akamatsu Norimura rose in Harima and marched on Kyoto, and Kikuchi Taketoki attacked the shogunate’s headquarters in Kyushu and was killed."
-      - "In the leap second month Go-Daigo escaped from Oki with the help of the shipowner Nawa Nagatoshi and set up his court on Mount Senjō in Hōki, where his supporters beat off the provincial governor. Kamakura sent Ashikaga Takauji and Nagoe Takaie west. Takaie was killed by Akamatsu’s men, and Takauji, whose family descended from the Minamoto and had long married into the Hōjō, declared for Go-Daigo at the shrine of Shinomura in Tanba on the 29th day of the fourth month. With Akamatsu Norimura and Sasaki Dōyo he stormed Rokuhara on 19 June 1333. The two deputies fled east with the emperor Kōgon and two retired emperors; one was killed on the way, and the other, Hōjō Nakatoki, killed himself with more than 400 followers at the temple of Renge-ji at Banba in Ōmi. The besiegers of Chihaya broke up."
+      - "Nobody knows where Masashige was for a year. Go-Daigo’s son Prince Morinaga, who had given up his post as head of the Tendai school to fight, was sending letters to warriors and temples from hiding places in the hills. In the winter of 1332 Masashige took Akasaka back from Yuasa Jōbutsu, a vassal of Kamakura. The Taiheiki says that he caught 500 or 600 bearers on their way to the fort with rice, put weapons in the sacks and his own men under them, and walked in."
+      - "In January 1333 he overran Kawachi and Izumi. On 4 February he fought the shogunate’s men for fourteen hours at the temple of Tennōji and took the rice stored at the harbour of Watanabe. When Utsunomiya Kintsuna, a famous fighter from the east, came against him, he drew back and let him have the place. He wrote to the temples of Kongō-ji and Kumeda-dera and asked for prayers. The letters still exist."
     facts:
-      - [Siege of Chihaya, "about three months in 1333"]
-      - [Go-Daigo escapes from Oki, "leap second month of 1333"]
-      - [Takauji changes sides, "29th day of the fourth month of 1333"]
-      - [Fall of Rokuhara, "19 June 1333"]
+      - [Akasaka retaken, "twelfth month of the year (December 1332 – January 1333)"]
+      - [Battle of Tennōji, "4 February 1333"]
+    markers:
+      - kind: taken
+        side: gdl
+        name: Akasaka
+        date: winter 1332–1333
+        text: Retaken by Masashige. The trick with the sacks of rice is from the Taiheiki, which also puts it eight months too early.
+        lonlat: [135.6186, 34.4597]
+        lp: r
+      - kind: battle
+        side: gdl
+        name: Tennōji
+        date: 4 February 1333
+        text: A long day’s fight around the oldest temple of the region, on the road to Kyoto.
+        lonlat: [135.5164, 34.6539]
+        lp: l
+      - kind: taken
+        side: gdl
+        name: Watanabe
+        date: 4 February 1333
+        text: The river harbour of today’s Osaka. Masashige’s men carried off the rice.
+        lonlat: [135.51, 34.69]
+        lp: t
+      - kind: event
+        side: gdl
+        name: Kongō-ji
+        date: 1332–1333
+        text: A temple in the hills to which he wrote for prayers.
+        lonlat: [135.529, 34.4296]
+        lp: l
+    arrows:
+      - side: gdl
+        label: Masashige
+        phase: 1
+        via: [[135.6186, 34.4597], [135.6, 34.55], [135.55, 34.62], [135.52, 34.65]]
+      - side: kam
+        label: Utsunomiya
+        phase: 2
+        via: [[135.74, 34.95], [135.65, 34.85], [135.56, 34.75], [135.53, 34.67]]
+  - title: Chihaya
+    date: March – June 1333
+    when: "1333-03-13"
+    borders: "1333-03-13"
+    countries: [jp]
+    commanders: [kusunoki-masashige]
+    view:
+      center: [135.73, 34.47]
+      size: [56, 44]
+    body:
+      - "Kamakura now sent everything it had. Yoshino, where the prince had gathered men, was taken. So was upper Akasaka, in March, after its water was cut off. More than 30 men came out and gave themselves up, or 282 in the Taiheiki, which says that they were beheaded in Kyoto. That left Chihaya, a small fort on a steep spur of Mount Kongō. The attack began on 13 March 1333."
+      - "The Taiheiki has 1,000 men hold it against a million, with rocks, logs and burning oil. One dawn they set out dolls of straw in armour, and dropped boulders on those who came to fight them. The besiegers got bored and held a contest in verse. Lists of battles from the time confirm less, but enough. Men were hit by stones thrown from the walls, and in June the besiegers dug away the ground under a tower. A modern estimate gives them about 25,000."
+      - "What beat them was hunger. Farmers and hunters of Yoshino, Totsukawa and Uda, called nobushi, blocked the paths, took the rice and stripped those who tried to go home. To pay for the siege, Kamakura demanded 60,000 strings of cash within five days from the estate of Nitta Yoshisada, a vassal in the east. He killed one collector and rebelled. On 21 June, when they heard that Kyoto had fallen, the besiegers left."
+    facts:
+      - [Fall of upper Akasaka, "17 March 1333"]
+      - [Siege of Chihaya, "13 March – 21 June 1333"]
+      - [Strength, "about 1,000 in the fort by the Taiheiki; about 25,000 outside it by a modern estimate"]
     markers:
       - kind: siege
         side: gdl
         name: Chihaya
-        date: 1333
-        text: Kusunoki Masashige’s mountain fort on Mount Kongō, which held out against the shogunate’s army for about three months until the besiegers gave up.
-        lonlat: [135.648, 34.428]
+        date: 13 March – 21 June 1333
+        text: Masashige’s fort, with deep valleys on three sides. It was never taken.
+        lonlat: [135.6512, 34.4172]
+        lp: r
+      - kind: taken
+        side: kam
+        name: Upper Akasaka
+        date: 17 March 1333
+        text: Taken after the besiegers found and cut its water pipe.
+        lonlat: [135.6308, 34.448]
         lp: l
+      - kind: taken
+        side: kam
+        name: Yoshino
+        date: March 1333
+        text: Prince Morinaga’s stronghold. He got away and called up the hill people.
+        lonlat: [135.8582, 34.3683]
+        lp: r
+    arrows:
+      - side: kam
+        phase: 1
+        via: [[135.60, 34.56], [135.612, 34.50], [135.628, 34.455], [135.645, 34.43]]
+      - side: kam
+        phase: 1
+        via: [[135.80, 34.55], [135.82, 34.45], [135.85, 34.38]]
+      - side: gdl
+        label: Hill people
+        phase: 2
+        via: [[135.84, 34.36], [135.76, 34.36], [135.70, 34.39], [135.665, 34.41]]
+  - title: Mount Senjō and the fall of Rokuhara
+    date: 1333
+    when: "1333-06-19"
+    borders: "1333"
+    countries: [jp]
+    body:
+      - "The news that Chihaya still stood spread across Japan, and messengers carried it as far as Kyushu. Akamatsu Norimura rose in Harima and marched on Kyoto, and Kikuchi Taketoki attacked the shogunate’s headquarters in Kyushu and was killed."
+      - "In the leap second month Go-Daigo escaped from Oki with the help of the shipowner Nawa Nagatoshi and set up his court on Mount Senjō in Hōki, where his supporters beat off the provincial governor. Kamakura sent Ashikaga Takauji and Nagoe Takaie west. Takaie was killed by Akamatsu’s men, and Takauji, whose family descended from the Minamoto and had long married into the Hōjō, declared for Go-Daigo at the shrine of Shinomura in Tanba on the 29th day of the fourth month. With Akamatsu Norimura and Sasaki Dōyo he stormed Rokuhara on 19 June 1333. The two deputies fled east with the emperor Kōgon and two retired emperors; one was killed on the way, and the other, Hōjō Nakatoki, killed himself with more than 400 followers at the temple of Renge-ji at Banba in Ōmi. The besiegers of Chihaya broke up."
+    facts:
+      - [Go-Daigo escapes from Oki, "leap second month of 1333"]
+      - [Takauji changes sides, "29th day of the fourth month of 1333"]
+      - [Fall of Rokuhara, "19 June 1333"]
+    markers:
       - kind: held
         side: gdl
         name: Mount Senjō

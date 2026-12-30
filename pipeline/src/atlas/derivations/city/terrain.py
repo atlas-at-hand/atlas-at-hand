@@ -136,7 +136,11 @@ def without_embankments(heights: ground.Ground, features: list[Feature], water: 
     lines = [place.plane(f.shape).buffer(EMBANKMENT[1] if f.tags.get("highway") else EMBANKMENT[0]) for f in features
              if f.shape.geom_type == "LineString" and not f.tags.get("bridge") and not f.tags.get("tunnel")
              and (f.tags.get("railway") in ("rail", "light_rail", "subway", "disused", "abandoned") or f.tags.get("highway") in ("motorway", "motorway_link", "trunk"))]
-    corridor = shapely.union_all(lines).difference(water.buffer(4))
+    return filled_in(heights, shapely.union_all(lines).difference(water.buffer(4)))
+
+
+def filled_in(heights: ground.Ground, corridor: shapely.Geometry) -> ground.Ground:
+    """The heights with those inside a long and narrow area spread into it from both of its sides."""
     grids = []
     for grid, half in ((heights.all, place.HALF), (heights.inner, place.INNER)):
         cells = grid.shape[0]

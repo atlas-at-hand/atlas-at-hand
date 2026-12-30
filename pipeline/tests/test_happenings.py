@@ -51,6 +51,7 @@ def test_days_follow_the_calendar_of_their_time():
     ({"people": [{**EVENT["people"][0], "commander": "nobody"}]}, "no commander nobody"),
     ({"id": "another"}, "named after it"),
     ({"days": False}, "no hours"),
+    ({"city": None, "frozen": True}, "frozen is a city"),
     ({"units": [{**EVENT["units"][0], "track": [{"t": "-44-03-15T10:00", "at": [12.48, 41.89], "route": "told"}]}]}, "a route is told only"),
 ])
 def test_faults_are_named(tmp_path, monkeypatch, changes, fault):
@@ -67,6 +68,13 @@ def test_a_story_may_say_that_its_days_and_ways_are_not_known(tmp_path, monkeypa
     assert [point.get("sure") for point in story["units"][0]["track"]] == [True, None]
     plain = happenings.written(made(tmp_path, monkeypatch)[0][0])
     assert "days" not in plain and "hypothetical" not in plain
+
+
+def test_a_story_may_have_a_frozen_city_and_no_ways(tmp_path, monkeypatch):
+    found, faults = made(tmp_path, monkeypatch, frozen=True, ways=False)
+    story, plain = happenings.written(found[0]), happenings.written(made(tmp_path, monkeypatch)[0][0])
+    assert not faults and (story["frozen"], story["ways"]) == (True, False)
+    assert "frozen" not in plain and "ways" not in plain
 
 
 @pytest.mark.parametrize("event, right", [

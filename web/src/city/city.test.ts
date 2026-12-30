@@ -1308,6 +1308,24 @@ describe('shapes', () => {
     expect(highest(round, 'ruin')).toBeLessThan(highest(round));
   });
 
+  it('builds the forms of Jericho as high as their recipe says, and leaves little of them as ruins', () => {
+    const forms: [Extract<Shape, { kind: 'ariha' }>, number][] = [
+      [{ kind: 'ariha', form: 'garden', width: 130, depth: 40, height: 5 }, 2.5],
+      [{ kind: 'ariha', form: 'bath', width: 29, depth: 29, height: 16 }, 3],
+      [{ kind: 'ariha', form: 'mill', width: 40, depth: 34, height: 12 }, 9],
+      [{ kind: 'ariha', form: 'cliff', width: 100, depth: 9, height: 14 }, 6],
+    ];
+    for (const [shape, left] of forms) {
+      expect(highest(shape)).toBeGreaterThan(shape.height * 0.75);
+      expect(highest(shape)).toBeLessThan(shape.height * 1.25);
+      expect(highest(shape, 'ruin')).toBeLessThan(left);
+    }
+    // The tower stands to this day as high as it was found.
+    expect(highest({ kind: 'ariha', form: 'tower', width: 9, depth: 7, height: 8.5 })).toBeCloseTo(8.7, 1);
+    expect(highest({ kind: 'ariha', form: 'rooms', width: 9, depth: 11, height: 1.4 })).toBeCloseTo(1.4, 1);
+    expect(highest({ kind: 'ariha', form: 'cover', width: 48, depth: 40, height: 13 })).toBeCloseTo(13, 1);
+  });
+
   it('builds the Great Altar and the Red Hall of Pergamon, and leaves the walls of the hall without a roof', () => {
     const altar: Shape = { kind: 'pergamene', form: 'altar', width: 35.6, depth: 33.4, height: 9.7 };
     expect(highest(altar)).toBeGreaterThan(9);
@@ -1702,6 +1720,11 @@ describe('shapes', () => {
     expect(top({ kind: 'zvonnitsa', width: 19, depth: 5, height: 20, arches: 5 })).toBeGreaterThan(19);
     expect(top({ kind: 'logchurch', width: 9, depth: 9, height: 7, top: 26, tented: true })).toBeCloseTo(26, 0);
     expect(top({ kind: 'logchurch', width: 20, depth: 20, height: 12, top: 30, domes: 13 })).toBeCloseTo(30, -1);
+    // Riga: a brick church with two galleries in its spire, the TV tower on three legs and the National Library.
+    expect(top({ kind: 'riga', width: 36, depth: 86, height: 35, side: 15, square: 50, top: 90, tiers: 2, low: 13 })).toBeCloseTo(90, 0);
+    expect(top({ kind: 'riga', width: 40, depth: 86, height: 32, side: 14, square: 62, top: 123, tiers: 3, low: 15 })).toBeCloseTo(123, 0);
+    expect(top({ kind: 'tripod', diameter: 80, height: 368 })).toBeCloseTo(368, 0);
+    expect(top({ kind: 'gaisma', width: 44, depth: 172, height: 68 })).toBeCloseTo(68, 0);
     expect(top({ kind: 'kremlin', side: 13, height: 40, top: 80, tiers: 3, star: true })).toBeCloseTo(80, 0);
     expect(top({ kind: 'kremlin', side: 18, height: 13.5, round: true })).toBeLessThan(17);
     expect(top({ kind: 'kremlin', side: 8, height: 15, top: 32, tiers: 1, pair: 18 })).toBeCloseTo(32, 0);

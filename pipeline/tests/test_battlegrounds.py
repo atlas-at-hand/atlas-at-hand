@@ -61,6 +61,19 @@ def test_a_shore_can_be_moved():
     assert sea(minus=[square(10.05, 50.001 if south else 50.03)]).area == pytest.approx(plain.area - 0.00005)
 
 
+def test_a_gap_in_the_coast_can_be_filled_and_the_sea_can_freeze():
+    # The extract has the coast to 10.05 only. The land lies on its left, in the north.
+    features = [osm.Feature("w1", {"natural": "coastline"}, shapely.LineString([[9.9, 50.01], [10.05, 50.01]]))]
+    whole = [osm.Feature("w1", {"natural": "coastline"}, shapely.LineString([[9.9, 50.01], [10.05, 50.01], [10.2, 50.01]]))]
+    ice = lambda features, **more: battlegrounds.placed(Shape(kind="ice", sea=True, basis="A map", **more), BOX, features)
+    # Its end lies some hundred metres off, and still joins.
+    assert ice(features, coast=[[(10.051, 50.011), (10.2, 50.01)]]).area == pytest.approx(ice(whole).area)
+    with pytest.raises(ValidationError, match="coastline of the sea"):
+        Shape(kind="water", polygon=[(10, 50), (10.1, 50), (10.1, 50.1)], coast=[[(10, 50), (10.1, 50)]], basis="A map")
+    with pytest.raises(ValidationError, match="frozen"):
+        Shape(kind="marsh", sea=True, basis="A map")
+
+
 def test_an_area_is_an_area_even_where_an_outline_doubles_back():
     houses = Shape(kind="building", basis="A plan", polygon=[(20.1, 40.1), (20.2, 40.1), (20.2, 40.2), (20.1, 40.2)], plus=[[(20.4, 40.4), (20.5, 40.4), (20.5, 40.5), (20.5, 40.4)]])
     assert "polygons" in battlegrounds._coordinates(battlegrounds.placed(houses, (20, 40, 21, 41), []), 0)

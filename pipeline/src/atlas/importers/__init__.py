@@ -132,6 +132,9 @@ from atlas.importers import (
     osm_rheinland_pfalz,
     dgm_rlp,
     lod2_rlp,
+    osm_latvia,
+    lgia_dtm,
+    vzd_cadastre,
     osm_lithuania,
     osm_henan,
     osm_haute_normandie,
@@ -228,6 +231,7 @@ from atlas.importers import (
     osm_kosovo,
     osm_chugoku,
     osm_kyushu,
+    osm_talas,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -362,6 +366,9 @@ DOWNLOADS = {
     osm_rheinland_pfalz.SOURCE_ID: osm_rheinland_pfalz.DOWNLOADS,
     dgm_rlp.SOURCE_ID: dgm_rlp.DOWNLOADS,
     lod2_rlp.SOURCE_ID: lod2_rlp.DOWNLOADS,
+    osm_latvia.SOURCE_ID: osm_latvia.DOWNLOADS,
+    lgia_dtm.SOURCE_ID: lgia_dtm.DOWNLOADS,
+    vzd_cadastre.SOURCE_ID: vzd_cadastre.DOWNLOADS,
     osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
     osm_henan.SOURCE_ID: osm_henan.DOWNLOADS,
     osm_haute_normandie.SOURCE_ID: osm_haute_normandie.DOWNLOADS,
@@ -454,6 +461,7 @@ DOWNLOADS = {
     osm_kosovo.SOURCE_ID: osm_kosovo.DOWNLOADS,
     osm_chugoku.SOURCE_ID: osm_chugoku.DOWNLOADS,
     osm_kyushu.SOURCE_ID: osm_kyushu.DOWNLOADS,
+    osm_talas.SOURCE_ID: osm_talas.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

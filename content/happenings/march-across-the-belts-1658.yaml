@@ -1,0 +1,448 @@
+id: march-across-the-belts-1658
+name: The march across the Belts
+kind: event
+checked: false
+war: second-northern-war
+step: 9
+summary: >-
+  In the hard winter of 1658 the sea between the Danish islands freezes. King Charles X Gustav of Sweden leads an army over the ice from
+  Jutland to Funen, and a week later from island to island towards Copenhagen. Two squadrons drown. Denmark, which did not expect an enemy
+  from the sea, gives up a third of its lands.
+start: 1658-01-26T07:00
+end: 1658-02-18T12:00
+view: {center: [11.0000, 55.2200], size_km: [190, 110]}
+sides:
+  - {id: swedes, name: The Swedish army, ink: blue, polities: [sweden]}
+  - {id: danes, name: The Danish army, ink: red, polities: [denmark]}
+  - {id: farmers, name: Danish farmers and townspeople, ink: brown}
+
+places:
+  - {name: Frederiksodde, at: [9.7520, 55.5660], text: "A new Danish fortress, today’s Fredericia. The Swedes stormed it in October 1657 and took the stores of food and clothes that the Danish army now lacks."}
+  - {name: Iversnæs, at: [9.8320, 55.3630], text: "The manor by the shore where the Danes wait. It has been called Wedellsborg since 1672."}
+  - {name: Dalum, at: [10.3760, 55.3700], text: "An old convent outside Odense, where the king stays for two nights."}
+  - {name: Grimsted, at: [11.0400, 54.9000], text: "A manor on the west coast of Lolland. The Swedes plunder it on 5 February. The spot is an estimate."}
+  - {name: Copenhagen, at: [12.5770, 55.6780], text: "The capital. The news from Funen arrives on 1 February."}
+
+units:
+  # Farmers and townspeople.
+  - id: ice-breakers
+    side: farmers
+    name: Farmers called up on Funen
+    short: Farmers
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1658-01-28T08:00, at: [9.8160, 55.3690], facing: 250, frontage_m: 900, depth_m: 300, note: "Farmers of Funen have to stand guard with the soldiers. They hack the ice off the shore, so that it is like a moat."}
+      - {t: 1658-01-30T09:20, at: [9.8160, 55.3690], facing: 250, frontage_m: 900, depth_m: 300, state: engaged}
+      - {t: 1658-01-30T10:00, at: [9.8260, 55.3680], frontage_m: 900, depth_m: 300, state: captured, note: "Claes Tott’s riders come from behind. They cut down several farmers before the rest can give themselves up."}
+      - {t: 1658-01-31T12:00, at: [9.8260, 55.3680], state: gone}
+  - id: nakskov-farmers
+    side: farmers
+    name: Farmers called up on Lolland
+    short: Farmers in Nakskov
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1658-02-05T08:00, at: [11.1350, 54.8310], frontage_m: 700, depth_m: 500, note: "The town has 40 guns, but only 150 soldiers. The rest of the garrison are farmers."}
+      - {t: 1658-02-06T23:00, at: [11.1350, 54.8310], frontage_m: 700, depth_m: 500, state: captured, note: "The burghers strike down the farmers on the wall, spike the guns and open the gate."}
+      - {t: 1658-02-07T11:00, at: [11.1350, 54.8310], frontage_m: 700, depth_m: 500, state: gone, note: "The Swedes take their weapons and send them home to their farms."}
+  # Danish soldiers.
+  - id: dk-iversnaes
+    side: danes
+    name: Danish soldiers at Iversnæs
+    type: cavalry
+    strength: 3000
+    commander: lowenklau
+    track:
+      - {t: 1658-01-28T08:00, at: [9.8260, 55.3750], facing: 260, frontage_m: 1600, depth_m: 500, note: "Their horses are starving. Sailors who have been put ashore as soldiers have frozen feet."}
+      - {t: 1658-01-30T08:20, at: [9.8260, 55.3750], facing: 260, frontage_m: 1600, depth_m: 500, state: moving}
+      - {t: 1658-01-30T08:50, at: [9.8430, 55.3860], facing: 290, frontage_m: 1500, depth_m: 500, state: engaged}
+      - {t: 1658-01-30T10:00, at: [9.8480, 55.3850], facing: 110, frontage_m: 1500, depth_m: 600, state: captured, note: "Their general asks for quarter. Many of those who get away walk home."}
+      - {t: 1658-01-31T12:00, at: [9.8480, 55.3850], state: gone}
+  - id: dk-riders
+    side: danes
+    name: Danish riders who flee over the ice
+    type: cavalry
+    track:
+      - {t: 1658-01-31T12:00, at: [10.8050, 55.3130], facing: 90, frontage_m: 500, depth_m: 500, state: moving, note: "They leave hundreds of horses on the ice at Nyborg and go on foot."}
+      - {t: 1658-01-31T18:00, at: [10.9650, 55.3340], facing: 90, frontage_m: 400, depth_m: 600, state: routed, note: "They seem to have reached the islet of Sprogø. How they got from there to Zealand, over thin ice, is not told."}
+      - {t: 1658-02-01T18:00, at: [10.9650, 55.3340], state: gone}
+  - id: bredal
+    side: danes
+    name: Bredal’s frozen ships
+    type: ship
+    track:
+      - {t: 1658-01-29T08:00, at: [10.8080, 55.2990], facing: 90, frontage_m: 500, depth_m: 300, note: "Four Danish warships lie stuck in the ice off Nyborg. Captain Peter Bredal has water poured over their sides until nobody can climb them."}
+      - {t: 1658-02-02T08:00, at: [10.8080, 55.2990], facing: 90, frontage_m: 500, depth_m: 300, state: engaged, note: "Under fire the crews saw a channel through the ice."}
+      - {t: 1658-02-02T17:00, at: [10.8600, 55.2800], facing: 110, frontage_m: 500, depth_m: 300, state: moving, note: "The ships are free."}
+      - {t: 1658-02-03T08:00, at: [11.0400, 55.2600], state: gone}
+
+  # The Swedes on the Little Belt.
+  - id: patrol
+    side: swedes
+    name: A patrol of five
+    type: cavalry
+    strength: 5
+    track:
+      - {t: 1658-01-26T07:00, at: [9.6300, 55.3600], facing: 90, frontage_m: 200, depth_m: 200, state: moving}
+      - {t: 1658-01-26T08:00, at: [9.6980, 55.3575], facing: 90, frontage_m: 200, depth_m: 200, state: captured, note: "Fifteen Danish riders surprise them on the islet of Brandsø. Four are caught and one gets back."}
+      - {t: 1658-01-27T08:00, at: [9.6980, 55.3575], state: gone}
+  - id: test
+    side: swedes
+    name: Men who test the ice
+    type: infantry
+    strength: 550
+    track:
+      - {t: 1658-01-29T11:00, at: [9.6150, 55.3560], facing: 90, frontage_m: 700, depth_m: 300, state: moving}
+      - {t: 1658-01-29T13:00, at: [9.8000, 55.3640], facing: 90, frontage_m: 700, depth_m: 300, state: engaged, note: "They get as far as the Danish guns, and find that the current keeps a channel open by the shore."}
+      - {t: 1658-01-29T15:00, at: [9.8000, 55.3640], facing: 270, frontage_m: 700, depth_m: 300, state: moving}
+      - {t: 1658-01-29T17:00, at: [9.7040, 55.3560], facing: 90, frontage_m: 700, depth_m: 300, state: formed}
+      - {t: 1658-01-30T06:00, at: [9.7300, 55.3600], facing: 90, frontage_m: 700, depth_m: 300, state: formed, note: "In the night soldiers lay boards and straw over the cracks beyond Brandsø."}
+      - {t: 1658-01-30T09:00, at: [9.7300, 55.3600], state: gone}
+  - id: wrangel-wing
+    side: swedes
+    name: Wrangel’s wing
+    type: cavalry
+    strength: 1500
+    commander: wrangel
+    track:
+      - {t: 1658-01-28T10:00, at: [9.6960, 55.5300], facing: 200, frontage_m: 500, depth_m: 2000, state: moving}
+      - {t: 1658-01-28T18:00, at: [9.5980, 55.3780], facing: 100, frontage_m: 1200, depth_m: 700, state: formed}
+      - {t: 1658-01-30T05:00, at: [9.5980, 55.3780], facing: 100, frontage_m: 1200, depth_m: 700, state: moving, note: "Riders lead their horses, far apart from each other. They wear straw in their hats as a sign."}
+      - {t: 1658-01-30T07:30, at: [9.7300, 55.3500], facing: 60, frontage_m: 1500, depth_m: 800, state: moving}
+      - {t: 1658-01-30T08:40, at: [9.8130, 55.3830], facing: 70, frontage_m: 1300, depth_m: 600, state: engaged}
+      - {t: 1658-01-30T10:00, at: [9.8420, 55.3860], facing: 90, frontage_m: 1300, depth_m: 700, state: formed}
+      - {t: 1658-01-30T13:00, at: [9.8420, 55.3860], facing: 90, frontage_m: 1300, depth_m: 700, state: moving}
+      - {t: 1658-01-30T19:00, at: [10.0600, 55.3000], facing: 60, frontage_m: 1300, depth_m: 700, state: formed}
+      - {t: 1658-01-31T07:00, at: [10.0600, 55.3000], facing: 60, frontage_m: 600, depth_m: 2000, state: moving}
+      - {t: 1658-01-31T18:00, at: [10.7750, 55.3140], facing: 90, frontage_m: 1300, depth_m: 900, state: formed, note: "Nyborg opens its gates without a fight."}
+      - {t: 1658-02-07T07:00, at: [10.7750, 55.3140], facing: 200, frontage_m: 600, depth_m: 2500, state: moving, strength: 3000, note: "The way to Korsør is closed, because the ice is too thin. So Wrangel takes the foot, a thousand riders and 16 guns the long way round."}
+      - {t: 1658-02-07T12:00, at: [10.6100, 55.0650], facing: 150, frontage_m: 500, depth_m: 3000, state: moving}
+      - {t: 1658-02-07T17:30, at: [10.8500, 54.9980], facing: 90, frontage_m: 1200, depth_m: 900, state: formed}
+      - {t: 1658-02-08T07:00, at: [10.8500, 54.9980], facing: 120, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-02-08T13:00, at: [11.0700, 54.9250], facing: 130, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-02-08T18:00, at: [11.2220, 54.8480], facing: 100, frontage_m: 1200, depth_m: 900, state: formed}
+      - {t: 1658-02-09T07:00, at: [11.2220, 54.8480], facing: 100, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-02-09T17:00, at: [11.6300, 54.8000], facing: 80, frontage_m: 1200, depth_m: 900, state: formed, note: "They are so tired that the king lets them rest for a day."}
+      - {t: 1658-02-11T07:00, at: [11.6300, 54.8000], facing: 60, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-02-11T15:00, at: [11.8600, 54.8880], facing: 40, frontage_m: 1400, depth_m: 1000, state: formed}
+      - {t: 1658-02-11T18:00, at: [11.8600, 54.8880], state: gone}
+  - id: kings-wing
+    side: swedes
+    name: The king’s wing
+    type: cavalry
+    strength: 2300
+    commander: karl
+    track:
+      - {t: 1658-01-29T12:00, at: [9.5900, 55.3850], facing: 100, frontage_m: 1400, depth_m: 800, state: formed}
+      - {t: 1658-01-30T05:40, at: [9.5900, 55.3850], facing: 100, frontage_m: 1400, depth_m: 800, state: moving}
+      - {t: 1658-01-30T07:40, at: [9.7250, 55.3720], facing: 60, frontage_m: 1500, depth_m: 900, state: moving}
+      - {t: 1658-01-30T08:55, at: [9.8200, 55.4000], facing: 100, frontage_m: 1300, depth_m: 700, state: engaged}
+      - {t: 1658-01-30T10:00, at: [9.8560, 55.3920], facing: 100, frontage_m: 1300, depth_m: 700, state: formed}
+      - {t: 1658-01-30T13:00, at: [9.8560, 55.3920], facing: 120, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-01-30T19:30, at: [10.0500, 55.3080], facing: 60, frontage_m: 1300, depth_m: 800, state: formed}
+      - {t: 1658-01-31T08:00, at: [10.0500, 55.3080], facing: 60, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-01-31T14:00, at: [10.3850, 55.3880], facing: 90, frontage_m: 1400, depth_m: 1000, state: formed, note: "Riders are quartered on the town and the villages. In Dalum they plunder the vicarage of Niels Bang."}
+      - {t: 1658-02-04T22:00, at: [10.3850, 55.3880], facing: 130, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-02-05T14:00, at: [10.7000, 55.2900], facing: 200, frontage_m: 600, depth_m: 3000, state: moving}
+      - {t: 1658-02-05T23:00, at: [10.6070, 55.0560], facing: 170, frontage_m: 1000, depth_m: 1500, state: formed, strength: 2500}
+      - {t: 1658-02-05T23:30, at: [10.6070, 55.0560], facing: 170, frontage_m: 600, depth_m: 4000, state: moving, note: "With them go 370 foot soldiers of the regiment of Kalmar."}
+      - {t: 1658-02-06T02:30, at: [10.6150, 55.0000], facing: 140, frontage_m: 600, depth_m: 4000, state: moving, note: "Melted snow lies on the ice, in places up to the horses’ legs. Small groups lose their way in the dark and are never seen again."}
+      - {t: 1658-02-06T07:00, at: [10.7080, 54.9370], facing: 120, frontage_m: 600, depth_m: 4000, state: moving, note: "Whole squadrons ride off to plunder the farms. The king sends his provosts after them."}
+      - {t: 1658-02-06T08:30, at: [10.7950, 54.9060], facing: 100, frontage_m: 600, depth_m: 4000, state: moving}
+      - {t: 1658-02-06T12:30, at: [11.0200, 54.8800], facing: 110, frontage_m: 600, depth_m: 4000, state: moving}
+      - {t: 1658-02-06T18:00, at: [11.1550, 54.8420], facing: 200, frontage_m: 1500, depth_m: 900, state: formed}
+      - {t: 1658-02-07T09:00, at: [11.1550, 54.8420], facing: 90, frontage_m: 600, depth_m: 3500, state: moving}
+      - {t: 1658-02-07T18:00, at: [11.6080, 54.8300], facing: 90, frontage_m: 1400, depth_m: 1000, state: formed}
+      - {t: 1658-02-08T08:00, at: [11.6080, 54.8300], facing: 90, frontage_m: 600, depth_m: 3500, state: moving}
+      - {t: 1658-02-08T10:00, at: [11.6370, 54.8000], facing: 60, frontage_m: 600, depth_m: 3500, state: moving}
+      - {t: 1658-02-08T13:30, at: [11.7550, 54.8700], facing: 80, frontage_m: 600, depth_m: 3500, state: moving}
+      - {t: 1658-02-08T16:00, at: [11.8750, 54.8900], facing: 40, frontage_m: 1600, depth_m: 1100, state: formed}
+      - {t: 1658-02-11T07:00, at: [11.8750, 54.8900], facing: 40, frontage_m: 1600, depth_m: 1100, state: formed, strength: 7500, note: "5,000 riders, 2,500 foot soldiers and about 20 guns are together now."}
+      - {t: 1658-02-12T06:00, at: [11.8750, 54.8900], facing: 40, frontage_m: 600, depth_m: 4500, state: moving}
+      - {t: 1658-02-12T09:30, at: [11.9900, 54.9450], facing: 330, frontage_m: 600, depth_m: 4500, state: moving}
+      - {t: 1658-02-12T12:00, at: [11.9200, 55.0050], facing: 20, frontage_m: 600, depth_m: 4500, state: moving}
+      - {t: 1658-02-12T19:00, at: [12.0380, 55.1230], facing: 20, frontage_m: 1600, depth_m: 1100, state: formed}
+      - {t: 1658-02-13T07:00, at: [12.0380, 55.1230], facing: 10, frontage_m: 600, depth_m: 4500, state: moving}
+      - {t: 1658-02-13T18:00, at: [12.1750, 55.4550], facing: 20, frontage_m: 1600, depth_m: 1100, state: formed}
+      - {t: 1658-02-15T07:00, at: [12.1750, 55.4550], facing: 20, frontage_m: 600, depth_m: 4500, state: moving}
+      - {t: 1658-02-15T15:00, at: [12.2750, 55.6000], facing: 50, frontage_m: 1600, depth_m: 1100, state: formed}
+      - {t: 1658-02-18T12:00, at: [12.2750, 55.6000], facing: 50, frontage_m: 1600, depth_m: 1100}
+  - id: drowned
+    side: swedes
+    name: Two squadrons of German riders
+    short: Two squadrons
+    type: cavalry
+    track:
+      - {t: 1658-01-30T07:00, at: [9.7000, 55.3480], facing: 70, frontage_m: 600, depth_m: 500, state: moving, note: "Men hired in Germany, of the regiments of Waldeck and Königsmarck."}
+      - {t: 1658-01-30T08:40, at: [9.7880, 55.3770], facing: 70, frontage_m: 500, depth_m: 400, state: destroyed, note: "The ice breaks under them. Men and horses go down. Nobody seems to have written how many."}
+      - {t: 1658-02-04T12:00, at: [9.7880, 55.3770], state: gone}
+  - id: foot
+    side: swedes
+    name: Foot and guns
+    type: infantry
+    commander: jakob
+    track:
+      - {t: 1658-01-30T06:30, at: [9.6100, 55.3500], facing: 100, frontage_m: 700, depth_m: 2500, state: moving, note: "They go a longer way with the heavy guns."}
+      - {t: 1658-01-30T12:00, at: [9.8150, 55.3400], facing: 100, frontage_m: 700, depth_m: 2500, state: moving}
+      - {t: 1658-01-30T17:00, at: [9.9050, 55.2720], facing: 160, frontage_m: 1200, depth_m: 900, state: formed, note: "Foot soldiers take the little town of Assens and plunder it."}
+      - {t: 1658-02-01T08:00, at: [9.9050, 55.2720], facing: 70, frontage_m: 600, depth_m: 2500, state: moving}
+      - {t: 1658-02-03T17:00, at: [10.7650, 55.3080], facing: 90, frontage_m: 1200, depth_m: 900, state: formed}
+      - {t: 1658-02-07T07:00, at: [10.7650, 55.3080], state: gone}
+
+people:
+  - id: karl
+    name: Charles X Gustav
+    role: King of Sweden, 35 years old
+    side: swedes
+    commander: charles-x-gustav
+    mounted: true
+    track:
+      - {t: 1658-01-28T16:00, at: [9.4890, 55.2530], indoors: true}
+      - {t: 1658-01-29T08:00, at: [9.4890, 55.2530], indoors: true}
+      - {t: 1658-01-29T12:00, at: [9.5970, 55.3830], indoors: true}
+      - {t: 1658-01-30T05:30, at: [9.5970, 55.3830], indoors: true}
+      - {t: 1658-01-30T05:45, with: kings-wing, note: "He goes in a hunting sleigh."}
+      - {t: 1658-01-30T08:30, with: kings-wing, note: "He has just left the sleigh for a horse when the ice opens. The sleigh sinks with his servant and three horses."}
+      - {t: 1658-01-31T14:00, at: [10.3920, 55.3950], indoors: true, note: "He lodges with Mayor Risbrich of Odense, who has no choice."}
+      - {t: 1658-02-01T10:00, at: [10.3920, 55.3950], indoors: true}
+      - {t: 1658-02-01T11:00, at: [10.3760, 55.3700], indoors: true}
+      - {t: 1658-02-03T11:00, at: [10.3760, 55.3700], indoors: true}
+      - {t: 1658-02-03T12:00, at: [10.3920, 55.3950], indoors: true}
+      - {t: 1658-02-04T21:00, at: [10.3920, 55.3950], indoors: true}
+      - {t: 1658-02-05T02:00, at: [10.7900, 55.3120], indoors: true, note: "He arrives in Nyborg at two in the morning."}
+      - {t: 1658-02-05T17:00, at: [10.7900, 55.3120], indoors: true}
+      - {t: 1658-02-05T22:30, at: [10.6070, 55.0600]}
+      - {t: 1658-02-05T23:40, with: kings-wing}
+      - {t: 1658-02-11T07:00, with: kings-wing}
+      - {t: 1658-02-11T07:30, at: [11.8900, 54.8950]}
+      - {t: 1658-02-11T13:00, at: [11.9100, 55.0070], indoors: true}
+      - {t: 1658-02-12T12:00, at: [11.9100, 55.0070]}
+      - {t: 1658-02-12T12:30, with: kings-wing}
+      - {t: 1658-02-18T12:00, with: kings-wing}
+    later: "He was the guest of the king he had beaten, at Frederiksborg, in March. In August he attacked Denmark again, to take all of it."
+  - id: dahlbergh
+    name: Erik Dahlbergh
+    role: Quartermaster general, 32 years old
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1658-01-29T16:00, at: [9.6000, 55.3840]}
+      - {t: 1658-01-29T23:00, at: [9.7250, 55.5020], note: "He tests the ice by Middelfart, where the Belt is narrowest. It holds."}
+      - {t: 1658-01-30T03:30, at: [9.5980, 55.3840], note: "He gallops back with his report. The king has already chosen the way over Brandsø."}
+      - {t: 1658-01-30T05:45, with: kings-wing}
+      - {t: 1658-01-31T14:30, at: [10.3860, 55.3920]}
+      - {t: 1658-01-31T18:00, at: [10.3860, 55.3920], note: "The king sends him to find a way over the Great Belt."}
+      - {t: 1658-02-01T18:00, at: [10.6060, 55.0590]}
+      - {t: 1658-02-02T07:00, at: [10.6060, 55.0590]}
+      - {t: 1658-02-02T12:00, at: [10.7080, 54.9380]}
+      - {t: 1658-02-02T13:30, at: [10.7760, 54.9060]}
+      - {t: 1658-02-03T06:00, at: [10.7760, 54.9060]}
+      - {t: 1658-02-03T10:00, at: [11.0350, 54.8980], note: "He stands on Lolland with 40 riders, 13 kilometres over the ice. They take a Danish rider and two farmers along as proof."}
+      - {t: 1658-02-03T15:00, at: [10.7760, 54.9060]}
+      - {t: 1658-02-04T08:00, at: [10.7080, 54.9380], note: "He bores holes in the ice off Rudkøbing to measure it."}
+      - {t: 1658-02-04T19:00, at: [10.3920, 55.3945], indoors: true, note: "He reports in Odense: the ice holds as far as Lolland."}
+      - {t: 1658-02-04T21:00, at: [10.3920, 55.3945], indoors: true}
+      - {t: 1658-02-05T02:00, at: [10.7910, 55.3125], indoors: true}
+      - {t: 1658-02-05T17:00, at: [10.7910, 55.3125], indoors: true}
+      - {t: 1658-02-05T23:40, with: kings-wing}
+      - {t: 1658-02-18T12:00, with: kings-wing}
+    later: "He became a count, a field marshal and Sweden’s most famous builder of fortresses. In his old age he wrote that it was he who talked the king into it."
+  - id: wrangel
+    name: Carl Gustaf Wrangel
+    role: Admiral and general, the king’s second man
+    side: swedes
+    mounted: true
+    track:
+      - {t: 1658-01-28T10:00, with: wrangel-wing}
+      - {t: 1658-02-11T17:00, with: wrangel-wing}
+    events:
+      - {t: 1658-02-11T17:00, kind: leaves}
+    later: "In 1674, old and ill, he led Sweden’s army into Brandenburg. The defeat at Fehrbellin and the Scanian War came of it."
+  - id: jakob
+    name: Jakob Kasimir De la Gardie
+    role: Commander of the foot
+    side: swedes
+    track:
+      - {t: 1658-01-30T06:30, with: foot}
+      - {t: 1658-02-06T18:00, with: foot}
+    events:
+      - {t: 1658-02-06T18:00, kind: leaves}
+  - id: ulfeldt
+    name: Corfitz Ulfeldt
+    role: A Danish nobleman, once the first man of the kingdom, now with its enemy
+    side: swedes
+    track:
+      - {t: 1658-01-30T19:30, at: [10.0610, 55.3010], indoors: true, note: "He sits in the king’s council in the vicarage of Køng."}
+      - {t: 1658-01-31T07:30, at: [10.0610, 55.3010], indoors: true}
+      - {t: 1658-01-31T14:00, at: [10.3900, 55.3955], indoors: true}
+      - {t: 1658-02-04T21:00, at: [10.3900, 55.3955], indoors: true}
+      - {t: 1658-02-05T02:00, at: [10.7895, 55.3125], indoors: true}
+      - {t: 1658-02-05T17:00, at: [10.7895, 55.3125], indoors: true}
+      - {t: 1658-02-05T23:40, with: kings-wing}
+      - {t: 1658-02-06T23:30, with: kings-wing}
+      - {t: 1658-02-07T01:00, at: [11.1370, 54.8330], note: "Burghers of Nakskov bring him the keys of their town."}
+      - {t: 1658-02-07T09:00, at: [11.1370, 54.8330]}
+      - {t: 1658-02-07T09:30, with: kings-wing}
+      - {t: 1658-02-18T12:00, with: kings-wing}
+    later: "He wrote the peace for Sweden, fell out with Sweden too, and died on the run in 1664. His wife Leonora Christina, a king’s daughter, spent almost 22 years in prison in Copenhagen."
+  - id: terlon
+    name: Hugues de Terlon
+    role: Ambassador of France, who travels with the king
+    side: swedes
+    track:
+      - {t: 1658-01-30T06:30, with: kings-wing}
+      - {t: 1658-01-31T14:00, at: [10.3890, 55.3940], indoors: true}
+      - {t: 1658-02-01T10:00, at: [10.3890, 55.3940], indoors: true}
+      - {t: 1658-02-01T11:30, at: [10.3765, 55.3705], indoors: true, note: "In the convent he writes a report of 13 pages to Cardinal Mazarin in Paris."}
+      - {t: 1658-02-04T20:00, at: [10.3765, 55.3705], indoors: true}
+      - {t: 1658-02-05T23:40, with: kings-wing}
+      - {t: 1658-02-18T12:00, with: kings-wing}
+    later: "He helped to make the peace. His memoirs came out in Paris in 1681."
+  - id: gyldenlove
+    name: Ulrik Christian Gyldenløve
+    role: Commander of the Danes on Funen, 27 years old, the king’s half-brother
+    side: danes
+    track:
+      - {t: 1658-01-28T08:00, at: [10.3870, 55.3970], indoors: true, note: "He is ill and cannot ride. Another has to lead."}
+      - {t: 1658-01-31T18:00, at: [10.3870, 55.3970], indoors: true}
+    events:
+      - {t: 1658-01-30T20:00, kind: captured, text: "150 Swedish riders take him in Odense, with four members of the king’s council."}
+      - {t: 1658-01-31T18:00, kind: leaves}
+    later: "He was set free, helped to save Copenhagen in the autumn of 1658, and died there of illness that December."
+  - id: lowenklau
+    name: Jens von Løwenklau
+    role: Danish general at Iversnæs
+    side: danes
+    mounted: true
+    track:
+      - {t: 1658-01-28T08:00, at: [9.8320, 55.3630], indoors: true}
+      - {t: 1658-01-30T08:00, at: [9.8320, 55.3630], indoors: true}
+      - {t: 1658-01-30T08:50, at: [9.8440, 55.3840]}
+      - {t: 1658-01-31T08:00, at: [9.8440, 55.3840]}
+    events:
+      - {t: 1658-01-30T10:00, kind: captured, text: "He rides to Wrangel and asks for his men’s lives."}
+      - {t: 1658-01-31T08:00, kind: leaves}
+  - id: meadows
+    name: Philip Meadows
+    role: Envoy of England, who tries to make peace
+    side: danes
+    mounted: true
+    track:
+      - {t: 1658-02-01T12:00, at: [12.5750, 55.6780], indoors: true}
+      - {t: 1658-02-10T08:00, at: [12.5750, 55.6780], indoors: true}
+      - {t: 1658-02-11T11:00, at: [11.9250, 55.0400], note: "He meets the king with two Danish councillors, Gersdorff and Skeel."}
+      - {t: 1658-02-11T13:00, at: [11.9110, 55.0075], indoors: true}
+      - {t: 1658-02-12T08:00, at: [11.9110, 55.0075], indoors: true}
+      - {t: 1658-02-15T12:00, at: [12.3000, 55.6500], indoors: true}
+      - {t: 1658-02-18T12:00, at: [12.3000, 55.6500], indoors: true}
+
+moments:
+  - t: 1658-01-26T07:20
+    title: Five men on the ice
+    view: {center: [9.7300, 55.3900], size_km: [30, 20]}
+    body:
+      - "The sea between Jutland and Funen is called the Little Belt. In this winter it freezes, which is rare. On the morning of 26 January 1658 five Swedish riders cross to the islet of Brandsø. Danes catch four of them. The fifth brings back the news: ice that carries fifteen riders from Funen may carry an army to it."
+      - "The Swedes need it to. Denmark declared war on them last June, while King Charles X Gustav was fighting in Poland. He marched all the way to Jutland and took it. But without ships he cannot get to the islands, and new enemies are gathering behind him."
+    facts:
+      - [Date, "26 January 1658 in the calendar of both countries, 5 February in today’s"]
+  - t: 1658-01-29T11:30
+    title: Farmers with axes
+    view: {center: [9.7600, 55.3700], size_km: [18, 12]}
+    body:
+      - "Several hundred Swedes walk out to see how far they get. Off the manor of Iversnæs they find open water. A current keeps it from freezing, and farmers of the neighbourhood have been ordered to hack away the ice along the shore."
+      - "1,500 farmers stand there beside 3,000 soldiers. The army is badly off. Its winter stores were in the fortress that the Swedes took, and the horses die of hunger. Its commander, Ulrik Christian Gyldenløve, lies ill in Odense."
+    facts:
+      - [On the shore, "about 4,500, of whom 1,500 are farmers"]
+  - t: 1658-01-30T06:30
+    title: Onto the sea
+    view: {center: [9.7000, 55.3700], size_km: [20, 13]}
+    body:
+      - "Before dawn on Saturday the army goes down to the shore near Hejls. Painters later showed it on the ice in close, straight blocks. In truth the men keep metres apart and lead their horses. Many of them are not Swedes, but were hired in Germany and elsewhere."
+      - "During the night soldiers have laid boards and straw over the weak places. Some units carry beams, ladders and sleds. King Charles rides in a hunting sleigh. The French ambassador is with him."
+    facts:
+      - [The army, "6,000 to 7,000 by some accounts, up to 12,000 by others"]
+    doubt: "How the sea was frozen on this day is drawn after the reports of the scouts. The edges are guesses."
+  - t: 1658-01-30T08:35
+    title: The ice breaks
+    view: {center: [9.8080, 55.3820], size_km: [10, 6.5]}
+    body:
+      - "The Swedes go round the open water and into the bay of Tybrind Vig. As they ride for the shore, the ice gives way behind them. Two squadrons of German riders disappear. The king’s sleigh goes down with his servant and three horses. He had left it a moment before."
+      - "On land it is soon over. By ten the Danish general asks for quarter. Riders catch the farmers of Iversnæs from behind and cut several down before the others can surrender. All over Funen the church bells ring the alarm."
+    doubt: "One history has two companies drown, others two squadrons. A squadron was some 100 to 200 men on paper."
+  - t: 1658-01-30T19:30
+    title: An island falls in a day
+    view: {center: [10.2700, 55.3300], size_km: [75, 48]}
+    body:
+      - "By evening Swedish riders are in Odense, the largest town on Funen. They take the sick Gyldenløve prisoner, and four of the king’s councillors. Assens is plundered. North of Middelfart 450 hired Germans in Danish service change sides."
+      - "The king sleeps in the vicarage of Køng, whose vicar, Henning Clausen Bang, has not invited him. At night he asks his council whether one could go on, to Zealand and Copenhagen. A Dane sits with them: Corfitz Ulfeldt, once the most powerful nobleman of the country."
+  - t: 1658-02-02T09:00
+    title: Four ships in the ice
+    view: {center: [10.8500, 55.2950], size_km: [26, 17]}
+    body:
+      - "The Great Belt, between Funen and Zealand, is wider than the Little Belt and its currents are stronger. Off Nyborg four Danish warships are stuck. Captain Peter Bredal has kept the Swedes off by pouring water over the ships’ sides, where it froze. Today his crews saw them free."
+      - "Hundreds of horses stand on the ice nearby. Their Danish riders have left them and gone on over the ice on foot. Swedish scouts follow as far as the islet of Sprogø. Beyond it the ice is too thin."
+  - t: 1658-02-03T09:30
+    title: Thirteen kilometres to Lolland
+    view: {center: [10.8800, 54.9300], size_km: [40, 26]}
+    body:
+      - "Farther south the quartermaster Erik Dahlbergh looks for another way: over the small island of Tåsinge to Langeland, and then 13 kilometres over open ice to Lolland. He gets there with 40 riders. They take a Danish rider and two farmers with them, to prove where they have been."
+      - "On the evening of 4 February he is back in Odense. On the same evening an envoy brings a letter from the king of Denmark, who asks for peace."
+  - t: 1658-02-05T09:00
+    title: Thaw
+    view: {center: [10.7000, 55.2000], size_km: [60, 38]}
+    body:
+      - "In Nyborg everything seems lost again. It storms and thaws, and scouts fall through the ice towards Zealand. The king thinks of going back to Jutland. Then reports come in from the south. There the ice still holds. Late in the afternoon he decides to go."
+      - "Who made him do it? Dahlbergh wrote that Wrangel and Ulfeldt were against it, and that he alone persuaded the king. But he wrote this long afterwards, as a famous man, and no one else tells it so. Others who were there say that the king decided himself. Some historians think that Ulfeldt’s word counted most."
+    doubt: "Gustaf Björlin in 1921 and Curt Weibull in 1948 gave little for Dahlbergh’s story. Arne Stade and Peter Englund trust him somewhat more."
+  - t: 1658-02-06T01:00
+    title: Water on the ice
+    view: {center: [10.6700, 54.9950], size_km: [26, 17]}
+    body:
+      - "In the night two to three thousand riders walk from Svendborg over the sounds, their horses by the bridle. The snow on the ice has melted, and they wade. Small groups stray in the dark and drown."
+      - "Whole squadrons leave the column to plunder the farms on the islands. In the evening a patrol had already come back from Lolland, where it robbed the manor of Grimsted and took prisoners. The king has to send officers to fetch his own men back."
+  - t: 1658-02-06T11:00
+    title: The Great Belt
+    view: {center: [10.9200, 54.8900], size_km: [30, 19]}
+    body:
+      - "From the church of Longelse they go down to the ice again. Around noon the first stand on Lolland, at the ferry place of Tårs. Nobody has drowned on this last and longest stretch, says one history."
+      - "Nobody defends the shore. The Danes had put their trust in the sea."
+    facts:
+      - [Longelse to Lolland, "about 13 km"]
+  - t: 1658-02-06T23:00
+    title: Townsmen against farmers
+    view: {center: [11.1500, 54.8450], size_km: [14, 9]}
+    body:
+      - "Nakskov is the only fortified town on Lolland. Its commander refuses to surrender. But the garrison is mostly farmers who have been called up, 1,500 of them, and the burghers fear for their houses."
+      - "In the night the burghers strike the farmers down from the wall, spike the guns and open the gates. In the morning the Swedes take the farmers’ weapons and send them home."
+  - t: 1658-02-11T08:00
+    title: The last ice
+    view: {center: [11.9200, 54.9400], size_km: [34, 22]}
+    body:
+      - "Wrangel has followed with the foot and the guns, and on Falster the army is together. On 11 February the king rides ahead over the sounds, past the islets of Farø and Bogø, and stands on Zealand."
+      - "Near Vordingborg he meets the Danish councillors who have come to talk of peace, with the English envoy Philip Meadows. He talks with them, and lets his army march on."
+    facts:
+      - [The army on Falster, "5,000 riders, 2,500 foot, about 20 guns"]
+  - t: 1658-02-15T13:00
+    title: Before Copenhagen
+    view: {center: [12.3500, 55.5700], size_km: [46, 30]}
+    body:
+      - "Four days later the Swedes are 22 kilometres from the capital. It has more defenders than they have men, but hardly anyone there believes any more that it can be held. The king of Denmark gives in."
+      - "By the peace of Roskilde, on 26 February, Denmark gives up Scania, Halland, Blekinge, Bohuslän, Bornholm and the middle of Norway. Nobody asks the people there. Bornholm and the middle of Norway drive the Swedes out within the year. The other provinces are Swedish today."
+      - "Charles has a medal struck: “Nature owed this to one man alone.” Six months later he breaks the peace and comes back for the rest. This time Copenhagen fights."
+    facts:
+      - [Defenders of Copenhagen, "about 4,000 riders, 1,200 foot, 2,000 sailors and 3,000 burghers"]
+    doubt: "How the farmers of Zealand fared under this army, the sources used here do not say."
+
+notes:
+  - "Told mainly after the Swedish and English Wikipedia articles on the march, which draw on newer Swedish books. Those were not read for this story."
+  - "Erik Dahlbergh’s diary and autobiography were not read either. What he claims is told here as others report it. The same goes for the memoirs of the French ambassador Terlon."
+  - "The map shows ice where the reports of the time suggest it. Nobody mapped it. In truth it had cracks, holes and wet places everywhere."
+  - "Places and days are known for the king and for Wrangel. The hours, the exact ways and the size of the units on the map are estimates."
+  - "Dates are those of the Julian calendar, which Sweden and Denmark both used. Today’s calendar is ten days ahead."
+sources:
+  - {title: "Wikipedia (Swedish), Tåget över Bält", url: "https://sv.wikipedia.org/wiki/T%C3%A5get_%C3%B6ver_B%C3%A4lt"}
+  - {title: "Wikipedia, March Across the Belts", url: "https://en.wikipedia.org/wiki/March_Across_the_Belts"}
+  - {title: "R. Nisbet Bain, Scandinavia: A Political History, Cambridge 1905", url: "https://archive.org/details/scandinaviapolit00bainuoft"}
+  - {title: "Wikipedia (Swedish), Erik Dahlbergh", url: "https://sv.wikipedia.org/wiki/Erik_Dahlbergh"}
+  - {title: "Wikipedia (French), Hugues de Terlon", url: "https://fr.wikipedia.org/wiki/Hugues_de_Terlon"}

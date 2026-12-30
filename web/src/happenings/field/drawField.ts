@@ -7,14 +7,14 @@ import { drawHouses } from './houses';
 import type { Pen } from './pen';
 
 const C = {
-  land: '#8f8f62', water: '#3f6377', shore: '#2f4d5e', stream: '#4d7488', reeds: '#54747a', shoal: 'rgb(214 200 160 / 55%)',
+  land: '#8f8f62', water: '#3f6377', shore: '#2f4d5e', stream: '#4d7488', ice: '#b7c8d1', reeds: '#54747a', shoal: 'rgb(214 200 160 / 55%)',
   roof: '#a8674a', roofEdge: '#6b3d2a', yard: '#a89f7d', stone: '#c9c1b0', stoneEdge: '#5b5346', square: '#b8ad8f', village: '#a08a69', burnt: '#5d5650',
   road: '#cdbf9c', roadEdge: '#7d6f50', hedge: '#3f5629', fence: '#6b5d43', earth: '#75623f', rail: '#3b3a38', contour: 'rgb(60 45 20 / 26%)',
 };
-const ITALIC = new Set(['hill', 'stream', 'river', 'depth', 'shoal', 'cape', 'woods', 'marsh', 'ditch', 'beach', 'sector']);
+const ITALIC = new Set(['hill', 'stream', 'river', 'frozen-river', 'ice', 'water', 'depth', 'shoal', 'cape', 'woods', 'marsh', 'ditch', 'beach', 'sector']);
 /** What the panel tells of rather than the map. */
 const NAMELESS = new Set(['burnt', 'block', 'street', 'square', 'gate', 'church', 'castle', 'moat', 'wall', 'building', 'fence']);
-const LARGE = new Set(['town', 'hill', 'river', 'beach', 'depth', 'shoal', 'cape', 'island']);
+const LARGE = new Set(['town', 'hill', 'river', 'frozen-river', 'ice', 'beach', 'depth', 'shoal', 'cape', 'island']);
 
 export const isThere = ({ from, until }: Pick<Feature, 'from' | 'until'>, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
 
@@ -46,6 +46,7 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
   }
   areas('fields', 'rgb(160 150 100 / 50%)');
   areas('water', C.water, C.shore);
+  for (const one of features) if (one.kind === 'ice' && one.rings && pen.sees(one.rings, 0.8)) pen.fill(one.rings, cover(pen, 'ice'));
   lines('depth', (one) => pen.stroke(one.lines, 'rgb(200 220 230 / 40%)', 0.8, { dash: [5, 4] }));
   areas('shoal', C.shoal);
   for (const one of features) if (one.kind === 'marsh' && one.rings && pen.sees(one.rings, 2)) pen.fill(one.rings, cover(pen, 'marsh'));
@@ -76,6 +77,7 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     const [wide, least] = { river: [25, 2.5], stream: [4, far ? 0.7 : 1.4], ditch: [3, 1.2] }[kind] as [number, number];
     lines(kind, (one) => pen.stroke(one.lines, kind === 'river' ? C.water : C.stream, pen.wide(one.width ?? wide, least)));
   }
+  lines('frozen-river', (one) => pen.stroke(one.lines, C.ice, pen.wide(one.width ?? 25, 2.5)));
   lines('hedge', (one) => pen.stroke(one.lines, C.hedge, pen.wide(one.width ?? 3, 1.6), { dash: [2.5, 2] }));
   if (scale > 0.2) lines('fence', (one) => pen.stroke(one.lines, C.fence, pen.wide(one.width ?? 1, 0.8), { dash: [3, 2] }));
   lines('earthwork', (one) => {
@@ -230,7 +232,7 @@ export function drawLabels(pen: Pen, labels: readonly Label[]): void {
     g.strokeStyle = 'rgb(20 24 16 / 75%)';
     g.lineWidth = 3;
     g.strokeText(name, x, y);
-    g.fillStyle = kind === 'river' || kind === 'stream' || kind === 'depth' || kind === 'water' ? '#cfe3ec' : '#fff';
+    g.fillStyle = kind === 'river' || kind === 'frozen-river' || kind === 'ice' || kind === 'stream' || kind === 'depth' || kind === 'water' ? '#cfe3ec' : '#fff';
     g.fillText(name, x, y);
   }
 }

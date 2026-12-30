@@ -604,6 +604,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Delphi, Amfissa and Itea (`overture-delphi-2026`) 15,045 outlines come from Microsoft and 3,548 from OpenStreetMap, none with a year. The programs took ruins for houses, so the outlines inside `sites` of `content/delphi/geography.yaml` are left out.
 - Around Mycenae and Nafplio (`overture-mycenae-2026`) 40,252 outlines come from Microsoft and 7,547 from OpenStreetMap, none with a year. The programs took walls and shelters of the excavations for houses, so `derivations/mycenae/modern.py` leaves them out inside `sites`. The railway of the Peloponnese is `railway=disused` there, and some dry stream beds are drawn as water (`DRY` in `derivations/mycenae/water.py`).
 - Around Hebron (`overture-hebron-2026`) 79,126 outlines come from Microsoft and 11,087 from OpenStreetMap, none with a year. In the old town the programs join whole blocks, so nameless outlines over 1,200 square metres are left out there as in Jerusalem, and houses laid out by rule stay.
+- Around Jericho (`overture-jericho-2026`) 18,356 outlines come from Microsoft and 9,348 from OpenStreetMap, none with a year. Both took ruins and sheds of the diggers for houses, so the outlines inside `sites` of `content/jericho/geography.yaml` are left out. OpenStreetMap has the hills as nature reserves, which are bare and get no trees.
 - Around Sukhothai (`overture-sukhothai-2026`) 59,145 outlines come from Google, 16,630 from Microsoft and 1,604 from OpenStreetMap. The programs took the small stupas of Wat Mahathat for houses, so `derivations/sukhothai/modern.py` leaves out what lies in the grounds of a ruin.
 - Around Meroë (`overture-meroe-2026`) 28,856 outlines come from Google, 16,726 from OpenStreetMap and 4,701 from Microsoft, none with a year. The programs took pyramids of the South Cemetery for houses, whose places are useful for just that, since OpenStreetMap lacks them. Inside `site` of `content/meroe/geography.yaml` none is taken for a house.
 
@@ -1007,3 +1008,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### usgs-3dep-13-philadelphia-2026
 
 - Two tiles, `n41w076` and `n40w076`, on both sides of 40 degrees north. Rail yards, dams and motorway banks of today stand out in the bare ground.
+
+### openstreetmap-latvia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Of the 186,644 buildings in and around Riga only 665 have a `start_date`, so the years come from the cadastre.
+- The islands and arms of the Daugava are drawn as they are today. The reservoir above the dam is part of the river's area.
+
+### lgia-dtm-20m
+
+- One text file of `x y z` for the whole country in EPSG:10306 (LKS-2020), packed with 7-Zip. The archive holds one LZMA2 stream that starts at byte 32, which Python's `lzma` reads as a raw stream with the dictionary size from the archive's own header. The points come in columns from the west to the east, so reading can stop at the box's east edge.
+
+### vzd-cadastre-riga-2026
+
+- The map of Riga (`KKBuilding.shp`, one folder for each group of parcels) and the register of the whole country's buildings, one XML file for each municipality. They join on the cadastre number (`CODE` and `BuildingCadastreNr`). Both files change every week under the same address, so the stored files are the only copies of their day.
+- The register has a year for most buildings (`BuildingExploitYear`, the first year of use). Many old houses have a round year such as 1900, and the medieval ones mostly the year of their last rebuilding.
+- The map covers the municipality of Riga only. Jūrmala, Ķekava, Mārupe and Salaspils, which reach into the city's square, have files of their own that were not fetched.

@@ -85,11 +85,13 @@ import { campanario, mezquita, noria } from './cordoba';
 import { giralda, hemiciclo, hispalense, setas, torreoro } from './seville';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
+import { ariha } from './jericho';
 import { hekhal, qubba, sepulchre } from './jerusalem';
 import { canton, zhongshan } from './guangzhou';
 import { motherland, rainbow } from './kyiv';
 import { cantilever } from './neworleans';
 import { logchurch, millennium, zvonnitsa } from './novgorod';
+import { gaisma, riga, tripod } from './riga';
 import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
@@ -307,6 +309,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'millennium': return millennium(out, shape);
     case 'zvonnitsa': return zvonnitsa(out, shape);
     case 'logchurch': return logchurch(out, shape);
+    case 'riga': return riga(out, shape);
+    case 'tripod': return tripod(out, shape);
+    case 'gaisma': return gaisma(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
@@ -601,6 +606,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'volubilitan': return volubilitan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'pergamene': return pergamene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'olympian': return olympian(out, shape, look, seedOf(landmark));
+    case 'ariha': return ariha(out, shape, look, seedOf(landmark));
     case 'eboracan': return eboracan(out, shape, look, seedOf(landmark));
     case 'lakonian': return lakonian(out, shape, look, seedOf(landmark));
     case 'tyrian': return tyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));

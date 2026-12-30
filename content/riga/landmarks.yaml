@@ -1,0 +1,536 @@
+# The landmarks of Riga, with the recipe each one is drawn from (web/src/city/landmarks.ts, riga.ts, bruges.ts, moscow.ts and
+# petersburg.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of
+# what stands come from OpenStreetMap. What is gone is placed from old plans and the streets its article names, to about 20 to
+# 50 metres. Heights are those published, rounded, and where none is published, estimates.
+
+# The first town
+- {id: st-george, name: St George's Church and the Sword Brothers' castle, at: [56.94731, 24.11012], turn: 235, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 13, depth: 46, height: 15, face: brick},
+   phases: [[1208, 1297, whole, {kind: fort, wall: 8, brick: true, square: true, towers: [[56.94715, 24.10985, 9, 18], [56.94757, 24.11020, 9, 14], [56.94738, 24.11072, 9, 14], [56.94697, 24.11030, 9, 14]]}], [1297, now, whole]],
+   built: "a chapel by 1208 in the castle of the Sword Brothers; the townspeople pulled down the rest of the castle in 1297", also: ["lv:Konventa sēta"],
+   text: "The knights of the Order of the Sword Brothers, founded for the bishop's war on the Livs and the Letts, had their first castle here. When the townspeople destroyed it in 1297 its church was left. It became the church of a hospital, and from the 16th century a storehouse whose three parts were named after a white, a brown and a blue dove. Since 1989 it has been a museum of design. It is one of the oldest buildings of stone in the city. The plan of the castle is an estimate.", wiki: "lv:Rīgas Svētā Jura baznīca"}
+- {id: st-john, name: St John's Church, osm: w161848431, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: riga, width: 20, depth: 58, height: 27, side: 6, square: 30, top: 44, tiers: 1, tin: true},
+   phases: [[1202, 1234, whole, {kind: tower, side: 12, height: 14, stone: true}], [1234, 1330, whole, {kind: church, width: 12, depth: 28, height: 12, brick: true}], [1330, 1677, whole, {kind: riga, width: 18, depth: 52, height: 25, side: 5, square: 27, top: 40, tiers: 1, tin: true}], [1679, now, whole]],
+   built: "on the place of Bishop Albert's first house, given to the Dominicans in 1234; made larger about 1330 and from 1587, repaired after the fire of 1677", also: ["lv:Jāņa sēta (Rīga)"],
+   text: "The bishop's first house stood here. Dominican friars had it from 1234 until the Reformation ended their convent in the 1520s. It then became a Lutheran parish church. Part of the town wall stands in the yard behind it, rebuilt for 20 metres in the 1950s.", wiki: "St._John's_Church,_Riga"}
+- {id: cathedral, name: Riga Cathedral, osm: w45105364, turn: 281, rank: 1, evidence: standing,
+   shape: {kind: riga, width: 36, depth: 86, height: 35, side: 15, square: 50, top: 90, tiers: 2, low: 13},
+   phases: [[1211, 1226, whole, {kind: church, width: 26, depth: 40, height: 14, brick: true}], [1226, 1400, whole, {kind: steeple, width: 34, depth: 80, height: 26, side: 15, top: 70, tip: spire, brick: true}],
+     [1400, 1547, whole, {kind: steeple, width: 36, depth: 86, height: 34, side: 15, top: 110, tip: spire, brick: true}], [1547, 1595, whole, {kind: steeple, width: 36, depth: 86, height: 34, side: 15, top: 44, tip: none, brick: true}],
+     [1595, 1776, whole, {kind: riga, width: 36, depth: 86, height: 35, side: 15, square: 52, top: 140, tiers: 3, low: 13}], [1776, now, whole]],
+   built: "from 1211 under Bishop Albert, far enough along for a synod in 1226; its tower burned in 1547, a new one of 140 metres followed in 1595 and today's cap in 1776", also: ["de:Dom zu Riga", "lv:Rīgas Doms"],
+   text: "The largest medieval church of the Baltic states. It stood on a rise, and now lies below the streets, which people raised against the floods of the Daugava. The town turned Lutheran in the 1520s, and crowds broke the images in 1524. Its organ of 1883 was the largest in the world when it was new. Soviet rule made the church a concert hall. The heights of the towers before 1595 are estimates, and one account gives a tower of 140 metres already about 1300.", wiki: "Riga_Cathedral"}
+- {id: cathedral-cloister, name: The cathedral's cloister and museum, osm: w157821136, turn: 191, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: gable, pitch: 50, colour: tiles}},
+   phases: [[1230, now, whole]], built: "a monastery of the 13th century, rebuilt for the museum in the 1890s",
+   text: "The canons lived around the cloister south of the cathedral. The Museum of the History of Riga and Navigation is in it. The museum goes back to the collection of a doctor, Nikolaus von Himsel, of 1773, which makes it the oldest museum in the Baltic states.", wiki: "Museum_of_the_History_of_Riga_and_Navigation"}
+- {id: st-peter, name: St Peter's Church, osm: w45069779, turn: 264, rank: 1, evidence: standing,
+   shape: {kind: riga, width: 40, depth: 86, height: 32, side: 14, square: 62, top: 123, tiers: 3, low: 15},
+   phases: [[1209, 1409, whole, {kind: steeple, width: 22, depth: 50, height: 18, side: 10, top: 38, tip: saddle, brick: true}], [1409, 1491, whole, {kind: steeple, width: 38, depth: 84, height: 30, side: 14, top: 55, tip: none, brick: true}],
+     [1491, 1666, whole, {kind: steeple, width: 40, depth: 86, height: 32, side: 14, top: 136, tip: spire, brick: true}], [1666, 1690, whole, {kind: steeple, width: 40, depth: 86, height: 32, side: 14, top: 40, tip: none, brick: true}],
+     [1690, 1721, whole, {kind: riga, width: 40, depth: 86, height: 32, side: 14, square: 64, top: 148, tiers: 3, low: 15}], [1721, 1746, whole, {kind: steeple, width: 40, depth: 86, height: 32, side: 14, top: 62, tip: none, brick: true}],
+     [1746, 1941, whole, {kind: riga, width: 40, depth: 86, height: 32, side: 14, square: 62, top: 121, tiers: 3, low: 15}], [1941, 1954, ruin], [1954, 1970, whole, {kind: steeple, width: 40, depth: 86, height: 32, side: 14, top: 62, tip: none, brick: true}], [1970, now, whole]],
+   built: "first named in 1209; a new choir in 1409, a steeple of 136 metres in 1491, one of 148 metres in 1690 and one of 121 metres in 1746, today's in 1970",
+   text: "The church of the townspeople. Its first high steeple fell on 11 March 1666 and killed eight people. The next one was only just finished when it burned in 1677. Rupert Bindenschu's steeple of 1690 was the highest building of wood in Europe, until lightning set it on fire in 1721. The steeple after it burned in the shelling of 29 June 1941. Today's repeats its form on a frame of metal, with a platform for visitors at 72 metres.", wiki: "St._Peter's_Church,_Riga"}
+- {id: st-james, name: St James's Cathedral, osm: w171924063, turn: 276, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 25, depth: 52, height: 21, side: 9, top: 80, tip: spire, brick: true},
+   phases: [[1225, 1420, whole, {kind: steeple, width: 20, depth: 46, height: 16, side: 9, top: 60, tip: spire, brick: true}], [1420, now, whole]],
+   built: "dedicated in 1225 outside the town wall of that time, made larger in the 15th century",
+   text: "In 1523 the first Latvian Lutheran congregation of Riga met here. King Stephen Báthory gave the church to the Jesuits in 1582, and under the Swedes it became Lutheran again. In 1812 flour was stored in it. Since 1924 it has been the Catholic cathedral.", wiki: "St._James's_Cathedral,_Riga"}
+- {id: st-mary-magdalene, name: St Mary Magdalene's Church, osm: w45018606, turn: 266, rank: 4, evidence: standing,
+   shape: {kind: church, width: 14, depth: 40, height: 15},
+   phases: [[1260, 1290, whole, {kind: church, width: 9, depth: 22, height: 10}], [1290, now, whole]], built: "a chapel of wood about 1260, the church of brick by 1290, made larger in the 14th and 15th centuries",
+   text: "The church of a convent of Cistercian nuns. After the Reformation it was for a time the only Catholic church left in the town.", wiki: "lv:Rīgas Svētās Marijas Magdalēnas katoļu baznīca"}
+- {id: bishops-court, name: Bishop's Court, at: [56.94872, 24.10350], turn: 225, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 34, depth: 34, height: 10, porch: 0, ground: paving, stone: true},
+   phases: [[1215, 1570, whole]], built: "after 1215, when the bishop moved from his first house by St John's",
+   text: "The bishops, archbishops from 1255, lived between the cathedral and the river after the fire of 1215. The last archbishop's office ended in 1563. The plan and the last year are estimates.", wiki: "lv:Rīgas nocietinājumi"}
+
+# The Hanseatic town
+- {id: castle, name: Riga Castle, osm: r1393926, turn: 242, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 19, wall: plaster, roof: {kind: hipped, pitch: 42, colour: tiles}},
+   phases: [[1330, 1484, whole, {kind: fort, wall: 15, brick: true, square: true, towers: [[56.95094, 24.10003, 12, 26], [56.95128, 24.10062, 12, 24], [56.95107, 24.10112, 12, 26], [56.95072, 24.10147, 12, 24]]}], [1484, 1515, ruin], [1515, now, whole]],
+   built: "1330 for the Livonian Order, pulled down by the townspeople in 1484 and rebuilt by 1515; wings from the 17th century to the 1930s", also: ["lv:Rīgas pils"],
+   text: "The townspeople lost a war with the Livonian Order and had to build it a new castle outside their wall. In 1484 they tore it down, lost again, and rebuilt it with two round towers. Polish, Swedish and Russian governors followed the knights. Latvia's presidents have lived here since 1922, with a break for the years of occupation, when it was a palace of the Soviet Pioneers. A fire on 20 June 2013 burned the roof.", wiki: "Riga_Castle"}
+- {id: castle-holy-ghost, name: Tower of the Holy Ghost, osm: w169689419, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 16, height: 25, top: 31, tiers: 1, round: true, wall: white},
+   phases: [[1515, now, whole]], built: "by 1515", text: "One of the castle's two round towers, built for cannon.", wiki: "Riga_Castle"}
+- {id: castle-lead, name: Lead Tower, osm: w169689418, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 16, height: 21, top: 25, tiers: 1, round: true, wall: white},
+   phases: [[1515, now, whole]], built: "by 1515", text: "The castle's round tower on the side of the town.", wiki: "Riga_Castle"}
+- {id: castle-three-stars, name: Tower of the Three Stars, at: [56.95129, 24.10076], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 9, height: 32, top: 48, tiers: 1, wall: white},
+   phases: [[1939, now, whole]], built: "1938 to 1939, by Eižens Laube",
+   text: "The tower that Latvia added when the castle became the seat of the president and his government. It bears the three stars of the republic.", wiki: "Riga_Castle"}
+- {id: town-hall, name: Town Hall, osm: w45105366, turn: 124, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 50, depth: 24, height: 17, porticos: 1, dome: {diameter: 8, top: 42, surface: green, columns: true}, colour: yellow},
+   phases: [[1334, 1596, whole, {kind: facade, width: 34, depth: 16, height: 9, colour: white, roof: {kind: gable, pitch: 55, colour: tiles}}], [1596, 1750, whole, {kind: facade, width: 42, depth: 17, height: 11, colour: white, roof: {kind: gable, pitch: 52, colour: tiles}, spires: [{at: [56.94792, 24.10614], side: 6, height: 26, top: 44, skin: lead}]}], [1765, 1941, whole], [1941, 1954, ruin], [2003, now, whole]],
+   built: "a town hall named here in 1334, with an eight-sided tower from 1596; a new one from 1750 to 1765 by Johann Oettinger, destroyed in 1941 and rebuilt by 2003",
+   text: "The council of merchants ruled the town from here. On the eve of Michaelmas its decrees were read from the balcony to the people in the market. The siege of 1709 to 1710 damaged the old hall, and the shelling of 29 June 1941 destroyed its successor. From the 1950s laboratories of the Polytechnic Institute stood here. Those were pulled down when the hall was built again.", wiki: "lv:Rīgas rātsnams"}
+- {id: blackheads, name: House of the Blackheads, osm: w87495471, turn: 334, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 13, colour: brick, storey: 4.5, roof: {kind: gable, pitch: 58, colour: tiles, gables: stepped, dormers: true}},
+   phases: [[1334, 1600, whole, {kind: facade, height: 12, colour: brick, storey: 5, roof: {kind: gable, pitch: 55, colour: tiles, gables: stepped}}], [1600, 1941, whole], [1941, 1948, ruin], [1999, now, whole]],
+   built: "by 1334, its rich front from the early 17th century; destroyed on 29 June 1941, its ruin blown up on 23 May 1948, rebuilt from 1996 to 1999",
+   text: "The brotherhood of the Blackheads, unmarried merchants and ship owners from abroad, had its feasts here from the 15th century. Tradition says that a decorated Christmas tree stood before it in 1510. The Soviet government removed the ruin against the protests of people of the city. More than 5,000 people gave money for bricks when it was built again. Only the cellar is old.", wiki: "House_of_the_Blackheads_(Riga)"}
+- {id: roland, name: Statue of Roland, at: [56.94738, 24.10640], turn: 334, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 7},
+   phases: [[1896, 1941, whole], [1999, now, whole]], built: "1896, by August Volz; a copy since 1999",
+   text: "The knight Roland was the sign of a town's own law and market in the lands of the Hanse. The shelling of 1941 damaged the statue. It now stands in St Peter's, and a copy here.", wiki: "lv:Rolanda statuja (Vecrīga)"}
+- {id: great-guild, name: Great Guild, osm: w173411372, turn: 345, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate, gables: stepped}},
+   phases: [[1354, 1859, whole, {kind: outline, height: 10, wall: brick, roof: {kind: gable, pitch: 52, colour: tiles, gables: stepped}}], [1859, now, whole]],
+   built: "a hall from about 1300, rebuilt from 1854 to 1859 in the Tudor style",
+   text: "The guild of the merchants, set up in 1354. Only Germans were let in. With the guild of the craftsmen it had to agree to every law of the council, until 1877. The Munster Hall inside is still the medieval one. It is a concert hall now.", wiki: "lv:Lielā ģilde"}
+- {id: small-guild, name: Small Guild, osm: w173411375, turn: 240, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: gable, pitch: 48, colour: slate, gables: stepped}, towers: [{at: [-9, -7], side: 5, height: 24}]},
+   phases: [[1352, 1864, whole, {kind: outline, height: 9, wall: brick, roof: {kind: gable, pitch: 52, colour: tiles, gables: stepped}}], [1866, now, whole]],
+   built: "the guild in 1352, today's house in 1866", text: "The guild of the German craftsmen. Latvian workers had guilds of their own.", wiki: "Small_Guild,_Riga"}
+- {id: powder-tower, name: Powder Tower, osm: w45018613, turn: 60, rank: 1, evidence: standing,
+   shape: {kind: kremlin, side: 14.5, height: 25.5, top: 36, tiers: 1, round: true, wall: red},
+   phases: [[1330, 1621, whole, {kind: kremlin, side: 12, height: 20, top: 27, tiers: 1, round: true, wall: red}], [1621, 1650, ruin], [1650, now, whole]],
+   built: "first named in 1330 as the Sand Tower, destroyed in the siege of 1621 and rebuilt in 1650",
+   text: "The tower stood by the Sand Gate, where the road from the sand hills came in. Gunpowder was kept in it in the 17th century. Cannonballs of the Russian sieges are set in its walls. It is the only tower of the wall that stands in its old form.", wiki: "Powder_Tower,_Riga"}
+- {id: war-museum, name: Latvian War Museum, osm: w87493995, turn: 96, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1940, now, whole]], built: "1937 to 1940, by Artūrs Galindoms",
+   text: "The museum of the Latvian Riflemen moved into the Powder Tower in 1919 and had this house added to it.", wiki: "Latvian_War_Museum"}
+- {id: ramer-tower, name: Rāmera Tower, osm: w168955837, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 7, height: 12, top: 17, tiers: 1, wall: red},
+   phases: [[1280, 1700, whole], [1987, now, whole]], built: "in the 13th century; its upper part was rebuilt in 1987",
+   text: "A square tower of the town wall in Torņa iela, with a piece of the wall beside it. Russian merchants are said to have had their yard and a small church of St Nicholas near it.", wiki: "lv:Rīgas nocietinājumi"}
+- {id: swedish-gate, name: Swedish Gate, osm: w168955830, turn: 8, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: {kind: gable, pitch: 48, colour: tiles}},
+   phases: [[1698, now, whole]], built: "1698, broken through the town wall under a house",
+   text: "The last of Riga's town gates. It led from Aldaru iela to the barracks of the Swedish garrison.", wiki: "Swedish_Gate,_Riga"}
+- {id: brother-oldest, name: "The Three Brothers: the eldest", osm: w87493937, turn: 192, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 8, colour: white, storey: 4, roof: {kind: gable, pitch: 56, colour: tiles, gables: stepped}},
+   phases: [[1490, now, whole]], built: "in the late 15th century",
+   text: "The oldest house for living in that stands in Riga. It had one large room, with stores under the high roof.", wiki: "Three_Brothers,_Riga"}
+- {id: brother-middle, name: "The Three Brothers: the middle one", osm: w168462861, turn: 192, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, storey: 3.6, roof: {kind: gable, pitch: 52, colour: tiles}},
+   phases: [[1646, now, whole]], built: "1646", text: "A merchant's house with a front in the manner of Dutch Mannerism.", wiki: "Three_Brothers,_Riga"}
+- {id: brother-youngest, name: "The Three Brothers: the youngest", osm: w168462864, turn: 192, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 13, colour: green, storey: 3.2, roof: {kind: gable, pitch: 48, colour: tiles}},
+   phases: [[1690, now, whole]], built: "in the late 17th century", text: "The narrowest of the three.", wiki: "Three_Brothers,_Riga"}
+- {id: st-gertrude-old, name: St Gertrude Old Church, osm: w129820711, turn: 224, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 27, depth: 50, height: 20, side: 9, top: 63, tip: spire, brick: true},
+   phases: [[1418, 1522, whole, {kind: church, width: 12, depth: 24, height: 9}], [1591, 1605, whole, {kind: church, width: 10, depth: 20, height: 9}], [1620, 1700, whole, {kind: church, width: 11, depth: 22, height: 9}], [1744, 1812, whole, {kind: steeple, width: 13, depth: 28, height: 11, side: 6, top: 30, tip: spire}], [1817, 1866, whole, {kind: church, width: 14, depth: 26, height: 10}], [1869, now, whole]],
+   built: "consecrated on 2 March 1869, by Johann Felsko; seven churches of St Gertrude have stood on or near this place since the early 15th century",
+   text: "The church of travellers, outside the wall. A crowd wrecked the first one in 1522, Swedish soldiers burned the second in 1605, the war of 1700 took the third, and the burning of the suburbs in 1812 took the one of 1781. Those of the 18th century were of wood, since the council allowed stone only inside the walls. Their sizes are estimates, and they are all drawn here, although some stood a few streets away.", wiki: "St._Gertrude_Old_Church,_Riga"}
+
+# Swedish and Russian Riga
+- {id: dannenstern, name: Dannenstern House, osm: w157821186, turn: 328, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: sand, storey: 4.5, roof: {kind: hipped, pitch: 50, colour: tiles, dormers: true}},
+   phases: [[1696, now, whole]], built: "1696, by Rupert Bindenschu", text: "The house of a rich merchant, Ernst Metsue von Dannenstern, with stores in its high roof. Pilasters of limestone run the whole height of its front.", wiki: "Dannenstern_House"}
+- {id: reutern, name: Reutern House, osm: w45855520, turn: 294, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: grey, storey: 4.4, roof: {kind: hipped, pitch: 50, colour: tiles, dormers: true}},
+   phases: [[1688, now, whole]], built: "1664 to 1688, most likely by Rupert Bindenschu",
+   text: "Johann Reutern, a merchant and councillor, had his shop on the ground floor, his rooms above it, his servants above those, and his goods in a roof almost 12 metres high.", wiki: "lv:Reiterna nams"}
+- {id: mentzendorff, name: Mentzendorff's House, osm: w157820969, turn: 151, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 12, colour: ochre, storey: 3.8, roof: {kind: gable, pitch: 52, colour: tiles, dormers: true}},
+   phases: [[1695, now, whole]], built: "1695, rebuilt in 1755", text: "A merchant's house with painted walls, now a museum of how the townspeople lived. A pharmacy was in it from 1723 to 1902.", wiki: "lv:Mencendorfa nams"}
+- {id: citadel-tower, name: Powder tower of the Citadel, at: [56.95480, 24.09960], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: kremlin, side: 12, height: 14, top: 20, tiers: 1, round: true, wall: red},
+   phases: [[1660, 1709, whole]], built: "in the Swedish Citadel, begun in 1650; its place, year and look are estimates",
+   text: "On the morning of 13 December 1709, during the Russian siege, 1,200 barrels of powder blew up here, and with them a store of shells. About 800 people died, and the wall on the side of the river fell.", wiki: "lv:Rīgas citadele"}
+- {id: citadel-church, name: Church of St Peter and St Paul, osm: w87775731, turn: 267, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 40, height: 14, side: 8, top: 48, tip: spire},
+   phases: [[1785, now, whole]], built: "by 1785, on the square of the Citadel",
+   text: "The Orthodox church of the Russian garrison.", wiki: "lv:Rīgas citadele"}
+- {id: red-tower, name: Red Tower, at: [56.94370, 24.09500], turn: 60, rank: 4, evidence: excavated,
+   shape: {kind: kremlin, side: 12, height: 18, top: 24, tiers: 1, wall: red},
+   phases: [[1450, 1642, whole]], built: "a post across the river; its first year, place and look are estimates",
+   text: "A tower that guarded the crossing to Courland. The Swedes under Samuel Cockburn built a fort beside it in the siege of 1621, which was named Kobronschanze after him, and took the tower down in 1642. A coin of the 13th century was found here.", wiki: "lv:Kobronskansts"}
+- {id: our-lady-of-sorrows, name: Our Lady of Sorrows, osm: w87493950, turn: 244, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 48, height: 15, side: 8, top: 36, tip: lantern},
+   phases: [[1785, 1859, whole, {kind: church, width: 14, depth: 26, height: 12}], [1860, now, whole]], built: "1785, rebuilt in the 1850s; the later year is an estimate",
+   text: "A Catholic church beside the castle, in a town whose council was Lutheran.", wiki: "Our_Lady_of_Sorrows_Church,_Riga"}
+- {id: first-theatre, name: The first town theatre, osm: r1306204, turn: 140, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 35, colour: slate}},
+   phases: [[1782, now, whole]], built: "1782, by Christoph Haberland",
+   text: "Otto Hermann von Vietinghoff paid for this theatre of 500 seats and for its orchestra. Richard Wagner was its conductor from 1837 to 1839.", wiki: "Latvian_National_Opera"}
+- {id: arsenal, name: Arsenāls, osm: w45817525, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: {kind: hipped, pitch: 35, colour: tiles}},
+   phases: [[1832, now, whole]], built: "about 1830; the year is an estimate",
+   text: "A long store in the place of the town wall, whose Maidens' Tower is built into it. It is an exhibition hall of the art museum.", wiki: "lv:Rīgas nocietinājumi"}
+- {id: st-peter-garden, name: Alexander Gate, osm: w105514216, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 14, depth: 5, height: 13, openings: 1},
+   phases: [[1936, now, whole]], built: "1815 to 1817, moved here in 1936",
+   text: "An arch for the victory over Napoleon, paid for by rich townspeople. It first stood on the road to St Petersburg, today's Brīvības iela. The garden around it is the one that Peter I laid out in 1711.", wiki: "lv:Aleksandra vārti", also: ["lv:Viestura dārzs"]}
+- {id: alexander-gate-old, name: Alexander Gate, at: [56.96880, 24.15240], turn: 45, rank: 3, evidence: inferred,
+   shape: {kind: arch, width: 14, depth: 5, height: 13, openings: 1},
+   phases: [[1817, 1904, whole]], built: "1815 to 1817, on today's Brīvības iela near the bridge Gaisa tilts; moved farther out in 1904",
+   text: "An arch for the victory over Napoleon on the road to St Petersburg. It stands in Viesturdārzs now.", wiki: "lv:Aleksandra vārti"}
+- {id: daugavgriva-fortress, name: Daugavgrīva Fortress, osm: w1228651128, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: bastions, height: 7, rampart: 16, gorge: 45, parapet: 1.5},
+   phases: [[1680, now, whole]], built: "designed by General Rothenburg in 1641 and finished by 1680, partly with stones of the older castle across the river",
+   text: "The Swedish fort at the river's new mouth, called Neumünde and later Dünamünde. Saxons took it in 1700, Swedes in 1701 and Russians in August 1710. The first battalion of Latvian riflemen was formed here in 1915. Its ramparts are drawn along today's outline, although it was rebuilt before the First World War.", wiki: "Daugavgrīva_fortress"}
+- {id: jesus-church, name: Jesus Church, osm: w87926206, turn: 330, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 34, depth: 34, height: 12, porticos: 1, cross: true, dome: {diameter: 20, top: 22, surface: lead}, colour: yellow, tower: {at: [0, 14], side: 7, top: 37}},
+   phases: [[1638, 1656, whole, {kind: church, width: 12, depth: 24, height: 10}], [1688, 1710, whole, {kind: church, width: 12, depth: 24, height: 10}], [1733, 1812, whole, {kind: church, width: 14, depth: 30, height: 12}], [1822, now, whole]],
+   built: "1818 to 1822, the fourth church here; the first is of 1638, the third of 1733",
+   text: "An octagon of logs, the largest old building of wood in Latvia. The church before it burned in 1812, when the governor had the suburbs set on fire. The years of the second church are estimates.", wiki: "lv:Rīgas Jēzus baznīca"}
+- {id: alexander-nevsky, name: St Alexander Nevsky Church, osm: w99789495, turn: 224, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 24, depth: 24, height: 9, porticos: 1, dome: {diameter: 15, top: 20, surface: green}, colour: yellow},
+   phases: [[1825, now, whole]], built: "in the 1820s, of wood; the year is an estimate",
+   text: "A round Orthodox church of wood in the classical style, on Brīvības iela.", wiki: "St._Alexander_Nevsky_Church,_Riga"}
+- {id: grebenshchikov, name: Grebenshchikov Prayer House, osm: w150856002, turn: 224, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 30, colour: slate}, towers: [{at: [-22, -20], side: 9, height: 34}]},
+   phases: [[1760, 1826, whole, {kind: barn, width: 14, depth: 30, height: 9}], [1826, now, whole]],
+   built: "about 1760 in a wooden barn, later of brick; the look before today's is an estimate",
+   text: "The Old Believers left the Russian Orthodox Church over the reforms of the 17th century, and many came to Riga. Their prayer house by the river is named after the merchant Alexei Grebenshchikov. The parish is the largest of the Old Believers in the world.", wiki: "lv:Rīgas Grebenščikova lūgšanu nams"}
+- {id: katlakalns-church, name: Katlakalns Church, osm: w182814227, turn: 299, rank: 4, evidence: standing,
+   shape: {kind: domed, width: 21, depth: 21, height: 9, porticos: 1, dome: {diameter: 18, top: 17, surface: lead}, colour: white},
+   phases: [[1732, 1792, whole, {kind: church, width: 10, depth: 20, height: 9}], [1794, now, whole]], built: "1792 to 1794, by Christoph Haberland",
+   text: "A round church of the country parish south of the town, planned after the Pantheon in Rome.", wiki: "lv:Katlakalna evaņģēliski luteriskā baznīca"}
+- {id: bikeri-church, name: St Catherine's Church in Biķeri, osm: w88027358, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 32, height: 12, side: 6, top: 27, tip: lantern},
+   phases: [[1690, 1702, whole, {kind: church, width: 9, depth: 16, height: 8}], [1703, 1710, whole, {kind: church, width: 9, depth: 16, height: 8}], [1766, now, whole]], built: "1766, of field stone and brick; chapels of wood stood here from 1690",
+   text: "Soldiers plundered the first chapel in 1701 and 1702, and the siege of 1710 destroyed the second. Most of the parish died of the plague or in the war.", wiki: "lv:Biķeru luterāņu baznīca"}
+
+- {id: reformed, name: Reformed Church, osm: w157821178, turn: 307, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 26, height: 15, side: 6, top: 34, tip: lantern},
+   phases: [[1733, now, whole]], built: "1727 to 1733, by Christoph Meinert; rebuilt after a fire in 1805", text: "The church of German and Dutch families of Calvin's faith. In 1805 the hall was raised to the upper floor, above a store.", wiki: "lv:Rīgas Reformātu baznīca"}
+- {id: christ-church, name: Christ Church, osm: w114615088, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 11, depth: 22, height: 11, brick: true},
+   phases: [[1793, now, whole]], built: "1793, rebuilt from 1884 to 1886", text: "A chapel of the Great Cemetery, the burial ground of the Germans of Riga since 1773. In Soviet times coffins were made in it, and the cemetery was turned into a park.", wiki: "lv:Rīgas Kristus luterāņu baznīca", also: ["Great_Cemetery"]}
+
+# The town without walls
+- {id: opera, name: Latvian National Opera, osm: w87180030, turn: 332, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 44, depth: 90, height: 23, columns: 6, porch: [22, 7], colour: white},
+   phases: [[1863, 1882, whole], [1882, 1885, ruin, {kind: outline, height: 16, wall: plaster}], [1887, now, whole]], built: "1860 to 1863 as the German town theatre; burned on 14 June 1882 and rebuilt by 1887",
+   text: "The first large building on the ground of the ramparts. After 1919 it became the national opera. Only the outer walls were left after the fire of 1882.", wiki: "Latvian_National_Opera"}
+- {id: st-saviour, name: St Saviour's Church, osm: w171926518, turn: 239, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 32, height: 14, side: 6, top: 45, tip: spire, brick: true},
+   phases: [[1859, now, whole]], built: "1857 to 1859, by Johann Felsko", text: "The church of the British merchants and sailors. It was a students' club in Soviet times.", wiki: "St._Saviour's_Church,_Riga"}
+- {id: bourse, name: Riga Bourse, osm: r9248240, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: flat},
+   phases: [[1855, now, whole]], built: "from 1852 to 1855, by Harald Julius von Bosse; the last year is an estimate", text: "The exchange of the merchants, in the manner of a Venetian palace. It is a museum of foreign art.", wiki: "Art_Museum_Riga_Bourse"}
+- {id: saeima, name: House of the Saeima, osm: r1301087, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 22, colour: slate}},
+   phases: [[1867, now, whole]], built: "1863 to 1867, by Robert Pflug and Jānis Baumanis, the first Latvian with an academic training as an architect",
+   text: "The German nobles of Livonia held their assembly here. Latvia's parliament, the Saeima, has sat in the house since 1922, except under the occupations.", wiki: "House_of_the_Livonian_Noble_Corporation"}
+- {id: university, name: University of Latvia, osm: r1297961, turn: 327, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: {kind: hipped, pitch: 25, colour: slate}},
+   phases: [[1869, now, whole]], built: "1869, for the Riga Polytechnic of 1862", also: ["Riga_Technical_University"],
+   text: "The Riga Polytechnic was the first in the Russian Empire, and taught in German at first. In 1919 the university of the new state took over the house.", wiki: "University_of_Latvia"}
+- {id: central-station, name: Riga Central Station, osm: w136510075, turn: 344, rank: 2, evidence: standing, base: low,
+   shape: {kind: outline, height: 13, wall: glass, roof: flat},
+   phases: [[1861, 1885, whole, {kind: facade, width: 60, depth: 18, height: 10, colour: yellow, roof: iron}], [1885, 1960, whole, {kind: facade, width: 110, depth: 20, height: 14, colour: yellow, roof: iron}], [1960, now, whole]],
+   built: "1861 by Johann Felsko, made larger in 1885, replaced in the 1960s; the terminal of Rail Baltica is being added", also: ["lv:Rīgas Pasažieru stacija"],
+   text: "The end of the first railway, to Daugavpils and the line from St Petersburg to Warsaw. The tracks were raised above the streets by 1914.", wiki: "Riga_Central_Station"}
+- {id: station-clock, name: Station clock tower, at: [56.94760, 24.12010], turn: 344, rank: 4, evidence: standing,
+   shape: {kind: block, width: 9, depth: 7, height: 43, style: concrete},
+   phases: [[1965, now, whole]], built: "about 1965; its height is an estimate", text: "The clock tower of the Soviet station.", wiki: "Riga_Central_Station"}
+- {id: station-chapel, name: Chapel of Alexander Nevsky at the station, at: [56.94790, 24.11880], turn: 344, rank: 4, evidence: inferred,
+   shape: {kind: onion, width: 11, depth: 11, height: 9, top: 21, domes: 1, dome: 4, gilt: gold, wall: plaster},
+   phases: [[1889, 1925, whole]], built: "1889, in honour of Tsar Alexander III; its look is an estimate", text: "An Orthodox chapel before the station. The city took it down in July 1925.", wiki: "lv:Rīgas Pasažieru stacija"}
+- {id: synagogue, name: Great Choral Synagogue, osm: w92054276, turn: 309, rank: 2, evidence: excavated,
+   shape: {kind: facade, width: 24, depth: 39, height: 17, colour: sand, storey: 8, roof: iron},
+   phases: [[1871, 1941, whole], [1941, 1960, ruin], [1993, now, whole, {kind: outline, height: 3, wall: brick, roof: paving}]],
+   built: "1868 to 1871; burned on 4 July 1941; a memorial on its foundations since 1993",
+   text: "The largest synagogue of Riga, known for its cantors and its choir. It was burned on 4 July 1941, days after German troops took the city. Reports say that people were locked inside, and historians disagree on who and how many they were. A second memorial of 2007 is for Žanis Lipke and others who hid more than 400 Jews.", wiki: "Great_Choral_Synagogue,_Riga"}
+- {id: latvian-society, name: House of the Riga Latvian Society, osm: w87665311, turn: 57, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: {kind: hipped, pitch: 35, colour: tiles}},
+   phases: [[1869, 1908, whole, {kind: outline, height: 13, wall: plaster, roof: {kind: hipped, pitch: 25, colour: slate}}], [1909, now, whole]],
+   built: "for the society of 1868; today's house is of 1909, after a fire in 1908", text: "Latvians in a town ruled by Germans met here. They held the first song festival of all Latvia in 1873, and the first theatre plays in their language.", wiki: "Riga_Latvian_Society"}
+- {id: nativity, name: Nativity Cathedral, osm: w87872119, turn: 267, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 40, depth: 48, height: 19, cross: true, porticos: 0, dome: {diameter: 15, top: 44, surface: gold, columns: true}, corners: {diameter: 7, top: 30, surface: gold}, colour: sand, tower: {at: [0, 22], side: 8, top: 42}},
+   phases: [[1884, now, whole]], built: "1876 to 1884, by Robert Pflug", also: ["lv:Rīgas Kristus Piedzimšanas katedrāle"],
+   text: "The Orthodox cathedral on the Esplanāde, once the parade ground. The German army used it as a Lutheran church in the First World War, and the Soviet authorities made it a planetarium in the 1960s. It became a church again after 1991, and its domes were gilded in 2010.", wiki: "Nativity_Cathedral,_Riga"}
+- {id: riga-circus, name: Riga Circus, osm: w92475786, turn: 237, rank: 4, evidence: standing,
+   shape: {kind: drum, diameter: 34, height: 15, top: trees},
+   phases: [[1888, now, whole, {kind: domed, width: 34, depth: 40, height: 10, porticos: 0, dome: {diameter: 28, top: 21, surface: lead}, colour: ochre}]], built: "29 December 1888, by Jānis Baumanis",
+   text: "Salamonsky's circus, one of the oldest circus houses in Europe. Wild animals have been banned from its shows since 2017.", wiki: "Riga_Circus"}
+- {id: st-paul, name: St Paul's Church, osm: w87980424, turn: 249, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 54, height: 19, side: 8, top: 60, tip: spire, brick: true},
+   phases: [[1887, now, whole]], built: "1885 to 1887, by Gustav and Hermann Hilbig", text: "A Lutheran church among the workers' houses of Grīziņkalns.", wiki: "lv:Rīgas Pāvila baznīca"}
+- {id: st-francis, name: St Francis Church, osm: w151610925, turn: 254, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 21, depth: 44, height: 18, towers: [50, 50], brick: true},
+   phases: [[1892, now, whole]], built: "1889 to 1892; the first year is an estimate", text: "The Catholic church of the Moscow suburb.", wiki: "St._Francis_Church,_Riga"}
+- {id: all-saints, name: All Saints Church, osm: w135345249, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 22, depth: 30, height: 14, top: 31, domes: 5, dome: 7, gilt: green, wall: red, belfry: {at: [0, 21], side: 8, height: 40, tent: true}},
+   phases: [[1815, 1882, whole, {kind: church, width: 10, depth: 24, height: 9}], [1884, now, whole]], built: "a church of wood consecrated in 1815; today's of brick by 1884, whose year is an estimate",
+   text: "The Orthodox church of the Moscow suburb. The burning of 1812 had taken the one before it.", wiki: "lv:Rīgas Visu Svēto baznīca"}
+- {id: pokrov, name: Pokrov Church, osm: w114615083, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 18, depth: 30, height: 11, top: 25, domes: 1, dome: 5, gilt: green, wall: red},
+   phases: [[1879, now, whole]], built: "in the 1870s; the year is an estimate", text: "The church of the old Orthodox cemetery beside the Great Cemetery.", wiki: "Pokrov_Cemetery"}
+- {id: st-martin, name: St Martin's Church, osm: r1856044, turn: 234, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 18, depth: 44, height: 16, towers: [34, 34], brick: true},
+   phases: [[1852, now, whole]], built: "1851 to 1852, by Johann Felsko", text: "A Lutheran church of the quarters across the river.", wiki: "St._Martin's_Church,_Riga"}
+- {id: luther-church, name: Luther Church, osm: w87410112, turn: 295, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 50, height: 18, side: 8, top: 54, tip: spire, brick: true},
+   phases: [[1890, now, whole]], built: "1888 to 1890, by Johann Koch", text: "The church of Torņakalns, the first in Latvia that was named after Luther. Its yellow walls have bands of red brick.", wiki: "lv:Rīgas Lutera baznīca"}
+- {id: bolderaja-church, name: Bolderāja Lutheran Church, osm: w135702955, turn: 306, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 11, depth: 25, height: 10, side: 5, top: 28, tip: spire},
+   phases: [[1875, now, whole]], built: "1873 to 1875, of wood", text: "One of the few churches of wood in Latvia that stand to this day.", wiki: "lv:Bolderājas luterāņu baznīca"}
+- {id: brick-stores, name: Spīķeri, osm: w89216731, turn: 226, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: {kind: gable, pitch: 25, colour: tiles}},
+   phases: [[1864, now, whole]], built: "from the 1860s; the year of this one is an estimate", text: "Stores of yellow and red brick on the ground of the old ship carpenters' suburb, between the rails and the river. One of them has the name here, and the others are drawn with the houses around it. Many were cleared for the Central Market.", wiki: "lv:Sarkanie spīķeri"}
+- {id: central-prison, name: Riga Central Prison, at: [56.95130, 24.16280], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 14, depth: 10, height: 12, tower: 14},
+   phases: [[1905, now, whole]], built: "opened in 1905",
+   text: "In the night to 20 September 1905 fighters of the revolution broke in and freed comrades who faced death sentences. In the last days of June 1941 the Soviet police shot 99 prisoners here before the German army came. It is still a prison.", wiki: "lv:Rīgas Centrālcietums"}
+
+# The rich years before the First World War
+- {id: art-museum, name: Latvian National Museum of Art, osm: w87971760, turn: 133, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 74, depth: 26, height: 17, porticos: 1, dome: {diameter: 14, top: 32, surface: green}, colour: sand},
+   phases: [[1905, now, whole]], built: "1903 to 1905, by Wilhelm Neumann", text: "The town's gallery on the Esplanāde. Vilhelms Purvītis, himself a painter of landscapes, turned it to Latvian art after 1919.", wiki: "Latvian_National_Museum_of_Art"}
+- {id: art-academy, name: Art Academy of Latvia, osm: w87973544, turn: 131, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: gable, pitch: 48, colour: tiles, gables: stepped}, towers: [{at: [6, 6], side: 5, height: 36}]},
+   phases: [[1905, now, whole]], built: "1902 to 1905, by Wilhelm Bockslaff", text: "Built as a school for merchants. The academy moved in in 1940.", wiki: "Art_Academy_of_Latvia"}
+- {id: national-theatre, name: Latvian National Theatre, osm: w87494035, turn: 334, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 34, depth: 84, height: 20, columns: 4, porch: [18, 5], colour: white},
+   phases: [[1902, now, whole]], built: "1899 to 1902, by Augusts Reinbergs, as the Russian theatre",
+   text: "On 18 November 1918 the People's Council declared the Republic of Latvia on this stage.", wiki: "Latvian_National_Theatre"}
+- {id: bank, name: Bank of Latvia, osm: w45558665, turn: 71, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: {kind: hipped, pitch: 25, colour: green}},
+   phases: [[1905, now, whole]], built: "for the State Bank of the Russian Empire; the year is an estimate", text: "Latvia's own money, the lats, was issued here from 1922 to 1940 and from 1993 until the euro came in 2014.", wiki: "Bank_of_Latvia"}
+- {id: new-st-gertrude, name: New St Gertrude Church, osm: w87672838, turn: 224, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 28, depth: 52, height: 20, side: 9, top: 64, tip: spire, brick: true},
+   phases: [[1906, now, whole]], built: "1903 to 1906, by Wilhelm Bockslaff", text: "By 1900 the old church had more than 30,000 members. The Latvians among them got this one, and the Germans kept the old.", wiki: "St._Gertrude_New_Church,_Riga"}
+- {id: st-albert, name: St Albert's Church, osm: w117031634, turn: 326, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 24, depth: 50, height: 18, towers: [40, 40], helm: true, brick: true},
+   phases: [[1903, now, whole]], built: "1901 to 1903, by Johann Koch", text: "Built for the 700 years of the city. It is among the largest Catholic churches in Latvia.", wiki: "St._Albert's_Church,_Riga"}
+- {id: trinity-cathedral, name: Cathedral of the Holy Trinity, osm: w1434633863, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 26, depth: 34, height: 16, top: 36, domes: 5, dome: 8, gilt: blue, wall: plaster, apses: 3},
+   phases: [[1907, now, whole]], built: "1902 to 1907, by Konstantīns Pēkšēns and Aleksandrs Vanags", text: "The church of an Orthodox convent, which grew from a home for girls and old women of 1891. Tsar Nicholas II gave part of the money.", wiki: "lv:Rīgas Svētās Trīsvienības katedrāle"}
+- {id: cross-church, name: Cross Church, osm: w88027362, turn: 347, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 40, height: 15, side: 10, top: 40, tip: spire},
+   phases: [[1910, now, whole]], built: "1908 to 1910, by Wilhelm Bockslaff and Edgar Friesendorff", text: "The Lutheran church of the workers' quarters by the railway shops.", wiki: "lv:Rīgas Krusta baznīca"}
+- {id: peitav, name: Peitav Synagogue, osm: w157821170, turn: 146, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: sand, storey: 6, roof: iron},
+   phases: [[1905, now, whole]], built: "1903 to 1905, by Wilhelm Neumann", text: "The only synagogue of Riga that outlived the war. It was not burned in 1941 because it stands close between other houses of the Old Town. The occupiers used it as a store. Bombs damaged it in 1995 and 1998, and it was restored in 2009.", wiki: "Peitav_Synagogue"}
+- {id: cat-house, name: Cat House, osm: r1307300, turn: 11, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: {kind: hipped, pitch: 45, colour: slate}, towers: [{at: [-13, 8], side: 5, height: 32}, {at: [13, 8], side: 5, height: 32}]},
+   phases: [[1909, now, whole]], built: "1909, by Friedrich Scheffel", text: "Two cats of copper arch their backs on its turrets. The story goes that the owner was refused by the Great Guild and turned their tails to it.", wiki: "Cat_House,_Riga"}
+- {id: elizabetes-10b, name: Elizabetes iela 10b, osm: r2441671, turn: 223, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 23, wall: plaster, roof: {kind: hipped, pitch: 40, colour: slate}},
+   phases: [[1903, now, whole]], built: "1903, by Mikhail Eisenstein", text: "The blue house with the great faces on its top floor, one of the best known of the art nouveau in Riga.", wiki: "Art_Nouveau_architecture_in_Riga"}
+- {id: elizabetes-33, name: Elizabetes iela 33, osm: w110659627, turn: 223, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, roof: {kind: hipped, pitch: 35, colour: slate}},
+   phases: [[1901, now, whole]], built: "1901, by Mikhail Eisenstein", text: "An early house of his, still half in the older style.", wiki: "Mikhail_Eisenstein"}
+- {id: alberta-2a, name: Alberta iela 2a, osm: w99895697, turn: 205, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: flat},
+   phases: [[1906, now, whole]], built: "1906, by Mikhail Eisenstein", also: ["Mikhail_Eisenstein"], text: "The philosopher Isaiah Berlin spent his first years in this house. The architect's son was the film maker Sergei Eisenstein.", wiki: "Albert_Street,_Riga"}
+- {id: alberta-4, name: Alberta iela 4, osm: r6168511, turn: 205, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: {kind: hipped, pitch: 35, colour: slate}},
+   phases: [[1904, now, whole]], built: "1904, by Mikhail Eisenstein", text: "One of the row of five houses that he built on this side of the street.", wiki: "Albert_Street,_Riga"}
+- {id: alberta-8, name: Alberta iela 8, osm: w100409373, turn: 205, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, roof: {kind: hipped, pitch: 35, colour: slate}},
+   phases: [[1903, now, whole]], built: "1903, by Mikhail Eisenstein", text: "The street was laid out in 1901, 700 years after the founding of the city, and has the name of its founder, Bishop Albert.", wiki: "Albert_Street,_Riga"}
+- {id: alberta-12, name: Alberta iela 12, osm: w100409352, turn: 25, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, roof: {kind: hipped, pitch: 50, colour: tiles}, towers: [{at: [12, -10], side: 6, height: 34}]},
+   phases: [[1903, now, whole]], built: "by Konstantīns Pēkšēns and Eižens Laube; the year is an estimate", text: "Pēkšēns lived in this house. The Riga Art Nouveau Museum has been in his flat since 2009.", wiki: "Albert_Street,_Riga"}
+- {id: corner-house, name: Corner House, osm: r6160164, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: {kind: hipped, pitch: 35, colour: slate}},
+   phases: [[1912, now, whole]], built: "1910 to 1912, by Aleksandrs Vanags, with flats and shops",
+   text: "The Soviet secret police had its seat here in 1940 to 1941 and from 1944 to 1991. Flats and shops were turned into offices and dozens of cells. The Museum of the Occupation shows them today.", wiki: "Corner_House_(Riga)"}
+- {id: vef, name: VEF, osm: w89241438, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 19, wall: brick, roof: {kind: hipped, pitch: 30, colour: slate}},
+   phases: [[1899, now, whole]], built: "1899 by Heinrich Scheel for an electrical company; VEF from 1928",
+   text: "VEF, the state's electrical works, made radios, telephones and from 1938 the Minox, the smallest camera of its time. In Soviet times it was the largest factory in Latvia.", wiki: "VEF"}
+- {id: provodnik, name: Provodnik, osm: w115743544, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat},
+   phases: [[1900, now, whole]], built: "a rubber works from 1888; the year of this house is an estimate", text: "It made galoshes, linoleum and tyres, and about 6,000 people worked here before the First World War. In 1915 the works was moved to Russia and never came back.", wiki: "lv:Provodņiks"}
+- {id: russo-balt, name: Russo-Baltic Wagon Factory, at: [56.96700, 24.15650], turn: 60, rank: 4, evidence: inferred,
+   shape: {kind: sheds, width: 170, depth: 90, height: 11, count: 5},
+   phases: [[1880, 1915, whole]], built: "founded in 1874; the place of its halls by the Pskov railway and their size are estimates",
+   text: "It built railway cars, and from 1909 to 1915 more than 600 motor cars. In 1915, as the front came near, its machines went to Russia, as did those of most of Riga's factories.", wiki: "Russo-Balt"}
+- {id: agenskalns-market, name: Āgenskalns Market, osm: w97411807, turn: 153, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: gable, pitch: 35, colour: tiles}},
+   phases: [[1923, now, whole]], built: "1911 to 1923, by Reinhold Schmaeling; the market is of 1898", text: "The oldest market across the river.", wiki: "Āgenskalns_Market"}
+- {id: kalnciems-quarter, name: Kalnciems Quarter, osm: w106174630, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, storey: 3.2, roof: {kind: gable, pitch: 38, colour: tiles}},
+   phases: [[1880, now, whole]], built: "in the 19th century; the year is an estimate, and the six houses were restored by 2015",
+   text: "One of six wooden houses around a yard in Āgenskalns, a suburb that began in the 17th century. Work on their fronts began in 2006, before a meeting of NATO in the city. Markets, concerts and plays are held in the yard.", wiki: "lv:Kalnciema kvartāls"}
+- {id: agenskalns-water, name: Āgenskalns water tower, osm: w192704968, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 17, height: 30, top: 44, tiers: 1, round: true, wall: red},
+   phases: [[1910, now, whole]], built: "1910, by Wilhelm Bockslaff; its height is an estimate", text: "A water tower of brick near the market.", wiki: "Āgenskalns"}
+- {id: matisa-water-a, name: Matīsa iela water tower, osm: w93955418, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 19, height: 26, top: 36, tiers: 1, round: true, wall: red},
+   phases: [[1897, now, whole]], built: "in the 1890s; the year and height are estimates", text: "One of two water towers of brick for the suburb on the sand hill of Grīziņkalns.", wiki: "Grīziņkalns"}
+- {id: matisa-water-b, name: The second water tower, osm: w93955438, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 19, height: 26, top: 36, tiers: 1, round: true, wall: red},
+   phases: [[1905, now, whole]], built: "about 1905; the year and height are estimates", text: "The other water tower of Grīziņkalns.", wiki: "Grīziņkalns"}
+- {id: ciekurkalns-water, name: Čiekurkalns water tower, osm: w90631048, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 14, height: 40, top: 54, tiers: 1, round: true, wall: red},
+   phases: [[1913, now, whole]], built: "about 1913; the year is an estimate", text: "The water tower of the workers' quarter and of the garden town of Mežaparks behind it.", wiki: "Mežaparks"}
+- {id: zoo, name: Riga Zoo, at: [57.00700, 24.15560], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 16, depth: 4, height: 6, tower: 5},
+   phases: [[1912, now, whole]], built: "14 October 1912", text: "The zoo among the pines by Ķīšezers.", wiki: "Riga_Zoo"}
+- {id: ziemelblazma, name: Ziemeļblāzma, osm: w103910836, turn: 207, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 36, height: 15, columns: 6, porch: [18, 5], colour: white},
+   phases: [[1904, 1906, whole, {kind: hall, width: 20, depth: 40, height: 12}], [1913, now, whole]],
+   built: "1904, burned in 1906 by a punitive party of Cossacks; the new house opened in 1913", text: "The hall of a temperance society with choirs, a library and a park, paid for by Augusts Dombrovskis, who owned a sawmill here.", wiki: "lv:Ziemeļblāzma (kultūras pils)"}
+- {id: peter-statue, name: Statue of Peter I, at: [56.95151, 24.11336], turn: 224, rank: 4, evidence: inferred,
+   shape: {kind: statue, height: 9},
+   phases: [[1910, 1915, whole]], built: "1910", text: "A tsar on horseback, set up 200 years after the Russian conquest. It was taken away in the First World War, and the Freedom Monument stands in its place.", wiki: "Freedom_Monument"}
+
+# Latvia's own state
+- {id: freedom-monument, name: Freedom Monument, osm: w87182656, turn: 224, rank: 1, evidence: standing,
+   shape: {kind: column, height: 42, diameter: 2.6},
+   phases: [[1935, now, whole]], built: "1931 to 1935, by the sculptor Kārlis Zāle, with gifts of money from the people",
+   text: "A woman of copper lifts three stars, 42 metres above the street. In Soviet times it was dangerous to lay flowers here. On 14 June 1987, the day of the deportations of 1941, about 5,000 people did so, and the movement for independence grew from there.", wiki: "Freedom_Monument"}
+- {id: laima-clock, name: Laima Clock, at: [56.95085, 24.11245], turn: 224, rank: 3, evidence: standing,
+   shape: {kind: clock, side: 1.6, height: 8},
+   phases: [[1924, now, whole]], built: "1924", text: "The clock where people of Riga meet. It has had the name of the chocolate maker Laima since 1936.", wiki: "Laima_Clock"}
+- {id: splendid, name: Splendid Palace, osm: w88324630, turn: 28, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: flat},
+   phases: [[1923, now, whole]], built: "1923, by Friedrich Skujin", text: "A cinema with 824 seats. The first sound film in the Baltic states was shown here in October 1929.", wiki: "lv:Splendid Palace"}
+- {id: market-meat, name: "Riga Central Market", osm: w53549315, turn: 233, rank: 1, evidence: standing,
+   shape: {kind: shed, width: 50, depth: 112, height: 28, spans: 1, face: stone},
+   phases: [[1930, now, whole]], built: "1924 to 1930, by Pāvils Dreijmanis",
+   text: "This is the meat hall, the largest of five. The halls took their frames from two German airship sheds of the First World War, Walhalla and Walther, which had stood at Vaiņode. Only the upper parts were used. The market moved here from the bank of the river. It was among the largest in Europe, with cellars and cold rooms below all of it.", wiki: "Riga_Central_Market"}
+- {id: market-dairy, name: "Central Market: dairy hall", osm: w87570068, turn: 233, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 74, depth: 37, height: 21, spans: 1, face: stone},
+   phases: [[1930, now, whole, {kind: shed, width: 37, depth: 74, height: 21, spans: 1, face: stone}]], built: "1924 to 1930", text: "One of the four halls that stand side by side.", wiki: "Riga_Central_Market"}
+- {id: market-gastronomy, name: "Central Market: gastronomy hall", osm: w87570101, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 37, depth: 73, height: 21, spans: 1, face: stone},
+   phases: [[1930, now, whole]], built: "1924 to 1930", text: "Bread, sweets and cooked food are sold here.", wiki: "Riga_Central_Market"}
+- {id: market-vegetables, name: "Central Market: vegetable hall", osm: w87570096, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 37, depth: 73, height: 21, spans: 1, face: stone},
+   phases: [[1930, now, whole]], built: "1924 to 1930", text: "The vegetables of the farms around the city.", wiki: "Riga_Central_Market"}
+- {id: market-fish, name: "Central Market: fish hall", osm: w87570079, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 37, depth: 73, height: 21, spans: 1, face: stone},
+   phases: [[1930, now, whole]], built: "1924 to 1930", text: "Large tanks of coloured fish drew visitors when the hall was new. Tunnels lead from the cellars to the river.", wiki: "Riga_Central_Market"}
+- {id: brothers-cemetery, name: Brothers' Cemetery, osm: w633625480, turn: 235, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 36, depth: 5, height: 9, tower: 11},
+   phases: [[1936, now, whole]], built: "graves from 1915; the memorial from 1924 to 1936, by Kārlis Zāle", also: ["Forest_Cemetery,_Riga"],
+   text: "Latvian soldiers of the First World War and of the war of independence lie here, first of them riflemen who fell in October 1915.", wiki: "Brothers'_Cemetery"}
+- {id: mother-latvia, name: Mother Latvia, osm: w633627248, turn: 235, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 13},
+   phases: [[1936, now, whole]], built: "by 1936, by Kārlis Zāle", text: "She lays a wreath over her fallen sons.", wiki: "Brothers'_Cemetery"}
+- {id: daugava-stadium, name: Daugava Stadium, at: [56.95552, 24.15832], turn: 351, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 170, width: 125, height: 11, field: [105, 68]},
+   phases: [[1927, now, whole]], built: "1927, rebuilt after 1945 and since 1992", text: "First a stadium of the workers' sports union of the Social Democrats.", wiki: "Daugava_Stadium_(Riga)"}
+- {id: open-air-museum, name: Usma Church in the Open Air Museum, osm: w91892378, turn: 269, rank: 3, evidence: standing,
+   shape: {kind: church, width: 9, depth: 27, height: 10},
+   phases: [[1936, now, whole]], built: "a village church of wood from Usma in Courland, set up again here; the year is an estimate",
+   text: "The Latvian Ethnographic Open Air Museum was founded in 1924 after the model of Skansen and opened in 1932. Farms, mills and churches from all parts of the country stand among its pines.", wiki: "Latvian_Ethnographic_Open_Air_Museum"}
+- {id: spilve, name: Spilve Airport, osm: w112661944, turn: 357, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 96, depth: 24, height: 13, columns: 6, porch: [22, 6], colour: ochre},
+   phases: [[1954, now, whole]], built: "a field for aircraft from 1916; the terminal of 1954", text: "Riga's airport until the new one opened in the 1970s. The first airfield here was of the Russian air force in the First World War.", wiki: "Spilve_Airport"}
+
+# War and occupation
+- {id: ghetto-museum, name: Ghetto and Holocaust Museum, osm: w269777881, turn: 226, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: flat},
+   phases: [[2010, now, whole]], built: "2010; the year is an estimate",
+   text: "The ghetto itself lay east of here, in the poor streets of the Moscow suburb. From 25 October 1941 about 30,000 Jews were shut in it. Most were shot in Rumbula within seven weeks. Jews deported from Germany, Austria and Bohemia were then put in their rooms. The ghetto was closed in 1943.", wiki: "Riga_Ghetto"}
+- {id: rumbula, name: Rumbula Memorial, at: [56.88480, 24.24520], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 2, height: 6},
+   phases: [[2002, now, whole]], built: "2002, by Sergejs Rižs; a first stone was set in Soviet times", also: ["lv:Rumbulas memoriāls"],
+   text: "On 30 November and 8 December 1941 German SS men, with Latvian auxiliaries as guards, drove about 25,000 Jews from the ghetto to this wood and shot them. About 24,000 were Jews of Riga, and about 1,000 had just come on a train from Berlin.", wiki: "Rumbula_massacre"}
+- {id: bikernieki, name: Biķernieki Memorial, osm: w34407345, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 5, height: 7},
+   phases: [[2001, now, whole]], built: "opened on 30 November 2001, by Sergejs Rižs",
+   text: "About 20,000 people were shot in this wood between 1941 and 1944, Jews from Latvia and from other countries of Europe, political prisoners and Soviet prisoners of war. Their 55 graves are marked.", wiki: "Biķernieki_Memorial"}
+- {id: salaspils, name: Salaspils Memorial, osm: w114471498, turn: 334, rank: 2, evidence: standing,
+   shape: {kind: block, width: 107, depth: 8, height: 12, style: concrete},
+   phases: [[1967, now, whole]], built: "opened on 31 October 1967", also: ["lv:Salaspils memoriāls"],
+   text: "A long beam of concrete marks the edge of the camp that the Germans had prisoners build from the autumn of 1941. About 12,000 people went through it, among them political prisoners and more than 1,000 children of the families of partisans. An estimated 2,000 to 3,000 died of hunger, cold and disease, many of them children. Soviet historians spoke of more than 100,000, which is held to be propaganda today.", wiki: "Salaspils_camp"}
+- {id: salaspils-camp, name: Salaspils camp, at: [56.87250, 24.30150], turn: 334, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 10, depth: 34, height: 4.5, count: 1},
+   phases: [[1942, 1945, whole]], built: "from October 1941; the number, size and place of the huts are estimates",
+   text: "Jews from Germany and Soviet prisoners of war built this camp in the winter of 1941, and many of them died of cold and hunger.", wiki: "Salaspils_camp"}
+- {id: kaiserwald, name: Kaiserwald camp, at: [56.99750, 24.13450], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 10, depth: 34, height: 4.5, count: 1},
+   phases: [[1943, 1944, whole]], built: "March 1943; the number, size and place of the huts are estimates",
+   text: "A concentration camp at the edge of Mežaparks, then called Kaiserwald. People from the ghettos of Riga, Vilnius and Kaunas who were judged fit to work were brought here and to its outer camps, up to 12,000 of them, half of them women. The old, the sick and the children were shot.", wiki: "Kaiserwald_concentration_camp"}
+- {id: lipke, name: Žanis Lipke Memorial, osm: w165792285, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: longhouse, width: 9, depth: 22, height: 8},
+   phases: [[2012, now, whole]], built: "2012", text: "The docker Žanis Lipke and his wife Johanna hid Jews from the ghetto in a pit under their woodshed on Ķīpsala, eight to twelve at a time, until the summer of 1944. The memorial has the form of a shed.", wiki: "Žanis_Lipke_Memorial"}
+
+# The Soviet city
+- {id: academy, name: Academy of Sciences, osm: w87570115, turn: 219, rank: 1, evidence: standing,
+   shape: {kind: vysotka, width: 34, depth: 30, height: 74, top: 108, wings: [80, 22, 42], colour: cream},
+   phases: [[1957, now, whole]], built: "1951 to 1961; its form from 1957 is an estimate",
+   text: "A smaller sister of Moscow's towers of Stalin's time, 108 metres high. New collective farms paid for it, and then so-called gifts that were kept back from the wages of country people. Latvian folk patterns are set among its hammers and sickles. A star stood on its spire until Latvia was independent again.", wiki: "Latvian_Academy_of_Sciences"}
+- {id: vef-palace, name: VEF Palace of Culture, osm: w88035826, turn: 241, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 70, depth: 48, height: 18, columns: 8, porch: [30, 6], colour: white},
+   phases: [[1960, now, whole]], built: "1951 to 1960", text: "The theatre and clubs of the workers of VEF.", wiki: "lv:VEF Kultūras pils"}
+- {id: riflemen, name: Monument to the Latvian Riflemen, osm: w85385179, turn: 145, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 4, depth: 3, height: 13},
+   phases: [[1971, now, whole]], built: "1971", text: "Three soldiers of red granite. Latvian riflemen fought for Russia against Germany from 1915, then many of them for the Bolsheviks and others for a free Latvia. The Soviet monument was for the red ones only.", wiki: "Latvian_Riflemen"}
+- {id: occupation-museum, name: Museum of the Occupation of Latvia, osm: w24393757, turn: 235, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 49, height: 11, style: concrete},
+   phases: [[1971, now, whole]], built: "1971, as a museum of the red riflemen; made larger by Gunnar Birkerts and opened again in 2022", also: ["lv:Latviešu strēlnieku laukums"],
+   text: "Since 1993 the museum has told of the years 1940 to 1991, under Soviet, German and again Soviet rule.", wiki: "Museum_of_the_Occupation_of_Latvia"}
+- {id: hotel-latvija, name: Hotel Latvija, osm: r6210668, turn: 224, rank: 3, evidence: standing,
+   shape: {kind: block, width: 52, depth: 17, height: 86, style: glass},
+   phases: [[1976, now, whole, {kind: block, width: 52, depth: 17, height: 86, style: glass}]], built: "1967 to 1979, the tower by 1976; new fronts in 2001", text: "A hotel of 27 floors for foreign guests in Soviet times.", wiki: "lv:Radisson Blu Hotel Latvija"}
+- {id: press-house, name: Press House, at: [56.94750, 24.08630], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: block, width: 62, depth: 16, height: 82, style: glass},
+   phases: [[1978, now, whole]], built: "1973 to 1978, by Jānis Vilciņš; its height is an estimate",
+   text: "All large papers were written and printed here. On 2 January 1991 Soviet special police took the house, days before people built barricades around the parliament and the television.", wiki: "lv:Preses nams"}
+- {id: dailes, name: Dailes Theatre, osm: w636929452, turn: 141, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat, towers: [{at: [-8, 10], side: 28, height: 28, flat: true}]},
+   phases: [[1977, now, whole]], built: "1977, by Marta Staņa", text: "The theatre of Eduards Smiļģis, founded in 1920, in its new house of concrete.", wiki: "Dailes_Theatre"}
+- {id: congress-house, name: Congress House, osm: w87494012, turn: 320, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: flat},
+   phases: [[1982, now, whole]], built: "1982, for the Communist Party's political teaching", text: "The Popular Front of Latvia, which led the country to independence, was founded here on 8 and 9 October 1988.", wiki: "lv:Rīgas Kongresu nams"}
+- {id: victory-monument, name: Victory Monument, at: [56.93630, 24.08540], turn: 40, rank: 2, evidence: inferred,
+   shape: {kind: obelisk, height: 79},
+   phases: [[1985, 2022, whole]], built: "1985, pulled down on 25 August 2022",
+   text: "Soviet Latvia set it up for the soldiers of the Red Army who took Riga from the Germans in 1944. Many Russian speakers laid flowers here on 9 May. To many Latvians it stood for the second Soviet occupation. After Russia's attack on Ukraine in 2022 the state had it taken down.", wiki: "Monument_to_the_Liberators_of_Soviet_Latvia_and_Riga_from_the_German_Fascist_Invaders"}
+- {id: tv-tower, name: Riga Radio and TV Tower, osm: w87780397, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: tripod, diameter: 80, height: 368},
+   phases: [[1986, now, whole]], built: "1979 to 1989, in use from 1986",
+   text: "At 368 metres the tallest tower in the European Union. It stands on three legs on the island Zaķusala. In January 1991 people built barricades around the television here against the Soviet army.", also: ["The_Barricades"], wiki: "Riga_Radio_and_TV_Tower"}
+- {id: bandstand, name: Mežaparks Great Bandstand, osm: w1162842241, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 90, depth: 40, height: 16, columns: 10, porch: [70, 6], colour: white},
+   phases: [[1955, 2018, whole, {kind: cavea, diameter: 130, height: 14, orchestra: 30}], [2021, now, whole, {kind: cavea, diameter: 150, height: 30, orchestra: 30}]],
+   built: "1955, rebuilt from 2018 to 2021", also: ["lv:Mežaparka Lielā estrāde"], text: "Choirs of more than ten thousand singers fill it at the song festival, which Latvians have held since 1873.", wiki: "Mežaparks_Great_Bandstand"}
+- {id: motor-museum, name: Riga Motor Museum, osm: w627730712, turn: 207, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: flat},
+   phases: [[1989, now, whole]], built: "1989, by Viktors Valgums; rebuilt by 2016", text: "The largest museum of old cars in the Baltic states.", wiki: "Riga_Motor_Museum"}
+- {id: power-station, name: TEC-1 power station, at: [56.99022, 24.18203], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: power, width: 90, depth: 40, height: 28, top: 100, chimneys: [[-30, -34], [30, -34]]},
+   phases: [[1958, 2005, whole], [2005, now, whole, {kind: power, width: 70, depth: 36, height: 24, top: 60, chimneys: [[0, -30]]}]], built: "1954 to 1958, rebuilt in 2005; the chimneys are an estimate",
+   text: "It burned peat and then gas, for power and for the hot water of the new estates.", wiki: "lv:TEC-1"}
+- {id: tec-2, name: Chimney of TEC-2, osm: w420501016, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: mast, diameter: 11, height: 180},
+   phases: [[1975, now, whole]], built: "1975 to 1979", text: "The chimney of the largest power station of the city, 180 metres high.", wiki: "lv:TEC-2"}
+- {id: riga-dam, name: Riga Hydroelectric Power Plant, osm: w222605245, turn: 226, rank: 3, evidence: standing, base: low,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat},
+   phases: [[1974, now, whole]], built: "1966 to 1974, in full use later in the 1970s", also: ["lv:Rīgas HES"],
+   text: "The dam runs across the island of Dole. Half of the island, several smaller ones and their old farms lie under the reservoir.", wiki: "Riga_Hydroelectric_Power_Plant"}
+- {id: lighthouse, name: Daugavgrīva Lighthouse, osm: w1034299778, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 7, height: 31, top: 35, tiers: 1, round: true, wall: white},
+   phases: [[1818, 1854, whole, {kind: kremlin, side: 8, height: 26, top: 31, tiers: 1, wall: white}], [1863, 1917, whole, {kind: kremlin, side: 6, height: 28, top: 31, tiers: 1, round: true, wall: red}], [1921, 1944, whole, {kind: kremlin, side: 6, height: 28, top: 32, tiers: 1, round: true, wall: white}], [1957, now, whole]],
+   built: "1957; the towers before it of 1818, 1863 and 1921",
+   text: "A fire for ships has burned at the mouth of the Daugava since the 16th century. The Russian army blew up the iron tower in 1917, and the German army the next one in October 1944.", wiki: "lv:Daugavgrīvas bāka"}
+
+# Riga today
+- {id: library, name: National Library of Latvia, osm: w159024970, turn: 316, rank: 1, evidence: standing,
+   shape: {kind: gaisma, width: 44, depth: 172, height: 68},
+   phases: [[2014, now, whole]], built: "2008 to 2014, by Gunnar Birkerts",
+   text: "People call it the Castle of Light. Birkerts, a Latvian who had made his name in America, took its form from the Castle of Light and the Glass Mountain of Latvian stories. The library itself was founded in 1919.", wiki: "National_Library_of_Latvia"}
+- {id: saules-akmens, name: Saules akmens, osm: w413954323, turn: 78, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 44, depth: 30, height: 121, form: blade},
+   phases: [[2004, now, whole]], built: "2002 to 2004", text: "The Sun Stone, the seat of a bank, with 27 floors.", wiki: "lv:Saules akmens"}
+- {id: zunda-tall, name: Zunda Towers, at: [56.94742, 24.07980], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 33, depth: 33, height: 123, form: vault},
+   phases: [[2017, now, whole]], built: "2004 to 2017", text: "Flats and offices in two round towers of glass, 123 and 117 metres high, joined by five floors at the foot. They took over 13 years to build.", wiki: "Zunda_Towers"}
+- {id: zunda-low, name: The lower Zunda Tower, at: [56.94706, 24.08030], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 33, depth: 33, height: 117, form: vault},
+   phases: [[2017, now, whole]], built: "2004 to 2017", text: "The other tower, joined to the first by five floors.", wiki: "Zunda_Towers"}
+- {id: panorama-plaza, name: Panorama Plaza, osm: w958446202, turn: 48, rank: 3, evidence: standing,
+   shape: {kind: block, width: 31, depth: 30, height: 114, style: glass},
+   phases: [[2007, now, whole]], built: "from 2004; the year of this tower is an estimate", text: "Flats of 32 floors by the road to Jūrmala.", wiki: "Panorama_Plaza"}
+- {id: ministry-tower, name: Office tower in the Citadel, osm: w88799844, turn: 251, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 26, height: 96, flat: true}]},
+   phases: [[1983, now, whole]], built: "planned in 1965 as part of a centre for the government of Soviet Latvia; the year and height are estimates", text: "Three towers of 19 to 24 floors were planned for the ground of the Citadel. This is one of them, with offices of ministries.", wiki: "lv:Rīgas citadele"}
+- {id: skonto-hall, name: Skonto Hall, osm: w88325383, turn: 224, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, roof: flat},
+   phases: [[1996, now, whole]], built: "1996", text: "The Eurovision Song Contest took place in this hall in 2003.", wiki: "Skonto_Hall"}
+- {id: skonto-stadium, name: Skonto Stadium, osm: w476940777, turn: 44, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 160, width: 120, height: 14, field: [105, 68]},
+   phases: [[2000, now, whole]], built: "opened on 28 June 2000", text: "A football ground on the old railway land of Skanste.", wiki: "Skonto_Stadium"}
+- {id: arena-riga, name: Arena Riga, osm: w38247112, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: glass, roof: flat},
+   phases: [[2006, now, whole]], built: "opened on 15 February 2006", text: "Built for the world championship in ice hockey, the sport Latvians love most.", wiki: "Arena_Riga"}
+- {id: airport, name: Riga International Airport, at: [56.92360, 23.97110], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: block, width: 230, depth: 55, height: 15, style: glass},
+   phases: [[1973, now, whole]], built: "1973, made larger several times", text: "The largest airport of the Baltic states.", wiki: "Riga_International_Airport"}

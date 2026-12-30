@@ -717,6 +717,11 @@ export const CITIES = [
     home: { lat: 18.1056, lon: -89.8102, height: 1_300, tilt: 60, heading: 200 },
   },
   {
+    // From over the oasis, across the tell to the Mount of Temptation.
+    id: 'jericho', lat: 31.862, lon: 35.448, reach: 13_000,
+    home: { lat: 31.8700, lon: 35.4445, height: 1_500, tilt: 62, heading: 300 },
+  },
+  {
     // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
     id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
     home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },
@@ -740,6 +745,11 @@ export const CITIES = [
     // From over the southern blocks, along the main avenue to the theatre and the acropolis, with Taygetos to the left.
     id: 'sparta', lat: 37.066, lon: 22.43, reach: 13_000,
     home: { lat: 37.0785, lon: 22.4265, height: 1_900, tilt: 61, heading: 330 },
+  },
+  {
+    // From over the Daugava, with the towers of the old town on the bank in front and the boulevards behind them.
+    id: 'riga', lat: 56.955, lon: 24.11, reach: 13_000,
+    home: { lat: 56.9490, lon: 24.1070, height: 3_000, tilt: 58, heading: 60 },
   },
 ] as const satisfies readonly CityPlace[];
 
