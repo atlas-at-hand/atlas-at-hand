@@ -1,0 +1,356 @@
+id: may-fourth-1919
+name: The May Fourth protest in Beijing
+kind: event
+checked: true
+city: beijing
+streets: true
+passages:   # the way through the Gate of China, and the yard before the minister's house
+  - [[116.39140, 39.90640], [116.39150, 39.90300], [116.39155, 39.90125], [116.39155, 39.90070], [116.39158, 39.90020], [116.39300, 39.90045], [116.39460, 39.90060]]
+  - [[116.42070, 39.91142], [116.42361, 39.91141], [116.42526, 39.91143], [116.42526, 39.91210], [116.42445, 39.91205], [116.42358, 39.91205]]
+summary: >-
+  China was on the winning side of the First World War. In Paris the great powers give Shandong, a province of China that Germany held a part of, to Japan.
+  On 4 May 1919 about 3,000 students march in Beijing. The foreign quarter shuts its gate to them, and they burn the house of a minister. Within
+  weeks the shops and factories of Shanghai close too, and China does not sign the Treaty of Versailles.
+start: 1919-05-03T19:00
+end: 1919-06-28T18:00
+view: {center: [116.4080, 39.9090], height: 4200, tilt: 48, heading: 0}
+sides:
+  - {id: students, name: Students, ink: blue}
+  - {id: town, name: "Workers, traders and teachers", ink: green}
+  - {id: police, name: Police and soldiers, ink: red}
+  - {id: ministers, name: The three ministers, ink: brown}
+  - {id: abroad, name: Foreigners, ink: slate}
+
+places:
+  - {name: Law building of Peking University, at: [116.39920, 39.91800], text: "The third building of the university, with its largest hall. Its place on Beiheyan is known to some 200 metres."}
+  - {name: West gate of the Legation Quarter, at: [116.39465, 39.90061], text: "Iron gates close Legation Street at both ends. Foreign soldiers and police guard them. The treaty of 1901 gave this ground to the legations, and no Chinese may live here."}
+  - {name: Bridge over the Imperial Canal, at: [116.40050, 39.90660]}
+  - {name: Versailles, at: [2.12040, 48.80490], text: "The palace near Paris in whose Hall of Mirrors the peace was signed."}
+  - {name: Zhaojialou, at: [116.42445, 39.91280], text: "The lane where the minister Cao Rulin lived, close to the Foreign Ministry. A hotel stands here today, with a plaque about the fire."}
+
+units:
+  - id: fire
+    side: students
+    name: Fire in Cao Rulin’s house
+    type: fire
+    track:
+      - {t: 1919-05-04T16:45, at: [116.42445, 39.91235], frontage_m: 8, depth_m: 6, note: "Smoke comes from the rooms, and then flames from the roof."}
+      - {t: 1919-05-04T17:15, at: [116.42445, 39.91235], frontage_m: 26, depth_m: 16}
+      - {t: 1919-05-04T18:00, at: [116.42445, 39.91235], frontage_m: 26, depth_m: 16, state: destroyed, note: "The fire is out.", told: ["at about six (the newspaper Chenbao)", "17:45", "18:15"]}
+      - {t: 1919-05-04T20:00, at: [116.42445, 39.91235], frontage_m: 26, depth_m: 16, state: gone}
+  - id: meeting
+    side: students
+    name: Students in the law building
+    type: crowd
+    strength: 1000
+    track:
+      - {t: 1919-05-03T19:00, at: [116.39920, 39.91800], frontage_m: 30, depth_m: 24, indoors: true, note: "More than a thousand students of Peking University have come, and some from other schools."}
+      - {t: 1919-05-03T23:00, at: [116.39920, 39.91800], frontage_m: 30, depth_m: 24, indoors: true, state: gone}
+  - id: first-schools
+    side: students
+    name: Students of twelve schools
+    type: crowd
+    strength: 2000
+    track:
+      - {t: 1919-05-04T13:00, at: [116.39140, 39.90640], frontage_m: 110, depth_m: 26, facing: 0, note: "The Higher Normal School and Huiwen University are here first. The students carry white flags, and clap for each school that comes."}
+      - {t: 1919-05-04T14:00, at: [116.39140, 39.90640], frontage_m: 110, depth_m: 26, facing: 0, state: gone}
+  - id: peking-university
+    side: students
+    name: Students of Peking University
+    type: crowd
+    strength: 1000
+    track:
+      - {t: 1919-05-04T13:15, at: [116.39910, 39.92280], frontage_m: 12, depth_m: 70, facing: 180, note: "They set out late. A man from the Ministry of Education has argued with them for a long time."}
+      - {t: 1919-05-04T13:50, at: [116.39330, 39.90650], frontage_m: 12, depth_m: 70, facing: 270, note: "They are the last to come. The others greet them with applause, and they wave their flags."}
+      - {t: 1919-05-04T14:00, at: [116.39230, 39.90640], frontage_m: 40, depth_m: 26, facing: 0, state: gone}
+  - id: march
+    side: students
+    name: The march
+    type: crowd
+    strength: 3000
+    track:
+      - {t: 1919-05-04T14:00, at: [116.39140, 39.90640], frontage_m: 150, depth_m: 30, facing: 0, note: "About 3,000 students of 13 schools. Someone speaks from a table. Most cannot hear him, but they can read the banners."}
+      - {t: 1919-05-04T14:30, at: [116.39140, 39.90640], frontage_m: 60, depth_m: 60, facing: 180, route: told, note: "They form up and leave the square to the south.", told: ["at 2.30 p.m. (Bai Qichang of the military police)", "14:30"]}
+      - {t: 1919-05-04T14:50, at: [116.39440, 39.90060], frontage_m: 9, depth_m: 110, facing: 90, state: engaged, note: "The police of the Legation Quarter do not let them pass. They stand in the street and wait."}
+      - {t: 1919-05-04T15:30, at: [116.39440, 39.90060], frontage_m: 9, depth_m: 110, facing: 90, route: told, note: "They turn north. Someone has called out: to the house of Cao Rulin!"}
+      - {t: 1919-05-04T15:45, at: [116.40050, 39.90660], frontage_m: 10, depth_m: 110, facing: 90, route: told, note: "They cross the bridge over the canal and go east. The dust of the streets hangs over them."}
+      - {t: 1919-05-04T16:00, at: [116.41175, 39.90740], frontage_m: 10, depth_m: 110, facing: 0, route: told}
+      - {t: 1919-05-04T16:07, at: [116.41165, 39.91134], frontage_m: 8, depth_m: 110, facing: 90, route: told, note: "They turn into the lane of the Foreign Ministry."}
+      - {t: 1919-05-04T16:18, at: [116.42070, 39.91142], frontage_m: 6, depth_m: 120, facing: 90, route: told}
+      - {t: 1919-05-04T16:25, at: [116.42430, 39.91205], frontage_m: 70, depth_m: 8, facing: 0, state: engaged, note: "They stand before the house and shout for Cao. The gate and the windows are shut.", told: ["at about half past four, by one account (the historian Chen Pingyuan)", "16:20", "16:40"]}
+      - {t: 1919-05-04T17:00, at: [116.42430, 39.91205], frontage_m: 70, depth_m: 8, facing: 0, state: routed, note: "Many go home, tired. Not all of them like the fire and the beating."}
+      - {t: 1919-05-04T17:40, at: [116.42070, 39.91142], frontage_m: 6, depth_m: 60, facing: 270, state: gone}
+  - id: arrested
+    side: students
+    name: The 32 who are arrested
+    type: crowd
+    strength: 32
+    track:
+      - {t: 1919-05-04T17:36, at: [116.42490, 39.91205], frontage_m: 12, depth_m: 5, state: captured, note: "20 of them are from Peking University, eight from the Higher Normal School, two from the Industrial School, one from China University and one from Huiwen."}
+      - {t: 1919-05-04T19:00, at: [116.42490, 39.91205], frontage_m: 12, depth_m: 5, state: gone}
+      - {t: 1919-05-07T11:00, at: [116.39845, 39.92292], frontage_m: 14, depth_m: 6, facing: 0, note: "They are free again. The city’s students send the police a letter of thanks for the way they were treated."}
+      - {t: 1919-05-07T13:00, at: [116.39845, 39.92292], frontage_m: 14, depth_m: 6, state: gone}
+    later: "Several of them wrote about that day, two of them as late as 1979. They do not agree about who broke in first."
+  - id: house-guard
+    side: police
+    name: Police at the house
+    type: infantry
+    strength: 200
+    track:
+      - {t: 1919-05-04T14:00, at: [116.42445, 39.91217], frontage_m: 50, depth_m: 5, facing: 180, note: "About 200 policemen and soldiers guard the house."}
+      - {t: 1919-05-04T16:28, at: [116.42445, 39.91217], frontage_m: 50, depth_m: 5, facing: 180}
+      - {t: 1919-05-04T16:32, at: [116.42500, 39.91217], frontage_m: 40, depth_m: 5, facing: 180, state: disabled, note: "They have rifles, but no order to use them. They give way."}
+      - {t: 1919-05-04T17:35, at: [116.42480, 39.91212], frontage_m: 60, depth_m: 6, facing: 180, state: engaged, note: "Their chiefs have come, and now they seize whoever is still here."}
+      - {t: 1919-05-04T19:30, at: [116.42480, 39.91212], frontage_m: 60, depth_m: 6, facing: 180, state: gone}
+  - id: legation-police
+    side: abroad
+    name: Police of the Legation Quarter
+    type: infantry
+    strength: 30
+    track:
+      - {t: 1919-05-04T13:00, at: [116.39530, 39.90063], frontage_m: 10, depth_m: 4, facing: 270}
+      - {t: 1919-05-04T16:00, at: [116.39530, 39.90063], frontage_m: 10, depth_m: 4, facing: 270, state: gone}
+  - id: june-prison
+    side: students
+    name: Students locked in the university
+    type: crowd
+    strength: 1000
+    track:
+      - {t: 1919-06-03T16:00, at: [116.39920, 39.91800], frontage_m: 40, depth_m: 30, indoors: true, state: captured, note: "More than 400 are here by the evening. They were seized while they spoke to people in the streets."}
+      - {t: 1919-06-04T18:00, at: [116.39920, 39.91800], frontage_m: 40, depth_m: 30, indoors: true, state: captured, strength: 1100, note: "Over 700 more have been seized today. Many carry a towel and a toothbrush in their pocket, for they expect it."}
+      - {t: 1919-06-05T16:00, at: [116.39920, 39.91800], frontage_m: 40, depth_m: 30, indoors: true, state: formed, note: "The soldiers have gone, but the students stay inside. They want an apology first."}
+      - {t: 1919-06-08T12:00, at: [116.39920, 39.91800], frontage_m: 40, depth_m: 30, indoors: true, state: gone}
+  - id: june-guard
+    side: police
+    name: Soldiers in tents round the university
+    type: infantry
+    strength: 300
+    track:
+      - {t: 1919-06-03T16:00, at: [116.39985, 39.91790], frontage_m: 60, depth_m: 8, facing: 270, note: "Their tents stand all round the buildings."}
+      - {t: 1919-06-05T15:00, at: [116.39985, 39.91790], frontage_m: 60, depth_m: 8, facing: 270, state: gone}
+  - id: girls
+    side: students
+    name: Schoolgirls on their way to the president
+    type: crowd
+    strength: 1000
+    track:
+      - {t: 1919-06-04T13:00, at: [116.39230, 39.90650], frontage_m: 14, depth_m: 40, facing: 270, note: "About a thousand girls from the city’s schools walk to the president’s palace to ask for the prisoners."}
+      - {t: 1919-06-04T14:00, at: [116.37990, 39.90610], frontage_m: 40, depth_m: 14, facing: 0, note: "They stand before the gate."}
+      - {t: 1919-06-04T17:00, at: [116.37990, 39.90610], frontage_m: 40, depth_m: 14, facing: 0, state: gone}
+  - id: shanghai-strike
+    side: town
+    name: Strikers in Shanghai
+    type: crowd
+    strength: 60000
+    track:
+      - {t: 1919-06-05T08:00, at: [121.47700, 31.23400], frontage_m: 300, depth_m: 60, note: "The shops of the city are shut, in the foreign quarters too. Workers of the Japanese cotton mills are the first to stop work."}
+      - {t: 1919-06-08T12:00, at: [121.47700, 31.23400], frontage_m: 300, depth_m: 60, note: "Trams stand still, and so do many trains and ships."}
+      - {t: 1919-06-12T12:00, at: [121.47700, 31.23400], frontage_m: 300, depth_m: 60, state: gone, note: "The three ministers are gone, and the shops open again."}
+
+people:
+  - id: xie-shaomin
+    name: Xie Shaomin
+    role: Student of law
+    side: students
+    track:
+      - {t: 1919-05-03T21:00, at: [116.39920, 39.91800], indoors: true}
+      - {t: 1919-05-03T22:30, at: [116.39920, 39.91800], indoors: true}
+    events:
+      - {t: 1919-05-03T22:00, kind: action, text: "He bites his finger and writes with his blood on a piece of his shirt: “Return our Qingdao”."}
+      - {t: 1919-05-03T22:30, kind: leaves}
+    later: "His cloth was the most noticed banner at Tiananmen on the next day."
+  - id: fu-sinian
+    name: Fu Sinian
+    role: "Student of Peking University, leader of the march"
+    side: students
+    track:
+      - {t: 1919-05-04T14:00, with: march}
+      - {t: 1919-05-04T16:25, with: march}
+    events:
+      - {t: 1919-05-04T15:28, kind: action, text: "He is afraid of what may happen and asks them not to go to Cao’s house. Nobody listens."}
+      - {t: 1919-05-04T16:28, kind: leaves}
+    later: "He became a historian and led the National Taiwan University when he died in 1950."
+  - id: luo-jialun
+    name: Luo Jialun
+    role: "Student of Peking University, author of the leaflet"
+    side: students
+    track:
+      - {t: 1919-05-04T14:00, with: march}
+      - {t: 1919-05-04T14:52, at: [116.39470, 39.90061]}
+      - {t: 1919-05-04T14:56, at: [116.39570, 39.90064]}
+      - {t: 1919-05-04T15:05, at: [116.39570, 39.90064]}
+    events:
+      - {t: 1919-05-04T14:57, kind: action, text: "He and three others may go in to the American legation. The minister is away, for it is Sunday, so they leave their letter."}
+      - {t: 1919-05-04T15:05, kind: leaves}
+  - id: li-changtai
+    name: Li Changtai
+    role: Commander of the city’s soldiers
+    side: police
+    track:
+      - {t: 1919-05-04T14:05, at: [116.39230, 39.90620]}
+      - {t: 1919-05-04T14:20, at: [116.39230, 39.90620]}
+    events:
+      - {t: 1919-05-04T14:10, kind: action, text: "An old man in a velvet jacket. He reads their leaflet, asks them to be careful, and drives off."}
+      - {t: 1919-05-04T14:22, kind: leaves}
+  - id: cao-rulin
+    name: Cao Rulin
+    role: Minister of communications
+    side: ministers
+    track:
+      - {t: 1919-05-04T15:20, at: [116.42445, 39.91237], indoors: true, note: "He is back from a lunch with the president. He knows what they shout in the streets and does not feel in danger."}
+      - {t: 1919-05-04T17:00, at: [116.42445, 39.91237], indoors: true}
+    events:
+      - {t: 1919-05-04T16:32, kind: action, text: "He hides."}
+      - {t: 1919-05-04T17:00, kind: leaves, text: "He slips away, by one account dressed as a servant."}
+    later: "He lost his office on 10 June and went into business. He left China in 1949 and died in the United States in 1966."
+  - id: zhang-zongxiang
+    name: Zhang Zongxiang
+    role: "China’s minister in Tokyo, a guest"
+    side: ministers
+    track:
+      - {t: 1919-05-04T15:20, at: [116.42440, 39.91233], indoors: true}
+      - {t: 1919-05-04T17:20, at: [116.42440, 39.91233], indoors: true}
+    events:
+      - {t: 1919-05-04T16:50, kind: wounded, text: "Students take him for Cao and beat him. He has a concussion."}
+      - {t: 1919-05-04T17:20, kind: leaves, text: "He is carried to a hospital."}
+    later: "He recovered, lost his office on 10 June and went into banking. He died in Shanghai in 1962."
+  - id: cai-yuanpei
+    name: Cai Yuanpei
+    role: Head of Peking University
+    side: town
+    track:
+      - {t: 1919-05-04T20:00, at: [116.39920, 39.91800], indoors: true}
+      - {t: 1919-05-04T21:30, at: [116.39920, 39.91800], indoors: true}
+      - {t: 1919-05-07T11:00, at: [116.39850, 39.92302]}
+      - {t: 1919-05-07T12:30, at: [116.39850, 39.92302]}
+    events:
+      - {t: 1919-05-04T20:15, kind: action, text: "He comes to the students’ meeting and tells them that he understands why they marched."}
+      - {t: 1919-05-04T21:30, kind: leaves}
+      - {t: 1919-05-07T12:30, kind: leaves}
+    later: "He resigned on 9 May, and his students asked for his return in their strike."
+  - id: dewey
+    name: John and Alice Dewey
+    role: "American teachers, visitors in Beijing"
+    side: abroad
+    track:
+      - {t: 1919-06-04T15:30, at: [116.39985, 39.91710]}
+      - {t: 1919-06-04T16:30, at: [116.39985, 39.91710]}
+    events:
+      - {t: 1919-06-04T15:40, kind: action, text: "They see the tents round the university, and a notice that it is now a prison for students who make speeches."}
+      - {t: 1919-06-04T16:30, kind: leaves}
+  - id: koo
+    name: Wellington Koo
+    role: Delegate of China in Paris
+    side: town
+    track:
+      - {t: 1919-06-28T12:00, at: [2.32730, 48.85100], indoors: true}
+      - {t: 1919-06-28T18:00, at: [2.32730, 48.85100], indoors: true}
+    events:
+      - {t: 1919-06-28T15:00, kind: action, text: "He and the other delegates of China do not go to Versailles."}
+    later: "He was a diplomat for most of his life and later a judge of the International Court of Justice. He died in New York in 1985, aged 97."
+
+moments:
+  - t: 1919-05-03T21:30
+    title: News from Paris
+    city_year: 1918
+    view: {center: [116.3995, 39.9190], height: 950, tilt: 50, heading: 0}
+    body:
+      - "China joined the Allies in the war. It hoped to get back the port of Qingdao and the rights in Shandong that Germany had forced from it in 1898. Japan took them in 1914. At the end of April the great powers in Paris decide that Japan may keep them."
+      - "The news is in the newspapers. This evening more than a thousand students fill the hall of Peking University’s law building. They will march tomorrow. They want China not to sign the treaty, and three men to go who made the loans and agreements with Japan: Cao Rulin, Zhang Zongxiang and Lu Zongyu."
+    facts: [["Germany leased Qingdao", "1898, for 99 years"], ["Japan took it", "1914"]]
+  - t: 1919-05-04T14:00
+    title: Three thousand at Tiananmen
+    view: {center: [116.3914, 39.9058], height: 420, tilt: 55, heading: 0}
+    body:
+      - "It is Sunday. The students of 13 schools gather before the Gate of Heavenly Peace. Until 1912 this ground belonged to the emperors, and nobody else could enter it."
+      - "They carry white flags. Their leaflet, by the student Luo Jialun, is in everyday speech so that everybody can read it: “China’s land may be conquered, but it may not be given away. China’s people may be killed, but they may not bow their heads.” The commander of the city’s soldiers comes, asks them to be careful, and leaves."
+    facts: [["Students", "about 3,000"], ["Schools", "13"]]
+    doubt: "Whoever writes of that day remembers other weather. The newspaper Chenbao calls it fine, and the writer Lu Xun noted clouds in his diary."
+  - t: 1919-05-04T14:52
+    title: The closed street
+    view: {center: [116.3950, 39.9012], height: 420, tilt: 55, heading: 0}
+    body:
+      - "They want to walk through the Legation Quarter, past the embassies. Since 1901 this part of Beijing has belonged to foreign states, with walls, soldiers and police of its own. The police at the gate do not let them in."
+      - "Four of them may take a letter to the American legation. They trust President Wilson. The minister is out, as it is Sunday. The others stand in the narrow street in the sun. China is not lost yet, they say, and already we may not walk on our own land."
+    doubt: "Memoirs speak of two hours of waiting. The report of a military policeman who followed the march leaves time for less than one. The map follows him."
+  - t: 1919-05-04T15:32
+    title: To the minister’s house
+    view: {center: [116.4090, 39.9068], height: 2100, tilt: 48, heading: 0}
+    body:
+      - "Someone calls out that they should go to Cao Rulin’s house. Nobody knows who. Fu Sinian, who leads the march, asks them not to. They go all the same."
+      - "They walk north and east through the dust, over the bridge of the canal and past the Foreign Ministry, still in good order. They hand out leaflets on the way."
+    doubt: "Some of the students had talked the evening before of doing more than marching. Whether they led the others to the house is disputed among those who were there."
+  - t: 1919-05-04T16:25
+    title: The house at Zhaojialou
+    view: {center: [116.4243, 39.9121], height: 240, tilt: 55, heading: 10}
+    body:
+      - "Cao’s house has two floors and is built in the western way. About 200 policemen guard it. A few students climb on each other’s shoulders, break a window and open the gate from inside."
+      - "Cao hides. The students find Zhang Zongxiang, who is his guest, take him for the minister and beat him. The police have rifles and do not know what to do."
+    doubt: "Three students are each said to have been the first through the window. The size and the look of the house on the map are guesses."
+  - t: 1919-05-04T16:45
+    title: Fire
+    body:
+      - "The house burns. Many are frightened by it and go home. Students of the law school say that fire and blows are against what they agreed on."
+    facts: [["The fire is out", "at about six o’clock"]]
+    doubt: "The police gave a broken electric wire as the cause, which spared everybody a trial. Later students of the Higher Normal School said that one of them had lit it, most often Kuang Husheng. The hour is uncertain too. The Chenbao’s reporter saw flames at four, and other accounts have the march arrive only at half past four."
+  - t: 1919-05-04T17:38
+    title: Thirty-two arrested
+    view: {center: [116.4246, 39.9120], height: 260, tilt: 52, heading: -10}
+    body:
+      - "The chiefs of the police and the soldiers have come, and now their men make arrests. Those who broke in are mostly gone. The 32 who are taken had stayed to keep order, had fallen behind or were looking on."
+      - "Twelve of them are held by the soldiers first, who treat them badly. In the night all 32 are together with the police. The next morning the chief of police comes to see them himself, and they get better rooms and a newspaper."
+    facts: [["Peking University", "20"], ["Higher Normal School", "8"], ["Other schools", "4"]]
+  - t: 1919-05-07T11:00
+    title: Free again
+    city_year: 1919
+    view: {center: [116.3991, 39.9229], height: 320, tilt: 55, heading: 10}
+    body:
+      - "The students of the city have stopped going to their classes. The heads of 14 schools and well-known men have asked for the prisoners, and today they are let go."
+      - "On the same day a student of Peking University dies, Guo Qinguang. He was ill already when he marched. Two days later the head of the university, Cai Yuanpei, resigns. The government forbids marches, and the students go out in small groups to speak in the streets and ask people not to buy Japanese goods."
+    doubt: "The students’ movement mourned Guo Qinguang as a man killed by the police. Other accounts say that he died of his illness."
+  - t: 1919-06-04T15:00
+    title: The university becomes a prison
+    view: {center: [116.4000, 39.9175], height: 420, tilt: 52, heading: 0}
+    body:
+      - "The government tries force. Yesterday it arrested more than 400 students who spoke in the streets, and today over 700. The jails are too small, so soldiers put up tents round the university and lock them in there. A thousand schoolgirls walk to the president’s palace to ask for them."
+      - "The American teacher John Dewey and his wife Alice are in the city. They see students who go out to speak with a towel and a toothbrush in their pockets. “We are witnessing the birth of a nation,” they write home, “and birth always comes hard.”"
+    facts: [["Arrested on 3 June", "over 400"], ["On 4 June", "over 700"]]
+    doubt: "The printed letters of the Deweys tell of the girls and the tents under 1 June. The arrests that they describe belong to the days from 3 June on, so the map shows them on the 4th."
+  - t: 1919-06-05T09:00
+    title: Shanghai closes its shops
+    view: {center: [118.9, 35.6], size_km: [1100, 1150]}
+    body:
+      - "The news from Beijing reaches Shanghai, the largest port of China, 1,100 kilometres away. Students have gone from shop to shop, and this morning the shops stay shut. Then the workers stop. Those in the Japanese cotton mills are first, and in the next days tram drivers, dockers, railwaymen and street sweepers follow."
+      - "Never before have workers in China gone on strike for a political aim. Other cities join in. In Beijing the soldiers take down their tents this afternoon."
+    facts: [["Workers on strike in Shanghai", "60,000 to over 100,000"], ["With shop assistants", "up to 180,000"]]
+    doubt: "Nobody counted the strikers. The figures are those of later historians."
+  - t: 1919-06-10T12:00
+    title: Three ministers go
+    view: {center: [116.3900, 39.9100], height: 3000, tilt: 48, heading: 0}
+    body:
+      - "The merchants of Tianjin warn that their city will follow, and the railwaymen threaten to stop the trains. The government dismisses Cao Rulin, Zhang Zongxiang and Lu Zongyu. Three days later the prime minister resigns as well. The shops of Shanghai open again on the 12th."
+      - "“The students have taken the trick and won the game,” the Deweys write. But the treaty is still to be signed."
+  - t: 1919-06-28T15:00
+    title: Two pens stay dry at Versailles
+    view: {center: [2.2200, 48.8300], size_km: [34, 26]}
+    body:
+      - "In the Hall of Mirrors near Paris the powers sign the peace with Germany. China’s delegates have asked to sign without the lines about Shandong, or to add a protest. Both were refused. Beijing has left the choice to them, and more than 7,000 telegrams have told them not to sign. They stay away."
+      - "It was a small victory. Japan kept Shandong until a conference in Washington, and gave it back in 1922. The students of that spring went different ways. Some helped to found the Communist Party in 1921, and others stood against it. In China 4 May is Youth Day. Seventy years later students at Tiananmen would call on its memory."
+    facts: [["Telegrams to the delegates", "more than 7,000"], ["Shandong returned", "1922"]]
+
+notes:
+  - "The march follows the report of Bai Qichang, a platoon leader of the military police who went with it. He names its streets and the hour when it left. The places where it stood are estimates to some 50 metres, and so are all hours without a source."
+  - "Much of what is told of the day was written forty to sixty years later, by people who wished to have been in front. The historian Chen Pingyuan has compared their accounts with the newspapers of May 1919, and this story follows him."
+  - "The 3D city shows the Gate of China, the two Chang’an gates and the Legation Quarter without its walls and iron gates. The Red Building was a year old. The house of Cao Rulin is a plain block in about the right place."
+  - "The numbers of students arrested in June are those that are usually given. Newspapers of the time have others."
+sources:
+  - {title: "Chen Pingyuan, Touching History and Entering May Fourth (in Chinese), chapter 2", url: "https://journal.qq.com/read/1000596118/2"}
+  - {title: "John and Alice Chipman Dewey, Letters from China and Japan", url: "https://www.gutenberg.org/ebooks/31043"}
+  - {title: "Paul S. Reinsch, An American Diplomat in China", url: "https://www.gutenberg.org/ebooks/56089"}
+  - {title: "Wikipedia, May Fourth Movement", url: "https://en.wikipedia.org/wiki/May_Fourth_Movement"}
+  - {title: "Wikipedia (Chinese), 五四运动", url: "https://zh.wikipedia.org/wiki/五四运动"}
+  - {title: "Wikipedia (Chinese), 六三运动, on the strikes in Shanghai", url: "https://zh.wikipedia.org/wiki/六三运动"}
+  - {title: "Wikipedia (Chinese), 赵家楼, on the house", url: "https://zh.wikipedia.org/wiki/赵家楼"}
+  - {title: "Wikipedia, Cao Rulin", url: "https://en.wikipedia.org/wiki/Cao_Rulin"}
+  - {title: "Wikipedia, Wellington Koo", url: "https://en.wikipedia.org/wiki/Wellington_Koo"}
+  - {title: "Wikipedia, Shandong Problem", url: "https://en.wikipedia.org/wiki/Shandong_Problem"}
