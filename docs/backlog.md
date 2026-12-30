@@ -138,6 +138,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **The Volga in January 1943** stays open in the story of Stalingrad, because no source that was read says when it froze. *Suggested place.*
 - [ ] **Smoke and larger crowds:** stories can use the unit type `smoke` and crowds of up to 600 figures, but none does yet. Selma, Tiananmen and Paris in 1968 could. *Suggested place.*
 - [ ] **Sagrajas, Valencia and Alarcos:** check the stories against Huici Miranda, the full Primera Crónica General, Ibn Idhari, Tibi's edition of Abd Allah's memoirs, Montaner and Fletcher. Valencia could be a 3D city. *Suggested place.*
+- [ ] **Berlin in 1938 and 1945:** the Interior Ministry by the Moltke Bridge, the police headquarters at Alexanderplatz and Israel's department store are missing. The Soviet War Memorial in the Tiergarten has its name already in April 1945. The map shows the occupation zones for the whole of 1945, so they stand there during the battle in April. Read the Sopade reports and the Wiener Library's reports. *Suggested place.*
+- [ ] **Akbar in Kashmir, 1586:** that war is still a bare entry, so it is not among Akbar's steps. The outcome of the Mughal conquest of Hindustan in 1526 has no French or Swedish. *Suggested place.*
 
 ## Priority 3: open to everyone
 
