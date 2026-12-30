@@ -1570,3 +1570,15 @@ Centre, CC BY 4.0), changed, and the heights of the ground around the map from
 the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
 changed. The texts, landmarks and outlines in `content/pergamon/` are the
 atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, rivers, walls, bridges and trees of Lyon (`lyon/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. Today's houses with their heights and years come from BD TOPO,
+and the heights of the ground from RGE ALTI, both by IGN, the French national
+institute of geographic and forest information, as served in December 2026,
+under the Licence Ouverte 2.0
+(https://www.etalab.gouv.fr/licence-ouverte-open-licence/), changed. The years of
+some houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/lyon/` are the atlas's own, written from the articles of the French
+Wikipedia (CC BY-SA 4.0) that each landmark names.

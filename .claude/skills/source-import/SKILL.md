@@ -871,3 +871,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Sarajevo only 92 of 34,142 buildings carry a `start_date`, so the ground of 1914 in `content/battlefields/sarajevo-1914.yaml` shows today's houses and says so.
 - The old bridges are areas with their names, such as the Latin Bridge (w543582059). The governor's residence, the Konak, has no name, and the quay and the streets have the names of today.
+
+### ign-bd-topo-lyon-2026
+
+- IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
+- `date_d_apparition` is what an owner told the tax office. Before 1900 most years are round, 1 January 1800 or 1850 above all, and a third of the buildings around Lyon have none. The old quarters stand too late by them.
+- Leave out greenhouses (`Serre`) and outbuildings (`Annexe`) by `nature` and `usage_1`. The heights are of the eaves.
+
+### ign-rge-alti-lyon
+
+- As `ign-rge-alti-paris`, every 10 metres. Water has the height of its surface on the day of the flight.
+
+### openstreetmap-rhone-alpes-2026
+
+- Geofabrik's extract of the old region Rhône-Alpes as it was on 1 January 2026. The buildings around Lyon come from the cadastre and few have a year, so the houses are taken from BD TOPO.

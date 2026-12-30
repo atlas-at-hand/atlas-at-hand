@@ -1675,6 +1675,18 @@ From the wide Wusong and its creeks in 950 to today in 31 stages: the pagoda of 
 - **Speed** on a Linux computer with a graphics card while the map turns over the middle, with other work running: 60 frames a second at a phone's size (2.5 ms and 3.9 million triangles in 1930, 2.2 ms and 2.3 million today) and on a large sharp screen today (3.1 ms, 3.4 million). It has not been measured on an M1 or a real phone.
 - **Size:** 17 MB on disk for all dates. Deriving took between 4 and 9 minutes with many other cities and tests running beside it.
 
+## The city of Lyon (2026-12-30)
+
+The town between the Rhône and the Saône from traders with Marseille about 550 BCE to today in 32 stages: the Gauls on Fourvière, the colony of 43 BCE, the altar of the sixty peoples, the aqueducts, the martyrs of 177, the battle of 197, the move down to the Saône, the Burgundians, Leidrade, the stone bridge of 1076, Valdes, the councils, the commune and the plague, the fairs, printers and silk, the Protestants of 1562, Bellecour, Perrache, the siege of 1793, the weavers' houses and the risings of 1831 and 1834, the flood of 1856 and Vaïsse, the Commune, 1894, Tony Garnier, the Gratte-Ciel, Montluc, La Duchère, the Part-Dieu, the Confluence and today.
+
+- **What is known:** 147 landmarks, most of what stands on its outline in OpenStreetMap, without a new shape or house style. Today's houses are IGN's BD TOPO with their heights, and the ground is RGE ALTI. Every year and figure in the texts was compared with the cited articles of the French Wikipedia, and every cited article exists.
+- **What is debated, and said so in the texts:** where the forum stood and whether it fell in 840, what the great house above the theatre was, whether the letter about the martyrs belongs to 177, how many people fought in 197 and lived here in the 2nd century, and when people left the hill.
+- **What is estimated:** the arms and islands of the Rhône before the maps of the 18th century and the place where the rivers met, the grid of the Roman streets, every house before today's and how full each quarter was, the damage of the siege, the floods and the bombs, and the heights of what is gone. A third of today's houses have no year in the tax office's files, and the round years of the others are spread by quarter.
+- **Known flaws:** the rivers have eleven states and jump from one to the next, so the ground of Perrache appears at once in 1826. The ground is today's at all times, with the hollows of the theatres before they were dug. The traboules and their yards are not drawn, but for the Cour des Voraces. Houses of the Middle Ages stand with gaps between them. Of the four aqueducts only the pieces above the ground are drawn, without the lead pipes of the siphons, and the one from the Monts d'Or not at all, because it ran in the ground.
+- **Shared code:** none changed but the lists where a city is added.
+- **Speed** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

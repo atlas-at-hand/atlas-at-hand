@@ -628,6 +628,12 @@ RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
 # Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
 SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
 
+# South-east of Fourvière on the Saône, so that the Roman hill, the sanctuary on the Croix-Rousse, the Presqu'île down to the confluence of
+# today, Vaise and the Part-Dieu lie on the finer ground in the middle, and Villeurbanne, Vénissieux, the quarries of the Monts d'Or and the
+# aqueducts at Chaponost and Beaunant on the rest. The rivers run about 162 m up and the hills reach 600 m. The story begins with the
+# traders of Vaise in the 6th century BCE.
+LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
