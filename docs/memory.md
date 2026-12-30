@@ -85,6 +85,8 @@ Memory outside the GPU, which the measuring script does not count, all devices:
 
 In Chromium as an iPhone 13 the page's process held 312 MB in Constantinople instead of 366. The pictures are the same pixel for pixel.
 
+The images of `content/shores/` (`web/src/gl/shoreImages.ts`) came after these measurements. All regions share one array whose layers are as large as the largest region. With the Nile delta and Mesopotamia that is 1525 × 950 cells in RG16F, so on a phone 31 MB for the 4 layers near the ground and 15 MB for the 8 half-size layers further up. With the Nile alone it was 24 MB near the ground. These are calculated from the sizes, not measured.
+
 ## To do
 
 The aim was about 300 MB in a city and 150 MB on the world view on a phone, to leave room for WebKit's own copies and for older iPhones. The measuring script now shows at most 271 MB in a city and 132 on the world view, or about 20 MB less in each with compressed tiles. The next check is a real iPhone: the preview of a pull request in a city, moving the date, and a `JetsamEvent` report if it still reloads.

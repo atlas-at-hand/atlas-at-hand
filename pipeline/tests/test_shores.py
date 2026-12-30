@@ -139,6 +139,9 @@ def test_frames_that_say_nothing_new_are_left_out():
     frames = {0: row, 10: row + 1, 20: row + 2, 30: row - 2}
     assert shores.needed(frames, set()) == [0, 20, 30]
     assert shores.needed(frames, {10}) == [0, 10, 20, 30]
+    # A lake that dries at once and stays dry: its last dry year may go only if the first one still comes out dry.
+    dried = {year: np.full((10, 10), metres) for year, metres in ((1991, -6000), (1994, 30_000), (2000, 30_000), (2003, 4000), (2008, 2000))}
+    assert shores.needed(dried, set()) == [1991, 2000, 2008]
 
 
 def test_the_sea_lies_to_the_right_of_its_coastline():
@@ -165,6 +168,28 @@ def test_rivers_that_go_on_outside_end_at_the_box():
     points = np.concatenate([np.cumsum(np.array(water["arcs"][a]), axis=0) for part in cut["arcs"] for a in part])
     # The arc across the edge is cut at 32 N, and the one that lies outside stays as it is.
     assert points[:, 1].min() == 3200 and [2] in cut["arcs"] and len(water["arcs"]) == 5
+
+
+def test_a_dated_river_inside_a_box_is_hidden_only_with_the_others_there():
+    def water() -> dict:
+        arcs = [[[3050, 3050], [10, 0]], [[3050, 3050], [500, 0]]]
+        return {"scale": [0.01, 0.01], "translate": [0, 0], "arcs": arcs, "lakes": [], "marshes": [],
+                "rivers": [{"n": "canal", "arcs": [[0]], "w": 1}, {"n": "drowned later", "arcs": [[1]], "w": 2}]}
+    assert shores.replaced(water(), [BOX]) == []
+    assert [river["n"] for river in shores.cut_rivers(water(), [BOX])] == ["canal"]
+
+
+def test_a_river_may_have_only_a_part_of_its_course(data, monkeypatch):
+    lines = [np.array([(30.5, 30.1), (30.5, 31.0)]), np.array([(30.5, 31.0), (30.5, 31.9)])]
+    lower, = shores.within(lines, [(30, 30.5), (31, 30.5), (31, 32), (30, 32)])
+    assert sorted(lower[[0, -1], 1]) == [30.5, 31.9]
+    assert shores.within(lines, [(31, 30), (32, 30), (32, 31)]) == []
+    monkeypatch.setattr(shores, "regions", lambda: [region(rivers=[
+        {"name": "Lower arm", "openstreetmap": ["Arm"], "area": [(30, 31), (31, 31), (31, 32), (30, 32)], "periods": [("600 BCE", "now")]}])])
+    monkeypatch.setattr(shores, "data_dir", lambda: data)
+    shores.arm.cache_clear()
+    assert sorted(shores.arm("Lower arm"), key=lambda point: point[1])[0] == (30.5, 31.0)
+    shores.arm.cache_clear()
 
 
 def test_todays_water_is_read_again_only_after_a_change(data, monkeypatch):
