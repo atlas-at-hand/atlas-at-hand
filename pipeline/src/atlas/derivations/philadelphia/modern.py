@@ -11,6 +11,7 @@ middle are joined as London's are.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -83,13 +84,15 @@ def houses(features: list[Feature], taken: set[str], geography: dict, data_dir: 
     home = np.array([t["building"] in today.HOUSES | {"apartments", "residential", "dormitory", "townhouse"} or (t["building"] == "yes" and a < LARGE and not t.get("shop") and not t.get("amenity"))
                      for t, a in zip(tags, area.tolist(), strict=True)])
     reached, _ = Reach(geography["growth"], geography["ribbons"], 90.0).years(spots)
-    seen = built.years(built.shares(data_dir, *spots.T), np.array([today.dice(o.name).random() for o in found]))
+    seen = built.years(built.shares(data_dir, *spots.T), np.array(_each(lambda i: today.dice(found[i].name).random(), len(found))))
     part, within = london.Terraces(seed).at(*spots.T), london.Terraces(seed + 1).at(*spots.T)
-    starts = np.zeros(len(found), int)
     middle = np.array(place.spot(geography["city_hall"]))
     works = [(place.year(w["from"]), place.year(w["to"]), prep(place.area(w["area"]))) for w in geography["works"]]
     away = np.hypot(*(spots - middle).T)
-    for i, outline in enumerate(found):
+
+    def started(i: int) -> int:
+        """The year of a building that has one before the census is asked, or 0."""
+        outline = found[i]
         own = today.dice(outline.name)
         year = fixed.get(outline.name.split(".")[0]) or today.started(tags[i], own)
         if year is None and height[i] >= TALL and tags[i]["building"] not in today.CHURCHES:
@@ -101,10 +104,18 @@ def houses(features: list[Feature], taken: set[str], geography: dict, data_dir: 
                 year = int(seen[i])
             else:
                 year = int(own.integers(max(work[0], WORKS[0]), min(work[1], WORKS[1]))) if work else _works(reached[i], tags[i], own, area[i] > BIG[0] or height[i] > BIG[1])
-        starts[i] = year or 0
+        return year or 0
+
+    starts = np.array(_each(started, len(found)), int)
     _from_homes(starts, area, spots, height, part, within, home, reached, _homes(data_dir))
     out = [london.House(o.name, o.tags, o.shape, *spots[i].tolist(), int(starts[i]), float(height[i]), bool(home[i])) for i, o in enumerate(found)]
     return out, built.heights(data_dir, *spots.T)
+
+
+def _each(task: Callable[[int], object], count: int) -> list:
+    """task(i) for every building, in order, spread over the processes."""
+    size = -(-count // TASKS)
+    return [value for part in spread(lambda n: [task(i) for i in range(n * size, min((n + 1) * size, count))], TASKS) for value in part]
 
 
 def _works(reached: float, tags: dict[str, str], rng: np.random.Generator, large: bool) -> int:
@@ -181,7 +192,7 @@ def look(house: london.House, usual: float, zones: dict, rng: np.random.Generato
 def buildings(found: list[london.House], usual: np.ndarray, geography: dict) -> list[Building]:
     """Everything that stands today. Alike houses that touch, outside the middle, are drawn as one."""
     zones = {"rows": prep(shapely.union_all([place.area(a) for a in geography["rows"]]))}
-    looks = [look(h, u, zones, today.dice(h.name + "look")) for h, u in zip(found, usual.tolist(), strict=True)]
+    looks = _each(lambda i: look(found[i], float(usual[i]), zones, today.dice(found[i].name + "look")), len(found))
     # London's rule joins its own kinds of row house, so Philadelphia's go under the name of one of them there.
     named = [("victorian", roof, height) if kind == "rowhouse" else (kind, roof, height) for kind, roof, height in looks]
     groups = london._joined(found, named)

@@ -54,7 +54,6 @@ TIMBER = (30, 70)
 
 def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green: BaseGeometry, standing: list[Building], seed: int = 1682) -> list[Building]:
     """The houses along today's streets before today's, until a building of today or a clearance takes their ground."""
-    rng = np.random.default_rng(seed)
     reach = Reach(geography["growth"], geography["ribbons"], WARP)
     land = shapely.union_all([*(place.area(a) for a in reach.with_roads(geography)["growth"][-1]["areas"]), reach.steps[-1][1]])
     lost = shapely.union_all([place.area(a) for a in geography["lost"]["areas"]])
@@ -86,27 +85,36 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
     lots, owns, mills = [c[0] for c in cuts], [c[1] for c in cuts], [(c[2], c[3]) for c in cuts]
     at = np.array([lot.centroid.coords[0] for lot in lots]).reshape(-1, 2)
     reached, roadside = reach.years(at)
-    out: list[Building] = []
-    for i in np.flatnonzero(~np.isnan(reached)):
-        point = shapely.Point(at[i])
+
+    def stood(i: int, rng: np.random.Generator) -> list[Building]:
+        """The houses of a lot, one after another."""
+        point, first = shapely.Point(at[i]), reached[i]
         end = min((year for year, area in cleared if area.contains(point)), default=place.NOW)
         for opened, ended, area in kept:
             if area.contains(point) and opened < end:
-                end = min(end, opened) if reached[i] < opened - 5 else end
-                reached[i] = max(reached[i], ended) if reached[i] >= opened - 5 else reached[i]
+                end = min(end, opened) if first < opened - 5 else end
+                first = max(first, ended) if first >= opened - 5 else first
         works_here, mill = mills[i]
         if mill:
             start = mill[0] + int(rng.integers(0, 30))
             last = min(mill[1] - int(rng.integers(0, 25)), end)
-            if last - start > 10:
-                out.append(Building(lots[i], "brick" if rng.random() < 0.2 else "rowhouse", rng.uniform(*STOREYS), start, last, seed=int(rng.integers(1, 32000))))
-            continue
+            if last - start <= 10:
+                return []
+            return [Building(lots[i], "brick" if rng.random() < 0.2 else "rowhouse", rng.uniform(*STOREYS), start, last, seed=int(rng.integers(1, 32000)))]
         if roadside[i] and rng.random() > ROADSIDE[1]:
-            continue
+            return []
         delay = rng.exponential(ROADSIDE[0]) if roadside[i] else owns[i] + rng.exponential(FILL)
         # Works took the ground of the houses that stood there before.
-        start, end = int(min(reached[i] + delay, LATEST)), min(end, works_here[0] + 15) if works_here else end
-        out += _lot(lots[i], start, end, float(np.hypot(*at[i])), rng)
+        start, end = int(min(first + delay, LATEST)), min(end, works_here[0] + 15) if works_here else end
+        return _lot(lots[i], start, end, float(np.hypot(*at[i])), rng)
+
+    lived = np.flatnonzero(~np.isnan(reached))
+
+    def share(n: int) -> list[Building]:
+        rng = np.random.default_rng([seed, TASKS, n])
+        return [b for i in lived[n::TASKS] for b in stood(i, rng)]
+
+    out = [b for part in spread(share, TASKS) for b in part]
     return [b for b in until(out, standing, []) if b.end - b.start >= SHORT or b.end - b.start >= 6 and (b.end < place.NOW and b.kind == "wooden")]
 
 

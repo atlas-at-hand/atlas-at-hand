@@ -9,6 +9,7 @@ trees.py. The ground is the bare ground of USGS's 3D Elevation Program.
 
 from __future__ import annotations
 
+import gc
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +22,7 @@ from atlas.derivations import city
 from atlas.derivations.city import ground, landmarks, place, quarters, shores, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.london import waters as london_waters
+from atlas.derivations.mexico_city.work import aside, spread
 from atlas.derivations.new_york import ground_3dep
 from atlas.derivations.philadelphia import fabric, modern, trees, waters, wharves
 from atlas.derivations.washington import fabric as washington
@@ -64,15 +66,20 @@ ATTRIBUTION = (
 
 
 def philadelphia(record: SourceRecord, _files, data_dir: Path, release: str) -> list[VectorSet]:
-    with place.visit(place.PHILADELPHIA):
-        return [_philadelphia(record, data_dir, data_dir / "web" / release)]
+    # Python looks for unused rings of objects again and again among the millions of outlines, which takes half a minute and finds none.
+    gc.disable()
+    try:
+        with place.visit(place.PHILADELPHIA):
+            return [_philadelphia(record, data_dir, data_dir / "web" / release)]
+    finally:
+        gc.enable()
 
 
 def features_of(data_dir: Path) -> list[Feature]:
     """The features of the two states, each once. A closed way can come twice in one extract, as a line and as an area."""
     seen, out = set(), []
-    for name in osm_philadelphia.FILES:
-        for f in city.osm(data_dir, osm_philadelphia.SOURCE_ID, name):
+    for part in spread(lambda n: list(city.osm(data_dir, osm_philadelphia.SOURCE_ID, osm_philadelphia.FILES[n])), len(osm_philadelphia.FILES)):
+        for f in part:
             key = (f.id, f.shape.geom_type)
             if key not in seen:
                 seen.add(key)
@@ -90,8 +97,13 @@ def _philadelphia(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet
     others = [p for p in lakes if not p.within(river.buffer(5))]
     water = waters.waters(features, geography, river, others)
     first = water.before(water.years[0])
-    ground.write_land(folder / "land.webp", [river, *others], [s for s, _ in green], fields)
-    earlier = shores.write(folder, water)
+
+    def water_drawn() -> list[dict]:
+        ground.write_land(folder / "land.webp", [river, *others], [s for s, _ in green], fields)
+        return shores.write(folder, water)
+
+    # The pictures of the water, and later the trees and the ground's cover, need nothing from the steps beside them.
+    earlier = aside(water_drawn)
 
     heights = washington_waters.floored(ground_3dep.heights(data_dir, usgs_3dep_philadelphia), tidal)
     *_, floors = landmarks.landmarks(entries, features, heights)
@@ -122,18 +134,20 @@ def _philadelphia(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet
     country = [*fabric.villages(geography, first.union(roadway)), *quarters.farms(first, town, FARMS)]
     before = landmarks.replaced(landmarks.cleared(country, [*taken, *squares, *strips]), [*old, *standing])
     houses = [*standing, *old, *before, *sheds]
-    ground.write_cover(folder / "cover.webp", washington.paving(houses, DENSE), squares, later=1650, gaps=GAPS)
+    cover = aside(lambda: ground.write_cover(folder / "cover.webp", washington.paving(houses, DENSE), squares, later=1650, gaps=GAPS))
+    avenues = [(place.line(a["points"]), place.year(a["from"])) for a in geography["avenues"]]
+    wood = aside(lambda: trees.plant(green, avenues, geography, shapely.union_all([first, *others]), houses + city.taken_land([*taken, *squares])))
 
     starts = np.array([b.start for b in standing])
     built = cKDTree(shapely.get_coordinates(shapely.centroid([b.shape for b in standing])))
     old_town = shapely.prepared.prep(shapely.union_all([place.area(a) for g in geography["growth"] if place.year(g["year"]) <= 1800 for a in g["areas"]]))
     roads = today.ways(features, old_town, built, starts, rail_from=RAILWAYS, old_from=1790, motorways_from=MOTORWAYS, water=river.buffer(-3), tolerance=2.4, earliest=1800)
-    avenues = [(place.line(a["points"]), place.year(a["from"])) for a in geography["avenues"]]
-    planted, stands = trees.plant(green, avenues, geography, shapely.union_all([first, *others]), houses + city.taken_land([*taken, *squares]))
+    planted, stands = wood()
+    cover()
     tiles = write(folder / "tiles", houses, planted, heights, stands)
 
     parts = {
-        "names": NAMES, "sea": False, "tide": washington_waters.TIDE, "shores": earlier, "tiles": tiles, "landmarks": marks, "lines": lines,
+        "names": NAMES, "sea": False, "tide": washington_waters.TIDE, "shores": earlier(), "tiles": tiles, "landmarks": marks, "lines": lines,
         "ways": [*city.streets(geography["streets"], first), *wharves.yards(geography["yards"]), *roads], "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]

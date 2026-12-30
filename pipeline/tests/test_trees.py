@@ -67,6 +67,23 @@ def test_closed_woods_fill_a_forest_but_not_its_water_or_houses(tmp_path):
     assert kinds == {TREES["spruce"], TREES["scots"], TREES["birch"]}
 
 
+def test_loose_woods_have_no_rows():
+    forest = shapely.box(0, 0, 2000, 2000)
+
+    def stands(loose: bool) -> np.ndarray:
+        woods = trees.Woods(spacing=250, loose=loose)
+        woods.close(trees.Planting(shapely.Polygon(), [], seed=3), forest, {"round": 1.0}, -1000, 1700)
+        return woods.stands()
+
+    rows, loose = stands(False), stands(True)
+    assert len(set(rows[:, 5])) == 1 and len(set(rows[:, 0])) < 40
+    # Every stand lies in a line of its own and has a side of its own.
+    assert len(set(loose[:, 0])) > 0.9 * len(loose) and loose[:, 5].min() < 50 < 75 < loose[:, 5].max()
+    standing = np.array([trees.trees_at(x, y, i, side) for x, y, _, _, mask, side, *_ in loose for i in range(16) if int(mask) >> i & 1])
+    assert shapely.contains_xy(forest, standing[:, 0], standing[:, 1]).all()
+    assert len(standing) == pytest.approx(forest.area / 250 * 6 / 7, rel=0.07)
+
+
 def test_a_tile_with_stands_stores_them_after_its_trees(tmp_path):
     class Flat:
         def at(self, x, y):
