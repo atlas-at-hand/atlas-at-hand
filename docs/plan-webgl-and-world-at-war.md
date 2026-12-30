@@ -1871,9 +1871,9 @@ The city that William Penn planned between the Delaware and the Schuylkill, with
 - **Years from the census:** the American Community Survey says how many homes of each block group are from each decade (`importers/acs_housing_age.py`), and `derivations/philadelphia/modern.py` shares these out among the buildings. It works for any city of the United States. All homes from before 1940 are one group, and the city's growth gives their year.
 - **The city's own data is left out.** Its licence reserves all rights. With an open one, the outlines, heights and years of building would replace most of these estimates.
 - **Known flaws:** the ground is today's in every age, so the bluff at the Delaware is lower than it was. Creeks are drawn wider than they were. Streets that are gone are missing, such as the small ones under Independence Mall. Large halls of today stand in the port and at the Navy Yard a few decades too early or too late.
-- **Shared code:** `rowhouse` is a new style of house, at the end of both lists. `washington/waters.py` can take other rivers, `washington/fabric.py` another rule for paved ground, and `new_york/ground_3dep.py` another source. Both cities stay as they were.
+- **Shared code:** `rowhouse` is a new style of house, at the end of both lists. `washington/waters.py` can take other rivers, `washington/fabric.py` another rule for paved ground, and `new_york/ground_3dep.py` another source. `Woods` in `city/trees.py` can place its stands loosely, and `aside` in `mexico_city/work.py` runs a step beside the others. Other cities stay as they were.
 - **Speed** on the build machine while the map turns over the middle of the city today: 60 frames a second in a window of 1400 by 900 (2.3 ms and 3.1 million triangles) and in the size of a phone (2 ms and 2.9 million). It has not been measured on a real phone.
-- **Size:** 20 MB on disk for all dates. Deriving takes 8 minutes with 8 workers while other cities build beside it, which is more than the 5 that the skill asks for.
+- **Size:** 20 MB on disk for all dates. Deriving takes 6 to 6.5 minutes with 8 workers while other cities build beside it, which is more than the 5 that the skill asks for. A third of that goes to today's 508,000 outlines, from their years to their joined rows.
 
 ## Not decided here
 
