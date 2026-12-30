@@ -5,7 +5,7 @@ kind: event
 city: delhi
 streets: true
 passages:
-  - [[77.25200, 28.66450], [77.24420, 28.66300]]
+  - [[77.25138, 28.66281], [77.24442, 28.66227], [77.24375, 28.66250]]
 war: indian-rebellion-of-1857
 step: 4
 summary: >-
@@ -24,7 +24,7 @@ sides:
   - {id: fire, name: Fire, ink: orange}
 
 places:
-  - {name: Bridge of boats, at: [77.24420, 28.66300], text: "The road from Meerut comes over the Yamuna on it."}
+  - {name: Bridge of boats, at: [77.24740, 28.66250], text: "The road from Meerut comes over the Yamuna on it."}
   - {name: The Magazine, at: [77.23250, 28.66400], text: "The Company’s store of guns and powder. The 3D city does not have it, and its place here is estimated."}
   - {name: Diwan-i-Khas, at: [77.24358, 28.65647], text: "The hall in which the emperor receives people, and in which he will be tried."}
   - {name: Police station, at: [77.23190, 28.65630], text: "The kotwali in Chandni Chowk, beside the Golden Mosque."}
@@ -34,14 +34,6 @@ places:
   - {name: Khooni Darwaza, at: [77.24102, 28.63599], text: "An old gate south of the city. Tradition says that the princes were shot here."}
 
 units:
-  - id: bridge
-    side: city
-    name: The bridge of boats
-    named: false
-    type: floats
-    track:
-      - {t: 1857-05-11T06:30, at: [77.24810, 28.66375], facing: 170, frontage_m: 700, note: "Planks lie over a row of boats. The road from Meerut comes over them."}
-      - {t: 1857-09-21T12:00, at: [77.24810, 28.66375], facing: 170, frontage_m: 700}
   - id: waiting
     side: city
     name: People who wait for the emperor
@@ -76,8 +68,8 @@ units:
     name: Troopers from Meerut
     type: cavalry
     track:
-      - {t: 1857-05-11T06:45, at: [77.25200, 28.66450], frontage_m: 12, depth_m: 60, state: moving, note: "Riders of the 3rd Light Cavalry have come through the night from Meerut, about 60 km away."}
-      - {t: 1857-05-11T07:10, at: [77.24420, 28.66300], frontage_m: 6, depth_m: 60, state: moving, note: "They cross the bridge of boats. The toll-collector has been killed and his house set on fire."}
+      - {t: 1857-05-11T06:45, at: [77.25138, 28.66281], frontage_m: 12, depth_m: 60, state: moving, note: "Riders of the 3rd Light Cavalry have come through the night from Meerut, about 60 km away."}
+      - {t: 1857-05-11T07:10, at: [77.24442, 28.66227], frontage_m: 6, depth_m: 60, state: moving, note: "They cross the bridge of boats. The toll-collector has been killed and his house set on fire."}
       - {t: 1857-05-11T07:35, at: [77.24432, 28.65642], frontage_m: 30, depth_m: 8, note: "They stand below the windows of the palace and call to the emperor."}
       - {t: 1857-05-11T08:00, at: [77.24432, 28.65642], frontage_m: 30, depth_m: 8, state: moving, note: "The gate below the palace stays shut. They ride south along the river to try another."}
       - {t: 1857-05-11T08:25, at: [77.24560, 28.64950], frontage_m: 12, depth_m: 40, note: "At the Rajghat Gate people let them in."}
@@ -90,7 +82,7 @@ units:
     name: Infantry from Meerut
     type: infantry
     track:
-      - {t: 1857-05-11T09:00, at: [77.25200, 28.66450], frontage_m: 10, depth_m: 120, state: moving, note: "The main body reaches the bridge about two hours after the first riders, a witness will tell the court."}
+      - {t: 1857-05-11T09:00, at: [77.25138, 28.66281], frontage_m: 10, depth_m: 120, state: moving, note: "The main body reaches the bridge about two hours after the first riders, a witness will tell the court."}
       - {t: 1857-05-11T09:25, at: [77.23950, 28.66260], frontage_m: 10, depth_m: 90, state: moving}
       - {t: 1857-05-11T09:50, at: [77.23820, 28.65560], frontage_m: 30, depth_m: 40}
       - {t: 1857-05-11T13:00, at: [77.23820, 28.65560], frontage_m: 30, depth_m: 40, state: moving}
@@ -183,7 +175,7 @@ units:
     type: infantry
     commander: bakht-khan
     track:
-      - {t: 1857-07-02T07:00, at: [77.25200, 28.66450], frontage_m: 8, depth_m: 150, state: moving, note: "Four regiments of foot, 700 riders, guns and 14 elephants come over the bridge."}
+      - {t: 1857-07-02T07:00, at: [77.25138, 28.66281], frontage_m: 8, depth_m: 150, state: moving, note: "Four regiments of foot, 700 riders, guns and 14 elephants come over the bridge."}
       - {t: 1857-07-02T08:00, at: [77.24200, 28.64200], frontage_m: 40, depth_m: 40}
       - {t: 1857-07-02T09:55, at: [77.24200, 28.64200], frontage_m: 40, depth_m: 40}
       - {t: 1857-07-02T10:00, at: [77.24250, 28.63950], frontage_m: 120, depth_m: 60, note: "They camp outside the Delhi Gate."}
@@ -730,7 +722,7 @@ notes:
   - "Voices of Delhi: Zahir Dehlvi’s memories, written in old age and read here in excerpts from Rana Safvi’s translation. The accounts of Mainodin Hassan Khan and Munshi Jiwan Lal, translated by Charles Metcalfe. The petitions and orders of the court, in the record of the trial. Ghalib is quoted through others."
   - "Voices of the British: Vibart, Griffiths, Roberts, Hodson and MacDowell. They wrote for readers at home, and most of them hated the men they fought."
   - "The hours of 11 May are put together from witnesses who seldom agree. All other hours are estimates, save those that the text gives."
-  - "Ways are the shortest ones between the places that the sources name. The numbers of figures and the lines of the troops are estimates, and so are the exact places of private houses."
+  - "Ways are the shortest ones between the places that the sources name. The numbers of figures and the lines of the troops are estimates."
   - "The houses of Zahir Dehlvi, Jiwan Lal, Ghalib and Baqir stand where their quarter was, or where it is likely. The exact places are not known here."
   - "The 3D city lacks the Magazine, the police station and Hindu Rao’s house."
 sources:
