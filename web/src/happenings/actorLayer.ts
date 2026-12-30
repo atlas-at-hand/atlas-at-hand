@@ -6,7 +6,7 @@ import { metresPerPixel, pixelRatio, type Place, projector, type View } from '..
 import { t } from '../i18n';
 import { INKS } from '../wars/looks';
 import { drawFire, drawFloats } from './fireAndFloats';
-import { goesFar, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
+import { goesFar, guesses, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 
 type Spot = { x: number; y: number };
@@ -193,7 +193,7 @@ export class ActorLayer {
     return { unit, standing, spot, right: towards(standing.facing + 90), ahead: towards(standing.facing), half, ink: this.ink(standing.side) };
   }
 
-  /** The whole way of each ship or coach: a line behind it, and dots ahead. */
+  /** The whole way of each ship or coach: a line behind it, and dots ahead. Hypothetical voyages may be many: one still to come is not shown, and one that is over is pale. */
   private voyage(units: Iterable<Unit>, spotOf: (at: readonly [number, number]) => Spot | null, perPixel: number): void {
     const { context } = this;
     const { minute } = this.player;
@@ -201,13 +201,15 @@ export class ActorLayer {
       if (!this.ways.has(unit.id)) this.ways.set(unit.id, wayOf(unit.track));
       const way = this.ways.get(unit.id)!;
       const now = unitAt(unit, minute);
+      const pale = this.player.happening.hypothetical === true && now === null;
+      if (pale && way[0]!.m > minute) continue;
       const here = now ? [spotOf(now.at)] : [];
       const behind = way.filter(({ m }) => m <= minute);
       const ahead = way.filter(({ m }) => m > minute).flatMap(({ at, gone }) => (gone ? [spotOf(at), null] : [spotOf(at)]));
       // Stretches that somebody told of, and dashed ones that nobody did.
       const passed: { spots: (Spot | null)[]; dash: number[] }[] = [];
       behind.forEach(({ at, sure, gone }) => {
-        const dash = this.player.happening.streets === true && !sure ? DASHES : SOLID;
+        const dash = guesses(this.player.happening) && !sure ? DASHES : SOLID;
         const spot = spotOf(at);
         const last = passed.at(-1);
         last?.spots.push(spot);
@@ -222,7 +224,7 @@ export class ActorLayer {
         ...passed.map(({ spots, dash }) => [spots, edge, 0.75, 4.6, dash] as const), ...passed.map(({ spots, dash }) => [spots, ink, 1, 2.4, dash] as const),
       ]) {
         context.strokeStyle = colour;
-        context.globalAlpha = alpha;
+        context.globalAlpha = pale ? alpha * 0.4 : alpha;
         context.lineWidth = wide;
         context.setLineDash([...dash]);
         context.beginPath();
@@ -272,7 +274,7 @@ export class ActorLayer {
       return place ? spotOf(place) : null;
     });
     // A route that nobody told of is dashed.
-    const guessed = [from, ...turnsOf(track).filter((m) => m > from && m < minute)].map((m) => this.player.happening.streets === true && track[pointAt(track, m)]?.sure !== true);
+    const guessed = [from, ...turnsOf(track).filter((m) => m > from && m < minute)].map((m) => guesses(this.player.happening) && track[pointAt(track, m)]?.sure !== true);
     // Between houses a line needs a light edge to be seen.
     for (const [colour, more, strong] of [...(edge === null ? [] : [[edge, 2.4, 0.75] as const]), [ink, 0, edge === null ? 0.5 : 1] as const]) {
       context.strokeStyle = colour;

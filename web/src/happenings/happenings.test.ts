@@ -157,6 +157,7 @@ it('writes days as the calendar of their time had them', () => {
   expect(formatDay({ year: 1066, month: 10, day: 14 })).toBe('14 October 1066');
   expect(formatTime(happening, 700)).toBe('15 March 44 BCE, 11:40');
   expect(formatTime({ ...happening, clock: false }, 1500)).toBe('16 March 44 BCE');
+  expect(formatTime({ ...happening, clock: false, days: false }, 1500)).toBe('c. 44 BCE');
 });
 
 it('draws a voyage in short steps, also over the date line', () => {
