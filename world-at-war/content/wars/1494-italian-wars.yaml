@@ -51,7 +51,7 @@ sides:
 notes:
   - Dates are Julian, as usual for the period; the Gregorian calendar came into use only in 1582. Numbers of soldiers and dead come from chroniclers and are often uncertain.
   - Historians divide the wars differently. A common scheme is the Italian War of 1494–1495, the war of 1499–1504, the War of the League of Cambrai (1508–1516), the war of 1521–1526, the War of the League of Cognac (1526–1530) and the wars of 1536–1538, 1542–1546 and 1551–1559. Alliances changed often, so a state shown as an ally of France in one step may be its enemy in the next.
-  - Related wars have their own entries, among them the Swabian War of 1499, Flodden (the Anglo-Scottish War of 1513), the Guelders Wars and the Princes’ Revolt of 1552, in which France took Metz. Charles V’s expeditions against Tunis (1535) and Algiers (1541) are not told here.
+  - Related wars have their own entries, among them the Swabian War of 1499, Flodden (the Anglo-Scottish War of 1513), the Guelders Wars and the Princes’ Revolt of 1552, in which France took Metz, and Charles V’s expeditions against Tunis (1535) and Algiers (1541).
 sources:
   - title: Italian Wars (Wikipedia)
     url: https://en.wikipedia.org/wiki/Italian_Wars
@@ -101,6 +101,10 @@ sources:
     url: https://blog.nationalmuseum.ch/en/2022/09/the-siege-of-dijon-1513/
   - title: "The campaign and battle of Pavia (Battaglia di Pavia)"
     url: https://www.battaglia-pavia.it/the-history
+  - title: Siege of Nice (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Nice
+  - title: Andrea Doria (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Andrea_Doria
 steps:
   - title: Charles VIII and Fornovo
     date: 1494–1496
@@ -640,6 +644,7 @@ steps:
     when: "1526-05-22"
     borders: "1530-08-12"
     countries: [it, fr, es, va, de]
+    commanders: [andrea-doria]
     body:
       - Within weeks of his release Francis joined Pope Clement VII, Venice, Florence and Francesco Sforza in the League of Cognac (22 May 1526). German landsknechts under Georg von Frundsberg crossed the Alps and joined Bourbon’s Spaniards, and in the spring of 1527 this army, unpaid for months, marched south. On 6 May it stormed the walls of Rome; Bourbon was shot dead on the ladders. For months the soldiers, many of them Lutherans, killed, tortured and plundered, while the pope held out in Castel Sant’Angelo; most of the Swiss Guard died defending him. Rome’s population fell from about 55,000 to perhaps 10,000 through killing, flight, famine and plague.
       - Florence drove out the Medici and restored its republic. A French army under Lautrec besieged Naples in 1528, but the Genoese admiral Andrea Doria, whose galleys were blockading the city, went over to Charles V that summer; plague swept the French camp, Lautrec died in August and his army surrendered. Doria made Genoa an independent republic allied with Spain. After another French defeat at Landriano (21 June 1529), Francis made peace at Cambrai on 3 August. This Ladies’ Peace, negotiated by his mother and Charles’s aunt, gave up his claims in Italy.
@@ -704,21 +709,17 @@ steps:
         label: Prince of Orange, 1529
         phase: 3
         via: [[12.39, 43.11], [11.88, 43.46], [11.32, 43.74]]
-  - title: Savoy, Provence and Ceresole
-    date: 1535–1546
+  - title: Savoy and Provence
+    date: 1535–1538
     when: "1535-11-01"
-    borders: "1544-09-18"
-    countries: [fr, it, es, gb, tr, de]
-    side_names:
-      ita: Savoyard success
+    borders: "1538-06-18"
+    countries: [fr, it, es]
+    commanders: [andrea-doria]
     body:
-      - When Francesco II Sforza died childless on 1 November 1535, Charles V kept Milan for his own family, and Francis I went to war again. In 1536 French troops overran Savoy and most of Piedmont, whose duke, Charles III, was the emperor’s ally; France held them for twenty-three years. In July Charles invaded Provence, but Marshal Montmorency stripped the country bare and waited in a fortified camp near Avignon. Hunger and dysentery wrecked the imperial army, which retreated in September. Pope Paul III brought the two rulers to a ten-year truce at Nice on 18 June 1538.
-      - War came again in 1542. Francis, now openly allied with the Ottoman sultan Suleiman, sent his son Henry to besiege Perpignan, without success, and in August 1543 a Franco-Ottoman fleet under Khair ad-Din Barbarossa bombarded and took the town of Nice, though its castle held out. The Ottoman fleet wintered at Toulon, whose inhabitants had been sent away. On 14 April 1544 the young Count of Enghien won a bloody victory over the Marquis del Vasto at Ceresole in Piedmont, but could not follow it up.
-      - That summer Charles V and Henry VIII invaded northern France. Charles took Saint-Dizier after a six-week siege and advanced towards Paris; Henry took Boulogne in September. On 18 September Charles and Francis made peace at Crépy, giving back their conquests, but England kept Boulogne until 1550. The French stayed in Piedmont, and in 1545 Pope Paul III made his son Pier Luigi Farnese duke of Parma and Piacenza.
+      - When Francesco II Sforza died childless on 1 November 1535, Charles V kept Milan for his own family, and Francis I went to war again. In 1536 French troops overran Savoy and most of Piedmont, whose duke, Charles III, was the emperor’s ally; France held them for twenty-three years. In July Charles invaded Provence, but Marshal Montmorency stripped the country bare and waited in a fortified camp near Avignon.
+      - Andrea Doria’s galleys followed the army along the coast and took towns as far as Marseille, which held out. Hunger and dysentery wrecked the imperial army, which retreated in September. Pope Paul III brought the two rulers to a ten-year truce at Nice on 18 June 1538.
     facts:
       - [Truce of Nice, 18 June 1538]
-      - [Battle of Ceresole, "14 April 1544, French victory"]
-      - [Peace of Crépy, 18 September 1544]
     markers:
       - kind: taken
         side: fr
@@ -732,6 +733,40 @@ steps:
         date: July–September 1536
         text: Montmorency waited here, between the Rhône and the Durance, while the imperial army starved in the stripped countryside.
         lonlat: [4.82, 43.92]
+    arrows:
+      - side: fr
+        label: French, 1536
+        phase: 1
+        via: [[5.45, 45.5], [5.92, 45.57], [6.95, 45.25], [7.65, 45.08]]
+      - side: sp
+        label: Charles V, 1536
+        phase: 2
+        via: [[7.3, 43.75], [6.75, 43.45], [6.06, 43.4], [5.45, 43.53]]
+      - side: sp
+        label: Doria’s galleys
+        phase: 2
+        via: [[8.85, 44.35], [8.1, 43.8], [7.3, 43.5], [6.3, 42.95], [5.45, 43.2]]
+    areas:
+      - style: occupied
+        side: fr
+        label: Savoy and Piedmont, held by France from 1536
+        atoms: [FR-73, FR-74, FR-01, IT-TO, IT-CN]
+  - title: Nice, Ceresole and Boulogne
+    date: 1542–1546
+    when: "1543-08-06"
+    borders: "1544-09-18"
+    countries: [fr, it, es, gb, tr, de]
+    commanders: [hayreddin-barbarossa, andrea-doria]
+    side_names:
+      ita: Savoyard success
+    body:
+      - War came again in 1542. Francis, now openly allied with the Ottoman sultan Suleiman, sent his son Henry to besiege Perpignan, without success. In August 1543 the Ottoman fleet under Khair ad-Din (Hayreddin) Barbarossa and a French one attacked Nice, which belonged to the Duke of Savoy. The town gave in on 22 August, but its castle held out. Barbarossa asked the French whether they were sailors, to fill their casks with wine instead of powder. He sailed off in September, just before Andrea Doria landed a relief army at Villefranche. The town was burned, and each ally blamed the other. The Ottoman fleet wintered at Toulon, whose inhabitants had been sent away.
+      - On 14 April 1544 the young Count of Enghien won a bloody victory over the Marquis del Vasto at Ceresole in Piedmont, but could not follow it up. That summer Charles V and Henry VIII invaded northern France. Charles took Saint-Dizier after a six-week siege and advanced towards Paris; Henry took Boulogne in September. On 18 September Charles and Francis made peace at Crépy, giving back their conquests, but England kept Boulogne until 1550. The French stayed in Piedmont, and in 1545 Pope Paul III made his son Pier Luigi Farnese duke of Parma and Piacenza.
+    facts:
+      - [Siege of Nice, "6 August – early September 1543"]
+      - [Battle of Ceresole, "14 April 1544, French victory"]
+      - [Peace of Crépy, 18 September 1544]
+    markers:
       - kind: held
         side: sp
         name: Perpignan
@@ -769,24 +804,20 @@ steps:
         lonlat: [1.61, 50.73]
     arrows:
       - side: fr
-        label: French, 1536
-        phase: 1
-        via: [[5.45, 45.5], [5.92, 45.57], [6.95, 45.25], [7.65, 45.08]]
-      - side: sp
-        label: Charles V, 1536
-        phase: 2
-        via: [[7.3, 43.75], [6.75, 43.45], [6.06, 43.4], [5.45, 43.53]]
-      - side: fr
         label: Barbarossa and the French fleet
-        phase: 3
+        phase: 1
         via: [[5.4, 43.25], [6.4, 43.3], [7.25, 43.66]]
       - side: sp
+        label: Andrea Doria
+        phase: 2
+        via: [[8.85, 44.35], [8.1, 43.85], [7.33, 43.68]]
+      - side: sp
         label: Charles V, 1544
-        phase: 4
+        phase: 3
         via: [[6.17, 49.12], [5.2, 48.7], [4.4, 48.95], [3.4, 49.05]]
       - side: eng
         label: Henry VIII
-        phase: 4
+        phase: 3
         via: [[1.86, 50.95], [1.72, 50.83], [1.62, 50.75]]
     areas:
       - style: occupied
@@ -798,10 +829,11 @@ steps:
     when: "1551"
     borders: "1557-07-03"
     countries: [it, fr, es, va, tr]
+    commanders: [andrea-doria]
     side_names:
       sp: Spanish, imperial and Florentine success
     body:
-      - Henry II, who succeeded Francis I in 1547, renewed the war in 1551 in support of Ottavio Farnese, Duke of Parma, and in 1552 he allied with the German Protestant princes and occupied Metz, Toul and Verdun. In July 1552 the people of Siena rose against their Spanish garrison and, with French help, drove it out. In 1553 a French army, carried by the Ottoman fleet, invaded Corsica, which belonged to Genoa, and took most of the island.
+      - Henry II, who succeeded Francis I in 1547, renewed the war in 1551 in support of Ottavio Farnese, Duke of Parma, and in 1552 he allied with the German Protestant princes and occupied Metz, Toul and Verdun. In July 1552 the people of Siena rose against their Spanish garrison and, with French help, drove it out. In 1553 a French army, carried by the Ottoman fleet, invaded Corsica, which belonged to Genoa, and took most of the island. Andrea Doria, nearly eighty-seven years old, went over with the Genoese fleet, won back San Fiorenzo and stayed in the war there until 1555.
       - Cosimo I de’ Medici, Duke of Florence, joined Charles V against Siena. On 2 August 1554 his army under Gian Giacomo Medici, Marquis of Marignano, routed the Franco-Sienese army of the Florentine exile Piero Strozzi at Marciano in the Val di Chiana. Siena was besieged and starved; much of its countryside was laid waste, and many of its poor were driven out of the city to die between the lines. It surrendered on 17 April 1555, though republicans and French troops held out at Montalcino until 1559. In 1557 Charles’s son Philip II gave Siena to Cosimo as a fief, keeping its coastal fortresses for Spain.
       - Charles V gave up his thrones in 1555–1556, leaving Spain, Italy and the Netherlands to Philip and the Empire to his brother Ferdinand. A truce agreed at Vaucelles in February 1556 was broken when Pope Paul IV, a Neapolitan bitterly hostile to Spain, called in the French. The Duke of Alba invaded the Papal States from Naples, and a French army under the Duke of Guise marched south in 1557 but failed before Civitella del Tronto. After the French defeat at Saint-Quentin Guise was recalled, and in September 1557 Paul IV made peace with Alba.
     facts:
