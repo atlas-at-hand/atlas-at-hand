@@ -37,7 +37,7 @@ ATTRIBUTION = (
     "EMODnet Bathymetry Consortium, ETOPO 2022 (NOAA), Stadt Wien – data.wien.gv.at (CC BY 4.0), © Natural England (OGL v3.0) and the US National Park Service"
 )
 # Roads and waters bend, and are drawn as smooth curves through their points.
-SMOOTH = {"road", "track", "railway", "stream", "river", "ditch"}
+SMOOTH = {"road", "track", "railway", "stream", "river", "frozen-river", "ditch"}
 
 
 def _metres(points: object, center: tuple[float, float]) -> np.ndarray:
