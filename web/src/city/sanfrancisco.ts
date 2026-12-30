@@ -13,7 +13,7 @@ type Ring = readonly (readonly [number, number])[];
 const square = (side: number): Ring => [[-side / 2, -side / 2], [side / 2, -side / 2], [side / 2, side / 2], [-side / 2, side / 2]];
 
 /** Sailing ships at anchor or laid up, one at each point of the path. They lie as the wind and the crowd left them, so each has its own size and turn. */
-export function fleet(out: Solids, { path, depth, heading = 60, spread = 40, bare }: Of<'fleet'>): void {
+export function fleet(out: Solids, { path, depth, heading = 60, spread = 40, bare, yachts }: Of<'fleet'>): void {
   path.forEach(([x, y], i) => {
     // Numbers between 0 and 1 that look like chance but are the same in every drawing.
     const chance = (k: number): number => {
@@ -22,9 +22,20 @@ export function fleet(out: Solids, { path, depth, heading = 60, spread = 40, bar
     };
     const long = depth * (0.75 + chance(1) * 0.45);
     const back = out.shift(x, y, 0, heading + (chance(2) - 0.5) * 2 * spread);
-    ship(out, { kind: 'ship', width: long * 0.24, depth: long, height: long * (bare ? 0.75 : 0.95), masts: chance(3) < 0.35 ? 2 : 3 });
+    if (yachts) yacht(out, long, chance(3) < 0.7);
+    else ship(out, { kind: 'ship', width: long * 0.24, depth: long, height: long * (bare ? 0.75 : 0.95), masts: chance(3) < 0.35 ? 2 : 3 });
     back();
   });
+}
+
+/** A white boat of today, `long` metres, under one bare mast or with only a cabin. */
+function yacht(out: Solids, long: number, mast: boolean): void {
+  const hull: Surface = { material: MATERIAL.plain, colour: [236, 237, 234] };
+  const glass: Surface = { material: MATERIAL.plain, colour: [70, 86, 98] };
+  const [half, high] = [long * 0.15, long * 0.1];
+  out.prism([[-half * 0.8, -long / 2], [half * 0.8, -long / 2], [half, long * 0.05], [half * 0.55, long * 0.32], [0, long / 2], [-half * 0.55, long * 0.32], [-half, long * 0.05]], -0.5, high, hull);
+  out.box(0, -long * 0.08, half * 1.1, long * 0.36, high, high * 1.9, glass, hull);
+  if (mast) out.box(0, long * 0.08, 0.22, 0.22, high, long * 1.15, hull).box(0, -long * 0.12, 0.3, long * 0.4, high * 2.4, high * 2.7, { material: MATERIAL.plain, colour: [62, 84, 118] });
 }
 
 /** The colours of the seven houses, from the corner down the hill. */

@@ -653,6 +653,11 @@ AMARNA = City("amarna", 27.6840, 30.8800, first=-1999, base=50.0, fine=(1900.0, 
 # corner of Luxembourg on the rest. The river lies some 125 m up and the hills beside it reach 400 m. The story begins with the farms of the Treveri.
 TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
 
+# On the water of the Vieux-Port, so that the Greek town, Saint-Victor, the hill of the Garde, the Canebière and La Joliette lie on the
+# finer ground in the middle, and If, Frioul, L'Estaque, Mazargues, the Unité d'habitation and the first calanques on the rest. The
+# airport at Marignane and Aubagne lie beyond. The story begins with the Greeks, about 600 BCE.
+MARSEILLE = City("marseille", 43.2950, 5.3760, first=-599)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

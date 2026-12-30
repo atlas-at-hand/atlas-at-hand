@@ -1748,6 +1748,17 @@ The town on the Mosel from the farms of the Treveri to today in 36 stages: the b
 - **Speed** on the Linux workstation with many builds running beside it, while the map turns over the town: 60 frames a second in 350, 1700 and 2024, both in a window of 1,600 by 1,000 at double sharpness (6 to 7 ms and 4 to 4.5 million triangles) and in one the size of a phone (6 ms and about 3 million). It has not been measured on a real phone.
 - **Size:** 12 MB on disk for all dates. Deriving takes 4 to 6 minutes on the same busy machine.
 
+## The city of Marseille (2026-12-30)
+
+The harbour town from the Greeks of about 600 BCE to today in 31 stages: the wall around three hills, Pytheas, the siege of 49 BCE, the Roman quays, the harbour that filled with mud, bishops and monks, the plague of 588, the sack of 739, Saint-Victor, the lower and the upper town, the plague of 1347, the sack of 1423, the forts of Francis I and Louis XIV, the larger city of 1666, the galleys, the plague of 1720, the Revolution, La Joliette, Rue Impériale, the transporter bridge, the round-ups of January 1943 and the blowing up of the old quarter, the bombs and the liberation of 1944, the Unité d'habitation, 1962, the ancient harbour at the Bourse, and 2013 with Rue d'Aubagne.
+
+- **What is known:** 127 landmarks, most of what stands on its outline in OpenStreetMap. Today's houses are IGN's BD TOPO with their heights, and the ground is RGE ALTI. The ancient shore runs through the digs at Place Jules-Verne, Place Villeneuve-Bargemon and the Bourse.
+- **What is debated or not known, and said so in the texts:** where the temples of Artemis and Apollo stood, on which day Massilia gave up in 49 BCE, how many died in 1720 and on 27 May 1944, and how many people lived here at most dates before 1700.
+- **What is estimated:** the shore between the digs, the walls away from them, the coast north of the town before 1844 and the plan of the arsenal, both drawn without an old map, every house before today's, how full each quarter was, how many houses the sack of 1423 and the bombs of 1944 took, and the heights of what is gone.
+- **Known flaws:** the harbour has five ancient states and jumps from one to the next. The ground is today's at all times, though the old town was lower and the hill of the Carmes was cut through in 1862. The islands of If and Frioul have only their castle, forts, hospital and the houses of today.
+- **Shared code:** one new kind of landmark, `marseillais`, at the end of the lists, with eight forms.
+- **Size:** 10 MB on disk for all dates. Deriving took 7 minutes with many other builds beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

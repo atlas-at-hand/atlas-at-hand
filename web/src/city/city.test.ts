@@ -1150,6 +1150,21 @@ describe('shapes', () => {
     expect(highest({ ...fountain, statue: true })).toBeGreaterThan(6);
   });
 
+  it('builds the landmarks of Marseille to their heights, and half of the transporter bridge after 1944', () => {
+    const of = (form: Extract<Shape, { kind: 'marseillais' }>['form'], width: number, depth: number, height: number): Shape => ({ kind: 'marseillais', form, width, depth, height });
+    const bridge = of('transporter', 24, 239, 86.6);
+    expect(highest(bridge)).toBeCloseTo(86.6, 0);
+    const pieces = (look: Look) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 0, shape: bridge, phases: [{ from: 0, to: 1, look }] });
+      return out.count;
+    };
+    expect(pieces('ruin')).toBeLessThan(pieces('whole'));
+    for (const [form, width, depth, height] of [['garde', 17, 52, 65], ['major', 72, 142, 70], ['unite', 24, 137, 56], ['mucem', 72, 72, 19], ['longchamp', 76, 44, 34]] as const) {
+      expect(Math.abs(highest(of(form, width, depth, height)) - height)).toBeLessThan(12);
+    }
+  });
+
   it('builds the churches and the gate of Antioch, and what an earthquake leaves of a house', () => {
     const church: Shape = { kind: 'antiochene', form: 'octagon', width: 56, depth: 78, height: 44 };
     expect(highest(church)).toBeCloseTo(44, 0);

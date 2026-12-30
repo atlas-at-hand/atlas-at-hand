@@ -1,0 +1,650 @@
+# The landmarks of Marseille, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes, and marseille.ts
+# those made for this city). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of what
+# stands come from OpenStreetMap and most heights from its tags or from IGN's BD TOPO. What is gone is placed from the
+# articles, and by the harbour also from the plans in Hesnard, Bernardi and Maurel 2004. Heights and forms of what is gone are estimates unless the text gives them. The temples of Artemis and
+# of Apollo that Strabo names are missing on purpose, because nobody knows where they stood.
+
+# The Greek and Roman town
+- {id: gate-of-italy, name: Gate of Italy, at: [43.29786, 5.37453], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: gate, width: 34, depth: 11, height: 13, tower: 10.5}, phases: [[150 BCE, 740, whole], [1973, now, ruin]],
+   built: "about 150 BCE, of pink stone from La Couronne",
+   text: "The main gate of Massalia, where the road from Italy came in beside the horn of the harbour. Two square towers of some ten metres a side guard it. Their lowest courses came to light in 1967, when builders dug behind the Bourse, and stand in the garden there. The height is an estimate.",
+   wiki: "fr:Port antique de Marseille", also: ["fr:Marseille antique"]}
+- {id: shipyard, name: Shipyard on the beach, at: [43.29709, 5.36976], turn: 170, rank: 3, evidence: excavated,
+   shape: {kind: barn, width: 30, depth: 16, height: 6, count: 2}, phases: [[380 BCE, 250 BCE, whole]],
+   built: "in the 4th century BCE",
+   text: "Shipwrights work on the sand here. Diggers found their slips, scraps of wood and pitch under Place Jules-Verne and Place Villeneuve-Bargemon. The sheds drawn are an estimate.",
+   wiki: "fr:Port antique de Marseille", also: ["fr:Marseille antique"]}
+- {id: ship-sheds, name: Ship sheds, at: [43.29709, 5.37071], turn: 170, rank: 2, evidence: excavated,
+   shape: {kind: sheds, width: 78, depth: 42, height: 9, count: 9}, phases: [[245 BCE, 40 BCE, whole]],
+   built: "in the 3rd century BCE",
+   text: "Long roofs under which the warships of Massalia lie drawn out of the water. Remains of them were found under Place Villeneuve-Bargemon. The number of roofs is an estimate.",
+   wiki: "fr:Port antique de Marseille", also: ["fr:Marseille antique"]}
+- {id: slipways, name: Slipways at Place Jules-Verne, at: [43.29676, 5.36908], turn: 165, rank: 3, evidence: excavated,
+   shape: {kind: sheds, width: 70, depth: 34, height: 7, count: 7}, phases: [[245 BCE, 30 BCE, whole]],
+   built: "in the 3rd century BCE",
+   text: "Slopes up which ships are hauled for repair. Digs in the 1990s found them, and beside them the wrecks of Greek boats of the 6th century BCE. The roofs are an estimate.",
+   wiki: "fr:Port antique de Marseille", also: ["fr:Musée d'histoire de Marseille"]}
+- {id: greek-ships, name: Ships of Massalia, at: [43.29527, 5.36908], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: liburna, length: 32, count: 8, spacing: 22}, phases: [[350 BCE, 49 BCE, whole]],
+   built: "from the 4th century BCE on",
+   text: "Warships with rams, rowed by free citizens and hired men. Massalia helps Rome with its fleet against Carthage. In the sea battle of 27 June 49 BCE it loses nine of its 17 ships to Caesar's. The number at anchor is a guess.",
+   wiki: "fr:Siège de Marseille (49 av. J.-C.)", also: ["fr:Marseille antique"]}
+- {id: siege-works, name: Siege works of Trebonius, at: [43.29909, 5.37516], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: tower, side: 9.5, height: 18}, phases: [[49 BCE, 48 BCE, whole]],
+   built: "in the summer of 49 BCE",
+   text: "Caesar's general Trebonius has a tower of brick built close to the wall, whose floors protect the men as they add the next. From it they dig under a tower of the city. Its place is not known, and the one drawn here is a guess.",
+   wiki: "fr:Siège de Marseille (49 av. J.-C.)"}
+- {id: ships-of-brutus, name: Ships of Decimus Brutus, at: [43.28168, 5.32016], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: liburna, length: 32, count: 6, spacing: 24}, phases: [[49 BCE, 48 BCE, whole]],
+   built: "at Arles, in 30 days",
+   text: "Caesar has twelve warships built at Arles in a month. Under Decimus Brutus they lie off the island of Ratonneau, watch the harbour and beat the fleet of Massalia twice. Half of them are drawn, at a guessed place.",
+   wiki: "fr:Siège de Marseille (49 av. J.-C.)"}
+- {id: quarry, name: Greek quarry of the Corderie, at: [43.28991, 5.36771], turn: 340, rank: 2, evidence: excavated,
+   shape: {kind: basin, width: 60, depth: 34, height: 2.5, dry: true}, phases: [[580 BCE, 150, whole], [2017, now, whole, {kind: basin, width: 32, depth: 20, height: 2.5, dry: true}]],
+   built: "worked from the early 6th century BCE",
+   text: "Stone for the first Greek buildings was cut here, on the shore across from the town. Blocks, drums of columns and coffins were left half cut. It was found in 2017, before flats were built. After protests a part of it was kept, and it is a listed monument since 2018.",
+   wiki: "fr:Site archéologique de la carrière antique grecque de la Corderie à Marseille (France)"}
+- {id: funeral-terraces, name: Tombs by the road to Italy, at: [43.29817, 5.37511], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: platform, width: 30, depth: 10, height: 2.2, colour: stone}, phases: [[350 BCE, 100 BCE, whole], [1973, now, whole, {kind: platform, width: 22, depth: 9, height: 1.4, colour: stone}]],
+   built: "in the 4th century BCE",
+   text: "Families bury the ashes of their dead on walled terraces beside the road, just outside the gate. One terrace has a low frieze of carved stone. Two stood here, and one of them was lost after the dig.",
+   wiki: "fr:Port antique de Marseille"}
+- {id: fresh-water-basin, name: Basin of fresh water, at: [43.29764, 5.37544], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: basin, width: 15, depth: 15, height: 1.6}, phases: [[110, 420, whole], [1973, now, whole, {kind: basin, width: 15, depth: 15, height: 1.6, dry: true}]],
+   built: "in the early 2nd century",
+   text: "A square basin of large blocks beside the horn of the harbour. Spring water came to it in a covered channel. Ships filled their jars here, and a wheel probably lifted the water.",
+   wiki: "fr:Port antique de Marseille"}
+- {id: bourse-wreck, name: Wreck in the horn of the harbour, at: [43.29714, 5.37491], turn: 20, rank: 3, evidence: excavated,
+   shape: {kind: ship, width: 8, depth: 23, height: 18, masts: 1}, phases: [[150, 205, whole]],
+   built: "about 23 metres long, often mended",
+   text: "A merchant ship that was badly damaged and sunk on purpose at the back of the harbour, late in the 2nd century, where the water had grown too shallow for use. It was found in 1974 and lies in the Museum of the History of Marseille, next to its place.",
+   wiki: "fr:Musée d'histoire de Marseille", also: ["fr:Port antique de Marseille"]}
+- {id: forum, name: Agora and forum, at: [43.29741, 5.3656], turn: 200, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 66, depth: 44, height: 6.5, porch: 6, ground: paving, stone: true}, phases: [[400 BCE, 480, whole]],
+   built: "paved anew under Augustus",
+   text: "The square of the Greek and then of the Roman town, on the saddle between two hills. Slabs of its Roman paving were found below Place de Lenche. Its size and its porches are estimates.",
+   wiki: "fr:Marseille antique"}
+- {id: saint-sauveur-vaults, name: Vaults of Saint-Sauveur, at: [43.2977, 5.36569], turn: 200, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 41, depth: 14, height: 6, face: arches}, phases: [[100 BCE, 480, whole]],
+   built: "in Greek or Roman times",
+   text: "Seven rooms of pink stone with a vaulted passage around them on three sides held up the terrace over the square. Some call them a granary, some an arsenal, and others a fountain. They survived under a convent until 1943, when the old quarter was blown up, and what is left is closed.",
+   wiki: "fr:Caves Saint-Sauveur", also: ["fr:Marseille antique"]}
+- {id: theatre, name: Roman theatre, at: [43.29644, 5.36456], turn: 100, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 115, height: 17, orchestra: 19.5, stage: [60, 10, 14]}, phases: [[5 BCE, 480, whole], [480, 1000, ruin]],
+   built: "under Augustus",
+   text: "Seats for the plays lay on the slope of the hill Saint-Laurent, across some 115 metres. A few rows survive in the yard of the school at the Vieux-Port. How it faced is known only roughly.",
+   wiki: "fr:Théâtre antique de Marseille", also: ["fr:Marseille antique"]}
+- {id: dolia-store, name: Store of the great jars, at: [43.29667, 5.36831], turn: 165, rank: 1, evidence: standing,
+   shape: {kind: hall, width: 34, depth: 17, height: 7}, phases: [[60, 300, whole]],
+   built: "in the 1st century",
+   text: "A warehouse on the quay with rows of clay jars sunk in its floor, each taller than a man, for wine that came by ship. It was found in 1947 under the blown-up quarter. The Museum of the Roman Docks stands around the jars, under the houses built then.",
+   wiki: "fr:Port antique de Marseille", also: ["fr:Marseille antique"]}
+- {id: harbour-baths, name: Baths by the harbour, at: [43.29712, 5.37046], turn: 172, rank: 2, evidence: excavated,
+   shape: {kind: baths, width: 34, depth: 26, height: 9}, phases: [[10, 400, whole]],
+   built: "under Augustus",
+   text: "Warm rooms close to the quay, on the ground of the old ship sheds. Remains of them were moved a little and are shown on Place Villeneuve-Bargemon, behind the Town Hall. The building over them is an estimate.",
+   wiki: "fr:Marseille antique"}
+- {id: merchant-ships, name: Roman merchant ships, at: [43.29599, 5.37192], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fleet, depth: 24, heading: 75, spread: 12, path: [[43.29608, 5.36908], [43.29585, 5.36957], [43.29621, 5.37081], [43.29626, 5.37192], [43.29617, 5.37285]]}, phases: [[40, 250, whole]],
+   built: "in the first centuries",
+   text: "Ships bring wine and oil in tall jars and take on goods for Gaul. Arles by the Rhône has more of this trade since Caesar's war. Their number and places are guesses.",
+   wiki: "fr:Port antique de Marseille"}
+
+# Bishops, monks and the medieval town
+- {id: first-cathedral, name: First cathedral, at: [43.29923, 5.3652], turn: 194, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 30, depth: 62, height: 15, atrium: 18}, phases: [[420, 923, whole], [923, 977, ruin], [977, 1150, whole, {kind: church, width: 24, depth: 50, height: 14}]],
+   built: "in the early 5th century",
+   text: "The first large church of the bishops, more than 60 metres long. Pieces of its mosaic floors and of its choir were found under the Old Major. It was mended after the raids of the 9th and 10th centuries, and a new one took its place in the 11th.",
+   wiki: "fr:Cathédrale Sainte-Marie-Majeure de Marseille", also: ["fr:Vieille Major"]}
+- {id: baptistery, name: Baptistery, at: [43.29968, 5.36482], turn: 194, rank: 2, evidence: excavated,
+   shape: {kind: octagon, diameter: 25, height: 12}, phases: [[425, 1050, whole]],
+   built: "in the early 5th century",
+   text: "People were baptised here in a basin of eight sides, in a square hall with columns. It was one of the largest baptisteries of Gaul. Builders of the new cathedral found it again in the 1850s. The roof is an estimate.",
+   wiki: "fr:Vieille Major", also: ["fr:Cathédrale Sainte-Marie-Majeure de Marseille"]}
+- {id: malaval-church, name: Church by the northern road, at: [43.30431, 5.37106], turn: 110, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 17, depth: 38, height: 10}, phases: [[430, 600, whole]],
+   built: "in the 5th century",
+   text: "A church outside the walls around the grave of someone held to be a saint, whose name is lost. People wanted to be buried near it. It was found under Rue Malaval with hundreds of graves around it.",
+   wiki: "fr:Marseille antique"}
+- {id: saint-victor, name: Abbey of Saint-Victor, osm: w70047654, turn: 268, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, storey: 9, roof: paving, towers: [{at: [-20, 12], side: 12, height: 30, flat: true}, {at: [22, 6], side: 11, height: 27, flat: true}]}, phases: [[430, 923, whole, {kind: church, width: 20, depth: 38, height: 10}], [923, 1005, ruin, {kind: church, width: 20, depth: 38, height: 10}], [1040, 1363, whole, {kind: church, width: 24, depth: 48, height: 16}], [1363, now, whole]],
+   built: "the upper church from the 11th to the 14th century",
+   text: "By tradition the monk Cassian founded the abbey in about 416, by a quarry with graves of martyrs. Its monks later owned land as far as Catalonia and Sardinia. Pope Urban V, once its abbot, gave the church its fortress walls from 1363. The crypt holds the coffins of the first Christians here.",
+   wiki: "fr:Abbaye Saint-Victor de Marseille"}
+- {id: saint-victor-cloister, name: Cloister of Saint-Victor, at: [43.28996, 5.36547], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 78, depth: 42, height: 10, courts: 2, wing: 8}, phases: [[1070, 1363, whole], [1363, 1795, whole, {kind: palace, width: 78, depth: 42, height: 13, courts: 2, wing: 8}]],
+   built: "from the 11th century",
+   text: "Monks lived around two courts south of the church. After 1793 the state sold the abbey piece by piece, and only the church stayed. The plan drawn is an estimate.",
+   wiki: "fr:Abbaye Saint-Victor de Marseille"}
+- {id: hall-of-lenche, name: Convent of Saint-Sauveur, at: [43.29786, 5.36565], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 14, depth: 30, height: 10, tower: {x: 8, y: -10, side: 4, height: 16}}, phases: [[1030, 1795, whole]],
+   built: "refounded in the 11th century",
+   text: "Nuns lived over the ancient vaults on Place de Lenche until the Revolution, when their house was sold. How the church looked is an estimate.",
+   wiki: "fr:Caves Saint-Sauveur"}
+- {id: vieille-major, name: Old Major, at: [43.29939, 5.36527], osm: w67717072, turn: 194, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 28, depth: 38, height: 13, choir: apse, transept: 30, crossing: [9, 17, 20, 8]}, phases: [[1150, 1852, whole, {kind: romanik, width: 28, depth: 62, height: 13, choir: apse, transept: 30, crossing: [9, 17, 20, 8]}], [1852, now, whole]],
+   built: "in the 12th century",
+   text: "The cathedral of the Middle Ages, of pink stone. In 1852 it was to make way for a new one. After protests the choir and one bay of the nave were left standing beside it. The church is closed.",
+   wiki: "fr:Vieille Major", also: ["fr:Cathédrale Sainte-Marie-Majeure de Marseille"]}
+- {id: saint-laurent, name: Church of Saint-Laurent, at: [43.29593, 5.36337], osm: w265248445, turn: 297, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 22, depth: 42, height: 13, choir: apse, crossing: [6, 20, 25, 8]}, phases: [[1210, now, whole]],
+   built: "about 1200, its bell tower in the 17th century",
+   text: "The parish church of the fishermen, of pink stone and without ornament. The guns of the forts and the war of 1944 damaged it. In 1943 it was left standing when the quarter around it was blown up.",
+   wiki: "fr:Église Saint-Laurent de Marseille"}
+- {id: sainte-catherine, name: Chapel of Sainte-Catherine, at: [43.29612, 5.36354], osm: w265248422, turn: 297, rank: 3, evidence: standing,
+   shape: {kind: block, width: 12, depth: 34, height: 9, style: plaster, roof: hip}, phases: [[1604, now, whole]],
+   built: "in the early 17th century",
+   text: "Penitents in white hoods met in this chapel beside Saint-Laurent and buried the poor.",
+   wiki: "fr:Église Saint-Laurent de Marseille"}
+- {id: commandery, name: Commandery of Saint John, at: [43.29522, 5.36259], turn: 140, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 12, depth: 30, height: 11, tower: {x: 0, y: -12, side: 6, height: 17}}, phases: [[1200, 1668, whole]],
+   built: "about 1200",
+   text: "Knights of the Hospital of Saint John lodge pilgrims and soldiers on their way to the Holy Land. The church gave its name to the fort that was later built over it.",
+   wiki: "fr:Fort Saint-Jean (Marseille)"}
+- {id: tour-maubert, name: Tower of the harbour mouth, osm: w67714466, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: tower, side: 14, height: 30, stone: true}, phases: [[1300, 1423, whole, {kind: tower, side: 11, height: 22, stone: true}], [1423, 1447, ruin, {kind: tower, side: 11, height: 22, stone: true}], [1453, now, whole]],
+   built: "from 1447 to 1453, for King René", earlier: ["Tour Maubert", 1423],
+   text: "A chain from here to the far bank closes the harbour. The fleet of Aragon breaks it in November 1423 and sacks the town for three days. The chain still hangs in the cathedral of Valencia. King René has this stronger tower built over the ruin.",
+   wiki: "fr:Fort Saint-Jean (Marseille)", also: ["fr:Sac de Marseille (1423)"]}
+- {id: accoules, name: Church of the Accoules, at: [43.29799, 5.36893], turn: 182, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 26, depth: 44, height: 19, towers: [0, 0]}, phases: [[1033, 1205, whole, {kind: church, width: 16, depth: 30, height: 11}], [1205, 1794, whole], [1794, 1808, ruin]],
+   built: "first named in 1033, rebuilt from 1205",
+   text: "The church of the lower town. In 1793 a section of the rising against the Convention met in it, and after the rising had failed the Convention's envoys had the church pulled down.",
+   wiki: "fr:Église Notre-Dame-des-Accoules de Marseille"}
+- {id: accoules-tower, name: Bell tower of the Accoules, at: [43.29775, 5.36913], turn: 182, rank: 1, evidence: standing,
+   shape: {kind: campanile, side: 9, height: 32, top: 46, belfry: 8, spire: pyramid, stone: true}, phases: [[1340, now, whole]],
+   built: "in the 14th century, on an older tower",
+   text: "The church fell in 1794, but its tower was spared because the clock told the hours to the port. A small domed chapel and a calvary of rough stone were set up at its foot in 1820.",
+   wiki: "fr:Église Notre-Dame-des-Accoules de Marseille"}
+- {id: saint-martin, name: Church of Saint-Martin, at: [43.29933, 5.37359], turn: 265, rank: 2, evidence: inferred,
+   shape: {kind: cathedral, width: 35, depth: 47, height: 15, towers: [0, 28]}, phases: [[1064, 1480, whole, {kind: church, width: 16, depth: 32, height: 11}], [1480, 1887, whole]],
+   built: "named in the 11th century, rebuilt in the 15th",
+   text: "One of the four parish churches of the old town, 47 metres long and 35 wide. The city had it pulled down in 1887 to lay out Rue Colbert.",
+   wiki: "fr:Église Saint-Martin de Marseille"}
+- {id: grands-carmes, name: Church of the Grands-Carmes, at: [43.30058, 5.37237], osm: w67713982, turn: 222, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 22, depth: 46, height: 17, naves: 1, stone: sand, roof: tiles, tower: {at: [12, -14], side: 6, height: 22, top: 28, tip: pyramid}}, phases: [[1300, 1603, whole, {kind: church, width: 16, depth: 36, height: 13}], [1620, now, whole]],
+   built: "rebuilt in the early 17th century",
+   text: "The Carmelites came from the Holy Land in about 1238 and settled on this hill in 1285. The hill took their name. The plain front hides a church full of carved and gilded wood.",
+   wiki: "fr:Église des Grands-Carmes de Marseille"}
+- {id: trinitaires-tower, name: Tower of the Trinitaires, at: [43.30053, 5.3685], osm: w67715358, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 9, height: 20, stone: true}, phases: [[1230, now, whole]],
+   built: "in the early 13th century",
+   text: "The bell tower of a convent whose friars collected money to buy back people held as slaves in North Africa.",
+   wiki: "fr:Tour des Trinitaires"}
+- {id: augustins, name: Church of Saint-Ferréol, at: [43.29628, 5.37449], osm: w67697358, turn: 252, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 26, depth: 40, height: 17, naves: 3, stone: sand, roof: tiles, tower: {at: [-15, -10], side: 6, height: 26, top: 32, tip: pyramid}}, phases: [[1542, now, whole]],
+   built: "from 1447 to 1542, its white front in the 1870s", earlier: ["Church of the Augustins", 1803],
+   text: "The Augustinian friars began the church in 1447, where the Templars had their house, and used the timber of an old galley for its roof. The front was set up when the new street to La Joliette cut into the building.",
+   wiki: "fr:Église des Augustins de Marseille"}
+- {id: saint-nicolas-chapel, name: Chapel of Saint-Nicolas, at: [43.29104, 5.36241], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 9, depth: 20, height: 8}, phases: [[1160, 1660, whole]],
+   built: "in the 12th century",
+   text: "A chapel of the abbey of Saint-Victor on the rock at the harbour mouth. The citadel of 1660 took its place and its name.",
+   wiki: "fr:Fort Saint-Nicolas (Marseille)"}
+- {id: medieval-ships, name: Ships in the harbour, at: [43.295, 5.36957], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fleet, depth: 22, heading: 75, spread: 12, path: [[43.29527, 5.36809], [43.29554, 5.36908], [43.29567, 5.37019], [43.29585, 5.3713], [43.2959, 5.37229], [43.29482, 5.37081]]}, phases: [[1150, 1500, whole]],
+   built: "in the Middle Ages",
+   text: "Marseille lives from its ships. They sail to Italy, North Africa and the Levant. Their number and places are guesses.",
+   wiki: "fr:Marseille au Moyen Âge"}
+
+# Forts, the galleys and the city of the kings
+- {id: fort-saint-jean, name: Fort Saint-Jean, at: [43.29543, 5.36191], turn: 110, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 10, square: true, towers: [[43.29567, 5.36101, 11, 22], [43.29603, 5.36204, 10, 12], [43.29554, 5.36283, 10, 12], [43.29486, 5.36278, 8, 11], [43.29495, 5.36179, 8, 10]]}, phases: [[1671, now, whole]],
+   built: "from 1668 to 1671",
+   text: "Louis XIV has the mouth of the harbour closed between two forts after the city rose against his governor. Their guns point at the town as well as at the sea. On 5 June 1795 royalists broke in and killed Jacobins jailed here. In August 1944 a German store of explosives blew up in it. The fort is part of the Mucem since 2013.",
+   wiki: "fr:Fort Saint-Jean (Marseille)"}
+- {id: fanal, name: Tour du Fanal, at: [43.29566, 5.36116], osm: w67714983, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 9, height: 27, cap: dome, stone: stone}, phases: [[1646, now, whole]],
+   built: "from 1644 to 1646",
+   text: "A round tower whose fire showed ships the way into the harbour.",
+   wiki: "fr:Fort Saint-Jean (Marseille)"}
+- {id: fort-saint-nicolas, name: Fort Saint-Nicolas, osm: w27254413, turn: 20, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 13, rampart: 9, gorge: 26, facing: limestone, faces: []}, phases: [[1664, now, whole]],
+   built: "from 1660 to 1664",
+   text: "Louis XIV has a citadel built over the city after it defied his governor. In May 1790 a crowd began to pull it down as a sign of tyranny, until the National Assembly stopped them. It served as a prison until the end of the Second World War.",
+   wiki: "fr:Fort Saint-Nicolas (Marseille)"}
+- {id: fort-ganteaume, name: Lower fort, osm: w260962321, turn: 20, rank: 3, evidence: standing,
+   shape: {kind: bastions, height: 9, rampart: 7, gorge: 22, facing: limestone, faces: []}, phases: [[1664, now, whole]],
+   built: "from 1660 to 1664",
+   text: "The lower part of the citadel by the water. A road was cut between the two in 1862.",
+   wiki: "fr:Fort Saint-Nicolas (Marseille)"}
+- {id: chateau-dif, name: Château d'If, osm: r1103773, turn: 87, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 13, towers: [[43.27999, 5.32487, 11, 22], [43.28002, 5.3254, 9, 16], [43.27971, 5.32543, 9, 16], [43.2797, 5.3249, 5, 14]]}, phases: [[1531, now, whole]],
+   built: "from 1529 to 1531",
+   text: "Francis I has a fort built on the smallest island of the bay, a square of 28 metres with three round towers. It soon served as a prison. Protestants were held here in the 17th and 18th centuries, and republicans in the 19th. The Count of Monte Cristo, who escapes from it, is an invention of Alexandre Dumas.",
+   wiki: "fr:Château d'If", also: ["en:Château d'If"]}
+- {id: garde-fort, name: Fort of the Garde, at: [43.28392, 5.37124], turn: 310, rank: 2, evidence: excavated,
+   shape: {kind: fort, wall: 8, square: true, towers: [[43.28421, 5.37075, 8, 11], [43.28412, 5.37153, 8, 11], [43.2836, 5.3714, 9, 12]]}, phases: [[1536, 1853, whole]],
+   built: "from 1525 to 1536",
+   text: "After the siege of 1524 Francis I has a small fort built around the chapel on the hill, a triangle with sides of 75, 75 and 35 metres. For long it had few soldiers, and pilgrims shared it with them.",
+   wiki: "fr:Basilique Notre-Dame-de-la-Garde"}
+- {id: garde-chapel, name: Chapel of the Garde, at: [43.28397, 5.37116], turn: 310, rank: 2, evidence: inferred,
+   shape: {kind: church, width: 9, depth: 20, height: 9, tower: {x: 0, y: -8, side: 4, height: 17}}, phases: [[1214, 1853, whole]],
+   built: "in 1214, rebuilt in the 15th century",
+   text: "A priest named Pierre builds a chapel to the Virgin on the hill where watchmen look out for ships. Sailors bring gifts for being saved at sea.",
+   wiki: "fr:Basilique Notre-Dame-de-la-Garde"}
+- {id: windmill-1, name: Windmill of the Moulins, at: [43.29885, 5.36844], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 7, height: 10, sails: 15, brick: true}, phases: [[1420, 1860, whole]],
+   built: "in the later Middle Ages",
+   text: "Windmills stood on the highest hill of the old town and gave it its name. Pictures of the 18th century show about fifteen. Three of their stumps are still there, built into houses. Three mills are drawn, at guessed places.",
+   wiki: "fr:Place des Moulins", also: ["fr:Le Panier (Marseille)"]}
+- {id: windmill-2, name: Windmill of the Moulins, at: [43.29923, 5.36735], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 7, height: 10, sails: 15, brick: true}, phases: [[1420, 1840, whole]],
+   built: "in the later Middle Ages",
+   text: "Windmills stood on the highest hill of the old town and gave it its name. Pictures of the 18th century show about fifteen. Three of their stumps are still there, built into houses. Three mills are drawn, at guessed places.",
+   wiki: "fr:Place des Moulins", also: ["fr:Le Panier (Marseille)"]}
+- {id: windmill-3, name: Windmill of the Moulins, at: [43.29968, 5.36649], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 7, height: 10, sails: 15, brick: true}, phases: [[1420, 1840, whole]],
+   built: "in the later Middle Ages",
+   text: "Windmills stood on the highest hill of the old town and gave it its name. Pictures of the 18th century show about fifteen. Three of their stumps are still there, built into houses. Three mills are drawn, at guessed places.",
+   wiki: "fr:Place des Moulins", also: ["fr:Le Panier (Marseille)"]}
+- {id: hotel-de-cabre, name: Hôtel de Cabre, at: [43.29762, 5.37138], osm: w67713530, turn: 172, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 13, width: 9, depth: 9, colour: sand, storey: 4, roof: {kind: hipped, rise: 2}}, phases: [[1535, now, whole]],
+   built: "about 1535, for the merchant Louis Cabre",
+   text: "The oldest house of the city. The men who blew up the quarter in 1943 left it standing. In 1954 it was moved in one piece by some 15 metres and turned by 90 degrees, to stand in line with the new street. It is drawn at its place of today in all ages.",
+   wiki: "fr:Hôtel de Cabre"}
+- {id: maison-diamantee, name: Maison Diamantée, at: [43.29697, 5.36938], osm: w67714044, turn: 162, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 17, width: 15, depth: 18, colour: sand, storey: 4.5, roof: {kind: hipped, rise: 2.5}}, phases: [[1600, now, whole]],
+   built: "about 1600",
+   text: "A merchant's house named after its front, cut into points like diamonds. By 1900 dockers and poor families lived in it. It was one of the few houses spared in 1943.",
+   wiki: "fr:Maison Diamantée"}
+- {id: town-hall, name: Town Hall, osm: w264740428, turn: 172, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: rose, storey: 6.5, roof: {kind: hipped, rise: 3.5}}, phases: [[1673, now, whole]],
+   built: "from 1653 to 1673",
+   text: "Merchants met on the ground floor and the town's consuls above. In January 1794 the Convention wanted it razed, and it was saved a few weeks later. In 1943 it was left standing among the ruins of the quarter.",
+   wiki: "fr:Hôtel de ville de Marseille"}
+- {id: vieille-charite, name: Vieille Charité, osm: w67714675, turn: 191, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: rose, storey: 4.3, roof: {kind: gable, rise: 3}}, phases: [[1678, 1749, whole], [1749, now, whole]],
+   built: "from 1671 to 1749",
+   text: "The city locks up its beggars and orphans here, and makes them work. In 1760 more than a thousand people live in the three storeys around the court. From 1922 families lived in it whose homes behind the Bourse were pulled down. It was emptied in 1962. Restored by 1986, it holds museums.",
+   wiki: "fr:Vieille Charité"}
+- {id: charite-chapel, name: Chapel of the Vieille Charité, at: [43.3005, 5.36789], osm: w67716081, turn: 191, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 24, depth: 34, height: 12, porticos: 1, dome: {diameter: 13, top: 25, surface: lead}, colour: white}, phases: [[1707, now, whole]],
+   built: "from 1679 to 1707, after plans by Pierre Puget",
+   text: "A chapel with an oval dome in the middle of the poorhouse, by the sculptor and architect Pierre Puget, who was born close by. Its porch with columns was added in the 19th century.",
+   wiki: "fr:Vieille Charité", also: ["fr:Pierre Puget"]}
+- {id: hotel-dieu, name: Hôtel-Dieu, osm: w67715300, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, storey: 5.5, arcades: 10, roof: {kind: hipped, rise: 3}}, phases: [[1300, 1593, whole, {kind: hall, width: 26, depth: 12, height: 8}], [1593, 1782, whole, {kind: palace, width: 70, depth: 44, height: 11, courts: 1, wing: 9}], [1782, now, whole]],
+   built: "from 1753, changed from 1860 to 1866",
+   text: "The Hospital of the Holy Spirit stood here in the Middle Ages, and in 1593 it became the city's main hospital. Lay people cared for the sick here, and not nuns as in most of France. A hotel opened in the building in 2013.",
+   wiki: "fr:Hôtel-Dieu de Marseille"}
+- {id: halle-puget, name: Halle Puget, at: [43.29968, 5.37527], osm: w67709336, turn: 164, rank: 3, evidence: standing,
+   shape: {kind: greek, width: 17, depth: 27, step: 0.4, column: 6, front: 4, side: 6, order: ionic, stone: poros}, phases: [[1672, now, whole]],
+   built: "in 1672",
+   text: "A hall on twenty columns where fish and meat were sold. It was later walled up as a chapel and then a police station, and opened again in 1987.",
+   wiki: "fr:Halle Puget"}
+- {id: arsenal-old, name: Pavilion of the clock, at: [43.29518, 5.37544], turn: 260, rank: 1, evidence: inferred,
+   shape: {kind: facade, height: 14, width: 44, depth: 14, colour: sand, storey: 5, roof: red, spires: [{at: [43.29518, 5.37544], side: 6, height: 20, top: 27, skin: lead}]}, phases: [[1669, 1786, whole]],
+   built: "from 1665 to 1669",
+   text: "The first yard of the king's galleys lies at the end of the harbour. Its gate leads to a pavilion with a clock, two docks for building ships, stores for oars and ropes, and a hall with 10,000 muskets. The shapes and places drawn are estimates from descriptions.",
+   wiki: "fr:Arsenal des galères"}
+- {id: arsenal-armoury, name: Armoury of the galleys, at: [43.29565, 5.37486], turn: 255, rank: 2, evidence: inferred,
+   shape: {kind: facade, height: 12, width: 52, depth: 13, colour: sand, storey: 6, roof: red}, phases: [[1673, 1786, whole]],
+   built: "from 1665 on",
+   text: "Stores below and a hall of arms above, with 10,000 muskets and as many sabres. People came from far to see it. Beside it stood the house of the king's intendant, with rare plants and animals in its garden. The form drawn is an estimate.",
+   wiki: "fr:Arsenal des galères"}
+- {id: arsenal-hospital, name: Hospital of the convicts, at: [43.29394, 5.37405], turn: 255, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 58, depth: 13, height: 11, style: plaster, roof: hip}, phases: [[1648, 1787, whole]],
+   built: "from 1646 on",
+   text: "A hospital for the rowers of the galleys, paid for by the Duchess of Aiguillon. It had 175 beds, with two men in each. The arsenal later grew around it. Its form and exact place are estimates.",
+   wiki: "fr:Arsenal des galères"}
+- {id: arsenal-workshops, name: Workshops and gaol of the galleys, at: [43.29209, 5.37207], turn: 344, rank: 1, evidence: inferred,
+   shape: {kind: block, width: 450, depth: 13, height: 10, style: plaster, roof: hip}, phases: [[1690, 1787, whole]],
+   built: "from 1685 to 1690",
+   text: "One of two buildings 450 metres long. The rowers who are not at sea are locked in here in the winter and work for the yard and for workshops in the town. In 1700 there are some 12,000 of them, most condemned by courts, among them deserters, thieves, salt smugglers and Protestants. About one in ten is a Muslim bought as a slave.",
+   wiki: "fr:Arsenal des galères"}
+- {id: arsenal-ropewalk, name: Ropewalk of the galleys, at: [43.2919, 5.37215], turn: 344, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 450, depth: 10, height: 7, style: plaster, roof: hip}, phases: [[1690, 1787, whole]],
+   built: "from 1685 to 1690",
+   text: "Ropes for the ships were twisted here, along the whole length of the building. The street beside it is Rue Sainte.",
+   wiki: "fr:Arsenal des galères"}
+- {id: arsenal-docks, name: Docks for building galleys, at: [43.29415, 5.3752], turn: 255, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 46, depth: 52, height: 10, count: 2}, phases: [[1669, 1787, whole]],
+   built: "from 1665 on",
+   text: "Galleys were built under these roofs. For a show in 1679 one is said to have been put together in a single day. The places of the docks are estimates.",
+   wiki: "fr:Arsenal des galères"}
+- {id: galleys, name: Galleys of the king, at: [43.29324, 5.36908], turn: 345, rank: 1, evidence: inferred,
+   shape: {kind: liburna, length: 46, count: 14, spacing: 13}, phases: [[1668, 1748, whole]],
+   built: "up to 40 of them in 1690",
+   text: "Warships with some 260 rowers each, five to an oar and chained to the bench. They are of little use in war by now, but show the king's power. In 1748 he ends the fleet. The convicts are sent to Toulon. Fourteen galleys are drawn here.",
+   wiki: "fr:Arsenal des galères"}
+- {id: galleys-east, name: Galleys in the dock, at: [43.2927, 5.37341], turn: 73, rank: 3, evidence: inferred,
+   shape: {kind: liburna, length: 46, count: 2, spacing: 12}, phases: [[1690, 1748, whole]],
+   built: "in the 1690s",
+   text: "A dock in the shape of an L, dug for the new arsenal. Its water later became the customs canal, and was filled in the 1920s.",
+   wiki: "fr:Arsenal des galères"}
+- {id: muslim-cemetery, name: Cemetery and mosque of the rowers, at: [43.2896, 5.3731], turn: 160, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 8, depth: 7, height: 5, style: plaster, roof: hip}, phases: [[1725, 1792, whole]],
+   built: "about 1725",
+   text: "Muslims enslaved on the galleys may bury their dead here and pray in a small building at the end of the yard. A paper of 1749 names the mosque, a well and a shed. Its exact place between Cours Pierre-Puget and Rue Roux-de-Brignoles is an estimate. A folly in a park by the Prado was long taken for it.",
+   wiki: "fr:Mosquée de l'arsenal des galères"}
+- {id: lazaret-arenc, name: Lazaret of Arenc, at: [43.30831, 5.36908], turn: 250, rank: 1, evidence: inferred,
+   shape: {kind: palace, width: 150, depth: 230, height: 7, courts: 3, wing: 9}, phases: [[1663, 1850, whole]],
+   built: "from 1663, enlarged after 1720",
+   text: "Crews, travellers and goods from the Levant wait here behind walls until they are held to be free of the plague. In 1720 cloth from the ship Grand-Saint-Antoine was let out too soon. The new port took its ground from 1850 on. The plan drawn is an estimate.",
+   wiki: "fr:Lazaret d'Arenc", also: ["fr:Peste de Marseille (1720)"]}
+- {id: consigne, name: Consigne sanitaire, osm: r1648169, turn: 166, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: rose, storey: 4.5, roof: {kind: hipped, rise: 2}}, phases: [[1719, now, whole]],
+   built: "in 1719",
+   text: "The health office on the quay questions every captain from the Levant at a barred window before he may land. It was finished a year before the plague came in all the same.",
+   wiki: "fr:Consigne sanitaire de Marseille", also: ["fr:Peste de Marseille (1720)"]}
+- {id: hotel-daviel, name: Hôtel Daviel, osm: w67713657, turn: 164, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, storey: 5.5, roof: {kind: hipped, rise: 3}}, phases: [[1747, now, whole]],
+   built: "from 1743 to 1747",
+   text: "The law court of the 18th century, on the place of an older one. It is named after Jacques Daviel, an eye surgeon who came to help in the plague of 1720.",
+   wiki: "fr:Hôtel Daviel", also: ["fr:Palais de justice de Marseille"]}
+- {id: saint-cannat, name: Church of Saint-Cannat, at: [43.29822, 5.37345], osm: w67705724, turn: 266, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 28, depth: 54, height: 19, naves: 3, stone: sand, roof: tiles, tower: {at: [13, -16], side: 6, height: 24, top: 29, tip: pyramid}}, phases: [[1619, now, whole]],
+   built: "from 1526 to 1619, its front in 1739",
+   text: "The church of the Dominicans, called Les Prêcheurs. Their first one stood outside the walls and was pulled down before the siege of 1524.",
+   wiki: "fr:Église Saint-Cannat de Marseille"}
+- {id: saint-theodore, name: Church of Saint-Théodore, at: [43.30027, 5.37616], osm: w67702490, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 22, depth: 52, height: 17, naves: 1, stone: sand, roof: tiles, tower: {at: [-10, -16], side: 6, height: 22, top: 28, tip: pyramid}}, phases: [[1648, now, whole]],
+   built: "from 1633 to 1648",
+   text: "The church of the Récollets, friars who came to this field before the city grew around it in 1666.",
+   wiki: "fr:Église Saint-Théodore de Marseille"}
+- {id: chartreux, name: Church of the Chartreux, at: [43.30998, 5.40186], osm: w68977817, turn: 196, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 60, height: 20, porticos: 1, dome: {diameter: 12, top: 30, surface: lead}, colour: white}, phases: [[1702, now, whole]],
+   built: "from 1680 to 1702",
+   text: "Carthusian monks lived here among vineyards, far from the town. The Revolution sold their cells, and only this large church stayed.",
+   wiki: "fr:Église des Chartreux de Marseille"}
+- {id: bernardines, name: Chapel of the Bernardines, at: [43.29641, 5.3817], osm: w67700329, turn: 162, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 20, depth: 26, height: 15, cross: true, porticos: 1, dome: {diameter: 10, top: 24, surface: lead}, colour: ochre}, phases: [[1751, now, whole]],
+   built: "about 1750",
+   text: "The chapel of nuns whose first house gave way to the arsenal of the galleys. It is a theatre since the 20th century, beside the school in the old convent.",
+   wiki: "fr:Chapelle des Bernardines"}
+- {id: observatory, name: Observatory of the Accoules, osm: w67714489, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 5, roof: {kind: hipped, rise: 2}}, phases: [[1702, now, whole]],
+   built: "from 1702",
+   text: "Jesuits watched the sky from the roof of their college. Jean-Louis Pons found 18 comets here after 1800. The telescopes moved to Longchamp in the 1860s.",
+   wiki: "fr:Observatoire de Marseille"}
+- {id: porte-royale, name: Old Porte d'Aix, at: [43.30167, 5.37467], turn: 340, rank: 2, evidence: inferred,
+   shape: {kind: arch, width: 18, depth: 6, height: 12, openings: 1}, phases: [[1674, 1787, whole]],
+   built: "about 1674",
+   text: "The gate at the end of the new Cours, on the road to Aix.",
+   wiki: "fr:Cours Belsunce", also: ["fr:Porte d'Aix"]}
+- {id: chateau-borely, name: Château Borély, osm: w154561855, turn: 335, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 5, roof: {kind: hipped, rise: 2.5}}, phases: [[1778, now, whole]],
+   built: "from 1767 to 1778",
+   text: "The country house of the Borély, a family of merchants and shipowners. It stands in a public park and holds a museum.",
+   wiki: "fr:Château Borély", also: ["fr:Parc Borély"]}
+- {id: opera, name: Opera, osm: w67701630, turn: 252, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 19, colour: sand, storey: 6, roof: red, portico: {at: [43.29328, 5.37554], width: 26, columns: 6, turn: 252}}, phases: [[1787, 1919, whole], [1919, 1921, ruin], [1924, now, whole]],
+   built: "in 1787, rebuilt from 1921 to 1924", earlier: ["Grand Théâtre", 1919],
+   text: "The Grand Théâtre opened on 31 October 1787 on the ground of the arsenal. A fire in November 1919 left only its walls and its columns. Gaston Castel built the hall behind them anew in the style of his day.",
+   wiki: "fr:Opéra de Marseille"}
+- {id: sailing-ships, name: Sailing ships in the harbour, at: [43.29464, 5.36957], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: fleet, depth: 38, heading: 75, spread: 25, path: [[43.29329, 5.36587], [43.29365, 5.36649], [43.29338, 5.36735], [43.29392, 5.36809], [43.29446, 5.36859], [43.29419, 5.36957], [43.29482, 5.37032], [43.29437, 5.37106], [43.29509, 5.37192], [43.29464, 5.37254], [43.29446, 5.36747], [43.29518, 5.36883], [43.29536, 5.36982], [43.29554, 5.37081], [43.29572, 5.37168], [43.29563, 5.37279], [43.29419, 5.37303], [43.29428, 5.36661], [43.29509, 5.36784], [43.29392, 5.37044]]}, phases: [[1750, 1885, whole]],
+   built: "in the 18th and 19th centuries",
+   text: "Ships lie side by side and wait for a place at the quay. By the 1840s the harbour is too small for them. In the 1780s some of them carry enslaved Africans to the Caribbean. Twenty are drawn.",
+   wiki: "fr:Vieux-Port de Marseille", also: ["fr:Grand port maritime de Marseille"]}
+
+# The port of steam and the empire
+- {id: porte-daix, name: Porte d'Aix, at: [43.30185, 5.37475], osm: w68949866, turn: 337, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 19, depth: 12, height: 18, openings: 1}, phases: [[1837, now, whole]],
+   built: "from 1825 to 1837",
+   text: "First meant to praise a war of the king in Spain, this arch in the Roman way ended as one for the Revolution and for Napoleon's battles. Michel-Robert Penchaud designed it.",
+   wiki: "fr:Porte d'Aix"}
+- {id: hopital-caroline, name: Hôpital Caroline, at: [43.28366, 5.31895], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 110, depth: 120, height: 8, courts: 2, wing: 9, colour: travertine}, phases: [[1828, 1944, whole], [1944, now, ruin]],
+   built: "from 1823 to 1828",
+   text: "A hospital on the island of Ratonneau for people with yellow fever, built where the wind blows most. Its pavilions stand far apart, with a chapel like a small temple in the middle. Bombs broke it in August 1944. Volunteers have mended a part.",
+   wiki: "fr:Hôpital Caroline"}
+- {id: fort-ratonneau, name: Fort of Ratonneau, at: [43.28314, 5.31167], turn: 104, rank: 3, evidence: standing,
+   shape: {kind: fort, wall: 6, town: true, square: true, towers: [[43.28363, 5.30929, 7, 7], [43.28383, 5.31176, 7, 7], [43.28293, 5.31411, 7, 7], [43.28248, 5.31374, 7, 7], [43.28257, 5.31139, 7, 7], [43.28311, 5.30917, 7, 7]]}, phases: [[1600, now, whole]],
+   built: "in the 16th century, changed often since",
+   text: "One of several forts on the islands of Frioul, which guard the bay. Its outline is drawn roughly.",
+   wiki: "fr:Archipel du Frioul"}
+- {id: planier, name: Lighthouse of Planier, at: [43.19922, 5.23092], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 66, cap: dome, stone: white}, phases: [[1774, 1829, whole, {kind: spire, diameter: 9, height: 24, cap: dome, stone: stone}], [1829, 1881, whole, {kind: spire, diameter: 9, height: 36, cap: dome, stone: stone}], [1881, 1944, whole, {kind: spire, diameter: 11, height: 59, cap: dome, stone: stone}], [1959, now, whole]],
+   built: "today's tower in 1959, the first in 1774",
+   text: "A light on a flat rock far out in the bay. German soldiers blew up the tower of 1881 in August 1944.",
+   wiki: "fr:Phare de Planier"}
+- {id: sainte-marie-light, name: Lighthouse of Sainte-Marie, at: [43.29906, 5.35806], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 5, height: 21, cap: dome, stone: stone}, phases: [[1855, now, whole]],
+   built: "in 1855",
+   text: "It marks the southern way into the new harbours.",
+   wiki: "fr:Phare de Sainte-Marie"}
+- {id: saint-charles-church, name: Church of Saint-Charles, at: [43.29196, 5.37537], osm: w67709203, turn: 163, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 25, depth: 32, height: 16, porticos: 1, dome: {diameter: 11, top: 28, surface: lead}, colour: white}, phases: [[1828, now, whole]],
+   built: "in 1827 and 1828",
+   text: "A parish church for the new streets on the ground of the arsenal. The writer Marcel Pagnol was baptised here in 1898, without his father's knowledge.",
+   wiki: "fr:Église Saint-Charles de Marseille"}
+- {id: station, name: Saint-Charles Station, osm: w67708158, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, storey: 7, roof: flat}, phases: [[1848, 1893, whole, {kind: shed, width: 50, depth: 150, height: 14, spans: 2, face: stone}], [1896, now, whole]],
+   built: "opened in 1848, rebuilt from 1893 to 1896",
+   text: "The railway from Avignon arrives in January 1848 on a hill above the city. Soldiers and officials on their way to the colonies pass through, and people from there who look for work. On 24 January 1943 the police loaded 1,642 people into goods wagons at the station of Arenc. The Halle Honnorat was added in 2007.",
+   wiki: "fr:Gare de Marseille-Saint-Charles", also: ["fr:Rafle de Marseille"]}
+- {id: station-stairs, name: Stairs of Saint-Charles, at: [43.30175, 5.3806], turn: 178, rank: 1, evidence: standing,
+   shape: {kind: steps, width: 42, depth: 46, height: 15}, phases: [[1927, now, whole]],
+   built: "from 1925 to 1927",
+   text: "A flight of 104 steps joins the station to the city. The statues at its foot stand for the French colonies in Africa and Asia, as young women, the way the empire liked to see them.",
+   wiki: "fr:Escalier monumental de la gare de Marseille-Saint-Charles"}
+- {id: bourse, name: Palais de la Bourse, osm: w67700953, turn: 245, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, storey: 11, roof: {kind: hipped, rise: 4}}, phases: [[1860, now, whole]],
+   built: "from 1854 to 1860",
+   text: "Napoleon III opened the house of the merchants in 1860, on the Canebière that was being widened. It holds the Chamber of Commerce and a museum of the port.",
+   wiki: "fr:Palais de la Bourse (Marseille)"}
+- {id: major, name: Cathedral of La Major, at: [43.29977, 5.3649], osm: r1069937, turn: 193, rank: 1, evidence: standing,
+   shape: {kind: marseillais, form: major, width: 72, depth: 142, height: 70}, phases: [[1893, now, whole]],
+   built: "from 1852 to 1893",
+   text: "One of the largest churches built in France in its century, 142 metres long, in courses of pale and green stone. Its architect Léon Vaudoyer mixed the forms of Rome and Constantinople.",
+   wiki: "fr:Cathédrale Sainte-Marie-Majeure de Marseille", also: ["en:Marseille Cathedral"]}
+- {id: garde, name: Notre-Dame de la Garde, at: [43.28395, 5.37124], osm: w69137913, turn: 311, rank: 1, evidence: standing,
+   shape: {kind: marseillais, form: garde, width: 17, depth: 52, height: 65}, phases: [[1864, 1866, whole], [1866, now, whole]],
+   built: "from 1853 to 1870",
+   text: "The church that sailors see first, on a rock 149 metres high. Henri-Jacques Espérandieu, a Protestant, built it over the walls of the old fort. The gilded Virgin on the tower, 11 metres tall, went up in 1870. Model ships hang inside. The walls still show bullet marks of August 1944.",
+   wiki: "fr:Basilique Notre-Dame-de-la-Garde", also: ["en:Notre-Dame de la Garde"]}
+- {id: pharo, name: Palais du Pharo, osm: w265247086, turn: 64, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 6, roof: {kind: hipped, rise: 3}}, phases: [[1870, now, whole]],
+   built: "from 1858 to 1870",
+   text: "The city gave Napoleon III this point over the harbour for a palace. It was not finished when he fell in 1870. In the cholera of 1884 it was a hospital, and later a school of medicine.",
+   wiki: "fr:Palais du Pharo"}
+- {id: docks, name: Docks of La Joliette, osm: r1069945, turn: 282, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: brick, storey: 4, roof: {kind: gable, rise: 4}}, phases: [[1864, now, whole]],
+   built: "from 1858 to 1864",
+   text: "A warehouse 365 metres long, on the pattern of the docks of London. It has five blocks of seven floors. The last goods left in 1988, and it holds shops and offices.",
+   wiki: "fr:Docks (Marseille)"}
+- {id: port-ships, name: Steamers and sailing ships, at: [43.30309, 5.36241], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: fleet, depth: 70, heading: 20, spread: 6, path: [[43.29932, 5.36055], [43.30048, 5.36006], [43.29986, 5.3613], [43.3017, 5.36024], [43.30278, 5.36037], [43.30219, 5.36123], [43.30399, 5.36166], [43.30534, 5.36185], [43.30696, 5.3621], [43.30444, 5.36241]]}, phases: [[1853, 1935, whole]],
+   built: "from 1853 on",
+   text: "The basin of La Joliette doubled the harbour of Marseille. Ships leave for Algiers, Alexandria and, once the Suez Canal opens in 1869, for Asia. Their places are guesses.",
+   wiki: "fr:Grand port maritime de Marseille", also: ["fr:La Joliette"]}
+- {id: longchamp, name: Palais Longchamp, at: [43.30429, 5.39452], turn: 237, rank: 1, evidence: standing,
+   shape: {kind: marseillais, form: longchamp, width: 76, depth: 44, height: 34}, phases: [[1869, now, whole]],
+   built: "from 1862 to 1869",
+   text: "A palace for water. The canal from the Durance had reached the thirsty city in 1849, and here its water falls down in steps under a figure of the river. Two wings with museums stand beside the fountain.",
+   wiki: "fr:Palais Longchamp", also: ["fr:Canal de Marseille", "en:Palais Longchamp"]}
+- {id: beaux-arts, name: Museum of Fine Arts, osm: w68976388, turn: 237, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, storey: 8, roof: {kind: hipped, rise: 3}}, phases: [[1869, now, whole]],
+   built: "from 1862 to 1869",
+   text: "The left wing of Palais Longchamp holds the oldest museum of the city.",
+   wiki: "fr:Musée des beaux-arts de Marseille", also: ["fr:Palais Longchamp"]}
+- {id: museum-natural-history, name: Museum of Natural History, osm: w68977335, turn: 237, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, storey: 8, roof: {kind: hipped, rise: 3}}, phases: [[1869, now, whole]],
+   built: "from 1862 to 1869",
+   text: "The right wing of Palais Longchamp. A zoo lay in the gardens behind it until the 20th century.",
+   wiki: "fr:Palais Longchamp"}
+- {id: justice, name: Palais de Justice, osm: w69136185, turn: 343, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 17, colour: sand, storey: 7, roof: red, portico: {at: [43.29156, 5.37481], width: 22, columns: 6, turn: 343}}, phases: [[1862, now, whole]],
+   built: "from 1858 to 1862",
+   text: "The law court of the Second Empire, 57 metres long and 54 deep, on the hill over the old arsenal.",
+   wiki: "fr:Palais de justice de Marseille"}
+- {id: prefecture, name: Préfecture, osm: r1084776, turn: 338, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 6.5, roof: {kind: hipped, rise: 4, colour: "#7c838a"}}, phases: [[1866, now, whole]],
+   built: "from 1862 to 1866",
+   text: "The seat of the state in the department, 90 metres by 80, over the ditch of the wall of Louis XIV. The rising of the Resistance began on 21 August 1944, and the Germans gave up on the 28th.",
+   wiki: "fr:Préfecture des Bouches-du-Rhône", also: ["fr:Bataille de Marseille"]}
+- {id: synagogue, name: Great Synagogue, at: [43.28705, 5.37757], osm: w69136228, turn: 254, rank: 2, evidence: standing,
+   shape: {kind: block, width: 22, depth: 38, height: 17, style: arches, roof: hip}, phases: [[1864, now, whole]],
+   built: "in 1863 and 1864",
+   text: "Jews had to leave Marseille around 1500 and came back from 1800 on. In January 1943 the French police and the SS seized hundreds of them in the streets around the Opera, and most were murdered at Sobibor.",
+   wiki: "fr:Grande synagogue de Marseille", also: ["fr:Rafle de Marseille"]}
+- {id: saint-joseph, name: Church of Saint-Joseph, at: [43.28803, 5.37855], osm: w69137441, turn: 253, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 30, depth: 60, height: 19, naves: 3, high: true, stone: sand, roof: tiles}, phases: [[1864, now, whole]],
+   built: "from 1833 to 1864",
+   text: "A church like an early Christian basilica in the streets of the rich merchants, begun by Pascal Coste, who had worked in Cairo before.",
+   wiki: "fr:Église Saint-Joseph de Marseille"}
+- {id: reformes, name: Church of Saint-Vincent-de-Paul, at: [43.29883, 5.38593], osm: w67709016, turn: 281, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 28, depth: 64, height: 27, towers: [76, 76]}, phases: [[1886, now, whole]],
+   built: "from 1855 to 1886",
+   text: "The twin spires at the top of the Canebière are 76 metres high. People still call the church Les Réformés, after the barefoot Augustinians who had a chapel here.",
+   wiki: "fr:Église Saint-Vincent-de-Paul de Marseille"}
+- {id: louvre-et-paix, name: Hôtel Louvre et Paix, osm: w67708271, turn: 155, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, storey: 4.4, roof: {kind: hipped, rise: 4, colour: "#7c838a"}}, phases: [[1863, now, whole]],
+   built: "in 1863",
+   text: "The grandest hotel of the Canebière. The brothers Lumière showed their moving pictures here in 1896. The navy used it from 1941 to 1977.",
+   wiki: "fr:Hôtel Louvre et Paix", also: ["fr:Canebière"]}
+- {id: fish-hall, name: La Criée, osm: w70058140, turn: 345, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, storey: 6, roof: {kind: gable, rise: 4}}, phases: [[1909, now, whole]],
+   built: "in 1909",
+   text: "The hall where the fishermen sold their catch by auction until 1975. A theatre moved in, in 1981.",
+   wiki: "fr:Théâtre de La Criée"}
+- {id: transporter-bridge, name: Transporter bridge, at: [43.29394, 5.36361], turn: 3, rank: 1, evidence: standing,
+   shape: {kind: marseillais, form: transporter, width: 24, depth: 239, height: 86.6}, phases: [[1905, 1944, whole], [1944, 1945, ruin]],
+   built: "opened in December 1905",
+   text: "People, carts and cars cross the harbour mouth on a platform that hangs from a rail 52 metres over the water, so that masts can pass below. Artists loved its thin iron. On 22 August 1944 the Germans blew up the northern pylon to block the harbour. The rest was brought down on 1 September 1945.",
+   wiki: "fr:Pont transbordeur de Marseille"}
+- {id: colonial-exhibition, name: Colonial exhibition, at: [43.27305, 5.39527], turn: 340, rank: 1, evidence: inferred,
+   shape: {kind: facade, height: 22, width: 120, depth: 40, colour: white, storey: 9, roof: flat, domes: [{at: [43.27305, 5.39527], diameter: 22, top: 50, surface: green}]}, phases: [[1906, 1907, whole], [1922, 1923, whole]],
+   built: "in 1906 and again in 1922",
+   text: "Palaces of plaster on 24 hectares show the colonies as France wants to see them. People from Africa and Asia are put on show in made-up villages. The palace drawn stands for some fifty buildings, and its shape is an estimate.",
+   wiki: "fr:Exposition coloniale de Marseille (1906)", also: ["fr:Exposition coloniale de Marseille (1922)", "fr:Parc Chanot"]}
+- {id: orient-memorial, name: Memorial of the Army of the Orient, at: [43.28602, 5.35038], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 16, depth: 5, height: 18, openings: 1}, phases: [[1927, now, whole]],
+   built: "in 1927, by Gaston Castel",
+   text: "An arch open to the sea for those who died on the fronts in the Balkans and overseas in the First World War. Troops for the eastern front had left from Marseille.",
+   wiki: "fr:Monument aux morts de l'Armée d'Orient et des terres lointaines"}
+- {id: mobiles, name: Monument des Mobiles, at: [43.29896, 5.38453], turn: 255, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 9, depth: 9, height: 16}, phases: [[1894, now, whole]],
+   built: "in 1894",
+   text: "For the soldiers of the department who died in the war of 1870 and 1871.",
+   wiki: "fr:Canebière"}
+- {id: obelisk-castellane, name: Obelisk of Place Castellane, at: [43.28524, 5.38366], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 23}, phases: [[1811, 1911, whole]],
+   built: "in 1811, for the birth of Napoleon's son",
+   text: "The obelisk stood in the middle of this square for a hundred years and then moved to Mazargues, to make room for a fountain.",
+   wiki: "fr:Obélisque de Mazargues"}
+- {id: cantini-fountain, name: Cantini Fountain, at: [43.28524, 5.38366], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: column, height: 25, diameter: 3}, phases: [[1913, now, whole]],
+   built: "soon after 1911",
+   text: "The marble dealer Jules Cantini gave the city this fountain of white marble. The year it was finished is an estimate.",
+   wiki: "fr:Obélisque de Mazargues"}
+- {id: obelisk-mazargues, name: Obelisk of Mazargues, at: [43.25073, 5.40361], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 23}, phases: [[1911, now, whole]],
+   built: "in 1811, moved here in 1911",
+   text: "It came from Place Castellane, in the middle of the city.",
+   wiki: "fr:Obélisque de Mazargues"}
+- {id: villa-valmer, name: Villa Valmer, osm: w70064669, turn: 230, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 5, roof: {kind: hipped, rise: 4, colour: "#7c838a"}}, phases: [[1865, now, whole]],
+   built: "in 1865",
+   text: "The summer house of Charles Gounelle, who made oil, on the road along the sea.",
+   wiki: "fr:Villa Valmer"}
+- {id: tide-gauge, name: Tide gauge, at: [43.27883, 5.35375], osm: w60176805, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 7, width: 17, depth: 12, colour: sand, roof: red}, phases: [[1884, now, whole]],
+   built: "in 1883 and 1884",
+   text: "A machine here writes down the level of the sea since 1885. From its readings the zero was set in 1897 from which heights in France are counted. They now show how the sea rises, and that it rises faster than before.",
+   wiki: "fr:Marégraphe de Marseille"}
+- {id: tobacco-factory, name: Friche la Belle de Mai, osm: w68949586, turn: 233, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: plaster, storey: 4.8, roof: flat}, phases: [[1868, now, whole]],
+   built: "in the 1860s", earlier: ["Tobacco Factory", 1990],
+   text: "A state factory for cigars and cigarettes, in a quarter of workers. It closed in 1990, and artists moved in from 1992. The year it was built is an estimate.",
+   wiki: "fr:Friche Belle de Mai"}
+- {id: sacre-coeur, name: Basilica of the Sacré-Cœur, at: [43.28193, 5.38688], osm: w154632769, turn: 248, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 30, depth: 56, height: 22, naves: 3, high: true, stone: sand, roof: tiles}, phases: [[1947, now, whole]],
+   built: "from 1920 to 1947",
+   text: "Begun 200 years after the plague, in memory of the vow of Bishop Belsunce.",
+   wiki: "fr:Basilique du Sacré-Cœur de Marseille"}
+- {id: grain-silo, name: Silo of Arenc, osm: w124052719, turn: 282, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, storey: 12, roof: flat}, phases: [[1924, now, whole]],
+   built: "in 1924",
+   text: "Grain from overseas was stored here on legs of concrete, over the road and the rails of the port. A hall for concerts opened inside in 2011.",
+   wiki: "fr:CEPAC Silo"}
+- {id: velodrome-old, name: Stade Vélodrome, at: [43.26985, 5.39591], turn: 95, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 245, width: 200, height: 16, field: [120, 80]}, phases: [[1937, 1983, whole], [1983, 1998, whole, {kind: stadium, length: 245, width: 200, height: 22, field: [115, 76]}], [1998, 2011, whole, {kind: stadium, length: 250, width: 245, height: 36, field: [115, 76]}], [2014, now, whole, {kind: stadium, length: 255, width: 250, height: 62, field: [115, 76], roof: true}]],
+   built: "opened in June 1937, its roof in 2014",
+   text: "The ground of Olympique de Marseille, first with a track for cyclists. It was rebuilt for the football championships of 1984 and 1998. Since 2014 a white roof covers more than 67,000 seats.",
+   wiki: "fr:Stade Vélodrome"}
+- {id: baumettes, name: Prison of the Baumettes, osm: w120694892, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 130, depth: 200, height: 14, courts: 3, wing: 12}, phases: [[1939, now, whole]],
+   built: "from 1933 to 1939",
+   text: "The city's prison. The last person to be put to death in France, Hamida Djandoubi, was guillotined here on 10 September 1977. The plan drawn is an estimate.",
+   wiki: "fr:Prison des Baumettes"}
+
+# The war, the great estates and the city of today
+- {id: grand-arenas, name: Camp of the Grand Arénas, at: [43.22935, 5.40624], turn: 330, rank: 2, evidence: inferred,
+   shape: {kind: barn, width: 150, depth: 90, height: 5, count: 10, paint: grey}, phases: [[1945, 1966, whole]],
+   built: "in 1945, by Fernand Pouillon",
+   text: "Jewish survivors wait here for ships to Palestine. Later come Jews from Morocco, people from Indochina and Algerians under guard. Families share huts with floors of earth under round roofs. The place and the look of the huts are estimates.",
+   wiki: "fr:Camp du Grand Arénas"}
+- {id: unite, name: Unité d'habitation, at: [43.26131, 5.39628], osm: w5051212, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: marseillais, form: unite, width: 24.5, depth: 138, height: 56}, phases: [[1952, now, whole]],
+   built: "from 1947 to 1952, by Le Corbusier",
+   text: "A village of 337 flats in one house on stilts, with a street of shops half way up and a school, a gymnasium and a running track on the roof. It is on the World Heritage list since 2016.",
+   wiki: "fr:Cité radieuse de Marseille", also: ["en:Unité d'habitation"]}
+- {id: labourdette-1, name: Labourdette Towers, osm: w67703688, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 59, wall: concrete, roof: flat}, phases: [[1962, now, whole]],
+   built: "in 1962",
+   text: "Three towers of flats on the ground behind the Bourse. The old quarter there had been pulled down before the First World War, and the place lay empty for some fifty years.",
+   wiki: "fr:Centre Bourse"}
+- {id: labourdette-2, name: Labourdette Tower 2, osm: w67697030, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 59, wall: concrete, roof: flat}, phases: [[1962, now, whole]],
+   built: "in 1962",
+   text: "The middle one of the three towers.",
+   wiki: "fr:Centre Bourse"}
+- {id: labourdette-3, name: Labourdette Tower 3, osm: w67697931, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 59, wall: concrete, roof: flat}, phases: [[1962, now, whole]],
+   built: "in 1962",
+   text: "The northern one of the three towers.",
+   wiki: "fr:Centre Bourse"}
+- {id: centre-bourse, name: Centre Bourse, osm: r7435852, turn: 245, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, storey: 6, roof: flat}, phases: [[1977, now, whole]],
+   built: "in 1977",
+   text: "Builders of a car park found the harbour and the wall of Massalia here in 1967. After protests a part was kept as a garden, and the shopping centre was built around it. The Museum of the History of Marseille is inside.",
+   wiki: "fr:Centre Bourse", also: ["fr:Musée d'histoire de Marseille"]}
+- {id: timone, name: Timone Hospital, at: [43.28996, 5.40324], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: block, width: 90, depth: 22, height: 62, style: concrete}, phases: [[1973, now, whole]],
+   built: "in 1973",
+   text: "The largest hospital of the city, on ground where a mental hospital stood.",
+   wiki: "fr:Hôpital de la Timone"}
+- {id: hotel-du-departement, name: Hôtel du Département, osm: w98029373, turn: 125, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[1994, now, whole]],
+   built: "in 1994, by Will Alsop",
+   text: "The seat of the department, known as the Big Blue for its colour.",
+   wiki: "fr:Hôtel du département des Bouches-du-Rhône"}
+- {id: cranes, name: Cranes of the eastern harbours, at: [43.33502, 5.34509], turn: 70, rank: 3, evidence: standing,
+   shape: {kind: gantries, count: 3, spacing: 90, height: 55}, phases: [[1975, now, whole]],
+   built: "from the 1970s",
+   text: "Containers for Corsica and North Africa are loaded here. Larger ships go to Fos, 40 kilometres to the west, since the 1960s. The place of the cranes is an estimate.",
+   wiki: "fr:Grand port maritime de Marseille"}
+- {id: cma-cgm, name: CMA CGM Tower, osm: w202481439, turn: 232, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 145, wall: glass, roof: flat}, phases: [[2010, now, whole]],
+   built: "from 2006 to 2010, by Zaha Hadid",
+   text: "The seat of one of the largest shipping lines in the world, 147 metres high.",
+   wiki: "fr:Tour CMA-CGM"}
+- {id: la-marseillaise, name: La Marseillaise, osm: w613859001, turn: 158, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 135, wall: glass, roof: flat}, phases: [[2018, now, whole]],
+   built: "in 2018, by Jean Nouvel",
+   text: "A tower of offices in shades of red, white and blue, part of the new quarter by the port.",
+   wiki: "fr:Tour La Marseillaise", also: ["fr:Euroméditerranée"]}
+- {id: mucem, name: Mucem, at: [43.29673, 5.36102], osm: w168685674, turn: 58, rank: 1, evidence: standing,
+   shape: {kind: marseillais, form: mucem, width: 72, depth: 72, height: 19}, phases: [[2013, now, whole]],
+   built: "opened in June 2013, by Rudy Ricciotti",
+   text: "The museum of the peoples around the Mediterranean, on a mole where ships from Algeria once landed. A net of dark concrete shades its glass. A footbridge of 130 metres leads from its roof to Fort Saint-Jean.",
+   wiki: "fr:Musée des Civilisations de l'Europe et de la Méditerranée"}
+- {id: villa-mediterranee, name: Villa Méditerranée, at: [43.29713, 5.36202], osm: w168685672, turn: 328, rank: 2, evidence: standing,
+   shape: {kind: marseillais, form: villa, width: 36, depth: 62, height: 19}, phases: [[2013, now, whole]],
+   built: "in 2013, by Stefano Boeri",
+   text: "Its upper floor reaches 40 metres out over a basin. Since 2022 it shows a copy of the Cosquer cave, whose entrance lies 37 metres under the sea south of the city. People painted horses and penguins in it up to 33,000 years ago.",
+   wiki: "fr:Villa Méditerranée", also: ["fr:Grotte Cosquer"]}
+- {id: ombriere, name: Ombrière, at: [43.29464, 5.37413], osm: w200273945, turn: 77, rank: 2, evidence: standing,
+   shape: {kind: marseillais, form: ombriere, width: 46, depth: 22, height: 6.5}, phases: [[2013, now, whole]],
+   built: "in 2013, by Norman Foster",
+   text: "People look up and see themselves upside down in this roof of steel. The quay was given back to walkers in the same year.",
+   wiki: "fr:Vieux-Port de Marseille"}
+- {id: yachts, name: Boats in the Vieux-Port, at: [43.29437, 5.36908], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: fleet, depth: 13, heading: 345, spread: 6, path: [[43.29274, 5.36589], [43.2928, 5.36617], [43.29285, 5.36643], [43.29288, 5.36664], [43.29294, 5.36698], [43.29296, 5.36724], [43.29302, 5.36748], [43.29308, 5.36775], [43.29311, 5.36797], [43.2932, 5.36826], [43.29321, 5.36856], [43.29326, 5.36883], [43.29331, 5.36909], [43.2934, 5.36931], [43.29341, 5.36959], [43.2935, 5.36991], [43.29355, 5.37013], [43.29359, 5.37041], [43.29365, 5.37066], [43.29312, 5.36577], [43.29313, 5.36605], [43.29317, 5.36628], [43.29321, 5.36653], [43.29329, 5.36681], [43.29334, 5.36705], [43.29337, 5.36734], [43.29343, 5.36764], [43.29348, 5.36787], [43.29351, 5.36817], [43.29355, 5.36846], [43.29365, 5.36871], [43.29369, 5.36892], [43.29373, 5.36921], [43.29375, 5.36945], [43.29385, 5.36973], [43.29388, 5.37], [43.29394, 5.37032], [43.29396, 5.37054], [43.2945, 5.36626], [43.29455, 5.3665], [43.2946, 5.36683], [43.29466, 5.36705], [43.29467, 5.36733], [43.29475, 5.36764], [43.2948, 5.3679], [43.29482, 5.36819], [43.29486, 5.36845], [43.29491, 5.36871], [43.295, 5.36903], [43.295, 5.36927], [43.29508, 5.36961], [43.29511, 5.36984], [43.29519, 5.37013], [43.29522, 5.3704], [43.2953, 5.37065], [43.29532, 5.37092], [43.29535, 5.37126], [43.29544, 5.37152], [43.29549, 5.37179], [43.29484, 5.36634], [43.29491, 5.36661], [43.29494, 5.36689], [43.29501, 5.3672], [43.29503, 5.36747], [43.2951, 5.36769], [43.29512, 5.36796], [43.29516, 5.36822], [43.29525, 5.36848], [43.29528, 5.36879], [43.29531, 5.36902], [43.29536, 5.36925], [43.29544, 5.36957], [43.29548, 5.3698], [43.29553, 5.3701], [43.29558, 5.37035], [43.29562, 5.3706], [43.29566, 5.37086], [43.29572, 5.37116], [43.29578, 5.37139], [43.29581, 5.37168], [43.29411, 5.37196], [43.29431, 5.37211], [43.29451, 5.37227], [43.2947, 5.37242], [43.29488, 5.37254], [43.29508, 5.3727], [43.29527, 5.37281], [43.29545, 5.37299]], yachts: true}, phases: [[1955, now, whole]],
+   built: "since the 1950s",
+   text: "The big ships have gone to the harbours in the north. Fishing boats and yachts lie here. The boats are drawn at guessed places.",
+   wiki: "fr:Vieux-Port de Marseille"}

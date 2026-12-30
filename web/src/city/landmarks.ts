@@ -35,6 +35,7 @@ import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './my
 import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, morandi, sanlorenzo, scafo, soprana } from './genoa';
 import { aperture, dougong, helix, jinmao, pearl } from './shanghai';
 import { calatrava, catalana, collserola, gaudi, sagrada, vela } from './barcelona';
+import { marseillais } from './marseille';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { kushite, meroitic } from './meroe';
@@ -618,6 +619,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'aula': return aula(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'caldarium': return caldarium(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'krahnen': return krahnen(out, shape);
+    case 'marseillais': return marseillais(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

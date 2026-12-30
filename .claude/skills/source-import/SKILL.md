@@ -931,3 +931,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Squares inside Luxembourg do not exist, and those on the border have no data beyond the shared rivers.
 - The building files are CityGML 1.0 and 3 GB as text around Trier. `importers/lod2_rlp.py` keeps them gzipped. Many buildings are in parts with their own roofs, and the part's `roofType` counts. The model has no years.
 - The ground model is bare ground, with the embankments of today's railways and motorways in it. `without_embankments` in `derivations/city/terrain.py` takes them out.
+
+### ign-bd-topo-marseille-2026
+
+- IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
+- `date_d_apparition` is what an owner told the tax office. Before 1914 most years are round, and a third of the buildings have none. North of the Vieux-Port some houses of the 1950s have the years of the quarter that was blown up in 1943.
+- Leave out greenhouses (`Serre`) and outbuildings (`Annexe`) by `nature` and `usage_1`. The heights are of the eaves.
+
+### ign-rge-alti-marseille
+
+- As `ign-rge-alti-paris`, every 10 metres. The sea has the height 0 or no data.
+
+### openstreetmap-provence-2026
+
+- Geofabrik's extract of Provence-Alpes-Côte d'Azur as it was on 1 January 2026. The sea is only the coastline, not an area. The buildings come from the cadastre and few have a year, so the houses are taken from BD TOPO.
