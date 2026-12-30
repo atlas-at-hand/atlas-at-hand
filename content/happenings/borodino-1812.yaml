@@ -1,0 +1,876 @@
+id: borodino-1812
+name: Battle of Borodino
+kind: battle
+summary: >-
+  On the road to Moscow a quarter of a million men fight from sunrise to dusk over a few earthworks and burnt villages. In the evening the Russians have been pushed back a kilometre and nobody has won. Some 70,000 men are dead or wounded.
+checked: true
+war: french-invasion-of-russia
+step: 3
+start: 1812-09-06T12:00
+end: 1812-09-08T14:00
+view:
+  center: [35.8330, 55.5130]
+  size_km: [11, 9]
+sides:
+  - { id: french, name: "Napoleon's army", ink: navy, polities: [france] }
+  - { id: russians, name: Russian army, ink: green, polities: [russia] }
+
+units:
+  # The Russian right and centre
+  - id: guard-jaegers
+    side: russians
+    name: "Jägers of the Russian Guard, in Borodino village"
+    short: "Guard Jägers"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1812-09-06T12:00, at: [35.8199, 55.528], facing: 250, state: formed, frontage_m: 210, depth_m: 70, note: "In the village in front of the line, beyond the river" }
+      - { t: 1812-09-07T06:00, at: [35.8199, 55.528], facing: 250, state: formed, frontage_m: 210, depth_m: 70 }
+      - { t: 1812-09-07T06:15, at: [35.82069, 55.528], facing: 270, state: engaged, frontage_m: 210, depth_m: 70, note: "Surprised in the morning mist. They lose more than a third of their men (Russian Wikipedia)" }
+      - { t: 1812-09-07T06:35, at: [35.82591, 55.528], facing: 280, state: engaged, frontage_m: 210, depth_m: 70, note: "Back over the bridge. With other Jägers they turn round, throw the French back and destroy the bridge" }
+      - { t: 1812-09-07T08:00, at: [35.84718, 55.5265], facing: 280, state: formed, frontage_m: 210, depth_m: 70 }
+      - { t: 1812-09-08T02:00, at: [35.84718, 55.5265], facing: 280, state: formed, frontage_m: 210, depth_m: 70 }
+      - { t: 1812-09-08T05:00, at: [35.92302, 55.5211], facing: 90, state: gone, frontage_m: 100, depth_m: 300 }
+  - id: likhachev
+    side: russians
+    name: "General Likhachev's 24th Division, of Dokhturov's 6th Corps"
+    short: "Likhachev"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.8329, 55.5239], facing: 260, state: formed, frontage_m: 540, depth_m: 150, note: "Between Gorki and the big battery" }
+      - { t: 1812-09-07T11:40, at: [35.8329, 55.5239], facing: 260, state: formed, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-07T12:10, at: [35.83196, 55.51792], facing: 260, state: formed, frontage_m: 480, depth_m: 150, note: "Takes over the battery and its slopes from Raevsky's men" }
+      - { t: 1812-09-07T15:00, at: [35.83069, 55.51891], facing: 260, state: engaged, frontage_m: 420, depth_m: 150, note: "The division is almost wiped out at the battery (Russian Wikipedia)" }
+      - { t: 1812-09-07T15:30, at: [35.84021, 55.52062], facing: 260, state: routed, frontage_m: 300, depth_m: 120 }
+      - { t: 1812-09-07T18:00, at: [35.84274, 55.52291], facing: 260, state: formed, frontage_m: 300, depth_m: 120 }
+      - { t: 1812-09-08T02:00, at: [35.84274, 55.52291], facing: 90, state: formed, frontage_m: 300, depth_m: 120 }
+      - { t: 1812-09-08T05:00, at: [35.92461, 55.5184], facing: 90, state: gone, frontage_m: 300, depth_m: 120 }
+  - id: dokhturov-7
+    side: russians
+    name: "General Kaptsevich's 7th Division, of Dokhturov's 6th Corps"
+    short: "Kaptsevich"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.83956, 55.5274], facing: 260, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T15:00, at: [35.83956, 55.5274], facing: 260, state: engaged, frontage_m: 480, depth_m: 150, note: "Holds the slopes behind the battery to the end of the day" }
+      - { t: 1812-09-08T02:00, at: [35.83956, 55.5274], facing: 260, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-08T05:00, at: [35.92144, 55.5202], facing: 90, state: gone, frontage_m: 300, depth_m: 120 }
+  - id: ostermann
+    side: russians
+    name: "General Ostermann-Tolstoy's 4th Corps"
+    short: "Ostermann"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.85877, 55.53451], facing: 330, state: formed, frontage_m: 780, depth_m: 180, note: "Above the steep bank of the Kolocha, where nobody will attack" }
+      - { t: 1812-09-07T11:30, at: [35.85877, 55.53451], facing: 330, state: formed, frontage_m: 780, depth_m: 180 }
+      - { t: 1812-09-07T13:00, at: [35.84116, 55.51594], facing: 260, state: formed, frontage_m: 720, depth_m: 180, note: "Moved into the gap in the centre. The men close their ranks as they walk under fire. \"Their road could be followed by the bodies\" (Russian Wikipedia)" }
+      - { t: 1812-09-07T18:00, at: [35.84307, 55.51585], facing: 260, state: formed, frontage_m: 720, depth_m: 180 }
+      - { t: 1812-09-08T02:00, at: [35.84307, 55.51585], facing: 260, state: formed, frontage_m: 720, depth_m: 180 }
+      - { t: 1812-09-08T05:00, at: [35.9135, 55.5166], facing: 90, state: gone, frontage_m: 300, depth_m: 180 }
+  - id: baggovut
+    side: russians
+    name: "General Baggovut's 2nd Corps"
+    short: "Baggovut"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.87924, 55.54359], facing: 330, state: formed, frontage_m: 780, depth_m: 180, note: "The far right wing" }
+      - { t: 1812-09-07T09:00, at: [35.87924, 55.54359], facing: 330, state: formed, frontage_m: 780, depth_m: 180, note: "Ordered to the other end of the line, six kilometres away" }
+      - { t: 1812-09-07T10:30, at: [35.85914, 55.50878], facing: 220, state: moving, frontage_m: 240, depth_m: 720 }
+      - { t: 1812-09-07T11:20, at: [35.84555, 55.49519], facing: 260, state: engaged, frontage_m: 540, depth_m: 180, note: "Stops Junot's Westphalians in the wood" }
+      - { t: 1812-09-07T12:00, at: [35.85411, 55.49213], facing: 260, state: engaged, frontage_m: 540, depth_m: 180, note: "Baggovut takes command on the old road" }
+      - { t: 1812-09-07T15:30, at: [35.85982, 55.49366], facing: 260, state: engaged, frontage_m: 540, depth_m: 180, note: "Gives up the knoll when the line to his right has gone back" }
+      - { t: 1812-09-07T19:00, at: [35.86346, 55.49851], facing: 260, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-08T02:00, at: [35.86346, 55.49851], facing: 260, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-08T05:00, at: [35.9077, 55.49981], facing: 90, state: gone, frontage_m: 240, depth_m: 540 }
+  - id: uvarov
+    side: russians
+    name: "General Uvarov's 1st Cavalry Corps"
+    short: "Uvarov"
+    type: cavalry
+    echelon: corps
+    strength: 2500
+    track:
+      - { t: 1812-09-06T12:00, at: [35.88877, 55.5355], facing: 330, state: formed, frontage_m: 420, depth_m: 120 }
+      - { t: 1812-09-07T09:30, at: [35.88877, 55.5355], facing: 330, state: formed, frontage_m: 420, depth_m: 120 }
+      - { t: 1812-09-07T10:30, at: [35.85411, 55.5429], facing: 280, state: moving, frontage_m: 200, depth_m: 900, note: "Over the Kolocha by a ford, to alarm the French behind their left wing" }
+      - { t: 1812-09-07T12:00, at: [35.81441, 55.54335], facing: 260, state: engaged, frontage_m: 420, depth_m: 120, note: "Drives back Ornano's horsemen by the brook at Bezzubovo. Without infantry he can go no farther" }
+      - { t: 1812-09-07T14:00, at: [35.81918, 55.5438], facing: 260, state: formed, frontage_m: 420, depth_m: 120 }
+      - { t: 1812-09-07T16:00, at: [35.87131, 55.5337], facing: 300, state: formed, frontage_m: 420, depth_m: 120, note: "Back behind the line" }
+      - { t: 1812-09-08T02:00, at: [35.87131, 55.5337], facing: 300, state: formed, frontage_m: 420, depth_m: 120 }
+      - { t: 1812-09-08T05:00, at: [35.91826, 55.5238], facing: 90, state: gone, frontage_m: 200, depth_m: 700 }
+  - id: platov
+    side: russians
+    name: "General Platov's Cossacks"
+    short: "Platov's Cossacks"
+    type: cavalry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.89512, 55.54899], facing: 330, state: formed, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-07T09:30, at: [35.89512, 55.54899], facing: 330, state: formed, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-07T10:30, at: [35.85729, 55.55369], facing: 270, state: moving, frontage_m: 300, depth_m: 900 }
+      - { t: 1812-09-07T12:00, at: [35.79854, 55.55279], facing: 200, state: engaged, frontage_m: 540, depth_m: 150, note: "Upstream over the Voina, into the rear of the French" }
+      - { t: 1812-09-07T14:00, at: [35.80171, 55.55369], facing: 200, state: engaged, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-07T16:00, at: [35.88242, 55.53909], facing: 300, state: formed, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-08T02:00, at: [35.88242, 55.53909], facing: 300, state: formed, frontage_m: 540, depth_m: 150, note: "Stays on the field as rearguard while the others leave" }
+      - { t: 1812-09-08T11:00, at: [35.89763, 55.5238], facing: 270, state: formed, frontage_m: 540, depth_m: 150, note: "The last Russians leave (Burton)" }
+      - { t: 1812-09-08T12:00, at: [35.92937, 55.5256], facing: 90, state: gone, frontage_m: 540, depth_m: 150 }
+  # The Russian left
+  - id: raevsky-corps
+    side: russians
+    name: "General Raevsky's 7th Corps, by the battery that bears his name"
+    short: "Raevsky"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.83006, 55.51567], facing: 260, state: formed, frontage_m: 540, depth_m: 180, note: "Its men dig all day at the battery on the knoll. There are few spades, and the ground is full of stones" }
+      - { t: 1812-09-07T09:00, at: [35.83006, 55.51567], facing: 260, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T09:40, at: [35.83101, 55.51783], facing: 260, state: engaged, frontage_m: 420, depth_m: 150, note: "Half the corps has been sent to the flèches" }
+      - { t: 1812-09-07T10:45, at: [35.83275, 55.5181], facing: 260, state: engaged, frontage_m: 420, depth_m: 150, note: "The French are in the battery" }
+      - { t: 1812-09-07T11:10, at: [35.83006, 55.51819], facing: 260, state: engaged, frontage_m: 420, depth_m: 150, note: "Taken back with the bayonet within half an hour" }
+      - { t: 1812-09-07T12:00, at: [35.83006, 55.51765], facing: 260, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T12:30, at: [35.8483, 55.5163], facing: 260, state: formed, frontage_m: 360, depth_m: 150, note: "Used up, and taken out of the line" }
+      - { t: 1812-09-08T02:00, at: [35.8483, 55.5163], facing: 260, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T05:00, at: [35.91033, 55.51481], facing: 90, state: gone, frontage_m: 300, depth_m: 600 }
+  - id: battery
+    side: russians
+    name: "The great battery, 18 guns, called Raevsky's battery"
+    short: "The great battery"
+    type: artillery
+    echelon: battery
+    track:
+      - { t: 1812-09-06T12:00, at: [35.8272, 55.519], facing: 260, state: formed, frontage_m: 200, depth_m: 100 }
+      - { t: 1812-09-07T06:00, at: [35.8272, 55.519], facing: 260, state: engaged, frontage_m: 200, depth_m: 100 }
+      - { t: 1812-09-07T11:00, at: [35.8272, 55.519], facing: 260, state: engaged, frontage_m: 200, depth_m: 100 }
+      - { t: 1812-09-07T15:10, at: [35.8272, 55.519], facing: 260, state: engaged, frontage_m: 200, depth_m: 100, note: "Attacked from the front and from behind at once" }
+      - { t: 1812-09-07T15:30, at: [35.8272, 55.519], facing: 260, state: captured, frontage_m: 200, depth_m: 100 }
+      - { t: 1812-09-08T05:00, at: [35.8272, 55.519], facing: 260, state: gone, frontage_m: 200, depth_m: 100 }
+  - id: vorontsov
+    side: russians
+    name: "General Vorontsov's combined grenadiers, in the flèches"
+    short: "Vorontsov"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.83, 55.503], facing: 260, state: formed, frontage_m: 360, depth_m: 150, note: "In three small earthworks open at the back, thrown up in a hurry" }
+      - { t: 1812-09-07T06:00, at: [35.83, 55.503], facing: 260, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T07:15, at: [35.83095, 55.50273], facing: 250, state: engaged, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T09:00, at: [35.82715, 55.503], facing: 250, state: engaged, frontage_m: 300, depth_m: 120, note: "Vorontsov is wounded and has to leave. Of his 4,000 grenadiers some 300 are still standing at the end of the day (Russian Wikipedia)" }
+      - { t: 1812-09-07T10:00, at: [35.84445, 55.5076], facing: 250, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1812-09-07T12:00, at: [35.85692, 55.50914], facing: 250, state: formed, frontage_m: 200, depth_m: 100 }
+      - { t: 1812-09-07T13:00, at: [35.85692, 55.50914], facing: 250, state: gone, frontage_m: 200, depth_m: 100 }
+  - id: neverovsky
+    side: russians
+    name: "General Neverovsky's 27th Division"
+    short: "Neverovsky"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.83587, 55.50426], facing: 250, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T07:15, at: [35.83587, 55.50426], facing: 250, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T07:45, at: [35.83174, 55.50363], facing: 250, state: engaged, frontage_m: 360, depth_m: 150, note: "Takes the southern work back" }
+      - { t: 1812-09-07T10:00, at: [35.83079, 55.50282], facing: 250, state: engaged, frontage_m: 300, depth_m: 120 }
+      - { t: 1812-09-07T11:30, at: [35.83809, 55.50363], facing: 250, state: engaged, frontage_m: 240, depth_m: 120 }
+      - { t: 1812-09-07T12:00, at: [35.84651, 55.50463], facing: 250, state: routed, frontage_m: 240, depth_m: 120 }
+      - { t: 1812-09-07T17:00, at: [35.86248, 55.50788], facing: 250, state: formed, frontage_m: 300, depth_m: 200 }
+      - { t: 1812-09-08T02:00, at: [35.86248, 55.50788], facing: 250, state: formed, frontage_m: 300, depth_m: 200 }
+      - { t: 1812-09-08T05:00, at: [35.9077, 55.50611], facing: 90, state: gone, frontage_m: 200, depth_m: 500 }
+  - id: mecklenburg
+    side: russians
+    name: "2nd Grenadier Division, Prince Charles of Mecklenburg"
+    short: "2nd Grenadiers"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.8381, 55.50787], facing: 250, state: formed, frontage_m: 420, depth_m: 150, note: "Behind the village of Semyonovskoye, which the army has pulled down" }
+      - { t: 1812-09-07T08:30, at: [35.8381, 55.50787], facing: 250, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T09:30, at: [35.83397, 55.50543], facing: 240, state: engaged, frontage_m: 360, depth_m: 150, note: "They charge with the bayonet and win the works back. The prince is wounded" }
+      - { t: 1812-09-07T11:30, at: [35.83793, 55.50669], facing: 240, state: engaged, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T12:10, at: [35.84159, 55.50715], facing: 250, state: engaged, frontage_m: 300, depth_m: 150 }
+      - { t: 1812-09-07T14:00, at: [35.84143, 55.50526], facing: 250, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1812-09-08T02:00, at: [35.84143, 55.50526], facing: 250, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1812-09-08T05:00, at: [35.90928, 55.5079], facing: 90, state: gone, frontage_m: 200, depth_m: 500 }
+  - id: konovnitsyn
+    side: russians
+    name: "General Konovnitsyn's 3rd Division"
+    short: "Konovnitsyn"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.85015, 55.49051], facing: 260, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T07:30, at: [35.85015, 55.49051], facing: 260, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T09:30, at: [35.8465, 55.50156], facing: 290, state: moving, frontage_m: 300, depth_m: 600 }
+      - { t: 1812-09-07T10:15, at: [35.82968, 55.50138], facing: 260, state: engaged, frontage_m: 420, depth_m: 150, note: "Wins the flèches back once more. General Alexander Tuchkov falls at the head of a regiment" }
+      - { t: 1812-09-07T11:30, at: [35.83508, 55.50264], facing: 260, state: engaged, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T12:00, at: [35.84413, 55.50319], facing: 260, state: engaged, frontage_m: 360, depth_m: 150, note: "Konovnitsyn leads what is left behind the ravine" }
+      - { t: 1812-09-07T14:00, at: [35.84302, 55.50203], facing: 260, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T02:00, at: [35.84302, 55.50203], facing: 260, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T05:00, at: [35.91087, 55.50521], facing: 90, state: gone, frontage_m: 200, depth_m: 500 }
+  - id: stroganov
+    side: russians
+    name: "1st Grenadier Division, General Stroganov, on the old Smolensk road"
+    short: "1st Grenadiers"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.84791, 55.4887], facing: 260, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T08:00, at: [35.84506, 55.48825], facing: 260, state: engaged, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T09:00, at: [35.85141, 55.4897], facing: 260, state: engaged, frontage_m: 360, depth_m: 150, note: "Back from Utitsa to the knoll in the wood" }
+      - { t: 1812-09-07T11:00, at: [35.85538, 55.49015], facing: 260, state: engaged, frontage_m: 360, depth_m: 150, note: "The Poles take the knoll" }
+      - { t: 1812-09-07T11:30, at: [35.85141, 55.4888], facing: 260, state: engaged, frontage_m: 360, depth_m: 150, note: "Taken back. General Nikolai Tuchkov, who leads the charge, is mortally wounded" }
+      - { t: 1812-09-07T15:30, at: [35.8557, 55.4906], facing: 260, state: engaged, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T19:00, at: [35.86315, 55.49348], facing: 260, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T02:00, at: [35.86315, 55.49348], facing: 260, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T05:00, at: [35.91087, 55.49801], facing: 90, state: gone, frontage_m: 200, depth_m: 500 }
+  - id: militia
+    side: russians
+    name: "Men of the Moscow and Smolensk militia, peasants with pikes"
+    short: "Militia"
+    type: crowd
+    strength: 10000
+    track:
+      - { t: 1812-09-06T12:00, at: [35.8641, 55.4888], facing: 260, state: formed, frontage_m: 540, depth_m: 150, note: "Many are serfs. If one of them is killed, his lord gets a receipt that counts as a recruit delivered (Russian Wikipedia)" }
+      - { t: 1812-09-07T07:30, at: [35.8641, 55.4888], facing: 260, state: formed, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-07T08:00, at: [35.86093, 55.49869], facing: 260, state: moving, frontage_m: 1080, depth_m: 240, note: "All day they carry the wounded back, under fire and without a weapon that is any use" }
+      - { t: 1812-09-07T19:00, at: [35.86676, 55.5086], facing: 260, state: formed, frontage_m: 720, depth_m: 240 }
+      - { t: 1812-09-08T02:00, at: [35.86676, 55.5086], facing: 260, state: formed, frontage_m: 720, depth_m: 240 }
+      - { t: 1812-09-08T05:00, at: [35.91246, 55.5106], facing: 90, state: gone, frontage_m: 300, depth_m: 900 }
+  - id: guard
+    side: russians
+    name: "Izmailovo and Lithuania regiments of the Russian Guard"
+    short: "Russian Guard"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1812-09-06T12:00, at: [35.86517, 55.51211], facing: 260, state: formed, frontage_m: 420, depth_m: 150, note: "In reserve" }
+      - { t: 1812-09-07T09:00, at: [35.86517, 55.51211], facing: 260, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T10:45, at: [35.84778, 55.50418], facing: 260, state: formed, frontage_m: 420, depth_m: 150, note: "Sent to the left wing" }
+      - { t: 1812-09-07T12:20, at: [35.84952, 55.50616], facing: 250, state: engaged, frontage_m: 420, depth_m: 150, note: "They stand in squares south of the village and let three charges of heavy cavalry break on them" }
+      - { t: 1812-09-07T15:00, at: [35.84508, 55.50436], facing: 250, state: engaged, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T18:00, at: [35.84825, 55.50445], facing: 250, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-08T02:00, at: [35.84825, 55.50445], facing: 250, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-08T05:00, at: [35.90928, 55.5106], facing: 90, state: gone, frontage_m: 200, depth_m: 500 }
+  - id: cuirassiers-ru
+    side: russians
+    name: "2nd Cuirassier Division, General Duka"
+    short: "Duka's cuirassiers"
+    type: cavalry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.84778, 55.50229], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T08:30, at: [35.84778, 55.50229], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T09:30, at: [35.83365, 55.50156], facing: 250, state: engaged, frontage_m: 360, depth_m: 120, note: "They ride down Murat's Württembergers. Murat jumps into a flèche to save himself" }
+      - { t: 1812-09-07T10:00, at: [35.84126, 55.50219], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T12:30, at: [35.84873, 55.50131], facing: 260, state: engaged, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T14:00, at: [35.85238, 55.50212], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-08T02:00, at: [35.85238, 55.50212], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-08T05:00, at: [35.9077, 55.50251], facing: 90, state: gone, frontage_m: 200, depth_m: 500 }
+  - id: sievers
+    side: russians
+    name: "General Sievers' 4th Cavalry Corps, dragoons, hussars and uhlans"
+    short: "Sievers"
+    type: cavalry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.84302, 55.5112], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T07:30, at: [35.84175, 55.50724], facing: 240, state: engaged, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T09:00, at: [35.84302, 55.51093], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T12:30, at: [35.84429, 55.51093], facing: 260, state: engaged, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-07T14:00, at: [35.84778, 55.5112], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-08T02:00, at: [35.84778, 55.5112], facing: 260, state: formed, frontage_m: 360, depth_m: 120 }
+      - { t: 1812-09-08T05:00, at: [35.9077, 55.5133], facing: 90, state: gone, frontage_m: 200, depth_m: 500 }
+  # The French left
+  - id: delzons
+    side: french
+    name: "General Delzons' division of Prince Eugène's corps"
+    short: "Delzons"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79768, 55.5307], facing: 90, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T05:55, at: [35.80562, 55.5298], facing: 90, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T06:15, at: [35.81831, 55.52845], facing: 90, state: engaged, frontage_m: 360, depth_m: 150, note: "Through the mist into Borodino" }
+      - { t: 1812-09-07T06:35, at: [35.82353, 55.528], facing: 90, state: engaged, frontage_m: 300, depth_m: 150, note: "One regiment, the 106th, runs on over the bridge and up the hill, and is destroyed there" }
+      - { t: 1812-09-07T07:30, at: [35.8199, 55.528], facing: 60, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T12:00, at: [35.81831, 55.52935], facing: 0, state: formed, frontage_m: 420, depth_m: 150, note: "In squares against the Cossacks" }
+      - { t: 1812-09-07T15:00, at: [35.81974, 55.52818], facing: 70, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-08T14:00, at: [35.81974, 55.52818], facing: 70, state: formed, frontage_m: 420, depth_m: 150 }
+  - id: ornano
+    side: french
+    name: "Ornano's light cavalry, Bavarians and Italians"
+    short: "Ornano"
+    type: cavalry
+    echelon: brigade
+    track:
+      - { t: 1812-09-06T12:00, at: [35.80012, 55.5411], facing: 60, state: formed, frontage_m: 360, depth_m: 90 }
+      - { t: 1812-09-07T11:30, at: [35.80012, 55.5429], facing: 40, state: formed, frontage_m: 360, depth_m: 90 }
+      - { t: 1812-09-07T12:10, at: [35.79854, 55.53931], facing: 30, state: routed, frontage_m: 360, depth_m: 90 }
+      - { t: 1812-09-07T13:00, at: [35.80879, 55.5316], facing: 20, state: formed, frontage_m: 360, depth_m: 90 }
+      - { t: 1812-09-08T14:00, at: [35.80879, 55.5316], facing: 20, state: formed, frontage_m: 360, depth_m: 90 }
+  - id: broussier
+    side: french
+    name: "General Broussier's division of Prince Eugène's corps"
+    short: "Broussier"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79719, 55.52618], facing: 110, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T06:30, at: [35.79719, 55.52618], facing: 110, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T07:30, at: [35.82084, 55.5188], facing: 110, state: moving, frontage_m: 420, depth_m: 150, note: "Over the river on bridges built in the night" }
+      - { t: 1812-09-07T09:40, at: [35.8245, 55.51855], facing: 90, state: engaged, frontage_m: 420, depth_m: 150, note: "Up to the battery, and back into the ravine" }
+      - { t: 1812-09-07T10:45, at: [35.81958, 55.51711], facing: 90, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T14:50, at: [35.82165, 55.51927], facing: 90, state: engaged, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T15:15, at: [35.83021, 55.51864], facing: 90, state: engaged, frontage_m: 360, depth_m: 150, note: "Into the battery from the front, while the horsemen come in from behind" }
+      - { t: 1812-09-07T17:00, at: [35.8299, 55.51927], facing: 90, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T21:00, at: [35.8199, 55.51882], facing: 90, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T14:00, at: [35.8199, 55.51882], facing: 90, state: formed, frontage_m: 360, depth_m: 150 }
+  - id: morand
+    side: french
+    name: "General Morand's division, lent to Prince Eugène"
+    short: "Morand"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.80149, 55.51244], facing: 80, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T06:00, at: [35.80149, 55.51244], facing: 80, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T07:30, at: [35.81784, 55.51603], facing: 70, state: engaged, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T10:30, at: [35.81816, 55.51684], facing: 70, state: engaged, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T10:45, at: [35.82498, 55.51837], facing: 70, state: engaged, frontage_m: 360, depth_m: 150, note: "Bonamy's brigade gets in through the openings for the guns" }
+      - { t: 1812-09-07T11:10, at: [35.81816, 55.51801], facing: 70, state: routed, frontage_m: 360, depth_m: 150, note: "Thrown out again. Of the 4,100 men of the 30th Line some 300 are still in the ranks (Russian Wikipedia)" }
+      - { t: 1812-09-07T13:00, at: [35.81228, 55.51549], facing: 70, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T14:50, at: [35.81292, 55.51639], facing: 70, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T15:15, at: [35.82117, 55.51648], facing: 80, state: engaged, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T17:00, at: [35.83069, 55.51522], facing: 80, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T21:00, at: [35.8126, 55.51504], facing: 80, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T14:00, at: [35.8126, 55.51504], facing: 80, state: formed, frontage_m: 360, depth_m: 150 }
+  - id: gerard
+    side: french
+    name: "General Gérard's division, lent to Prince Eugène"
+    short: "Gérard"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.80324, 55.51693], facing: 80, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T07:30, at: [35.80911, 55.5172], facing: 80, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T11:00, at: [35.80752, 55.51612], facing: 80, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T14:50, at: [35.81879, 55.51828], facing: 80, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T15:15, at: [35.82514, 55.51837], facing: 80, state: engaged, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T17:00, at: [35.83482, 55.519], facing: 80, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-07T21:00, at: [35.81149, 55.51864], facing: 80, state: formed, frontage_m: 360, depth_m: 150 }
+      - { t: 1812-09-08T14:00, at: [35.81149, 55.51864], facing: 80, state: formed, frontage_m: 360, depth_m: 150 }
+  # The French right
+  - id: compans
+    side: french
+    name: "Marshal Davout's divisions of Compans and Dessaix"
+    short: "Compans, Dessaix"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.80432, 55.49676], facing: 80, state: formed, frontage_m: 600, depth_m: 180 }
+      - { t: 1812-09-07T06:00, at: [35.80432, 55.49676], facing: 80, state: formed, frontage_m: 600, depth_m: 180 }
+      - { t: 1812-09-07T06:30, at: [35.81731, 55.49832], facing: 70, state: moving, frontage_m: 540, depth_m: 180, note: "Along the edge of the wood" }
+      - { t: 1812-09-07T07:15, at: [35.83016, 55.50111], facing: 50, state: engaged, frontage_m: 540, depth_m: 150, note: "Both generals are wounded. Davout's horse is killed under him, and he stays with bruises" }
+      - { t: 1812-09-07T07:45, at: [35.82191, 55.49877], facing: 50, state: engaged, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-07T08:30, at: [35.82603, 55.49967], facing: 50, state: engaged, frontage_m: 540, depth_m: 150 }
+      - { t: 1812-09-07T09:35, at: [35.82413, 55.49877], facing: 50, state: engaged, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T11:30, at: [35.82699, 55.50183], facing: 50, state: engaged, frontage_m: 480, depth_m: 150, note: "The flèches are French for good" }
+      - { t: 1812-09-07T13:00, at: [35.83412, 55.50147], facing: 60, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T21:00, at: [35.82477, 55.50075], facing: 60, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-08T14:00, at: [35.82477, 55.50075], facing: 60, state: formed, frontage_m: 480, depth_m: 150 }
+  - id: ney-corps
+    side: french
+    name: "Marshal Ney's 3rd Corps, with many Württembergers"
+    short: "Ney"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.804, 55.50333], facing: 90, state: formed, frontage_m: 720, depth_m: 240 }
+      - { t: 1812-09-07T07:00, at: [35.804, 55.50333], facing: 90, state: formed, frontage_m: 720, depth_m: 240 }
+      - { t: 1812-09-07T08:00, at: [35.8254, 55.50435], facing: 90, state: engaged, frontage_m: 540, depth_m: 180, note: "Into the northern work with Ney at their head" }
+      - { t: 1812-09-07T09:35, at: [35.82255, 55.50498], facing: 90, state: engaged, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T10:00, at: [35.82715, 55.50327], facing: 90, state: engaged, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T10:20, at: [35.82524, 55.50489], facing: 90, state: engaged, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T11:30, at: [35.83174, 55.50372], facing: 90, state: engaged, frontage_m: 480, depth_m: 180, note: "After six hours the three works are taken. They have changed hands so often that nobody agrees on the number" }
+      - { t: 1812-09-07T13:00, at: [35.83968, 55.50291], facing: 80, state: engaged, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T21:00, at: [35.82841, 55.50219], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-08T14:00, at: [35.82841, 55.50219], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+  - id: friant
+    side: french
+    name: "General Friant's division, Davout's reserve"
+    short: "Friant"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79877, 55.49946], facing: 90, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T11:00, at: [35.80099, 55.50099], facing: 90, state: formed, frontage_m: 480, depth_m: 150 }
+      - { t: 1812-09-07T12:00, at: [35.82827, 55.50958], facing: 80, state: engaged, frontage_m: 480, depth_m: 150, note: "Attacks the ruins of Semyonovskoye" }
+      - { t: 1812-09-07T13:00, at: [35.83477, 55.50895], facing: 80, state: engaged, frontage_m: 420, depth_m: 150, note: "Holds the ruins in squares against cavalry" }
+      - { t: 1812-09-07T17:00, at: [35.83636, 55.50814], facing: 80, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-07T21:00, at: [35.83366, 55.5094], facing: 80, state: formed, frontage_m: 420, depth_m: 150 }
+      - { t: 1812-09-08T14:00, at: [35.83366, 55.5094], facing: 80, state: formed, frontage_m: 420, depth_m: 150 }
+  - id: junot
+    side: french
+    name: "General Junot's 8th Corps, Germans of the kingdom of Westphalia"
+    short: "Westphalians"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79877, 55.50486], facing: 90, state: formed, frontage_m: 600, depth_m: 180 }
+      - { t: 1812-09-07T08:30, at: [35.79671, 55.50171], facing: 100, state: formed, frontage_m: 600, depth_m: 180 }
+      - { t: 1812-09-07T10:00, at: [35.82286, 55.49284], facing: 100, state: moving, frontage_m: 540, depth_m: 180, note: "Into the wood between the flèches and the old road" }
+      - { t: 1812-09-07T11:00, at: [35.83174, 55.49653], facing: 90, state: engaged, frontage_m: 540, depth_m: 180, note: "Thrown back by guns and by regiments from the Russian right" }
+      - { t: 1812-09-07T15:00, at: [35.83809, 55.49563], facing: 100, state: engaged, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T21:00, at: [35.82857, 55.49563], facing: 90, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-08T14:00, at: [35.82857, 55.49563], facing: 90, state: formed, frontage_m: 540, depth_m: 180, note: "Left on the field to look after the wounded (Burton)" }
+  - id: poniatowski
+    side: french
+    name: "Prince Poniatowski's 5th Corps, Poles"
+    short: "Poles"
+    type: infantry
+    echelon: corps
+    strength: 10000
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79274, 55.48651], facing: 90, state: formed, frontage_m: 420, depth_m: 180 }
+      - { t: 1812-09-07T05:00, at: [35.79274, 55.48651], facing: 90, state: formed, frontage_m: 420, depth_m: 180 }
+      - { t: 1812-09-07T08:00, at: [35.8292, 55.48735], facing: 80, state: engaged, frontage_m: 420, depth_m: 180, note: "Slow on the bad road and in the wood. They appear before Utitsa at eight" }
+      - { t: 1812-09-07T09:00, at: [35.84109, 55.48825], facing: 80, state: engaged, frontage_m: 420, depth_m: 180, note: "Utitsa is theirs" }
+      - { t: 1812-09-07T11:00, at: [35.85221, 55.4897], facing: 80, state: engaged, frontage_m: 420, depth_m: 180, note: "Forty guns fire on the knoll, then they storm it" }
+      - { t: 1812-09-07T11:30, at: [35.84347, 55.48825], facing: 80, state: engaged, frontage_m: 420, depth_m: 180, note: "And lose it again" }
+      - { t: 1812-09-07T15:30, at: [35.853, 55.4897], facing: 80, state: engaged, frontage_m: 420, depth_m: 180, note: "The knoll is theirs at last" }
+      - { t: 1812-09-07T19:00, at: [35.85459, 55.4906], facing: 70, state: formed, frontage_m: 420, depth_m: 180 }
+      - { t: 1812-09-08T14:00, at: [35.85459, 55.4906], facing: 70, state: formed, frontage_m: 420, depth_m: 180 }
+  # The French cavalry
+  - id: nansouty
+    side: french
+    name: "General Nansouty's cavalry corps, cuirassiers and lancers"
+    short: "Nansouty"
+    type: cavalry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79512, 55.4964], facing: 90, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T08:00, at: [35.81747, 55.50039], facing: 90, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T11:30, at: [35.81668, 55.50084], facing: 80, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T12:20, at: [35.83953, 55.5049], facing: 70, state: engaged, frontage_m: 540, depth_m: 180, note: "Charges the squares of the Guard three times in vain" }
+      - { t: 1812-09-07T13:30, at: [35.82318, 55.49967], facing: 70, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-08T14:00, at: [35.81795, 55.50003], facing: 70, state: formed, frontage_m: 540, depth_m: 180 }
+  - id: latour
+    side: french
+    name: "General Latour-Maubourg's cavalry corps, Saxons, Poles and Westphalians"
+    short: "Latour-Maubourg"
+    type: cavalry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79417, 55.50288], facing: 90, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T08:00, at: [35.81146, 55.50513], facing: 90, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T11:30, at: [35.82081, 55.51138], facing: 90, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T12:20, at: [35.84032, 55.51093], facing: 100, state: engaged, frontage_m: 480, depth_m: 180, note: "Across the ravine north of the village and into Russian grenadiers" }
+      - { t: 1812-09-07T13:30, at: [35.82446, 55.51084], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T14:55, at: [35.83037, 55.51208], facing: 50, state: engaged, frontage_m: 480, depth_m: 180, note: "Saxon and Polish horsemen force their horses in through the openings for the guns (English Wikipedia)" }
+      - { t: 1812-09-07T16:00, at: [35.8372, 55.51405], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T21:00, at: [35.82255, 55.51075], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-08T14:00, at: [35.82255, 55.51075], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+  - id: montbrun
+    side: french
+    name: "2nd Cavalry Corps, General Montbrun, then General Caulaincourt"
+    short: "2nd Cavalry Corps"
+    type: cavalry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79068, 55.50558], facing: 90, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T08:00, at: [35.81213, 55.51262], facing: 70, state: formed, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T11:30, at: [35.80895, 55.51127], facing: 60, state: formed, frontage_m: 540, depth_m: 180, note: "It stands for hours under the fire of the Russian guns. Montbrun is killed there" }
+      - { t: 1812-09-07T14:50, at: [35.81578, 55.51136], facing: 50, state: moving, frontage_m: 540, depth_m: 180 }
+      - { t: 1812-09-07T15:05, at: [35.82768, 55.51621], facing: 350, state: engaged, frontage_m: 420, depth_m: 180, note: "Past the battery on its south side, then in from behind" }
+      - { t: 1812-09-07T15:20, at: [35.83434, 55.51729], facing: 70, state: engaged, frontage_m: 420, depth_m: 180, note: "Caulaincourt, in command for a few hours, falls at the battery" }
+      - { t: 1812-09-07T17:00, at: [35.81911, 55.51486], facing: 60, state: formed, frontage_m: 420, depth_m: 180 }
+      - { t: 1812-09-08T14:00, at: [35.81911, 55.51486], facing: 60, state: formed, frontage_m: 420, depth_m: 180 }
+  - id: grouchy
+    side: french
+    name: "General Grouchy's cavalry corps"
+    short: "Grouchy"
+    type: cavalry
+    echelon: corps
+    track:
+      - { t: 1812-09-06T12:00, at: [35.79656, 55.52159], facing: 90, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T07:30, at: [35.80387, 55.51756], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T12:00, at: [35.80387, 55.51756], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T15:00, at: [35.81514, 55.52161], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-07T15:40, at: [35.83259, 55.52305], facing: 80, state: engaged, frontage_m: 480, depth_m: 180, note: "The last charge, against Russian Guard cavalry" }
+      - { t: 1812-09-07T17:00, at: [35.82054, 55.52368], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+      - { t: 1812-09-08T14:00, at: [35.82054, 55.52368], facing: 80, state: formed, frontage_m: 480, depth_m: 180 }
+  - id: guns-french
+    side: french
+    name: "Large batteries of the French Guard and of Davout, 102 guns"
+    short: "The French guns"
+    type: artillery
+    echelon: battery
+    track:
+      - { t: 1812-09-07T04:00, at: [35.81003, 55.49982], facing: 80, state: formed, frontage_m: 540, depth_m: 60 }
+      - { t: 1812-09-07T06:00, at: [35.80987, 55.5], facing: 80, state: engaged, frontage_m: 540, depth_m: 60, note: "They open fire at six. The range is too long, and they have to be dragged forward" }
+      - { t: 1812-09-07T07:00, at: [35.82112, 55.50597], facing: 80, state: engaged, frontage_m: 600, depth_m: 60 }
+      - { t: 1812-09-07T11:30, at: [35.81842, 55.5021], facing: 70, state: engaged, frontage_m: 600, depth_m: 60 }
+      - { t: 1812-09-07T13:00, at: [35.82286, 55.50606], facing: 50, state: engaged, frontage_m: 600, depth_m: 60 }
+      - { t: 1812-09-07T17:00, at: [35.8319, 55.50732], facing: 50, state: engaged, frontage_m: 600, depth_m: 60 }
+      - { t: 1812-09-07T19:00, at: [35.8319, 55.50732], facing: 50, state: formed, frontage_m: 600, depth_m: 60 }
+      - { t: 1812-09-08T14:00, at: [35.8319, 55.50732], facing: 50, state: formed, frontage_m: 600, depth_m: 60 }
+  - id: imperial-guard
+    side: french
+    name: "Napoleon's Guard, Old and Young"
+    short: "Imperial Guard"
+    type: infantry
+    echelon: corps
+    strength: 19000
+    track:
+      - { t: 1812-09-06T12:00, at: [35.77216, 55.5165], facing: 90, state: formed, frontage_m: 600, depth_m: 300, note: "Around the Emperor's tents near Valuevo" }
+      - { t: 1812-09-06T23:00, at: [35.77216, 55.5165], facing: 90, state: formed, frontage_m: 600, depth_m: 300 }
+      - { t: 1812-09-07T05:00, at: [35.78957, 55.5009], facing: 90, state: formed, frontage_m: 600, depth_m: 300, note: "Behind the redoubt of Shevardino." }
+      - { t: 1812-09-07T17:00, at: [35.79274, 55.5009], facing: 90, state: formed, frontage_m: 600, depth_m: 300, note: "They have not fired a shot. \"I will not have my Guard destroyed,\" says Napoleon" }
+      - { t: 1812-09-08T14:00, at: [35.79274, 55.5009], facing: 90, state: formed, frontage_m: 600, depth_m: 300 }
+  - id: italian-guard
+    side: french
+    name: "Guard of the kingdom of Italy, with Prince Eugène"
+    short: "Italian Guard"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1812-09-06T12:00, at: [35.78545, 55.52788], facing: 90, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1812-09-07T09:00, at: [35.80562, 55.52143], facing: 90, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1812-09-07T11:50, at: [35.80562, 55.52143], facing: 90, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1812-09-07T12:40, at: [35.81117, 55.52692], facing: 20, state: formed, frontage_m: 300, depth_m: 150, note: "Hurries back over the river against the Cossacks" }
+      - { t: 1812-09-07T14:20, at: [35.80625, 55.52134], facing: 90, state: formed, frontage_m: 300, depth_m: 150, note: "And returns, two hours lost" }
+      - { t: 1812-09-08T14:00, at: [35.80625, 55.52134], facing: 90, state: formed, frontage_m: 300, depth_m: 150 }
+  - id: wounded
+    side: french
+    name: "French wounded on their way to the abbey of Kolotsk"
+    short: "The wounded"
+    type: crowd
+    strength: 20000
+    track:
+      - { t: 1812-09-07T15:00, at: [35.81573, 55.503], state: formed, frontage_m: 300, depth_m: 200 }
+      - { t: 1812-09-08T06:00, at: [35.81573, 55.503], state: formed, frontage_m: 300, depth_m: 200 }
+      - { t: 1812-09-08T08:00, at: [35.80621, 55.5075], state: moving, frontage_m: 360, depth_m: 180, note: "Carried and carted to the abbey of Kolotsk, two leagues back. There are too few surgeons, and nothing to eat (Ségur)" }
+      - { t: 1812-09-08T14:00, at: [35.7436, 55.5174], state: moving, frontage_m: 200, depth_m: 1500 }
+people:
+  - id: napoleon
+    name: "Napoleon"
+    role: "Emperor of the French. He has a cold, a fever and trouble passing water"
+    side: french
+    commander: napoleon
+    track:
+      - { t: 1812-09-06T12:00, at: [35.80067, 55.5009] }
+      - { t: 1812-09-06T15:00, at: [35.79451, 55.5253] }
+      - { t: 1812-09-06T18:00, at: [35.77216, 55.5165] }
+      - { t: 1812-09-07T05:00, at: [35.77216, 55.5165] }
+      - { t: 1812-09-07T05:30, at: [35.79909, 55.50027] }
+      - { t: 1812-09-07T16:30, at: [35.79909, 55.50027] }
+      - { t: 1812-09-07T17:00, at: [35.83033, 55.50805] }
+      - { t: 1812-09-07T17:30, at: [35.82403, 55.5163] }
+      - { t: 1812-09-07T19:00, at: [35.79591, 55.5] }
+      - { t: 1812-09-08T11:00, at: [35.79591, 55.5] }
+      - { t: 1812-09-08T12:00, at: [35.83, 55.503] }
+      - { t: 1812-09-08T13:30, at: [35.82561, 55.51855] }
+    events:
+      - { t: 1812-09-06T17:00, kind: action, text: "Shows the soldiers of the Old Guard a portrait of his small son that has just arrived from Paris" }
+      - { t: 1812-09-07T05:45, kind: action, text: "Points at the rising sun. \"Behold the sun of Austerlitz!\"" }
+      - { t: 1812-09-07T12:00, kind: command, text: "Refuses to send in his Guard. \"And if the Russians should give battle again tomorrow, what force should I have left?\"" }
+      - { t: 1812-09-07T17:05, kind: action, text: "Rides along the heights, slowly and with a hoarse voice, and refuses again" }
+      - { t: 1812-09-08T12:30, kind: action, text: "A horse treads on a wounded man. Somebody says that it is only a Russian. \"After a victory there are no enemies, only men,\" he answers, and sends his officers out to help the wounded" }
+  - id: kutuzov
+    name: "Mikhail Kutuzov"
+    role: "Commander of the Russian army, in his sixties"
+    side: russians
+    track:
+      - { t: 1812-09-06T12:00, at: [35.88811, 55.5211] }
+      - { t: 1812-09-06T12:30, at: [35.84433, 55.5283] }
+      - { t: 1812-09-06T15:00, at: [35.88811, 55.5211] }
+      - { t: 1812-09-07T05:00, at: [35.88811, 55.5211] }
+      - { t: 1812-09-07T06:00, at: [35.84274, 55.53136] }
+      - { t: 1812-09-07T19:00, at: [35.84274, 55.53136] }
+      - { t: 1812-09-07T20:00, at: [35.88811, 55.5211] }
+      - { t: 1812-09-08T02:00, at: [35.88811, 55.5211] }
+      - { t: 1812-09-08T04:00, at: [35.9262, 55.5211] }
+    events:
+      - { t: 1812-09-07T09:00, kind: command, text: "Sends the 2nd Corps from the right wing to the left" }
+      - { t: 1812-09-07T11:30, kind: command, text: "Lets Uvarov and Platov ride round the French left" }
+      - { t: 1812-09-07T23:30, kind: command, text: "Calls off the battle planned for the morning. The army is to go back behind Mozhaisk" }
+      - { t: 1812-09-08T04:00, kind: leaves }
+    later: "He gives up Moscow a week later, and keeps his army."
+  - id: bagration
+    name: "Prince Bagration"
+    role: "Commands the Russian left wing, the 2nd Army"
+    side: russians
+    track:
+      - { t: 1812-09-06T12:00, at: [35.83826, 55.5067] }
+      - { t: 1812-09-07T06:00, at: [35.83793, 55.5048] }
+      - { t: 1812-09-07T09:00, at: [35.83714, 55.50435] }
+      - { t: 1812-09-07T11:40, at: [35.83397, 55.50345] }
+      - { t: 1812-09-07T12:00, at: [35.84778, 55.5058] }
+      - { t: 1812-09-07T13:00, at: [35.8839, 55.5133] }
+      - { t: 1812-09-07T15:00, at: [35.9077, 55.516] }
+    events:
+      - { t: 1812-09-07T07:00, kind: command, text: "Calls for help from every side, and strips the centre of its second line" }
+      - { t: 1812-09-07T11:45, kind: wounded, text: "A splinter breaks his left leg" }
+      - { t: 1812-09-07T15:00, kind: leaves }
+    later: "He dies of the wound on 24 September."
+  - id: barclay
+    name: "Barclay de Tolly"
+    role: "Commands the Russian right and centre, the 1st Army"
+    side: russians
+    track:
+      - { t: 1812-09-06T12:00, at: [35.84591, 55.5301] }
+      - { t: 1812-09-07T07:00, at: [35.84591, 55.5301] }
+      - { t: 1812-09-07T12:00, at: [35.83513, 55.5181] }
+      - { t: 1812-09-07T15:00, at: [35.83513, 55.519] }
+      - { t: 1812-09-07T16:00, at: [35.83831, 55.5181] }
+      - { t: 1812-09-07T19:00, at: [35.84433, 55.5274] }
+      - { t: 1812-09-08T02:00, at: [35.84433, 55.5274] }
+      - { t: 1812-09-08T04:00, at: [35.9262, 55.522] }
+    events:
+      - { t: 1812-09-07T15:40, kind: action, text: "Sends in the last cavalry against the French behind the battery" }
+      - { t: 1812-09-08T04:00, kind: leaves }
+  - id: davout
+    name: "Marshal Davout"
+    role: "Commands the 1st Corps"
+    side: french
+    track:
+      - { t: 1812-09-07T06:00, at: [35.80702, 55.4973] }
+      - { t: 1812-09-07T07:15, at: [35.82603, 55.50075] }
+      - { t: 1812-09-07T11:30, at: [35.82841, 55.50165] }
+      - { t: 1812-09-07T19:00, at: [35.82366, 55.49985] }
+    events:
+      - { t: 1812-09-06T14:00, kind: action, text: "Asks to march round the Russian left by night with 40,000 men. Napoleon finds it too risky" }
+      - { t: 1812-09-07T07:20, kind: wounded, text: "His horse is shot and falls with him. He goes on commanding" }
+      - { t: 1812-09-07T22:00, kind: leaves }
+  - id: ney
+    name: "Marshal Ney"
+    role: "Commands the 3rd Corps"
+    side: french
+    track:
+      - { t: 1812-09-07T06:00, at: [35.8086, 55.5027] }
+      - { t: 1812-09-07T08:00, at: [35.82603, 55.5039] }
+      - { t: 1812-09-07T11:30, at: [35.83, 55.50345] }
+      - { t: 1812-09-07T19:00, at: [35.82524, 55.5048] }
+    events:
+      - { t: 1812-09-07T22:00, kind: leaves }
+  - id: murat
+    name: "Joachim Murat"
+    role: "King of Naples, commands the cavalry"
+    side: french
+    track:
+      - { t: 1812-09-07T06:00, at: [35.80226, 55.4982] }
+      - { t: 1812-09-07T09:30, at: [35.82921, 55.50255] }
+      - { t: 1812-09-07T12:20, at: [35.83191, 55.5067] }
+      - { t: 1812-09-07T15:00, at: [35.81768, 55.5136] }
+      - { t: 1812-09-07T19:00, at: [35.82874, 55.5085] }
+      - { t: 1812-09-07T22:00, at: [35.79671, 55.50045] }
+    events:
+      - { t: 1812-09-07T09:35, kind: action, text: "Leaps from his horse into a flèche among soldiers from Württemberg, a few steps ahead of the Russian cuirassiers" }
+      - { t: 1812-09-07T22:00, kind: action, text: "Asks for the cavalry of the Guard, to fall on the retreating Russians. He does not get it" }
+      - { t: 1812-09-07T23:00, kind: leaves }
+  - id: eugene
+    name: "Prince Eugène"
+    role: "Napoleon's stepson, commands the left wing"
+    side: french
+    track:
+      - { t: 1812-09-07T06:00, at: [35.80562, 55.528] }
+      - { t: 1812-09-07T08:00, at: [35.81133, 55.519] }
+      - { t: 1812-09-07T11:50, at: [35.81133, 55.519] }
+      - { t: 1812-09-07T12:20, at: [35.81752, 55.52935] }
+      - { t: 1812-09-07T14:20, at: [35.81133, 55.519] }
+      - { t: 1812-09-07T15:15, at: [35.82482, 55.519] }
+      - { t: 1812-09-07T19:00, at: [35.81768, 55.519] }
+    events:
+      - { t: 1812-09-07T12:25, kind: action, text: "Saves himself from the Cossacks inside a square of infantry" }
+      - { t: 1812-09-07T22:00, kind: leaves }
+  - id: tuchkov-1
+    name: "Nikolai Tuchkov"
+    role: "Lieutenant general, defends the old Smolensk road"
+    side: russians
+    track:
+      - { t: 1812-09-06T12:00, at: [35.84823, 55.4887] }
+      - { t: 1812-09-07T09:00, at: [35.853, 55.4897] }
+      - { t: 1812-09-07T11:30, at: [35.85221, 55.4897] }
+      - { t: 1812-09-07T12:30, at: [35.86727, 55.4924] }
+      - { t: 1812-09-07T14:00, at: [35.89183, 55.49981] }
+    events:
+      - { t: 1812-09-07T11:30, kind: wounded, text: "Hit in the chest as he leads the Pavlovsk grenadiers back up the knoll" }
+      - { t: 1812-09-07T14:00, kind: leaves }
+    later: "He dies of the wound in Yaroslavl weeks later."
+  - id: tuchkov-4
+    name: "Alexander Tuchkov"
+    role: "Major general, the youngest of the brothers, commands a brigade of Konovnitsyn's division"
+    side: russians
+    track:
+      - { t: 1812-09-07T07:30, with: konovnitsyn }
+      - { t: 1812-09-07T10:15, at: [35.83032, 55.50327] }
+    events:
+      - { t: 1812-09-07T10:15, kind: killed, text: "Falls at the middle flèche with the flag of the Reval regiment in his hands. Shells plough up the ground where he lies, and nobody finds his body" }
+  - id: yermolov
+    name: "Alexei Yermolov"
+    role: "Chief of staff of the 1st Army"
+    side: russians
+    track:
+      - { t: 1812-09-07T07:00, at: [35.84591, 55.52965] }
+      - { t: 1812-09-07T10:40, at: [35.83798, 55.52381] }
+      - { t: 1812-09-07T10:55, at: [35.83037, 55.519] }
+      - { t: 1812-09-07T11:30, at: [35.82879, 55.519] }
+      - { t: 1812-09-07T12:30, at: [35.83639, 55.52471] }
+    events:
+      - { t: 1812-09-07T10:55, kind: command, text: "On his way to the left wing he sees the battery lost, takes the nearest battalion and storms it" }
+      - { t: 1812-09-07T14:00, kind: leaves }
+  - id: bonamy
+    name: "General Bonamy"
+    role: "Commands the brigade that gets into the great battery"
+    side: french
+    track:
+      - { t: 1812-09-07T07:30, at: [35.8153, 55.51585] }
+      - { t: 1812-09-07T10:45, at: [35.82672, 55.51882] }
+      - { t: 1812-09-07T11:05, at: [35.82672, 55.51882] }
+      - { t: 1812-09-07T12:00, at: [35.84433, 55.5292] }
+    events:
+      - { t: 1812-09-07T11:05, kind: captured, text: "Taken alive with many bayonet wounds. No other prisoners are made there, says Yermolov" }
+      - { t: 1812-09-07T14:00, kind: leaves }
+  - id: alexandrov
+    name: "Alexander Alexandrov"
+    role: "Officer of the Lithuanian uhlans, born Nadezhda Durova"
+    side: russians
+    track:
+      - { t: 1812-09-06T12:00, with: sievers }
+    events:
+      - { t: 1812-09-07T12:30, kind: wounded, text: "Hit in the leg by a cannonball, and stays on duty" }
+      - { t: 1812-09-08T01:00, kind: leaves }
+    later: "He leaves the army in 1816 and lives as a man until his death in 1866. The poet Pushkin prints his memoirs in 1836 under the name Durova, against his will."
+places:
+  - { name: Kutuzov's post, at: [35.84274, 55.53136], text: "From here he can see the village and the great battery, and nothing of the fighting on the left." }
+moments:
+  # Wilson 138-139, Burton 117-120, Segur VII 8, Davydov in Russian Wikipedia (Semyonovskoye)
+  - t: 1812-09-06T12:30
+    title: A day between
+    view: { center: [35.8330, 55.5130], size_km: [11, 9] }
+    body:
+      - "Napoleon has been marching into Russia for eleven weeks, through towns that burnt as the Russians left them. Now it stands across the road to Moscow, some 110 km short of the city. Yesterday some 10,000 men were killed or wounded for a redoubt at Shevardino. Today they rest and look at each other."
+      - "The villages are empty of their people. Unreaped corn stands in the fields. Soldiers pull down the houses of Semyonovskoye, where 170 people lived in 1768, for huts and firewood. A young officer, Denis Davydov, recognises his childhood home in the smoke."
+      - "Priests carry an icon saved from Smolensk along the Russian lines, and the men kneel. In the French camp there is little to eat."
+    facts: [["Napoleon's army", "about 130,000"], ["Russian soldiers", "about 110,000"], ["Militia with pikes", "10,000 or more"], ["Guns", "about 1,200"]]
+    doubt: "The strengths are still argued about, above all how many of the militia to count."
+  # Burton 124-125, Segur VII 9, Wilson 140
+  - t: 1812-09-07T05:45
+    title: The sun of Austerlitz
+    view: { center: [35.8200, 55.5080], size_km: [8, 6.6] }
+    body:
+      - "Napoleon has not slept. He is feverish and has almost no voice. At half past five he sits down by the redoubt of Shevardino and will hardly leave it until evening. 'Behold the sun of Austerlitz!' he says. It shines into the eyes of his gunners."
+      - "At six a hundred guns open fire. The balls fall short, and the batteries have to be dragged closer. The Russians answer from the earthworks they have dug in the last two days. The noise will not stop for twelve hours."
+    doubt: "French reports begin the battle at six, Russian ones at half past five."
+  # Russian Wikipedia, Burton 125-126, Segur VII 9
+  - t: 1812-09-07T06:15
+    title: Borodino village
+    view: { center: [35.8230, 55.5290], size_km: [3.4, 2.8] }
+    body:
+      - "Prince Eugène's men come out of the mist and drive the Russian Guard Jägers from Borodino in a quarter of an hour. A French regiment runs after them over the bridge and up the far bank. There it is shot to pieces from three sides."
+      - "The Russians destroy the bridge. The village that gives the battle its name is French, and hardly matters any more. It was an attack to draw eyes away from the other wing."
+  # Burton 125-127, Russian Wikipedia
+  - t: 1812-09-07T07:10
+    title: Three heaps of earth
+    view: { center: [35.8270, 55.5030], size_km: [4.2, 3.5] }
+    body:
+      - "Three earthworks shaped like arrowheads, the flèches, cover the Russian left. Their ditches are shallow and their backs open. Marshal Davout's men come round the edge of the wood and into canister fire."
+      - "General Compans is wounded, then General Dessaix, then General Rapp who was sent to replace them. Davout falls with his horse. They take the first work, lose it, and go in again."
+    doubt: "Russian books count eight attacks on the flèches in six hours. Some historians think there were fewer, and that all ended by nine."
+  # Burton 128, 131-134, Russian Wikipedia
+  - t: 1812-09-07T08:15
+    title: The old road
+    view: { center: [35.8420, 55.4900], size_km: [4.6, 3.8] }
+    body:
+      - "Davout wanted to go round the Russian left with 40,000 men. Napoleon thought it too dangerous and sent the Poles of Prince Poniatowski alone, a tenth of the army at most. They have been stuck on a bad forest road, and reach Utitsa only at eight."
+      - "Behind a knoll in the wood waits General Tuchkov. Behind him stand thousands of peasants of the militia. Few have a musket. The French cannot tell from a distance."
+    facts: [["Poniatowski's Poles", "5,000 to 10,000"]]
+  # Burton 127-128, Russian Wikipedia, Wilson 144; Spaso-Borodinsky monastery
+  - t: 1812-09-07T09:35
+    title: Taken, lost, taken
+    view: { center: [35.8290, 55.5035], size_km: [3.4, 2.8] }
+    body:
+      - "Marshal Ney has joined in with his corps, and Murat with the cavalry. Russian cuirassiers ride down the horsemen of Württemberg, and Murat, the king of Naples, saves himself on foot in one of the works."
+      - "The Russian divisions are used up one after the other. About ten, General Alexander Tuchkov picks up a flag and leads his regiment forward. He is 34. He falls by the middle flèche, and his body is never found."
+  # Burton 132-134, Russian Wikipedia, Wilson 144-145
+  - t: 1812-09-07T10:45
+    title: The great battery
+    view: { center: [35.8260, 55.5180], size_km: [3.4, 2.8] }
+    body:
+      - "Eighteen guns on a knoll sweep the middle of the field. General Raevsky holds it, but half his corps has gone to help on the left. French infantry of Morand's division climb up through the smoke and are suddenly inside."
+      - "The Russian staff officer Yermolov happens to ride by. He takes the next battalion he finds and storms the hill. Within half an hour it is Russian again. Of the French in it only General Bonamy is spared, stabbed many times."
+    facts: [["French 30th Line before", "about 4,100"], ["Still in the ranks after", "about 300"]]
+    doubt: "The hour is given between nine and eleven. Yermolov wrote that no prisoners were taken but the general."
+  # Burton 129-131, Russian Wikipedia, Wilson 147-149
+  - t: 1812-09-07T11:45
+    title: Behind the ravine
+    view: { center: [35.8330, 55.5050], size_km: [4.2, 3.5] }
+    body:
+      - "Hundreds of guns now fire on a front of two kilometres. Prince Bagration leads everything he has left against the French, and a splinter breaks his leg. The word that he is dead runs through the ranks, and the line gives way."
+      - "The flèches are lost. Behind the ravine of Semyonovskoye stand fresh regiments of the Russian Guard. They form squares, and three charges of heavy cavalry break on them. Friant's men take the ashes of the village and get no farther."
+      - "Ney and Murat ask Napoleon for his Guard. He lets one division of it come a little closer, and no farther."
+  # Burton 135-136, Wilson 149, Russian Wikipedia
+  - t: 1812-09-07T12:20
+    title: Cossacks in the rear
+    view: { center: [35.8130, 55.5380], size_km: [6, 5] }
+    body:
+      - "On the other wing nothing has happened since morning. Now several thousand Russian horsemen and Cossacks cross the river and appear behind the French left. Prince Eugène has to jump into a square of his own infantry."
+      - "It is hardly a fight. But Napoleon stops his attack in the centre and sends troops back over the river. The Russians use the two hours to fill the holes in their line."
+    facts: [["Uvarov's cavalry", "2,500"]]
+  # Russian Wikipedia, Burton 136; English Wikipedia on Durova
+  - t: 1812-09-07T13:30
+    title: Standing still
+    view: { center: [35.8340, 55.5150], size_km: [4.6, 3.8] }
+    body:
+      - "Ostermann's corps has marched from the right wing into the middle. There it stands, in full view of the French guns, for hours. The men close up when somebody falls. They cannot reach the guns that kill them."
+      - "Militiamen go to and fro and carry the wounded out. Among the uhlans near the ravine a cannonball hits an officer in the leg. This is Alexander Alexandrov. He was born Nadezhda Durova, left a husband and a child, and has served as a man for six years. The Tsar knows, and gave him the name."
+  # Burton 136-137, Russian Wikipedia, Wilson 150-151
+  - t: 1812-09-07T14:55
+    title: The grave of the cavalry
+    view: { center: [35.8280, 55.5170], size_km: [3.4, 2.8] }
+    body:
+      - "A hundred and fifty guns fire on the great battery from three sides. Then infantry goes up the front, and cuirassiers ride past the knoll and in through its open back. General Caulaincourt, who leads them, is killed there. So is nearly all of the Russian division that holds the hill."
+      - "The wounded General Likhachev walks into the bayonets with his sword drawn. He is taken prisoner. When Napoleon hands him his sword back, he will not accept it."
+  # Burton 137-138, Segur VII 11, Wilson 151-152
+  - t: 1812-09-07T17:00
+    title: The Guard stays where it is
+    view: { center: [35.8300, 55.5100], size_km: [7, 5.8] }
+    body:
+      - "The Russians have lost their earthworks and gone back a kilometre. There they stand. Napoleon rides up to look. One more blow could break them, say Murat and Ney. There are 19,000 men of the Guard who have not fired a shot."
+      - "'Eight hundred leagues from France one does not destroy one's last reserve,' he answers. Both armies are too tired for more. The guns go on until dark."
+    doubt: "Whether the Guard would have decided the war that evening has been argued ever since."
+  # Segur VII 12, Burton 143-144, Wilson 153, Russian Wikipedia on losses
+  - t: 1812-09-07T22:00
+    title: Nobody has won
+    view: { center: [35.8330, 55.5130], size_km: [11, 9] }
+    body:
+      - "The night is cold. The French go back to where they slept the night before. Both sides think of going on in the morning. Then Kutuzov counts what he has left and orders a retreat. He writes to the Tsar as if he had won."
+      - "The Russians leave before dawn in good order. They take most of their wounded as far as Mozhaisk. When that town falls, some 10,000 are still in it. The French need the houses for their own, and put them out into the street."
+    facts: [["Russian dead, wounded and missing", "39,000 to 45,000"], ["French and allied dead and wounded", "28,000 to 40,000"], ["French generals killed or wounded", "43 to 49"]]
+    doubt: "Neither army kept full lists, and both lied about the numbers."
+  # Segur VII 12 and IX 8, Russian Wikipedia: Borodino field, Spaso-Borodinsky monastery
+  - t: 1812-09-08T12:00
+    title: The field
+    view: { center: [35.8270, 55.5110], size_km: [6, 5] }
+    body:
+      - "Rain and wind. Soldiers search the packs of the dead for food. Some 20,000 French wounded are carried to the abbey of Kolotsk, where there are too few surgeons and too little of everything. A Russian soldier ties a branch to his broken leg and hobbles off to the next village."
+      - "Moscow falls a week later and burns. In October the French come back this way, and find the dead still lying there. The people of the district gather and burn the bodies in the first months of 1813."
+      - "Margarita Tuchkova, the widow of the general who fell with the flag, buys the ground of the middle flèche and builds a church there. Later she frees the serfs on one of her estates and moves in beside it. Widows and orphans join her. It becomes a convent, and is one today."
+notes:
+  - "Hours and moves follow R. G. Burton, Robert Wilson, who was with the Russian army that autumn, and the Russian Wikipedia. Accounts of the flèches and the great battery differ by up to two hours. Where they do, the story takes the middle, and says so."
+  - "The places of many regiments are those of their monuments of 1912, as OpenStreetMap has them. The lines between, the widths of the units and the whole way of the militia are estimates."
+  - "All dates are of the Western calendar. In Russia it was 26 August."
+  - "Philippe de Ségur, who was on Napoleon's staff, wrote ten years later and liked a scene. His French-eyed remarks about Russians are left out. What he saw of the wounded is taken from him."
+sources:
+  - { title: "R. G. Burton, Napoleon's Invasion of Russia (London 1914)", url: "https://archive.org/details/napoleonsinvasio001973mbp" }
+  - { title: "Robert Wilson, Narrative of Events during the Invasion of Russia (London 1860)", url: "https://archive.org/details/narrativeofevent00wils" }
+  - { title: "Philippe de Ségur, History of the Expedition to Russia (London 1825)", url: "https://www.gutenberg.org/ebooks/18113" }
+  - { title: "Wikipedia, Battle of Borodino", url: "https://en.wikipedia.org/wiki/Battle_of_Borodino" }
+  - { title: "Wikipedia, Nadezhda Durova", url: "https://en.wikipedia.org/wiki/Nadezhda_Durova" }
+  - { title: "Википедия, Семёновское, with Denis Davydov on his village before the battle", url: "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D1%91%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5_(%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B5_%D0%BF%D0%BE%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5)" }
+  - { title: "Википедия, Спасо-Бородинский монастырь", url: "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C" }
+  - { title: "Википедия, Бородинское поле", url: "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%BF%D0%BE%D0%BB%D0%B5" }
+  - { title: "Википедия, Народное ополчение, on the serfs of the militia", url: "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5_%D0%BE%D0%BF%D0%BE%D0%BB%D1%87%D0%B5%D0%BD%D0%B8%D0%B5" }
+  - { title: "Википедия, Бородинское сражение", url: "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5" }
