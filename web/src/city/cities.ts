@@ -616,6 +616,11 @@ export const CITIES = [
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
   {
+    // From over the desert east of the pyramids of the North Cemetery, with the plain, the city and the Nile behind them.
+    id: 'meroe', lat: 16.938, lon: 33.73, reach: 13_000,
+    home: { lat: 16.9383, lon: 33.7489, height: 560, tilt: 64, heading: 285 },
+  },
+  {
     // From over the south of Caral, with the sunken plaza of the amphitheatre temple below, the Great Pyramid ahead and the green valley behind it.
     id: 'caral', lat: -10.893, lon: -77.52, reach: 13_000,
     home: { lat: -10.8915, lon: -77.5212, height: 620, tilt: 58, heading: 12 },

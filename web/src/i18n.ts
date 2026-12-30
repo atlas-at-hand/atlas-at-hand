@@ -453,6 +453,7 @@ const en = {
   'cityEnterText.cologne': 'See Cologne grow from the altar of the Ubii into a Roman colony, a city of churches behind its great wall, the ruins of 1945 and today, with its cathedral in every stage of 632 years, up close.',
   'cityEnterText.delphi': 'See the oracle of Apollo at Delphi through 6,000 years: temples that burn and rise again, the gifts along the Sacred Way, the village on the ruins and the great dig, up close.',
   'cityEnterText.milan': 'See Milan grow from a village of the Insubres to a capital of Rome, fall to Barbarossa, raise its cathedral and castle, and lose and find its canals, up close.',
+  'cityEnterText.meroe': 'See Meroë, the royal city of Kush on the Nile, up close through 3,000 years: its palaces, temples and iron furnaces, and the steep pyramids of its kings and ruling queens.',
   'cityEnterText.caral': 'See Caral, one of the oldest cities of the Americas, rise on a desert terrace above a green valley, with its stepped pyramids and sunken round plazas, sink under sand and be dug out again, up close.',
   'cityEnterText.aksum': 'See Aksum through 2,700 years: farms on a hillside, the capital with its giant stelae and mansions, the first churches of Ethiopia, the ruins among which emperors were crowned, and the stela that came home from Rome, up close.',
   'cityEnterText.vijayanagara': 'See Vijayanagara fill the valleys between its granite hills with palaces, temples and canals, fall in 1565, and become the ruins and villages of Hampi, up close.',

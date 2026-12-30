@@ -1524,3 +1524,14 @@ Research Centre, CC BY 4.0), changed. The streets before the regular plan and th
 places of lost churches follow a plan of the town of 1756, which is in the public
 domain. The texts, landmarks and outlines in `content/novgorod/` are the atlas's
 own.
+
+The houses, streets, river, walls and trees of Meroë (`meroe/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both are
+under the Open Database License, and so are these. The heights of the ground come
+from the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
+changed. Places of buildings were read from the plans in John Garstang's "Meroë,
+the City of the Ethiopians" (1911, public domain) and in the nomination of the
+site to UNESCO's World Heritage List, as facts, without copying the plans. The
+texts, landmarks and outlines in `content/meroe/` are the atlas's own, under
+CC BY-SA 4.0.

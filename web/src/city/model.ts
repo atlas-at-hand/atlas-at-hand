@@ -1387,6 +1387,13 @@ export type Shape =
   | { kind: 'murti'; height: number; of: 'narasimha' | 'ganesha' | 'linga' | 'nandi' }
   /** A tank with steps, `deep` metres deep, which the pipeline digs out. `water` is the share of its depth that is full. */
   | { kind: 'kalyani'; width: number; depth: number; deep: number; water?: number; pavilion?: number; walk?: number; rim?: number }
+  /**
+   * Meroe (meroe.ts). A steep pyramid of Kush with a flat top, in steps, smooth or of plastered `brick`, and a `chapel` (width, depth, height) before it, or none.
+   * `bare` stone shows on one that was rebuilt in our time. A ruin keeps the share `left` of its height. And buildings by their `form`: a temple on a walled
+   * platform, a water basin among rooms, an open kiosk, workshops of iron smelters and a field of low grave mounds, `count` of them.
+   */
+  | { kind: 'kushite'; side: number; height: number; finish?: 'stepped' | 'smooth' | 'brick'; chapel?: [width: number, depth: number, height: number] | null; bare?: boolean; left?: number }
+  | { kind: 'meroitic'; form: 'podium' | 'basin' | 'kiosk' | 'furnaces' | 'tumuli'; width: number; depth: number; height: number; count?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
