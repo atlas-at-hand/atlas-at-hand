@@ -1588,8 +1588,8 @@ Aksum in Tigray, 2,130 metres up, from the farm of Kidane Mehret in 720 BCE to t
 - **What is debated:** whether the Great Stela ever stood, when Stela 2 fell, who built the first great church, when Dana'el lived, who Gudit was, and how many people soldiers killed in 2020. The texts say so.
 - **Known flaws:** the tombs lie below the ground, so only their doors and upper parts are drawn. The seasonal streams are drawn with water. The churches of Arba'etu Ensesa and Abba Liqanos are missing, because no source gave their places. The damage of the war of 2020 to 2022 is told but not drawn.
 - **Shared code:** the kind `aksumite` stands at the end of its list. Nothing that other cities use has changed.
-SPEED
-SIZE
+- **Speed** on the build machine, with other builds running beside it, while the map turns over the middle in a window of 1440 by 900 at double sharpness: 55 frames a second in 540 (8.8 ms and 2.3 million triangles) and 60 today (3.7 ms, 2.4 million). It has not been measured on a real phone.
+- **Size:** 10 MB on disk for all dates. Deriving takes 130 to 260 seconds with other cities being built beside it.
 
 ## Not decided here
 
