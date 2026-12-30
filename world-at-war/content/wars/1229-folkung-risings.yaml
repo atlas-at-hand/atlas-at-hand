@@ -1,0 +1,167 @@
+id: folkung-risings
+name: Folkung risings
+start: "1229"
+end: "1251"
+tier: B
+summary: Between 1229 and 1251 a party of great families, the Folkungs, fought the Swedish kings over the crown and over how strong the crown should be. They drove out the boy king Erik Eriksson in 1229, but lost at Sparrsätra in 1247 and at Herrevadsbro in 1251. The winner was Birger Jarl. After Herrevadsbro he ruled Sweden in his young son’s name until he died, and the farmers of Uppland paid new taxes.
+countries: [se]
+sides:
+  - id: crown
+    name: The king and Birger Jarl
+    polities: [sweden]
+    ink: blue
+    moves: Moves by the king’s party
+    success: Success for the king’s party
+  - id: folk
+    name: The Folkungs
+    ink: magenta
+    moves: Folkung moves
+    success: Folkung success
+notes:
+  - Little is known of these wars. The Swedish annals give them a line or two. Erik’s Chronicle, a rhymed chronicle, tells more, but its author wrote in the 1320s, 70 to 90 years later, and he honoured Birger’s family. The saga of King Haakon of Norway was written about 1265, within fifteen years of Herrevadsbro, by a man who served the Norwegian court.
+  - The name is confusing. The chronicle calls the rebels Folkungs. Later writers gave the same name to Birger’s own family, whom historians now often call the House of Bjälbo. Some of the rebels were his relatives.
+  - The places of Olustra and Herrevadsbro are not certain, so their markers are approximate.
+sources:
+  - title: "Erikskrönikan, in G. E. Klemming (ed.), Svenska medeltidens rim-krönikor 1 (1865), Internet Archive"
+    url: https://archive.org/details/SvenskaMedeltidensRim1
+  - title: "Haakon Haakonssøns saga, translated into Norwegian by Alexander Bugge (1914), heimskringla.no"
+    url: https://heimskringla.no/wiki/Haakon_Haakonss%C3%B8ns_saga
+  - title: "Sten Engström, Birger Magnusson, in Svenskt biografiskt lexikon"
+    url: https://sok.riksarkivet.se/sbl/artikel/18238
+  - title: Folkungar (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Folkungar
+  - title: Slaget vid Olustra (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Slaget_vid_Olustra
+  - title: Slaget vid Sparrsätra (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Slaget_vid_Sparrs%C3%A4tra
+  - title: Holmger Knutsson (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Holmger_Knutsson
+  - title: Slaget vid Herrevadsbro (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Slaget_vid_Herrevadsbro
+steps:
+  - title: Olustra, and a king in exile
+    date: 1229–1234
+    when: "1229"
+    borders: "1229"
+    countries: [se]
+    view: { center: [15.6, 58.0], size: [560, 560] }
+    body:
+      - King Erik Eriksson came to the throne as a small child in 1222, and a council of lords ruled for him. One of them was his kinsman Knut Holmgersson, called Knut the Tall. In 1229 Knut and the Folkungs beat the king’s men at Olustra. Erik fled to his uncle Valdemar II in Denmark, and Knut was crowned in 1231.
+      - Knut died in 1234, and by then Erik was home again. The chronicle remembers Erik as a just man who limped and spoke with a lisp. He left power to his jarl, the first man in the realm after the king. That was Ulf Fasi, a kinsman of both the rebels and Birger Magnusson of Bjälbo.
+    facts:
+      - [Knut the Tall king, "By 1231, until he died in 1234"]
+    markers:
+      - kind: battle
+        side: folk
+        name: Battle of Olustra
+        date: "1229"
+        text: Olustra is thought to be in Södermanland, but Alvastra in Östergötland has also been proposed. The marker is approximate.
+        lonlat: [16.6, 59.1]
+        lp: r
+      - kind: event
+        side: none
+        name: Erik in Denmark
+        date: 1229 – c. 1232
+        text: The young king lived at the court of his mother’s brother, Valdemar II.
+        lonlat: [12.08, 55.64]
+        lp: r
+    arrows:
+      - side: crown
+        label: Erik’s flight (route unknown)
+        label_at: [13.2, 57.4]
+        via: [[16.4, 59.0], [15.6, 58.4], [14.5, 57.6], [13.7, 56.7], [13.0, 56.0], [12.3, 55.7]]
+  - title: Sparrsätra
+    date: 1247–1248
+    when: "1247"
+    borders: "1247"
+    countries: [se]
+    commanders: [birger-jarl]
+    view: { center: [16.4, 59.7], size: [330, 330] }
+    body:
+      - Knut’s son Holmger claimed the crown in his turn, and the farmers of Uppland stood behind him. The king’s party beat them at Sparrsätra near Enköping in 1247. Birger was married to the king’s sister Ingeborg, and he probably had a large share in the victory, though no source of the time places him in the fight.
+      - "Annals written about 1290 say what it meant for ordinary people. That year the commons of Uppland “lost the victory and their freedom at Sparrsäter”, and they were made to pay grain tax, provisions for the fleet and more burdens besides. Whether the crown could collect it all is not known."
+      - Holmger fled north to Gästrikland. He was caught and beheaded in 1248 and buried in the convent church at Sko, where people told of miracles at his grave. By March 1248 Birger was jarl in Ulf’s place. That spring he and the bishops met the pope’s envoy, William of Sabina, at Skänninge. In return for the church’s support they accepted that priests should not marry and that cathedral chapters should choose the bishops.
+    facts:
+      - [Battle of Sparrsätra, "1247, victory for the king"]
+      - [Holmger Knutsson, "Beheaded in 1248"]
+      - [Birger, "Jarl by March 1248"]
+    markers:
+      - kind: battle
+        side: crown
+        name: Battle of Sparrsätra
+        date: "1247"
+        text: The army of the Uppland farmers and the Folkungs was beaten here. No source gives numbers. Some local historians want to place the battle in Västergötland instead.
+        lonlat: [16.94, 59.69]
+        lp: l
+      - kind: event
+        side: folk
+        name: Sko
+        date: "1248"
+        text: Holmger was buried here. His widow’s family owned the place. A cloth for his grave, made in the 15th century, praises his “many miracles”.
+        lonlat: [17.62, 59.7]
+        lp: r
+      - kind: treaty
+        side: crown
+        name: Skänninge
+        date: Spring 1248
+        text: The church meeting with William of Sabina was held in the part of the country where, by his account, Birger ruled almost alone.
+        lonlat: [15.09, 58.39]
+        lp: r
+    arrows:
+      - side: folk
+        label: Holmger’s flight
+        label_at: [16.1, 60.25]
+        via: [[16.98, 59.75], [17.1, 60.05], [17.1, 60.4], [16.95, 60.65]]
+  - title: Herrevadsbro
+    date: 1250–1251
+    when: "1251"
+    borders: "1251"
+    countries: [se, "no"]
+    commanders: [birger-jarl]
+    view: { center: [14.6, 57.4], size: [760, 760] }
+    body:
+      - King Erik died without children on 2 February 1250. The lords chose Birger’s son Valdemar, a boy of about ten. The Norwegian saga says that the people were divided, but that most held to Valdemar as soon as Birger came home. Three claimants were passed over. They were Philip Knutsson, who was Holmger’s brother, Knut Magnusson and Philip Petersson. They asked King Haakon of Norway for help. He had made peace with Birger and refused, so they went to the southern shore of the Baltic and hired Germans and Wends.
+      - In the autumn of 1251 they marched into Sweden, and Birger met them at Herrevadsbro. The saga was written about 1265. It says only that the lords fell into his power. He had them beheaded with many others, mostly Germans, and spared most of the Swedes. It adds that people judged the deed very differently, as they were friends or foes of the jarl.
+      - "Erik’s Chronicle tells a darker tale. Birger and Bishop Kol of Strängnäs swore an oath of safety. The rebels laid down their arms and crossed a river to them, and there the jarl had them beheaded. No other source tells of a broken oath, and the author of the chronicle was on the side of Birger’s family. So some historians believe it, and others doubt it."
+    facts:
+      - [Leaders beheaded, "Knut Magnusson, Philip Knutsson and Philip Petersson"]
+      - [Their army, "Swedes, Germans, Wends, Danes and Norwegians; no source gives numbers"]
+      - [Year, "1251; one annal says 1252"]
+    markers:
+      - kind: battle
+        side: crown
+        name: Herrevadsbro (Västmanland)
+        date: Autumn 1251
+        text: The chronicle puts the bridge in Västmanland. Tradition points to the river at Kolbäck, where a painted board of 1610 in the church tells of the beheadings.
+        lonlat: [16.24, 59.57]
+        lp: r
+      - kind: event
+        side: none
+        name: Häradsvad (Västergötland)
+        date: Another proposed site
+        text: Other scholars prefer a ford on the Säveån river near Nårunga. The historian Dick Harrison finds neither place proven.
+        lonlat: [12.77, 58.03]
+        lp: l
+      - kind: event
+        side: folk
+        name: Army hired
+        date: "1251"
+        text: The saga says that the claimants gathered Wends and Germans here. Where on the coast is not known.
+        lonlat: [12.6, 54.1]
+        lp: r
+    arrows:
+      - side: folk
+        label: The claimants (route unknown)
+        label_at: [16.9, 57.0]
+        via: [[12.75, 54.35], [14.3, 55.1], [16.2, 55.8], [17.1, 56.8], [17.3, 58.0], [17.0, 58.65], [16.5, 59.2], [16.28, 59.5]]
+outcome:
+  title: Birger’s family keeps the crown
+  body:
+    - The great families did not rise again while Birger lived. He took the estates of the men he had beheaded. Those of his relatives who might have been rivals left the country or served him. Junker Karl, whom the chronicle names as the leader of the rising, made his peace, felt unsafe and rode away to the Teutonic Order. The chronicle says that he died fighting the pagan Lithuanians.
+    - The farmers of Uppland had lost most. They now paid lasting taxes, and in 1252 Birger and King Valdemar pressed them to pay the archbishop a share of the tithe as well. Laws came with the new power. Birger’s laws set heavy penalties for attacks on people in their homes, at church and at the court meeting, and for violence against women. A sister was to inherit half as much as her brother, which was more than the older law gave her.
+    - No one knows how many died. The name returned in 1278, when lords rose against Birger’s son, King Magnus, over his favour to foreign knights. The leaders were beheaded in 1280, and no Folkung rising is heard of after that.
+  facts:
+    - [Result, "The crown and Birger Jarl won"]
+    - [Land, "None changed hands; the rebels lost their estates to the crown"]
+    - [Killed, "Unknown"]
+    - [Treaties, "None"]
