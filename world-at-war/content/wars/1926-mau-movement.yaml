@@ -2,7 +2,7 @@ id: mau-movement
 name: Mau movement and Black Saturday
 start: "1926"
 end: "1936"
-tier: C
+tier: B
 summary: "The non-violent Samoan movement against New Zealand rule, whose procession police fired on in Apia on Black Saturday, 28 December 1929. Resentment of New Zealand’s administration, blamed for the influenza deaths of 1918 and for Administrator George Richardson’s interference with the matai (chiefs), led in 1926 to the founding of O le Mau, the “firm opinion”, under the merchant Olaf Frederick Nelson and the high chief Tupua Tamasese Lealofi III, with the motto Samoa mo Samoa, “Samoa for the Samoans”. The Mau boycotted imported goods and refused taxes; Nelson was exiled in 1928. On Black Saturday police tried to arrest a Mau member during a peaceful procession welcoming a Mau leader back from exile and fired into the crowd, killing Tamasese and up to ten other Samoans; one policeman died. Women led the movement while the men were hunted in the bush until a truce in March 1930. A Labour government in New Zealand recognised the Mau in 1936; Samoa became independent in 1962."
 countries: [ws, nz]
 sides:
@@ -20,6 +20,7 @@ sides:
     success: New Zealand success
 notes:
   - "Black Saturday is dated 28 December 1929 in most sources (some give 29 December). The death toll is usually given as eleven Samoans, including Tupua Tamasese Lealofi III, whose last words are remembered as an appeal for peace: “My blood has been spilt for Samoa. I am proud to give it. Do not dream of avenging it, as it was spilt in maintaining peace.” In 2002 New Zealand’s prime minister Helen Clark apologised to Samoa for Black Saturday and other injustices of New Zealand rule."
+  - "The Mau told its side in its own newspaper, the Samoa Guardian, from 1927, and in petitions to New Zealand and the League of Nations. The Samoan writer Albert Wendt wrote a study of its first years, Guardians and Wards. We could not open it, nor the coroner’s report of 1930, and followed later summaries of both. A New Zealand coroner found that the rifle fire that killed Tamasese had not been needed, but nobody was put on trial."
 sources:
   - title: Mau movement (Wikipedia)
     url: https://en.wikipedia.org/wiki/Mau_movement
@@ -31,3 +32,92 @@ sources:
     url: https://en.wikipedia.org/wiki/Tupua_Tamasese_Lealofi_III
   - title: Olaf Frederick Nelson (Wikipedia)
     url: https://en.wikipedia.org/wiki/Olaf_Frederick_Nelson
+steps:
+  - title: A country stops obeying
+    date: "1926 – 1929"
+    when: "1927"
+    borders: "1927"
+    countries: [ws, nz]
+    view: {center: [-171.772, -13.828], size: [9, 7]}
+    body:
+      - "New Zealand had taken Samoa from Germany in 1914. In November 1918 its officials let a ship with influenza on board land at Apia, and about 7,500 people died, more than one in five. In the 1920s Administrator George Richardson banished chiefs from their villages and took away their titles. In 1926 the merchant Taʻisi O. F. Nelson, son of a Swedish trader and a Samoan mother, called two meetings at Apia. Out of them came the league that people called the Mau, a firmly held opinion."
+      - "By 1928 most of the country had joined it, by one estimate 85 percent. Villages stopped paying taxes, left their coconuts unpicked and no longer searched for the beetles that harmed the palms. The Mau had its own police in blue lavalava with a white stripe. Nelson and two others were sent out of the country. When 400 men were arrested, so many more offered themselves that the prisons could not hold them."
+    facts:
+      - [In the Mau, "About 85 percent of Samoans, by one estimate"]
+      - [Arrested, "About 400 in early 1928"]
+      - [Banished, "Nelson, Smyth and Gurr"]
+    markers:
+      - kind: capital
+        side: nz
+        name: Apia
+        date: "1926 – 1929"
+        text: "Seat of the New Zealand administration. The Mau’s own police picketed the shops."
+        lonlat: [-171.765, -13.832]
+        lp: r
+      - kind: event
+        side: mau
+        name: Vaimoso
+        date: "From 1928"
+        text: "Village of Tupua Tamasese Lealofi III, and the Mau’s headquarters."
+        lonlat: [-171.777, -13.838]
+        lp: b
+      - kind: event
+        side: mau
+        name: Mulinuʻu
+        date: "1928"
+        text: "Prisoners of the Mau were held here. Some swam out to tend their gardens and came back."
+        lonlat: [-171.778, -13.818]
+        lp: t
+  - title: Black Saturday
+    date: "28 December 1929 – 12 March 1930"
+    when: "1929-12-28"
+    borders: "1929-12-28"
+    countries: [ws, nz]
+    view: {center: [-171.777, -13.835], size: [9, 7]}
+    body:
+      - "On 28 December 1929 the Mau walked through Apia to welcome Alfred Smyth home from exile. Police tried to arrest a man in the procession, and a fight broke out. Police fired into the crowd with revolvers, then with rifles and a machine gun from the station. Tupua Tamasese Lealofi III turned to his people and called for peace. He was shot from behind and died the next day. He asked them not to avenge him: “If I die, peace must be maintained at any price.”"
+      - "Eleven Samoans died, and one constable was beaten to death. In January the cruiser Dunedin brought marines to hunt the men of the Mau in the bush. A boy of 16 was shot as he ran away. The women then came forward. They hid the men, marched, wrote letters and kept the movement going. A truce in March 1930 let the men go home."
+    facts:
+      - [Killed, "11 Samoans, 8 of them that day, and one New Zealand constable"]
+      - [Wounded, "About 50, women and children among them"]
+      - [Truce, "12 March 1930"]
+    markers:
+      - kind: event
+        side: nz
+        name: Apia
+        date: "28 December 1929"
+        text: "The procession came along the beach road, and police fired on it."
+        lonlat: [-171.765, -13.832]
+        lp: r
+      - kind: event
+        side: mau
+        name: Vaimoso
+        date: "December 1929 – January 1930"
+        text: "Tamasese lay in state here. Police searched the village the day after his funeral."
+        lonlat: [-171.777, -13.838]
+        lp: b
+      - kind: event
+        side: mau
+        name: Lepea
+        date: "1929"
+        text: Tamasese’s black stone tomb stands here beside the road.
+        lonlat: [-171.79, -13.836]
+        lp: t
+    arrows:
+      - side: mau
+        label: Procession (approximate)
+        via: [[-171.777, -13.836], [-171.7725, -13.832], [-171.767, -13.8315]]
+        label_at: [-171.772, -13.812]
+outcome:
+  title: From a sentence of exile to a parliament
+  borders: "1936-09-30"
+  countries: [ws, nz]
+  view: {center: [-171.777, -13.828], size: [9, 7]}
+  land: false  # New Zealand held the mandate before and after
+  body:
+    - "Nelson came home in 1933. Within months the police raided the Mau’s meetings, and a court sent him away for another ten years. Then a Labour government won New Zealand’s election of 1935. It let him return, stopped the banishments and made an agreement with the Mau’s leaders. A new assembly with elected members met at Mulinuʻu in September 1936."
+    - "Samoa became independent in 1962. One of its first two heads of state was Tamasese’s younger brother, and its first prime minister was the son of another leader of the Mau. In 2002 New Zealand’s prime minister Helen Clark apologised in Apia for the influenza, the shooting and the banishments."
+  facts:
+    - [Result, "New Zealand recognised the Mau and began to share power; it governed Samoa until 1962"]
+    - [Land, "None changed hands"]
+    - [Killed, "11 Samoans and one constable on Black Saturday; two more young Samoans during the hunt that followed"]

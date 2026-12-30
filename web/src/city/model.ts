@@ -1419,6 +1419,15 @@ export type Shape =
    * altar's `floor` is the core of its podium, and `early` the hall as a church.
    */
   | { kind: 'pergamene'; form: 'altar' | 'redhall'; width: number; depth: number; height: number }
+  /**
+   * Shanghai (shanghai.ts). The Oriental Pearl Tower, `diameter` across its largest ball; the Jin Mao Tower and the World Financial Center, `width` across the
+   * side of their square foot; the Shanghai Tower, `diameter` across its rounded triangle; and the China Pavilion, `width` across its roof.
+   */
+  | { kind: 'pearl'; diameter: number; height: number }
+  | { kind: 'jinmao'; width: number; depth: number; height: number }
+  | { kind: 'aperture'; width: number; depth: number; height: number }
+  | { kind: 'helix'; diameter: number; height: number }
+  | { kind: 'dougong'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
