@@ -137,7 +137,7 @@ interface Made {
   /** The same heights for the page itself. */
   heights: { all: Heights; inner: Heights };
   /** The whole ground before people changed the land, and until which year. */
-  before: { until: number; texture: WebGLTexture; heights: Heights } | null;
+  before: { until: number; texture: WebGLTexture; heights: Heights; inner?: { texture: WebGLTexture; heights: Heights } } | null;
   runs: Run[];
   /** The groups of landmarks of all years, of which the layer holds those of the year shown. */
   groups: SolidGroup[];
@@ -268,7 +268,7 @@ export class CityLayer {
     for (const tile of [...this.tiles.values(), ...this.blocks.values()]) this.dropTile(tile);
     for (const target of this.targets.values()) this.dropTarget(target);
     this.targets.clear();
-    for (const texture of [...Object.values(this.made?.textures ?? {}), ...(this.made?.before ? [this.made.before.texture] : []), ...[...this.shores.values()].map((shore) => shore.texture)]) gl.deleteTexture(texture);
+    for (const texture of [...Object.values(this.made?.textures ?? {}), ...(this.made?.before ? [this.made.before.texture, ...(this.made.before.inner ? [this.made.before.inner.texture] : [])] : []), ...[...this.shores.values()].map((shore) => shore.texture)]) gl.deleteTexture(texture);
     this.shores.clear();
     for (const { array, buffer } of this.solids.values()) {
       gl.deleteVertexArray(array);
@@ -308,7 +308,7 @@ export class CityLayer {
     const all = sample(this.earlierGround()?.heights ?? heights.all, half, x, y);
     if (near >= 1) return all;
     const part = smooth(0.92, 1, near);
-    return sample(heights.inner, inner, x - east, y - north) * (1 - part) + all * part;
+    return sample(this.earlierGround()?.inner?.heights ?? heights.inner, inner, x - east, y - north) * (1 - part) + all * part;
   }
 
   /** The ground before people changed the land, if that is what the year shows. */
@@ -475,8 +475,8 @@ export class CityLayer {
       const shapes = await this.client.index(this.indexUrl, this.year);
       const { index } = shapes;
       const shores = [...new Set((index.shores ?? []).map(({ path, half }) => sized(path, half)))];
-      const [ground, inner, cover, land, fields, old, ...earlier] = await Promise.all(
-        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), index.ground_before?.path, ...shores]
+      const [ground, inner, cover, land, fields, old, oldInner, ...earlier] = await Promise.all(
+        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), index.ground_before?.path, index.ground_before?.inner, ...shores]
           .map((path) => path === undefined ? undefined : loadBlob(this.files(path))),
       );
       // Their files are small. A picture is decoded and sent to the GPU only while its years are shown.
@@ -494,8 +494,15 @@ export class CityLayer {
       let before: Made['before'] = null;
       if (old && index.ground_before) {
         const earlierHeights = await this.opened(old, (image) => decode(image, index));
-        const halves = halfFloats(metresOf(earlierHeights));
-        before = { until: index.ground_before.until, heights: earlierHeights, texture: kept(await this.inFrame(() => this.numbers(earlierHeights.cells, halves))) };
+        const upload = (read: Heights) => {
+          const halves = halfFloats(metresOf(read));
+          return this.inFrame(() => this.numbers(read.cells, halves));
+        };
+        before = { until: index.ground_before.until, heights: earlierHeights, texture: kept(await upload(earlierHeights)) };
+        if (oldInner) {
+          const finer = await this.opened(oldInner, (image) => decode(image, index));
+          before.inner = { heights: finer, texture: kept(await upload(finer)) };
+        }
       }
       const ways = await this.inFrame(() => this.uploadWays(shapes.ways, buffers));
       for (const group of shapes.made) await this.inFrame(() => this.uploadSolids(group));
@@ -922,7 +929,9 @@ export class CityLayer {
     for (const [name, texture] of Object.entries(this.made!.textures)) this.device.bind(name as keyof Made['textures'], texture);
     // A city without fields of its own never reads them, but its unit still needs a picture.
     if (!this.made!.textures.fields) this.device.bind('fields', this.made!.textures.cover);
-    if (this.earlierGround()) this.device.bind('ground', this.earlierGround()!.texture);
+    const before = this.earlierGround();
+    if (before) this.device.bind('ground', before.texture);
+    if (before?.inner) this.device.bind('innerGround', before.inner.texture);
     this.device.bind('shade', this.shadow.texture);
   }
 
@@ -1150,7 +1159,7 @@ export class CityLayer {
 
   private bindGroundHeights(): void {
     this.device.bind('ground', this.earlierGround()?.texture ?? this.made!.textures.ground);
-    this.device.bind('innerGround', this.made!.textures.innerGround);
+    this.device.bind('innerGround', this.earlierGround()?.inner?.texture ?? this.made!.textures.innerGround);
   }
 
   /** The sky above the horizon and haze over the map, while the camera leans. */

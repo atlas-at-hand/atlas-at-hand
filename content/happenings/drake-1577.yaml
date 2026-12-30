@@ -1,0 +1,868 @@
+id: drake-1577
+name: Francis Drake round the world
+kind: voyage
+summary: >-
+  In 1577 Francis Drake sails from England for the Pacific, where no English ship has been. He robs the Spanish ports and ships of Chile
+  and Peru, crosses two oceans, and comes home in 1580 with one ship of five and a hold full of silver. England calls him a hero and Spain
+  a pirate. The Africans on his ship leave few traces in either story.
+checked: true
+clock: false
+start: 1577-11-14T12:00
+end: 1580-10-10T12:00
+view: {center: [-60, 0], size_km: [20000, 12000]}
+sides:
+  - {id: drake, name: Drake and his crew, ink: red}
+  - {id: africans, name: Africans on his ship, ink: purple}
+  - {id: spain, name: Spaniards, ink: gold}
+  - {id: portugal, name: Portuguese, ink: teal}
+  - {id: peoples, name: The people on the way, ink: green}
+
+places:
+  - {name: Plymouth, at: [-4.142, 50.366], text: "Where the voyage begins and ends."}
+  - {name: Puerto San Julián, at: [-67.720, -49.307], text: "The winter harbour of 1578. Magellan lay here 58 years before."}
+  - {name: Mocha, at: [-73.905, -38.365], text: "An island off Chile. Its people had fled there from the Spaniards, says one of the crew."}
+  - {name: Valparaíso, at: [-71.627, -33.036], text: "The port of Santiago, eight or nine houses."}
+  - {name: Arica, at: [-70.322, -18.478], text: "Here the silver of Potosí comes down to the sea."}
+  - {name: Callao, at: [-77.148, -12.058], text: "The port of Lima."}
+  - {name: Guatulco, at: [-96.133, 15.752], text: "A small port on the coast of New Spain, today Mexico."}
+  - {name: Drakes Bay, at: [-122.950, 38.035], text: "The likeliest place of Drake’s harbour in California. It is disputed."}
+  - {name: Ternate, at: [127.335, 0.800], text: "The island of Sultan Babullah, who controls much of the trade in cloves."}
+
+units:
+  - id: golden-hind
+    side: drake
+    name: Pelican, then Golden Hind
+    type: ship
+    commander: francis-drake
+    track:
+      - {t: 1577-11-14T12:00, at: [-4.1500, 50.3420]}
+      - {t: 1577-11-15T17:00, at: [-4.1500, 50.3420], state: moving, note: "They leave Plymouth in the late afternoon."}
+      - {t: 1577-11-15T21:47, at: [-4.217, 50.283], state: moving}
+      - {t: 1577-11-17T04:04, at: [-4.883, 50.117], state: moving}
+      - {t: 1577-11-17T09:44, at: [-5.017, 50.117], state: moving}
+      - {t: 1577-11-17T12:00, at: [-5.0300, 50.1500], note: "Falmouth. A storm drives them in, and the mainmasts of two ships have to be cut away."}
+      - {t: 1577-11-26T12:00, at: [-5.0300, 50.1500], state: moving}
+      - {t: 1577-11-26T15:21, at: [-4.983, 50.117], state: moving}
+      - {t: 1577-11-27T22:37, at: [-4.350, 50.217], state: moving}
+      - {t: 1577-11-28T12:00, at: [-4.1500, 50.3420], note: "Back at Plymouth for repairs."}
+      - {t: 1577-12-13T17:00, at: [-4.1500, 50.3420], state: moving}
+      - {t: 1577-12-17T03:45, at: [-7.701, 45.470], state: moving}
+      - {t: 1577-12-18T20:26, at: [-9.313, 43.067], state: moving}
+      - {t: 1577-12-19T08:17, at: [-9.462, 42.298], state: moving}
+      - {t: 1577-12-20T10:40, at: [-9.559, 40.571], state: moving}
+      - {t: 1577-12-25T12:00, at: [-9.6000, 32.6200], state: moving, note: "Cape Cantin in Morocco."}
+      - {t: 1577-12-27T12:00, at: [-9.8000, 31.4970], note: "The island of Mogador. The sailor John Fry is carried off by people of the coast who want to know whose fleet this is."}
+      - {t: 1577-12-31T12:00, at: [-9.8000, 31.4970], state: moving}
+      - {t: 1578-01-07T12:00, at: [-10.6000, 30.0000], state: moving}
+      - {t: 1578-01-10T06:21, at: [-13.650, 27.350], state: moving}
+      - {t: 1578-01-12T07:57, at: [-15.395, 25.011], state: moving}
+      - {t: 1578-01-12T22:24, at: [-15.845, 24.300], state: moving}
+      - {t: 1578-01-13T12:00, at: [-16.2000, 23.6000], state: moving}
+      - {t: 1578-01-14T20:24, at: [-16.788, 22.298], state: moving}
+      - {t: 1578-01-15T23:02, at: [-17.197, 21.203], state: moving}
+      - {t: 1578-01-16T08:44, at: [-17.150, 20.783], state: moving}
+      - {t: 1578-01-16T12:00, at: [-17.0000, 20.7600], note: "Cape Blanc. They scrub the ships and take what they want from fishing boats."}
+      - {t: 1578-01-22T12:00, at: [-17.0000, 20.7600], state: moving}
+      - {t: 1578-01-25T23:43, at: [-21.166, 17.292], state: moving}
+      - {t: 1578-01-27T08:45, at: [-22.750, 15.883], state: moving}
+      - {t: 1578-01-27T12:00, at: [-22.9500, 15.9500], state: moving}
+      - {t: 1578-01-28T08:29, at: [-23.250, 15.250], state: moving}
+      - {t: 1578-01-28T12:00, at: [-23.2400, 15.1200], note: "Maio, one of the Cape Verde Islands."}
+      - {t: 1578-01-30T12:00, at: [-23.2400, 15.1200], state: moving}
+      - {t: 1578-01-31T12:00, at: [-23.4500, 14.8000], state: moving, note: "Off Santiago they take a Portuguese merchant ship with wine and cloth, and keep its pilot, Nuno da Silva."}
+      - {t: 1578-02-01T12:00, at: [-24.6200, 14.7000], state: moving}
+      - {t: 1578-02-02T12:00, at: [-24.8000, 14.7000], state: moving, note: "Brava. The passengers and crew of the Portuguese ship are let go in a small boat."}
+      - {t: 1578-02-17T12:00, at: [-27.0000, 0.0000], state: moving, note: "They cross the equator. Another account has it three days on."}
+      - {t: 1578-03-15T12:00, at: [-36.5000, -17.0000], state: moving}
+      - {t: 1578-03-22T08:02, at: [-40.711, -21.791], state: moving}
+      - {t: 1578-03-27T01:56, at: [-43.731, -25.105], state: moving}
+      - {t: 1578-03-30T14:09, at: [-46.055, -27.528], state: moving}
+      - {t: 1578-04-05T12:00, at: [-50.1000, -31.6000], state: moving, note: "They see the coast of Brazil, after 54 days or more without land."}
+      - {t: 1578-04-09T17:24, at: [-52.446, -33.441], state: moving}
+      - {t: 1578-04-11T21:36, at: [-53.699, -34.363], state: moving}
+      - {t: 1578-04-12T15:33, at: [-54.144, -34.670], state: moving}
+      - {t: 1578-04-13T14:10, at: [-54.755, -35.005], state: moving}
+      - {t: 1578-04-14T12:00, at: [-55.4000, -35.2500], state: moving, note: "The Río de la Plata."}
+      - {t: 1578-04-20T12:00, at: [-57.2000, -34.7500], state: moving}
+      - {t: 1578-04-27T12:00, at: [-55.6000, -35.4000], state: moving}
+      - {t: 1578-05-01T22:38, at: [-58.046, -38.968], state: moving}
+      - {t: 1578-05-04T11:58, at: [-59.587, -40.986], state: moving}
+      - {t: 1578-05-07T20:18, at: [-61.858, -43.546], state: moving}
+      - {t: 1578-05-12T12:00, at: [-65.3000, -47.0500], state: moving}
+      - {t: 1578-05-18T12:00, at: [-65.8000, -47.7750], note: "A bay in 47 and a half degrees south, probably Puerto Deseado. They empty the Swan and burn her."}
+      - {t: 1578-06-03T12:00, at: [-65.8000, -47.7750], state: moving}
+      - {t: 1578-06-04T08:00, at: [-65.683, -48.017], state: moving}
+      - {t: 1578-06-12T12:00, at: [-67.2000, -50.3000], state: moving}
+      - {t: 1578-06-19T04:43, at: [-67.550, -49.317], state: moving}
+      - {t: 1578-06-19T22:05, at: [-67.617, -49.217], state: moving}
+      - {t: 1578-06-20T12:00, at: [-67.7000, -49.2850], note: "Port San Julián, their winter harbour."}
+      - {t: 1578-08-17T12:00, at: [-67.7000, -49.2850], state: moving}
+      - {t: 1578-08-17T13:53, at: [-67.617, -49.217], state: moving}
+      - {t: 1578-08-20T12:00, at: [-68.2000, -52.4500], state: moving, note: "Cape Virgenes. About this time Drake gives the Pelican a new name, Golden Hind."}
+      - {t: 1578-08-22T10:21, at: [-69.446, -52.460], state: moving}
+      - {t: 1578-08-22T12:18, at: [-69.496, -52.470], state: moving}
+      - {t: 1578-08-22T15:04, at: [-69.562, -52.491], state: moving}
+      - {t: 1578-08-22T19:07, at: [-69.655, -52.525], state: moving}
+      - {t: 1578-08-22T23:28, at: [-69.753, -52.565], state: moving}
+      - {t: 1578-08-23T03:35, at: [-69.847, -52.600], state: moving}
+      - {t: 1578-08-23T06:35, at: [-69.917, -52.625], state: moving}
+      - {t: 1578-08-23T09:59, at: [-69.997, -52.653], state: moving}
+      - {t: 1578-08-23T11:30, at: [-70.033, -52.664], state: moving}
+      - {t: 1578-08-23T14:07, at: [-70.098, -52.681], state: moving}
+      - {t: 1578-08-23T17:34, at: [-70.186, -52.700], state: moving}
+      - {t: 1578-08-23T22:30, at: [-70.317, -52.717], state: moving}
+      - {t: 1578-08-24T12:00, at: [-70.6200, -52.8400], note: "An island in the strait, which he names after Queen Elizabeth."}
+      - {t: 1578-08-25T12:00, at: [-70.6200, -52.8400], state: moving}
+      - {t: 1578-08-29T00:09, at: [-70.851, -53.685], state: moving}
+      - {t: 1578-08-29T10:29, at: [-70.917, -53.783], state: moving}
+      - {t: 1578-08-30T12:00, at: [-71.2800, -53.9300], state: moving}
+      - {t: 1578-09-02T12:00, at: [-72.0500, -53.8000], state: moving}
+      - {t: 1578-09-02T15:39, at: [-72.083, -53.717], state: moving}
+      - {t: 1578-09-03T01:25, at: [-72.350, -53.550], state: moving}
+      - {t: 1578-09-03T06:29, at: [-72.550, -53.550], state: moving}
+      - {t: 1578-09-03T13:58, at: [-72.790, -53.447], state: moving}
+      - {t: 1578-09-03T19:22, at: [-72.962, -53.372], state: moving}
+      - {t: 1578-09-03T22:17, at: [-73.055, -53.332], state: moving}
+      - {t: 1578-09-04T01:34, at: [-73.158, -53.285], state: moving}
+      - {t: 1578-09-04T03:00, at: [-73.202, -53.265], state: moving}
+      - {t: 1578-09-04T05:12, at: [-73.270, -53.233], state: moving}
+      - {t: 1578-09-04T06:40, at: [-73.314, -53.211], state: moving}
+      - {t: 1578-09-04T08:28, at: [-73.368, -53.183], state: moving}
+      - {t: 1578-09-04T13:09, at: [-73.514, -53.117], state: moving}
+      - {t: 1578-09-06T05:32, at: [-74.850, -52.617], state: moving}
+      - {t: 1578-09-06T12:00, at: [-75.1000, -52.6200], state: moving, note: "The Pacific, after about two weeks in the strait."}
+      - {t: 1578-09-15T12:00, at: [-80.2000, -56.6000], state: moving}
+      - {t: 1578-09-30T12:00, at: [-78.0000, -55.6000], state: moving}
+      - {t: 1578-10-07T12:00, at: [-75.4500, -51.1500], state: moving, note: "For one night they lie at anchor near the coast."}
+      - {t: 1578-10-08T12:00, at: [-76.0000, -51.6000], state: moving, note: "Their cable parts. From now on the Golden Hind is alone."}
+      - {t: 1578-10-14T12:00, at: [-75.2000, -54.5000], state: moving}
+      - {t: 1578-10-18T12:00, at: [-72.3500, -54.7500], note: "Islands off Tierra del Fuego."}
+      - {t: 1578-10-23T12:00, at: [-72.3500, -54.7500], state: moving}
+      - {t: 1578-10-24T12:00, at: [-69.0500, -55.7500], note: "The southernmost island they find. Beyond it is open sea, says The World Encompassed."}
+      - {t: 1578-10-28T12:00, at: [-69.0500, -55.7500], state: moving}
+      - {t: 1578-10-30T12:00, at: [-71.3000, -55.2000], state: moving}
+      - {t: 1578-10-31T12:00, at: [-71.4000, -55.2000], state: moving}
+      - {t: 1578-11-02T07:36, at: [-73.217, -54.550], state: moving}
+      - {t: 1578-11-03T17:28, at: [-74.017, -53.717], state: moving}
+      - {t: 1578-11-04T20:33, at: [-74.581, -53.031], state: moving}
+      - {t: 1578-11-06T10:28, at: [-75.193, -52.027], state: moving}
+      - {t: 1578-11-07T06:33, at: [-75.422, -51.478], state: moving}
+      - {t: 1578-11-08T14:34, at: [-75.666, -50.588], state: moving}
+      - {t: 1578-11-10T02:59, at: [-75.867, -49.568], state: moving}
+      - {t: 1578-11-12T06:42, at: [-75.978, -48.110], state: moving}
+      - {t: 1578-11-16T12:00, at: [-76.0000, -45.2500], state: moving}
+      - {t: 1578-11-21T01:17, at: [-74.735, -41.783], state: moving}
+      - {t: 1578-11-23T12:34, at: [-74.100, -39.898], state: moving}
+      - {t: 1578-11-24T21:42, at: [-73.841, -38.829], state: moving}
+      - {t: 1578-11-25T12:00, at: [-73.8650, -38.3600], note: "The island of Mocha."}
+      - {t: 1578-11-26T16:00, at: [-73.8650, -38.3600], state: moving}
+      - {t: 1578-11-27T01:12, at: [-73.809, -37.767], state: moving}
+      - {t: 1578-11-27T10:45, at: [-73.654, -37.163], state: moving}
+      - {t: 1578-11-27T18:17, at: [-73.481, -36.695], state: moving}
+      - {t: 1578-11-28T05:18, at: [-73.191, -36.023], state: moving}
+      - {t: 1578-11-28T12:28, at: [-72.979, -35.594], state: moving}
+      - {t: 1578-11-28T23:51, at: [-72.639, -34.912], state: moving}
+      - {t: 1578-11-29T07:53, at: [-72.400, -34.432], state: moving}
+      - {t: 1578-11-29T18:33, at: [-72.081, -33.796], state: moving}
+      - {t: 1578-11-30T05:22, at: [-71.755, -33.151], state: moving}
+      - {t: 1578-11-30T12:00, at: [-71.5350, -32.7650], note: "A bay north of Valparaíso. Felipe, a fisherman, takes them for Spaniards and comes on board."}
+      - {t: 1578-12-04T12:00, at: [-71.5350, -32.7650], state: moving}
+      - {t: 1578-12-05T12:00, at: [-71.6150, -33.0250], note: "Valparaíso."}
+      - {t: 1578-12-08T12:00, at: [-71.6150, -33.0250], state: moving}
+      - {t: 1578-12-16T06:35, at: [-71.768, -30.798], state: moving}
+      - {t: 1578-12-17T23:38, at: [-71.697, -30.311], state: moving}
+      - {t: 1578-12-18T23:56, at: [-71.550, -30.050], state: moving}
+      - {t: 1578-12-19T12:00, at: [-71.4300, -29.9500], state: moving, note: "Near Coquimbo. Spanish horsemen kill one of the crew, Richard Minivy."}
+      - {t: 1578-12-20T07:02, at: [-71.527, -29.321], state: moving}
+      - {t: 1578-12-20T20:59, at: [-71.524, -28.855], state: moving}
+      - {t: 1578-12-22T05:10, at: [-71.217, -27.817], state: moving}
+      - {t: 1578-12-22T12:00, at: [-71.0300, -27.6600], note: "A bay in northern Chile. They put a small sailing boat together and wait in vain for the other ships."}
+      - {t: 1579-01-19T12:00, at: [-71.0300, -27.6600], state: moving}
+      - {t: 1579-01-24T11:24, at: [-70.733, -23.978], state: moving}
+      - {t: 1579-01-25T00:26, at: [-70.678, -23.579], state: moving}
+      - {t: 1579-01-25T09:45, at: [-70.632, -23.294], state: moving}
+      - {t: 1579-01-25T22:31, at: [-70.553, -22.906], state: moving}
+      - {t: 1579-01-26T12:00, at: [-70.4500, -22.5000], state: moving}
+      - {t: 1579-01-31T12:00, at: [-70.3200, -19.9000], state: moving, note: "The coast of Tarapacá. From a man asleep on the beach they take 13 bars of silver, and from another his llamas with their loads."}
+      - {t: 1579-02-04T11:03, at: [-70.483, -18.750], state: moving}
+      - {t: 1579-02-05T12:00, at: [-70.3450, -18.4750], note: "Arica, about 20 houses."}
+      - {t: 1579-02-07T12:00, at: [-70.3450, -18.4750], state: moving}
+      - {t: 1579-02-09T03:32, at: [-71.850, -17.383], state: moving}
+      - {t: 1579-02-09T12:00, at: [-72.1000, -17.0800], state: moving, note: "Chule, the port of Arequipa. The silver is ashore already."}
+      - {t: 1579-02-10T04:42, at: [-73.169, -16.532], state: moving}
+      - {t: 1579-02-10T16:47, at: [-73.936, -16.126], state: moving}
+      - {t: 1579-02-10T23:22, at: [-74.347, -15.897], state: moving}
+      - {t: 1579-02-11T06:46, at: [-74.805, -15.631], state: moving}
+      - {t: 1579-02-11T10:04, at: [-75.004, -15.505], state: moving}
+      - {t: 1579-02-11T15:41, at: [-75.330, -15.274], state: moving}
+      - {t: 1579-02-12T02:03, at: [-75.896, -14.804], state: moving}
+      - {t: 1579-02-12T09:09, at: [-76.250, -14.450], state: moving}
+      - {t: 1579-02-13T22:00, at: [-77.1700, -12.0500], note: "Callao, by night. The World Encompassed has it two days on."}
+      - {t: 1579-02-14T08:00, at: [-77.2700, -12.0500], state: moving}
+      - {t: 1579-02-19T14:30, at: [-81.150, -6.250], state: moving}
+      - {t: 1579-02-20T12:00, at: [-81.2000, -5.0700], state: moving, note: "Paita. They hear that a treasure ship left two days ago."}
+      - {t: 1579-02-21T03:49, at: [-81.352, -4.683], state: moving}
+      - {t: 1579-02-23T07:25, at: [-81.268, -3.330], state: moving}
+      - {t: 1579-02-26T09:47, at: [-81.021, -1.392], state: moving}
+      - {t: 1579-02-28T12:00, at: [-80.7500, -0.1000], state: moving, note: "They cross the equator."}
+      - {t: 1579-03-01T21:00, at: [-80.4500, 0.7500], state: engaged, note: "Off Cape San Francisco they take the treasure ship."}
+      - {t: 1579-03-02T06:00, at: [-80.5500, 0.8500], state: moving}
+      - {t: 1579-03-04T12:00, at: [-82.6000, 2.4000], note: "Out of sight of land, they carry the silver across."}
+      - {t: 1579-03-06T12:00, at: [-82.6000, 2.4000], state: moving}
+      - {t: 1579-03-16T12:00, at: [-83.9000, 8.7350], note: "Caño Island. They clean the ship and feel an earthquake."}
+      - {t: 1579-03-24T12:00, at: [-83.9000, 8.7350], state: moving}
+      - {t: 1579-03-25T14:02, at: [-84.535, 9.129], state: moving}
+      - {t: 1579-03-26T13:06, at: [-85.088, 9.492], state: moving}
+      - {t: 1579-03-27T04:59, at: [-85.463, 9.751], state: moving}
+      - {t: 1579-03-28T02:23, at: [-85.964, 10.108], state: moving}
+      - {t: 1579-04-04T12:00, at: [-90.0000, 13.2500], note: "They take the ship of Don Francisco de Zárate before dawn."}
+      - {t: 1579-04-05T12:00, at: [-90.4000, 13.3500], state: moving}
+      - {t: 1579-04-13T12:00, at: [-96.1300, 15.7420], note: "Guatulco."}
+      - {t: 1579-04-16T12:00, at: [-96.1300, 15.7420], state: moving}
+      - {t: 1579-04-16T19:51, at: [-96.450, 15.550], state: moving}
+      - {t: 1579-05-05T12:00, at: [-118.0000, 16.5000], state: moving, note: "Far out from the coast, to find a wind. How far is an estimate."}
+      - {t: 1579-05-22T12:00, at: [-131.0000, 31.0000], state: moving}
+      - {t: 1579-06-03T12:00, at: [-131.0000, 42.0000], state: moving, note: "In 42 degrees north they meet biting cold."}
+      - {t: 1579-06-05T12:00, at: [-124.7500, 43.4000], state: moving, note: "They reach the coast and turn south."}
+      - {t: 1579-06-10T05:43, at: [-124.540, 40.965], state: moving}
+      - {t: 1579-06-12T05:15, at: [-124.305, 39.960], state: moving}
+      - {t: 1579-06-14T13:08, at: [-123.718, 38.850], state: moving}
+      - {t: 1579-06-16T12:00, at: [-123.1200, 37.9600], state: moving}
+      - {t: 1579-06-17T12:00, at: [-122.9350, 38.0050], note: "Drakes Bay in California. Where the harbour really was is disputed."}
+      - {t: 1579-07-23T12:00, at: [-122.9350, 38.0050], state: moving}
+      - {t: 1579-07-24T12:00, at: [-122.9800, 37.6650], note: "The Farallon Islands. They take seals and birds."}
+      - {t: 1579-07-25T12:00, at: [-123.1000, 37.6000], state: moving}
+      - {t: 1579-08-11T20:06, at: [-147.361, 26.759], state: moving}
+      - {t: 1579-08-19T13:35, at: [-157.473, 22.033], state: moving}
+      - {t: 1579-08-23T10:52, at: [-162.409, 19.620], state: moving}
+      - {t: 1579-08-28T01:25, at: [-168.091, 16.636], state: moving}
+      - {t: 1579-08-29T20:12, at: [-170.202, 15.378], state: moving}
+      - {t: 1579-08-30T17:09, at: [-171.183, 14.692], state: moving}
+      - {t: 1579-08-31T12:00, at: [-172.0000, 14.0000], state: moving}
+      - {t: 1579-09-30T12:00, at: [134.7500, 7.7500], state: moving, note: "Islands in 8 or 9 degrees north, perhaps Palau. Hundreds of canoes come out. John Drake says that the English kill 20 people with a gun."}
+      - {t: 1579-10-03T12:00, at: [134.0000, 7.8500], state: moving}
+      - {t: 1579-10-16T12:00, at: [127.0000, 7.2000], state: moving, note: "Mindanao."}
+      - {t: 1579-10-25T12:00, at: [126.4500, 4.2000], state: moving}
+      - {t: 1579-11-01T12:00, at: [125.6500, 2.7500], state: moving}
+      - {t: 1579-11-04T00:02, at: [127.197, 1.173], state: moving}
+      - {t: 1579-11-04T08:40, at: [127.383, 0.917], state: moving}
+      - {t: 1579-11-04T12:00, at: [127.4000, 0.7950], note: "Ternate."}
+      - {t: 1579-11-09T12:00, at: [127.4000, 0.7950], state: moving}
+      - {t: 1579-11-09T16:26, at: [127.317, 0.917], state: moving}
+      - {t: 1579-11-14T12:00, at: [123.8000, -1.7200], note: "A small island in about 1 degree 40 minutes south. Which one it was is not known."}
+      - {t: 1579-12-12T12:00, at: [123.8000, -1.7200], state: moving}
+      - {t: 1580-01-01T12:00, at: [123.3000, -2.0500], state: moving}
+      - {t: 1580-01-09T20:00, at: [122.3500, -1.9500], state: disabled, note: "They run onto a reef in the evening."}
+      - {t: 1580-01-10T16:00, at: [122.3500, -1.9500], state: moving, note: "The wind turns and they slide off."}
+      - {t: 1580-01-13T22:15, at: [123.283, -3.750], state: moving}
+      - {t: 1580-01-14T12:00, at: [123.3500, -4.1000], state: moving}
+      - {t: 1580-01-20T12:00, at: [124.0000, -5.7000], state: moving}
+      - {t: 1580-02-01T12:00, at: [126.0000, -6.6000], state: moving}
+      - {t: 1580-02-08T12:00, at: [127.6000, -7.3300], note: "Barativa, in about 7 degrees south. Perhaps Romang or an island near it."}
+      - {t: 1580-02-10T12:00, at: [127.6000, -7.3300], state: moving}
+      - {t: 1580-02-12T12:00, at: [127.4500, -8.1000], state: moving}
+      - {t: 1580-02-16T12:00, at: [126.8000, -9.6000], state: moving}
+      - {t: 1580-02-20T19:45, at: [123.750, -10.832], state: moving}
+      - {t: 1580-02-22T00:40, at: [122.851, -11.032], state: moving}
+      - {t: 1580-02-22T12:00, at: [122.5000, -10.9500], state: moving}
+      - {t: 1580-02-29T16:28, at: [116.966, -10.275], state: moving}
+      - {t: 1580-03-02T08:18, at: [115.697, -10.072], state: moving}
+      - {t: 1580-03-05T02:10, at: [113.615, -9.655], state: moving}
+      - {t: 1580-03-07T17:18, at: [111.680, -9.037], state: moving}
+      - {t: 1580-03-09T10:46, at: [110.456, -8.515], state: moving}
+      - {t: 1580-03-11T12:00, at: [109.0500, -7.8000], note: "The south coast of Java, perhaps at Cilacap. Local rulers come on board and hear the English musicians."}
+      - {t: 1580-03-26T12:00, at: [109.0500, -7.8000], state: moving}
+      - {t: 1580-05-20T12:00, at: [32.5000, -31.2000], state: moving, note: "They see Africa."}
+      - {t: 1580-05-25T20:19, at: [29.785, -32.486], state: moving}
+      - {t: 1580-05-29T16:51, at: [27.778, -33.375], state: moving}
+      - {t: 1580-06-03T04:31, at: [25.352, -34.297], state: moving}
+      - {t: 1580-06-05T23:17, at: [23.763, -34.714], state: moving}
+      - {t: 1580-06-08T09:54, at: [22.321, -34.950], state: moving}
+      - {t: 1580-06-09T21:21, at: [21.431, -34.939], state: moving}
+      - {t: 1580-06-13T00:08, at: [19.560, -34.830], state: moving}
+      - {t: 1580-06-15T12:00, at: [18.1000, -34.5500], state: moving, note: "The Cape of Good Hope, “the fairest cape we saw in the whole circumference of the earth”, in the words of one of them."}
+      - {t: 1580-07-15T12:00, at: [-9.7500, 5.3000], state: moving}
+      - {t: 1580-07-21T05:18, at: [-13.117, 7.650], state: moving}
+      - {t: 1580-07-22T06:03, at: [-13.350, 8.350], state: moving}
+      - {t: 1580-07-22T12:00, at: [-13.3000, 8.5200], note: "Sierra Leone. They take on water and fruit."}
+      - {t: 1580-07-24T12:00, at: [-13.3000, 8.5200], state: moving}
+      - {t: 1580-07-29T06:51, at: [-16.250, 10.950], state: moving}
+      - {t: 1580-08-02T22:07, at: [-17.677, 14.347], state: moving}
+      - {t: 1580-08-06T13:29, at: [-18.861, 16.995], state: moving}
+      - {t: 1580-08-15T12:00, at: [-22.0000, 23.4300], state: moving}
+      - {t: 1580-08-22T12:00, at: [-22.0000, 29.0000], state: moving}
+      - {t: 1580-09-10T12:00, at: [-21.0000, 42.0000], state: moving}
+      - {t: 1580-09-22T13:27, at: [-8.507, 48.254], state: moving}
+      - {t: 1580-09-23T14:17, at: [-7.384, 48.809], state: moving}
+      - {t: 1580-09-24T05:55, at: [-6.673, 49.158], state: moving}
+      - {t: 1580-09-24T20:14, at: [-6.015, 49.478], state: moving}
+      - {t: 1580-09-24T23:45, at: [-5.851, 49.555], state: moving}
+      - {t: 1580-09-25T06:03, at: [-5.556, 49.692], state: moving}
+      - {t: 1580-09-25T10:55, at: [-5.328, 49.797], state: moving}
+      - {t: 1580-09-25T18:28, at: [-4.971, 49.961], state: moving}
+      - {t: 1580-09-26T03:33, at: [-4.540, 50.157], state: moving}
+      - {t: 1580-09-26T08:36, at: [-4.283, 50.250], state: moving}
+      - {t: 1580-09-26T10:03, at: [-4.217, 50.283], state: moving}
+      - {t: 1580-09-26T12:00, at: [-4.1500, 50.3420], note: "Plymouth. One account has a day in November."}
+      - {t: 1580-10-10T12:00, at: [-4.1500, 50.3420]}
+  - id: elizabeth
+    side: drake
+    name: Elizabeth
+    type: ship
+    commander: john-winter
+    later: "John Winter brings her home to England on 2 June 1579. His men blame him for turning back, and he says that he had no choice."
+    track:
+      - {t: 1577-11-14T17:00, at: [-4.1460, 50.3390]}
+      - {t: 1577-11-15T22:00, at: [-4.1460, 50.3390], state: moving}
+      - {t: 1577-11-16T02:46, at: [-4.217, 50.283], state: moving}
+      - {t: 1577-11-17T09:15, at: [-4.883, 50.117], state: moving}
+      - {t: 1577-11-17T14:57, at: [-5.017, 50.117], state: moving}
+      - {t: 1577-11-17T17:00, at: [-5.0260, 50.1470]}
+      - {t: 1577-11-26T17:00, at: [-5.0260, 50.1470], state: moving}
+      - {t: 1577-11-26T20:05, at: [-4.983, 50.117], state: moving}
+      - {t: 1577-11-28T03:32, at: [-4.350, 50.217], state: moving}
+      - {t: 1577-11-28T17:00, at: [-4.1460, 50.3390]}
+      - {t: 1577-12-13T22:00, at: [-4.1460, 50.3390], state: moving}
+      - {t: 1577-12-16T17:16, at: [-7.061, 46.379], state: moving}
+      - {t: 1577-12-19T00:31, at: [-9.290, 43.123], state: moving}
+      - {t: 1577-12-19T12:34, at: [-9.450, 42.343], state: moving}
+      - {t: 1577-12-20T15:09, at: [-9.554, 40.602], state: moving}
+      - {t: 1577-12-25T17:00, at: [-9.5960, 32.6170], state: moving}
+      - {t: 1577-12-27T17:00, at: [-9.7960, 31.4940]}
+      - {t: 1577-12-31T17:00, at: [-9.7960, 31.4940], state: moving}
+      - {t: 1578-01-01T11:01, at: [-9.917, 31.350], state: moving}
+      - {t: 1578-01-07T17:00, at: [-10.5960, 29.9970], state: moving}
+      - {t: 1578-01-10T11:23, at: [-13.650, 27.350], state: moving}
+      - {t: 1578-01-12T16:52, at: [-15.493, 24.807], state: moving}
+      - {t: 1578-01-13T17:00, at: [-16.1960, 23.5970], state: moving}
+      - {t: 1578-01-15T01:21, at: [-16.786, 22.297], state: moving}
+      - {t: 1578-01-16T03:57, at: [-17.197, 21.203], state: moving}
+      - {t: 1578-01-16T13:38, at: [-17.150, 20.783], state: moving}
+      - {t: 1578-01-16T17:00, at: [-16.9960, 20.7570]}
+      - {t: 1578-01-22T17:00, at: [-16.9960, 20.7570], state: moving}
+      - {t: 1578-01-26T10:24, at: [-21.442, 17.057], state: moving}
+      - {t: 1578-01-27T13:49, at: [-22.750, 15.883], state: moving}
+      - {t: 1578-01-27T17:00, at: [-22.9460, 15.9470], state: moving}
+      - {t: 1578-01-28T13:24, at: [-23.250, 15.250], state: moving}
+      - {t: 1578-01-28T17:00, at: [-23.2360, 15.1170]}
+      - {t: 1578-01-30T17:00, at: [-23.2360, 15.1170], state: moving}
+      - {t: 1578-01-31T17:00, at: [-23.4460, 14.7970], state: moving}
+      - {t: 1578-02-01T17:00, at: [-24.6160, 14.6970], state: moving}
+      - {t: 1578-02-02T17:00, at: [-24.7960, 14.6970], state: moving}
+      - {t: 1578-02-17T17:00, at: [-26.9960, -0.0030], state: moving}
+      - {t: 1578-03-15T17:00, at: [-36.4960, -17.0030], state: moving}
+      - {t: 1578-03-20T22:10, at: [-39.737, -20.628], state: moving}
+      - {t: 1578-03-23T23:08, at: [-41.649, -22.750], state: moving}
+      - {t: 1578-03-25T21:05, at: [-42.865, -24.089], state: moving}
+      - {t: 1578-03-28T01:31, at: [-44.267, -25.619], state: moving}
+      - {t: 1578-04-01T04:36, at: [-46.994, -28.488], state: moving}
+      - {t: 1578-04-05T17:00, at: [-50.0960, -31.6030], state: moving}
+      - {t: 1578-04-09T22:29, at: [-52.444, -33.442], state: moving}
+      - {t: 1578-04-12T14:54, at: [-54.000, -34.572], state: moving}
+      - {t: 1578-04-13T10:46, at: [-54.527, -34.876], state: moving}
+      - {t: 1578-04-14T17:00, at: [-55.3960, -35.2530], state: moving}
+      - {t: 1578-04-20T17:00, at: [-57.1960, -34.7530], state: moving}
+      - {t: 1578-04-27T17:00, at: [-55.5960, -35.4030], state: moving}
+      - {t: 1578-04-30T16:23, at: [-57.284, -37.763], state: moving}
+      - {t: 1578-05-02T21:38, at: [-58.579, -39.522], state: moving}
+      - {t: 1578-05-06T08:50, at: [-60.728, -42.246], state: moving}
+      - {t: 1578-05-08T18:58, at: [-62.391, -44.101], state: moving}
+      - {t: 1578-05-12T17:00, at: [-65.2960, -47.0530], state: moving}
+      - {t: 1578-05-18T17:00, at: [-65.7960, -47.7780]}
+      - {t: 1578-06-03T17:00, at: [-65.7960, -47.7780], state: moving}
+      - {t: 1578-06-04T17:31, at: [-65.717, -48.083], state: moving}
+      - {t: 1578-06-12T17:00, at: [-67.1960, -50.3030], state: moving}
+      - {t: 1578-06-19T04:04, at: [-67.517, -49.350], state: moving}
+      - {t: 1578-06-20T03:41, at: [-67.617, -49.217], state: moving}
+      - {t: 1578-06-20T17:00, at: [-67.6970, -49.2820]}
+      - {t: 1578-08-17T17:00, at: [-67.6970, -49.2820], state: moving}
+      - {t: 1578-08-17T18:49, at: [-67.617, -49.217], state: moving}
+      - {t: 1578-08-17T23:24, at: [-67.517, -49.417], state: moving}
+      - {t: 1578-08-20T18:00, at: [-68.2000, -52.4500], state: moving}
+      - {t: 1578-08-22T16:01, at: [-69.446, -52.460], state: moving}
+      - {t: 1578-08-22T17:57, at: [-69.496, -52.470], state: moving}
+      - {t: 1578-08-22T20:43, at: [-69.562, -52.491], state: moving}
+      - {t: 1578-08-23T00:43, at: [-69.655, -52.525], state: moving}
+      - {t: 1578-08-23T05:03, at: [-69.753, -52.565], state: moving}
+      - {t: 1578-08-23T09:08, at: [-69.847, -52.600], state: moving}
+      - {t: 1578-08-23T12:07, at: [-69.917, -52.625], state: moving}
+      - {t: 1578-08-23T15:29, at: [-69.997, -52.653], state: moving}
+      - {t: 1578-08-23T17:00, at: [-70.033, -52.664], state: moving}
+      - {t: 1578-08-23T19:36, at: [-70.098, -52.681], state: moving}
+      - {t: 1578-08-23T23:01, at: [-70.186, -52.700], state: moving}
+      - {t: 1578-08-24T03:55, at: [-70.317, -52.717], state: moving}
+      - {t: 1578-08-24T17:00, at: [-70.6140, -52.8360]}
+      - {t: 1578-08-25T17:00, at: [-70.6140, -52.8360], state: moving}
+      - {t: 1578-08-29T05:59, at: [-70.851, -53.685], state: moving}
+      - {t: 1578-08-29T16:22, at: [-70.917, -53.783], state: moving}
+      - {t: 1578-08-30T18:00, at: [-71.2800, -53.9300], state: moving}
+      - {t: 1578-09-01T01:19, at: [-71.750, -53.883], state: moving}
+      - {t: 1578-09-02T17:36, at: [-72.217, -53.650], state: moving}
+      - {t: 1578-09-03T07:49, at: [-72.350, -53.550], state: moving}
+      - {t: 1578-09-03T18:00, at: [-72.5000, -53.5700], state: moving}
+      - {t: 1578-09-03T22:01, at: [-72.650, -53.517], state: moving}
+      - {t: 1578-09-04T05:20, at: [-72.902, -53.402], state: moving}
+      - {t: 1578-09-04T10:25, at: [-73.076, -53.322], state: moving}
+      - {t: 1578-09-04T14:59, at: [-73.232, -53.250], state: moving}
+      - {t: 1578-09-04T16:54, at: [-73.297, -53.220], state: moving}
+      - {t: 1578-09-04T18:25, at: [-73.347, -53.194], state: moving}
+      - {t: 1578-09-04T20:11, at: [-73.403, -53.164], state: moving}
+      - {t: 1578-09-06T12:07, at: [-74.850, -52.617], state: moving}
+      - {t: 1578-09-06T18:00, at: [-75.1000, -52.6200], state: moving}
+      - {t: 1578-09-15T18:00, at: [-80.2000, -56.6000], state: moving}
+      - {t: 1578-09-30T18:00, at: [-78.0000, -55.6000], state: moving}
+      - {t: 1578-10-07T14:00, at: [-75.4700, -51.1700], state: moving}
+      - {t: 1578-10-08T12:00, at: [-75.6000, -51.4000], state: moving, note: "Her captain, John Winter, loses sight of Drake."}
+      - {t: 1578-10-11T12:00, at: [-74.9000, -52.6000], state: moving, note: "Back in the mouth of the strait. Winter lights fires and waits. The day is an estimate."}
+      - {t: 1578-11-01T12:00, at: [-74.2000, -52.8800], state: moving, note: "He turns for home."}
+      - {t: 1578-11-02T12:36, at: [-73.484, -53.130], state: moving}
+      - {t: 1578-11-02T17:18, at: [-73.356, -53.185], state: moving}
+      - {t: 1578-11-02T19:13, at: [-73.307, -53.211], state: moving}
+      - {t: 1578-11-02T22:42, at: [-73.218, -53.257], state: moving}
+      - {t: 1578-11-03T01:24, at: [-73.148, -53.293], state: moving}
+      - {t: 1578-11-03T04:41, at: [-73.062, -53.335], state: moving}
+      - {t: 1578-11-03T06:22, at: [-73.018, -53.355], state: moving}
+      - {t: 1578-11-03T09:40, at: [-72.927, -53.395], state: moving}
+      - {t: 1578-11-03T12:25, at: [-72.852, -53.428], state: moving}
+      - {t: 1578-11-03T15:58, at: [-72.753, -53.469], state: moving}
+      - {t: 1578-11-03T17:57, at: [-72.697, -53.491], state: moving}
+      - {t: 1578-11-03T20:52, at: [-72.611, -53.521], state: moving}
+      - {t: 1578-11-03T22:47, at: [-72.552, -53.537], state: moving}
+      - {t: 1578-11-04T00:40, at: [-72.491, -53.550], state: moving}
+      - {t: 1578-11-04T02:24, at: [-72.432, -53.552], state: moving}
+      - {t: 1578-11-04T04:05, at: [-72.376, -53.558], state: moving}
+      - {t: 1578-11-04T05:37, at: [-72.332, -53.574], state: moving}
+      - {t: 1578-11-04T07:26, at: [-72.290, -53.601], state: moving}
+      - {t: 1578-11-04T08:35, at: [-72.262, -53.617], state: moving}
+      - {t: 1578-11-04T10:27, at: [-72.215, -53.643], state: moving}
+      - {t: 1578-11-04T11:46, at: [-72.182, -53.660], state: moving}
+      - {t: 1578-11-04T14:20, at: [-72.115, -53.694], state: moving}
+      - {t: 1578-11-04T16:28, at: [-72.059, -53.722], state: moving}
+      - {t: 1578-11-04T19:11, at: [-71.987, -53.757], state: moving}
+      - {t: 1578-11-04T20:42, at: [-71.946, -53.776], state: moving}
+      - {t: 1578-11-04T23:35, at: [-71.865, -53.810], state: moving}
+      - {t: 1578-11-05T01:55, at: [-71.798, -53.835], state: moving}
+      - {t: 1578-11-05T16:44, at: [-71.309, -53.917], state: moving}
+      - {t: 1578-11-05T21:45, at: [-71.150, -53.877], state: moving}
+      - {t: 1578-11-06T05:59, at: [-70.917, -53.783], state: moving}
+      - {t: 1578-11-06T21:51, at: [-70.768, -53.475], state: moving}
+      - {t: 1578-11-07T08:57, at: [-70.664, -53.259], state: moving}
+      - {t: 1578-11-07T14:41, at: [-70.611, -53.147], state: moving}
+      - {t: 1578-11-07T20:50, at: [-70.555, -53.027], state: moving}
+      - {t: 1578-11-07T23:18, at: [-70.532, -52.979], state: moving}
+      - {t: 1578-11-08T02:43, at: [-70.502, -52.913], state: moving}
+      - {t: 1578-11-08T04:48, at: [-70.483, -52.872], state: moving}
+      - {t: 1578-11-08T06:37, at: [-70.468, -52.837], state: moving}
+      - {t: 1578-11-08T08:10, at: [-70.453, -52.806], state: moving}
+      - {t: 1578-11-08T10:31, at: [-70.420, -52.763], state: moving}
+      - {t: 1578-11-08T12:31, at: [-70.369, -52.737], state: moving}
+      - {t: 1578-11-08T13:33, at: [-70.339, -52.726], state: moving}
+      - {t: 1578-11-08T15:10, at: [-70.292, -52.711], state: moving}
+      - {t: 1578-11-08T16:16, at: [-70.258, -52.702], state: moving}
+      - {t: 1578-11-08T18:25, at: [-70.192, -52.684], state: moving}
+      - {t: 1578-11-08T20:10, at: [-70.138, -52.671], state: moving}
+      - {t: 1578-11-08T22:24, at: [-70.069, -52.654], state: moving}
+      - {t: 1578-11-08T23:38, at: [-70.031, -52.646], state: moving}
+      - {t: 1578-11-09T01:59, at: [-69.958, -52.628], state: moving}
+      - {t: 1578-11-09T03:54, at: [-69.899, -52.613], state: moving}
+      - {t: 1578-11-09T06:19, at: [-69.825, -52.594], state: moving}
+      - {t: 1578-11-09T07:38, at: [-69.785, -52.583], state: moving}
+      - {t: 1578-11-09T09:55, at: [-69.718, -52.562], state: moving}
+      - {t: 1578-11-09T11:37, at: [-69.668, -52.545], state: moving}
+      - {t: 1578-11-09T14:09, at: [-69.597, -52.518], state: moving}
+      - {t: 1578-11-09T15:50, at: [-69.551, -52.498], state: moving}
+      - {t: 1578-11-09T17:36, at: [-69.502, -52.478], state: moving}
+      - {t: 1578-11-09T18:47, at: [-69.468, -52.467], state: moving}
+      - {t: 1578-11-09T21:55, at: [-69.364, -52.463], state: moving}
+      - {t: 1578-11-10T00:47, at: [-69.268, -52.462], state: moving}
+      - {t: 1578-11-10T02:50, at: [-69.200, -52.463], state: moving}
+      - {t: 1578-11-10T08:02, at: [-69.028, -52.467], state: moving}
+      - {t: 1578-11-10T12:54, at: [-68.866, -52.472], state: moving}
+      - {t: 1578-11-10T22:23, at: [-68.552, -52.483], state: moving}
+      - {t: 1578-11-11T12:00, at: [-68.1000, -52.5000], state: moving}
+      - {t: 1578-11-13T12:00, at: [-66.5000, -52.0000], state: gone}
+  - id: marigold
+    side: drake
+    name: Marigold
+    type: ship
+    track:
+      - {t: 1577-11-14T21:00, at: [-4.1540, 50.3380]}
+      - {t: 1577-11-16T02:00, at: [-4.1540, 50.3380], state: moving}
+      - {t: 1577-11-16T06:32, at: [-4.217, 50.283], state: moving}
+      - {t: 1577-11-17T13:11, at: [-4.883, 50.117], state: moving}
+      - {t: 1577-11-17T18:54, at: [-5.017, 50.117], state: moving}
+      - {t: 1577-11-17T21:00, at: [-5.0340, 50.1460]}
+      - {t: 1577-11-26T21:00, at: [-5.0340, 50.1460], state: moving}
+      - {t: 1577-11-26T23:20, at: [-5.017, 50.117], state: moving}
+      - {t: 1577-11-28T08:01, at: [-4.350, 50.217], state: moving}
+      - {t: 1577-11-28T21:00, at: [-4.1540, 50.3380]}
+      - {t: 1577-12-14T02:00, at: [-4.1540, 50.3380], state: moving}
+      - {t: 1577-12-17T12:42, at: [-7.702, 45.469], state: moving}
+      - {t: 1577-12-19T05:22, at: [-9.313, 43.067], state: moving}
+      - {t: 1577-12-19T17:13, at: [-9.462, 42.298], state: moving}
+      - {t: 1577-12-20T19:37, at: [-9.560, 40.570], state: moving}
+      - {t: 1577-12-25T21:00, at: [-9.6040, 32.6160], state: moving}
+      - {t: 1577-12-27T21:00, at: [-9.8040, 31.4930]}
+      - {t: 1577-12-31T21:00, at: [-9.8040, 31.4930], state: moving}
+      - {t: 1578-01-07T21:00, at: [-10.6040, 29.9960], state: moving}
+      - {t: 1578-01-10T15:17, at: [-13.650, 27.350], state: moving}
+      - {t: 1578-01-12T17:14, at: [-15.395, 24.987], state: moving}
+      - {t: 1578-01-13T07:39, at: [-15.847, 24.280], state: moving}
+      - {t: 1578-01-13T21:00, at: [-16.2040, 23.5960], state: moving}
+      - {t: 1578-01-15T12:27, at: [-16.911, 22.011], state: moving}
+      - {t: 1578-01-16T04:25, at: [-17.143, 21.353], state: moving}
+      - {t: 1578-01-16T10:29, at: [-17.200, 21.094], state: moving}
+      - {t: 1578-01-16T16:54, at: [-17.183, 20.817], state: moving}
+      - {t: 1578-01-16T21:00, at: [-17.0040, 20.7560]}
+      - {t: 1578-01-22T21:00, at: [-17.0040, 20.7560], state: moving}
+      - {t: 1578-01-26T14:18, at: [-21.443, 17.057], state: moving}
+      - {t: 1578-01-27T17:43, at: [-22.750, 15.883], state: moving}
+      - {t: 1578-01-27T21:00, at: [-22.9540, 15.9460], state: moving}
+      - {t: 1578-01-28T17:22, at: [-23.250, 15.250], state: moving}
+      - {t: 1578-01-28T21:00, at: [-23.2440, 15.1160]}
+      - {t: 1578-01-30T21:00, at: [-23.2440, 15.1160], state: moving}
+      - {t: 1578-01-31T21:00, at: [-23.4540, 14.7960], state: moving}
+      - {t: 1578-02-01T21:00, at: [-24.6240, 14.6960], state: moving}
+      - {t: 1578-02-02T21:00, at: [-24.8040, 14.6960], state: moving}
+      - {t: 1578-02-17T21:00, at: [-27.0040, -0.0040], state: moving}
+      - {t: 1578-03-15T21:00, at: [-36.5040, -17.0040], state: moving}
+      - {t: 1578-03-22T16:57, at: [-40.712, -21.792], state: moving}
+      - {t: 1578-03-27T10:50, at: [-43.733, -25.107], state: moving}
+      - {t: 1578-03-30T23:05, at: [-46.057, -27.530], state: moving}
+      - {t: 1578-04-05T21:00, at: [-50.1040, -31.6040], state: moving}
+      - {t: 1578-04-12T08:09, at: [-53.747, -34.388], state: moving}
+      - {t: 1578-04-13T02:06, at: [-54.192, -34.695], state: moving}
+      - {t: 1578-04-14T00:15, at: [-54.790, -35.023], state: moving}
+      - {t: 1578-04-14T21:00, at: [-55.4040, -35.2540], state: moving}
+      - {t: 1578-04-20T21:00, at: [-57.2040, -34.7540], state: moving}
+      - {t: 1578-04-27T21:00, at: [-55.6040, -35.4040], state: moving}
+      - {t: 1578-05-02T07:34, at: [-58.048, -38.970], state: moving}
+      - {t: 1578-05-05T14:11, at: [-60.054, -41.547], state: moving}
+      - {t: 1578-05-08T05:14, at: [-61.860, -43.548], state: moving}
+      - {t: 1578-05-12T21:00, at: [-65.3040, -47.0540], state: moving}
+      - {t: 1578-05-18T21:00, at: [-65.8040, -47.7790]}
+      - {t: 1578-06-03T21:00, at: [-65.8040, -47.7790], state: moving}
+      - {t: 1578-06-04T16:45, at: [-65.683, -48.017], state: moving}
+      - {t: 1578-06-12T21:00, at: [-67.2040, -50.3040], state: moving}
+      - {t: 1578-06-19T08:00, at: [-67.517, -49.350], state: moving}
+      - {t: 1578-06-20T07:36, at: [-67.617, -49.217], state: moving}
+      - {t: 1578-06-20T21:00, at: [-67.7020, -49.2800]}
+      - {t: 1578-08-17T21:00, at: [-67.7020, -49.2800], state: moving}
+      - {t: 1578-08-17T22:50, at: [-67.617, -49.217], state: moving}
+      - {t: 1578-08-18T03:24, at: [-67.517, -49.417], state: moving}
+      - {t: 1578-08-20T22:00, at: [-68.2000, -52.4500], state: moving}
+      - {t: 1578-08-22T19:51, at: [-69.446, -52.460], state: moving}
+      - {t: 1578-08-22T21:47, at: [-69.496, -52.470], state: moving}
+      - {t: 1578-08-23T00:32, at: [-69.562, -52.491], state: moving}
+      - {t: 1578-08-23T04:32, at: [-69.655, -52.525], state: moving}
+      - {t: 1578-08-23T08:50, at: [-69.753, -52.565], state: moving}
+      - {t: 1578-08-23T12:55, at: [-69.847, -52.600], state: moving}
+      - {t: 1578-08-23T15:53, at: [-69.917, -52.625], state: moving}
+      - {t: 1578-08-23T19:14, at: [-69.997, -52.653], state: moving}
+      - {t: 1578-08-23T20:45, at: [-70.033, -52.664], state: moving}
+      - {t: 1578-08-23T23:20, at: [-70.098, -52.681], state: moving}
+      - {t: 1578-08-24T02:45, at: [-70.186, -52.700], state: moving}
+      - {t: 1578-08-24T07:38, at: [-70.317, -52.717], state: moving}
+      - {t: 1578-08-24T21:00, at: [-70.6260, -52.8350]}
+      - {t: 1578-08-25T21:00, at: [-70.6260, -52.8350], state: moving}
+      - {t: 1578-08-29T09:58, at: [-70.851, -53.685], state: moving}
+      - {t: 1578-08-29T20:22, at: [-70.917, -53.783], state: moving}
+      - {t: 1578-08-30T22:00, at: [-71.2800, -53.9300], state: moving}
+      - {t: 1578-09-01T05:19, at: [-71.750, -53.883], state: moving}
+      - {t: 1578-09-02T21:36, at: [-72.217, -53.650], state: moving}
+      - {t: 1578-09-03T11:49, at: [-72.350, -53.550], state: moving}
+      - {t: 1578-09-03T22:00, at: [-72.5000, -53.5700], state: moving}
+      - {t: 1578-09-04T02:01, at: [-72.650, -53.517], state: moving}
+      - {t: 1578-09-04T09:20, at: [-72.902, -53.402], state: moving}
+      - {t: 1578-09-04T14:25, at: [-73.076, -53.322], state: moving}
+      - {t: 1578-09-04T18:59, at: [-73.232, -53.250], state: moving}
+      - {t: 1578-09-04T20:54, at: [-73.297, -53.220], state: moving}
+      - {t: 1578-09-04T22:25, at: [-73.347, -53.194], state: moving}
+      - {t: 1578-09-05T00:11, at: [-73.403, -53.164], state: moving}
+      - {t: 1578-09-06T16:07, at: [-74.850, -52.617], state: moving}
+      - {t: 1578-09-06T22:00, at: [-75.1000, -52.6200], state: moving}
+      - {t: 1578-09-15T22:00, at: [-80.2000, -56.6000], state: moving}
+      - {t: 1578-09-30T22:00, at: [-78.0000, -55.6000], state: destroyed, note: "Lost in the storm. Nobody sees her sink. Some thought they heard cries in the night."}
+      - {t: 1578-10-08T12:00, at: [-78.0000, -55.6000], state: gone}
+  - id: treasure-ship
+    side: spain
+    name: Nuestra Señora de la Concepción
+    type: ship
+    commander: san-juan-de-anton
+    track:
+      - {t: 1579-02-28T12:00, at: [-80.8500, 0.0500], state: moving}
+      - {t: 1579-03-01T21:00, at: [-80.4550, 0.7520], state: captured, note: "Taken. An arrow hurts her master, San Juan de Antón."}
+      - {t: 1579-03-02T06:00, at: [-80.5530, 0.8520], state: captured}
+      - {t: 1579-03-04T12:00, at: [-82.6040, 2.4020], state: captured}
+      - {t: 1579-03-06T12:00, at: [-82.6040, 2.4020], state: moving, note: "Let go, without her silver."}
+      - {t: 1579-03-11T12:00, at: [-80.2000, 0.9500]}
+      - {t: 1579-03-12T12:00, at: [-80.0000, 1.0000], state: gone}
+
+people:
+  - id: francis-drake
+    name: Francis Drake
+    role: Commander, about 35 years old
+    side: drake
+    later: "Queen Elizabeth has him knighted on his ship at Deptford in April 1581. He dies of dysentery off Panama in 1596, on another raid."
+    track:
+      - {t: 1577-11-14T12:00, with: golden-hind}
+    events:
+      - {t: 1578-11-26T12:00, kind: wounded, text: "Hit by arrows in the face and the head at Mocha."}
+      - {t: 1580-09-26T14:00, kind: arrives, text: "He asks first whether the queen is alive."}
+  - id: thomas-doughty
+    name: Thomas Doughty
+    role: Gentleman, soldier and once Drake’s friend
+    side: drake
+    track:
+      - {t: 1577-11-14T12:00, with: golden-hind, note: "He changes ships more than once."}
+    events:
+      - {t: 1578-06-30T12:00, kind: captured, text: "Tried on the beach."}
+      - {t: 1578-07-02T12:00, kind: killed, text: "Beheaded, after he has taken communion with Drake and eaten with him."}
+  - id: john-winter
+    name: John Winter
+    role: Captain of the Elizabeth
+    side: drake
+    track:
+      - {t: 1577-11-14T17:00, with: elizabeth}
+    events:
+      - {t: 1578-11-12T12:00, kind: leaves, text: "On the way home."}
+  - id: francis-fletcher
+    name: Francis Fletcher
+    role: Chaplain. His notes are a main source of The World Encompassed
+    side: drake
+    track:
+      - {t: 1577-11-14T12:00, with: golden-hind}
+    events:
+      - {t: 1580-01-11T12:00, kind: captured, text: "After the reef Drake has him chained on deck by one leg and “excommunicates” him."}
+  - id: diego
+    name: Diego
+    role: A free African in Drake’s service, who speaks Spanish and English
+    side: africans
+    later: "One English account says that he died of the wounds from Mocha, but prisoners met him on board five months after. No source tells for certain when and where he died. He did not reach England, as far as is known."
+    track:
+      - {t: 1577-11-14T12:00, with: golden-hind}
+    events:
+      - {t: 1577-11-15T17:00, kind: action, text: "He had fled from slavery to Drake at Nombre de Dios in Panama, in 1572."}
+      - {t: 1578-11-26T12:00, kind: wounded, text: "Hurt at Mocha with all the others in the boat."}
+      - {t: 1579-04-14T12:00, kind: action, text: "Two pilots held on the ship name him among those on board."}
+      - {t: 1579-04-16T14:00, kind: leaves, text: "On board when the ship leaves Guatulco. It is the last time that a source mentions him."}
+  - id: maria
+    name: Maria
+    role: An African woman, taken from Zárate’s ship. Her own words are nowhere recorded
+    side: africans
+    later: "Nobody knows what became of her, her child and the two men. The printed English accounts of the voyage leave her out."
+    track:
+      - {t: 1579-04-04T12:00, with: golden-hind, note: "Drake takes her off the ship of Francisco de Zárate."}
+      - {t: 1579-12-11T08:00, with: golden-hind}
+      - {t: 1579-12-11T12:00, at: [123.790, -1.700]}
+    events:
+      - {t: 1579-12-12T13:00, kind: leaves, text: "Left on the island with two African men, far on in pregnancy."}
+  - id: two-men
+    name: Two African men
+    role: One was taken in a port of Peru, the other at Guatulco. One may have been called Francisco
+    side: africans
+    later: "Nobody knows what became of them."
+    track:
+      - {t: 1579-04-16T10:00, with: golden-hind}
+      - {t: 1579-12-11T08:00, with: golden-hind}
+      - {t: 1579-12-11T12:00, at: [123.791, -1.701]}
+    events:
+      - {t: 1579-12-12T13:00, kind: leaves, text: "Left on the island with Maria."}
+  - id: nuno-da-silva
+    name: Nuno da Silva
+    role: Portuguese pilot, held on board for 15 months
+    side: portugal
+    later: "The Spaniards torture him, and in 1582 the Inquisition in Mexico sentences him to abjure his faults in public and to leave the Indies for ever."
+    track:
+      - {t: 1578-01-31T12:00, with: golden-hind, note: "Taken with his ship, because he knows the coast of Brazil."}
+    events:
+      - {t: 1579-04-16T11:00, kind: leaves, text: "Put on a Spanish ship at Guatulco against his will."}
+  - id: san-juan-de-anton
+    name: San Juan de Antón
+    role: Master of the treasure ship
+    side: spain
+    track:
+      - {t: 1579-02-28T12:00, with: treasure-ship}
+    events:
+      - {t: 1579-03-01T21:00, kind: wounded, text: "Hurt by an arrow."}
+      - {t: 1579-03-11T12:00, kind: leaves, text: "He goes to Panama with the news."}
+  - id: babullah
+    name: Babullah
+    role: Sultan of Ternate
+    side: peoples
+    track:
+      - {t: 1579-11-04T12:00, at: [127.380, 0.790]}
+    events:
+      - {t: 1579-11-05T12:00, kind: action, text: "He comes out with four great canoes and greets the ship, but does not go on board again."}
+      - {t: 1579-11-09T12:00, kind: leaves}
+
+moments:
+  - t: 1577-12-13T17:00
+    title: Said to be for Alexandria
+    view: {center: [-4.6, 50.1], size_km: [160, 110]}
+    body:
+      - "Five ships leave Plymouth, with 164 men and boys. The sailors were told that they are going to Alexandria in Egypt. It is their second start, because a storm drove them back in November."
+      - "Francis Drake hates Spain. In 1568 he was with John Hawkins, who sold enslaved Africans in Spanish America, when a Spanish fleet broke its word and attacked them at San Juan de Ulúa. Ever since he has raided Spanish ports. Queen Elizabeth has money in this voyage, but England and Spain are at peace."
+      - "With him sails Diego, an African who fled from slavery in Panama and joined Drake five years ago."
+    facts: [[Ships, "5"], [People, "164"], [Largest ship, "Pelican, 100 to 120 tons"]]
+    doubt: "Whether the queen knew that Drake meant to rob the Spaniards is disputed, and so is whether he planned from the start to sail round the world."
+  - t: 1578-01-31T12:00
+    title: A pilot for Brazil
+    view: {center: [-23.9, 15.2], size_km: [330, 220]}
+    body:
+      - "Off the Cape Verde Islands they take a Portuguese merchant ship, though England is not at war with Portugal. She carries wine and cloth."
+      - "Drake lets the passengers go in a small boat. He keeps the ship, and he keeps her pilot, Nuno da Silva of Porto, who knows the coast of Brazil. For 15 months da Silva will be a prisoner who eats at Drake’s table."
+    facts: [[Ship, "Santa Maria, renamed Mary"]]
+    doubt: "Da Silva’s own log puts the capture on 19 January, the English accounts on 30 or 31 January."
+  - t: 1578-06-22T12:00
+    title: Port San Julián
+    view: {center: [-67.7, -49.29], size_km: [90, 60]}
+    body:
+      - "After 54 days without land they reach South America and look for a winter harbour. They burn the two smallest ships or leave them behind, so that nobody can fall back."
+      - "At San Julián some of them practise shooting with people of Patagonia. A bowstring breaks, and an arrow kills one Englishman and then a second. Drake shoots one of the Patagonians dead. On the shore the crew find a gallows, which they take to be Magellan’s."
+    facts: [[Dead, "2 Englishmen and 1 Patagonian"], [In harbour, "about two months"]]
+    doubt: "We have only the English side of the fight."
+  - t: 1578-07-02T12:00
+    title: The death of Thomas Doughty
+    body:
+      - "Thomas Doughty is a gentleman who helped to plan the voyage. For months he and Drake have quarrelled. Now Drake accuses him of mutiny, even of witchcraft, and calls a jury of the crew."
+      - "Doughty asks to see the queen’s commission that gives Drake the power to judge him. Drake does not show it. “This is not law,” says a lawyer among them. The jury finds him guilty, and he is beheaded."
+      - "A few weeks later Drake tells them that from now on he must have “the gentleman to haul and draw with the mariner”."
+    doubt: "The World Encompassed, printed for Drake’s family, tells of a fair trial. John Cooke, who was there and hated Drake, tells of murder. What Doughty had really done is not known."
+  - t: 1578-08-24T12:00
+    title: The strait
+    view: {center: [-71.6, -53.3], size_km: [560, 380]}
+    body:
+      - "Three ships enter the strait between the oceans, which one fleet had found 58 years before. About this time Drake gives the Pelican a new name, Golden Hind, after the deer in the coat of arms of his patron Christopher Hatton."
+      - "On an island they kill 3,000 penguins in a day for meat. They meet people in bark canoes and admire how well these are made. After about two weeks they are in the Pacific."
+    facts: [[In the strait, "about 14 to 17 days"], [Magellan, "38 days"]]
+  - t: 1578-09-30T14:00
+    title: One ship left
+    view: {center: [-73.5, -54.3], size_km: [1100, 760]}
+    body:
+      - "A storm falls on them and lasts, with pauses, for 52 days. The Marigold goes down with all her crew. In October the Elizabeth loses sight of Drake, waits in the strait, and sails home."
+      - "The Golden Hind is driven far south, to islands where the land ends. Maps of the time show a great southern continent beyond the strait. Here there is only open sea."
+    facts: [[Storm, "52 days"], [Farthest south, "55 to 57 degrees"], [Marigold, "lost with all on board"]]
+    doubt: "How far south Drake came, and whether he saw Cape Horn, is disputed. The sea between South America and Antarctica now bears his name. The place on the map is an estimate."
+  - t: 1578-11-26T12:00
+    title: Mocha
+    view: {center: [-73.9, -38.37], size_km: [60, 40]}
+    body:
+      - "On this island people bring them sheep, hens and maize. The next day Drake goes with ten men to fetch water, and they are shot at from the reeds. Two men are left behind, Tom Brewer and Tom Flood. Everybody else in the boat is wounded, Drake in the face and Diego too."
+      - "Drake does not fire his guns at the island. The islanders took them for Spaniards, he says, who treat them cruelly."
+    facts: [[Lost, "2 men"], [Hurt, "all the others in the boat"]]
+    doubt: "One English account says that Diego and the gunner died of their wounds. Prisoners who saw Diego alive in April 1579 say otherwise."
+  - t: 1578-12-05T14:00
+    title: “Go down, dog”
+    view: {center: [-71.6, -33.0], size_km: [90, 60]}
+    body:
+      - "No enemy has ever come to this coast from the sea. At Valparaíso a Spanish crew takes the ship for one of its own and greets her with a drum and a jar of wine. Tom Moone hits the pilot in the face and shouts at him to go below."
+      - "The people of the town flee. The English take wine, the gold on the ship and the silver of the little church. They also take a Greek pilot, John, to show them the way to Lima."
+      - "It goes on like this up the coast. A man asleep on the beach loses 13 bars of silver, and another his llamas with their load."
+    facts: [[Wine, "1,770 jars"], [Gold, "worth about 25,000 pesos"], [Houses, "8 or 9"]]
+  - t: 1579-02-13T22:00
+    title: Lima’s harbour at night
+    view: {center: [-77.19, -12.05], size_km: [60, 40]}
+    body:
+      - "The Golden Hind glides in among the ships of Callao, the port of Lima. The crew cut their cables, so that nobody can follow, and search them. They find little. One Englishman is killed."
+      - "But they hear of a ship full of silver, which has left for Panama. Drake promises a gold chain to the one who sees her first."
+      - "At Arica, a week before, they took an African man from a burning ship. He begged to be let go, back to the man who held him as a slave, and was sent off with the treasure ship in March."
+    facts: [[Ships cut loose, "12 to 17"]]
+    doubt: "Da Silva and the Spaniards give the night of 13 February, The World Encompassed the 15th."
+  - t: 1579-03-01T21:00
+    title: The treasure ship
+    view: {center: [-81.2, 1.4], size_km: [560, 380]}
+    body:
+      - "Off Cape San Francisco Drake’s young cousin John sees the ship. She is not armed, and one volley is enough. Her master, San Juan de Antón, is hurt by an arrow. Drake embraces him. “Have patience, for such is the usage of war,” he says, and locks him up in his own cabin."
+      - "It takes days to carry the silver across. Drake writes a list of what he takes. He is only taking back, he says, what the Spaniards took from him and Hawkins at San Juan de Ulúa."
+      - "Other prisoners fare worse. On a ship taken the day before, the English hanged a clerk by the neck and let him down again, to make him say where gold was hidden."
+    facts: [[Silver in bars, "about 26 tons"], [Gold, "80 pounds"], [Coins, "13 chests"], [Registered value, "about 360,000 pesos"]]
+    doubt: "How much was never registered, and how much Drake admitted to at home, is not known."
+  - t: 1579-04-04T12:00
+    title: Zárate and Maria
+    view: {center: [-91, 13.6], size_km: [560, 380]}
+    body:
+      - "Before dawn they take the ship of a Spanish nobleman, Francisco de Zárate. He writes to the viceroy that Drake is short, with a fair beard, and “one of the greatest mariners that sails the seas”. He eats from silver dishes to the music of viols, and his men treat him with respect."
+      - "Drake takes fine cloth and Chinese dishes, for his wife, he says, and gives a sword and a small silver brazier in return. Then Zárate may go. Drake keeps a pilot and an African woman called Maria. She was most likely held as a slave on board. Nobody asks her."
+    facts: [[Crew, "about 100, says Zárate"]]
+    doubt: "An English sailor’s account, never printed at the time, and John Drake, questioned by the Spaniards, name Maria. The World Encompassed does not. Where she came from is not recorded."
+  - t: 1579-04-14T12:00
+    title: Guatulco
+    view: {center: [-96.13, 15.74], size_km: [60, 40]}
+    body:
+      - "In this small port the judge is in court, trying three Africans who are accused of a plot to burn the town. The English carry the whole court off to the ship. One of the three goes free into the woods, and one or two stay with Drake."
+      - "They empty the houses and break the images in the church. In the evening Drake reads prayers to his crew and tells the prisoners about the Protestant martyrs."
+      - "When he leaves, he puts Nuno da Silva on a ship in the harbour, against his will. Da Silva now has to explain himself to the Spaniards."
+    facts: [[In port, "13 to 16 April 1579"]]
+  - t: 1579-06-17T12:00
+    title: A harbour in California
+    view: {center: [-123.0, 38.0], size_km: [130, 88]}
+    body:
+      - "Drake sails far north, perhaps to look for a way round America, until the cold turns him back. In a harbour he empties the ship and repairs her for five weeks."
+      - "Coast Miwok people come down every day. Women weep and scratch their faces. Their chief puts a crown of feathers and strings of shell on Drake, and the English write that the people have given their whole country to Queen Elizabeth. Drake nails up a metal plate that says so and calls the land New Albion."
+    facts: [[In harbour, "17 June to 23 July 1579"], [Latitude, "38, 38½ or 44 degrees, by account"]]
+    doubt: "Neither side understood the other’s language. Anthropologists think that the weeping was mourning, and that the visitors were perhaps taken for the dead come back. The United States has made Drakes Bay a national landmark as the likeliest place, but many others are proposed, from California to Oregon and farther north."
+  - t: 1579-09-30T12:00
+    title: Across the Pacific
+    view: {center: [150, 10], size_km: [6500, 4400]}
+    body:
+      - "For 68 days they see no land. Then hundreds of canoes come out from a group of islands. The first trade fairly. Others take what they are handed and give nothing for it, and the English send them off."
+      - "They throw stones. Drake had a gun fired “not to hurt them, but to affright them”, says The World Encompassed. John Drake, his cousin, tells Spanish judges that they shot and killed twenty. Drake names the place the Island of Thieves."
+    facts: [[Without land, "68 days"], [Killed, "20, says John Drake"]]
+    doubt: "Which islands these were is not certain. Palau is often named, and Yap."
+  - t: 1579-11-05T12:00
+    title: The sultan of the cloves
+    view: {center: [127.4, 0.8], size_km: [90, 60]}
+    body:
+      - "On Ternate Sultan Babullah has driven out the Portuguese, whose people murdered his father. He is glad of any customer who is not one of them. His great canoes row round the Golden Hind to the sound of drums, and the English answer with trumpets and guns."
+      - "Drake buys about six tons of cloves. He does not go ashore himself. The sultan had promised to come on board and sent his brother in his place, and that made the English careful."
+    facts: [[Cloves, "about 6 tons"], [Stay, "4 to 9 November 1579"]]
+    doubt: "What Drake and Babullah promised each other was later much disputed."
+  - t: 1579-12-12T12:00
+    title: Left on an island
+    view: {center: [123.6, -1.8], size_km: [330, 220]}
+    body:
+      - "On a small wooded island near Celebes they clean the ship. Nobody lives there. They live on big crabs that climb trees, and at night fireflies light up the woods."
+      - "When they sail, they leave Maria behind and two African men. She is close to giving birth. “Gotten with child between the captain and his men pirates,” writes one of the crew. John Drake says that the three were to found a settlement, and that they had rice, seeds and the means of making fire."
+      - "Even then some thought this cruel. The historian William Camden wrote that Drake had “most inhumanely” left her on the island."
+    facts: [[On the island, "26 days"], [Left there, "3 people"]]
+    doubt: "The World Encompassed describes the crabs and the fireflies, and says nothing of the three. It adds that the island had no water. Which island it was, and whether they lived, is not known."
+  - t: 1580-01-09T20:00
+    title: On the reef
+    view: {center: [122.9, -2.6], size_km: [450, 300]}
+    body:
+      - "At eight in the evening, under full sail, the ship runs onto a reef. All night she sits there, with deep water on one side. They pray, and throw eight guns and three tons of cloves overboard. The silver stays."
+      - "After about 20 hours the wind turns and she slides off. Francis Fletcher, the chaplain, had preached that the danger was a punishment. Drake has him chained to a hatch and declares him cast out of the church."
+    facts: [[Aground, "about 20 hours"], [Overboard, "3 tons of cloves, 8 guns"]]
+    doubt: "Where the reef lies is not known. The accounts put it a little under 2 degrees south, off the east of Sulawesi."
+  - t: 1580-03-12T12:00
+    title: Java, and the long way home
+    view: {center: [70, -15], size_km: [9500, 6400]}
+    body:
+      - "On the south coast of Java they stay two weeks and trade cloth for rice, hens and cattle. The local rulers come on board, sometimes four at once, and like the music."
+      - "Then they sail without a stop round Africa. When they reach Sierra Leone in July, half a pint of water is left for every three men."
+    facts: [[Java to Sierra Leone, "26 March to 22 July 1580"]]
+  - t: 1580-09-26T14:00
+    title: Is the queen alive?
+    view: {center: [-4.2, 50.33], size_km: [60, 40]}
+    body:
+      - "They have been away for two years and ten months. Off Plymouth Drake asks some fishermen whether the queen is alive and well. If she had died, or made up with Spain, he could hang for this voyage."
+      - "She is well, and she keeps the silver. The Spanish ambassador demands it back in vain. The next April she has Drake knighted on the deck of the Golden Hind. He is the first captain to sail his own ship round the world, since Magellan died on the way."
+      - "To the towns of Peru he is a robber who came in a time of peace. Five years later the two countries are at war."
+    facts: [[Aboard at the end, "about 56 to 59"], [At the start, "164, in five ships"]]
+    doubt: "One account has him home on 3 November. The value of the treasure was kept secret."
+
+notes:
+  - "Dates are those of the Julian calendar, which England and Spain both used then. The year is counted from 1 January. On their return the crew find that they have lost a day."
+  - "The main sources are The World Encompassed, put together from the chaplain’s notes and printed by Drake’s nephew in 1628, the account of Francis Pretty in Hakluyt’s collection, John Cooke’s hostile account, and the statements that Spanish officials took from robbed people, from Nuno da Silva and from John Drake. They often differ by a day or two, and here and there by more."
+  - "The logs of the voyage were kept secret and are lost. Between the places the sources name, the line on the map follows the winds and the latitudes that they give, and is an estimate. The way from Mexico to California and the ways among the islands of Indonesia are the least certain."
+  - "Of the Africans on the ship only what others said about them is preserved."
+sources:
+  - {title: "Francis Pretty, Sir Francis Drake's Famous Voyage Round the World, 1580", url: "https://www.gutenberg.org/ebooks/2991"}
+  - {title: "The World Encompassed by Sir Francis Drake, with John Cooke's narrative and other documents, edited by W. S. W. Vaux, 1854", url: "https://archive.org/details/worldencompassed16drak"}
+  - {title: "Zelia Nuttall, New Light on Drake, documents relating to his voyage of circumnavigation, 1914", url: "https://archive.org/details/newlightondrakec34nuttuoft"}
+  - {title: "Nikki Marmery, Maria: the African woman who sailed with Drake on the Golden Hind, Historia Magazine", url: "https://www.historiamag.com/african-woman-sailed-on-the-golden-hind/"}
+  - {title: "Wikipedia: Francis Drake's circumnavigation", url: "https://en.wikipedia.org/wiki/Francis_Drake%27s_circumnavigation"}
+  - {title: "Wikipedia: New Albion", url: "https://en.wikipedia.org/wiki/New_Albion"}
+  - {title: "Wikipedia: Thomas Doughty (explorer)", url: "https://en.wikipedia.org/wiki/Thomas_Doughty_(explorer)"}
+  - {title: "Wikipedia: Babullah of Ternate", url: "https://en.wikipedia.org/wiki/Babullah_of_Ternate"}
