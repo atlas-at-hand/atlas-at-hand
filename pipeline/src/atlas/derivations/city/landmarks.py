@@ -111,7 +111,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "tyrian",
          "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne",
          "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris",
-         "kushite", "meroitic"}
+         "kushite", "meroitic",
+         "supe"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -156,7 +157,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "tyrian",
          "castello", "galleria", "sansiro", "lorenzo",
          "sanlorenzo", "ligure", "ferraris",
-         "kushite", "meroitic"}
+         "kushite", "meroitic",
+         "supe"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -208,7 +210,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "treasury": 1, "peripteros": 2, "exvoto": 1, "castalia": 2, "grotto": 3,
           "tyrian": 3,
           "duomo": 5, "castello": 6, "galleria": 1, "sansiro": 8, "lorenzo": 3, "lombarda": 2,
-          "kushite": 2, "meroitic": 1}
+          "kushite": 2, "meroitic": 1,
+          "supe": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -219,6 +222,8 @@ PETEN_TOP, PETEN_RUN = 0.46, 0.8
 KUKULKAN_TOP = 0.36
 # How far the stairs of Palenque run for each metre they rise (web/src/city/palenque.ts).
 MANSARD_RUN = 0.75
+# And those of Caral (web/src/city/caral.ts).
+SUPE_RUN = 1.35
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # How far the ground is made level before a front cut into a cliff, in metres, if it has no terrace, and how far into the cliff.
@@ -525,6 +530,21 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
             return shapely.union_all([place.rectangle(x, y, shape["width"] + 2 * out, shape["depth"] * 0.5, turn), place.rectangle(x, y, shape["width"] * 0.5, shape["depth"] + 2 * out, turn),
                                       place.rectangle(x, y, shape["width"], shape["depth"], turn)])
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn), place.rectangle(*_ahead(x, y, turn, (shape["depth"] + out) / 2), shape["width"] * 0.5, out, turn)])
+    if kind == "supe":
+        # Its platforms, stairs and courts, and the round plaza in front (web/src/city/caral.ts).
+        a = np.radians(turn)
+
+        def spot(right: float, ahead: float) -> tuple[float, float]:
+            return x + np.cos(a) * right + np.sin(a) * ahead, y - np.sin(a) * right + np.cos(a) * ahead
+
+        parts = [place.rectangle(*spot(*p[:2]), p[2], p[3], turn) for p in shape.get("parts", [(0, 0, shape["width"], shape["depth"])])]
+        for right, ahead, wide, high, *run in shape.get("stairs", []):
+            reach = run[0] if run else high * SUPE_RUN
+            parts.append(place.rectangle(*spot(right, ahead + reach / 2), wide, reach, turn))
+        parts += [place.rectangle(*spot(*w[:2]), w[2], w[3], turn) for w in shape.get("walls", [])]
+        if plaza := shape.get("plaza"):
+            parts.append(shapely.Point(spot(*plaza[:2])).buffer(plaza[2] / 2))
+        return shapely.union_all(parts)
     if kind == "lying":
         return place.rectangle(x, y, shape["length"] * 0.4, shape["length"], turn)
     if kind == "zedi":
@@ -735,6 +755,8 @@ def top(shape: dict) -> float:
         highs.append(shape["base"] + shape["height"])
     if shape["kind"] == "heap" and shape.get("core"):
         highs.append(shape["core"][1])
+    if shape["kind"] == "supe":
+        highs += [part[4] + 2.5 for part in shape.get("parts", [])]
     if shape["kind"] == "lying":
         highs.append(shape["length"] * 0.2)
     if shape["kind"] == "naos":

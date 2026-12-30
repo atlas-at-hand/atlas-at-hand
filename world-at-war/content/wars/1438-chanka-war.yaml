@@ -2,7 +2,7 @@ id: chanka-war
 name: Chanka War
 start: "1438"
 end: "1438"
-tier: C
+tier: B
 summary: "The war between the Incas of Cusco and the Chanka, a confederation of peoples of the Andahuaylas region to the west, which by Inca tradition turned the small kingdom of Cusco into an empire. According to the accounts that Spanish chroniclers recorded from Inca nobles, the Chanka marched on Cusco around 1438; the ruler Viracocha Inca and his heir Urco abandoned the city, but a younger son, Cusi Yupanqui, stayed to defend it and drove the Chanka off, helped, the story says, by stones that turned into warriors (the pururaucas). He then defeated them at Yahuarpampa, the “plain of blood”, took power from his father and brother and, as Pachacuti, began the Inca conquests. Most historians today see the story as part legend, shaped to glorify Pachacuti, and the date of about 1438, from the chronicler Cabello Valboa, is uncertain."
 countries: [pe]
 sides:
@@ -20,6 +20,7 @@ sides:
     success: Chanka success
 notes:
   - "Archaeology shows that the Chanka region was home to many local chiefdoms rather than one state, and some scholars argue that the Incas attacked the Chanka rather than the reverse. The chronicles also disagree on whether Viracocha Inca or Pachacuti led the defence."
+  - "The steps tell the story as the chronicles give it. The places outside Cusco are approximate: no one has shown on the ground where the Chanka camped or where the second battle was fought."
 sources:
   - title: Chanka–Inca War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Chanka%E2%80%93Inca_War
@@ -29,3 +30,104 @@ sources:
     url: https://en.wikipedia.org/wiki/Pachacuti
   - title: Pachacuti Inca Yupanqui (Britannica)
     url: https://www.britannica.com/biography/Pachacuti-Inca-Yupanqui
+  - title: Batalla de Yahuarpampa (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Batalla_de_Yahuarpampa
+  - title: Huchuy Qosqo (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Huchuy_Qosqo
+steps:
+  - title: The Chanka march on Cusco
+    date: "About 1438 by tradition"
+    when: "1438"
+    borders: "1437-12-31"  # the conquests of 1438 on the map follow the war
+    countries: [pe]
+    body:
+      - "The Incas were then one of several peoples around Cusco. The Chanka held the Andahuaylas region to the west, which the two had long fought over. In the story told to the Spanish chroniclers, the Chanka sent out three armies. The one led by Astu Huaraca and Tumay Huaraca crossed the Apurímac, camped six or seven leagues from Cusco and sent messengers to demand its surrender."
+      - "The old ruler Viracocha Inca left for the fort of Caquia Xaquixaguana with his heirs Urco and Socso. Another son, Cusi Yupanqui, stayed with a few nobles, among them Apo Mayta and Vicaquirao, and looked for allies. The Canas joined him and the Ayarmaca joined the Chanka, but most neighbours waited to see who would win."
+    facts:
+      - [Date, "Uncertain: 1424–1425 (del Busto), 1438 (Rowe) or 1430–1440"]
+      - [Chanka army, "30,000 to 40,000 in the chronicles; modern estimates are much lower"]
+    markers:
+      - kind: event
+        side: ch
+        name: Andahuaylas
+        date: "Before the war"
+        text: "The heart of the Chanka country. Archaeologists find many local chiefdoms here, not one state."
+        lonlat: [-73.383, -13.657]
+        lp: t
+      - kind: event
+        side: ch
+        name: Chanka camp (approximate)
+        date: "About 1438"
+        text: "From here, near Rimac Tampu, the Chanka sent messengers to Cusco and demanded its surrender."
+        lonlat: [-72.44, -13.48]
+        lp: l
+      - kind: event
+        side: inca
+        name: Caquia Xaquixaguana
+        date: "About 1438"
+        text: Viracocha Inca took refuge here with his heir Urco. The site is known today as Huchuy Qosqo.
+        lonlat: [-71.945, -13.366]
+        lp: r
+      - kind: capital
+        side: inca
+        name: Cusco
+        date: "About 1438"
+        text: Cusi Yupanqui stayed to defend the town.
+        lonlat: [-71.979, -13.517]
+        lp: b
+    arrows:
+      - side: ch
+        label: Astu Huaraca and Tumay Huaraca
+        via: [[-73.35, -13.66], [-72.95, -13.63], [-72.62, -13.5], [-72.47, -13.485]]
+      - side: inca
+        label: Viracocha Inca
+        via: [[-71.975, -13.5], [-71.99, -13.43], [-71.955, -13.375]]
+  - title: The defence of Cusco and Yahuarpampa
+    date: "About 1438 by tradition"
+    when: "1438"
+    borders: "1437-12-31"  # the conquests of 1438 on the map follow the war
+    countries: [pe]
+    view: {center: [-72.17, -13.5], size: [80, 50]}
+    body:
+      - "The chronicler Sarmiento de Gamboa has the Chanka break into the town and fight from house to house. Many fell into pits that the people of Cusco had covered with branches and earth. A woman, Chañan Curicoca, led the defence of her quarter. The Chanka drew back to the plain of Ichupampa, and neighbours who had waited now came to help the Incas."
+      - "There Cusi Yupanqui won a second battle and had both Chanka captains beheaded. The plain was afterwards called Yahuarpampa, “plain of blood”. The Incas said that stones of the field, the pururaucas, had risen as warriors to fight for them, and they honoured those stones as sacred. Garcilaso de la Vega gives the victory to Viracocha Inca instead, and many historians today doubt that the attack took place as told."
+    facts:
+      - [Inca dead, "30,000 with their allies in the chronicles, a figure modern estimates reduce"]
+      - [Victor, "Cusi Yupanqui in most chronicles, Viracocha Inca in Garcilaso"]
+    markers:
+      - kind: battle
+        side: inca
+        name: Cusco
+        date: "About 1438"
+        text: "The people of the town, men and women, drove the Chanka out of its streets."
+        lonlat: [-71.979, -13.517]
+        lp: b
+      - kind: battle
+        side: inca
+        name: Yahuarpampa (approximate)
+        date: "About 1438"
+        text: "The second and decisive battle, on the plain until then called Ichupampa."
+        lonlat: [-72.15, -13.47]
+        lp: t
+    arrows:
+      - side: ch
+        label: Attack on Cusco
+        phase: 1
+        via: [[-72.42, -13.48], [-72.28, -13.505], [-72.12, -13.53], [-72, -13.52]]
+      - side: inca
+        label: Cusi Yupanqui
+        phase: 2
+        via: [[-71.985, -13.505], [-72.05, -13.475], [-72.13, -13.465]]
+outcome:
+  title: The rise of Pachacuti
+  countries: [pe]
+  land: false  # the Chanka own no land on the map
+  body:
+    - "In the tradition of the Incas this victory made their empire. Cusi Yupanqui quarrelled with his father over the honour of it, and Urco, who gathered men to claim the throne, was defeated and killed. Cusi Yupanqui then ruled as Pachacuti. Some accounts say that Viracocha Inca gave up his power to him, others that he kept the title until he died at Caquia Xaquixaguana."
+    - "The Incas went on to take the Chanka country and the lands around it. The chronicles disagree on how the beaten leaders were treated: some say that they were pardoned and became allies, others that they were hanged."
+    - "How much of this happened is an open question. Pierre Duviols and others have read the war as a myth of origin. The archaeologists Frank Meddens and Cirilo Vivanco Pomacanchari think that the Incas may have been the attackers and used the tale of a Chanka attack to justify their conquest."
+  facts:
+    - [Result, "Inca victory in every chronicle; the details are partly legend"]
+    - [Chanka lost, "The Andahuaylas region, taken into the Inca state"]
+    - [Killed, "No reliable figure"]
+    - [Treaties, "None recorded"]

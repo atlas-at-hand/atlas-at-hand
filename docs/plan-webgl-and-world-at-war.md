@@ -1591,6 +1591,19 @@ The royal city of Kush on the Nile in Sudan with the pyramids of its kings and r
 - **Speed:** 60 frames a second over the city today and 46 in 60 CE, in a window of 1,440 by 900 on the build machine with much other work running (4 and 11 ms, 0.6 million triangles). It has not been measured on a real phone.
 - **Size:** 3 MB, derived in 80 seconds.
 
+## The city of Caral (2026-12-30)
+
+The city of pyramids in the Supe valley of Peru, one of the oldest of the Americas, from the green strip in the desert of 3100 BCE to today in 23 stages: the first houses on the terrace, low platforms, the great rebuilding with sunken round plazas, cotton for fish, eight towns in ten kilometres, priests, craftspeople and farmers, the city at its largest, the flutes of pelican bone, the drought, the buried buildings, the city left, Peñico, the sand, the neighbours of the ruins, the estates and their forced work, Kosok and Schaedel, the canal through Chupacigarro, Ruth Shady, the dates of 2001, the World Heritage and the quarrel over the land.
+
+- **What is known:** 37 landmarks. The buildings of Caral have the outlines of OpenStreetMap and the sizes of the nomination for the World Heritage List. Those of Chupacigarro, Miraya, Lurihuasi, Cerro Colorado, Allpacoto, Era de Pando and Peñico have outlines from OpenStreetMap only.
+- **What is debated:** when it began and ended. The excavators say about 3000 to 1800 BCE. The radiocarbon dates published in 2001 run from 2627 to 1977 BCE. Drought, earthquake, floods and sand are named as reasons for its end. The stages tell the views side by side.
+- **What is estimated:** how high each building stood in each period, the colour of its paint, the rooms on top, every house, the fields and trees of each age, the heights and fronts of all buildings outside Caral, the year in which each building was dug out, and which small roads have asphalt.
+- **The ground:** the model of heights holds the mounds as hills, so `derivations/caral/mounds.py` takes them out and draws the slope between the ground around them. It digs a hole for each round plaza of Caral. The valley's floor is the level ground little higher than the river (`water.py`).
+- **Known flaws:** the ground is the same in every age, so a shallow dip shows where a plaza will be built later. The plazas of the settlements beyond the finer ground have no hole. The river is drawn as in its rainy months. Áspero lies outside the square and is only in the texts.
+- **Shared code:** `supe` is a new kind of landmark. `outlines` in `lima/modern.py` and `chan_chan/modern.py` takes how small a house may be. Lima and Chan Chan stay as they were.
+- **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 2300 BCE (5.2 ms and 1.1 million triangles) and today (4.9 ms, 1.0 million). It has not been measured on a real phone.
+- **Size:** 5 MB on disk for all dates. Deriving takes about two minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

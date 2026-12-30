@@ -1031,6 +1031,22 @@ describe('shapes', () => {
     expect(highest({ kind: 'caballitos', width: 20, depth: 4, height: 4, count: 9 })).toBeLessThan(4.3);
   });
 
+  it('builds a stepped platform of Caral with its stair and sunken plaza, and leaves a hill of its size', () => {
+    const shape: Shape = { kind: 'supe', width: 60, depth: 50, height: 12, parts: [[0, 0, 40, 50, 12, 5], [25, 0, 20, 30, 6, 2]], stairs: [[0, 10, 6, 12]], plaza: [0, 50, 30, 18, 1.5, 1.2] };
+    // The rooms stand on the highest part.
+    expect(highest(shape)).toBeGreaterThan(13.5);
+    expect(highest(shape)).toBeLessThan(15);
+    expect(highest(shape, 'early')).toBeLessThan(highest(shape));
+    // Where it was dug out, only the feet of the rooms stand, and a ruin is as high as its platform nearly was.
+    expect(highest(shape, 'floor')).toBeCloseTo(12.9, 0);
+    expect(Math.abs(highest(shape, 'ruin') - 11.4)).toBeLessThan(0.7);
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    // The plaza's ring ends 65 metres in front of the building's middle, and its ways down do not go farther.
+    expect(out.bounds(0)[3]).toBeCloseTo(65, 0);
+    expect(highest({ ...shape, parts: [], stairs: [] })).toBeCloseTo(1.2, 1);
+  });
+
   it('draws a front in storeys, tombs along a way, and a church under six domes', () => {
     expect(highest({ kind: 'aedicula', width: 21, depth: 6, height: 16, storeys: 2, pairs: 4, podium: 2 })).toBeGreaterThan(14);
     expect(highest({ kind: 'aedicula', width: 21, depth: 6, height: 16, storeys: 2, pairs: 4, podium: 2 })).toBeLessThan(18);

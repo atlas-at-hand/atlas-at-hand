@@ -2,18 +2,22 @@ id: whiskey-rebellion
 name: Whiskey Rebellion
 start: "1791"
 end: "1794-11"
-tier: C
-summary: "Resistance by farmers on the western frontier, above all in western Pennsylvania, to the federal excise tax on distilled spirits. Treasury Secretary Alexander Hamilton’s tax of March 1791, meant to help pay the state war debts the federal government had taken over, fell hard on farmers west of the Appalachians, who turned their grain into whiskey to carry it over the mountains and used it as money, and who had to pay the tax in cash; large distillers in the East could pay less per gallon. Tax collectors were threatened and tarred and feathered from 1791 on. In July 1794, when a federal marshal came to serve writs, armed men besieged the house of the regional tax inspector, John Neville, at Bower Hill near Pittsburgh on 16–17 July; soldiers from Fort Pitt defended it, a rebel leader, James McFarlane, was killed, and the house was burned. On 1 August some 7,000 people gathered at Braddock’s Field and marched through Pittsburgh. Moderates such as Albert Gallatin and Hugh Henry Brackenridge urged restraint at a meeting at Parkinson’s Ferry, while President George Washington called out about 12,950 militia from Pennsylvania, New Jersey, Maryland and Virginia under Henry Lee, with Hamilton accompanying them; Washington rode with the army as far as Carlisle and Bedford in October, often described as the only time a sitting president has led troops in the field. The resistance melted away before the army arrived. About 20 men were taken to Philadelphia for trial; two were convicted of treason and pardoned by Washington. The rising was the first great test of the new federal government’s power to enforce its laws, and it deepened the divide between Federalists and Jefferson’s Republicans, who repealed the tax in 1802."
+tier: B
+summary: "Resistance by farmers on the western frontier, above all in western Pennsylvania, to the federal excise tax on distilled spirits. Treasury Secretary Alexander Hamilton’s tax of March 1791, meant to help pay the state war debts the federal government had taken over, fell hard on farmers west of the Appalachians, who turned their grain into whiskey to carry it over the mountains and used it as money, and who had to pay the tax in cash; large distillers in the East could pay less per gallon. Tax collectors were threatened and tarred and feathered from 1791 on. In July 1794, when a federal marshal came to serve writs, armed men besieged the house of the regional tax inspector, John Neville, at Bower Hill near Pittsburgh on 16–17 July; soldiers from Fort Pitt defended it, a rebel leader, James McFarlane, was killed, and the house was burned. On 1 August some 7,000 people gathered at Braddock’s Field and marched through Pittsburgh. Moderates such as Albert Gallatin and Hugh Henry Brackenridge urged restraint at a meeting at Parkinson’s Ferry, while President George Washington called out about 12,950 militia from Pennsylvania, New Jersey, Maryland and Virginia under Henry Lee, with Hamilton accompanying them; Washington rode out to the army at Carlisle and went on as far as Bedford in October, often described as the only time a sitting president has led troops in the field. The resistance melted away before the army arrived. About 20 men were taken to Philadelphia for trial; two were convicted of treason and pardoned by Washington. The rising was the first great test of the new federal government’s power to enforce its laws, and it deepened the divide between Federalists and Jefferson’s Republicans, who repealed the tax in 1802."
 countries: [us]
 sides:
   - id: wr
     name: Whiskey rebels (farmers and distillers of western Pennsylvania)
     polities: [whiskey-rebels]
     ink: olive
+    moves: Rebel moves
+    success: Rebel success
   - id: us
     name: United States (federal government and the militias of Pennsylvania, New Jersey, Maryland and Virginia)
     polities: [united-states]
     ink: blue
+    moves: Government moves
+    success: Government success
 sources:
   - title: Whiskey Rebellion (Wikipedia)
     url: https://en.wikipedia.org/wiki/Whiskey_Rebellion
@@ -21,3 +25,150 @@ sources:
     url: https://www.britannica.com/event/Whiskey-Rebellion
   - title: Whiskey Rebellion (George Washington’s Mount Vernon)
     url: https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/whiskey-rebellion/
+  - title: William S. Baker, Washington after the Revolution, 1784–1799 (1898)
+    url: https://archive.org/details/washingtonafterr00bake
+steps:
+  - title: The tax and its collectors
+    date: March 1791 – November 1793
+    when: "1791-09-06"
+    borders: "1791-09-06"
+    countries: [us]
+    body:
+      - "In March 1791 Congress put a tax on spirits distilled at home. A small distiller paid about nine cents a gallon and a large one could get away with six, and both had to pay in coin. West of the Appalachians there was little coin. Farmers there paid each other in whiskey, which was also the cheapest way to carry a harvest over the mountains. The settlers had other grievances too. The government had not opened the Mississippi, which Spain held, to their trade, and it was losing a war against the Native nations of the Ohio country, on whose land many of them hoped to settle."
+      - "On 6 September 1791 a gang of disguised men tarred and feathered the tax collector Robert Johnson in Washington County. When an officer sent a man to serve warrants on them, he was whipped and tarred as well. Threats signed “Tom the Tinker” warned those who paid. A meeting at Pittsburgh in August 1792 set up committees of protest, and an armed society from Mingo Creek took over the local militia. President Washington answered in September with a proclamation against the resistance. In Kentucky nobody could be found to enforce the law at all. In the western counties of Virginia, the Carolinas and Georgia people refused to pay as well."
+    facts:
+      - [The tax becomes law, "March 1791"]
+      - [Rates, "about 6 to 9 cents a gallon"]
+      - [Second Pittsburgh meeting, "August 1792"]
+      - [First proclamation, "15 September 1792"]
+    markers:
+      - kind: event
+        side: wr
+        name: Washington County
+        date: 6 September 1791
+        text: A band of disguised men tarred and feathered the tax collector Robert Johnson. The exact spot is not marked.
+        lonlat: [-80.05, 40.13]
+        lp: b
+      - kind: event
+        side: wr
+        name: Pittsburgh
+        date: August 1792
+        text: Delegates of the western counties met to organise the resistance.
+        lonlat: [-80.0, 40.44]
+      - kind: capital
+        side: us
+        name: Philadelphia
+        date: 1790–1800
+        text: The seat of the federal government. Distillers who were sued had to make the long journey over the mountains to court here.
+        lonlat: [-75.15, 39.95]
+  - title: Bower Hill and Braddock’s Field
+    date: July – August 1794
+    when: "1794-07-17"
+    borders: "1794-08-14"
+    countries: [us]
+    body:
+      - "In July 1794 a federal marshal rode through the western counties with writs that ordered distillers to court in Philadelphia. General John Neville, a rich planter who was the region’s tax inspector, showed him the way. On 16 July armed men surrounded Neville’s house at Bower Hill, and he fired and fatally wounded one of them. People he held in slavery helped him defend it. The next day about 600 men came back under James McFarlane, a veteran of the Revolution. Ten soldiers from Pittsburgh held the house, and Neville hid nearby. McFarlane was shot when he stepped into the open during a pause. His men then burned the house and the cabins of the enslaved people."
+      - "On 1 August some 7,000 people gathered at Braddock’s Field outside Pittsburgh. Most of them owned neither land nor a still. Some spoke of leaving the United States, others of plundering the rich and burning Pittsburgh, but in the end the crowd marched through the town with little harm done. On 14 August delegates of six counties met at Parkinson’s Ferry. Albert Gallatin and Hugh Henry Brackenridge persuaded them to talk with commissioners whom Washington had sent. The commissioners offered an amnesty to those who swore to obey the law."
+    facts:
+      - [Bower Hill, "16–17 July 1794"]
+      - [Killed, "3 or 4 rebels; perhaps 1 soldier"]
+      - [Braddock’s Field, "1 August 1794, about 7,000 people"]
+      - [Parkinson’s Ferry, "14 August 1794, 226 delegates"]
+    markers:
+      - kind: battle
+        side: wr
+        name: Bower Hill
+        date: 16–17 July 1794
+        text: The tax inspector’s house, defended by his household and ten soldiers, was besieged and burned.
+        lonlat: [-80.09, 40.38]
+        lp: l
+      - kind: event
+        side: wr
+        name: Braddock’s Field
+        date: 1 August 1794
+        text: About 7,000 people gathered in arms and then marched through Pittsburgh.
+        lonlat: [-79.87, 40.4]
+        lp: r
+      - kind: event
+        side: none
+        name: Parkinson’s Ferry
+        date: 14 August 1794
+        text: Delegates of six counties chose men to negotiate with the president’s commissioners.
+        lonlat: [-79.92, 40.2]
+        lp: b
+    arrows:
+      - side: wr
+        via: [[-79.87, 40.4], [-79.94, 40.44], [-80.0, 40.44]]
+  - title: The army goes west
+    date: September – November 1794
+    when: "1794-09-30"
+    borders: "1794-11-13"
+    countries: [us]
+    commanders: [george-washington]
+    body:
+      - "Washington called up 12,950 militiamen from New Jersey, Pennsylvania, Maryland and Virginia, an army as large as those he had led against Britain. Few volunteered, so men were drafted, and there were riots against the draft. At Hagerstown in Maryland about 150 people were arrested. Around Carlisle soldiers killed two civilians, one of them by accident. On 30 September Washington left Philadelphia in a carriage with Alexander Hamilton. At Carlisle on 9 October he told two envoys from the west that the army would march, but that it would hurt no one who obeyed the law. He inspected the troops at Cumberland and Bedford, gave the command to Henry Lee and turned back on 21 October. He is often called the only president who led troops in the field while in office."
+      - "The army met no resistance. As many as 2,000 people had fled, among them the most radical leader, David Bradford. On the night of 13 November, remembered as the Dreadful Night, soldiers broke into houses and dragged about 150 people from their beds, witnesses as well as suspects. They drove them barefoot through the mud to pens and cellars, and at least one of them died. Twenty prisoners were marched to Philadelphia."
+    facts:
+      - [Militia called up, "12,950"]
+      - [Washington leaves Philadelphia, "30 September 1794"]
+      - [At Carlisle, "4–12 October"]
+      - [At Bedford, "19–21 October"]
+      - [The Dreadful Night, "13 November 1794"]
+    markers:
+      - kind: event
+        side: us
+        name: Carlisle
+        date: 4–12 October 1794
+        text: Washington joined the troops of New Jersey and Pennsylvania here and received William Findley and David Redick, who spoke for the western counties.
+        lonlat: [-77.19, 40.2]
+        lp: t
+      - kind: event
+        side: us
+        name: Cumberland
+        date: 16–19 October 1794
+        text: The camp of the troops of Maryland and Virginia, which Washington inspected.
+        lonlat: [-78.76, 39.65]
+        lp: b
+      - kind: event
+        side: us
+        name: Bedford
+        date: 19–21 October 1794
+        text: Washington handed the command to Henry Lee, governor of Virginia, and went home. Hamilton stayed with the army.
+        lonlat: [-78.5, 40.02]
+        lp: r
+      - kind: event
+        side: wr
+        name: Hagerstown
+        date: September 1794
+        text: Maryland sent 800 men against people who resisted the draft.
+        lonlat: [-77.72, 39.64]
+        lp: r
+      - kind: taken
+        side: us
+        name: Western counties
+        date: 13 November 1794
+        text: Soldiers arrested about 150 people in one night.
+        lonlat: [-79.95, 40.25]
+        lp: l
+    arrows:
+      - side: us
+        label: Washington
+        phase: 1
+        via: [[-75.15, 39.95], [-75.93, 40.34], [-76.88, 40.26], [-77.19, 40.2], [-77.66, 39.94], [-77.82, 39.6], [-78.23, 39.63], [-78.76, 39.65], [-78.5, 40.02]]
+      - side: us
+        label: Lee
+        phase: 2
+        via: [[-78.5, 40.02], [-79.08, 40.01], [-79.54, 40.15], [-79.9, 40.3]]
+outcome:
+  title: The government proves that it can enforce its laws
+  borders: "1794-12-01"
+  body:
+    - "The federal government won. No land changed hands, and the western counties submitted. Ten men stood trial for treason in Philadelphia. The jury convicted two. Philip Wigle had beaten up a tax collector and burned his house, and John Mitchell, by most accounts a man of weak mind, had robbed the mail. Both were to hang, and Washington pardoned them. Courts in Pennsylvania convicted others of rioting and assault."
+    - "Three or four rebels died in the fighting. The show of force was popular in the East, but the tax stayed hard to collect, above all in Kentucky, where more than 175 distillers were convicted over the next six years. Many in the west turned to Thomas Jefferson’s Republicans, who won the election of 1800 and repealed the tax in 1802."
+    - "In the same autumn the government’s other army in the west ended the war in the Ohio country. It had beaten the Native confederacy at Fallen Timbers in August 1794, and the treaty of the next year took most of the land of Ohio from the nations who lived there. For the settlers that removed one of the reasons for their anger."
+  facts:
+    - [Result, "Victory of the federal government; resistance collapsed without a battle"]
+    - [Land, "None changed hands"]
+    - [Dead, "3 or 4 rebels, 2 civilians killed by soldiers, at least 1 prisoner; perhaps 1 soldier"]
+    - [Trials, "10 tried for treason, 2 convicted and pardoned"]
+    - [The tax, "repealed in 1802"]
