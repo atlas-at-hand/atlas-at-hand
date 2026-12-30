@@ -784,6 +784,21 @@ describe('shapes', () => {
     }
   });
 
+  it('builds the shapes of Meroe: steep pyramids that break off in ruin, and a temple, a basin and mounds lower than them', () => {
+    const pyramid: Shape = { kind: 'kushite', side: 17.7, height: 23.4 };
+    expect(highest(pyramid)).toBeGreaterThan(23);
+    expect(highest(pyramid)).toBeLessThan(25);
+    // Its chapel does not reach half its height, and a ruin keeps the share it is given.
+    expect(highest({ ...pyramid, left: 0.16 }, 'ruin')).toBeLessThan(8);
+    expect(highest({ ...pyramid, left: 0.9 }, 'ruin')).toBeGreaterThan(19);
+    expect(highest({ ...pyramid, chapel: null, finish: 'brick' })).toBeGreaterThan(23);
+    const sun: Shape = { kind: 'meroitic', form: 'podium', width: 25, depth: 34.5, height: 9 };
+    expect(highest(sun)).toBeGreaterThan(8.5);
+    expect(highest(sun, 'ruin')).toBeLessThan(6);
+    expect(highest({ kind: 'meroitic', form: 'basin', width: 30, depth: 34, height: 5.5 })).toBeLessThan(7);
+    expect(highest({ kind: 'meroitic', form: 'tumuli', width: 190, depth: 330, height: 1.5, count: 60 })).toBeLessThan(2);
+  });
+
   it('buries a tomb of Mycenae under its mound, and opens the vault of a fallen one', () => {
     const tomb: Shape = { kind: 'beehive', diameter: 14.5, height: 13.2, dromos: [6, 36], door: [2.7, 5.4], columns: true };
     expect(highest(tomb)).toBeGreaterThan(5);
@@ -1137,6 +1152,19 @@ describe('shapes', () => {
     expect(highest(rooms, 'ruin')).toBeLessThan(1.8);
   });
 
+  it('builds the Great Altar and the Red Hall of Pergamon, and leaves the walls of the hall without a roof', () => {
+    const altar: Shape = { kind: 'pergamene', form: 'altar', width: 35.6, depth: 33.4, height: 9.7 };
+    expect(highest(altar)).toBeGreaterThan(9);
+    expect(highest(altar)).toBeLessThan(12);
+    expect(highest(altar, 'ruin')).toBeLessThan(6);
+    expect(highest(altar, 'floor')).toBeLessThan(3);
+    const hall: Shape = { kind: 'pergamene', form: 'redhall', width: 26, depth: 60, height: 19.5 };
+    expect(highest(hall)).toBeGreaterThan(20);
+    expect(highest(hall, 'early')).toBeGreaterThan(15);
+    expect(highest(hall, 'ruin')).toBeLessThanOrEqual(19.6);
+    expect(highest(hall, 'ruin')).toBeGreaterThan(12);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
@@ -1233,6 +1261,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'conca', rays: [ray(-40), ray(0), ray(40)] })).toBeCloseTo(6, 0);
   });
 
+  it('builds the temples, palaces, baths and tanks of Vijayanagara as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'gopura', width: 27, depth: 19, height: 50 }, 50], [{ kind: 'mandapa', width: 20, depth: 20, height: 6 }, 6],
+      [{ kind: 'koil', width: 84, depth: 176, height: 6, cloister: 6, gates: [{ side: 'front', width: 27, depth: 19, height: 50 }], parts: [{ as: 'shrine', at: [0, -72], size: [13, 13, 7], top: 17 }, { as: 'hall', at: [0, -28], size: [26, 26, 7] }] }, 50],
+      [{ kind: 'salu', length: 300, width: 30, deep: 8, height: 4.6 }, 4.6], [{ kind: 'dibba', tiers: [[40, 40, 5], [31, 31, 4]], pavilion: 14 }, 23],
+      [{ kind: 'aramane', width: 40, depth: 36, height: 27, plinth: 2.6, storeys: 3 }, 27], [{ kind: 'kamal', width: 17, height: 14 }, 14],
+      [{ kind: 'gajashala', width: 85, depth: 11, height: 14, bays: 11 }, 14], [{ kind: 'snana', width: 27, height: 7 }, 7], [{ kind: 'kaval', width: 10, height: 15 }, 15],
+      [{ kind: 'ratha', width: 4.6, depth: 6.6, height: 6, tower: 10 }, 10], [{ kind: 'murti', height: 6.7, of: 'narasimha' }, 6.7],
+      [{ kind: 'kalyani', width: 60, depth: 34, deep: 4.5 }, 0],
+    ] as const) expect([shape.kind, Math.abs(highest(shape as unknown as Parameters<typeof highest>[0]) - top) < 3]).toEqual([shape.kind, true]);
+    // The palaces of wood are gone, and only their platforms of stone stand.
+    expect(highest({ kind: 'aramane', width: 40, depth: 36, height: 27, plinth: 2.6, storeys: 3 }, 'floor')).toBeLessThan(4);
+  });
+
   it('builds Genoa’s lighthouse, cathedral, gates, bridges and port as high as their recipes say', () => {
     for (const [shape, top] of [
       [{ kind: 'lanterna', side: 9, lower: 40, height: 77 }, 77], [{ kind: 'lanterna', side: 8, lower: 24, height: 40, merlons: true }, 40],
@@ -1247,6 +1289,16 @@ describe('shapes', () => {
     const gate = highest({ kind: 'soprana', width: 28, depth: 12, height: 20, tower: 9, way: 5 });
     expect(gate).toBeGreaterThanOrEqual(20);
     expect(gate).toBeLessThan(28);
+  });
+
+  it('builds Ravenna’s basilicas, San Vitale, Theoderic’s tomb, galleys and cooling towers as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'ravennate', width: 31, depth: 66, height: 21, narthex: 7, tower: { x: 18, y: 10, diameter: 7.4, height: 37.5 } }, 37.5],
+      [{ kind: 'ravennate', width: 35, depth: 64, height: 19, five: true }, 19], [{ kind: 'vitale', width: 35, depth: 48, height: 28.7, narthex: 5 }, 28.7],
+      [{ kind: 'vitale', width: 35, depth: 48, height: 28.7, narthex: 5, belfry: 33 }, 33], [{ kind: 'teodorico', diameter: 14, height: 16 }, 16],
+      [{ kind: 'sacello', width: 10.3, depth: 12.8, height: 7.4, arm: 4.9, tower: 10.6 }, 10.6], [{ kind: 'cilindro', diameter: 9, height: 38 }, 38],
+      [{ kind: 'liburna', length: 30, count: 6, spacing: 13 }, 12.6], [{ kind: 'refrigerante', diameter: 44, height: 55 }, 55],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
   });
 
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
@@ -1408,6 +1460,13 @@ describe('shapes', () => {
     };
     expect(top({ kind: 'onion', width: 25, depth: 33, height: 20, top: 45, domes: 5, dome: 9 })).toBeCloseTo(45, -1);
     expect(top({ kind: 'tented', width: 11, height: 22, top: 62 })).toBeCloseTo(62, -1);
+    // The oldest churches, of Novgorod: domes like helmets, two by the front, and one over a tower for the stairs.
+    expect(top({ kind: 'onion', width: 27, depth: 35, height: 22, top: 38, domes: 5, dome: 7, helm: true, stair: { at: [16, 14], side: 8, dome: 4, top: 30 } })).toBeCloseTo(38, -1);
+    expect(top({ kind: 'onion', width: 18, depth: 26, height: 20, top: 32, domes: 3, helm: true })).toBeCloseTo(32, -1);
+    expect(top({ kind: 'millennium', diameter: 9, height: 15.7 })).toBeCloseTo(15.7, 0);
+    expect(top({ kind: 'zvonnitsa', width: 19, depth: 5, height: 20, arches: 5 })).toBeGreaterThan(19);
+    expect(top({ kind: 'logchurch', width: 9, depth: 9, height: 7, top: 26, tented: true })).toBeCloseTo(26, 0);
+    expect(top({ kind: 'logchurch', width: 20, depth: 20, height: 12, top: 30, domes: 13 })).toBeCloseTo(30, -1);
     expect(top({ kind: 'kremlin', side: 13, height: 40, top: 80, tiers: 3, star: true })).toBeCloseTo(80, 0);
     expect(top({ kind: 'kremlin', side: 18, height: 13.5, round: true })).toBeLessThan(17);
     expect(top({ kind: 'kremlin', side: 8, height: 15, top: 32, tiers: 1, pair: 18 })).toBeCloseTo(32, 0);

@@ -115,8 +115,11 @@ AREAS = {
     "overture-monte-alban-2026": Area(17.0450, -96.7400, "2026-12-16.0"),
     "overture-sukhothai-2026": Area(17.0150, 99.7550, "2026-12-16.0"),
     "overture-delphi-2026": Area(38.4600, 22.4700, "2026-12-16.0"),
+    "overture-meroe-2026": Area(16.9380, 33.7300, "2026-12-16.0"),
     "overture-caral-2026": Area(-10.8930, -77.5200, "2026-12-16.0"),
     "overture-aksum-2026": Area(14.1300, 38.7200, "2026-12-16.0"),
+    "overture-vijayanagara-2026": Area(15.3100, 76.4400, "2026-12-16.0"),
+    "overture-pergamon-2026": Area(39.1250, 27.1790, "2026-12-16.0"),
 }
 
 

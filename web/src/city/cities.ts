@@ -197,6 +197,11 @@ export const CITIES = [
     home: { lat: 44.4095, lon: 8.9275, height: 3_200, tilt: 62, heading: 15 },
   },
   {
+    // From over the fields in the south, across the old town and its churches to the dock, the pinewoods and the lagoon.
+    id: 'ravenna', lat: 44.417, lon: 12.21, reach: 13_000,
+    home: { lat: 44.4127, lon: 12.2017, height: 2_100, tilt: 60, heading: 5 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
@@ -454,6 +459,11 @@ export const CITIES = [
     home: { lat: 51.2085, lon: 3.2262, height: 2_100, tilt: 60, heading: 12 },
   },
   {
+    // From over the Volkhov south of the town, with the Detinets on the left bank and the market on the right.
+    id: 'novgorod', lat: 58.514, lon: 31.28, reach: 13_000,
+    home: { lat: 58.5180, lon: 31.2800, height: 1_700, tilt: 60, heading: 345 },
+  },
+  {
     // From the south-west over the old city, with the Ark on the left and the Kalan minaret in front.
     id: 'bukhara', lat: 39.77, lon: 64.434, reach: 13_000,
     home: { lat: 39.7750, lon: 64.4135, height: 1_900, tilt: 61, heading: 25 },
@@ -611,6 +621,11 @@ export const CITIES = [
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
   {
+    // From over the desert east of the pyramids of the North Cemetery, with the plain, the city and the Nile behind them.
+    id: 'meroe', lat: 16.938, lon: 33.73, reach: 13_000,
+    home: { lat: 16.9383, lon: 33.7489, height: 560, tilt: 64, heading: 285 },
+  },
+  {
     // From over the south of Caral, with the sunken plaza of the amphitheatre temple below, the Great Pyramid ahead and the green valley behind it.
     id: 'caral', lat: -10.893, lon: -77.52, reach: 13_000,
     home: { lat: -10.8915, lon: -77.5212, height: 620, tilt: 58, heading: 12 },
@@ -619,6 +634,16 @@ export const CITIES = [
     // From Wukro Maray in the west to the airport in the east, with Beta Giyorgis, the stelae, the quarries of Gobedra and the plain in the south.
     id: 'aksum', lat: 14.13, lon: 38.72, reach: 13_000,
     home: { lat: 14.1312, lon: 38.7190, height: 900, tilt: 62, heading: 15 },
+  },
+  {
+    // From over Kamalapura, with the royal centre in front, and the ridges, the temples of Hampi and the river behind.
+    id: 'vijayanagara', lat: 15.31, lon: 76.44, reach: 13_000,
+    home: { lat: 15.3235, lon: 76.4680, height: 3_600, tilt: 58, heading: 345 },
+  },
+  {
+    // From over the town, up the steep southern and western sides of the hill to the theatre and Trajan's temple.
+    id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
+    home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
   },
 ] as const satisfies readonly CityPlace[];
 

@@ -54,7 +54,10 @@ def _rce(name: str, classes: tuple[str, ...], grid: Grid, _today: BaseGeometry) 
 
 
 def _rce_water(name: str, grid: Grid, today: BaseGeometry) -> np.ndarray:
-    return broad(_rce(name, rce.WATER, grid, today), grid)
+    west, south, east, north = rce.SHEET
+    beyond = [shapely.box(west - 1e5, south, west, north + 1e5), shapely.box(west - 1e5, north, east, north + 1e5)]
+    sea = grid.mask([rce.to_globe(shapely.segmentize(part, 1e4)) for part in beyond])
+    return broad(_rce(name, rce.WATER, grid, today) | sea, grid)
 
 
 MAPS: dict[str, Reader] = {
@@ -76,7 +79,7 @@ def moments(region: Region, coasts: list[tuple[int, np.ndarray]], beds: dict[int
     the coast in `beds`."""
     years = [year for year, _ in coasts]
     out: list[tuple[int, np.ndarray]] = []
-    steps = sorted({step for made in (*region.changes, *region.dams) for step in (made.year - 1, made.year)} - set(years))
+    steps = sorted(region.sudden - set(years))
     for (before, old), (after, new) in zip(coasts, [*coasts[1:], (None, None)]):
         out.append((before, old))
         inside = [year for year in steps if year > before and (after is None or year < after)]
@@ -90,15 +93,15 @@ def moments(region: Region, coasts: list[tuple[int, np.ndarray]], beds: dict[int
                 continue
             area = grid.mask(shapely.Polygon(change.area))
             full_far = _far(np.where(area, old | new | beds[after], old), grid) if change.drained else old_far
-            areas.append((change.year, area, full_far))
+            areas.append((change, area, full_far))
         for year in inside:
             part = (year - before) / (after - before)
             water = old_far * (1 - part) + new_far * part > 0
-            for changed, area, full_far in areas:
-                if year >= changed:
+            for change, area, full_far in areas:
+                if year >= change.year:
                     here = new
                 else:
-                    grown = (year - before) / max(1, changed - 1 - before)
+                    grown = min(1, (year - before) / max(1, (change.full or change.year - 1) - before))
                     here = old_far * (1 - grown) + full_far * grown > 0
                 water = np.where(area, here, water)
             out.append((year, water))

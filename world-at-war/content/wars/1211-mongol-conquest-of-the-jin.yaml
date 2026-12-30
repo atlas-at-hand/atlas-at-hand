@@ -82,6 +82,8 @@ sources:
     url: https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B717
   - title: Jin Shi, chapter 18, annals of Aizong (Chinese, Wikisource)
     url: https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B718
+  - title: "Yuan shi, chapter 121, biography of Subutai (in Chinese)"
+    url: https://zh.wikisource.org/wiki/元史/卷121
 steps:
   - title: Yehuling
     date: Spring – autumn 1211
@@ -141,10 +143,11 @@ steps:
     when: "1212"
     borders: "1212-06-01"
     countries: [cn, mn]
-    commanders: [genghis-khan]
+    commanders: [genghis-khan, subutai]
     body:
       - The Mongols wintered on the Jin frontier. While the princes Jochi, Chagatai and Ögedei raided the towns of northern Shanxi, Jebe rode east to Dongjing (Liaoyang), the Jin eastern capital. He feigned a retreat, leaving his baggage behind, then returned by forced marches and took the city while its garrison was off guard; like most of the towns taken in these years, it was plundered and abandoned. In 1212 Genghis Khan besieged Xijing (Datong), the western capital, but was wounded by an arrow and lifted the siege, and the Mongols withdrew to the steppe for the summer. The Jin reoccupied much of what they had lost.
       - In the north-east the Mongols found an ally. Yelü Liuge, a Khitan officer of the old Liao imperial clan, rose against the Jin in 1212 at Long’an (Nong’an) and sent envoys to Genghis Khan. In 1213 he proclaimed himself King of Liao, made his capital at Xianping (Kaiyuan), and with Mongol help defeated a Jin army sent against him. He declined to take the title of emperor and remained a Mongol ally until his death in 1220.
+      - On the frontier Huanzhou was stormed in 1212. Subutai, who led a hundred men, was the first up the wall, and the khan gave him a cart of gold and silk.
     facts:
       - [Jebe takes Dongjing (Liaoyang), "winter 1211–1212 (some accounts 1212–1213)"]
       - [Siege of Xijing, "1212, Genghis Khan wounded"]
@@ -175,6 +178,13 @@ steps:
         text: Capital of Yelü Liuge’s kingdom of Liao, proclaimed in 1213.
         lonlat: [124.040, 42.550]
         lp: l
+      - kind: taken
+        side: mon
+        name: Huanzhou
+        date: "1212"
+        text: A Jin garrison town on the edge of the steppe, where horses were bred. Subutai was the first over the wall. Kublai later built Shangdu close by.
+        lonlat: [115.95, 42.24]
+        lp: t
     arrows:
       - side: mon
         label: Jebe
@@ -474,10 +484,12 @@ steps:
     when: "1231"
     borders: "1231-12-01"
     countries: [cn]
+    commanders: [subutai]
     body:
       - After Muqali’s death and Genghis Khan’s in 1227, the Jin recovered ground in Shaanxi and along the Yellow River. Their generals Wanyan Heda and Yila Pu’a held a line from Tongguan along the river, and the Zhongxiao army of Wanyan Chenheshang won victories at Dachangyuan and elsewhere. Ögedei, elected Great Khan in 1229, refused Jin offers of peace. In 1230–1231 the Jin drove the Mongols from Weizhou, and Subutai was beaten at Tongguan and at Daohuigu. In the spring of 1231 Ögedei and Tolui took Fengxiang after a long siege, and the Jin abandoned Jingzhao (Chang’an).
       - The Jin line along the Yellow River and the fortress of Tongguan were too strong to force, and the Mongols planned to come at Kaifeng from several directions at once; some accounts say Genghis Khan had advised a march through Song territory before he died. While Ögedei led the main army towards the river from Shanxi, Tolui, with perhaps 30,000 horsemen, was to cross Song territory and strike from the south. The Song refused passage and a Mongol envoy was killed, and in the autumn of 1231 Tolui forced his way over the Qinling Mountains into the Hanzhong basin, plundered the Song towns there and followed the Han River east. In January 1232 he crossed the Han near Guanghua into Jin territory.
-      - The main Jin army, under Heda and Pu’a, marched south from the Yellow River to Dengzhou to meet him. At the end of January 1232 Ögedei’s army, under Subutai’s command, crossed the frozen Yellow River at Baipo and took Zhengzhou.
+      - The main Jin army, under Heda and Pu’a, marched south from the Yellow River to Dengzhou to meet him. At the end of January 1232 Ögedei’s army crossed the frozen Yellow River at Baipo and took Zhengzhou.
+      - Ögedei was angry with Subutai over the defeat at Tongguan. Tolui said that victory and defeat come by turns in war, and asked to take him along on the march round the south. Asked there how to fight the great Jin army, Subutai answered that men from the cities cannot bear hardship, and that they should be worn out first.
     facts:
       - [Ögedei elected Great Khan, "1229"]
       - [Fengxiang taken, "spring 1231"]
@@ -518,7 +530,7 @@ steps:
         lonlat: [113.650, 34.750]
     arrows:
       - side: mon
-        label: Tolui
+        label: Tolui and Subutai
         phase: 1
         via: [[107.390, 34.520], [107.100, 34.000], [107.030, 33.100], [109.000, 32.700], [111.600, 32.420]]
       - side: jin
@@ -526,7 +538,7 @@ steps:
         phase: 1
         via: [[110.300, 34.600], [111.400, 33.800], [112.000, 33.000], [112.090, 32.720]]
       - side: mon
-        label: Ögedei and Subutai
+        label: Ögedei
         phase: 2
         via: [[112.500, 36.100], [112.600, 35.200], [112.750, 34.850], [113.600, 34.760]]
   - title: Sanfengshan
@@ -534,6 +546,7 @@ steps:
     when: "1232-02-09"
     borders: "1232-02-10"
     countries: [cn]
+    commanders: [subutai]
     body:
       - The Jin army, by most accounts well over 100,000 men, met Tolui at Mount Yu near Dengzhou. The fighting was indecisive, and the Jin claimed a victory, but Tolui split his force and slipped past them to the north, plundering the country on the way to Kaifeng. Ordered back to defend the capital, Heda and Pu’a followed him north, harassed by Mongol horsemen who cut off their supplies.
       - Near Junzhou (today Yuzhou) the Jin army was caught in a snowstorm that lasted three days. It reached the hill of Sanfengshan exhausted and short of food, while reinforcements from Ögedei joined Tolui. On 9 February 1232 the Mongols let the Jin begin to retreat along a road that seemed open and then fell on them, and the army collapsed. Heda and Wanyan Chenheshang escaped to Junzhou and were killed when it fell; Chenheshang is said to have refused to kneel. Pu’a was captured and later executed.
@@ -587,10 +600,12 @@ steps:
     when: "1232-04-08"
     borders: "1232-06-01"
     countries: [cn]
+    commanders: [subutai]
     body:
       - Kaifeng, the old Northern Song capital, had huge walls and was crowded with refugees. Subutai laid siege to it on 8 April 1232. In sixteen days of assaults the defenders used thunder-crash bombs (zhentianlei), iron casings filled with gunpowder thrown from trebuchets, and fire lances, tubes of gunpowder on spears that shot flame several metres; the Mongols answered with catapults and dug approaches under cowhide shelters. Talks led to a pause, and Ögedei and Tolui returned north, leaving Subutai in command.
       - In the summer of 1232 an epidemic struck the city. The Jin history records that in fifty days more than 900,000 dead were carried out of its gates, not counting the poor who could not be buried. The number may be exaggerated, and historians still debate what the disease was; some have suggested plague. The talks ended when the Mongol envoy Tang Qing and his party were killed in the city.
       - In January 1233 Aizong left Kaifeng with an army, crossed the Yellow River and tried to take Weizhou. Beaten at Baigongmiao, he slipped back across the river at night and reached Guide (Shangqiu). In Kaifeng the general Cui Li killed the ministers left in charge and surrendered to Subutai, and the Mongols entered the city on 29 May 1233. The men of the Jin imperial clan were killed and the empress dowager and court ladies taken north. Subutai wanted to massacre the city that had resisted so long; according to his biography in the Yuan history, Yelü Chucai persuaded Ögedei to punish only the imperial clan, and 1,470,000 people sheltering in Kaifeng were spared.
+      - People in the city had begun to eat the dead. The same biography says that Subutai let the starving cross the Yellow River to the north to look for food.
     facts:
       - [Siege begins, "8 April 1232"]
       - [Epidemic, "summer 1232; over 900,000 dead in 50 days, by the Jin history’s count"]
@@ -629,10 +644,12 @@ steps:
     when: "1234-02-09"
     borders: "1234-02-08"
     countries: [cn]
+    commanders: [subutai]
     body:
       - At Guide the general Pucha Guannu made himself master of the court and killed many officials; after his night victory over the Mongols, Aizong had him killed and in August 1233 moved to Caizhou (Runan), further south. He asked the Song for grain, warning that once the Jin were gone the Mongols would turn on the Song. The Song court, which had lost the north to the Jin a century earlier, chose instead to ally with the Mongols, who promised it part of Henan.
       - Late in 1233 a Mongol army under Taghachar besieged Caizhou, and a Song army under Meng Gong and Jiang Hai joined it, 10,000 men by the Jin history’s account and 20,000 by others, bringing 300,000 shi of grain. The besiegers drained the lake and river that protected the walls, broke into the outer city in January 1234, and starved the defenders.
       - On 9 February 1234, as the Mongols and the Song broke in, Aizong handed the throne to the general Wanyan Chenglin and hanged himself. Chenglin, the last Jin emperor, was killed in the street fighting the same day. Meng Gong carried part of Aizong’s remains back to the Song court. Months later Song armies marched north to occupy Kaifeng and Luoyang, beginning the long war between the Song and the Mongols. Northern China, fought over for 23 years, was devastated; later registers counted far fewer households than the Jin census, but how much of the fall came from killing, famine, disease, flight south or escape from registration is debated.
+      - Subutai’s biography says that he went on from Kaifeng to the siege of Caizhou. The annals name only Taghachar as commander there.
     facts:
       - [Siege of Caizhou, "December 1233 – 9 February 1234"]
       - [Song contingent, "10,000–20,000 men and 300,000 shi of grain"]

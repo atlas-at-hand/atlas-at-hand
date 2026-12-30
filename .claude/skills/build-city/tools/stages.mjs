@@ -5,7 +5,7 @@ import path from 'node:path';
 import { DATA, launch, listen, open } from './atlas.mjs';
 
 const [city, folder] = process.argv.slice(2);
-const { stages } = JSON.parse(readFileSync(path.join(DATA, 'web/dev', city, 'index.json')));
+const { stages } = JSON.parse(readFileSync(path.join(DATA, 'web', process.env.RELEASE ?? 'dev', city, 'index.json')));
 const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 520 } });
 listen(page);
