@@ -2,7 +2,7 @@ id: war-of-mutina
 name: War of Mutina
 start: "-44"
 end: "-43"
-tier: C
+tier: B
 summary: The war that followed the murder of Julius Caesar, between Mark Antony and the Senate. Late in 44 BCE Antony, consul and Caesar’s closest lieutenant, tried to take over the province of Cisalpine Gaul from one of the assassins, Decimus Brutus, and besieged him in Mutina (Modena). Cicero, in his Philippics, roused the Senate to declare Antony a public enemy, and the young Octavian, Caesar’s adopted heir, who had raised an army from Caesar’s veterans on his own authority, was given command alongside the consuls Aulus Hirtius and Gaius Vibius Pansa. In April 43 BCE Antony was beaten at Forum Gallorum and outside Mutina and withdrew over the Alps, but both consuls were killed. Octavian marched on Rome and forced his election as consul; in November he, Antony and Lepidus, the governor who had taken Antony in, formed the Second Triumvirate.
 countries: [it, fr]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: The Senate, Decimus Brutus and Octavian
     polities: [roman-empire]
     ink: red
+    moves: Moves of the Senate’s side
+    success: Success of the Senate’s side
   - id: ant
     name: Mark Antony
     polities: [roman-empire]
     ink: purple
+    moves: Moves of Antony
+    success: Success of Antony
 notes:
   - Both sides claimed to act for the Roman Republic; the base map shows Rome as one state.
 sources:
@@ -24,3 +28,136 @@ sources:
   - title: Mark Antony (Britannica)
     url: https://www.britannica.com/biography/Mark-Antony-Roman-triumvir
   - title: "Ronald Syme, The Roman Revolution (Oxford University Press, 1939)"
+  - title: Appian, The Civil Wars, book 3 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/3*.html
+  - title: Plutarch, Life of Antony (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html
+  - title: Suetonius, Life of Augustus (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Augustus*.html
+  - title: Cassius Dio, Roman History, book 45 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/45*.html
+  - title: Cassius Dio, Roman History, book 46 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/46*.html
+steps:
+  - title: Antony shuts in Decimus Brutus
+    date: October 44 – March 43 BCE
+    when: "-44-10"
+    borders: "-44-12"
+    countries: [it]
+    commanders: [mark-antony, augustus]
+    body:
+      - "Mark Antony, consul for 44 BCE, had a law passed that gave him Cisalpine Gaul, the province nearest to Rome. It was held by Decimus Brutus, one of Caesar’s murderers. In October Antony went to Brundisium to meet four legions he had called over from Macedonia. He offered them 100 drachmas a man, and they laughed at him. He had some of them picked by lot and put to death."
+      - "Octavian, Caesar’s heir, was nineteen. He went round the towns in Campania where Caesar had settled his veterans, offered 500 drachmas a man and raised about 10,000, Appian says. He held no office and had no right to an army. His agents spread leaflets in Antony’s camp, and two legions, the Martian and the Fourth, went over to him."
+      - "Antony marched north with the rest and shut Decimus Brutus up in Mutina. In January 43 BCE the Senate, urged on by Cicero, gave Octavian a command and sent him with the new consuls Hirtius and Pansa to break the siege."
+    facts:
+      - [Antony’s offer to the legions, "100 drachmas a man (Appian)"]
+      - [Octavian’s offer to the veterans, "500 drachmas a man (Appian)"]
+      - [Siege of Mutina, "from December 44 BCE"]
+    markers:
+      - kind: event
+        side: ant
+        name: Brundisium
+        date: October 44 BCE
+        text: Antony had some of the men from Macedonia executed after they jeered at his offer.
+        lonlat: [17.94, 40.64]
+      - kind: event
+        side: sen
+        name: Calatia and Casilinum
+        date: autumn 44 BCE
+        text: Octavian raised an army of his own among Caesar’s veterans here.
+        lonlat: [14.25, 41.1]
+        lp: l
+      - kind: siege
+        side: ant
+        name: Mutina
+        date: December 44 – April 43 BCE
+        text: Decimus Brutus held the town through the winter.
+        lonlat: [10.93, 44.65]
+        lp: l
+    arrows:
+      - side: ant
+        label: Antony
+        via: [[17.94, 40.64], [17.3, 40.95], [15.47, 41.37], [14.97, 41.23], [14.7, 41.06], [14.39, 41.04], [14.2, 41.11], [13.95, 41.44], [12.49, 41.89], [12.45, 42.34], [12.56, 42.64], [12.53, 42.84], [12.78, 43.12], [12.76, 43.32], [12.62, 43.49], [12.68, 43.63], [13.02, 43.84], [10.93, 44.65]]
+      - side: sen
+        label: Octavian
+        via: [[14.25, 41.08], [13.95, 41.44], [12.49, 41.89], [12.35, 42.15], [12.06, 42.32], [11.98, 42.73], [12.02, 42.87], [11.84, 43.22], [11.88, 43.47], [11.88, 43.46]]
+  - title: Forum Gallorum and Mutina
+    date: April 43 BCE
+    when: "-43-04-14"
+    borders: "-43-04-21"
+    countries: [it]
+    commanders: [mark-antony, augustus]
+    body:
+      - "On 14 April 43 BCE Antony tried to catch the consul Pansa on the Via Aemilia before he could join Hirtius and Octavian. Near Forum Gallorum the veterans of both sides fought in the marshes beside the road. Pansa was wounded and his recruits fled. Then Hirtius came up and beat Antony’s tired men. Appian says that each side lost about half of those who fought. Octavian had stayed to guard the camp."
+      - "A week later, on 21 April, Hirtius and Octavian attacked the siege lines at Mutina. Hirtius broke into Antony’s camp and was killed there, and Octavian fought to recover his body. Antony gave up the siege and marched for the Alps. Pansa died of his wound."
+      - "What Octavian did that month was disputed from the start. Antony wrote that he had run from the first battle and turned up two days later without his cloak and his horse. Others said that in the second he had taken the eagle from a wounded standard-bearer and carried it himself. Suetonius reports both stories."
+    facts:
+      - [Battle of Forum Gallorum, "14 April 43 BCE; each side lost about half of those who fought (Appian)"]
+      - [Battle of Mutina, "21 April 43 BCE; the siege was broken"]
+      - [Dead, "both consuls of the year, Hirtius and Pansa"]
+    markers:
+      - kind: battle
+        side: sen
+        name: Battle of Forum Gallorum
+        date: 14 April 43 BCE
+        text: Antony beat Pansa’s recruits and was then beaten by Hirtius. The site is near today’s Castelfranco Emilia.
+        lonlat: [11.05, 44.6]
+        lp: b
+      - kind: battle
+        side: sen
+        name: Battle of Mutina
+        date: 21 April 43 BCE
+        text: The siege was broken, but Hirtius was killed in Antony’s camp.
+        lonlat: [10.93, 44.65]
+        lp: l
+    arrows:
+      - side: sen
+        label: Hirtius and Octavian
+        via: [[12.57, 44.06], [11.9, 44.3], [11.34, 44.49], [11.0, 44.7]]
+      - side: ant
+        label: Antony
+        via: [[10.93, 44.65], [9.98, 44.89], [9.69, 45.05], [9.28, 45.08], [8.86, 44.9], [8.87, 44.71], [8.81, 44.69], [8.89, 44.43], [8.48, 44.32], [8.44, 44.24], [8.44, 44.27]]
+  - title: Over the Alps and on to Rome
+    date: April – August 43 BCE
+    when: "-43-04-25"
+    borders: "-43-08-19"
+    countries: [it, fr]
+    commanders: [mark-antony, augustus]
+    body:
+      - "Antony’s men crossed the Alps hungry. Plutarch says that they ate roots, bark and animals nobody had tasted before, and that Antony, used to a rich table, drank foul water with them without complaint. In southern Gaul stood Lepidus with a large army. Antony camped beside him unshaven and in dark clothes, talked to the soldiers across a stream, and they let him in. He came back to Italy that autumn with seventeen legions and 10,000 horse."
+      - "The Senate now thought it could do without Octavian and gave the command to Decimus Brutus. Octavian’s centurions asked for the consulship for him and were refused. In the summer he crossed the Rubicon with eight legions, as Caesar had done with one. The garrison of Rome came over to him, and on 19 August 43 BCE he was elected consul, not yet twenty. A court condemned Caesar’s murderers in their absence. Decimus Brutus’s soldiers left him, and he was killed as he fled."
+    facts:
+      - [Antony’s army on his return, "17 legions and 10,000 horse (Plutarch)"]
+      - [Octavian’s march on Rome, "8 legions (Appian)"]
+      - [Octavian elected consul, "19 August 43 BCE, aged nineteen"]
+    markers:
+      - kind: event
+        side: ant
+        name: Lepidus’s camp
+        date: May 43 BCE
+        text: The soldiers of the governor Lepidus let Antony into their camp, and Lepidus joined him.
+        lonlat: [6.35, 43.43]
+      - kind: event
+        side: sen
+        name: Rome
+        date: August 43 BCE
+        text: Octavian took the city with eight legions and was elected consul.
+        lonlat: [12.49, 41.89]
+        lp: b
+    arrows:
+      - side: ant
+        label: Antony
+        via: [[8.86, 44.9], [8.87, 44.71], [8.81, 44.69], [8.89, 44.43], [8.48, 44.32], [8.07, 43.89], [7.28, 43.73], [6.89, 43.43], [6.74, 43.43]]
+      - side: sen
+        label: Octavian
+        via: [[11.34, 44.49], [11.35, 44.49], [13.02, 43.84], [12.68, 43.63], [12.62, 43.49], [12.76, 43.32], [12.78, 43.12], [12.53, 42.84], [12.56, 42.64], [12.45, 42.34], [12.49, 41.89]]
+outcome:
+  title: Both consuls dead, and three men in power
+  body:
+    - "The Senate won the battle of Mutina and lost what it had fought for. Both its consuls were dead, their armies went over to Octavian, and he used them to make himself consul. In November 43 BCE he met Antony and Lepidus near Bononia. The three divided the power and the western provinces among themselves for five years."
+    - "No land changed hands, since all sides were Roman. There is no full count of the dead. Appian gives only the share for Forum Gallorum, where about half of those engaged fell on each side. Cicero, who had driven the Senate to war with his Philippics, was killed in December in the proscriptions that followed."
+  facts:
+    - [Result, "Antony driven out of Italy, then allied with the man who had beaten him"]
+    - [Land, "None changed hands"]
+    - [Killed, "Both consuls; about half of those engaged at Forum Gallorum (Appian); no full count"]
+    - [Peace, "The pact near Bononia, November 43 BCE"]
