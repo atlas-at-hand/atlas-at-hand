@@ -1653,3 +1653,19 @@ municipality, and heights where OpenStreetMap has no floors, come from
 GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
 CC BY 4.0), changed. The texts, landmarks and outlines in `content/barcelona/` are
 the atlas's own.
+
+The houses, streets, waters, walls, bridges and trees of Trier (`trier/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. The heights and roofs of today's houses come from the 3D
+building model LoD2 of Rhineland-Palatinate and the heights of the ground from
+its terrain model DGM1: ©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0,
+www.lvermgeo.rlp.de [data changed], under the data licence Germany, attribution,
+version 2.0 (https://www.govdata.de/dl-de/by-2-0). The ground in Luxembourg comes
+from the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
+and the years of many of today's houses from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), both changed. The Roman streets
+follow the plan of Augusta Treverorum by Haselburg-müller on Wikimedia Commons
+(CC BY-SA 2.0), drawn anew and changed. The years of the listed houses in
+`content/trier/dated.yaml` come from the lists of cultural monuments of the
+German Wikipedia (CC BY-SA 4.0), and that file is under the same licence. The
+other texts, landmarks and outlines in `content/trier/` are the atlas's own.

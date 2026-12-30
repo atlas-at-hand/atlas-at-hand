@@ -648,6 +648,11 @@ BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
 # the North Palace to Kom el-Nana. The bay lies 45 to 90 m up and the desert plateau behind its cliffs about 200 m.
 AMARNA = City("amarna", 27.6840, 30.8800, first=-1999, base=50.0, fine=(1900.0, -4000.0))
 
+# On the market of Trier's old town, so that the whole Roman town inside its wall, Saint Matthias, the Petrisberg and the west bank lie on the
+# finer ground in the middle, and Pfalzel, Ehrang and the harbour down the Mosel, Igel with its column, Konz on the mouth of the Saar, and the
+# corner of Luxembourg on the rest. The river lies some 125 m up and the hills beside it reach 400 m. The story begins with the farms of the Treveri.
+TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

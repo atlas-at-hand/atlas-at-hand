@@ -674,6 +674,11 @@ export const CITIES = [
     id: 'amarna', lat: 27.684, lon: 30.88, reach: 13_000,
     home: { lat: 27.6475, lon: 30.8985, height: 1_900, tilt: 60, heading: 45 },
   },
+  {
+    // From over the station, with the Porta Nigra to the right, the cathedral and the Roman hall ahead and the Mosel behind.
+    id: 'trier', lat: 49.755, lon: 6.642, reach: 13_000,
+    home: { lat: 49.7556, lon: 6.6425, height: 900, tilt: 62, heading: 255 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

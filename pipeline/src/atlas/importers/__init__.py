@@ -119,6 +119,9 @@ from atlas.importers import (
     osm_mazowieckie,
     gugik_nmt_warsaw,
     osm_koeln,
+    osm_rheinland_pfalz,
+    dgm_rlp,
+    lod2_rlp,
     osm_lithuania,
     osm_henan,
     osm_haute_normandie,
@@ -319,6 +322,9 @@ DOWNLOADS = {
     osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
     gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
     osm_koeln.SOURCE_ID: osm_koeln.DOWNLOADS,
+    osm_rheinland_pfalz.SOURCE_ID: osm_rheinland_pfalz.DOWNLOADS,
+    dgm_rlp.SOURCE_ID: dgm_rlp.DOWNLOADS,
+    lod2_rlp.SOURCE_ID: lod2_rlp.DOWNLOADS,
     osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
     osm_henan.SOURCE_ID: osm_henan.DOWNLOADS,
     osm_haute_normandie.SOURCE_ID: osm_haute_normandie.DOWNLOADS,
@@ -412,5 +418,6 @@ IN_REPOSITORY = {
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
            gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4, ign_mdt_seville.SOURCE_ID: 4, ign_mdt_barcelona.SOURCE_ID: 4,
-           gugik_nmt_warsaw.SOURCE_ID: 24, nyc_buildings.SOURCE_ID: 4,
+           gugik_nmt_warsaw.SOURCE_ID: 24, dgm_rlp.SOURCE_ID: 12, lod2_rlp.SOURCE_ID: 8,
+           nyc_buildings.SOURCE_ID: 4,
            dc_historic_buildings.SOURCE_ID: 4, miami_dade_buildings.SOURCE_ID: 4, noaa_shorelines_miami.SOURCE_ID: 2}

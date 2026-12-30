@@ -1736,6 +1736,18 @@ Akhetaten, the city that Akhenaten built for the Aten in an empty bay of the des
 - **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 1337 BCE (4.1 ms and 0.4 million triangles) and 56 today (5.5 ms, 0.5 million), with other work running. It has not been measured on a real phone.
 - **Size:** 7 MB on disk for all dates. Deriving takes about two minutes.
 
+## The city of Trier (2026-12-30)
+
+The town on the Mosel from the farms of the Treveri to today in 36 stages: the bridge of 18 or 17 BCE, Colonia Augusta Treverorum, the battle on the bridge in 70, the great baths, the wall, the raid of about 275, Constantine's capital with its palace, circus and double church, the fires of the 5th century, the hamlets among the ruins, the Vikings, the market of 958, the church in the Porta Nigra, the Jewish quarter, the medieval wall, the cranes, the witch trials, the French armies, the electors' palace, Napoleon, Prussia, the railway, the Nazis, December 1944, the rebuilding and the university.
+
+- **What is known:** 119 landmarks. What stands has its place from OpenStreetMap and its height from the state's 3D model. The Roman streets, the wall and the places of temples and houses follow a published plan of the excavations, and the medieval wall and its gates a plan of 1856. Six new shapes (`nigra`, `trierdom`, `liebfrauen`, `aula`, `caldarium`, `krahnen`) draw the Porta Nigra as gate and as church, the cathedral in its stages, the Church of Our Lady, Constantine's hall as hall, castle and wing of the palace, the hall of the Imperial Baths, and the round cranes. 642 listed houses have their own years.
+- **What is debated, and said so in the texts:** which bank the Porta Inclyta stood on, when the amphitheatre was built, who plundered the town in about 275, and who brought the temples of the Altbach valley to an end.
+- **What is estimated:** the forum above the ground, the length, seats and years of the circus, which nobody has dug, the palace, the southern of the two churches, the place of the medieval synagogue, every house before 1945 that is not listed, the shares of houses in each period and in each destruction, and the years of most houses of today.
+- **Known flaws:** the ground is today's at all times, metres above the Roman streets in the old town. The Mosel keeps the width that its dams gave it, except along the town before about 90. Roman blocks have the same loose rows of houses.
+- **Shared code:** `terrain.py` in `derivations/city/` now has what Berlin had for a state's tiles of bare ground (`averaged`, `with_copernicus`, `without_embankments`). Berlin's files come out the same to the byte. `averaged` now reads its tiles, and `write_shores` makes its masks, in threads. Trier's files are the same with and without them. `lined` and `villages` in `derivations/cologne/fabric.py` take the city's own `house`.
+- **Speed** on the Linux workstation with many builds running beside it, while the map turns over the town: 60 frames a second in 350, 1700 and 2024, both in a window of 1,600 by 1,000 at double sharpness (6 to 7 ms and 4 to 4.5 million triangles) and in one the size of a phone (6 ms and about 3 million). It has not been measured on a real phone.
+- **Size:** 12 MB on disk for all dates. Deriving takes 4 to 6 minutes on the same busy machine.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

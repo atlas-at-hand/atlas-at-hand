@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -194,7 +195,8 @@ def write_land(path: Path, river: list, green: list, fields: list, valley: list 
 
 def write_shores(path: Path, waters: list) -> None:
     """The water of up to three other ages, one in each colour, as in write_land's red."""
-    layers = [into(water) for water in waters]
+    with ThreadPoolExecutor(3) as pool:
+        layers = list(pool.map(into, waters))
     layers += [np.zeros_like(layers[0])] * (3 - len(layers))
     _save(path, np.dstack(layers).astype(np.uint8))
 

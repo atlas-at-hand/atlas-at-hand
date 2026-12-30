@@ -1,0 +1,408 @@
+# Where Trier was built up and when, what raids, sieges and the war destroyed, its walls, the Mosel, squares, gardens,
+# bridges and the villages around it. Places are latitude and longitude. The Roman wall, its gates, streets and suburbs are
+# traced from the plan of Augusta Treverorum in the German Wikipedia (Haselburg-müller, CC BY-SA 2.0), the medieval wall
+# and the buildings inside it from Büchel's plan of 1856, both set on the ground to 3 to 15 metres. The rest is drawn by
+# hand from the descriptions in the German Wikipedia and is approximate. `osm` takes an area or a line from OpenStreetMap.
+
+# The land inside the medieval wall, with the bank of the Mosel.
+old_town: &inside [[49.75965, 6.64424], [49.75892, 6.64632], [49.75815, 6.64827], [49.75739, 6.64951], [49.75641, 6.64867], [49.75587, 6.64811], [49.75485, 6.64710], [49.75378, 6.64623], [49.75299, 6.64583], [49.75264, 6.64554], [49.75214, 6.64439], [49.75190, 6.64324], [49.75079, 6.64321], [49.74942, 6.64321], [49.74923, 6.64285], [49.74935, 6.64194], [49.74953, 6.64016], [49.74973, 6.63894], [49.75011, 6.63723], [49.75033, 6.63558], [49.75050, 6.63398], [49.75092, 6.63229], [49.75129, 6.63112], [49.75184, 6.63035], [49.75150, 6.62914], [49.75134, 6.62821], [49.75309, 6.62823], [49.75392, 6.62819], [49.75549, 6.62881], [49.75778, 6.63019], [49.75922, 6.63139], [49.76033, 6.63223], [49.76184, 6.63325], [49.76153, 6.63441], [49.76099, 6.63546], [49.76141, 6.63829], [49.76123, 6.63972], [49.76050, 6.64172], [49.75974, 6.64380]]
+
+# Parts of today's city whose houses without a year of their own take one by rule (modern.py), with the share of their
+# houses that is older than the war. The first area that holds a house counts.
+zones:
+  - {name: Old Town, survived: 0.36, since: [1720, 1914], area: *inside}
+  - name: The suburbs before the north gate
+    survived: 0.5
+    since: [1850, 1914]
+    area: &north [[49.75974, 6.64380], [49.76123, 6.63972], [49.76141, 6.63829], [49.76099, 6.63546], [49.76184, 6.63325], [49.76430, 6.63420], [49.76800, 6.64020], [49.77050, 6.64600], [49.76750, 6.65250], [49.76380, 6.65620], [49.76000, 6.65250], [49.75739, 6.64951]]
+  - name: The southern city
+    survived: 0.5
+    since: [1878, 1914]
+    area: &south [[49.75150, 6.62914], [49.75092, 6.63229], [49.75050, 6.63398], [49.75011, 6.63723], [49.74953, 6.64016], [49.74923, 6.64285], [49.74700, 6.64350], [49.74250, 6.63950], [49.73900, 6.63600], [49.73650, 6.63450], [49.73700, 6.62980], [49.74250, 6.62850], [49.74800, 6.62780], [49.75134, 6.62800]]
+  - name: Gartenfeld
+    survived: 0.42
+    since: [1890, 1935]
+    area: &gartenfeld [[49.75739, 6.64951], [49.75485, 6.64710], [49.75299, 6.64583], [49.75214, 6.64439], [49.75079, 6.64400], [49.74900, 6.64500], [49.74850, 6.64850], [49.75100, 6.65350], [49.75450, 6.65400], [49.75650, 6.65150]]
+  - name: Trier West and Pallien
+    survived: 0.45
+    since: [1870, 1930]
+    area: &west [[49.76700, 6.63050], [49.76450, 6.62950], [49.76100, 6.62700], [49.75700, 6.62500], [49.75200, 6.62380], [49.74700, 6.62350], [49.74700, 6.61500], [49.75300, 6.61350], [49.75900, 6.61900], [49.76500, 6.62500]]
+  - name: Kürenz
+    survived: 0.35
+    since: [1880, 1935]
+    area: &kuerenz [[49.76380, 6.65620], [49.76450, 6.66800], [49.75950, 6.67000], [49.75750, 6.66300], [49.75750, 6.65350], [49.76000, 6.65300]]
+  - name: Ehrang
+    survived: 0.4
+    since: [1750, 1935]
+    area: &ehrang [[49.81300, 6.67900], [49.81250, 6.69100], [49.80700, 6.69000], [49.79700, 6.68450], [49.79700, 6.68000], [49.80700, 6.68050]]
+  - name: Pfalzel
+    survived: 0.35
+    since: [1700, 1935]
+    area: &pfalzel [[49.78330, 6.69100], [49.78300, 6.69600], [49.78050, 6.69750], [49.77820, 6.69550], [49.77850, 6.69050]]
+  - name: Euren
+    survived: 0.3
+    since: [1750, 1935]
+    area: &euren [[49.74350, 6.60500], [49.74350, 6.61300], [49.73950, 6.61250], [49.73700, 6.60900], [49.73800, 6.60400]]
+
+# Places before today's streets had their houses, with the share of their lots that were built on in each year. Between
+# two years the share runs straight. Where two of them hold a place in the same years, it belongs to the first.
+early:
+  - name: Farms of the Treveri
+    lot: 2600
+    levels: [[160 BCE, 0], [120 BCE, 0.09], [30 BCE, 0.1], [19 BCE, 0.08], [17 BCE, 0]]
+    area: [[49.75900, 6.63250], [49.75950, 6.64300], [49.75400, 6.64500], [49.75000, 6.64100], [49.74850, 6.63500], [49.75100, 6.63000]]
+  - name: The first town
+    lot: 640
+    levels: [[17 BCE, 0], [10 BCE, 0.15], [15, 0.4], [70, 0.62], [120, 0.85], [270, 0.86], [277, 0.6], [310, 0.85], [400, 0.7], [415, 0.45], [440, 0.2], [450, 0]]
+    area: [[49.75700, 6.63180], [49.75500, 6.64620], [49.74990, 6.64350], [49.74560, 6.63700], [49.74660, 6.63050], [49.75180, 6.62900], [49.75450, 6.63000]]
+  - name: The blocks along the Mosel
+    lot: 620
+    levels: [[40, 0], [90, 0.3], [150, 0.6], [270, 0.62], [277, 0.4], [310, 0.6], [400, 0.4], [440, 0.1], [450, 0]]
+    area: [[49.75700, 6.63180], [49.75450, 6.63000], [49.75180, 6.62900], [49.74660, 6.63050], [49.74300, 6.62960], [49.74290, 6.62880], [49.75160, 6.62850], [49.75490, 6.62900], [49.75840, 6.63180]]
+  - name: The outer blocks
+    lot: 760
+    levels: [[30, 0], [100, 0.25], [170, 0.5], [270, 0.5], [277, 0.3], [310, 0.5], [400, 0.3], [420, 0.12], [440, 0.05], [450, 0]]
+    area: &roman [[49.75968, 6.64398], [49.75910, 6.64552], [49.75746, 6.64929], [49.75677, 6.65020], [49.75493, 6.65152], [49.75396, 6.65165], [49.75288, 6.65131], [49.75093, 6.65020], [49.74875, 6.64902], [49.74742, 6.64866], [49.74546, 6.64777], [49.74501, 6.64638], [49.74400, 6.64346], [49.74271, 6.64135], [49.74133, 6.63920], [49.74075, 6.63837], [49.74104, 6.63702], [49.74151, 6.63480], [49.74183, 6.63324], [49.74232, 6.63099], [49.74275, 6.62890], [49.74769, 6.62845], [49.75040, 6.62822], [49.75160, 6.62835], [49.75393, 6.62856], [49.75578, 6.62948], [49.75774, 6.63073], [49.75849, 6.63164], [49.75996, 6.63361], [49.76055, 6.63501], [49.76099, 6.63652], [49.76123, 6.63917], [49.76071, 6.64083]]
+  - name: The village across the bridge
+    lot: 640
+    levels: [[10 BCE, 0], [50, 0.2], [150, 0.45], [270, 0.45], [277, 0.15], [350, 0.2], [410, 0]]
+    area: [[49.75650, 6.62400], [49.75650, 6.62560], [49.75300, 6.62530], [49.74700, 6.62460], [49.74700, 6.62300], [49.75300, 6.62340]]
+  - name: The potters' quarter
+    lot: 700
+    levels: [[40, 0], [120, 0.4], [270, 0.5], [277, 0.3], [380, 0.25], [420, 0]]
+    area: [[49.74225, 6.62900], [49.74160, 6.63170], [49.74058, 6.62960], [49.74116, 6.62880]]
+  - name: Along the road to Metz
+    lot: 760
+    levels: [[20, 0], [100, 0.3], [180, 0.3], [277, 0.1], [400, 0]]
+    area: [[49.74160, 6.63200], [49.74160, 6.63380], [49.73960, 6.63240], [49.73960, 6.63060]]
+  # The Frankish hamlets inside the Roman wall.
+  - name: The hamlet by the cathedral
+    lot: 700
+    levels: [[450, 0], [453, 0.28], [600, 0.3], [750, 0.4], [880, 0.5], [884, 0.2], [950, 0.4], [960, 0]]
+    area: [[49.75830, 6.64180], [49.75760, 6.64550], [49.75480, 6.64460], [49.75540, 6.64000], [49.75720, 6.63950]]
+  - name: The hamlet by St Irminen
+    lot: 800
+    levels: [[450, 0], [453, 0.15], [650, 0.25], [880, 0.3], [884, 0.1], [950, 0.25], [960, 0]]
+    area: [[49.75860, 6.63180], [49.75790, 6.63450], [49.75560, 6.63330], [49.75620, 6.63030]]
+  - name: The hamlet by the bridge
+    lot: 900
+    levels: [[450, 0], [453, 0.12], [880, 0.2], [884, 0.06], [950, 0.2], [960, 0]]
+    area: [[49.75280, 6.62880], [49.75260, 6.63330], [49.75110, 6.63300], [49.75130, 6.62870]]
+  - name: Farms between the ruins
+    lot: 1800
+    levels: [[450, 0], [453, 0.05], [880, 0.05], [884, 0.02], [950, 0.05], [960, 0]]
+    area: *roman
+  - name: The hamlet of St Maximin
+    lot: 900
+    levels: [[450, 0], [460, 0.15], [880, 0.25], [884, 0.05], [950, 0.25], [1000, 0]]
+    area: &maximin [[49.76180, 6.64900], [49.76180, 6.65330], [49.75900, 6.65330], [49.75870, 6.64960]]
+  - name: The hamlet of St Matthias
+    lot: 900
+    levels: [[450, 0], [460, 0.12], [880, 0.2], [884, 0.05], [950, 0.2], [1000, 0]]
+    area: &matthias [[49.74000, 6.63050], [49.74000, 6.63330], [49.73600, 6.63420], [49.73600, 6.63080]]
+
+# The city from the 10th century on, along today's streets: the share of the lots that had a house in each year. The first
+# district that holds a place counts.
+districts:
+  - {name: The cathedral and the market, old: true, levels: [[950, 0], [960, 0.35], [1000, 0.5], [1150, 0.75], [1300, 0.88], [1580, 0.86], [1700, 0.66], [1800, 0.85], [1870, 0.95]],
+     area: [[49.75980, 6.64200], [49.75950, 6.64440], [49.75760, 6.64620], [49.75480, 6.64540], [49.75380, 6.64330], [49.75330, 6.64020], [49.75480, 6.63700], [49.75700, 6.63680], [49.75900, 6.63850]]}
+  - {name: The streets towards the bridge, old: true, levels: [[950, 0], [970, 0.12], [1150, 0.4], [1300, 0.7], [1580, 0.68], [1700, 0.42], [1800, 0.62], [1870, 0.88]],
+     area: [[49.75480, 6.63700], [49.75330, 6.64020], [49.75050, 6.64000], [49.75080, 6.63560], [49.75150, 6.63150], [49.75190, 6.62850], [49.75330, 6.62860], [49.75480, 6.63250]]}
+  - {name: By the cranes and St Irminen, old: true, levels: [[950, 0], [1000, 0.1], [1300, 0.35], [1580, 0.38], [1700, 0.25], [1800, 0.38], [1870, 0.75]],
+     area: [[49.75860, 6.63100], [49.75850, 6.63700], [49.75480, 6.63700], [49.75480, 6.63250], [49.75480, 6.62870]]}
+  - {name: The gardens inside the wall, old: true, levels: [[1080, 0], [1250, 0.1], [1580, 0.14], [1700, 0.07], [1800, 0.12], [1850, 0.25], [1880, 0.5], [1910, 0.85]], area: *inside}
+  - {name: The suburb of St Barbara, old: true, levels: [[1050, 0], [1250, 0.3], [1670, 0.35], [1800, 0.2], [1880, 0.5], [1910, 0.85]], area: &barbara [[49.75150, 6.62840], [49.75190, 6.63020], [49.75060, 6.63240], [49.74880, 6.63140], [49.74880, 6.62820]]}
+  - {name: Zurlauben and Maar, old: true, levels: [[980, 0], [1200, 0.2], [1670, 0.4], [1800, 0.4], [1870, 0.6], [1910, 0.85]],
+     area: &maar [[49.76184, 6.63325], [49.76110, 6.63560], [49.76150, 6.63960], [49.76300, 6.64100], [49.76680, 6.63870], [49.76430, 6.63480]]}
+  - {name: The suburb of St Paulin, old: true, levels: [[980, 0], [1200, 0.2], [1670, 0.35], [1800, 0.35], [1870, 0.55], [1910, 0.85]],
+     area: &paulin [[49.75990, 6.64440], [49.75910, 6.64700], [49.76230, 6.65330], [49.76420, 6.65230], [49.76280, 6.64800], [49.76080, 6.64420]]}
+  - {name: The village of St Matthias, old: true, levels: [[980, 0], [1100, 0.15], [1670, 0.35], [1800, 0.35], [1870, 0.5], [1910, 0.8]], area: *matthias}
+  - {name: The northern suburbs, levels: [[1870, 0], [1885, 0.25], [1900, 0.55], [1914, 0.78], [1935, 0.88]], area: *north}
+  - {name: The southern city, levels: [[1860, 0], [1880, 0.18], [1900, 0.6], [1914, 0.82], [1935, 0.9]], area: *south}
+  - {name: Gartenfeld, levels: [[1878, 0], [1895, 0.25], [1914, 0.6], [1935, 0.82]], area: *gartenfeld}
+  - {name: Trier West and Pallien, levels: [[1300, 0], [1400, 0.04], [1850, 0.08], [1875, 0.25], [1900, 0.48], [1914, 0.65], [1935, 0.75]], area: *west}
+  - {name: Kürenz, levels: [[1100, 0], [1300, 0.05], [1850, 0.09], [1880, 0.2], [1914, 0.55], [1935, 0.72]], area: *kuerenz}
+  - {name: Ehrang, levels: [[900, 0], [1000, 0.1], [1400, 0.3], [1800, 0.35], [1871, 0.45], [1914, 0.75]], area: *ehrang}
+  - {name: Pfalzel, levels: [[1020, 0], [1140, 0.15], [1346, 0.45], [1670, 0.45], [1800, 0.45], [1914, 0.7]], area: *pfalzel}
+  - {name: Euren, levels: [[850, 0], [1000, 0.12], [1300, 0.3], [1800, 0.42], [1914, 0.65]], area: *euren}
+
+# What raids, sieges and the war ended. Inside an area, each house that stands in `year` ends then with the chance of
+# `share`; it may be built again within `until` with the chance of `rebuilt`, or else waits for today's house on its
+# ground. Houses that the Second World War ended leave ruins until a year in `cleared`. The first area that holds a house
+# counts for each year. The areas and shares are estimates from the destruction that the articles describe: the raids of
+# December 1944 destroyed 1,600 houses.
+destroyed:
+  - {name: The raid of about 275, year: 275, share: 0.35, until: 295, rebuilt: 0.8, area: *roman}
+  - {name: The Vikings, year: 882, share: 0.75, until: 895, rebuilt: 0.5, area: *roman}
+  - {name: The Vikings at St Maximin, year: 882, share: 0.8, until: 900, rebuilt: 0.5, area: *maximin}
+  - {name: The Vikings at St Matthias, year: 882, share: 0.8, until: 900, rebuilt: 0.5, area: *matthias}
+  - {name: The French clear St Barbara, year: 1674, share: 0.95, until: 1740, rebuilt: 0.4, area: *barbara}
+  - {name: The French clear Zurlauben and Maar, year: 1674, share: 0.95, until: 1720, rebuilt: 0.8, area: *maar}
+  - {name: The French clear the suburb of St Paulin, year: 1674, share: 0.95, until: 1740, rebuilt: 0.7, area: *paulin}
+  - {name: The raids of December 1944 between the market and the bridge, year: 1944, share: 0.55, until: 1945, rebuilt: 0, cleared: [1946, 1957],
+     area: [[49.75700, 6.63680], [49.75640, 6.64130], [49.75330, 6.64420], [49.75020, 6.64200], [49.75020, 6.63600], [49.75190, 6.63000], [49.75480, 6.62950], [49.75800, 6.63080]]}
+  - {name: The raids of December 1944 on the Old Town, year: 1944, share: 0.3, until: 1945, rebuilt: 0, cleared: [1946, 1956], area: *inside}
+  - {name: The raids of December 1944 by the station, year: 1944, share: 0.38, until: 1945, rebuilt: 0, cleared: [1946, 1956], area: *gartenfeld}
+  - {name: The raids of December 1944 in the north, year: 1944, share: 0.22, until: 1945, rebuilt: 0, cleared: [1946, 1955], area: *north}
+  - {name: The raids of December 1944 in the south, year: 1944, share: 0.28, until: 1945, rebuilt: 0, cleared: [1946, 1955], area: *south}
+  - {name: The raids of 1944 on Trier West, year: 1944, share: 0.25, until: 1945, rebuilt: 0, cleared: [1946, 1955], area: *west}
+  - {name: The raids of 1944 on Kürenz, year: 1944, share: 0.3, until: 1945, rebuilt: 0, cleared: [1946, 1955], area: *kuerenz}
+  - {name: The raids of 1944 on Ehrang, year: 1944, share: 0.25, until: 1945, rebuilt: 0, cleared: [1946, 1955], area: *ehrang}
+  - {name: The raids of 1944 on Pfalzel, year: 1944, share: 0.2, until: 1945, rebuilt: 0, cleared: [1946, 1955], area: *pfalzel}
+
+# Villages around the town, by their churches in OpenStreetMap, with the share of their lots built on in each year. Most are
+# first named between the 7th and the 12th century; the shares are estimates.
+villages:
+  - {name: Zewen, at: [49.7198, 6.5774], radius: 230, levels: &village [[800, 0], [900, 0.15], [1300, 0.32], [1640, 0.25], [1800, 0.42], [1900, 0.5], [1950, 0.4], [1965, 0]]}
+  - {name: Olewig, at: [49.7428, 6.6630], radius: 210, levels: *village}
+  - {name: Biewer, at: [49.7804, 6.6662], radius: 200, levels: *village}
+  - {name: Ruwer, at: [49.7850, 6.7098], radius: 220, levels: *village}
+  - {name: Irsch, at: [49.7242, 6.6985], radius: 190, levels: *village}
+  - {name: Filsch, at: [49.7385, 6.7040], radius: 140, levels: *village}
+  - {name: Tarforst, at: [49.7443, 6.7000], radius: 170, levels: *village}
+  - {name: Kernscheid, at: [49.7242, 6.6845], radius: 150, levels: *village}
+  - {name: Mertesdorf, at: [49.7711, 6.7355], radius: 180, levels: *village}
+  - {name: Eitelsbach, at: [49.7768, 6.7214], radius: 130, levels: *village}
+  - {name: Kenn, at: [49.7995, 6.7250], radius: 210, levels: *village}
+  - {name: Longuich, at: [49.8078, 6.7712], radius: 220, levels: *village}
+  - {name: Schweich, at: [49.8215, 6.7515], radius: 280, levels: *village}
+  - {name: Riol, at: [49.7924, 6.7878], radius: 180, levels: *village}
+  - {name: Fell, at: [49.7778, 6.7775], radius: 210, levels: *village}
+  - {name: Waldrach, at: [49.7491, 6.7437], radius: 210, levels: *village}
+  - {name: Konz, at: [49.6962, 6.5750], radius: 240, levels: *village}
+  - {name: Könen, at: [49.6793, 6.5570], radius: 210, levels: *village}
+  - {name: Tawern, at: [49.6748, 6.5194], radius: 200, levels: *village}
+  - {name: Wasserliesch, at: [49.7037, 6.5400], radius: 180, levels: *village}
+  - {name: Igel, at: [49.7095, 6.5512], radius: 180, levels: *village}
+  - {name: Langsur, at: [49.7288, 6.5118], radius: 170, levels: *village}
+  - {name: Mesenich, at: [49.7429, 6.5203], radius: 150, levels: *village}
+  - {name: Trierweiler, at: [49.7624, 6.5594], radius: 200, levels: *village}
+  - {name: Udelfangen, at: [49.7770, 6.5466], radius: 150, levels: *village}
+  - {name: Aach, at: [49.7900, 6.5728], radius: 180, levels: *village}
+  - {name: Oberemmel, at: [49.6628, 6.6310], radius: 200, levels: *village}
+  - {name: Krettnach, at: [49.6807, 6.6415], radius: 150, levels: *village}
+  - {name: Pellingen, at: [49.6751, 6.6711], radius: 160, levels: *village}
+  - {name: Möhn, at: [49.8346, 6.5854], radius: 140, levels: *village}
+  - {name: Ralingen, at: [49.8053, 6.5140], radius: 170, levels: *village}
+
+# The Mosel. Until the 1st century the bank of the town lay further back, before the ground along the river was filled up.
+# An old arm lay as a lake north of the town until builders filled it with rubble in about 300; its outline here is a guess
+# from the graves that were dug where it had been.
+rivers:
+  channels: {}
+  ponds:
+    old_arm: [[49.76170, 6.64120], [49.76235, 6.64110], [49.76310, 6.64165], [49.76390, 6.64255], [49.76465, 6.64370], [49.76540, 6.64510], [49.76610, 6.64670], [49.76655, 6.64810], [49.76640, 6.64850], [49.76590, 6.64800], [49.76530, 6.64680], [49.76460, 6.64540], [49.76380, 6.64410], [49.76300, 6.64310], [49.76225, 6.64240], [49.76170, 6.64190]]
+  banks:
+    - {until: 90, by: 26, area: [[49.76100, 6.63100], [49.76100, 6.63700], [49.75200, 6.63200], [49.74300, 6.63200], [49.74300, 6.62700], [49.75300, 6.62700]]}
+  ages:
+    - {until: 90, ponds: [old_arm]}
+    - {until: 300, ponds: [old_arm]}
+    - {until: 1400}
+    - {until: 1700}
+    - {until: 1801}
+    - {until: 1957}
+    - {until: 1964}
+    - {until: 1972}
+    - {until: 2003}
+    - {until: now}
+
+# Waters of today that were dug or dammed later, with the year from which they held water. The years of the harbour of
+# Trier, the ponds of Nells Park and the garden show are known; the rest are estimates.
+dug:
+  - {name: The abbey's ponds by St Matthias and those of the Mattheis wood, from: 1400, osm: [w19790682, r2143594, w23913385, w45287648, w45287880]}
+  - {name: Kaiserhammer pond, from: 1700, osm: [w24518740]}
+  - {name: The ponds of Nells Park, from: 1801, osm: [r17926134]}
+  - {name: Riveris reservoir, from: 1957, osm: [w8101243]}
+  - {name: Harbours dug when the Mosel was dammed, from: 1965, osm: [w10566729, w259889446, r7995367, w45119633, w437847223, w437847224, w128645794]}
+  - {name: Pits for gravel and lakes for bathing, from: 1972,
+     osm: [w84842002, w84841796, w84841848, w84841885, w84841933, w84842102, w549230324, w582635174, w582635175, w31313311, w44672371, w44672380, w44672386, w44673185, w44674270, w44672167, w38548993, w518014666,
+           w120521720, r3816384, w202315144, w119202147, w775722720, w234887727]}
+  - {name: Basins of the new quarters, from: 2003, osm: [w26424668, w140128379, w561731071, w149932790, w142680493]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Forum, from: 70, to: 450, area: [[49.75154, 6.63556], [49.75097, 6.63893], [49.74978, 6.63837], [49.75038, 6.63502]]}
+  - {name: Temple ground in the Altbach valley, from: 1, to: 380, area: [[49.74815, 6.64108], [49.74787, 6.64235], [49.74706, 6.64347], [49.74610, 6.64230], [49.74619, 6.64024]]}
+  - {name: The ruins of the baths and the palace, from: 450, to: 1100, area: [[49.75058, 6.64055], [49.75002, 6.64370], [49.74892, 6.64315], [49.74948, 6.64000]]}
+  - {name: Hauptmarkt, from: 958, to: now, osm: r6915864}
+  - {name: Domfreihof, from: 1000, to: now, osm: w13882409}
+  - {name: Kornmarkt, from: 1300, to: now, osm: r6855060}
+  - {name: Pferdemarkt, from: 1300, to: now, osm: w13984347}
+  - {name: Viehmarkt, from: 1811, to: now, osm: r6823601}
+  - {name: Konstantinplatz, from: 1856, to: now, osm: r7699271}
+  - {name: Before the Porta Nigra, from: 1876, to: now, osm: w45664463}
+  - {name: Simeonstiftplatz, from: 1876, to: now, osm: w58872208}
+  - {name: Bahnhofsplatz, from: 1878, to: now, osm: w160587477}
+  - {name: Abteiplatz, from: 1148, to: now, osm: w32133727}
+  - {name: Nikolaus-Koch-Platz, from: 1950, to: now, osm: w44685455}
+
+# Gardens and churchyards that the city kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The palace garden, spread: 260, from: 1620, to: now, osm: w23372569}
+  - {name: The gardens of St Maximin, spread: 300, from: 950, to: 1802, area: [[49.76080, 6.65230], [49.76040, 6.65480], [49.75840, 6.65400], [49.75880, 6.65220]]}
+  - {name: The gardens of St Matthias, spread: 300, from: 1148, to: 1802, area: [[49.73820, 6.63290], [49.73790, 6.63540], [49.73620, 6.63500], [49.73650, 6.63280]]}
+  - {name: The gardens of St Irminen, spread: 280, from: 700, to: 1802, area: [[49.75740, 6.63010], [49.75700, 6.63110], [49.75570, 6.63050], [49.75610, 6.62930]]}
+  - {name: Old Jewish cemetery on Weidegasse, spread: 260, from: 1620, to: now, osm: w19604802}
+  - {name: Main cemetery, spread: 240, from: 1804, to: now, osm: w13994706}
+  - {name: West cemetery, spread: 260, from: 1870, to: now, osm: r4516492}
+  - {name: South cemetery, spread: 260, from: 1920, to: now, osm: w29279637}
+  - {name: Nells Park, spread: 260, from: 1793, to: now, osm: w23328331}
+  - {name: The park of the garden show, spread: 700, from: 2003, to: now, osm: w22906348}
+
+# Vineyards, gardens and orchards inside the medieval wall, until houses filled it, and before the gates.
+orchards:
+  - {count: 700, from: 1150, to: 1880, area: [[49.76060, 6.63400], [49.76080, 6.63900], [49.75950, 6.64000], [49.75860, 6.63700], [49.75870, 6.63250]]}
+  - {count: 700, from: 1150, to: 1880, area: [[49.75440, 6.63260], [49.75420, 6.63600], [49.75270, 6.63560], [49.75280, 6.63260]]}
+  - {count: 800, from: 1150, to: 1870, area: [[49.75760, 6.64650], [49.75700, 6.64900], [49.75380, 6.64600], [49.75420, 6.64480]]}
+  - {count: 500, from: 480, to: 1100, area: [[49.75040, 6.63000], [49.75000, 6.64200], [49.74500, 6.63800], [49.74600, 6.63000]]}
+  - {count: 1200, from: 1100, to: 1673, area: [[49.76250, 6.63700], [49.76700, 6.64200], [49.76500, 6.65000], [49.76180, 6.64500]]}
+  - {count: 1200, from: 1700, to: 1885, area: [[49.76250, 6.63700], [49.76700, 6.64200], [49.76500, 6.65000], [49.76180, 6.64500]]}
+  - {count: 1400, from: 1700, to: 1890, area: [[49.74880, 6.63000], [49.74850, 6.64200], [49.74200, 6.63700], [49.74250, 6.62950]]}
+  - {count: 900, from: 1700, to: 1900, area: [[49.75600, 6.65000], [49.75400, 6.65350], [49.75000, 6.65100], [49.75100, 6.64500]]}
+
+# Forests besides today's. How far the woods on the heights reached is an estimate.
+forests:
+  - {name: Woods on the Petrisberg, from: 100 BCE, to: 1000, area: [[49.7620, 6.6700], [49.7620, 6.6950], [49.7450, 6.6950], [49.7450, 6.6760], [49.7540, 6.6740]]}
+  - {name: Woods above Pallien, from: 100 BCE, to: 1100, area: [[49.7700, 6.5900], [49.7700, 6.6120], [49.7520, 6.6060], [49.7420, 6.5950], [49.7480, 6.5820]]}
+  - {name: Woods in the south, from: 100 BCE, to: 1100, area: [[49.7220, 6.6550], [49.7200, 6.6800], [49.7050, 6.6900], [49.7000, 6.6600]]}
+
+# The walls. `osm` takes the lines of the walls that stand from the map.
+walls:
+  - {name: Roman wall, from: 175, to: 882, width: 3.5, height: 7.5, surface: tuff, towers: 134, tower: [9, 9, 4], ditch: 9, around: [49.7515, 6.6400], parts: [&wall_east [[49.75959, 6.64422], [49.75910, 6.64552], [49.75746, 6.64929], [49.75677, 6.65020], [49.75493, 6.65152], [49.75396, 6.65165], [49.75288, 6.65131], [49.75093, 6.65020], [49.74880, 6.64912]], &wall_west [[49.74750, 6.64869], [49.74546, 6.64777], [49.74501, 6.64638], [49.74452, 6.64498], [49.74400, 6.64346], [49.74336, 6.64241], [49.74271, 6.64135], [49.74212, 6.64029], [49.74133, 6.63920], [49.74075, 6.63837], [49.74104, 6.63702], [49.74129, 6.63583], [49.74151, 6.63480], [49.74183, 6.63324], [49.74208, 6.63210], [49.74232, 6.63099], [49.74254, 6.62998], [49.74275, 6.62890], [49.74769, 6.62845], [49.74934, 6.62831], [49.75040, 6.62822], [49.75160, 6.62835], [49.75289, 6.62839], [49.75393, 6.62856], [49.75490, 6.62893], [49.75578, 6.62948], [49.75674, 6.63011], [49.75774, 6.63073], [49.75849, 6.63164], [49.75996, 6.63361], [49.76055, 6.63501], [49.76099, 6.63652], [49.76123, 6.63917], [49.76071, 6.64083], [49.75977, 6.64382]]]}
+  - {name: What was left of the Roman wall, from: 882, to: 1130, width: 3, height: 3.8, surface: tuff, parts: [*wall_east, *wall_west]}
+  - {name: Wall of the cathedral close, from: 1000, to: 1400, width: 2, height: 6, surface: tuff, around: [49.7560, 6.6435], points: [[49.75735, 6.64180], [49.75745, 6.64480], [49.75640, 6.64640], [49.75470, 6.64540], [49.75480, 6.64200], [49.75600, 6.64150], [49.75735, 6.64180]]}
+  - {name: Medieval wall, from: 1130, to: 1684, width: 2.6, height: 7.5, surface: tuff, towers: 112, tower: [8, 8, 4], merlons: 3, ditch: 12, around: [49.7545, 6.6395], points: &land_wall [[49.75953, 6.64440], [49.75949, 6.64460], [49.75892, 6.64632], [49.75815, 6.64827], [49.75767, 6.64918], [49.75739, 6.64951], [49.75641, 6.64867], [49.75587, 6.64811], [49.75485, 6.64710], [49.75419, 6.64647], [49.75378, 6.64623], [49.75299, 6.64583], [49.75264, 6.64554], [49.75214, 6.64439], [49.75194, 6.64368], [49.75190, 6.64324], [49.75131, 6.64320], [49.75079, 6.64321], [49.74990, 6.64312], [49.74942, 6.64321], [49.74923, 6.64285], [49.74931, 6.64246], [49.74939, 6.64129], [49.74953, 6.64016], [49.74973, 6.63894], [49.75011, 6.63723], [49.75033, 6.63558], [49.75050, 6.63398]]}
+  - {name: Medieval wall in the north, from: 1130, to: 1684, width: 2.6, height: 7.5, surface: tuff, towers: 112, tower: [8, 8, 4], merlons: 3, ditch: 12, around: [49.7545, 6.6395], points: &north_wall [[49.76184, 6.63325], [49.76153, 6.63441], [49.76135, 6.63480], [49.76099, 6.63546], [49.76133, 6.63726], [49.76141, 6.63829], [49.76130, 6.63935], [49.76091, 6.64072], [49.76050, 6.64172], [49.76003, 6.64318], [49.75977, 6.64382]]}
+  - {name: Medieval wall in the south-west, from: 1248, to: 1876, width: 2.6, height: 7, surface: tuff, towers: 130, tower: [8, 8, 3], merlons: 3, ditch: 12, around: [49.7545, 6.6395], points: [[49.75050, 6.63398], [49.75092, 6.63229], [49.75129, 6.63112], [49.75184, 6.63035], [49.75166, 6.62973], [49.75150, 6.62914], [49.75138, 6.62872], [49.75134, 6.62821]]}
+  - {name: Medieval wall along the Mosel, from: 1248, to: 1689, width: 2, height: 6, surface: tuff, towers: 170, tower: [7, 7, 3], merlons: 3, around: [49.7545, 6.6395], points: &river_wall [[49.75624, 6.62912], [49.75778, 6.63019], [49.75922, 6.63139], [49.76015, 6.63193], [49.76033, 6.63223], [49.76184, 6.63325]]}
+  - {name: Medieval wall along the Mosel, from: 1248, to: 1831, width: 2, height: 6, surface: tuff, towers: 170, tower: [7, 7, 3], merlons: 3, around: [49.7545, 6.6395], points: [[49.75190, 6.62812], [49.75309, 6.62823], [49.75392, 6.62819]]}
+  - {name: Medieval wall along the Mosel, from: 1248, to: 1848, width: 2, height: 6, surface: tuff, towers: 170, tower: [7, 7, 3], merlons: 3, around: [49.7545, 6.6395], points: [[49.75392, 6.62819], [49.75549, 6.62881], [49.75624, 6.62912]]}
+  - {name: Medieval wall without its towers, from: 1684, to: 1689, width: 2.6, height: 7, surface: tuff, parts: [*land_wall, *north_wall]}
+  - {name: The broken wall and its fence, from: 1689, to: 1722, width: 2.4, height: 1.6, surface: wood, parts: [*land_wall, *north_wall, *river_wall]}
+  - {name: City wall, from: 1722, to: 1876, width: 1.8, height: 5, surface: tuff, parts: [*land_wall, *north_wall]}
+  - {name: City wall along the Mosel, from: 1722, to: 1848, width: 1.8, height: 4.5, surface: tuff, points: *river_wall}
+  - {name: Medieval wall, from: 1876, to: now, width: 1.8, height: 5, surface: tuff, osm: [w102153895, w446692001, w452231319, w452231320, w452232004, w466460025, w466471717, w1070844822, w1070844823, w1279351314, w1279351315]}
+
+aqueducts: []
+
+# Bridges that are gone or changed, by their middle, compass direction and length. The rest of today's come from the map
+# (budapest/bridges.py), with their years in `bridge_years`: by name, or by the number of the way where the map gives no
+# name. An empty list is a bridge that is written here or is no bridge over the river.
+bridges:
+  - {name: The first Roman bridge, from: 17 BCE, to: 70, at: [49.75190, 6.62680], bearing: 98, length: 215, width: 7, surface: wood, span: 12}
+  - {name: The Roman bridge on piles, from: 71, to: 150, at: [49.75212, 6.62680], bearing: 98, length: 215, width: 9, surface: wood, span: 21}
+  - {name: Roman Bridge, from: 150, to: 1343, at: [49.75186, 6.62665], bearing: 98, length: 215, width: 10, surface: wood, span: 24}
+  - {name: Roman Bridge, from: 1343, to: 1689, at: [49.75186, 6.62665], bearing: 98, length: 215, width: 8, surface: tuff, span: 24}
+  - {name: Roman Bridge, from: 1718, to: 1931, at: [49.75186, 6.62665], bearing: 98, length: 215, width: 8, surface: tuff, span: 24}
+  - {name: Roman Bridge, from: 1931, to: now, at: [49.75186, 6.62665], bearing: 98, length: 215, width: 13, surface: tuff, span: 24}
+  - {name: Bridge over the Saar at Konz, from: 1000, to: 1675, at: [49.69810, 6.56960], bearing: 75, length: 130, width: 6, surface: tuff, span: 20}
+bridge_years:
+  Römerbrücke: []
+  Kaiser-Wilhelm-Brücke: [[1913, 1945], [1947, now]]
+  Konrad-Adenauer-Brücke: 1973
+  Moselstrecke: [[1878, 1945], [1947, now]]
+  Autoroute de Trèves: 1988
+  Eifelstrecke: 1871
+  Konzer Saarbrücke: 1860
+  174556832: [[1861, 1945], [1953, now]]
+  487181329: 1861
+  809903839: 1861
+  809903840: 1861
+  307869668: 1987
+  8067718: 1987
+  329759838: 1987
+  8067724: 1987
+  466908681: 1968
+  11774695: 1968
+  336296053: 1973
+  365965438: 1973
+  365965439: 1973
+  8597481: 1975
+  267878570: 1975
+  267878574: 1975
+  287055511: 1975
+  32934924: 1912
+  29277947: 1975
+
+# Streets drawn by hand: the Roman grid and the roads out of the town. The oldest blocks lie between the forum and the
+# later cathedral; the outer streets came in the 1st and 2nd centuries. The lanes of the medieval town, which are today's
+# streets, left the grid in most places. How long each Roman street was used is an estimate.
+streets:
+  - {name: Main street to the north gate, from: 5 BCE, to: 1000, width: 9, surface: stone, points: [[49.75960, 6.64401], [49.75825, 6.64237], [49.74728, 6.63726]]}
+  - {name: Main street from the bridge, from: 5 BCE, to: 1000, width: 9, surface: stone, points: [[49.75160, 6.62835], [49.75177, 6.63106], [49.75180, 6.63107], [49.74971, 6.64319]]}
+  - {name: Main street to the south gate, from: 5 BCE, to: 900, width: 8, surface: stone, points: [[49.75821, 6.64100], [49.75091, 6.63762], [49.74512, 6.63493], [49.74183, 6.63324]]}
+  - {name: A street from west to east, from: 80, to: 450, width: 6, surface: stone, points: [[49.75852, 6.63917], [49.75820, 6.64107]]}
+  - {name: A street from west to east, from: 50, to: 900, width: 6, surface: stone, points: [[49.75805, 6.63472], [49.75632, 6.64495]]}
+  - {name: A street from west to east, from: 1, to: 900, width: 6, surface: stone, points: [[49.75701, 6.63467], [49.75492, 6.64624]]}
+  - {name: A street from west to east, from: 1, to: 600, width: 6, surface: stone, points: [[49.75611, 6.63369], [49.75331, 6.64896]]}
+  - {name: A street from west to east, from: 1, to: 600, width: 6, surface: stone, points: [[49.75518, 6.63285], [49.75315, 6.64425]]}
+  - {name: A street from west to east, from: 1, to: 600, width: 6, surface: stone, points: [[49.75433, 6.63197], [49.75223, 6.64339]]}
+  - {name: A street from west to east, from: 1, to: 600, width: 6, surface: stone, points: [[49.75319, 6.63220], [49.75133, 6.64289]]}
+  - {name: A street from west to east, from: 1, to: 600, width: 6, surface: stone, points: [[49.75236, 6.63153], [49.74932, 6.64789]]}
+  - {name: A street from west to east, from: 1, to: 600, width: 6, surface: stone, points: [[49.75109, 6.63080], [49.74802, 6.64538]]}
+  - {name: A street from west to east, from: 30, to: 450, width: 6, surface: stone, points: [[49.74984, 6.63130], [49.74845, 6.63956]]}
+  - {name: A street from west to east, from: 30, to: 450, width: 6, surface: stone, points: [[49.74921, 6.62867], [49.74718, 6.64069]]}
+  - {name: A street from west to east, from: 80, to: 450, width: 6, surface: stone, points: [[49.74816, 6.62908], [49.74720, 6.63466]]}
+  - {name: A street from west to east, from: 80, to: 450, width: 6, surface: stone, points: [[49.74762, 6.62879], [49.74591, 6.63876]]}
+  - {name: A street from west to east, from: 80, to: 450, width: 6, surface: stone, points: [[49.74633, 6.62971], [49.74581, 6.63280]]}
+  - {name: A street from west to east, from: 80, to: 450, width: 6, surface: stone, points: [[49.74607, 6.63390], [49.74536, 6.63794]]}
+  - {name: A street from west to east, from: 80, to: 450, width: 6, surface: stone, points: [[49.74564, 6.63026], [49.74523, 6.63254]]}
+  - {name: A street from north to south, from: 30, to: 450, width: 6, surface: stone, points: [[49.75812, 6.63517], [49.74639, 6.62981]]}
+  - {name: A street from north to south, from: 10, to: 600, width: 6, surface: stone, points: [[49.75861, 6.63699], [49.74775, 6.63198]]}
+  - {name: A street from north to south, from: 1, to: 600, width: 6, surface: stone, points: [[49.75796, 6.63830], [49.74516, 6.63248]]}
+  - {name: A street from north to south, from: 1, to: 600, width: 6, surface: stone, points: [[49.75757, 6.63936], [49.74532, 6.63374]]}
+  - {name: A street from north to south, from: 1, to: 600, width: 6, surface: stone, points: [[49.75547, 6.64274], [49.74539, 6.63793]]}
+  - {name: A street from north to south, from: 30, to: 450, width: 6, surface: stone, points: [[49.75636, 6.64467], [49.75013, 6.64180]]}
+  - {name: A street from north to south, from: 80, to: 450, width: 6, surface: stone, points: [[49.74699, 6.63215], [49.74534, 6.63140]]}
+  - {name: Road to Mainz, from: 15 BCE, to: 1850, width: 8, surface: earth, points: [[49.75990, 6.64420], [49.76226, 6.64685], [49.76600, 6.65100], [49.77000, 6.65900], [49.77500, 6.67300], [49.77950, 6.68700], [49.78480, 6.70800], [49.79200, 6.71700], [49.79950, 6.72600], [49.80300, 6.74800], [49.80780, 6.77100], [49.79500, 6.78500], [49.79600, 6.82000]]}
+  - {name: Road to Metz, from: 15 BCE, to: 1850, width: 8, surface: earth, points: [[49.74183, 6.63324], [49.73904, 6.63106], [49.73450, 6.62950], [49.72700, 6.62550], [49.72050, 6.61700], [49.71550, 6.60700], [49.70850, 6.59200], [49.69950, 6.57900], [49.69830, 6.57100], [49.69650, 6.56700], [49.68000, 6.55800], [49.66500, 6.53500], [49.64500, 6.52000]]}
+  - {name: Road to Reims, from: 15 BCE, to: 1850, width: 8, surface: earth, points: [[49.75210, 6.62560], [49.75172, 6.62419], [49.74853, 6.62393], [49.74491, 6.62394], [49.74058, 6.62000], [49.73200, 6.60700], [49.71800, 6.57800], [49.70900, 6.54920], [49.71200, 6.51800], [49.71450, 6.50000]]}
+  - {name: Road to Cologne, from: 15 BCE, to: 1850, width: 8, surface: earth, points: [[49.75172, 6.62419], [49.75288, 6.62442], [49.75627, 6.62479], [49.75857, 6.62576], [49.76115, 6.62510], [49.76200, 6.62539], [49.76315, 6.62636], [49.76342, 6.62771], [49.76400, 6.62866], [49.76460, 6.62849], [49.76529, 6.62782], [49.77300, 6.61700], [49.78500, 6.60800], [49.80500, 6.59500], [49.83500, 6.58600], [49.87000, 6.57500]]}
+  - {name: Road to Koblenz, from: 1, to: 1850, width: 7, surface: earth, points: [[49.75857, 6.62576], [49.76123, 6.62751], [49.76319, 6.62958], [49.76481, 6.63167], [49.77150, 6.64600], [49.77600, 6.65950], [49.78050, 6.66900], [49.78300, 6.68200], [49.79700, 6.68600], [49.81000, 6.68600], [49.81700, 6.69700], [49.82400, 6.71000], [49.82200, 6.74800]]}
+  - {name: Road to the Hunsrück, from: 100, to: 1850, width: 6, surface: earth, points: [[49.74875, 6.64902], [49.74500, 6.65500], [49.74250, 6.66300], [49.73900, 6.67800], [49.73800, 6.70200], [49.72500, 6.73000]]}
+  - {name: Path to the temple of Lenus Mars, from: 1, to: 400, width: 5, surface: earth, points: [[49.75172, 6.62419], [49.75050, 6.62000], [49.74957, 6.61440]]}
+
+# Streets of today that were laid out later, with the year they opened and their width. The avenues took the place of the
+# medieval wall after 1875. Their years and widths, and that of the road along the river, are estimates.
+opened:
+  - {street: Nordallee, year: 1880, width: 28}
+  - {street: Ostallee, year: 1880, width: 30}
+  - {street: Südallee, year: 1880, width: 28}
+  - {street: Kaiserstraße, year: 1880, width: 28}
+  - {street: Theodor-Heuss-Allee, year: 1880, width: 28}
+  - {street: Bahnhofstraße, year: 1878, width: 16}
+  - {street: Krahnenufer, year: 1935, width: 18}
+  - {street: Katharinenufer, year: 1935, width: 18}
+  - {street: Johanniterufer, year: 1935, width: 18}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Mosella, at: [49.7490, 6.6266], kind: water, from: 1, to: 500}
+  - {name: Mosel, at: [49.7490, 6.6266], kind: water, from: 1000, to: now}
+  - {name: Old arm of the Mosel, at: [49.7640, 6.6440], kind: water, from: 50 BCE, to: 295}
+  - {name: Vicus Voclanionum, at: [49.7535, 6.6245], kind: quarter, from: 50, to: 400}
+  - {name: Potters' quarter, at: [49.7412, 6.6300], kind: quarter, from: 100, to: 380}
+  - {name: Altbach valley, at: [49.7470, 6.6418], kind: quarter, from: 50, to: 340}
+  - {name: Petrisberg, at: [49.7530, 6.6640], kind: hill, from: 1850, to: now}
+  - {name: Markusberg, at: [49.7560, 6.6130], kind: hill, from: 1000, to: now}
+  - {name: Cathedral close, at: [49.7553, 6.6450], kind: quarter, from: 1000, to: 1800}
+  - {name: Jewish quarter, at: [49.7576, 6.6410], kind: quarter, from: 1066, to: 1418}
+  - {name: Zurlauben, at: [49.7655, 6.6370], kind: quarter, from: 1261, to: now}
+  - {name: Maar, at: [49.7628, 6.6400], kind: quarter, from: 1200, to: 1880}
+  - {name: St Barbara, at: [49.7502, 6.6300], kind: quarter, from: 1200, to: 1880}
+  - {name: Pallien, at: [49.7650, 6.6280], kind: quarter, from: 1200, to: now}
+  - {name: Trier West, at: [49.7530, 6.6215], kind: quarter, from: 1880, to: now}
+  - {name: Trier South, at: [49.7445, 6.6350], kind: quarter, from: 1890, to: now}
+  - {name: Gartenfeld, at: [49.7530, 6.6500], kind: quarter, from: 1895, to: now}
+  - {name: Trier North, at: [49.7665, 6.6480], kind: quarter, from: 1890, to: now}
+  - {name: Kürenz, at: [49.7605, 6.6620], kind: quarter, from: 1100, to: now}
+  - {name: Olewig, at: [49.7430, 6.6620], kind: quarter, from: 1100, to: now}
+  - {name: Heiligkreuz, at: [49.7400, 6.6430], kind: quarter, from: 1910, to: now}
+  - {name: Mariahof, at: [49.7315, 6.6585], kind: quarter, from: 1968, to: now}
+  - {name: Tarforst, at: [49.7455, 6.6960], kind: quarter, from: 1100, to: now}
+  - {name: Euren, at: [49.7410, 6.6080], kind: quarter, from: 1000, to: now}
+  - {name: Zewen, at: [49.7200, 6.5790], kind: quarter, from: 1000, to: now}
+  - {name: Pfalzel, at: [49.7815, 6.6925], kind: quarter, from: 700, to: now}
+  - {name: Ehrang, at: [49.8090, 6.6850], kind: quarter, from: 1000, to: now}
+  - {name: Ruwer, at: [49.7840, 6.7090], kind: quarter, from: 1000, to: now}
+  - {name: Konz, at: [49.6990, 6.5790], kind: quarter, from: 1000, to: now}
