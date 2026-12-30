@@ -610,6 +610,11 @@ export const CITIES = [
     id: 'milan', lat: 45.47, lon: 9.185, reach: 13_000,
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
+  {
+    // From Wukro Maray in the west to the airport in the east, with Beta Giyorgis, the stelae, the quarries of Gobedra and the plain in the south.
+    id: 'aksum', lat: 14.13, lon: 38.72, reach: 13_000,
+    home: { lat: 14.1312, lon: 38.7190, height: 900, tilt: 62, heading: 15 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { antiochene } from './antioch';
+import { aksumite } from './aksum';
 import { tyrian } from './tyre';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
@@ -529,6 +530,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'schraegseil': return schraegseil(out, shape);
     case 'kranhaus': return kranhaus(out, shape);
     case 'tyrian': return tyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'aksumite': return aksumite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'duomo': return duomo(out, shape);
     case 'castello': return castello(out, shape);
     case 'galleria': return galleria(out, shape);

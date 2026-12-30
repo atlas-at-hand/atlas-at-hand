@@ -1477,3 +1477,11 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, streams, reservoirs and trees of Aksum (`aksum/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Google Open Buildings.
+Overture offers them under the Open Database License, and so are these. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed. The texts, landmarks, ways and
+outlines in `content/aksum/` are the atlas's own, under CC BY-SA 4.0.

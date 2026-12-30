@@ -1579,6 +1579,18 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of Aksum (2026-12-30)
+
+Aksum in Tigray, 2,130 metres up, from the farm of Kidane Mehret in 720 BCE to today in 29 stages: the early town on Beta Giyorgis, the city in the valley, the rough stelae, the coins of Endubis, the giant stelae, Ezana's baptism, the greatest stone, the mansions, Kaleb, the move of the capital, Dana'el, the tale of Gudit, the holy town, Zara Yaqob's coronation, Alvares, the fire of 1535, Sarsa Dengel, the small village of 1620, the church of Fasilides, Bruce, Yohannes IV, the German expedition, the stela taken to Rome in 1937 and set up again in 2008, the new cathedral, the bombs of 1989, the killings of November 2020 and today.
+
+- **What is known:** 60 landmarks. What stands today is where OpenStreetMap has it, and the lost palaces, tombs and thrones follow the map of the German expedition of 1906. Sizes of the stelae, tombs and pavilions are from the reports of the digs. A new shape, `aksumite`, draws carved, rough and fallen stelae, mansions, churches, tombs and thrones. Today's 68,000 outlines in the whole window are Overture's, and the ground is Copernicus's model at 30 metres.
+- **What is estimated:** every house before today and the years of today's, because the satellite measurements that other cities use could not be fetched. Also the fields, which lie on all land that is level enough, the homesteads, woods, footpaths and enclosure walls, the years of the stelae within the 4th century, and all that stood above the foundations of the palaces.
+- **What is debated:** whether the Great Stela ever stood, when Stela 2 fell, who built the first great church, when Dana'el lived, who Gudit was, and how many people soldiers killed in 2020. The texts say so.
+- **Known flaws:** the tombs lie below the ground, so only their doors and upper parts are drawn. The seasonal streams are drawn with water. The churches of Arba'etu Ensesa and Abba Liqanos are missing, because no source gave their places. The damage of the war of 2020 to 2022 is told but not drawn.
+- **Shared code:** the kind `aksumite` stands at the end of its list. Nothing that other cities use has changed.
+SPEED
+SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
