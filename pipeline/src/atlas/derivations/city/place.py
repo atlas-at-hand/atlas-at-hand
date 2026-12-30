@@ -702,6 +702,10 @@ CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 
+# Between the spring at the foot of Tell es-Sultan and the modern town, deep below the sea. The stored heights begin under the Dead Sea's
+# shore and reach the hills of the desert of Judea, 820 metres up.
+JERICHO = City("jericho", 31.8620, 35.4480, first=-9999, low=-450.0, base=-250.0)
+
 # North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
 # and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
 DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)
@@ -714,6 +718,16 @@ VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
 # North-west of the ruins, so that El Tajín with its two streams lies on the finer ground, and Papantla 7 km to the east and the oil town of
 # Poza Rica 12 km to the north-west on the rest. The low hills between the rivers reach about 300 m.
 EL_TAJIN = City("el_tajin", 20.4540, -97.3860, first=-99, base=120.0)
+
+# In the fields south of the town, so that the acropolis, the sanctuaries by the Eurotas, the Menelaion, today's town and Amyclae's hill lie on the
+# finer ground, and Mystras 5 kilometres to the west, the gorges and forests of Taygetos up to its summit of 2,405 m, the palace of Ayios Vasileios in
+# the south and Sellasia in the north on the rest. The mountains need a step of 4 cm. The story begins with the lords of the Menelaion.
+SPARTA = City("sparta", 37.0660, 22.4300, first=-1999, low=50.0, base=200.0, step=0.04, fine=(400.0, -400.0))
+
+# In the new town north-east of the old one, so that the mouth of the Daugava with its forts, Mežaparks and Ķīšezers in the
+# north, the airport in the west and Rumbula in the south-east lie on its ground. It begins with the villages of the
+# Livs by the Ridzene.
+RIGA = City("riga", 56.9550, 24.1100, first=900)
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 

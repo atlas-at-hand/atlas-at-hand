@@ -790,8 +790,10 @@ def rivers(shores: Shores, years: list[int], borders: Path, early: dict[tuple[in
 
 def within(lines: list[np.ndarray], area: Ring) -> list[np.ndarray]:
     """The parts of lines inside an area, joined where they meet."""
-    parts = shapely.intersection(shapely.multilinestrings([shapely.linestrings(line) for line in lines]), shapely.Polygon(area))
-    return [shapely.get_coordinates(part) for part in shapely.get_parts(shapely.line_merge(parts)) if part.length > 0]
+    # One by one, since a cut of all at once would part them wherever two meet, and leave pieces too short to show.
+    cut = shapely.get_parts(shapely.intersection([shapely.linestrings(line) for line in lines], shapely.Polygon(area)))
+    whole = shapely.line_merge(shapely.multilinestrings(cut[shapely.length(cut) > 0]))
+    return [shapely.get_coordinates(part) for part in shapely.get_parts(whole)]
 
 
 Lands = dict[tuple[int, int], np.ndarray]

@@ -101,6 +101,10 @@ test('a box stays clear of what covers the bottom of the map', () => {
   const [top, bottom] = [1, -1].map((side) => project(view, { lat: 50 + (side * 500) / 111.2, lon: 10 })!.y);
   expect(top).toBeCloseTo(0, 0);
   expect(bottom).toBeCloseTo(400, 0);
+  const under = { ...view, camera: fitBox(viewport, 'flat', { lat: 50, lon: 10 }, 100, 1000, 100, 60) };
+  const [below, above] = [1, -1].map((side) => project(under, { lat: 50 + (side * 500) / 111.2, lon: 10 })!.y);
+  expect(below).toBeCloseTo(60, 0);
+  expect(above).toBeCloseTo(400, 0);
 });
 
 describe('leaning and turning over a city', () => {

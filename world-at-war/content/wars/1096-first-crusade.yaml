@@ -61,6 +61,14 @@ sources:
     url: https://www.worldhistory.org/First_Crusade/
   - title: The First Crusade – Accounts of Eyewitnesses and Participants (August C. Krey)
     url: https://upload.wikimedia.org/wikipedia/commons/5/53/The_first_crusade%3B_%28IA_firstcrusade00krey%29.pdf
+  - title: "Albert of Aachen, Historia Hierosolymitana, books 1 to 7, in Latin (Recueil des historiens des croisades, Occidentaux IV, 1879)"
+  - title: "Hebräische Berichte über die Judenverfolgungen während der Kreuzzüge, ed. A. Neubauer and M. Stern, tr. S. Baer (Berlin, 1892)"
+  - title: "Anna Komnene, The Alexiad, book 10, tr. Elizabeth Dawes (Internet Medieval Sourcebook)"
+    url: https://sourcebooks.fordham.edu/basis/AnnaComnena-Alexiad10.asp
+  - title: "Ibn al-Qalanisi, The Damascus Chronicle of the Crusades, tr. H. A. R. Gibb (Luzac, 1932)"
+  - title: "Michael the Syrian, Chronicle, vol. 3, ed. and tr. J.-B. Chabot, in French (Ernest Leroux, 1905)"
+  - title: "Letter of the Karaite elders of Ascalon, tr. S. D. Goitein (Princeton Geniza Project)"
+    url: https://geniza.princeton.edu/en/documents/1560/
   - title: Alexios I Komnenos (Wikipedia)
     url: https://en.wikipedia.org/wiki/Alexios_I_Komnenos
 steps:
@@ -71,7 +79,9 @@ steps:
     countries: [fr, de, be, it, hu, rs, bg, tr, al, gr, hr]
     body:
       - In March 1095 envoys of the Byzantine emperor Alexios I Komnenos asked Pope Urban II for soldiers to fight the Seljuk Turks, who since the 1070s had overrun most of Anatolia and taken much of Syria and Palestine. On 27 November 1095, at Clermont in France, Urban called on the knights of the West to go east, help the Christians there and free Jerusalem, promising that the journey would count as full penance for their sins. Preachers carried the call across France and Germany, and the response went far beyond anything the pope had planned.
-      - The first to set out were crowds of poor people and minor knights, stirred by preachers such as Peter the Hermit. In May and June 1096 bands led by Count Emicho and others massacred the Jews of Speyer, Worms, Mainz and Cologne; King Coloman of Hungary later scattered several of these bands. Peter’s followers crossed Hungary, fought the Byzantine garrison at Niš and reached Constantinople on 1 August. Alexios ferried them over to Civetot in Asia Minor. A German group seized the fort of Xerigordos and was starved into surrender, and on 21 October the Turks of Kilij Arslan I destroyed the main body near Civetot.
+      - The first to set out were crowds of poor people and minor knights, stirred by preachers such as Peter the Hermit. Peter’s followers crossed Hungary, fought the Byzantine garrison at Niš and reached Constantinople on 1 August. Alexios ferried them over to Civetot in Asia Minor. A German group seized the fort of Xerigordos and was starved into surrender, and on 21 October the Turks of Kilij Arslan I destroyed the main body near Civetot.
+      - "In the towns on the Rhine bands of crusaders turned on the Jews, whose families had lived there for generations. They said they would avenge Christ at home first, and they wanted money for the road. On 3 May 1096 eleven or twelve Jews were killed in Speyer, where the bishop saved the rest. In Worms about 800 died, in the bishop’s own house among other places. At Mainz the men of Count Emicho broke into the archbishop’s hall, and townspeople helped them. Albert of Aachen counts 700 dead there, others 1,100. Many killed their children and themselves so as not to be baptised by force. Hebrew chronicles keep their names. Albert, a Christian, calls it cruelty and greed. King Coloman of Hungary later destroyed several of these bands."
+      - "Godfrey of Bouillon had also sworn to avenge Christ on the Jews, a Hebrew chronicle tells. The emperor Henry IV, warned by Kalonymos of Mainz, ordered his lords to protect them. Godfrey said he had meant no harm, and took 500 marks of silver from the Jews of Cologne and 500 from those of Mainz. No source says that his men killed any. The money did not save the communities, for others came."
       - The armies of the great lords followed. Godfrey of Bouillon, Duke of Lower Lorraine, came through Hungary and reached Constantinople on 23 December 1096. Bohemond of Taranto, Raymond of Saint-Gilles, Count of Toulouse, Robert of Normandy, Robert of Flanders and Stephen of Blois came by way of Italy, Dalmatia and the old Roman road across the Balkans, the Via Egnatia, in the spring of 1097. How many took part is uncertain, but these were the largest armies the Latin West had ever sent east, with many non-combatants among them.
     facts:
       - [Council of Clermont, 27 November 1095]
@@ -88,6 +98,12 @@ steps:
         date: 27 May 1096
         text: Crusaders following Emicho broke into the archbishop’s palace, where the Jews had taken refuge, and killed hundreds; some took their own lives rather than be forcibly baptised.
         lonlat: [8.27, 50.0]
+      - kind: event
+        name: Worms
+        date: 18–25 May 1096
+        text: "About 800 Jews were killed here, some in their houses and some in the bishop’s palace where they had been given shelter."
+        lonlat: [8.36, 49.63]
+        lp: b
       - kind: battle
         side: by
         name: Niš
@@ -118,6 +134,10 @@ steps:
         phase: 1
         via: [[6.96, 50.94], [17.5, 48.0], [21.9, 43.32], [28.9, 41.03]]
       - side: cr
+        label: Godfrey
+        phase: 2
+        via: [[5.07, 49.79], [12.1, 49.02], [16.6, 47.7], [19.6, 45.0], [23.32, 42.7], [28.85, 41.1]]
+      - side: cr
         label: Bohemond
         phase: 2
         via: [[16.87, 41.13], [19.45, 41.31], [22.94, 40.64], [28.9, 41.0]]
@@ -130,8 +150,10 @@ steps:
     when: "1097-05-14"
     borders: "1097-06-19"
     countries: [tr]
+    commanders: [godfrey-of-bouillon]
     body:
       - Alexios had hoped for soldiers he could command, not independent armies led by great lords, one of whom, Bohemond, had invaded the empire with his father Robert Guiscard in 1081. He supplied the crusaders but asked each leader to swear to return to the empire any former imperial lands they took. Most did, some only after armed clashes outside the walls. Raymond of Toulouse swore only to respect the emperor’s life and honour, and Bohemond’s nephew Tancred slipped across the Bosporus to avoid swearing at all.
+      - "Godfrey was the first of the leaders to camp there with a great army. He refused to come to the emperor, and Alexios closed the market. Then his men plundered the suburbs and burned houses, and imperial archers shot at them from the walls. Albert of Aachen, who had it from the crusaders, puts the fighting in the winter. Anna Komnene puts it in the week before Easter 1097 and says that he gave way only after a defeat. He knelt to Alexios, was adopted as his son and had his men fed at the emperor’s cost."
       - In May 1097 the armies besieged Nicaea, the capital of Kilij Arslan’s Sultanate of Rum, beside Lake Askania. Kilij Arslan, who had been away fighting the Danishmendids, came back and attacked on 16 May, but was beaten off with heavy losses. Alexios had boats hauled overland to the lake to cut the city off. Seeing no hope, the garrison secretly negotiated with the Byzantine commander Manuel Boutoumites, and on 19 June the crusaders woke to find imperial banners on the walls. Many resented losing the plunder, though Alexios rewarded the leaders generously.
     facts:
       - [Siege of Nicaea, "14 May – 19 June 1097"]
@@ -177,6 +199,7 @@ steps:
     when: "1097-07-01"
     borders: "1097-10-20"
     countries: [tr]
+    commanders: [godfrey-of-bouillon]
     body:
       - The army left Nicaea at the end of June in two groups, a day’s march apart. On 1 July 1097, near Dorylaeum, Kilij Arslan, now allied with the Danishmendid emir Gazi Gümüshtigin, surrounded the leading group under Bohemond, Robert of Normandy and Stephen of Blois. For hours Turkish horse archers shot into the knights and the crowded camp. The crusaders held on until Godfrey and Raymond came up with the second group and the papal legate, Bishop Adhemar of Le Puy, fell on the Turks from behind. The Turks fled, leaving their camp and treasure.
       - Kilij Arslan stripped the country ahead of the crusaders. Their march across the dry Anatolian plateau in July and August cost many lives and most of the horses; knights went on foot, and oxen, goats and even dogs carried the baggage. They passed Philomelion and Iconium, beat another Turkish force at Heraclea in September and turned north-east by Caesarea and over the Anti-Taurus to Marash, reaching Antioch on 20 October. Meanwhile Tancred and Baldwin of Boulogne, Godfrey’s brother, crossed into Cilicia and quarrelled over Tarsus, which Baldwin took; Tancred went on to Adana and Mamistra.
@@ -230,10 +253,12 @@ steps:
     when: "1097-10-20"
     borders: "1098-06-03"
     countries: [tr, sy]
+    commanders: [godfrey-of-bouillon]
     body:
       - At Marash Baldwin of Boulogne left the main army with a small force and rode east towards the Euphrates, where Armenian Christians welcomed him and helped him take Turbessel and Ravendel. Thoros, the Armenian lord of Edessa, hard pressed by his Turkish neighbours, invited him in and adopted him as his son. On 9 March 1098 Thoros was killed by a mob, which Baldwin may have encouraged, and the next day Baldwin took over the city. The County of Edessa, a mainly Armenian land astride the Euphrates, was the first crusader state.
       - Antioch, the great city of northern Syria, had been Byzantine until 1084. Its Turkish governor, Yaghi-Siyan, held walls that climbed the steep mountain behind the city and could not be fully surrounded, and the crusaders blockaded it from 20 October 1097. That winter they starved. Foraging parties had to go far afield; Bohemond and Robert of Flanders beat a relief army from Damascus on 31 December, and on 9 February 1098 Bohemond routed one from Aleppo. Many deserted, and the Byzantine contingent under Tatikios left in February.
-      - In March an English fleet landed timber and supplies at the port of St Symeon, and the crusaders built forts to close the city’s gates. Bohemond secretly won over Firuz, who commanded towers on the walls. On the night of 2–3 June 1098 crusaders climbed into the city by a rope ladder and opened the gates, and in the darkness killed many of its people, Christians as well as Muslims. Yaghi-Siyan fled and was killed; his son held out in the citadel high above the town.
+      - In March an English fleet landed timber and supplies at the port of St Symeon, and the crusaders built forts to close the city’s gates. Bohemond secretly won over Firuz, who commanded towers on the walls. On the night of 2–3 June 1098 crusaders climbed into the city by a ladder and opened the gates, and in the darkness killed many of its people, Christians as well as Muslims. Yaghi-Siyan fled and was killed; his son held out in the citadel high above the town.
+      - "The people of Antioch were Greeks, Armenians and Syrian Christians, ruled for fourteen years by a small number of Turks. The Turks had made Muslims of some young Greeks and Armenians and given them wives, writes Raymond of Aguilers, who was in the army. When the shouting began at dawn, some inside took it for help from Aleppo. “That does not sound like the voice of joyful people”, others answered. The women and small children began to weep. Another crusader says that no one could walk along a street except over the bodies of the dead. The man who let them in was an Armenian, by the Arabic and Syriac accounts, and in the dark they killed his brother too."
     facts:
       - [County of Edessa founded, 10 March 1098]
       - [Siege of Antioch, "20 October 1097 – 3 June 1098"]
@@ -285,10 +310,12 @@ steps:
     when: "1098-06-07"
     borders: "1098-06-28"
     countries: [tr, sy, iq]
+    commanders: [godfrey-of-bouillon]
     body:
       - Within days of taking the city, the crusaders were themselves besieged. Kerbogha, the atabeg of Mosul, had gathered an army of Turkish and Arab emirs, among them Duqaq of Damascus, and on the way had spent three weeks trying in vain to take Edessa. Trapped between his army and the citadel, the crusaders starved, and many let themselves down the walls on ropes and fled. One of them, Stephen of Blois, met Alexios at Philomelion as the emperor marched to help and persuaded him that the crusade was lost. Alexios turned back, which the crusaders never forgave.
       - On 14 June, after a poor Provençal pilgrim, Peter Bartholomew, reported visions of St Andrew, a spearhead said to be the Holy Lance that had pierced Christ was dug up in the cathedral of St Peter. Their spirits raised, the crusaders marched out on 28 June under Bohemond’s command. Kerbogha let them deploy, but his coalition, divided by rivalries and fears of his ambitions, fell apart; several emirs left the field and the rest of the army fled. The citadel surrendered the same day.
-      - The victory saved the crusade, but the leaders did not march on. An epidemic broke out, killing Adhemar of Le Puy on 1 August, and Bohemond and Raymond quarrelled over Antioch, which Bohemond claimed in spite of the oath to Alexios. In late November the army besieged Ma‘arrat al-Nu‘man. It fell on 12 December and its people were massacred, and crusader chroniclers wrote that starving soldiers ate the bodies of the dead.
+      - The victory saved the crusade, but the leaders did not march on. An epidemic broke out, killing Adhemar of Le Puy on 1 August, and Bohemond and Raymond quarrelled over Antioch, which Bohemond claimed in spite of the oath to Alexios. In late November Raymond and Bohemond, but not Godfrey, besieged the town of Ma‘arrat al-Nu‘man.
+      - "The people of Ma‘arra held the wall themselves for two weeks. On the evening of 11 December the crusaders got over the wall. Ibn al-Qalanisi of Damascus writes that they promised the people safety and then broke their word. The Gesta Francorum, by a crusader, says the same. Bohemond had told the chief men to gather in a palace with their families and he would save their lives. He took all they had, killed some and sent the rest to Antioch to be sold. The crusaders stayed a month and starved. The same writer and others tell that some of them cut up the dead and cooked them."
     facts:
       - [Holy Lance found, 14 June 1098]
       - [Battle of Antioch, "28 June 1098, crusader victory"]
@@ -331,14 +358,14 @@ steps:
     when: "1099-01-13"
     borders: "1099-07-15"
     countries: [sy, lb, il, ps]
+    commanders: [godfrey-of-bouillon]
     body:
       - Pressed by his own soldiers, Raymond of Toulouse led the march south from Ma‘arra on 13 January 1099, barefoot as a pilgrim; Bohemond stayed in Antioch. The emirs of Shaizar, Homs and Tripoli bought peace with food and money. From February to May the crusaders besieged Arqa in vain, and Peter Bartholomew, whose Holy Lance many now doubted, died after walking through fire to prove it genuine. Giving up Arqa, the army marched quickly down the coast past Beirut, Tyre and Acre, and turned inland at Arsuf to Ramla.
       - The Fatimid caliphate of Egypt had taken Jerusalem from the Turks in August 1098 and offered the crusaders free access for unarmed pilgrims, but the leaders would accept nothing less than the city. They reached it on 7 June 1099 with perhaps 1,300 knights and 12,000 foot. The governor, Iftikhar al-Dawla, had poisoned the wells outside and expelled the city’s Christians. An early assault failed for lack of ladders. Genoese sailors who had landed at Jaffa brought timber, and the crusaders built siege towers; on 8 July they walked barefoot in procession around the walls.
-      - In the assault of 13–15 July, Godfrey’s tower reached the northern wall and his men broke into the city. The governor surrendered the Tower of David to Raymond and was allowed to leave, but the crusaders killed most of the Muslims they found, including many who had taken refuge in the al-Aqsa Mosque, and many of the Jews, though some were captured and later ransomed. The death toll is disputed. Ibn al-Athir gave 70,000; some modern historians estimate about 3,000. On 22 July the leaders chose Godfrey as ruler; he took the title Advocate of the Holy Sepulchre.
+      - In the assault of 13–15 July, Godfrey’s tower reached the northern wall and his men broke into the city. The governor surrendered the Tower of David to Raymond and was allowed to leave, but the crusaders killed most of the Muslims they found, including many who had taken refuge in the al-Aqsa Mosque, and many of the Jews, though some were captured and later ransomed. The death toll is disputed. Ibn al-Athir gave 70,000; some modern historians estimate about 3,000. On 22 July the leaders chose Godfrey as ruler.
     facts:
       - [Siege of Arqa, "14 February – 13 May 1099, abandoned"]
       - [Siege of Jerusalem, "7 June – 15 July 1099"]
-      - [Godfrey chosen as ruler, 22 July 1099]
     markers:
       - kind: siege
         name: Arqa
@@ -373,19 +400,54 @@ steps:
       - side: cr
         phase: 2
         via: [[35.84, 34.44], [35.2, 33.27], [34.85, 32.3], [35.2, 31.8]]
-  - title: Ascalon and the crusader states
-    date: 1099–1109
-    when: "1099-08-12"
-    borders: "1109-07-12"
-    countries: [il, ps, lb, sy, tr, eg, gr, al]
+  - title: The people of Jerusalem
+    date: July 1099 – summer 1100
+    when: "1099-07-16"
+    borders: "1099-07-22"
+    countries: [il, ps, eg]
+    commanders: [godfrey-of-bouillon]
     body:
-      - In August 1099 the Fatimid vizier al-Afdal Shahanshah brought an army from Egypt to Ascalon to recover Jerusalem. The crusaders marched out to meet him, and at dawn on 12 August they surprised his camp outside the town and routed his army. Ascalon itself wanted to surrender to Raymond, but Godfrey would not let him have it, and it stayed in Fatimid hands until 1153. Most of the crusaders now went home, leaving Godfrey with a few hundred knights.
-      - The crusade had created three Latin states, known together in the West as Outremer, “the land beyond the sea”. When Godfrey died in July 1100, his brother Baldwin of Edessa came south and was crowned King of Jerusalem in Bethlehem on Christmas Day 1100. With fleets from Genoa, Pisa and Venice the Franks took the coastal towns, among them Caesarea in 1101, Acre in 1104, Tripoli in 1109 after a long siege, Beirut and Sidon in 1110 and Tyre in 1124. Tripoli became a fourth state, a county ruled by Raymond of Toulouse’s heirs.
-      - Bohemond, who had kept Antioch against his oath to Alexios, was captured by the Danishmendids in 1100, and the armies of the Crusade of 1101 were destroyed in Anatolia. A Turkish victory at Harran in 1104 stopped the Franks’ advance towards Mesopotamia. Bohemond went to Europe to raise an army against Byzantium, but failed to take Dyrrhachium and in the Treaty of Devol (1108) had to accept Alexios as his overlord. The treaty was never carried out.
+      - "On 15 and 16 July 1099 most of the Muslims in Jerusalem were killed. Tancred had given his banner to a crowd on the roof of the al-Aqsa Mosque, and in the morning others killed them all the same, and he was angry. The crusaders wrote of it with pride, in words from the Bible. “It was a just and splendid judgment of God”, says Raymond of Aguilers of the blood in the mosque. Those who had been kept alive were made to drag the dead outside the walls, where they were burned in heaps."
+      - "Ibn al-Qalanisi writes that the Jews gathered in their synagogue and that the Franks burned it over their heads. A letter written by Jews of Ascalon in the following year does not mention the fire, but tells what became of those who lived. Some had escaped with the governor, who was let go under Raymond’s promise. Others had been caught and were ransomed. The usual price was a hundred dinars for three captives. The community had spent five hundred for more than forty people, was two hundred in debt, and was asking the Jews of Egypt for more. It had also bought back 230 Bibles, a hundred other books and eight scrolls of the Law. A boy of about eight was still being held. Of some that had been freed the letter says that they died on the road, at sea or of the plague."
+      - "On 22 July the princes met to choose a ruler. Raymond of Toulouse was asked first, by some accounts, and said that he would not be a king in that city. Godfrey accepted without the title of king. Nobody who was not a Christian was allowed to live in the city any more. William of Tyre, who was born there later, writes that the Latins hardly filled one street, and that the Syrian Christians had been worn down to almost nothing by what they had been through."
+    facts:
+      - [Killed, "most of the Muslims and many of the Jews in the city; 3,000 to 70,000 by different counts"]
+      - [Ransom, "a hundred dinars for three captives, the usual price"]
+      - [Godfrey chosen as ruler, 22 July 1099]
+    markers:
+      - kind: event
+        side: cr
+        name: Jerusalem
+        date: 15 July 1099
+        text: "The Dome of the Rock was made a church, and the mosque of al-Aqsa a palace of the new rulers."
+        lonlat: [35.234, 31.777]
+      - kind: event
+        side: fa
+        name: Ascalon
+        date: July 1099 – 1100
+        text: "The governor and his men came here under safe conduct, and after them refugees and ransomed captives. Six elders of the Karaite Jews wrote from here for money."
+        lonlat: [34.558, 31.671]
+        lp: l
+      - kind: event
+        side: fa
+        name: Fustat
+        date: "1100"
+        text: "The Jews of old Cairo sent money for the captives. The letter was found there, in the storeroom of a synagogue, 850 years later."
+        lonlat: [31.23, 30.01]
+        lp: b
+  - title: The battle of Ascalon
+    date: 12 August 1099
+    when: "1099-08-12"
+    borders: "1099-08-12"
+    countries: [il, ps, eg]
+    commanders: [godfrey-of-bouillon]
+    body:
+      - "In August 1099 the Fatimid vizier al-Afdal Shahanshah brought an army from Egypt to Ascalon to recover Jerusalem. He had come too late to save it and did not expect to be attacked. Raymond and Robert of Normandy marched only when Godfrey had sent back word that the enemy was really there. On the evening before the battle they took great herds of cattle and camels, and learned from prisoners where the camp lay."
+      - "At dawn on 12 August they came upon it outside the town. Raymond stood on the right by the sea, Godfrey on the left and the others between them. Many of the Egyptians were still asleep or looking for their arms. They were driven into the sea, into the trees and against the gates of the town, where a great number were trampled. Ibn al-Qalanisi writes that ten thousand foot soldiers, volunteers and townspeople died. Al-Afdal sailed home."
+      - "Ascalon wanted to surrender to Raymond, who had kept his word to the governor of Jerusalem. Godfrey would not let him have it, and Raymond left in anger. The town stayed in Egyptian hands until 1153. Most of the crusaders now went home, leaving Godfrey with a few hundred knights."
     facts:
       - [Battle of Ascalon, "12 August 1099, crusader victory"]
-      - [Baldwin I crowned King of Jerusalem, 25 December 1100]
-      - [Tripoli taken, 12 July 1109]
+      - [Ascalon, "not taken until 1153"]
     markers:
       - kind: battle
         side: cr
@@ -393,6 +455,35 @@ steps:
         date: 12 August 1099
         text: The last battle of the crusade. The Egyptian army, caught unprepared, was cut down or driven into the sea.
         lonlat: [34.558, 31.671]
+        lp: l
+      - kind: event
+        side: cr
+        name: Ramla
+        date: 10–11 August 1099
+        text: "The crusaders gathered on the plain near here before they marched south."
+        lonlat: [34.862, 31.927]
+        lp: t
+    arrows:
+      - side: fa
+        label: al-Afdal
+        phase: 1
+        via: [[32.6, 31.1], [34.2, 31.3], [34.53, 31.64]]
+      - side: cr
+        label: Godfrey
+        phase: 2
+        via: [[35.22, 31.78], [34.86, 31.85], [34.6, 31.68]]
+  - title: The crusader states
+    date: 1099–1109
+    when: "1100-12-25"
+    borders: "1109-07-12"
+    countries: [il, ps, lb, sy, tr, eg, gr, al]
+    body:
+      - The crusade had created three Latin states, known together in the West as Outremer, “the land beyond the sea”. When Godfrey died in July 1100, his brother Baldwin of Edessa came south and was crowned King of Jerusalem in Bethlehem on Christmas Day 1100. With fleets from Genoa, Pisa and Venice the Franks took the coastal towns, among them Caesarea in 1101, Acre in 1104, Tripoli in 1109 after a long siege, Beirut and Sidon in 1110 and Tyre in 1124. Tripoli became a fourth state, a county ruled by Raymond of Toulouse’s heirs.
+      - Bohemond, who had kept Antioch against his oath to Alexios, was captured by the Danishmendids in 1100, and the armies of the Crusade of 1101 were destroyed in Anatolia. A Turkish victory at Harran in 1104 stopped the Franks’ advance towards Mesopotamia. Bohemond went to Europe to raise an army against Byzantium, but failed to take Dyrrhachium and in the Treaty of Devol (1108) had to accept Alexios as his overlord. The treaty was never carried out.
+    facts:
+      - [Baldwin I crowned King of Jerusalem, 25 December 1100]
+      - [Tripoli taken, 12 July 1109]
+    markers:
       - kind: event
         side: cr
         name: Bethlehem
@@ -417,15 +508,6 @@ steps:
         date: 7 May 1104
         text: The Turkish rulers of Mosul and Mardin beat the armies of Edessa and Antioch, capturing Count Baldwin II of Edessa.
         lonlat: [39.033, 36.867]
-    arrows:
-      - side: fa
-        label: al-Afdal
-        phase: 1
-        via: [[32.6, 31.1], [34.2, 31.3], [34.53, 31.64]]
-      - side: cr
-        label: Godfrey
-        phase: 2
-        via: [[35.22, 31.78], [34.86, 31.85], [34.6, 31.68]]
 outcome:
   title: Jerusalem won, and three Latin states
   body:

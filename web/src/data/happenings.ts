@@ -18,10 +18,13 @@ export function useHappenings(release: string, set: VectorSet | undefined, id: s
   return { entries, happening: useFile<Happening>(set && known ? urlOf(release, set, id) : null, onError) };
 }
 
-/** The camera for a view of a happening, above the lowest `covered` pixels of the map. */
+/** Pixels at the top of the map that the player's bar covers. */
+const BAR = 64;
+
+/** The camera for a view of a happening, above the lowest `covered` pixels of the map and below the player's bar. */
 export function cameraFor(shown: HappeningView, { viewport, projection }: Pick<View, 'viewport' | 'projection'>, covered = 0): Camera {
   const [lon, lat] = shown.at;
-  if ('size' in shown) return fitBox(viewport, projection, { lon, lat }, ...shown.size, covered);
+  if ('size' in shown) return fitBox(viewport, projection, { lon, lat }, ...shown.size, covered, BAR);
   // The heights are chosen on a wide screen. A narrow one goes up until as much fits across it.
   const narrow = Math.max(1, Math.min(1.6, (viewport.height / viewport.width) ** 0.5));
   return limitCamera({ lon, lat, height: shown.height * narrow, tilt: shown.tilt, heading: shown.heading });

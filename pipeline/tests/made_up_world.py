@@ -75,7 +75,7 @@ BORDERS = {
     "buckets": {"borders": ["-9520", "1600"], "catalogue": ["-9520", "1600"]},
     # Real codes, since the browser knows the names. Vatican City is too small for a place of its own.
     "countries": {"se": ["europe", 20, 22, 4000, 3000], "no": ["europe", 110, -20, 900, 900], "va": ["europe"]},
-    "commanders": [{"id": "general-rust", "name": "General Rust", "b": "1600-00-00", "d": "1660-05-01", "n": 1}],
+    "commanders": [{"id": "general-rust", "name": "General Rust", "b": "1600-00-00", "d": "1660-05-01", "ca": "s", "n": 1}],
 }
 CHUNKS = {
     "-9520": {"start": 0, "base": [-1, -1, -1], "entries": [

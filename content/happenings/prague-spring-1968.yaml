@@ -1,0 +1,646 @@
+id: prague-spring-1968
+name: "Prague 1968: spring, invasion and Jan Palach"
+kind: event
+checked: true
+city: prague
+war: warsaw-pact-invasion-of-czechoslovakia
+step: 1
+streets: true
+summary: >-
+  In January 1968 the Communist Party of Czechoslovakia gets a new leader, Alexander Dubček. Newspapers may soon write what they like.
+  In the night of 20 to 21 August the Soviet Union and four of its allies invade. The radio goes on speaking, people argue with the soldiers
+  and take the names off the streets. The reforms are ended step by step. In January 1969 a student, Jan Palach, dies in protest.
+start: 1968-01-05T18:00
+end: 1969-01-25T17:00
+view: {center: [14.4280, 50.0850], height: 6000, tilt: 45, heading: 0}
+sides:
+  - {id: people, name: People of Czechoslovakia, ink: orange}
+  - {id: radio, name: The radio, ink: teal}
+  - {id: leaders, name: The leaders of the Prague Spring, ink: blue}
+  - {id: troops, name: Troops of the Warsaw Pact, ink: red}
+  - {id: moscow, name: Protesters in Moscow, ink: purple}
+
+places:
+  - {name: Central Committee, at: [14.43370, 50.09310], text: "The head office of the Communist Party, on the bank of the Vltava. The party has ruled the country since 1948."}
+  - {name: Radio building, at: [14.43420, 50.07835], text: "Czechoslovak Radio, in Vinohradská Street behind the National Museum."}
+  - {name: Balbínova Street, at: [14.43512, 50.07830], text: "The side street beside the radio. A burning tank set the block at its corner on fire."}
+  - {name: Bunker Péčko, at: [14.48285, 50.09195], text: "A store for tapes in Jeseniova Street in Žižkov, built like a shelter, from which the radio could also broadcast."}
+  - {name: Ruzyně airport, at: [14.26300, 50.10200], text: "The airport of Prague, west of the city."}
+  - {name: Tank no. 23, at: [14.40450, 50.07885], text: "A Soviet tank on a pedestal in Smíchov. It honours the soldiers who freed Prague from the Germans in 1945."}
+  - {name: ČKD works in Vysočany, at: [14.49850, 50.10460], text: "An electrical factory. Its canteen is the hall of the party’s secret congress."}
+  - {name: Klárov, at: [14.41000, 50.09130], text: "A tram junction on the left bank of the Vltava."}
+  - {name: Carolinum, at: [14.42314, 50.08617], text: "The old main building of Charles University."}
+  - {name: Faculty of Arts, at: [14.41600, 50.08880], text: "Jan Palach studied here. The square in front was the Square of the Red Army soldiers until people gave it his name."}
+  - {name: Olšany cemetery, at: [14.46715, 50.08020]}
+  - {name: Comenius University, at: [17.11600, 48.14170], text: "On Šafárikovo Square in Bratislava, near the bank of the Danube."}
+  - {name: Bratislava Castle, at: [17.10010, 48.14210]}
+  - {name: Čierna nad Tisou, at: [22.08800, 48.41500], text: "A railway town on the Soviet border. The leaders of both parties met here from 29 July to 1 August 1968."}
+  - {name: Red Square, at: [37.62250, 55.75330], text: "Eight people protest here on 25 August at the Lobnoye Mesto, an old stone platform."}
+
+units:
+  - id: presidium
+    side: leaders
+    name: The presidium of the party
+    short: Presidium
+    type: headquarters
+    track:
+      - {t: 1968-08-20T21:00, at: [14.43370, 50.09310], frontage_m: 14, depth_m: 10, indoors: true, note: "They prepare the party’s congress. The meeting lasts longer than planned."}
+      - {t: 1968-08-20T23:40, at: [14.43370, 50.09310], frontage_m: 14, depth_m: 10, indoors: true, note: "The prime minister, Oldřich Černík, breaks off the meeting. Foreign troops are occupying the country.", told: ["23.40 (ÚSTR)", "23:40"]}
+      - {t: 1968-08-21T01:30, at: [14.43370, 50.09310], frontage_m: 14, depth_m: 10, indoors: true, note: "Most of them vote for a statement against the invasion. Vasil Biľak, Drahomír Kolder, Emil Rigo and Oldřich Švestka vote against it.", told: ["01.30 (ÚSTR)", "01:30"]}
+      - {t: 1968-08-21T02:15, at: [14.43370, 50.09310], frontage_m: 14, depth_m: 10, indoors: true, state: gone, told: ["02.15 (ÚSTR)", "02:15"]}
+  - id: radio-staff
+    side: radio
+    name: Staff of the radio
+    type: crowd
+    track:
+      - {t: 1968-08-21T01:15, at: [14.43420, 50.07835], frontage_m: 14, depth_m: 12, indoors: true, note: "Men of the secret police have come into the building.", told: ["01.15 (ÚSTR)", "01:15"]}
+      - {t: 1968-08-21T01:30, at: [14.43420, 50.07835], frontage_m: 14, depth_m: 12, indoors: true, note: "They ask all listeners not to switch off, and to wake their neighbours.", told: ["01.30 (ÚSTR)", "01:30"]}
+      - {t: 1968-08-21T04:30, at: [14.43420, 50.07835], frontage_m: 14, depth_m: 12, indoors: true, note: "The radio is on the air again. Věra Šťovíčková, Jeroným Janíček and Karel Jezdinský have prepared the morning.", told: ["04.30 (ÚSTR)", "04:30"]}
+      - {t: 1968-08-21T08:30, at: [14.43420, 50.07835], frontage_m: 14, depth_m: 12, indoors: true, state: engaged, note: "Soldiers are in the studios. The technicians play the national anthem again and again.", told: ["08.30 (ÚSTR)", "08:30"]}
+      - {t: 1968-08-21T09:05, at: [14.43420, 50.07835], frontage_m: 14, depth_m: 12, indoors: true, state: gone}
+  - id: studio-7
+    side: radio
+    name: The hidden studio 7
+    short: Studio 7
+    type: crowd
+    strength: 6
+    track:
+      - {t: 1968-08-21T12:00, at: [14.43420, 50.07835], frontage_m: 5, depth_m: 4, indoors: true, note: "In a hidden part of the occupied building six reporters take turns at the microphone. One of them is Eva Kopecká."}
+      - {t: 1968-08-22T02:00, at: [14.43420, 50.07835], frontage_m: 5, depth_m: 4, indoors: true, state: gone, told: ["until 2.00 on 22 August (history of the radio)", "02:00"]}
+  - id: technicians
+    side: radio
+    name: Four technicians
+    type: headquarters
+    strength: 4
+    track:
+      - {t: 1968-08-21T09:20, at: [14.43580, 50.07790], frontage_m: 5, depth_m: 4, note: "Josef Havlíček, Jiří Felbr, Otakar Fišer and Jaroslav Kaňka have left the building by the back door."}
+      - {t: 1968-08-21T09:30, at: [14.43590, 50.07770], frontage_m: 5, depth_m: 4, state: moving, note: "They go to Žižkov in Havlíček’s car. The streets they took are an estimate."}
+      - {t: 1968-08-21T10:10, at: [14.48250, 50.09150], frontage_m: 5, depth_m: 4, state: moving}
+      - {t: 1968-08-21T10:15, at: [14.48285, 50.09195], frontage_m: 5, depth_m: 4, indoors: true, note: "They connect the shelter with the studios and the transmitters."}
+      - {t: 1968-08-21T11:00, at: [14.48285, 50.09195], frontage_m: 5, depth_m: 4, indoors: true, note: "They begin to speak on the air themselves. One writes down what callers report on the telephone, another reads it out.", told: ["about 11.00 (history of the radio)", "10:50", "11:10"]}
+      - {t: 1968-08-23T12:00, at: [14.48285, 50.09195], frontage_m: 5, depth_m: 4, indoors: true, note: "A tank tries in vain to push in the armoured door.", told: ["about noon (history of the radio)", "11:45", "12:15"]}
+      - {t: 1968-08-27T18:00, at: [14.48285, 50.09195], frontage_m: 5, depth_m: 4, indoors: true, note: "The free broadcasts end.", told: ["about 18.00 (history of the radio)", "17:50", "18:10"]}
+      - {t: 1968-08-27T18:30, at: [14.48285, 50.09195], frontage_m: 5, depth_m: 4, indoors: true, state: gone}
+  - id: transport-1
+    side: troops
+    name: First aircraft
+    named: false
+    type: aircraft
+    track:
+      - {t: 1968-08-21T01:58, at: [14.41000, 50.14800], state: moving}
+      - {t: 1968-08-21T02:01, at: [14.26800, 50.10500], state: gone, told: ["from 02.00, at one-minute intervals (ÚSTR)", "02:00", "02:05"]}
+  - id: transport-2
+    side: troops
+    name: Soviet transport aircraft
+    short: Transports
+    type: aircraft
+    track:
+      - {t: 1968-08-21T01:59, at: [14.41000, 50.14800], state: moving, note: "Aircraft with paratroopers of the 7th Guards Airborne Division land one minute after another. The direction from which they come is an estimate."}
+      - {t: 1968-08-21T02:02, at: [14.26800, 50.10500], state: gone}
+  - id: transport-3
+    side: troops
+    name: Third aircraft
+    named: false
+    type: aircraft
+    track:
+      - {t: 1968-08-21T02:00, at: [14.41000, 50.14800], state: moving}
+      - {t: 1968-08-21T02:03, at: [14.26800, 50.10500], state: gone}
+  - id: airport-guard
+    side: troops
+    name: Paratroopers at the airport
+    type: airborne
+    track:
+      - {t: 1968-08-21T01:30, at: [14.26400, 50.10500], frontage_m: 90, depth_m: 30, note: "The first two aircraft bring several dozen armed men. They drive the staff and the passengers out of the buildings.", told: ["01.30 (ÚSTR)", "01:30"]}
+      - {t: 1968-08-21T11:00, at: [14.26400, 50.10500], frontage_m: 90, depth_m: 30, state: gone, note: "Bulgarian soldiers take over the guard.", told: ["11.00 (ÚSTR)", "11:00"]}
+  - id: column
+    side: troops
+    name: Armoured vehicles from the airport
+    short: Armoured vehicles
+    type: armour
+    track:
+      - {t: 1968-08-21T02:50, at: [14.28800, 50.09970], frontage_m: 12, depth_m: 120, state: moving, note: "A car of the Soviet embassy shows them the way into the city. When they set out, and by which streets, are estimates."}
+      - {t: 1968-08-21T04:30, at: [14.43370, 50.09245], frontage_m: 60, depth_m: 14, facing: 0, note: "They stop before the Central Committee. Somebody shoots, and A. Jarušek from Čakovice is badly wounded.", told: ["04.30 (ÚSTR)", "04:30"]}
+      - {t: 1968-08-21T12:00, at: [14.43370, 50.09245], frontage_m: 60, depth_m: 14, facing: 0, note: "Two armoured vehicles take Dubček, Smrkovský and Kriegel to the airport.", told: ["12.00 (ÚSTR)", "12:00"]}
+      - {t: 1968-08-21T18:00, at: [14.43370, 50.09245], frontage_m: 60, depth_m: 14, facing: 0, state: gone}
+  - id: museum-tanks
+    side: troops
+    name: Tanks at the National Museum
+    short: Tanks
+    type: armour
+    track:
+      - {t: 1968-08-21T06:45, at: [14.42650, 50.08220], frontage_m: 14, depth_m: 70, facing: 139, state: moving, note: "They come up Wenceslas Square. The side they came from is an estimate."}
+      - {t: 1968-08-21T06:52, at: [14.42940, 50.08008], frontage_m: 24, depth_m: 40, facing: 139}
+      - {t: 1968-08-21T07:00, at: [14.42940, 50.08008], frontage_m: 24, depth_m: 40, facing: 139, state: engaged, note: "The soldiers take the museum for the radio and shoot at its front.", told: ["07.00 (ÚSTR)", "07:00"]}
+      - {t: 1968-08-21T07:20, at: [14.42970, 50.07985], frontage_m: 12, depth_m: 50, state: moving, note: "They move slowly on towards the radio."}
+      - {t: 1968-08-21T07:30, at: [14.43310, 50.07915], frontage_m: 10, depth_m: 60, facing: 110, state: engaged, note: "People stand in their way. The soldiers shoot into the air, at the windows of the radio and at the houses opposite.", told: ["07.30 (ÚSTR)", "07:30"]}
+      - {t: 1968-08-21T14:00, at: [14.43310, 50.07915], frontage_m: 10, depth_m: 60, facing: 110, state: gone}
+  - id: italska-tanks
+    side: troops
+    name: Tanks from Italská Street
+    short: More tanks
+    type: armour
+    track:
+      - {t: 1968-08-21T07:40, at: [14.43720, 50.08000], frontage_m: 10, depth_m: 60, facing: 210, state: moving, note: "A second column comes down on the radio from above."}
+      - {t: 1968-08-21T07:47, at: [14.43605, 50.07805], frontage_m: 10, depth_m: 50, facing: 300, state: engaged, note: "The crowd pushes cars, lorries and trams into the road. The soldiers shoot with machine guns."}
+      - {t: 1968-08-21T14:00, at: [14.43605, 50.07805], frontage_m: 10, depth_m: 50, facing: 300, state: gone}
+  - id: radio-crowd
+    side: people
+    name: People before the radio
+    type: crowd
+    track:
+      - {t: 1968-08-21T06:15, at: [14.43440, 50.07880], frontage_m: 14, depth_m: 50, facing: 290, note: "They have heard on the radio what happens, and come to protect it. When the first came is an estimate."}
+      - {t: 1968-08-21T07:30, at: [14.43440, 50.07880], frontage_m: 14, depth_m: 90, facing: 290, state: engaged, note: "They stand between the tanks and the door, without weapons. Some throw stones.", told: ["07.30 (ÚSTR)", "07:30"]}
+      - {t: 1968-08-21T07:47, at: [14.43460, 50.07872], frontage_m: 14, depth_m: 70, facing: 110, state: engaged, note: "Somebody breaks open the tank of an armoured vehicle, and its fuel burns."}
+      - {t: 1968-08-21T12:30, at: [14.43460, 50.07872], frontage_m: 14, depth_m: 60, facing: 110, note: "Three tanks are on fire near the radio, by a report to the police.", told: ["12.30 (ÚSTR)", "12:30"]}
+      - {t: 1968-08-21T14:00, at: [14.43460, 50.07872], frontage_m: 14, depth_m: 50, state: gone}
+  - id: burning-tank
+    side: troops
+    name: Burning tank
+    type: fire
+    named: false
+    track:
+      - {t: 1968-08-21T07:55, at: [14.43525, 50.07850], frontage_m: 9, depth_m: 6, note: "Fire from a tank spreads to the block at the corner of Balbínova Street."}
+      - {t: 1968-08-21T13:30, at: [14.43525, 50.07850], frontage_m: 9, depth_m: 6, state: gone}
+  - id: radio-soldiers
+    side: troops
+    name: Soldiers in the radio
+    type: airborne
+    track:
+      - {t: 1968-08-21T08:30, at: [14.43400, 50.07845], frontage_m: 12, depth_m: 8, indoors: true, note: "Their officer says that he comes in the name of the Warsaw Pact and that the broadcast must stop.", told: ["08.30 (ÚSTR)", "08:30"]}
+      - {t: 1968-08-22T10:00, at: [14.43400, 50.07845], frontage_m: 12, depth_m: 8, indoors: true, state: gone}
+  - id: smichov-soldiers
+    side: troops
+    name: Soviet soldiers in Smíchov
+    type: infantry
+    strength: 20
+    track:
+      - {t: 1968-08-21T09:00, at: [14.40460, 50.07872], frontage_m: 12, depth_m: 5, facing: 270, note: "One of their officers thinks that he is in West Germany. The hour and their number are estimates."}
+      - {t: 1968-08-21T12:00, at: [14.40460, 50.07872], frontage_m: 12, depth_m: 5, facing: 270, state: gone}
+  - id: smichov-crowd
+    side: people
+    name: A knot of people
+    type: crowd
+    strength: 15
+    track:
+      - {t: 1968-08-21T09:10, at: [14.40442, 50.07870], frontage_m: 5, depth_m: 4, facing: 90, note: "They all try to convince the officer that this is Prague."}
+      - {t: 1968-08-21T11:00, at: [14.40442, 50.07870], frontage_m: 5, depth_m: 4, facing: 90, state: gone}
+  - id: mustek-tank
+    side: troops
+    name: A tank at Můstek
+    type: armour
+    strength: 1
+    track:
+      - {t: 1968-08-21T09:30, at: [14.42400, 50.08390], frontage_m: 5, depth_m: 8, facing: 139, note: "A man climbs up and talks with the crew. He calls out that they have promised to do nothing. Two young men pull him down again."}
+      - {t: 1968-08-21T13:00, at: [14.42400, 50.08390], frontage_m: 5, depth_m: 8, facing: 139, state: gone}
+  - id: bratislava
+    side: people
+    name: People before the university in Bratislava
+    short: People in Bratislava
+    type: crowd
+    track:
+      - {t: 1968-08-21T11:30, at: [17.11620, 48.14130], frontage_m: 50, depth_m: 25, facing: 180, note: "They stand unarmed before the university as military vehicles go by along the Danube."}
+      - {t: 1968-08-21T12:30, at: [17.11620, 48.14130], frontage_m: 50, depth_m: 25, facing: 180, state: routed, note: "Soldiers shoot from the vehicles into the crowd.", told: ["12.30 (ÚSTR)", "12:30"]}
+      - {t: 1968-08-21T13:00, at: [17.11620, 48.14130], frontage_m: 50, depth_m: 25, state: gone}
+  - id: bratislava-troops
+    side: troops
+    name: Vehicles on the Danube bank
+    type: armour
+    track:
+      - {t: 1968-08-21T12:10, at: [17.11500, 48.13980], frontage_m: 12, depth_m: 100, facing: 90}
+      - {t: 1968-08-21T12:30, at: [17.11500, 48.13980], frontage_m: 12, depth_m: 100, facing: 90, state: engaged, told: ["12.30 (ÚSTR)", "12:30"]}
+      - {t: 1968-08-21T13:30, at: [17.11500, 48.13980], frontage_m: 12, depth_m: 100, facing: 90, state: gone}
+  - id: flag-procession
+    side: people
+    name: Procession with a flag
+    type: crowd
+    track:
+      - {t: 1968-08-21T18:55, at: [14.42790, 50.08715], frontage_m: 8, depth_m: 90, state: moving, note: "Young people walk in front with a national flag that is stained with blood."}
+      - {t: 1968-08-21T19:05, at: [14.42150, 50.08745], frontage_m: 60, depth_m: 40, facing: 270, told: ["19.00 (police report, ÚSTR)", "19:00", "19:10"], note: "They reach Old Town Square through Celetná Street."}
+      - {t: 1968-08-21T20:30, at: [14.42150, 50.08745], frontage_m: 60, depth_m: 40, facing: 270, state: gone}
+  - id: congress
+    side: people
+    name: Delegates of the congress
+    type: crowd
+    strength: 1192
+    track:
+      - {t: 1968-08-22T11:00, at: [14.49850, 50.10460], frontage_m: 40, depth_m: 30, indoors: true, note: "1,192 of the 1,543 elected delegates have reached the factory. Only about one in ten of the Slovak delegates is among them."}
+      - {t: 1968-08-22T21:00, at: [14.49850, 50.10460], frontage_m: 40, depth_m: 30, indoors: true, state: gone}
+  - id: chain
+    side: people
+    name: Young people hand in hand
+    type: crowd
+    track:
+      - {t: 1968-08-23T11:58, at: [14.42950, 50.07995], frontage_m: 46, depth_m: 4, facing: 319, state: moving, note: "They walk down the square in a chain from the museum and call “Clear the streets!”"}
+      - {t: 1968-08-23T12:12, at: [14.42450, 50.08365], frontage_m: 46, depth_m: 4, facing: 319}
+      - {t: 1968-08-23T12:20, at: [14.42450, 50.08365], frontage_m: 46, depth_m: 4, facing: 319, state: gone}
+  - id: signs-1
+    side: people
+    name: People taking down street signs
+    short: Sign takers
+    type: crowd
+    strength: 6
+    track:
+      - {t: 1968-08-23T17:35, at: [14.42520, 50.08160], frontage_m: 4, depth_m: 3, note: "They take down and paint over the names of the streets. The three groups on the map stand for many."}
+      - {t: 1968-08-23T17:45, at: [14.42520, 50.08160], frontage_m: 4, depth_m: 3, state: moving}
+      - {t: 1968-08-23T18:15, at: [14.42090, 50.07640], frontage_m: 4, depth_m: 3}
+      - {t: 1968-08-23T20:00, at: [14.42090, 50.07640], frontage_m: 4, depth_m: 3, state: gone}
+  - id: signs-2
+    side: people
+    name: Second group
+    named: false
+    type: crowd
+    strength: 5
+    track:
+      - {t: 1968-08-23T17:40, at: [14.42650, 50.07800], frontage_m: 4, depth_m: 3}
+      - {t: 1968-08-23T17:50, at: [14.42650, 50.07800], frontage_m: 4, depth_m: 3, state: moving}
+      - {t: 1968-08-23T18:05, at: [14.42790, 50.08170], frontage_m: 4, depth_m: 3}
+      - {t: 1968-08-23T20:00, at: [14.42790, 50.08170], frontage_m: 4, depth_m: 3, state: gone}
+  - id: signs-3
+    side: people
+    name: Third group
+    named: false
+    type: crowd
+    strength: 5
+    track:
+      - {t: 1968-08-23T17:40, at: [14.42330, 50.07900], frontage_m: 4, depth_m: 3}
+      - {t: 1968-08-23T20:00, at: [14.42330, 50.07900], frontage_m: 4, depth_m: 3, state: gone}
+  - id: red-square
+    side: moscow
+    name: Eight protesters on Red Square
+    type: crowd
+    strength: 8
+    track:
+      - {t: 1968-08-25T12:00, at: [37.62250, 55.75330], frontage_m: 5, depth_m: 3, note: "They sit down with a small Czechoslovak flag and signs. One says “For your freedom and ours”.", told: ["at noon (Wikipedia)", "12:00"]}
+      - {t: 1968-08-25T12:10, at: [37.62250, 55.75330], frontage_m: 5, depth_m: 3, state: captured, note: "Within a few minutes police and men of the KGB have beaten and arrested seven of them."}
+      - {t: 1968-08-25T12:20, at: [37.62250, 55.75330], frontage_m: 5, depth_m: 3, state: gone}
+  - id: delegation
+    side: leaders
+    name: The Czechoslovak leaders in Moscow
+    short: Leaders in Moscow
+    type: headquarters
+    strength: 26
+    track:
+      - {t: 1968-08-23T18:00, at: [37.61730, 55.75200], frontage_m: 12, depth_m: 8, indoors: true, note: "President Svoboda has flown to Moscow to talk. The arrested men are brought to him there."}
+      - {t: 1968-08-26T22:00, at: [37.61730, 55.75200], frontage_m: 12, depth_m: 8, indoors: true, note: "They are asked to sign fifteen points. 25 of the 26 do."}
+      - {t: 1968-08-27T01:30, at: [37.61730, 55.75200], frontage_m: 12, depth_m: 8, indoors: true, state: gone, note: "They fly home, and Kriegel is allowed to come with them."}
+  - id: klarov-soldiers
+    side: troops
+    name: Soldiers at Klárov
+    type: infantry
+    strength: 8
+    track:
+      - {t: 1968-08-26T08:30, at: [14.40958, 50.09132], frontage_m: 6, depth_m: 3, facing: 45, note: "A few Soviet soldiers stand beside the tram stop. Their number is an estimate."}
+      - {t: 1968-08-26T10:00, at: [14.40958, 50.09132], frontage_m: 6, depth_m: 3, facing: 45, state: gone}
+  - id: hunger-strike
+    side: people
+    name: Hunger strikers
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1969-01-18T10:00, at: [14.43020, 50.07952], frontage_m: 14, depth_m: 5, facing: 319, note: "Young people stop eating to support Palach’s demands. They sleep in tents in the frost. Their number is an estimate."}
+      - {t: 1969-01-22T10:00, at: [14.43020, 50.07952], frontage_m: 14, depth_m: 5, facing: 319, state: gone}
+  - id: march
+    side: people
+    name: March for Jan Palach
+    type: crowd
+    track:
+      - {t: 1969-01-20T14:30, at: [14.42740, 50.08150], frontage_m: 45, depth_m: 260, facing: 319, note: "Tens of thousands of people come together. The students’ union of Bohemia and Moravia has called them. The hours are estimates."}
+      - {t: 1969-01-20T15:00, at: [14.42740, 50.08150], frontage_m: 18, depth_m: 260, state: moving, note: "They walk to the Faculty of Arts, where he studied. The streets between are an estimate."}
+      - {t: 1969-01-20T15:40, at: [14.41535, 50.08895], frontage_m: 60, depth_m: 45, facing: 90, note: "Students speak from a balcony of the faculty. The square before it gets Jan Palach’s name, without asking anybody."}
+      - {t: 1969-01-20T17:30, at: [14.41535, 50.08895], frontage_m: 60, depth_m: 45, facing: 90, state: gone}
+  - id: funeral
+    side: people
+    name: Funeral of Jan Palach
+    type: crowd
+    track:
+      - {t: 1969-01-25T12:15, at: [14.42440, 50.08640], frontage_m: 16, depth_m: 60, facing: 45, note: "The ceremony is in the courtyard of the Carolinum. The head of the university, the dean and two students speak.", told: ["shortly after noon (Charles University)", "12:05", "12:30"]}
+      - {t: 1969-01-25T13:15, at: [14.42440, 50.08640], frontage_m: 9, depth_m: 160, state: moving, route: told, note: "The procession goes through the fruit market, Celetná Street and Old Town Square. Its hours are estimates."}
+      - {t: 1969-01-25T13:20, at: [14.42560, 50.08725], frontage_m: 9, depth_m: 160, state: moving, route: told}
+      - {t: 1969-01-25T13:35, at: [14.42130, 50.08745], frontage_m: 14, depth_m: 160, state: moving, route: told}
+      - {t: 1969-01-25T13:55, at: [14.41535, 50.08895], frontage_m: 50, depth_m: 40, facing: 90, note: "It stops before the Faculty of Arts."}
+      - {t: 1969-01-25T14:30, at: [14.41535, 50.08895], frontage_m: 50, depth_m: 40, facing: 90, state: gone}
+  - id: grave
+    side: people
+    name: Family and guests at the grave
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1969-01-25T15:00, at: [14.46715, 50.08020], frontage_m: 10, depth_m: 6, note: "The pastor Jakub S. Trojan speaks at the grave. Their number is an estimate."}
+      - {t: 1969-01-25T16:00, at: [14.46715, 50.08020], frontage_m: 10, depth_m: 6, state: gone}
+  - id: bratislava-mourners
+    side: people
+    name: Mourners in Bratislava
+    type: crowd
+    strength: 4000
+    track:
+      - {t: 1969-01-25T13:00, at: [17.11620, 48.14130], frontage_m: 60, depth_m: 40, facing: 0, note: "Some 4,000 people hold their own ceremony for Jan Palach although public meetings are forbidden. The place and the hour are estimates."}
+      - {t: 1969-01-25T15:00, at: [17.11620, 48.14130], frontage_m: 60, depth_m: 40, facing: 0, state: gone}
+
+people:
+  - id: dubcek
+    name: Alexander Dubček
+    role: "First secretary of the Communist Party of Czechoslovakia, a Slovak of 46"
+    side: leaders
+    track:
+      - {t: 1968-08-20T21:00, with: presidium}
+      - {t: 1968-08-21T02:15, at: [14.43370, 50.09310], indoors: true, note: "He stays in his office."}
+      - {t: 1968-08-21T09:00, at: [14.43370, 50.09310], indoors: true, told: ["09.00 (ÚSTR)", "09:00"]}
+      - {t: 1968-08-21T11:57, at: [14.43370, 50.09310], indoors: true}
+      - {t: 1968-08-21T12:00, at: [14.43370, 50.09265], told: ["12.00 (ÚSTR)", "12:00"]}
+    events:
+      - {t: 1968-08-21T09:00, kind: captured, text: "Arrested in his office by Soviet officers and Czechoslovak secret police.", told: ["09.00 (ÚSTR)", "09:00"]}
+      - {t: 1968-08-21T12:05, kind: leaves, text: "An armoured vehicle takes him to the airport."}
+    later: "He signed in Moscow. Gustáv Husák took his place on 17 April 1969. Dubček was expelled from the party and worked as a clerk of the state forests in Bratislava. In December 1989 he became the head of parliament. He died in 1992."
+  - id: kriegel
+    name: František Kriegel
+    role: "Head of the National Front, a doctor who served in the war in Spain"
+    side: leaders
+    track:
+      - {t: 1968-08-20T21:00, with: presidium}
+      - {t: 1968-08-21T02:15, at: [14.43375, 50.09312], indoors: true}
+      - {t: 1968-08-21T11:57, at: [14.43375, 50.09312], indoors: true}
+      - {t: 1968-08-21T12:00, at: [14.43380, 50.09265], told: ["12.00 (ÚSTR)", "12:00"]}
+    events:
+      - {t: 1968-08-21T09:01, kind: captured, text: "Arrested with Dubček."}
+      - {t: 1968-08-21T12:06, kind: leaves, text: "Taken to the airport with Dubček."}
+    later: "In Moscow he alone refused to sign. “Send me to Siberia or shoot me dead,” he said. In October 1968 he voted in parliament against the treaty on the Soviet troops. The party expelled him. He died in 1979."
+  - id: smrkovsky
+    name: Josef Smrkovský
+    role: Chairman of the National Assembly
+    side: leaders
+    track:
+      - {t: 1968-08-20T21:00, with: presidium}
+      - {t: 1968-08-21T02:15, at: [14.43365, 50.09308], indoors: true, note: "When he hears that the transmitters have been switched off, he orders them on again."}
+      - {t: 1968-08-21T11:57, at: [14.43365, 50.09308], indoors: true}
+      - {t: 1968-08-21T12:00, at: [14.43360, 50.09265], told: ["12.00 (ÚSTR)", "12:00"]}
+    events:
+      - {t: 1968-08-21T09:01, kind: captured, text: "Arrested with Dubček."}
+      - {t: 1968-08-21T12:06, kind: leaves, text: "Taken to the airport with Dubček."}
+    later: "He signed in Moscow and died in 1974."
+  - id: fiser
+    name: Vladimír Fišer
+    role: Announcer
+    side: radio
+    track:
+      - {t: 1968-08-21T01:15, with: radio-staff}
+      - {t: 1968-08-21T09:05, at: [14.43420, 50.07835], indoors: true}
+    events:
+      - {t: 1968-08-21T01:50, kind: action, text: "He begins to read the statement of the presidium.", told: ["01.50 (ÚSTR)", "01:50"]}
+      - {t: 1968-08-21T09:05, kind: leaves}
+    later: "From 23 August he read the news from the bunker in Žižkov."
+  - id: dienstbier
+    name: Jiří Dienstbier
+    role: Reporter
+    side: radio
+    track:
+      - {t: 1968-08-21T04:30, with: radio-staff}
+      - {t: 1968-08-21T07:28, at: [14.43440, 50.07862], note: "He steps out on the balcony. The tanks are lining up. “Step aside and turn your backs to them!” he shouts."}
+      - {t: 1968-08-21T07:33, at: [14.43440, 50.07862]}
+      - {t: 1968-08-21T07:35, at: [14.43420, 50.07835], indoors: true}
+      - {t: 1968-08-21T12:00, with: studio-7}
+    events:
+      - {t: 1968-08-22T02:00, kind: leaves}
+    later: "He lost his work as a reporter and was a janitor for years. In December 1989 he became foreign minister and called for the Soviet troops to leave."
+  - id: bezecny
+    name: J. Bezecný
+    role: A man from Prague who told his story 50 years later
+    side: people
+    track:
+      - {t: 1968-08-21T08:20, at: [14.34150, 50.06820], note: "No tram runs from the Motol depot. He walks on into the city. His hours are estimates."}
+      - {t: 1968-08-21T09:30, at: [14.40434, 50.07876], note: "He stops where people argue with an officer."}
+      - {t: 1968-08-21T09:55, at: [14.40434, 50.07876]}
+      - {t: 1968-08-21T10:25, at: [14.42350, 50.08340], note: "He sees a tank at Můstek."}
+      - {t: 1968-08-21T10:35, at: [14.42350, 50.08340]}
+      - {t: 1968-08-21T10:55, at: [14.43300, 50.07925], note: "Before the radio he finds a crowd, wrecked buses, burnt cars and a burning tank."}
+      - {t: 1968-08-21T11:40, at: [14.43300, 50.07925]}
+    events:
+      - {t: 1968-08-21T11:40, kind: leaves}
+  - id: kosanova
+    name: Danka Košanová
+    role: "A girl of 15"
+    side: people
+    track:
+      - {t: 1968-08-21T12:00, at: [17.11600, 48.14145]}
+      - {t: 1968-08-21T12:30, at: [17.11600, 48.14145], told: ["12.30 (ÚSTR)", "12:30"]}
+    events:
+      - {t: 1968-08-21T12:30, kind: killed, text: "Shot before the university.", told: ["12.30 (ÚSTR)", "12:30"]}
+  - id: holik
+    name: Ján Holík
+    role: Ship’s captain on the Danube
+    side: people
+    track:
+      - {t: 1968-08-21T12:00, at: [17.11625, 48.14140]}
+      - {t: 1968-08-21T12:30, at: [17.11625, 48.14140], told: ["12.30 (ÚSTR)", "12:30"]}
+    events:
+      - {t: 1968-08-21T12:30, kind: killed, text: "Shot before the university.", told: ["12.30 (ÚSTR)", "12:30"]}
+  - id: sivak
+    name: Stanislav Sivák
+    role: Worker
+    side: people
+    track:
+      - {t: 1968-08-21T12:00, at: [17.11650, 48.14143]}
+      - {t: 1968-08-21T12:30, at: [17.11650, 48.14143], told: ["12.30 (ÚSTR)", "12:30"]}
+    events:
+      - {t: 1968-08-21T12:30, kind: killed, text: "Shot before the university.", told: ["12.30 (ÚSTR)", "12:30"]}
+  - id: charouskova
+    name: Marie Charousková
+    role: "Student of engineering, 25, mother of a boy of two"
+    side: people
+    track:
+      - {t: 1968-08-26T08:58, at: [14.41035, 50.09175], note: "She changes trams on her way to the university, with the drawings of her diploma work in a long tube."}
+      - {t: 1968-08-26T09:00, at: [14.41005, 50.09135], told: ["about 9 a.m. (Wikipedia)", "08:50", "09:10"]}
+      - {t: 1968-08-26T09:15, at: [14.41005, 50.09135]}
+    events:
+      - {t: 1968-08-26T09:00, kind: wounded, text: "A soldier shoots her, without a warning. A police officer who happens to be there gives first aid.", told: ["about 9 a.m. (Wikipedia)", "08:50", "09:10"]}
+      - {t: 1968-08-26T09:15, kind: leaves, text: "An ambulance takes her to the hospital below Petřín hill."}
+    later: "She died in hospital the same day at 13.50. The university gave her the title of engineer after her death."
+
+moments:
+  - t: 1968-01-05T18:00
+    title: A new first secretary
+    view: {center: [14.4270, 50.0850], height: 5000, tilt: 50, heading: 0}
+    body:
+      - "Czechoslovakia has had Communist rule for twenty years. On 5 January 1968 the party replaces its leader, Antonín Novotný, with Alexander Dubček, a Slovak of 46. Novotný also gives up the presidency in March, and Ludvík Svoboda, a general, follows him."
+      - "In April the party promises freedom of speech, of the press and of travel. Dubček calls it “socialism with a human face”. The Slovaks want an equal part in the state, and in March their parliament proposes a federation."
+    facts: [["Action Programme", "April 1968"], ["New president", "30 March 1968"]]
+  - t: 1968-06-27T10:00
+    title: Two thousand words
+    view: {center: [14.4272, 50.0815], height: 1100, tilt: 55, heading: 139}
+    body:
+      - "Newspapers and radio have not waited for a law. On 26 June parliament ends censorship. The next day the writer Ludvík Vaculík calls on “workers, farmers, clerks, scientists, artists and all” to push the reforms on in their own towns, because the party will not do it alone. More than 150,000 people sign."
+      - "Dubček and the government speak against the text. They want the reforms to be led by the party. After the invasion people who signed are punished for it."
+    facts: [["Signatures", "more than 150,000"]]
+  - t: 1968-08-03T15:00
+    title: A letter to Moscow
+    view: {center: [18.2, 49.3], size_km: [900, 520]}
+    body:
+      - "The Soviet leaders fear that they will lose the country. In July the parties of five allied states warn Prague in a joint letter. From 29 July Soviet and Czechoslovak leaders talk for four days in a railway town on the border, Čierna nad Tisou. On 3 August all sides sign a declaration in Bratislava."
+      - "There a letter reaches the Soviet side in secret. Five leading Czechoslovak Communists, Biľak, Indra, Kolder, Kapek and Švestka, ask for help “with all means”. Two weeks later Moscow decides to send its army."
+  - t: 1968-08-20T23:40
+    title: The meeting is broken off
+    view: {center: [14.4337, 50.0929], height: 480, tilt: 55, heading: 0}
+    body:
+      - "At eleven in the evening of 20 August armies of the Soviet Union, Poland, Hungary and Bulgaria cross the borders. East Germany helps, but almost all of its soldiers stay at home. Some 160,000 men with 4,600 tanks come in the first wave."
+      - "The presidium of the party is sitting in Prague. At twenty to twelve the prime minister interrupts it with the news. The defence minister orders the army to stay in its barracks and not to shoot. At half past one the presidium declares that the troops have come without its knowledge and against international law. Four members vote against."
+    facts: [["First wave", "about 160,000 men, 4,600 tanks"], ["Vote", "four against the statement"]]
+  - t: 1968-08-21T01:50
+    title: Wake your neighbours
+    view: {center: [14.4343, 50.0785], height: 420, tilt: 55, heading: 200}
+    body:
+      - "In Vinohradská Street the radio has asked its listeners to stay awake and to wake their neighbours. Vladimír Fišer begins to read the statement of the presidium. After the first sentences most sets fall silent. Karel Hoffmann, who heads the country’s communications, has had the transmitter switched off."
+      - "Only the old wired radio, which comes into flats by cable, carries the whole text. The deputy director Rostislav Běhal refuses to obey Hoffmann. From half past four the radio is on the air again."
+  - t: 1968-08-21T02:01
+    title: An aircraft every minute
+    view: {center: [14.3150, 50.1190], height: 700, tilt: 60, heading: 245}
+    body:
+      - "The first soldiers at Ruzyně airport came with two aircraft at half past one. Now heavy transports land one minute after another, with paratroopers, tanks and armoured vehicles. Cars of the Soviet embassy lead them into the city."
+      - "They have been told that they come to help against a counter-revolution."
+    facts: [["Unit", "7th Guards Airborne Division"]]
+    doubt: "The 3D city lacks the runways and halls of the airport."
+  - t: 1968-08-21T07:00
+    title: The wrong building
+    view: {center: [14.4300, 50.0797], height: 420, tilt: 58, heading: 139}
+    body:
+      - "Tanks have reached the top of Wenceslas Square. The soldiers are looking for the radio. They take the large front of the National Museum for it and shoot at its columns and windows."
+      - "At six the radio passed on a message from Dubček. He asks everybody to go to work as usual. It also warns of a new station, Vltava, which defends the invasion in bad Czech."
+  - t: 1968-08-21T07:32
+    title: Before the radio
+    view: {center: [14.4343, 50.0788], height: 260, tilt: 58, heading: 110}
+    body:
+      - "People without weapons stand between the tanks and the radio. Tanks push through from the museum, and others come from the side street above. The crowd makes barricades of cars, lorries, buses and trams. Soldiers shoot into the air, into windows and at last with machine guns along the street."
+      - "A tank burns, and the fire takes hold of a house. Fifteen people die here or later of their wounds. Milan Lamper, a Slovak, is 19. Some were shot, some burnt or jumped from windows, and five were crushed when a lorry was pushed against a bus."
+    facts: [["Dead at the radio", "15 (history of the radio) or 17 (plaque)"], ["Dead in the country on this day", "58 (historians of ÚSTR)"], ["Of these in Slovakia", "19"]]
+    doubt: "The barricades and burnt cars are not in the 3D city. The lists of names differ a little."
+  - t: 1968-08-21T09:00
+    title: Arrested
+    view: {center: [14.4337, 50.0929], height: 420, tilt: 55, heading: 0}
+    body:
+      - "At the Central Committee Soviet officers and Czechoslovak secret police come into Dubček’s office. One of them arrests Dubček, Smrkovský, Kriegel and Špaček in the name of a “revolutionary tribunal”. At noon armoured vehicles take them to the airport, and from there they are flown out of the country."
+      - "The invaders want a new government of their own friends. President Svoboda refuses to appoint it. The ministers who are still free meet without their prime minister. Božena Machačová-Dostálová, once a factory worker, takes his place, and they condemn the invasion."
+  - t: 1968-08-21T09:40
+    title: Where are we?
+    view: {center: [14.4045, 50.0787], height: 260, tilt: 52, heading: 0}
+    body:
+      - "Before a Soviet tank on a pedestal, which honours the soldiers of 1945, people talk to an officer. He says that the third world war has begun and that he is in West Germany. They try to convince him that he is in Prague. J. Bezecný, who is walking into the city, sees it."
+      - "In Karlovy Vary too many soldiers do not know that they are in Czechoslovakia. Some think that they are still in East Germany. All over Prague there are signs that tell people not to talk to them, not to feed them and not to provoke them."
+    doubt: "The story of the officer rests on one man’s memory, told 50 years later. The hour is an estimate."
+  - t: 1968-08-21T11:00
+    title: On the air from a shelter
+    view: {center: [14.4590, 50.0850], height: 4200, tilt: 45, heading: 0}
+    body:
+      - "Soldiers had come into the studios at half past eight. The last that listeners heard was the national anthem, with shots behind it. A soldier wanted to cut the cables. Miloš Junek, the head of the technicians, pushed him aside and turned off the main switch himself. The light went out, and the soldiers calmed down."
+      - "Two hours later the radio speaks again. Four technicians have driven to a store for tapes in Žižkov that is built like a shelter. Then reporters join in from a hidden studio in the occupied building itself. Studios in other towns take turns, so that nobody can silence them all. This goes on for a week."
+    facts: [["On the air until", "27 August, about 18.00"]]
+  - t: 1968-08-21T12:30
+    title: Bratislava
+    view: {center: [17.1155, 48.1405], size_km: [1.6, 1.0]}
+    body:
+      - "Bratislava, the Slovak capital, was occupied by midnight. At half past twelve soldiers shoot from their vehicles into the people before the university. Danka Košanová, a girl of 15, Ján Holík, a ship’s captain, and Stanislav Sivák, a worker, are killed."
+      - "On the same square Ladislav Bielik photographs a man who stands in the way of a tank. In Košice, in the east, seven people are killed. The next day Peter Legner, who is 16, is shot before the main post office in Bratislava."
+    doubt: "Bratislava is not a 3D city in this atlas, so the map shows it only from afar. The places of the people are estimates."
+  - t: 1968-08-21T19:02
+    title: A flag in Celetná Street
+    view: {center: [14.4240, 50.0874], height: 520, tilt: 55, heading: 270}
+    body:
+      - "At noon Prague stopped work. Parliament has met and asks for the arrested men to be freed and the troops to leave. In the evening a large procession goes through Celetná Street to Old Town Square. Young people carry a blood-stained flag in front."
+      - "Shortly before midnight four tanks take the corners of Wenceslas Square, and soldiers occupy the news agency ČTK."
+  - t: 1968-08-22T14:00
+    title: A congress among the workers
+    view: {center: [14.4985, 50.1044], height: 700, tilt: 55, heading: 0}
+    body:
+      - "Delegates of the party come to a factory in Vysočany and hold in its canteen, in secret, the congress that was planned for September. They condemn the invasion and choose a new leadership in favour of reform."
+      - "From Slovakia only about one delegate in ten gets through. A few days later the Slovak party holds its own congress and keeps its distance from this one."
+    facts: [["Delegates present", "1,192 of 1,543"]]
+    doubt: "The hours of the congress are estimates."
+  - t: 1968-08-23T17:45
+    title: A city without names
+    view: {center: [14.4245, 50.0800], height: 1300, tilt: 50, heading: 0}
+    body:
+      - "At noon the whole country stopped work for an hour. At 17.25 the radio warns that arrests are expected in the night. It asks people to remove or paint over street signs, house numbers, name plates and road signs. By morning Prague has no names."
+      - "“The postman will find it, the scoundrel will not,” writes a newspaper. Another tells of two tanks that stop at a crossing before a sheet of paper with the words “Dubček Avenue”. They turn round and go back where they came from."
+    doubt: "The signs are not in the 3D city. The groups on the map stand for many people whose names we do not know."
+  - t: 1968-08-26T09:02
+    title: At the tram stop
+    view: {center: [14.4100, 50.0914], height: 300, tilt: 55, heading: 0}
+    body:
+      - "Trams run again. Marie Charousková, who is 25 and has a son of two, changes at Klárov with her diploma work under her arm. One of the soldiers beside the stop shoots her. She dies in hospital in the afternoon."
+      - "Historians count 137 people who died because of the invasion up to the end of 1968. Many were run over by military vehicles. For Soviet soldiers a count gives 12 killed in clashes and more than 80 dead by accidents."
+    facts: [["Dead by the end of 1968", "137 (historians of ÚSTR)"], ["Older count", "108"]]
+    doubt: "No source gives a reason for the shot. The soldier may have taken the long tube for a weapon."
+  - t: 1968-08-26T22:30
+    title: The Moscow protocol
+    view: {center: [37.6205, 55.7525], height: 900, tilt: 52, heading: 330}
+    body:
+      - "For four days the arrested leaders and President Svoboda have faced the Soviet leaders in the Kremlin. In the end they sign. Censorship comes back, the congress of Vysočany does not count, and the troops stay for the time being. Only František Kriegel refuses."
+      - "The day before, eight people sat down on Red Square with a Czechoslovak flag and the words “For your freedom and ours”. The police arrested them within minutes."
+    facts: [["Signed", "25 of 26"], ["Points", "15"]]
+  - t: 1968-08-27T17:40
+    title: Dubček speaks
+    view: {center: [14.4828, 50.0915], height: 900, tilt: 50, heading: 0}
+    body:
+      - "The leaders are back in Prague. At half past five Dubček speaks on the radio for about half an hour. He halts, sighs and falls silent again and again. His words are meant to give hope, but his voice does not. In the months that follow people see that the troops will stay."
+      - "Soon afterwards the technicians in Žižkov end the free broadcasts. Marta Kubišová’s song “A prayer for Marta” had been recorded four days before. Its words came by telephone because soldiers blocked the bridges."
+    facts: [["People who left the country at once", "about 70,000"], ["In all", "about 300,000"]]
+    doubt: "From where Dubček spoke is not told here, because our sources do not say it."
+  - t: 1968-10-30T12:00
+    title: What the Slovaks gained
+    view: {center: [17.1050, 48.1410], size_km: [2.6, 1.7]}
+    body:
+      - "At the end of August the Slovak party held its own congress in Bratislava. It chose Gustáv Husák as leader, and it put the federation first. On 30 October the law is signed in Bratislava Castle. From 1 January 1969 the Czech and the Slovak republic are equal members of one state."
+      - "It is the only large reform of 1968 that remains. Two weeks before, a treaty has allowed Soviet troops to stay. In April 1969 Husák takes Dubček’s place, and under him the other reforms are undone."
+    facts: [["Treaty on the Soviet troops", "16 October 1968"], ["The last ones leave", "June 1991"]]
+  - t: 1969-01-18T14:00
+    title: Jan Palach
+    view: {center: [14.4300, 50.0797], height: 360, tilt: 55, heading: 139}
+    body:
+      - "Jan Palach is 20 and studies at the Faculty of Arts. He comes from the small town of Všetaty, where his parents had to close their sweet shop under Communist rule. He likes history, chess and books. In the autumn he took part in the students’ strike. In January he proposed to occupy the radio and call a general strike. It seems that he got no answer."
+      - "On 16 January he set himself on fire on this square. In letters he asked for an end of censorship and of the occupiers’ newspaper, and for a strike. His mother and his brother have come to the hospital. Before the museum young people are on hunger strike for his demands."
+    doubt: "The letters speak of a group that would follow him. It probably never existed. Friends said that he asked others from his bed not to do the same. Whether these were his own words is not certain."
+  - t: 1969-01-20T15:45
+    title: A square gets his name
+    view: {center: [14.4165, 50.0885], height: 620, tilt: 52, heading: 320}
+    body:
+      - "Jan Palach died on 19 January. The next day tens of thousands of people walk from Wenceslas Square to his faculty, and they call the square before it by his name. In Bratislava students stand as a guard of honour before their university. The leaders of the Slovak party condemn what he did."
+      - "People have judged it in different ways ever since. Many saw a sacrifice that asked what each of them did for others. Others, a priest and an anarchist among them, say that nobody should follow it. Several people followed him in the next months, and some of them died."
+  - t: 1969-01-25T13:25
+    title: The funeral
+    view: {center: [14.4225, 50.0873], height: 560, tilt: 52, heading: 300}
+    body:
+      - "Tens of thousands have passed the coffin in the Carolinum. Now it is driven through the old town to his faculty, among silent people. No important politician has come. At the grave the pastor Jakub S. Trojan says that Palach made everybody ask: “What did I do for others?”"
+      - "Not one of his demands is met. In 1973 the secret police have his grave removed. Twenty years after his death, in January 1989, people come to Wenceslas Square to remember him, and the police drive them away for a week. In November of that year Communist rule ends."
+
+notes:
+  - "Jan Palach is not shown on the square, and we do not describe what happened there. If you have thoughts of ending your life, talk to somebody today. At findahelpline.com you find people who listen, in many countries."
+  - "The hours of 20 and 21 August come from the chronology of ÚSTR, the Czech institute for the study of totalitarian regimes. What happened inside the radio comes from the radio’s own history and the memories of its staff in it. Hours without the words of a source are estimates."
+  - "Estimated too are the size of the groups, where they stand within a street, and the ways that troops and people took where no street is named."
+  - "The 3D city changes only from year to year. It lacks the barricades, the trams, the burnt cars, the holes in the front of the museum and the missing street signs."
+  - "The dead at the radio by the lists of ÚSTR and the radio: Pavel Albert, Jan Baborovský, Josef Hanus, Vladimír Hnulík, Milan Kadlec, Jiří Klapka, Jaroslav Kubeš, Ivan Laita, Milan Lamper, Jaroslav Málek, Mario Musich, Jaroslav Novák, Josef Reichl, Bedřich Řepa, Václav Sadílek and Jaroslav Švec. The plaque also names Jindřich Hulec. ÚSTR gives a nearby street as the place of Řepa’s death."
+  - "The dead of Košice on 21 August: Michal Hamrák, Ján Hatala, Bartolomej Horváth, Jozef Kolesár, Ján László, Ladislav Martoník and Ivan Schmiedt."
+  - "Photographs, songs and most texts of 1968 are under copyright. We quote only a few words of them."
+sources:
+  - {title: "ÚSTR, chronology of 20 and 21 August 1968", url: "https://www.ustrcr.cz/uvod/rok-1968-na-webu-ustr/srpen-1968/srpen-1968-chronologie/"}
+  - {title: "ÚSTR, victims of the occupation", url: "https://www.ustrcr.cz/uvod/rok-1968-na-webu-ustr/srpen-1968/obeti-okupace/"}
+  - {title: "ÚSTR, Demonstrace v Československu v srpnu 1969 a jejich potlačení", url: "https://www.ustrcr.cz/wp-content/uploads/2017/10/Demonstrace-v-Ceskoslovensku.pdf"}
+  - {title: "Czech Radio, history of the radio, chapter 1968 to 1989", url: "https://informace.rozhlas.cz/sites/default/files/documents/5571b1a6f135c6e856766716bdc0706e.pdf"}
+  - {title: "Czech Radio Plus, on the radio during the occupation", url: "https://plus.rozhlas.cz/bratrska-okupace-a-ceskoslovensky-rozhlas-6639392"}
+  - {title: "Radio Prague, Konce Pražského jara", url: "https://radio.cz/cz/rubrika/special/konce-prazskeho-jara"}
+  - {title: "Czech Television, on the count of the victims", url: "https://ct24.ceskatelevize.cz/clanek/domaci/mlada-maminka-nebo-muz-chranici-rodinu-pred-pozarem-historici-pocitaji-obeti-invaze-z-roku-1968-45492"}
+  - {title: "Encyclopedia of Prague 2, plaque at the radio", url: "https://encyklopedie.praha2.cz/node/3629"}
+  - {title: "Blesk, 23 August 1968, after the book Sedm pražských dnů", url: "https://www.blesk.cz/clanek/regiony-praha/560373/23-srpna-1968-narod-vstoupil-do-stavky-z-prahy-se-stalo-bezejmenne-mesto.html"}
+  - {title: "Blesk, 24 August 1968", url: "https://www.blesk.cz/clanek/regiony-praha/560527/24-srpna-1968-tragicka-smrt-mladiku-v-podoli-okupanti-v-praze-zabavovali-jidlo.html"}
+  - {title: "Blesk, J. Bezecný’s memories of 21 August 1968", url: "https://www.blesk.cz/clanek/zpravy-domaci/688015/pametnik-masakru-pred-rozhlasem-pri-invazi-1968-prapory-namaceli-v-krvi-zraneneho-mladika.html"}
+  - {title: "Charles University, Jan Palach", url: "https://www.janpalach.cz/en/default/jan-palach"}
+  - {title: "Wikipedia (Slovak), Invázia vojsk Varšavskej zmluvy do Česko-Slovenska", url: "https://sk.wikipedia.org/wiki/Invázia_vojsk_Varšavskej_zmluvy_do_Česko-Slovenska"}
+  - {title: "Wikipedia (Slovak), Dana Košanová", url: "https://sk.wikipedia.org/wiki/Dana_Košanová"}
+  - {title: "Wikipedia (Czech), Marie Charousková", url: "https://cs.wikipedia.org/wiki/Marie_Charousková"}
+  - {title: "Wikipedia (Czech), Vysočanský sjezd KSČ", url: "https://cs.wikipedia.org/wiki/Vysočanský_sjezd_KSČ"}
+  - {title: "Wikipedia (Czech), Moskevský protokol", url: "https://cs.wikipedia.org/wiki/Moskevský_protokol"}
+  - {title: "Wikipedia (Czech), Dva tisíce slov", url: "https://cs.wikipedia.org/wiki/Dva_tisíce_slov"}
+  - {title: "Wikipedia (Czech), Božena Machačová-Dostálová", url: "https://cs.wikipedia.org/wiki/Božena_Machačová-Dostálová"}
+  - {title: "Wikipedia (Czech), Modlitba pro Martu", url: "https://cs.wikipedia.org/wiki/Modlitba_pro_Martu"}
+  - {title: "Wikipedia, Warsaw Pact invasion of Czechoslovakia", url: "https://en.wikipedia.org/wiki/Warsaw_Pact_invasion_of_Czechoslovakia"}
+  - {title: "Wikipedia, Prague Spring", url: "https://en.wikipedia.org/wiki/Prague_Spring"}
+  - {title: "Wikipedia, Alexander Dubček", url: "https://en.wikipedia.org/wiki/Alexander_Dubček"}
+  - {title: "Wikipedia, František Kriegel", url: "https://en.wikipedia.org/wiki/František_Kriegel"}
+  - {title: "Wikipedia, Jiří Dienstbier", url: "https://en.wikipedia.org/wiki/Jiří_Dienstbier"}
+  - {title: "Wikipedia, 1968 Red Square demonstration", url: "https://en.wikipedia.org/wiki/1968_Red_Square_demonstration"}

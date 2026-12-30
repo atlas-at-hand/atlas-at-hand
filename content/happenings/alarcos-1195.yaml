@@ -1,0 +1,404 @@
+id: alarcos-1195
+name: "Battle of Alarcos"
+kind: battle
+summary: >-
+  Alfonso VIII of Castile is building a town on a hill by the Guadiana, at the edge of Muslim land. In July 1195 the Almohad caliph comes from Morocco with a great army. Alfonso does not wait for his allies. He loses the battle, the town and nearly his life. A trench on the hill still holds some of the dead.
+checked: false
+war: reconquista
+step: 16
+start: "1195-07-18T05:00"
+end: "1195-07-23T18:00"
+view: { center: [-4.004, 38.946], size_km: [5.4, 4.3] }
+sides:
+  - { id: castile, name: "Castile", ink: red }
+  - { id: settlers, name: "People of Alarcos", ink: gold }
+  - { id: almohads, name: "Almohad caliphate", ink: green }
+units:
+  - id: heavy
+    side: castile
+    name: "Heavy horse, with the orders of Calatrava and Santiago"
+    short: "Heavy horse"
+    type: cavalry
+    commander: diego
+    track:
+      - { t: "1195-07-18T05:00", at: [-4.0070, 38.9520], state: moving, facing: 180, frontage_m: 500, depth_m: 100 }
+      - { t: "1195-07-18T05:40", at: [-4.0050, 38.9455], state: formed, facing: 180, frontage_m: 900, depth_m: 100, note: "They stand ready in the field and wait for an enemy who does not come." }
+      - { t: "1195-07-18T13:30", at: [-4.0050, 38.9455], state: moving, facing: 0, frontage_m: 300, depth_m: 200 }
+      - { t: "1195-07-18T14:20", at: [-4.0070, 38.9530], state: formed, facing: 180, frontage_m: 500, depth_m: 100 }
+      - { t: "1195-07-19T07:20", at: [-4.0070, 38.9530], state: moving, facing: 180, frontage_m: 500, depth_m: 100 }
+      - { t: "1195-07-19T08:00", at: [-4.0060, 38.9505], state: formed, facing: 180, frontage_m: 900, depth_m: 100 }
+      - { t: "1195-07-19T09:00", at: [-4.0060, 38.9505], state: moving, facing: 180, frontage_m: 900, depth_m: 100 }
+      - { t: "1195-07-19T09:15", at: [-4.0055, 38.9460], state: engaged, facing: 180, frontage_m: 800, depth_m: 100 }
+      - { t: "1195-07-19T09:40", at: [-4.0055, 38.9460], state: moving, facing: 0, frontage_m: 800, depth_m: 120 }
+      - { t: "1195-07-19T09:55", at: [-4.0058, 38.9485], state: moving, facing: 180, frontage_m: 800, depth_m: 100 }
+      - { t: "1195-07-19T10:10", at: [-4.0050, 38.9450], state: engaged, facing: 180, frontage_m: 800, depth_m: 100 }
+      - { t: "1195-07-19T10:30", at: [-4.0050, 38.9450], state: moving, facing: 0, frontage_m: 700, depth_m: 120 }
+      - { t: "1195-07-19T10:40", at: [-4.0055, 38.9478], state: moving, facing: 180, frontage_m: 700, depth_m: 100 }
+      - { t: "1195-07-19T11:00", at: [-4.0050, 38.9432], state: engaged, facing: 180, frontage_m: 600, depth_m: 120, note: "The third charge goes deepest." }
+      - { t: "1195-07-19T12:30", at: [-4.0050, 38.9432], state: engaged, facing: 180, frontage_m: 400, depth_m: 120 }
+      - { t: "1195-07-19T13:00", at: [-4.0050, 38.9432], state: disabled, facing: 180, frontage_m: 300, depth_m: 100, note: "The two orders lose most of their brothers." }
+      - { t: "1195-07-20T08:00", at: [-4.0050, 38.9432], state: gone }
+  - id: diegos-men
+    side: castile
+    name: "Diego López and those shut in with him"
+    short: "Diego López"
+    type: infantry
+    commander: diego
+    track:
+      - { t: "1195-07-19T13:05", at: [-4.0060, 38.9490], state: moving, facing: 320, frontage_m: 200, depth_m: 100 }
+      - { t: "1195-07-19T13:40", at: [-4.0120, 38.9540], state: engaged, facing: 150, frontage_m: 300, depth_m: 60, note: "They hold the castle and the half-built town." }
+      - { t: "1195-07-20T12:00", at: [-4.0120, 38.9540], state: formed, facing: 150, frontage_m: 300, depth_m: 60 }
+      - { t: "1195-07-20T16:00", at: [-4.0120, 38.9540], state: moving, facing: 40, frontage_m: 40, depth_m: 250 }
+      - { t: "1195-07-20T17:30", at: [-4.0060, 38.9640], state: moving, facing: 50, frontage_m: 40, depth_m: 250 }
+      - { t: "1195-07-20T20:00", at: [-3.9750, 38.9790], state: gone }
+  - id: king
+    side: castile
+    name: "The king's own men"
+    short: "The king"
+    type: cavalry
+    commander: alfonso
+    track:
+      - { t: "1195-07-18T05:00", at: [-4.0020, 38.9530], state: moving, facing: 180, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-18T05:50", at: [-4.0040, 38.9475], state: formed, facing: 180, frontage_m: 400, depth_m: 100 }
+      - { t: "1195-07-18T13:30", at: [-4.0040, 38.9475], state: moving, facing: 0, frontage_m: 200, depth_m: 150 }
+      - { t: "1195-07-18T14:20", at: [-4.0030, 38.9530], state: formed, facing: 180, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-19T07:20", at: [-4.0030, 38.9530], state: moving, facing: 180, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-19T08:00", at: [-4.0020, 38.9515], state: formed, facing: 180, frontage_m: 400, depth_m: 100 }
+      - { t: "1195-07-19T11:20", at: [-4.0020, 38.9515], state: moving, facing: 190, frontage_m: 400, depth_m: 100 }
+      - { t: "1195-07-19T11:45", at: [-4.0035, 38.9465], state: engaged, facing: 190, frontage_m: 400, depth_m: 100, note: "The king goes in himself (Latin Chronicle)." }
+      - { t: "1195-07-19T12:55", at: [-4.0030, 38.9470], state: routed, facing: 20, frontage_m: 200, depth_m: 150 }
+      - { t: "1195-07-19T14:00", at: [-3.9930, 38.9630], state: gone }
+  - id: flight
+    side: castile
+    name: "The king and about twenty riders"
+    short: "The king"
+    type: cavalry
+    strength: 20
+    commander: alfonso
+    track:
+      - { t: "1195-07-19T12:58", at: [-4.0030, 38.9475], state: moving, facing: 330, frontage_m: 15, depth_m: 30 }
+      - { t: "1195-07-19T13:15", at: [-4.0075, 38.9545], state: moving, facing: 30, frontage_m: 15, depth_m: 30, note: "In at one gate of Alarcos and out at another (Rawd al-Qirtas)." }
+      - { t: "1195-07-19T13:35", at: [-4.0040, 38.9630], state: moving, facing: 50, frontage_m: 15, depth_m: 30 }
+      - { t: "1195-07-19T14:10", at: [-3.9780, 38.9770], state: moving, facing: 45, frontage_m: 15, depth_m: 30 }
+      - { t: "1195-07-19T16:00", at: [-3.8800, 39.0800], state: gone }
+  - id: townsmen
+    side: castile
+    name: "Militias of the towns, on foot"
+    short: "Militias"
+    type: infantry
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9950, 38.9530], state: moving, facing: 180, frontage_m: 500, depth_m: 80 }
+      - { t: "1195-07-18T06:00", at: [-3.9950, 38.9465], state: formed, facing: 180, frontage_m: 700, depth_m: 80 }
+      - { t: "1195-07-18T13:40", at: [-3.9950, 38.9465], state: moving, facing: 0, frontage_m: 300, depth_m: 200 }
+      - { t: "1195-07-18T14:40", at: [-3.9960, 38.9525], state: formed, facing: 180, frontage_m: 500, depth_m: 80 }
+      - { t: "1195-07-19T07:20", at: [-3.9960, 38.9525], state: moving, facing: 180, frontage_m: 500, depth_m: 80 }
+      - { t: "1195-07-19T08:00", at: [-3.9950, 38.9505], state: formed, facing: 180, frontage_m: 700, depth_m: 80 }
+      - { t: "1195-07-19T11:20", at: [-3.9950, 38.9505], state: moving, facing: 190, frontage_m: 700, depth_m: 80 }
+      - { t: "1195-07-19T11:50", at: [-3.9970, 38.9475], state: engaged, facing: 190, frontage_m: 600, depth_m: 80 }
+      - { t: "1195-07-19T12:55", at: [-3.9970, 38.9475], state: routed, facing: 340, frontage_m: 500, depth_m: 200 }
+      - { t: "1195-07-19T14:10", at: [-3.9900, 38.9640], state: gone }
+  - id: christian-camp
+    side: castile
+    name: "Christian camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1195-07-18T05:00", at: [-4.0040, 38.9560], facing: 180, frontage_m: 350, depth_m: 120 }
+      - { t: "1195-07-19T13:10", at: [-4.0040, 38.9560], facing: 180, frontage_m: 350, depth_m: 120 }
+      - { t: "1195-07-19T13:30", at: [-4.0040, 38.9560], state: destroyed, facing: 180, frontage_m: 350, depth_m: 120, note: "The camp is plundered." }
+      - { t: "1195-07-21T18:00", at: [-4.0040, 38.9560], state: gone }
+  - id: people
+    side: settlers
+    name: "Settlers and families in Alarcos"
+    short: "People"
+    type: crowd
+    strength: 800
+    later: "The town was given up when Ciudad Real was founded near by in 1255. Only a church and ruins are left on the hill."
+    track:
+      - { t: "1195-07-18T05:00", at: [-4.0125, 38.9548], frontage_m: 60, depth_m: 60, note: "The king has only just brought people here to live." }
+      - { t: "1195-07-19T13:00", at: [-4.0125, 38.9548], frontage_m: 60, depth_m: 60 }
+      - { t: "1195-07-19T13:30", at: [-4.0140, 38.9554], frontage_m: 40, depth_m: 40, note: "Men, women and children crowd into the castle." }
+      - { t: "1195-07-20T15:00", at: [-4.0140, 38.9554], frontage_m: 40, depth_m: 40 }
+      - { t: "1195-07-20T16:10", at: [-4.0140, 38.9554], state: moving, frontage_m: 20, depth_m: 200 }
+      - { t: "1195-07-20T17:40", at: [-4.0060, 38.9635], state: moving, frontage_m: 20, depth_m: 200 }
+      - { t: "1195-07-20T20:00", at: [-3.9780, 38.9775], state: gone }
+  - id: camp-almohad
+    side: almohads
+    name: "Almohad camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9900, 38.9130], facing: 340, frontage_m: 600, depth_m: 400, note: "On 18 July they rest here, and let the Christians stand in the sun." }
+      - { t: "1195-07-23T18:00", at: [-3.9900, 38.9130], facing: 340, frontage_m: 600, depth_m: 400 }
+  - id: volunteers
+    side: almohads
+    name: "Volunteers for the faith"
+    short: "Volunteers"
+    type: infantry
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9930, 38.9160], state: formed, facing: 340, frontage_m: 500, depth_m: 100 }
+      - { t: "1195-07-19T02:30", at: [-3.9930, 38.9160], state: moving, facing: 340, frontage_m: 200, depth_m: 300, note: "They leave before dawn, each people behind its own flag." }
+      - { t: "1195-07-19T06:30", at: [-4.0050, 38.9447], state: formed, facing: 0, frontage_m: 1000, depth_m: 60 }
+      - { t: "1195-07-19T09:15", at: [-4.0050, 38.9447], state: engaged, facing: 0, frontage_m: 1000, depth_m: 60 }
+      - { t: "1195-07-19T10:15", at: [-4.0050, 38.9440], state: engaged, facing: 0, frontage_m: 800, depth_m: 80 }
+      - { t: "1195-07-19T10:45", at: [-4.0050, 38.9440], state: disabled, facing: 0, frontage_m: 700, depth_m: 80, note: "Many of these men are not soldiers. The charges break them." }
+      - { t: "1195-07-20T18:00", at: [-4.0050, 38.9440], state: gone }
+  - id: archers
+    side: almohads
+    name: "Archers and crossbowmen, with the Ghuzz"
+    short: "Archers"
+    type: infantry
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9960, 38.9150], state: formed, facing: 340, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-19T02:30", at: [-3.9960, 38.9150], state: moving, facing: 340, frontage_m: 100, depth_m: 300 }
+      - { t: "1195-07-19T06:30", at: [-4.0130, 38.9450], state: formed, facing: 10, frontage_m: 500, depth_m: 60, note: "The Ghuzz are Turkish horse archers who have come by way of Egypt." }
+      - { t: "1195-07-19T09:15", at: [-4.0130, 38.9450], state: engaged, facing: 30, frontage_m: 500, depth_m: 60 }
+      - { t: "1195-07-19T11:30", at: [-4.0100, 38.9465], state: engaged, facing: 70, frontage_m: 500, depth_m: 60 }
+      - { t: "1195-07-19T13:00", at: [-4.0100, 38.9500], state: engaged, facing: 330, frontage_m: 500, depth_m: 60 }
+      - { t: "1195-07-19T14:00", at: [-4.0130, 38.9512], state: engaged, facing: 340, frontage_m: 500, depth_m: 60 }
+      - { t: "1195-07-20T12:00", at: [-4.0130, 38.9512], state: formed, facing: 340, frontage_m: 500, depth_m: 60 }
+      - { t: "1195-07-23T18:00", at: [-4.0130, 38.9512], state: formed, facing: 340, frontage_m: 500, depth_m: 60 }
+  - id: hintata
+    side: almohads
+    name: "Hintata under Abu Yahya, with the caliph's banner"
+    short: "Hintata"
+    type: cavalry
+    commander: abu-yahya
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9880, 38.9155], state: formed, facing: 340, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-19T02:30", at: [-3.9880, 38.9155], state: moving, facing: 340, frontage_m: 100, depth_m: 300 }
+      - { t: "1195-07-19T06:30", at: [-4.0045, 38.9430], state: formed, facing: 0, frontage_m: 700, depth_m: 100 }
+      - { t: "1195-07-19T10:50", at: [-4.0045, 38.9430], state: engaged, facing: 0, frontage_m: 700, depth_m: 100 }
+      - { t: "1195-07-19T11:30", at: [-4.0045, 38.9420], state: disabled, facing: 0, frontage_m: 600, depth_m: 120, note: "The centre suffers most." }
+      - { t: "1195-07-19T18:00", at: [-4.0045, 38.9420], state: formed, facing: 0, frontage_m: 300, depth_m: 80 }
+      - { t: "1195-07-20T12:00", at: [-3.9920, 38.9150], state: formed, facing: 340, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-23T18:00", at: [-3.9920, 38.9150], state: formed, facing: 340, frontage_m: 300, depth_m: 100 }
+  - id: andalusians
+    side: almohads
+    name: "Andalusians under Ibn Sanadid"
+    short: "Andalusians"
+    type: cavalry
+    commander: ibn-sanadid
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9850, 38.9145], state: formed, facing: 340, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-19T02:30", at: [-3.9850, 38.9145], state: moving, facing: 340, frontage_m: 100, depth_m: 300 }
+      - { t: "1195-07-19T06:30", at: [-3.9930, 38.9432], state: formed, facing: 0, frontage_m: 600, depth_m: 100 }
+      - { t: "1195-07-19T11:00", at: [-3.9930, 38.9432], state: engaged, facing: 310, frontage_m: 600, depth_m: 100 }
+      - { t: "1195-07-19T11:50", at: [-3.9950, 38.9455], state: engaged, facing: 290, frontage_m: 600, depth_m: 100 }
+      - { t: "1195-07-19T12:55", at: [-3.9960, 38.9470], state: moving, facing: 340, frontage_m: 500, depth_m: 100 }
+      - { t: "1195-07-19T13:40", at: [-3.9960, 38.9540], state: engaged, facing: 290, frontage_m: 400, depth_m: 100 }
+      - { t: "1195-07-19T19:00", at: [-3.9960, 38.9540], state: formed, facing: 290, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-20T12:00", at: [-3.9880, 38.9140], state: formed, facing: 340, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-23T18:00", at: [-3.9880, 38.9140], state: formed, facing: 340, frontage_m: 300, depth_m: 100 }
+  - id: tribes
+    side: almohads
+    name: "Arabs, Zenata and Masmuda"
+    short: "Tribes"
+    type: cavalry
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9930, 38.9120], state: formed, facing: 340, frontage_m: 400, depth_m: 100 }
+      - { t: "1195-07-19T02:30", at: [-3.9930, 38.9120], state: moving, facing: 340, frontage_m: 100, depth_m: 400 }
+      - { t: "1195-07-19T06:30", at: [-4.0135, 38.9428], state: formed, facing: 0, frontage_m: 700, depth_m: 100 }
+      - { t: "1195-07-19T11:00", at: [-4.0135, 38.9428], state: moving, facing: 20, frontage_m: 600, depth_m: 100 }
+      - { t: "1195-07-19T11:30", at: [-4.0110, 38.9475], state: engaged, facing: 90, frontage_m: 600, depth_m: 100, note: "They ride round the Christians from the west, while the Andalusians close in from the east." }
+      - { t: "1195-07-19T12:55", at: [-4.0090, 38.9490], state: moving, facing: 0, frontage_m: 500, depth_m: 100 }
+      - { t: "1195-07-19T13:40", at: [-4.0040, 38.9545], state: engaged, facing: 280, frontage_m: 400, depth_m: 100 }
+      - { t: "1195-07-19T19:00", at: [-4.0040, 38.9545], state: formed, facing: 280, frontage_m: 300, depth_m: 100 }
+      - { t: "1195-07-20T12:00", at: [-3.9950, 38.9110], state: formed, facing: 340, frontage_m: 400, depth_m: 100 }
+      - { t: "1195-07-23T18:00", at: [-3.9950, 38.9110], state: formed, facing: 340, frontage_m: 400, depth_m: 100 }
+  - id: caliph-guard
+    side: almohads
+    name: "The caliph with Almohads and Black guards"
+    short: "The caliph"
+    type: cavalry
+    commander: caliph
+    track:
+      - { t: "1195-07-18T05:00", at: [-3.9900, 38.9110], state: formed, facing: 340, frontage_m: 300, depth_m: 150 }
+      - { t: "1195-07-19T02:30", at: [-3.9900, 38.9110], state: moving, facing: 340, frontage_m: 100, depth_m: 400 }
+      - { t: "1195-07-19T06:30", at: [-4.0045, 38.9375], state: formed, facing: 0, frontage_m: 600, depth_m: 150, note: "They stand behind the hillock, where the Christians cannot see them." }
+      - { t: "1195-07-19T11:25", at: [-4.0045, 38.9375], state: moving, facing: 340, frontage_m: 600, depth_m: 150 }
+      - { t: "1195-07-19T11:55", at: [-4.0065, 38.9435], state: engaged, facing: 10, frontage_m: 800, depth_m: 150 }
+      - { t: "1195-07-19T12:55", at: [-4.0055, 38.9475], state: engaged, facing: 10, frontage_m: 800, depth_m: 150 }
+      - { t: "1195-07-19T13:40", at: [-4.0090, 38.9512], state: engaged, facing: 340, frontage_m: 700, depth_m: 120 }
+      - { t: "1195-07-19T19:00", at: [-4.0090, 38.9512], state: formed, facing: 340, frontage_m: 400, depth_m: 120 }
+      - { t: "1195-07-20T18:00", at: [-4.0090, 38.9512], state: moving, facing: 160, frontage_m: 100, depth_m: 400 }
+      - { t: "1195-07-20T20:00", at: [-3.9900, 38.9110], state: formed, facing: 340, frontage_m: 300, depth_m: 150 }
+      - { t: "1195-07-23T18:00", at: [-3.9900, 38.9110], state: formed, facing: 340, frontage_m: 300, depth_m: 150 }
+  - id: fire-gates
+    side: almohads
+    name: "The gates burn"
+    type: fire
+    track:
+      - { t: "1195-07-19T14:00", at: [-4.0092, 38.9527], frontage_m: 20, depth_m: 20 }
+      - { t: "1195-07-19T20:00", at: [-4.0092, 38.9527], state: destroyed, frontage_m: 30, depth_m: 30 }
+  - id: captives
+    side: castile
+    name: "Prisoners"
+    short: "Prisoners"
+    type: crowd
+    strength: 600
+    track:
+      - { t: "1195-07-19T14:30", at: [-4.0010, 38.9440], state: captured, frontage_m: 60, depth_m: 40 }
+      - { t: "1195-07-19T18:00", at: [-4.0010, 38.9440], state: moving, frontage_m: 30, depth_m: 120 }
+      - { t: "1195-07-19T20:30", at: [-3.9860, 38.9120], state: captured, frontage_m: 80, depth_m: 60 }
+      - { t: "1195-07-23T18:00", at: [-3.9860, 38.9120], state: captured, frontage_m: 80, depth_m: 60 }
+people:
+  - id: alfonso
+    name: "Alfonso VIII"
+    commander: alfonso-viii
+    role: "King of Castile, 39 years old."
+    side: castile
+    mounted: true
+    track:
+      - { t: "1195-07-18T05:00", with: king }
+      - { t: "1195-07-19T12:54", with: king }
+      - { t: "1195-07-19T12:59", with: flight }
+      - { t: "1195-07-19T15:50", with: flight }
+    events:
+      - { t: "1195-07-19T12:40", kind: action, text: "He would rather die here than leave. His men drag him away against his will (Latin Chronicle)." }
+    later: "He made a truce two years later. In 1212 he defeated the caliph's son at Las Navas de Tolosa."
+  - id: diego
+    name: "Diego López de Haro"
+    role: "Lord of Biscay. He carries the king's banner."
+    side: castile
+    mounted: true
+    track:
+      - { t: "1195-07-18T05:00", with: heavy }
+      - { t: "1195-07-19T12:50", with: heavy }
+      - { t: "1195-07-19T13:10", with: diegos-men }
+      - { t: "1195-07-20T19:30", with: diegos-men }
+    later: "He led the first line at Las Navas de Tolosa in 1212."
+  - id: caliph
+    name: "Yaqub al-Mansur"
+    role: "Caliph of the Almohads, ruler of Morocco, Tunis and the Muslim part of Spain. His full name is Abu Yusuf Yaqub."
+    side: almohads
+    mounted: true
+    track:
+      - { t: "1195-07-18T05:00", with: caliph-guard }
+      - { t: "1195-07-23T18:00", with: caliph-guard }
+    events:
+      - { t: "1195-07-19T11:25", kind: action, text: "He walks alone between the lines to give his men heart (Ibn Idhari)." }
+    later: "He died in 1199. The great minaret in Seville that he finished is the Giralda, the bell tower of today's cathedral."
+  - id: abu-yahya
+    name: "Abu Yahya ibn Abi Hafs"
+    role: "The caliph's vizier. Today he commands in front, under the caliph's own banner, so that the enemy takes him for the caliph."
+    side: almohads
+    mounted: true
+    track:
+      - { t: "1195-07-18T05:00", with: hintata }
+      - { t: "1195-07-19T11:15", with: hintata }
+    events:
+      - { t: "1195-07-19T11:15", kind: killed, text: "He falls under the banner." }
+  - id: ibn-sanadid
+    name: "Ibn Sanadid"
+    role: "Commander of the Andalusians. He knows how Christians fight, and gives the caliph the plan (Rawd al-Qirtas)."
+    side: almohads
+    mounted: true
+    track:
+      - { t: "1195-07-18T05:00", with: andalusians }
+      - { t: "1195-07-23T18:00", with: andalusians }
+  - id: pedro
+    name: "Pedro Fernández de Castro"
+    role: "A Castilian noble who has fallen out with his king and rides with the caliph."
+    side: almohads
+    mounted: true
+    track:
+      - { t: "1195-07-18T05:00", with: andalusians }
+      - { t: "1195-07-20T09:00", with: andalusians }
+      - { t: "1195-07-20T10:30", at: [-4.0100, 38.9515] }
+      - { t: "1195-07-20T16:00", at: [-4.0100, 38.9515] }
+      - { t: "1195-07-20T18:00", with: andalusians }
+      - { t: "1195-07-23T18:00", with: andalusians }
+    events:
+      - { t: "1195-07-20T10:30", kind: action, text: "He speaks for the caliph with the men in the castle, who know him." }
+moments:
+  - t: "1195-07-18T05:30"
+    title: "A town that is not finished"
+    body:
+      - "Alfonso VIII of Castile is building a new town here, above the only good crossing of the Guadiana for a long way. The wall is three metres thick, but it has gaps. The people he has settled in it have hardly arrived."
+      - "Last year he sent the archbishop of Toledo to burn and plunder the country as far as Seville. Now the Almohad caliph Yaqub al-Mansur has come over from Morocco to answer. The king of León is on the way with help. Wise men tell Alfonso to wait for him. He will not (Latin Chronicle)."
+    facts: [["Almohad army", "perhaps 20,000 to 30,000"], ["Castilian heavy horse", "2,000 to 3,000"]]
+    doubt: "Both numbers are modern guesses. The Rawd al-Qirtas has 7,000 to 8,000 iron-clad horsemen in the first charge alone."
+  - t: "1195-07-18T11:00"
+    title: "Waiting in the sun"
+    body:
+      - "On Tuesday the Castilians ride out at dawn, armed for battle. Nobody comes. They stand in their iron until past midday, with the July sun on them and little to drink. Then they go back up to the camp, worn out."
+      - "The caliph's men are resting in their tents. He has meant it so, says the Latin Chronicle."
+    view: { center: [-4.000, 38.934], size_km: [6.5, 5.2] }
+  - t: "1195-07-18T17:00"
+    title: "The caliph asks for advice"
+    body:
+      - "The caliph asks each people in his army what to do, and the Andalusians last. They have fought Christians all their lives. Their commander Ibn Sanadid says: send the others ahead under your banner. Keep your best men and the Black guards out of sight. When the Christians are tired, come (Rawd al-Qirtas)."
+      - "The caliph prays all night and dozes off. He dreams of a rider on a white horse who comes down from the sky with a green banner and promises him victory."
+    doubt: "The Rawd was written more than a hundred years later, and puts the council a few days before the battle. The guide to the site has it on this day."
+    view: { center: [-3.992, 38.916], size_km: [4, 3.2] }
+  - t: "1195-07-19T06:30"
+    title: "Two arrow shots away"
+    body:
+      - "In the night the caliph's army has got up and marched. When it grows light it stands on the very field where the Castilians waited yesterday, \"two arrow shots away or nearer\" (Ibn Idhari). In front are volunteers, archers and Turkish horsemen, behind them the Hintata, a people of the Atlas mountains, with the caliph's white banner. Andalusians stand on the right, Arabs and Berbers on the left."
+      - "In the Christian camp there is confusion. Men run for their arms and come down in haste and out of order (Latin Chronicle)."
+    view: { center: [-4.004, 38.946], size_km: [5, 4] }
+  - t: "1195-07-19T09:05"
+    title: "The charge"
+    body:
+      - "The heavy horse comes down the slope, with knights of the orders of Calatrava and Santiago and the archbishop's men. Horses and riders are covered in iron. The volunteers cannot stop them. Many are run down."
+      - "The knights turn, climb back, and charge again. \"Close your ranks, and let nobody leave his place\", the vizier Abu Yahya calls to his men (Rawd al-Qirtas)."
+    view: { center: [-4.005, 38.946], size_km: [3.2, 2.6] }
+  - t: "1195-07-19T11:05"
+    title: "Under the caliph's banner"
+    body:
+      - "The third charge breaks into the centre and reaches the white banner. The knights think that the caliph is there. It is his vizier, and they kill him and many of the Hintata round him."
+      - "They have gone a long way in, their horses are tired, and it is getting hot. From both sides riders close behind them."
+    view: { center: [-4.004, 38.9455], size_km: [3.2, 2.5] }
+  - t: "1195-07-19T11:55"
+    title: "Arrows and drums"
+    body:
+      - "Arabs and Berbers ride in from the west and Andalusians from the east. \"An endless number of arrows flies through the air\", writes the Latin Chronicle, and shot without aim they still wound. Then the caliph comes out from behind the hillock with his drums beating. The king hears it on his right, and the ground shakes (Rawd al-Qirtas)."
+    doubt: "Al-Himyari heard another story. The Christians were carrying captured flags in front of them, and some tribes ran to their brothers' flags and won the battle by chance."
+    view: { center: [-4.005, 38.945], size_km: [3, 2.4] }
+  - t: "1195-07-19T12:55"
+    title: "The king is led away"
+    body:
+      - "Alfonso rides into the middle of the fight. His men see that it is lost and beg him to go. He does not listen, and they take him out of the battle nearly by force. All of Spain is in danger if he dies, they think (Latin Chronicle)."
+      - "He rides to Toledo with about twenty men and stops for nothing. The chronicle says that he came there grieving, with few soldiers."
+    view: { center: [-4.002, 38.953], size_km: [4, 3.2] }
+  - t: "1195-07-19T14:15"
+    title: "Shut in"
+    body:
+      - "Those who run are hunted up the hill. The gates of Alarcos burn, and soldiers take weapons, animals, women and children (Rawd al-Qirtas). Diego López de Haro has got into the castle with what is left of the army and with the people of the town. There are 5,000 of them, young and old, men and women, says Ibn Idhari."
+    doubt: "The castle is far too small for 5,000. The archaeologists think that they held parts of the town as well."
+    view: { center: [-4.011, 38.954], size_km: [1.8, 1.5] }
+  - t: "1195-07-20T11:00"
+    title: "Exchanged"
+    body:
+      - "The next day there are talks. Pedro Fernández de Castro does the speaking for the caliph. He is a Castilian, an enemy of his own king, and he knows the men inside. The caliph agrees that all may leave, if as many Muslims held captive by the Christians go free. He wanted those people back, writes Ibn Idhari."
+      - "Diego López rides after the king. He has to leave hostages behind."
+    doubt: "What became of the hostages is not clear. A modern account has twelve knights beheaded because nobody paid for them. We have not found where that comes from."
+    view: { center: [-4.011, 38.954], size_km: [1.8, 1.5] }
+  - t: "1195-07-21T09:00"
+    title: "The trench"
+    body:
+      - "The dead lie in the July heat, and vultures come. South of the town is a deep open trench, dug for a wall that nobody will build now. People and horses are thrown in together, and lime and stones on top."
+      - "Archaeologists opened it eight hundred years later. Most of the people were young men, some only boys, and there were women too. One had an arrowhead in the spine. With them lay horseshoes, water flasks, dice and a flute, and bones of horses, a dromedary, dogs and cats. Most are thought to be Christians, but nobody can be sure."
+    facts: [["People studied, guide of 2007", "154"], ["People at least, a later study", "34"], ["Christian dead, Ibn Idhari", "30,000"], ["Muslim dead, Ibn Idhari", "500"]]
+    doubt: "The two studies count in different ways or different parts of the trench. The chroniclers' numbers are much too high. Ibn al-Athir even has 146,000 Christians and 24,000 Muslims. On what day the trench was filled is not known."
+    view: { center: [-4.0095, 38.9530], size_km: [1.3, 1.05] }
+  - t: "1195-07-23T09:00"
+    title: "What came of it"
+    body:
+      - "One castle after the other falls, among them Calatrava, and its church becomes a mosque. The caliph frees the prisoners without ransom, 24,000 of them, and his own people call it the worst mistake a ruler can make (Rawd al-Qirtas). Al-Himyari tells it otherwise. In his book prisoners from Alarcos are put to work on the great mosque in Salé."
+      - "In Castile people look for a reason. A hundred years later they tell that God punished the king because he had loved a Jewish woman of Toledo for seven years. Nothing shows that it is true, but plays and novels have been written about it. Seventeen years after Alarcos he meets the caliph's son, Muhammad al-Nasir, at Las Navas de Tolosa."
+    view: { center: [-4.000, 38.932], size_km: [8, 6.4] }
+notes:
+  - "Christian accounts: the Latin Chronicle of the Kings of Castile, by somebody close to the court about forty years later, and the archbishop Rodrigo Jiménez de Rada, who says little but that the king wanted to die there."
+  - "Muslim accounts: Ibn Idhari, which we know from the passage in the guide to the site; al-Marrakushi, who wrote in 1224; al-Himyari; and the Rawd al-Qirtas from 14th-century Fez, with the letters, the dream and the speeches. Two pages of it are missing in the copy we read, those with the death of the vizier."
+  - "The place is certain. The lines of the armies, their widths and ways, the caliph's camp and most hours are estimates. Ibn Idhari has the battle last from the middle of the morning until the sun went down in the sky, al-Himyari from early morning until noon."
+  - "Dates are in the Julian calendar. The Muslim writers give Wednesday 9 Shaban 591, which is 19 July 1195. Rodrigo gives 18 July, and many Spanish books follow him. The Latin Chronicle explains both: on the 18th the Christians stood in the field alone."
+sources:
+  - { title: "Alarcos. Guía del parque arqueológico, Junta de Comunidades de Castilla-La Mancha, with passages from the Latin Chronicle and Ibn Idhari", url: "https://cultura.castillalamancha.es/sites/default/files/pdf/patrimonio/Alarcos/GuiaAlarcos.pdf" }
+  - { title: "La fosa de despojos de la batalla de Alarcos, Portal de Cultura de Castilla-La Mancha, 2021", url: "https://cultura.castillalamancha.es/culturaenredclm/la-fosa-de-despojos-de-la-batalla-de-alarcos-19-de-julio-de-1195" }
+  - { title: "Crónica latina de los reyes de Castilla, ed. and trans. L. Charlo Brea (1984), pp. 12-15", url: "https://archive.org/details/cronica-latina-de-los-reyes-de-castilla" }
+  - { title: "Al-Himyari on the battle of Alarcos, De Re Militari", url: "https://deremilitari.org/2013/03/the-battle-of-alarcos-1195/" }
+  - { title: "Roudh el-Kartas (Rawd al-Qirtas), trans. A. Beaumier (1860), pp. 309-322", url: "https://archive.org/details/roudhelkartashis00ibnauoft" }
+  - { title: "Rodrigo Jiménez de Rada, Historia de los hechos de España, trans. J. Fernández Valverde (1989), book VII, chapters 28-30" }
+  - { title: "Wikipedia, Batalla de Alarcos (in Spanish)", url: "https://es.wikipedia.org/wiki/Batalla_de_Alarcos" }

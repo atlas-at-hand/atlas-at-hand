@@ -1,0 +1,353 @@
+id: snapphanar-1676
+name: The farmers of Scania and the Snapphanar
+kind: event
+checked: false
+war: scanian-war
+step: 3
+clock: false
+ways: false
+summary: >-
+  Scania became Swedish in 1658. When the king of Denmark lands in 1676 to take it back, many farmers rise for him. After the battle of
+  Lund they are left between two armies. Both kings make them swear, both armies burn their villages. Those who fight on in the woods are
+  called Snapphanar.
+start: 1676-06-29T06:00
+end: 1679-10-31T12:00
+view: {center: [13.7000, 56.0500], size_km: [190, 130]}
+sides:
+  - {id: farmers, name: Farmers of the borderland, ink: brown}
+  - {id: shooters, name: "Riflemen in Danish service, called Snapphanar", ink: green}
+  - {id: swedes, name: The Swedes, ink: blue, polities: [sweden]}
+  - {id: danes, name: The Danes, ink: red, polities: [denmark]}
+
+places:
+  - {name: Göinge, at: [13.9500, 56.2800], text: "The wooded north of Scania: poor soil, scattered farms, cattle, and smiths who made good guns."}
+  - {name: Loshult, at: [14.1150, 56.4930], text: "A village just south of the old border of the two kingdoms."}
+  - {name: Örkened, at: [14.3200, 56.4000], text: "A parish deep in the woods, with Lönsboda as its largest village."}
+  - {name: Ystad, at: [13.8200, 55.4300]}
+  - {name: Lund, at: [13.1935, 55.7038], text: "The battle of 4 December 1676 is told in a story of its own."}
+
+units:
+  - id: orkened-fire
+    side: swedes
+    name: Örkened burns
+    named: false
+    type: fire
+    track:
+      - {t: 1678-04-22T08:00, at: [14.3200, 56.4000], frontage_m: 6000, depth_m: 5000, state: engaged}
+      - {t: 1678-04-23T20:00, at: [14.3200, 56.4000], frontage_m: 12000, depth_m: 9000, state: engaged}
+      - {t: 1678-04-26T12:00, at: [14.3200, 56.4000], frontage_m: 12000, depth_m: 9000, state: destroyed}
+      - {t: 1678-07-01T12:00, at: [14.3200, 56.4000], state: gone}
+  - id: finja-fire
+    side: swedes
+    name: Finja and Matteröd burn
+    named: false
+    type: fire
+    track:
+      - {t: 1677-02-10T08:00, at: [13.6700, 56.1500], frontage_m: 5000, depth_m: 4000, state: engaged, note: "Swedish soldiers burn two parishes by the lake, and many people there are killed. The day is an estimate."}
+      - {t: 1677-02-14T12:00, at: [13.6700, 56.1500], frontage_m: 5000, depth_m: 4000, state: destroyed}
+      - {t: 1677-04-01T12:00, at: [13.6700, 56.1500], state: gone}
+  - id: lund-fire
+    side: danes
+    name: Lund burns
+    named: false
+    type: fire
+    track:
+      - {t: 1678-08-15T12:00, at: [13.1935, 55.7038], frontage_m: 3000, depth_m: 3000, state: engaged, note: "About one house in four burns down. The day is an estimate."}
+      - {t: 1678-08-25T12:00, at: [13.1935, 55.7038], frontage_m: 3000, depth_m: 3000, state: destroyed}
+      - {t: 1678-12-01T12:00, at: [13.1935, 55.7038], state: gone}
+  - id: ystad-fire
+    side: danes
+    name: Ystad burns
+    named: false
+    type: fire
+    track:
+      - {t: 1678-08-15T12:00, at: [13.8200, 55.4300], frontage_m: 3000, depth_m: 3000, state: engaged}
+      - {t: 1678-08-25T12:00, at: [13.8200, 55.4300], frontage_m: 3000, depth_m: 3000, state: destroyed}
+      - {t: 1678-12-01T12:00, at: [13.8200, 55.4300], state: gone}
+
+  - id: landing
+    side: danes
+    name: The Danish army
+    type: infantry
+    strength: 14000
+    commander: christian
+    track:
+      - {t: 1676-06-29T06:00, at: [12.7350, 55.9930], facing: 60, frontage_m: 3000, depth_m: 2000, note: "It lands by the fishing village of Råå."}
+      - {t: 1676-07-10T12:00, at: [12.8400, 55.8800], facing: 60, frontage_m: 3500, depth_m: 2500, state: formed}
+      - {t: 1676-08-01T12:00, at: [12.8400, 55.8800], facing: 60, frontage_m: 3500, depth_m: 2500, state: moving}
+      - {t: 1676-08-15T12:00, at: [14.1500, 56.0300], facing: 60, frontage_m: 3500, depth_m: 2500, state: formed, note: "Kristianstad falls."}
+      - {t: 1676-09-10T12:00, at: [14.1500, 56.0300], facing: 60, frontage_m: 3500, depth_m: 2500, state: moving}
+      - {t: 1676-11-10T12:00, at: [13.2370, 55.7590], facing: 340, frontage_m: 3500, depth_m: 2500, state: formed}
+      - {t: 1676-12-04T10:00, at: [13.2370, 55.7590], facing: 340, frontage_m: 3500, depth_m: 2500, state: engaged}
+      - {t: 1676-12-05T12:00, at: [12.8400, 55.8750], facing: 90, frontage_m: 2500, depth_m: 2000, state: routed, note: "After the battle of Lund 4,000 to 5,000 men are left."}
+      - {t: 1676-12-20T12:00, at: [12.8400, 55.8750], state: gone}
+  - id: retreat
+    side: danes
+    name: The Danish army in retreat
+    type: infantry
+    track:
+      - {t: 1678-08-06T12:00, at: [13.9000, 55.9500], facing: 270, frontage_m: 3000, depth_m: 2500, state: moving, note: "Kristianstad has surrendered to the Swedes on 4 August. The Danes go back to the coast and burn what the enemy could use."}
+      - {t: 1678-08-24T12:00, at: [12.9500, 56.0200], facing: 90, frontage_m: 3000, depth_m: 2500, state: formed}
+      - {t: 1678-10-15T12:00, at: [12.9500, 56.0200], state: gone}
+  - id: swedish-army
+    side: swedes
+    name: The army of Charles XI
+    type: cavalry
+    commander: karl
+    track:
+      - {t: 1676-10-25T08:00, at: [13.5960, 56.4610], facing: 200, frontage_m: 2500, depth_m: 4000, state: moving, note: "They have brought no food."}
+      - {t: 1676-10-27T12:00, at: [13.4700, 56.3750], facing: 200, frontage_m: 2500, depth_m: 4000, state: moving, note: "In Fagerhult soldiers fight each other over the farmers’ cattle."}
+      - {t: 1676-11-11T12:00, at: [13.1955, 55.7985], facing: 200, frontage_m: 3000, depth_m: 2500, state: formed}
+      - {t: 1676-12-04T10:00, at: [13.1955, 55.7400], facing: 200, frontage_m: 3000, depth_m: 2500, state: engaged}
+      - {t: 1676-12-20T12:00, at: [13.1935, 55.7100], frontage_m: 3000, depth_m: 2500, state: formed}
+      - {t: 1677-01-20T12:00, at: [13.1935, 55.7100], state: gone}
+  - id: convoy
+    side: swedes
+    name: The war chest
+    type: baggage
+    track:
+      - {t: 1676-07-20T12:00, at: [14.0000, 56.3700], facing: 30, frontage_m: 200, depth_m: 3000, state: moving, note: "Some 250 wagons by most accounts, perhaps fewer. Copper money weighs a lot."}
+      - {t: 1676-07-24T04:00, at: [14.1150, 56.4930], facing: 30, frontage_m: 600, depth_m: 1500, state: captured, note: "Most of the wagons are taken in Loshult."}
+      - {t: 1676-07-25T12:00, at: [14.1390, 56.5520], facing: 30, frontage_m: 300, depth_m: 600, state: captured, note: "The few that get over the border are robbed again, by Swedish farmers of Småland."}
+      - {t: 1676-07-30T12:00, at: [14.1390, 56.5520], state: gone}
+  - id: osby
+    side: farmers
+    name: Farmers of Göinge
+    type: crowd
+    track:
+      - {t: 1676-07-09T10:00, at: [13.9940, 56.3810], frontage_m: 900, depth_m: 600, note: "They meet on the church hill of Osby."}
+      - {t: 1676-07-22T12:00, at: [13.9940, 56.3810], frontage_m: 900, depth_m: 600, state: moving}
+      - {t: 1676-07-24T04:00, at: [14.1050, 56.4850], frontage_m: 1500, depth_m: 900, state: engaged}
+      - {t: 1676-07-28T12:00, at: [14.0000, 56.3850], frontage_m: 900, depth_m: 600, state: formed}
+      - {t: 1676-08-20T12:00, at: [14.0800, 56.4600], frontage_m: 6000, depth_m: 1500, state: formed, note: "They guard the border: break bridges, dig up fords and block the roads."}
+      - {t: 1676-10-27T12:00, at: [14.0800, 56.4600], frontage_m: 6000, depth_m: 1500, state: engaged}
+      - {t: 1676-12-10T12:00, at: [14.0000, 56.3850], frontage_m: 900, depth_m: 600, state: formed, note: "After Lund most go home and keep quiet."}
+      - {t: 1677-03-20T12:00, at: [14.0000, 56.3850], state: gone}
+  - id: oath-takers
+    side: farmers
+    name: Farmers called to the vicarage
+    type: crowd
+    track:
+      - {t: 1677-01-05T10:00, at: [13.6000, 55.7500], frontage_m: 900, depth_m: 600, note: "In parish after parish the men have to put their names or marks under an oath to the king of Sweden."}
+      - {t: 1677-03-05T10:00, at: [14.4500, 56.1500], frontage_m: 900, depth_m: 600}
+      - {t: 1677-03-07T23:00, at: [14.8300, 56.2000], frontage_m: 1200, depth_m: 600, state: engaged, note: "Some 600 to 700 farmers of Blekinge would rather fight, with Danish dragoons at their side. It is the last army of farmers in this war."}
+      - {t: 1677-03-08T12:00, at: [14.7500, 56.2000], frontage_m: 1200, depth_m: 600, state: routed}
+      - {t: 1677-03-20T12:00, at: [14.6000, 56.1800], state: gone}
+  - id: friskyttar
+    side: shooters
+    name: The king’s riflemen
+    type: dragoons
+    commander: hare-aage
+    track:
+      - {t: 1676-12-28T12:00, at: [13.8000, 56.2500], frontage_m: 1500, depth_m: 800, state: formed, note: "Companies of 20 to 160 men on small horses. They have long knives and hunting guns, and get no regular pay."}
+      - {t: 1677-01-28T12:00, at: [13.8000, 56.2500], frontage_m: 1500, depth_m: 800, state: moving}
+      - {t: 1677-02-01T12:00, at: [13.7000, 56.1350], frontage_m: 1500, depth_m: 800, state: engaged, note: "On the ice of the lake Finjasjön they catch a troop of Swedish dragoons. They kill the men who have surrendered and bring in the officers for a reward."}
+      - {t: 1677-06-10T12:00, at: [13.4500, 56.0500], frontage_m: 1500, depth_m: 800, state: engaged}
+      - {t: 1677-11-01T12:00, at: [12.8500, 55.8800], frontage_m: 1200, depth_m: 600, state: formed, note: "In winter the woods are bare and give no cover. Those who can go to Landskrona or over to Denmark."}
+      - {t: 1678-04-01T12:00, at: [13.8500, 56.2800], frontage_m: 1500, depth_m: 800, state: formed}
+      - {t: 1678-08-02T12:00, at: [14.0200, 56.3600], frontage_m: 1500, depth_m: 800, state: engaged, note: "200 of them take a Swedish fort by the bridge of Hönjarum, near Osby."}
+      - {t: 1678-08-20T12:00, at: [13.2500, 55.7500], frontage_m: 1500, depth_m: 800, state: engaged, note: "Now they are ordered to burn the farmers’ corn and hay, and to drive their cattle to the Danish forts."}
+      - {t: 1679-09-20T12:00, at: [12.8400, 55.8800], frontage_m: 900, depth_m: 600, state: formed}
+      - {t: 1679-10-10T12:00, at: [12.6000, 55.6850], frontage_m: 900, depth_m: 600, state: formed, note: "Many flee to Denmark for good. Some of them beg at the church doors."}
+      - {t: 1679-10-31T12:00, at: [12.6000, 55.6850], frontage_m: 900, depth_m: 600}
+  - id: orkened
+    side: farmers
+    name: The people of Örkened
+    type: crowd
+    track:
+      - {t: 1678-04-20T12:00, at: [14.3150, 56.4050], frontage_m: 5000, depth_m: 3000, note: "Somebody warns them in time."}
+      - {t: 1678-04-21T20:00, at: [14.4000, 56.4500], frontage_m: 5000, depth_m: 3000, state: routed, note: "They hide in the woods and live in huts there."}
+      - {t: 1678-05-20T12:00, at: [14.4000, 56.4500], frontage_m: 5000, depth_m: 3000, state: moving}
+      - {t: 1678-06-01T12:00, at: [14.3200, 56.4000], frontage_m: 5000, depth_m: 3000, state: formed}
+      - {t: 1678-09-01T12:00, at: [14.3200, 56.4000], state: gone}
+  - id: burners
+    side: swedes
+    name: Soldiers sent to Örkened
+    type: cavalry
+    track:
+      - {t: 1678-04-20T08:00, at: [14.0780, 56.2540], facing: 40, frontage_m: 900, depth_m: 900, state: formed, note: "They split into three parties."}
+      - {t: 1678-04-21T20:00, at: [14.0780, 56.2540], facing: 40, frontage_m: 900, depth_m: 900, state: moving}
+      - {t: 1678-04-22T10:00, at: [14.2800, 56.3700], facing: 40, frontage_m: 4000, depth_m: 1500, state: engaged}
+      - {t: 1678-04-23T18:00, at: [14.3300, 56.4100], facing: 40, frontage_m: 4000, depth_m: 1500, state: engaged}
+      - {t: 1678-04-26T12:00, at: [14.1000, 56.0400], state: gone}
+
+people:
+  - id: karl
+    name: Charles XI
+    role: King of Sweden, 20 years old in the summer of 1676
+    side: swedes
+    track:
+      - {t: 1676-10-25T08:00, with: swedish-army}
+      - {t: 1677-01-20T12:00, with: swedish-army}
+      - {t: 1678-04-15T12:00, at: [14.1000, 55.9900], note: "His army lies in Scania again. Where he himself is these days is an estimate."}
+      - {t: 1678-05-01T12:00, at: [14.1000, 55.9900]}
+    events:
+      - {t: 1677-01-20T12:00, kind: leaves}
+      - {t: 1678-04-19T12:00, kind: action, text: "He signs the order against Örkened."}
+      - {t: 1678-05-01T12:00, kind: leaves}
+  - id: christian
+    name: Christian V
+    role: King of Denmark and Norway
+    side: danes
+    track:
+      - {t: 1676-06-29T06:00, with: landing}
+      - {t: 1676-12-05T12:00, with: landing}
+    events:
+      - {t: 1676-07-01T12:00, kind: action, text: "He promises to be “a mild ruler and a father of the land”, and asks for an oath."}
+      - {t: 1676-12-06T12:00, kind: leaves, text: "He goes back to Copenhagen."}
+  - id: peder
+    name: Peder Pedersen
+    role: Leader of the farmers of Osby
+    side: farmers
+    track:
+      - {t: 1676-07-09T10:00, with: osby, note: "He calls on the farmers to take up arms for “the just cause of Denmark”."}
+      - {t: 1676-10-27T12:00, with: osby, note: "He leads a guard of 500 farmers on the border."}
+    events:
+      - {t: 1676-10-28T12:00, kind: leaves}
+  - id: povl
+    name: Povl Ennertsen
+    role: Priest of Glimåkra and Örkened
+    side: farmers
+    track:
+      - {t: 1676-10-30T12:00, at: [14.1300, 56.3000], note: "He tells his parish to be loyal to Sweden."}
+      - {t: 1676-11-08T12:00, at: [14.1300, 56.3000]}
+      - {t: 1676-11-10T12:00, at: [14.1570, 56.0300]}
+    events:
+      - {t: 1676-11-09T12:00, kind: captured, text: "His own parishioners arrest him and take him to the Danes in Kristianstad. The day is an estimate."}
+      - {t: 1676-11-20T12:00, kind: leaves}
+  - id: gyllenstierna
+    name: Johan Gyllenstierna
+    role: The king’s closest adviser
+    side: swedes
+    track:
+      - {t: 1677-01-02T12:00, at: [13.2000, 55.7060], note: "From New Year on he travels from parish to parish and has the farmers sign."}
+      - {t: 1677-01-05T10:00, at: [13.6050, 55.7520]}
+      - {t: 1677-02-22T12:00, at: [16.0400, 56.2560], note: "Kristianopel surrenders to him. The farmers among the defenders are put to death, against the terms."}
+      - {t: 1677-03-09T12:00, at: [14.8610, 56.1700]}
+      - {t: 1677-03-20T12:00, at: [14.8610, 56.1700]}
+    events:
+      - {t: 1677-03-20T12:00, kind: leaves}
+    later: "As governor-general after the war he began to make the provinces Swedish. He died in 1680."
+  - id: hare-aage
+    name: Aage Monsen Harlöv, “Hare-Aage”
+    role: Captain of riflemen from western Göinge
+    side: shooters
+    track:
+      - {t: 1676-12-28T12:00, with: friskyttar}
+      - {t: 1678-08-02T12:00, with: friskyttar, note: "He and Niels Andersen take the fort by Hönjarum."}
+      - {t: 1678-09-01T12:00, with: friskyttar}
+    events:
+      - {t: 1677-11-01T12:00, kind: action, text: "He writes to the king of Denmark that his men are outlaws and that nobody dares to house them. Their wives and children live in the greatest misery. The date is an estimate."}
+      - {t: 1678-09-01T12:00, kind: leaves}
+  - id: skytte
+    name: Nils Skytte
+    role: A Swedish officer who keeps a diary
+    side: swedes
+    track:
+      - {t: 1678-04-20T08:00, with: burners}
+      - {t: 1678-04-23T18:00, with: burners, note: "He writes down the names of the farms that he has burned."}
+    events:
+      - {t: 1678-04-26T10:00, kind: leaves}
+
+moments:
+  - t: 1676-06-29T08:00
+    title: The old king’s son
+    view: {center: [12.9500, 55.9800], size_km: [90, 60]}
+    body:
+      - "On 29 June 1676 a Danish army lands south of Helsingborg. Eighteen years ago Denmark had to give Scania to Sweden. Now Christian V, the son of the king who lost it, wants it back."
+      - "The envoy of Brandenburg writes that people weep for joy. Farmers bring food without being asked. The noblemen wait and see. The king demands an oath from everyone. They had sworn one to the king of Sweden before."
+    facts:
+      - [Calendar, "Dates are ten days behind today’s"]
+    doubt: "The reports of joy come from Denmark and its allies, and they were meant to be read."
+  - t: 1676-07-09T11:00
+    title: On the church hill
+    view: {center: [13.9800, 56.3500], size_km: [90, 60]}
+    body:
+      - "Ten days later the farmers of Osby meet on the hill by their church, near the border. Before the Swedes left, they threatened to kill men, women and children if the people took up arms. Peder Pedersen, a farmer, calls on them to do it. They send men to the Danes and offer to guard the border."
+      - "Their anger is older than the war. Swedish horsemen had been quartered on their farms for years, and some farmers had been driven out."
+  - t: 1676-07-24T08:00
+    title: The wagons of Loshult
+    view: {center: [14.0900, 56.4500], size_km: [80, 54]}
+    body:
+      - "In the village of Loshult a Swedish transport stops for the night: wagons with the army’s money in barrels, and with the king’s tent. In the morning farmers and a few Danish horsemen fall on it. The guards flee."
+      - "Farmers and soldiers share the loot. A handful of wagons escape over the old border to Älmhult. There Swedish farmers rob them, who want their part too."
+    facts:
+      - [In the wagons, "50,000 riksdaler by one account, at least 28,600 daler by another"]
+    doubt: "The church book of Osby has 24 July. Others give the 23rd or the 25th."
+  - t: 1676-08-25T12:00
+    title: Bridges down
+    view: {center: [14.1500, 56.4000], size_km: [120, 80]}
+    body:
+      - "Through the summer the farmers hold the border with guns, spears and scythes. They pull down bridges and dig up fords. The parishes offer the king of Denmark lists of men, and he raises regiments."
+      - "It is not safe to be a Swede here now. A leader of the farmers in Blekinge writes that they shoot or stab any Swede they meet, burgher or farmer. He has orders to spare people read out in church. The farmers answer that these cannot be the king’s words."
+  - t: 1676-10-27T12:00
+    title: The cattle of Fagerhult
+    view: {center: [13.7500, 56.3000], size_km: [120, 80]}
+    body:
+      - "At the end of October Charles XI comes back with his army, and without food. In Fagerhult his soldiers take the farmers’ cattle, and fight each other for it. Then, writes the priest Sthen Jacobsen, the farmers went mad, took their guns and shot at them. He dates the Snapphanar from that day."
+      - "Farther east another Swedish force burns farm after farm, because farmers have blocked its way. The priest of Örkened preaches loyalty to Sweden. His parish arrests him."
+  - t: 1676-12-12T12:00
+    title: After Lund
+    view: {center: [13.5500, 55.9000], size_km: [120, 80]}
+    body:
+      - "On 4 December the two kings fight outside Lund, and the Swedes win. For the people of Scania it decides more than the peace will. The Danes have promised them freedom and can no longer protect them. At the Swedish service of thanks, a Danish captain reports, the people wept so loudly that nobody could hear the preacher."
+      - "Farmers near Lund have to bury the dead. King Charles offers a pardon to all who did wrong “out of ignorance or force”. Most farmers go home and keep still."
+  - t: 1677-01-06T12:00
+    title: One man in ten
+    view: {center: [13.8000, 55.9000], size_km: [150, 100]}
+    body:
+      - "From New Year on Johan Gyllenstierna, the king’s adviser, travels through Scania. In each parish the men come to the vicarage and sign. They swear loyalty to Sweden and promise to give no help to Snapphanar."
+      - "If one of them breaks the oath, all pay for it: 1,000 riksdaler for each man, and one man in ten, chosen by lot, is to hang. A letter of the king soon makes it one in three. In Örkened half of the men do not come."
+    doubt: "The king’s order of 14 January 1677 has the fine for every man. A later account has it for the parish. How often lots were really drawn is not told here."
+  - t: 1677-02-01T12:00
+    title: What is a Snapphane?
+    view: {center: [13.7000, 56.1500], size_km: [80, 54]}
+    body:
+      - "The Swedes call all who fight them outside the army Snapphanar. It is an old German word for mounted robbers. The men in the woods do not call themselves that. Many serve in companies with captains and rolls, and say that they are the king of Denmark’s riflemen, friskyttar. Others are farmers defending their homes. Some are deserters and thieves, who rob Danes and Swedes alike."
+      - "On 1 February riflemen surround a troop of Swedish dragoons on a frozen lake. They kill those who have surrendered and push them under the ice. Swedish soldiers burn two parishes in revenge."
+      - "The Swedes treat no captured Snapphane as a soldier. Many are put to death slowly and in public, to frighten the rest."
+    facts:
+      - [Riflemen on the Danish rolls, "949 in 17 companies, or about 3,000 in some 45"]
+    doubt: "The two figures come from different writers who counted the rolls in different ways. The first is in a Swedish account, the second in a Danish one."
+  - t: 1677-03-07T12:00
+    title: The last army of farmers
+    view: {center: [14.9000, 56.1500], size_km: [130, 88]}
+    body:
+      - "In Blekinge, farther east, Kristianopel has just surrendered to the Swedes. About 70 farmers from Blekinge and Göinge who had helped to defend it were put to death at once, against the agreement."
+      - "In March 600 to 700 farmers march with Danish dragoons and riflemen to free Karlshamn. In the night they meet the Swedish army on open ground and lose. From now on only small groups fight. In the summer a new Danish army comes and is beaten again, at Landskrona."
+      - "The farmers in the south-east are allowed by the Danes to arrest riflemen who rob them. That too is part of this war."
+  - t: 1678-04-22T10:00
+    title: Örkened
+    view: {center: [14.2500, 56.3700], size_km: [80, 54]}
+    body:
+      - "On 19 April 1678 Charles XI signs an order about the parish of Örkened. Every man who can carry a gun is to be killed, women and children are to be spared, the cattle driven off and all farms burned."
+      - "Lieutenant Nils Skytte notes in his diary where he has been: Kärraboda, Smålatorp, Månstorp, Rumpebo and ten more. He mentions one dead, an old farmer. The others had been warned and sat in the woods. When the soldiers leave, two farms are standing by his count, four by later research."
+      - "For a long time one could read in a Swedish history of 1966 that the Snapphanar had burned the parish."
+    facts:
+      - [The order, "to kill all men between 15 and 60, as Skytte writes"]
+    doubt: "How many died is not certain. Skytte names one, and some accounts say several."
+  - t: 1678-08-20T12:00
+    title: Now the other side burns
+    view: {center: [13.3500, 55.8000], size_km: [130, 88]}
+    body:
+      - "In August Kristianstad falls to the Swedes, and the Danish army goes back to the coast. General Arenstorff wants to leave nothing behind. Lund, Ystad and other towns are set on fire. The riflemen are told to burn the farmers’ corn and drive off their cattle. Near Landskrona the Swedes in their turn burn some ten villages, so that the Danes find no food."
+      - "“Few things have done so much to turn the hearts of the Scanians from Denmark,” wrote the Danish historian Knud Fabricius. By the end of August farmers are telling the Swedes where the Danes are."
+  - t: 1679-10-12T12:00
+    title: Peace, and what was made of it
+    view: {center: [13.1000, 55.9500], size_km: [130, 88]}
+    body:
+      - "The peace is made in France and signed in Lund on 26 September 1679. Scania stays Swedish. Many riflemen flee to Denmark, where some of them end as beggars. In Scania church and school are now to be Swedish. The last man known to be executed as a Snapphane dies in 1700."
+      - "Swedish writers long made robbers of them all. Danish novels made them heroes, in the figure of Svend Poulsen Gønge. When Sweden printed Charles XI on a banknote in 1985, shops in Lönsboda, in Örkened, refused to take it."
+
+notes:
+  - "Told mainly after an article by Mads Kierkegaard on milhist.dk, which takes the side of the riflemen and draws on Knud Fabricius, and after Swedish Wikipedia articles, which draw on Alf Åberg, Sten Skansjö and others. Where they disagree, both are given."
+  - "Nearly all that is written about the farmers was written by others: officers, priests and officials. Only a few of them wrote letters that were kept."
+  - "Places are known by village or parish. Which roads people took is not known, so the map draws none. Groups in the woods were many and small, and one marker stands for all of them."
+  - "Dates are those of the Julian calendar, which both kingdoms used."
+sources:
+  - {title: "Mads Kierkegaard, Snaphaner: Friskytter i Skånelandene, Dansk Militærhistorie", url: "https://milhist.dk/snaphaner-friskytter-i-skanelandene/"}
+  - {title: "Wikipedia (Swedish), Snapphanar", url: "https://sv.wikipedia.org/wiki/Snapphanar"}
+  - {title: "Wikipedia (Swedish), Nedbränningen av Örkeneds socken", url: "https://sv.wikipedia.org/wiki/Nedbr%C3%A4nningen_av_%C3%96rkeneds_socken"}
+  - {title: "Wikipedia (Swedish), Loshultskuppen", url: "https://sv.wikipedia.org/wiki/Loshultskuppen"}
+  - {title: "Wikipedia (Swedish), Skånska kriget", url: "https://sv.wikipedia.org/wiki/Sk%C3%A5nska_kriget"}
+  - {title: "Wikipedia (Swedish), Lund", url: "https://sv.wikipedia.org/wiki/Lund"}

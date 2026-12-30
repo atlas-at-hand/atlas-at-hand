@@ -39,6 +39,8 @@ export interface CommanderEntry {
   /** Years. */
   born: number;
   died: number;
+  /** Which of them are approximate: the birth, the death or both. Releases before January 2027 do not say. */
+  circa?: 's' | 'e' | 'se';
 }
 
 export interface RegionIndex {

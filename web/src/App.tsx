@@ -413,7 +413,7 @@ export function App() {
         // Close to a battlefield its own names count, and the state's would lie right over them.
         names={battlefield && state.camera.height < MIN_VIEW_HEIGHT ? null : second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
-        city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year: second ? year : cityYear, landmark } : null}
+        city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year: second ? year : cityYear, landmark, frozen: !second && happening?.frozen === true } : null}
         waiting={status === 'loading' || ((loading || roadsLoading || shoresLoading || (story !== null && !onPage && war === null) || (played !== null && happening === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}

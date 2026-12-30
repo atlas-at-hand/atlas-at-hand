@@ -44,8 +44,8 @@ GUESSED, BY_RULE = 2.0, round(2 * RULE * CARRIAGEWAY, 1)
 CROSSING = 14
 # Metres a minute that are a run, and that are too slow for a walk.
 RUN, CREEP = 115, 25
-# The same for riders and coaches at a gallop, by the type of their unit.
-GALLOP, MOUNTED = 300, ("cavalry", "dragoons", "baggage")
+# The same for riders and coaches at a gallop, and for tanks, by the type of their unit.
+GALLOP, MOUNTED = 300, ("cavalry", "dragoons", "baggage", "armour")
 # Kilometres of street to a square kilometre around a story's places from which the streets alone lead everywhere.
 STREETS_LEAD = 10
 # What a metre costs beside a metre of open ground: on a known street, close to a wall, through a landmark that stands

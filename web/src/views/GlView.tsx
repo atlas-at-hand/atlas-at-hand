@@ -14,6 +14,7 @@ import { CameraButtons } from './CameraButtons';
 import { ActorLayer } from '../happenings/actorLayer';
 import type { Battlefield } from '../data/happenings';
 import { FieldLayer } from '../happenings/field/fieldLayer';
+import { type Snow, snowAt } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
 import { useTheme } from '../state/theme';
 import { PlayerBar } from './PlayerBar';
@@ -170,7 +171,7 @@ export function GlView(props: Props) {
   useEffect(() => map?.setRegions(regions), [map, regions]);
   useEffect(() => map?.setRoads(roads), [map, roads]);
   useEffect(() => map?.setShores(shores), [map, shores]);
-  useEffect(() => map?.setCity(city), [map, city?.id, city?.url, city?.year, city?.landmark]);
+  useEffect(() => map?.setCity(city), [map, city?.id, city?.url, city?.year, city?.landmark, city?.frozen]);
   useEffect(() => map?.setWaiting(waiting), [map, waiting]);
   useEffect(() => {
     if (!map) return;
@@ -186,18 +187,34 @@ export function GlView(props: Props) {
   const actor = acted?.actor ?? null;
   const battlefield = acted?.battlefield ?? null;
   useEffect(() => {
+    if (!map || !player) return;
+    let shown: Snow | null = null;
+    const fall = () => {
+      const now = snowAt(player.happening, player.minute);
+      if (now === shown) return;
+      shown = now;
+      map.setSnow(now && { lon: now.at[0], lat: now.at[1], radius: now.radius });
+    };
+    fall();
+    const stop = player.subscribe(fall);
+    return () => {
+      stop();
+      map.setSnow(null);
+    };
+  }, [map, player]);
+  useEffect(() => {
     if (!map || !player || !battlefield) return;
     const layer = new FieldLayer(ground.current!, map, player, battlefield.field, battlefield.relief);
     return () => layer.destroy();
   }, [map, player, battlefield]);
   useEffect(() => {
     if (!map || !player) return;
-    const layer = (actorLayer.current = new ActorLayer(actors.current!, map, player, dark, latest.current.acted?.actor ?? null));
+    const layer = (actorLayer.current = new ActorLayer(actors.current!, map, player, dark, latest.current.acted?.actor ?? null, battlefield?.field ?? null));
     return () => {
       layer.destroy();
       actorLayer.current = null;
     };
-  }, [map, player, dark]);
+  }, [map, player, dark, battlefield]);
   useEffect(() => actorLayer.current?.choose(actor), [actor, player]);
   useEffect(() => {
     map?.setDots(marker ? [{ ...marker, colour: MARKER_COLOUR, size: 13, edge: '#ffffff' }] : []);
