@@ -1897,7 +1897,8 @@ The harbour town from the Greeks of about 600 BCE to today in 31 stages: the wal
 - **What is estimated:** the shore between the digs, the walls away from them, the coast north of the town before 1844 and the plan of the arsenal, both drawn without an old map, every house before today's, how full each quarter was, how many houses the sack of 1423 and the bombs of 1944 took, and the heights of what is gone.
 - **Known flaws:** the harbour has five ancient states and jumps from one to the next. The ground is today's at all times, though the old town was lower and the hill of the Carmes was cut through in 1862. The islands of If and Frioul have only their castle, forts, hospital and the houses of today.
 - **Shared code:** one new kind of landmark, `marseillais`, at the end of the lists, with eight forms.
-- **Size:** 10 MB on disk for all dates. Deriving took 7 to 9 minutes with many other builds beside it, more than the five minutes aimed at. Frame times have not been measured.
+- **Size:** 10 MB on disk for all dates. Deriving took 7 to 9 minutes with many other builds beside it, more than the five minutes aimed at.
+- **Speed** on the build machine while the map turns over the old harbour: 60 frames a second today in a window of 1400 by 900 (3.2 ms and 2.1 million triangles) and in the size of a phone (2.7 ms), and in 1700 (3.3 ms). It has not been measured on a real phone.
 
 ## Not decided here
 
