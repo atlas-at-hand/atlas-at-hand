@@ -73,6 +73,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Kombi
   - title: Battle of Pungo Andongo (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_Pungo_Andongo
+  - title: "Arlindo Correia, A Rainha Jinga (2008, a chronology from the papers of Fernão de Sousa, Cadornega, Cavazzi and Gaeta, in Portuguese)"
+    url: http://arlindo-correia.org/060208.html
+  - title: "Linda Heywood, Njinga (Dictionary of African Christian Biography)"
+    url: https://dacb.org/stories/angola/njinga/
   - title: Kingdom of Matamba (Wikipedia)
     url: https://en.wikipedia.org/wiki/Kingdom_of_Matamba
   - title: "Angola: Ndongo Kingdom (Library of Congress country study)"
@@ -234,19 +238,20 @@ steps:
         label: Ndongo heartland overrun, 1618–1621 (approximate)
         polygon: [[14.6, -8.4], [15.7, -8.3], [16.3, -9.0], [16.0, -9.7], [15.0, -9.6], [14.6, -9.2]]
   - title: Njinga’s embassy and the war for Ndongo
-    date: 1621–1629
-    when: "1626"
+    date: 1621–1626
+    when: "1626-06"
     borders: "1626-10-12"
     countries: [ao]
+    commanders: [nzinga]
     body:
       - "Correia de Sousa thought the war unprofitable and opened talks, and Ngola Mbandi sent his sister Njinga to Luanda in 1621–1622. In a famous story, when the governor received her seated with only a mat for her on the floor, an attendant knelt to serve as her chair, so that she could speak to him as an equal. She agreed to an end of hostilities and offered to open Ndongo to Portuguese traders and return runaway slaves, but refused to pay tribute; the Portuguese promised to withdraw from Ambaca, return captured ijiko and drive the Imbangala out of Ndongo. She was baptised in Luanda as Ana de Sousa. The Portuguese did not keep their promises."
-      - In 1624 Ngola Mbandi died, by suicide or by poison, and Njinga took power, first as regent for his young son. The boy was in the care of the Imbangala leader Kaza; Njinga married Kaza and had the child killed, took the Imbangala title of tempaza and adopted their war customs and rituals. Many Mbundu nobles did not accept a woman, and one whose mother had been a slave, as ruler, and the new governor, Fernão de Sousa, backed her rival, Hari a Kiluanje of Pungo Andongo. Early in 1626 Njinga besieged Pungo Andongo, but Bento Banha Cardoso relieved it, received the submission of the lords of Ndongo and besieged Njinga on the Kindonga islands from April; after two months, with an epidemic in the camp, she slipped through the lines.
-      - Hari a Kiluanje died of the epidemic, and on 12 October 1626 Fernão de Sousa crowned his brother at Pungo Andongo as king of Ndongo, under the name Filipe de Sousa (Ngola Hari). Njinga lived on the run. In 1628 Sousa’s army defeated her again and captured her sisters Kambu and Funji; she escaped, with only a few hundred followers, down the cliffs on ropes into the Baixa de Cassanje, and on 29 May 1629 the Portuguese gave up the pursuit. Kaza and the other Imbangala went over to the Portuguese, and Kasanje turned her away.
+      - "In 1624 Ngola Mbandi died on the Kindonga islands in the Kwanza, and Njinga took power, first as regent for his young son. How he died is disputed. The governor, Fernão de Sousa, wrote in August 1624 that he took poison out of grief, because the Portuguese had not kept their word, and that he named his sister as his successor. Cadornega and Cavazzi, who wrote decades later, say that she poisoned him. The boy was in the care of the Imbangala leader Kaza. Njinga married Kaza and, by Cavazzi’s account, had the child killed. She took the Imbangala title of tempaza and adopted their war customs and rituals. Many Mbundu nobles did not accept a woman, and one whose mother had been a slave, as ruler, and Sousa backed her rival, Hari a Kiluanje of Pungo Andongo."
+      - "Early in 1626 Njinga besieged Pungo Andongo, but Bento Banha Cardoso relieved it. On 3 March she wrote to him that she was a Christian and a vassal of the king of Spain, who then ruled Portugal, and asked why he was preparing a war against her. She added a list of the presents she wished for. He sent a mocking answer. In June smallpox broke out in the army that besieged her on the islands, and about 4,000 people died. Cardoso’s men took her island on 12 July. She asked through envoys what the war was about, gave back six Portuguese prisoners, and on 23 July slipped away across the river."
     facts:
       - [Njinga’s embassy to Luanda, "1621–1622"]
       - [Njinga takes power, "1624"]
-      - [Filipe crowned at Pungo Andongo, "12 October 1626"]
-      - [Pursuit abandoned, "29 May 1629"]
+      - [Njinga’s letter to Cardoso, "3 March 1626"]
+      - [Escape from the Kindonga islands, "23 July 1626"]
     markers:
       - kind: event
         side: nj
@@ -255,15 +260,23 @@ steps:
         text: Njinga negotiated peace for Ndongo here and was baptised Ana de Sousa.
         lonlat: [13.244, -8.827]
       - kind: siege
-        side: nj
+        side: pt
         name: Pungo Andongo
         date: Early 1626
-        text: Besieged by Njinga and relieved by Cardoso; Filipe de Sousa was crowned here as Portugal’s king of Ndongo on 12 October 1626.
+        text: Besieged by Njinga and relieved by Cardoso.
         lonlat: [15.584, -9.663]
+        lp: t
+      - kind: siege
+        side: pt
+        name: Kindonga islands
+        date: June – July 1626
+        text: Njinga’s seat in the Kwanza, besieged by Cardoso’s army during an outbreak of smallpox (marker approximate).
+        lonlat: [16.2, -9.76]
+        lp: b
       - kind: held
         side: pt
         name: Massangano
-        date: 1626–1629
+        date: "1626"
         text: Portuguese headquarters in the interior.
         lonlat: [14.253, -9.627]
         lp: l
@@ -271,19 +284,64 @@ steps:
       - side: nj
         label: Njinga
         phase: 1
-        via: [[16.3, -9.75], [16.0, -9.7], [15.65, -9.67]]
+        via: [[16.1, -9.72], [15.9, -9.67], [15.65, -9.65]]
       - side: pt
         label: Cardoso
         phase: 2
-        via: [[14.3, -9.62], [14.9, -9.6], [15.5, -9.65], [16.1, -9.75]]
+        via: [[14.3, -9.62], [14.9, -9.6], [15.5, -9.7], [16.1, -9.77]]
       - side: nj
         phase: 3
-        via: [[16.3, -9.6], [16.8, -9.4], [17.3, -9.1]]
+        via: [[16.22, -9.8], [16.4, -9.98], [16.7, -10.08]]
+  - title: The cliffs of the Baixa de Cassanje
+    date: 1626–1629
+    when: "1629-05-25"
+    borders: "1629-05-29"
+    countries: [ao]
+    commanders: [nzinga]
+    body:
+      - "Hari a Kiluanje died of the smallpox, and on 12 October 1626 Cardoso had his half-brother chosen as king of Ndongo. He was baptised Filipe de Sousa (Ngola Hari) and held court at Pungo Andongo. His mother had been a slave of Njinga’s sister, and many lords despised him for it. Njinga lived on the run with Kaza’s Imbangala and came back to the islands. In November 1627 her chief envoy offered the governor her obedience and tribute. The governor had him arrested as a spy, and he was put to death at Ambaca."
+      - "A new army went after her in 1629. On 25 May it found her camp among the cliffs above the Baixa de Cassanje and took her sisters Kambu and Funji. This date is from Sousa’s papers, and other accounts put the capture in 1628. The next day Njinga had about 500 men left. She got away with some 200 of them, climbing down the ravines on lianas, and on 29 May the Portuguese gave up the pursuit. Her sisters were taken to Luanda. Kaza had by then left her."
+    facts:
+      - [Ngola Hari made king, "12 October 1626"]
+      - [Njinga’s envoy arrested, "5 December 1627"]
+      - [Kambu and Funji captured, "25 May 1629 (Sousa’s papers)"]
+      - [Pursuit abandoned, "29 May 1629"]
+    markers:
+      - kind: battle
+        side: pt
+        name: The cliffs
+        date: 25–29 May 1629
+        text: Njinga’s sisters were captured, and she escaped down the ravines on lianas (marker approximate).
+        lonlat: [16.95, -9.4]
+        lp: r
+      - kind: capital
+        side: ph
+        name: Pungo Andongo
+        date: 1626–1629
+        text: Filipe de Sousa held court here as Portugal’s king of Ndongo.
+        lonlat: [15.584, -9.663]
+      - kind: event
+        side: pt
+        name: Ambaca
+        date: December 1627
+        text: Njinga’s chief envoy was arrested at this Portuguese fort and put to death (marker approximate).
+        lonlat: [15.0, -9.15]
+        lp: t
+    arrows:
+      - side: pt
+        label: Payo de Araújo de Azevedo
+        phase: 1
+        via: [[15.05, -9.17], [15.7, -9.15], [16.3, -9.2], [16.85, -9.36]]
+      - side: nj
+        label: Njinga
+        phase: 2
+        via: [[17.0, -9.45], [17.15, -9.65], [17.35, -9.85]]
   - title: Queen of Matamba
     date: 1631–1641
     when: "1631"
     borders: "1635-12-31"
     countries: [ao]
+    commanders: [nzinga]
     body:
       - Left without allies, Njinga moved north-east into Matamba, a kingdom on the upper Kwango that had recently been forced to accept Ndongo’s overlordship and where women had ruled before. In 1631 she captured and deposed its queen, Mwongo Matamba, and by 1635 she ruled the whole kingdom. She reorganised her army on Imbangala lines and turned Matamba into a trading power, gaining control of slave-supplying lands along the Kwango and selling captives to traders who carried them to the coast, so drawing trade away from the Portuguese.
       - Njinga built up an alliance of Matamba, the Ndongo lords still loyal to her and, for a time, Kasanje, and she found friends among the people of Kisama and the Dembos and in Kongo. After 1635 the Kisama attacked Portuguese posts between the Kwanza and the Bengo, and the Portuguese, isolated, made peace with Kasanje in 1639. Njinga sent peace overtures to Luanda, offering an alliance if Portugal would let her return to Ndongo, but refused to rejoin the Church, and no treaty was made.
@@ -319,26 +377,122 @@ steps:
         label: Kasanje, in the Baixa de Cassanje (approximate)
         polygon: [[16.8, -8.9], [17.8, -8.7], [18.0, -9.9], [17.0, -10.0]]
   - title: The Dutch alliance
-    date: 1641–1648
-    when: "1647-10-29"
-    borders: "1647-11-01"
+    date: 1641–1645
+    when: "1641-09"
+    borders: "1644-12-31"
     countries: [ao]
+    commanders: [nzinga]
     body:
-      - "When the Dutch West India Company took Luanda in August 1641 and the Portuguese retreated to Massangano, Njinga quickly allied with the Dutch, opened her slave trade to them and received firearms. Her lieutenant Njinga a Mona brought most of the Dembos, between Luanda and Kongo, under her control, and she moved her war camp west to Kavanga, north of the Bengo, from where she won back large parts of Ndongo between 1641 and 1644. Her advance also alarmed her neighbours: she occupied the Wandu district of Kongo, which angered King Garcia II, and Kasanje led a coalition of Imbangala against her. In 1644 she defeated the Portuguese at Ngoleme."
-      - "In March 1646 the captain-major Gaspar Borges Madureira, with 16 horsemen, 330 Portuguese infantry and more than 20,000 African troops, among them the army of Filipe de Sousa and Imbangala mercenaries, surprised her camp at Kavanga. She escaped, but her sister Kambu was captured, together with her archives, which revealed that her other captive sister, Funji, had been sending her Portuguese secrets; the Portuguese reportedly drowned Funji in the Kwanza. The Dutch now sent troops to help her. On 29 October 1647 (25 November in some accounts) at Kombi, north of Massangano, Njinga’s army, a Kongo force and 400–500 Dutch soldiers, some 8,000 men, defeated a Portuguese army of about 30,000, most of them African, killing Madureira and many officers."
-      - The allies besieged Massangano, Muxima and Ambaca, but without artillery they could not break the forts, and the Ndongo of Filipe de Sousa stayed loyal to Portugal. In August 1648 a Portuguese fleet from Brazil under Salvador Correia de Sá retook Luanda; the Dutch left without consulting their African allies, and Njinga lifted her sieges and withdrew to Matamba.
+      - "When the Dutch West India Company took Luanda in August 1641 and the Portuguese retreated to Massangano, Njinga quickly allied with the Dutch, opened her slave trade to them and received firearms. Her lieutenant Njinga a Mona brought most of the Dembos, between Luanda and Kongo, under her control, and she moved her war camp west to Kavanga, north of the Bengo, from where she won back large parts of Ndongo between 1641 and 1644. Her advance also alarmed her neighbours: she occupied the Wandu district of Kongo, which angered King Garcia II, and Kasanje led a coalition of Imbangala against her."
+      - "In 1644 a Portuguese column of 150 men and their African allies marched by way of Ambaca to punish the lord Ngoleme a Kaita, who had raided Portugal’s vassals. Njinga sent Njinga a Mona to help him, and when he was hard pressed she came with more men and led the attack herself. The Portuguese column was destroyed. The battle bears the name of the lord whom she saved. Among the prisoners whom she spared was a priest, Jerónimo de Sequeira. He was allowed to walk about her camp and say mass there."
     facts:
       - [Alliance with the Dutch, "1641"]
       - [Battle of Ngoleme, "1644, Njinga’s victory"]
-      - [Battle of Kavanga, "March 1646, Portuguese victory"]
-      - [Battle of Kombi, "29 October 1647 (or 25 November), allied victory"]
     markers:
+      - kind: capital
+        side: nj
+        name: Kavanga
+        date: 1641–1646
+        text: Njinga’s war camp in the Dembos, north of the Bengo (marker approximate).
+        lonlat: [14.15, -8.4]
+        lp: t
+      - kind: held
+        side: nl
+        name: Luanda
+        date: 1641–1648
+        text: Held by the Dutch West India Company, Njinga’s ally, until August 1648.
+        lonlat: [13.244, -8.827]
+      - kind: held
+        side: pt
+        name: Massangano
+        date: 1641–1648
+        text: The Portuguese of Luanda held out here on the Kwanza.
+        lonlat: [14.253, -9.627]
+        lp: l
+      - kind: capital
+        side: ph
+        name: Pungo Andongo
+        date: 1641–1648
+        text: Filipe de Sousa, Portugal’s king of Ndongo, kept his thousands of warriors loyal to the Portuguese.
+        lonlat: [15.584, -9.663]
+    arrows:
+      - side: nj
+        label: Njinga
+        via: [[16.6, -8.5], [15.6, -8.4], [14.8, -8.3], [14.25, -8.38]]
+    areas:
+      - style: gained
+        side: nj
+        label: Ndongo lands and Dembos won back by Njinga, 1641–1644 (approximate)
+        polygon: [[13.9, -7.9], [15.4, -7.8], [16.0, -8.5], [15.2, -8.9], [14.3, -8.9], [13.8, -8.5]]
+  - title: The camp at Kavanga
+    date: January – March 1646
+    when: "1646-03"
+    borders: "1646-03-31"
+    countries: [ao]
+    commanders: [nzinga]
+    body:
+      - "Early in 1646 the captain-major Gaspar Borges Madureira marched on Njinga’s camp at Kavanga with 16 horsemen, 330 Portuguese infantry and more than 20,000 African troops, among them the army of Filipe de Sousa and Imbangala mercenaries. The army was back at Massangano in March. Portuguese writers put the attack in January or in March. The camp was stormed and sacked. Njinga escaped, but her sister Kambu, who had been let go some years before, was captured again."
+      - "Under the altar of the camp’s chapel the soldiers found letters from her other sister, Funji, a prisoner of the Portuguese for sixteen years. She had been sending Njinga their secrets. She was drowned in the Kwanza, right after the battle or a year later, for the accounts differ. The numbers and the story of the battle come from Cadornega, who was a soldier on the Portuguese side."
+    facts:
+      - [Battle of Kavanga, "January or March 1646, Portuguese victory"]
+      - [Madureira’s army, "346 Portuguese and more than 20,000 Africans (Portuguese figures)"]
+    markers:
+      - kind: battle
+        side: pt
+        name: Kavanga
+        date: Early 1646
+        text: Njinga’s camp was stormed and her sister Kambu captured (marker approximate).
+        lonlat: [14.15, -8.4]
+        lp: t
+      - kind: held
+        side: pt
+        name: Massangano
+        date: "1646"
+        text: Madureira’s base, where both of Njinga’s sisters were held.
+        lonlat: [14.253, -9.627]
+        lp: l
+      - kind: held
+        side: nl
+        name: Luanda
+        date: 1641–1648
+        text: Held by the Dutch West India Company, Njinga’s ally, until August 1648.
+        lonlat: [13.244, -8.827]
+    arrows:
+      - side: pt
+        label: Madureira
+        phase: 1
+        via: [[14.27, -9.55], [14.45, -9.15], [14.4, -8.75], [14.2, -8.46]]
+      - side: nj
+        label: Njinga
+        phase: 2
+        via: [[14.25, -8.35], [14.8, -8.2], [15.5, -8.15]]
+  - title: Kombi and the sieges on the Kwanza
+    date: October 1647 – August 1648
+    when: "1647-10-29"
+    borders: "1647-11-01"
+    countries: [ao]
+    commanders: [nzinga]
+    body:
+      - "The Dutch now sent troops to help her. On 29 October 1647 (25 November in some accounts) at Kombi, north of Massangano, Njinga’s army, a Kongo force and 400–500 Dutch soldiers, some 8,000 men, defeated a Portuguese army of about 30,000, most of them African, killing Madureira and many officers."
+      - The allies besieged Massangano, Muxima and Ambaca, but without artillery they could not break the forts, and the Ndongo of Filipe de Sousa stayed loyal to Portugal. In August 1648 a Portuguese fleet from Brazil under Salvador Correia de Sá retook Luanda; the Dutch left without consulting their African allies, and Njinga lifted her sieges and withdrew to Matamba.
+    facts:
+      - [Battle of Kombi, "29 October 1647 (or 25 November), allied victory"]
+      - [Njinga lifts the sieges, "August 1648"]
+    markers:
+      - kind: battle
+        side: nj
+        name: Kombi
+        date: 29 October 1647
+        text: Njinga and her allies surprised Madureira in his camp. Nobody has found the battlefield (marker approximate).
+        lonlat: [14.25, -9.2]
+        lp: r
       - kind: siege
         side: nj
         name: Massangano
         date: 1647–1648
         text: Besieged by Njinga and the Dutch after their victory at Kombi, fought north of the fort; the Portuguese held out.
         lonlat: [14.253, -9.627]
+        lp: r
       - kind: siege
         side: nj
         name: Muxima
@@ -362,32 +516,36 @@ steps:
       - side: nj
         label: Njinga
         phase: 1
-        via: [[16.6, -8.5], [15.6, -8.4], [14.6, -8.3], [14.1, -8.4]]
-      - side: nj
-        phase: 2
-        via: [[14.1, -8.6], [14.2, -9.0], [14.25, -9.45]]
+        via: [[15.0, -8.3], [14.6, -8.7], [14.35, -9.1]]
       - side: nl
         label: Dutch
+        phase: 1
+        via: [[13.3, -8.82], [13.75, -8.95], [14.15, -9.15]]
+      - side: nj
         phase: 2
-        via: [[13.3, -8.82], [13.75, -9.0], [14.2, -9.45]]
-    areas:
-      - style: gained
-        side: nj
-        label: Ndongo lands and Dembos won back by Njinga, 1641–1644 (approximate)
-        polygon: [[13.9, -7.9], [15.4, -7.8], [16.0, -8.5], [15.2, -8.9], [14.3, -8.9], [13.8, -8.5]]
+        via: [[14.24, -9.28], [14.22, -9.42], [14.24, -9.55]]
   - title: Peace and Njinga’s last years
     date: 1648–1663
     when: "1656-10-12"
     borders: "1657-01-31"
     countries: [ao]
+    commanders: [nzinga]
     body:
-      - The war with Portugal dragged on, but both sides were exhausted. Talks began in 1651; Njinga wanted the release of her sister Kambu, now known as Barbara, and a settled succession, and feared that Njinga a Mona and the Imbangala in her army might replace her. She had begun to return to Christianity, welcoming Italian Capuchins to her court. A treaty was agreed in 1656, and on 12 October Kambu arrived at her court. Matamba gave up its claims to the Dembos and to land west of the Lucala, which became the border; Portugal recognised Njinga as queen, promised to help her against Kasanje and Filipe, and agreed to concentrate the slave trade in a market at her capital. On 31 January 1657 Njinga announced the peace to her assembled army and threw down her bow.
+      - "The war with Portugal dragged on, but both sides were exhausted. Talks began in 1651. Njinga wanted the release of her sister Kambu, now known as Barbara, and a settled succession, and feared that Njinga a Mona and the Imbangala in her army might replace her. She had begun to return to Christianity and wrote letters to the Italian Capuchins, who came to her court. A treaty was agreed in 1656, and on 12 October Kambu came home for a ransom of about 200 slaves."
+      - "The Portuguese also wanted a yearly tribute as a sign of her obedience. The Capuchins wrote down her answer. She was born to rule in her kingdom and would not go from absolute lady to servant. If the Portuguese wanted a gift from her each year she would gladly give one, as long as they gave her one too, and so they would be equal in courtesy. The tribute was dropped. Matamba gave up its claims to the Dembos and to land west of the Lucala, which became the border. Portugal recognised her as queen, promised to help her against Kasanje and Filipe, and agreed to concentrate the slave trade in a market at her capital. On 31 January 1657 she announced the peace to her assembled army and threw down her bow. Lisbon approved the terms that November."
       - In her last years Njinga built churches, resettled her people, allowed the women of her war camp to raise children, which Imbangala custom had forbidden, and sought recognition from the pope as a Christian ruler. She died on 17 December 1663 and was buried with both Catholic and Mbundu rites. Her rival Filipe de Sousa died in 1664, and his son João Hari succeeded him at Pungo Andongo, resentful that the treaty had recognised Njinga as queen of Ndongo and Matamba while he was left with a small domain.
     facts:
       - [Peace treaty, "1656 (Kambu returned 12 October)"]
       - [Peace announced to the army, "31 January 1657"]
       - [Death of Njinga, "17 December 1663"]
     markers:
+      - kind: capital
+        side: nj
+        name: Santa Maria de Matamba
+        date: 1656–1663
+        text: Njinga’s last capital with its church. Its place is not known (marker approximate).
+        lonlat: [16.8, -8.25]
+        lp: b
       - kind: capital
         side: pt
         name: Luanda
