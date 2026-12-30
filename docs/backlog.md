@@ -82,6 +82,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Osaka: the first castle's own moats**, the grounds of Expo '70 and Kansai Airport. *Suggested place.*
 - [ ] **Lyon: the traboules**, better roofs from LiDAR HD, and more states of the Rhône between 1770 and 1860. *Suggested place.*
 - [ ] **Dublin: bare ground between Prince's Street and Middle Abbey Street**, and the Grand Canal broken at Mount Street. *Suggested place.*
+- [ ] **Dublin: the bay before the quays** has straight edges at medieval dates and around 1800, where it should have a natural shore. *Suggested place.*
+- [ ] **Dashed old ways where today's towns are young.** In the United States and Canada the estimated ways of 1280 join towns of the 19th century along the square grid of the land survey (`derivations/old_ways.py`). Take them out before the Europeans settled there, and draw only trails that a source describes. Look at Australia and the Pampas for the same fault. *Found by Mats on 2026-12-30.*
 - [ ] **Garibaldi, Dessalines and Romanos: better places** for Cormier, Tyropoion and Larissa, and the date of São José do Norte. *Suggested place.*
 - [ ] **Paris in 1871:** barricades, Père-Lachaise cemetery, more houses in Belleville and Charonne, and the Vendôme Column gone from 16 May. *Suggested place.*
 - [ ] **French and Swedish for the outcomes of the American, Mysore and Irish wars** that Cornwallis fought in. *Suggested place.*
