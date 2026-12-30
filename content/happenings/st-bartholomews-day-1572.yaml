@@ -1,0 +1,634 @@
+id: st-bartholomews-day-1572
+name: The St Bartholomew’s Day massacre
+kind: event
+checked: false
+city: paris
+war: french-wars-of-religion
+step: 3
+streets: true
+passages:   # the boats over the Seine, the way over the mud to them, and the gate of the Louvre, which the 3D city lacks
+  - [[2.33560, 48.85740], [2.33700, 48.85900], [2.33880, 48.85960]]
+  - [[2.33800, 48.86024], [2.33930, 48.86010], [2.34030, 48.85990]]
+  - [[2.35600, 48.85220], [2.35700, 48.85130], [2.35800, 48.85060]]
+summary: >-
+  In August 1572 the Protestant nobles of France are in Catholic Paris for a royal wedding. A shot wounds their leader, Admiral Coligny. Two nights
+  later the king’s council has him and the other leaders killed. Then soldiers, militiamen and neighbours murder Protestant men, women and
+  children for days. Perhaps 3,000 people die in Paris, and thousands in other towns.
+start: 1572-08-22T10:30
+end: 1572-09-23T17:00
+view: {center: [2.3440, 48.8580], height: 3200, tilt: 48, heading: 0}
+sides:
+  - {id: huguenots, name: Protestants (Huguenots), ink: orange}
+  - {id: court, name: The king and his council, ink: navy}
+  - {id: killers, name: Those who kill, ink: red}
+  - {id: city, name: The city hall and its militia, ink: blue}
+  - {id: others, name: Other people of Paris, ink: slate}
+
+places:
+  - {name: The admiral’s house, at: [2.34250, 48.86025], text: "Coligny rents rooms in the Rue de Béthizy, at the corner of the Rue de l’Arbre-Sec. Today it is 144, Rue de Rivoli."}
+  - {name: The house with the lattice, at: [2.34060, 48.85925], text: "A house at the cloister of Saint-Germain-l’Auxerrois. It belongs to Canon Villemur, who was a teacher of the Duke of Guise."}
+  - {name: Louvre, at: [2.33789, 48.86024], text: "The king’s castle. For the wedding many Protestant gentlemen sleep in it as guests."}
+  - {name: Place de Grève, at: [2.35140, 48.85650], text: "The square before the city hall, which is half built and has been so for twenty years."}
+  - {name: Faubourg Saint-Germain, at: [2.33400, 48.85400], text: "A suburb outside the walls. Many Protestants lodge here, away from the court."}
+  - {name: Cemetery of the Innocents, at: [2.34749, 48.86068], text: "The main burial ground of Paris, with a small chapel of the Virgin."}
+  - {name: Parlement, at: [2.34555, 48.85605], text: "The highest court of the kingdom, in the old palace on the island."}
+  - {name: Vieille Rue du Temple, at: [2.35900, 48.85850], text: "M. de Perreuze, a Catholic and an officer of the king, lives here. The house itself is not known to us."}
+  - {name: Arsenal, at: [2.36450, 48.85100], text: "The king’s guns and powder. Marshal Biron, a Catholic whom the killers do not trust, commands it."}
+  - {name: Montfaucon, at: [2.36490, 48.87775], text: "The gallows of Paris, outside the walls."}
+  - {name: Orléans, at: [1.90900, 47.90300], text: "Hundreds are killed here in the last days of August."}
+  - {name: Lyon, at: [4.83500, 45.76000], text: "The killing begins on 31 August. Prisoners die in their cells."}
+  - {name: Rouen, at: [1.08900, 49.44300], text: "Some hundreds are killed in September. Most other Protestants of the city become Catholics or leave."}
+  - {name: Bordeaux, at: [-0.57500, 44.84000], text: "The killing comes on 3 October, five weeks after Paris."}
+  - {name: Toulouse, at: [1.44400, 43.60400], text: "Protestants who were locked up in September are killed about 4 October."}
+
+units:
+  - id: guise-men
+    side: killers
+    name: Guise and his soldiers
+    type: infantry
+    commander: guise
+    track:
+      - {t: 1572-08-24T03:30, at: [2.33960, 48.86000], frontage_m: 8, depth_m: 40, facing: 90, note: "Guards of the king’s brother and Swiss soldiers leave the Louvre with the Duke of Guise. The hour is not certain."}
+      - {t: 1572-08-24T03:42, at: [2.33960, 48.86000], frontage_m: 6, depth_m: 50, state: moving}
+      - {t: 1572-08-24T03:49, at: [2.34215, 48.86015], frontage_m: 10, depth_m: 24, facing: 60, state: engaged, note: "They knock at the admiral’s gate in the king’s name. The captain who was sent to protect him is one of them."}
+      - {t: 1572-08-24T04:30, at: [2.34215, 48.86015], frontage_m: 12, depth_m: 30, state: engaged, note: "They go on to the houses near by, where the admiral’s friends lodge."}
+      - {t: 1572-08-24T05:20, at: [2.34215, 48.86015], frontage_m: 6, depth_m: 60, state: moving, note: "Guise rides for the suburb across the river."}
+      - {t: 1572-08-24T05:50, at: [2.33930, 48.85370], frontage_m: 8, depth_m: 30, facing: 250, note: "They stand at the gate of Buci with the wrong keys, and wait until somebody brings the right ones."}
+      - {t: 1572-08-24T06:20, at: [2.33930, 48.85370], frontage_m: 6, depth_m: 60, state: moving}
+      - {t: 1572-08-24T06:50, at: [2.32600, 48.84700], frontage_m: 6, depth_m: 60, state: gone}
+  - id: swiss-louvre
+    side: court
+    name: Guards of the Louvre
+    type: infantry
+    track:
+      - {t: 1572-08-23T23:00, at: [2.33960, 48.86040], frontage_m: 30, depth_m: 8, facing: 90, note: "Swiss and French guards stand under arms before the castle. The guests inside ask no questions."}
+      - {t: 1572-08-24T05:00, at: [2.33960, 48.86040], frontage_m: 30, depth_m: 8, facing: 270, state: engaged, note: "They kill the Protestant guests as these are led out, unarmed."}
+      - {t: 1572-08-24T07:30, at: [2.33960, 48.86040], frontage_m: 30, depth_m: 8, facing: 90, state: formed, note: "The bodies lie before the castle all day. Ladies and gentlemen of the court come down to look at them."}
+      - {t: 1572-08-26T09:30, at: [2.33960, 48.86040], frontage_m: 30, depth_m: 8, facing: 90}
+      - {t: 1572-08-26T10:00, at: [2.33960, 48.86040], state: gone}
+  - id: louvre-guests
+    side: huguenots
+    name: Protestant guests of the king
+    type: crowd
+    track:
+      - {t: 1572-08-23T23:00, at: [2.33789, 48.86024], frontage_m: 20, depth_m: 15, indoors: true, note: "Thirty or forty gentlemen sit round the bed of the King of Navarre. They want to ask the king for justice in the morning."}
+      - {t: 1572-08-24T04:57, at: [2.33789, 48.86024], frontage_m: 20, depth_m: 15, indoors: true, note: "They are told to give up their swords. Then guards call them down one by one."}
+      - {t: 1572-08-24T05:00, at: [2.33900, 48.86012], frontage_m: 12, depth_m: 10, state: disabled, note: "The baron of Piles, who had defended a town against the king and made peace with him, calls on the king’s word. The king is said to watch from a window."}
+      - {t: 1572-08-24T07:00, at: [2.33900, 48.86012], frontage_m: 14, depth_m: 10, state: destroyed, note: "Nobody made a list of them. A student hears of about 200."}
+      - {t: 1572-08-24T18:00, at: [2.33900, 48.86012], state: gone}
+  - id: faubourg
+    side: huguenots
+    name: Protestants of the Faubourg
+    type: crowd
+    track:
+      - {t: 1572-08-24T05:00, at: [2.33450, 48.85480], frontage_m: 40, depth_m: 25, facing: 40, note: "A man has come over the river to warn them. Some want to go to the king, who will surely protect them."}
+      - {t: 1572-08-24T05:50, at: [2.33450, 48.85480], frontage_m: 40, depth_m: 25, facing: 40, state: routed, note: "They see boats with soldiers push off from the Louvre. Those who have horses ride, some in their shirts."}
+      - {t: 1572-08-24T06:20, at: [2.32500, 48.84600], frontage_m: 12, depth_m: 80, state: routed, note: "The Count of Montgomery is among them. Guise hunts him for hours and does not catch him."}
+      - {t: 1572-08-24T07:00, at: [2.31000, 48.84200], frontage_m: 10, depth_m: 100, state: gone}
+  - id: militia-greve
+    side: city
+    name: Militia at the city hall
+    type: infantry
+    track:
+      - {t: 1572-08-24T01:00, at: [2.35140, 48.85640], frontage_m: 40, depth_m: 20, facing: 90, note: "Archers, crossbowmen and gunners of the city are called to the square on pain of death."}
+      - {t: 1572-08-24T12:00, at: [2.35140, 48.85640], frontage_m: 40, depth_m: 20, facing: 90, note: "They are to ride through the city and stop the murder and the plunder."}
+      - {t: 1572-08-24T17:30, at: [2.35140, 48.85640], frontage_m: 40, depth_m: 20, facing: 90, note: "Trumpets tell all citizens to put down the arms that they took up that day."}
+      - {t: 1572-08-30T12:00, at: [2.35140, 48.85640], frontage_m: 30, depth_m: 12, facing: 90, note: "New rules are read out. Women and children are to be kept safe, and foreigners and students left alone."}
+      - {t: 1572-08-31T12:00, at: [2.35140, 48.85640], state: gone}
+  - id: band-bridge
+    side: killers
+    name: Armed band at the bridges
+    type: crowd
+    track:
+      - {t: 1572-08-24T07:30, at: [2.34790, 48.85500], frontage_m: 14, depth_m: 10, facing: 0, state: engaged, note: "Militiamen of the quarter wear a white cross on the hat and a white band on the arm. They go from door to door."}
+      - {t: 1572-08-24T11:00, at: [2.34790, 48.85500], frontage_m: 14, depth_m: 10, facing: 0, state: engaged}
+      - {t: 1572-08-24T18:00, at: [2.34790, 48.85500], frontage_m: 14, depth_m: 10, facing: 0, note: "The king has ordered the killing to stop. It goes on in the night, and the next day."}
+      - {t: 1572-08-26T20:00, at: [2.34790, 48.85500], frontage_m: 14, depth_m: 10, state: gone}
+  - id: band-latin
+    side: killers
+    name: Armed band among the booksellers
+    type: crowd
+    track:
+      - {t: 1572-08-24T07:00, at: [2.34620, 48.85000], frontage_m: 12, depth_m: 8, state: engaged, note: "They burn books in the street, worth thousands of crowns, and people with them."}
+      - {t: 1572-08-24T09:24, at: [2.34620, 48.85000], frontage_m: 12, depth_m: 8, state: moving}
+      - {t: 1572-08-24T09:30, at: [2.34680, 48.84890], frontage_m: 12, depth_m: 8, state: engaged, note: "Every hour a band asks at each door if there are Huguenot birds in the nest."}
+      - {t: 1572-08-25T09:00, at: [2.34680, 48.84890], frontage_m: 12, depth_m: 8, state: engaged}
+      - {t: 1572-08-26T18:00, at: [2.34680, 48.84890], frontage_m: 12, depth_m: 8, state: gone}
+  - id: pilgrims
+    side: others
+    name: People at the hawthorn
+    type: crowd
+    track:
+      - {t: 1572-08-25T09:00, at: [2.34750, 48.86070], frontage_m: 40, depth_m: 40, note: "They come to see a bush that flowers in August. The sick hope to be healed."}
+      - {t: 1572-08-25T12:00, at: [2.34750, 48.86070], frontage_m: 60, depth_m: 70, note: "Guilds and brotherhoods march in with music."}
+      - {t: 1572-08-25T18:00, at: [2.34750, 48.86070], frontage_m: 30, depth_m: 30}
+      - {t: 1572-08-25T20:00, at: [2.34750, 48.86070], state: gone}
+  - id: royal-train
+    side: court
+    name: The king’s train
+    type: crowd
+    commander: charles
+    track:
+      - {t: 1572-08-26T09:45, at: [2.34000, 48.85960], frontage_m: 8, depth_m: 60, state: moving, note: "The king rides to the Parlement with his mother, his brothers and the princes. People cheer."}
+      - {t: 1572-08-26T10:15, at: [2.34600, 48.85540], frontage_m: 20, depth_m: 20}
+      - {t: 1572-08-26T12:45, at: [2.34600, 48.85540], frontage_m: 8, depth_m: 60, state: moving}
+      - {t: 1572-08-26T13:15, at: [2.34000, 48.85960], frontage_m: 8, depth_m: 40, state: gone}
+  - id: coconas-men
+    side: killers
+    name: Coconas and his soldiers
+    type: infantry
+    strength: 45
+    track:
+      - {t: 1572-08-26T09:00, at: [2.33990, 48.86480], frontage_m: 8, depth_m: 14, state: moving, note: "Count Coconas fetches the La Force family, in the name of the king’s brother. He has forty or fifty Swiss and French soldiers with him."}
+      - {t: 1572-08-26T09:04, at: [2.33990, 48.86480], frontage_m: 8, depth_m: 14, state: moving}
+      - {t: 1572-08-26T09:10, at: [2.34060, 48.86600], frontage_m: 8, depth_m: 10, state: engaged, note: "At the end of the street they shout: “Kill!”"}
+      - {t: 1572-08-26T09:20, at: [2.34060, 48.86600], frontage_m: 8, depth_m: 10, state: moving, note: "They leave and say: “There they are, all three.”"}
+      - {t: 1572-08-26T09:40, at: [2.34010, 48.86200], frontage_m: 8, depth_m: 14, state: gone}
+  - id: boatmen
+    side: others
+    name: Gravediggers of the Innocents
+    type: crowd
+    strength: 10
+    track:
+      - {t: 1572-09-08T08:00, at: [2.28950, 48.85905], frontage_m: 20, depth_m: 5, note: "They bury the dead whom the river has washed ashore below the convent at Chaillot. The city pays, for fear of disease."}
+      - {t: 1572-09-23T12:00, at: [2.28950, 48.85905], frontage_m: 20, depth_m: 5, note: "The city pays them again, 20 livres, for 1,100 bodies found from here to Saint-Cloud."}
+      - {t: 1572-09-23T17:00, at: [2.28950, 48.85905], frontage_m: 20, depth_m: 5}
+
+people:
+  - id: coligny
+    name: Gaspard de Coligny
+    role: Admiral of France and leader of the Protestants, 53
+    side: huguenots
+    track:
+      - {t: 1572-08-22T10:30, at: [2.33930, 48.86000]}
+      - {t: 1572-08-22T10:42, at: [2.33930, 48.86000]}
+      - {t: 1572-08-22T10:46, at: [2.34045, 48.85960]}
+      - {t: 1572-08-22T10:52, at: [2.34045, 48.85960]}
+      - {t: 1572-08-22T11:00, at: [2.34250, 48.86025], indoors: true}
+      - {t: 1572-08-24T04:00, at: [2.34250, 48.86025], indoors: true}
+      - {t: 1572-08-24T04:06, at: [2.34235, 48.86017]}
+    events:
+      - {t: 1572-08-22T10:40, kind: action, text: "Leaves the king at tennis and walks home to dinner. He reads a petition on the way."}
+      - {t: 1572-08-22T10:47, kind: wounded, text: "A shot tears off a finger and wounds his left arm. He points at the window it came from.", told: ["about ten to eleven in the morning (register of the city)", "10:00", "11:00"]}
+      - {t: 1572-08-22T11:30, kind: action, text: "Forgives the man who shot him and those who sent him."}
+      - {t: 1572-08-24T03:55, kind: action, text: "Tells his people to flee. “I have been long prepared to die.”"}
+      - {t: 1572-08-24T04:05, kind: killed, text: "Killed in his room, and thrown from the window to the Duke of Guise in the yard."}
+    later: "A crowd cut up his body, dragged it through the streets and hung it by the feet on the gallows of Montfaucon. A cousin had it taken down in secret."
+  - id: pare
+    name: Ambroise Paré
+    role: The king’s surgeon
+    side: others
+    track:
+      - {t: 1572-08-22T11:15, at: [2.34245, 48.86030], indoors: true}
+      - {t: 1572-08-24T04:27, at: [2.34245, 48.86030], indoors: true}
+      - {t: 1572-08-24T04:40, at: [2.33800, 48.86020], indoors: true}
+    events:
+      - {t: 1572-08-22T11:20, kind: action, text: "Cuts off what is left of the finger and takes the ball out of the arm. His tools are in bad order."}
+      - {t: 1572-08-24T04:20, kind: action, text: "Is the only one found in the house who is spared. Soldiers take him to the king."}
+      - {t: 1572-08-24T10:00, kind: leaves}
+  - id: merlin
+    name: Pastor Merlin
+    role: The admiral’s chaplain
+    side: huguenots
+    track:
+      - {t: 1572-08-22T12:00, at: [2.34255, 48.86020], indoors: true}
+      - {t: 1572-08-24T04:05, at: [2.34255, 48.86020], indoors: true}
+      - {t: 1572-08-24T04:08, at: [2.34285, 48.86050], indoors: true}
+    events:
+      - {t: 1572-08-24T04:02, kind: action, text: "Climbs over the roofs and hides in a loft."}
+      - {t: 1572-08-24T12:00, kind: leaves}
+    later: "He stayed there for three days and told that a hen laid an egg beside him each morning. He got away."
+  - id: charles
+    name: Charles IX
+    role: King of France, 22
+    side: court
+    track:
+      - {t: 1572-08-22T10:30, at: [2.33900, 48.86060]}
+      - {t: 1572-08-22T13:51, at: [2.33900, 48.86060]}
+      - {t: 1572-08-22T14:00, at: [2.34250, 48.86030], indoors: true}
+      - {t: 1572-08-22T15:06, at: [2.34250, 48.86030], indoors: true}
+      - {t: 1572-08-22T15:20, at: [2.33770, 48.86030], indoors: true}
+      - {t: 1572-08-26T09:30, at: [2.33770, 48.86030], indoors: true}
+      - {t: 1572-08-26T09:45, with: royal-train}
+    events:
+      - {t: 1572-08-22T10:55, kind: action, text: "Throws down his racket and cries that he never has a moment’s quiet."}
+      - {t: 1572-08-23T23:00, kind: action, text: "Tells the head of the city hall that the Protestants plot against him, and orders the gates shut."}
+      - {t: 1572-08-24T11:30, kind: action, text: "Orders the city to stop the killing.", told: ["about eleven to twelve in the morning (register of the city)", "11:00", "12:00"]}
+      - {t: 1572-08-26T11:00, kind: action, text: "Declares in the Parlement that it was done by his command."}
+      - {t: 1572-08-26T13:15, kind: leaves}
+    later: "Died of a disease of the lungs in May 1574, at 23. People said that the night never let go of him."
+  - id: catherine
+    name: Catherine de’ Medici
+    role: The king’s mother, 53
+    side: court
+    track:
+      - {t: 1572-08-22T13:51, at: [2.33930, 48.86030]}
+      - {t: 1572-08-22T14:00, at: [2.34243, 48.86022], indoors: true}
+      - {t: 1572-08-22T15:06, at: [2.34243, 48.86022], indoors: true}
+      - {t: 1572-08-22T15:20, at: [2.33780, 48.86045], indoors: true}
+      - {t: 1572-08-26T09:30, at: [2.33780, 48.86045], indoors: true}
+      - {t: 1572-08-26T09:45, with: royal-train}
+    events:
+      - {t: 1572-08-22T14:30, kind: action, text: "Breaks off the talk between her son and the admiral. She says that it tires the wounded man."}
+      - {t: 1572-08-23T22:00, kind: action, text: "Sends her daughter Marguerite to bed and will not say what is planned."}
+      - {t: 1572-08-26T13:15, kind: leaves}
+  - id: guise
+    name: Henri, Duke of Guise
+    role: Leader of the strict Catholics, 21
+    side: killers
+    mounted: true
+    track:
+      - {t: 1572-08-24T03:30, with: guise-men}
+    events:
+      - {t: 1572-08-24T04:07, kind: action, text: "Wants to see the dead man’s face. He holds him guilty of the murder of his own father nine years ago."}
+      - {t: 1572-08-24T06:50, kind: leaves, text: "Rides after the Protestants who fled from the suburb."}
+    later: "Came back to Paris, where some Protestants found shelter in his own house. The next king, Henri III, had him murdered in 1588."
+  - id: marguerite
+    name: Marguerite de Valois
+    role: The king’s sister, 19, married for six days
+    side: others
+    track:
+      - {t: 1572-08-23T21:00, at: [2.33785, 48.86050], indoors: true}
+      - {t: 1572-08-24T08:00, at: [2.33785, 48.86050], indoors: true}
+    events:
+      - {t: 1572-08-23T22:10, kind: action, text: "Her sister weeps and begs her not to leave the room. Nobody tells her why."}
+      - {t: 1572-08-24T05:45, kind: action, text: "A wounded man runs into her bedroom and holds on to her, four archers behind him. She gets him his life."}
+      - {t: 1572-08-24T06:15, kind: action, text: "Kneels before her brother and her mother, for two of her husband’s servants. They are spared."}
+      - {t: 1572-08-24T12:00, kind: leaves}
+    later: "Wrote her memoirs some twenty years afterwards. They are the only report from inside the royal family."
+  - id: navarre
+    name: Henri of Navarre
+    role: The Protestant bridegroom, 18
+    side: huguenots
+    track:
+      - {t: 1572-08-23T21:00, at: [2.33795, 48.86010], indoors: true}
+      - {t: 1572-08-26T09:30, at: [2.33795, 48.86010], indoors: true}
+      - {t: 1572-08-26T09:45, with: royal-train}
+    events:
+      - {t: 1572-08-24T05:10, kind: captured, text: "Brought before the king with his cousin Condé. They hear: the mass, or death."}
+      - {t: 1572-08-26T10:15, kind: action, text: "Has to ride to the Parlement in the king’s train. A student sees him, bowed down with grief."}
+      - {t: 1572-08-26T13:15, kind: leaves}
+    later: "Became a Catholic a month later, and was a prisoner at court until 1576. In 1589 he became King Henri IV, and in 1598 he gave the Protestants the Edict of Nantes."
+  - id: charron
+    name: Jean Le Charron
+    role: Provost of the merchants, the head of the city hall
+    side: city
+    track:
+      - {t: 1572-08-23T22:30, at: [2.35170, 48.85630]}
+      - {t: 1572-08-23T23:00, at: [2.33930, 48.86010]}
+      - {t: 1572-08-23T23:40, at: [2.33930, 48.86010]}
+      - {t: 1572-08-24T00:15, at: [2.35170, 48.85630]}
+      - {t: 1572-08-24T10:50, at: [2.35170, 48.85630]}
+      - {t: 1572-08-24T11:25, at: [2.33930, 48.86010]}
+      - {t: 1572-08-24T11:45, at: [2.33930, 48.86010]}
+      - {t: 1572-08-24T12:20, at: [2.35170, 48.85630]}
+      - {t: 1572-08-24T20:00, at: [2.35170, 48.85630]}
+    events:
+      - {t: 1572-08-23T23:10, kind: action, text: "Is told to shut the gates, chain up the boats and arm the citizens."}
+      - {t: 1572-08-24T11:30, kind: action, text: "Complains that courtiers, guards and all sorts of people rob houses and kill in the streets.", told: ["about eleven to twelve in the morning (register of the city)", "11:00", "12:00"]}
+      - {t: 1572-08-24T20:00, kind: leaves}
+  - id: mornay
+    name: Philippe du Plessis-Mornay
+    role: A Protestant gentleman, 22
+    side: huguenots
+    track:
+      - {t: 1572-08-24T05:00, at: [2.34400, 48.84930], indoors: true}
+      - {t: 1572-08-25T09:00, at: [2.34400, 48.84930]}
+      - {t: 1572-08-25T09:45, at: [2.34930, 48.86010], indoors: true}
+      - {t: 1572-08-26T06:30, at: [2.34930, 48.86010]}
+      - {t: 1572-08-26T07:00, at: [2.35190, 48.86800]}
+      - {t: 1572-08-26T07:20, at: [2.35190, 48.86800]}
+      - {t: 1572-08-26T08:20, at: [2.36700, 48.88300]}
+      - {t: 1572-08-26T12:00, at: [2.36700, 48.88300]}
+    events:
+      - {t: 1572-08-24T05:00, kind: action, text: "His servant runs in with the news. He burns his papers and creeps between two roofs.", told: ["on the Sunday morning at five o’clock (his wife, from what he told her)", "05:00"]}
+      - {t: 1572-08-25T09:00, kind: action, text: "His Catholic host begs him to go. The killers are next door, with the bookseller Petit."}
+      - {t: 1572-08-25T10:00, kind: action, text: "The family’s law agent gives him a pen and sets him among his clerks."}
+      - {t: 1572-08-26T07:10, kind: action, text: "A clerk leads him out through the gate of Saint-Denis. The guards notice that the clerk wears slippers."}
+      - {t: 1572-08-26T08:20, kind: captured, text: "Carters, quarrymen and lime burners stop the two and want to drown them. He asks them to send to Paris and make sure."}
+      - {t: 1572-08-26T12:00, kind: leaves, text: "They let him go. A letter has come that calls him an honest clerk."}
+    later: "Reached England nine days after the massacre began. He became a writer and the adviser of Henri IV, and married Charlotte Arbaleste in 1576."
+  - id: sully
+    name: Maximilien de Béthune
+    role: A schoolboy from a Protestant family, 11
+    side: huguenots
+    track:
+      - {t: 1572-08-24T06:30, at: [2.34720, 48.84900]}
+      - {t: 1572-08-24T06:46, at: [2.34720, 48.84900]}
+      - {t: 1572-08-24T07:10, at: [2.34130, 48.85080]}
+      - {t: 1572-08-24T07:20, at: [2.34120, 48.85095], indoors: true}
+      - {t: 1572-08-27T07:20, at: [2.34120, 48.85095], indoors: true}
+    events:
+      - {t: 1572-08-24T06:46, kind: action, text: "Walks out alone in his scholar’s gown, with a big prayer book under his arm."}
+      - {t: 1572-08-24T06:55, kind: action, text: "Guards stop him three times. The book is his passport."}
+      - {t: 1572-08-24T07:15, kind: action, text: "Gives the porter of his school a few coins. The head of the school locks him in a far room."}
+      - {t: 1572-08-27T07:20, kind: leaves, text: "Comes out after three days."}
+    later: "Became the Duke of Sully, chief minister of Henri IV. The two places on his way are estimates."
+  - id: geizkofler
+    name: Lucas Geizkofler
+    role: A law student from Tyrol, 22, a Protestant
+    side: others
+    track:
+      - {t: 1572-08-24T07:00, at: [2.34670, 48.84870], indoors: true}
+      - {t: 1572-08-26T18:00, at: [2.34670, 48.84870], indoors: true}
+    events:
+      - {t: 1572-08-24T08:00, kind: action, text: "Watches the street from a window in the roof."}
+      - {t: 1572-08-26T18:00, kind: leaves}
+    later: "Settled in Augsburg, where he died in 1620. He told the story in his memoirs."
+  - id: blandis
+    name: Father Blandis
+    role: A priest who lets rooms to students
+    side: others
+    track:
+      - {t: 1572-08-24T07:00, at: [2.34675, 48.84878]}
+      - {t: 1572-08-25T18:00, at: [2.34675, 48.84878]}
+    events:
+      - {t: 1572-08-24T08:10, kind: action, text: "Stands at his door in a priest’s gown and square cap. He tells every band that he has only good Austrians and Bavarians."}
+      - {t: 1572-08-24T14:00, kind: action, text: "Makes his lodgers pay three months in advance, because of the danger."}
+      - {t: 1572-08-25T18:00, kind: leaves}
+  - id: niquet
+    name: Spire Niquet
+    role: A poor bookbinder with seven children
+    side: huguenots
+    track:
+      - {t: 1572-08-24T09:00, at: [2.34750, 48.84780]}
+    events:
+      - {t: 1572-08-24T09:30, kind: killed, text: "Killed in front of his house in the Rue de Judas, over a fire of his own books. The hour is an estimate."}
+  - id: larondel
+    name: L’Arondel
+    role: A goldsmith on the Pont au Change
+    side: huguenots
+    track:
+      - {t: 1572-08-24T08:30, at: [2.34690, 48.85690]}
+    events:
+      - {t: 1572-08-24T08:40, kind: killed, text: "Runs out in his shirt. He is caught in the middle of the bridge and thrown into the river. The hour is an estimate."}
+  - id: ramus
+    name: Pierre de la Ramée (Ramus)
+    role: A famous teacher of philosophy, 57
+    side: huguenots
+    track:
+      - {t: 1572-08-24T08:00, at: [2.34790, 48.84905], indoors: true}
+      - {t: 1572-08-26T10:55, at: [2.34790, 48.84905], indoors: true}
+      - {t: 1572-08-26T11:00, at: [2.34780, 48.84905]}
+    events:
+      - {t: 1572-08-25T10:00, kind: action, text: "Buys his life from one band after another, four times. Then his purse is empty."}
+      - {t: 1572-08-26T11:00, kind: killed, text: "Found in his hiding place in the Collège de Presles and thrown from an upper floor. Pupils drag his body to the river."}
+      - {t: 1572-08-30T12:00, kind: leaves}
+  - id: laplace
+    name: Pierre de la Place
+    role: A judge and historian, about 52
+    side: huguenots
+    track:
+      - {t: 1572-08-26T14:28, at: [2.35880, 48.85900]}
+      - {t: 1572-08-26T14:30, at: [2.35890, 48.85860]}
+    events:
+      - {t: 1572-08-26T14:30, kind: killed, text: "Guards say that they take him to the king, to save his life. They kill him in the Vieille Rue du Temple."}
+      - {t: 1572-08-30T12:00, kind: leaves}
+  - id: charlotte
+    name: Charlotte Arbaleste
+    role: A Protestant widow, 22, with a daughter of three
+    side: huguenots
+    track:
+      - {t: 1572-08-24T07:50, at: [2.36270, 48.85430]}
+      - {t: 1572-08-24T08:05, at: [2.35905, 48.85850], indoors: true}
+      - {t: 1572-08-26T18:35, at: [2.35905, 48.85850]}
+      - {t: 1572-08-26T18:45, at: [2.35780, 48.85650], indoors: true}
+      - {t: 1572-08-27T12:00, at: [2.35780, 48.85650]}
+      - {t: 1572-08-27T12:25, at: [2.35120, 48.85370], indoors: true}
+      - {t: 1572-08-29T00:00, at: [2.35120, 48.85370]}
+      - {t: 1572-08-29T00:20, at: [2.35250, 48.85560], indoors: true}
+      - {t: 1572-09-03T10:47, at: [2.35250, 48.85560]}
+      - {t: 1572-09-03T10:55, at: [2.35480, 48.85400]}
+      - {t: 1572-09-03T11:00, at: [2.35480, 48.85400]}
+      - {t: 1572-09-03T11:10, at: [2.35600, 48.85220]}
+      - {t: 1572-09-03T11:15, at: [2.35600, 48.85220]}
+      - {t: 1572-09-03T11:20, at: [2.35580, 48.85080]}
+      - {t: 1572-09-03T11:50, at: [2.35580, 48.85080]}
+      - {t: 1572-09-03T12:30, at: [2.36750, 48.84350]}
+    events:
+      - {t: 1572-08-24T08:05, kind: action, text: "Finds shelter with M. de Perreuze, a Catholic friend. Behind her, Guise’s servants search her rooms.", told: ["by this time it was eight o’clock in the morning (her memoir)", "08:00"], moved: "Eight is when she was already there."}
+      - {t: 1572-08-26T14:30, kind: action, text: "Lies in a hollow above the attic and hears people being killed in the street. She does not know where her child is."}
+      - {t: 1572-08-26T19:00, kind: action, text: "Spends the night at a blacksmith’s, a captain of the militia, among the goods that he has plundered."}
+      - {t: 1572-08-27T12:00, kind: action, text: "Crosses the city alone. She does not know the way and follows a little boy.", told: ["about noon (her memoir)", "12:00"]}
+      - {t: 1572-08-29T00:10, kind: action, text: "Moves at midnight to a corn chandler. For five days she must not make a sound, because of the lodger below.", told: ["I was taken at midnight (her memoir)", "00:00"], moved: "It takes her some minutes to get there."}
+      - {t: 1572-09-03T11:20, kind: captured, text: "The boat is stopped. She has no passport.", told: ["at eleven in the morning (her memoir)", "11:00"], moved: "Eleven is when she took her place in the boat."}
+      - {t: 1572-09-03T11:50, kind: action, text: "Two soldiers put her back into the boat. If she were a man, they say, she would not have got off so cheap."}
+      - {t: 1572-09-03T12:30, kind: leaves}
+    later: "Walked the last miles to a winegrower’s hut and fled on to Sedan in the east. Her daughter was safe with a Catholic grandmother. In 1576 she married Philippe du Plessis-Mornay, and she wrote down the story of both for their son."
+  - id: laforce
+    name: François de Caumont La Force
+    role: A Protestant nobleman
+    side: huguenots
+    track:
+      - {t: 1572-08-24T08:30, at: [2.33560, 48.85560]}
+      - {t: 1572-08-24T08:53, at: [2.33560, 48.85560]}
+      - {t: 1572-08-24T09:00, at: [2.33560, 48.85740]}
+      - {t: 1572-08-24T09:17, at: [2.33560, 48.85740]}
+      - {t: 1572-08-24T09:30, at: [2.33880, 48.85960]}
+      - {t: 1572-08-24T09:37, at: [2.33880, 48.85960]}
+      - {t: 1572-08-24T10:00, at: [2.33980, 48.86470], indoors: true}
+      - {t: 1572-08-26T09:04, at: [2.33980, 48.86470]}
+      - {t: 1572-08-26T09:10, at: [2.34066, 48.86602]}
+    events:
+      - {t: 1572-08-24T08:40, kind: captured, text: "Promises Captain Martin 2,000 crowns for his life and that of his two sons."}
+      - {t: 1572-08-25T12:00, kind: action, text: "Two Swiss guards offer to let the family go. He has given his word, he says, and stays."}
+      - {t: 1572-08-26T09:11, kind: killed, text: "Killed at the end of the street with his elder son."}
+      - {t: 1572-08-30T12:00, kind: leaves}
+  - id: caumont
+    name: Jacques Nompar de Caumont
+    role: His younger son, about 13
+    side: huguenots
+    track:
+      - {t: 1572-08-24T08:30, at: [2.33565, 48.85555]}
+      - {t: 1572-08-24T08:53, at: [2.33565, 48.85555]}
+      - {t: 1572-08-24T09:00, at: [2.33563, 48.85738]}
+      - {t: 1572-08-24T09:17, at: [2.33563, 48.85738]}
+      - {t: 1572-08-24T09:30, at: [2.33882, 48.85958]}
+      - {t: 1572-08-24T09:37, at: [2.33882, 48.85958]}
+      - {t: 1572-08-24T10:00, at: [2.33984, 48.86468], indoors: true}
+      - {t: 1572-08-26T09:04, at: [2.33984, 48.86468]}
+      - {t: 1572-08-26T09:10, at: [2.34062, 48.86596]}
+      - {t: 1572-08-26T16:20, at: [2.34062, 48.86596]}
+      - {t: 1572-08-26T16:30, at: [2.34280, 48.86500], indoors: true}
+      - {t: 1572-08-27T04:40, at: [2.34280, 48.86500]}
+      - {t: 1572-08-27T06:00, at: [2.36640, 48.85180]}
+      - {t: 1572-08-27T06:55, at: [2.36640, 48.85180]}
+      - {t: 1572-08-27T07:00, at: [2.36480, 48.85110], indoors: true}
+    events:
+      - {t: 1572-08-24T09:35, kind: action, text: "Passes the Louvre and sees many dead, among them the baron of Piles."}
+      - {t: 1572-08-26T09:11, kind: action, text: "Is not hurt. He cries “I am dead”, falls between his father and his brother, and lies still."}
+      - {t: 1572-08-26T16:00, kind: action, text: "A man who wants his stocking turns him over and says: “Alas, this is only a poor child.”", told: ["about four in the afternoon (his memoirs)", "16:00"]}
+      - {t: 1572-08-26T16:35, kind: action, text: "Hides in the straw of the man’s bed. The man’s wife takes his last ring, his mother’s, and then gives him food and wine."}
+      - {t: 1572-08-27T04:40, kind: action, text: "Goes to the Arsenal along the city wall in rags, with a lead cross on a red cap.", told: ["in the morning, at the very first light (his memoirs)", "04:15", "05:15"]}
+      - {t: 1572-08-27T07:00, kind: action, text: "A page of his father’s knows him again, and brings him to his aunt."}
+      - {t: 1572-08-27T12:00, kind: leaves}
+    later: "Became a marshal of France and died in 1652, at 93 or 94."
+  - id: marker
+    name: The tennis marker
+    role: He keeps the score in the tennis court of the Rue Verdelet. His name is not known
+    side: others
+    track:
+      - {t: 1572-08-26T16:00, at: [2.34070, 48.86590]}
+      - {t: 1572-08-26T16:20, at: [2.34070, 48.86590]}
+      - {t: 1572-08-26T16:30, at: [2.34283, 48.86504], indoors: true}
+      - {t: 1572-08-27T04:40, at: [2.34283, 48.86504]}
+      - {t: 1572-08-27T06:00, at: [2.36640, 48.85184]}
+    events:
+      - {t: 1572-08-26T16:20, kind: action, text: "Drives the boy before him past the guards. “It is my little nephew, who is drunk.”"}
+      - {t: 1572-08-27T07:00, kind: leaves, text: "Goes home with the thirty crowns that the boy promised him."}
+
+moments:
+  - t: 1572-08-22T10:40
+    title: A shot from a window
+    view: {center: [2.3410, 48.8600], height: 520, tilt: 52, heading: 20}
+    body:
+      - "It is Friday. Four days ago the king’s sister, a Catholic, married the Protestant Henri of Navarre. The marriage is meant to end ten years of war between the two faiths. Most of Paris is Catholic and hates it."
+      - "Admiral Coligny leads the Protestants, whom people call Huguenots. He walks home from the Louvre and reads a paper. A shot comes from a window with a lattice. It takes a finger and wounds his arm. His friends run into the house. The gun still lies in the window, and the man is gone."
+    facts: [["The gunman", "said to be Maurevert, who got away on a horse"], ["The house", "belonged to a man of the Guise family"]]
+    doubt: "Who sent him was never proved. Protestants blamed the Duke of Guise. The Venetian envoy Michiel wrote that the queen mother and her son Anjou did it, and that Guise knew nothing."
+  - t: 1572-08-22T14:00
+    title: The king at the bedside
+    view: {center: [2.3418, 48.8602], height: 420, tilt: 52, heading: 30}
+    body:
+      - "Three hours later the king comes to see the wounded man, with his mother, Catherine de’ Medici, and his brother, the Duke of Anjou. He swears to find whoever did it."
+      - "The house is full of armed Protestants. Some want to leave Paris at once and take the admiral with them. The doctors say that it would kill him. His son-in-law trusts the king. They stay."
+    facts: [["Orders of the city that day", "watch the gates, keep the shops open"]]
+  - t: 1572-08-23T21:45
+    title: Go to bed, says the queen
+    view: {center: [2.3385, 48.8602], height: 420, tilt: 55, heading: 330}
+    body:
+      - "All Saturday the Protestants ask for justice. A few threaten to take it themselves. In the Louvre the king’s mother, his brother and four or five advisers talk for hours. By night the king agrees with them. The Protestant leaders are to die before they can strike."
+      - "The king’s sister Marguerite sits on a chest in her mother’s room. Her sister weeps and holds her back. The queen sends her to bed all the same, so that nobody grows suspicious. Thirty or forty Protestants sit round her husband’s bed and talk all night."
+    doubt: "No minutes of the council exist. Marguerite says that her mother talked the king into it. A story told in Anjou’s name says that he shouted: then kill them all. Historians doubt that text. Most now think that the council meant some dozens of nobles, and not the whole city."
+  - t: 1572-08-23T23:00
+    title: The keys of the city
+    view: {center: [2.3455, 48.8580], height: 1100, tilt: 50, heading: 10}
+    body:
+      - "Late in the evening Jean Le Charron, the head of the city hall, is called to the Louvre. The king tells him that the Protestants plot against him. The gates are to be shut and the boats chained up on the city’s side. The citizens are to arm."
+      - "The written orders go out before sunrise. They speak of keeping the king and the city safe. They do not speak of killing. But the militia of each quarter now stands in the street with weapons, and its captains know who does not go to mass."
+    facts: [["Source", "the register of the city hall, which is still kept"]]
+    doubt: "Michiel heard that another man, the former provost Marcel, was asked how many men the city could raise. The answer was 20,000 in a day."
+  - t: 1572-08-24T03:45
+    title: The admiral’s house
+    view: {center: [2.3416, 48.8602], height: 330, tilt: 52, heading: 40}
+    body:
+      - "It is Sunday, St Bartholomew’s Day, and still dark. The Duke of Guise comes with soldiers. The guards whom the king sent to protect the admiral let them in. Coligny hears the noise and tells his people to save themselves. Pastor Merlin gets away over the roofs."
+      - "A soldier named Besme kills the old man, and they throw his body down to Guise in the yard. Then the bell of Saint-Germain-l’Auxerrois rings. Soldiers go from house to house where Protestant nobles sleep."
+    facts: [["Spared in the house", "the surgeon Ambroise Paré"]]
+    doubt: "One Spanish report says three in the morning, others say at dawn. Some say that a pistol shot was the sign, and not the bell."
+  - t: 1572-08-24T05:00
+    title: The guests in the Louvre
+    view: {center: [2.3384, 48.8605], height: 380, tilt: 50, heading: 330}
+    body:
+      - "In the castle the Protestant gentlemen are told to give up their swords. Guards lead them out and kill them at the gate. They came as the king’s wedding guests."
+      - "Marguerite has only just fallen asleep. A stranger with a wounded arm bursts in and throws himself on her bed. She screams, he screams. The captain of the guard sends the archers away and gives her the man’s life. Her husband and his cousin Condé stand before the king. They may choose: the mass or death."
+    facts: [["Killed here", "perhaps 200, said a student"]]
+  - t: 1572-08-24T05:55
+    title: The wrong keys
+    view: {center: [2.3365, 48.8555], height: 900, tilt: 50, heading: 340}
+    body:
+      - "Many Protestants lodge in the suburb across the river, outside the walls. A man has brought them warning. They cannot believe that the king is against them. Then they see boats full of soldiers put off from the Louvre."
+      - "Guise wants to come from the other side, through the gate of Buci. Somebody has brought the wrong keys. By the time the gate opens, the Count of Montgomery and many more have ridden away without boots or baggage."
+    doubt: "A Protestant book soon told that the king himself shot at them from a window of the Louvre. Whether he did is still disputed."
+  - t: 1572-08-24T07:00
+    title: A prayer book as a passport
+    view: {center: [2.3445, 48.8497], height: 560, tilt: 52, heading: 10}
+    body:
+      - "Now it is day, and the killing has reached people who never sat in any council. In the quarter of the schools bands burn books and booksellers. Maximilien, a boy of eleven, puts on his scholar’s gown and walks through it with a prayer book under his arm. Three times guards stop him, see the book and let him pass."
+      - "Father Blandis, a Catholic priest, stands before his house in his gown. A band comes every hour. He sends each away and says that he has no Huguenots. Behind him are students who are. He also makes them pay three months’ rent."
+    facts: [["Told by", "Sully and Lucas Geizkofler, both as old men"]]
+  - t: 1572-08-24T08:30
+    title: "“That one is a Huguenot”"
+    view: {center: [2.3473, 48.8568], height: 480, tilt: 52, heading: 330}
+    body:
+      - "On the bridges people live over their shops and know each other. The goldsmith L’Arondel runs out in his shirt and is caught on the Pont au Change. The bookbinder Spire Niquet has seven children. A mother is dragged to the river with two of them. She will not let go of their hands. One man takes a boat and saves the children."
+      - "Many killers are militiamen, led by their captains. Thomas Croizier, who makes gold thread, boasts of 400 dead. The Venetian envoy writes that it is enough to cry “that one is a Huguenot” to be rid of an enemy in a lawsuit, or of a relative with money."
+    doubt: "The names come from a Protestant book of martyrs, which seldom gives an hour. The historian Jérémie Foa counts about twenty chief killers, most of them well-off citizens, who had hounded the Protestants for ten years and knew where they lived. The mother’s name was not written down."
+  - t: 1572-08-24T11:15
+    title: The city complains
+    view: {center: [2.3455, 48.8585], height: 1100, tilt: 50, heading: 20}
+    body:
+      - "Shortly before noon Le Charron is back at the Louvre. He reports that courtiers, the king’s own guards and all sorts of people rob houses and murder in the streets. The king tells him to ride out with every man he has and to stop it."
+      - "In the afternoon trumpeters call on the citizens to lay down their arms. By the register, all was soon quiet. It was not. The killing went on for days, and the city repeated its orders again and again."
+    facts: [["Forbidden from now on", "to harm anyone of the “new religion”"], ["Asked for the next day", "lists of all Protestants, house by house"]]
+    doubt: "The officials kept this register themselves, and it shows them in a good light. Some of the worst killers were captains of their militia."
+  - t: 1572-08-25T11:30
+    title: A bush in flower
+    view: {center: [2.3475, 48.8607], height: 330, tilt: 52, heading: 20}
+    body:
+      - "On Monday the news runs through Paris that a dry hawthorn has flowered in the cemetery of the Innocents, in August. People take it for a sign that God is pleased. They come in crowds, with music, and kill Protestants on the way."
+      - "Salviati, the pope’s envoy, does not believe in it. He writes that a priest who said that the bush had flowered some days before would be stoned and thrown into the river."
+    facts: [["In flower", "for two weeks"]]
+  - t: 1572-08-26T09:00
+    title: “I am dead”
+    view: {center: [2.3402, 48.8655], height: 330, tilt: 52, heading: 20}
+    body:
+      - "The Protestant La Force and his two sons have been prisoners since Sunday, in a house in the Rue des Petits-Champs. The elder son was ill, so they had not fled in time. The father promised a captain 2,000 crowns for their lives, and today the money is to come. Their Swiss guards would let them go. He has given his word and stays."
+      - "Another captain comes first. At the end of the street his men draw their daggers and kill the father and the elder son. Jacques, the younger, is about thirteen. He is not hurt. He cries “I am dead” and falls between them. The soldiers strip all three and leave."
+    facts: [["Told by", "Jacques, to the man who wrote his memoirs"]]
+  - t: 1572-08-26T10:15
+    title: The king takes it upon himself
+    view: {center: [2.3462, 48.8556], height: 420, tilt: 52, heading: 330}
+    body:
+      - "On Sunday the king’s letters blamed a feud between the Guise and Coligny families. Now he rides to the Parlement, the highest court, and says something else. All was done by his command, to stop a plot against his life. The first judge thanks him."
+      - "The nuncio Salviati writes to Rome that the plot is an invention. On the same day Ramus, the best-known philosopher of the university, is murdered in his school. His pupils drag the body to the river."
+    facts: [["The plot", "nobody ever found proof of it"]]
+    doubt: "Diego de Zúñiga, the Spanish envoy, wrote to his king that the admiral’s death was planned and that of the others sudden. Most historians agree with him. A few think that Guise and the city acted against the king’s will."
+  - t: 1572-08-26T14:15
+    title: The hollow under the roof
+    view: {center: [2.3590, 48.8580], height: 430, tilt: 52, heading: 350}
+    body:
+      - "Charlotte Arbaleste is 22 and a widow. Since Sunday M. de Perreuze, a Catholic, has hidden her and more than forty others. He and his wife stood at the door and greeted the killers as they passed. Food for so many had to come from the far end of the city."
+      - "Now his house is to be searched. Charlotte lies in a hollow above the attic and hears men, women and children cry out in the street. Her neighbour, the judge Pierre de la Place, is among the dead. A maid has carried her little daughter away through it all."
+    facts: [["Told by", "Charlotte herself, for her son"]]
+  - t: 1572-08-26T16:00
+    title: A nephew who is drunk
+    view: {center: [2.3414, 48.8656], height: 330, tilt: 52, heading: 20}
+    body:
+      - "Jacques de Caumont has lain between his dead father and brother since the morning. A man bends down to take his last stocking. He keeps the score at a tennis court near by, and he is poor. The boy whispers: “I am not dead. Please save my life.”"
+      - "The man throws an old cloak over him and pushes him along, as if he beat him. To the guards at each corner he says that this is his nephew, who is drunk. His wife makes the boy hand over all his rings. At first light the man brings him to his aunt in the Arsenal, on the other side of the city."
+    facts: [["His reward", "thirty crowns and the rings"]]
+  - t: 1572-08-31T12:00
+    title: From city to city
+    view: {center: [2.0000, 46.7000], size_km: [900, 900]}
+    body:
+      - "The news travels faster than the king’s orders. He writes to his governors that the peace must be kept. But in Orléans and Meaux the killing begins the day after Paris, in Lyon on 31 August, and in Bordeaux and Toulouse as late as October. Some towns believe that the king wants it."
+      - "Elsewhere governors and mayors refuse. Nantes keeps a letter that asks for blood and tells nobody. Many Protestants go to mass out of fear. In Rouen a community of 16,500 shrinks to fewer than 3,000."
+    facts: [["Towns with a massacre", "twelve besides Paris"], ["Dead outside Paris", "3,000 to 10,000 by most historians"]]
+  - t: 1572-09-03T11:00
+    title: The boat to Sens
+    view: {center: [2.3549, 48.8538], height: 560, tilt: 50, heading: 330}
+    body:
+      - "Eleven days after the massacre Charlotte Arbaleste is still in Paris. Her mother would save her as she saved her brothers, by the mass. Charlotte will not go. She takes a place in a boat up the river, dressed as a servant. Soldiers stop it and ask for passports. She has none. They want to drown her."
+      - "She begs them to take her to a Catholic friend, who vouches for her. A woman in the street speaks up too. “I go to mass every day”, she says, “but I’ve been in such a fright for this week past that I’m all in a fever.” “So are we all”, says a soldier. They let Charlotte go."
+    facts: [["With her in the boat", "two monks, a priest, two shopkeepers and their wives"]]
+    doubt: "She names the place Les Tournelles. We take it for the Tournelle, a tower of the city wall by the river."
+  - t: 1572-09-23T12:00
+    title: Eleven hundred dead on the bank
+    view: {center: [2.2895, 48.8590], height: 420, tilt: 50, heading: 340}
+    body:
+      - "The Seine has carried the dead down to Chaillot, Auteuil and Saint-Cloud. The city sends the gravediggers of the Innocents with eight helpers, for fear of disease. They are paid 15 livres, and later 20 more for 1,100 bodies. No other number is sure."
+      - "In Rome the pope has a hymn of thanks sung. Protestant Europe is horrified. In France the war begins again, and it lasts until 1598, when King Henri IV, once the bridegroom in the Louvre, gives the Protestants the right to live by their faith."
+    facts: [["Dead in Paris", "2,000 to 4,000, wrote the Venetian Michiel. Historians say about 3,000"], ["Dead in all France", "5,000 to 30,000, by different historians"], ["Punished for it", "hardly anyone"]]
+
+notes:
+  - "Most of what we know comes from people who survived, and most of them wrote years later. Marguerite de Valois, Du Plessis-Mornay, Charlotte Arbaleste, Sully, Jacques de Caumont La Force and the student Geizkofler tell their own stories. The registers of the city hall were written at the time. The names of poor people come from the book of martyrs of Crespin and Goulart, which is a Protestant work."
+  - "Who ordered what is still disputed. White’s history of 1868, from which we take the course of the first night, blames Catherine de’ Medici. Later historians warn that she was an Italian and a woman, and an easy one to blame. Mack Holt sees no evidence that anyone at court wanted the general massacre. Denis Crouzet, Jean-Louis Bourgeon and Jérémie Foa each tell it in another way. We know their views from summaries."
+  - "The dates are those of the time, by the Julian calendar. Few sources give an hour. Each time without a source is an estimate."
+  - "The admiral’s house, the place of the shot, the Louvre, the bridges, the cemetery and the Parlement are where the map shows them. The houses of M. de Perreuze, Father Blandis, the blacksmith, the corn chandler and Du Plessis-Mornay’s host are known only by their street or quarter. Their places are estimates, and so are the ways between them."
+  - "The size of each group on the map is an estimate, except that of Coconas’s men and the gravediggers. The Pont Neuf did not exist yet, and the boats are not drawn."
+  - "The two payments to the gravediggers are quoted by Henry White from the accounts of the city hall. We have not seen the accounts themselves."
+  - "The English of all quotations from French books is ours. Those of Marguerite and of Charlotte Arbaleste are from printed translations."
+sources:
+  - {title: "Henry White, The Massacre of St. Bartholomew (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/75970"}
+  - {title: "Memoirs of Marguerite de Valois (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/3841"}
+  - {title: "A Huguenot Family in the XVI Century, the memoirs of Philippe de Mornay written by his wife, translated by Lucy Crump (1926)", url: "https://archive.org/details/huguenotfamilyin00mornuoft"}
+  - {title: "Mémoires authentiques de Jacques Nompar de Caumont, duc de La Force, volume 1 (1843)", url: "https://archive.org/details/mmoiresauthent01lafo"}
+  - {title: "Mémoires de Luc Geizkofler, translated into French by Édouard Fick (1892)", url: "https://archive.org/details/mmoiresdelucge00geiz"}
+  - {title: "Registres des délibérations du bureau de la ville de Paris, volume 7", url: "https://archive.org/details/registresdesdl07pariuoft"}
+  - {title: "Jean Crespin and Simon Goulart, Histoire des martyrs, volume 3", url: "https://archive.org/details/histoiredesmarty03cres"}
+  - {title: "Armand Baschet, La diplomatie vénitienne (1862), with the report of Giovanni Michiel", url: "https://archive.org/details/diplomatieveniti00basc"}
+  - {title: "Henri Bordier, La Saint-Barthélemy et la critique moderne (1879)", url: "https://archive.org/details/lasaintbarthle00bord"}
+  - {title: "Saint Bartholomew’s Day (Catholic Encyclopedia, 1912), with the letters of Zúñiga and Salviati", url: "https://www.newadvent.org/cathen/13333b.htm"}
+  - {title: "St. Bartholomew’s Day massacre (Wikipedia)", url: "https://en.wikipedia.org/wiki/St._Bartholomew%27s_Day_massacre"}
+  - {title: "Massacre de la Saint-Barthélemy (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Massacre_de_la_Saint-Barthélemy"}

@@ -1,0 +1,336 @@
+id: lindbergh-1927
+name: Lindbergh flies from New York to Paris
+kind: voyage
+summary: >-
+  On 20 May 1927 the mail pilot Charles Lindbergh takes off alone from Long Island, and lands in Paris after 33 and a half hours. Four men have already died for the prize
+  that he wins, and Charles Nungesser and François Coli, who left Paris twelve days before him, are missing. The flight makes him the most
+  famous man of his time. Fourteen years later he uses that fame to accuse Jews, among others, of pushing America into war.
+checked: false
+city: paris
+clock: true
+hypothetical: true
+start: 1926-09-21T06:00
+end: 1941-09-11T22:30
+view: {center: [-35, 47], size_km: [6600, 4400]}
+sides:
+  - {id: lindbergh, name: Lindbergh and his plane, ink: blue}
+  - {id: before, name: Those who tried before him, ink: orange}
+  - {id: others, name: People on the ground, ink: green}
+
+places:
+  - {name: Roosevelt Field, at: [-73.612, 40.74], text: "The airfield on Long Island. A shopping centre stands there now."}
+  - {name: Langley Field, at: [-76.36, 37.08]}
+  - {name: St John’s, at: [-52.71, 47.56]}
+  - {name: Harbour Grace, at: [-53.22, 47.69]}
+  - {name: Machias, at: [-67.46, 44.72]}
+  - {name: Étretat, at: [0.20, 49.71]}
+  - {name: Carrigaholt, at: [-9.70, 52.60]}
+  - {name: Dingle Bay, at: [-10.2, 52.03]}
+  - {name: Plymouth, at: [-4.14, 50.37]}
+  - {name: Cherbourg, at: [-1.62, 49.64]}
+  - {name: Eiffel Tower, at: [2.2945, 48.8584]}
+  - {name: Le Bourget, at: [2.44, 48.96], text: "The airport of Paris in 1927. Part of it is now a museum of flight."}
+  - {name: Des Moines, at: [-93.62, 41.59]}
+
+units:
+  - id: s35
+    side: before
+    name: Fonck’s Sikorsky S-35
+    short: Sikorsky S-35
+    type: aircraft
+    commander: fonck
+    track:
+      - {t: 1926-09-21T06:00, at: [-73.617, 40.7405], facing: 90}
+      - {t: 1926-09-21T06:20, at: [-73.617, 40.7405], facing: 90, note: "Three engines, four men and far too much weight. The plane begins to roll. The hour is an estimate."}
+      - {t: 1926-09-21T06:21, at: [-73.606, 40.7403], state: destroyed, note: "It never leaves the ground, falls over the end of the field and burns."}
+      - {t: 1926-09-22T06:00, at: [-73.606, 40.7403], state: gone}
+  - id: american-legion
+    side: before
+    name: The American Legion of Davis and Wooster
+    short: American Legion
+    type: aircraft
+    commander: davis
+    track:
+      - {t: 1927-04-26T08:00, at: [-76.36, 37.083]}
+      - {t: 1927-04-26T08:15, at: [-76.36, 37.083], note: "The last test flight, with full tanks. The hour is an estimate."}
+      - {t: 1927-04-26T08:18, at: [-76.33, 37.10], state: destroyed, note: "The plane cannot climb and comes down in a marsh."}
+      - {t: 1927-04-27T08:00, at: [-76.33, 37.10], state: gone}
+  - id: oiseau-blanc
+    side: before
+    name: L’Oiseau Blanc, the White Bird
+    short: L’Oiseau Blanc
+    type: aircraft
+    commander: nungesser
+    track:
+      - {t: 1927-05-07T23:00, at: [2.438, 48.955]}
+      - {t: 1927-05-08T00:17, at: [2.438, 48.955], route: told, note: "Le Bourget, 5.17 in the morning in Paris. The plane weighs five tonnes and only just clears the trees."}
+      - {t: 1927-05-08T01:48, at: [0.20, 49.71], route: told, note: "Seen from Étretat, where it leaves the coast of France. The hour is an estimate."}
+      - {t: 1927-05-08T02:50, at: [-1.95, 50.42], route: told, note: "The commander of the British submarine H50 writes a biplane into his log, 300 metres up."}
+      - {t: 1927-05-08T05:10, at: [-7.62, 52.09], route: told, note: "Somebody hears or sees a plane over Dungarvan in Ireland."}
+      - {t: 1927-05-08T06:00, at: [-9.70, 52.60], note: "A priest at Carrigaholt reports the plane. Nobody has seen it since for certain."}
+      - {t: 1927-05-08T06:40, at: [-10.6, 52.85], state: gone}
+  - id: spirit
+    side: lindbergh
+    name: The Spirit of St. Louis
+    type: aircraft
+    commander: lindbergh
+    later: "The plane is in the National Air and Space Museum in Washington."
+    track:
+      - {t: 1927-05-19T18:00, at: [-73.614, 40.7375]}
+      - {t: 1927-05-20T05:00, at: [-73.614, 40.7375], note: "In light rain a truck tows the plane from Curtiss Field to Roosevelt Field."}
+      - {t: 1927-05-20T06:30, at: [-73.6165, 40.7405], facing: 90}
+      - {t: 1927-05-20T07:52, at: [-73.6165, 40.7405], facing: 90, route: told, note: "7.52. The wheels stick in the soft ground. Lindbergh clears a tractor by about five metres and a telephone line by six."}
+      - {t: 1927-05-20T07:54, at: [-73.55, 40.75], route: told}
+      - {t: 1927-05-20T08:15, at: [-72.9, 41.05], route: told}
+      - {t: 1927-05-20T08:52, at: [-71.7, 41.5], route: told, note: "Over Rhode Island, at 150 metres."}
+      - {t: 1927-05-20T09:52, at: [-70.4, 42.1], route: told, note: "Boston lies behind him and Cape Cod to the right."}
+      - {t: 1927-05-20T11:52, at: [-66.1, 44.15], route: told, note: "Nova Scotia. After 400 km over water he is ten kilometres off his line."}
+      - {t: 1927-05-20T13:33, at: [-63.6, 45], route: told}
+      - {t: 1927-05-20T15:52, at: [-60.0, 45.95], route: told, note: "Past Cape Breton Island, he fights sleep. It is the first afternoon."}
+      - {t: 1927-05-20T17:52, at: [-55.7, 46.9], route: told, note: "Along the south coast of Newfoundland, at 90 metres."}
+      - {t: 1927-05-20T19:15, at: [-52.71, 47.565], note: "Lindbergh flies over St John’s, so that somebody sees him before the ocean. The minute is an estimate."}
+      - {t: 1927-05-20T20:15, at: [-50.4, 48.35], note: "Dark. White icebergs show through a thin fog."}
+      - {t: 1927-05-20T20:52, at: [-49.0, 48.8], note: "3,000 metres up, above the storm clouds. Sleet sticks to the plane in one of them, and he turns back out of it."}
+      - {t: 1927-05-20T22:15, at: [-46.2, 49.5], note: "The moon rises after two hours of darkness."}
+      - {t: 1927-05-20T23:21, at: [-43.2, 50.1]}
+      - {t: 1927-05-21T01:00, at: [-38.6, 51.0], note: "Dawn, by New York time one in the morning."}
+      - {t: 1927-05-21T01:52, at: [-36.4, 51.3], note: "Eighteen hours. Half of the time that he reckoned with."}
+      - {t: 1927-05-21T04:52, at: [-28.6, 52.1], note: "Fog down to the water. He flies by his instruments and falls asleep with open eyes."}
+      - {t: 1927-05-21T07:52, at: [-20.2, 52.4], note: "Twenty-four hours. The fog has broken up."}
+      - {t: 1927-05-21T09:52, at: [-14.2, 52.15], note: "Fishing boats. “Which way is Ireland?”"}
+      - {t: 1927-05-21T10:52, at: [-10.45, 51.95], route: told, note: "Valentia and Dingle Bay. He is two and a half hours early and less than five kilometres off his line."}
+      - {t: 1927-05-21T11:18, at: [-9.3, 51.55], route: told}
+      - {t: 1927-05-21T12:18, at: [-6.5, 50.9], route: told}
+      - {t: 1927-05-21T12:52, at: [-5.1, 50.35], route: told, note: "Cornwall. He is wide awake."}
+      - {t: 1927-05-21T13:24, at: [-4.15, 50.2], route: told}
+      - {t: 1927-05-21T13:42, at: [-3.6, 50.15], route: told}
+      - {t: 1927-05-21T14:52, at: [-1.62, 49.64], route: told, note: "Cherbourg. The sun is going down."}
+      - {t: 1927-05-21T15:55, at: [0.3, 49.3], route: told}
+      - {t: 1927-05-21T17:02, at: [2.2863, 48.8584], route: told, note: "Lindbergh circles the Eiffel Tower at 1,200 metres."}
+      - {t: 1927-05-21T17:03, at: [2.2887, 48.8546], route: told}
+      - {t: 1927-05-21T17:04, at: [2.2945, 48.8530], route: told}
+      - {t: 1927-05-21T17:05, at: [2.3003, 48.8546], route: told}
+      - {t: 1927-05-21T17:06, at: [2.3027, 48.8584], route: told}
+      - {t: 1927-05-21T17:07, at: [2.3003, 48.8622], route: told}
+      - {t: 1927-05-21T17:08, at: [2.2945, 48.8638], route: told}
+      - {t: 1927-05-21T17:09, at: [2.2887, 48.8622], route: told}
+      - {t: 1927-05-21T17:10, at: [2.2863, 48.8584], route: told}
+      - {t: 1927-05-21T17:12, at: [2.44, 48.955], route: told, note: "Le Bourget seems too close to the city. He flies on to look for another field."}
+      - {t: 1927-05-21T17:16, at: [2.53, 48.99], route: told}
+      - {t: 1927-05-21T17:22, at: [2.4385, 48.956], note: "10.22 in the evening in Paris. He has landed."}
+      - {t: 1927-05-21T17:50, at: [2.4385, 48.956], note: "People tear strips from the plane to take home. Soldiers push it into a hangar."}
+      - {t: 1927-05-22T09:00, at: [2.4385, 48.956], state: gone}
+  - id: crowd
+    side: others
+    name: The crowd at Le Bourget
+    short: The crowd
+    type: crowd
+    strength: 100000
+    track:
+      - {t: 1927-05-21T15:30, at: [2.434, 48.9535], frontage_m: 500, depth_m: 120}
+      - {t: 1927-05-21T17:22, at: [2.434, 48.9535], frontage_m: 500, depth_m: 120, note: "More than a hundred thousand people. They break through the barriers and run onto the field."}
+      - {t: 1927-05-21T17:26, at: [2.4383, 48.9557], frontage_m: 300, depth_m: 150}
+      - {t: 1927-05-21T18:30, at: [2.4383, 48.9557], frontage_m: 300, depth_m: 150, state: gone}
+
+people:
+  - id: lindbergh
+    name: Charles Lindbergh
+    role: Mail pilot from Minnesota, 25 years old
+    side: lindbergh
+    track:
+      - {t: 1927-05-19T18:00, at: [-73.985, 40.755], note: "On his way to a theatre in New York he gets a weather report. It clears over the Atlantic."}
+      - {t: 1927-05-19T19:30, at: [-73.985, 40.755]}
+      - {t: 1927-05-19T21:00, at: [-73.614, 40.7365], note: "At the airfield. He has a bed in a hotel, but does not sleep."}
+      - {t: 1927-05-20T07:30, at: [-73.6165, 40.7400]}
+      - {t: 1927-05-20T07:40, with: spirit}
+      - {t: 1927-05-21T17:24, with: spirit}
+      - {t: 1927-05-21T17:28, at: [2.4392, 48.9562], note: "The crowd pulls Lindbergh out of the cabin and carries him about. For half an hour his feet do not touch the ground."}
+      - {t: 1927-05-21T18:00, at: [2.4392, 48.9562]}
+      - {t: 1927-05-21T18:15, at: [2.4437, 48.9562], indoors: true}
+      - {t: 1941-09-11T20:30, at: [-93.6236, 41.5895], indoors: true}
+    events:
+      - {t: 1927-05-21T23:00, kind: leaves}
+    later: "He flew about 50 missions in the war against Japan as a civilian. In 1954 he won a Pulitzer Prize. Later he worked for the protection of whales, birds and forests. He died on Maui in 1974."
+  - id: fonck
+    name: René Fonck
+    role: French fighter pilot of the First World War
+    side: before
+    track:
+      - {t: 1926-09-21T06:00, with: s35}
+      - {t: 1926-09-21T06:21, with: s35}
+      - {t: 1926-09-21T06:23, at: [-73.6065, 40.7398], note: "Fonck and Lawrence Curtin get out."}
+    events:
+      - {t: 1926-09-21T12:00, kind: leaves}
+  - id: clavier
+    name: Charles Clavier
+    role: Radio operator
+    side: before
+    track:
+      - {t: 1926-09-21T06:00, with: s35}
+    events:
+      - {t: 1926-09-21T06:22, kind: killed, text: "He dies in the burning plane."}
+  - id: islamoff
+    name: Jacob Islamoff
+    role: Mechanic
+    side: before
+    track:
+      - {t: 1926-09-21T06:00, with: s35}
+    events:
+      - {t: 1926-09-21T06:22, kind: killed, text: "He dies in the burning plane."}
+  - id: davis
+    name: Noel Davis
+    role: Pilot of the American Navy
+    side: before
+    track:
+      - {t: 1927-04-26T08:00, with: american-legion}
+    events:
+      - {t: 1927-04-26T08:18, kind: killed, text: "Davis dies when the plane comes down."}
+  - id: wooster
+    name: Stanton Wooster
+    role: Co-pilot
+    side: before
+    track:
+      - {t: 1927-04-26T08:00, with: american-legion}
+    events:
+      - {t: 1927-04-26T08:18, kind: killed, text: "Wooster dies beside Davis."}
+  - id: nungesser
+    name: Charles Nungesser
+    role: French fighter pilot of the First World War, 35 years old
+    side: before
+    track:
+      - {t: 1927-05-07T23:00, with: oiseau-blanc}
+    events:
+      - {t: 1927-05-08T06:38, kind: leaves}
+  - id: coli
+    name: François Coli
+    role: Navigator, 45 years old. He has one eye
+    side: before
+    track:
+      - {t: 1927-05-07T23:00, with: oiseau-blanc}
+    events:
+      - {t: 1927-05-08T06:38, kind: leaves}
+
+moments:
+  - t: 1926-09-21T06:20
+    title: The price of a prize
+    view: {center: [-73.61, 40.74], size_km: [40, 27]}
+    body:
+      - "Roosevelt Field on Long Island, 21 September 1926. Raymond Orteig, who owns hotels in New York, has offered 25,000 dollars to the first who flies between New York and Paris without a stop. The offer has stood for seven years. This morning the French war pilot René Fonck wants to win it."
+      - "His plane carries fuel for the whole ocean. It does not get off the ground, runs over the end of the field and burns. Fonck and his co-pilot escape. The radio operator Charles Clavier and the mechanic Jacob Islamoff do not."
+    facts: [["The prize", "25,000 dollars"], ["First offered", "1919"]]
+  - t: 1927-04-26T08:15
+    title: One after the other
+    view: {center: [-75.8, 38.0], size_km: [600, 400]}
+    body:
+      - "In spring 1927 several crews get ready at once. On 16 April the big plane of the polar explorer Richard Byrd turns over at a test. Three men are hurt. On 26 April Noel Davis and Stanton Wooster of the Navy try theirs with full tanks in Virginia. It cannot climb. Both are killed."
+      - "In San Diego a small firm, Ryan, builds a plane with one engine and one seat. The men and women there work into the night, for two months. It is for a mail pilot whom few have heard of, Charles Lindbergh. Businessmen from St Louis pay."
+    doubt: "One account of the prize dates Byrd’s crash to 8 April in one place and to the 16th in another. We follow the 16th."
+  - t: 1927-05-08T00:17
+    title: The White Bird
+    view: {center: [-1.5, 50.2], size_km: [900, 600]}
+    body:
+      - "Paris, 8 May 1927, 5.17 in the morning. The map shows the time of New York, where it is still night. Charles Nungesser and François Coli take off for America in a white biplane with a skull and a coffin painted on its side, Nungesser’s sign from the war. To save weight they drop the wheels. They want to land on the water in front of the Statue of Liberty."
+      - "To fly west is harder, for the wind on the North Atlantic mostly blows from there. They have no radio."
+    facts: [["Fuel", "for about 42 hours"], ["Weight", "5,000 kg"]]
+  - t: 1927-05-08T06:00
+    title: Last seen over Ireland
+    view: {center: [-9, 52.4], size_km: [500, 333]}
+    body:
+      - "A submarine sees them off the Isle of Wight, then people in the south of Ireland. A priest in Carrigaholt is the last. In New York tens of thousands go to the waterfront to wait. In Paris some newspapers print that the two have arrived, and people celebrate in the streets. Then the hours for which they had fuel run out."
+      - "Ships and planes search from New York to Labrador and find nothing."
+      - "Most think that a storm brought them down in the ocean. But people in Harbour Grace in Newfoundland said that a white plane circled in the fog on 9 May, and in Maine a man named Anson Berry heard an engine cough and then a crash. A French inquiry of 1984 thought it possible that they reached Newfoundland. Many have searched the woods and lakes since. No find has been shown to be theirs."
+    doubt: "The hours over England and Ireland are our estimate from the distances. The sources give places and no times."
+  - t: 1927-05-19T18:00
+    title: It clears over the ocean
+    view: {center: [-73.8, 40.74], size_km: [66, 44]}
+    body:
+      - "Eleven days later it rains in New York, and three crews wait for better weather. At six in the evening the Weather Bureau tells Lindbergh that the fog over Newfoundland is lifting. He was on his way to the theatre. He turns round at once."
+      - "Mechanics fill the tanks and check the engine through the night. He has two and a half hours for sleep and gets none."
+      - "He has left out what others take along: a second man, a second engine, a radio, a parachute. The big tank sits in front of him, so he cannot see ahead except through a small periscope."
+    facts: [["Fuel", "450 gallons, 1,700 litres"], ["Wing", "14 metres"], ["Seat", "wicker"]]
+  - t: 1927-05-20T07:52
+    title: Seven fifty-two
+    view: {center: [-73.605, 40.742], size_km: [30, 20]}
+    body:
+      - "Friday morning, 20 May. The ground is soft from the rain, and the plane weighs more than ever before. It gathers speed slowly. Past the middle of the field Lindbergh knows that it will do. He clears a tractor by about five metres and a telephone line by six."
+      - "Then he turns to the north-east. A plane with a photographer goes with him as far as Long Island Sound."
+    facts: [["Distance to Paris", "5,809 km"], ["Fuel left on landing", "about 85 gallons"]]
+  - t: 1927-05-20T11:52
+    title: The first coast
+    view: {center: [-64.5, 45], size_km: [1300, 870]}
+    body:
+      - "Four hours. The coast of Nova Scotia comes up, and Lindbergh sees that he has missed his point by ten kilometres. For a man with a compass, a clock and a map that is good."
+      - "He flies very low, at times three metres above trees and water. Over the hills in the north there are cloudbursts, then snow on the ground and drift ice on the sea. He is already so tired that he can hardly keep his eyes open."
+    doubt: "Up to Newfoundland he sees the land below him, so the line is drawn solid. Between the coasts it is straight, as he does not give each bend."
+  - t: 1927-05-20T19:15
+    title: The last people who see him
+    view: {center: [-53.5, 47.7], size_km: [420, 280]}
+    body:
+      - "In the evening he comes over St John’s in Newfoundland. It lies south of the shortest way. He goes there on purpose. If he is lost, people will know at least that he got so far."
+      - "Before him are 3,000 km without land. The next hours exist only in what he tells. Behind him, no one knows whether he is alive."
+    doubt: "Lindbergh does not give the time over St John’s in “We”. It follows from his speed between the hours that he gives before and after."
+  - t: 1927-05-20T20:52
+    title: Ice
+    view: {center: [-47, 49], size_km: [1300, 870]}
+    body:
+      - "Darkness comes at a quarter past eight, and fog. He climbs to 3,000 metres to stay above it. There stand storm clouds that are higher still. He flies into one, and sleet begins to stick to the plane. With enough ice on it a plane falls. He turns round, out of the cloud, and finds his way between the others by the stars above him."
+      - "After two hours the moon rises."
+    doubt: "From here to Ireland the line is dashed. He had no way to measure where he was. The atlas puts him on the shortest way, at an even speed."
+  - t: 1927-05-21T04:52
+    title: Asleep with open eyes
+    view: {center: [-28, 51], size_km: [2200, 1470]}
+    body:
+      - "Dawn has come at one in the morning by his watch, because he flies towards the sun. Fog lies down to the water. For almost two hours he sees nothing at all and steers by his instruments. He has not slept for two nights, and drops off again and again, for seconds, with his eyes open."
+      - "When the fog tears apart, he sees coasts with trees on them where no land can be. The timeline after his later book says that he hallucinated for hours. In 1927 he wrote only of the coasts."
+    facts: [["Awake", "about 55 hours by the end"]]
+  - t: 1927-05-21T09:52
+    title: “Which way is Ireland?”
+    view: {center: [-12.5, 52], size_km: [420, 280]}
+    body:
+      - "Fishing boats lie on the water, the first sign of Europe. On the second one a face looks out of the cabin window. Lindbergh circles, shuts the throttle, passes within a few metres of the boat and shouts: “Which way is Ireland?” The man does not answer."
+      - "Within an hour there are hills to the north-east. He compares the bays with his map. It is Dingle Bay and Valentia, just where he wanted to be."
+    facts: [["Landfall", "10.52 New York time, about three in the afternoon in Ireland"]]
+  - t: 1927-05-21T14:52
+    title: Small green fields
+    view: {center: [-3.5, 50.3], size_km: [900, 600]}
+    body:
+      - "Now he is awake. He looks down on English farms and finds them small and very neat. At sunset he crosses the coast of France at Cherbourg. In Paris people set out for the airfield, so many that the roads are blocked."
+    doubt: "The coasts and the hours are those of Lindbergh’s log. Between them the line is straight."
+  - t: 1927-05-21T17:05
+    title: Around the Eiffel Tower
+    view: {center: [2.2965, 48.8605], height: 2600, tilt: 62, heading: 30}
+    body:
+      - "Shortly before ten in the evening in Paris he sees a glow, and then the city. He flies a circle around the Eiffel Tower and looks for the airfield."
+      - "He sees the lights of Le Bourget, but they seem too close to the city. He flies on for some kilometres to make sure that there is no other field, and turns back. Now he sees hangars, and roads full of cars that no longer move."
+    facts: [["New York time", "just after five in the afternoon"], ["Height", "about 1,200 metres"]]
+  - t: 1927-05-21T17:22
+    title: Le Bourget
+    view: {center: [2.44, 48.956], size_km: [30, 20]}
+    body:
+      - "At 10.22 the wheels touch the grass. He wants to roll to the hangars, but the whole field is full of running people. He stops the engine, so that the propeller kills nobody. When he puts a foot out, they pull him from the cabin and carry him about for half an hour. Others tear cloth from the body of the plane."
+      - "French airmen put his helmet on an American reporter and shout “Here is Lindbergh”. The crowd goes after the reporter. In the house of the ambassador, Myron Herrick, Lindbergh gets a bed."
+      - "He visits Nungesser’s mother. The two Frenchmen, he writes, faced far greater obstacles than he did."
+    facts: [["In the air", "33 hours 30 minutes"], ["People at the field", "100,000 to 150,000 by most accounts"]]
+  - t: 1941-09-11T20:30
+    title: What he did with his fame
+    view: {center: [-93.62, 41.59], size_km: [420, 280]}
+    body:
+      - "Des Moines, Iowa, fourteen years later. The hero of 1927 has become a leading voice of America First, which wants to keep the country out of the war against Hitler. Three groups press for war, he says, “the British, the Jewish, and the Roosevelt Administration”. He claims that Jews have too much power over the press and the government. That was false, and an old slander. Newspapers and churches across the country condemn it."
+      - "In 1932 his first son was kidnapped and killed. A man named Hauptmann was executed for it, and some still doubt his guilt. The family fled to Europe from the press. In October 1938 Lindbergh accepted a medal in Berlin from Hermann Göring. Weeks later the Nazis burned the synagogues. He never gave the medal back. He wrote that “the European race” must be preserved."
+      - "From 1957 on he had seven children in secret with three women in Germany and Switzerland. They did not know in his lifetime who their father was. In old age he wrote that he would “rather have birds than airplanes”. The flight and the speech belong to the same man."
+    doubt: "Three of the seven children are confirmed by a DNA test of 2003. The hour of the speech is an estimate."
+
+notes:
+  - "The clock is that of New York in summer, as in Lindbergh’s own log. Paris is five hours ahead. In 1926 and 1941 it is an estimate."
+  - "Hours, coasts and heights of Lindbergh’s flight come from “We”, which he wrote in the summer of 1927, and from a timeline after his book of 1953. The atlas read that timeline and the plane’s list of flights, and not the book of 1953 itself."
+  - "A solid line is one where people or Lindbergh himself recognised the land below. The dashed line over the ocean is an estimate. The crash of the Davis plane and the places on the airfields are approximate."
+  - "The atlas shows planes as marks on the map, not at their real height."
+
+sources:
+  - {title: "Charles A. Lindbergh, “We”, New York 1927 (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/73142"}
+  - {title: "The Log of the Spirit of St. Louis (CharlesLindbergh.com)", url: "http://www.charleslindbergh.com/history/log.asp"}
+  - {title: "New York to Paris timeline, after Lindbergh’s book of 1953 (CharlesLindbergh.com)", url: "http://www.charleslindbergh.com/history/timeline.asp"}
+  - {title: "Charles Lindbergh (Wikipedia)", url: "https://en.wikipedia.org/wiki/Charles_Lindbergh"}
+  - {title: "Spirit of St. Louis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spirit_of_St._Louis"}
+  - {title: "L’Oiseau Blanc (Wikipedia)", url: "https://en.wikipedia.org/wiki/L%27Oiseau_Blanc"}
+  - {title: "Orteig Prize (Wikipedia)", url: "https://en.wikipedia.org/wiki/Orteig_Prize"}
