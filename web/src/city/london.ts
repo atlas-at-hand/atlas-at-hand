@@ -205,6 +205,7 @@ export function keep(out: Solids, { width, depth, height, turret }: Of<'keep'>):
     }
   }
   battlements(out, 0, 0, width, depth, height, stone, 1.1);
+  if (!turret) return;
   for (const [x, y] of rectangle(0, 0, width - turret * 0.6, depth - turret * 0.6)) {
     out.box(x, y, turret, turret, -4, height + 6, patterned(stone, MATERIAL.windows, 3, 5), stone);
     out.dome(x, y, height + 6, turret * 0.48, turret * 0.55, S.lead, { sides: 12, rings: 4 });
@@ -350,7 +351,7 @@ export function shed(out: Solids, { width, depth, height, spans, face }: Of<'she
   const eaves = height - rise;
   for (const x of [-1, 1]) out.box((x * (width - 1.4)) / 2, -deep / 2, 1.4, long, -4, eaves + 1, patterned(front, MATERIAL.arcade, 7, eaves * 0.8), front);
   const roof = patterned({ ...S.glass, colour: [112, 128, 136] }, MATERIAL.glass, 8, 5);
-  const ribs = Math.round(long / 18);
+  const ribs = Math.max(1, Math.round(long / 18));
   for (let i = 0; i < spans; i++) {
     const x = -width / 2 + one * (i + 0.5);
     barrel(out, x, -deep / 2, one, long, eaves, rise, roof, PANES);

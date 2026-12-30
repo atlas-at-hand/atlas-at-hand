@@ -1,0 +1,442 @@
+# The landmarks of Thessaloniki, with the recipe each one is drawn from (web/src/city/model.ts knows the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. Places and ground plans come from OpenStreetMap where a building or its
+# ruins are on the map. Dates come from the article that `wiki` names, or `also`. What stood above the ground is a plain reconstruction,
+# and the years in which ruins were laid open are rounded.
+
+# Before the city, and the Hellenistic city
+- {id: derveni-tombs, name: Tombs of Derveni, osm: w162554734, turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 10, depth: 9, height: 3, style: plaster}, phases: [[300 BCE, 100 BCE, whole], [1962, now, ruin]], built: "4th century BCE",
+   text: "Tombs of rich Macedonians by the pass to Lake Langada. In 1962 a great bronze vessel with Dionysus and Ariadne was found in one, and on a pyre beside another a burned roll of papyrus, the oldest surviving manuscript of Europe.", wiki: Derveni_papyrus, also: [Derveni_Krater]}
+- {id: makridi-tomb, name: Tomb of Makridi Bey, osm: w162554736, turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: earthwork, width: 44, depth: 44, height: 7, form: cone}, phases: [[300 BCE, now, whole]], built: "about 300 BCE",
+   text: "A Macedonian tomb with two rooms under a mound, on the road north from the city. It is named after Theodore Makridi of the museum of Constantinople, who dug it out.", wiki: "https://www.openstreetmap.org/way/162554736"}
+- {id: phoinikas-tomb, name: Macedonian tomb of Phoinikas, osm: w162379628, turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: earthwork, width: 38, depth: 38, height: 6, form: cone}, phases: [[300 BCE, now, whole]], built: "about 300 BCE",
+   text: "A tomb of the first generations of the city, under a mound on the road to Therma.", wiki: "https://www.openstreetmap.org/way/162379628"}
+- {id: royal-house, name: Great house by the Government House, osm: w26637019, turn: 214, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 66, depth: 51, height: 7, porch: 4, ground: paving}, phases: [[250 BCE, 250, whole], [1995, now, ruin]], built: "Hellenistic age, changed later",
+   text: "Part of a splendid building of the Hellenistic city, found under the square of the Government House. It was perhaps a residence of the Macedonian kings. Its size and court are drawn by guess.", wiki: "el:Θεσσαλονίκη"}
+- {id: sarapeion, name: Sarapeion, at: [40.63945, 22.93870], turn: 124, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 9, depth: 15, height: 6, face: columns}, phases: [[200 BCE, 400, whole]], built: "3rd century BCE",
+   text: "The sanctuary of Sarapis, Isis and other gods of Egypt, by the western gate. Builders found a small temple after the fire of 1917, and many inscriptions. It lies under the houses again, and its place here is approximate.", wiki: "fr:Histoire_de_Thessalonique", also: ["el:Ναός_Αφροδίτης_(Θεσσαλονίκη)"]}
+- {id: temple-aphrodite, name: Temple of Aphrodite, at: [40.63995, 22.93905], turn: 214, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 13.4, depth: 28, step: 1, column: 7.2, front: 6, side: 11}, phases: [[20 BCE, 400, whole], [2000, now, ruin]], built: "about 500 BCE, moved here in Roman times",
+   text: "An Ionic temple with six columns in front. It is older than the city: the Romans took it down somewhere by the gulf, perhaps at Aineia, and set it up again here among the sanctuaries. A part lies open between blocks of flats.", wiki: "el:Ναός_Αφροδίτης_(Θεσσαλονίκη)"}
+
+# The Roman city
+- {id: golden-gate, name: Golden Gate, at: [40.64040, 22.93450], turn: 304, rank: 2, evidence: inferred,
+   shape: {kind: arch, width: 12, depth: 7, height: 12, openings: 1}, phases: [[40 BCE, 1874, whole]], built: "about 40 BCE",
+   text: "The western gate of the main street, an arch that the city probably set up for Antony and Octavian after their victory at Philippi. In the late Roman age it became part of the wall. It was pulled down with the western walls in the 1870s, or later according to others.", wiki: "fr:Histoire_de_Thessalonique", also: ["el:Βυζαντινά_τείχη_της_Θεσσαλονίκης"]}
+- {id: forum, name: Forum, at: [40.63768, 22.94592], turn: 214, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 146, depth: 88, height: 9, porch: 11, ground: marble}, phases: [[150, 460, whole], [460, 640, ruin], [1966, now, ruin]], built: "late 2nd to early 3rd century",
+   text: "The square of the Roman city, with porches of two storeys on three sides, on ground where clay was dug before. Workers who built a courthouse found it in 1962, and the courthouse was never built.", wiki: "Roman_Forum_(Thessaloniki)", also: ["fr:Histoire_de_Thessalonique"]}
+- {id: odeon, name: Odeon of the forum, osm: w881572597, turn: 304, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 33, height: 9, orchestra: 11, angle: 180, stage: [26, 5, 8]}, phases: [[190, 600, whole], [1966, now, ruin]], built: "late 2nd century, enlarged later",
+   text: "A small theatre on the eastern side of the forum, for music and for shows of gladiators. It holds performances again in summer.", wiki: "Roman_Forum_(Thessaloniki)"}
+- {id: incantadas, name: Las Incantadas, at: [40.63615, 22.94560], turn: 214, rank: 2, evidence: inferred,
+   shape: {kind: colonnades, length: 16, width: 8, height: 12, spacing: 4, standing: 5}, phases: [[190, 1864, whole]], built: "2nd century",
+   text: "Five Corinthian columns with a second row of pillars above, carved on both sides with figures of gods and heroes. They stood in the yard of a Jewish house, whose people called them the Enchanted Ones. Emmanuel Miller took the figures to the Louvre in 1864, and the rest fell to pieces.", wiki: Las_Incantadas}
+- {id: palace, name: Palace of Galerius, osm: w14788577, turn: 214, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 103, depth: 107, height: 12, courts: 1, wing: 24, storey: 6, colour: brick, roof: tiles}, phases: [[303, 620, whole], [620, 900, ruin], [1965, now, ruin]], built: "from about 299",
+   text: "Galerius ruled the Balkans from here as one of four emperors. Around this court lay halls with mosaics, baths and a hippodrome, from the sea up to the arch and the Rotunda.", wiki: Arch_of_Galerius_and_Rotunda, also: ["fr:Histoire_de_Thessalonique"]}
+- {id: palace-octagon, name: Octagon of the palace, at: [40.62945, 22.94868], turn: 214, rank: 2, evidence: excavated,
+   shape: {kind: octagon, diameter: 37, height: 21}, phases: [[308, 620, whole], [620, 900, ruin], [1955, now, ruin]], built: "about 305 to 311",
+   text: "An eight-sided hall 30 metres wide inside, probably the throne room, with walls and floors of coloured marble.", wiki: "fr:Histoire_de_Thessalonique", also: [Arch_of_Galerius_and_Rotunda]}
+- {id: palace-hall, name: Hall of the palace, osm: w26653800, turn: 216, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 18, depth: 50, height: 13, apse: true, face: brick}, phases: [[303, 620, whole], [620, 900, ruin], [1965, now, ruin]], built: "about 300",
+   text: "A long hall with a round end, for receptions, between the palace court and the arch.", wiki: Arch_of_Galerius_and_Rotunda}
+- {id: hippodrome, name: Hippodrome, at: [40.62962, 22.95052], turn: 214, rank: 1, evidence: inferred,
+   shape: {kind: circus, length: 420, width: 74, height: 10, obelisks: 1}, phases: [[305, 630, whole], [630, 900, ruin]], built: "about 300",
+   text: "The race track between the palace and the eastern wall. In 390 soldiers of Theodosius the Great killed thousands of people of the city, as ancient writers tell in the hippodrome, after a crowd had murdered their general Butheric. Only small parts were found under the houses.", wiki: Massacre_of_Thessalonica, also: ["fr:Histoire_de_Thessalonique"]}
+- {id: arch-galerius, name: Arch of Galerius, osm: w135678907, turn: 304, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 26, depth: 6, height: 13.5, openings: 3}, phases: [[303, 900, whole, {kind: arch, width: 37, depth: 17, height: 17, openings: 3, four: true}], [900, now, whole]], built: "298 to 303",
+   text: "Galerius's victory over the Persians, carved in marble on pillars of brick, where the main street met the way from the palace to the Rotunda. Three of its eight pillars are left. When the others fell is not known; 900 is a guess of the atlas.", wiki: Arch_of_Galerius_and_Rotunda, also: ["fr:Arc_de_Galère"]}
+- {id: rotunda, name: Rotunda, osm: w59559434, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: rotunda, diameter: 37, height: 23.5, surface: brick}, phases: [[306, now, whole]], built: "about 306",
+   text: "Galerius built it, as his tomb or as a temple. It became a church with golden mosaics about 400, a mosque in 1590 and a church again in 1912. Its walls are six metres thick.", wiki: "el:Ροτόντα_(Θεσσαλονίκη)", also: [Arch_of_Galerius_and_Rotunda]}
+- {id: rotunda-minaret, name: Minaret of the Rotunda, at: [40.63350, 22.95258], turn: 304, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 4, height: 35.9, cap: none, stone: red, galleries: 1}, phases: [[1591, 1912, whole, {kind: spire, diameter: 4, height: 43, cap: cone, stone: red, galleries: 1}], [1912, now, whole]], built: "1590 or 1591",
+   text: "The last tall minaret of the city, almost 36 metres high. It lost its pointed roof, and the earthquake of 1978 broke its top.", wiki: "el:Ροτόντα_(Θεσσαλονίκη)"}
+- {id: cassandreia-gate, name: Cassandreia Gate, at: [40.63138, 22.95275], turn: 124, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 26, depth: 12, height: 10, tower: 14}, phases: [[392, 1874, whole]], built: "3rd century, rebuilt about 400",
+   text: "The eastern gate of the main street, named after the town of Kassandreia. Its shape is a guess. Under the Ottomans it was the gate of Kalamaria.", wiki: "el:Βυζαντινά_τείχη_της_Θεσσαλονίκης"}
+- {id: litaia-gate, name: Litaia Gate, at: [40.64368, 22.93660], turn: 304, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 22, depth: 12, height: 10, tower: 13}, phases: [[392, 1900, whole], [1900, now, ruin]], built: "3rd century, rebuilt about 400",
+   text: "The gate of the road to Lete, a town in the hills to the north. Its shape is a guess.", wiki: "el:Βυζαντινά_τείχη_της_Θεσσαλονίκης"}
+- {id: mole-tower, name: Tower at the harbour mouth, at: [40.63435, 22.93765], turn: 214, rank: 3, evidence: inferred,
+   shape: {kind: spire, diameter: 14, height: 15, cap: none, stone: banded}, phases: [[330, 1874, whole]], built: "4th century, repaired later",
+   text: "A round tower where the sea wall met the harbour that Constantine the Great had dug about 322. An iron chain closed the mouth. Struck still drew the tower on his plan.", wiki: "fr:Port_de_Thessalonique", also: ["Sack_of_Thessalonica_(904)"]}
+
+# Churches of the late Roman and Byzantine city, most of them mosques later
+- {id: hagios-demetrios, name: Hagios Demetrios, osm: w27406327, turn: 302, rank: 1, evidence: standing,
+   shape: {kind: church, width: 36, depth: 60, height: 20, brick: true, transept: 44}, phases: [[330, 470, early, {kind: church, width: 9, depth: 18, height: 6, brick: true}], [475, 1917, whole], [1917, 1935, ruin], [1948, now, whole]], built: "5th century, rebuilt about 630 and in 1926 to 1948",
+   text: "The church of the city's patron, on the baths where he is said to have been killed about 306. The basilica with five aisles burned about 620 and was built again. It was a mosque from 1493 to 1912 and burned down to its walls in 1917.", wiki: Hagios_Demetrios, also: ["el:Ιερός_Ναός_Αγίου_Δημητρίου_Θεσσαλονίκης"]}
+- {id: demetrios-minaret, name: Minaret of the Kasimiye, at: [40.63843, 22.94756], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: spire, diameter: 3.4, height: 34, cap: cone, stone: white, galleries: 1}, phases: [[1493, 1917, whole]], built: "about 1493",
+   text: "The minaret of the church of Hagios Demetrios while it was the Kasimiye Mosque. Its place and height are estimates.", wiki: Hagios_Demetrios}
+- {id: acheiropoietos, name: Acheiropoietos, osm: w32624145, turn: 304, rank: 1, evidence: standing,
+   shape: {kind: church, width: 28, depth: 52, height: 14, brick: true}, phases: [[460, now, whole]], built: "about 450 to 470",
+   text: "A great basilica of the 5th century with its columns and mosaics still in place. In 1430 Murad II made it the first mosque of the city, called Eski Cami, the Old Mosque.", wiki: Church_of_the_Acheiropoietos}
+- {id: acheiropoietos-minaret, name: Minaret of the Old Mosque, at: [40.63462, 22.94745], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: spire, diameter: 3.2, height: 30, cap: cone, stone: white, galleries: 1}, phases: [[1432, 1922, whole]], built: "after 1430",
+   text: "The minaret of the church of the Acheiropoietos while it was a mosque. Its height is an estimate, and so is the year in which it came down.", wiki: Church_of_the_Acheiropoietos}
+- {id: hagia-sophia, name: Hagia Sophia, osm: w27715355, turn: 304, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 35, depth: 43, height: 16, dome: 10.5, top: 28}, phases: [[440, 620, whole, {kind: church, width: 50, depth: 100, height: 18, brick: true, atrium: 30}], [700, 1430, whole], [1430, 1890, whole, {kind: crossed, width: 35, depth: 43, height: 16, dome: 10.5, top: 28, minaret: 34}], [1890, 1907, ruin, {kind: church, width: 35, depth: 43, height: 16, brick: true}], [1907, 1912, whole, {kind: crossed, width: 35, depth: 43, height: 16, dome: 10.5, top: 28, minaret: 34}], [1912, now, whole]], built: "7th or 8th century, in the place of a larger basilica",
+   text: "The cathedral of the Byzantine city, a domed church on the ground of a much larger basilica that an earthquake brought down about 620. The mosaic of the Ascension fills its dome. It was a mosque until 1912, and the fire of 1890 left it a shell for years.", wiki: "Hagia_Sophia,_Thessaloniki"}
+- {id: baptistery, name: Baptistery of Saint John, osm: w161687041, turn: 304, rank: 4, evidence: excavated,
+   shape: {kind: octagon, diameter: 16, height: 9}, phases: [[440, 620, whole], [1950, now, ruin]], built: "5th century",
+   text: "The house where people were baptised beside the first Hagia Sophia. A small chapel of Saint John lies in it today, below the street.", wiki: "Hagia_Sophia,_Thessaloniki"}
+- {id: octagon-church, name: Octagonal church by the Golden Gate, at: [40.63910, 22.93585], turn: 304, rank: 3, evidence: excavated,
+   shape: {kind: octagon, diameter: 48, height: 20}, phases: [[450, 620, whole]], built: "5th century",
+   text: "One of the largest churches of its age, with eight sides, just inside the western gate. The Pasha Hamam was built on its ruins. Its height and years are estimates.", wiki: "el:Πασά_Χαμάμ"}
+- {id: cemetery-basilica, name: Basilica in the eastern cemetery, at: [40.63240, 22.95820], turn: 304, rank: 4, evidence: excavated,
+   shape: {kind: church, width: 22, depth: 40, height: 11, brick: true}, phases: [[430, 600, whole]], built: "5th century",
+   text: "The dead lay outside the gates. Christians were buried around martyrs' graves and churches east of the wall. The place and size of this church are estimates.", wiki: "fr:Histoire_de_Thessalonique"}
+- {id: agape-basilica, name: "Basilica of Agape, Chionia and Eirene", osm: w162096495, turn: 304, rank: 4, evidence: excavated,
+   shape: {kind: church, width: 14, depth: 24, height: 9, brick: true}, phases: [[430, 620, whole], [1960, now, ruin]], built: "5th or 6th century",
+   text: "The remains of a church for three sisters who were burned to death in the city in 304 because they were Christians.", wiki: "https://www.openstreetmap.org/way/162096495"}
+- {id: hosios-david, name: Hosios David, osm: w161682834, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 12, depth: 12, height: 7, dome: 4, top: 9}, phases: [[490, now, whole]], built: "late 5th century",
+   text: "The church of the Latomos Monastery, with a mosaic of a young Christ above the rivers of Paradise. When it became a mosque in the 16th century plaster covered the mosaic, and it was forgotten until 1921.", wiki: Church_of_Hosios_David}
+- {id: chalkeon, name: Panagia Chalkeon, osm: w50445383, turn: 304, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 11.5, depth: 19, height: 9, dome: 4, top: 16, domes: 2}, phases: [[1028, 1430, whole], [1430, 1912, whole, {kind: crossed, width: 11.5, depth: 19, height: 9, dome: 4, top: 16, domes: 2, minaret: 22}], [1912, now, whole]], built: "1028",
+   text: "Our Lady of the Coppersmiths, a church all of brick. The governor Christopher built it in 1028. Under the Ottomans it was the mosque of the coppersmiths, whose workshops are still beside it.", wiki: Church_of_Panagia_Chalkeon}
+- {id: panteleimon, name: Saint Panteleimon, osm: w138126063, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 12, depth: 17, height: 9, dome: 4, top: 16, domes: 1}, phases: [[1300, 1500, whole], [1500, 1912, whole, {kind: crossed, width: 12, depth: 17, height: 9, dome: 4, top: 16, domes: 1, minaret: 24}], [1912, now, whole]], built: "late 13th or early 14th century",
+   text: "A small domed church that lost the rooms around it. As a mosque it was called Ishakiye. The base of the minaret and a fountain are left.", wiki: "Church_of_St._Panteleimon,_Thessaloniki"}
+- {id: catherine, name: Saint Catherine, osm: w158751906, turn: 282, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 15, depth: 16, height: 8, dome: 4, top: 15, domes: 4}, phases: [[1315, 1500, whole], [1500, 1912, whole, {kind: crossed, width: 15, depth: 16, height: 8, dome: 4, top: 15, domes: 4, minaret: 24}], [1912, now, whole]], built: "about 1315",
+   text: "A church with five domes near the northern wall, a mosque from the reign of Bayezid II until 1912.", wiki: "Church_of_St._Catherine,_Thessaloniki"}
+- {id: holy-apostles, name: Holy Apostles, osm: w135978038, turn: 295, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 17, depth: 22, height: 9, dome: 4.4, top: 17, domes: 4}, phases: [[1329, 1525, whole], [1525, 1912, whole, {kind: crossed, width: 17, depth: 22, height: 9, dome: 4.4, top: 17, domes: 4, minaret: 24}], [1912, now, whole]], built: "about 1310 to 1329",
+   text: "The most splendid church of the last Byzantine century, with patterns of brick outside and mosaics inside. Patriarch Niphon I paid for it. It was a mosque from about 1525 to 1912.", wiki: "Church_of_the_Holy_Apostles,_Thessaloniki"}
+- {id: orphanos, name: Saint Nicholas Orphanos, osm: w161736682, turn: 323, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 10, depth: 14, height: 6}, phases: [[1315, now, whole]], built: "about 1310 to 1320",
+   text: "A small church in a garden whose walls are covered with some of the best paintings of its time. It never became a mosque.", wiki: "Church_of_St._Nicholas_Orphanos"}
+- {id: saviour, name: Church of the Saviour, osm: w162077399, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 5.5, depth: 8, height: 5, dome: 3.6, top: 10}, phases: [[1350, now, whole]], built: "about 1350",
+   text: "A tiny domed church, probably first a chapel over graves. Tall blocks of flats stand around it today.", wiki: "Church_of_the_Saviour,_Thessaloniki"}
+- {id: prophet-elijah, name: Prophet Elijah, osm: w135421336, turn: 314, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 19, depth: 29, height: 12, dome: 6, top: 22, domes: 2}, phases: [[1360, 1430, whole], [1430, 1912, whole, {kind: crossed, width: 19, depth: 29, height: 12, dome: 6, top: 22, domes: 2, minaret: 26}], [1912, now, whole]], built: "about 1360",
+   text: "A tall church on a rock above the lower town, built for a monastery. It became the mosque Saraylı, the Mosque of the Palace, soon after 1430.", wiki: "Church_of_Prophet_Elijah,_Thessaloniki"}
+- {id: vlatadon, name: Vlatades Monastery, osm: w161672219, turn: 304, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 15, depth: 16, height: 8, dome: 5, top: 14}, phases: [[1355, now, whole]], built: "14th century",
+   text: "The one monastery of Byzantine times in the city that monks still live in. It stands high under the acropolis, and some say on the place where Paul preached.", wiki: Vlatades_Monastery, also: ["el:Μονή_Βλατάδων"]}
+- {id: taxiarches, name: Taxiarches, osm: w564823334, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 13, depth: 18, height: 8}, phases: [[1350, now, whole]], built: "14th century, changed later",
+   text: "A church of the archangels in the upper town, over a burial crypt. Under the Ottomans it was the mosque İki Şerefeli, the one with two balconies on its minaret.", wiki: "Upper_Town_(Thessaloniki)"}
+- {id: byzantine-bath, name: Byzantine bath, osm: w420484163, turn: 166, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 5.5, wall: brick, roof: tiles, domes: [{at: [0, 3], diameter: 5, top: 9}, {at: [0, -4], diameter: 5, top: 9}]}, phases: [[1250, now, whole]], built: "about 1200 or 1300",
+   text: "The largest Byzantine bath that is left in Greece. Men and women used it by turns, and it stayed open until about 1940.", wiki: "el:Βυζαντινό_λουτρό_Άνω_Πόλης_(Θεσσαλονίκη)"}
+- {id: theodora, name: Monastery of Saint Theodora, osm: w161685655, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 11, depth: 14, height: 9}, phases: [[870, 1917, whole], [1935, now, whole]], built: "before the 9th century, rebuilt after 1917",
+   text: "A monastery for women since Byzantine times. Theodora, a refugee from Aegina, lived here and died in 892. The fire of 1917 destroyed it. The church of today is new.", wiki: "fr:Histoire_de_Thessalonique"}
+- {id: old-cathedral, name: Cathedral of Gregory Palamas, osm: w758679375, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 24, depth: 36, height: 16, dome: {diameter: 11, top: 31}}, phases: [[1450, 1890, whole, {kind: church, width: 18, depth: 34, height: 10}], [1914, now, whole]], built: "1914",
+   text: "The cathedral of the Greek Orthodox city. An older one, of Saint Demetrios, burned here in 1890 with all its records. Ernst Ziller drew the new one, and Xenophon Paionidis changed the plan. Gregory Palamas was archbishop in the 14th century.", wiki: "el:Μητροπολιτικός_ναός_Αγίου_Γρηγορίου_Παλαμά"}
+
+# The acropolis and the towers
+- {id: heptapyrgion, name: Heptapyrgion (Yedi Kule), at: [40.64442, 22.96180], turn: 214, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 11, square: true, towers: [[40.64460, 22.96081, 10, 15], [40.64474, 22.96143, 10, 16], [40.64468, 22.96198, 11, 17], [40.64438, 22.96243, 10, 16], [40.64420, 22.96257, 10, 15], [40.64400, 22.96233, 11, 16], [40.64417, 22.96172, 12, 20], [40.64409, 22.96139, 10, 15], [40.64419, 22.96121, 10, 15], [40.64450, 22.96105, 10, 15]]}, phases: [[1150, now, whole]], built: "northern towers in the 4th or 9th century, southern ones in the 12th",
+   text: "The fortress of the Seven Towers has ten. Çavuş Bey, the first Ottoman governor, repaired it in 1431. From the 1890s to 1989 it was a prison, and songs of the poor tell of it.", wiki: Heptapyrgion}
+- {id: trigonion, name: Trigonion Tower, osm: w19804199, turn: 124, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 23, height: 17, cap: none, stone: stone}, phases: [[1470, now, whole]], built: "15th century",
+   text: "The corner where the wall of the city meets that of the acropolis. Near here the soldiers of Murad II broke in on 29 March 1430. The Ottomans built this round tower for guns over an older one.", wiki: Walls_of_Thessaloniki, also: ["Siege_of_Thessalonica_(1422–1430)"]}
+- {id: white-tower, name: White Tower, osm: w730026417, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 23, height: 28, cap: none, stone: stone, storey: 5.5}, phases: [[1535, 1890, whole, {kind: spire, diameter: 23, height: 47, cap: cone, stone: stone, storey: 5.5}], [1890, 1920, whole, {kind: spire, diameter: 23, height: 28, cap: none, stone: white, storey: 5.5}], [1920, now, whole]], built: "about 1535, by others about 1450 to 1470",
+   text: "The Ottoman tower where the eastern wall met the sea, on the place of a Byzantine one. It was a garrison and a prison, and after killings in 1826 people called it the Tower of Blood. A prisoner whitewashed it in 1890 for his freedom, and the new name stayed.", wiki: White_Tower_of_Thessaloniki}
+- {id: white-tower-turret, name: Turret of the White Tower, at: [40.62633, 22.94838], turn: 214, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 12, height: 34, cap: none, stone: stone, storey: 5.5}, phases: [[1890, now, whole]], built: "about 1535",
+   text: "The small round room on the roof of the White Tower, twelve metres wide. From there you look over the gulf to Mount Olympus.", wiki: White_Tower_of_Thessaloniki}
+- {id: white-tower-wall, name: Outer wall of the White Tower, at: [40.62633, 22.94838], turn: 214, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 8, towers: [[40.62665, 22.94838, 6, 11], [40.62656, 22.94868, 5, 8], [40.62633, 22.94880, 6, 11], [40.62610, 22.94868, 5, 8], [40.62601, 22.94838, 6, 11], [40.62610, 22.94808, 5, 8], [40.62633, 22.94796, 5, 8], [40.62656, 22.94808, 5, 8]]}, phases: [[1536, 1917, whole]], built: "about 1536",
+   text: "A lower wall with eight sides and small towers for guns stood around the White Tower until 1917.", wiki: White_Tower_of_Thessaloniki}
+- {id: top-hane, name: Fort of Vardar (Top Hane), osm: w162093132, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: fort, wall: 9, towers: [[40.63905, 22.93263, 12, 12], [40.63915, 22.93400, 9, 10], [40.63835, 22.93425, 14, 13], [40.63838, 22.93330, 9, 10], [40.63858, 22.93272, 12, 12]]}, phases: [[1546, 1874, whole], [1874, now, ruin]], built: "16th century",
+   text: "The fort at the south-western corner of the city, by the harbour. The Ottomans kept guns and powder here. Its towers and shape are partly estimates.", wiki: "el:Βυζαντινά_τείχη_της_Θεσσαλονίκης"}
+
+# The Ottoman city
+- {id: bey-hamam, name: Bey Hamam, osm: w32339051, turn: 233, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, storey: 7, roof: lead, vaults: 9, domes: [{at: [-6, 13], diameter: 11, top: 14}, {at: [9, -3], diameter: 8, top: 11}]}, phases: [[1444, now, whole]], built: "1444",
+   text: "The first Ottoman bath of the city, built under Murad II, with rooms for men and for women. People washed here until 1968 and called it the Baths of Paradise.", wiki: Bey_Hamam}
+- {id: bezesten, name: Bezesten, osm: w23189946, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, storey: 9, roof: lead, domes: [{at: [-5.5, 11], diameter: 9, top: 14}, {at: [5.5, 11], diameter: 9, top: 14}, {at: [-5.5, 0], diameter: 9, top: 14}, {at: [5.5, 0], diameter: 9, top: 14}, {at: [-5.5, -11], diameter: 9, top: 14}, {at: [5.5, -11], diameter: 9, top: 14}]}, phases: [[1459, now, whole]], built: "1455 to 1459",
+   text: "The strong hall of the cloth merchants under six domes of lead, the middle of the bazaar. Evliya Çelebi admired it in the 17th century. Before the fire of 1917 it held 113 shops.", wiki: "el:Μπεζεστένι_Θεσσαλονίκης"}
+- {id: hamza-bey, name: Hamza Bey Mosque, osm: r13117463, turn: 304, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 38, depth: 18, height: 10, dome: 17, top: 21, halves: 0, court: [36, 22]}, phases: [[1468, 1925, whole, {kind: mosque, width: 38, depth: 18, height: 10, dome: 17, top: 21, halves: 0, court: [36, 22], minarets: [{at: [-19, 8], height: 32, galleries: 1}]}], [1925, now, whole]], built: "1467 or 1468",
+   text: "The oldest mosque that was built as one in the city. Hafsa, a daughter of the officer Hamza Bey, paid for it, and it later grew a court with columns. After 1923 its minaret came down, and it held shops and the cinema Alcazar.", wiki: Hamza_Bey_Mosque, also: ["el:Αλκαζάρ_Θεσσαλονίκης"]}
+- {id: alaca-imaret, name: Alaca Imaret, osm: w158773003, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 28, depth: 26, height: 9, dome: 11, top: 18, halves: 1, colour: brick}, phases: [[1484, 1912, whole, {kind: mosque, width: 28, depth: 26, height: 9, dome: 11, top: 18, halves: 1, colour: brick, minarets: [{at: [15, 13], height: 32}]}], [1912, now, whole]], built: "1484",
+   text: "A mosque with a kitchen for the poor, built by İshak Pasha. Coloured stones in diamonds covered its minaret, and gave it the name of the Coloured. Only the foot of the minaret is left.", wiki: Alaca_Imaret_Mosque}
+- {id: yahudi-hamam, name: Yahudi Hamam, osm: w23190012, turn: 229, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, storey: 6, roof: lead, vaults: 7, domes: [{at: [-3, 9], diameter: 10, top: 12}]}, phases: [[1530, now, whole]], built: "16th century",
+   text: "The Bath of the Jews, in the middle of their quarters. It is also called the Flower Bath, after the flower market around it.", wiki: Yahudi_Hamam}
+- {id: pasha-hamam, name: Pasha Hamam, osm: w556445767, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, storey: 6, roof: lead, vaults: 7, domes: [{at: [0, 7], diameter: 9, top: 11}]}, phases: [[1525, now, whole]], built: "1520 to 1530",
+   text: "The bath of Kasım Pasha by the Holy Apostles, first for women only. It was in use until 1981 as the Phoenix Baths.", wiki: "el:Πασά_Χαμάμ"}
+- {id: yeni-hamam, name: Yeni Hamam, osm: w502874754, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, storey: 6, roof: lead, vaults: 7}, phases: [[1585, now, whole]], built: "about 1575 to 1600",
+   text: "The New Bath below Hagios Demetrios, with rooms for men and for women. It closed after 1912 and later was a store and a cinema.", wiki: "el:Γενί_Χαμάμ"}
+- {id: musa-baba, name: Tomb of Musa Baba, osm: w135632205, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: octagon, diameter: 8, height: 7}, phases: [[1560, now, whole]], built: "16th century",
+   text: "The tomb of a holy man of the Bektashi dervishes in the upper town. The Christian refugees who came here in the 1920s went on lighting candles at it.", wiki: "el:Τουρμπές_Μουσά_Μπαμπά"}
+- {id: bazaar, name: Bazaar, rank: 3, evidence: inferred, at: [40.63625, 22.94120], turn: 129,
+   shape: {kind: hall, width: 9, depth: 120, height: 6.5}, phases: [[1480, 1917, whole]], built: "from the 15th century",
+   text: "The shopping streets around the Bezesten, one for each trade. Parts were roofed. How they ran before the fire of 1917 is only roughly known, and this street is an estimate.", wiki: "el:Μπεζεστένι_Θεσσαλονίκης"}
+- {id: talmud-torah, name: Talmud Torah, at: [40.63495, 22.94185], turn: 124, rank: 2, evidence: inferred,
+   shape: {kind: hall, width: 20, depth: 28, height: 10}, phases: [[1520, 1917, whole]], built: "1520, rebuilt after fires",
+   text: "The school that all Jewish congregations of the city kept together from 1520, with thousands of pupils and a synagogue beside it. It burned in 1917, and the Modiano Market took its place. Its shape is a guess.", wiki: History_of_the_Jews_in_Thessaloniki, also: ["el:Αγορά_Μοδιάνο"]}
+- {id: synagogue-harbour, name: Synagogues of the lower town, at: [40.63560, 22.94010], turn: 124, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 15, depth: 22, height: 9}, phases: [[1500, 1917, whole]], built: "from 1492",
+   text: "Each group of newcomers from Castile, Aragon, Catalonia, Portugal, Sicily and other lands prayed in a synagogue of its own. Of 33 the fire of 1917 destroyed 16. This one stands for them. Its place is a guess.", wiki: History_of_the_Jews_in_Thessaloniki, also: [Great_Thessaloniki_Fire_of_1917]}
+- {id: nea-panagia, name: Nea Panagia, osm: w32875749, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 16, depth: 28, height: 9}, phases: [[1727, now, whole]], built: "1727",
+   text: "The New Church of Our Lady, a low basilica of the Greek quarter by the sea, built where an older monastery had burned.", wiki: "https://www.openstreetmap.org/way/32875749"}
+- {id: panagouda, name: Panagouda, osm: w162081670, turn: 304, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 13, depth: 24, height: 8}, phases: [[1818, now, whole]], built: "1818",
+   text: "A church of the Greek quarter by the arch. Under the Ottomans churches had to be low and plain outside.", wiki: "https://www.openstreetmap.org/way/162081670"}
+- {id: minas, name: Saint Menas, osm: w59607046, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 21, depth: 40, height: 11}, phases: [[1852, now, whole]], built: "1852, in the place of older churches",
+   text: "A church of the Greek merchants near the harbour. It was the cathedral after the older one burned in 1890, and here the city gave thanks when the Greek army came in 1912. Its year is an estimate.", wiki: "https://www.openstreetmap.org/way/59607046"}
+
+# More than 40 minarets stood over the Ottoman city. Where the smaller mosques were is not drawn from a source: these eight stand for them.
+- {id: quarter-mosque-1, name: Mosque of a quarter, at: [40.64215, 22.94470], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 26}]}, phases: [[1487, 1925, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+- {id: quarter-mosque-2, name: Mosque of a quarter, at: [40.64155, 22.94830], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 28}]}, phases: [[1504, 1925, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+- {id: quarter-mosque-3, name: Mosque of a quarter, at: [40.64260, 22.95130], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 24}]}, phases: [[1521, 1925, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+- {id: quarter-mosque-4, name: Mosque of a quarter, at: [40.63985, 22.95260], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 26}]}, phases: [[1538, 1925, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+- {id: quarter-mosque-5, name: Mosque of a quarter, at: [40.64110, 22.94120], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 28}]}, phases: [[1555, 1917, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+- {id: quarter-mosque-6, name: Mosque of a quarter, at: [40.63870, 22.94300], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 24}]}, phases: [[1572, 1917, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+- {id: quarter-mosque-7, name: Mosque of a quarter, at: [40.63760, 22.95060], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 26}]}, phases: [[1589, 1925, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+- {id: quarter-mosque-8, name: Mosque of a quarter, at: [40.64310, 22.94820], turn: 304, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 12, height: 6, dome: 8, top: 11, halves: 0, minarets: [{at: [8, 5], height: 28}]}, phases: [[1606, 1925, whole]], built: "in the Ottoman age",
+   text: "Each Muslim quarter had a small mosque with a minaret. Of more than 40 minarets one is left, that of the Rotunda. This one stands for them. Its place and shape are guesses.", wiki: Walls_of_Thessaloniki}
+
+# The city opens: 1860 to 1912
+- {id: kyrtsis-han, name: Kyrtsis Han, osm: w973445476, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, storey: 4.5, roof: tiles}, phases: [[1868, now, whole]], built: "1868",
+   text: "A house for merchants, their goods and their animals, near the harbour. Such inns stood all around the bazaar.", wiki: "https://www.openstreetmap.org/way/973445476"}
+- {id: allatini-house, name: Allatini House, osm: w387676167, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles}, phases: [[1862, now, whole]], built: "1862",
+   text: "The town house of the Allatini, Jews from Livorno who owned the mill, the brickworks and a bank and paid for schools and hospitals.", wiki: "https://www.openstreetmap.org/way/387676167"}
+- {id: old-station, name: Old railway station, at: [40.64035, 22.92760], turn: 124, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 70, depth: 14, height: 9, spans: 1, face: stone}, phases: [[1874, 1961, whole]], built: "1871 to 1874",
+   text: "Trains to Skopje left from here from the 1870s, later also to Vienna and Constantinople. From 15 March 1943 freight trains took the Jews of the city from here to Auschwitz. The building of today beside the tracks is younger. Its shape is a guess.", wiki: Thessaloniki_railway_station, also: [History_of_the_Jews_in_Thessaloniki]}
+- {id: government-house, name: Government House, osm: r13117462, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, storey: 5, roof: tiles}, phases: [[1891, 1955, whole, {kind: outline, height: 15, wall: plaster, storey: 5, roof: tiles}], [1955, now, whole]], built: "1891 by Vitaliano Poselli",
+   text: "The seat of the Ottoman governor, the Konak. The papers of the city's surrender were signed here in 1912. The fourth floor was added in 1955.", wiki: "el:Διοικητήριο_(Θεσσαλονίκη)"}
+- {id: idadie, name: Old School of Philosophy, osm: r2948144, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, storey: 5, roof: tiles}, phases: [[1888, now, whole]], built: "1887 by Vitaliano Poselli",
+   text: "First the İdadiye, an Ottoman school for officials, then a hospital in the wars, and from 1927 the first building of the university here.", wiki: "el:Βιταλιάνο_Ποζέλι"}
+- {id: catholic-church, name: Catholic church, osm: w161717969, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 40, height: 14, tower: {x: 0, y: -18, side: 6, height: 28}}, phases: [[1897, now, whole]], built: "1897 by Vitaliano Poselli",
+   text: "The church of the Franks, the Catholics from Italy, France and the islands who lived in the quarter by the harbour.", wiki: "el:Φραγκομαχαλάς_(Θεσσαλονίκη)", also: ["el:Βιταλιάνο_Ποζέλι"]}
+- {id: ottoman-bank, name: State Conservatory, osm: w23189953, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: marble, storey: 5, roof: tiles}, phases: [[1863, 1903, whole], [1904, now, whole]], built: "1903 or 1904, in the place of an older house",
+   text: "First the Ottoman Bank. On 28 April 1903 Bulgarian anarchists, the Boatmen, blew it up through a tunnel, and it was built again. Music students use it now.", wiki: Boatmen_of_Thessaloniki, also: ["el:Φραγκομαχαλάς_(Θεσσαλονίκη)"]}
+- {id: malakopi, name: Stoa Malakopi, osm: w23189951, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: marble, storey: 5.5, roof: tiles}, phases: [[1907, now, whole]], built: "1907 by Vitaliano Poselli",
+   text: "The Bank of Salonica, which the Allatini family founded in 1886 with partners from Europe. Its clock stopped at the earthquake of 1978.", wiki: "el:Τράπεζα_Θεσσαλονίκης"}
+- {id: yeni-mosque, name: Yeni Mosque, osm: w162034659, turn: 316, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 16, depth: 28, height: 12, dome: {diameter: 9, top: 20}}, phases: [[1902, now, whole]], built: "1902 by Vitaliano Poselli",
+   text: "The New Mosque of the Dönme, whose ancestors were Jews and followed Sabbatai Zevi into Islam in the 17th century. They had to leave in 1923 as Muslims. The city's first museum of antiquities was here from 1925 to 1962.", wiki: "Yeni_Mosque,_Thessaloniki"}
+- {id: yeni-minaret, name: Minaret of the Yeni Mosque, at: [40.61600, 22.95420], turn: 316, rank: 4, evidence: inferred,
+   shape: {kind: spire, diameter: 3, height: 26, cap: cone, stone: white, galleries: 1}, phases: [[1902, 1938, whole]], built: "1902",
+   text: "It was pulled down after 1938. Its height is an estimate.", wiki: "Yeni_Mosque,_Thessaloniki"}
+- {id: allatini-mills, name: Allatini Mills, osm: w1237639249, turn: 260, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, storey: 4.5, roof: tiles}, phases: [[1857, 1898, whole, {kind: outline, height: 12, wall: brick, storey: 4, roof: tiles}], [1900, now, whole]], built: "1854, new building 1898 to 1900",
+   text: "The largest flour mill of the Ottoman Balkans, driven by steam. The old one burned in 1898, and Vitaliano Poselli built this one.", wiki: Allatini_Mills}
+- {id: villa-allatini, name: Villa Allatini, osm: w223434666, turn: 250, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, storey: 5, roof: tiles}, phases: [[1898, now, whole]], built: "1898 by Vitaliano Poselli",
+   text: "The summer house of the Allatini family. Sultan Abdul Hamid II was held here from 1909 to 1911, after the Young Turks had removed him. In 1926 the new university began in its rooms.", wiki: Villa_Allatini}
+- {id: villa-kapandji, name: Villa Kapandji, osm: w27445351, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 4.5, roof: tiles, towers: [{at: [-9, 8], side: 5, height: 20}]}, phases: [[1895, now, whole]], built: "1893 to 1895 by Pietro Arrigoni",
+   text: "The house of Mehmed Kapandji, a Dönme merchant and banker, on the avenue of the countryside. It is a cultural centre now.", wiki: "el:Βίλα_Καπαντζή"}
+- {id: casa-bianca, name: Casa Bianca, osm: w195271899, turn: 260, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 4.5, roof: tiles, towers: [{at: [8, 6], side: 5, height: 18}]}, phases: [[1912, now, whole]], built: "about 1911 to 1913 by Pietro Arrigoni",
+   text: "The house that the merchant Dino Fernandez Diaz named after his Swiss wife Blanche. Their daughter Aline ran away with a Christian officer, and the city talked of it for years. It holds the city's art gallery.", wiki: "el:Κάζα_Μπιάνκα"}
+- {id: villa-mordoch, name: Villa Mordoch, osm: w195271328, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 4.5, roof: tiles, domes: [{at: [7, 5], diameter: 5, top: 19}]}, phases: [[1905, now, whole]], built: "1905 by Xenophon Paionidis",
+   text: "Built for the Ottoman general Seyfullah Pasha and later sold to the Jewish merchant Samuel Mordoch.", wiki: "el:Βίλα_Μορντώχ"}
+- {id: chateau-bonheur, name: Château Mon Bonheur, osm: w223440576, turn: 260, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 4.5, roof: tiles, towers: [{at: [6, 5], side: 6, height: 21}]}, phases: [[1895, now, whole]], built: "about 1890 to 1900",
+   text: "A villa like a small castle on the avenue where the rich of all faiths built from the 1880s. Its year is an estimate.", wiki: "el:Λεωφόρος_Βασιλίσσης_Όλγας_(Θεσσαλονίκη)"}
+- {id: hirsch-villa, name: Hirsch Hospital, osm: w223437584, turn: 260, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, storey: 4.5, roof: tiles}, phases: [[1908, now, whole]], built: "1908",
+   text: "The hospital of the Jewish community, named after Baron Maurice de Hirsch. The Germans took it in 1941. It is part of the Hippokrateio hospital today.", wiki: "el:Ιπποκράτειο_Νοσοκομείο_Θεσσαλονίκης", also: [History_of_the_Jews_in_Thessaloniki]}
+- {id: papafi, name: Papafeio orphanage, osm: w14793102, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 4.7, roof: tiles}, phases: [[1904, now, whole]], built: "1894 to 1904 by Xenophon Paionidis",
+   text: "An orphanage, paid for by Ioannis Papafis.", wiki: "el:Ξενοφών_Παιονίδης", also: ["el:Τούμπα_Θεσσαλονίκης"]}
+- {id: lazarists, name: Lazarist Monastery, osm: w178602215, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 4.3, roof: tiles}, phases: [[1886, now, whole]], built: "1886",
+   text: "French priests ran a school for Catholic Bulgarians here. After 1923 refugees lived in it. It holds theatres and a museum of modern art today.", wiki: "el:Μονή_Λαζαριστών"}
+- {id: yfanet, name: Yfanet textile mill, osm: w104217230, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 83, depth: 96, height: 9, spans: 6, face: brick}, phases: [[1910, now, whole]], built: "1905, rebuilt after a fire in 1909",
+   text: "A mill for cloth and fezzes, one of the largest works of the city, until 1964. Squatters have used it since 2004.", wiki: "el:Φάμπρικα_ΥΦΑΝΕΤ"}
+- {id: fix, name: FIX brewery, at: [40.6412, 22.9164], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 26, depth: 64, height: 14, face: brick}, phases: [[1912, now, whole]], built: "from 1892, enlarged about 1912",
+   text: "The Olympos brewery of the Allatini, Misrachi and Fernandez families by the tracks, later taken over by the brewer Fix. It stood close to the sea then. It is drawn as one plain hall, and the years of its parts are estimates.", wiki: "el:Κάζα_Μπιάνκα"}
+- {id: customs-house, name: Old Customs House, osm: w971595444, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: marble, storey: 6, roof: tiles}, phases: [[1912, now, whole]], built: "1912 by Eli Modiano",
+   text: "The long white house on the first quay of the port, the first building of the city in reinforced concrete. Ships for passengers use it today.", wiki: "el:Παλιό_Τελωνείο_Θεσσαλονίκης"}
+- {id: warehouse-c, name: Warehouses of the first pier, osm: w28464261, turn: 124, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, storey: 5, roof: tiles}, phases: [[1912, now, whole]], built: "about 1910",
+   text: "Stores on the pier that a French company built between 1896 and 1904. Tobacco, grain and wool went out from here. Museums and the film festival use them now.", wiki: Port_of_Thessaloniki, also: ["fr:Port_de_Thessalonique"]}
+- {id: warehouse-d, name: Warehouse on the first pier, osm: w30826687, turn: 124, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, storey: 5, roof: tiles}, phases: [[1912, now, whole]], built: "about 1910",
+   text: "One of the stores of the old port. Its year is an estimate.", wiki: Port_of_Thessaloniki}
+- {id: ataturk-house, name: Birthplace of Atatürk, osm: w132618910, turn: 124, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 3.2, roof: tiles}, phases: [[1870, now, whole]], built: "before 1870",
+   text: "Mustafa Kemal, later Atatürk, the founder of the Turkish Republic, was born in this house in 1881. The city gave it to Turkey in 1935, and it is a museum beside the Turkish consulate.", wiki: "Atatürk_Museum_(Thessaloniki)"}
+- {id: pavlos-melas, name: Barracks of Pavlos Melas, at: [40.66029, 22.93760], turn: 214, rank: 3, evidence: standing,
+   shape: {kind: block, width: 130, depth: 16, height: 9, style: plaster, roof: hip}, phases: [[1881, now, whole]], built: "1881",
+   text: "Ottoman barracks, then Greek ones, named after an officer who was killed in Macedonia in 1904. From 1941 to 1944 the Germans held and shot prisoners here. The ground is a park today.", wiki: "el:Στρατόπεδο_Παύλου_Μελά"}
+- {id: lembet-mosque, name: Lembet Mosque, osm: w211157689, turn: 304, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 14, depth: 14, height: 7, dome: 7, top: 12, halves: 0}, phases: [[1904, now, whole]], built: "1903 to 1904",
+   text: "The mosque of the Ottoman soldiers in the barracks north of the city.", wiki: "el:Στρατόπεδο_Παύλου_Μελά"}
+
+# War, fire and refugees: 1912 to 1940
+- {id: allied-ships, name: Allied warships, at: [40.62620, 22.93500], turn: 300, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 14, depth: 110, height: 9, masts: 2, war: true}, phases: [[1915, 1919, whole]], built: "October 1915",
+   text: "French and British troops landed in October 1915 to help Serbia, and hundreds of thousands of soldiers stayed until 1918. The gulf was full of their ships. This one stands for them.", wiki: Macedonian_front}
+- {id: allied-ship-2, name: Allied transport, at: [40.62180, 22.93900], turn: 310, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 13, depth: 90, height: 9, masts: 2, war: true}, phases: [[1915, 1919, whole]], built: "October 1915",
+   text: "One of the ships that brought soldiers from France, Britain, Italy, Serbia, Russia and their colonies.", wiki: Macedonian_front}
+- {id: arab-ships, name: Ships of Leo of Tripoli, at: [40.62900, 22.94150], turn: 34, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 38, height: 4, masts: 2, war: true}, phases: [[904, 905, whole]], built: "July 904",
+   text: "The fleet of 54 ships that took the city in July 904. The attackers tied ships together in pairs and climbed from towers on their masts onto the low sea wall. This one stands for them.", wiki: "Sack_of_Thessalonica_(904)"}
+- {id: arab-ship-2, name: Ship of the raiders, at: [40.63050, 22.93950], turn: 34, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 38, height: 4, masts: 2, war: true}, phases: [[904, 905, whole]], built: "July 904",
+   text: "One of the ships of Leo of Tripoli, who came from a Greek family himself.", wiki: "Sack_of_Thessalonica_(904)"}
+- {id: merchant-ship, name: Merchant ship, at: [40.63300, 22.93650], turn: 34, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 24, height: 3.5, masts: 1}, phases: [[100, 900, whole], [960, 1420, whole]], built: "in every age",
+   text: "The city lived from the sea and from the road between the Adriatic and Constantinople. This ship stands for many.", wiki: Port_of_Thessaloniki}
+- {id: ottoman-ship, name: Sailing ship on the roads, at: [40.62950, 22.93600], turn: 60, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 9, depth: 34, height: 5, masts: 3}, phases: [[1500, 1890, whole]], built: "in the Ottoman age",
+   text: "Large ships lay before the sea wall at anchor, and boats carried their goods to the shore. This one stands for many.", wiki: "fr:Port_de_Thessalonique"}
+- {id: serbian-mausoleum, name: Serbian Mausoleum, osm: w162194562, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 16, depth: 16, height: 10, dome: {diameter: 7, top: 18}, cross: true}, phases: [[1936, now, whole]], built: "1926 to 1936",
+   text: "The memorial of the Serbian soldiers in the Zeitenlik cemetery, over a crypt with the bones of thousands. Some 20,000 men of the Allied armies lie here.", wiki: Zeitenlik}
+- {id: french-chapel, name: French chapel, osm: w162189954, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 5, depth: 6, height: 6}, phases: [[1921, now, whole]], built: "about 1921",
+   text: "The chapel among the graves of 8,000 French soldiers in the Zeitenlik cemetery.", wiki: Zeitenlik}
+- {id: vosporion, name: Vosporion Building, osm: w26753898, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, storey: 4.2, roof: tiles}, phases: [[1923, now, whole]], built: "1922",
+   text: "One of the first large houses on the ground that burned in 1917.", wiki: "https://www.openstreetmap.org/way/26753898"}
+- {id: excelsior, name: Hotel Excelsior, osm: w756637945, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 23, wall: marble, storey: 4.4, roof: tiles}, phases: [[1924, now, whole]], built: "1924 by Joseph Pleyber",
+   text: "A hotel of the first years after the fire, when French architects brought the taste of Paris.", wiki: "el:Θεσσαλονίκη"}
+- {id: modiano-market, name: Modiano Market, osm: r17416084, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, storey: 5.5, roof: lead}, phases: [[1925, now, whole]], built: "1922 to 1925 by Eli Modiano",
+   text: "A covered market with a roof of glass, on ground where the Talmud Torah stood before the fire. It closed in 2017 and opened again in 2022.", wiki: "el:Αγορά_Μοδιάνο"}
+- {id: kapani, name: Kapani Market, at: [40.63592, 22.94256], turn: 214, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 60, depth: 70, height: 6, spans: 5, face: brick}, phases: [[1924, now, whole]], built: "1920s, on a market of the Ottoman age",
+   text: "The oldest market of the city, for fish, meat, vegetables and spices. Its name comes from the flour market of the Ottomans, Un Kapanı.", wiki: "el:Καπάνι"}
+- {id: monastir, name: Monastir Synagogue, osm: w50727738, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 15, depth: 16, height: 11, dome: {diameter: 6, top: 15}}, phases: [[1927, now, whole]], built: "1925 to 1927 by Ernst Loewy",
+   text: "The synagogue of the Jews who had come from Monastir, today's Bitola. The Red Cross used it as a store in the war, and so it is the only one of the city that the Germans left standing.", wiki: "el:Συναγωγή_Μοναστηριωτών"}
+- {id: electra-palace, name: Electra Palace, osm: w144215746, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, storey: 4, roof: tiles, arcades: 7}, phases: [[1955, now, whole]], built: "1950s, on Hébrard's plan of 1918",
+   text: "The curved front with arcades on Aristotelous Square. Ernest Hébrard drew the square after the fire, but most of it was built only in the 1950s, and plainer.", wiki: Aristotelous_Square}
+- {id: olympion, name: Olympion, osm: w26751274, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, storey: 4, roof: tiles, arcades: 7}, phases: [[1950, now, whole]], built: "about 1950",
+   text: "The eastern half of Aristotelous Square, with the cinema of the city's film festival.", wiki: Aristotelous_Square}
+- {id: ymca, name: YMCA, at: [40.62665, 22.95062], turn: 304, rank: 3, evidence: standing,
+   shape: {kind: block, width: 46, depth: 18, height: 14, style: arches, roof: hip}, phases: [[1934, now, whole]], built: "about 1924 to 1934",
+   text: "The Christian association for young men, founded here in 1921, which helped the refugees from Anatolia. The first basketball championship of the city was played in its yard. The years of the building are estimates.", wiki: "el:Χριστιανική_Αδελφότητα_Νέων_Θεσσαλονίκης"}
+- {id: anatolia, name: Anatolia College, osm: w161528603, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 18, height: 12, style: plaster, roof: hip}, phases: [[1934, now, whole]], built: "1934",
+   text: "An American school that came from Merzifon in Anatolia in 1924, after most of its Armenian and Greek students and teachers had died in the genocides there.", wiki: Anatolia_College}
+
+# After the war, and today
+- {id: royal-theatre, name: Royal Theatre, osm: w19855083, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, storey: 8, roof: flat}, phases: [[1940, 1996, whole], [2000, now, whole]], built: "1940 by Konstantinos Doxiadis",
+   text: "It opened in July 1940 with Shakespeare's Richard III. The building of today is a new one of 1996 to 2000 in the same place.", wiki: "el:Βασιλικό_Θέατρο_Θεσσαλονίκης"}
+- {id: macedonian-theatre, name: Theatre of Macedonian Studies, osm: w19790720, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: marble, storey: 9, roof: flat}, phases: [[1962, now, whole]], built: "about 1962",
+   text: "The main house of the National Theatre of Northern Greece, opposite the White Tower.", wiki: "el:Εταιρεία_Μακεδονικών_Σπουδών"}
+- {id: archaeological-museum, name: Archaeological Museum, osm: r13081351, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: concrete, storey: 8, roof: flat}, phases: [[1962, now, whole]], built: "1962 by Patroklos Karantinos",
+   text: "Finds from the city and all Macedonia, among them the bronze vessel and the papyrus of Derveni.", wiki: Archaeological_Museum_of_Thessaloniki}
+- {id: byzantine-museum, name: Museum of Byzantine Culture, osm: r13080751, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, storey: 5.5, roof: flat}, phases: [[1994, now, whole]], built: "1989 to 1993 by Kyriakos Krokos",
+   text: "Mosaics, icons and painted graves from the city's Byzantine centuries.", wiki: Museum_of_Byzantine_Culture}
+- {id: palais-sports, name: Alexandreio Melathron, osm: w14789800, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 80, height: 14, dome: 7, surface: concrete}, phases: [[1966, now, whole]], built: "1966",
+   text: "The sports hall on the ground of the fair, home of the basketball club Aris.", wiki: Alexandreio_Melathron_(Nick_Galis_Hall)}
+- {id: vellidis, name: Vellidis Centre, osm: w14790563, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, storey: 5.5, roof: flat}, phases: [[1987, now, whole]], built: "1980s",
+   text: "The congress hall of the International Fair. The fair began in 1926 and moved to this ground after 1937.", wiki: Thessaloniki_International_Fair}
+- {id: ote-tower, name: OTE Tower, osm: w59717047, turn: 214, rank: 1, evidence: standing,
+   shape: {kind: telecom, diameter: 12, height: 76, pod: 24}, phases: [[1968, now, whole]], built: "1966 to 1970 by Alexandros Anastasiadis",
+   text: "A tower for telephone and television, 76 metres high. Greek television sent some of its first programmes from it, and the restaurant on top turns.", wiki: OTE_Tower}
+- {id: philosophy, name: New School of Philosophy, osm: w23770908, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, storey: 3.8, roof: flat}, phases: [[1965, now, whole]], built: "1960s",
+   text: "The university grew after the war on the ground of the Jewish cemetery. Its year is an estimate.", wiki: Aristotle_University_of_Thessaloniki, also: [Jewish_cemetery_of_Salonica]}
+- {id: cemetery-memorial, name: Memorial of the Jewish cemetery, at: [40.63195, 22.95720], turn: 214, rank: 1, evidence: standing,
+   shape: {kind: stele, width: 4, depth: 1, height: 3}, phases: [[2014, now, whole]], built: "2014",
+   text: "It stands on the campus for the old Jewish cemetery, which lay here from the late 15th century and held almost 500,000 burials. In December 1942 the city had it broken up, with the leave of the Germans. The stones went into roads, walls and churches.", wiki: Jewish_cemetery_of_Salonica}
+- {id: ahepa, name: AHEPA Hospital, osm: w19855034, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, storey: 3.8, roof: flat}, phases: [[1953, now, whole]], built: "about 1951",
+   text: "The university's hospital, paid for by Greeks in America.", wiki: Aristotle_University_of_Thessaloniki}
+- {id: kaftanzoglio, name: Kaftanzoglio Stadium, osm: r1626823, turn: 63, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 165, height: 14, field: [150, 85]}, phases: [[1960, now, whole]], built: "1960",
+   text: "The largest stadium of the city, opened on 27 October 1960. Football matches of the Olympic Games of 2004 were played here.", wiki: Kaftanzoglio_Stadium}
+- {id: toumba-stadium, name: Toumba Stadium, osm: r1626845, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 185, width: 150, height: 17, field: [112, 74]}, phases: [[1959, now, whole]], built: "1959",
+   text: "The ground of PAOK, the club that refugees from Constantinople founded in 1926.", wiki: Toumba_Stadium}
+- {id: vikelidis, name: Kleanthis Vikelidis Stadium, osm: w14805722, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 160, width: 120, height: 15, field: [110, 72]}, phases: [[1951, now, whole]], built: "1951",
+   text: "The ground of Aris, the football club that was founded in 1914.", wiki: Kleanthis_Vikelidis_Stadium}
+- {id: new-station, name: Railway station, osm: w19859846, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, storey: 6, roof: flat}, phases: [[1961, now, whole]], built: "1937 to 1961",
+   text: "The New Railway Station. Work began in 1937, the war stopped it, and it opened on 12 June 1961.", wiki: Thessaloniki_railway_station}
+- {id: palataki, name: Palataki, osm: w194787995, turn: 330, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 5, roof: tiles}, phases: [[1960, now, whole]], built: "1950s, opened 1960",
+   text: "The Little Palace on the cape of Karabournaki, built for the minister of Northern Greece and given to the kings, who slept here for one night. An Ottoman fort stood here before, and the port of an ancient town.", wiki: "el:Παλατάκι_(Κυβερνείο)", also: [Mikro_Emvolo]}
+- {id: karabournaki-fort, name: Fort of Karabournaki, at: [40.58420, 22.93620], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 5, towers: [[40.58455, 22.93590, 10, 6], [40.58455, 22.93660, 10, 6], [40.58400, 22.93670, 10, 6], [40.58385, 22.93600, 10, 6]]}, phases: [[1885, 1955, whole]], built: "19th century",
+   text: "The guns on the cape closed the inner bay. The fort was pulled down for the Palataki. Its shape and years are estimates.", wiki: "el:Μικρό_Έμβολο_(ακρωτήριο)"}
+- {id: makedonia-palace, name: Makedonia Palace, osm: w424863088, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 33, wall: concrete, storey: 3.6, roof: flat}, phases: [[1971, now, whole]], built: "about 1971",
+   text: "A hotel on ground that was sea until the 1950s. Its year is an estimate.", wiki: "https://www.openstreetmap.org/way/424863088"}
+- {id: alexander-statue, name: Alexander the Great, osm: w972797445, turn: 124, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1973, now, whole]], built: "1973",
+   text: "The king on his horse Bucephalus, by the sculptor Evangelos Moustakas. The city is named after Alexander's half-sister Thessalonike, Cassander's wife.", wiki: Thessaloniki}
+- {id: cyril-methodius, name: Saints Cyril and Methodius, osm: w372573532, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 28, depth: 32, height: 14, dome: {diameter: 13, top: 28}}, phases: [[1982, now, whole]], built: "about 1981",
+   text: "Two brothers from this city made the first letters for the Slavic languages in the 9th century. The church stands on ground won from the sea.", wiki: Cyril_and_Methodius}
+- {id: concert-hall, name: Concert Hall, osm: w194786113, turn: 260, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, storey: 6, roof: flat}, phases: [[2000, now, whole]], built: "2000",
+   text: "The Megaron on the seafront. A second hall by the Japanese architect Arata Isozaki stands beside it.", wiki: Thessaloniki_Concert_Hall, also: ["el:Μέγαρο_Μουσικής_Θεσσαλονίκης"]}
+- {id: courthouse, name: Courthouse, at: [40.63922, 22.93290], turn: 214, rank: 4, evidence: standing,
+   shape: {kind: block, width: 80, depth: 60, height: 20, style: concrete}, phases: [[1995, now, whole]], built: "1990s",
+   text: "The courts moved to the western edge of the old town, beside the fort of Vardar. Its shape and year are estimates.", wiki: "el:Φραγκομαχαλάς_(Θεσσαλονίκη)"}
+- {id: bus-station, name: Macedonia bus station, osm: w19869408, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 110, height: 8, dome: 14, surface: concrete}, phases: [[2003, now, whole]], built: "about 2002",
+   text: "The station for the buses to all Greece, under a wide dome. Its year is an estimate.", wiki: "https://www.openstreetmap.org/way/19869408"}
+- {id: container-cranes, name: Container cranes, at: [40.63600, 22.90950], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: gantries, count: 4, spacing: 60, height: 45}, phases: [[1989, now, whole]], built: "from the 1980s",
+   text: "The sixth pier of the port, where goods for Greece and its northern neighbours come ashore.", wiki: Port_of_Thessaloniki}
+- {id: airport, name: Makedonia Airport, at: [40.51970, 22.97100], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 240, depth: 60, height: 14, spans: 6, face: stone}, phases: [[1965, now, whole]], built: "1965, new terminal 2021",
+   text: "An airfield of the First World War at Mikra, open to travellers since 1948.", wiki: Thessaloniki_Airport}
+- {id: holocaust-museum, name: Holocaust Museum of Greece, at: [40.64400, 22.91800], turn: 214, rank: 2, evidence: standing,
+   shape: {kind: octagon, diameter: 40, height: 32}, phases: [[2026, now, early]], built: "approved in 2023, to be finished in 2028",
+   text: "A museum by the old tracks, near the place from which the trains left in 1943. It is not finished, and its shape and place here are only rough.", wiki: Holocaust_Museum_of_Greece}
+- {id: holocaust-memorial, name: Holocaust memorial, at: [40.63440, 22.93870], turn: 214, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 4}, phases: [[2006, now, whole]], built: "1997, moved here in 2006",
+   text: "A menorah of bronze in flames, on Eleftherias Square. On 11 July 1942 German soldiers made thousands of Jewish men stand here in the sun and mocked and beat them.", wiki: History_of_the_Jews_in_Thessaloniki}

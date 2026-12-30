@@ -2,8 +2,8 @@ id: frankish-frisian-wars
 name: Frankish–Frisian wars
 start: "c. 689"
 end: "734"
-tier: C
-summary: The wars in which the Frankish mayors of the palace conquered the Frisians of the North Sea coast. In about 689 Pepin of Herstal defeated the Frisian king Redbad near Dorestad, the great trading town on the Rhine, and took the land south of the Rhine estuary, where the Anglo-Saxon missionary Willibrord began his work. After Pepin’s death Redbad allied with the Neustrians, sailed up the Rhine and in 716 defeated Charles Martel near Cologne, but Charles won the land back after Redbad’s death in 719. In 734 Charles led a fleet into the heart of Frisia, defeated and killed the Frisian leader Poppo on the river Boarn, and destroyed the pagan sanctuaries; Frisia west of the Lauwers came under Frankish rule, and the rest followed under Charlemagne.
+tier: B
+summary: The wars in which the Frankish mayors of the palace conquered the Frisians of the North Sea coast. In about 689 Pepin of Herstal defeated the Frisian king Redbad near Dorestad, the great trading town on the Rhine, and took the land south of the Rhine estuary, where the Anglo-Saxon missionary Willibrord began his work. After Pepin’s death Redbad allied with the Neustrians, went up the Rhine and in 716 defeated Charles Martel near Cologne, but Charles won the land back after Redbad’s death in 719. In 734 Charles led a fleet into the heart of Frisia, defeated and killed the Frisian duke Bubo, or Poppo, on the river Boarn, and destroyed the pagan sanctuaries. Frisia west of the Lauwers came under Frankish rule, and the rest followed under Charlemagne.
 countries: [nl, de]
 sides:
   - id: fra
@@ -19,12 +19,123 @@ sides:
     moves: Frisian moves
     success: Frisian success
 notes:
-  - The sources are Frankish, chiefly the continuations of Fredegar and the Lives of the missionaries Willibrord and Boniface; the date of Pepin’s victory at Dorestad is given as 689 or 690, and what kind of rule the Frisian kings held is debated.
+  - The Frisians left no account of these wars. The sources are Frankish and Christian, chiefly the chronicle that continues Fredegar and the Lives of the missionaries Willibrord and Boniface. The date of Pepin’s victory at Dorestad is given as 689 or 690, and what kind of rule the Frisian kings held is debated. The Franks mostly called them dukes.
+  - The fight near Cologne in 716 is told in the Frankish civil war of 715–718. The coast is drawn as it is today. In the 8th century the Middle Sea, an arm of the sea that has silted up since, reached far into Frisia.
 sources:
   - title: Frisian Kingdom (Wikipedia)
     url: https://en.wikipedia.org/wiki/Frisian_Kingdom
   - title: Radbod of Frisia (Wikipedia)
     url: https://en.wikipedia.org/wiki/Radbod_of_Frisia
+  - title: Bubo, Duke of the Frisians (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Bubo,_Duke_of_the_Frisians
   - title: Battle of the Boarn (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_the_Boarn
-  - title: "Paul Fouracre, The Age of Charles Martel (Longman, 2000)"
+  - title: "The Fourth Book of the Chronicle of Fredegar with its Continuations, tr. J. M. Wallace-Hadrill, 1960, chapters 8, 9 and 17 (Internet Archive)"
+    url: https://archive.org/details/the-glory-of-byzantium-art-and-culture-of-the-m-1
+  - title: Saint Boniface (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Saint_Boniface
+steps:
+  - title: Dorestad and Utrecht
+    date: c. 689–711
+    when: "c. 689"
+    borders: "691"
+    countries: [nl]
+    body:
+      - The Frisians lived along the North Sea coast, on mounds in the marshes and in trading places on the rivers. The richest of these was Dorestad, where the Rhine divided. In about 689 Pepin of Herstal, who ruled the Franks, defeated the Frisian king Redbad there. Redbad had to give up the land south and west of the Vlie, and a few years later Pepin held Utrecht too.
+      - With the Franks came a monk from Northumbria, Willibrord, who was made bishop for the Frisians and had his church in Utrecht. For the Frisians the new faith was that of the conqueror. In 711 the two families made peace by marriage, when Pepin’s son Grimoald married Redbad’s daughter.
+    facts:
+      - [Battle of Dorestad, "about 689, Frankish victory"]
+      - [Taken by the Franks, "Frisia as far as the Vlie, by the usual account"]
+    markers:
+      - kind: battle
+        side: fra
+        name: Dorestad
+        date: c. 689
+        text: Pepin of Herstal defeated Redbad and won the trade of the Rhine.
+        lonlat: [5.35, 51.97]
+        lp: r
+      - kind: taken
+        side: fra
+        name: Utrecht
+        date: 690–692
+        text: The Franks took the old Roman fort. Willibrord built his church there.
+        lonlat: [5.12, 52.09]
+        lp: l
+    arrows:
+      - side: fra
+        label: Pepin
+        via: [[5.65, 50.65], [5.8, 51.3], [5.6, 51.8], [5.4, 51.93]]
+  - title: Redbad takes it back
+    date: 714–719
+    when: "716"
+    borders: "716"
+    countries: [nl, de]
+    body:
+      - When Pepin died in December 714 the Franks fought each other, and Redbad took back Utrecht and the delta. Churches were burned, and Willibrord fled to his abbey of Echternach. In 716 he marched to Cologne, where he defeated Pepin’s son Charles, and went home with a share of the treasure that Pepin’s widow paid.
+      - In that year an English monk, Winfrid, later called Boniface, came to Utrecht to preach. He could do nothing in the middle of a war and went home again. Redbad died in 719, still a pagan. A legend says that he already had one foot in the font when he asked where his forefathers were. In hell, was the answer, and he stepped back, to be with them rather than with a handful of beggars in heaven.
+      - Charles took the delta again and Willibrord came back to Utrecht. Willibrord’s Life, written by Alcuin two generations later, says that Charles had defeated Redbad in 718. No other source has this.
+    facts:
+      - [Near Cologne, "716, Frisian victory"]
+      - [Redbad, "died in 719"]
+      - [Taken back by the Franks, "Utrecht and the delta, about 719"]
+    markers:
+      - kind: taken
+        side: fri
+        name: Utrecht
+        date: 714–716
+        text: The Frisians came back and the Frankish clergy fled. The Franks returned after 719.
+        lonlat: [5.12, 52.09]
+        lp: l
+      - kind: battle
+        side: fri
+        name: Near Cologne
+        date: "716"
+        text: Redbad defeated Charles, the later Martel.
+        lonlat: [6.96, 50.94]
+        lp: r
+    arrows:
+      - side: fri
+        label: Redbad
+        via: [[5.2, 52.05], [5.9, 51.85], [6.5, 51.4], [6.9, 51.0]]
+  - title: The fleet on the Middle Sea
+    date: 733–734
+    when: "734"
+    borders: "733"
+    countries: [nl]
+    commanders: [charles-martel]
+    body:
+      - The Frisians beyond the Vlie had stayed free. In 733, it seems, Charles forced those of Westergo to give hostages, to be baptised and to recognise him. When he had left, their fellow Frisians punished them for it. In 734 he came again, over the sea.
+      - The chronicle written for his family says that he had gathered a great fleet. He landed in Westergo and Ostergo, which were almost islands then, and put up his camp on the river Boarn. There he killed Bubo, “the heathen chieftain who had been leading the Frisians into treachery”, and broke his army. He burned the sanctuaries and went home with much booty.
+      - What the people of the mounds thought of it nobody wrote down. In 754 armed men killed Boniface, by then an old archbishop, near Dokkum with 52 others. His Life calls them robbers.
+    facts:
+      - [Battle of the Boarn, "734, Frankish victory; a few historians say 736"]
+      - [Bubo, "killed"]
+      - [Taken by the Franks, "Frisia between the Vlie and the Lauwers"]
+    markers:
+      - kind: battle
+        side: fra
+        name: Battle of the Boarn
+        date: "734"
+        text: Charles defeated and killed Bubo. The place is an estimate, perhaps at Oldeboorn or near the old mouth of the river at Jirnsum.
+        lonlat: [5.79, 53.08]
+        lp: b
+      - kind: event
+        name: Westergo
+        date: 733–734
+        text: The fleet landed here and in Ostergo. The sanctuaries of the old gods were burned.
+        lonlat: [5.55, 53.15]
+        lp: l
+    arrows:
+      - side: fra
+        label: Charles’s fleet
+        via: [[4.25, 52.0], [4.4, 52.6], [4.75, 53.25], [5.2, 53.35], [5.55, 53.25], [5.76, 53.11]]
+outcome:
+  title: Frisia west of the Lauwers under the Franks
+  body:
+    - The Franks won. With Bubo’s death the line of Frisian dukes that is known ended, and no treaty is recorded. The Franks held the coast from the Scheldt to the river Lauwers and with it the trade of Dorestad and Domburg. The Frisians further east stayed free until Charlemagne’s Saxon wars.
+    - Missionaries followed the army, and Frisian traders and boatmen went on working up and down the Rhine under the new lords. The sources, all written on the winning side, give neither numbers of the dead nor of those who were led away.
+  facts:
+    - [Result, "Frankish victory; Frisia west of the Lauwers conquered"]
+    - [Franks won, "Utrecht and the Rhine delta for good (719), Frisia from the Vlie to the Lauwers (734)"]
+    - [Frisians lost, "Their independence, their last known duke and their sanctuaries"]
+    - [Losses, "Not known"]

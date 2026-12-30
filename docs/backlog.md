@@ -25,7 +25,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Credits that cover the map.** On a computer the credits stand open over the lower third of the map near a city, and over more than half of it in the compare view in a small window. On a phone they fold into a button. *Suggested place.*
 - [ ] **Harbours before they were dug.** `derivations/budapest/waters.py` widens all of today's water in early years, which may show harbours that were dug later. Cologne had the same fault and was put right in its own code. Look at Budapest before the 1870s first. *Suggested place.*
 - [ ] **Borders and years that stories found wrong.** Serbia's border of 1914 lies too far north at Belgrade, so Semlin shows as Serbian. Cyprus in the 13th century is drawn as Nicaean and then Byzantine, but it was the Lusignan kingdom. Ireland shows as the United Kingdom until December 1922. Tokyo's fire of 1923 leaves out western Kanda, and the empty depot ground in Honjo has buildings in 1922. Ring roads of today show round Ahmedabad in 1930. The war gives 21 April 1526 for Panipat, but the battle's own story reckons 20 April from the weekday and the moon. Dengzhou and Xinyang show in Qi's colour when Yue Fei takes them in 1134, because the pieces of the map are coarse there. *Suggested place.*
-- [ ] **More commanders of battles that are told:** McClellan, Custer, Cornwallis, Rochambeau and de Grasse. *Suggested place.*
+- [ ] **More commanders of battles that are told:** McClellan, Custer, Cornwallis, Rochambeau, de Grasse, Prince Rupert and Empress Taytu. *Suggested place.*
 - [ ] **Two wars that commanders took part in and World at War lacks:** Tenshō-Jingo 1582 and Clive's attack on Gheria 1756. *Suggested place.*
 - [ ] **Estimated birth years of commanders lose their "c."** The content says "c. -230" for Han Xin, and the panel shows "230-196 BCE". *Suggested place.*
 - [ ] **Snow on the ground of a battle.** Stalingrad in January 1943 lies on green ground. *Suggested place.*
@@ -35,7 +35,17 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Missing French and Swedish in the older wars,** among them the outcomes of the Mongol wars, Cyrus's conquests, Philip's wars and the Pyrrhic War. *Suggested place.*
 - [ ] **Sea ice by season and year.** The map draws the ice that lasts through a summer of our time in every month and year, so Shackleton's and Franklin's ships lie in open water in winter. *Suggested place.*
 - [ ] **Links from one story to the next,** as from Franklin to those who looked for the ships, or from the Tea Party to the war that followed. *Suggested place.*
-- [ ] **Commanders that the battles name and World at War lacks:** Charles Martel, Alp Arslan, Romanos IV, Alfonso VIII and Muhammad al-Nasir. *Suggested place.*
+- [ ] **Commanders that the battles name and World at War lacks:** Romanos IV and Muhammad al-Nasir. *Suggested place.*
+- [ ] **Sugar cane as a cover for battle grounds.** The plain of Le Cap in 1791 is drawn as gardens. *Suggested place.*
+- [ ] **Blackened ground after a fire.** The hills around Olympia lose their trees in 2007, but the ground stays green. *Suggested place.*
+- [ ] **Olympia's village in the wars of the 20th century.** No source was found yet. *Suggested place.*
+- [ ] **The border of Sind around 1000 crosses the flooded Rann of Kutch** in straight lines, now that `content/shores/indus-delta.yaml` shows the water there. *Suggested place.*
+- [ ] **The Thermaic Gulf through time** in `content/shores/`. Beyond Thessaloniki's square the map draws today's delta as land in antiquity. *Suggested place.*
+- [ ] **Check Torres's way through the strait against Hilder's book of 1980.** *Suggested place.*
+- [ ] **A war for the southern Plains, 1867 to 1869** (Hancock's War, the Washita). *Suggested place.*
+- [ ] **Move the grounds of Mohács and the Granicus** if the new digs and Körpe's survey settle where they were fought. *Suggested place.*
+- [ ] **Draw floods and fires whose middle lies behind the camera.** They vanish when a reader moves close to the ground inside one. *Suggested place.*
+- [ ] **States before 800 have no French or Swedish names** on World at War's own site. *Suggested place.*
 - [ ] **The Mughal road from Lahore to Thatta** runs in a straight line over the hills south of Sehwan, and Keenjhar Lake is not drawn (`content/shores/indus-delta.yaml`). *Suggested place.*
 - [ ] **More commanders of the Andes:** Huayna Capac, Manco Inca and Diego de Almagro. *Suggested place.*
 - [ ] **Stockholm's quay in 1520:** a strip of today's street north-east of the castle already shows, partly in the water. *Suggested place.*
@@ -56,8 +66,12 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Borders on the coast of their time.** World at War's borders follow today's delta of the Po, so before the 18th century some of them run over the sea. Ground beside old lagoons of the Danube delta has no state's colour. The other coasts of `content/shores/` may have the same fault. *Suggested place.*
 - [ ] **War areas under a 3D city.** The areas of a war's step do not show where a 3D city is drawn, as in Paris in 1871. *Suggested place.*
 - [ ] **Real years for Seville's houses.** Its houses of today have estimated years, because the Spanish cadastre's services gave no answers in December 2026. `importers/catastro.py` reads its files for Madrid, and `houses` in `derivations/seville/modern.py` could take the years from them. *Suggested place.*
-- [ ] **Palaces without a court have a hole in the roof.** `palace` in `web/src/city/landmarks.ts` divides by `courts`, so `courts: 0` leaves the middle open. Landmarks in Cahokia, Cologne, Granada, Milan and Tokyo have it. *Suggested place.*
 - [ ] **Better heights for Cologne.** North Rhine-Westphalia's and the city's models of buildings and ground are open under "Datenlizenz Deutschland – Zero – Version 2.0", the licence of Berlin's data. They would give real heights and roofs, and finer ground. *Suggested place.*
+- [ ] **Three battles of Hannibal to check.** Brizzi and Gambini's book on Lake Trasimene is still to be read. World at War's step on the Metaurus has Hasdrubal's head thrown into Hannibal's camp, but Livy says before the outposts. *Suggested place.*
+- [ ] **Serbia in 924 to 926 and the border of 904.** The map shows a Serbian state while the text says it was emptied, and Bulgaria's border ends short of the stones at Narash, 20 km from Thessalonica. *Suggested place.*
+- [ ] **Hiroshima and Nagasaki in the survivors' own books.** Read Hachiya, Southard and Braw in full, then set `checked`. *Suggested place.*
+- [ ] **The massacre at Toxcatl and the siege of Tenochtitlan** against the books of Townsend, Restall and Hassig. *Suggested place.*
+- [ ] **Hong Kong's buildings from the Lands Department.** Its terms do not say whether the data may be changed and published. Somebody has to ask. *Suggested place.*
 
 ## Priority 3: open to everyone
 

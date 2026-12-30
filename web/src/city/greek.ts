@@ -123,7 +123,7 @@ export function greekTemple(out: Solids, shape: Of<'greek'>, look: Look): void {
     }
   } else if (!open) {
     out.box(0, 0, outerWide + radius * 0.9, outerDeep + radius * 0.9, top + beam, top + beam * 1.1, stone);
-    const tiles = shape.stone === 'poros' || look === 'castle' ? S.tiles : { ...S.tiles, colour: [222, 212, 190] as const };
+    const tiles = (shape.stone === 'poros' && !shape.tiles) || look === 'castle' ? S.tiles : { ...S.tiles, colour: [222, 212, 190] as const };
     out.gable(0, 0, outerWide, outerDeep, top + beam * 1.1, rise, tiles, painted ? RED : stone, radius * 0.5);
     for (const end of [-1, 1]) {
       const y = end * (outerDeep / 2 + radius * 0.3);
