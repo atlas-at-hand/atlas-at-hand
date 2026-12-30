@@ -755,6 +755,27 @@ class DryGround:
                         for a, b, parts in rows for part in parts]
         return [(first, last, line)]
 
+    def since(self, lines: list[np.ndarray]) -> np.ndarray:
+        """For each line the year from which most of its points have been on dry ground until today. It is FIRST_YEAR away from these
+        shores, and where most of the line crosses water today, as a long bridge does."""
+        out = np.full(len(lines), FIRST_YEAR)
+        middles = np.array([line[len(line) // 2] for line in lines])
+        for _, grid, lands in self.regions:
+            west, south, east, north = grid.box
+            here = np.flatnonzero((middles[:, 0] > west) & (middles[:, 0] < east) & (middles[:, 1] > south) & (middles[:, 1] < north))
+            if len(here) == 0:
+                continue
+            points = np.concatenate([lines[i] for i in here])
+            sizes = np.array([len(lines[i]) for i in here])
+            starts = np.cumsum(sizes) - sizes
+            row = ((north - points[:, 1]) * PARTS).astype(int).clip(0, grid.shape[0] - 1)
+            column = ((points[:, 0] - west) * PARTS).astype(int).clip(0, grid.shape[1] - 1)
+            still = np.ones(len(here), bool)
+            for (begin, _), land in sorted(lands.items(), key=lambda item: item[0], reverse=True):
+                still &= np.add.reduceat(land[row, column] > 0, starts, dtype=int) * 2 > sizes
+                out[here[still]] = begin
+        return out
+
 
 def write_rivers(rows: list[list], folder: Path, path: str) -> None:
     def lines(level) -> list[list]:

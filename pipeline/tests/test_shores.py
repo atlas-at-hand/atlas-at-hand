@@ -284,5 +284,15 @@ def test_an_estimated_way_stays_out_of_the_water_of_its_time():
     assert ground.cut(short, 200, 400) == [(200, 400, short)]
 
 
+def test_a_road_waits_until_its_ground_is_dry():
+    grid = shores.Grid((30.0, 31.0, 31.0, 32.0))
+    before, after = np.ones(grid.shape, np.float32), np.ones(grid.shape, np.float32)
+    before[:, 100:200], after[:, 180:] = -1, -1
+    ground = object.__new__(shores.DryGround)
+    ground.regions = [(shapely.box(*grid.box), grid, {(0, 1942): before, (1942, NOW): after})]
+    polder, old, bridge, away = (np.array([(lon, 31.5), (lon + 0.05, 31.5)]) for lon in (30.5, 30.1, 30.8, 10.0))
+    assert ground.since([polder, old, bridge, away]).tolist() == [1942, 0, shores.FIRST_YEAR, shores.FIRST_YEAR]
+
+
 def test_the_source_can_be_published():
     assert load_source(SOURCES_DIR / "shores.yaml").id == shores.SOURCE_ID

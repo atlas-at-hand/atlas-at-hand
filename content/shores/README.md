@@ -53,6 +53,7 @@ rivers:                                 # from the parting to the sea, cut where
 - **From `none` or to `none`** a lake grows from its middle or shrinks to it.
 - **A beach** stays between the sea and a lagoon drawn by hand. Today's water comes as it is.
 - **Land below the sea** behind dykes needs nothing special. What these files call land the map draws as land, whatever its height.
+- **The box cuts today's coastline** at both ends. An extract ends its coastline a little outside its country, and where the coastline ends inside the box, land and sea become one.
 - **A map** needs an open licence, a source record and a reader in `shore_maps.py`. Name it in `attribution`. Rivers narrower than 400 metres are left out of its water, so draw them under `rivers`.
 - **What is an estimate is said** in `uncertainty`, or in a comment at the entry.
 - Natural Earth's undated rivers and lakes that lie wholly inside the box no longer show, so the file needs every river the map should have there. With `cut_rivers` that holds for the large rivers that go on outside too.
