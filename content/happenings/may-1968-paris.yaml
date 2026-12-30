@@ -1,0 +1,563 @@
+id: may-1968-paris
+name: May 1968 in Paris
+kind: event
+checked: true
+city: paris
+streets: true
+summary: >-
+  In the spring of 1968 students at Nanterre, west of Paris, quarrel with their university. In May the police clear the Sorbonne, the Latin Quarter
+  builds barricades, and France goes on strike. Between seven and ten million people stop work. On 29 May President de Gaulle disappears for
+  an afternoon. The next day he calls an election, and hundreds of thousands march for him.
+start: 1968-03-22T20:30
+end: 1968-06-16T20:00
+view: {center: [2.3300, 48.8560], height: 9000, tilt: 45, heading: 0}
+sides:
+  - {id: students, name: Students and pupils, ink: orange}
+  - {id: workers, name: Workers on strike, ink: red}
+  - {id: police, name: Police, ink: navy}
+  - {id: state, name: The government and its supporters, ink: blue}
+  - {id: residents, name: People of the quarter, ink: green}
+
+places:
+  - {name: University of Nanterre, at: [2.21395, 48.90423], text: "A new campus west of Paris. The 3D city lacks most of its buildings."}
+  - {name: Shanty town of Nanterre, at: [2.21900, 48.89950], text: "Immigrants from Algeria and builders of the campus live here in huts beside the university. The place on the map is approximate."}
+  - {name: Sorbonne, at: [2.34305, 48.84893], text: "The old seat of the University of Paris, with a courtyard behind its chapel."}
+  - {name: Rue Gay-Lussac, at: [2.34160, 48.84520], text: "The street with the strongest barricades of 10 May. The 3D city changes only from year to year, so it shows the street without them."}
+  - {name: École normale supérieure, at: [2.34479, 48.84171], text: "A college in Rue d’Ulm."}
+  - {name: Santé prison, at: [2.33974, 48.83388], text: "The marchers of 10 May think that their friends are locked up here. They are in the prison of Fresnes, south of Paris."}
+  - {name: Place Denfert-Rochereau, at: [2.33220, 48.83390], text: "A large crossing in the south of Paris, with a monumental lion in the middle."}
+  - {name: Place de la République, at: [2.36330, 48.86770], text: "The usual place to begin a march of the unions."}
+  - {name: Renault works, at: [2.23213, 48.82450], text: "The biggest car factory of France, on the island of Seguin and both banks of the Seine at Boulogne-Billancourt. The 3D city shows the ground without it."}
+  - {name: Hôtel du Châtelet, at: [2.31556, 48.85760], text: "The ministry of social affairs in Rue de Grenelle."}
+  - {name: Élysée Palace, at: [2.31656, 48.87032], text: "The president’s residence."}
+  - {name: Sud-Aviation at Bouguenais, at: [-1.59120, 47.15800], text: "An aircraft factory near Nantes, the first to be occupied, on 14 May."}
+  - {name: Baden-Baden, at: [8.20000, 48.74500], text: "The headquarters of the French forces in Germany. General Massu lives in a former hunting lodge outside the town."}
+  - {name: Colombey-les-Deux-Églises, at: [4.88600, 48.22300], text: "The village where Charles and Yvonne de Gaulle have their own house."}
+  - {name: Meulan, at: [1.90800, 49.00400], text: "A town on the Seine, close to the Renault works at Flins."}
+  - {name: Peugeot works at Sochaux, at: [6.83000, 47.51400], text: "A car factory in the east of France."}
+
+units:
+  - id: nanterre
+    side: students
+    name: Students of Nanterre
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1968-03-22T21:00, at: [2.21395, 48.90423], frontage_m: 14, depth_m: 12, indoors: true, note: "About 150 students go up to the council room of the professors, on the eighth floor of the administration tower.", told: ["at 9 p.m. (Wikipedia)", "21:00"]}
+      - {t: 1968-03-23T01:50, at: [2.21395, 48.90423], frontage_m: 14, depth_m: 12, indoors: true, state: gone}
+  - id: courtyard
+    side: students
+    name: Meeting in the courtyard
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1968-05-03T14:00, at: [2.34305, 48.84893], frontage_m: 24, depth_m: 26, facing: 160, note: "They protest because Nanterre is closed and eight of its students must appear before a disciplinary board. Reports count from 150 to 400 people.", told: ["2 p.m. (Wikipedia)", "14:00"]}
+      - {t: 1968-05-03T16:42, at: [2.34305, 48.84893], frontage_m: 24, depth_m: 26, facing: 160, state: captured, note: "They talk among themselves and decide to walk out quietly. Then the police take them to vans, to check their names."}
+      - {t: 1968-05-03T20:10, at: [2.34305, 48.84893], frontage_m: 10, depth_m: 10, facing: 160, state: gone}
+  - id: yard-police
+    side: police
+    name: Police at the Sorbonne
+    type: infantry
+    track:
+      - {t: 1968-05-03T16:15, at: [2.34362, 48.84992], frontage_m: 10, depth_m: 24, facing: 250, note: "They close off the exits.", told: ["at 4.15 p.m. (Wikipedia)", "16:15"]}
+      - {t: 1968-05-03T16:36, at: [2.34362, 48.84992], frontage_m: 10, depth_m: 24, facing: 250, state: moving}
+      - {t: 1968-05-03T16:41, at: [2.34300, 48.84912], frontage_m: 22, depth_m: 6, facing: 170, note: "They file into the courtyard. As a rule the police may not enter the university.", told: ["at 4.40 p.m. (Wikipedia)", "16:40", "16:41"]}
+      - {t: 1968-05-03T20:10, at: [2.34300, 48.84912], frontage_m: 22, depth_m: 6, facing: 170, state: gone}
+  - id: boulevard
+    side: students
+    name: Crowd on Boulevard Saint-Michel
+    type: crowd
+    track:
+      - {t: 1968-05-03T17:00, at: [2.34173, 48.84880], frontage_m: 18, depth_m: 110, facing: 25, strength: 2000, note: "Passers-by and students who came too late for the meeting stop and look. More than 2,000 are here.", told: ["more than two thousand at 5 p.m. (Wikipedia)", "17:00"]}
+      - {t: 1968-05-03T17:15, at: [2.34173, 48.84880], frontage_m: 18, depth_m: 150, facing: 25, strength: 3000, state: engaged, note: "They shout “Free our comrades!” and shake the vans. The police fire tear gas, and some in the crowd tear up paving stones.", told: ["at 5.15 p.m. (Wikipedia)", "17:15"]}
+      - {t: 1968-05-03T21:30, at: [2.34173, 48.84880], frontage_m: 18, depth_m: 100, facing: 25, state: gone}
+  - id: boulevard-police
+    side: police
+    name: Police on the square
+    type: infantry
+    track:
+      - {t: 1968-05-03T17:10, at: [2.34225, 48.84862], frontage_m: 24, depth_m: 10, facing: 280, note: "The first three vans have left. There are too few vans, so the loading takes more than three hours.", told: ["at 5.10 p.m. (Wikipedia)", "17:10"]}
+      - {t: 1968-05-03T21:30, at: [2.34225, 48.84862], frontage_m: 24, depth_m: 10, facing: 280, state: gone}
+  - id: pupils
+    side: students
+    name: School pupils
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1968-05-10T16:30, at: [2.35240, 48.83670], frontage_m: 26, depth_m: 60, note: "Pupils from most of the secondary schools of Paris and its suburbs gather. Many are girls.", told: ["4.30 pm (Le Monde)", "16:30"]}
+      - {t: 1968-05-10T17:00, at: [2.35240, 48.83670], frontage_m: 22, depth_m: 150, state: moving, note: "They set out along Boulevard Arago.", told: ["5:00 pm (Le Monde)", "17:00"]}
+      - {t: 1968-05-10T17:30, at: [2.33250, 48.83430], frontage_m: 70, depth_m: 55, facing: 230, note: "They sit down in the street around the lion.", told: ["5:30 pm (Le Monde)", "17:30"]}
+      - {t: 1968-05-10T18:30, at: [2.33250, 48.83430], frontage_m: 80, depth_m: 70, facing: 230, strength: 10000, note: "The students arrive with their teachers. They argue for an hour about where to go.", told: ["6:30 pm (Le Monde)", "18:30"]}
+      - {t: 1968-05-10T19:30, at: [2.33250, 48.83430], frontage_m: 24, depth_m: 220, state: gone}
+  - id: march-10
+    side: students
+    name: March of 10 May
+    type: crowd
+    strength: 10000
+    track:
+      - {t: 1968-05-10T19:30, at: [2.33480, 48.83460], frontage_m: 24, depth_m: 220, state: moving, note: "More than 10,000 set out. Prisoners in the Santé clap from behind their bars.", told: ["7:30 pm (Le Monde)", "19:30"]}
+      - {t: 1968-05-10T20:00, at: [2.35060, 48.84560], frontage_m: 16, depth_m: 200, state: moving, strength: 20000, note: "They go down Rue Monge shoulder to shoulder. By now they are more than 20,000.", told: ["8:00 pm (Le Monde)", "20:00"], route: told}
+      - {t: 1968-05-10T20:20, at: [2.34370, 48.85120], frontage_m: 26, depth_m: 220, state: moving, note: "The police have closed the bridges over the Seine. Only the way up Boulevard Saint-Michel is open.", told: ["8:20 pm (Le Monde)", "20:20"], route: told}
+      - {t: 1968-05-10T20:40, at: [2.34045, 48.84740], frontage_m: 40, depth_m: 130, facing: 200, note: "They stop at Place Edmond-Rostand. The leaders ask them to occupy the quarter around the police.", told: ["8:40 pm (Le Monde)", "20:40"]}
+      - {t: 1968-05-11T00:45, at: [2.34045, 48.84740], frontage_m: 40, depth_m: 100, facing: 200, note: "Stewards link arms in front of the police to keep the two sides apart."}
+      - {t: 1968-05-11T02:05, at: [2.34045, 48.84740], frontage_m: 40, depth_m: 100, facing: 200}
+      - {t: 1968-05-11T02:12, at: [2.33980, 48.84580], frontage_m: 26, depth_m: 90, facing: 200, state: engaged, note: "They sing the Internationale and the Marseillaise."}
+      - {t: 1968-05-11T02:32, at: [2.33980, 48.84580], frontage_m: 26, depth_m: 60, facing: 200, state: routed}
+      - {t: 1968-05-11T02:37, at: [2.34045, 48.84740], frontage_m: 26, depth_m: 60, facing: 200}
+      - {t: 1968-05-11T02:42, at: [2.34045, 48.84740], frontage_m: 26, depth_m: 40, facing: 200, state: gone}
+  - id: gay-lussac
+    side: students
+    name: Barricades in Rue Gay-Lussac
+    type: crowd
+    track:
+      - {t: 1968-05-10T21:45, at: [2.34150, 48.84495], frontage_m: 13, depth_m: 170, facing: 339, note: "They pass paving stones from hand to hand. They add cars, planks and fences. A building worker shows them how to use a pneumatic drill."}
+      - {t: 1968-05-11T00:30, at: [2.34150, 48.84495], frontage_m: 13, depth_m: 220, facing: 339, note: "People at the windows throw food down to them and bring them drinks. Older men give advice."}
+      - {t: 1968-05-11T02:40, at: [2.34150, 48.84495], frontage_m: 13, depth_m: 200, facing: 339}
+      - {t: 1968-05-11T02:45, at: [2.34190, 48.84420], frontage_m: 13, depth_m: 150, facing: 339, state: engaged, note: "They give up one barricade and move to the one behind it."}
+      - {t: 1968-05-11T03:50, at: [2.34190, 48.84420], frontage_m: 13, depth_m: 120, facing: 339, state: engaged}
+      - {t: 1968-05-11T04:00, at: [2.34330, 48.84180], frontage_m: 13, depth_m: 70, facing: 339, state: engaged}
+      - {t: 1968-05-11T04:26, at: [2.34330, 48.84180], frontage_m: 13, depth_m: 50, facing: 339, state: engaged}
+      - {t: 1968-05-11T04:30, at: [2.34420, 48.84240], frontage_m: 9, depth_m: 40, facing: 200, state: routed, note: "The last ones run to the École normale supérieure in Rue d’Ulm. Others hide in flats, where people let them in."}
+      - {t: 1968-05-11T05:40, at: [2.34420, 48.84240], frontage_m: 9, depth_m: 30, facing: 200, state: gone}
+  - id: le-goff
+    side: students
+    name: First barricade, Rue Le Goff
+    type: crowd
+    track:
+      - {t: 1968-05-10T21:15, at: [2.34138, 48.84640], frontage_m: 9, depth_m: 40, facing: 25, note: "A few cars, billboards, the iron grilles from around the trees, and paving stones.", told: ["9:15 pm (Le Monde)", "21:15"]}
+      - {t: 1968-05-11T02:50, at: [2.34138, 48.84640], frontage_m: 9, depth_m: 40, facing: 25, state: routed}
+      - {t: 1968-05-11T03:00, at: [2.34138, 48.84640], frontage_m: 9, depth_m: 20, facing: 25, state: gone}
+  - id: neighbours
+    side: residents
+    name: Residents
+    type: crowd
+    track:
+      - {t: 1968-05-11T00:15, at: [2.34205, 48.84370], frontage_m: 6, depth_m: 40, facing: 70, indoors: true, note: "They listen to the radio and look down from their windows."}
+      - {t: 1968-05-11T03:00, at: [2.34205, 48.84370], frontage_m: 6, depth_m: 40, facing: 70, indoors: true, note: "They pour water into the street against the gas. Some gas grenades land in their flats.", told: ["3:00 am (Le Monde)", "03:00"]}
+      - {t: 1968-05-11T06:00, at: [2.34205, 48.84370], frontage_m: 6, depth_m: 40, facing: 70, indoors: true, state: gone}
+  - id: crs
+    side: police
+    name: Riot police, the CRS
+    type: infantry
+    strength: 500
+    track:
+      - {t: 1968-05-11T01:30, at: [2.33740, 48.84425], frontage_m: 12, depth_m: 60, facing: 70, note: "They wait in Rue Auguste-Comte with shields and truncheons."}
+      - {t: 1968-05-11T02:15, at: [2.33740, 48.84425], frontage_m: 12, depth_m: 60, facing: 70, state: moving, note: "The order has come to clear the barricades.", told: ["2:15 am (Le Monde)", "02:15"]}
+      - {t: 1968-05-11T02:22, at: [2.33925, 48.84455], frontage_m: 24, depth_m: 40, facing: 20, state: engaged, note: "They keep their distance and fire tear gas."}
+      - {t: 1968-05-11T02:40, at: [2.33990, 48.84610], frontage_m: 24, depth_m: 40, facing: 20, state: engaged, note: "The first barricade falls, on Boulevard Saint-Michel.", told: ["2:40 am (Le Monde)", "02:40"]}
+      - {t: 1968-05-11T03:15, at: [2.34110, 48.84590], frontage_m: 13, depth_m: 40, facing: 159, state: engaged}
+      - {t: 1968-05-11T04:05, at: [2.34110, 48.84590], frontage_m: 13, depth_m: 40, facing: 159, state: engaged}
+      - {t: 1968-05-11T04:20, at: [2.34290, 48.84250], frontage_m: 13, depth_m: 50, facing: 159, state: engaged}
+      - {t: 1968-05-11T05:25, at: [2.34290, 48.84250], frontage_m: 13, depth_m: 50, facing: 159}
+      - {t: 1968-05-11T05:30, at: [2.34340, 48.84165], frontage_m: 13, depth_m: 50, facing: 159, note: "The streets are theirs. From six o’clock patrols arrest people who come out of the houses."}
+      - {t: 1968-05-11T07:00, at: [2.34340, 48.84165], frontage_m: 13, depth_m: 50, facing: 159, state: gone}
+  - id: billancourt-gate
+    side: workers
+    name: Renault workers at the gate
+    type: crowd
+    track:
+      - {t: 1968-05-13T06:15, at: [2.23980, 48.82640], frontage_m: 24, depth_m: 40, facing: 220, note: "Pickets hand out leaflets in French and in Spanish. More than 2,000 Spaniards work here.", told: ["6.15 am (Brinton)", "06:15"]}
+      - {t: 1968-05-13T06:45, at: [2.23980, 48.82640], frontage_m: 24, depth_m: 110, facing: 220, note: "Hundreds stream in. Many look as if they have come to work. They do not know yet what the strike is about.", told: ["6.45 am (Brinton)", "06:45"]}
+      - {t: 1968-05-13T08:00, at: [2.23980, 48.82640], frontage_m: 24, depth_m: 40, facing: 220, state: gone}
+      - {t: 1968-05-16T15:00, at: [2.24000, 48.82660], frontage_m: 60, depth_m: 60, facing: 220, note: "Skilled workers come from the tool shops and draw the assembly lines on the island into the strike. The hour is an estimate."}
+      - {t: 1968-05-17T23:30, at: [2.24000, 48.82660], frontage_m: 60, depth_m: 40, facing: 60, note: "They sit in the windows and on the roofs, wave a red flag and sing with the students outside."}
+      - {t: 1968-05-22T12:00, at: [2.24000, 48.82660], frontage_m: 60, depth_m: 60, facing: 60, note: "Shop stewards and activists hold the works, and many of the immigrants, who live close by. The others come now and then."}
+      - {t: 1968-05-27T08:00, at: [2.24000, 48.82660], frontage_m: 80, depth_m: 110, facing: 220, note: "They fill the works to hear what the unions have brought from the ministry."}
+      - {t: 1968-05-27T11:00, at: [2.24000, 48.82660], frontage_m: 80, depth_m: 60, facing: 220, state: gone}
+  - id: march-13
+    side: workers
+    name: March of 13 May
+    type: crowd
+    track:
+      - {t: 1968-05-13T14:00, at: [2.36330, 48.86755], frontage_m: 80, depth_m: 60, facing: 200, note: "People pour in from every direction. No bus and no car is running."}
+      - {t: 1968-05-13T16:30, at: [2.36330, 48.86755], frontage_m: 40, depth_m: 160, facing: 200, state: moving, note: "The students and teachers leave the square, perhaps 80,000 of them. Hundreds of thousands walk ahead of them, and as many behind.", told: ["about 4.30 pm (Brinton)", "16:25", "16:35"]}
+      - {t: 1968-05-13T17:20, at: [2.34470, 48.85410], frontage_m: 18, depth_m: 160, facing: 215, note: "On the Pont Saint-Michel they stand still and fall silent, for the injured."}
+      - {t: 1968-05-13T17:25, at: [2.34470, 48.85410], frontage_m: 18, depth_m: 160, facing: 215, state: moving, route: told}
+      - {t: 1968-05-13T17:50, at: [2.33970, 48.84560], frontage_m: 26, depth_m: 260, facing: 200, state: moving, note: "Nurses and hospital porters in white, railwaymen, postmen, shop girls, road sweepers and lawyers walk past the Luxembourg Gardens, row after row."}
+      - {t: 1968-05-13T18:30, at: [2.33250, 48.83440], frontage_m: 70, depth_m: 60, facing: 200, note: "The unions ask everybody to go home. Some students want to go on talking."}
+      - {t: 1968-05-13T21:00, at: [2.33250, 48.83440], frontage_m: 60, depth_m: 40, facing: 200, state: gone}
+  - id: to-renault
+    side: students
+    name: Students on the way to Renault
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1968-05-17T18:30, at: [2.34225, 48.84862], frontage_m: 20, depth_m: 60, facing: 280, state: moving, note: "About 1,500 set out behind one banner, although the largest union at Renault has asked them not to come."}
+      - {t: 1968-05-17T18:45, at: [2.33900, 48.84890], frontage_m: 14, depth_m: 90, state: moving, note: "They pass the Odéon theatre, which is occupied too. Hundreds more join them.", route: told}
+      - {t: 1968-05-17T20:10, at: [2.29000, 48.83280], frontage_m: 14, depth_m: 120, state: moving, note: "It is a walk of eight kilometres. Many Algerians stand along the pavement. Most look on shyly, and very few join in."}
+      - {t: 1968-05-17T21:30, at: [2.24200, 48.82750], frontage_m: 40, depth_m: 50, facing: 225, note: "The steel gate of the works is shut. The students wave to the workers at the windows, and these wave back."}
+      - {t: 1968-05-17T23:30, at: [2.24200, 48.82750], frontage_m: 40, depth_m: 40, facing: 225, state: gone}
+  - id: sorbonne-open
+    side: students
+    name: The open Sorbonne
+    type: crowd
+    track:
+      - {t: 1968-05-13T12:00, at: [2.34305, 48.84893], frontage_m: 24, depth_m: 26, facing: 160, note: "The police left early this morning. Red flags hang from the windows.", told: ["by midday (Brinton)", "12:00"]}
+      - {t: 1968-05-24T12:00, at: [2.34305, 48.84893], frontage_m: 24, depth_m: 26, facing: 160, note: "Day and night the lecture rooms are full. People talk about exams, prisons, the colonies, love and factories."}
+      - {t: 1968-06-16T17:00, at: [2.34305, 48.84893], frontage_m: 24, depth_m: 20, facing: 160, note: "The police clear the Sorbonne. The hour is an estimate."}
+      - {t: 1968-06-16T18:00, at: [2.34305, 48.84893], frontage_m: 24, depth_m: 20, facing: 160, state: gone}
+  - id: night-24
+    side: students
+    name: Crowd in Rue des Écoles
+    type: crowd
+    track:
+      - {t: 1968-05-24T22:00, at: [2.34690, 48.84897], frontage_m: 13, depth_m: 110, facing: 293, state: engaged, note: "Barricades stand in the Latin Quarter for the second time."}
+      - {t: 1968-05-25T04:00, at: [2.34690, 48.84897], frontage_m: 13, depth_m: 60, facing: 290, state: gone}
+  - id: police-24
+    side: police
+    name: Police in the Latin Quarter
+    type: infantry
+    track:
+      - {t: 1968-05-24T22:00, at: [2.34510, 48.84947], frontage_m: 12, depth_m: 35, facing: 113, state: engaged, note: "Where each group stood that night is an estimate."}
+      - {t: 1968-05-25T04:00, at: [2.34510, 48.84947], frontage_m: 12, depth_m: 35, facing: 113, state: gone}
+  - id: delegates
+    side: workers
+    name: Union delegates
+    type: crowd
+    track:
+      - {t: 1968-05-25T15:00, at: [2.31556, 48.85760], frontage_m: 12, depth_m: 8, indoors: true, note: "The unions sit down with the government and the employers. The hour is an estimate."}
+      - {t: 1968-05-27T07:30, at: [2.31556, 48.85760], frontage_m: 12, depth_m: 8, indoors: true, state: gone}
+  - id: gaullists
+    side: state
+    name: Supporters of de Gaulle
+    type: crowd
+    track:
+      - {t: 1968-05-30T16:45, at: [2.32090, 48.86590], frontage_m: 130, depth_m: 90, facing: 297, note: "They listened to the speech on transistor radios. Now they fill Place de la Concorde with the national flag."}
+      - {t: 1968-05-30T17:40, at: [2.32090, 48.86590], frontage_m: 60, depth_m: 200, facing: 297, state: moving}
+      - {t: 1968-05-30T18:30, at: [2.30550, 48.87060], frontage_m: 60, depth_m: 700, facing: 297, state: moving, note: "Ministers and members of parliament walk in front, among them the writer André Malraux. People of every age follow."}
+      - {t: 1968-05-30T19:20, at: [2.29720, 48.87310], frontage_m: 60, depth_m: 500, facing: 297}
+      - {t: 1968-05-30T21:30, at: [2.29720, 48.87310], frontage_m: 60, depth_m: 200, facing: 297, state: gone}
+  - id: flins
+    side: students
+    name: Pupils and students near Flins
+    type: crowd
+    track:
+      - {t: 1968-06-10T12:00, at: [1.90900, 48.99900], frontage_m: 30, depth_m: 30, note: "They have come from Paris to help the strikers of Flins."}
+      - {t: 1968-06-10T16:30, at: [1.90900, 49.00200], frontage_m: 20, depth_m: 20, state: routed, note: "Gendarmes come towards a small group in a field. They jump into the Seine to swim across.", told: ["about 4.30 p.m. (Wikipedia)", "16:30"]}
+      - {t: 1968-06-10T18:00, at: [1.90900, 49.00200], frontage_m: 20, depth_m: 20, state: gone}
+  - id: sochaux
+    side: workers
+    name: Strikers at Sochaux
+    type: crowd
+    track:
+      - {t: 1968-06-11T06:00, at: [6.83000, 47.51400], frontage_m: 80, depth_m: 60, state: engaged, note: "Riot police have come to clear the Peugeot works. The hours here are estimates."}
+      - {t: 1968-06-11T20:00, at: [6.83000, 47.51400], frontage_m: 80, depth_m: 60, state: gone}
+  - id: mourners
+    side: students
+    name: Mourners
+    type: crowd
+    strength: 4500
+    track:
+      - {t: 1968-06-15T15:00, at: [2.31850, 48.89700], frontage_m: 20, depth_m: 120, facing: 300, note: "Four to five thousand people walk in silence, without banners, to the grave of Gilles Tautin. Two workers from Flins carry his portrait. The hour is an estimate."}
+      - {t: 1968-06-15T17:00, at: [2.31850, 48.89700], frontage_m: 20, depth_m: 60, facing: 300, state: gone}
+
+people:
+  - id: cohn-bendit
+    name: Daniel Cohn-Bendit
+    role: Student of sociology at Nanterre, a German born in France
+    side: students
+    track:
+      - {t: 1968-03-22T21:00, at: [2.21398, 48.90420], indoors: true}
+      - {t: 1968-03-23T01:50, at: [2.21398, 48.90420], indoors: true}
+      - {t: 1968-05-03T14:00, at: [2.34303, 48.84880]}
+      - {t: 1968-05-03T17:20, at: [2.34303, 48.84880]}
+      - {t: 1968-05-10T22:05, at: [2.34125, 48.84580]}
+      - {t: 1968-05-11T00:05, at: [2.34125, 48.84580]}
+      - {t: 1968-05-11T00:15, at: [2.34355, 48.84850], indoors: true}
+      - {t: 1968-05-11T01:45, at: [2.34355, 48.84850], indoors: true}
+      - {t: 1968-05-11T01:58, at: [2.34130, 48.84590]}
+    events:
+      - {t: 1968-03-23T01:50, kind: leaves}
+      - {t: 1968-05-03T17:20, kind: leaves}
+      - {t: 1968-05-10T22:05, kind: action, text: "He climbs on a barricade and asks for calm: occupy the quarter, but do not attack the police.", told: ["10:05 pm (Le Monde)", "22:05"]}
+      - {t: 1968-05-11T00:15, kind: action, text: "The rector receives him with a few students and professors.", told: ["12:15 am (Le Monde)", "00:15"]}
+      - {t: 1968-05-11T01:45, kind: action, text: "He comes out and says that they have not negotiated. The police must leave the quarter first.", told: ["1:45 am (Le Monde)", "01:45"]}
+      - {t: 1968-05-11T02:10, kind: leaves}
+      - {t: 1968-05-11T05:30, kind: action, text: "On the radio he asks everybody to go home, and the unions to call a general strike.", told: ["5:30 am (Le Monde)", "05:30"]}
+    later: "France barred him from the country on 22 May. Students answered with the words “We are all Jews and Germans.”"
+  - id: sauvageot
+    name: Jacques Sauvageot
+    role: Acting head of the students’ union, UNEF
+    side: students
+    track:
+      - {t: 1968-05-03T14:00, at: [2.34308, 48.84878]}
+      - {t: 1968-05-03T17:20, at: [2.34308, 48.84878]}
+      - {t: 1968-05-10T20:40, at: [2.34035, 48.84745]}
+      - {t: 1968-05-10T22:30, at: [2.34035, 48.84745]}
+    events:
+      - {t: 1968-05-03T17:20, kind: leaves, text: "The police take him along with the others."}
+      - {t: 1968-05-10T22:15, kind: action, text: "He says on the radio that there is nothing to talk about while students are in prison."}
+      - {t: 1968-05-10T22:30, kind: leaves}
+  - id: geismar
+    name: Alain Geismar
+    role: Physicist, secretary of the university teachers’ union
+    side: students
+    track:
+      - {t: 1968-05-10T20:40, at: [2.34045, 48.84748]}
+      - {t: 1968-05-10T22:55, at: [2.34045, 48.84748]}
+    events:
+      - {t: 1968-05-10T22:10, kind: action, text: "He talks to the vice-rector, Claude Chalin, over the telephone of a radio car. All of France can listen."}
+      - {t: 1968-05-10T22:55, kind: leaves, text: "The head of news at the radio station breaks off the talk. A radio, he says, is not the place for it."}
+  - id: goupil
+    name: Romain Goupil
+    role: School pupil, 16 years old
+    side: students
+    track:
+      - {t: 1968-05-10T17:30, at: [2.33260, 48.83420]}
+      - {t: 1968-05-10T19:30, at: [2.33260, 48.83420]}
+    events:
+      - {t: 1968-05-10T17:30, kind: action, text: "This morning he spoke in the yard of his school, the Lycée Voltaire. The others booed him when he said “comrades”, so he began with “my dear friends”."}
+      - {t: 1968-05-10T19:30, kind: leaves}
+    later: "He became a film maker. His film Mourir à trente ans, of 1982, tells of these years."
+  - id: roche
+    name: Jean Roche
+    role: Rector of the University of Paris
+    side: state
+    track:
+      - {t: 1968-05-03T15:00, at: [2.34352, 48.84846], indoors: true}
+      - {t: 1968-05-03T20:10, at: [2.34352, 48.84846], indoors: true}
+      - {t: 1968-05-11T00:10, at: [2.34352, 48.84846], indoors: true}
+      - {t: 1968-05-11T02:30, at: [2.34352, 48.84846], indoors: true}
+    events:
+      - {t: 1968-05-03T15:35, kind: action, text: "He asks the police in writing to restore order and put out “the troublemakers”.", told: ["3.35 p.m. (Wikipedia)", "15:35"]}
+      - {t: 1968-05-03T20:00, kind: action, text: "He closes the Sorbonne.", told: ["8 p.m. (Wikipedia)", "20:00"]}
+      - {t: 1968-05-03T20:10, kind: leaves}
+      - {t: 1968-05-11T02:10, kind: action, text: "He asks the students to end the conflict of their own accord."}
+      - {t: 1968-05-11T02:30, kind: leaves}
+  - id: grimaud
+    name: Maurice Grimaud
+    role: Head of the Paris police
+    side: police
+    track:
+      - {t: 1968-05-03T17:15, at: [2.34230, 48.84856]}
+      - {t: 1968-05-03T18:30, at: [2.34230, 48.84856]}
+    events:
+      - {t: 1968-05-03T17:15, kind: action, text: "He has come to see for himself."}
+      - {t: 1968-05-03T18:30, kind: leaves}
+      - {t: 1968-05-29T12:00, kind: action, text: "He writes to every policeman in Paris. To strike a man who has fallen, he says, is to strike oneself."}
+  - id: clara-benoits
+    name: Clara Benoits
+    role: Shop steward of the CGT union at Renault
+    side: workers
+    track:
+      - {t: 1968-05-16T15:00, at: [2.23990, 48.82650]}
+      - {t: 1968-05-27T11:00, at: [2.23990, 48.82650]}
+    events:
+      - {t: 1968-05-17T12:00, kind: action, text: "The strike is general now, and the managers have left the works."}
+      - {t: 1968-05-27T11:00, kind: leaves}
+    later: "She and Henri Benoits, a shop steward too, wrote down what they remembered. We use their account."
+  - id: pompidou
+    name: Georges Pompidou
+    role: Prime minister
+    side: state
+    track:
+      - {t: 1968-05-25T15:00, at: [2.31552, 48.85762], indoors: true}
+      - {t: 1968-05-27T07:30, at: [2.31552, 48.85762], indoors: true}
+    events:
+      - {t: 1968-05-27T07:25, kind: action, text: "He reads out what they have worked out in two nights."}
+      - {t: 1968-05-27T07:30, kind: leaves}
+      - {t: 1968-05-29T14:30, kind: action, text: "He asks the army to follow the president’s helicopters by radar, without success."}
+  - id: seguy
+    name: Georges Séguy
+    role: Secretary of the largest union, the CGT
+    side: workers
+    track:
+      - {t: 1968-05-25T15:00, at: [2.31558, 48.85756], indoors: true}
+      - {t: 1968-05-27T07:30, at: [2.31558, 48.85756], indoors: true}
+      - {t: 1968-05-27T08:45, at: [2.23985, 48.82645]}
+      - {t: 1968-05-27T10:30, at: [2.23985, 48.82645]}
+    events:
+      - {t: 1968-05-27T07:30, kind: leaves}
+      - {t: 1968-05-27T09:00, kind: action, text: "He tells the workers of Renault what the government offers. They want to go on with the strike. The hour is an estimate."}
+      - {t: 1968-05-27T10:30, kind: leaves}
+  - id: de-gaulle
+    name: Charles de Gaulle
+    role: President of the Republic, 77 years old
+    side: state
+    track:
+      - {t: 1968-05-24T20:00, at: [2.31656, 48.87030], indoors: true}
+      - {t: 1968-05-29T11:30, at: [2.31656, 48.87030], indoors: true}
+      - {t: 1968-05-29T15:00, at: [8.20000, 48.74500], indoors: true}
+      - {t: 1968-05-29T16:30, at: [8.20000, 48.74500], indoors: true}
+      - {t: 1968-05-29T18:00, at: [4.88600, 48.22300], indoors: true}
+      - {t: 1968-05-30T10:30, at: [4.88600, 48.22300], indoors: true}
+      - {t: 1968-05-30T14:30, at: [2.31656, 48.87030], indoors: true}
+      - {t: 1968-05-30T19:00, at: [2.31656, 48.87030], indoors: true}
+    events:
+      - {t: 1968-05-24T20:00, kind: action, text: "He offers the country a referendum on “participation”. The speech has little effect."}
+      - {t: 1968-05-29T11:30, kind: leaves, text: "He and his wife Yvonne leave by helicopter. The government says that they are going to their house in Colombey."}
+      - {t: 1968-05-29T15:00, kind: action, text: "They land at Baden-Baden. General Massu advises him to go back to Paris."}
+      - {t: 1968-05-29T16:30, kind: leaves}
+      - {t: 1968-05-29T18:00, kind: action, text: "They reach their house in Colombey.", told: ["by 6:00 pm (Wikipedia)", "18:00"]}
+      - {t: 1968-05-30T10:30, kind: leaves}
+      - {t: 1968-05-30T16:30, kind: action, text: "He speaks on the radio, since the television is on strike. He stays, keeps his prime minister and dissolves the National Assembly.", told: ["4.30 p.m. (INA)", "16:30"]}
+      - {t: 1968-05-30T19:00, kind: leaves}
+    later: "He resigned in April 1969, after losing a referendum, and died in 1970."
+
+moments:
+  - t: 1968-03-22T21:20
+    title: The eighth floor at Nanterre
+    view: {center: [2.2145, 48.9030], height: 900, tilt: 52, heading: -20}
+    body:
+      - "Nanterre has a new university, built beside a shanty town where Algerian immigrants and builders of the campus live. Its students quarrel with the university. Young men may not visit the women’s halls, and the association of residents, led by Dominique Tabah, has fought this rule for a year. Others protest against the American war in Vietnam."
+      - "Two days ago the police arrested six people after an attack on the windows of American Express in Paris. One of them studies here. Tonight about 150 students walk into the council room at the top of the administration tower and stay for some hours."
+    facts: [["In the room", "about 150 students"], ["The vote on their manifesto", "142 for, 2 against, 3 abstentions"]]
+    doubt: "The numbers come from the movement itself. Photographs of the evening, taken by one of its members, seem to show fewer people. Accounts let it end shortly after midnight or at about two o’clock."
+  - t: 1968-05-03T16:41
+    title: Police in the courtyard
+    view: {center: [2.3430, 48.8489], height: 330, tilt: 52, heading: 20}
+    body:
+      - "Six weeks have passed. The dean of Nanterre has suspended the lectures, and eight of his students must appear before a disciplinary board. They hold a meeting in the courtyard of the Sorbonne. They expect an attack by young men of the far right, and prepare to defend themselves."
+      - "The rector fears a second Nanterre. He asks the police to clear the courtyard. The students agree to leave in peace, and think that they may go home. Outside, vans are waiting for them."
+    facts: [["In the courtyard", "150 to 400 people"], ["The rector’s letter to the police", "15:35"]]
+    doubt: "Students said that the police had promised to let them go and broke their word. The hours of this day come from a chronology in the French Wikipedia, which does not name a source for each of them."
+  - t: 1968-05-03T17:16
+    title: Free our comrades
+    view: {center: [2.3418, 48.8488], height: 420, tilt: 52, heading: 35}
+    body:
+      - "People in the street see students being driven away. A crowd forms within minutes. Most of them belong to no group and were not at the meeting. They bang on the vans, somebody throws a paving stone, and a police sergeant is badly hurt. The police fire tear gas and hit whoever stands in their way, passers-by too."
+      - "It lasts until late in the evening. On Sunday a court sends four young men to prison for two months. One is a chemist’s assistant, and none of them has been active in politics. Now the students have a demand that everybody understands: free the prisoners and open the Sorbonne."
+    facts: [["Arrested on 3 May", "574, by the police count"], ["Of them", "45 women, 179 minors, 58 foreigners"], ["Policemen injured", "83, by the police count"]]
+    doubt: "Another count speaks of 481 injured, 279 of them students."
+  - t: 1968-05-10T17:35
+    title: Pupils around the lion
+    view: {center: [2.3325, 48.8341], height: 520, tilt: 52, heading: 10}
+    body:
+      - "It is Friday, a week later. There have been marches almost every day, and on Monday more than 400 people were arrested. This afternoon some 5,000 school pupils sit in the street at Place Denfert-Rochereau. They want a say in their own schools as well. When a speaker calls for revolution, they shout “Shut up, you politician!”"
+      - "The students come after them, and at half past seven all set out together. The state’s television reports little about the marches. Two private stations, RTL and Europe 1, send young reporters with radio cars, and the marchers carry transistor radios to hear about themselves."
+    facts: [["School pupils", "about 5,000"], ["In the march at 20:00", "more than 20,000"]]
+  - t: 1968-05-10T21:20
+    title: The first barricade
+    view: {center: [2.3412, 48.8463], height: 430, tilt: 54, heading: 15}
+    body:
+      - "The police hold the bridges and the Sorbonne. The marchers may not go on, and they do not want to go home. At a quarter past nine some of them pile up cars, fences and paving stones in Rue Le Goff. Others argue with them, because they want a peaceful night."
+      - "By midnight there are about 60 barricades. Many of them hinder nobody but the people who built them. At ten o’clock a leader of the teachers and the vice-rector negotiate live on the radio."
+    facts: [["Barricades", "about 60"], ["The highest, in Rue d’Ulm", "almost 3 m"]]
+    doubt: "The 3D city changes only from year to year. It does not show the barricades, the cars or the torn-up streets, so only the people mark where they were."
+  - t: 1968-05-11T00:35
+    title: Bread from the windows
+    view: {center: [2.3417, 48.8448], height: 360, tilt: 55, heading: -20}
+    body:
+      - "The people of Rue Gay-Lussac throw food down to the students and bring them something to drink. Some young workers have joined them. Le Monde writes of an enthusiasm that is almost a joy."
+      - "The rector talks with Daniel Cohn-Bendit, some students and professors. He offers to open the Sorbonne. He cannot promise that the prisoners will go free, because the government does not allow it. At a quarter to two the talks are over."
+    facts: [["The talks", "0:15 to 1:45"], ["Police in the quarter", "about 6,000, by one count"]]
+  - t: 1968-05-11T02:18
+    title: The order to clear the streets
+    view: {center: [2.3400, 48.8455], height: 480, tilt: 54, heading: 25}
+    body:
+      - "At a quarter past two 500 men of the riot police come out of Rue Auguste-Comte. They fire tear gas for hours and take one barricade after the other. The students throw stones and bottles of burning petrol, and set cars on fire to cover their retreat."
+      - "Residents pour water from their windows against the gas, and take in people who run from the police. Some get gas grenades in their own rooms. Reporters with radio cars tell it all as it happens."
+    facts: [["The attack begins", "2:15"], ["Cars burnt out", "60"]]
+    doubt: "Le Monde gives a quarter past two, others half past two."
+  - t: 1968-05-11T05:32
+    title: Morning in Rue Gay-Lussac
+    view: {center: [2.3432, 48.8428], height: 520, tilt: 52, heading: -10}
+    body:
+      - "At half past five Cohn-Bendit asks everybody over the radio to go home. The last ones have fled into the École normale supérieure and into flats. Nobody has been killed. On Sunday people from other parts of the city come to see the burnt cars, and talk with those who live here."
+      - "The unions have been wary of the students until now. After this night they call a general strike for Monday."
+    facts: [["Injured in hospital", "367, of them 251 policemen (the police prefect)"], ["Arrested", "461, of them 60 foreigners"]]
+    doubt: "The counts differ a little. Another one has 247 injured policemen and 469 arrests. It counts only those who came to a hospital, so more people were hurt."
+  - t: 1968-05-13T06:47
+    title: Monday morning at Renault
+    view: {center: [2.2385, 48.8262], height: 900, tilt: 50, heading: -30}
+    body:
+      - "38,000 people work at the Renault works in Boulogne-Billancourt. They come from 56 countries. After the French, the Algerians, Moroccans and Portuguese are the largest groups, and immigrants mostly have the jobs that need the least training. The unions call for one day of strike against the violence of the police."
+      - "Maurice Brinton, a visitor from Britain, stands at the gate at a quarter past six. He is struck by the number of Algerian and black workers who arrive. Many seem not to know of the strike. By eleven nearly all the machines stand still."
+    facts: [["Workers at Billancourt", "about 38,000, of 56 nationalities"], ["Members of a union", "fewer than one in four"]]
+    doubt: "The 3D city lacks the factory. Workers and gates stand where they were, roughly."
+  - t: 1968-05-13T17:21
+    title: Silence on the bridge
+    view: {center: [2.3440, 48.8530], height: 620, tilt: 52, heading: 200}
+    body:
+      - "It is ten years to the day since the revolt in Algiers that brought de Gaulle back to power. “Ten years are enough,” people call. An endless march crosses Paris from Place de la République to Denfert-Rochereau. On the Pont Saint-Michel the students stop and are silent for the injured."
+      - "On Saturday evening the prime minister, Georges Pompidou, gave way. The Sorbonne is open again, and since noon the students have occupied it. The unions have called this strike for one day only."
+    facts: [["Marchers, by the police", "230,000"], ["By state television", "171,000"], ["By most newspapers", "500,000 to one million"]]
+  - t: 1968-05-17T21:35
+    title: The closed gate
+    view: {center: [2.2412, 48.8272], height: 520, tilt: 52, heading: -120}
+    body:
+      - "The strike has not ended. On Tuesday the workers of an aircraft factory near Nantes locked up their manager and stayed inside. Television showed it to the whole country. Then Renault stopped, at Cléon, at Flins and here."
+      - "Tonight about 1,500 students have walked across Paris to greet the workers of Billancourt. The CGT, the largest union, keeps the gates shut and warns of “provocation”. The two groups sing the same song to each other, one from the street and one from the roofs."
+    facts: [["The first occupied factory", "Bouguenais near Nantes, 14 May"], ["On strike by Saturday evening", "two million"]]
+    doubt: "Accounts date marches to Billancourt to 16 and 17 May. This one follows Brinton, who walked along on the Friday."
+  - t: 1968-05-22T12:00
+    title: A country stops
+    view: {center: [2.3000, 48.8450], height: 11000, tilt: 40, heading: 0}
+    body:
+      - "Trains, the metro, the post and most factories stand still. Rubbish lies in the streets, and petrol runs out. Even footballers have occupied the head office of their federation. France has never seen a strike as large as this, and no union has called it."
+      - "Women strike too, among them Portuguese telephone operators and Spanish domestic workers. Where they stay in a factory overnight, people gossip about their morals. At Billancourt the immigrants are the largest group of those who hold the works, but the unions refuse them the microphone. They write their own leaflet: housing, training, reading lessons. At Citroën, where Portuguese and Spanish workers were thought too timid to strike, they hold out until 20 June."
+    facts: [["On strike, by one historian’s estimate", "7 million"], ["As most accounts say", "9 to 10 million"], ["Immigrant workers in France", "about 3 million"]]
+    doubt: "Nobody counted the strikers. The higher figures also hold people who could not work because there were no trains or no power."
+  - t: 1968-05-24T23:00
+    title: The night of 24 May
+    view: {center: [2.3460, 48.8494], height: 430, tilt: 53, heading: 60}
+    body:
+      - "France has barred Cohn-Bendit, who has a German passport, from coming back into the country. President de Gaulle offers a referendum on television, and nobody is satisfied. That night people fight with the police in Paris, Lyon and other cities, and this time there are dead."
+      - "Philippe Mathérion, 26 years old, is found at a barricade in Rue des Écoles. In Lyon a police officer, René Lacroix, dies after the crowd has sent a lorry without a driver towards the police."
+    facts: [["The dead of the night", "Philippe Mathérion and René Lacroix"]]
+    doubt: "How both men died is disputed. The authorities said that Mathérion had been stabbed. Others say that splinters of a police grenade killed him, and the report of the autopsy was kept secret. In Lacroix’s case the examiners found that he had been crushed. At the trial in 1970 a doctor who had treated him spoke of a heart attack."
+  - t: 1968-05-27T07:26
+    title: Morning in Rue de Grenelle
+    view: {center: [2.3158, 48.8577], height: 420, tilt: 52, heading: 0}
+    body:
+      - "Government, employers and unions have talked for two days and two nights. The lowest wage shall rise by 35 per cent, and other wages by ten per cent on average. Strikers shall get half their pay for the days they have lost."
+      - "The same morning Georges Séguy of the CGT stands before the workers of Billancourt and tells them of the offer. They want to go on, and so do others across the country. On the same day a rally in the Charléty stadium calls for another government."
+    facts: [["Lowest wage", "35 per cent more"], ["Other wages", "10 per cent more on average"], ["Farm workers", "get the same lowest wage on 31 May"]]
+    doubt: "They are called the Grenelle agreements, but nobody signed them."
+  - t: 1968-05-29T14:00
+    title: Where is the president?
+    view: {center: [5.4, 48.6], size_km: [620, 420]}
+    body:
+      - "De Gaulle has cancelled the meeting of his ministers and left by helicopter. He does not arrive at his house in Colombey. For more than six hours his own prime minister does not know where he is. In Paris a great march of the CGT calls for a “government of the people”."
+      - "He is in Baden-Baden in Germany, with General Jacques Massu, who commands the French troops there. Massu urges him to go back. By six in the evening de Gaulle is in Colombey."
+    facts: [["Time without news of him", "more than six hours"]]
+    doubt: "Why he went is still disputed. He may have lost heart, or wanted to be sure of the army, or meant to frighten the country. A few days later he said himself that he had been tempted to give up. Except for the evening, the hours of the flight are estimates."
+  - t: 1968-05-30T18:15
+    title: Flags on the Champs-Élysées
+    view: {center: [2.3095, 48.8695], height: 1500, tilt: 50, heading: -60}
+    body:
+      - "At half past four de Gaulle speaks on the radio for a few minutes. He stays, the National Assembly is dissolved, and there will be an election. He warns of a Communist dictatorship. An hour later hundreds of thousands walk up the Champs-Élysées for him. Many people are tired of the strike."
+      - "The parties of the left accept the election. The next day there is petrol again, and the unions begin to negotiate in each industry."
+    facts: [["Marchers, by the police", "300,000"], ["By the Gaullists", "one million"]]
+  - t: 1968-06-10T16:30
+    title: The dead of June
+    view: {center: [4.3, 48.2], size_km: [560, 380]}
+    body:
+      - "Some factories do not want to give in. At Flins the workers refuse to start again although gendarmes have moved in, and students come from Paris to help them. On 10 June Gilles Tautin, a pupil of 17, drowns in the Seine near Meulan while he and his friends try to get away from gendarmes."
+      - "The next day the riot police clear the Peugeot works at Sochaux. One of them shoots Pierre Beylot, a locksmith of 24 with a wife and a child. Henri Blanchet, a worker of 49, falls from a wall and dies of his injury. 80 people are badly hurt."
+    facts: [["Killed in May and June", "at least seven people"], ["Gilles Tautin’s funeral", "15 June, 4,000 to 5,000 mourners"]]
+    doubt: "Historians name seven as the likely number of the dead. Larousse’s yearbook gives Tautin’s age as 18."
+  - t: 1968-06-16T17:05
+    title: The Sorbonne is cleared
+    view: {center: [2.3426, 48.8490], height: 520, tilt: 50, heading: 20}
+    body:
+      - "Between 14 and 16 June the police clear the Odéon theatre and the Sorbonne, without a fight. The government has forbidden all marches and dissolved groups of the far left. Two workers of Citroën, Amar Daoud from Algeria and Nicolas Des Rio from Spain, were expelled from France for their part in the strike."
+      - "On 30 June de Gaulle’s party won the election by a wide margin. The strikers had won higher wages and the right to a union inside each firm. A Spanish worker at Nanterre remembered something else: only in May 1968, he said, had he truly been friends with French workers."
+    facts: [["Elections", "23 and 30 June"], ["Sorbonne occupied", "13 May to 16 June"]]
+    doubt: "One account has the Sorbonne cleared on 14 June already."
+
+notes:
+  - "The hours of the night of 10 May come from the report in Le Monde of 12 May 1968, which we read in an English translation. The morning at Renault, the march of 13 May and the walk to Billancourt come from the diary of Maurice Brinton. He was for the revolt and against the Communist Party, and he judges both accordingly."
+  - "The hours of 3 May are those of the French Wikipedia’s chronology. Hours without the words of a source are estimates. So are the places of groups within a street, the width of the crowds, and the ways between places where no source names the streets."
+  - "The 3D city changes only from year to year. It lacks the barricades, the campus at Nanterre and the Renault works."
+  - "Of the people without power we know the least. The immigrants’ strike is told after the historian Daniel A. Gordon and two shop stewards of Renault. For the women we found few names, since the reports of the time seldom give them."
+  - "Songs, posters and photographs of 1968 are under copyright. We quote only a few words of them."
+sources:
+  - {title: "Le Monde, The night of the barricades, 12-13 May 1968, translated by Mitchell Abidor", url: "https://www.marxists.org/history/france/may-1968/night-barricades.htm"}
+  - {title: "Maurice Brinton, Paris: May 1968", url: "https://www.marxists.org/archive/brinton/1968/06/may-68.htm"}
+  - {title: "Franceinfo, on the night of 10 to 11 May 1968", url: "https://www.franceinfo.fr/societe/mai-68/recit-10-mai-1968-la-nuit-des-barricades-fait-basculer-la-france-dans-la-greve-generale_2715156.html"}
+  - {title: "Daniel A. Gordon, on immigrant workers in May 1968, in Lava", url: "https://lavamedia.be/fr/les-travailleurs-immigres-sortis-de-la-nuit/"}
+  - {title: "Xavier Vigna, Les grèves ouvrières de 1968, in Lava", url: "https://lavamedia.be/fr/les-greves-ouvrieres-de-1968-le-debut-dune-insubordination/"}
+  - {title: "Clara and Henri Benoits, on the occupation of Renault Billancourt", url: "https://www.npa-auto-critique.org/2018/05/mai-68-comment-la-greve-et-l-occupation-ont-commence-a-renault-billancourt.html"}
+  - {title: "Pierre Frank, May 1968: first phase of the French socialist revolution", url: "https://www.marxists.org/history/etol/writers/frank/1968/may1968/chronology.htm"}
+  - {title: "INA, La France à l’arrêt en mai et juin 1968, with Michelle Zancarini-Fournel", url: "https://www.ina.fr/ina-eclaire-actu/mai-juin-1968-france-a-l-arret-greves"}
+  - {title: "INA, De Gaulle’s speech of 30 May 1968", url: "http://fresques.ina.fr/de-gaulle/fiche-media/Gaulle00366/allocution-radiodiffusee-du-30-mai-1968.html"}
+  - {title: "Larousse, Journal de l’année 1968, June", url: "https://www.larousse.fr/archives/journaux_annee/1968/14/dossier_mai_1968"}
+  - {title: "Wikipedia (French), Mouvement du 22 Mars", url: "https://fr.wikipedia.org/wiki/Mouvement_du_22_Mars"}
+  - {title: "Wikipedia (French), Chronologie des événements de mai - juin 1968", url: "https://fr.wikipedia.org/wiki/Chronologie_des_événements_de_mai_-_juin_1968"}
+  - {title: "Wikipedia (French), Mai 68", url: "https://fr.wikipedia.org/wiki/Mai_68"}
+  - {title: "Wikipedia (French), Accords de Grenelle", url: "https://fr.wikipedia.org/wiki/Accords_de_Grenelle"}
+  - {title: "Wikipedia (French), Gilles Tautin", url: "https://fr.wikipedia.org/wiki/Gilles_Tautin"}
+  - {title: "Wikipedia (French), Maurice Grimaud", url: "https://fr.wikipedia.org/wiki/Maurice_Grimaud"}
+  - {title: "Wikipedia (French), Charles de Gaulle", url: "https://fr.wikipedia.org/wiki/Charles_de_Gaulle"}
+  - {title: "Wikipedia, May 68", url: "https://en.wikipedia.org/wiki/May_68"}
