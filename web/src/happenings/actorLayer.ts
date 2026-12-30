@@ -34,7 +34,7 @@ interface PlacedPerson {
 }
 
 /** The least size of a block in pixels, across and along. */
-const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], fire: [12, 12], floats: [20, 4], wave: [24, 6], flood: [12, 12] } as const;
+const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], rail: [6, 22], fire: [12, 12], floats: [20, 4], wave: [24, 6], flood: [12, 12] } as const;
 const FIGURES = { most: 70, metres: 1.75, least: 9 };
 /** A person's own figure is a little larger, to stand out in a crowd. */
 const PERSON = 1.4;
@@ -324,7 +324,7 @@ export class ActorLayer {
     context.save();
     // From here on x runs to the unit's right and y to its back, in units of half its size.
     context.transform(right.x * half[0], right.y * half[0], -ahead.x * half[1], -ahead.y * half[1], spot.x, spot.y);
-    const shape = new Path2D(HULLS[unit.looks === 'land' ? 'block' : unit.type === 'balloon' ? 'balloon' : unit.looks === 'air' ? 'plane' : unit.type === 'carrier' ? 'deck' : 'hull']);
+    const shape = new Path2D(HULLS[unit.looks === 'land' ? 'block' : unit.type === 'balloon' ? 'balloon' : unit.looks === 'air' ? 'plane' : unit.looks === 'rail' ? 'train' : unit.type === 'carrier' ? 'deck' : 'hull']);
     context.globalAlpha = { formed: 1, moving: 1, engaged: 1, routed: 0.55, disabled: 0.55, destroyed: 0.4, captured: 0.45, gone: 0 }[state];
     context.fillStyle = ink;
     if (state === 'routed' && unit.looks === 'land') {
@@ -564,6 +564,8 @@ const HULLS = {
   /** From above, with the lines of its net. */
   balloon: 'M0,-1A1,1 0 0 1 0,1A1,1 0 0 1 0,-1ZM0,-1Q0.8,0 0,1M0,-1Q-0.8,0 0,1M-1,0H1',
   plane: 'M0,-1L0.15,-0.2L1,0.1L0.15,0.15L0.12,0.7L0.4,1H-0.4L-0.12,0.7L-0.15,0.15L-1,0.1L-0.15,-0.2Z',
+  /** An engine and its carriages. */
+  train: 'M-1,1V-0.75Q-1,-1 0,-1Q1,-1 1,-0.75V1ZM-1,-0.4H1M-1,0.07H1M-1,0.53H1',
 } as const;
 
 /** The mark on a block for its type, as on military maps. */
