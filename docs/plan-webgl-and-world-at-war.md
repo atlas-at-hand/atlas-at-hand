@@ -1806,7 +1806,8 @@ The oasis below the sea, from the camps at its spring about 10,000 BCE to today 
 - **Below the sea:** heights, water, camera and shadows work at -450 metres. The world's landscape has blue wedges along the line of 0 metres west of the city, because `dry_land` in `derivations/landscape.py` marks only cells below zero. The city covers them up to about 30 km, and they show above that.
 - **What is estimated:** the height of the mound in each age, most lines of the walls, every house before today's, how far the water reached, the channels, the hippodrome, Kypros, the great pool, the sunken garden, the plan of Hisham's Palace, the sugar mill, and the Dead Sea before 1930.
 - **Known flaws:** the Dead Sea has one level for all ages before 1935, so the end of Lake Lisan is not shown. The house of the skulls stands without its roof, to show them. The cliffs of the Mount of Temptation are smoother than in truth, so its monastery stands on a slope.
-- **Size:** 7 MB on disk for all dates. Deriving takes about two minutes with other work running beside it.
+- **Speed** on the build machine while the map turns over the oasis, with other builds running: 60 frames a second in 81 BCE and today, both at a phone's size (4.5 to 4.7 ms a frame, 3.4 million triangles) and at 1400 by 900 at double sharpness (4.6 to 6.4 ms, 4.4 million). It has not been measured on a real phone.
+- **Size:** 7 MB on disk for all dates. Deriving takes two to two and a half minutes with other work running beside it.
 
 ## The city of York (2026-12-30)
 
