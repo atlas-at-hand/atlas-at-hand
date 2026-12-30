@@ -197,14 +197,15 @@ and off those of D. Smith and others (2010), of which no line is traced. The edg
 of the low ground there was made by a script from OS Terrain 50, contains OS data ©
 Crown copyright and database right 2026, licensed under the Open Government Licence
 v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
-changed. The shores of the Aral Sea, Lake Sarykamysh and the
-Caspian Sea are contour lines of the GEBCO_2026 Grid, made by a script and changed.
-The levels of the Caspian follow the lists in Naderi Beni and others (2013),
-doi:10.5194/cp-9-1645-2013, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
-and in Gelfan and others (2024), doi:10.5194/hess-28-241-2024, CC BY 4.0. The
-outline of the eastern Aral basin in 2004 follows points read by eye off NASA's Blue
-Marble. The rivers there are Natural Earth's, in the public domain. Today's coast, lakes and rivers in all these regions are
-from © OpenStreetMap contributors and stay under the ODbL 1.0
+changed. The shores of the Aral Sea, Lake Sarykamysh and the Caspian Sea are contour
+lines of the GEBCO_2026 Grid, made by a script and changed. The levels of the
+Caspian follow the lists in Naderi Beni and others (2013),
+doi:10.5194/cp-9-1645-2013, CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/), and in Gelfan and others (2024),
+doi:10.5194/hess-28-241-2024, CC BY 4.0. The outline of the eastern Aral basin in
+2004 follows points read by eye off NASA's Blue Marble. The rivers there are Natural
+Earth's, in the public domain. Today's coast, lakes and rivers in all these regions
+are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The shores of the Pearl River delta of 5000, 3000, 1000 and 250 BCE and of 1350
