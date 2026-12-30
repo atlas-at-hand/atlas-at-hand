@@ -125,6 +125,7 @@ from atlas.importers import (
     osm_warminsko_mazurskie,
     osm_chubu,
     osm_poitou_charentes,
+    osm_south_africa,
     overture,
     pergamon_map,
     paleogris,
@@ -356,6 +357,7 @@ DOWNLOADS = {
     usgs_3dep_miami.SOURCE_ID: usgs_3dep_miami.DOWNLOADS,
     miami_dade_buildings.SOURCE_ID: miami_dade_buildings.DOWNLOADS,
     noaa_shorelines_miami.SOURCE_ID: noaa_shorelines_miami.DOWNLOADS,
+    osm_south_africa.SOURCE_ID: osm_south_africa.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
