@@ -1303,6 +1303,15 @@ export type Shape =
    */
   | { kind: 'tyrian'; form: 'temple' | 'engine' | 'dyeworks' | 'tomb' | 'cistern' | 'urnfield' | 'arena'; width: number; depth: number; height: number; pillars?: boolean }
   /**
+   * Dubrovnik (dubrovnik.ts): a round tower with a corbelled crown, with a slim one on top where it has a `turret` (rondel), Fort Lovrijenac, a
+   * fountain with a dome, or the small one with a cup (`turret`), the Sponza, the Rector's Palace, a small church with a bell-cote for so many `bells`, a `dome` with its top so high
+   * or a `porch` so deep, a baroque church with a `transept` so wide, a `dome` or two `towers` with their tops so high, a large house, the halls of the Lazareti, the knight Orlando with a flagstaff (`turret`), a cross, a cruise ship, small boats in rows and a tram.
+   */
+  | {
+      kind: 'ragusan'; form: 'rondel' | 'lovrijenac' | 'fountain' | 'sponza' | 'rector' | 'chapel' | 'church' | 'house' | 'lazaret' | 'orlando' | 'cross' | 'liner' | 'tram' | 'boats';
+      width: number; depth: number; height: number; turret?: boolean; bells?: 1 | 3; dome?: number; porch?: number; transept?: number; towers?: number;
+    }
+  /**
    * Milan (milan.ts). The cathedral with its front to the west: `width` over its transept, `depth` long, the nave's roof at `height` and the
    * Madonna's head at `top`. `built` is how far it had come: the choir, the tower over the crossing with half the nave, the nave with a rough
    * front, the great spire, or all of it with its front.

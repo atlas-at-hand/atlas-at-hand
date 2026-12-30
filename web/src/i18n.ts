@@ -381,6 +381,7 @@ const en = {
   'cityEnterText.palenque': 'See red temples rise among streams at the foot of the mountains, with King Pakal\'s grave under one of them, vanish in the forest and come to light again, up close.',
   'cityEnterText.antioch': 'See Antioch up close, from the camp of Seleucus to the city of emperors on its island, the small town of Antakya in its walls, and the earthquakes of 2023.',
   'cityEnterText.tyre': 'See Tyre up close, an island of sailors and purple dye until Alexander built a road through the sea, and a city on the sand that gathered there ever since.',
+  'cityEnterText.dubrovnik': 'See Dubrovnik up close, from a fort on a sea rock to the walled republic of merchants, its fall in the earthquake of 1667, the siege of 1991 and the visitors of today.',
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
   'cityEnterText.nara': 'See Heijō-kyō laid out on its grid among the tombs and rice fields, its temples rise and its palace go back to fields, up close.',
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',

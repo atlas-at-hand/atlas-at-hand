@@ -669,6 +669,10 @@ THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 
+# North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
+# and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
+DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

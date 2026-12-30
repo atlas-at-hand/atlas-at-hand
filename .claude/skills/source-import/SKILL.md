@@ -932,3 +932,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Squares inside Luxembourg do not exist, and those on the border have no data beyond the shared rivers.
 - The building files are CityGML 1.0 and 3 GB as text around Trier. `importers/lod2_rlp.py` keeps them gzipped. Many buildings are in parts with their own roofs, and the part's `roofType` counts. The model has no years.
 - The ground model is bare ground, with the embankments of today's railways and motorways in it. `without_embankments` in `derivations/city/terrain.py` takes them out.
+
+### openstreetmap-croatia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. The square around Dubrovnik has about 9,000 buildings, the villages too, so no other source is needed there. Hardly any has a year or a height.
+- Inside the walls of Dubrovnik one outline is often a whole block of houses, so `derivations/dubrovnik/modern.py` cuts those into lots.
+- The bastions and towers of the walls are buildings of their own, and some closed ways come twice, as an outline and as part of a relation. `left_out` in `content/dubrovnik/geography.yaml` names those that the atlas's own walls draw.
