@@ -261,6 +261,12 @@ const STYLES: Style[] = [
   // roofs and new and bright on most since 1991)
   style(MATERIAL.windows, 3.1, 3.3, some('#d8cdb4', '#cfc3a8', '#e0d6c0', '#c8bba0', '#d4c8ae', '#dcd0b6', '#c2b69c'),
     { tiled: 100, roofs: some('#b9694a', '#c27350', '#a9614a', '#c67c58', '#b0705a', '#a87860', '#bd6c49'), flats: some('#c9bda4', '#bfb299', '#d2c7b0') }),
+  // rowhouse (the brick rows of Philadelphia: red and brown brick under gables of shingles and slate, later under flat roofs of tar)
+  style(MATERIAL.windows, 2.5, 3.1, some('#9c5644', '#a7604c', '#8f4d3d', '#b06c55', '#96584a', '#a4634f', '#874a3c', '#b27a62'),
+    { tiled: 88, gable: true, roofs: some('#6f6a66', '#7a736c', '#625e5c', '#7b685c', '#6b6f73'), flats: some('#8d8a86', '#7f7c79', '#9a9792', '#a5a29d') }),
+  // canvas (the tents of a refugee camp, of pale cloth under a ridge)
+  style(MATERIAL.plain, 0, 0, some('#d9d2c0', '#cfc7b3', '#e2dccd', '#c8bfa9'),
+    { gable: true, tiled: 100, roof: MATERIAL.plain, roofs: some('#dcd5c4', '#d1c9b6', '#e6e0d2', '#c9c0ab') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

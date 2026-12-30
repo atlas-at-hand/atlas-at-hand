@@ -1,22 +1,26 @@
 id: third-anglo-dutch-war
 name: Third Anglo-Dutch War
-start: "1672-03"
+start: "1672-03-23"
 end: "1674-02-19"
-tier: C
+tier: B
 summary: England’s part in Louis XIV’s attack on the Dutch Republic, agreed in the secret Treaty of Dover of 1670 in return for French subsidies. An English attack on the Dutch Smyrna convoy in March 1672 opened the war. On 7 June 1672 Michiel de Ruyter surprised the Anglo-French fleet at Solebay off the Suffolk coast, and in 1673 his smaller fleet fought the allies to a standstill in two battles at the Schooneveld off Zeeland and at the Texel (Kijkduin) on 21 August, preventing a landing in Holland; a Dutch squadron also briefly retook New York. The war was unpopular and expensive in England, where suspicion of Catholic influence at court grew. By the Treaty of Westminster of 19 February 1674 the Dutch handed New York back to England and agreed to pay an indemnity, and England left the war, which went on as the Franco-Dutch War.
 countries: [gb, nl]
-commanders: [marlborough]
 sides:
   - id: en
     name: England and France
     polities: [england, france]
     ink: red
+    moves: English and French moves
+    success: English and French success
   - id: nl
     name: Dutch Republic
     polities: [dutch-republic]
     ink: orange
+    moves: Dutch moves
+    success: Dutch success
 notes:
   - Dates are New Style (Gregorian), as used in the Dutch Republic; English Old Style dates were ten days earlier.
+  - Sources count the ships at Solebay and the Schooneveld in different ways, because some leave out the smaller frigates.
 sources:
   - title: Third Anglo-Dutch War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Third_Anglo-Dutch_War
@@ -26,3 +30,127 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Texel
   - title: Treaty of Westminster (1674) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Westminster_(1674)
+  - title: Battle of Schooneveld (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Schooneveld
+  - title: Michiel de Ruyter (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Michiel_de_Ruyter
+  - title: Michiel de Ruyter (Dutch Wikipedia)
+    url: https://nl.wikipedia.org/wiki/Michiel_de_Ruyter
+  - title: Gerard Brandt, Het leven en bedryf van den heere Michiel de Ruiter (1687, in Dutch)
+    url: https://archive.org/details/ned-kbn-all-00001665-001
+steps:
+  - title: Solebay
+    date: March–June 1672
+    when: "1672-06-07"
+    borders: "1672-06-07"
+    countries: [gb, nl, fr]
+    commanders: [michiel-de-ruyter, marlborough]
+    body:
+      - Charles II had promised Louis XIV in secret to help him against the Dutch, for money. In March 1672 English ships attacked a Dutch convoy on its way home from Smyrna, before war had been declared, and were beaten off. In May the French army marched in. Within weeks it held Utrecht, and the Dutch opened their sluices and put the land before Holland under water. If the English and French fleets had landed an army on the coast as well, little would have been left to defend.
+      - Michiel de Ruyter found the two fleets taking in stores in Solebay, off Southwold, at dawn on 7 June, and attacked. The French sailed off to the south and fought a separate battle. The Duke of York had to change ships twice. Fire ships burned the Royal James, and her admiral, the Earl of Sandwich, was drowned. The Dutch admiral Willem van Ghent was killed too. De Ruyter said that he had never been in a sharper or longer fight. No landing came that year.
+      - In August a mob in The Hague killed his friends Johan and Cornelis de Witt. He had written to defend Cornelis, who was called a coward for his part at Solebay. In September a crowd came to de Ruyter’s own house in Amsterdam while he was at sea, because it was said that he meant to sell the fleet to the French. The civic guard kept it out. When he was asked why he had written the letter, he said that if one could not speak the truth in his country, things were in a wretched state, and that he would speak it as long as his eyes were open.
+    facts:
+      - [Attack on the Smyrna convoy, "March 1672"]
+      - [Battle of Solebay, "7 June 1672, undecided; no landing"]
+      - [Ships, "about 75 Dutch and 93 English and French"]
+    markers:
+      - kind: naval
+        name: Battle of Solebay
+        date: 7 June 1672
+        text: De Ruyter surprised the allied fleet at anchor off Southwold. Each side lost two or more ships, and the allies had to go home for repairs.
+        lonlat: [1.85, 52.3]
+      - kind: event
+        side: nl
+        name: Amsterdam
+        date: 6 September 1672
+        text: A crowd tried to break into de Ruyter’s house on the harbour while he was at sea.
+        lonlat: [4.91, 52.375]
+    arrows:
+      - side: nl
+        label: De Ruyter
+        phase: 1
+        via: [[3.7, 51.9], [2.9, 52.1], [2.05, 52.28]]
+      - side: en
+        label: French squadron
+        phase: 2
+        via: [[1.85, 52.2], [1.95, 52.0], [2.15, 51.8]]
+  - title: The Schooneveld
+    date: June 1673
+    when: "1673-06-07"
+    borders: "1673-06-14"
+    countries: [gb, nl, fr]
+    commanders: [michiel-de-ruyter]
+    body:
+      - The next year the allies came to the Dutch coast with 86 ships, while 6,000 English soldiers waited at Yarmouth to be brought over. De Ruyter had 64, and his sailors called them the “Little Hope”. Guns and men had gone from the fleet to the army. He lay between the sandbanks off Walcheren, in the channel called the Schooneveld, where the big English ships dared not all follow.
+      - On 7 June Prince Rupert tried to draw him out, and de Ruyter came sooner than anyone expected. He turned through a gap in the French line, then gave up the chase to help Cornelis Tromp, his old enemy, who was hard pressed. “There’s Granddad!” Tromp shouted to his men. “He’s coming to help us.” A week later he came out again and drove the allies back to the Thames.
+    facts:
+      - [First battle, 7 June 1673]
+      - [Second battle, 14 June 1673]
+      - [Ships in the first battle, "64 Dutch, 86 English and French"]
+    markers:
+      - kind: naval
+        side: nl
+        name: Battles of the Schooneveld
+        date: 7 and 14 June 1673
+        text: De Ruyter used the shoals off Walcheren, which his pilots knew, to fight a much larger fleet.
+        lonlat: [3.2, 51.55]
+        lp: r
+      - kind: event
+        side: en
+        name: Yarmouth
+        date: summer 1673
+        text: The English army for the landing in Holland waited here and never sailed for it.
+        lonlat: [1.73, 52.61]
+        lp: l
+    arrows:
+      - side: en
+        label: Prince Rupert
+        phase: 1
+        via: [[1.6, 51.6], [2.3, 51.7], [3.0, 51.65]]
+      - side: nl
+        label: De Ruyter
+        phase: 2
+        via: [[3.1, 51.52], [2.6, 51.62], [2.0, 51.75]]
+  - title: The Texel, New York and the peace
+    date: August 1673 – February 1674
+    when: "1673-08-21"
+    borders: "1674-02-19"
+    countries: [gb, nl, fr, us]
+    view: { center: [2.2, 52.2], size: [620, 440] }
+    commanders: [michiel-de-ruyter]
+    body:
+      - In August the allies cruised off the coast of Holland again. William of Orange ordered de Ruyter out to meet them, because the ships of the East India Company were coming home and the country needed the money. On 21 August they fought off Kijkduin and the Texel from morning to dark. In the towns the bells were rung and thousands filled the churches to pray. The French again kept apart. Sir Edward Spragge, who had sworn to take Tromp, was drowned when a ball hit the boat in which he was changing ships. About 3,000 men died, two in three of them English or French. The allies went home and did not come back.
+      - On the other side of the ocean a Dutch squadron took New York in the same month and named it New Orange. In England Parliament would not pay for a war in league with a Catholic king. At Westminster on 19 February 1674 the Dutch gave New York back and promised two million guilders.
+    facts:
+      - [Battle of the Texel, "21 August 1673; the allies withdrew"]
+      - [Killed, "about 3,000 men"]
+      - [Treaty of Westminster, "19 February 1674"]
+    markers:
+      - kind: naval
+        side: nl
+        name: Battle of the Texel
+        date: 21 August 1673
+        text: Also called the battle of Kijkduin. No large ship was sunk, but the allied fleet was too damaged to stay.
+        lonlat: [4.4, 52.95]
+        lp: l
+      - kind: treaty
+        name: Westminster
+        date: 19 February 1674
+        text: England left the war. The Dutch fought on against France until 1678.
+        lonlat: [-0.125, 51.499]
+    arrows:
+      - side: nl
+        label: De Ruyter
+        via: [[3.4, 51.7], [3.95, 52.2], [4.4, 52.8]]
+outcome:
+  title: England out of the war
+  body:
+    - "The Dutch had kept a much larger fleet off their coast through two summers, and with it an army that was meant to land behind their flooded fields. The Duke of York, whom de Ruyter had fought, called him the greatest admiral “that ever to that time was in the world”. For Charles II the war had brought debts, a quarrel with Parliament and the suspicion that he wanted to bring back the Catholic Church. In 1672 he had stopped paying the Crown’s lenders, and many London merchants were ruined."
+    - "New York became English for good, and Suriname stayed Dutch. In both, as before, most of the land belonged to people who had signed nothing, and the ships that carried enslaved Africans there went on sailing under both flags. The two million guilders that the Dutch had promised mostly went to pay what Charles owed to the family of his nephew William of Orange. In 1677 William married Charles’s niece Mary, and in 1688 he came over with a Dutch fleet and took the English throne with her."
+  facts:
+    - [Result, "No landing in Holland; England made a separate peace"]
+    - [England won, "New York, given back by the Dutch"]
+    - [Dutch Republic won, "Suriname confirmed as a Dutch colony"]
+    - [Ships taken by privateers, "Over 2,800 English and French ships, by Dutch raiders, 1672–1673"]
+    - [Money, "2 million guilders promised by the Dutch"]
+    - [Treaties, "Westminster, 19 February 1674"]

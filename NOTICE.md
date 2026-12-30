@@ -181,12 +181,40 @@ Guadalquivir follow the maps in R. L. D. Villarías-Robles, A. Rodríguez-Ramír
 others (2024), Frontiers in Marine Science 11, 1379920, CC BY 4.0, and the first
 edition of the Mapa Topográfico Nacional 1:50,000 of the Instituto Geográfico
 Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
+The shores of the Mekong delta of 300 BCE, 600 and 1400 follow points read off
+Figure 3 of T. Tamura, V. L. Nguyen, T. K. O. Ta and others (2020), Scientific
+Reports 10, 8085, doi:10.1038/s41598-020-64630-z, and those of 2000 and 1000 BCE
+points read off Figure 1 of C. Zoccarato, P. S. J. Minderhoud and P. Teatini
+(2018), Scientific Reports 8, 11437, doi:10.1038/s41598-018-29734-7, both CC BY
+4.0 (https://creativecommons.org/licenses/by/4.0/) and changed. The hills in its
+old bay are outlines made by a script from the GEBCO_2026 Grid. The shores of the
+Chao Phraya plain are the project's own lines, after points read by eye off maps
+of T. Hutangkura (2014), of which no line is traced.
 The shores of Ionia and the bay of Troy are the project's own lines. Single places
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the
 plains was made by a script from Copernicus WorldDEM-30, with the same notice as at
-Constantinople, changed. Today's coast, lakes and rivers in all these regions are
+Constantinople, changed. The shores of the Fens and of Romney Marsh are the
+project's own lines too. Single places on them were read by eye off maps after M.
+Waller (1994) and A. Long, M. Waller and A. Plater in M. Waller and J. Kirby (2021)
+and off those of D. Smith and others (2010), of which no line is traced. The edge
+of the low ground there was made by a script from OS Terrain 50, contains OS data ©
+Crown copyright and database right 2026, licensed under the Open Government Licence
+v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
+changed. Today's coast, lakes and rivers in all these regions are
 from © OpenStreetMap contributors and stay under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/).
+
+The shores of the Pearl River delta of 5000, 3000, 1000 and 250 BCE and of 1350
+(`shores/pearl-river-delta/`) are traced by a script from figure 6 of Y. Tang and
+others (2023), Holocene Evolution of the Pearl River Delta, Journal of Marine
+Science and Engineering 11, 1986, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), and changed: set on the ground,
+simplified, smoothed, without narrow channels, and with other land at Zhuhai and
+Macau. Those of 800 to 1949 begin from the same lines. The shores of the Thermaic
+Gulf (`shores/thermaic-gulf/`) are drawn by hand after texts, and no map was
+traced for them. Today's coast and rivers in both are from © OpenStreetMap
+contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
@@ -1727,6 +1755,29 @@ Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks and outlines in `content/olympia/` are the atlas's own, under
 CC BY-SA 4.0.
 
+The houses, streets, streams, fields and trees of Sparta (`sparta/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The walls and
+lanes of Mystras are those that OpenStreetMap's mappers drew. The years of many
+of today's houses come from GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/sparta/` are the atlas's own, under
+CC BY-SA 4.0.
+
+The houses, streets, water, fields and trees of Jericho (`jericho/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The outline of
+Tell es-Sultan and the places of what stands today are those that OpenStreetMap's
+mappers drew. The years and heights of many of today's houses come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed. The texts,
+landmarks and outlines in `content/jericho/` are the atlas's own, under
+CC BY-SA 4.0.
+
 The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and so
 are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
@@ -1737,6 +1788,13 @@ traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struc
 (1905). The course of the walls and the harbour that are gone follows Struck and
 the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
 and outlines are the atlas's own, under CC BY-SA 4.0.
+
+The ruins' places, paths, streams, road and two reservoirs of Calakmul (`calakmul/`
+in a release) are derived from OpenStreetMap, and are offered under the Open
+Database License as well. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed. No plan of the city
+was traced, because none is under an open licence. The texts, landmarks and
+outlines in `content/calakmul/` are the atlas's own, under CC BY-SA 4.0.
 
 The houses, streets, water and trees of Dubrovnik (`dubrovnik/` in a release) are
 derived from OpenStreetMap under the Open Database License, and so are these. The
@@ -1795,3 +1853,13 @@ some houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
 Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
 `content/lyon/` are the atlas's own, written from the articles of the French
 Wikipedia (CC BY-SA 4.0) that each landmark names.
+
+The houses, streets, rivers, wharves, rail yards and trees of Philadelphia and
+Camden (`philadelphia/` in a release) are derived from OpenStreetMap, under the
+Open Database License, and so are these. The years of many of today's houses come
+from the U.S. Census Bureau's American Community Survey of 2020 to 2024 (table
+B25034, public domain) and from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The heights of the ground come from
+the U.S. Geological Survey's 3D Elevation Program (public domain). All are
+changed. The texts, landmarks and outlines in `content/philadelphia/` are the
+atlas's own.

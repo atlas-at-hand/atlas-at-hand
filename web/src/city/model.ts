@@ -813,15 +813,25 @@ export type Shape =
       kind: 'peten'; width: number; depth: number; height: number; tiers?: number; top?: number; shrine?: number; comb?: number; stair?: number;
       radial?: boolean; tablero?: boolean; masks?: boolean; colour?: 'red' | 'white' | 'stone';
     }
-  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or four of them around a `court`. */
+  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or on a wider `terrace` in tiers, or four of them around a `court`. */
   | {
-      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; court?: boolean;
+      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; terrace?: [width: number, depth: number]; court?: boolean;
       comb?: number; thatch?: boolean; colour?: 'red' | 'white' | 'stone';
     }
   /** A twin-pyramid group: two pyramids `side` wide in the west and the east of a platform, plain stelae, a walled yard and a long house. */
   | { kind: 'twins'; width: number; depth: number; side: number; height: number; stelae?: number }
   /** Rows of stelae, each with a round altar before it unless `altars` is false. */
   | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
+  /**
+   * The great pyramid of Calakmul (calakmul.ts): a platform `height` high in `tiers`, whose top is the share `top` of its foot, with one or
+   * three `flights` of stairs on its front, the middle one `stair` wide, `masks` rows of great faces between them, and `tops`: small
+   * pyramids on it, each `at` metres to the right and ahead of its middle, with its `size` (width, depth, height), the way it looks and its temple.
+   */
+  | {
+      kind: 'triada'; width: number; depth: number; height: number; tiers?: number; top?: number; stair?: number; flights?: 1 | 3; masks?: number;
+      tops: { at: [number, number]; size: [width: number, depth: number, height: number]; turn?: number; top?: number; shrine?: number; comb?: number; stair?: number }[];
+      colour?: 'red' | 'white' | 'stone';
+    }
   /** A low platform with a stair on its front. */
   | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
   /**
@@ -1470,6 +1480,17 @@ export type Shape =
       tents?: [x: number, y: number, z: number, size: number, turn: number, kind: number][];
     }
   /**
+   * Sparta (sparta.ts), by `form`: the throne of Apollo at Amyclae around the god, who is `statue` metres high with his base (`early` without the
+   * throne); a round altar of steps; a terrace with a ramp and a `shrine` so high on it, for Menelaus and Helen; and the round building of the acropolis.
+   */
+  | { kind: 'lakonian'; form: 'throne' | 'altar' | 'heroon' | 'round'; width: number; depth: number; height: number; statue?: number; shrine?: number }
+  /**
+   * Jericho (jericho.ts), by `form`: the Neolithic tower, `width` across its foot and `depth` across its top; `rooms` of the same town without
+   * their roofs; Herod's sunken `garden`; the hall of the `bath` of Khirbat al-Mafjar, and the `cover` of 2021 over its mosaic; a sugar `mill` on
+   * steps in a slope, whose water comes from the back; and a monastery on a `cliff`, `height` metres high with the wall under it as deep again.
+   */
+  | { kind: 'ariha'; form: 'tower' | 'rooms' | 'garden' | 'bath' | 'cover' | 'mill' | 'cliff'; width: number; depth: number; height: number }
+  /**
    * Shanghai (shanghai.ts). The Oriental Pearl Tower, `diameter` across its largest ball; the Jin Mao Tower and the World Financial Center, `width` across the
    * side of their square foot; the Shanghai Tower, `diameter` across its rounded triangle; and the China Pavilion, `width` across its roof.
    */
@@ -1715,9 +1736,12 @@ export interface TileEntry {
 /** The ground until a year. A city that has several of them lists them in the order of their years. */
 export interface GroundBefore {
   until: number;
-  path: string;
+  /** The whole ground. Without it the change lies in the finer middle alone. */
+  path?: string;
   /** The finer middle, where the change reaches into it. */
   inner?: string;
+  /** A small piece of the finer middle that differs from today's, with the column and row of its north-west cell, in place of `inner`. */
+  patch?: { path: string; at: [column: number, row: number] };
 }
 
 export interface CityIndex {

@@ -42,7 +42,7 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N35_00_E129",  # Gyeongju
          "N14_00_E100",  # Ayutthaya
          "N13_00_E103",  # Angkor
-         "N31_00_E035",  # Jerusalem and Hebron
+         "N31_00_E035",  # Jerusalem, Hebron and Jericho
          "N31_00_E029",  # Alexandria
          "N45_00_E012",  # Venice
          "N37_00_W005",  # Córdoba
@@ -199,7 +199,10 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N34_00_E132",  # Hiroshima
          "N32_00_E129",  # Nagasaki
          "N33_00_E130", "N33_00_E131", "N34_00_E130", "N34_00_E131",  # Dan-no-ura and Hakata Bay
-         "N35_00_E136", "N35_00_E137")  # Okehazama
+         "N35_00_E136", "N35_00_E137",  # Okehazama
+         "N32_00_E034",  # Megiddo, the southern end of the Aruna pass
+         "N34_00_E036",  # Kadesh
+         "N31_00_E034")  # Lachish
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

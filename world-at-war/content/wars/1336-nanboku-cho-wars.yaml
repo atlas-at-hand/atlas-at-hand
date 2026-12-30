@@ -38,6 +38,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Minatogawa
   - title: 湊川の戦い (Battle of Minatogawa, Japanese Wikipedia)
     url: https://ja.wikipedia.org/wiki/湊川の戦い
+  - title: 楠木正成 (Kusunoki Masashige, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/楠木正成
+  - title: 太平記 (Taiheiki, book 16, Japanese Wikisource)
+    url: https://ja.wikisource.org/wiki/太平記
   - title: Kitabatake Akiie (Wikipedia)
     url: https://en.wikipedia.org/wiki/Kitabatake_Akiie
   - title: 四條畷の戦い (Battle of Shijōnawate, Japanese Wikipedia)
@@ -60,9 +64,10 @@ steps:
     when: "1336-02"
     borders: "1336"
     countries: [jp]
+    commanders: [kusunoki-masashige]
     body:
       - "Go-Daigo’s Kenmu Restoration disappointed many of the warriors who had fought for him: rewards were slow and uneven, and the emperor gave the highest posts to courtiers and to his sons. In the seventh month of 1335 Hōjō Tokiyuki, the young son of Hōjō Takatoki, rose in Shinano and took Kamakura in what was called the Nakasendai rebellion. Ashikaga Takauji marched east without the emperor’s leave, retook Kamakura and stayed there, granting lands to his followers on his own authority. Go-Daigo declared him a rebel and sent Nitta Yoshisada against him, but Takauji defeated Yoshisada at Takenoshita in the Hakone mountains in the twelfth month and pursued him to the capital, which he entered early in 1336."
-      - "Go-Daigo had fled to Mount Hiei, and his allies converged on the capital: Kitabatake Akiie, governor of Mutsu, brought his northern army south at great speed, and with Nitta Yoshisada and Kusunoki Masashige he drove Takauji out of Kyoto and defeated him again at Teshima-gawara in Settsu in March 1336. Takauji fled by sea to Kyushu, gathering support in the west on the way and obtaining an order from the retired emperor Kōgon of the rival imperial line, which gave him a cause of his own."
+      - "Masashige held the bridge at Uji, south of the city. On 19 February he burned the town so that the enemy would find no shelter, and the fire took much of the temple of Byōdō-in with it. Go-Daigo fled to Mount Hiei, and his allies converged on the capital: Kitabatake Akiie, governor of Mutsu, brought his northern army south at great speed, and with Nitta Yoshisada and Kusunoki Masashige he drove Takauji out of Kyoto and defeated him again at Teshima-gawara in Settsu in March 1336. Takauji fled by sea to Kyushu, gathering support in the west on the way and obtaining an order from the retired emperor Kōgon of the rival imperial line, which gave him a cause of his own."
     facts:
       - [Nakasendai rebellion, "seventh month of 1335"]
       - [Battle of Takenoshita, "twelfth month of 1335, Ashikaga victory"]
@@ -108,20 +113,16 @@ steps:
       - side: ash
         phase: 3
         via: [[135.450, 34.820], [135.200, 34.640], [133.500, 34.300], [131.500, 33.950], [130.430, 33.650]]
-  - title: Tatarahama, Minatogawa and the two courts
-    date: 1336–1337
-    when: "1336-07-04"
+  - title: Takauji comes back from Kyushu
+    date: April – June 1336
+    when: "1336-04-13"
     borders: "1336"
     countries: [jp]
     body:
-      - "In Kyushu Takauji was joined by the Shōni, Ōtomo and Shimazu, and on 13 April 1336 at Tatarahama, outside Hakata, his much smaller army defeated the Kikuchi and other supporters of Go-Daigo. He sailed east with a fleet that grew as the warriors of the Inland Sea and Shikoku joined him, while his brother Tadayoshi led an army along the coast road. Masashige advised Go-Daigo to abandon the capital and trap Takauji in it, but the courtiers refused, and he was ordered to join Nitta Yoshisada at Hyōgo."
-      - "On 4 July 1336 the Ashikaga attacked at the mouth of the Minato River from the land and the sea. Yoshisada’s army, fearing that the fleet would land behind it, fell back eastward, and Masashige’s small force was surrounded and destroyed; he and his brother Masasue killed themselves after fighting through the day. Takauji entered Kyoto, and in the eighth month put Kōmyō, Kōgon’s brother, on the throne. Go-Daigo, besieged on Mount Hiei, came to terms and handed over the regalia, and in the eleventh month Takauji’s government issued the Kenmu Code, its programme of rule."
-      - "On 23 January 1337 Go-Daigo escaped to Yoshino in the mountains south of Nara, declared that the regalia he had surrendered were copies and that he was still the rightful emperor, and set up his court there. Two imperial courts now faced each other, the Northern Court in Kyoto and the Southern Court in Yoshino, and they would last for 56 years."
+      - "In Kyushu Takauji was joined by the Shōni, Ōtomo and Shimazu, and on 13 April 1336 at Tatarahama, outside Hakata, his much smaller army defeated the Kikuchi and other supporters of Go-Daigo. He sailed east with a fleet that grew as the warriors of the Inland Sea and Shikoku joined him, while his brother Tadayoshi led an army along the coast road."
+      - "Nitta Yoshisada had been sent west to stop them and had lost weeks before a castle in Harima. He fell back to Hyōgo, today’s Kobe."
     facts:
       - [Battle of Tatarahama, "13 April 1336, Ashikaga victory"]
-      - [Battle of Minatogawa, "4 July 1336, Ashikaga victory"]
-      - [Kōmyō enthroned, "eighth month of 1336"]
-      - [Go-Daigo escapes to Yoshino, "23 January 1337"]
     markers:
       - kind: battle
         side: ash
@@ -137,13 +138,95 @@ steps:
         text: Port on the Inland Sea where Takauji gathered his fleet and divided his forces for the advance on the capital.
         lonlat: [133.383, 34.383]
         lp: b
+    arrows:
+      - side: ash
+        label: Takauji’s fleet
+        phase: 1
+        via: [[130.430, 33.660], [131.500, 33.950], [133.380, 34.360], [134.700, 34.550], [135.180, 34.660]]
+      - side: ash
+        label: Tadayoshi
+        phase: 1
+        via: [[133.400, 34.500], [134.300, 34.800], [135.000, 34.720], [135.160, 34.690]]
+  - title: Minatogawa
+    date: 25 June – 4 July 1336
+    when: "1336-07-04"
+    borders: "1336"
+    countries: [jp]
+    commanders: [kusunoki-masashige]
+    view:
+      center: [135.36, 34.73]
+      size: [95, 85]
+    body:
+      - "Masashige had a plan, says the Taiheiki. Let the emperor go up Mount Hiei again and let Takauji into Kyoto, and then starve him there. A courtier answered that the emperor could not leave the capital twice in one year. The Baishōron, written on Takauji’s side, has him give stranger advice: make peace with Takauji, because the warriors of the country are with him. The nobles laughed. On 25 June he left Kyoto with 500 riders and orders to help Yoshisada."
+      - "At Sakurai on the way, every schoolchild in Japan once learned, he sent his son Masatsura home, ten years old, and told him to grow up and fight on. That is in the Taiheiki and nowhere else, and historians take it for fiction."
+      - "On 4 July 1336 the Ashikaga came by land and sea. When their ships passed him to land farther east, Yoshisada fell back so as not to be cut off. Masashige was left alone on the west side of the Minato river with 700 riders. He charged sixteen times in six hours, the Taiheiki says, until 73 were left. In a farmhouse north of the river he, his brother and his men killed themselves. His brother wished to be born seven times more as a man to destroy the emperor’s enemies. “A deeply sinful thought”, Masashige answers in the book, and says that he shares it. Later ages left out the sin."
+      - "Takauji sent the head home to his widow and son. A letter of the day tells that villagers on the road to Kyoto caught more than 30 of the men who were running away."
+    facts:
+      - [Battle of Minatogawa, "4 July 1336, Ashikaga victory"]
+      - [Strength, "about 35,000 Ashikaga and 17,500 on the emperor’s side by a modern estimate; the Taiheiki has 500,000 and 50,000"]
+      - [Masashige’s men, "700"]
+    markers:
+      - kind: event
+        side: sc
+        name: Sakurai
+        date: June 1336
+        text: The post town where the Taiheiki has Masashige part from his son. A park marks the place.
+        lonlat: [135.6638, 34.8811]
+        lp: r
       - kind: battle
         side: ash
         name: Minatogawa
         date: 4 July 1336
-        text: Kusunoki Masashige’s force was surrounded and destroyed, and Nitta Yoshisada fell back. Masashige killed himself on the battlefield.
+        text: Kusunoki Masashige’s force was surrounded and destroyed. His shrine, founded in 1872, stands near the place.
         lonlat: [135.172, 34.680]
-        lp: l
+        lp: t
+      - kind: event
+        side: ash
+        name: Cape Wada
+        date: 4 July 1336
+        text: Takauji came ashore here once Yoshisada had left the beach.
+        lonlat: [135.183, 34.655]
+        lp: b
+      - kind: event
+        side: sc
+        name: Kanshin-ji
+        date: July 1336
+        text: The temple of the Kusunoki. A mound there is said to hold Masashige’s head.
+        lonlat: [135.5986, 34.4373]
+        lp: r
+    arrows:
+      - side: sc
+        label: Masashige
+        phase: 1
+        via: [[135.755, 35.01], [135.6638, 34.8811], [135.5, 34.80], [135.35, 34.74], [135.2, 34.695]]
+      - side: ash
+        label: Tadayoshi
+        phase: 2
+        via: [[134.95, 34.66], [135.05, 34.635], [135.12, 34.655], [135.155, 34.675]]
+      - side: ash
+        label: Takauji’s fleet
+        phase: 2
+        via: [[134.95, 34.60], [135.08, 34.60], [135.165, 34.63], [135.183, 34.65]]
+      - side: ash
+        label: Hosokawa’s ships
+        phase: 2
+        via: [[134.95, 34.57], [135.12, 34.57], [135.25, 34.63], [135.235, 34.69]]
+      - side: sc
+        label: Yoshisada
+        phase: 3
+        via: [[135.19, 34.67], [135.24, 34.705], [135.35, 34.755], [135.5, 34.82]]
+  - title: Two courts
+    date: 1336–1337
+    when: "1337-01-23"
+    borders: "1337-01-23"
+    countries: [jp]
+    body:
+      - "Takauji entered Kyoto, and in the eighth month put Kōmyō, Kōgon’s brother, on the throne. Go-Daigo, besieged on Mount Hiei, came to terms and handed over the regalia, and in the eleventh month Takauji’s government issued the Kenmu Code, its programme of rule."
+      - "On 23 January 1337 Go-Daigo escaped to Yoshino in the mountains south of Nara, declared that the regalia he had surrendered were copies and that he was still the rightful emperor, and set up his court there. Two imperial courts now faced each other, the Northern Court in Kyoto and the Southern Court in Yoshino, and they would last for 56 years."
+    facts:
+      - [Kōmyō enthroned, "eighth month of 1336"]
+      - [Go-Daigo escapes to Yoshino, "23 January 1337"]
+    markers:
       - kind: taken
         side: ash
         name: Heian-kyō
@@ -159,17 +242,8 @@ steps:
         lonlat: [135.862, 34.367]
         lp: r
     arrows:
-      - side: ash
-        label: Takauji’s fleet
-        phase: 1
-        via: [[130.430, 33.660], [131.500, 33.950], [133.380, 34.360], [134.700, 34.550], [135.180, 34.660]]
-      - side: ash
-        label: Tadayoshi
-        phase: 1
-        via: [[133.400, 34.500], [134.300, 34.800], [135.000, 34.720], [135.160, 34.690]]
       - side: sc
         label: Go-Daigo
-        phase: 2
         via: [[135.762, 35.020], [135.820, 34.700], [135.860, 34.380]]
   - title: Akiie, Yoshisada and the death of Go-Daigo
     date: 1337–1339

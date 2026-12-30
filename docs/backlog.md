@@ -76,7 +76,6 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
 - [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
 - [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
-- [ ] **The Snapphanar,** the peasants who fought Swedish rule in Scania, in the Scanian War and its story. *Suggested place.*
 - [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
 - [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
 - [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
@@ -98,6 +97,40 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Jerusalem's citadel before 1099,** which the 3D city lacks, and its houses after the fall of 70, which look unharmed. *Suggested place.*
 - [ ] **Taytu and Alula against Prouty's and Erlich's books,** and a Kunama or Nara voice for the raid of 1886. *Suggested place.*
 - [ ] **Bly, Lindbergh and Earhart against their sources,** and the Atlantic flights of Chamberlin and Byrd in 1927. *Suggested place.*
+- [ ] **Delhi:** the Magazine, the kotwali, Hindu Rao's house, Metcalfe House, Ludlow Castle and Birla House are missing, and the bridge of boats ends in the water short of Salimgarh. The stage of 1947 puts the flag on the Red Fort on 15 August, and one history of the ceremonies says 16 August. *Suggested place.*
+- [ ] **Delhi's two stories against their witnesses.** Dastanbuy, Tytler and Kidwai are still to be read in full. *Suggested place.*
+- [ ] **The older French of the Reconquista** is raw machine translation with plain errors. *Suggested place.*
+- [ ] **El Cid and the Almoravids against Fletcher, Montaner and the full Tibyan** of Abd Allah of Granada. *Suggested place.*
+- [ ] **Warsaw in the war, closer.** The footbridge over Chłodna Street, the sidings of the Umschlagplatz, the gates of the ghetto, the moving line of its wall and the streets of Muranów before 1943 are not in the 3D city, and it falls into ruin by whole years. Then read Białoszewski, Szpilman and the diaries of Czerniaków and Berg in full and set `checked`. *Suggested place.*
+- [ ] **Commanders of the Warsaw Rising.** Bór-Komorowski, Chruściel, Berling and Rokossovsky have no entry. *Suggested place.*
+- [ ] **Better old shores of the Pearl River delta and the Thermaic Gulf.** Find openly licensed maps of 1850 to 1950, draw the old shores of Hong Kong outside the city's square, and add the swamp of Giannitsa as a dated marsh. States leave a wedge near Hong Kong and Lantau without colour. *Suggested place.*
+- [ ] **Moscow in 1812:** the 3D city shows the Kremlin already blown up in September, lacks the bridges at Dorogomilovo and over the Yauza, and labels the trading rows of 1825 "GUM". Then read Tolycheva, Caulaincourt and Stendhal's letters. *Suggested place.*
+- [ ] **Baghdad in 1258:** its gates are drawn closed, and the rampart that the Mongols dug around it is missing. *Suggested place.*
+- [ ] **Calakmul:** its causeways 1, 2, 7 and 8, Structures X, XVI and XVIII and eight reservoirs, once an open source gives their places. World at War has it as the Kaanul capital at all dates, but before about 635 that was Dzibanche. *Suggested place.*
+- [ ] **Red Cloud and Cortés against books.** Red Cloud's autobiography (R. Eli Paul, 1997) in full, a source for Red Cloud at Platte Bridge in 1865, and a monograph on Cortés's estates for the counts of enslaved people in 1549. *Suggested place.*
+- [ ] **Philadelphia:** compare the outlines of the town and the old banks of the Delaware with old maps, check the years of some 20 modern towers, and bring its derivation from 6 minutes under 5. *Suggested place.*
+- [ ] **The Fens and Romney Marsh:** the barrier islands off Lincolnshire that the sea took in the 13th century, and a check of the shores against Waller (1994) and the volumes of the Fenland Survey. *Suggested place.*
+- [ ] **Gaps in rivers beside the drawn shores.** `shores.py` drops pieces of river under 4 km, which leaves gaps where OpenStreetMap splits a river by name. *Suggested place.*
+- [ ] **Three stories of the Wash and the Marsh:** King John's lost baggage in 1216, the flood of Wisbech in 1236 and the storm of 1287 that took Old Winchelsea. *Suggested place.*
+- [ ] **Sparta and Mystras:** houses on steep ground need stepped foundations, because those of Mystras have tall walls downhill. The Eurotas needs its older bed, the wall of Nabis a better line, and Magoula a source for its age. Other mountain cities could use the new setting `crags` for bare limestone. *Suggested place.*
+- [ ] **The day of Megiddo.** World at War says 16 April 1457 BCE and the battle's own story about 9 May. Decide on one. *Suggested place.*
+- [ ] **Kadesh and Lachish against editions.** The Hittite tablets and Ussishkin's excavation report are still to be read. *Suggested place.*
+- [ ] **Commanders of the Bronze and Iron Ages:** Thutmose III, Ramesses II, Muwatalli II, Hattusili III and Sennacherib. *Suggested place.*
+- [ ] **The French of the Italian Wars,** steps 1 to 8 and 13, is raw machine translation with errors. *Suggested place.*
+- [ ] **Barbarossa and de Ruyter against their own writings,** the Gazavat and the journals. Preveza in 1538, the Four Days' Battle and the raid on the Medway could be told moment by moment. *Suggested place.*
+- [ ] **Palermo, Messina, Acre, Bidar and Tver** as cities, where Ibn Jubayr and Nikitin stayed. *Suggested place.*
+- [ ] **Mahmud Gawan, Uzun Hasan and William II of Sicily** as commanders, next to the travellers who met them. *Suggested place.*
+- [ ] **The three travellers:** compare Egeria, Ibn Jubayr and Nikitin with the editions and translations of Maraval, Broadhurst, Lurie and Semyonov. *Suggested place.*
+- [ ] **The Volga delta:** its coast is blocky in 1468, when Nikitin sailed through it. *Suggested place.*
+- [ ] **A story in several places:** a happening has one ground. Selma and Montgomery, or Washington and Birmingham, need several. *Suggested place.*
+- [ ] **The Mall in Washington in 1963** lacks the Navy and Munitions Buildings and the trees along the Reflecting Pool. *Suggested place.*
+- [ ] **Copenhagen in 1659:** the last houses outside the western rampart, which were burned before the siege. Read Terlon's and Dahlbergh's memoirs for the winter of 1658. *Suggested place.*
+- [ ] **The Dead Sea:** blue wedges lie along sea level near Jericho (`dry_land` in `derivations/landscape.py`), and the levels of the Dead Sea and Lake Lisan before 1935 are missing. *Suggested place.*
+- [ ] **Jericho:** published plans for the hippodrome, Kypros, Hisham's Palace and Tulul Abu el-Alayiq. Somebody who knows the place should read the texts on Joshua, the camps and the settlements. *Suggested place.*
+- [ ] **Stories of Yoshitsune, Masashige and Shingen:** Ichi-no-Tani, Chihaya, Minatogawa, Kawanakajima in 1561 and Mikatagahara as battles, and Uesugi Kenshin and Ashikaga Takauji as commanders. Read the Azuma Kagami and the Gyokuyō for Yoshitsune's steps. *Suggested place.*
+- [ ] **Around Kyoto:** Lake Biwa is a slab with four corners, and the trade route to the Inland Sea zigzags over land where boats went down the Yodo. *Suggested place.*
+- [ ] **Names of places that move:** "Mekong Delta" stands over the sea until about 1300 BCE and "Hoabinhian culture" over the Thai bay about 6400 BCE. Such a name needs a period or a place that follows the shore. *Suggested place.*
+- [ ] **The Mekong and the Chao Phraya:** Tonle Sap with its yearly flood, more of Funan's canals after Malleret and Bourdonneau, the Rangsit canals with sourced years, and the river's cuts of 1538, 1608, 1636 and 1722. The Mekong is a line above Long Xuyen and Vinh Long, although it is about 1 km wide there. *Suggested place.*
 
 ## Priority 3: open to everyone
 

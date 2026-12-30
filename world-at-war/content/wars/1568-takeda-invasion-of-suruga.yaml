@@ -1,0 +1,236 @@
+id: takeda-invasion-of-suruga
+name: Takeda invasion of Suruga
+start: "1568-12-24"
+end: "1572-01-12"
+tier: B
+summary: "The war in which Takeda Shingen broke his alliance with the Imagawa and the Hōjō to get a coast. Imagawa Yoshimoto’s son Ujizane had lost his father, his western provinces and many of his vassals. In December 1568 Shingen came down from Kai and Tokugawa Ieyasu from Mikawa, and Suruga fell in a week. Ujizane held out in Kakegawa until the end of May. But Hōjō Ujiyasu, whose daughter had to flee from Sunpu on foot, sent his army, cut Shingen’s road home and made peace with his old enemy Uesugi Kenshin. Shingen went home over a mountain track, marched all the way to Odawara in the autumn of 1569, burned the town and beat the Hōjō at the Mimase pass. In the next two years he took the castles of Suruga one by one. After Ujiyasu’s death the Hōjō changed sides again, and the war ended in January 1572."
+countries: [jp]
+sides:
+  - id: tak
+    name: Takeda Shingen
+    polities: [takeda-clan]
+    ink: magenta
+    moves: Takeda moves
+    success: Takeda success
+  - id: hoj
+    name: Imagawa Ujizane and the Hōjō of Odawara
+    polities: [imagawa-clan, hojo-clan]
+    ink: purple
+    moves: Imagawa and Hōjō moves
+    success: Imagawa and Hōjō success
+  - id: tok
+    name: Tokugawa Ieyasu
+    polities: [tokugawa-clan]
+    ink: navy
+    moves: Tokugawa moves
+    success: Tokugawa success
+notes:
+  - "Ieyasu began the war as Shingen’s partner and ended it as his enemy. The two old accounts that say they had agreed to split the Imagawa lands at a river do not settle whether such a deal existed."
+  - "The war can be followed in letters. The course of the battle at Mimase is told mostly after the Kōyō Gunkan, the book of the Takeda side. Dates are the Julian equivalents of the Japanese lunar dates."
+sources:
+  - title: 駿河侵攻 (Invasion of Suruga, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/駿河侵攻
+  - title: 三増峠の戦い (Battle of the Mimase pass, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/三増峠の戦い
+  - title: 蒲原城 (Kanbara castle, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/蒲原城
+  - title: 花沢城 (Hanazawa castle, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/花沢城
+  - title: 深沢城 (Fukasawa castle, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/深沢城
+  - title: 武田信玄 (Takeda Shingen, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/武田信玄
+steps:
+  - title: Down to the sea
+    date: December 1568 – June 1569
+    when: "1568-12-31"
+    borders: "1568-12-31"
+    countries: [jp]
+    commanders: [takeda-shingen, tokugawa-ieyasu]
+    view:
+      center: [138.24, 35.12]
+      size: [145, 130]
+    body:
+      - "For fourteen years the Takeda, the Imagawa and the Hōjō had been allies, and had married their children to each other. Shingen’s eldest son Yoshinobu was married to a sister of Imagawa Ujizane. He was locked up in 1565, probably for opposing a break with her family, and died two years later. Ujizane stopped the salt that Kai, which has no coast, bought from Suruga."
+      - "On 24 December 1568 Shingen marched. Ujizane’s vassals had already been bought, and on the 31st the Takeda were in Sunpu. Ujizane fled west to Kakegawa, where Ieyasu, who had struck from the other side, soon besieged him. His wife was a daughter of Hōjō Ujiyasu. She had to run without even a litter. “A shame that is hard to wash away,” her father wrote."
+      - "The Hōjō army blocked the coast road at the Satta pass, and Imagawa men behind him held the roads to Kai. In April 1569 Shingen wrote to his men in Kyoto that he would be ruined without doubt if Nobunaga dropped him. In May he slipped home over the hills. Kakegawa opened its gates to Ieyasu at the end of the month on good terms, and Ujizane went by sea to the Hōjō. The house of Imagawa had lost its last province."
+    facts:
+      - [Attack begins, "24 December 1568"]
+      - [Sunpu taken, "31 December 1568"]
+      - [Shingen goes home, "14 May 1569"]
+      - [Ujizane reaches the Hōjō, "1 June 1569"]
+    markers:
+      - kind: taken
+        side: tak
+        name: Sunpu
+        date: 31 December 1568
+        text: The Imagawa capital. It changed hands three times in thirteen months.
+        lonlat: [138.3833, 34.9792]
+        lp: l
+      - kind: held
+        side: hoj
+        name: Satta pass
+        date: January – May 1569
+        text: Here the hills drop into the sea and leave one narrow road. The Hōjō and Takeda faced each other across it for three months.
+        lonlat: [138.5412, 35.0717]
+        lp: r
+      - kind: siege
+        side: tok
+        name: Kakegawa
+        date: January – May 1569
+        text: Ujizane’s last castle. Ieyasu got it by treaty.
+        lonlat: [138.014, 34.775]
+        lp: b
+      - kind: held
+        side: hoj
+        name: Ōmiya
+        date: until the summer of 1569
+        text: The Fuji family, priests of the great shrine of Mount Fuji, held this castle against two attacks, and with it the road to Kai. The third took it.
+        lonlat: [138.61, 35.227]
+        lp: t
+    arrows:
+      - side: tak
+        label: Shingen
+        phase: 1
+        via: [[138.5, 35.62], [138.44, 35.4], [138.5, 35.2], [138.53, 35.09], [138.40, 34.99]]
+      - side: tok
+        label: Ieyasu
+        phase: 1
+        via: [[137.55, 34.80], [137.725, 34.72], [137.88, 34.73], [138.0, 34.77]]
+      - side: hoj
+        label: Hōjō army
+        phase: 2
+        via: [[138.92, 35.12], [138.75, 35.13], [138.62, 35.12], [138.555, 35.08]]
+      - side: hoj
+        label: Ujizane
+        phase: 3
+        via: [[138.03, 34.76], [138.1, 34.62], [138.35, 34.7], [138.6, 34.95], [138.61, 35.1]]
+  - title: Odawara burns, and the pass of Mimase
+    date: October – November 1569
+    when: "1569-11-16"
+    borders: "1569-11-16"
+    countries: [jp]
+    commanders: [takeda-shingen]
+    view:
+      center: [138.92, 35.79]
+      size: [112, 145]
+    body:
+      - "To get the Hōjō out of Suruga, Shingen went for their home. On 4 October 1569 he left Kōfu with 20,000 men, went a long way round through the mountains to the north, passed the castles of Hachigata and Takiyama without taking them, and stood before Odawara on 9 November."
+      - "Odawara was too strong for him, and Hōjō Ujiyasu would not come out. Shingen burned the town in front of the walls and left after a few days."
+      - "Two of Ujiyasu’s sons waited for him in the hills on the road home. On 16 November Shingen fought his way through at the Mimase pass and got back to Kai. He wrote of 2,000 enemy dead. The Kōyō Gunkan makes it 3,269, and a book from the Hōjō side counts more than 1,000 dead among the Takeda. In the villages there it was told that some of the Takeda took a white field of flowering buckwheat for the sea, thought that they were lost, and killed themselves. For a long time, the story goes, nobody sowed buckwheat there."
+    facts:
+      - [Shingen leaves Kōfu, "4 October 1569"]
+      - [Before Odawara, "9–12 November 1569"]
+      - [Battle of the Mimase pass, "16 November 1569, Takeda victory"]
+    markers:
+      - kind: siege
+        side: hoj
+        name: Odawara
+        date: 9–12 November 1569
+        text: The seat of the Hōjō. The castle held, and the town burned.
+        lonlat: [139.1536, 35.2508]
+        lp: l
+      - kind: battle
+        side: tak
+        name: Mimase pass
+        date: 16 November 1569
+        text: The Hōjō held the heights and lost them.
+        lonlat: [139.2944, 35.5351]
+        lp: r
+      - kind: held
+        side: hoj
+        name: Hachigata
+        date: October 1569
+        text: The castle of Ujiyasu’s son Ujikuni.
+        lonlat: [139.196, 36.1092]
+        lp: r
+      - kind: held
+        side: hoj
+        name: Takiyama
+        date: October 1569
+        text: The castle of another son, Ujiteru, in the west of today’s Tokyo. Shingen attacked it and passed on.
+        lonlat: [139.3283, 35.702]
+        lp: r
+    arrows:
+      - side: tak
+        label: Shingen
+        phase: 1
+        via: [[138.5775, 35.6869], [138.44, 35.88], [138.47, 36.2], [138.65, 36.34], [138.95, 36.28], [139.18, 36.13], [139.33, 35.85], [139.35, 35.70], [139.37, 35.45], [139.28, 35.31], [139.17, 35.26]]
+      - side: tak
+        phase: 2
+        via: [[139.17, 35.27], [139.31, 35.35], [139.33, 35.47], [139.29, 35.54], [139.15, 35.6], [138.93, 35.61], [138.6, 35.68]]
+  - title: One castle after another
+    date: December 1569 – January 1572
+    when: "1570-01-12"
+    borders: "1570-01-12"
+    countries: [jp]
+    commanders: [takeda-shingen]
+    view:
+      center: [138.64, 35.27]
+      size: [85, 102]
+    body:
+      - "The Hōjō had pulled men back to guard their home. On 12 January 1570 the Takeda stormed Kanbara, on its hill above the coast road. Hōjō Ujinobu, his brother and many of their men were killed. The army on the Satta pass left the same week, and Sunpu was Shingen’s for good. In March he took Hanazawa in the west after two weeks."
+      - "Fukasawa, near today’s Gotenba, took longer. Shingen shot letters into the castle to talk the garrison round, and then brought in the miners from Kurokawa to dig under it. Hōjō Tsunashige gave it up in February 1571. Shingen paid the miners with freedom from taxes."
+      - "Shingen now had a harbour at Shimizu and began to collect ships and sailors. Ujiyasu died in October 1571, and his son made peace. Ieyasu had broken with Shingen in the meantime. He was next."
+    facts:
+      - [Kanbara taken, "12 January 1570"]
+      - [Hanazawa taken, "3 March 1570"]
+      - [Fukasawa taken, "10 February 1571"]
+      - [Peace with the Hōjō, "12 January 1572"]
+    markers:
+      - kind: taken
+        side: tak
+        name: Kanbara
+        date: 12 January 1570
+        text: Its fall opened the road along the coast.
+        lonlat: [138.6007, 35.1228]
+        lp: t
+      - kind: taken
+        side: tak
+        name: Sunpu
+        date: January 1570
+        text: Taken for the second time, now for good.
+        lonlat: [138.3833, 34.9792]
+        lp: t
+      - kind: taken
+        side: tak
+        name: Hanazawa
+        date: 3 March 1570
+        text: Imagawa men held it for two weeks.
+        lonlat: [138.331, 34.8983]
+        lp: l
+      - kind: taken
+        side: tak
+        name: Fukasawa
+        date: February 1571
+        text: Miners helped to bring it down.
+        lonlat: [138.9554, 35.3219]
+        lp: r
+      - kind: held
+        side: hoj
+        name: Kōkokuji
+        date: 1570–1572
+        text: Held against every attack, and handed over when peace was made.
+        lonlat: [138.807, 35.1414]
+        lp: b
+    arrows:
+      - side: tak
+        label: Shingen
+        phase: 1
+        via: [[138.5, 35.6], [138.58, 35.42], [138.61, 35.25], [138.605, 35.135]]
+      - side: tak
+        phase: 2
+        via: [[138.59, 35.11], [138.5, 35.05], [138.40, 34.985], [138.34, 34.91]]
+      - side: tak
+        phase: 3
+        via: [[138.6, 35.64], [138.78, 35.5], [138.9, 35.42], [138.95, 35.33]]
+outcome:
+  title: The Takeda have a coast
+  body:
+    - "Shingen got what he had come for, a rich province with ports and salt. The Hōjō gave up their last castles in Suruga except for a strip in the east. The Imagawa were finished as lords. Ujizane lived on for more than forty years as a guest of others, first of the Hōjō and later of Ieyasu, who had once been his family’s hostage."
+    - "The price was trust. Shingen had broken an alliance of fourteen years. Ieyasu made his own pact with Uesugi Kenshin against him in 1570. When Shingen went to war with him in 1572, he wrote of paying him back for three years of anger."
+  facts:
+    - [Result, "Takeda victory"]
+    - [Land, "Suruga to the Takeda, Tōtōmi to Ieyasu, both from the Imagawa"]
+    - [Killed, "No count"]
+    - [Treaties, "Kakegawa opened on terms, May 1569; peace between the Takeda and the Hōjō, 12 January 1572"]

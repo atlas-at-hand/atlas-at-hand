@@ -578,6 +578,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Ephesus (`overture-ephesus-2026`) 32,135 outlines come from Microsoft and 6,935 from OpenStreetMap, none with a year. OpenStreetMap has the Küçük Menderes only as a line and the ancient harbour as a marsh (way 183304731), and its ruins are partly buildings, partly bare lines. The Selçuk railway station is only a point.
 - Around Bergama (`overture-pergamon-2026`) 18,642 outlines come from Microsoft and 17,473 from OpenStreetMap, none with a year. OpenStreetMap has the ruins on the hill as buildings, so inside `sites` of `content/pergamon/geography.yaml` only those with a use of our time stay.
 - Around Olympia (`overture-olympia-2026`) 40,948 outlines come from Microsoft and 8,951 from OpenStreetMap, none with a year. OpenStreetMap has the ruins as buildings, so the outlines inside `sites` of `content/olympia/geography.yaml` are left out.
+- Around Sparta (`overture-sparta-2026`) 24,915 outlines come from Microsoft and 1,647 from OpenStreetMap, none with a year. Programs took ruins of Mystras for houses, so the outlines inside `sites` of `content/sparta/geography.yaml` are left out. OpenStreetMap has only 4 km² of the valley's groves, so `derivations/sparta/trees.py` plants the rest by chance.
 - Around Antakya (`overture-antioch-2026`) 97,922 outlines come from OpenStreetMap and 19,599 from Microsoft. They show the city before the earthquakes of 2023, old town and all, and hardly any that was destroyed is marked.
 - Around Huế (`overture-hue-2026`) 321,220 outlines come from Google, 119,748 from Microsoft and 8,605 from OpenStreetMap.
 - Around Mohenjo-daro (`overture-mohenjo-daro-2026`) 43,030 outlines come from Google, 38,135 from Microsoft and 39 from OpenStreetMap. The programs took some excavated walls for houses, so `derivations/mohenjo_daro/modern.py` leaves out those inside the site.
@@ -603,6 +604,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Delphi, Amfissa and Itea (`overture-delphi-2026`) 15,045 outlines come from Microsoft and 3,548 from OpenStreetMap, none with a year. The programs took ruins for houses, so the outlines inside `sites` of `content/delphi/geography.yaml` are left out.
 - Around Mycenae and Nafplio (`overture-mycenae-2026`) 40,252 outlines come from Microsoft and 7,547 from OpenStreetMap, none with a year. The programs took walls and shelters of the excavations for houses, so `derivations/mycenae/modern.py` leaves them out inside `sites`. The railway of the Peloponnese is `railway=disused` there, and some dry stream beds are drawn as water (`DRY` in `derivations/mycenae/water.py`).
 - Around Hebron (`overture-hebron-2026`) 79,126 outlines come from Microsoft and 11,087 from OpenStreetMap, none with a year. In the old town the programs join whole blocks, so nameless outlines over 1,200 square metres are left out there as in Jerusalem, and houses laid out by rule stay.
+- Around Jericho (`overture-jericho-2026`) 18,356 outlines come from Microsoft and 9,348 from OpenStreetMap, none with a year. Both took ruins and sheds of the diggers for houses, so the outlines inside `sites` of `content/jericho/geography.yaml` are left out. OpenStreetMap has the hills as nature reserves, which are bare and get no trees.
 - Around Sukhothai (`overture-sukhothai-2026`) 59,145 outlines come from Google, 16,630 from Microsoft and 1,604 from OpenStreetMap. The programs took the small stupas of Wat Mahathat for houses, so `derivations/sukhothai/modern.py` leaves out what lies in the grounds of a ruin.
 - Around Meroë (`overture-meroe-2026`) 28,856 outlines come from Google, 16,726 from OpenStreetMap and 4,701 from Microsoft, none with a year. The programs took pyramids of the South Cemetery for houses, whose places are useful for just that, since OpenStreetMap lacks them. Inside `site` of `content/meroe/geography.yaml` none is taken for a house.
 
@@ -972,6 +974,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - North Yorkshire with York from Geofabrik. In York's square it has about 141,000 buildings, few with `start_date`. The city's walls are `barrier=city_wall` lines in many short pieces, and the bars, posterns and towers have outlines of their own. Every closed way comes as a line and an area with the same id.
 - Wormald's Cut, the arm of the Foss by Leetham's mill, is only a line (`waterway=canal`), so `dug` draws it with a width of its own.
 
+### openstreetmap-fens-2026 and openstreetmap-kent-east-sussex-2026
+
+- Extracts of English counties from Geofabrik, as they were on 1 January 2026, read for `content/shores/fens.yaml` and `romney-marsh.yaml`. The Great Ouse near Bedford lies outside them.
+- The Great Ouse has five names from Earith to the sea (`River Great Ouse`, `Great Ouse (Old West River)`, `River Great Ouse or Ely Ouse`, `Great Ouse or Ten Mile River`, `Graet Ouse`), with gaps between them. The shores drop pieces shorter than 4 km, so the files hold such rivers as `lines` with the gaps closed.
+- The Sea Bank and the Car Dyke are lines in many pieces under those names. The British Geological Survey's map of deposits at 1:625,000 (Open Government Licence) was looked at for the edge of the Fens and left out: its lines lie up to about 1 km from the edge in OS Terrain 50.
+
 ### ign-bd-topo-lyon-2026
 
 - IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
@@ -985,3 +993,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-rhone-alpes-2026
 
 - Geofabrik's extract of the old region Rhône-Alpes as it was on 1 January 2026. The buildings around Lyon come from the cadastre and few have a year, so the houses are taken from BD TOPO.
+
+### openstreetmap-pennsylvania-new-jersey-2026
+
+- Two extracts from Geofabrik, as they were on 1 January 2026, because the square around Philadelphia reaches over the Delaware. A closed way comes as a line and as an area, so keep each number once per kind of shape. The square has about 572,000 building outlines, and 478,000 of them have a height. Few have `start_date`.
+- The Schuylkill above the dam at Fairmount is a reservoir (`r8840964`) and not a river. League Island's basin belongs to the Delaware's one large area.
+- The city's own data on OpenDataPhilly has building footprints with heights and property records with years. Their "City of Philadelphia License" reserves all rights in the database and has no grant to pass it on, so neither is used.
+
+### acs-housing-age-2024
+
+- Table B25034 of the American Community Survey, "Year Structure Built", in the table-based summary file: one text file for the whole country, with `|` between the columns. Block groups are the rows whose `GEO_ID` starts with `1500000US`. Their outlines are the cartographic boundary files of each state, in NAD83.
+- It counts homes and not buildings, from a sample, and people often guess. Everything before 1940 is one period.
+
+### usgs-3dep-13-philadelphia-2026
+
+- Two tiles, `n41w076` and `n40w076`, on both sides of 40 degrees north. Rail yards, dams and motorway banks of today stand out in the bare ground.

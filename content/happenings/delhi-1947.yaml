@@ -1,0 +1,584 @@
+# Delhi from independence to Gandhi's death. The salt march is told in salt-march-1930, the war over Kashmir in World at War.
+id: delhi-1947
+name: Delhi from independence to Gandhi’s death
+kind: event
+city: delhi
+streets: true
+summary: >-
+  In August 1947 the flag of a free India goes up in Delhi. Three weeks later mobs hunt the city’s Muslims, and refugees from Pakistan have nowhere to go.
+  Hundreds of thousands arrive or leave. Gandhi goes from camp to camp and fasts until the city promises peace. On 30 January 1948 a Hindu nationalist shoots him.
+start: 1947-08-15T17:00
+end: 1948-05-27T13:00
+view: {center: [77.2290, 28.6300], height: 7500, tilt: 45, heading: 0}
+sides:
+  - {id: muslims, name: Muslims of Delhi, ink: green}
+  - {id: refugees, name: Hindu and Sikh refugees, ink: gold}
+  - {id: people, name: People of Delhi, ink: blue}
+  - {id: gandhi, name: Gandhi and his household, ink: teal}
+  - {id: state, name: Government, ink: navy}
+  - {id: plot, name: The conspirators, ink: red}
+  - {id: fire, name: Fire, ink: orange}
+
+places:
+  - {name: Birla House, at: [77.21437, 28.60187], text: "The house of the industrialist G. D. Birla, where Gandhi lives from September. It is a museum now, Gandhi Smriti."}
+  - {name: The prayer ground, at: [77.21390, 28.60125], text: "The lawn behind Birla House where Gandhi prays each evening at five with whoever comes. Its place here is estimated."}
+  - {name: Kingsway Camp, at: [77.20500, 28.70300], text: "The largest camp for refugees from Pakistan, in old barracks north of the city."}
+  - {name: Jamia Millia, at: [77.28000, 28.56150], text: "The Muslim national university, founded by followers of Gandhi’s first campaign."}
+  - {name: Dewan Hall, at: [77.23560, 28.65700], text: "A hall in Chandni Chowk, crowded with Hindu and Sikh refugees."}
+  - {name: Wavell Canteen, at: [77.22900, 28.66020], text: "A camp near the railway station for people who wait for a train to Pakistan."}
+  - {name: Karol Bagh, at: [77.19000, 28.65100]}
+  - {name: Sabzi Mandi, at: [77.20800, 28.67100], text: "The quarter of the fruit and vegetable market."}
+  - {name: Paharganj, at: [77.21300, 28.64350]}
+  - {name: Shrine of Qutbuddin Bakhtiyar Kaki, at: [77.18033, 28.51919], text: "The grave of a Muslim saint at Mehrauli, whom Hindus honour too."}
+
+units:
+  # Quarters that the sources name as the worst hit. Which houses burned is not known: the patches are estimates.
+  - id: fire-karol
+    side: fire
+    name: Karol Bagh
+    type: fire
+    track:
+      - {t: 1947-09-05T18:00, at: [77.19000, 28.65100], frontage_m: 80, depth_m: 80, state: engaged}
+      - {t: 1947-09-07T12:00, at: [77.19000, 28.65100], frontage_m: 250, depth_m: 200, state: engaged}
+      - {t: 1947-09-10T12:00, at: [77.19000, 28.65100], state: gone}
+  - id: fire-sabzi
+    side: fire
+    name: Sabzi Mandi
+    type: fire
+    track:
+      - {t: 1947-09-06T10:00, at: [77.20800, 28.67100], frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1947-09-08T12:00, at: [77.20800, 28.67100], frontage_m: 200, depth_m: 150, state: engaged}
+      - {t: 1947-09-10T18:00, at: [77.20800, 28.67100], state: gone}
+  - id: fire-pahar
+    side: fire
+    name: Paharganj
+    type: fire
+    track:
+      - {t: 1947-09-07T09:00, at: [77.21300, 28.64350], frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1947-09-08T12:00, at: [77.21300, 28.64350], frontage_m: 180, depth_m: 150, state: engaged}
+      - {t: 1947-09-10T12:00, at: [77.21300, 28.64350], state: gone}
+  - id: pyre
+    side: fire
+    name: The pyre
+    type: fire
+    track:
+      - {t: 1948-01-31T16:45, at: [77.24950, 28.64060], frontage_m: 6, depth_m: 6, state: engaged}
+      - {t: 1948-02-01T07:00, at: [77.24950, 28.64060], frontage_m: 6, depth_m: 6, state: destroyed}
+      - {t: 1948-02-02T10:00, at: [77.24950, 28.64060], state: gone}
+
+  - id: flag-crowd
+    side: people
+    name: People at India Gate
+    type: crowd
+    track:
+      - {t: 1947-08-15T17:00, at: [77.22860, 28.61290], facing: 90, frontage_m: 180, depth_m: 110, note: "They have come for the salute to the new flag, and fill the ground around the arch."}
+      - {t: 1947-08-15T21:00, at: [77.22860, 28.61290], state: gone}
+  - id: fort-crowd
+    side: people
+    name: People before the Red Fort
+    type: crowd
+    track:
+      - {t: 1947-08-16T07:30, at: [77.23740, 28.65600], facing: 90, frontage_m: 160, depth_m: 70}
+      - {t: 1947-08-16T10:30, at: [77.23740, 28.65600], state: gone}
+  - id: fleeing-karol
+    side: muslims
+    name: Families from Karol Bagh
+    type: crowd
+    track:
+      - {t: 1947-09-07T06:00, at: [77.19300, 28.64800], frontage_m: 10, depth_m: 50, state: routed, note: "They leave their homes with what they can carry."}
+      - {t: 1947-09-07T07:30, at: [77.21600, 28.62800], frontage_m: 10, depth_m: 60, state: routed}
+      - {t: 1947-09-07T09:00, at: [77.24160, 28.60880], frontage_m: 10, depth_m: 60, state: gone, note: "They reach the gate of the Old Fort."}
+  - id: old-fort
+    side: muslims
+    name: Refugees in the Old Fort
+    type: crowd
+    strength: 60000
+    track:
+      - {t: 1947-09-06T12:00, at: [77.24380, 28.60820], facing: 20, frontage_m: 80, depth_m: 60, note: "First come 12,000 clerks who have chosen to work for Pakistan and wait for their trains. Then families from the city follow."}
+      - {t: 1947-09-09T08:00, at: [77.24380, 28.60850], facing: 20, frontage_m: 260, depth_m: 180, note: "Tens of thousands sit between the walls. There are only a few tents."}
+      - {t: 1947-10-20T08:00, at: [77.24380, 28.60850], facing: 20, frontage_m: 260, depth_m: 180, note: "Trains have begun to take them to Lahore."}
+      - {t: 1948-01-31T12:00, at: [77.24380, 28.60850], state: gone}
+  - id: tomb-camp
+    side: muslims
+    name: Refugees at Humayun’s Tomb
+    type: crowd
+    track:
+      - {t: 1947-09-08T08:00, at: [77.24960, 28.59290], facing: 0, frontage_m: 90, depth_m: 70, note: "People from the city camp in the garden, and use its fountains because there is no other water."}
+      - {t: 1947-12-10T08:00, at: [77.24960, 28.59290], facing: 0, frontage_m: 130, depth_m: 90}
+      - {t: 1948-05-01T12:00, at: [77.24960, 28.59290], state: gone}
+  - id: meos
+    side: muslims
+    name: Meos at the Arab Sarai
+    type: crowd
+    track:
+      - {t: 1947-09-08T08:00, at: [77.24760, 28.59080], frontage_m: 60, depth_m: 40, note: "Farmers driven out of the princely states of Alwar and Bharatpur."}
+      - {t: 1947-10-20T12:00, at: [77.24760, 28.59080], state: gone}
+  - id: tihar
+    side: muslims
+    name: People from Tihar
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1947-12-10T09:00, at: [77.24500, 28.59240], frontage_m: 12, depth_m: 120, state: moving, note: "Five thousand people come in from a village west of the city, in December."}
+      - {t: 1947-12-10T10:00, at: [77.24860, 28.59210], frontage_m: 40, depth_m: 40}
+      - {t: 1948-01-10T12:00, at: [77.24860, 28.59210], state: gone}
+  - id: kingsway
+    side: refugees
+    name: Refugees in Kingsway Camp
+    type: crowd
+    track:
+      - {t: 1947-09-04T08:00, at: [77.20500, 28.70300], frontage_m: 200, depth_m: 120, note: "Hindus and Sikhs from the west of the Punjab, many of whom have seen their families killed."}
+      - {t: 1948-05-27T10:00, at: [77.20500, 28.70300], frontage_m: 200, depth_m: 120}
+  - id: dewan-hall
+    side: refugees
+    name: Refugees in Dewan Hall
+    type: crowd
+    track:
+      - {t: 1947-09-04T08:00, at: [77.23560, 28.65700], indoors: true, frontage_m: 30, depth_m: 20}
+      - {t: 1947-12-01T08:00, at: [77.23560, 28.65700], state: gone}
+  - id: station-waiting
+    side: muslims
+    name: People waiting for a train
+    type: crowd
+    track:
+      - {t: 1947-09-07T08:00, at: [77.22900, 28.66020], frontage_m: 50, depth_m: 20}
+      - {t: 1947-11-30T08:00, at: [77.22900, 28.66020], state: gone}
+  - id: patients
+    side: muslims
+    name: Patients in the Jama Masjid
+    type: crowd
+    track:
+      - {t: 1947-09-09T13:30, at: [77.23420, 28.65070], frontage_m: 30, depth_m: 20, note: "Muslim patients of the tuberculosis hospital have been brought here, minutes before a mob reached it."}
+      - {t: 1947-09-14T12:00, at: [77.23420, 28.65070], state: gone}
+  - id: slogans
+    side: refugees
+    name: Refugees outside Birla House
+    type: crowd
+    track:
+      - {t: 1948-01-15T18:00, at: [77.21490, 28.60235], frontage_m: 30, depth_m: 10, note: "They shout: “Let Gandhi die!” They have lost everything, and he asks them to be kind to Muslims."}
+      - {t: 1948-01-15T21:00, at: [77.21490, 28.60235], state: gone}
+  - id: processions
+    side: people
+    name: Marchers for peace
+    type: crowd
+    strength: 100000
+    track:
+      - {t: 1948-01-17T14:00, at: [77.22130, 28.62600], frontage_m: 14, depth_m: 200, state: moving, note: "Hindus, Muslims and Sikhs walk together to Birla House. One procession is more than a mile long."}
+      - {t: 1948-01-17T15:30, at: [77.21470, 28.60250], frontage_m: 14, depth_m: 150}
+      - {t: 1948-01-17T18:30, at: [77.21470, 28.60250], state: gone}
+  - id: committee
+    side: people
+    name: The Peace Committee
+    type: crowd
+    strength: 130
+    track:
+      - {t: 1948-01-18T10:30, at: [77.20600, 28.60900], indoors: true, frontage_m: 14, depth_m: 8}
+      - {t: 1948-01-18T11:20, at: [77.20600, 28.60900]}
+      - {t: 1948-01-18T12:00, at: [77.21425, 28.60183], indoors: true, frontage_m: 14, depth_m: 8, note: "Men of every party and faith crowd into Gandhi’s room, among them the RSS and the Hindu Mahasabha."}
+      - {t: 1948-01-18T14:00, at: [77.21425, 28.60183], state: gone}
+  - id: prayers-20
+    side: people
+    name: People at prayer
+    type: crowd
+    track:
+      - {t: 1948-01-20T16:30, at: [77.21392, 28.60120], facing: 0, frontage_m: 30, depth_m: 16}
+      - {t: 1948-01-20T18:00, at: [77.21392, 28.60120], state: gone}
+  - id: prayers-30
+    side: people
+    name: People at prayer
+    type: crowd
+    track:
+      - {t: 1948-01-30T16:30, at: [77.21392, 28.60120], facing: 0, frontage_m: 34, depth_m: 16, note: "Some hundreds have come: school children, sweepers, soldiers, businessmen, a few journalists."}
+      - {t: 1948-01-30T19:00, at: [77.21392, 28.60120], state: gone}
+  - id: mourners
+    side: people
+    name: People at the gate of Birla House
+    type: crowd
+    track:
+      - {t: 1948-01-30T18:00, at: [77.21490, 28.60235], frontage_m: 60, depth_m: 25}
+      - {t: 1948-01-31T11:30, at: [77.21490, 28.60235], frontage_m: 60, depth_m: 25, note: "All night they have pressed against the windows to see him."}
+      - {t: 1948-01-31T12:30, at: [77.21490, 28.60235], state: gone}
+  - id: escort
+    side: state
+    name: The escort
+    type: infantry
+    track:
+      - {t: 1948-01-31T11:45, at: [77.21510, 28.60220], frontage_m: 12, depth_m: 100, state: moving, note: "Two hundred men of the army, navy and air force pull the carriage with ropes. Its engine is off."}
+      - {t: 1948-01-31T12:50, at: [77.22830, 28.61290], frontage_m: 12, depth_m: 80, state: moving, note: "They pass the War Memorial arch. People hang from its top and from the trees."}
+      - {t: 1948-01-31T15:20, at: [77.24090, 28.63950], frontage_m: 12, depth_m: 150, state: moving}
+      - {t: 1948-01-31T16:20, at: [77.24870, 28.64060], frontage_m: 40, depth_m: 30}
+      - {t: 1948-01-31T18:30, at: [77.24870, 28.64060], state: gone}
+  - id: bier
+    side: gandhi
+    name: Gandhi’s bier
+    type: baggage
+    track:
+      - {t: 1948-01-31T11:45, at: [77.21490, 28.60215], frontage_m: 5, depth_m: 8, state: moving, note: "The body lies on an army weapon-carrier under the flag of India. His son Devadas, his son Ramdas and Vallabhbhai Patel sit beside it."}
+      - {t: 1948-01-31T12:52, at: [77.22800, 28.61290], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1948-01-31T15:22, at: [77.24080, 28.63930], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1948-01-31T16:20, at: [77.24920, 28.64060], frontage_m: 5, depth_m: 8}
+      - {t: 1948-01-31T16:40, at: [77.24920, 28.64060], state: gone}
+  - id: route-crowd
+    side: people
+    name: People along the way
+    type: crowd
+    track:
+      - {t: 1948-01-31T09:00, at: [77.22900, 28.61240], frontage_m: 260, depth_m: 90, note: "They have waited since the early morning."}
+      - {t: 1948-01-31T14:30, at: [77.22900, 28.61240], state: gone}
+  - id: river-crowd
+    side: people
+    name: People at the river
+    type: crowd
+    track:
+      - {t: 1948-01-31T09:00, at: [77.24950, 28.63960], facing: 0, frontage_m: 260, depth_m: 120, note: "The crowd reaches as far as the eye can see."}
+      - {t: 1948-01-31T19:00, at: [77.24950, 28.63960], state: gone}
+  - id: accused
+    side: plot
+    name: Eight accused
+    type: crowd
+    strength: 8
+    track:
+      - {t: 1948-05-27T10:00, at: [77.24080, 28.65900], indoors: true, frontage_m: 6, depth_m: 4, note: "Nathuram Godse, Narayan Apte, Vishnu Karkare, Madanlal Pahwa, Gopal Godse, Shankar Kistaiya, Dattatraya Parchure and V. D. Savarkar are in the dock."}
+      - {t: 1948-05-27T13:00, at: [77.24080, 28.65900], indoors: true, frontage_m: 6, depth_m: 4}
+
+people:
+  - id: gandhi
+    name: Mohandas Karamchand Gandhi
+    role: Leader of the freedom movement, 77 years old
+    side: gandhi
+    mounted: true
+    track:
+      - {t: 1947-09-09T10:00, at: [77.21425, 28.60183], indoors: true, note: "He comes from Calcutta, where his fast has just ended the killing."}
+      - {t: 1947-09-10T08:30, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1947-09-10T09:00, at: [77.24720, 28.59110], note: "He sees the Meos first. None of them wants to leave India."}
+      - {t: 1947-09-10T09:40, at: [77.24720, 28.59110]}
+      - {t: 1947-09-10T10:10, at: [77.28000, 28.56180], note: "At the Jamia a woman holds a baby of two months whose parents have been killed."}
+      - {t: 1947-09-10T11:00, at: [77.28000, 28.56180]}
+      - {t: 1947-09-10T12:00, at: [77.23560, 28.65672], note: "Refugees in Dewan Hall tell him that he has a hard heart for Hindus."}
+      - {t: 1947-09-10T12:40, at: [77.23560, 28.65672]}
+      - {t: 1947-09-10T13:00, at: [77.22870, 28.66000]}
+      - {t: 1947-09-10T13:40, at: [77.22870, 28.66000]}
+      - {t: 1947-09-10T14:10, at: [77.20580, 28.70250], note: "The day ends with Kingsway Camp. He has driven 41 miles."}
+      - {t: 1947-09-10T15:00, at: [77.20580, 28.70250]}
+      - {t: 1947-09-10T16:00, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1947-09-13T09:30, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1947-09-13T09:58, at: [77.24200, 28.60885]}
+      - {t: 1947-09-13T10:00, at: [77.24330, 28.60880], note: "A crowd surrounds his car. He tells the driver to stop, and gets out."}
+      - {t: 1947-09-13T11:00, at: [77.24330, 28.60880]}
+      - {t: 1947-09-13T11:02, at: [77.24200, 28.60885]}
+      - {t: 1947-09-13T11:40, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1948-01-13T11:55, at: [77.21425, 28.60183], indoors: true, note: "His fast begins with hymns."}
+      - {t: 1948-01-18T12:45, at: [77.21425, 28.60183], indoors: true, note: "Azad gives him a glass of orange juice, and he drinks it."}
+      - {t: 1948-01-20T16:50, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1948-01-20T17:00, at: [77.21390, 28.60132], note: "Two days after the fast he speaks at the evening prayer."}
+      - {t: 1948-01-20T17:40, at: [77.21390, 28.60132], note: "He takes the explosion for soldiers at target practice."}
+      - {t: 1948-01-20T17:50, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1948-01-27T09:00, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1948-01-27T09:40, at: [77.18060, 28.51950], note: "He is at the festival of the saint in Mehrauli, with three women of his household."}
+      - {t: 1948-01-27T11:00, at: [77.18060, 28.51950]}
+      - {t: 1948-01-27T11:40, at: [77.21425, 28.60183], indoors: true}
+      - {t: 1948-01-30T17:10, at: [77.21425, 28.60183], indoors: true, note: "He has talked with Vallabhbhai Patel past the time of prayer. He hates to be late."}
+      - {t: 1948-01-30T17:17, at: [77.21390, 28.60136]}
+    events:
+      - {t: 1948-01-30T17:17, kind: killed, text: "Three shots from an arm’s length away."}
+  - id: nehru
+    name: Jawaharlal Nehru
+    role: Prime minister of India
+    side: state
+    mounted: true
+    track:
+      - {t: 1947-08-15T18:00, at: [77.22920, 28.61292], note: "He is India’s first prime minister, since midnight."}
+      - {t: 1947-08-15T19:30, at: [77.22920, 28.61292]}
+      - {t: 1947-08-16T08:30, at: [77.23800, 28.65590], note: "He raises the flag over the Lahori Gate of the Red Fort."}
+      - {t: 1947-08-16T10:00, at: [77.23800, 28.65590]}
+      - {t: 1947-09-09T13:00, at: [77.22850, 28.65700], note: "He asks at the Town Hall for guards for a hospital. None are left."}
+      - {t: 1947-09-09T13:15, at: [77.22850, 28.65700]}
+      - {t: 1947-09-09T14:00, at: [77.20720, 28.70000], note: "He sees refugees carry loot into the camp, and jumps out of his car."}
+      - {t: 1947-09-09T14:40, at: [77.20720, 28.70000]}
+      - {t: 1948-01-30T17:45, at: [77.21425, 28.60187], indoors: true, note: "He buries his face in Gandhi’s clothes and sobs like a child."}
+      - {t: 1948-01-30T19:30, at: [77.21425, 28.60187], indoors: true}
+      - {t: 1948-01-31T16:30, at: [77.24930, 28.64040]}
+      - {t: 1948-01-31T18:00, at: [77.24930, 28.64040]}
+    events:
+      - {t: 1947-08-15T20:00, kind: leaves}
+      - {t: 1947-08-16T10:30, kind: leaves}
+      - {t: 1947-09-09T15:00, kind: leaves}
+      - {t: 1948-01-30T20:00, kind: leaves}
+      - {t: 1948-01-31T18:30, kind: leaves}
+    later: "He was prime minister until his death in 1964."
+  - id: shahid-dehlvi
+    name: Shahid Ahmad Dehlvi
+    role: Writer and lover of music, from an old family of Delhi
+    side: muslims
+    track:
+      - {t: 1947-08-15T18:00, at: [77.23050, 28.65280], indoors: true, note: "This summer he had 200 musicians to a party. Bundu Khan played the raga of fire, though Chand Khan warned that it brings bad luck."}
+      - {t: 1947-09-08T07:00, at: [77.23050, 28.65280], indoors: true, note: "Quarter after quarter has fallen to the mobs. He decides to leave the house of his ancestors."}
+      - {t: 1947-09-08T08:30, at: [77.24230, 28.60850]}
+      - {t: 1947-09-13T10:30, at: [77.24345, 28.60860], note: "He sees Gandhi in the Old Fort. It is like “the arrival of the rains”, he will write."}
+      - {t: 1947-09-20T08:00, at: [77.24345, 28.60860]}
+    events:
+      - {t: 1947-09-20T10:00, kind: leaves}
+    later: "A crammed train took him and his family to Lahore, and people shot at it. He wrote “Dilli ki bipta”, about the ordeal of Delhi. Chand Khan stayed, and told him years later that “the fire of separation has been lit in our hearts”. He died in Karachi in 1967."
+  - id: zakir-husain
+    name: Zakir Husain
+    role: Head of the Jamia Millia university
+    side: muslims
+    track:
+      - {t: 1947-09-08T08:00, at: [77.28020, 28.56160], indoors: true, note: "On his way back from the Punjab a mob nearly killed him. A Sikh captain and a Hindu railwayman saved him."}
+      - {t: 1947-09-10T10:10, at: [77.28020, 28.56160]}
+      - {t: 1947-09-10T11:00, at: [77.28020, 28.56160], indoors: true}
+      - {t: 1947-09-12T08:00, at: [77.28020, 28.56160], indoors: true}
+    events:
+      - {t: 1947-09-12T10:00, kind: leaves}
+    later: "He became president of India in 1967, the first Muslim in that office."
+  - id: sushila-nayar
+    name: Sushila Nayar
+    role: Gandhi’s doctor
+    side: gandhi
+    mounted: true
+    track:
+      - {t: 1947-09-09T13:15, at: [77.22850, 28.65700]}
+      - {t: 1947-09-09T13:50, at: [77.20900, 28.69800], note: "She passes a mosque in flames. When she stops to look for people inside, shots come from the building opposite."}
+      - {t: 1947-09-09T14:00, at: [77.20720, 28.70010]}
+      - {t: 1947-09-09T14:40, at: [77.20720, 28.70010]}
+      - {t: 1948-01-13T11:55, at: [77.21420, 28.60180], indoors: true, note: "She sings “When I survey the wondrous cross” as the fast begins."}
+      - {t: 1948-01-18T13:00, at: [77.21420, 28.60180], indoors: true}
+      - {t: 1948-01-31T11:40, at: [77.21480, 28.60222], note: "She has come from Lahore, a night by car and a flight, in time to climb up beside the body."}
+    events:
+      - {t: 1947-09-09T15:00, kind: leaves}
+      - {t: 1948-01-19T08:00, kind: leaves}
+      - {t: 1948-01-31T11:45, kind: leaves}
+    later: "She became minister of health."
+  - id: anis-kidwai
+    name: Anis Kidwai
+    role: Writer and helper in the camps
+    side: muslims
+    track:
+      - {t: 1947-12-10T09:30, at: [77.24800, 28.59250], note: "Her husband was killed in October, because he would not leave his post in Mussoorie. Gandhi told her to live a life of service."}
+      - {t: 1948-01-12T12:00, at: [77.24800, 28.59250]}
+    events:
+      - {t: 1948-01-12T14:00, kind: leaves}
+    later: "For years she searched for women who had been carried off. Her book about the camps, “In Freedom’s Shade”, came out in Urdu in 1974."
+  - id: azad
+    name: Abul Kalam Azad
+    role: Minister of education
+    side: state
+    track:
+      - {t: 1947-09-08T08:00, at: [77.20900, 28.60700], indoors: true, note: "People who fled their homes live in tents in his garden."}
+      - {t: 1948-01-18T11:30, at: [77.20900, 28.60700], indoors: true}
+      - {t: 1948-01-18T12:20, at: [77.21420, 28.60187], indoors: true}
+      - {t: 1948-01-18T13:30, at: [77.21420, 28.60187], indoors: true}
+    events:
+      - {t: 1948-01-18T14:00, kind: leaves}
+    later: "He died in 1958. His memoir says that Patel, the home minister, did too little to protect Muslims."
+  - id: madanlal
+    name: Madanlal Pahwa
+    role: Refugee from the Punjab, one of the conspirators
+    side: plot
+    track:
+      - {t: 1948-01-20T16:45, at: [77.21360, 28.60085]}
+      - {t: 1948-01-20T17:20, at: [77.21360, 28.60085], note: "He lights a slab of guncotton at the back wall."}
+      - {t: 1948-01-20T17:30, at: [77.21360, 28.60085]}
+    events:
+      - {t: 1948-01-20T17:30, kind: captured, text: "Sulochana Devi, who cannot read or write, saw him strike the match, and points him out."}
+      - {t: 1948-01-20T18:30, kind: leaves}
+    later: "He was sentenced to prison for life and released in 1964."
+  - id: godse
+    name: Nathuram Godse
+    role: Newspaper editor from Poona
+    side: plot
+    track:
+      - {t: 1948-01-20T17:00, at: [77.21370, 28.60120], note: "He stands in the crowd with his friends. After the explosion they run for their taxi."}
+      - {t: 1948-01-20T17:22, at: [77.21370, 28.60120]}
+      - {t: 1948-01-30T16:50, at: [77.21388, 28.60126]}
+      - {t: 1948-01-30T17:17, at: [77.21391, 28.60133], note: "He bows before Gandhi with folded hands, and fires."}
+    events:
+      - {t: 1948-01-20T17:35, kind: leaves}
+      - {t: 1948-01-30T17:18, kind: captured, text: "People in the crowd seize him."}
+      - {t: 1948-01-30T18:00, kind: leaves}
+    later: "He said in court that he had acted alone and for the nation. He and Narayan Apte were hanged on 15 November 1949. Two of Gandhi’s sons had asked for mercy for them."
+  - id: manu
+    name: Manu Gandhi
+    role: Gandhi’s grandniece
+    side: gandhi
+    track:
+      - {t: 1948-01-30T17:10, at: [77.21426, 28.60181], indoors: true}
+      - {t: 1948-01-30T17:17, at: [77.21388, 28.60137], note: "A man pushes her aside, and her rosary and notebook fall to the ground."}
+      - {t: 1948-01-30T17:27, at: [77.21388, 28.60137]}
+      - {t: 1948-01-30T17:30, at: [77.21426, 28.60181], indoors: true}
+    events:
+      - {t: 1948-01-31T11:00, kind: leaves}
+    later: "She wrote down his last months in her diary."
+  - id: abha
+    name: Abha Gandhi
+    role: Wife of Gandhi’s grandnephew
+    side: gandhi
+    track:
+      - {t: 1948-01-30T17:10, at: [77.21424, 28.60181], indoors: true, note: "She holds his watch before his eyes. She does not dare to interrupt him."}
+      - {t: 1948-01-30T17:17, at: [77.21392, 28.60137]}
+      - {t: 1948-01-30T17:27, at: [77.21392, 28.60137]}
+      - {t: 1948-01-30T17:30, at: [77.21424, 28.60181], indoors: true}
+    events:
+      - {t: 1948-01-31T11:00, kind: leaves}
+
+moments:
+  - t: 1947-08-15T18:00
+    title: The flag by the arch
+    view: {center: [77.2289, 28.6130], height: 700, tilt: 54, heading: 95}
+    body:
+      - "At midnight India became free, after almost two hundred years of British rule. This evening the new flag goes up near the war memorial. Jawaharlal Nehru is prime minister."
+      - "The same act has cut the country in two. Pakistan was born yesterday, as a home for Muslims. The new border runs through the Punjab, and there people are killing each other. Gandhi, who led the movement for freedom, does not celebrate. He is in Calcutta, and spends the day with prayer and fasting."
+    facts: [["Flag ceremony, by the day’s programme", "6 pm"]]
+    doubt: "The number of people at the arch is not known here. The figures on the map only show that the ground was full."
+  - t: 1947-08-16T08:30
+    title: The Red Fort
+    view: {center: [77.2378, 28.6559], height: 480, tilt: 55, heading: 85}
+    body:
+      - "Nehru raises the flag over the gate of the old palace. Here the Mughals reigned, and in 1858 the British tried the last of them. Since then British soldiers have lived behind these walls. Every year from now on the prime minister will speak here on Independence Day."
+      - "Abul Kalam Azad, a Muslim and the minister of education, remembers that the joy lasted hardly 48 hours. Then came the news from the Punjab."
+    doubt: "Wikipedia and many books say that the flag went up here on the 15th. A history of the flag ceremonies gives the 16th, at half past eight. On the 15th the ceremony was the one at the arch."
+  - t: 1947-09-07T07:00
+    title: Delhi set ablaze
+    view: {center: [77.2090, 28.6520], height: 3600, tilt: 50, heading: 20}
+    body:
+      - "Trains bring Hindus and Sikhs who fled from Pakistan, and stories of murder and rape, many of them true. Since 4 September mobs have hunted Muslims in Delhi. Some of the attackers are refugees. Others are organised, and some of the police look away or help."
+      - "“Karol Bagh was over. Sabzi Mandi was over. Paharganj was over,” writes Shahid Ahmad Dehlvi, whose family has lived here for generations. Muslims shoot back from some houses. Joshi, a Hindu surgeon who treated everybody, is killed on his way to a patient, from a Muslim house."
+    facts: [["Muslims killed in Delhi in 1947, by Deborah Sutton, a historian", "10,000"], ["Homes left empty", "44,000"]]
+    doubt: "Nobody counted the dead at the time. Azad and others blamed Sikhs and the RSS, a Hindu nationalist corps, and said that the police took sides. Home minister Patel spoke of exaggeration, and of weapons found in Muslim houses. Azad saw some of those: kitchen knives."
+  - t: 1947-09-08T09:00
+    title: The Old Fort fills
+    view: {center: [77.2440, 28.6088], height: 850, tilt: 53, heading: 20}
+    body:
+      - "The Muslims of the city flee to the Old Fort, a ring of walls a hundred years older than the walled city. Old families sit in the open next to clerks and labourers. There are hardly any tents, and not enough water, food or latrines."
+      - "At first the government of India leaves the camp to Pakistan, as if those inside had already left. Zakir Husain, a Muslim scholar, tells the ministers that these people were saved from sudden death “to be buried in a living grave”."
+    facts: [["In the Old Fort, by Gandhi", "about 50,000"], ["By Hardiman, a historian", "60,000"], ["By Pyarelal, Gandhi’s secretary", "75,000"]]
+    doubt: "For the whole time and both camps together, figures go up to 200,000."
+  - t: 1947-09-09T10:00
+    title: A city of the dead
+    view: {center: [77.2143, 28.6018], height: 520, tilt: 53, heading: 30}
+    body:
+      - "Gandhi arrives by train and wants to travel on to the Punjab. Patel meets him at the station without his usual joke. “Gay Delhi looked a city of the dead,” Gandhi will say later. A curfew holds day and night, and the dead lie in the streets."
+      - "He used to live in the quarter of the sweepers, whom higher castes shun. Refugees fill their quarter now, so he is taken to the house of a rich friend, Birla. He says that he will not leave until Delhi is at peace. He will “do or die”."
+  - t: 1947-09-09T14:05
+    title: Do you know what we have suffered?
+    view: {center: [77.2065, 28.7012], height: 900, tilt: 52, heading: -20}
+    body:
+      - "A mob is about to attack a hospital with Muslim patients. The police have no guards to spare. Nehru drives there himself with Sushila Nayar, Gandhi’s doctor. The patients have just been brought to safety. On the road they meet refugees who carry plunder into Kingsway Camp."
+      - "Nehru jumps out of the car and calls them thieves. A young man answers: “You lecture to us. Do you know what we have suffered?” Nehru shakes him by the neck. Then his anger goes. He says how his heart aches for them, and asks: “Have these Muslims done you any harm?”"
+    doubt: "Pyarelal tells this from what Sushila Nayar, his sister, told him."
+  - t: 1947-09-10T10:20
+    title: From camp to camp
+    view: {center: [77.2500, 28.6150], height: 9500, tilt: 40, heading: 0}
+    body:
+      - "Gandhi drives 41 miles in one day to see both kinds of refugees. By Humayun’s Tomb he meets Meos, Muslim farmers driven out of their villages, who do not want to leave India. At the Jamia people have waited two days for an attack."
+      - "In Dewan Hall and at Kingsway he meets Hindus and Sikhs who have lost homes and children. Some shout that he only cares for Muslims. They have a right to be angry, he says. In the evening he asks his listeners why Delhi should be a city of the dead."
+    facts: [["Refugees who came to Delhi", "about 500,000"], ["Muslims who left it", "about 330,000"]]
+  - t: 1947-09-13T10:10
+    title: The angry camp
+    view: {center: [77.2437, 28.6088], height: 420, tilt: 55, heading: 30}
+    body:
+      - "Gandhi’s car drives into the Old Fort. People run out of their tents, shout at him and pull the door open. The driver speeds up. Gandhi tells him to stop, and steps out into the crowd."
+      - "He has no loudspeaker and a weak voice, so a friend repeats his words. To him, he says, Hindu, Muslim, Christian and Sikh are all one. They shout him down, and then they listen. In the end they tell him what they have been through, and some weep."
+    doubt: "This is Pyarelal’s account, by a man who loved Gandhi. Shahid Ahmad Dehlvi, who was in the fort, compared his coming to “the arrival of the rains”."
+  - t: 1947-12-10T10:00
+    title: Who sent you away?
+    view: {center: [77.2490, 28.5925], height: 620, tilt: 53, heading: 20}
+    body:
+      - "The killing has died down, and people are still leaving. Five thousand Muslims come to Humayun’s Tomb from the village of Tihar. Nobody has attacked them. Officials had told them that they were not safe, and their land has been promised to others."
+      - "Anis Kidwai works in the camp. Her husband was killed in October. She and Subhadra Joshi go to Nehru and Gandhi. “It appears that I must die now!” says Gandhi. The Dalits of the village get their homes back. The Muslims no longer trust any promise, and go to Pakistan."
+    doubt: "Kidwai’s memoir is quoted here from a newspaper article. She gives December without a day. She blames the head of the district, M. S. Randhawa, and says that Patel had agreed."
+  - t: 1948-01-13T12:00
+    title: The last fast
+    view: {center: [77.2143, 28.6018], height: 420, tilt: 54, heading: 30}
+    body:
+      - "Muslims of Delhi have asked Gandhi to send them to England, if India cannot protect them. Now he stops eating. He will take food again when Hindus, Sikhs and Muslims in Delhi live together out of their own will, and not because of the police. He is 78."
+      - "India holds back 550 million rupees that it owes to Pakistan, because the two are at war over Kashmir. On the third day of the fast the government pays. In Delhi some refugees march past the house and shout: “Let Gandhi die!”"
+    facts: [["His weight on the fourth day", "107 pounds (48.5 kg)"]]
+    doubt: "Did he fast for the money? His killer said so, and many books repeat it. Gandhi named the peace of Delhi as his only condition. Pyarelal writes that he also thought it dishonourable to keep the money."
+  - t: 1948-01-17T15:40
+    title: A mile of marchers
+    view: {center: [77.2160, 28.6050], height: 1500, tilt: 50, heading: 20}
+    body:
+      - "Shops are closed. Hindus, Muslims and Sikhs walk to Birla House together, a hundred thousand in one procession. The traders of Sabzi Mandi say that they will sell to Muslims again. A thousand refugees sign that they would welcome the Muslims back, even if they themselves must stay in the cold camps."
+      - "In the evening Gandhi’s mind wanders. He asks to be taken to his bed, and is in it. Pyarelal wakes him and tells him that not every party has signed. Then he will wait, he says."
+  - t: 1948-01-18T12:45
+    title: Orange juice
+    view: {center: [77.2143, 28.6018], height: 420, tilt: 54, heading: 30}
+    body:
+      - "More than a hundred men crowd into the room. They have signed that Muslims shall be able to walk everywhere in Delhi, that mosques will be given back, and that the festival at the shrine of Mehrauli will be held. Even the RSS and the Hindu Mahasabha, a Hindu nationalist party, have put their names to it."
+      - "A quarter to one, Azad hands Gandhi a glass of orange juice. Nehru has tears in his eyes. He has secretly fasted too. Gandhi sends him a note: “Now break your fast.”"
+    facts: [["Length of the fast", "five days"], ["Members of the Peace Committee", "130"]]
+    doubt: "The next day the secretary of the Hindu Mahasabha told the press that his party did not agree to the pledge."
+  - t: 1948-01-20T17:20
+    title: A bang behind the wall
+    view: {center: [77.2138, 28.6012], height: 260, tilt: 55, heading: 0}
+    body:
+      - "Gandhi is speaking at evening prayer when something explodes at the back wall, 25 metres away. “Listen! Listen everybody,” he says, “nothing has happened.” Seven men had planned to throw a grenade at him in the confusion. The one who should throw it loses his nerve, and they flee."
+      - "Madanlal Pahwa, a refugee of the Punjab, is caught. Sulochana Devi, a poor woman, had seen him light the fuse. Gandhi asks the police not to harass him and people to pity him. Pahwa tells them of a friend and of an editor from Poona. Nobody finds the others."
+    doubt: "In 1969 a judge, J. L. Kapur, reported at length on what the police of Delhi and Bombay knew in these ten days and did not do. A professor in Bombay had warned the government too. Gandhi would not have visitors searched."
+  - t: 1948-01-27T09:50
+    title: The festival of the saint
+    view: {center: [77.1806, 28.5194], height: 520, tilt: 53, heading: 10}
+    body:
+      - "Qutbuddin Bakhtiyar Kaki has lain at Mehrauli for seven hundred years. In September the shrine was damaged and people were killed around it. Now the festival is held after all, as the city promised. Hindus and Sikhs hand out free tea to the pilgrims."
+      - "Gandhi is glad, and sad to see the marble screens broken. Fewer Muslims have dared to come than in other years. It is a shame, he says in the evening, that man should have to be afraid of man."
+  - t: 1948-01-30T17:14
+    title: Ten minutes late
+    view: {center: [77.2140, 28.6014], height: 200, tilt: 55, heading: 10}
+    body:
+      - "Gandhi hurries across the lawn with his hands on the shoulders of Abha and Manu, who are his “walking sticks”. He has talked too long with Patel, whose quarrel with Nehru worries him. He jokes about the raw carrots of his supper. The crowd opens a lane."
+      - "A man in khaki pushes past Manu and bows. It is Nathuram Godse, who has come back. At 5.17 he fires three times. For some seconds nobody moves. Then a gardener of the house, an airman and a young American from the embassy seize him."
+    facts: [["The watch that Manu carried", "5.17 pm"], ["Gandhi’s age", "78"]]
+    doubt: "Manu heard him say “Hey Ram”, O God. Pyarelal asked everybody who had been near, and was sure that it was “Rama, Rama”. Others heard nothing. Who seized Godse first is also told in several ways."
+  - t: 1948-01-30T20:00
+    title: The light has gone out
+    view: {center: [77.2146, 28.6021], height: 420, tilt: 54, heading: 210}
+    body:
+      - "The body lies in Gandhi’s room while women read from the Gita and Sikhs from their scripture. A young man at the gate shouts that a Muslim has done it. “You fool,” says Lord Mountbatten, the governor-general, “everyone knows it was a Hindu.” He does not know it yet. If it is a Muslim, he tells his aide, we are lost."
+      - "Nehru speaks to the country without notes: “The light has gone out of our lives and there is darkness everywhere.” Azad hears that in some towns people have handed out sweets for joy."
+  - t: 1948-01-31T12:50
+    title: Through the city he quietened
+    view: {center: [77.2284, 28.6129], height: 800, tilt: 53, heading: 60}
+    body:
+      - "The army has prepared the funeral of a man who refused all violence. Soldiers and sailors pull the carriage with ropes. Three planes drop flowers. People sit on the arch, on the lamp posts and in the trees."
+      - "Pyarelal’s mother, who is seventy and whose sight is failing, has gone out alone to see him pass. She cannot make him out."
+    facts: [["In the procession", "4,000 soldiers, 1,000 airmen, 1,000 policemen, 100 sailors"]]
+  - t: 1948-01-31T16:45
+    title: By the river
+    view: {center: [77.2494, 28.6405], height: 480, tilt: 53, heading: 20}
+    body:
+      - "The procession has taken more than four hours to reach the Yamuna. Gandhi’s son Ramdas lights the sandalwood. The crowd breaks through the cordon, and ministers carry children out of the crush. When the flames rise, the people call that Mahatma Gandhi has become immortal."
+      - "Two days later his ashes are gathered. At the evening prayer here his friend Khwaja Abdul Majid, a Muslim, reads from the Koran. The place is called Raj Ghat, and a black stone marks it today."
+  - t: 1948-05-27T10:30
+    title: A trial in the Red Fort
+    view: {center: [77.2412, 28.6580], height: 700, tilt: 53, heading: 30}
+    body:
+      - "Eight men stand trial in the fort where the flag went up last August. Godse does not deny the shots. He says that Gandhi favoured the Muslims and had made the nation weak. The judge has the case until February 1949."
+      - "Seven are found guilty. V. D. Savarkar, the thinker of Hindu nationalism, is acquitted. Godse and Apte are hanged in November 1949. By then most of the Muslims who fled have no home to go back to in Delhi. Refugees from the Punjab live in it."
+    facts: [["Witnesses for the prosecution", "149"], ["Seven found guilty", "10 February 1949"]]
+    doubt: "Whether Savarkar knew of the plot is argued to this day. The Kapur Commission wrote in 1969 that the facts allowed no other theory than a conspiracy by him and his group. He had died in 1966. In which building of the fort the court sat is not known here."
+
+notes:
+  - "Most of what is told of Gandhi comes from his secretary Pyarelal, who was in the house, and from his own talks at prayer. Both see these months through his eyes."
+  - "The voices of the refugees of both sides reach us here mostly through others: Shahid Ahmad Dehlvi through his translators, Anis Kidwai through an article, the people of the camps through those who helped them."
+  - "Days are those of the sources. The hours of Gandhi’s drives, of the fires and of the people who fled are estimates, and so are all ways between the places."
+  - "The figures show that a place was full. They do not show how many people were there."
+  - "The 3D city has no landmark for Birla House. The house and the lawn stand where they probably were. Shahid Ahmad Dehlvi’s home and Azad’s house are placed roughly."
+  - "Gandhi’s salt march of 1930 has a story of its own."
+sources:
+  - {title: "Pyarelal, Mahatma Gandhi: The Last Phase, volume 10", url: "https://archive.org/details/DDzH_mahatma-gandhi-vol-10-the-last-phase-part-2-by-pyarelal-nava-jivan-publishing-house-ahmadabad"}
+  - {title: "M. K. Gandhi, Delhi Diary: prayer speeches from 10 September 1947 to 30 January 1948", url: "https://archive.org/details/dli.csl.6424"}
+  - {title: "Abul Kalam Azad, India Wins Freedom (1959)", url: "https://archive.org/details/india-wins-freedom-an-autobiographical-narrative-1959"}
+  - {title: "Report of the Kapur Commission of Inquiry into the conspiracy to murder Mahatma Gandhi (1969)", url: "https://archive.org/details/6026201-1969-Report-of-Jeevan-Lal-Kapur-Commission-of"}
+  - {title: "Jawaharlal Nehru, broadcast of 30 January 1948, The Hindu", url: "https://www.thehindu.com/opinion/op-ed/we-must-hold-together/article4358063.ece"}
+  - {title: "Ajaz Ashraf on Anis Kidwai’s In Freedom’s Shade, Scroll (2016)", url: "https://scroll.in/article/813521"}
+  - {title: "Richard David Williams on Shahid Ahmad Dehlvi and the raga of fire, Cracow Indological Studies XXIII/1 (2021)", url: "https://journals.akademicka.pl/cis/article/download/3849/3489"}
+  - {title: "On Shahid Ahmad Dehlvi’s Dilli ki bipta, Dawn", url: "https://www.dawn.com/news/554992"}
+  - {title: "David Hardiman, Fighting Religious Hatreds", url: "https://jan.ucc.nau.edu/~sj6/Hardimanreligioushatred.pdf"}
+  - {title: "Deborah Ruth Sutton, Masjids, monuments and refugees in the Partition city of Delhi, 1947–1959, Urban History 50 (2023)", url: "https://www.cambridge.org/core/journals/urban-history/article/masjids-monuments-and-refugees-in-the-partition-city-of-delhi-19471959/72CF91AB4678C508FE897F92284442B2"}
+  - {title: "Flags and Stamps, Indian Independence and Flag Hoisting Ceremonies (2010)", url: "http://flagstamps.blogspot.com/2010/08/indian-independence-and-flag-hoisting.html"}
+  - {title: "Wikipedia, Assassination of Mahatma Gandhi", url: "https://en.wikipedia.org/wiki/Assassination_of_Mahatma_Gandhi"}
+  - {title: "Wikipedia, Independence Day (India)", url: "https://en.wikipedia.org/wiki/Independence_Day_(India)"}
+  - {title: "Wikipedia, Partition of India", url: "https://en.wikipedia.org/wiki/Partition_of_India"}
+  - {title: "Wikipedia, Purana Qila", url: "https://en.wikipedia.org/wiki/Purana_Qila"}
+  - {title: "Wikipedia, Anis Kidwai", url: "https://en.wikipedia.org/wiki/Anis_Kidwai"}
