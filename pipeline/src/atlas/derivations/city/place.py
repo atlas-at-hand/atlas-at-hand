@@ -672,6 +672,12 @@ THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 # the Wolds in the east rises to about 50 m.
 YORK = City("york", 53.9590, -1.0830, base=12.0)
 
+# Between Shitennō-ji and Dōtonbori, so that the castle, Naniwa's palaces and the merchants' city lie on the finer ground around `fine`, and
+# the tombs of Mozu 10 to 12 km to the south, the harbour islands as far as Yumeshima in the west, the new channels of the Yodo and the Yamato and
+# the plain of Kawachi, once a bay, on the rest. The exhibition ground of 1970 in Suita, 17 km north, does not fit with the tombs. Its story
+# begins when the sea reached the foot of Mount Ikoma.
+OSAKA = City("osaka", 34.6550, 135.5000, first=-3999, fine=(900.0, 2800.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
