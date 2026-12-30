@@ -827,3 +827,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
+
+### openstreetmap-pennsylvania-new-jersey-2026
+
+- Two extracts from Geofabrik, as they were on 1 January 2026, because the square around Philadelphia reaches over the Delaware. A closed way comes as a line and as an area, so keep each number once per kind of shape. The square has about 572,000 building outlines, and 478,000 of them have a height. Few have `start_date`.
+- The Schuylkill above the dam at Fairmount is a reservoir (`r8840964`) and not a river. League Island's basin belongs to the Delaware's one large area.
+- The city's own data on OpenDataPhilly has building footprints with heights and property records with years. Their "City of Philadelphia License" reserves all rights in the database and has no grant to pass it on, so neither is used.
+
+### acs-housing-age-2024
+
+- Table B25034 of the American Community Survey, "Year Structure Built", in the table-based summary file: one text file for the whole country, with `|` between the columns. Block groups are the rows whose `GEO_ID` starts with `1500000US`. Their outlines are the cartographic boundary files of each state, in NAD83.
+- It counts homes and not buildings, from a sample, and people often guess. Everything before 1940 is one period.
+
+### usgs-3dep-13-philadelphia-2026
+
+- Two tiles, `n41w076` and `n40w076`, on both sides of 40 degrees north. Rail yards, dams and motorway banks of today stand out in the bare ground.

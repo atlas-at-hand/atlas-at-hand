@@ -251,6 +251,9 @@ const STYLES: Style[] = [
     { tiled: 90, roofs: SLATES, flats: some('#b9aa98', '#a89c8e', '#c2b4a2', '#ad8f7c') }),
   style(MATERIAL.windows, 3.3, 3.4, some('#a39c8e', '#b0a693', '#968f82', '#b89a7c', '#a88468', '#bdb29c', '#9c8a76'),
     { tiled: 94, roofs: SLATES, flats: some('#a79d8f', '#9a9186') }),
+  // rowhouse (the brick rows of Philadelphia: red and brown brick under gables of shingles and slate, later under flat roofs of tar)
+  style(MATERIAL.windows, 2.5, 3.1, some('#9c5644', '#a7604c', '#8f4d3d', '#b06c55', '#96584a', '#a4634f', '#874a3c', '#b27a62'),
+    { tiled: 88, gable: true, roofs: some('#6f6a66', '#7a736c', '#625e5c', '#7b685c', '#6b6f73'), flats: some('#8d8a86', '#7f7c79', '#9a9792', '#a5a29d') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

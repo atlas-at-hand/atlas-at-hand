@@ -414,6 +414,11 @@ export const CITIES = [
     home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
   },
   {
+    // From over the Delaware, along Penn's grid from the old city to City Hall and the towers of Center City.
+    id: 'philadelphia', lat: 39.9515, lon: -75.1585, reach: 13_000,
+    home: { lat: 39.9510, lon: -75.1540, height: 3_600, tilt: 59, heading: 285 },
+  },
+  {
     // From over the bay, the towers of downtown and Brickell on both sides of the river's mouth, with the port on the right.
     id: 'miami', lat: 25.775, lon: -80.195, reach: 13_000,
     home: { lat: 25.7705, lon: -80.1870, height: 3_200, tilt: 58, heading: -62 },

@@ -1592,6 +1592,20 @@ The city of pyramids in the Supe valley of Peru, one of the oldest of the Americ
 - **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 2300 BCE (5.2 ms and 1.1 million triangles) and today (4.9 ms, 1.0 million). It has not been measured on a real phone.
 - **Size:** 5 MB on disk for all dates. Deriving takes about two minutes.
 
+## The city of Philadelphia (2026-12-30)
+
+The city that William Penn planned between the Delaware and the Schuylkill, with Camden, Germantown, Manayunk and Frankford, from the towns of the Lenape in 1500 to today in 31 stages. They show Penn's plan and how slowly it filled from the Delaware side, the port, the years 1776 and 1787, the yellow fever, the mills and rail yards, the Centennial, City Hall, and Center City today. They also tell of Mother Bethel and the free Black community, the nine people whom the Washingtons enslaved in the President's House, the riots of 1844 and 1964, and the bombing on Osage Avenue in 1985.
+
+- **What is known:** 168 landmarks. Those that stand have the outlines of OpenStreetMap, and their dates come from the cited articles. The population is the census's from 1790 on, with the suburbs added until 1850. The streets of the plan are today's streets.
+- **What is debated:** whether Penn's treaty at Shackamaxon was ever written down, where Fort Beversreede and Coaquannock stood, and who made the first flag. The texts say so.
+- **What is estimated:** nearly every year of an ordinary house, the outlines of the town at 16 dates, the old bank of the Delaware, every wharf, the mills beyond the named ones, the shape and place of most buildings that are gone, and the houses of the Lenape.
+- **Years from the census:** the American Community Survey says how many homes of each block group are from each decade (`importers/acs_housing_age.py`), and `derivations/philadelphia/modern.py` shares these out among the buildings. It works for any city of the United States. All homes from before 1940 are one group, and the city's growth gives their year.
+- **The city's own data is left out.** Its licence reserves all rights. With an open one, the outlines, heights and years of building would replace most of these estimates.
+- **Known flaws:** the ground is today's in every age, so the bluff at the Delaware is lower than it was. Creeks are drawn wider than they were. Streets that are gone are missing, such as the small ones under Independence Mall. Large halls of today stand in the port and at the Navy Yard a few decades too early or too late.
+- **Shared code:** `rowhouse` is a new style of house, at the end of both lists. `washington/waters.py` can take other rivers, `washington/fabric.py` another rule for paved ground, and `new_york/ground_3dep.py` another source. Both cities stay as they were.
+- **Speed** on the build machine while the map turns over the middle of the city today: 60 frames a second in a window of 1400 by 900 (2.3 ms and 3.1 million triangles) and in the size of a phone (2 ms and 2.9 million). It has not been measured on a real phone.
+- **Size:** 20 MB on disk for all dates. Deriving takes 8 minutes with 8 workers while other cities build beside it, which is more than the 5 that the skill asks for.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

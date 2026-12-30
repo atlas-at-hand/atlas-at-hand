@@ -1493,3 +1493,13 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, rivers, wharves, rail yards and trees of Philadelphia and
+Camden (`philadelphia/` in a release) are derived from OpenStreetMap, under the
+Open Database License, and so are these. The years of many of today's houses come
+from the U.S. Census Bureau's American Community Survey of 2020 to 2024 (table
+B25034, public domain) and from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The heights of the ground come from
+the U.S. Geological Survey's 3D Elevation Program (public domain). All are
+changed. The texts, landmarks and outlines in `content/philadelphia/` are the
+atlas's own.

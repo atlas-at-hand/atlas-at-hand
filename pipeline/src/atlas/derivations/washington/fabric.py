@@ -171,18 +171,18 @@ def _house(shape: shapely.Polygon, start: int, end: int, away: float, rng: np.ra
     return roofed(building, pitch) if pitch else building
 
 
-def paving(houses: list[Building]) -> list[Building]:
+def paving(houses: list[Building], dense: tuple[int, int, float] = DENSE) -> list[Building]:
     """The houses as the paved ground sees them: each from when most lots around it had a house.
 
     Streets and yards were paved where the town was built up, while the ground between scattered houses stayed grass.
-    A house counts from the year that DENSE[0] of its DENSE[1] nearest houses within DENSE[2] metres stood.
+    A house counts from the year that dense[0] of its dense[1] nearest houses within dense[2] metres stood.
     """
     paved = [b for b in houses if b.paved]
     middles = np.array([b.shape.centroid.coords[0] for b in paved])
     starts = np.array([b.start for b in paved], float)
-    away, near = cKDTree(middles).query(middles, k=DENSE[1])
-    dense = np.sort(np.where(away <= DENSE[2], starts[near], np.inf), axis=1)[:, DENSE[0] - 1]
-    return [replace(b, start=int(max(b.start, year))) for b, year in zip(paved, dense, strict=True) if np.isfinite(year) and year < b.end]
+    away, near = cKDTree(middles).query(middles, k=dense[1])
+    since = np.sort(np.where(away <= dense[2], starts[near], np.inf), axis=1)[:, dense[0] - 1]
+    return [replace(b, start=int(max(b.start, year))) for b, year in zip(paved, since, strict=True) if np.isfinite(year) and year < b.end]
 
 
 def burned(old: list[Building], geography: dict, seed: int = 1968) -> list[Building]:

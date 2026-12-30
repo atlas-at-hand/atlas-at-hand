@@ -1,0 +1,423 @@
+# The landmarks of Philadelphia and Camden, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines of what stands come from
+# OpenStreetMap. What is gone is placed by the streets that its article names, to about 30 metres at best. Heights are the
+# published ones where the article has one, and else estimates from the number of storeys, rounded. The streets of Penn's
+# plan run about ten degrees off north, so a front on one of them faces 10, 100, 190 or 280.
+
+# The State House and the capital of the 1770s and 1790s
+- {id: independence-hall, name: Independence Hall, osm: w25271595, turn: 10, rank: 1, evidence: standing, earlier: [Pennsylvania State House, 1824],
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles, towers: [{at: [0, -11], side: 10, height: 28, flat: true}], domes: [{at: [0, -11], diameter: 6.4, top: 51, lantern: 9, rise: 3.4, surface: lead}]},
+   phases: [[1735, 1753, whole, {kind: outline, height: 14, wall: brick, roof: tiles}], [1753, 1781, whole],
+     [1781, 1828, whole, {kind: outline, height: 14, wall: brick, roof: tiles, towers: [{at: [0, -11], side: 10, height: 27}]}], [1828, now, whole]],
+   built: "1732 to 1753, its steeple of today 1828, by William Strickland",
+   text: "The State House of Pennsylvania. The Continental Congress adopted the Declaration of Independence here in July 1776, and the Constitution was drawn up in the same room in 1787. The rotten wooden steeple came down in 1781, so the men of 1787 met under a bare tower.", wiki: "Independence_Hall"}
+- {id: congress-hall, name: Congress Hall, osm: w40083518, turn: 10, rank: 2, evidence: standing, earlier: [County Court House, 1790],
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 4, height: 20}]}, phases: [[1789, now, whole]], built: "1787 to 1789",
+   text: "Built as the county's court house. Congress met here from 1790 to 1800, while Philadelphia was the capital. George Washington took his second oath in it, and John Adams became president here in 1797.", wiki: "Congress_Hall"}
+- {id: old-city-hall, name: Old City Hall, osm: w40083567, turn: 10, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 4, height: 20}]}, phases: [[1791, now, whole]], built: "1790 to 1791",
+   text: "The city's hall, lent to the Supreme Court of the United States until 1800.", wiki: "Old_City_Hall_(Philadelphia)"}
+- {id: carpenters-hall, name: "Carpenters' Hall", osm: w261314259, turn: 10, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 3.5, height: 21}]}, phases: [[1774, now, whole]], built: "1770 to 1775, by Robert Smith",
+   text: "The hall of the guild of carpenters. The First Continental Congress met here in the autumn of 1774.", wiki: "Carpenters'_Hall"}
+- {id: philosophical-hall, name: Philosophical Hall, at: [39.94865, -75.14950], turn: 280, rank: 4, evidence: standing,
+   shape: {kind: block, width: 21, depth: 15, height: 11, style: brick, roof: hip}, phases: [[1789, now, whole]], built: "1785 to 1789",
+   text: "The house of the American Philosophical Society, which Benjamin Franklin founded in 1743.", wiki: "American_Philosophical_Society"}
+- {id: library-hall, name: Library Hall, osm: w261314256, turn: 280, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: flat}, phases: [[1790, 1880, whole, {kind: block, width: 21, depth: 14, height: 13, style: brick, roof: hip}], [1959, now, whole]], built: "1789 to 1790, and again in 1959",
+   text: "The house of the Library Company, the lending library that Franklin and his friends began in 1731. The front of today is a copy.", wiki: "Library_Company_of_Philadelphia"}
+- {id: presidents-house, name: "President's House", at: [39.9504, -75.1497], turn: 10, rank: 1, evidence: excavated,
+   shape: {kind: block, width: 14, depth: 16, height: 13, style: brick, roof: hip}, phases: [[1767, 1832, whole], [2010, now, ruin, {kind: court, width: 14, depth: 40, height: 3, porch: 0, ground: paving, open: true}]], built: "about 1767, rebuilt after a fire of 1780, its memorial 2010",
+   text: "Washington lived here as president from 1790 to 1797, and John Adams after him. Nine people whom the Washingtons enslaved worked in the house, among them Oney Judge and the cook Hercules Posey, who both escaped. The memorial of 2010 names them. The government took its panels down in January 2026, and the city went to court.", wiki: "President's_House_(Philadelphia)"}
+- {id: liberty-bell, name: Liberty Bell Center, osm: w40086417, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: glass, roof: flat}, phases: [[2003, now, whole]], built: "2003",
+   text: "It holds the cracked bell of the State House. People who fought slavery gave it the name Liberty Bell in the 19th century.", wiki: "Liberty_Bell"}
+- {id: declaration-house, name: Declaration House, at: [39.9509, -75.1521], turn: 10, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 8, depth: 15, height: 11, style: brick, roof: hip}, phases: [[1775, 1883, whole], [1975, now, whole]], built: "1775, and again in 1975",
+   text: "The house of the bricklayer Jacob Graff, where Thomas Jefferson rented two rooms and wrote the draft of the Declaration in June 1776. It is a copy.", wiki: "Market_Street_(Philadelphia)"}
+- {id: christ-church, name: Christ Church, osm: w332757057, turn: 280, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 19, depth: 34, height: 15, side: 9, top: 60, tip: spire, brick: true},
+   phases: [[1696, 1727, whole, {kind: hall, width: 12, depth: 18, height: 7, face: brick}], [1744, 1754, whole, {kind: steeple, width: 19, depth: 34, height: 15, side: 9, top: 18, tip: none, brick: true}], [1754, now, whole]],
+   built: "1727 to 1744, its steeple 1754", text: "The church of the English in the city. Its white steeple made it the tallest building in the colonies for decades. Washington, Franklin and Betsy Ross had pews in it. A small wooden church stood here from 1696.", wiki: "Christ_Church,_Philadelphia"}
+- {id: court-house, name: Court House, at: [39.9500, -75.1437], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 9, depth: 14, height: 10, face: arches}, phases: [[1710, 1837, whole]], built: "about 1710",
+   text: "The court house stood on arches in the middle of High Street at Second Street, and the market sheds ran west behind it. Its size here is an estimate.", wiki: "History_of_Philadelphia"}
+- {id: high-street-market, name: High Street Market, at: [39.9502, -75.1455], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 7, depth: 190, height: 5, count: 1}, phases: [[1720, 1859, whole]], built: "grew longer until 1859, its first years an estimate",
+   text: "Open sheds on brick pillars down the middle of the street, which was called High Street until the market gave it a new name. The city took the sheds down in 1859.", wiki: "Reading_Terminal_Market"}
+- {id: london-coffee-house, name: London Coffee House, at: [39.9497, -75.1423], turn: 10, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 9, depth: 11, height: 11, style: brick, roof: hip}, phases: [[1702, 1883, whole]], built: "1702, a coffee house from 1754",
+   text: "Merchants, captains and officials met here to drink coffee and make deals. Enslaved people were sold at auction in front of its door.", wiki: "London_Coffee_House"}
+- {id: tun-tavern, name: Tun Tavern, at: [39.9474, -75.1425], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 10, depth: 12, height: 10, style: brick, roof: hip}, phases: [[1693, 1781, whole]], built: "in the 1680s or 1690s",
+   text: "A brew house and tavern by the river, and by tradition the place where the first Marines signed up in November 1775.", wiki: "Tun_Tavern"}
+- {id: slate-roof-house, name: Slate Roof House, at: [39.9478, -75.1442], turn: 280, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 17, depth: 14, height: 10, style: brick, roof: slate}, phases: [[1687, 1867, whole]], built: "about 1687",
+   text: "One of the first great houses of the town. William Penn lived here on his second visit from 1700 to 1701, and wrote the Charter of Privileges.", wiki: "Slate_Roof_House"}
+- {id: letitia-street-house, name: Letitia Street House, osm: w705043620, turn: 100, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1883, now, whole]], built: "about 1713, moved here in 1883",
+   text: "A small brick house from the riverfront. It was shown as William Penn's own, until historians found that he never lived in it.", wiki: "Letitia_Street_House"}
+- {id: city-tavern, name: City Tavern, at: [39.9473, -75.1445], turn: 280, rank: 3, evidence: standing,
+   shape: {kind: block, width: 15, depth: 16, height: 13, style: brick, roof: hip}, phases: [[1773, 1854, whole], [1976, now, whole]], built: "1773, and again in 1976",
+   text: "The delegates to the Continental Congress ate, drank and argued here. The house of today is a copy.", wiki: "City_Tavern"}
+- {id: franklin-court, name: Franklin Court, at: [39.9497, -75.1463], turn: 10, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 10, depth: 10, height: 12, style: brick, roof: hip}, phases: [[1765, 1812, whole], [1976, now, whole, {kind: tent, diameter: 12, height: 13, cone: true}]], built: "1763 to 1765, its steel frame 1976",
+   text: "Benjamin Franklin's house, in a court behind Market Street. Nobody knows what it looked like, so Robert Venturi drew it in the air with a frame of steel.", wiki: "Franklin_Court"}
+- {id: betsy-ross, name: Betsy Ross House, osm: w353034105, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1740, now, whole]], built: "about 1740",
+   text: "A shopkeeper's narrow house. Betsy Ross made flags, but the story that she sewed the first one here comes from her family, almost a century later.", wiki: "Betsy_Ross_House"}
+- {id: elfreths-alley, name: "Elfreth's Alley", at: [39.95271, -75.14241], turn: 10, rank: 2, evidence: standing,
+   shape: {kind: block, width: 6, depth: 9, height: 9, style: brick, roof: hip}, phases: [[1755, now, whole]], built: "the alley 1703, its houses 1720 to 1836",
+   text: "Thirty-two small brick houses of craftsmen and sailors. People have lived in the alley since the beginning of the 18th century.", wiki: "Elfreth's_Alley"}
+- {id: arch-street-meeting, name: Arch Street Friends Meeting House, osm: w298694561, turn: 10, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1805, now, whole]], built: "1803 to 1805, and 1810 to 1811",
+   text: "The large, plain meeting house of the Quakers, on ground that William Penn gave them for burials in 1701.", wiki: "Arch_Street_Friends_Meeting_House"}
+- {id: free-quaker, name: Free Quaker Meetinghouse, osm: w87325392, turn: 190, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1783, now, whole]], built: "1783, moved back a little in 1961",
+   text: "The house of the Quakers who were put out of their meetings because they fought in the War of Independence.", wiki: "Free_Quaker_Meetinghouse"}
+- {id: first-mint, name: First Mint, at: [39.9522, -75.1517], turn: 280, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 11, depth: 11, height: 10, style: brick, roof: hip}, phases: [[1792, 1911, whole]], built: "1792",
+   text: "The government of the United States put up its first building of all here, and struck its first coins.", wiki: "Philadelphia_Mint"}
+- {id: first-bank, name: First Bank of the United States, osm: w261314258, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 28, depth: 24, height: 14, columns: 6, porch: [22, 5], colour: marble, roof: flat}, phases: [[1797, now, whole]], built: "1795 to 1797",
+   text: "Alexander Hamilton's bank for the whole country. Its charter ran out in 1811, and Stephen Girard opened his own bank in the house.", wiki: "First_Bank_of_the_United_States"}
+- {id: second-bank, name: Second Bank of the United States, osm: w261314260, turn: 10, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 26, depth: 47, step: 1.5, column: 9, front: 8, side: 2, order: doric, stone: marble}, phases: [[1824, now, whole]], built: "1818 to 1824, by William Strickland",
+   text: "A bank after the Parthenon in Athens, which started a fashion for Greek fronts in the whole country. President Andrew Jackson broke the bank in the 1830s. It holds portraits today.", wiki: "Second_Bank_of_the_United_States"}
+- {id: merchants-exchange, name: "Merchants' Exchange", osm: w332786629, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: marble, roof: lead, domes: [{at: [8, 0], diameter: 8, top: 34, lantern: 6, rise: 3, surface: stone}]}, phases: [[1834, now, whole]], built: "1832 to 1834, by William Strickland",
+   text: "Merchants met here to trade shares and cargoes. Its lantern follows a small monument of ancient Athens.", wiki: "Merchants'_Exchange_Building_(Philadelphia)"}
+- {id: custom-house, name: U.S. Custom House, osm: w332786626, turn: 10, rank: 4, evidence: standing,
+   shape: {kind: setback, width: 50, depth: 55, height: 40, tiers: [[50, 55, 40], [26, 26, 78]], crown: none, face: limestone}, phases: [[1934, now, whole]], built: "1932 to 1934", text: "A tower with a lantern above the old streets, from the years of the Depression.", wiki: "Independence_National_Historical_Park"}
+- {id: walnut-street-prison, name: Walnut Street Prison, at: [39.9474, -75.1518], turn: 10, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 56, depth: 60, height: 12, courts: 1, wing: 10, colour: travertine}, phases: [[1776, 1838, whole]], built: "1773 to 1776, by Robert Smith",
+   text: "In 1790 it got a house of single cells, one of the first in the world. Jean-Pierre Blanchard rose from its yard in 1793, in the first balloon flight in America.", wiki: "Walnut_Street_Prison"}
+- {id: constitution-center, name: National Constitution Center, osm: w40083914, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat}, phases: [[2003, now, whole]], built: "2000 to 2003", text: "A museum of the Constitution at the far end of the Mall from the hall where it was written.", wiki: "National_Constitution_Center"}
+- {id: revolution-museum, name: Museum of the American Revolution, osm: w705309586, turn: 10, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: flat}, phases: [[2017, now, whole]], built: "2014 to 2017, by Robert Stern", text: "It keeps the tent in which Washington slept during the war.", wiki: "Museum_of_the_American_Revolution"}
+- {id: weitzman-museum, name: Weitzman National Museum of American Jewish History, osm: w333012771, turn: 280, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[2010, now, whole]], built: "2010", text: "Glass and terracotta on the edge of the Mall. The museum began in 1976 with Mikveh Israel, the oldest Jewish congregation of the city.", wiki: "Weitzman_National_Museum_of_American_Jewish_History"}
+- {id: mint, name: United States Mint, osm: w261315533, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: flat}, phases: [[1969, now, whole]], built: "1969", text: "The city's fourth mint, two blocks from the first.", wiki: "Philadelphia_Mint"}
+
+# Society Hill and Southwark
+- {id: st-peters, name: "St. Peter's Church", at: [39.9433, -75.1473], turn: 280, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 27, height: 13, side: 8, top: 64, tip: spire, brick: true},
+   phases: [[1761, 1842, whole, {kind: hall, width: 18, depth: 27, height: 13, face: brick}], [1842, now, whole]], built: "1758 to 1761, by Robert Smith, its steeple 1842",
+   text: "Christ Church had no room left for the families of Society Hill, so they built their own. Chiefs of several Native nations who died in the city in 1793 lie in its yard.", wiki: "St._Peter's_Church,_Philadelphia"}
+- {id: old-pine, name: Old Pine Street Church, osm: w264901992, turn: 10, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 19, depth: 28, height: 14, columns: 8, porch: [19, 4], colour: ochre}, phases: [[1768, 1857, whole, {kind: hall, width: 19, depth: 28, height: 11, face: brick}], [1857, now, whole]], built: "1768, its columns from the 19th century",
+   text: "The last Presbyterian church in the city from before the Revolution. People called it the Church of the Patriots, for John Adams and others of its members.", wiki: "Old_Pine_Street_Church"}
+- {id: old-st-josephs, name: "Old St. Joseph's Church", osm: w338216569, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1733, 1838, whole, {kind: block, width: 9, depth: 14, height: 8, style: brick, roof: hip}], [1839, now, whole]], built: "1733, the church of today 1839",
+   text: "A Catholic chapel hidden in an alley. Penn's colony was one of the few places in the British world where Mass could be said openly.", wiki: "Old_St._Joseph's_Church"}
+- {id: st-georges, name: "St. George's Church", osm: w338426286, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1763, now, whole]], built: "1763",
+   text: "A Methodist church. Its Black members, led by Richard Allen and Absalom Jones, walked out in 1787, when ushers tried to drag Jones to a separate seat.", wiki: "St._George's_United_Methodist_Church_(Philadelphia)"}
+- {id: mother-bethel, name: Mother Bethel, osm: w338920265, turn: 280, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead, towers: [{at: [-9, 12], side: 7, height: 30}]},
+   phases: [[1794, 1805, whole, {kind: block, width: 10, depth: 12, height: 6, style: brick, roof: hip}], [1805, 1841, whole, {kind: block, width: 14, depth: 18, height: 9, style: brick, roof: hip}], [1841, 1889, whole, {kind: hall, width: 18, depth: 24, height: 12, face: brick}], [1890, now, whole]], built: "founded 1794, the church of today 1890",
+   text: "Richard Allen, who had bought himself out of slavery, opened this church for Black Methodists in 1794. It is the mother of the African Methodist Episcopal Church. No other land in the country has belonged to African Americans for so long without a break.", wiki: "Mother_Bethel_A.M.E._Church"}
+- {id: st-thomas, name: "African Church of St. Thomas", at: [39.9469, -75.1497], turn: 280, rank: 2, evidence: inferred,
+   shape: {kind: hall, width: 13, depth: 18, height: 10, face: brick}, phases: [[1794, 1887, whole]], built: "1794",
+   text: "The church of Absalom Jones, the first Black priest of the Episcopal Church. It grew out of the Free African Society of 1787, whose members helped each other in illness and need. The size drawn is an estimate.", wiki: "African_Episcopal_Church_of_St._Thomas"}
+- {id: head-house, name: Head House, osm: w222864957, turn: 10, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 3, height: 15}]}, phases: [[1804, now, whole]], built: "1804",
+   text: "A firehouse at the head of the market, with a bell on its roof.", wiki: "Head_House_Square"}
+- {id: new-market, name: New Market, osm: w806198394, turn: 10, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick, roof: tiles}, phases: [[1745, now, whole]], built: "1745", text: "The market of Society Hill, a long open shed on brick pillars in the middle of Second Street.", wiki: "Head_House_Square"}
+- {id: powel-house, name: Powel House, osm: w354970510, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1765, now, whole]], built: "1765", text: "The house of Samuel and Elizabeth Powel, who had the Washingtons, Adams and Lafayette to dinner.", wiki: "Powel_House"}
+- {id: physick-house, name: Physick House, at: [39.9443, -75.1489], turn: 280, rank: 5, evidence: standing,
+   shape: {kind: block, width: 16, depth: 14, height: 12, style: brick, roof: hip}, phases: [[1786, now, whole]], built: "1786", text: "The home of Philip Syng Physick, a famous surgeon. It stands alone in its garden, as few houses in the city did.", wiki: "Physick_House"}
+- {id: gloria-dei, name: Gloria Dei, osm: w352696202, turn: 280, rank: 1, evidence: standing, earlier: ["Swedes' Church", 1845],
+   shape: {kind: steeple, width: 11, depth: 23, height: 9, side: 5, top: 22, tip: spire, brick: true}, phases: [[1700, now, whole]], built: "1698 to 1700",
+   text: "The church of the Swedes at Wicaco, who were here before Penn, and the oldest church in Pennsylvania. The congregation had met in a log blockhouse here since 1677.", wiki: "Gloria_Dei_(Old_Swedes')_Church"}
+- {id: southwark-theatre, name: Southwark Theatre, at: [39.9416, -75.1493], turn: 10, rank: 4, evidence: inferred,
+   shape: {kind: hall, width: 15, depth: 29, height: 11, face: brick}, phases: [[1766, 1913, whole]], built: "1766",
+   text: "The first theatre built to last in the colonies. It stood just outside the city. After a fire in 1821 it held hay and a distillery.", wiki: "Southwark_Theatre"}
+- {id: shot-tower, name: Sparks Shot Tower, at: [39.93475, -75.14626], turn: 10, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 9, height: 43, cap: none, stone: red}, phases: [[1808, now, whole]], built: "1808",
+   text: "Molten lead fell down the inside and set into round shot. One of the founders was a Quaker, who left when it began to make shot for war.", wiki: "Sparks_Shot_Tower"}
+- {id: southwark-navy-yard, name: Navy Yard, at: [39.9332, -75.1447], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 90, depth: 100, height: 26, count: 2}, phases: [[1822, 1876, whole]], built: "the yard 1801, its sheds an estimate",
+   text: "The first navy yard of the city, at the foot of Federal Street. Two great sheds are drawn over its slips, as an estimate. The Navy built its new yard on League Island from 1871.", wiki: "Philadelphia_Naval_Shipyard"}
+- {id: society-hill-tower-1, name: Society Hill Towers, osm: w194835183, turn: 10, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 92, wall: concrete, roof: flat}, phases: [[1964, now, whole]], built: "1964, by I. M. Pei", text: "Three towers of flats on the ground of the old food market at Dock Street. Around them the city sold old houses to people who promised to restore them.", wiki: "Society_Hill_Towers"}
+- {id: society-hill-tower-2, name: Society Hill Towers, osm: w194835182, turn: 10, rank: 6, evidence: standing, shape: {kind: outline, height: 92, wall: concrete, roof: flat}, phases: [[1964, now, whole]], built: "1964, by I. M. Pei", text: "The second of the three towers.", wiki: "Society_Hill_Towers"}
+- {id: society-hill-tower-3, name: Society Hill Towers, osm: w194835184, turn: 10, rank: 6, evidence: standing, shape: {kind: outline, height: 92, wall: concrete, roof: flat}, phases: [[1964, now, whole]], built: "1964, by I. M. Pei", text: "The third of the three towers.", wiki: "Society_Hill_Towers"}
+- {id: penn-mutual, name: Penn Mutual Tower, osm: w333831467, turn: 10, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 114, wall: glass, roof: flat}, phases: [[1975, now, whole]], built: "1971 to 1975, by Mitchell/Giurgola", text: "Offices of an insurance company, behind the marble front of an older building, which John Haviland drew in 1838 in the Egyptian style.", wiki: "Penn_Mutual_Life_Insurance_Company"}
+
+# Hospitals, almshouses and prisons
+- {id: pennsylvania-hospital, name: Pennsylvania Hospital, osm: w334745635, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 12, top: 26, lantern: 3, rise: 4, surface: lead}]},
+   phases: [[1756, 1804, whole, {kind: block, width: 40, depth: 14, height: 12, style: brick, roof: hip}], [1804, now, whole]], built: "from 1755 to 1804",
+   text: "The first hospital of the colonies, which Benjamin Franklin and Thomas Bond founded in 1751 for the sick poor. The wings and the middle came later.", wiki: "Pennsylvania_Hospital"}
+- {id: almshouse, name: Almshouse, at: [39.9443, -75.1476], turn: 10, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 70, depth: 40, height: 9, courts: 1, wing: 8, colour: brick}, phases: [[1732, 1767, whole]], built: "1731 to 1732", text: "The city's first house for the poor and the sick.", wiki: "Blockley_Almshouse"}
+- {id: bettering-house, name: Bettering House, at: [39.9456, -75.1587], turn: 10, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 125, depth: 80, height: 13, courts: 1, wing: 12, colour: brick}, phases: [[1767, 1835, whole]], built: "1767", text: "The second almshouse, far out in the fields when it was built. Poor people had to work here for their keep.", wiki: "Blockley_Almshouse"}
+- {id: blockley, name: Blockley Almshouse, at: [39.9478, -75.1945], turn: 100, rank: 3, evidence: inferred, earlier: [Blockley Almshouse, 1919],
+   shape: {kind: palace, width: 210, depth: 150, height: 15, courts: 1, wing: 16, colour: plaster}, phases: [[1834, 1959, whole]], built: "1830 to 1834", text: "Four great buildings around a court for the city's poor, its sick and its mentally ill. It became the Philadelphia General Hospital, which closed in 1977.", wiki: "Blockley_Almshouse"}
+- {id: eastern-state, name: Eastern State Penitentiary, osm: r19277077, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles, towers: [{at: [0, 0], side: 9, height: 20}]}, phases: [[1829, 1971, whole], [1971, now, whole]], built: "1822 to 1836, by John Haviland",
+   text: "Rows of cells spread from the middle like the spokes of a wheel, behind a wall like a castle's. Prisoners lived alone in silence, which was meant to make them repent. Charles Dickens came to see it. It closed in 1971 and stands half in ruins as a museum.", wiki: "Eastern_State_Penitentiary"}
+- {id: moyamensing-prison, name: Moyamensing Prison, at: [39.93194, -75.16119], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: fort, towers: [[39.93239, -75.16049, 9, 20], [39.93147, -75.16063, 9, 20], [39.93158, -75.16189, 7, 10], [39.93250, -75.16175, 7, 10]], wall: 9, square: true}, phases: [[1835, 1967, whole]], built: "1832 to 1835, by Thomas U. Walter", text: "The county's prison, with a front like a castle of the Middle Ages.", wiki: "Moyamensing_Prison"}
+- {id: naval-asylum, name: Naval Asylum, osm: w797141429, turn: 100, rank: 3, evidence: standing, earlier: [Naval Asylum, 1889],
+   shape: {kind: outline, height: 15, wall: marble, roof: lead}, phases: [[1833, now, whole]], built: "1827 to 1833, by William Strickland", text: "A home for old sailors. The Navy trained its midshipmen here too, before the academy at Annapolis opened in 1845.", wiki: "Philadelphia_Naval_Asylum"}
+- {id: schuylkill-arsenal, name: Schuylkill Arsenal, at: [39.9385, -75.1925], turn: 190, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 110, depth: 80, height: 12, courts: 1, wing: 13, colour: brick}, phases: [[1800, 1958, whole]], built: "1800", text: "Lewis and Clark drew the stores for their journey to the Pacific from this arsenal. Later it made clothing and flags for the Army. Its last year here is an estimate.", wiki: "Schuylkill_Arsenal"}
+
+# Water, mills, works and yards
+- {id: centre-square-works, name: Centre Square Water Works, at: [39.9525, -75.1639], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: domed, width: 18, depth: 18, height: 9, porticos: 2, dome: {diameter: 14, top: 18, surface: lead}, colour: white}, phases: [[1801, 1829, whole]], built: "1799 to 1801, by Benjamin Latrobe",
+   text: "People thought that foul water caused the yellow fever, so the city pumped clean water from the Schuylkill by steam. This round pump house stood where City Hall is.", wiki: "Fairmount_Water_Works"}
+- {id: fairmount-works, name: Fairmount Water Works, osm: w865740088, turn: 232, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 7, wall: marble, roof: flat}, phases: [[1815, 1822, whole, {kind: block, width: 40, depth: 15, height: 9, style: plaster}], [1822, now, whole]], built: "1812 to 1822, by Frederick Graff",
+   text: "Water wheels behind a row of small temples lifted the river into a basin on top of the hill. Visitors from all over the world came to look at it. It stopped in 1909.", wiki: "Fairmount_Water_Works"}
+- {id: baldwin, name: Baldwin Locomotive Works, at: [39.9618, -75.1630], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: sheds, width: 120, depth: 130, height: 20, count: 5}, phases: [[1865, 1928, whole]], built: "from the 1830s, larger until 1906",
+   text: "The largest maker of locomotives in the world, in the middle of the city. It filled eight blocks around Broad and Spring Garden Streets, until it moved to Eddystone in 1928.", wiki: "Baldwin_Locomotive_Works"}
+- {id: cramp, name: "Cramp's Shipyard", at: [39.9752, -75.1165], turn: 140, rank: 1, evidence: inferred,
+   shape: {kind: sheds, width: 160, depth: 170, height: 24, count: 4}, phases: [[1872, 1947, whole]], built: "founded 1830, here from the middle of the 19th century",
+   text: "William Cramp's yard built warships and liners of iron and steel. It closed in 1927, opened again for the Second World War and shut for good in 1947.", wiki: "William_Cramp_%26_Sons"}
+- {id: stetson, name: Stetson Hat Factory, at: [39.9762, -75.1400], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 150, depth: 170, height: 24, count: 6}, phases: [[1885, 1978, whole]], built: "founded 1865", text: "John B. Stetson's hats for cowboys came from here. The works had their own hospital and Sunday school.", wiki: "John_B._Stetson_Company"}
+- {id: dobson, name: Dobson Mills, osm: w60928838, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: flat}, phases: [[1880, now, whole]], built: "1858 to 1928", text: "The Dobsons made blankets, coats and carpets here.", wiki: "Dobson_Mills"}
+- {id: midvale, name: Midvale Steel Works, at: [40.0125, -75.1610], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 260, depth: 320, height: 20, count: 8}, phases: [[1885, 1976, whole]], built: "from 1867", text: "Steel for guns, rails and ships. Frederick Winslow Taylor timed the workers here in the 1880s and made a science of management out of it.", wiki: "Midvale_Steel"}
+- {id: disston, name: Disston Saw Works, at: [40.0205, -75.0410], turn: 130, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 200, depth: 300, height: 14, count: 7}, phases: [[1880, 1985, whole]], built: "in Tacony from 1872", text: "Henry Disston's saws were sold in the whole country. He helped his workers to buy houses in Tacony.", wiki: "Disston_Saw_Works"}
+- {id: frankford-arsenal, name: Frankford Arsenal, at: [40.0080, -75.0660], turn: 130, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 220, depth: 160, height: 12, courts: 2, wing: 16, colour: brick}, phases: [[1830, now, whole]], built: "from 1816", text: "The Army made cartridges here for every war until 1977.", wiki: "Frankford_Arsenal"}
+- {id: hog-island, name: Hog Island Shipyard, at: [39.86482, -75.23547], turn: 151, rank: 1, evidence: inferred,
+   shape: {kind: sheds, width: 640, depth: 70, height: 12, count: 16}, phases: [[1918, 1921, whole]], built: "1917 to 1918",
+   text: "The largest shipyard of its time, with fifty slipways in a row, put up in a hurry for the First World War. The airport lies on its site.", wiki: "Hog_Island,_Philadelphia"}
+- {id: delaware-station, name: Delaware Station, osm: w705316962, turn: 140, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, roof: flat}, phases: [[1920, 2004, whole, {kind: power, width: 75, depth: 90, height: 38, top: 80, chimneys: [[-24, 0], [-8, 0], [8, 0], [24, 0]]}], [2004, now, whole]], built: "1917 to 1923, by John T. Windrim", text: "A power station of the Philadelphia Electric Company, with the front of a Roman hall, in concrete.", wiki: "Delaware_Generating_Station"}
+- {id: victor, name: Nipper Building, osm: r4713434, turn: 280, rank: 3, evidence: standing, earlier: [Victor Talking Machine Company, 1929],
+   shape: {kind: setback, width: 70, depth: 30, height: 28, tiers: [[70, 30, 28], [11, 11, 55]], crown: none, face: brick}, phases: [[1916, now, whole]], built: "1909 to 1916", text: "The Victor company made its record players here. Nipper the dog listens to his master's voice in the windows of the tower.", wiki: "Nipper_Building"}
+
+# The 19th century
+- {id: walnut-theatre, name: Walnut Street Theatre, osm: w339752636, turn: 190, rank: 3, evidence: standing, earlier: [New Circus, 1811],
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat}, phases: [[1809, 1820, whole, {kind: domed, width: 28, depth: 45, height: 13, dome: {diameter: 22, top: 26, surface: lead}, colour: white}], [1820, now, whole]], built: "1809", text: "It opened as a circus with horses and is the oldest theatre in the country.", wiki: "Walnut_Street_Theatre"}
+- {id: chestnut-theatre, name: Chestnut Street Theatre, at: [39.9495, -75.1512], turn: 190, rank: 4, evidence: inferred,
+   shape: {kind: hall, width: 27, depth: 40, height: 15, face: columns}, phases: [[1793, 1820, whole], [1822, 1855, whole]], built: "1793, and again in 1822", text: "The theatre of the capital, across the street from Congress Hall.", wiki: "Chestnut_Street_Theatre"}
+- {id: musical-fund, name: Musical Fund Hall, osm: w333831639, turn: 10, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: lead}, phases: [[1824, now, whole]], built: "1824, by William Strickland", text: "A concert hall for musicians in need. The new Republican Party chose its first candidate for president here in 1856.", wiki: "Musical_Fund_Hall"}
+- {id: pennsylvania-hall, name: Pennsylvania Hall, at: [39.95430, -75.14979], turn: 280, rank: 1, evidence: inferred,
+   shape: {kind: block, width: 19, depth: 30, height: 13, style: brick, roof: hip}, phases: [[1838, 1839, ruin]], built: "1837 to 1838",
+   text: "Opponents of slavery built this hall because nobody would rent them one. A mob burned it down four days after it opened in May 1838, while the police stood by and the fire companies saved only the houses beside it.", wiki: "Pennsylvania_Hall_(Philadelphia)"}
+- {id: founders-hall, name: "Founder's Hall", osm: w49891387, turn: 190, rank: 2, evidence: standing, earlier: [Girard College, 1900],
+   shape: {kind: greek, width: 49, depth: 66, step: 3, column: 17, front: 8, side: 11, order: corinthian, stone: marble, inside: [34, 48, 18]}, phases: [[1847, now, whole]], built: "1833 to 1847, by Thomas U. Walter",
+   text: "Stephen Girard, the richest man in the country, left his money for a school for poor white orphan boys. Black Philadelphians marched around its wall for months in 1965, and the first Black boys came in 1968.", wiki: "Founder's_Hall,_Girard_College"}
+- {id: laurel-hill, name: Laurel Hill Cemetery, osm: w494289213, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: flat}, phases: [[1836, now, whole]], built: "1836, by John Notman", text: "A cemetery like a park above the Schuylkill, the second of its kind in the country. This is its gate.", wiki: "Laurel_Hill_Cemetery"}
+- {id: cathedral, name: Cathedral of Saints Peter and Paul, osm: w252221811, turn: 280, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead, domes: [{at: [0, -14], diameter: 22, top: 64, lantern: 6, rise: 12, surface: lead}]}, phases: [[1864, now, whole]], built: "1846 to 1864",
+   text: "The first windows were set high up, by the story because stones would fly. Mobs had burned Catholic churches in the city two years before the building began.", wiki: "Cathedral_Basilica_of_Saints_Peter_and_Paul_(Philadelphia)"}
+- {id: st-augustine, name: "St. Augustine's Church", osm: w338426346, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: lead, towers: [{at: [0, 20], side: 8, height: 38}]}, phases: [[1801, 1844, whole, {kind: hall, width: 19, depth: 38, height: 14, face: brick}], [1844, 1847, ruin, {kind: hall, width: 19, depth: 38, height: 14, face: brick}], [1848, now, whole]], built: "1801, and again from 1847 to 1848", text: "A mob that hated Irish Catholics burned the first church on 8 May 1844. The city paid part of the new one.", wiki: "St._Augustine_Church_(Philadelphia)"}
+- {id: academy-music, name: Academy of Music, osm: w320330814, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: brick, roof: lead}, phases: [[1857, now, whole]], built: "1855 to 1857, by Napoleon LeBrun and Gustavus Runge", text: "The oldest opera house in the country that is still used as one.", wiki: "Academy_of_Music_(Philadelphia)"}
+- {id: union-league, name: Union League, osm: w334239472, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead}, phases: [[1865, now, whole]], built: "1865", text: "A club of men who backed Lincoln and the Union. It took its first Black members in 1972.", wiki: "Union_League_of_Philadelphia"}
+- {id: masonic-temple, name: Masonic Temple, osm: w309294828, turn: 280, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 29, wall: travertine, roof: lead, towers: [{at: [-14, 32], side: 11, height: 76}]}, phases: [[1873, now, whole]], built: "1868 to 1873, by James Windrim", text: "The lodge of the Freemasons, built like a great Norman church of the Middle Ages.", wiki: "Masonic_Temple_(Philadelphia,_Pennsylvania)"}
+- {id: pafa, name: Pennsylvania Academy of the Fine Arts, osm: w333931830, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 21, wall: brick, roof: lead}, phases: [[1876, now, whole]], built: "1871 to 1876, by Frank Furness and George Hewitt", text: "The country's first school and museum of art, in a building of many colours that opened for the Centennial.", wiki: "Pennsylvania_Academy_of_the_Fine_Arts"}
+- {id: city-hall, name: City Hall, osm: r4720912, turn: 10, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 33, wall: marble, roof: lead, towers: [{at: [0, 58], side: 27, height: 103}, {at: [0, 58], side: 18, height: 129, flat: true}, {at: [0, 58], side: 11, height: 155, flat: true}, {at: [0, 58], side: 3.5, height: 167, flat: true}, {at: [0, -58], side: 20, height: 45}, {at: [58, 0], side: 20, height: 45}, {at: [-58, 0], side: 20, height: 45}]},
+   phases: [[1877, 1894, whole, {kind: outline, height: 33, wall: marble, roof: lead, towers: [{at: [0, 58], side: 27, height: 60, flat: true}]}], [1894, now, whole]], built: "1871 to 1901, by John McArthur Jr.",
+   text: "It was meant to be the tallest building in the world, but took thirty years, and others were taller by then. The statue of William Penn stands on top at 167 metres. Until 1987 nobody built higher than his hat.", wiki: "Philadelphia_City_Hall"}
+- {id: broad-street-station, name: Broad Street Station, at: [39.9534, -75.1658], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: setback, width: 93, depth: 60, height: 40, tiers: [[93, 60, 40], [14, 14, 70], [10, 10, 74], [5, 5, 78]], crown: none, face: terracotta}, phases: [[1881, 1893, whole, {kind: setback, width: 59, depth: 37, height: 25, tiers: [[59, 37, 25], [11, 11, 55], [8, 8, 59], [4, 4, 63]], crown: none, face: brick}], [1893, 1953, whole]], built: "1881, larger from 1892 to 1893 by Frank Furness",
+   text: "The main station of the Pennsylvania Railroad, across from City Hall. Its trains came in on a wall of stone and brick that cut the west of the town in two.", wiki: "Broad_Street_Station_(Philadelphia)"}
+- {id: broad-street-shed, name: The shed of Broad Street Station, at: [39.9536, -75.1674], turn: 100, rank: 4, evidence: inferred,
+   shape: {kind: shed, width: 93, depth: 180, height: 44, spans: 1}, phases: [[1892, 1923, whole]], built: "1892", text: "One arch of 91 metres over the tracks, the widest station roof in the world. It burned in 1923.", wiki: "Broad_Street_Station_(Philadelphia)"}
+- {id: reading-terminal, name: Reading Terminal, osm: w335293079, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 46, wall: brick, roof: flat}, phases: [[1893, now, whole]], built: "1891 to 1893, by Francis Kimball", text: "The station of the Reading Railroad. Trains stopped in 1984, and the market under the tracks is as busy as ever.", wiki: "Reading_Terminal"}
+- {id: reading-shed, name: Reading Terminal Train Shed, osm: w42784822, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 79, depth: 155, height: 29, spans: 1}, phases: [[1893, now, whole]], built: "1893", text: "The last great single arch over a station in the country. The convention centre uses it as a hall, with the market below.", wiki: "Reading_Terminal"}
+- {id: bourse, name: Philadelphia Bourse, osm: w286323263, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 38, wall: brick, roof: flat}, phases: [[1895, now, whole]], built: "1893 to 1895", text: "An exchange for shares, goods and shipping, around a tall hall with a glass roof.", wiki: "Independence_National_Historical_Park"}
+- {id: divine-lorraine, name: Divine Lorraine Hotel, osm: w435981433, turn: 280, rank: 3, evidence: standing, earlier: [Lorraine Apartments, 1948],
+   shape: {kind: outline, height: 40, wall: brick, roof: flat}, phases: [[1894, now, whole]], built: "1892 to 1894, by Willis G. Hale", text: "Flats for the rich. The preacher Father Divine bought it in 1948 and opened it as a hotel for people of all races.", wiki: "Divine_Lorraine_Hotel"}
+- {id: gesu, name: Church of the Gesú, osm: w337703605, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: brick, roof: lead, towers: [{at: [-17, 32], side: 7, height: 45}, {at: [17, 32], side: 7, height: 45}]}, phases: [[1888, now, whole]], built: "1879 to 1888", text: "The large church of the Jesuits in North Philadelphia.", wiki: "Church_of_the_Gesú_(Philadelphia)"}
+
+# The Centennial and Fairmount Park
+- {id: main-building, name: Main Exhibition Building, at: [39.9772, -75.2090], turn: 190, rank: 1, evidence: inferred,
+   shape: {kind: crystal, width: 573, depth: 141, height: 21}, phases: [[1876, 1881, whole]], built: "1875 to 1876",
+   text: "Glass, iron and wood over 573 metres, the largest building in the world by area in 1876. It was sold and taken down in 1881.", wiki: "Centennial_Exposition"}
+- {id: machinery-hall, name: Machinery Hall, at: [39.9782, -75.2165], turn: 190, rank: 1, evidence: inferred,
+   shape: {kind: crystal, width: 427, depth: 110, height: 21}, phases: [[1876, 1878, whole]], built: "1875 to 1876", text: "The Corliss steam engine in its middle drove every machine in the hall. A torch of the Statue of Liberty stood on the grounds nearby.", wiki: "Centennial_Exposition"}
+- {id: agricultural-hall, name: Agricultural Hall, at: [39.9862, -75.2105], turn: 200, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 165, depth: 250, height: 23, spans: 3}, phases: [[1876, 1877, whole]], built: "1875 to 1876", text: "Wood and glass, for farm machines, food and animals.", wiki: "Centennial_Exposition"}
+- {id: horticultural-hall, name: Horticultural Hall, at: [39.98290, -75.20880], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: crystal, width: 117, depth: 59, height: 22}, phases: [[1876, 1955, whole]], built: "1875 to 1876", text: "A palace of glass and coloured iron for palms and flowers. Hurricane Hazel damaged it in 1954, and it was taken down.", wiki: "Horticultural_Hall_(Philadelphia)"}
+- {id: womens-pavilion, name: "Women's Pavilion", at: [39.9816, -75.2130], turn: 190, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 59, depth: 59, height: 12, porticos: 0, dome: {diameter: 12, top: 27, surface: lead}, colour: white}, phases: [[1876, 1877, whole]], built: "1876", text: "Women raised the money for it and ran the machines in it. The fair's directors had left them without a place.", wiki: "Centennial_Exposition"}
+- {id: memorial-hall, name: Memorial Hall, osm: w49916202, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: marble, roof: lead, domes: [{at: [0, 0], diameter: 25, top: 46, lantern: 3, rise: 12, surface: lead}]}, phases: [[1876, now, whole]], built: "1875 to 1876, by Hermann Schwarzmann", text: "The art gallery of the fair, and the one large building of 1876 that still stands. It is a museum for children.", wiki: "Memorial_Hall_(Philadelphia)"}
+- {id: ohio-house, name: Ohio House, osm: w486980406, turn: 100, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: tiles}, phases: [[1876, now, whole]], built: "1876", text: "Ohio's house at the fair, built of sandstone from Ohio.", wiki: "Ohio_House_(Philadelphia)"}
+- {id: smith-arch, name: Smith Memorial Arch, at: [39.97770, -75.20640], turn: 190, rank: 5, evidence: standing,
+   shape: {kind: gate, width: 42, depth: 9, height: 15, tower: 6}, phases: [[1912, now, whole]], built: "1897 to 1912", text: "Two tall columns and two curved walls with statues of men of the Civil War.", wiki: "Smith_Memorial_Arch"}
+- {id: zoo, name: Philadelphia Zoo, at: [39.97360, -75.19620], turn: 100, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 26, depth: 7, height: 9, tower: 6}, phases: [[1874, now, whole]], built: "opened 1874", text: "The first zoo of the United States. The city had wanted it since 1859, but the Civil War came first. It opened with 1,000 animals.", wiki: "Philadelphia_Zoo"}
+- {id: boathouse-row, name: Boathouse Row, osm: w60945611, turn: 220, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1873, now, whole]], built: "from about 1860", text: "The houses of the rowing clubs, on the still water behind the dam at Fairmount.", wiki: "Boathouse_Row"}
+- {id: lemon-hill, name: Lemon Hill, osm: w222122351, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: lead}, phases: [[1800, now, whole]], built: "1799 to 1800", text: "Henry Pratt's country house above the river. It is named after the lemon trees in its glasshouses.", wiki: "Lemon_Hill"}
+- {id: mount-pleasant, name: Mount Pleasant, osm: w356323017, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1762, now, whole]], built: "1761 to 1762", text: "The house of the privateer John Macpherson. Benedict Arnold bought it in 1779, but never lived in it.", wiki: "Mount_Pleasant_(Philadelphia)"}
+- {id: belmont, name: Belmont Mansion, osm: w763520932, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: lead}, phases: [[1745, now, whole]], built: "about 1745", text: "The house of the Peters family. Since 2007 it has held a museum of the Underground Railroad, the secret routes on which people fled from slavery.", wiki: "Belmont_Mansion_(Philadelphia)"}
+- {id: laurel-hill-mansion, name: Laurel Hill Mansion, osm: w377438263, turn: 280, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles}, phases: [[1767, now, whole]], built: "about 1767", text: "One of the country houses on the bluffs above the Schuylkill, also called the Randolph Mansion.", wiki: "Laurel_Hill_Mansion"}
+- {id: woodlands, name: The Woodlands, at: [39.94660, -75.20270], turn: 190, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 34, depth: 20, height: 13, columns: 6, porch: [14, 5], colour: ochre}, phases: [[1770, 1788, whole, {kind: portico, width: 18, depth: 14, height: 11, columns: 6, porch: [14, 5], colour: ochre}], [1788, now, whole]], built: "1770, larger from 1786 to 1788", text: "William Hamilton's country house, with one of the best gardens in America. The grounds became a cemetery in 1840.", wiki: "Woodlands_Cemetery"}
+- {id: bartram, name: "Bartram's Garden", at: [39.93200, -75.21280], turn: 280, rank: 2, evidence: standing,
+   shape: {kind: block, width: 14, depth: 11, height: 9, style: plaster, roof: hip}, phases: [[1731, now, whole]], built: "from 1728", text: "John Bartram, a farmer, collected plants from all the colonies and sent their seeds to Europe. It is the oldest botanic garden in the country.", wiki: "Bartram's_Garden"}
+
+# Germantown and the north
+- {id: cliveden, name: Cliveden, osm: w769183304, turn: 235, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: tiles}, phases: [[1767, now, whole]], built: "1763 to 1767", text: "The stone house of Benjamin Chew. British soldiers held it against Washington's army in the Battle of Germantown on 4 October 1777. Chew held people in slavery, and Richard Allen of Mother Bethel was born to one such family.", wiki: "Cliveden_(Benjamin_Chew_House)"}
+- {id: germantown-white-house, name: Germantown White House, osm: w769419313, turn: 235, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1773, now, whole]], built: "1772 to 1773", text: "President Washington stayed here in November 1793, away from the yellow fever, and again in September and October 1794.", wiki: "Germantown_White_House"}
+- {id: grumblethorpe, name: Grumblethorpe, osm: w774690732, turn: 235, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1744, now, whole]], built: "1744", text: "The summer house of the merchant John Wister.", wiki: "Grumblethorpe"}
+- {id: stenton, name: Stenton, osm: w769762028, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1730, now, whole]], built: "1723 to 1730", text: "The country house of James Logan, William Penn's secretary. Logan traded in furs and land, and held people in slavery.", wiki: "James_Logan_(statesman)"}
+- {id: rittenhouse-homestead, name: Rittenhouse Homestead, osm: w766332777, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: tiles}, phases: [[1707, now, whole]], built: "about 1707, the mill from 1690", text: "William Rittenhouse and his family made paper by this creek from 1690, in the first paper mill of the English colonies.", wiki: "Rittenhouse_Town"}
+- {id: shibe-park, name: Shibe Park, at: [39.99610, -75.16500], turn: 190, rank: 2, evidence: inferred,
+   shape: {kind: stadium, length: 175, width: 160, height: 20, field: [125, 115]}, phases: [[1909, 1976, whole]], built: "1908 to 1909", text: "The first baseball ground of steel and concrete, home of the Athletics and later the Phillies.", wiki: "Shibe_Park"}
+- {id: baker-bowl, name: Baker Bowl, at: [39.99310, -75.15580], turn: 190, rank: 3, evidence: inferred,
+   shape: {kind: stadium, length: 160, width: 130, height: 14, field: [125, 100]}, phases: [[1895, 1950, whole]], built: "1887, and again in 1895 after a fire", text: "The Phillies played here until 1938. Its right field wall was very close and very high.", wiki: "Baker_Bowl"}
+- {id: uptown, name: Uptown Theater, osm: w705855038, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: flat}, phases: [[1929, now, whole]], built: "1927 to 1929", text: "A cinema that became one of the great stages of Black music in the 1950s and 1960s.", wiki: "Uptown_Theater_(Philadelphia)"}
+- {id: met-opera, name: Metropolitan Opera House, osm: w335078446, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat}, phases: [[1908, now, whole]], built: "1908", text: "Oscar Hammerstein's opera house. It was a cinema, a sports hall and a church, and has been a concert hall again since 2018.", wiki: "Metropolitan_Opera_House_(Philadelphia)"}
+
+# Center City in the 20th and 21st centuries
+- {id: land-title, name: Land Title Building, osm: w334239534, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 72, wall: travertine, roof: flat}, phases: [[1898, now, whole]], built: "1898, by Daniel Burnham", text: "One of the first tall offices on a frame of steel in the city. The taller annex came in 1902.", wiki: "Land_Title_Building"}
+- {id: land-title-annex, name: Land Title Annex, osm: w333316175, turn: 100, rank: 6, evidence: standing,
+   shape: {kind: outline, height: 95, wall: travertine, roof: flat}, phases: [[1902, now, whole]], built: "1902, by Daniel Burnham", text: "The taller of the twin offices of the Land Title company.", wiki: "Land_Title_Building"}
+- {id: bellevue, name: Bellevue-Stratford Hotel, osm: w342277759, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 72, wall: brick, roof: lead}, phases: [[1904, now, whole]], built: "1902 to 1904", text: "The grand hotel of Broad Street. In 1976 an unknown illness killed guests at a meeting of the American Legion, and it got the name Legionnaires' disease.", wiki: "Bellevue-Stratford_Hotel"}
+- {id: wanamaker, name: Wanamaker Building, at: [39.9518, -75.1627], turn: 10, rank: 1, evidence: standing,
+   shape: {kind: block, width: 75, depth: 145, height: 71, style: plaster}, phases: [[1876, 1910, whole, {kind: hall, width: 75, depth: 145, height: 18, face: brick}], [1911, now, whole]], built: "1910 to 1911, by Daniel Burnham", text: "John Wanamaker opened his first store here in an old railway shed in 1876. The new store has a great court with an organ. Macy's closed the last store in it in 2025.", wiki: "Wanamaker_Building"}
+- {id: lit-brothers, name: Lit Brothers, at: [39.9514, -75.1528], turn: 190, rank: 4, evidence: standing,
+   shape: {kind: block, width: 118, depth: 50, height: 24, style: arches}, phases: [[1907, now, whole]], built: "1859 to 1918", text: "A row of store fronts with iron and marble faces, which grew into one department store.", wiki: "Lit_Brothers"}
+- {id: inquirer, name: Inquirer Building, osm: w706051842, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 45, depth: 90, height: 30, tiers: [[45, 90, 30], [30, 30, 86]], crown: dome, top: 104, face: limestone}, phases: [[1924, now, whole]], built: "1923 to 1924", text: "The white tower of the newspaper, with a clock and a golden dome. It is the city's police headquarters today.", wiki: "Inquirer_Building"}
+- {id: psfs, name: PSFS Building, osm: w42784724, turn: 10, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 40, depth: 60, height: 30, tiers: [[40, 60, 30], [24, 50, 150]], crown: mast, top: 242, face: limestone}, phases: [[1932, now, whole]], built: "1930 to 1932, by George Howe and William Lescaze", text: "A savings bank in the depth of the Depression, and one of the first modern towers of the country. It is a hotel now, and its red letters still shine at night.", wiki: "PSFS_Building"}
+- {id: one-south-broad, name: One South Broad, osm: w333204612, turn: 280, rank: 5, evidence: standing,
+   shape: {kind: setback, width: 45, depth: 35, height: 100, tiers: [[45, 35, 100], [28, 26, 130], [16, 16, 144]], crown: none, face: limestone}, phases: [[1932, now, whole]], built: "1932, by John Torrey Windrim", text: "It was built for Wanamaker's store for men.", wiki: "One_South_Broad"}
+- {id: suburban-station, name: Suburban Station, osm: w252387406, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 78, wall: travertine, roof: flat}, phases: [[1930, now, whole]], built: "1930", text: "Offices above an underground station for the electric trains to the suburbs.", wiki: "Suburban_Station"}
+- {id: thirtieth-street, name: 30th Street Station, osm: w32272623, turn: 100, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: marble, roof: flat}, phases: [[1933, now, whole]], built: "1927 to 1933, by Graham, Anderson, Probst and White", text: "The Pennsylvania Railroad's great station west of the river. A bronze angel lifts a dead soldier in its hall, for the workers of the railroad who died in the Second World War.", wiki: "30th_Street_Station"}
+- {id: art-museum, name: Philadelphia Museum of Art, osm: w28533972, turn: 118, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, roof: tiles}, phases: [[1928, now, whole]], built: "1919 to 1928, by Julian Abele, Horace Trumbauer and others", text: "Three Greek temples of golden stone on the hill where the reservoir was. Julian Abele, a leading designer, was one of the first Black architects of the country. Rocky ran up the steps in the film of 1976.", wiki: "Philadelphia_Museum_of_Art"}
+- {id: free-library, name: Free Library, osm: w32122450, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: flat}, phases: [[1927, now, whole]], built: "opened 1927", text: "The city's main library, after the palaces of the Place de la Concorde in Paris.", wiki: "Parkway_Central_Library"}
+- {id: family-court, name: Family Court, osm: w50171182, turn: 190, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: flat}, phases: [[1941, now, whole]], built: "about 1940", text: "The twin of the library beside it.", wiki: "Logan_Circle_(Philadelphia)"}
+- {id: franklin-institute, name: Franklin Institute, osm: w50189935, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat}, phases: [[1934, now, whole]], built: "1931 to 1934", text: "A museum of science where visitors may touch things. They can walk through a giant heart.", wiki: "Franklin_Institute"}
+- {id: rodin-museum, name: Rodin Museum, osm: w183625405, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: flat}, phases: [[1929, now, whole]], built: "1929, by Paul Cret and Jacques Gréber", text: "The largest collection of Rodin's works outside Paris, or one of the largest.", wiki: "Rodin_Museum"}
+- {id: barnes, name: Barnes Foundation, osm: w183620616, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: flat}, phases: [[2012, now, whole]], built: "2012", text: "Albert Barnes's paintings by Renoir, Cézanne and Matisse. He wanted them to stay in his house in Merion, and a court let them move.", wiki: "Barnes_Foundation"}
+- {id: municipal-services, name: Municipal Services Building, osm: w332974969, turn: 190, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 81, wall: concrete, roof: flat}, phases: [[1963, now, whole]], built: "in the 1960s", text: "Offices of the city beside City Hall, on the edge of Penn Center.", wiki: "Penn_Center,_Philadelphia"}
+- {id: centre-square, name: Centre Square, osm: w332801479, turn: 100, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 127, wall: concrete, roof: flat}, phases: [[1973, now, whole]], built: "1973", text: "Two towers of offices, with Claes Oldenburg's giant Clothespin in front.", wiki: "Centre_Square_(building)"}
+- {id: centre-square-west, name: Centre Square West, osm: w332801470, turn: 100, rank: 6, evidence: standing,
+   shape: {kind: outline, height: 149, wall: concrete, roof: flat}, phases: [[1973, now, whole]], built: "1973", text: "The taller of the two towers.", wiki: "Centre_Square_(building)"}
+- {id: one-liberty, name: One Liberty Place, osm: w42784982, turn: 10, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 48, depth: 48, height: 200, tiers: [[48, 48, 200], [38, 38, 222]], crown: needle, top: 288, face: glass}, phases: [[1987, now, whole]], built: "1985 to 1987, by Helmut Jahn", text: "The first building higher than William Penn's hat on City Hall. An old agreement had kept the city low. When its teams stopped winning, people spoke of the curse of Billy Penn.", wiki: "One_Liberty_Place"}
+- {id: two-liberty, name: Two Liberty Place, osm: w42785013, turn: 10, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 40, depth: 40, height: 200, tiers: [[40, 40, 200], [32, 32, 218], [22, 22, 232], [12, 12, 243]], crown: needle, top: 258, face: glass}, phases: [[1990, now, whole]], built: "1988 to 1990, by Helmut Jahn", text: "The shorter twin of One Liberty Place.", wiki: "Two_Liberty_Place"}
+- {id: bny-mellon, name: BNY Mellon Center, osm: w42785094, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: setback, width: 50, depth: 50, height: 215, tiers: [[50, 50, 213], [40, 40, 220], [29, 29, 227], [18, 18, 234], [7, 7, 241]], crown: none, face: granite}, phases: [[1990, now, whole]], built: "1990, by Kohn Pedersen Fox", text: "A tower with a pyramid of lattice on top.", wiki: "BNY_Mellon_Center_(Philadelphia)"}
+- {id: three-logan, name: Three Logan Square, osm: w42785098, turn: 10, rank: 4, evidence: standing, earlier: [Bell Atlantic Tower, 2010],
+   shape: {kind: setback, width: 48, depth: 48, height: 175, tiers: [[48, 48, 175], [40, 40, 205], [30, 30, 225]], crown: none, face: granite}, phases: [[1991, now, whole]], built: "1991", text: "A tower of red granite in steps. The law keeps buildings beside the Parkway low, so it stands back from it.", wiki: "Three_Logan_Square"}
+- {id: two-logan, name: Two Logan Square, osm: w252387418, turn: 10, rank: 6, evidence: standing,
+   shape: {kind: outline, height: 133, wall: concrete, roof: flat}, phases: [[1987, now, whole]], built: "1984 to 1987, by Kohn Pedersen Fox", text: "Offices with a lit clock at the roof.", wiki: "Two_Logan_Square"}
+- {id: blue-cross, name: G. Fred DiBona Jr. Building, osm: w42785172, turn: 190, rank: 5, evidence: standing,
+   shape: {kind: outline, height: 190, wall: glass, roof: flat}, phases: [[1990, now, whole]], built: "1988 to 1990", text: "Blue glass for a health insurer, the Blue Cross.", wiki: "IBX_Tower"}
+- {id: comcast-center, name: Comcast Center, osm: w42785026, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 297, wall: glass, roof: flat}, phases: [[2008, now, whole]], built: "2005 to 2008, by Robert Stern", text: "A plain needle of glass. Workers fixed a tiny figure of William Penn to its highest beam, to lift the curse that sports fans blamed on One Liberty Place.", wiki: "Comcast_Center"}
+- {id: comcast-technology, name: Comcast Technology Center, osm: w317178904, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 42, height: 200, tiers: [[60, 42, 200], [34, 30, 300]], crown: mast, top: 342, face: glass}, phases: [[2018, now, whole]], built: "2014 to 2018, by Norman Foster", text: "The tallest building between New York and Chicago when it opened, with a hotel at the top.", wiki: "Comcast_Technology_Center"}
+- {id: convention-center, name: Pennsylvania Convention Center, osm: w42784639, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: concrete, roof: flat}, phases: [[1993, now, whole]], built: "1993, larger in 2011", text: "Four blocks of halls. Houses of Chinatown on Arch Street came down for it.", wiki: "Pennsylvania_Convention_Center"}
+- {id: cira, name: Cira Centre, osm: w333367697, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 133, wall: glass, roof: flat}, phases: [[2005, now, whole]], built: "2004 to 2005, by César Pelli", text: "A silver tower on a deck over the railway, beside 30th Street Station.", wiki: "Cira_Centre"}
+- {id: fmc-tower, name: FMC Tower, osm: w748885496, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 223, wall: glass, roof: flat}, phases: [[2016, now, whole]], built: "2014 to 2016, by César Pelli", text: "Offices and flats across the Schuylkill from Center City.", wiki: "FMC_Tower"}
+
+# West Philadelphia
+- {id: college-hall, name: College Hall, osm: w51367353, turn: 10, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead}, phases: [[1873, now, whole]], built: "finished in 1873, by Thomas Webb Richards", text: "The university moved out here from Ninth Street. This was its first building here, of green stone.", wiki: "College_Hall_(University_of_Pennsylvania)"}
+- {id: fisher-library, name: Fisher Fine Arts Library, at: [39.95165, -75.19280], turn: 280, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 25, depth: 70, height: 22, apse: true, face: brick}, phases: [[1891, now, whole]], built: "1888 to 1891, by Frank Furness", text: "A red library that looks like a church, a station and a castle in one.", wiki: "Fisher_Fine_Arts_Library"}
+- {id: penn-museum, name: Penn Museum, osm: r5231601, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles, domes: [{at: [-30, 10], diameter: 27, top: 34, lantern: 2, rise: 9, surface: lead}]}, phases: [[1899, now, whole]], built: "from 1899 to 1971", text: "Things from Ur, Egypt and the Americas. In 2021 the museum said that it had kept bones of a child killed in the bombing on Osage Avenue.", wiki: "Penn_Museum"}
+- {id: franklin-field, name: Franklin Field, osm: w624597559, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 215, width: 145, height: 25, field: [160, 75]}, phases: [[1922, now, whole]], built: "1895, the stands of today 1922", text: "A field for football and running, and home of the Penn Relays since 1895.", wiki: "Franklin_Field"}
+- {id: palestra, name: The Palestra, at: [39.95140, -75.18850], turn: 10, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 65, depth: 75, height: 22, face: brick}, phases: [[1927, now, whole]], built: "1927", text: "A hall for college basketball.", wiki: "The_Palestra"}
+- {id: convention-hall, name: Convention Hall, at: [39.94740, -75.19500], turn: 10, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 70, depth: 110, height: 26, face: columns}, phases: [[1959, 2005, whole]], built: "1931", text: "The Republicans chose their candidate for president here in 1940 and 1948. Martin Luther King, Nelson Mandela and the Beatles all stood on its stage.", wiki: "Philadelphia_Convention_Hall_and_Civic_Center"}
+- {id: drexel-main, name: Drexel Main Building, osm: w121319309, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat}, phases: [[1891, now, whole]], built: "1891", text: "The school that the banker Anthony Drexel founded for young men and women of all backgrounds.", wiki: "Drexel_University"}
+- {id: osage-avenue, name: "6221 Osage Avenue", at: [39.95572, -75.24690], turn: 190, rank: 1, evidence: standing,
+   shape: {kind: post, diameter: 1, height: 3}, phases: [[1985, now, whole]], built: "the bombing 13 May 1985",
+   text: "The police dropped a bomb on this row house, the home of the Black group MOVE, and officials let the fire burn. Eleven people died, five of them children, and 61 other homes were lost. No official was charged with a crime.", wiki: "1985_MOVE_bombing"}
+
+# The south and the rivers
+- {id: beversreede, name: Fort Beversreede, at: [39.8985, -75.2092], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: fort, towers: [[39.89860, -75.20907, 3, 4], [39.89840, -75.20907, 3, 4], [39.89840, -75.20933, 3, 4], [39.89860, -75.20933, 3, 4]], wall: 3, square: true}, phases: [[1648, 1651, whole]], built: "1648",
+   text: "A Dutch post for the trade in beaver furs with the Lenape and the Susquehannock, on land that the Dutch said they had bought. The Swedes built a house right in front of its gate.", wiki: "Fort_Beversreede"}
+- {id: fort-mifflin, name: Fort Mifflin, osm: w50114315, turn: 190, rank: 1, evidence: standing, earlier: [Mud Island Fort, 1795],
+   shape: {kind: bastions, height: 4, rampart: 8, gorge: 24, parapet: 1.5}, phases: [[1776, 1777, whole], [1777, 1795, ruin], [1795, now, whole]], built: "1771 to 1776, and again from 1794",
+   text: "The British fleet shelled the fort for weeks in the autumn of 1777. Its garrison held on until 15 November, which kept supplies from the British in the city.", wiki: "Fort_Mifflin"}
+- {id: olympia, name: USS Olympia, at: [39.94350, -75.14100], turn: 10, rank: 3, evidence: standing,
+   shape: {kind: ship, width: 16, depth: 105, height: 24, war: true}, phases: [[1976, now, whole]], built: "1895", text: "The flagship of Admiral Dewey in the Battle of Manila Bay in 1898, the oldest steel warship afloat.", wiki: "USS_Olympia_(C-6)"}
+- {id: battleship, name: Battleship New Jersey, at: [39.93920, -75.13280], turn: 10, rank: 2, evidence: standing,
+   shape: {kind: ship, width: 33, depth: 270, height: 50, war: true}, phases: [[2001, now, whole]], built: "1942, in the Navy Yard across the river", text: "One of the largest battleships of the United States. It fought in the Second World War, in Korea and in Vietnam, and has been a museum in Camden since 2001.", wiki: "Battleship_New_Jersey"}
+- {id: league-island, name: League Island Navy Yard, osm: w707835658, turn: 10, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1876, now, whole]], built: "from 1871", text: "The yard on League Island employed 40,000 people in the Second World War and built 53 ships. It closed in 1995 and is a quarter of offices now.", wiki: "Philadelphia_Naval_Shipyard"}
+- {id: municipal-stadium, name: Municipal Stadium, at: [39.90100, -75.17200], turn: 100, rank: 2, evidence: inferred, earlier: [Sesquicentennial Stadium, 1927],
+   shape: {kind: stadium, length: 310, width: 190, height: 20, field: [220, 110]}, phases: [[1926, 1992, whole]], built: "1926", text: "Built for the fair of 1926. It held 102,000 people. The American half of Live Aid was sung here in July 1985.", wiki: "John_F._Kennedy_Stadium"}
+- {id: veterans-stadium, name: Veterans Stadium, at: [39.90670, -75.17110], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: stadium, length: 250, width: 240, height: 38, field: [150, 145]}, phases: [[1971, 2004, whole]], built: "1967 to 1971", text: "A round stadium for the Phillies and the Eagles. It was blown up in 62 seconds in March 2004.", wiki: "Veterans_Stadium"}
+- {id: citizens-bank-park, name: Citizens Bank Park, osm: r1348884, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 220, height: 30, field: [140, 135]}, phases: [[2004, now, whole]], built: "2001 to 2004", text: "The home of the Phillies.", wiki: "Citizens_Bank_Park"}
+- {id: lincoln-field, name: Lincoln Financial Field, osm: r2294758, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 245, width: 215, height: 45, field: [140, 85]}, phases: [[2003, now, whole]], built: "2001 to 2003", text: "The home of the Eagles, and one of the stadiums of the World Cup of 2026.", wiki: "Lincoln_Financial_Field"}
+- {id: spectrum, name: The Spectrum, at: [39.90390, -75.17120], turn: 100, rank: 4, evidence: inferred,
+   shape: {kind: rotunda, diameter: 125, height: 22, surface: concrete}, phases: [[1967, 2011, whole]], built: "1967", text: "Ice hockey, basketball and concerts. Julius Erving played here.", wiki: "Spectrum_(arena)"}
+- {id: arena, name: Xfinity Mobile Arena, osm: w25312366, turn: 100, rank: 4, evidence: standing, earlier: [CoreStates Center, 1998],
+   shape: {kind: outline, height: 34, wall: concrete, roof: flat}, phases: [[1996, now, whole]], built: "1994 to 1996", text: "The hall of the Flyers and the 76ers.", wiki: "Xfinity_Mobile_Arena"}
+- {id: camden-city-hall, name: Camden City Hall, osm: w29876173, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 45, height: 28, tiers: [[60, 45, 28], [24, 24, 98], [16, 16, 106], [8, 8, 113]], crown: none, face: granite}, phases: [[1931, now, whole]], built: "1929 to 1931", text: "A line of Walt Whitman, who lived his last years in Camden, stands on the tower. It speaks of a city invincible.", wiki: "Camden_City_Hall"}
+- {id: aquarium, name: Adventure Aquarium, osm: r14390914, turn: 280, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1992, now, whole]], built: "1992, larger in 2005", text: "The state's aquarium, on the ground of old shipyards and railway yards.", wiki: "Adventure_Aquarium"}
+
+# The great bridges
+- {id: franklin-bridge, name: Benjamin Franklin Bridge, at: [39.95297, -75.13468], turn: 103, rank: 1, evidence: standing, earlier: [Delaware River Bridge, 1955],
+   shape: {kind: hanging, length: 533, side: 219, width: 39, deck: 45, height: 117}, phases: [[1926, now, whole]], built: "1922 to 1926", text: "The longest hanging bridge in the world when it opened on 1 July 1926. Trains cross it between Philadelphia and Camden.", wiki: "Benjamin_Franklin_Bridge"}
+- {id: whitman-bridge, name: Walt Whitman Bridge, at: [39.90519, -75.12930], turn: 103, rank: 2, evidence: standing,
+   shape: {kind: hanging, length: 610, side: 235, width: 28, deck: 48, height: 115}, phases: [[1957, now, whole]], built: "1953 to 1957", text: "It carries the motorway to the shore of New Jersey. Some people in Camden did not want it to have Whitman's name.", wiki: "Walt_Whitman_Bridge"}
