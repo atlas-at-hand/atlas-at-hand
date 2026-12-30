@@ -74,6 +74,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **York's ground and railways.** The heights come from OS Terrain 50, because the LIDAR server of the Environment Agency refused in December 2026. The station of 1841 has no rails into its hall, and the Rowntree works is one plain block. *Suggested place.*
 - [ ] **Beijing's landmarks placed by hand** may stand a few hundred metres off, as ten gates did until December 2026. *Suggested place.*
 - [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
+- [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
 
 ## Priority 3: open to everyone
 
