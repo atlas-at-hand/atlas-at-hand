@@ -210,6 +210,8 @@ from atlas.importers import (
     osm_haiti,
     osm_bulgaria,
     osm_kosovo,
+    osm_chugoku,
+    osm_kyushu,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -418,6 +420,8 @@ DOWNLOADS = {
     osm_haiti.SOURCE_ID: osm_haiti.DOWNLOADS,
     osm_bulgaria.SOURCE_ID: osm_bulgaria.DOWNLOADS,
     osm_kosovo.SOURCE_ID: osm_kosovo.DOWNLOADS,
+    osm_chugoku.SOURCE_ID: osm_chugoku.DOWNLOADS,
+    osm_kyushu.SOURCE_ID: osm_kyushu.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
