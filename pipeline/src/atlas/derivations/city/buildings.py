@@ -169,9 +169,10 @@ def middle(tile: tuple[int, int]) -> tuple[float, float]:
     return (tile[0] + 0.5) * TILE - HALF, (tile[1] + 0.5) * TILE - HALF
 
 
-def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground, stands: np.ndarray | None = None) -> list[dict]:
+def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground, stands: np.ndarray | None = None, earlier: tuple | None = None) -> list[dict]:
     """The tiles, and their entries for the index. `trees` has rows of x, y, height, kind, from, to, and `stands` rows of
-    x, y, height, kinds, which trees stand, side, from, to (trees.Woods)."""
+    x, y, height, kinds, which trees stand, side, from, to (trees.Woods). `earlier` is a year and the ground until then,
+    on which the buildings stood that were gone by that year."""
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.bin"):
         old.unlink()
@@ -191,7 +192,7 @@ def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground, st
         for cell in np.unique(cells, axis=0):
             stood[tuple(int(c) for c in cell)] = stands[(cells == cell).all(axis=1)]
     tiles = sorted(grouped.keys() | planted.keys() | stood.keys())
-    _WRITING.update(folder=folder, grouped=grouped, planted=planted, stood=stood, ground=ground, datum=visited().datum)
+    _WRITING.update(folder=folder, grouped=grouped, planted=planted, stood=stood, ground=ground, earlier=earlier, datum=visited().datum)
     try:
         # Large cities write their tiles side by side, in workers that share the buildings without copying them.
         if sum(map(len, grouped.values())) < 200_000:
@@ -210,14 +211,14 @@ _WRITING: dict = {}
 
 
 def _write_tile(tile: tuple[int, int]) -> dict:
-    folder, ground, datum = _WRITING["folder"], _WRITING["ground"], _WRITING["datum"]
+    folder, ground, datum, earlier = _WRITING["folder"], _WRITING["ground"], _WRITING["datum"], _WRITING["earlier"]
     x0, y0 = middle(tile)
     group = sorted(_WRITING["grouped"].get(tile, []), key=lambda b: b.start)
     numbers: list[int] = [VERSION, len(group) % 32_768, 0, len(group) // 32_768]
     low, high = np.inf, -np.inf
     for b in group:
         rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]
-        heights = ground.at(rings[0][:, 0], rings[0][:, 1])
+        heights = (earlier[1] if earlier and b.end <= earlier[0] else ground).at(rings[0][:, 0], rings[0][:, 1])
         foot, floor = float(heights.min()) - 1.5, float(np.median(heights))
         numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot - datum), _tenths(floor - datum),
                     _tenths(b.height), _tenths(b.rise), _tenths(b.inset), b.start, b.end]

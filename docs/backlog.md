@@ -75,6 +75,15 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Beijing's landmarks placed by hand** may stand a few hundred metres off, as ten gates did until December 2026. *Suggested place.*
 - [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
 - [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
+- [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
+- [ ] **The Snapphanar,** the peasants who fought Swedish rule in Scania, in the Scanian War and its story. *Suggested place.*
+- [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
+- [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
+- [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
+- [ ] **The lakes of the Sylhet basin and Chalan Beel** in Bengal through time. *Suggested place.*
+- [ ] **A drawn ground for Takashima**, where the Mongol fleet lay in 1281, and the Gyokuyo and Conlan's translation of the invasion scrolls read for the Japanese battles. *Suggested place.*
+- [ ] **Giáp, Atatürk and Tōgō against their biographies.** The texts come mostly from Wikipedia. Currey, Mango, Kinross, Falk and Ogasawara are still unread. *Suggested place.*
+- [ ] **Nine happenings whose war step has other dates or places**, by a rough comparison: Actium, Blenheim, Bouvines, Joan of Arc, Poltava, the sack of Rome, the Stockholm bloodbath, Zama and Zhang Qian. Look at each and correct the step or the story. *Suggested place.*
 
 ## Priority 3: open to everyone
 
