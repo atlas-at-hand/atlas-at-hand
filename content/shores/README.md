@@ -36,7 +36,7 @@ waters:                                 # lakes, lagoons and bays
   - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it, and `traced: true` for outlines traced from a map, which then get no made-up bends
     shapes:
       - {year: 1200 BCE, area: none}
-      - {year: 600 BCE, area: [[29.51, 30.90], ...]}
+      - {year: 600 BCE, area: [[29.51, 30.90], ...]}   # with `islands: [[[...], ...]]` for land inside it
       - {year: 1990, today: true, area: [...]}   # OpenStreetMap's water inside the area
 
 levels:                                 # lakes that fill a hollow up to a level, in metres above today's sea
