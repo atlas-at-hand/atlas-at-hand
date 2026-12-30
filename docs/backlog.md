@@ -24,7 +24,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Credits that cover the map.** On a computer the credits stand open over the lower third of the map near a city, and over more than half of it in the compare view in a small window. On a phone they fold into a button. *Suggested place.*
 - [ ] **Harbours before they were dug.** `derivations/budapest/waters.py` widens all of today's water in early years, which may show harbours that were dug later. Cologne had the same fault and was put right in its own code. Look at Budapest before the 1870s first. *Suggested place.*
 - [ ] **Borders and years that stories found wrong.** Serbia's border of 1914 lies too far north at Belgrade, so Semlin shows as Serbian. Cyprus in the 13th century is drawn as Nicaean and then Byzantine, but it was the Lusignan kingdom. Ireland shows as the United Kingdom until December 1922. Tokyo's fire of 1923 leaves out western Kanda, and the empty depot ground in Honjo has buildings in 1922. Ring roads of today show round Ahmedabad in 1930. The war gives 21 April 1526 for Panipat, but the battle's own story reckons 20 April from the weekday and the moon. Dengzhou and Xinyang show in Qi's colour when Yue Fei takes them in 1134, because the pieces of the map are coarse there. *Suggested place.*
-- [ ] **More commanders of battles that are told:** McClellan, Custer, Cornwallis, Rochambeau, de Grasse, Prince Rupert and Empress Taytu. *Suggested place.*
+- [ ] **More commanders of battles that are told:** McClellan, Custer, de Grasse, and those of the sieges of Jerusalem. *Suggested place.*
 - [ ] **Two wars that commanders took part in and World at War lacks:** Tenshō-Jingo 1582 and Clive's attack on Gheria 1756. *Suggested place.*
 - [ ] **Estimated birth years of commanders lose their "c."** The content says "c. -230" for Han Xin, and the panel shows "230-196 BCE". *Suggested place.*
 - [ ] **Snow on the ground of a battle.** Stalingrad in January 1943 lies on green ground. *Suggested place.*
@@ -95,6 +95,9 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **London's old Palace of Westminster in its real buildings**, with the House of Lords, the Painted Chamber and clear yards, the Tower's outer wall and lodgings, and houses in Hoxton. *Suggested place.*
 - [ ] **Paris in 1871:** barricades, Père-Lachaise cemetery, more houses in Belleville and Charonne, and the Vendôme Column gone from 16 May. *Suggested place.*
 - [ ] **French and Swedish for the outcomes of the American, Mysore and Irish wars** that Cornwallis fought in. *Suggested place.*
+- [ ] **Jerusalem's citadel before 1099,** which the 3D city lacks, and its houses after the fall of 70, which look unharmed. *Suggested place.*
+- [ ] **Taytu and Alula against Prouty's and Erlich's books,** and a Kunama or Nara voice for the raid of 1886. *Suggested place.*
+- [ ] **Bly, Lindbergh and Earhart against their sources,** and the Atlantic flights of Chamberlin and Byrd in 1927. *Suggested place.*
 
 ## Priority 3: open to everyone
 
