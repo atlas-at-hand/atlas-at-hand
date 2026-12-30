@@ -18,7 +18,6 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 6. [ ] **Rivers and other physical geography as they changed over the millennia.** The Nile delta, lower Mesopotamia with the head of the Persian Gulf, the delta of the Rhine with the Dutch coast, that of the Mississippi, that of the Po with the lagoons of the northern Adriatic, the Yellow River with the coasts of the Bohai and of Jiangsu, the Indus with the Rann of Kachchh, the mouth of the Guadalquivir with the Bay of Cádiz, and the Danube delta with the coast of Dobruja are done (`content/shores/`), and other deltas can follow the same way. Elsewhere rivers begin in 3000 BCE, nearly all on their modern courses. The map should show older courses, deltas that grew, lakes that came and went, such as those dammed by ice, and rivers on land that the sea has since covered. Coasts, ice, the green Sahara, dams and some shrunken lakes change already. *Suggested place.*
 
 7. [ ] **Explorations through world history,** the biggest first, and then the lesser known. Each shows the route as it went on, its ships and people, where it stopped and what it met. Done, and checked against their sources: Columbus in 1492, Magellan and Elcano, Zheng He's last voyage, Vasco da Gama, Marco Polo, Ibn Battuta, Hanno, Pytheas, Zhang Qian, Faxian, Xuanzang, Nain Singh, Dias, Cabot, Cartier's three voyages, Mungo Park, Livingstone, Humboldt and Bonpland, Darwin on the Beagle, Burke and Wills, Przhevalsky's five journeys and Shackleton. Drafts, not yet checked in full: the Norse to Vinland, the settling of eastern Polynesia, Drake, Tasman, Bougainville with Jeanne Baret, Ibn Fadlan, Rabban Bar Sauma, William of Rubruck, Cook, Bering, Lewis and Clark, Barth, Cabeza de Vaca, Franklin, Amundsen's Gjøa, Amundsen and Scott. *Suggested place, and suggested order of the others:*
-   - Lesser known: Tasman's voyage of 1644, Lope de Aguirre.
 
 - [ ] **Overgrown ruins drawn whole.** 18 landmarks with the look `grass` look like the whole building, such as `thermae-maiores` in Budapest, `caliphal-baths` in Córdoba, `quay` in Thebes and `nam-giao` in Hue. `Remains` in `web/src/city/ruins.ts` could leave a low mound. *Suggested place.*
 - [ ] **Islands in the inspector.** The ice model has no land on islands as small as Cuba, Sri Lanka or Timor, so a click there may say that it is sea. The map itself draws them. *Suggested place.*
@@ -72,6 +71,9 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Hiroshima and Nagasaki in the survivors' own books.** Read Hachiya, Southard and Braw in full, then set `checked`. *Suggested place.*
 - [ ] **The massacre at Toxcatl and the siege of Tenochtitlan** against the books of Townsend, Restall and Hassig. *Suggested place.*
 - [ ] **Hong Kong's buildings from the Lands Department.** Its terms do not say whether the data may be changed and published. Somebody has to ask. *Suggested place.*
+- [ ] **York's ground and railways.** The heights come from OS Terrain 50, because the LIDAR server of the Environment Agency refused in December 2026. The station of 1841 has no rails into its hall, and the Rowntree works is one plain block. *Suggested place.*
+- [ ] **Beijing's landmarks placed by hand** may stand a few hundred metres off, as ten gates did until December 2026. *Suggested place.*
+- [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
 
 ## Priority 3: open to everyone
 
