@@ -972,6 +972,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - North Yorkshire with York from Geofabrik. In York's square it has about 141,000 buildings, few with `start_date`. The city's walls are `barrier=city_wall` lines in many short pieces, and the bars, posterns and towers have outlines of their own. Every closed way comes as a line and an area with the same id.
 - Wormald's Cut, the arm of the Foss by Leetham's mill, is only a line (`waterway=canal`), so `dug` draws it with a width of its own.
 
+### openstreetmap-fens-2026 and openstreetmap-kent-east-sussex-2026
+
+- Extracts of English counties from Geofabrik, as they were on 1 January 2026, read for `content/shores/fens.yaml` and `romney-marsh.yaml`. The Great Ouse near Bedford lies outside them.
+- The Great Ouse has five names from Earith to the sea (`River Great Ouse`, `Great Ouse (Old West River)`, `River Great Ouse or Ely Ouse`, `Great Ouse or Ten Mile River`, `Graet Ouse`), with gaps between them. The shores drop pieces shorter than 4 km, so the files hold such rivers as `lines` with the gaps closed.
+- The Sea Bank and the Car Dyke are lines in many pieces under those names. The British Geological Survey's map of deposits at 1:625,000 (Open Government Licence) was looked at for the edge of the Fens and left out: its lines lie up to about 1 km from the edge in OS Terrain 50.
+
 ### ign-bd-topo-lyon-2026
 
 - IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.

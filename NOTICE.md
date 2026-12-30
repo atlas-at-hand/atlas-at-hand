@@ -185,7 +185,14 @@ The shores of Ionia and the bay of Troy are the project's own lines. Single plac
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the
 plains was made by a script from Copernicus WorldDEM-30, with the same notice as at
-Constantinople, changed. Today's coast, lakes and rivers in all these regions are
+Constantinople, changed. The shores of the Fens and of Romney Marsh are the
+project's own lines too. Single places on them were read by eye off maps after M.
+Waller (1994) and A. Long, M. Waller and A. Plater in M. Waller and J. Kirby (2021)
+and off those of D. Smith and others (2010), of which no line is traced. The edge
+of the low ground there was made by a script from OS Terrain 50, contains OS data ©
+Crown copyright and database right 2026, licensed under the Open Government Licence
+v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
+changed. Today's coast, lakes and rivers in all these regions are
 from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
