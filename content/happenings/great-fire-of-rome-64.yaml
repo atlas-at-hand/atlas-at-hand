@@ -1,0 +1,472 @@
+id: great-fire-of-rome-64
+name: The Great Fire of Rome
+kind: event
+checked: true
+city: rome
+streets: true
+summary: >-
+  In July 64 a fire breaks out in the shops beside the Circus Maximus. It burns for nine days and leaves only four of Rome’s fourteen districts unharmed.
+  Many blame the emperor Nero, who was not in the city when it began. He rebuilds Rome with wider streets, takes much of the burnt ground for a new palace,
+  and, Tacitus writes, has Christians put to death to end the talk.
+start: 0064-07-18T20:00
+end: 0066-06-01T18:00
+view: {center: [12.4890, 41.8885], height: 2300, tilt: 55, heading: 10}
+sides:
+  - {id: fire, name: The fire, ink: orange}
+  - {id: people, name: People of Rome, ink: blue}
+  - {id: nero, name: Nero and his men, ink: red}
+  - {id: accused, name: Christians who are blamed, ink: purple}
+
+places:
+  - {name: Nero’s Passage, at: [12.49020, 41.89080], text: "The Domus Transitoria, a new palace that joins the Palatine with the emperor’s gardens on the Esquiline. Its plan is largely unknown, so the city does not show it."}
+  - {name: Gardens of Maecenas, at: [12.50220, 41.89340], text: "The emperor’s gardens on the Esquiline, with a tower. Its exact place is not known."}
+  - {name: Agrippa’s buildings, at: [12.47680, 41.89850], text: "Halls, baths and gardens on the Field of Mars, given to the people under Augustus."}
+  - {name: Tigellinus’s property, at: [12.48060, 41.89580], text: "The second fire began on his Aemilian estate. Where that lay is not certain. This place is a guess."}
+
+units:
+  # Each is a quarter that burns. Tacitus gives the order (the Circus, the level ground, the hills, the palace, the foot of the Esquiline).
+  # The hours and the edges are estimates. The patches together cover the burnt ground that the city shows from 64 on.
+  - id: fire-shops
+    side: fire
+    name: The fire
+    type: fire
+    track:
+      - {t: 0064-07-19T01:00, at: [12.48920, 41.88500], facing: 37, frontage_m: 16, depth_m: 16, state: engaged, note: "Fire breaks out in the shops at the end of the Circus. Nobody knows how."}
+      - {t: 0064-07-19T02:00, at: [12.48920, 41.88500], facing: 37, frontage_m: 70, depth_m: 50}
+      - {t: 0064-07-19T06:00, at: [12.48940, 41.88510], facing: 37, frontage_m: 190, depth_m: 150}
+      - {t: 0064-07-20T04:00, at: [12.48940, 41.88510], facing: 37, frontage_m: 200, depth_m: 160, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48940, 41.88510], state: gone}
+  - id: fire-circus
+    side: fire
+    name: Circus Maximus
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-19T02:00, at: [12.48800, 41.88460], facing: 37, frontage_m: 60, depth_m: 100, state: engaged}
+      - {t: 0064-07-19T06:30, at: [12.48550, 41.88600], facing: 37, frontage_m: 620, depth_m: 150, note: "The wind has carried the flames along the whole length of the Circus."}
+      - {t: 0064-07-19T22:00, at: [12.48550, 41.88600], facing: 37, frontage_m: 630, depth_m: 160, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48550, 41.88600], state: gone}
+  - id: fire-capena
+    side: fire
+    name: Towards the Appian Way
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-19T05:00, at: [12.49080, 41.88440], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 0064-07-19T17:00, at: [12.49250, 41.88470], facing: 0, frontage_m: 430, depth_m: 270}
+      - {t: 0064-07-21T06:00, at: [12.49250, 41.88470], facing: 0, frontage_m: 440, depth_m: 290, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.49250, 41.88470], state: gone}
+  - id: fire-palatine-foot
+    side: fire
+    name: South side of the Palatine
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-19T05:00, at: [12.48780, 41.88620], facing: 37, frontage_m: 80, depth_m: 40, state: engaged}
+      - {t: 0064-07-20T02:00, at: [12.48640, 41.88740], facing: 37, frontage_m: 570, depth_m: 220}
+      - {t: 0064-07-21T20:00, at: [12.48640, 41.88740], facing: 37, frontage_m: 580, depth_m: 230, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48640, 41.88740], state: gone}
+  - id: fire-velabrum
+    side: fire
+    name: Cattle Market and Velabrum
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-19T08:00, at: [12.48280, 41.88790], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 0064-07-20T06:00, at: [12.48280, 41.88920], facing: 0, frontage_m: 430, depth_m: 430}
+      - {t: 0064-07-21T18:00, at: [12.48280, 41.88920], facing: 0, frontage_m: 440, depth_m: 440, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48280, 41.88920], state: gone}
+  - id: fire-market
+    side: fire
+    name: Below the Aventine
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-19T07:00, at: [12.48380, 41.88630], facing: 37, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 0064-07-20T00:00, at: [12.48360, 41.88620], facing: 37, frontage_m: 380, depth_m: 240}
+      - {t: 0064-07-21T06:00, at: [12.48360, 41.88620], facing: 37, frontage_m: 380, depth_m: 240, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48360, 41.88620], state: gone}
+  - id: fire-caelian
+    side: fire
+    name: The Caelian
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-19T09:00, at: [12.49100, 41.88620], facing: 0, frontage_m: 60, depth_m: 70, state: engaged, note: "The fire climbs the Caelian, a hill of crowded houses."}
+      - {t: 0064-07-20T07:30, at: [12.49290, 41.88680], facing: 0, frontage_m: 330, depth_m: 280}
+      - {t: 0064-07-20T12:00, at: [12.49450, 41.88720], facing: 0, frontage_m: 620, depth_m: 430}
+      - {t: 0064-07-22T06:00, at: [12.49450, 41.88720], facing: 0, frontage_m: 640, depth_m: 440, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.49450, 41.88720], state: gone}
+  - id: fire-valley
+    side: fire
+    name: The valley below the Caelian
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-20T06:00, at: [12.49050, 41.88820], facing: 0, frontage_m: 60, depth_m: 80, state: engaged}
+      - {t: 0064-07-21T10:00, at: [12.49150, 41.88950], facing: 0, frontage_m: 430, depth_m: 340}
+      - {t: 0064-07-22T18:00, at: [12.49150, 41.88950], facing: 0, frontage_m: 440, depth_m: 350, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.49150, 41.88950], state: gone}
+  - id: fire-passage
+    side: fire
+    name: Nero’s Passage
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-21T14:00, at: [12.49020, 41.89040], facing: 0, frontage_m: 60, depth_m: 40, state: engaged, note: "The emperor’s new palace between the Palatine and the Esquiline takes fire."}
+      - {t: 0064-07-22T04:00, at: [12.49020, 41.89130], facing: 0, frontage_m: 390, depth_m: 290}
+      - {t: 0064-07-23T10:00, at: [12.49020, 41.89130], facing: 0, frontage_m: 400, depth_m: 300, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.49020, 41.89130], state: gone}
+  - id: fire-palatine
+    side: fire
+    name: The Palatine
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-21T16:00, at: [12.48800, 41.88900], facing: 0, frontage_m: 60, depth_m: 60, state: engaged, note: "The hill of the emperors burns, with the old houses of the great families."}
+      - {t: 0064-07-22T06:00, at: [12.48690, 41.88960], facing: 0, frontage_m: 430, depth_m: 340}
+      - {t: 0064-07-23T14:00, at: [12.48690, 41.88960], facing: 0, frontage_m: 440, depth_m: 350, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48690, 41.88960], state: gone}
+  - id: fire-vesta
+    side: fire
+    name: Temple of Vesta
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-22T05:00, at: [12.48640, 41.89160], facing: 20, frontage_m: 40, depth_m: 30, state: engaged, note: "The round temple of Vesta burns, where the city’s holy fire is kept."}
+      - {t: 0064-07-22T12:00, at: [12.48680, 41.89155], facing: 20, frontage_m: 170, depth_m: 70}
+      - {t: 0064-07-23T10:00, at: [12.48680, 41.89155], facing: 20, frontage_m: 170, depth_m: 70, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48680, 41.89155], state: gone}
+  - id: fire-oppian
+    side: fire
+    name: The Oppian
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-22T02:00, at: [12.49320, 41.89080], facing: 0, frontage_m: 60, depth_m: 80, state: engaged}
+      - {t: 0064-07-23T08:00, at: [12.49550, 41.89120], facing: 0, frontage_m: 520, depth_m: 480}
+      - {t: 0064-07-24T18:00, at: [12.49550, 41.89120], facing: 0, frontage_m: 520, depth_m: 480, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.49550, 41.89120], state: gone}
+  - id: fire-subura
+    side: fire
+    name: The Subura
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-22T10:00, at: [12.49150, 41.89290], facing: 0, frontage_m: 60, depth_m: 60, state: engaged, note: "The fire is among the high rented houses of the Subura."}
+      - {t: 0064-07-23T16:00, at: [12.49080, 41.89420], facing: 0, frontage_m: 460, depth_m: 350}
+      - {t: 0064-07-24T20:00, at: [12.49080, 41.89420], facing: 0, frontage_m: 460, depth_m: 350, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.49080, 41.89420], state: gone}
+  - id: fire-forum
+    side: fire
+    name: Behind the Forum
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-22T16:00, at: [12.48820, 41.89330], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 0064-07-23T14:00, at: [12.48740, 41.89440], facing: 0, frontage_m: 310, depth_m: 290}
+      - {t: 0064-07-24T16:00, at: [12.48740, 41.89440], facing: 0, frontage_m: 310, depth_m: 290, state: destroyed}
+      - {t: 0064-07-28T06:00, at: [12.48740, 41.89440], state: gone}
+  - id: fire-second
+    side: fire
+    name: The second fire
+    type: fire
+    track:
+      - {t: 0064-07-24T23:00, at: [12.48060, 41.89580], facing: 0, frontage_m: 20, depth_m: 20, state: engaged, note: "Fire breaks out again, on land that belongs to Tigellinus, the commander of Nero’s guard."}
+      - {t: 0064-07-25T20:00, at: [12.48040, 41.89560], facing: 0, frontage_m: 200, depth_m: 180}
+      - {t: 0064-07-27T04:00, at: [12.48040, 41.89560], facing: 0, frontage_m: 210, depth_m: 190, state: destroyed}
+      - {t: 0064-09-01T06:00, at: [12.48040, 41.89560], state: gone}
+  - id: fire-second-west
+    side: fire
+    name: Porticoes and temples
+    named: false
+    type: fire
+    track:
+      - {t: 0064-07-25T10:00, at: [12.47960, 41.89500], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 0064-07-26T12:00, at: [12.47870, 41.89450], facing: 0, frontage_m: 200, depth_m: 170, note: "The quarter has more open ground. Fewer people die than in the first fire, and more temples and porticoes fall."}
+      - {t: 0064-07-27T18:00, at: [12.47870, 41.89450], facing: 0, frontage_m: 200, depth_m: 170, state: destroyed, note: "The second fire is out."}
+      - {t: 0064-09-01T06:00, at: [12.47870, 41.89450], state: gone}
+
+  - id: night-watch
+    side: people
+    name: The night watch
+    type: crowd
+    strength: 60
+    track:
+      - {t: 0064-07-19T01:30, at: [12.48993, 41.88518], facing: 90, frontage_m: 14, depth_m: 18, note: "Men of the watch, who patrol the city by night against fires, come to the burning shops."}
+      - {t: 0064-07-19T03:30, at: [12.48993, 41.88518], facing: 90, frontage_m: 14, depth_m: 18, state: routed, note: "The fire outruns them, and they fall back."}
+      - {t: 0064-07-19T03:38, at: [12.49149, 41.88804], facing: 0, frontage_m: 14, depth_m: 18}
+      - {t: 0064-07-19T12:00, at: [12.49149, 41.88804], facing: 0, frontage_m: 14, depth_m: 18, state: gone}
+  - id: shopkeepers
+    side: people
+    name: People from the shops
+    type: crowd
+    strength: 120
+    track:
+      - {t: 0064-07-19T01:10, at: [12.49037, 41.88496], facing: 0, frontage_m: 14, depth_m: 18, note: "They run out of the shops and the rooms above them."}
+      - {t: 0064-07-19T02:10, at: [12.49037, 41.88496], facing: 0, frontage_m: 14, depth_m: 18, state: routed}
+      - {t: 0064-07-19T02:28, at: [12.49500, 41.87980], frontage_m: 14, depth_m: 40, state: moving, note: "They leave the city by the Appian Way."}
+      - {t: 0064-07-19T03:20, at: [12.50650, 41.86950], frontage_m: 60, depth_m: 50, note: "They camp among the tombs along the road."}
+      - {t: 0064-07-28T12:00, at: [12.50650, 41.86950], frontage_m: 60, depth_m: 50, state: gone}
+  - id: families
+    side: people
+    name: Families in flight
+    type: crowd
+    strength: 400
+    track:
+      - {t: 0064-07-19T06:30, at: [12.48190, 41.88900], frontage_m: 12, depth_m: 60, note: "They wait for the old, for children and for the sick. In the narrow lanes nobody gets past."}
+      - {t: 0064-07-19T07:40, at: [12.48190, 41.88900], frontage_m: 12, depth_m: 60, state: moving, note: "They go north, to the Field of Mars, with what they can carry."}
+      - {t: 0064-07-19T08:28, at: [12.47440, 41.89760], facing: 75, frontage_m: 44, depth_m: 26, note: "They sleep in the open, and in the halls that Agrippa built."}
+      - {t: 0064-08-20T12:00, at: [12.47440, 41.89760], facing: 75, frontage_m: 44, depth_m: 26, state: gone}
+  - id: hill-people
+    side: people
+    name: People of the Caelian
+    type: crowd
+    strength: 300
+    track:
+      - {t: 0064-07-20T07:00, at: [12.49626, 41.88693], facing: 60, frontage_m: 10, depth_m: 34, state: engaged, note: "They try to save their houses. Men stop them."}
+      - {t: 0064-07-20T09:00, at: [12.49626, 41.88693], facing: 60, frontage_m: 10, depth_m: 34, state: moving, note: "They give up and go out to the fields in the east."}
+      - {t: 0064-07-20T09:40, at: [12.50900, 41.88700], frontage_m: 100, depth_m: 60, note: "Whoever can finds a corner in a tomb by the roadside."}
+      - {t: 0064-07-28T12:00, at: [12.50900, 41.88700], frontage_m: 100, depth_m: 60, state: gone}
+  - id: torch-men
+    side: people
+    name: Men with torches
+    type: crowd
+    strength: 25
+    track:
+      - {t: 0064-07-20T07:00, at: [12.49536, 41.88744], facing: 0, frontage_m: 9, depth_m: 9, state: engaged, note: "They threaten everybody who fights the fire, and throw burning wood. They shout that they have their orders. Nobody learns who they are."}
+      - {t: 0064-07-20T09:00, at: [12.49536, 41.88744], facing: 0, frontage_m: 9, depth_m: 9, state: gone}
+  - id: escort
+    side: nero
+    name: Nero’s riders
+    type: cavalry
+    commander: nero
+    track:
+      - {t: 0064-07-21T15:00, at: [12.52060, 41.85200], frontage_m: 6, depth_m: 40, state: moving, note: "The emperor comes back from Antium by the Appian Way."}
+      - {t: 0064-07-21T15:30, at: [12.50300, 41.87300], frontage_m: 6, depth_m: 40, state: moving, note: "The straight way is on fire. They ride round the hills in the east."}
+      - {t: 0064-07-21T16:10, at: [12.50600, 41.88900], frontage_m: 6, depth_m: 40, state: moving}
+      - {t: 0064-07-21T16:30, at: [12.50280, 41.89330], frontage_m: 14, depth_m: 30}
+      - {t: 0064-07-22T18:00, at: [12.50280, 41.89330], frontage_m: 6, depth_m: 40, state: moving}
+      - {t: 0064-07-22T19:00, at: [12.47389, 41.89844], facing: 75, frontage_m: 12, depth_m: 26, note: "On the Field of Mars Nero opens Agrippa’s buildings, and his own gardens too."}
+      - {t: 0064-07-22T21:00, at: [12.47389, 41.89844], frontage_m: 6, depth_m: 40, state: moving}
+      - {t: 0064-07-22T22:00, at: [12.50280, 41.89330], frontage_m: 14, depth_m: 30}
+      - {t: 0064-07-24T21:00, at: [12.50280, 41.89330], frontage_m: 14, depth_m: 30, state: gone}
+  - id: grain-carts
+    side: nero
+    name: Carts with grain
+    type: baggage
+    track:
+      - {t: 0064-07-22T18:40, at: [12.47050, 41.89480], frontage_m: 6, depth_m: 40, state: moving, note: "Food comes up the river from Ostia."}
+      - {t: 0064-07-22T19:02, at: [12.47528, 41.89798], facing: 165, frontage_m: 12, depth_m: 22, note: "Nero lowers the price of grain to three sesterces a peck."}
+      - {t: 0064-07-28T12:00, at: [12.47528, 41.89798], facing: 165, frontage_m: 12, depth_m: 22, state: gone}
+  - id: breakers
+    side: people
+    name: Men who pull down houses
+    type: crowd
+    strength: 200
+    track:
+      - {t: 0064-07-23T14:00, at: [12.49500, 41.89488], facing: 225, frontage_m: 36, depth_m: 12, state: engaged, note: "At the foot of the Esquiline they tear down everything in a wide strip, so that the fire finds nothing to burn."}
+      - {t: 0064-07-24T20:00, at: [12.49500, 41.89488], facing: 225, frontage_m: 36, depth_m: 12, state: formed, note: "The fire comes to bare ground and open sky, and dies down."}
+      - {t: 0064-07-25T08:00, at: [12.49500, 41.89488], facing: 225, frontage_m: 36, depth_m: 12, state: gone}
+  - id: searchers
+    side: people
+    name: People who look for their homes
+    type: crowd
+    strength: 150
+    track:
+      - {t: 0064-07-28T07:00, at: [12.49250, 41.88900], frontage_m: 90, depth_m: 60, note: "They climb about in the ruins. Nero has soldiers keep them off and says that he will clear the ground himself, Suetonius writes, so as to have what is left in it."}
+      - {t: 0064-07-28T18:00, at: [12.49250, 41.88900], frontage_m: 90, depth_m: 60, state: gone}
+  - id: builders
+    side: people
+    name: Builders
+    type: crowd
+    strength: 150
+    track:
+      - {t: 0064-09-15T07:00, at: [12.49160, 41.88900], frontage_m: 80, depth_m: 50, state: engaged, note: "They clear rubble and measure out straight streets."}
+      - {t: 0064-09-15T19:00, at: [12.49160, 41.88900], frontage_m: 80, depth_m: 50, state: gone}
+  - id: rubble-ship
+    side: nero
+    name: Grain ships loaded with rubble
+    type: ship
+    track:
+      - {t: 0064-09-15T09:00, at: [12.47705, 41.88498], facing: 210, note: "Ships that brought grain up the Tiber take rubble back down, to fill the marshes at Ostia."}
+      - {t: 0064-09-15T11:00, at: [12.47705, 41.88498], state: moving}
+      - {t: 0064-09-15T12:00, at: [12.47126, 41.88014], state: gone}
+  - id: rubble-ship-two
+    side: nero
+    name: Grain ships
+    named: false
+    type: ship
+    track:
+      - {t: 0064-09-15T09:00, at: [12.47868, 41.88658], facing: 200}
+      - {t: 0064-09-15T19:00, at: [12.47868, 41.88658], state: gone}
+  - id: accused
+    side: accused
+    name: The arrested
+    type: crowd
+    strength: 60
+    track:
+      - {t: 0064-10-15T17:00, at: [12.46050, 41.90190], frontage_m: 6, depth_m: 40, state: moving, note: "Guards lead them over the river to the emperor’s gardens. How many they are, no source says but for “an immense multitude”."}
+      - {t: 0064-10-15T17:05, at: [12.45850, 41.90160], frontage_m: 14, depth_m: 24}
+      - {t: 0064-10-15T19:30, at: [12.45850, 41.90160], frontage_m: 14, depth_m: 24, state: gone, note: "They are put to death. Tacitus tells how, and that pity for them grew."}
+  - id: onlookers
+    side: people
+    name: Onlookers
+    type: crowd
+    strength: 300
+    track:
+      - {t: 0064-10-15T17:00, at: [12.45900, 41.90080], frontage_m: 70, depth_m: 30, note: "Nero has opened his gardens for the show."}
+      - {t: 0064-10-15T21:30, at: [12.45900, 41.90080], frontage_m: 70, depth_m: 30, state: gone}
+
+people:
+  - id: nero
+    name: Nero
+    role: Emperor, 26 years old
+    side: nero
+    track:
+      - {t: 0064-07-21T15:00, with: escort, note: "He was at Antium, on the coast some 55 kilometres south, and comes when the fire nears his own house."}
+      - {t: 0064-07-22T18:00, with: escort, note: "While his house burns he runs here and there in the dark without a guard, people remember."}
+      - {t: 0064-07-24T21:00, with: escort}
+      - {t: 0064-10-15T17:30, at: [12.45820, 41.90110], note: "He mixes with the crowd in the dress of a charioteer, or stands on a chariot."}
+      - {t: 0064-10-15T21:00, at: [12.45820, 41.90110]}
+    events:
+      - {t: 0064-07-24T21:00, kind: leaves}
+      - {t: 0064-10-15T21:00, kind: leaves}
+    later: "He loses his throne in June 68, when the army and the Senate turn from him, and takes his own life."
+
+moments:
+  - t: 0064-07-18T20:00
+    title: A city of rented rooms
+    city_year: 63
+    view: {center: [12.4890, 41.8885], height: 2300, tilt: 55, heading: 10}
+    body:
+      - "It is a summer evening in Rome, perhaps the largest city in the world, with somewhere between half a million and a million people. Most rent a room or two in high houses with floors and beams of wood. The lanes between them are narrow and winding."
+      - "Fires are common. Since the year 6 the city has had a night watch, thousands of men by now, who fight fires with buckets and pull down houses in their way. The emperor Nero is at Antium, on the coast."
+    facts: [["People", "about 450,000 to 1,000,000"], ["Districts", "14"]]
+    doubt: "The sources tell little of the hour and the exact ways of the fire. The times, the edges of the flames and the crowds here are estimates."
+  - t: 0064-07-19T01:00
+    title: Fire in the shops
+    view: {center: [12.4893, 41.8855], height: 480, tilt: 58, heading: -20}
+    body:
+      - "The fire starts at the end of the Circus Maximus that touches the Palatine and Caelian hills. Shops stand there against the racecourse, full of goods that burn well. A wind is blowing."
+      - "No stone house with a thick wall and no temple precinct stands in the way, Tacitus writes. So nothing holds it."
+    doubt: "Tacitus gives the day, 19 July. Suetonius counts six days and seven nights, so a start in the night is likely, and the hour is a guess."
+  - t: 0064-07-19T06:30
+    title: The length of the Circus
+    view: {center: [12.4850, 41.8872], height: 1000, tilt: 58, heading: 40}
+    body:
+      - "By morning the wind has driven the flames along the whole racecourse, more than 600 metres. They run over the level ground first, faster than anybody can fight them."
+      - "In the lanes people hold each other up, Tacitus writes. Some drag the sick along and some wait for them. Those who look back find fire at their side or in front, and quarters they had thought far away are burning too. Some could have got out and stay to die, because they have lost everything or could not save those they loved."
+  - t: 0064-07-20T07:00
+    title: Men who forbid the water
+    view: {center: [12.4956, 41.8872], height: 330, tilt: 50, heading: -60}
+    body:
+      - "The fire goes up the hills. On the second day people are kept from putting it out. Men threaten them, and some throw burning wood and shout that somebody has ordered it."
+      - "Tacitus does not know what to think of it. Perhaps they wanted to rob the houses more freely, he writes, or perhaps they did have orders. Cassius Dio, 150 years later, says that soldiers and the watch itself looked for loot and lit new fires."
+    doubt: "Which hill and which day this was, no source says. Some historians think that these men were the watch itself, burning a strip of houses on purpose so that the fire would stop there, a usual method at the time."
+  - t: 0064-07-21T15:10
+    title: Nero comes back
+    view: {center: [12.5130, 41.8640], height: 3300, tilt: 50, heading: -25}
+    body:
+      - "Nero returns only when the fire comes near his own house. This is the Passage, a palace a few years old that joins the Palatine with the gardens of Maecenas on the Esquiline."
+      - "He had been at Antium, about a day’s journey away. So he cannot have lit the fire himself, though the writers who accuse him speak of servants."
+    doubt: "No source gives the day he came. The third day is an estimate, and so is his way round the fire."
+  - t: 0064-07-22T05:00
+    title: The palace burns
+    view: {center: [12.4883, 41.8908], height: 950, tilt: 57, heading: -20}
+    body:
+      - "Nothing can keep the fire from the palace. The emperor’s house and everything around it is lost, on the Palatine and on the ridge beside the Forum."
+      - "Things burn that the Romans thought as old as the city: the temple that Romulus had vowed to Jupiter the Stayer, the palace of King Numa, and the shrine of Vesta, with the household gods of the Roman people. Works of Greek art and old, true copies of books are gone as well."
+    facts: [["Nero’s own house", "burnt"]]
+    doubt: "Diggers have found the burnt palace under later ones. Too little of its plan is known to draw it here."
+  - t: 0064-07-22T19:00
+    title: A camp on the Field of Mars
+    view: {center: [12.4742, 41.8990], height: 620, tilt: 55, heading: 20}
+    body:
+      - "Hundreds of thousands may be without a home. Nero opens the Field of Mars, the public buildings of Agrippa and even his own gardens. He has shelters put up for those who have nothing."
+      - "Food is brought from Ostia and the towns around, and the price of grain is cut to three sesterces a peck. Others sleep in tombs outside the gates."
+    doubt: "Tacitus says that this help won Nero no thanks, because of a story that had gone round. It is the next page."
+  - t: 0064-07-23T20:00
+    title: The song of Troy
+    view: {center: [12.4990, 41.8926], height: 800, tilt: 62, heading: -110}
+    body:
+      - "While the city burnt, people say, the emperor sang of the fall of Troy. Tacitus calls it a rumour, and has him sing on a stage at home. Suetonius states it as a fact, and puts him on a tower in the gardens of Maecenas. In Cassius Dio he stands on the roof of the palace, dressed as a singer with a lyre."
+      - "The three do not agree on the place, and Tacitus alone says that he does not vouch for it. The fiddle came into the tale much later. The violin was first made in the 16th century."
+    doubt: "Nero did sing on stages, and that shocked rich Romans. It made the story easy to believe. The map shows him at the gardens because he may have stayed there, not because he sang."
+  - t: 0064-07-24T16:00
+    title: Bare ground
+    view: {center: [12.4950, 41.8948], height: 560, tilt: 55, heading: 30}
+    body:
+      - "On the sixth day the fire stops at the foot of the Esquiline. People have torn down houses over a great space, so that the flames meet, in Tacitus’s words, “clear ground and an open sky”."
+      - "Suetonius tells the same work as a crime. In his account Nero’s men break down the stone walls of granaries with engines of war because the emperor wants their ground."
+    facts: [["First fire", "19 to 24 July"]]
+  - t: 0064-07-24T23:00
+    title: It breaks out again
+    view: {center: [12.4808, 41.8952], height: 900, tilt: 55, heading: 0}
+    body:
+      - "Before people have got over their fear, a new fire starts in a more open part of the city. Fewer die, but more temples and porticoes fall."
+      - "It begins on land of Tigellinus, who commands Nero’s guard. That makes the talk worse. People say that the emperor wants the glory of founding a new city and giving it his name."
+    facts: [["Second fire", "about 24 to 27 July"]]
+    doubt: "Where the Aemilian property of Tigellinus lay is not certain. The burnt patch here is a guess, near the Field of Mars."
+  - t: 0064-07-28T07:00
+    title: What is left
+    city_year: 64
+    view: {center: [12.4900, 41.8893], height: 2100, tilt: 52, heading: 10}
+    body:
+      - "Of fourteen districts four are whole, Tacitus writes. Three are level with the ground. In the other seven a few houses are left, broken and half burnt. An inscription of a later emperor counts nine days of fire."
+      - "Nobody wrote down how many died. Diggers have found shops on the slope of the Palatine with the tools still in them."
+    facts: [["Unharmed", "4 districts"], ["Destroyed", "3"], ["Badly damaged", "7"], ["Dead", "not counted"]]
+    doubt: "A letter from Seneca to Saint Paul gives 132 houses and 4,000 blocks burnt in six days. It was forged in the 4th century. How far the damage went has never been settled, and the edge of the burnt ground here is an estimate."
+  - t: 0064-07-28T14:00
+    title: Who did it?
+    view: {center: [12.4900, 41.8893], height: 1300, tilt: 58, heading: 60}
+    body:
+      - "“Whether accidental or treacherously contrived by the emperor, is uncertain”, writes Tacitus, who was a child at the time. Suetonius and Cassius Dio are sure that Nero had it done. So was Subrius Flavus, an officer who plotted against him and called him an arsonist to his face the next year."
+      - "They all belonged to, or wrote for, a class that hated Nero. Suetonius says that he found the old city ugly. Against it stands that he was away, that the fire began far from the land he wanted, and that his own new palace burnt. An accident is the likelier cause."
+  - t: 0064-09-15T09:00
+    title: Wider streets
+    view: {center: [12.4830, 41.8875], height: 1900, tilt: 55, heading: 60}
+    body:
+      - "Rome is built up again by rule. Streets are measured out broad and straight, houses may not be too high, and each must have its own walls. Nero pays for porches along the fronts, from whose roofs a fire can be fought. Part of each house has to be of stone from Gabii or Alba, which stands fire."
+      - "Ships that bring grain up the Tiber take the rubble down to the marshes of Ostia. Some people miss the old lanes, which gave shade from the sun."
+      - "The money comes from gifts that are asked of everyone. Italy, the provinces and the temples are stripped for it."
+    doubt: "The rules are Tacitus’s. How far they were kept is not known, and the day shown here stands for years of work."
+  - t: 0064-10-15T17:00
+    title: The Christians
+    view: {center: [12.4580, 41.9014], height: 620, tilt: 55, heading: -70}
+    body:
+      - "Prayers do not end the talk, and so, Tacitus writes, Nero puts the guilt on others: people whom the crowd calls Christians, a small group that is disliked. Some are arrested and give the names of many more. They are convicted “not so much of the crime of firing the city, as of hatred against mankind”."
+      - "They are killed as a show in the emperor’s gardens, by dogs, on crosses and by fire. Tacitus believes that they deserve punishment. Even so, he writes, people pitied them, because they died for one man’s cruelty and not for the common good."
+    facts: [["Named victims", "none"], ["Year", "64, or a little later"]]
+    doubt: >-
+      Tacitus, about 50 years later, is the only early source that links the Christians to the fire. Suetonius names their punishment among other matters, and Cassius Dio is silent.
+      Early Christian writers tell of Nero’s cruelty without the fire. The historian Brent Shaw therefore doubts that it happened like this. Christopher Jones and others answer that there is no good reason to distrust Tacitus.
+      The day is an estimate.
+  - t: 0066-06-01T09:00
+    title: The Golden House
+    city_year: 66
+    view: {center: [12.4925, 41.8900], height: 1500, tilt: 56, heading: 10}
+    body:
+      - "On the burnt ground Nero builds a palace such as nobody has seen, with fields, vineyards and woods, and a lake where crowded houses had been. When it is finished, Suetonius writes, he says that at last he can live like a human being."
+      - "It does not outlast him by long. He dies in 68, and the next emperors give the ground back to the city. The Colosseum stands where the lake was."
+      - "The fear of fire stays. Under Domitian, some 20 years later, altars are set up to keep a vow made when “the city burned for nine days in the time of Nero”."
+    doubt: "How large the palace was is disputed, and how much of it was finished too."
+
+notes:
+  - "All three long accounts are later than the fire. Tacitus was a child in 64 and wrote about 50 years after it, Suetonius shortly after him, and Cassius Dio about 150 years after the fire. All three came from the class that Nero had humbled. Tacitus is the only one who says when he is unsure."
+  - "Tacitus gives the order in which the quarters burned, but hardly any hours. The hours, the edges of the flames, the ways of the crowds and their numbers are estimates."
+  - "The city shows no Domus Transitoria, since most of its plan is unknown. The burnt patch of the second fire is a guess, and the city itself has no burnt ground there."
+  - "Of the studies by Brent Shaw (2015), Christopher Jones (2017) and Virginia Closs (2016), only the summaries were read."
+  - "Tacitus was read in the translation of Church and Brodribb, Suetonius in that of Alexander Thomson and Cassius Dio in that of Herbert Foster."
+sources:
+  - {title: "Tacitus, Annals 15.36 to 45 and 67", url: "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_15"}
+  - {title: "Suetonius, The Lives of the Twelve Caesars (Nero 16, 31 and 38)", url: "https://www.gutenberg.org/ebooks/6400"}
+  - {title: "Cassius Dio, Roman History 62.16 to 18", url: "https://www.gutenberg.org/ebooks/10890"}
+  - {title: "Brent D. Shaw, The Myth of the Neronian Persecution, Journal of Roman Studies 105 (2015), summary", url: "https://doi.org/10.1017/S0075435815000982"}
+  - {title: "Christopher P. Jones, The Historicity of the Neronian Persecution, New Testament Studies 63 (2017), summary", url: "https://doi.org/10.1017/S0028688516000308"}
+  - {title: "Virginia Closs, Neronianis Temporibus: The So-Called Arae Incendii Neroniani, Journal of Roman Studies 106 (2016), summary", url: "https://doi.org/10.1017/S0075435816000599"}
+  - {title: "Great Fire of Rome (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_Fire_of_Rome"}
+  - {title: "Großer Brand Roms (Wikipedia, in German)", url: "https://de.wikipedia.org/wiki/Großer_Brand_Roms"}
+  - {title: "Domus Transitoria (Wikipedia)", url: "https://en.wikipedia.org/wiki/Domus_Transitoria"}
+  - {title: "Lettere di Paolo e Seneca (Wikipedia, in Italian)", url: "https://it.wikipedia.org/wiki/Lettere_di_Paolo_e_Seneca"}
+  - {title: "Violin (Wikipedia)", url: "https://en.wikipedia.org/wiki/Violin"}

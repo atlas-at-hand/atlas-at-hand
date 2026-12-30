@@ -1,0 +1,424 @@
+id: sack-of-rome-410
+name: The sack of Rome
+kind: siege
+checked: true
+city: rome
+streets: true
+war: wars-of-alaric
+step: 9
+summary: >-
+  On 24 August 410 the Goths of Alaric enter Rome and plunder it for three days. Two years of hunger and bargaining have gone before.
+  Many people live because they reach the churches of Peter and Paul. Others are killed, raped or led away as captives.
+  Refugees carry the news to Africa and Palestine, where Christians and pagans argue over whose fault it was.
+start: 0408-11-01T08:00
+end: 0410-10-15T18:00
+view: {center: [12.4900, 41.8960], height: 4200, tilt: 50, heading: 10}
+sides:
+  - {id: goths, name: Goths of Alaric, ink: navy}
+  - {id: rome, name: People of Rome, ink: red}
+  - {id: enslaved, name: Enslaved people, ink: teal}
+  - {id: fire, name: Fire, ink: orange}
+
+places:
+  - {name: Gardens of Sallust, at: [12.49450, 41.90800], text: "A park of the emperors with a palace, begun by the historian Sallust in the time of Caesar."}
+  - {name: Marcella’s house, at: [12.47980, 41.88330], text: "On the Aventine. Its exact place is not known."}
+  - {name: House of the Valerii, at: [12.49680, 41.88520], text: "The palace of Melania and Pinian on the Caelian."}
+
+units:
+  # The places are those that the writers name. The hours, sizes and ends of the fires are estimates.
+  - id: fire-sallust
+    side: fire
+    name: Houses by the Salarian Gate
+    type: fire
+    track:
+      - {t: 0410-08-24T01:00, at: [12.49760, 41.90930], facing: 0, frontage_m: 30, depth_m: 30, state: engaged, note: "The Goths set fire to the houses next to the gate."}
+      - {t: 0410-08-24T06:00, at: [12.49760, 41.90900], facing: 0, frontage_m: 110, depth_m: 130}
+      - {t: 0410-08-25T12:00, at: [12.49760, 41.90900], facing: 0, frontage_m: 110, depth_m: 130, state: destroyed}
+      - {t: 0410-08-28T06:00, at: [12.49760, 41.90900], state: gone}
+  - id: fire-palace
+    side: fire
+    name: Palace of Sallust
+    named: false
+    type: fire
+    track:
+      - {t: 0410-08-24T01:30, at: [12.49500, 41.90830], facing: 0, frontage_m: 30, depth_m: 30, state: engaged, note: "The palace in the gardens of Sallust burns. It will never be put right again."}
+      - {t: 0410-08-24T09:00, at: [12.49470, 41.90800], facing: 0, frontage_m: 120, depth_m: 90}
+      - {t: 0410-08-25T12:00, at: [12.49470, 41.90800], facing: 0, frontage_m: 120, depth_m: 90, state: destroyed}
+      - {t: 0410-08-28T06:00, at: [12.49470, 41.90800], state: gone}
+  - id: fire-valerii
+    side: fire
+    name: House of the Valerii
+    type: fire
+    track:
+      - {t: 0410-08-25T20:00, at: [12.49680, 41.88520], facing: 0, frontage_m: 20, depth_m: 20, state: engaged, note: "The palace of Melania and Pinian burns. They are not there."}
+      - {t: 0410-08-26T04:00, at: [12.49680, 41.88520], facing: 0, frontage_m: 80, depth_m: 60}
+      - {t: 0410-08-26T18:00, at: [12.49680, 41.88520], facing: 0, frontage_m: 80, depth_m: 60, state: destroyed}
+      - {t: 0410-08-28T06:00, at: [12.49680, 41.88520], state: gone}
+  - id: fire-aemilia
+    side: fire
+    name: Basilica Aemilia
+    type: fire
+    track:
+      - {t: 0410-08-25T21:00, at: [12.48602, 41.89255], facing: 30, frontage_m: 20, depth_m: 16, state: engaged, note: "The old hall on the Forum burns. Coins melt into its marble floor."}
+      - {t: 0410-08-26T04:00, at: [12.48602, 41.89255], facing: 30, frontage_m: 95, depth_m: 30}
+      - {t: 0410-08-26T18:00, at: [12.48602, 41.89255], facing: 30, frontage_m: 95, depth_m: 30, state: destroyed}
+      - {t: 0410-08-28T06:00, at: [12.48602, 41.89255], state: gone}
+
+  - id: goths-north
+    side: goths
+    name: Alaric’s Goths
+    short: Alaric
+    type: infantry
+    commander: alaric
+    track:
+      - {t: 0408-11-01T08:00, at: [12.50250, 41.91650], facing: 205, frontage_m: 220, depth_m: 70, note: "Alaric shuts the city in. His men hold the road in front of each gate."}
+      - {t: 0408-12-12T12:00, at: [12.50250, 41.91650], facing: 205, frontage_m: 220, depth_m: 70, state: gone, note: "The ransom is paid, and the Goths move off to Tuscany."}
+      - {t: 0410-08-10T08:00, at: [12.50250, 41.91650], facing: 205, frontage_m: 220, depth_m: 70, note: "They are back before the Salarian Gate, for the third time."}
+      - {t: 0410-08-24T00:05, at: [12.50250, 41.91650], facing: 205, frontage_m: 12, depth_m: 120, state: moving}
+      - {t: 0410-08-24T00:20, at: [12.50016, 41.91289], facing: 205, frontage_m: 12, depth_m: 120, state: moving, note: "The gate stands open. They go in."}
+      - {t: 0410-08-24T00:32, at: [12.49790, 41.90860], facing: 205, frontage_m: 12, depth_m: 100, state: moving}
+      - {t: 0410-08-24T01:12, at: [12.48960, 41.89930], frontage_m: 12, depth_m: 100, state: moving}
+      - {t: 0410-08-24T01:45, at: [12.48500, 41.89260], frontage_m: 40, depth_m: 30, state: engaged, note: "They are on the Forum. For three days they may take what they want. They are told not to shed blood, Orosius writes."}
+      - {t: 0410-08-27T07:00, at: [12.48500, 41.89260], frontage_m: 12, depth_m: 100, state: moving, note: "They leave of their own will, with all that they can carry."}
+      - {t: 0410-08-27T08:15, at: [12.50200, 41.87300], frontage_m: 12, depth_m: 120, state: moving}
+      - {t: 0410-08-27T09:20, at: [12.51900, 41.85350], frontage_m: 12, depth_m: 120, state: gone}
+  - id: goths-south
+    side: goths
+    name: Goths on the Appian Way
+    type: infantry
+    track:
+      - {t: 0408-11-01T08:00, at: [12.50620, 41.86870], facing: 320, frontage_m: 140, depth_m: 50}
+      - {t: 0408-12-12T12:00, at: [12.50620, 41.86870], facing: 320, frontage_m: 140, depth_m: 50, state: gone}
+      - {t: 0410-08-10T08:00, at: [12.50620, 41.86870], facing: 320, frontage_m: 140, depth_m: 50}
+      - {t: 0410-08-24T04:00, at: [12.50620, 41.86870], facing: 320, frontage_m: 12, depth_m: 80, state: moving}
+      - {t: 0410-08-24T05:30, at: [12.48169, 41.88278], facing: 75, frontage_m: 24, depth_m: 16, state: engaged, note: "Goths go from house to house on the Aventine, where the rich live."}
+      - {t: 0410-08-27T06:00, at: [12.48169, 41.88278], frontage_m: 12, depth_m: 80, state: gone}
+  - id: goths-river
+    side: goths
+    name: Goths on the river
+    type: infantry
+    track:
+      - {t: 0408-11-01T08:00, at: [12.47600, 41.87150], facing: 20, frontage_m: 120, depth_m: 50, note: "They stop the boats on the Tiber, which bring the city its grain from Portus."}
+      - {t: 0408-12-12T12:00, at: [12.47600, 41.87150], facing: 20, frontage_m: 120, depth_m: 50, state: gone}
+      - {t: 0410-08-10T08:00, at: [12.47600, 41.87150], facing: 20, frontage_m: 120, depth_m: 50}
+      - {t: 0410-08-24T06:00, at: [12.47600, 41.87150], facing: 20, frontage_m: 120, depth_m: 50, state: gone}
+  - id: hungry
+    side: rome
+    name: Hungry people
+    type: crowd
+    strength: 250
+    track:
+      - {t: 0408-11-25T08:00, at: [12.48840, 41.89137], facing: 30, frontage_m: 40, depth_m: 16, note: "They wait for food from Laeta, the widow of an emperor, and her mother Pissamena."}
+      - {t: 0408-11-25T18:00, at: [12.48840, 41.89137], facing: 30, frontage_m: 40, depth_m: 16, state: gone}
+  - id: envoys
+    side: rome
+    name: Envoys of the Senate
+    type: crowd
+    strength: 12
+    track:
+      - {t: 0408-12-05T08:00, at: [12.48540, 41.89265], frontage_m: 5, depth_m: 8, note: "Basilius, once governor of the city, and John, who knows Alaric, are sent to ask for peace."}
+      - {t: 0408-12-05T08:10, at: [12.48540, 41.89265], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 0408-12-05T09:10, at: [12.50150, 41.91530], frontage_m: 5, depth_m: 8, note: "They tell Alaric that the people have taken up arms and are ready to fight. He laughs."}
+      - {t: 0408-12-05T10:30, at: [12.50150, 41.91530], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 0408-12-05T11:30, at: [12.48540, 41.89265], frontage_m: 5, depth_m: 8}
+      - {t: 0408-12-05T12:00, at: [12.48540, 41.89265], frontage_m: 5, depth_m: 8, state: gone}
+  - id: leaving
+    side: enslaved
+    name: People who leave their owners
+    type: crowd
+    strength: 500
+    track:
+      - {t: 0408-12-15T08:00, at: [12.49426, 41.90117], facing: 45, frontage_m: 8, depth_m: 60, state: moving, note: "Day after day enslaved people walk out of the city to the Goths."}
+      - {t: 0408-12-15T09:00, at: [12.50250, 41.91650], frontage_m: 8, depth_m: 60, state: gone, note: "They go on to the north, where the Goths are."}
+  - id: attalus-guard
+    side: rome
+    name: Guards of the new emperor
+    type: infantry
+    track:
+      - {t: 0409-12-10T10:00, at: [12.48530, 41.89262], frontage_m: 14, depth_m: 20}
+      - {t: 0409-12-10T10:30, at: [12.48530, 41.89262], frontage_m: 6, depth_m: 40, state: moving, note: "They lead Attalus from the Forum up to the palace."}
+      - {t: 0409-12-10T10:46, at: [12.48790, 41.88980], frontage_m: 14, depth_m: 20}
+      - {t: 0409-12-10T18:00, at: [12.48790, 41.88980], frontage_m: 14, depth_m: 20, state: gone}
+  - id: circus-crowd
+    side: rome
+    name: The crowd in the Circus
+    type: crowd
+    strength: 500
+    track:
+      - {t: 0410-04-10T10:00, at: [12.48620, 41.88555], facing: 37, frontage_m: 260, depth_m: 26, state: engaged, note: "Someone shouts: “Fix a certain price on human flesh.”"}
+      - {t: 0410-04-10T18:00, at: [12.48620, 41.88555], facing: 37, frontage_m: 260, depth_m: 26, state: gone}
+  - id: procession
+    side: rome
+    name: The procession with the vessels
+    short: Procession
+    type: crowd
+    strength: 400
+    track:
+      - {t: 0410-08-25T09:00, at: [12.49091, 41.89964], facing: 0, frontage_m: 7, depth_m: 50, note: "Each carries a vessel of gold or silver high above the head."}
+      - {t: 0410-08-25T09:20, at: [12.49091, 41.89964], frontage_m: 7, depth_m: 110, state: moving, note: "They sing. People come out of their hiding places and join them, pagans too."}
+      - {t: 0410-08-25T10:40, at: [12.46630, 41.90150], frontage_m: 7, depth_m: 110, state: moving}
+      - {t: 0410-08-25T11:15, at: [12.45718, 41.90218], facing: 0, frontage_m: 36, depth_m: 26, note: "They reach Saint Peter’s, where nobody may be touched."}
+      - {t: 0410-08-27T10:00, at: [12.45718, 41.90218], facing: 0, frontage_m: 36, depth_m: 26, state: gone}
+  - id: procession-guard
+    side: goths
+    name: Goths who guard the procession
+    type: infantry
+    track:
+      - {t: 0410-08-25T09:10, at: [12.49004, 41.89954], facing: 150, frontage_m: 7, depth_m: 20}
+      - {t: 0410-08-25T09:20, at: [12.49004, 41.89954], facing: 150, frontage_m: 7, depth_m: 20, state: moving, note: "Alaric has ordered them to bring the vessels to Peter’s church, and everybody who walks with them. They go with drawn swords."}
+      - {t: 0410-08-25T10:36, at: [12.46700, 41.90130], frontage_m: 9, depth_m: 20, state: moving}
+      - {t: 0410-08-25T11:10, at: [12.45790, 41.90190], frontage_m: 14, depth_m: 14}
+      - {t: 0410-08-25T13:00, at: [12.45790, 41.90190], frontage_m: 14, depth_m: 14, state: gone}
+  - id: fugitives
+    side: rome
+    name: People in flight
+    type: crowd
+    strength: 300
+    track:
+      - {t: 0410-08-24T01:00, at: [12.49219, 41.90116], facing: 135, frontage_m: 10, depth_m: 40, state: routed, note: "They run from the Quirinal to the bridge, away from the fire."}
+      - {t: 0410-08-24T02:00, at: [12.46630, 41.90150], frontage_m: 14, depth_m: 60, state: moving}
+      - {t: 0410-08-24T02:25, at: [12.45750, 41.90260], frontage_m: 50, depth_m: 30, note: "The Goths have orders to leave everybody alone who is in the churches of Peter and Paul."}
+      - {t: 0410-08-27T12:00, at: [12.45750, 41.90260], frontage_m: 50, depth_m: 30, state: gone}
+  - id: captives
+    side: rome
+    name: Captives
+    type: crowd
+    strength: 300
+    track:
+      - {t: 0410-08-26T08:00, at: [12.48760, 41.89190], frontage_m: 40, depth_m: 16, note: "Men and women who are to be sold, or ransomed if they have family with money."}
+      - {t: 0410-08-27T07:20, at: [12.48760, 41.89190], frontage_m: 10, depth_m: 90, state: moving, note: "They have to walk with the Goths."}
+      - {t: 0410-08-27T08:40, at: [12.50200, 41.87300], frontage_m: 10, depth_m: 100, state: moving}
+      - {t: 0410-08-27T09:50, at: [12.51900, 41.85350], frontage_m: 10, depth_m: 100, state: gone}
+  - id: placidia-wagon
+    side: goths
+    name: Wagons with plunder
+    type: baggage
+    track:
+      - {t: 0410-08-27T07:00, at: [12.48680, 41.89210], frontage_m: 8, depth_m: 40}
+      - {t: 0410-08-27T07:10, at: [12.48680, 41.89210], frontage_m: 6, depth_m: 60, state: moving}
+      - {t: 0410-08-27T08:28, at: [12.50200, 41.87300], frontage_m: 6, depth_m: 60, state: moving}
+      - {t: 0410-08-27T09:35, at: [12.51900, 41.85350], frontage_m: 6, depth_m: 60, state: gone}
+  - id: boat
+    side: rome
+    name: A small boat
+    type: ship
+    track:
+      - {t: 0410-08-26T05:00, at: [12.47705, 41.88498], facing: 210, note: "Whoever has money and luck gets away by water."}
+      - {t: 0410-08-26T06:00, at: [12.47705, 41.88498], state: moving}
+      - {t: 0410-08-26T06:40, at: [12.47126, 41.88014], state: gone}
+  - id: menders
+    side: rome
+    name: People who clear up
+    type: crowd
+    strength: 120
+    track:
+      - {t: 0410-10-01T08:00, at: [12.48500, 41.89250], frontage_m: 50, depth_m: 20, state: engaged}
+      - {t: 0410-10-01T18:00, at: [12.48500, 41.89250], frontage_m: 50, depth_m: 20, state: gone}
+
+people:
+  - id: alaric
+    name: Alaric
+    role: Leader of the Goths, once a Roman general
+    side: goths
+    commander: alaric
+    track:
+      - {t: 0408-11-01T08:00, with: goths-north, note: "He wants land for his people, grain and a Roman command. The emperor Honorius, safe in Ravenna, gives him nothing."}
+      - {t: 0408-12-12T12:00, with: goths-north}
+      - {t: 0410-08-10T08:00, with: goths-north}
+      - {t: 0410-08-27T09:20, with: goths-north}
+    events:
+      - {t: 0408-12-12T12:00, kind: leaves}
+      - {t: 0410-08-27T09:20, kind: leaves}
+    later: "He marches to the southern tip of Italy to cross to Africa, where the grain is. A storm wrecks his ships, and he dies of an illness soon after."
+  - id: attalus
+    name: Priscus Attalus
+    role: Governor of the city, no longer young
+    side: rome
+    track:
+      - {t: 0409-12-10T10:00, with: attalus-guard, note: "The Senate makes him emperor, because Alaric demands it."}
+      - {t: 0409-12-10T17:00, with: attalus-guard}
+    events:
+      - {t: 0409-12-10T17:30, kind: leaves}
+    later: "Alaric takes the purple from him again in the summer of 410 and keeps him in the camp. In Gaul the Goths make him emperor once more. Then he is caught. Honorius has the thumb and one finger of his right hand cut off, and banishes him."
+  - id: marcella
+    name: Marcella
+    role: A widow of over 80 who gave away her fortune
+    side: rome
+    track:
+      - {t: 0410-08-24T06:30, at: [12.47980, 41.88330], indoors: true, note: "Soldiers want her gold and will not believe that she has none left. They beat her."}
+      - {t: 0410-08-24T09:00, at: [12.47980, 41.88330], note: "She begs them only not to part her from Principia. They bring both women to Saint Paul’s."}
+      - {t: 0410-08-24T10:00, at: [12.47720, 41.85880], indoors: true, note: "She thanks God that the capture of the city found her poor and did not make her so."}
+    events:
+      - {t: 0410-08-29T12:00, kind: killed, text: "She dies in Principia’s arms, some days after the beating."}
+  - id: principia
+    name: Principia
+    role: A young woman who lives with Marcella
+    side: rome
+    track:
+      - {t: 0410-08-24T06:30, at: [12.47975, 41.88325], indoors: true}
+      - {t: 0410-08-24T09:00, at: [12.47975, 41.88325]}
+      - {t: 0410-08-24T10:00, at: [12.47715, 41.85876], indoors: true}
+    events:
+      - {t: 0410-08-29T18:00, kind: leaves}
+    later: "Two years later she asks Jerome to write down Marcella’s life. That letter is why we know of them."
+  - id: placidia
+    name: Galla Placidia
+    role: The emperor’s sister, about 20 years old
+    side: rome
+    track:
+      - {t: 0410-08-27T07:00, with: placidia-wagon, note: "She has to go with the Goths. She is worth more to them than gold."}
+      - {t: 0410-08-27T09:35, with: placidia-wagon}
+    events:
+      - {t: 0410-08-27T09:35, kind: leaves}
+    later: "She marries Athaulf, the new king of the Goths, at Narbonne in 414. After his death the Goths send her back for grain. From 425 she rules the West for her small son."
+  - id: demetrias
+    name: Demetrias
+    role: A girl from the richest family in Rome
+    side: rome
+    track:
+      - {t: 0410-08-26T05:10, with: boat, note: "She flees with her mother Juliana and her grandmother Proba."}
+      - {t: 0410-08-26T06:40, with: boat}
+    events:
+      - {t: 0410-08-26T06:40, kind: leaves}
+    later: "In Africa the governor Heraclian robs the refugees and sells girls to slave traders. Her family has to buy its safety. She becomes a nun in Carthage."
+
+moments:
+  - t: 0408-11-01T08:00
+    title: The gates are shut
+    city_year: 409
+    view: {center: [12.4900, 41.8960], height: 4200, tilt: 50, heading: 10}
+    body:
+      - "In the autumn of 408 the Goths stand before Rome. They came into the empire as refugees and soldiers a generation ago, and their leader Alaric has been a Roman general. He asks for land, grain and pay for his people."
+      - "The one man who could deal with him, the general Stilicho, was put to death in August on the emperor’s order. Roman soldiers then killed the families of Gothic soldiers in Italy, and those soldiers have gone over to Alaric. The emperor Honorius sits in Ravenna, behind marshes."
+      - "The wall of Rome is 19 kilometres long and too strong to storm. Alaric does not need to. He shuts the gates and the river."
+    facts: [["People in Rome", "about 500,000 to 800,000"]]
+    doubt: "The camps stand here before three of the gates. The sources say only that all were blocked."
+  - t: 0408-11-25T08:00
+    title: Hunger
+    view: {center: [12.4889, 41.8919], height: 420, tilt: 55, heading: -30}
+    body:
+      - "The daily ration is cut to a half, and then to a third. Sickness follows. The cemeteries lie outside the walls, so the dead stay in the city."
+      - "Laeta, the widow of an emperor, still gets food from the imperial stores, and she and her mother give it away. The Senate looks for someone to blame. It has Serena strangled, Stilicho’s widow, for a treason that nobody can show. The Goths stay where they are."
+    doubt: "Where Laeta’s house stood is not known. Zosimus, who tells this, wrote about a century later from older books that are lost."
+  - t: 0408-12-05T09:10
+    title: A price for the city
+    view: {center: [12.5003, 41.9130], height: 650, tilt: 55, heading: 20}
+    body:
+      - "The Senate sends two envoys to Alaric. The people of Rome have armed, they say, and will fight. “The thickest grass is more easy to cut than the thinnest”, he answers, and laughs. He wants all the gold, all movable goods and every slave of foreign birth. What will he leave the citizens, they ask. “Their Souls”, he says. He means their lives."
+      - "In the end he takes less. The rich hide what they own, so the sum is made up from the temples. Statues of the gods are melted down, among them that of Courage."
+    facts: [["Gold", "5,000 pounds"], ["Silver", "30,000 pounds"], ["Silk robes", "4,000"], ["Scarlet skins", "3,000"], ["Pepper", "3,000 pounds"]]
+  - t: 0408-12-15T08:15
+    title: The enslaved walk out
+    view: {center: [12.4982, 41.9090], height: 800, tilt: 55, heading: 20}
+    body:
+      - "The Goths have moved off to camps in Tuscany, and the roads and the river are open again. Now enslaved people leave Rome and join the Goths, 40,000 in all, Zosimus writes, nearly every slave in the city."
+      - "Some of them were Goths by birth. Three years before, when another Gothic army was beaten in Italy, so many prisoners were sold that they cost no more than the cheapest cattle. What the enslaved people themselves thought nobody wrote down. They chose to go."
+    facts: [["Joined the Goths", "40,000 (Zosimus)"]]
+    doubt: "The number is that of one writer, and it may count all who had joined Alaric by then."
+  - t: 0409-12-10T10:00
+    title: An emperor made by Alaric
+    view: {center: [12.4867, 41.8915], height: 620, tilt: 56, heading: 150}
+    body:
+      - "A year of talks has led to nothing. Honorius has sworn never to make peace with Alaric. So at the end of 409 Alaric takes Portus, the harbour with Rome’s grain stores, and threatens to give the food to his soldiers."
+      - "The Senate opens the gates. It declares Attalus emperor, the governor of the city, and he makes Alaric a general of Rome. Guards lead him to the old palace. Only the great family of the Anicii, Zosimus writes, is not pleased."
+    doubt: "The month is roughly known, the day is not."
+  - t: 0410-04-10T10:00
+    title: Famine again
+    view: {center: [12.4862, 41.8860], height: 620, tilt: 56, heading: 30}
+    body:
+      - "The grain of Rome grows in Africa, and the governor there, Heraclian, stays loyal to Honorius. He sends no ships. Traders hide what they have and wait for higher prices."
+      - "In the Circus somebody shouts a bitter joke at the officials who fix the price of food: “Fix a certain price on human flesh.”"
+    doubt: "Jerome and others write that people did eat the dead. Such tales are told of many sieges, and Jerome was in Bethlehem. The day shown here is an estimate."
+  - t: 0410-08-10T08:00
+    title: The third siege
+    view: {center: [12.5008, 41.9140], height: 1250, tilt: 52, heading: 200}
+    body:
+      - "In the summer Alaric drops his emperor. Before his whole army he takes the crown and the purple from Attalus, and tries once more to talk with Honorius. They are to meet near Ravenna. Then Sarus, a Goth in Roman service and an old enemy of Alaric, attacks his men with 300 warriors."
+      - "Alaric believes that the emperor is behind it. He turns back to Rome and camps before the Salarian Gate."
+    doubt: "How long this last siege went on is not known."
+  - t: 0410-08-24T00:20
+    title: Someone opens the gate
+    view: {center: [12.4993, 41.9114], height: 480, tilt: 57, heading: 200}
+    body:
+      - "On 24 August the Salarian Gate, in Latin Porta Salaria, opens from inside, and the Goths walk in. No foreign enemy has taken Rome for 800 years."
+      - "Sozomen, about 30 years later, says only that it was treason. Procopius, more than a century later, has two stories. In one, 300 young Goths, given to senators as slaves, killed the guards. In the other a rich woman, Proba, had the gate opened, because she pitied the people who were starving."
+    facts: [["Date", "24 August 410"]]
+    doubt: "Procopius lets the young men open the gate at noon and Proba’s servants at night. Jerome too writes of the night, but with words from the Bible. The hour is an estimate."
+  - t: 0410-08-24T03:00
+    title: Fire at the gardens of Sallust
+    view: {center: [12.4958, 41.9080], height: 620, tilt: 56, heading: 40}
+    body:
+      - "The houses beside the gate are set on fire. Among them is the palace in the gardens that the historian Sallust had laid out 450 years before. Its half-burnt walls still stand when Procopius sees them more than a hundred years later."
+      - "Alaric has given two orders, Orosius writes. His men may plunder as they like, but they are not to shed blood, and they must spare everybody who has fled to a church, above all to those of Peter and Paul."
+  - t: 0410-08-24T08:55
+    title: Marcella and Principia
+    view: {center: [12.4790, 41.8775], height: 2500, tilt: 48, heading: 0}
+    body:
+      - "On the Aventine soldiers break into the house of Marcella, a widow of over eighty. They ask for her gold. She points to her poor dress. They beat her with sticks and whips because they think that she is hiding it."
+      - "She feels nothing, Jerome writes, and fears only for Principia, the young woman who lives with her. In the end the men bring both to Saint Paul’s. Marcella dies a few days later."
+    doubt: "Jerome wrote this two years later for Principia herself, who was there. The way through the city is an estimate."
+  - t: 0410-08-25T09:10
+    title: The vessels of Peter
+    view: {center: [12.4870, 41.8997], height: 1300, tilt: 52, heading: 0}
+    body:
+      - "A Goth finds an old nun in a house and asks for gold. She brings out more than he has ever seen, and tells him that it belongs to the Apostle Peter. He asks Alaric, and Alaric has all of it carried to Peter’s church."
+      - "So, Orosius writes, a line of people walks across the city with gold and silver over their heads, between two rows of drawn swords. Romans and Goths sing the same hymn, for the Goths are Christians too, of another church. Others come out of hiding and are saved by joining in."
+    doubt: "Orosius wrote about seven years later to prove that the sack was mild, and that God had been kind. Sozomen has a smaller story like it: a soldier wounds a woman who resists him, is ashamed, and takes her to Saint Peter’s under his protection."
+  - t: 0410-08-26T08:00
+    title: What the hymn leaves out
+    view: {center: [12.4872, 41.8921], height: 480, tilt: 55, heading: 20}
+    body:
+      - "Augustine, a bishop in Africa, speaks with those who got away. People were tortured for their money, he writes. There were so many dead that they could not be buried. Many are led off as captives."
+      - "Women were raped, nuns among them. Some killed themselves, and some people praise the dead and look down on the living. Augustine answers that the guilt lies with the man alone, and that a woman who did not consent has lost nothing. It is a rare defence for its time. Yet he also asks the survivors whether they had been too proud of their virtue."
+    facts: [["Dead", "not counted"], ["Captives", "not counted"]]
+    doubt: "None of the women is named, and no word of theirs has come down to us."
+  - t: 0410-08-26T18:30
+    title: How much burned?
+    view: {center: [12.4915, 41.8890], height: 1500, tilt: 55, heading: 20}
+    body:
+      - "On the Caelian the palace of Melania and Pinian is burnt. They had wanted to sell it to give the money to the poor, and nobody could pay for it. Now it goes for almost nothing. On the Forum coins melt into the floor of the Basilica Aemilia."
+      - "The writers name about seven damaged places. Diggers have looked for more and found little. Layers that were once put down to Alaric’s Goths are now mostly dated to the middle of the century or later, when Vandals and others plundered Rome."
+    doubt: "The coins in the Basilica Aemilia are the best-known trace, and even they show only that it burned at about this time. The historian Peter Van Nuffelen sums the debate up in a title: “Not Much Happened”. For those who were robbed, raped or taken away it was enough."
+  - t: 0410-08-27T07:20
+    title: They leave with the emperor’s sister
+    view: {center: [12.4900, 41.8898], height: 1200, tilt: 55, heading: 150}
+    body:
+      - "On the third day the Goths leave of their own will and go south, for they still need grain. Wagons take the plunder, and captives walk beside them."
+      - "With them goes Galla Placidia, the sister of the emperor Honorius. She is about 20 years old."
+    facts: [["In the city", "24 to 27 August"]]
+    doubt: "Zosimus has Placidia as a hostage with Alaric already before the sack. Olympiodorus and Orosius let the Goths take her from the city."
+  - t: 0410-08-28T09:00
+    title: Refugees across the sea
+    city_year: 410
+    view: {center: [12.4900, 41.8960], height: 4200, tilt: 50, heading: 10}
+    body:
+      - "Those who can afford it flee, to the wooded island of Igilium off Tuscany, to Africa, to Egypt, and as far as Palestine. Demetrias, a girl from Rome’s richest family, sees the smoke of the city from the sea. The governor of Africa robs the refugees and sells girls to slave traders."
+      - "In Bethlehem Jerome breaks off his work, for “the City which had taken the whole world was itself taken”. In Carthage, Augustine complains, the refugees fill the theatres. Poor people mostly had no ship to take."
+  - t: 0410-10-01T09:00
+    title: What each writer wanted
+    view: {center: [12.4857, 41.8923], height: 620, tilt: 56, heading: 30}
+    body:
+      - "Pagans say that Rome fell because it had given up its gods. Zosimus, a pagan, writes his history to show it. Augustine answers with The City of God, and his pupil Orosius with a book that makes the sack as small as he can. Jerome makes it as large as he can, for him it is a warning. Sozomen shows a God who protects churches. Olympiodorus, a pagan, names a broken promise and the quarrel with Sarus as the causes. Procopius likes a good story: the emperor, told that Rome is lost, thinks of his pet cock of that name."
+      - "In the city people clear up. Many inscriptions of the next ten years tell of repairs, and by 414 so many have come back that the grain does not suffice."
+    doubt: "No Goth and no enslaved person wrote about these days."
+
+notes:
+  - "The sieges are told by Zosimus, who used the lost work of Olympiodorus and breaks off just before the sack. For the three days themselves there are only short passages by Christian writers, each with a purpose of his own."
+  - "The dates of 24 August and of the departure are known. All other hours, the numbers of figures, the camps, the ways through the city and the place of the procession’s start are estimates."
+  - "The fires stand where the writers or the diggers put them. Their size and hours are estimates."
+  - "For the archaeology the atlas follows an article by E. S. Zaitseva of 2024, of which pages 66 to 75 were read, and the summary of Peter Van Nuffelen’s review. The large volume of 2013 on the sack, edited by Lipps, Machado and von Rummel, was not read."
+  - "Zosimus was read in the English edition of 1814, Olympiodorus in the summary by Photius, Procopius in the translation of Dewing."
+sources:
+  - {title: "Zosimus, New History, book 5", url: "https://www.tertullian.org/fathers/zosimus05_book5.htm"}
+  - {title: "Zosimus, New History, book 6", url: "https://www.tertullian.org/fathers/zosimus06_book6.htm"}
+  - {title: "Photius, Bibliotheca, codex 80 (Olympiodorus)", url: "https://www.tertullian.org/fathers/photius_03bibliotheca.htm"}
+  - {title: "Orosius, Against the Pagans 7.37 to 41", url: "https://www.attalus.org/translate/orosius7B.html"}
+  - {title: "Sozomen, Ecclesiastical History, book 9", url: "https://www.newadvent.org/fathers/26029.htm"}
+  - {title: "Jerome, Letter 127, to Principia", url: "https://www.newadvent.org/fathers/3001127.htm"}
+  - {title: "Jerome, Letter 130, to Demetrias", url: "https://www.newadvent.org/fathers/3001130.htm"}
+  - {title: "Augustine, The City of God, book 1", url: "https://www.newadvent.org/fathers/120101.htm"}
+  - {title: "Procopius, History of the Wars, book 3, chapter 2", url: "https://www.gutenberg.org/ebooks/16765"}
+  - {title: "E. S. Zaitseva, article on the archaeology of the sack, Antichnaya drevnost i srednie veka 52 (2024), pages 65 to 82, in Russian", url: "https://doi.org/10.15826/adsv.2024.52.003"}
+  - {title: "Peter Van Nuffelen, Not Much Happened: 410 and All That, Journal of Roman Studies 105 (2015), summary", url: "https://doi.org/10.1017/S0075435815000428"}
+  - {title: "Sack of Rome (410) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)"}
+  - {title: "Galla Placidia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Galla_Placidia"}
