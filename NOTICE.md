@@ -1701,3 +1701,15 @@ traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struc
 (1905). The course of the walls and the harbour that are gone follows Struck and
 the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
 and outlines are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, waters, bridges and trees of Oxford (`oxford/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground and of today's roofs come from the LIDAR Composite of
+the Environment Agency: © Environment Agency copyright and/or database right 2022.
+All rights reserved. It is used under the Open Government Licence v3.0
+(https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
+changed. The years of many of today's houses come from GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/oxford/` are the atlas's own, under CC BY-SA
+4.0. They follow the descriptions of the Victoria County History of Oxfordshire,
+whose maps are not copied.

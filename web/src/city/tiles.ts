@@ -257,6 +257,9 @@ const STYLES: Style[] = [
   // redwood (the wooden houses of San Francisco, painted in soft colours, under shingles, tar and gravel)
   style(MATERIAL.windows, 2.7, 3.4, some('#e6dfcf', '#d8cdb5', '#c6cecc', '#b9c3b4', '#dbc6a6', '#cdb09a', '#b8b3a9', '#ebe7dd', '#a9b6be', '#c7a681', '#d9d2c4'),
     { tiled: 90, roofs: some('#77716a', '#6d6964', '#857c72', '#7f756a', '#8c8479'), flats: some('#8d8983', '#9b968e', '#7f7b75', '#a8a298') }),
+  // cotswold (the stone houses of Oxford and the Cotswolds: rubble and ashlar in grey, buff and honey, under gables and split slates of stone)
+  style(MATERIAL.windows, 2.8, 3, some('#cdb88f', '#c2ae88', '#d6c39c', '#b8a684', '#c9b48a', '#dccba8', '#bfa980', '#d0bd98'),
+    { gable: true, tiled: 98, roofs: some('#8a7f6b', '#7e7463', '#968a73', '#857a68', '#a0927a', '#77705f'), flats: some('#a39a87', '#968e7d') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

@@ -1773,6 +1773,19 @@ Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 st
 - **Speed** on the build machine, in a large sharp window, while the map turns over the city: 60 frames a second in 310, 1900 and today (4 ms and up to 4.7 million triangles). It has not been measured on a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes 220 to 340 seconds while other cities are built beside it.
 
+## The city of Oxford (2026-12-30)
+
+Oxford on its gravel between the Thames and the Cherwell, from the ford of about 700 to today in 31 stages: the minster of St Frideswide, the burh with its streets of about 900, St Brice's Day in 1002, the castle, the siege of 1142, the Jewish quarter, the schools and halls, the first colleges, the friaries and Osney Abbey, the Black Death, St Scholastica's Day in 1355, New College, the end of the abbeys, the three bishops who burned, Charles I's capital, the Sheldonian and the Radcliffe Camera, the canal, the railway, Jericho and North Oxford, the degrees for women of 1920, the car works, the walls of Cutteslowe, the clearing of St Ebbe's and the city of today.
+
+- **What is known:** 176 landmarks, of which 140 stand, 11 are known from excavations and 25 are inferred. Today's 58,000 houses, streets and rivers follow OpenStreetMap, and the heights of the ground and the roofs England's laser survey at 2 metres. Listed colleges and churches have the years of their own parts, so that no spire stands before it was built. The story follows the Victoria County History.
+- **What is estimated:** every ordinary house before about 1900 and the years of most later ones, how full each quarter was, how many plots the plague emptied, the plans of the friaries, of Osney and Rewley and of the king's palace, the line of the Civil War's earthworks, the lawns' years, the arms of the rivers before today's maps, and the heights of two spires.
+- **Debated, and said so in the texts:** where the ford lay, when St George's Tower was built, and whether the bones found at St John's are those of the Danes killed in 1002.
+- **The rivers:** arms narrower than 12 metres are strips (`stream`), because the map's water has cells of 13 metres. The ground without the castle's mound shows until 1071.
+- **Shared code:** two new kinds of landmark, `quad` for colleges, halls and churches and `camera` for the Radcliffe Camera, the house style `cotswold`, the surfaces `grass` and `stream` for ways, `deck: road` for bridges and `roof: slate` for sheds. Other cities stay as they were. `importers/ea_lidar.py` can fetch the ground of any English city.
+- **Known flaws:** all gravel pits fill with water in 1970, though they were dug over decades. The first station of 1844 at Grandpont has no line. Medieval houses stand apart from each other more than they did.
+- **Speed** on the build machine with many builds running beside it, while the map turns over the city: SPEED. It has not been measured on a real phone.
+- **Size:** 12 MB on disk for all dates. Deriving takes 5 to 6 minutes on the same busy machine.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

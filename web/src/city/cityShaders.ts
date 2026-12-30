@@ -516,7 +516,7 @@ void main() {
   float pixel = max(length(fwidth(at.xy)), 0.01);
   float fine = 1.0 - smoothstep(0.3, 2.0, pixel);
   float grain = mix(0.5, noise(at.xy * 1.3), fine);
-  vec3 surface = kind == 0 ? vec3(0.46, 0.44, 0.41) : kind == 1 ? vec3(0.64, 0.55, 0.41) : kind == 2 ? vec3(0.40, 0.40, 0.41) : kind == 4 ? vec3(0.27, 0.40, 0.38) : vec3(0.45, 0.40, 0.36);
+  vec3 surface = kind == 0 ? vec3(0.46, 0.44, 0.41) : kind == 1 ? vec3(0.64, 0.55, 0.41) : kind == 2 ? vec3(0.40, 0.40, 0.41) : kind == 4 ? vec3(0.27, 0.40, 0.38) : kind == 5 ? vec3(0.33, 0.41, 0.21) : kind == 6 ? vec3(0.285, 0.38, 0.315) : vec3(0.45, 0.40, 0.36);
   // Today's larger roads are older than their asphalt.
   if (kind == 2) surface = mix(mix(vec3(0.58, 0.51, 0.40), vec3(0.46, 0.44, 0.41), stoned), surface, asphalted);
   surface *= 0.92 + 0.16 * grain;

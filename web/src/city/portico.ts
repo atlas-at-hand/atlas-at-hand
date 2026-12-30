@@ -97,12 +97,12 @@ function pillarTomb(out: Solids, side: number, foot: number, height: number): vo
 }
 
 /** Long roofs side by side that slope down to the water in front. */
-export function sheds(out: Solids, { width, depth, height, count }: Of<'sheds'>): void {
+export function sheds(out: Solids, { width, depth, height, count, roof = 'tiles' }: Of<'sheds'>): void {
   const wide = width / count;
   const stone: Surface = { ...S.travertine, colour: [206, 188, 152] };
   for (let i = 0; i < count; i++) {
     const x = (i + 0.5) * wide - width / 2;
-    out.gable(x, 0, wide, depth, height, wide * 0.24, S.tiles, stone, 0.1);
+    out.gable(x, 0, wide, depth, height, wide * 0.24, S[roof], stone, 0.1);
     for (let j = 0; j < 6; j++) out.column(x - wide / 2, depth / 2 - (j * depth) / 6, -3, height + 3, stone, 0.35);
   }
   out.box(0, -depth / 2, width, 0.9, -3, height, stone);
