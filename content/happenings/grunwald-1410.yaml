@@ -1,0 +1,571 @@
+id: grunwald-1410
+name: Battle of Grunwald
+kind: battle
+summary: >-
+  Poles and Lithuanians break the army of the Teutonic Order, a state of German knights, in a day of fighting on a field with three names: Grunwald, Žalgiris and Tannenberg. What happened there has been told in three ways ever since.
+checked: false
+war: polish-teutonic-war-1409
+step: 3
+start: "1410-07-13T18:30"
+end: "1410-07-18T12:00"
+view: { center: [20.10688, 53.47633], size_km: [4.8, 3.3] }
+sides:
+  - { id: poland, name: "Poles", ink: red, polities: [poland, poland-lithuania] }
+  - { id: lithuania, name: "Lithuanians, Ruthenians and Tatars", ink: green, polities: [lithuania] }
+  - { id: order, name: "Teutonic Order and its guests", ink: navy, polities: [teutonic-order] }
+  - { id: townspeople, name: "People of the country", ink: slate }
+units:
+  - id: gilgenburg-fire
+    side: townspeople
+    name: "Gilgenburg burns"
+    short: "Fire"
+    type: fire
+    track:
+      - { t: "1410-07-13T20:15", at: [20.03550, 53.43180], facing: 0, frontage_m: 60, depth_m: 60, state: engaged }
+      - { t: "1410-07-13T21:30", at: [20.03550, 53.43180], facing: 0, frontage_m: 380, depth_m: 380, state: engaged }
+      - { t: "1410-07-14T03:00", at: [20.03550, 53.43180], facing: 0, frontage_m: 380, depth_m: 380, state: destroyed }
+      - { t: "1410-07-16T12:00", at: [20.03550, 53.43180], facing: 0, frontage_m: 380, depth_m: 380, state: destroyed }
+  - id: gilgenburg-people
+    side: townspeople
+    name: "People of Gilgenburg"
+    short: "Townspeople"
+    type: crowd
+    strength: 400
+    track:
+      - { t: "1410-07-13T19:00", at: [20.03550, 53.43160], facing: 0, frontage_m: 200, depth_m: 200, state: formed, note: "They throw stones and shoot from the walls (Długosz)." }
+      - { t: "1410-07-13T20:20", at: [20.03550, 53.43160], facing: 0, frontage_m: 200, depth_m: 200, state: routed, note: "A few escape onto the lake in boats (Długosz)." }
+      - { t: "1410-07-13T21:15", at: [20.03600, 53.43750], facing: 0, frontage_m: 100, depth_m: 80, state: captured }
+      - { t: "1410-07-13T23:00", at: [20.02300, 53.45800], facing: 0, frontage_m: 80, depth_m: 80, state: captured, note: "Held as prisoners in the king's camp." }
+      - { t: "1410-07-14T16:00", at: [20.02300, 53.45800], facing: 0, frontage_m: 80, depth_m: 80, state: captured, note: "The king sets the townspeople and peasants free, and all women and girls (Długosz)." }
+      - { t: "1410-07-14T16:30", at: [20.02300, 53.45800], facing: 0, frontage_m: 80, depth_m: 80, state: moving }
+      - { t: "1410-07-14T18:30", at: [20.03600, 53.44400], facing: 0, frontage_m: 80, depth_m: 80, state: moving }
+      - { t: "1410-07-14T19:30", at: [20.04000, 53.42900], facing: 0, frontage_m: 80, depth_m: 80, state: gone }
+  - id: stormers
+    side: poland
+    name: "Men who storm the town"
+    short: "Storm"
+    type: infantry
+    track:
+      - { t: "1410-07-13T18:30", at: [20.03500, 53.44000], facing: 180, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: "1410-07-13T19:00", at: [20.03550, 53.43520], facing: 180, frontage_m: 300, depth_m: 40, state: engaged, note: "They dig under the walls and climb ladders. Some jump into the lake to reach them (Długosz)." }
+      - { t: "1410-07-13T20:15", at: [20.03550, 53.43250], facing: 180, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "1410-07-13T22:00", at: [20.03550, 53.43520], facing: 180, frontage_m: 300, depth_m: 40, state: moving }
+      - { t: "1410-07-13T23:30", at: [20.01900, 53.45900], facing: 180, frontage_m: 300, depth_m: 40, state: gone }
+  - id: polish-left
+    side: poland
+    name: "Polish banners on the left"
+    short: "Poles"
+    type: cavalry
+    track:
+      - { t: "1410-07-13T20:00", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: formed }
+      - { t: "1410-07-15T05:12", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: moving }
+      - { t: "1410-07-15T06:12", at: [20.05200, 53.46950], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:12", at: [20.07000, 53.47300], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:27", at: [20.08000, 53.47450], facing: 30, frontage_m: 336.0, depth_m: 140, state: formed }
+      - { t: "1410-07-15T09:30", at: [20.08000, 53.47450], facing: 30, frontage_m: 336.0, depth_m: 140, state: moving }
+      - { t: "1410-07-15T10:12", at: [20.09596, 53.47729], facing: 30, frontage_m: 480, depth_m: 70, state: formed }
+      - { t: "1410-07-15T12:10", at: [20.09596, 53.47729], facing: 30, frontage_m: 480, depth_m: 70, state: moving }
+      - { t: "1410-07-15T12:20", at: [20.09784, 53.47923], facing: 30, frontage_m: 480, depth_m: 70, state: engaged, note: "Both sides ride downhill into a valley and meet in the middle (Cronica conflictus; Długosz)." }
+      - { t: "1410-07-15T13:40", at: [20.09856, 53.47961], facing: 30, frontage_m: 480, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T15:00", at: [20.09999, 53.48036], facing: 30, frontage_m: 480, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T16:20", at: [20.10430, 53.48158], facing: 30, frontage_m: 480, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T17:00", at: [20.11251, 53.48322], facing: 30, frontage_m: 480, depth_m: 70, state: moving }
+      - { t: "1410-07-15T17:25", at: [20.11588, 53.48310], facing: 30, frontage_m: 480, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T18:15", at: [20.11722, 53.48627], facing: 30, frontage_m: 480, depth_m: 70, state: moving }
+      - { t: "1410-07-15T20:15", at: [20.12421, 53.49529], facing: 0, frontage_m: 700, depth_m: 200, state: moving, note: "They ride after those who flee, until night (Długosz)." }
+      - { t: "1410-07-15T23:00", at: [20.09971, 53.47361], facing: 30, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "1410-07-18T12:00", at: [20.09971, 53.47361], facing: 30, frontage_m: 400, depth_m: 150, state: formed }
+  - id: krakow-banner
+    side: poland
+    name: "Great banner of Kraków"
+    short: "Great banner"
+    type: cavalry
+    commander: marcin
+    track:
+      - { t: "1410-07-13T20:00", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: formed }
+      - { t: "1410-07-15T05:06", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: moving }
+      - { t: "1410-07-15T06:06", at: [20.05200, 53.46950], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:06", at: [20.07000, 53.47300], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:21", at: [20.08500, 53.47200], facing: 30, frontage_m: 251.99999999999997, depth_m: 140, state: formed }
+      - { t: "1410-07-15T09:30", at: [20.08500, 53.47200], facing: 30, frontage_m: 251.99999999999997, depth_m: 140, state: moving }
+      - { t: "1410-07-15T10:06", at: [20.10244, 53.47516], facing: 30, frontage_m: 360, depth_m: 70, state: formed, note: "The best knights of the kingdom ride under its white eagle." }
+      - { t: "1410-07-15T12:10", at: [20.10244, 53.47516], facing: 30, frontage_m: 360, depth_m: 70, state: moving }
+      - { t: "1410-07-15T12:20", at: [20.10433, 53.47711], facing: 30, frontage_m: 360, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T13:45", at: [20.10417, 53.47695], facing: 30, frontage_m: 360, depth_m: 70, state: engaged, note: "The banner with the white eagle falls. The knights round it cover it with their bodies and raise it again (Długosz)." }
+      - { t: "1410-07-15T15:00", at: [20.10562, 53.47791], facing: 30, frontage_m: 360, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T16:00", at: [20.10643, 53.47586], facing: 30, frontage_m: 360, depth_m: 70, state: engaged, note: "They turn against the sixteen fresh banners (Długosz)." }
+      - { t: "1410-07-15T16:40", at: [20.10824, 53.47773], facing: 30, frontage_m: 360, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T17:25", at: [20.11681, 53.48226], facing: 30, frontage_m: 360, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T18:15", at: [20.11908, 53.48460], facing: 30, frontage_m: 360, depth_m: 70, state: moving }
+      - { t: "1410-07-15T20:15", at: [20.12924, 53.49149], facing: 0, frontage_m: 600, depth_m: 200, state: moving }
+      - { t: "1410-07-15T23:00", at: [20.10233, 53.47271], facing: 30, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "1410-07-18T12:00", at: [20.10233, 53.47271], facing: 30, frontage_m: 300, depth_m: 150, state: formed }
+  - id: bodyguard
+    side: poland
+    name: "King's bodyguard"
+    short: "King"
+    type: headquarters
+    commander: jagiello
+    track:
+      - { t: "1410-07-13T20:00", at: [20.02050, 53.46250], facing: 60, frontage_m: 60, depth_m: 60, state: formed }
+      - { t: "1410-07-15T05:05", at: [20.02050, 53.46250], facing: 60, frontage_m: 60, depth_m: 60, state: moving }
+      - { t: "1410-07-15T06:05", at: [20.05200, 53.46950], facing: 60, frontage_m: 60, depth_m: 60, state: moving }
+      - { t: "1410-07-15T07:05", at: [20.08300, 53.47050], facing: 60, frontage_m: 60, depth_m: 60, state: formed, note: "A tent is put up as a chapel. The king hears two masses (Długosz)." }
+      - { t: "1410-07-15T10:30", at: [20.08300, 53.47050], facing: 60, frontage_m: 60, depth_m: 60, state: moving }
+      - { t: "1410-07-15T11:10", at: [20.10064, 53.47204], facing: 30, frontage_m: 60, depth_m: 40, state: formed, note: "On a rise behind the line. His own small banner is later rolled up, so that nobody sees where he is (Długosz)." }
+      - { t: "1410-07-15T17:30", at: [20.10064, 53.47204], facing: 30, frontage_m: 60, depth_m: 40, state: moving }
+      - { t: "1410-07-15T18:15", at: [20.11629, 53.48244], facing: 30, frontage_m: 60, depth_m: 40, state: formed }
+      - { t: "1410-07-15T21:30", at: [20.11629, 53.48244], facing: 30, frontage_m: 60, depth_m: 40, state: moving }
+      - { t: "1410-07-15T22:15", at: [20.10064, 53.47204], facing: 30, frontage_m: 60, depth_m: 40, state: formed }
+      - { t: "1410-07-18T12:00", at: [20.10064, 53.47204], facing: 30, frontage_m: 60, depth_m: 40, state: formed }
+  - id: polish-foot
+    side: poland
+    name: "Foot soldiers, servants and carters"
+    short: "Foot"
+    type: infantry
+    track:
+      - { t: "1410-07-13T20:00", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 300, state: formed }
+      - { t: "1410-07-15T05:30", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 300, state: moving }
+      - { t: "1410-07-15T07:00", at: [20.05600, 53.47050], facing: 70, frontage_m: 40, depth_m: 900, state: moving }
+      - { t: "1410-07-15T08:30", at: [20.08000, 53.46900], facing: 30, frontage_m: 300, depth_m: 300, state: formed, note: "They stay with the wagons. How many foot soldiers there were is unknown." }
+      - { t: "1410-07-15T16:45", at: [20.08000, 53.46900], facing: 30, frontage_m: 300, depth_m: 300, state: moving }
+      - { t: "1410-07-15T17:35", at: [20.11395, 53.48200], facing: 30, frontage_m: 350, depth_m: 80, state: engaged, note: "They take the wagon camp with the knights. Nothing is left in it after a quarter of an hour (Długosz)." }
+      - { t: "1410-07-15T18:30", at: [20.11691, 53.48326], facing: 30, frontage_m: 350, depth_m: 80, state: formed, note: "They drink the enemy's wine from helmets, gloves and boots, until the king has the barrels smashed (Długosz)." }
+      - { t: "1410-07-15T21:00", at: [20.11691, 53.48326], facing: 30, frontage_m: 350, depth_m: 80, state: moving }
+      - { t: "1410-07-15T22:30", at: [20.08300, 53.46950], facing: 30, frontage_m: 300, depth_m: 300, state: formed }
+      - { t: "1410-07-18T12:00", at: [20.08300, 53.46950], facing: 30, frontage_m: 300, depth_m: 300, state: formed }
+  - id: lithuanians
+    side: lithuania
+    name: "Lithuanians, Samogitians and Ruthenians"
+    short: "Lithuanians"
+    type: cavalry
+    commander: vytautas
+    track:
+      - { t: "1410-07-13T20:00", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: formed }
+      - { t: "1410-07-15T05:20", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: moving }
+      - { t: "1410-07-15T06:20", at: [20.05200, 53.46950], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:20", at: [20.07000, 53.47300], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:35", at: [20.09400, 53.46400], facing: 30, frontage_m: 308.0, depth_m: 200, state: formed }
+      - { t: "1410-07-15T09:30", at: [20.09400, 53.46400], facing: 30, frontage_m: 308.0, depth_m: 200, state: moving }
+      - { t: "1410-07-15T10:20", at: [20.11321, 53.47135], facing: 30, frontage_m: 440, depth_m: 100, state: formed, note: "On the right. Their horses are lighter, and they have fewer weapons than the Poles (Długosz)." }
+      - { t: "1410-07-15T12:00", at: [20.11321, 53.47135], facing: 30, frontage_m: 440, depth_m: 100, state: moving, note: "They ride first. Vytautas will not wait any longer (Długosz)." }
+      - { t: "1410-07-15T12:12", at: [20.11646, 53.47470], facing: 30, frontage_m: 440, depth_m: 100, state: engaged }
+      - { t: "1410-07-15T12:50", at: [20.11480, 53.47299], facing: 30, frontage_m: 440, depth_m: 100, state: engaged }
+      - { t: "1410-07-15T13:00", at: [20.11325, 53.47103], facing: 30, frontage_m: 440, depth_m: 100, state: routed, note: "After almost an hour they are forced back (Cronica conflictus). Długosz says that they flee." }
+      - { t: "1410-07-15T13:30", at: [20.11439, 53.45817], facing: 150, frontage_m: 700, depth_m: 500, state: routed }
+      - { t: "1410-07-15T14:10", at: [20.11096, 53.45104], facing: 150, frontage_m: 500, depth_m: 400, state: formed, note: "Part of them gather again." }
+      - { t: "1410-07-15T15:20", at: [20.11096, 53.45104], facing: 150, frontage_m: 500, depth_m: 400, state: moving }
+      - { t: "1410-07-15T16:10", at: [20.11569, 53.47174], facing: 30, frontage_m: 500, depth_m: 90, state: moving, note: "They come back late in the battle. No text of the time says when, or how many." }
+      - { t: "1410-07-15T16:40", at: [20.11764, 53.47699], facing: 30, frontage_m: 500, depth_m: 90, state: engaged }
+      - { t: "1410-07-15T17:30", at: [20.12160, 53.48144], facing: 30, frontage_m: 500, depth_m: 90, state: engaged }
+      - { t: "1410-07-15T18:15", at: [20.12431, 53.48280], facing: 30, frontage_m: 500, depth_m: 90, state: moving }
+      - { t: "1410-07-15T20:15", at: [20.14231, 53.48699], facing: 0, frontage_m: 600, depth_m: 200, state: moving }
+      - { t: "1410-07-15T23:00", at: [20.10849, 53.47007], facing: 30, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "1410-07-18T12:00", at: [20.10849, 53.47007], facing: 30, frontage_m: 400, depth_m: 150, state: formed }
+  - id: smolensk
+    side: lithuania
+    name: "Three banners from Smolensk"
+    short: "Smolensk"
+    type: cavalry
+    track:
+      - { t: "1410-07-13T20:00", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: formed }
+      - { t: "1410-07-15T05:16", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: moving }
+      - { t: "1410-07-15T06:16", at: [20.05200, 53.46950], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:16", at: [20.07000, 53.47300], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:31", at: [20.09200, 53.46800], facing: 30, frontage_m: 118.99999999999999, depth_m: 120, state: formed }
+      - { t: "1410-07-15T09:30", at: [20.09200, 53.46800], facing: 30, frontage_m: 118.99999999999999, depth_m: 120, state: moving }
+      - { t: "1410-07-15T10:16", at: [20.10897, 53.47291], facing: 30, frontage_m: 170, depth_m: 60, state: formed }
+      - { t: "1410-07-15T12:00", at: [20.10897, 53.47291], facing: 30, frontage_m: 170, depth_m: 60, state: moving }
+      - { t: "1410-07-15T12:12", at: [20.11184, 53.47587], facing: 30, frontage_m: 170, depth_m: 60, state: engaged }
+      - { t: "1410-07-15T13:05", at: [20.11052, 53.47487], facing: 30, frontage_m: 170, depth_m: 60, state: engaged, note: "They alone of the right wing hold their ground. One of the three banners is cut down and trampled (Długosz)." }
+      - { t: "1410-07-15T14:15", at: [20.10865, 53.47510], facing: 30, frontage_m: 110, depth_m: 60, state: engaged }
+      - { t: "1410-07-15T16:40", at: [20.11101, 53.47699], facing: 30, frontage_m: 110, depth_m: 60, state: engaged }
+      - { t: "1410-07-15T17:30", at: [20.11861, 53.48195], facing: 30, frontage_m: 110, depth_m: 60, state: engaged }
+      - { t: "1410-07-15T18:30", at: [20.11861, 53.48195], facing: 30, frontage_m: 110, depth_m: 60, state: moving }
+      - { t: "1410-07-15T23:00", at: [20.10626, 53.47083], facing: 30, frontage_m: 110, depth_m: 60, state: formed }
+      - { t: "1410-07-18T12:00", at: [20.10626, 53.47083], facing: 30, frontage_m: 110, depth_m: 60, state: formed }
+  - id: tatars
+    side: lithuania
+    name: "Tatars of Jalal al-Din"
+    short: "Tatars"
+    type: cavalry
+    track:
+      - { t: "1410-07-13T20:00", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: formed }
+      - { t: "1410-07-15T05:24", at: [20.01900, 53.46100], facing: 60, frontage_m: 300, depth_m: 250, state: moving }
+      - { t: "1410-07-15T06:24", at: [20.05200, 53.46950], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:24", at: [20.07000, 53.47300], facing: 70, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:39", at: [20.09800, 53.46150], facing: 30, frontage_m: 105.0, depth_m: 160, state: formed }
+      - { t: "1410-07-15T09:30", at: [20.09800, 53.46150], facing: 30, frontage_m: 105.0, depth_m: 160, state: moving }
+      - { t: "1410-07-15T10:24", at: [20.11721, 53.47008], facing: 30, frontage_m: 150, depth_m: 80, state: formed }
+      - { t: "1410-07-15T11:58", at: [20.11721, 53.47008], facing: 30, frontage_m: 150, depth_m: 80, state: moving }
+      - { t: "1410-07-15T12:10", at: [20.12045, 53.47343], facing: 30, frontage_m: 150, depth_m: 80, state: engaged }
+      - { t: "1410-07-15T12:55", at: [20.11779, 53.47050], facing: 30, frontage_m: 150, depth_m: 80, state: routed }
+      - { t: "1410-07-15T13:30", at: [20.12092, 53.45593], facing: 150, frontage_m: 400, depth_m: 300, state: routed }
+      - { t: "1410-07-15T14:10", at: [20.11619, 53.44925], facing: 150, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: "1410-07-15T15:20", at: [20.11619, 53.44925], facing: 150, frontage_m: 400, depth_m: 300, state: moving }
+      - { t: "1410-07-15T16:15", at: [20.12244, 53.47098], facing: 30, frontage_m: 220, depth_m: 60, state: moving }
+      - { t: "1410-07-15T17:30", at: [20.12596, 53.47911], facing: 30, frontage_m: 220, depth_m: 60, state: engaged }
+      - { t: "1410-07-15T20:15", at: [20.14603, 53.48363], facing: 30, frontage_m: 220, depth_m: 60, state: moving }
+      - { t: "1410-07-15T23:00", at: [20.11203, 53.46833], facing: 30, frontage_m: 220, depth_m: 60, state: formed }
+      - { t: "1410-07-18T12:00", at: [20.11203, 53.46833], facing: 30, frontage_m: 220, depth_m: 60, state: formed }
+  - id: order-right
+    side: order
+    name: "Order's right wing"
+    short: "Order"
+    type: cavalry
+    track:
+      - { t: "1410-07-15T05:30", at: [20.08000, 53.50600], facing: 130, frontage_m: 60, depth_m: 700, state: moving, note: "A storm in the night has blown down their tents (Długosz)." }
+      - { t: "1410-07-15T07:30", at: [20.11600, 53.49600], facing: 130, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T08:30", at: [20.10348, 53.48145], facing: 210, frontage_m: 700, depth_m: 70, state: formed, note: "They stand ready for hours in full armour, in the sun." }
+      - { t: "1410-07-15T12:10", at: [20.10348, 53.48145], facing: 210, frontage_m: 700, depth_m: 70, state: moving }
+      - { t: "1410-07-15T12:20", at: [20.10132, 53.47887], facing: 210, frontage_m: 700, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T13:40", at: [20.10196, 53.47917], facing: 210, frontage_m: 700, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T15:00", at: [20.10339, 53.47992], facing: 210, frontage_m: 700, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T16:20", at: [20.10632, 53.48151], facing: 210, frontage_m: 700, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T16:50", at: [20.11083, 53.48328], facing: 210, frontage_m: 400, depth_m: 100, state: routed }
+      - { t: "1410-07-15T17:20", at: [20.11656, 53.48380], facing: 210, frontage_m: 400, depth_m: 100, state: routed }
+      - { t: "1410-07-15T17:50", at: [20.11656, 53.48380], facing: 210, frontage_m: 400, depth_m: 100, state: destroyed }
+      - { t: "1410-07-16T18:00", at: [20.11656, 53.48380], facing: 210, frontage_m: 400, depth_m: 100, state: destroyed }
+  - id: order-left
+    side: order
+    name: "Order's left wing"
+    short: "Marshal"
+    type: cavalry
+    commander: wallenrode
+    track:
+      - { t: "1410-07-15T05:45", at: [20.08000, 53.50600], facing: 130, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:45", at: [20.12000, 53.49500], facing: 130, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T08:45", at: [20.11786, 53.47650], facing: 210, frontage_m: 700, depth_m: 70, state: formed }
+      - { t: "1410-07-15T12:08", at: [20.11786, 53.47650], facing: 210, frontage_m: 700, depth_m: 70, state: moving }
+      - { t: "1410-07-15T12:14", at: [20.11699, 53.47524], facing: 210, frontage_m: 700, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T13:00", at: [20.11441, 53.47187], facing: 210, frontage_m: 700, depth_m: 70, state: engaged }
+      - { t: "1410-07-15T13:30", at: [20.11431, 53.46079], facing: 150, frontage_m: 600, depth_m: 400, state: moving, note: "Sure that they have won, they chase the Lithuanians and lose their order (Cronica conflictus)." }
+      - { t: "1410-07-15T13:55", at: [20.11499, 53.46420], facing: 210, frontage_m: 500, depth_m: 300, state: moving, note: "They come back in good spirits with a crowd of prisoners (Długosz)." }
+      - { t: "1410-07-15T14:25", at: [20.11176, 53.47237], facing: 300, frontage_m: 350, depth_m: 90, state: engaged, note: "They let the prisoners go and ride into the fight. The king's men cut many of them off from their banners (Długosz; Cronica conflictus)." }
+      - { t: "1410-07-15T15:30", at: [20.11168, 53.47427], facing: 300, frontage_m: 350, depth_m: 90, state: engaged }
+      - { t: "1410-07-15T16:15", at: [20.11193, 53.47542], facing: 300, frontage_m: 350, depth_m: 90, state: destroyed }
+      - { t: "1410-07-16T18:00", at: [20.11193, 53.47542], facing: 300, frontage_m: 350, depth_m: 90, state: destroyed }
+  - id: reserve
+    side: order
+    name: "Grand master's sixteen banners"
+    short: "Sixteen banners"
+    type: cavalry
+    commander: jungingen
+    track:
+      - { t: "1410-07-15T05:15", at: [20.08000, 53.50600], facing: 130, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T07:15", at: [20.11800, 53.49550], facing: 130, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1410-07-15T08:15", at: [20.11475, 53.48193], facing: 210, frontage_m: 500, depth_m: 90, state: formed, note: "Fresh men, held back. The chronicle counts 'fifteen or more' banners, Długosz sixteen." }
+      - { t: "1410-07-15T15:00", at: [20.11475, 53.48193], facing: 210, frontage_m: 500, depth_m: 90, state: moving }
+      - { t: "1410-07-15T15:25", at: [20.11596, 53.47383], facing: 260, frontage_m: 400, depth_m: 90, state: moving, note: "They ride round and turn towards the place where the king stands (Długosz)." }
+      - { t: "1410-07-15T15:45", at: [20.10910, 53.47214], facing: 285, frontage_m: 380, depth_m: 90, state: formed, note: "Some of the Poles take them for Lithuanians, because of their light spears (Długosz)." }
+      - { t: "1410-07-15T15:56", at: [20.10845, 53.47309], facing: 285, frontage_m: 380, depth_m: 90, state: engaged }
+      - { t: "1410-07-15T16:20", at: [20.10822, 53.47411], facing: 285, frontage_m: 380, depth_m: 90, state: engaged, note: "Surrounded. Nearly all are killed or taken (Długosz)." }
+      - { t: "1410-07-15T16:35", at: [20.10822, 53.47411], facing: 285, frontage_m: 380, depth_m: 90, state: destroyed }
+      - { t: "1410-07-16T18:00", at: [20.10822, 53.47411], facing: 285, frontage_m: 380, depth_m: 90, state: destroyed }
+  - id: guns
+    side: order
+    name: "Guns of the Order"
+    short: "Guns"
+    type: artillery
+    track:
+      - { t: "1410-07-15T08:30", at: [20.10993, 53.47840], facing: 210, frontage_m: 300, depth_m: 20, state: formed }
+      - { t: "1410-07-15T12:05", at: [20.10993, 53.47840], facing: 210, frontage_m: 300, depth_m: 20, state: engaged, note: "Two salvoes with stone balls, and no harm done (Cronica conflictus)." }
+      - { t: "1410-07-15T12:14", at: [20.10993, 53.47840], facing: 210, frontage_m: 300, depth_m: 20, state: disabled, note: "Their own horsemen ride in front of them." }
+      - { t: "1410-07-15T16:50", at: [20.10993, 53.47840], facing: 210, frontage_m: 300, depth_m: 20, state: captured }
+      - { t: "1410-07-16T18:00", at: [20.10993, 53.47840], facing: 210, frontage_m: 300, depth_m: 20, state: captured }
+  - id: order-camp
+    side: order
+    name: "Wagon camp of the Order, with its servants"
+    short: "Wagons"
+    type: baggage
+    track:
+      - { t: "1410-07-15T08:30", at: [20.11817, 53.48366], facing: 210, frontage_m: 420, depth_m: 260, state: formed, note: "Wagons stand in a ring. There is wine in some of them, and chains for prisoners in others (Długosz)." }
+      - { t: "1410-07-15T17:15", at: [20.11817, 53.48366], facing: 210, frontage_m: 420, depth_m: 260, state: engaged, note: "They make a wall of wagons and fight from it (Cronica conflictus)." }
+      - { t: "1410-07-15T17:50", at: [20.11817, 53.48366], facing: 210, frontage_m: 420, depth_m: 260, state: destroyed, note: "More dead lie here than anywhere else on the field (Cronica conflictus)." }
+      - { t: "1410-07-17T12:00", at: [20.11817, 53.48366], facing: 210, frontage_m: 420, depth_m: 260, state: destroyed }
+  - id: fugitives
+    side: order
+    name: "Men in flight"
+    short: "In flight"
+    type: crowd
+    strength: 800
+    track:
+      - { t: "1410-07-15T16:50", at: [20.11747, 53.48204], facing: 0, frontage_m: 300, depth_m: 200, state: routed }
+      - { t: "1410-07-15T18:00", at: [20.13300, 53.49900], facing: 20, frontage_m: 300, depth_m: 500, state: routed }
+      - { t: "1410-07-15T20:00", at: [20.15600, 53.51800], facing: 20, frontage_m: 300, depth_m: 500, state: routed, note: "In the crush many drown in a pond two miles away (Długosz)." }
+      - { t: "1410-07-15T21:00", at: [20.17000, 53.52800], facing: 20, frontage_m: 300, depth_m: 500, state: gone }
+  - id: captives
+    side: lithuania
+    name: "Lithuanian prisoners"
+    short: "Prisoners"
+    type: crowd
+    strength: 200
+    track:
+      - { t: "1410-07-15T13:32", at: [20.11508, 53.46105], facing: 30, frontage_m: 60, depth_m: 40, state: captured }
+      - { t: "1410-07-15T14:00", at: [20.11595, 53.46698], facing: 30, frontage_m: 60, depth_m: 40, state: captured }
+      - { t: "1410-07-15T14:20", at: [20.11728, 53.47016], facing: 30, frontage_m: 60, depth_m: 40, state: captured, note: "Their captors leave them where they are (Długosz)." }
+      - { t: "1410-07-15T15:00", at: [20.11404, 53.46141], facing: 30, frontage_m: 60, depth_m: 40, state: gone }
+  - id: oaks
+    side: townspeople
+    name: "Watchers in the oaks"
+    short: "Watchers"
+    type: crowd
+    strength: 20
+    track:
+      - { t: "1410-07-15T11:00", at: [20.10054, 53.47716], facing: 30, frontage_m: 40, depth_m: 10, state: formed, note: "Six tall oaks stand where the armies meet. Many people have climbed them to see it all. Whose they were, nobody knows (Długosz)." }
+      - { t: "1410-07-15T14:00", at: [20.10054, 53.47716], facing: 30, frontage_m: 40, depth_m: 10, state: gone }
+  - id: prisoners
+    side: order
+    name: "Captured knights and soldiers"
+    short: "Prisoners"
+    type: crowd
+    strength: 600
+    track:
+      - { t: "1410-07-15T18:30", at: [20.11727, 53.48003], facing: 30, frontage_m: 120, depth_m: 60, state: captured, note: "Some wear chains that had been brought for the Poles (Długosz)." }
+      - { t: "1410-07-15T21:00", at: [20.11727, 53.48003], facing: 30, frontage_m: 120, depth_m: 60, state: captured }
+      - { t: "1410-07-15T22:30", at: [20.08800, 53.47200], facing: 30, frontage_m: 120, depth_m: 60, state: captured }
+      - { t: "1410-07-17T12:00", at: [20.08800, 53.47200], facing: 30, frontage_m: 120, depth_m: 60, state: captured }
+      - { t: "1410-07-18T12:00", at: [20.08800, 53.47200], facing: 30, frontage_m: 120, depth_m: 60, state: captured }
+people:
+  - id: jagiello
+    name: "Władysław II Jagiełło"
+    role: "King of Poland. As Jogaila he was grand duke of Lithuania, a pagan until he took baptism and the Polish crown in 1386."
+    side: poland
+    mounted: true
+    track:
+      - { t: "1410-07-13T20:00", with: bodyguard }
+      - { t: "1410-07-18T12:00", with: bodyguard }
+    events:
+      - { t: "1410-07-14T16:00", kind: command, text: "He lets the people of Gilgenburg go, and orders that nobody may harm the women on their way (Długosz)." }
+      - { t: "1410-07-15T10:35", kind: action, text: "He makes knights with his own hand, a thousand or more, until his arm is tired (Cronica conflictus)." }
+      - { t: "1410-07-15T11:35", kind: action, text: "He takes the two swords and answers with tears in his eyes (Długosz)." }
+      - { t: "1410-07-15T15:50", kind: action, text: "He strikes the knight who rides at him in the face with his spear (Cronica conflictus). In Długosz a young secretary knocks the man off his horse." }
+      - { t: "1410-07-15T18:20", kind: command, text: "He has the wine barrels smashed, and forbids further killing (Długosz)." }
+    later: "He reigned until 1434 and founded the dynasty that is named after him."
+  - id: vytautas
+    name: "Vytautas"
+    role: "Grand duke of Lithuania, the king's cousin and in earlier years his rival. In Polish he is Witold."
+    side: lithuania
+    mounted: true
+    track:
+      - { t: "1410-07-13T20:00", with: lithuanians }
+      - { t: "1410-07-15T09:20", with: lithuanians }
+      - { t: "1410-07-15T09:35", at: [20.08350, 53.47070] }
+      - { t: "1410-07-15T09:50", at: [20.08350, 53.47070] }
+      - { t: "1410-07-15T10:20", with: lithuanians }
+      - { t: "1410-07-15T13:00", with: lithuanians }
+      - { t: "1410-07-15T13:20", at: [20.10580, 53.47089] }
+      - { t: "1410-07-15T14:20", at: [20.10061, 53.47309] }
+      - { t: "1410-07-15T15:20", at: [20.10031, 53.47278] }
+      - { t: "1410-07-15T15:45", at: [20.10509, 53.46656] }
+      - { t: "1410-07-15T16:05", at: [20.11469, 53.46928] }
+      - { t: "1410-07-15T16:10", with: lithuanians }
+      - { t: "1410-07-18T12:00", with: lithuanians }
+    events:
+      - { t: "1410-07-15T09:40", kind: action, text: "He presses his cousin to end his prayers and begin (Lithuanian sources, in German Wikipedia)." }
+      - { t: "1410-07-15T13:05", kind: action, text: "With his whip and with shouts he tries to stop his men, in vain (Długosz)." }
+    later: "He got Samogitia back for his lifetime, and ruled a country that reached to the Black Sea."
+  - id: olesnicki
+    name: "Zbigniew Oleśnicki"
+    role: "One of the king's secretaries, still very young."
+    side: poland
+    track:
+      - { t: "1410-07-13T20:00", with: bodyguard }
+      - { t: "1410-07-18T12:00", with: bodyguard }
+    events:
+      - { t: "1410-07-15T15:51", kind: action, text: "With half a broken spear he knocks Köckritz off his horse (Długosz)." }
+    later: "He became bishop of Kraków and a cardinal. Długosz was in his service, and wrote him into the story."
+  - id: marcin
+    name: "Marcin of Wrocimowice"
+    role: "Carries the great banner of Kraków."
+    side: poland
+    mounted: true
+    track:
+      - { t: "1410-07-13T20:00", with: krakow-banner }
+      - { t: "1410-07-18T12:00", with: krakow-banner }
+  - id: jungingen
+    name: "Ulrich von Jungingen"
+    role: "Grand master of the Teutonic Order. He began this war."
+    side: order
+    mounted: true
+    track:
+      - { t: "1410-07-15T05:15", with: reserve }
+      - { t: "1410-07-15T16:15", with: reserve }
+    events:
+      - { t: "1410-07-15T16:15", kind: killed, text: "Killed with two wounds, in the forehead and in the chest (Długosz)." }
+    later: "The king had his body wrapped in white cloth, covered with purple and taken to Marienburg."
+  - id: wallenrode
+    name: "Friedrich von Wallenrode"
+    role: "Marshal of the Order."
+    side: order
+    mounted: true
+    track:
+      - { t: "1410-07-15T05:45", with: order-left }
+      - { t: "1410-07-15T16:05", with: order-left }
+    events:
+      - { t: "1410-07-15T16:05", kind: killed, text: "Killed in the battle. Where and when is not known." }
+  - id: kockritz
+    name: "Dypold von Köckritz"
+    role: "A knight from Lusatia, on the Order's side."
+    side: order
+    mounted: true
+    track:
+      - { t: "1410-07-15T08:15", with: reserve }
+      - { t: "1410-07-15T15:44", with: reserve }
+      - { t: "1410-07-15T15:50", at: [20.10165, 53.47201] }
+    events:
+      - { t: "1410-07-15T15:51", kind: killed, text: "He rides alone at the king and is knocked down. The guards kill him, and foot soldiers strip off his armour and his clothes (Długosz)." }
+  - id: renys
+    name: "Nicholas von Renys"
+    role: "Leads the banner of the Kulm land. Its knights belong to a league that has little love for the Order."
+    side: order
+    mounted: true
+    track:
+      - { t: "1410-07-15T08:15", with: reserve }
+      - { t: "1410-07-15T16:10", with: reserve }
+    events:
+      - { t: "1410-07-15T16:10", kind: action, text: "He lowers his banner, and others take it as a sign to give up. So the Order says (Wikipedia)." }
+      - { t: "1410-07-15T16:25", kind: leaves }
+    later: "The Order had him beheaded without a trial."
+  - id: gersdorff
+    name: "Georg von Gersdorff"
+    role: "Carries the banner of St George, for the knights who came as guests of the Order."
+    side: order
+    mounted: true
+    track:
+      - { t: "1410-07-15T05:30", with: order-right }
+      - { t: "1410-07-15T16:50", with: order-right }
+      - { t: "1410-07-15T17:00", at: [20.11015, 53.48185] }
+      - { t: "1410-07-15T18:40", at: [20.11706, 53.48000] }
+      - { t: "1410-07-15T18:45", with: prisoners }
+      - { t: "1410-07-18T12:00", with: prisoners }
+    events:
+      - { t: "1410-07-15T17:00", kind: captured, text: "He kneels down with forty others and gives himself up, since he will not run (Długosz)." }
+  - id: mszczuj
+    name: "Mszczuj of Skrzynno"
+    role: "A Polish knight."
+    side: poland
+    mounted: true
+    track:
+      - { t: "1410-07-13T20:00", with: krakow-banner }
+      - { t: "1410-07-15T21:00", with: krakow-banner }
+      - { t: "1410-07-15T22:20", at: [20.10079, 53.47220] }
+      - { t: "1410-07-15T23:00", at: [20.10079, 53.47220] }
+    events:
+      - { t: "1410-07-15T22:20", kind: action, text: "He brings the king news that the grand master is dead, and shows a gold case with relics. His servant took it from the body (Długosz)." }
+      - { t: "1410-07-16T06:00", kind: leaves }
+moments:
+  - t: "1410-07-13T19:20"
+    title: "Gilgenburg burns"
+    body:
+      - "Sunday evening, two days before the battle. The king of Poland and the grand duke of Lithuania, his cousin, have marched into the land of the Teutonic Order, a state of German monks who are also knights. They have camped by the small town of Gilgenburg, called Dąbrówno today. It lies between two lakes behind strong walls. In less than three hours it is taken."
+      - "There is no mercy for young or old. The Poles do it out of hatred, writes their own chronicler Jan Długosz, and out of pain for a province of theirs that the Order had laid waste. Others blamed Lithuanians and Tatars. Before the plunder is out, the town is on fire."
+    doubt: "Długosz says that knights stormed the town without orders. The Cronica conflictus, written within months by someone close to the king, says that he ordered it, and sent 'not his knights, but the common people'."
+    view: { center: [20.04500, 53.44300], size_km: [5.4, 3.8] }
+  - t: "1410-07-14T15:40"
+    title: "They may go home"
+    body:
+      - "The army stays another day and digs up food that was hidden in the cellars. Then the king lets the captured townspeople and peasants go, and all the women and girls. Nobody may touch them on the way, he orders (Długosz). Their homes are ash. That evening villages burn all over the country."
+      - "Archaeologists have found graves of women and children in the town. They also found such graves in the village of Ulnowo, east of the battlefield, of which no chronicle says a word."
+    view: { center: [20.03500, 53.46250], size_km: [4.4, 3.0] }
+  - t: "1410-07-15T07:10"
+    title: "After the storm"
+    body:
+      - "In the night there has been thunder and heavy rain. The king's army marches two miles past burning villages and stops among groves and thickets. In front of it is an open field near the village of Grunwald."
+      - "The Order's army has been up since before dawn as well. The grand master, Ulrich von Jungingen, comes from the north. When Polish scouts see the enemy he is already very close. The king orders the tent for mass."
+    facts: [["Poles and Lithuanians", "16,500 to 39,000 (modern estimates)"], ["Order and its guests", "11,000 to 27,000 (modern estimates)"]]
+    doubt: "Where the field lay is in dispute. The map follows Sven Ekdahl: between Grunwald and Łodwigowo, where surveys found arrowheads and crossbow bolts from 2015 on. Monuments and older books have it 2 to 3 km further east. Two Polish archaeologists hold that those surveys were not sound enough to prove it."
+    view: { center: [20.08300, 53.48800], size_km: [8.0, 5.6] }
+  - t: "1410-07-15T10:20"
+    title: "Waiting in the sun"
+    body:
+      - "The king prays through two masses. His cousin Vytautas urges him to get up at last. Then he makes new knights, a thousand or more. Is he pious, afraid, or clever? The Order's men stand in the open all this time, in full armour, in the heat of July."
+      - "On the right stand the horsemen of Lithuania, with Ruthenians, Samogitians and Tatars. On the left stand the Poles, with hired men from Bohemia and Moravia. The Order has knights from many countries on its side, and people from its own towns. Of the foot soldiers on either side the chronicles say almost nothing."
+    view: { center: [20.10669, 53.47577], size_km: [4.4, 3.0] }
+  - t: "1410-07-15T11:33"
+    title: "Two swords"
+    body:
+      - "Two heralds ride over with bare swords in their hands. The grand master sends them to the king and his cousin 'for help', so that they may stop hiding in the wood and fight. If they need more room, his army will draw back."
+      - "The king answers that he has swords enough, but will accept these too, in God's name."
+    doubt: "Długosz tells it sixty years later as a tale of pride and humility. The older Cronica conflictus has the swords too. The two that were shown in Kraków as these were lost in the 1850s."
+    view: { center: [20.10278, 53.47587], size_km: [2.8, 2.0] }
+  - t: "1410-07-15T12:02"
+    title: "Into the valley"
+    body:
+      - "At about noon a light, warm rain falls. The Lithuanians charge first. The Poles sing 'Mother of God' and lower their lances. The Order's guns fire twice and hurt nobody. Both sides come down a slope and meet in the dip between them, with a crash that is heard miles away, says Długosz."
+      - "Six tall oaks stand there, full of people who have climbed up to watch."
+    doubt: "The hour is from modern accounts. A Polish one has the fight begin at nine in the morning."
+    view: { center: [20.10704, 53.47649], size_km: [3.4, 2.4] }
+  - t: "1410-07-15T12:56"
+    title: "Did they flee?"
+    body:
+      - "After almost an hour the Lithuanian wing goes back, and the Order's knights ride after it. What happens here has been argued over for six hundred years. In Długosz they simply run, although Vytautas beats them with his whip, and he never says that any came back. The Cronica conflictus says only that they 'were forced to retreat', and that the pursuers were then cut off."
+      - "In Lithuania that story was a sore point early on. In 1564 Chancellor Radvila told the Poles in parliament that it 'was never true'. In 1909 and 1910, writers from Belarus and Lithuania turned it round: it was a trick, learned from the Tatars."
+      - "A German letter from a few years after the battle gives that some weight. It warns the Order of enemies who pretend to flee, as in the great battle. Others point out that hardly anyone feigns a flight with a whole wing, and comes back only hours later."
+    doubt: "Ekdahl found the letter and published it in 1963. German accounts speak of a flight, or of a common tactic of light horsemen that went wrong. The map shows a retreat from which part of them returns."
+    view: { center: [20.11250, 53.47565], size_km: [4.2, 2.9] }
+  - t: "1410-07-15T13:20"
+    title: "Three banners from Smolensk"
+    body:
+      - "Between the gap on the right and the Poles, three banners of Ruthenians from Smolensk stay where they are. One is cut down to the last man, and its flag is trampled. The others fight their way to the Poles."
+      - "Długosz, who had no love for Lithuania, says that they alone saved their honour. They have been claimed since by Belarusians, and by Soviet writers in 1939, who made them the Russians who decided the battle."
+    view: { center: [20.10961, 53.47716], size_km: [2.7, 1.9] }
+  - t: "1410-07-15T13:43"
+    title: "The eagle falls"
+    body:
+      - "The great banner of Kraków goes down. If it is lost, the army will think that the battle is too. The knights around it cover it with their bodies until somebody lifts it up again."
+      - "The Order's left wing comes back from the pursuit with a crowd of prisoners. Its men see that nothing is won yet. They leave the prisoners standing and ride into the fight."
+    view: { center: [20.10419, 53.47840], size_km: [2.6, 1.8] }
+  - t: "1410-07-15T15:40"
+    title: "Sixteen fresh banners"
+    body:
+      - "The grand master has kept sixteen banners back. Now he leads them round, towards a rise where the king of Poland stands with only a few guards. The guards roll up the king's flag. He sends for help to the nearest knights, and they shout at his messenger to go away. Can he not see that they are busy?"
+      - "One knight in a white coat rides at the king alone. In the older chronicle the king wounds him in the face. In Długosz a young secretary called Oleśnicki knocks him off his horse with half a spear. Oleśnicki later became a cardinal, and Długosz worked for him."
+    view: { center: [20.10489, 53.47535], size_km: [2.7, 1.9] }
+  - t: "1410-07-15T16:08"
+    title: "The grand master is killed"
+    body:
+      - "The sixteen banners are surrounded and cut to pieces. Ulrich von Jungingen is killed, and with him the marshal and most of those who govern the Order. Of about 270 brothers in the battle more than 200 die."
+      - "Who killed him is unknown. Later there was a tale that simple peasants did it. It suited the communist state after 1945, which liked to see a class war here. Historians today think that no peasant foot soldiers took part."
+      - "The Order's own story was treason: a knight from Kulm had lowered his banner. He lost his head for it, and German books told of this stab in the back until 1945."
+    facts: [["Brothers of the Order killed", "203 to 211 of 270"]]
+    view: { center: [20.10904, 53.47694], size_km: [2.4, 1.7] }
+  - t: "1410-07-15T17:18"
+    title: "Wine and chains"
+    body:
+      - "Those who can still run make for their wagons and build a wall of them. It does not hold. Some of the Order's own servants turn against their masters. More men die here than on the whole field, says the Cronica conflictus."
+      - "In the wagons the winners find chains that had been meant for them, and they put them on their prisoners. They also find wine, and scoop it up with helmets, gloves and boots. The king has the barrels smashed. The wine runs over the dead, red as a brook, down to the meadows of Stębark."
+    doubt: "Four mass graves have been found around the chapel that the Order built here three years later. Many of the men had been hit from behind."
+    view: { center: [20.11629, 53.48441], size_km: [3.0, 2.1] }
+  - t: "1410-07-16T10:00"
+    title: "Counting the dead"
+    body:
+      - "Riders chased the fugitives until night. Prisoners stand before the king. The common ones are let go on their word, and the rich are kept for ransom. The wounded of both armies are brought in. Men look for the grand master's body, which is washed, wrapped and sent to his castle at Marienburg. Lords of both sides are buried in a church nearby."
+      - "Of his own side the king has twelve important knights to mourn, writes Długosz. How many others died he does not say. He gives 50,000 dead for the enemy, which is more than the Order ever had. When it paid out its men afterwards, 1,427 came to collect."
+    view: { center: [20.10957, 53.47748], size_km: [5.4, 3.7] }
+  - t: "1410-07-17T12:00"
+    title: "Grunwald, Žalgiris, Tannenberg"
+    body:
+      - "The king stays on the field for three days and then marches on Marienburg too late to take it. But the Order never recovers from its debts and losses."
+      - "For Poles the name is Grunwald. While their country was divided, Jan Matejko painted it, and in 1910 about 150,000 people came to unveil a monument in Kraków. German occupiers pulled it down in the Second World War. After 1945 the communist state used the victory to explain why its border now lay further west. For Lithuanians it is Žalgiris, and the hero is Vytautas. In 1910 their leaders declined to go to Kraków. Today the name belongs to a basketball club as well."
+      - "Germans called it Tannenberg. In the 19th century the Order became the bearer of a German mission in the east. When the German army beat a Russian one some way off in 1914, it took the name for that victory, to wipe out the 'shame of 1410'. The Nazis used the memory for their war against Poland. Polish and Lithuanian presidents now meet on the field, and historians of all three countries work on it together."
+    view: { center: [20.10836, 53.47894], size_km: [7.0, 4.8] }
+notes:
+  - "The Cronica conflictus was written at the end of 1410 or early in 1411 by somebody close to King Władysław. Only a shortened copy survives. Jan Długosz wrote decades later. He used that chronicle, talked with men who had been there, and disliked Lithuanians. Both are used here in excerpts, in English and Polish translation. There is no account of such length from the Order's side."
+  - "The two armies stand as Sven Ekdahl draws them: the Poles near Grunwald, the Lithuanians towards Łodwigowo, and the Order opposite, with its camp by the later chapel. The places of the single troops, their ways and their widths are estimates."
+  - "The hours are estimates too. The sources give the order of events, 'almost an hour' for the fight of the Lithuanians, and night for the end of the pursuit."
+  - "The return of the Lithuanians is told by modern accounts, without an hour. The places of the Tatars and of the guns are guesses."
+  - "The numbers of townspeople, prisoners and fugitives only set how many figures are drawn."
+  - "On memory: the article by Rimvydas Petrauskas for Lithuania, and the English, German and Polish Wikipedia for the rest."
+  - "Dates are in the Julian calendar."
+sources:
+  - { title: "Jan Długosz on the battle, trans. M. J. Mikoś, on De Re Militari", url: "https://www.deremilitari.org/RESOURCES/SOURCES/dlugosz.htm" }
+  - { title: "Excerpts of the Cronica conflictus and of Jan Długosz's Annals, in Polish", url: "http://www.andrzejgrych.pl/cronica-conflictus-wladislai-regis-poloniae-cum-cruciferis-anne-christi-1410/" }
+  - { title: "Jan Długosz on the days before the battle, in Polish, Staropolska", url: "http://www.staropolska.pl/sredniowiecze/dziejopisarstwo/Dlugosz.html" }
+  - { title: "S. Ekdahl, Battlefield Archaeology at Grunwald, Przegląd Historyczny 109 (2018)", url: "https://przegladhistoryczny.uw.edu.pl/wp-content/uploads/sites/213/2024/03/ekdahl_0.pdf" }
+  - { title: "Review of the surveys of 2014 to 2019, Fasciculi Archaeologiae Historicae 34 (2021)", url: "https://journals.iaepan.pl/fah/article/view/2936" }
+  - { title: "S. Drej, Z dziejów badań archeologicznych Pól Grunwaldzkich", url: "http://www.jandlugosz.edu.pl/artykuly/s-drej-z-dziejow-badan-archeologinczych-pol-grunwaldzkich" }
+  - { title: "R. Petrauskas, Žalgirio mūšis ir lietuvių istorinė tradicija, Naujasis Židinys-Aidai 2010", url: "https://etalpykla.lituanistika.lt/fedora/objects/LT-LDB-0001:J.04~2010~1367173258737/datastreams/DS.002.0.01.ARTIC/content" }
+  - { title: "Wikipedia, Battle of Grunwald", url: "https://en.wikipedia.org/wiki/Battle_of_Grunwald" }
+  - { title: "Wikipedia, Schlacht bei Tannenberg (1410)", url: "https://de.wikipedia.org/wiki/Schlacht_bei_Tannenberg_(1410)" }
+  - { title: "Wikipedia, Bitwa pod Grunwaldem", url: "https://pl.wikipedia.org/wiki/Bitwa_pod_Grunwaldem" }

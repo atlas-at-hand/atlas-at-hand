@@ -2,7 +2,7 @@ id: uprising-of-peter-delyan
 name: Uprising of Peter Delyan
 start: "1040"
 end: "1041"
-tier: C
+tier: B
 summary: The largest Bulgarian rising against Byzantine rule before 1185. Discontent grew when the government demanded taxes in coin instead of in kind, and in 1040 Peter Delyan, who claimed to be a grandson of Samuel, was proclaimed tsar in Belgrade. The rising spread south to Niš, Skopje and the region of Dyrrhachium, where a rival leader, Tihomir, was put to death. Alusian, a son of Ivan Vladislav, joined it but failed before Thessalonica; he then blinded Delyan and went over to the Byzantines. In 1041 the Emperor Michael IV defeated the rebels near Ostrovo, with Harald Hardrada among his Varangians, and the last resistance at Prilep and around Sofia was crushed.
 countries: [rs, mk, bg, gr, al]
 sides:
@@ -29,3 +29,147 @@ sources:
     url: https://en.wikipedia.org/wiki/Alusian_of_Bulgaria
   - title: Michael IV the Paphlagonian (Wikipedia)
     url: https://en.wikipedia.org/wiki/Michael_IV_the_Paphlagonian
+  - title: Michael Psellos, Chronographia, book 4 (Medieval Sourcebook)
+    url: https://sourcebooks.fordham.edu/basis/psellus-chrono04.asp
+steps:
+  - title: A tsar on a shield
+    date: "1040"
+    when: "1040"
+    borders: "1040"
+    body:
+      - Byzantium had ruled the Bulgarian lands since 1018. At first the people paid their taxes in goods, as before. Then the government wanted coin, which few villagers had, and in 1037 a Greek became archbishop of Ohrid. In the summer of 1040 rebels at Belgrade raised Peter Delyan on a shield as tsar. He said that he was a grandson of Tsar Samuel. Historians still disagree about whether he was.
+      - His army took Niš and Skopje, and killed the Byzantines that it met on the way. Near Dyrrhachium soldiers had chosen a tsar of their own, a man named Tihomir. Delyan had the two armies vote for one leader. They chose him, and Tihomir was killed. The Emperor Michael IV fled from Thessalonica, and the officer Ivats, who was to follow with the treasury, brought it to Delyan. Rebel columns then took Dyrrhachium and went south as far as Thebes.
+    facts:
+      - [Proclaimed tsar, "Belgrade, summer of 1040"]
+      - [Tax, "in coin instead of in kind"]
+    markers:
+      - kind: event
+        side: reb
+        name: Belgrade
+        date: summer of 1040
+        text: Delyan proclaimed tsar. He took the name Peter, after a tsar whom the church honoured as a saint.
+        lonlat: [20.45, 44.82]
+        lp: r
+      - kind: taken
+        side: reb
+        name: Niš
+        date: "1040"
+        text: Taken on the march south.
+        lonlat: [21.9, 43.32]
+        lp: r
+      - kind: taken
+        side: reb
+        name: Skopje
+        date: "1040"
+        text: One of the last centres of Samuel’s empire, taken after Niš.
+        lonlat: [21.43, 42.0]
+        lp: r
+      - kind: taken
+        side: reb
+        name: Dyrrhachium
+        date: "1040"
+        text: The great port on the Adriatic, taken by Delyan’s commander Kavkan.
+        lonlat: [19.45, 41.32]
+        lp: l
+      - kind: battle
+        side: reb
+        name: Thebes
+        date: "1040"
+        text: The rebel commander Antim beat a Byzantine force under Alakaseus here.
+        lonlat: [23.32, 38.32]
+        lp: r
+      - kind: held
+        side: byz
+        name: Thessalonica
+        date: "1040"
+        text: The emperor lived here and prayed at the tomb of Saint Demetrius for relief from his dropsy. He fled, but the city stayed Byzantine.
+        lonlat: [22.94, 40.64]
+        lp: r
+    arrows:
+      - side: reb
+        label: Delyan
+        phase: 1
+        via: [[20.55, 44.65], [21.1, 44.1], [21.8, 43.45]]
+      - side: reb
+        phase: 2
+        via: [[21.95, 43.2], [21.9, 42.6], [21.5, 42.1]]
+      - side: reb
+        label: Kavkan
+        phase: 3
+        via: [[21.3, 41.95], [20.6, 41.5], [19.6, 41.35]]
+      - side: reb
+        label: Antim
+        phase: 3
+        via: [[21.5, 41.85], [21.9, 40.6], [22.3, 39.4], [23.2, 38.42]]
+    areas:
+      - style: contested
+        side: reb
+        label: Land in revolt, late 1040 (approximate)
+        polygon: [[20.5, 44.75], [21.3, 44.6], [22.1, 43.8], [23.4, 43.0], [23.5, 42.4], [22.7, 41.5], [22.4, 40.95], [22.2, 40.2], [21.9, 39.5], [21.1, 39.2], [20.8, 39.1], [20.35, 39.6], [19.55, 40.5], [19.6, 41.35], [20.3, 42.2], [20.6, 43.3], [20.4, 44.2]]
+  - title: The cousin with a kitchen knife
+    date: Autumn of 1040 – 1041
+    when: "1041"
+    borders: "1041"
+    body:
+      - Alusian was a son of the last Bulgarian tsar and served the emperor in the far east of the realm, but had fallen into disgrace. He told neither his wife nor his children, crossed the empire dressed as a common soldier, and proved who he was by a birthmark on his elbow. Delyan welcomed him and gave him an army to take Thessalonica. The attack failed, with 15,000 dead by a figure that is hard to believe.
+      - The two cousins no longer trusted each other. In 1041 Alusian got Delyan drunk at dinner, blinded him with a kitchen knife and cut off his nose. Then he sold himself back to the emperor, for his estates, his family and a high title. Michael IV was so swollen that he could hardly sit on a horse, but he led the army himself. At Ostrovo it broke the Bulgarians, who, by some accounts, were led by the blind Delyan. The strongholds near Prilep and Sofia fell soon after.
+    facts:
+      - [Alusian’s army, "40,000 by one count, 15,000 of them killed; both doubtful"]
+      - [Emperor’s army, "40,000 by one count, with about 500 Varangians under Harald Hardrada"]
+    markers:
+      - kind: battle
+        side: byz
+        name: Thessalonica
+        date: autumn of 1040
+        text: The garrison broke out and beat the besiegers. Psellos places this attack after the blinding, others before it.
+        lonlat: [22.94, 40.64]
+        lp: b
+      - kind: battle
+        side: byz
+        name: Ostrovo
+        date: "1041"
+        text: The deciding battle, by the lake now called Vegoritida. Norse poets praised Harald for his part in it.
+        lonlat: [21.84, 40.79]
+        lp: b
+      - kind: taken
+        side: byz
+        name: Prilep
+        date: "1041"
+        text: Ivats, who had brought Delyan the treasury, held out near here.
+        lonlat: [21.55, 41.35]
+        lp: l
+      - kind: taken
+        side: byz
+        name: Sofia
+        date: "1041"
+        text: Delyan’s commander Botko held out around the city.
+        lonlat: [23.32, 42.7]
+        lp: r
+    arrows:
+      - side: reb
+        label: Alusian
+        phase: 1
+        via: [[21.9, 40.86], [22.3, 40.82], [22.8, 40.68]]
+      - side: byz
+        label: Michael IV
+        phase: 2
+        via: [[25.2, 41.1], [24.3, 41.0], [23.6, 40.75], [23.05, 40.7]]
+      - side: byz
+        phase: 3
+        via: [[22.8, 40.55], [22.35, 40.6], [21.95, 40.74]]
+      - side: byz
+        phase: 4
+        via: [[21.8, 40.9], [21.6, 41.1], [21.55, 41.28]]
+      - side: byz
+        phase: 4
+        via: [[22.9, 40.85], [23.2, 41.6], [23.3, 42.55]]
+outcome:
+  title: Bulgaria stays a province
+  body:
+    - The emperor won. Psellos saw him ride into Constantinople, his fingers as thick as arms and his face past recognition, while the prisoners were led through the hippodrome with the noseless and blinded Delyan among them. Michael IV died on 10 December 1041. The sagas say instead that Harald killed Delyan in battle, and a later legend has him end his days in a monastery.
+    - Alusian got back his lands and family and the title of magistros, and his descendants were nobles of the empire for three centuries. Nobody recorded what happened to the villagers who had risen over the tax, or how many died. The next Bulgarian rising that led to a state of its own came in 1185.
+  facts:
+    - [Result, "Byzantine victory"]
+    - [Land, "None; the empire kept all its Bulgarian lands"]
+    - [Killed, "no reliable figure"]
+    - [Delyan, "captured, by Psellos; killed at Ostrovo, by the sagas"]

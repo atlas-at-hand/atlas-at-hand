@@ -309,7 +309,9 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
     # Where the atlas has shores and river arms of its own, those of today would show at every date. They keep their place in
     # the file, since the trade routes follow them, with a last entry of the list of periods that is empty.
     never = len(labels["water"]) + len(labels["marshes"])
-    hidden = shores.replaced(regions, [region.box for region in shores.regions()])
+    own = shores.regions()
+    hidden = shores.replaced(regions, [region.box for region in own])
+    hidden += shores.cut_rivers(regions, [region.box for region in own if region.cut_rivers])
     for shape_ in hidden:
         shape_["w"] = never
     years = [source.key_year(key) for key in borders["keys"]]

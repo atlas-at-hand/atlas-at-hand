@@ -6,7 +6,7 @@ import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './m
 /** The version of tiles, and of tiles with stands of closed woods. */
 const [VERSION, STANDS_VERSION] = [1, 2];
 /** What a tree looks like, by the number a tile stores: buildings.TREES in the pipeline has the same names in the same order. */
-export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch'] as const;
+export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch', 'boulder'] as const;
 export const TREE = Object.fromEntries(TREE_KINDS.map((name, i) => [name, i])) as Record<(typeof TREE_KINDS)[number], number>;
 const [HIP, RING, MANSARD] = [1, 2, 3];
 
@@ -251,6 +251,9 @@ const STYLES: Style[] = [
     { tiled: 90, roofs: SLATES, flats: some('#b9aa98', '#a89c8e', '#c2b4a2', '#ad8f7c') }),
   style(MATERIAL.windows, 3.3, 3.4, some('#a39c8e', '#b0a693', '#968f82', '#b89a7c', '#a88468', '#bdb29c', '#9c8a76'),
     { tiled: 94, roofs: SLATES, flats: some('#a79d8f', '#9a9186') }),
+  // shikumen (the terraces of Shanghai's lanes: grey and red brick with rows of windows, a narrow house every four metres, under dark tiles)
+  style(MATERIAL.windows, 2.1, 3.2, some('#948f88', '#8a857f', '#9f9a91', '#a5735c', '#99634e', '#ae7f66', '#b5a48c', '#837e79', '#a88a74'),
+    { gable: true, tiled: 92, roofs: some('#55565a', '#5f5f61', '#4c4e52', '#68676a', '#7c5a4c', '#5a5755'), flats: some('#8c8a86', '#9a9791', '#7f7d7a') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

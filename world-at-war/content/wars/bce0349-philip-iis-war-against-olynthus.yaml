@@ -2,7 +2,7 @@ id: philip-iis-war-against-olynthus
 name: Philip II’s war against Olynthus
 start: "-349"
 end: "-348"
-tier: C
+tier: B
 summary: "The war in which Philip II of Macedon destroyed Olynthus and the Chalcidian League, the last strong Greek power on the coast of Macedon. Olynthus had made peace with Athens, Philip’s enemy, and given refuge to two of his half-brothers who claimed his throne. In 349 BCE Philip attacked the towns of Chalcidice one by one. Olynthus asked Athens for help, and Demosthenes urged the Athenians in his three Olynthiac speeches to send it, but the forces they sent were small and arrived late. In 348 BCE Olynthus was betrayed to Philip by two of its cavalry commanders. The city was destroyed and its people sold into slavery, and its excavated ruins are one of the best-known Classical towns."
 countries: [gr]
 sides:
@@ -10,10 +10,16 @@ sides:
     name: Macedon
     polities: [macedon]
     ink: blue
+    moves: Macedonian moves
+    success: Macedonian success
   - id: ol
     name: Olynthus, the Chalcidian League and Athens
     polities: [chalcidian-league, athens]
     ink: teal
+    moves: Moves of Olynthus and Athens
+    success: Success of Olynthus and Athens
+notes:
+  - Diodorus tells the war in a few lines, and only the order of its last events is clear. The rest comes from Demosthenes, who wanted Athens to fight. The map gives the whole Chalcidice to Macedon from 348 BCE, though most of its towns fell the year before.
 sources:
   - title: Olynthus (Wikipedia)
     url: https://en.wikipedia.org/wiki/Olynthus
@@ -22,3 +28,94 @@ sources:
   - title: Olynthus (Britannica)
     url: https://www.britannica.com/place/Olynthus
   - title: "N. G. L. Hammond and G. T. Griffith, A History of Macedonia, vol. 2 (Oxford, 1979)"
+  - title: Olynthus (Livius)
+    url: https://www.livius.org/articles/place/olynthus/
+  - title: "Diodorus Siculus, Library of History, book 16 (ToposText)"
+    url: https://topostext.org/work/134
+steps:
+  - title: Town by town
+    date: 349 BCE
+    when: "-349"
+    borders: "-349"
+    countries: [gr]
+    commanders: [philip-ii-of-macedon]
+    body:
+      - Philip and Olynthus had been allies since 357 BCE. He had taken Potidaea from Athens and given it to them. But the towns of the Chalcidice watched him grow, and in 352 BCE they began to seek peace with Athens, against the terms of their alliance. Olynthus also sheltered two half-brothers of Philip who had a claim to his throne.
+      - In 349 BCE he marched into the Chalcidice. He besieged a fortress that Diodorus calls Zereia and razed it, and other towns gave in out of fear. In Athens Demosthenes made three speeches for Olynthus. He asked for two expeditions at once, one to save the towns and one to raid Philip’s own coast. Athens sent help, but too little and too late.
+    facts:
+      - [Alliance of Philip and Olynthus, "from 357 BCE"]
+      - [Demosthenes’ speeches for Olynthus, "349 BCE"]
+    markers:
+      - kind: event
+        side: ol
+        name: Olynthus
+        date: 349 BCE
+        text: The chief town of the Chalcidian League asks Athens for help.
+        lonlat: [23.35, 40.3]
+        lp: b
+      - kind: event
+        side: ol
+        name: Potidaea
+        date: 356 BCE
+        text: Philip took this town from Athens and gave it to Olynthus when they were allies.
+        lonlat: [23.33, 40.19]
+        lp: l
+      - kind: capital
+        side: mac
+        name: Pella
+        text: Philip’s capital, three or four days’ march from the towns he attacks.
+        lonlat: [22.52, 40.76]
+        lp: t
+    arrows:
+      - side: mac
+        label: Philip II
+        via: [[22.6, 40.75], [23.0, 40.72], [23.4, 40.68], [23.68, 40.6], [23.6, 40.45], [23.5, 40.38]]
+  - title: The fall of Olynthus
+    date: 348 BCE
+    when: "-348"
+    borders: "-348"
+    countries: [gr]
+    commanders: [philip-ii-of-macedon]
+    body:
+      - The next year Mecyberna, the harbour of Olynthus, and Torone opened their gates to Philip without a fight. He beat the Olynthians twice in the field and shut them up behind their walls. His assaults cost him many men. Then two of the leading men, Euthycrates and Lasthenes, let him in. Diodorus says that he had bribed them.
+      - Philip had the city plundered and pulled down, and sold its people as slaves, with the Athenian soldiers who were in it. Arrowheads and sling bullets with his name have been found in the ruins. At the festival that he held to celebrate, the actor Satyrus asked him for a present, two girls among the captives who were daughters of a friend. He wanted to give them dowries and see them married. Philip gave them to him. For the thousands of others no one asked.
+    facts:
+      - [Mecyberna and Torone, "surrendered without a fight"]
+      - [Olynthus, "betrayed, plundered and destroyed"]
+      - [The people, "sold as slaves"]
+    markers:
+      - kind: taken
+        side: mac
+        name: Olynthus
+        date: 348 BCE
+        text: Betrayed by two of its leaders and destroyed. More than a hundred of its houses have been dug up.
+        lonlat: [23.35, 40.3]
+        lp: l
+      - kind: taken
+        side: mac
+        name: Mecyberna
+        date: 348 BCE
+        text: The harbour of Olynthus goes over to Philip.
+        lonlat: [23.39, 40.27]
+        lp: r
+      - kind: taken
+        side: mac
+        name: Torone
+        date: 348 BCE
+        text: Goes over to Philip without a fight.
+        lonlat: [23.9, 39.98]
+        lp: r
+    arrows:
+      - side: mac
+        label: Philip II
+        via: [[22.95, 40.62], [23.15, 40.48], [23.3, 40.36], [23.34, 40.31]]
+outcome:
+  title: The end of the Chalcidian League
+  body:
+    - The league of the Chalcidian towns was dissolved, and its land became Macedonian. Philip rewarded officers and friends out of the spoils, and Diodorus says that the sale of the prisoners paid for his next wars.
+    - Athens had lost its last strong ally in the north. The war that it had fought with Philip since he took Amphipolis went on for two more years, until the Peace of Philocrates in 346 BCE. A few people lived on in a corner of Olynthus until 316 BCE, when Cassander moved them to his new city, Cassandreia. The city was never rebuilt, so its streets and houses can still be seen as they stood in 348 BCE.
+  facts:
+    - [Result, "Macedonian victory; Olynthus destroyed"]
+    - [Macedon won, "The Chalcidice"]
+    - [Enslaved, "The people of Olynthus and the Athenians in it; no number is given by Diodorus"]
+    - [Peace with Athens, "346 BCE, the Peace of Philocrates"]

@@ -2,7 +2,7 @@ id: polish-ukrainian-war
 name: Polish–Ukrainian War
 start: "1918-11-01"
 end: "1919-07-18"
-tier: C
+tier: B
 summary: A war for eastern Galicia between the new Polish state and the West Ukrainian People’s Republic, proclaimed in Lwów (Lviv) on 1 November 1918. Polish defenders, many of them students and schoolchildren, held part of the city until relief arrived on 21–22 November, after which Polish soldiers and civilians killed an estimated 52–150 Jews in a pogrom; in July 1919 a Polish offensive, reinforced by Józef Haller’s army from France, drove the Ukrainian Galician Army across the Zbruch.
 countries: [pl, ua]
 sides:
@@ -27,3 +27,179 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Lw%C3%B3w_(1918)
   - title: Lwów pogrom (1918) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Lw%C3%B3w_pogrom_(1918)
+  - title: Ukrainian–Polish War in Galicia, 1918–19 (Internet Encyclopedia of Ukraine)
+    url: https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CU%5CK%5CUkrainian6PolishWarinGalicia1918hD719.htm
+  - title: November Uprising in Lviv, 1918 (Internet Encyclopedia of Ukraine)
+    url: https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CN%5CO%5CNovemberUprisinginLviv1918.htm
+  - title: Ukrainian Galician Army (Internet Encyclopedia of Ukraine)
+    url: https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CU%5CK%5CUkrainianGalicianArmy.htm
+steps:
+  - title: Two flags over one city
+    date: November 1918
+    when: "1918-11-01"
+    borders: "1918-11-10"
+    countries: [pl, ua]
+    body:
+      - Austria-Hungary was falling apart, and two peoples claimed eastern Galicia. About 58 per cent of its people were Ukrainians, but in the capital, Lwów to the Poles and Lviv to the Ukrainians, about half were Poles, close to a third Jews and fewer than a fifth Ukrainians. Before dawn on 1 November 1918 some 60 Ukrainian officers and 1,200 soldiers took its public buildings. Poles were soon shooting back, veterans, students and schoolchildren among them.
+      - The street war lasted three weeks. In Przemyśl the Poles won the bridge over the San and the railway, and on 21 November a relief force broke through. The Ukrainians left the city that night. The Jewish quarter, which had declared itself neutral, was cut off by Polish soldiers. For two days they and armed criminals went from house to house, robbed, raped and killed. Counts of the Jewish dead run from 52 to 150. Three men were shot for murder.
+    facts:
+      - [Polish dead in the city, "439, among them 120 school pupils"]
+      - [Pogrom of 21–23 November, "52 to 150 Jews killed; about 2,000 made homeless"]
+    markers:
+      - kind: battle
+        side: pl
+        name: Lwów (Lviv)
+        date: 1–22 November 1918
+        text: Taken by the Ukrainians in one night, lost after three weeks.
+        lonlat: [24.03, 49.84]
+        lp: r
+      - kind: taken
+        side: pl
+        name: Przemyśl
+        date: November 1918
+        text: The bridge over the San carried the railway from Poland to Lwów.
+        lonlat: [22.77, 49.785]
+        lp: t
+      - kind: held
+        side: ua
+        name: Drohobych
+        date: 9 November 1918
+        text: A Polish attempt to take the oil fields failed.
+        lonlat: [23.5, 49.35]
+        lp: b
+    arrows:
+      - side: pl
+        label: Relief force
+        phase: 1
+        via: [[22.85, 49.8], [23.25, 49.83], [23.65, 49.8], [23.95, 49.83]]
+  - title: A winter around Lwów
+    date: December 1918 – March 1919
+    when: "1918-12"
+    borders: "1919-02-20"
+    countries: [pl, ua]
+    body:
+      - The Ukrainian Galician Army held the country and the Poles held the city, fed by one railway. The Ukrainians attacked at Christmas and again in February. The people of Lwów had no running water or electricity. In the village of Sokilnyky, Polish historians say, Ukrainian troops burned 500 buildings and killed about 50 Poles. On 20 February the railway was cut, and the city seemed lost.
+      - Then an Allied mission under the French general Barthélemy arrived and demanded a truce. He proposed a line that left about two thirds of the land to the Ukrainians and gave Lwów and the oil to Poland. The Poles accepted, and the Ukrainians refused and attacked again on 4 March. The pause had given Poland time to gather 8,000 to 10,000 fresh troops. By 18 March they had reopened the railway.
+    facts:
+      - [Truce, "25 February – 4 March 1919"]
+      - [Polish relief, "8,000 to 10,000 men"]
+    markers:
+      - kind: siege
+        side: ua
+        name: Lwów (Lviv)
+        date: December 1918 – March 1919
+        text: Surrounded on three sides.
+        lonlat: [24.03, 49.84]
+        lp: r
+      - kind: battle
+        side: ua
+        name: Rava-Ruska
+        date: 6–11 January 1919
+        text: 5,000 Polish recruits under Jan Romer were beaten back with heavy losses. A few got through to Lwów.
+        lonlat: [23.62, 50.23]
+        lp: t
+      - kind: taken
+        side: pl
+        name: Horodok
+        date: March 1919
+        text: On the railway to Przemyśl, where the siege was broken.
+        lonlat: [23.65, 49.78]
+        lp: b
+      - kind: capital
+        side: ua
+        name: Stanyslaviv
+        date: "1919"
+        text: Today’s Ivano-Frankivsk, seat of the West Ukrainian government after it lost Lviv.
+        lonlat: [24.71, 48.92]
+        lp: r
+    arrows:
+      - side: ua
+        label: Galician Army
+        phase: 1
+        via: [[23.75, 49.4], [23.7, 49.58], [23.6, 49.74]]
+      - side: ua
+        phase: 1
+        via: [[24.6, 49.75], [24.35, 49.8], [24.15, 49.83]]
+      - side: pl
+        label: Relief force
+        phase: 2
+        via: [[22.85, 49.82], [23.25, 49.87], [23.6, 49.86], [23.93, 49.86]]
+    areas:
+      - style: front
+        side: pl
+        label: Line proposed by Barthélemy (approximate)
+        line: [[24.1, 50.6], [24.2, 50.3], [24.36, 50.1], [24.35, 49.85], [24.29, 49.63], [23.98, 49.53], [23.85, 49.27], [23.5, 49.05], [23.15, 48.85]]
+  - title: Haller’s army and the Zbruch
+    date: May – July 1919
+    when: "1919-05"
+    borders: "1919-06-15"
+    countries: [pl, ua]
+    body:
+      - In spring Poland got an army back from France, more than 60,000 men under Józef Haller, armed by the Allies to fight the Bolsheviks. Poland sent it against the Ukrainians instead and ignored the Allies’ telegrams. The attack began on 14 May. Romania came in from the south. Within two weeks the Ukrainians held only a corner near Chortkiv. Looting and violence against Jews came with the Polish advance.
+      - On 8 June the cornered army struck back and in three weeks pushed the Poles about 120 kilometres west. It had five to ten bullets a man. On 28 June Józef Piłsudski attacked with fresh divisions, and by 18 July the Ukrainians had crossed the Zbruch, with about 100,000 civilians beside them.
+    facts:
+      - [Haller’s army, "60,000 to 68,000 men"]
+      - [Refugees over the Zbruch, "about 100,000 civilians"]
+    markers:
+      - kind: taken
+        side: pl
+        name: Stanyslaviv
+        date: late May 1919
+        text: The government fled east as Poles and Romanians closed in.
+        lonlat: [24.71, 48.92]
+        lp: l
+      - kind: battle
+        side: ua
+        name: Chortkiv
+        date: 8 June 1919
+        text: The Ukrainian counter-attack under General Hrekov began here.
+        lonlat: [25.8, 49.02]
+        lp: b
+      - kind: taken
+        side: pl
+        name: Ternopil
+        date: 15 July 1919
+        text: Taken for the second time.
+        lonlat: [25.59, 49.55]
+        lp: r
+    arrows:
+      - side: pl
+        label: Polish offensive
+        phase: 1
+        via: [[24.15, 49.8], [24.5, 49.68], [24.88, 49.5]]
+      - side: pl
+        phase: 1
+        via: [[23.3, 49.55], [23.7, 49.3], [24.2, 49.1], [24.6, 48.96]]
+      - side: ua
+        label: Hrekov
+        phase: 2
+        via: [[25.65, 49.08], [25.2, 49.25], [24.75, 49.4]]
+      - side: pl
+        label: Piłsudski
+        phase: 3
+        via: [[24.7, 49.62], [25.2, 49.6], [25.75, 49.45], [26.12, 49.35]]
+      - side: ua
+        phase: 4
+        via: [[25.95, 48.95], [26.3, 48.9], [26.6, 48.75]]
+    areas:
+      - style: front
+        side: pl
+        label: Polish line, 27 May (approximate)
+        line: [[25.05, 48.9], [25.0, 49.2], [24.94, 49.45], [25.33, 49.63], [25.3, 49.9], [25.25, 50.13]]
+      - style: front
+        side: ua
+        label: Farthest Ukrainian advance, 27 June (approximate)
+        line: [[24.7, 49.12], [24.6, 49.41], [24.55, 49.67], [24.9, 49.95], [25.1, 50.1]]
+outcome:
+  title: Poland keeps Galicia
+  land: false  # Galicia was Austrian until the day the war began, so the map would shade only Volhynia, won in the same months on another front
+  countries: [pl, ua]
+  body:
+    - Poland won. The Allies let it occupy eastern Galicia in June 1919 and accepted it as Polish in March 1923, on the promise of self-rule for the region. Poland never gave it. The West Ukrainian government went into exile in Vienna.
+    - About 10,000 Poles and 15,000 Ukrainians died, most of them soldiers. Both sides locked up civilians. Up to 25,000 Poles were held in Ukrainian camps, and some 23,000 Ukrainians were in Polish ones at the end of 1919. Many died there of cold, hunger and disease. The young Polish defenders, whom Poles call the Eaglets, have a cemetery of their own in Lviv.
+  facts:
+    - [Result, "Polish victory"]
+    - [Poland won, "Eastern Galicia as far as the Zbruch"]
+    - [Dead, "about 10,000 Poles and 15,000 Ukrainians"]
+    - [Interned, "up to 25,000 Poles; 23,000 to 24,000 Ukrainians"]
+    - [Recognised, "by the Allies in March 1923"]
