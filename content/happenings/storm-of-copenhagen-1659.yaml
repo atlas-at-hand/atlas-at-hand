@@ -1,0 +1,574 @@
+id: storm-of-copenhagen-1659
+name: The storm of Copenhagen
+kind: battle
+checked: false
+war: second-northern-war
+step: 13
+city: copenhagen
+frozen: true
+summary: >-
+  In the winter of 1659 Charles X Gustav of Sweden holds nearly all of Denmark but its capital. The sea and the ditches round Copenhagen
+  are frozen. In the night of 10 to 11 February he sends his army over the ice against the walls. Soldiers, Dutch sailors, burghers,
+  students and women hold them, behind lanes of open water that they have sawn into the ice.
+start: 1659-02-09T19:00
+end: 1659-02-13T14:00
+view: {center: [12.5745, 55.6745], height: 1500, tilt: 50, heading: 20}
+sides:
+  - {id: city, name: Copenhagen, ink: red, polities: [denmark]}
+  - {id: dutch, name: The Dutch, ink: orange}
+  - {id: swedes, name: The Swedish army, ink: blue, polities: [sweden]}
+  - {id: water, name: Open water in the ice, ink: none}
+
+places:
+  - {name: Løngangen, at: [12.57400, 55.67518], text: "The wall with a covered way that led from the end of the western rampart to the island of the castle. Today’s Stormgade, Storm Street, follows the shore of that time."}
+  - {name: Gyldenløve’s bastion, at: [12.57060, 55.67530], text: "The last bastion of the western rampart. Ulrik Christian Gyldenløve, the king’s half-brother, had it studded with spikes and iron thorns before he died in December."}
+  - {name: The western gate, at: [12.56880, 55.67620], text: "Vesterport, on the road to Roskilde."}
+  - {name: Nørreport, at: [12.57150, 55.68380], text: "The northern gate."}
+  - {name: Østerport, at: [12.58700, 55.69060], text: "The eastern gate of that time, on the road to Helsingør."}
+  - {name: The tar barrels, at: [12.52500, 55.66900], text: "Two barrels of burning tar on Valby hill were the signal for the storm. The spot is an estimate."}
+
+units:
+  # Lanes that the defenders kept open in the ice. Their lines are estimates.
+  - id: lane-west
+    side: water
+    name: The lane before Løngangen
+    named: false
+    type: flood
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57540, 55.67478], facing: 180, frontage_m: 210, depth_m: 11, note: "A lane sawn through the ice, about 36 feet wide."}
+      - {t: 1659-02-10T16:00, at: [12.57540, 55.67478], facing: 180, frontage_m: 210, depth_m: 11}
+      - {t: 1659-02-10T21:00, at: [12.57540, 55.67474], facing: 180, frontage_m: 210, depth_m: 14, note: "The lane is now about 44 feet wide."}
+      - {t: 1659-02-13T14:00, at: [12.57540, 55.67474], facing: 180, frontage_m: 210, depth_m: 14}
+  - id: lane-castle
+    side: water
+    name: The lane before the castle island
+    named: false
+    type: flood
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57800, 55.67325], facing: 243, frontage_m: 250, depth_m: 11}
+      - {t: 1659-02-10T16:00, at: [12.57800, 55.67325], facing: 243, frontage_m: 250, depth_m: 11}
+      - {t: 1659-02-10T21:00, at: [12.57796, 55.67323], facing: 243, frontage_m: 250, depth_m: 14}
+      - {t: 1659-02-13T14:00, at: [12.57796, 55.67323], facing: 243, frontage_m: 250, depth_m: 14}
+  - id: lane-moat
+    side: water
+    name: The lane in the western moat
+    named: false
+    type: flood
+    track:
+      - {t: 1659-02-09T19:00, at: [12.56770, 55.67640], facing: 232, frontage_m: 440, depth_m: 12}
+      - {t: 1659-02-13T14:00, at: [12.56770, 55.67640], facing: 232, frontage_m: 440, depth_m: 12}
+  - id: lane-christianshavn
+    side: water
+    name: The lane before Christianshavn
+    named: false
+    type: flood
+    track:
+      - {t: 1659-02-09T19:00, at: [12.58370, 55.67130], facing: 235, frontage_m: 260, depth_m: 12}
+      - {t: 1659-02-13T14:00, at: [12.58370, 55.67130], facing: 235, frontage_m: 260, depth_m: 12}
+  - id: lane-east
+    side: water
+    name: The lane in the eastern moat
+    named: false
+    type: flood
+    track:
+      - {t: 1659-02-09T19:00, at: [12.58420, 55.69030], facing: 322, frontage_m: 420, depth_m: 12}
+      - {t: 1659-02-13T14:00, at: [12.58420, 55.69030], facing: 322, frontage_m: 420, depth_m: 12}
+  - id: pram-fire
+    side: swedes
+    name: The burning gun barge
+    named: false
+    type: fire
+    track:
+      - {t: 1659-02-09T20:30, at: [12.57640, 55.67250], facing: 60, frontage_m: 9, depth_m: 26, state: engaged, note: "The Swedes set the gun barge alight. Its fire shows both armies to each other."}
+      - {t: 1659-02-09T22:30, at: [12.57640, 55.67250], frontage_m: 9, depth_m: 26, state: destroyed}
+      - {t: 1659-02-10T08:00, at: [12.57640, 55.67250], frontage_m: 9, depth_m: 26, state: gone}
+
+  # The ships frozen into the ice.
+  - id: pram
+    side: city
+    name: The gun barge Svinetruget
+    short: Svinetruget
+    type: ship
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57640, 55.67250], facing: 240, frontage_m: 9, depth_m: 26, note: "“The Pig’s Trough”, a flat barge with seven guns, lies frozen in before the castle island."}
+      - {t: 1659-02-09T20:30, at: [12.57640, 55.67250], facing: 240, frontage_m: 9, depth_m: 26, state: disabled, note: "The Swedes board it over the ice."}
+      - {t: 1659-02-11T02:35, at: [12.57640, 55.67250], facing: 240, frontage_m: 9, depth_m: 26, state: captured}
+      - {t: 1659-02-13T14:00, at: [12.57640, 55.67250], facing: 240, frontage_m: 9, depth_m: 26, state: captured}
+  - id: hojenhald
+    side: city
+    name: The ship Højenhald
+    short: Højenhald
+    type: ship
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57890, 55.67150], facing: 250, frontage_m: 9, depth_m: 32, note: "A ship of 12 guns, frozen in as a fort. Her crew has poured water over her sides, and they are now smooth ice."}
+      - {t: 1659-02-11T02:32, at: [12.57890, 55.67150], facing: 250, frontage_m: 9, depth_m: 32, state: engaged}
+      - {t: 1659-02-11T02:55, at: [12.57890, 55.67150], facing: 250, frontage_m: 9, depth_m: 32, state: captured, note: "The Swedes climb aboard at the third attempt. Almost the whole crew of about 20 men is killed, among them the Norwegian skipper Hagen Halvorsen."}
+      - {t: 1659-02-13T14:00, at: [12.57890, 55.67150], facing: 250, frontage_m: 9, depth_m: 32, state: captured}
+
+  # The defenders.
+  - id: castle-island
+    side: city
+    name: Soldiers on the castle island
+    type: infantry
+    strength: 400
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57855, 55.67385], facing: 247, frontage_m: 240, depth_m: 12, note: "Three companies of foot by the guns at the brewhouse and the castle’s stables, under Mogens Krag."}
+      - {t: 1659-02-09T20:15, at: [12.57855, 55.67385], facing: 247, frontage_m: 240, depth_m: 12, state: engaged}
+      - {t: 1659-02-09T22:30, at: [12.57855, 55.67385], facing: 247, frontage_m: 240, depth_m: 12, state: formed}
+      - {t: 1659-02-11T02:35, at: [12.57855, 55.67385], facing: 247, frontage_m: 240, depth_m: 12, state: engaged}
+      - {t: 1659-02-11T05:30, at: [12.57855, 55.67385], facing: 247, frontage_m: 240, depth_m: 12, state: formed}
+      - {t: 1659-02-13T14:00, at: [12.57855, 55.67385], facing: 247, frontage_m: 240, depth_m: 12}
+  - id: students
+    side: city
+    name: Students, courtiers and noblemen
+    short: Students
+    type: infantry
+    strength: 400
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57470, 55.67520], facing: 182, frontage_m: 260, depth_m: 10, note: "On Løngangen stand companies of students of the university, with the king’s servants and guards. How many is an estimate: 160 students are on a list of January, and there were 240 in August."}
+      - {t: 1659-02-11T02:35, at: [12.57470, 55.67520], facing: 182, frontage_m: 260, depth_m: 10, state: engaged}
+      - {t: 1659-02-11T05:30, at: [12.57470, 55.67520], facing: 182, frontage_m: 260, depth_m: 10, state: formed}
+      - {t: 1659-02-13T14:00, at: [12.57470, 55.67520], facing: 182, frontage_m: 260, depth_m: 10}
+  - id: bastion
+    side: city
+    name: Dragoons and marksmen in Gyldenløve’s bastion
+    short: Dragoons
+    type: dragoons
+    strength: 200
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57100, 55.67535], facing: 225, frontage_m: 90, depth_m: 20, note: "A company of dragoons and 60 picked shots, with 13 guns."}
+      - {t: 1659-02-11T02:35, at: [12.57100, 55.67535], facing: 225, frontage_m: 90, depth_m: 20, state: engaged}
+      - {t: 1659-02-11T05:30, at: [12.57100, 55.67535], facing: 225, frontage_m: 90, depth_m: 20, state: formed}
+      - {t: 1659-02-13T14:00, at: [12.57100, 55.67535], facing: 225, frontage_m: 90, depth_m: 20}
+  - id: burghers-west
+    side: city
+    name: Burghers of the western quarters
+    short: Burghers
+    type: infantry
+    strength: 600
+    track:
+      - {t: 1659-02-09T19:00, at: [12.56850, 55.67660], facing: 236, frontage_m: 330, depth_m: 10, note: "Each quarter of the town has its stretch of the wall. The goldsmith Niels Enevoldsen leads one company here, the dyer Nicolaus Rens another. Their numbers are an estimate."}
+      - {t: 1659-02-11T02:50, at: [12.56850, 55.67660], facing: 236, frontage_m: 330, depth_m: 10, state: moving}
+      - {t: 1659-02-11T03:00, at: [12.56985, 55.67595], facing: 230, frontage_m: 240, depth_m: 14, state: engaged, note: "Burghers crowd to where the ladders stand."}
+      - {t: 1659-02-11T05:30, at: [12.56985, 55.67595], facing: 230, frontage_m: 240, depth_m: 14, state: formed}
+      - {t: 1659-02-13T14:00, at: [12.56985, 55.67595], facing: 230, frontage_m: 240, depth_m: 14}
+  - id: women
+    side: city
+    name: Women with tar and lye
+    type: crowd
+    strength: 20
+    track:
+      - {t: 1659-02-11T02:40, at: [12.57230, 55.67640], frontage_m: 14, depth_m: 10, note: "A boatman’s wife has tar and lye boiled in copper kettles. Her neighbours and maids carry them to the wall. The street is an estimate."}
+      - {t: 1659-02-11T02:50, at: [12.57230, 55.67640], frontage_m: 14, depth_m: 10, state: moving}
+      - {t: 1659-02-11T02:58, at: [12.57190, 55.67520], frontage_m: 14, depth_m: 8, facing: 210, state: formed, note: "They pour the kettles over the wall."}
+      - {t: 1659-02-11T05:30, at: [12.57190, 55.67520], frontage_m: 14, depth_m: 8, facing: 210, state: gone}
+  - id: north-gate
+    side: city
+    name: Soldiers and burghers at Nørreport
+    type: infantry
+    strength: 500
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57180, 55.68330], facing: 315, frontage_m: 260, depth_m: 12}
+      - {t: 1659-02-13T14:00, at: [12.57180, 55.68330], facing: 315, frontage_m: 260, depth_m: 12}
+  - id: sawyers
+    side: dutch
+    name: Dutch soldiers sawing ice
+    type: crowd
+    strength: 600
+    track:
+      - {t: 1659-02-10T16:00, at: [12.57560, 55.67450], frontage_m: 190, depth_m: 16, facing: 180, note: "Six hundred Dutch marines saw and hack the lanes wider while snow falls."}
+      - {t: 1659-02-10T19:00, at: [12.57560, 55.67450], frontage_m: 190, depth_m: 16, facing: 180, state: moving}
+      - {t: 1659-02-10T21:00, at: [12.57740, 55.67360], frontage_m: 190, depth_m: 16, facing: 247, state: formed}
+      - {t: 1659-02-10T22:00, at: [12.57740, 55.67360], frontage_m: 190, depth_m: 16, facing: 247, state: gone}
+  - id: dutch-east
+    side: dutch
+    name: Dutch foot at Østerport
+    type: infantry
+    strength: 900
+    track:
+      - {t: 1659-02-09T19:00, at: [12.58490, 55.68985], facing: 322, frontage_m: 330, depth_m: 12, note: "Dutch soldiers hold the bastions and the outwork by the eastern gate, under Colonel Peuchler. Their number is an estimate."}
+      - {t: 1659-02-11T04:30, at: [12.58490, 55.68985], facing: 322, frontage_m: 330, depth_m: 12, state: engaged}
+      - {t: 1659-02-11T05:45, at: [12.58490, 55.68985], facing: 322, frontage_m: 330, depth_m: 12, state: formed}
+      - {t: 1659-02-13T14:00, at: [12.58490, 55.68985], facing: 322, frontage_m: 330, depth_m: 12}
+  - id: sailors
+    side: dutch
+    name: Obdam’s sailors
+    type: infantry
+    strength: 300
+    track:
+      - {t: 1659-02-11T04:45, at: [12.59900, 55.68600], facing: 300, frontage_m: 60, depth_m: 30, state: moving, note: "Admiral Obdam rises from his sickbed and leads 300 sailors from the ships to the eastern gate."}
+      - {t: 1659-02-11T05:20, at: [12.58680, 55.68950], facing: 322, frontage_m: 90, depth_m: 20, state: formed}
+      - {t: 1659-02-11T12:00, at: [12.58680, 55.68950], facing: 322, frontage_m: 90, depth_m: 20, state: gone}
+  - id: christianshavn
+    side: city
+    name: The garrison of Christianshavn
+    short: Garrison
+    type: infantry
+    strength: 1000
+    track:
+      - {t: 1659-02-09T19:00, at: [12.58440, 55.67185], facing: 235, frontage_m: 210, depth_m: 12, note: "Three Dutch companies and one Danish, craftsmen, burghers and 52 guns, under General Fuchs."}
+      - {t: 1659-02-11T02:40, at: [12.58440, 55.67185], facing: 235, frontage_m: 210, depth_m: 12, state: engaged}
+      - {t: 1659-02-11T04:00, at: [12.58440, 55.67185], facing: 235, frontage_m: 210, depth_m: 12, state: formed}
+      - {t: 1659-02-13T14:00, at: [12.58440, 55.67185], facing: 235, frontage_m: 210, depth_m: 12}
+
+  # The attackers.
+  - id: feint
+    side: swedes
+    name: Stenbock’s foot in the feint
+    type: infantry
+    track:
+      - {t: 1659-02-09T19:00, at: [12.56550, 55.66850], facing: 55, frontage_m: 200, depth_m: 60}
+      - {t: 1659-02-09T20:00, at: [12.56550, 55.66850], facing: 55, frontage_m: 200, depth_m: 60, state: moving}
+      - {t: 1659-02-09T20:25, at: [12.57560, 55.67290], facing: 60, frontage_m: 180, depth_m: 40, state: engaged, note: "Foot under Otto Stenbock storm the barge and push over the lanes on small bridges."}
+      - {t: 1659-02-09T22:00, at: [12.57560, 55.67290], facing: 60, frontage_m: 180, depth_m: 40, state: moving, note: "They draw back, and leave one of their bridges lying by the barge."}
+      - {t: 1659-02-09T22:40, at: [12.56100, 55.66900], facing: 60, frontage_m: 200, depth_m: 60, state: gone}
+  - id: left
+    side: swedes
+    name: Fersen’s column
+    type: infantry
+    strength: 2550
+    track:
+      - {t: 1659-02-11T01:00, at: [12.54300, 55.66680], facing: 75, frontage_m: 120, depth_m: 260, note: "The left column: six small brigades of foot, with 550 men who drag bridges on wheels and carry ladders. Many regiments are hired abroad, most of all in Germany."}
+      - {t: 1659-02-11T01:30, at: [12.54300, 55.66680], facing: 75, frontage_m: 120, depth_m: 260, state: moving}
+      - {t: 1659-02-11T02:20, at: [12.56050, 55.66830], facing: 70, frontage_m: 130, depth_m: 240, state: moving}
+      - {t: 1659-02-11T02:30, at: [12.56400, 55.66930], facing: 48, frontage_m: 130, depth_m: 240, state: moving}
+      - {t: 1659-02-11T02:45, at: [12.57330, 55.67390], facing: 340, frontage_m: 200, depth_m: 70, state: engaged, note: "They reach the open lane. Their bridges are too short."}
+      - {t: 1659-02-11T02:55, at: [12.57100, 55.67440], facing: 5, frontage_m: 170, depth_m: 70, state: engaged, note: "They turn on the outwork before Gyldenløve’s bastion, and from there climb down into the ditch and up the wall."}
+      - {t: 1659-02-11T04:30, at: [12.57100, 55.67440], facing: 5, frontage_m: 170, depth_m: 70, state: routed}
+      - {t: 1659-02-11T05:15, at: [12.55700, 55.66900], facing: 250, frontage_m: 200, depth_m: 80, state: routed}
+      - {t: 1659-02-11T07:00, at: [12.54000, 55.67400], state: gone}
+  - id: right
+    side: swedes
+    name: The right column
+    type: infantry
+    strength: 2450
+    track:
+      - {t: 1659-02-11T01:00, at: [12.54350, 55.66480], facing: 75, frontage_m: 120, depth_m: 260, note: "The right column: five small brigades. The Swedish account names General Essen as its leader, the Danish one General Vavasour."}
+      - {t: 1659-02-11T01:30, at: [12.54350, 55.66480], facing: 75, frontage_m: 120, depth_m: 260, state: moving}
+      - {t: 1659-02-11T02:20, at: [12.56150, 55.66640], facing: 70, frontage_m: 130, depth_m: 240, state: moving}
+      - {t: 1659-02-11T02:30, at: [12.56550, 55.66760], facing: 52, frontage_m: 130, depth_m: 240, state: moving}
+      - {t: 1659-02-11T02:45, at: [12.57620, 55.67330], facing: 66, frontage_m: 200, depth_m: 70, state: engaged, note: "They stand before the lane at the brewhouse, under the guns of the castle island."}
+      - {t: 1659-02-11T04:10, at: [12.57620, 55.67330], facing: 66, frontage_m: 200, depth_m: 70, state: routed}
+      - {t: 1659-02-11T04:50, at: [12.56100, 55.66750], facing: 250, frontage_m: 200, depth_m: 80, state: routed}
+      - {t: 1659-02-11T07:00, at: [12.54000, 55.67300], state: gone}
+  - id: reserve
+    side: swedes
+    name: The second line of foot
+    type: infantry
+    commander: stenbock
+    track:
+      - {t: 1659-02-11T01:00, at: [12.53750, 55.66580], facing: 75, frontage_m: 200, depth_m: 160, note: "Swedish regiments from Uppland, Västergötland, Östergötland, Hälsingland and Småland, and the foot guards."}
+      - {t: 1659-02-11T01:40, at: [12.53750, 55.66580], facing: 75, frontage_m: 200, depth_m: 160, state: moving}
+      - {t: 1659-02-11T02:40, at: [12.56100, 55.66760], facing: 55, frontage_m: 200, depth_m: 120, state: formed}
+      - {t: 1659-02-11T03:35, at: [12.56100, 55.66760], facing: 55, frontage_m: 200, depth_m: 120, state: moving}
+      - {t: 1659-02-11T03:45, at: [12.57480, 55.67260], facing: 50, frontage_m: 210, depth_m: 60, state: engaged, note: "The king sends in his last foot."}
+      - {t: 1659-02-11T04:15, at: [12.57480, 55.67260], facing: 50, frontage_m: 210, depth_m: 60, state: routed}
+      - {t: 1659-02-11T05:00, at: [12.55800, 55.66700], facing: 250, frontage_m: 220, depth_m: 100, state: routed}
+      - {t: 1659-02-11T07:00, at: [12.53900, 55.67350], state: gone}
+  - id: horse
+    side: swedes
+    name: Sulzbach’s horse
+    type: cavalry
+    strength: 1900
+    track:
+      - {t: 1659-02-11T01:00, at: [12.53200, 55.66750], facing: 80, frontage_m: 260, depth_m: 120, note: "They wait to ride into the town as soon as a gate is open."}
+      - {t: 1659-02-11T01:40, at: [12.53200, 55.66750], facing: 80, frontage_m: 260, depth_m: 120, state: moving}
+      - {t: 1659-02-11T02:40, at: [12.55300, 55.66900], facing: 75, frontage_m: 300, depth_m: 100, state: formed}
+      - {t: 1659-02-11T05:15, at: [12.55300, 55.66900], facing: 75, frontage_m: 300, depth_m: 100, state: formed}
+      - {t: 1659-02-11T07:00, at: [12.53500, 55.67600], state: gone}
+  - id: clerck
+    side: swedes
+    name: Men in white against the ships
+    short: Men in white
+    type: infantry
+    strength: 230
+    track:
+      - {t: 1659-02-11T01:30, at: [12.56100, 55.66480], facing: 60, frontage_m: 50, depth_m: 40, note: "Musketeers, guards and sailors in white shirts or cloaks, so that nobody sees them against the snow."}
+      - {t: 1659-02-11T02:20, at: [12.56100, 55.66480], facing: 60, frontage_m: 50, depth_m: 40, state: moving}
+      - {t: 1659-02-11T02:32, at: [12.57700, 55.67120], facing: 70, frontage_m: 50, depth_m: 30, state: engaged}
+      - {t: 1659-02-11T02:55, at: [12.57860, 55.67145], facing: 70, frontage_m: 40, depth_m: 20, state: engaged, note: "They have the ship. Now the guns of Christianshavn and of the brewhouse are turned on her, and the officer who took her falls."}
+      - {t: 1659-02-11T03:20, at: [12.57860, 55.67145], facing: 70, frontage_m: 40, depth_m: 20, state: destroyed}
+      - {t: 1659-02-13T14:00, at: [12.57860, 55.67145], facing: 70, frontage_m: 40, depth_m: 20, state: destroyed}
+  - id: peasants
+    side: swedes
+    name: Peasants forced to attack
+    type: crowd
+    strength: 50
+    track:
+      - {t: 1659-02-11T01:00, at: [12.56100, 55.68900], frontage_m: 24, depth_m: 12, facing: 130, note: "Fifty farmers from Zealand, whom the Swedes have forced to come, stand in front."}
+      - {t: 1659-02-11T01:30, at: [12.56100, 55.68900], frontage_m: 24, depth_m: 12, facing: 130, state: moving}
+      - {t: 1659-02-11T01:45, at: [12.56930, 55.68460], frontage_m: 24, depth_m: 12, facing: 130, state: formed, note: "They stand before a moat too wide for their bridges, under fire. How many of them die, nobody wrote down."}
+      - {t: 1659-02-11T02:45, at: [12.56930, 55.68460], frontage_m: 24, depth_m: 12, facing: 130, state: routed}
+      - {t: 1659-02-11T03:15, at: [12.56000, 55.68950], state: gone}
+  - id: rooth
+    side: swedes
+    name: Rooth’s men
+    type: infantry
+    strength: 100
+    track:
+      - {t: 1659-02-11T01:00, at: [12.56030, 55.68950], facing: 130, frontage_m: 40, depth_m: 16, note: "A hundred Tatars and others whom the order calls “rabble”, men the army can afford to lose. They are to make noise at the northern gate."}
+      - {t: 1659-02-11T01:30, at: [12.56030, 55.68950], facing: 130, frontage_m: 40, depth_m: 16, state: moving}
+      - {t: 1659-02-11T01:46, at: [12.56850, 55.68510], facing: 130, frontage_m: 40, depth_m: 16, state: engaged}
+      - {t: 1659-02-11T02:45, at: [12.56850, 55.68510], facing: 130, frontage_m: 40, depth_m: 16, state: routed}
+      - {t: 1659-02-11T03:15, at: [12.55900, 55.69000], state: gone}
+  - id: tott
+    side: swedes
+    name: Tott’s men
+    type: cavalry
+    strength: 750
+    track:
+      - {t: 1659-02-11T01:30, at: [12.56300, 55.66050], facing: 60, frontage_m: 110, depth_m: 100, note: "Four hundred horsemen, 250 foot and a hundred men with a great bridge on rollers, drawn by six greys from Claes Tott’s own stable."}
+      - {t: 1659-02-11T02:15, at: [12.56300, 55.66050], facing: 60, frontage_m: 110, depth_m: 100, state: moving}
+      - {t: 1659-02-11T02:40, at: [12.58150, 55.67030], facing: 45, frontage_m: 120, depth_m: 50, state: engaged, note: "The ice breaks under the great bridge. It sinks with its driver and horses."}
+      - {t: 1659-02-11T03:50, at: [12.58150, 55.67030], facing: 45, frontage_m: 120, depth_m: 50, state: routed, note: "After three attacks they turn back."}
+      - {t: 1659-02-11T04:40, at: [12.56300, 55.66050], state: gone}
+  - id: baner
+    side: swedes
+    name: Banér’s men
+    type: infantry
+    strength: 2200
+    track:
+      - {t: 1659-02-11T01:00, at: [12.57900, 55.70600], facing: 170, frontage_m: 160, depth_m: 160, note: "Most are horsemen who have left their horses behind. They are to storm the wall beside the eastern gate two hours after the king’s attack."}
+      - {t: 1659-02-11T02:00, at: [12.57900, 55.70600], facing: 170, frontage_m: 160, depth_m: 160, state: moving}
+      - {t: 1659-02-11T03:00, at: [12.57800, 55.69850], facing: 160, frontage_m: 160, depth_m: 120, state: formed, note: "In the dark they lose their way."}
+      - {t: 1659-02-11T04:15, at: [12.57800, 55.69850], facing: 160, frontage_m: 160, depth_m: 120, state: moving}
+      - {t: 1659-02-11T04:30, at: [12.58310, 55.69110], facing: 142, frontage_m: 240, depth_m: 60, state: engaged, note: "They bring their bridges to the edge of the lane. Then the wall opens fire."}
+      - {t: 1659-02-11T05:25, at: [12.58310, 55.69110], facing: 142, frontage_m: 240, depth_m: 60, state: routed}
+      - {t: 1659-02-11T06:15, at: [12.57700, 55.70100], facing: 340, frontage_m: 240, depth_m: 100, state: gone}
+  - id: bearers
+    side: city
+    name: Danes and Swedes with the dead
+    type: crowd
+    track:
+      - {t: 1659-02-13T09:00, at: [12.56940, 55.68450], frontage_m: 14, depth_m: 40, facing: 315, note: "Danish officers walk with the fallen Swedish commanders to Nørrebro, where their countrymen take them over. The day and the road are estimates."}
+      - {t: 1659-02-13T09:10, at: [12.56940, 55.68450], frontage_m: 14, depth_m: 40, facing: 315, state: moving}
+      - {t: 1659-02-13T09:32, at: [12.56400, 55.68670], frontage_m: 10, depth_m: 40, facing: 315, state: moving}
+      - {t: 1659-02-13T09:50, at: [12.55950, 55.68880], frontage_m: 14, depth_m: 40, facing: 315, state: formed}
+      - {t: 1659-02-13T14:00, at: [12.55950, 55.68880], frontage_m: 14, depth_m: 40, facing: 315}
+
+people:
+  - id: frederik
+    name: Frederik III
+    role: King of Denmark and Norway
+    side: city
+    mounted: true
+    track:
+      - {t: 1659-02-09T19:00, at: [12.57930, 55.67560], indoors: true, note: "In August he was urged to flee, and said that he would die in his nest."}
+      - {t: 1659-02-10T22:00, at: [12.57930, 55.67560], indoors: true, note: "Each night he rides round the walls with a few guards."}
+      - {t: 1659-02-10T22:20, at: [12.57440, 55.67590]}
+      - {t: 1659-02-10T22:40, at: [12.57180, 55.67570]}
+      - {t: 1659-02-11T02:45, at: [12.57180, 55.67570]}
+      - {t: 1659-02-11T03:05, at: [12.57110, 55.67580], note: "He watches the students drive off the attack on Løngangen, and comes to the bastion beside it."}
+      - {t: 1659-02-11T06:00, at: [12.57110, 55.67580]}
+      - {t: 1659-02-11T07:00, at: [12.57930, 55.67560], indoors: true}
+      - {t: 1659-02-13T14:00, at: [12.57930, 55.67560], indoors: true}
+    events:
+      - {t: 1659-02-11T03:05, kind: action, text: "He spurs on the men at the bastion."}
+    later: "In 1660 the burghers and clergy, and the town’s own soldiers, helped him to make the crown hereditary. In 1665 his Royal Law gave him powers that hardly any other king in Europe had on paper. He died in 1670."
+  - id: sophie
+    name: Sophie Amalie
+    role: Queen of Denmark and Norway, a duke’s daughter from Brunswick-Lüneburg
+    side: city
+    mounted: true
+    track:
+      - {t: 1659-02-10T22:00, at: [12.57930, 55.67560], indoors: true}
+      - {t: 1659-02-11T01:45, at: [12.57930, 55.67560], indoors: true}
+      - {t: 1659-02-11T02:05, at: [12.57440, 55.67595], note: "She rides to the wall and is seen there during the storm."}
+      - {t: 1659-02-11T05:40, at: [12.57440, 55.67595]}
+      - {t: 1659-02-11T06:00, at: [12.57930, 55.67560], indoors: true}
+      - {t: 1659-02-13T14:00, at: [12.57930, 55.67560], indoors: true}
+    later: "The siege made her loved in the town. In the years after it many blamed her for the costly court and the hard treatment of the king’s half-sister Leonora Christina, whom she had locked into the Blue Tower. She died in 1685."
+  - id: ahlefeldt
+    name: Claus Ahlefeldt
+    role: General, commander of the western rampart
+    side: city
+    track:
+      - {t: 1659-02-09T19:00, at: [12.56960, 55.67610]}
+      - {t: 1659-02-11T02:50, at: [12.56960, 55.67610]}
+      - {t: 1659-02-11T03:00, at: [12.57080, 55.67548]}
+      - {t: 1659-02-13T14:00, at: [12.57080, 55.67548]}
+    events:
+      - {t: 1659-02-11T03:10, kind: action, text: "He runs the Swedish captain Uggla through with his partisan, a kind of spear."}
+  - id: uggla
+    name: Captain Uggla
+    role: The Swede who reaches the top of the wall
+    side: swedes
+    track:
+      - {t: 1659-02-11T02:55, at: [12.57100, 55.67470]}
+      - {t: 1659-02-11T03:08, at: [12.57080, 55.67535]}
+      - {t: 1659-02-13T14:00, at: [12.57080, 55.67535]}
+    events:
+      - {t: 1659-02-11T03:08, kind: action, text: "He shouts: “Will you have quarter, you Danish dogs? Who commands here?”"}
+      - {t: 1659-02-11T03:10, kind: killed, text: "Killed on the wall, and three men with him."}
+  - id: karl
+    name: Charles X Gustav
+    role: King of Sweden
+    side: swedes
+    commander: charles-x-gustav
+    track:
+      - {t: 1659-02-11T01:00, at: [12.54100, 55.66850]}
+      - {t: 1659-02-11T01:35, at: [12.54100, 55.66850]}
+      - {t: 1659-02-11T02:15, at: [12.55900, 55.67010], note: "He stands by a great fire in the trenches of last autumn, just out of range of the guns."}
+      - {t: 1659-02-11T05:15, at: [12.55900, 55.67010]}
+      - {t: 1659-02-11T07:00, at: [12.54000, 55.67600]}
+    events:
+      - {t: 1659-02-11T07:00, kind: leaves, text: "He rides back to the camp at Brønshøj."}
+    later: "He died in Gothenburg on 13 February 1660, a year and two days after the storm, of an illness of the lungs. He was 37. Peace followed that May."
+  - id: dahlbergh
+    name: Erik Dahlbergh
+    role: Quartermaster general, the king’s aide
+    side: swedes
+    track:
+      - {t: 1659-02-11T01:00, at: [12.54180, 55.66830]}
+      - {t: 1659-02-11T01:35, at: [12.54180, 55.66830]}
+      - {t: 1659-02-11T02:15, at: [12.55950, 55.66995]}
+      - {t: 1659-02-11T05:15, at: [12.55950, 55.66995]}
+      - {t: 1659-02-11T07:00, at: [12.54050, 55.67590]}
+    events:
+      - {t: 1659-02-11T03:30, kind: action, text: "He brings the king the news that the attack is failing."}
+      - {t: 1659-02-11T07:00, kind: leaves}
+  - id: stenbock
+    name: Erik Stenbock
+    role: Master of the ordnance, commander of the second line
+    side: swedes
+    track:
+      - {t: 1659-02-11T01:00, with: reserve}
+      - {t: 1659-02-11T03:46, at: [12.57480, 55.67265]}
+      - {t: 1659-02-13T14:00, at: [12.57480, 55.67265]}
+    events:
+      - {t: 1659-02-11T03:46, kind: killed, text: "A bullet in the chest kills him at the head of a regiment from Småland."}
+  - id: vavasour
+    name: William Vavasour
+    role: An English officer in Swedish service
+    side: swedes
+    track:
+      - {t: 1659-02-11T04:55, at: [12.57900, 55.69500]}
+      - {t: 1659-02-11T05:10, at: [12.58330, 55.69095]}
+      - {t: 1659-02-13T14:00, at: [12.58330, 55.69095]}
+    events:
+      - {t: 1659-02-11T05:12, kind: killed, text: "Killed in the last attack at the eastern gate."}
+
+moments:
+  - t: 1659-02-09T20:35
+    title: Fire on the ice
+    view: {center: [12.5760, 55.6735], height: 1100, tilt: 52, heading: 25}
+    body:
+      - "Late on 9 February 1659 Swedish foot come over the frozen bay south of Copenhagen. They board a gun barge that lies fast in the ice and set it alight. By its light the guards on the wall can see the whole army."
+      - "Charles X Gustav has won half of Denmark’s provinces in a peace a year ago. In August he came back for the rest. Copenhagen has held out for six months, and a Dutch fleet has brought it food and soldiers. Tonight’s attack is a trick: the town is to be worn out by alarms before the real storm."
+    facts:
+      - [Date, "9 February 1659 in the calendar of both countries, 19 February in today’s"]
+    doubt: "A Danish account has the barge taken this evening. A Swedish one puts it a night earlier. The map follows the Danish one, and the hour is an estimate."
+  - t: 1659-02-10T16:30
+    title: Eight feet wider
+    view: {center: [12.5760, 55.6738], height: 900, tilt: 55, heading: 15}
+    body:
+      - "Ditches of water guard the town, and now they are ice. So the defenders keep lanes open in it with saws and axes, every house its own piece. This morning they find a bridge that the Swedes left behind, and measure it. It is 36 feet long."
+      - "From four in the afternoon 600 Dutch marines cut the lanes wider, to 44 feet. It snows. The Swedes do not know."
+    facts:
+      - [The bridge, "36 feet, about 11 metres"]
+      - [The new lanes, "44 feet, about 14 metres"]
+    doubt: "The lines of the lanes on the map are estimates, and so is the extent of the ice."
+  - t: 1659-02-10T20:00
+    title: Who stands on the wall
+    view: {center: [12.5705, 55.6765], height: 1300, tilt: 50, heading: 60}
+    body:
+      - "About 10,600 people have a place on the walls. Half of them are soldiers and sailors, Danish and Dutch. The others are burghers, journeymen, shop assistants and students. A goldsmith leads one company, a dyer the next, a baker a third."
+      - "In August the old mayor, Hans Nansen, is said to have answered for them all before the king: they would live and die as his subjects. They fight for something too. The king has promised the town rights that until now only nobles had."
+      - "In front of the wall the houses of the suburbs are gone. The Danes burned them in August, so that no enemy could hide there."
+    facts:
+      - [Burghers, "about 3,760"]
+      - [Guns on the walls, "about 300"]
+    doubt: "Nansen’s words come from an older history of the siege. A modern biography finds that he kept in the background that August."
+  - t: 1659-02-10T22:00
+    title: Warnings
+    view: {center: [12.5760, 55.6757], height: 800, tilt: 55, heading: -20}
+    body:
+      - "The town knows that the storm is near. A young Jute, Peder Rasmussen, has walked about in the Swedish camp and got away on horseback with riders behind him. Hannibal Sehested, a Danish nobleman held in that camp, has passed word through two bailiffs. This evening a deserter tells the commander of Christianshavn that the soldiers may plunder the town for three days."
+      - "Everybody goes to their place. Nails under the shoes keep them from slipping on the frozen wall. King Frederik rides his round, as he does each night."
+    doubt: "The spies’ own stories were told to earn rewards, and families handed them down. That the town expected the attack is certain."
+  - t: 1659-02-11T01:05
+    title: The army on Valby hill
+    view: {center: [12.5440, 55.6680], height: 2600, tilt: 45, heading: 70}
+    body:
+      - "Shortly after midnight the Swedish army has left its huts at Brønshøj. Now it stands below Valby hill, in columns, without a sound. Each man has straw in his hat, so that friends know him in the dark. The first wear white shirts over their clothes."
+      - "Many are not Swedes. The regiments in front were hired in Germany, and the officers’ names are German, French, Scottish and English. Sailors drag the bridges on wheels. King Charles is sure of himself. He has given away houses in Copenhagen that he does not have yet."
+    facts:
+      - [In the king’s own attack, "about 7,750, of whom 1,250 carry bridges and ladders"]
+  - t: 1659-02-11T01:45
+    title: The men they can afford to lose
+    view: {center: [12.5685, 55.6848], height: 900, tilt: 55, heading: 140}
+    body:
+      - "At half past one two barrels of tar flare up on the hill, the signal to attack. At the northern gate it is meant to be a feint. In front stand 50 farmers from Zealand, forced to come, and behind them a hundred men whom the order calls “rabble”."
+      - "Their bridges do not reach across the moat either. For an hour they are shot at. All they achieve is that the alarm guns wake the last sleeper in Copenhagen."
+  - t: 1659-02-11T02:35
+    title: Fifteen minutes on the ice
+    view: {center: [12.5715, 55.6718], height: 1300, tilt: 50, heading: 35}
+    body:
+      - "At half past two some 4,000 men walk out on the bay, straight at the strongest part of the wall. For a quarter of an hour they have no cover at all. The guns fire about 300 balls into them, and when they come close, bags of bullets."
+      - "On the right the men in white reach the ship Højenhald, which lies frozen in as a fort. Her sides are ice. They get aboard at the third attempt and kill nearly everybody."
+    doubt: "Two old accounts differ by up to an hour on when the attack began. The hours here follow the Swedish one."
+  - t: 1659-02-11T02:50
+    title: Too short
+    view: {center: [12.5742, 55.6742], height: 700, tilt: 58, heading: 10}
+    body:
+      - "The first bridges are pushed out over the black water, and tip in. They are eight feet too short. Behind them more men press on, until they stand in a thick crowd under the muskets."
+      - "Fersen’s column turns left to an outwork before Gyldenløve’s bastion and takes it. Danish peasants, forced to serve, drag longer bridges up. From there the Swedes climb down into the ditch and set their ladders against the wall."
+  - t: 1659-02-11T03:02
+    title: Tar, lye and stones
+    view: {center: [12.5712, 55.6752], height: 480, tilt: 60, heading: 0}
+    body:
+      - "The wall is ice, and the ladders slide. From above come hand grenades, stones, and beams on ropes. The wife of Niels Nielsen, alderman of the boatmen, has had tar and lye boiled at home. With her maids and neighbours she carries the kettles to the wall and pours them down."
+      - "Two members of the king’s council load muskets beside craftsmen and students. The queen is seen on horseback behind the wall."
+      - "Captain Uggla gets to the top and calls on the Danes to surrender. General Ahlefeldt kills him with a spear, a few steps from King Frederik."
+    doubt: "The story of the kettles was well known soon after. Her own name was not written down, only her husband’s."
+  - t: 1659-02-11T03:25
+    title: Six grey horses
+    view: {center: [12.5822, 55.6712], height: 800, tilt: 55, heading: 45}
+    body:
+      - "Across the water General Fuchs holds Christianshavn, a new quarter behind a low and unfinished rampart. Count Claes Tott comes against it with drums and trumpets. Six greys from his own stable draw a bridge so wide that three men can ride over it side by side."
+      - "The ice breaks, and the bridge goes down with the horses and the man who drove them. His foot attack three times without it. Fuchs reports later that most of the Swedes had brought their own shrouds."
+    doubt: "The bridge and the horses are in the Danish accounts."
+  - t: 1659-02-11T03:46
+    title: The last foot
+    view: {center: [12.5735, 55.6725], height: 1100, tilt: 52, heading: 30}
+    body:
+      - "Erik Dahlbergh, who rides between the king and the front, brings bad news. King Charles sends in his second line, men from Småland, Hälsingland and other Swedish provinces. Their leader, Erik Stenbock, is shot at the first steps."
+      - "Nobody gets farther than the wall. The dead fill the ditch by the bastion. Before the king has given the order, the regiments begin to run back over the ice."
+  - t: 1659-02-11T04:35
+    title: The Dutch hold their fire
+    view: {center: [12.5840, 55.6905], height: 950, tilt: 55, heading: 160}
+    body:
+      - "In the north General Banér was to attack once all eyes were on the bay. He has lost his way in the dark. When he reaches the eastern gate, the fight in the west is nearly over."
+      - "The wall is silent. The Dutch soldiers on it wait until the Swedes lay their bridges, and then all fire at once. Banér’s men come a second time. William Vavasour, an Englishman, brings what is left of his brigade, and is killed. At dawn they flee over the frozen lakes."
+  - t: 1659-02-11T07:30
+    title: Morning
+    view: {center: [12.5722, 55.6738], height: 800, tilt: 55, heading: 15}
+    body:
+      - "The bells ring, and people come out through the gates to see. The dead lie along the lanes and under the wall. Some of the victors kill wounded men and strip them of clothes, rings and chains."
+      - "About 20 Danes have died, most of them on the ship. How many Dutchmen died, the sources used here do not say. The Danes count more than 800 dead before the walls on the first day."
+    facts:
+      - [King Charles’s own figure, "532 killed, 894 wounded"]
+      - [Later estimates, "1,700 to 2,000 lost"]
+      - [Deserters, "over 3,000 killed, wounded and taken"]
+    doubt: "Charles forbade his army to speak of its losses. His figure seems to leave out the hired regiments."
+  - t: 1659-02-13T09:30
+    title: The dead go home
+    view: {center: [12.5640, 55.6872], height: 1100, tilt: 50, heading: -45}
+    body:
+      - "Under a truce the Danes carry the fallen Swedish officers out of the northern gate on biers and storm ladders. The common soldiers are laid in the trenches that they dug last autumn on Vesterbro. Two weeks later eel fishers still find bodies in the bay. About 900 wounded lie in Køge and Roskilde."
+      - "The storm saves Denmark as a state of its own. The war goes on for another year. The town gets its rights in March, and a day of thanks each 11 February until 1766."
+      - "The Danes made this night a story of a king and his people. A Danish historian of today, Sebastian Olden-Jørgensen, calls the storm a predictable and pointless bloodbath."
+
+notes:
+  - "The defence and the attack are told after S. A. Sørensen’s history of the siege of 1896, which prints parts of the Swedish orders and the names of the companies, and after the Swedish and Danish Wikipedia articles, which use newer books. Both sides’ accounts were written by men who wanted to be praised or excused."
+  - "Dates are those of the Julian calendar, which Denmark and Sweden both still used. In today’s calendar the storm fell in the night of 20 to 21 February."
+  - "Where each unit stood is known by bastion and gate. The exact spots, the width of the columns and the ways over the ice are estimates. So are the lanes, whose lines nobody drew to scale."
+  - "The map shows ice on the water round the town and snow on the ground. How far out the sea was frozen is an estimate. The Swedes tested the ice of the bay, and the Dutch ships broke the ice of the harbour."
+  - "In 1659 the western rampart ended at the shore, where Stormgade runs today. The bastion of Rysensteen beyond it came after the siege. The fort by the eastern gate, on the ground of today’s Kastellet, was an older and unfinished one."
+sources:
+  - {title: "S. A. Sørensen, Kjøbenhavns Belejring og Fyens Gjenerobring 1658-59, Copenhagen 1896", url: "https://archive.org/details/kjbenhavnsbele00sr"}
+  - {title: "Wikipedia (Swedish), Stormningen av Köpenhamn", url: "https://sv.wikipedia.org/wiki/Stormningen_av_K%C3%B6penhamn"}
+  - {title: "Wikipedia (Danish), Stormen på København", url: "https://da.wikipedia.org/wiki/Stormen_p%C3%A5_K%C3%B8benhavn"}
+  - {title: "Wikipedia, Assault on Copenhagen (1659)", url: "https://en.wikipedia.org/wiki/Assault_on_Copenhagen_(1659)"}
+  - {title: "Sebastian Olden-Jørgensen, Stormen på København, in Lex", url: "https://lex.dk/Stormen_p%C3%A5_K%C3%B8benhavn"}
+  - {title: "Steffen Heiberg, Hans Nansen, in Dansk Biografisk Leksikon", url: "https://biografiskleksikon.lex.dk/Hans_Nansen"}

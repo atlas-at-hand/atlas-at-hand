@@ -1,0 +1,797 @@
+id: selma-to-montgomery-1965
+name: From Selma to Montgomery
+kind: event
+checked: false
+summary: >-
+  In March 1965 Black people in Alabama march for the right to vote, which the law promises and officials deny them. On 7 March, Bloody
+  Sunday, state troopers and a sheriff’s posse beat and gas them on a bridge in Selma. Television shows it. Two weeks later, guarded by
+  soldiers, they walk the 87 km to the state capital, and in August the Voting Rights Act becomes law.
+clock: true
+start: 1965-02-18T21:15
+end: 1965-03-25T22:30
+view: {center: [-86.68, 32.33], size_km: [75, 40]}
+sides:
+  - {id: march, name: The marchers and those who help them, ink: olive}
+  - {id: state, name: "Alabama’s state troopers, Sheriff Clark and his posse", ink: red}
+  - {id: federal, name: The federal government, ink: navy}
+  - {id: klan, name: Attackers of the march, ink: brown}
+
+places:
+  - {name: Marion, at: [-87.3192, 32.6324], text: "The seat of Perry County, where seven in a hundred Black adults are registered to vote."}
+  - {name: Brown Chapel, at: [-87.01612, 32.41263], text: "The church where all three marches begin. The Carver Homes, where many of the marchers live, stand around it."}
+  - {name: First Baptist Church, at: [-87.01805, 32.41430], text: "The young people of SNCC meet here. From 9 March it has a station for the wounded."}
+  - {name: Dallas County Courthouse, at: [-87.02148, 32.40761], text: "Who wants to vote has to register here, on two days a month and with a test."}
+  - {name: Edmund Pettus Bridge, at: [-87.01815, 32.40474], text: "It is named after a Confederate general who led the Ku Klux Klan in Alabama."}
+  - {name: Silver Moon Café, at: [-87.01959, 32.40942], text: "At the corner of Washington Street and Selma Avenue. Members of the Klan and the posse meet here."}
+  - {name: David Hall’s farm, at: [-86.94899, 32.32484], text: "The first camp, 21 March."}
+  - {name: Trickem, at: [-86.74693, 32.27347]}
+  - {name: Rosie Steele’s land, at: [-86.71405, 32.26789], text: "The second camp, 22 March."}
+  - {name: The Gardners’ farm, at: [-86.53635, 32.26899], text: "The third camp, 23 March."}
+  - {name: City of St. Jude, at: [-86.32560, 32.35170], text: "The last camp, 24 March. Its hospital was the first in Alabama to treat Black and white patients together."}
+  - {name: Hayneville, at: [-86.58025, 32.18403], text: "The seat of Lowndes County. At the start of 1965 not one Black person there could vote, and four in five people were Black."}
+  - {name: Viola Liuzzo’s memorial, at: [-86.64372, 32.26177], text: "It stands beside the road, where she was shot."}
+  - {name: Federal courthouse, at: [-86.30991, 32.37497], text: "Judge Frank Johnson sits here, in Montgomery."}
+  - {name: Dexter Avenue Baptist Church, at: [-86.30279, 32.37740], text: "Martin Luther King was its pastor during the bus boycott of 1955 and 1956."}
+  - {name: State Capitol, at: [-86.30072, 32.37782], text: "The seat of Governor George Wallace. The flag of the Confederacy flies on it beside that of the state."}
+
+units:
+  - id: marion-march
+    side: march
+    name: Marchers in Marion
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1965-02-18T21:15, at: [-87.31920, 32.63240], frontage_m: 4, depth_m: 70, note: "They come out of Zion Methodist Church two by two. They want to sing outside the jail, where a young organiser is held."}
+      - {t: 1965-02-18T21:35, at: [-87.31920, 32.63240], frontage_m: 30, depth_m: 50, state: routed, note: "The street lights go out. Troopers and other white men beat them with clubs. Reporters are beaten too, and nobody gets a picture."}
+      - {t: 1965-02-18T22:30, at: [-87.31920, 32.63240], state: gone}
+  - id: marion-troopers
+    side: state
+    name: State troopers
+    type: crowd
+    strength: 60
+    track:
+      - {t: 1965-02-18T21:15, at: [-87.31880, 32.63190], frontage_m: 30, depth_m: 4, facing: 320}
+      - {t: 1965-02-18T21:35, at: [-87.31900, 32.63215], frontage_m: 40, depth_m: 10, facing: 320, state: engaged}
+      - {t: 1965-02-18T22:30, at: [-87.31900, 32.63215], state: gone}
+  - id: sunday
+    side: march
+    name: The marchers of 7 March
+    type: crowd
+    strength: 600
+    track:
+      - {t: 1965-03-07T13:30, at: [-87.01640, 32.41240], frontage_m: 40, depth_m: 30, facing: 60, note: "People come from church, some in their Sunday clothes and some with blankets on their backs."}
+      - {t: 1965-03-07T16:10, at: [-87.01640, 32.41240], frontage_m: 4, depth_m: 160, facing: 150, state: moving, note: "They walk two by two on the pavement, and nobody speaks much."}
+      - {t: 1965-03-07T16:15, at: [-87.01492, 32.40986], frontage_m: 4, depth_m: 200, facing: 248, state: moving}
+      - {t: 1965-03-07T16:22, at: [-87.01991, 32.40779], frontage_m: 4, depth_m: 200, facing: 155, state: moving}
+      - {t: 1965-03-07T16:30, at: [-87.01745, 32.40350], frontage_m: 4, depth_m: 300, facing: 153, state: formed, note: "The leaders stop in front of the troopers. Major Cloud gives them two minutes to go home."}
+      - {t: 1965-03-07T16:31, at: [-87.01745, 32.40350], frontage_m: 4, depth_m: 300, facing: 153, state: formed, note: "The leaders give the sign to kneel and pray."}
+      - {t: 1965-03-07T16:32, at: [-87.01770, 32.40395], frontage_m: 14, depth_m: 250, facing: 333, state: routed, note: "They are beaten down, gassed and chased back over the bridge."}
+      - {t: 1965-03-07T16:44, at: [-87.01923, 32.40659], frontage_m: 14, depth_m: 220, facing: 333, state: routed}
+      - {t: 1965-03-07T16:48, at: [-87.01991, 32.40779], frontage_m: 14, depth_m: 200, facing: 68, state: routed}
+      - {t: 1965-03-07T16:55, at: [-87.01492, 32.40986], frontage_m: 14, depth_m: 200, facing: 330, state: routed}
+      - {t: 1965-03-07T16:59, at: [-87.01640, 32.41240], frontage_m: 50, depth_m: 50, facing: 60, state: routed, note: "Men on horses ride at people on the church steps and between the houses."}
+      - {t: 1965-03-07T17:20, at: [-87.01635, 32.41250], frontage_m: 30, depth_m: 20, state: formed, note: "The church is full of wounded and crying people. Doctors and nurses treat them in the house next door."}
+      - {t: 1965-03-07T22:30, at: [-87.01635, 32.41250], state: gone}
+  - id: troopers
+    side: state
+    name: State troopers and deputies
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1965-03-07T13:30, at: [-87.01640, 32.40130], frontage_m: 40, depth_m: 8, facing: 333, note: "They stand two and three deep across the highway, with clubs and gas masks. The governor has forbidden the march."}
+      - {t: 1965-03-07T16:32, at: [-87.01640, 32.40130], frontage_m: 40, depth_m: 8, facing: 333, state: engaged, note: "They charge after about one of the two minutes, and throw some 20 canisters of gas."}
+      - {t: 1965-03-07T16:36, at: [-87.01712, 32.40290], frontage_m: 24, depth_m: 40, facing: 333, state: engaged}
+      - {t: 1965-03-07T16:46, at: [-87.01923, 32.40659], frontage_m: 14, depth_m: 70, facing: 333, state: moving}
+      - {t: 1965-03-07T16:50, at: [-87.01991, 32.40779], frontage_m: 14, depth_m: 70, facing: 68, state: moving}
+      - {t: 1965-03-07T16:58, at: [-87.01492, 32.40986], frontage_m: 14, depth_m: 70, facing: 330, state: engaged, note: "They follow the marchers to their homes and beat people who had not marched."}
+      - {t: 1965-03-07T17:20, at: [-87.01492, 32.40986], frontage_m: 30, depth_m: 6, facing: 330, state: formed, note: "They keep everybody indoors."}
+      - {t: 1965-03-07T19:00, at: [-87.01492, 32.40986], state: gone}
+      - {t: 1965-03-09T13:00, at: [-87.01640, 32.40130], frontage_m: 60, depth_m: 16, facing: 333, state: formed, strength: 500, note: "500 troopers block the road, nearly all that Alabama has."}
+      - {t: 1965-03-09T15:25, at: [-87.01640, 32.40130], frontage_m: 60, depth_m: 16, facing: 333, state: moving, strength: 500, note: "On an order they draw aside. The road to Montgomery is open."}
+      - {t: 1965-03-09T15:27, at: [-87.01690, 32.40120], frontage_m: 8, depth_m: 90, facing: 333, state: formed, strength: 500}
+      - {t: 1965-03-09T17:00, at: [-87.01690, 32.40120], state: gone}
+  - id: posse
+    side: state
+    name: Sheriff Clark’s mounted posse
+    type: cavalry
+    strength: 15
+    track:
+      - {t: 1965-03-07T13:30, at: [-87.01730, 32.40180], frontage_m: 14, depth_m: 8, facing: 30, note: "Volunteers in khaki and helmets, with whips, ropes and rubber tubes."}
+      - {t: 1965-03-07T16:33, at: [-87.01730, 32.40180], frontage_m: 14, depth_m: 8, facing: 30, state: engaged, note: "They ride into the crowd, and white onlookers cheer."}
+      - {t: 1965-03-07T16:35, at: [-87.01728, 32.40322], frontage_m: 12, depth_m: 12, facing: 333, state: engaged}
+      - {t: 1965-03-07T16:45, at: [-87.01923, 32.40659], frontage_m: 12, depth_m: 14, facing: 333, state: engaged}
+      - {t: 1965-03-07T16:48, at: [-87.01991, 32.40779], frontage_m: 12, depth_m: 14, facing: 68, state: engaged}
+      - {t: 1965-03-07T16:54, at: [-87.01492, 32.40986], frontage_m: 12, depth_m: 14, facing: 330, state: engaged}
+      - {t: 1965-03-07T16:58, at: [-87.01590, 32.41160], frontage_m: 14, depth_m: 14, facing: 330, state: engaged}
+      - {t: 1965-03-07T17:20, at: [-87.01590, 32.41160], state: gone}
+  - id: tuesday
+    side: march
+    name: The marchers of 9 March
+    type: crowd
+    strength: 2000
+    track:
+      - {t: 1965-03-09T12:00, at: [-87.01640, 32.41240], frontage_m: 50, depth_m: 50, facing: 60, note: "Hundreds of ministers, priests, nuns and rabbis have come from all over the country in a day and a half."}
+      - {t: 1965-03-09T14:45, at: [-87.01640, 32.41240], frontage_m: 8, depth_m: 200, facing: 150, state: moving}
+      - {t: 1965-03-09T14:52, at: [-87.01426, 32.40871], frontage_m: 8, depth_m: 200, facing: 245, state: moving}
+      - {t: 1965-03-09T15:02, at: [-87.01923, 32.40659], frontage_m: 8, depth_m: 200, facing: 153, state: formed, note: "At the foot of the bridge a federal marshal reads the judge’s order. King says that he knows it, and walks on."}
+      - {t: 1965-03-09T15:05, at: [-87.01923, 32.40659], frontage_m: 8, depth_m: 300, facing: 153, state: moving}
+      - {t: 1965-03-09T15:15, at: [-87.01745, 32.40350], frontage_m: 8, depth_m: 300, facing: 153, state: formed, note: "They kneel and pray on the road. The line behind them reaches back over the bridge into the town."}
+      - {t: 1965-03-09T15:27, at: [-87.01745, 32.40350], frontage_m: 8, depth_m: 300, facing: 333, state: moving, note: "King turns round, and the line follows him. Many do not know why."}
+      - {t: 1965-03-09T15:40, at: [-87.01923, 32.40659], frontage_m: 8, depth_m: 200, facing: 65, state: moving}
+      - {t: 1965-03-09T15:52, at: [-87.01426, 32.40871], frontage_m: 8, depth_m: 200, facing: 330, state: moving}
+      - {t: 1965-03-09T16:00, at: [-87.01640, 32.41240], frontage_m: 50, depth_m: 50, facing: 60, state: formed}
+      - {t: 1965-03-09T18:00, at: [-87.01640, 32.41240], state: gone}
+  - id: great-march
+    side: march
+    name: The march to Montgomery
+    type: crowd
+    track:
+      - {t: 1965-03-21T11:00, at: [-87.01640, 32.41235], frontage_m: 60, depth_m: 40, state: formed, strength: 8000, note: "They wait outside Brown Chapel for the speeches to end. The two sources read say 3,000 and 8,000 people."}
+      - {t: 1965-03-21T13:15, at: [-87.01640, 32.41235], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T13:22, at: [-87.01492, 32.40986], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T13:26, at: [-87.01426, 32.40871], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T13:27, at: [-87.01474, 32.40844], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T13:39, at: [-87.01923, 32.40659], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T13:49, at: [-87.01728, 32.40322], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T13:55, at: [-87.01655, 32.40150], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T15:02, at: [-87.00700, 32.37180], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T15:12, at: [-87.00290, 32.36870], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T16:05, at: [-86.97740, 32.35830], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T16:16, at: [-86.97230, 32.35520], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T17:20, at: [-86.94780, 32.33480], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T17:28, at: [-86.95030, 32.33220], frontage_m: 8, depth_m: 300, state: moving}
+      - {t: 1965-03-21T17:45, at: [-86.94880, 32.32460], frontage_m: 60, depth_m: 40, state: formed, strength: 400, note: "David Hall’s farm, a mile south of the highway. Most people go back to Selma by bus and special train. About 400 stay in four big tents."}
+      - {t: 1965-03-22T07:00, at: [-86.94880, 32.32460], frontage_m: 8, depth_m: 120, state: moving, strength: 400}
+      - {t: 1965-03-22T07:11, at: [-86.94980, 32.32930], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T07:27, at: [-86.94140, 32.32870], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T07:37, at: [-86.93730, 32.32700], frontage_m: 8, depth_m: 120, state: moving, strength: 300}
+      - {t: 1965-03-22T08:32, at: [-86.90960, 32.32420], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T09:07, at: [-86.89370, 32.31750], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T10:06, at: [-86.86470, 32.31290], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T10:29, at: [-86.85390, 32.30960], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T11:10, at: [-86.83330, 32.30780], frontage_m: 8, depth_m: 120, state: formed, note: "Lunch by the road. From here on the highway has two lanes, and no more than 300 may march."}
+      - {t: 1965-03-22T11:55, at: [-86.83330, 32.30780], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T12:23, at: [-86.82020, 32.30340], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T13:09, at: [-86.80310, 32.29020], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T14:23, at: [-86.76700, 32.28130], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T14:39, at: [-86.76060, 32.27770], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T15:08, at: [-86.74693, 32.27347], frontage_m: 8, depth_m: 120, state: formed, note: "Trickem, a crossroads with a church and a school whose windows are cardboard. Black neighbours come onto the road and cheer."}
+      - {t: 1965-03-22T15:23, at: [-86.74693, 32.27347], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T15:44, at: [-86.73640, 32.27090], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-22T16:30, at: [-86.71390, 32.26800], frontage_m: 60, depth_m: 40, state: formed, note: "Rosie Steele’s land. The hot food from Selma is late and cold, and neighbours bring what they have."}
+      - {t: 1965-03-23T07:00, at: [-86.71390, 32.26800], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T07:37, at: [-86.69770, 32.26750], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T08:27, at: [-86.67790, 32.26170], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T09:48, at: [-86.64330, 32.26200], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T10:48, at: [-86.61790, 32.26600], frontage_m: 8, depth_m: 120, state: formed, note: "Rain, since the middle of the morning. Some wear ponchos made of rubbish bags."}
+      - {t: 1965-03-23T11:18, at: [-86.61790, 32.26600], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T12:08, at: [-86.59680, 32.26680], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T12:37, at: [-86.58450, 32.26920], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T13:08, at: [-86.57130, 32.26850], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-23T14:30, at: [-86.53660, 32.26930], frontage_m: 60, depth_m: 40, state: formed, note: "The farm of Robert and Mary Gardner. The field is deep mud, and hay does not help."}
+      - {t: 1965-03-24T07:00, at: [-86.53660, 32.26930], frontage_m: 8, depth_m: 120, state: moving, strength: 300}
+      - {t: 1965-03-24T07:49, at: [-86.51240, 32.27020], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T08:50, at: [-86.48660, 32.28350], frontage_m: 8, depth_m: 120, state: formed, note: "The road has four lanes again, and anybody may join. Buses bring people from Selma and Montgomery."}
+      - {t: 1965-03-24T09:10, at: [-86.48660, 32.28350], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T09:52, at: [-86.46800, 32.29110], frontage_m: 8, depth_m: 120, state: moving, strength: 500}
+      - {t: 1965-03-24T10:18, at: [-86.45540, 32.29300], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T10:48, at: [-86.44310, 32.30040], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T11:03, at: [-86.43590, 32.30170], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T11:20, at: [-86.42760, 32.30140], frontage_m: 8, depth_m: 120, state: moving, strength: 1000}
+      - {t: 1965-03-24T12:04, at: [-86.40630, 32.30550], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T13:59, at: [-86.35030, 32.31230], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T14:21, at: [-86.34860, 32.32140], frontage_m: 8, depth_m: 120, state: moving, strength: 2500}
+      - {t: 1965-03-24T14:41, at: [-86.34420, 32.32880], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T15:34, at: [-86.33800, 32.35010], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1965-03-24T15:39, at: [-86.33590, 32.35120], frontage_m: 8, depth_m: 120, state: moving, strength: 5000}
+      - {t: 1965-03-24T16:00, at: [-86.32560, 32.35170], frontage_m: 120, depth_m: 80, state: formed, strength: 10000, note: "The City of St. Jude, a Catholic church with a hospital and a school for Black people."}
+      - {t: 1965-03-25T11:00, at: [-86.32560, 32.35170], frontage_m: 8, depth_m: 350, state: moving, strength: 12000}
+      - {t: 1965-03-25T11:41, at: [-86.32520, 32.36600], frontage_m: 8, depth_m: 350, state: moving}
+      - {t: 1965-03-25T11:53, at: [-86.32070, 32.36610], frontage_m: 8, depth_m: 350, state: moving}
+      - {t: 1965-03-25T12:01, at: [-86.32080, 32.36890], frontage_m: 8, depth_m: 350, state: moving}
+      - {t: 1965-03-25T12:03, at: [-86.31970, 32.36900], frontage_m: 8, depth_m: 350, state: moving}
+      - {t: 1965-03-25T12:21, at: [-86.31500, 32.37350], frontage_m: 8, depth_m: 350, state: moving, strength: 25000}
+      - {t: 1965-03-25T12:22, at: [-86.31500, 32.37390], frontage_m: 8, depth_m: 350, state: moving}
+      - {t: 1965-03-25T12:40, at: [-86.30950, 32.37760], frontage_m: 8, depth_m: 350, state: moving}
+      - {t: 1965-03-25T12:41, at: [-86.30920, 32.37720], frontage_m: 8, depth_m: 350, state: moving}
+      - {t: 1965-03-25T13:00, at: [-86.30400, 32.37755], frontage_m: 30, depth_m: 420, facing: 88, state: formed, note: "Dexter Avenue is full from the foot of the Capitol steps back for several blocks. The front has arrived, and the end needs more than an hour."}
+      - {t: 1965-03-25T16:00, at: [-86.30400, 32.37755], frontage_m: 30, depth_m: 420, facing: 88, state: formed, note: "The rally ends. Tens of thousands of people look for a way home."}
+      - {t: 1965-03-25T17:00, at: [-86.30400, 32.37755], state: gone}
+  - id: escort
+    side: federal
+    name: Soldiers who guard the march
+    named: false
+    type: infantry
+    track:
+      - {t: 1965-03-21T13:18, at: [-87.01640, 32.41235], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T13:25, at: [-87.01492, 32.40986], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T13:29, at: [-87.01426, 32.40871], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T13:30, at: [-87.01474, 32.40844], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T13:42, at: [-87.01923, 32.40659], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T13:52, at: [-87.01728, 32.40322], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T13:58, at: [-87.01655, 32.40150], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T15:05, at: [-87.00700, 32.37180], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T15:15, at: [-87.00290, 32.36870], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T16:08, at: [-86.97740, 32.35830], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T16:19, at: [-86.97230, 32.35520], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T17:23, at: [-86.94780, 32.33480], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T17:31, at: [-86.95030, 32.33220], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-21T17:48, at: [-86.94880, 32.32460], frontage_m: 40, depth_m: 10, state: formed}
+      - {t: 1965-03-22T07:03, at: [-86.94880, 32.32460], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T07:14, at: [-86.94980, 32.32930], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T07:30, at: [-86.94140, 32.32870], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T07:40, at: [-86.93730, 32.32700], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T08:35, at: [-86.90960, 32.32420], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T09:10, at: [-86.89370, 32.31750], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T10:09, at: [-86.86470, 32.31290], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T10:32, at: [-86.85390, 32.30960], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T11:13, at: [-86.83330, 32.30780], frontage_m: 8, depth_m: 40, state: formed}
+      - {t: 1965-03-22T11:58, at: [-86.83330, 32.30780], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T12:26, at: [-86.82020, 32.30340], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T13:12, at: [-86.80310, 32.29020], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T14:26, at: [-86.76700, 32.28130], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T14:42, at: [-86.76060, 32.27770], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T15:11, at: [-86.74693, 32.27347], frontage_m: 8, depth_m: 40, state: formed}
+      - {t: 1965-03-22T15:26, at: [-86.74693, 32.27347], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T15:47, at: [-86.73640, 32.27090], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-22T16:33, at: [-86.71390, 32.26800], frontage_m: 40, depth_m: 10, state: formed}
+      - {t: 1965-03-23T07:03, at: [-86.71390, 32.26800], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T07:40, at: [-86.69770, 32.26750], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T08:30, at: [-86.67790, 32.26170], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T09:51, at: [-86.64330, 32.26200], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T10:51, at: [-86.61790, 32.26600], frontage_m: 8, depth_m: 40, state: formed}
+      - {t: 1965-03-23T11:21, at: [-86.61790, 32.26600], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T12:11, at: [-86.59680, 32.26680], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T12:40, at: [-86.58450, 32.26920], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T13:11, at: [-86.57130, 32.26850], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-23T14:33, at: [-86.53660, 32.26930], frontage_m: 40, depth_m: 10, state: formed}
+      - {t: 1965-03-24T07:03, at: [-86.53660, 32.26930], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T07:52, at: [-86.51240, 32.27020], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T08:53, at: [-86.48660, 32.28350], frontage_m: 8, depth_m: 40, state: formed}
+      - {t: 1965-03-24T09:13, at: [-86.48660, 32.28350], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T09:55, at: [-86.46800, 32.29110], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T10:21, at: [-86.45540, 32.29300], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T10:51, at: [-86.44310, 32.30040], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T11:06, at: [-86.43590, 32.30170], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T11:23, at: [-86.42760, 32.30140], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T12:07, at: [-86.40630, 32.30550], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T14:02, at: [-86.35030, 32.31230], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T14:24, at: [-86.34860, 32.32140], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T14:44, at: [-86.34420, 32.32880], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T15:37, at: [-86.33800, 32.35010], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T15:42, at: [-86.33590, 32.35120], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-24T16:03, at: [-86.32560, 32.35170], frontage_m: 40, depth_m: 10, state: formed}
+      - {t: 1965-03-25T11:03, at: [-86.32560, 32.35170], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T11:44, at: [-86.32520, 32.36600], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T11:56, at: [-86.32070, 32.36610], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T12:04, at: [-86.32080, 32.36890], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T12:06, at: [-86.31970, 32.36900], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T12:24, at: [-86.31500, 32.37350], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T12:25, at: [-86.31500, 32.37390], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T12:43, at: [-86.30950, 32.37760], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T12:44, at: [-86.30920, 32.37720], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1965-03-25T13:03, at: [-86.30140, 32.37900], frontage_m: 30, depth_m: 40, facing: 88, state: formed}
+      - {t: 1965-03-25T16:00, at: [-86.30140, 32.37900], frontage_m: 30, depth_m: 40, facing: 88, state: formed}
+      - {t: 1965-03-25T17:00, at: [-86.30140, 32.37900], state: gone}
+  - id: kkk-car
+    side: klan
+    name: The Klansmen’s car
+    type: baggage
+    strength: 4
+    track:
+      - {t: 1965-03-25T19:10, at: [-87.01959, 32.40942], frontage_m: 3, depth_m: 5, state: formed}
+      - {t: 1965-03-25T19:20, at: [-87.01959, 32.40942], frontage_m: 3, depth_m: 5, state: moving, note: "Four Klansmen see a white woman and a Black man in a car from Michigan, and follow it."}
+      - {t: 1965-03-25T19:21, at: [-87.01889, 32.40822], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:22, at: [-87.01991, 32.40779], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:23, at: [-87.01923, 32.40659], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:24, at: [-87.01728, 32.40322], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:25, at: [-87.01655, 32.40150], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:26, at: [-87.00700, 32.37180], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:27, at: [-87.00290, 32.36870], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:28, at: [-86.97740, 32.35830], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:29, at: [-86.97230, 32.35520], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:30, at: [-86.94780, 32.33480], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:31, at: [-86.94140, 32.32870], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:32, at: [-86.93730, 32.32700], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:33, at: [-86.90960, 32.32420], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:35, at: [-86.89370, 32.31750], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:37, at: [-86.86470, 32.31290], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:38, at: [-86.85390, 32.30960], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:40, at: [-86.83330, 32.30780], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:41, at: [-86.82020, 32.30340], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:43, at: [-86.80310, 32.29020], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:46, at: [-86.76700, 32.28130], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:47, at: [-86.76060, 32.27770], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:48, at: [-86.74693, 32.27347], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:49, at: [-86.73640, 32.27090], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:51, at: [-86.71390, 32.26800], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:52, at: [-86.69770, 32.26750], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:54, at: [-86.67790, 32.26170], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:57, at: [-86.64330, 32.26200], frontage_m: 3, depth_m: 5, state: engaged, note: "They draw level with the Oldsmobile and fire."}
+      - {t: 1965-03-25T19:59, at: [-86.63400, 32.26340], state: gone}
+  - id: oldsmobile
+    side: march
+    name: Viola Liuzzo’s car
+    type: baggage
+    strength: 2
+    track:
+      - {t: 1965-03-25T17:20, at: [-86.30920, 32.37720], frontage_m: 3, depth_m: 5, state: formed, note: "Viola Liuzzo and Leroy Moton fill her car with marchers who live in Selma."}
+      - {t: 1965-03-25T17:30, at: [-86.30920, 32.37720], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:31, at: [-86.30950, 32.37760], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:32, at: [-86.31500, 32.37390], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:33, at: [-86.31500, 32.37350], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:34, at: [-86.31970, 32.36900], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:35, at: [-86.32080, 32.36890], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:36, at: [-86.32070, 32.36610], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:37, at: [-86.32520, 32.36600], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:38, at: [-86.32560, 32.35170], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:39, at: [-86.33590, 32.35120], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:40, at: [-86.33800, 32.35010], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:41, at: [-86.34420, 32.32880], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:42, at: [-86.34860, 32.32140], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:43, at: [-86.35030, 32.31230], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:44, at: [-86.40630, 32.30550], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:46, at: [-86.42760, 32.30140], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:47, at: [-86.43590, 32.30170], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:48, at: [-86.44310, 32.30040], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:49, at: [-86.45540, 32.29300], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:50, at: [-86.46800, 32.29110], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:51, at: [-86.48660, 32.28350], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:54, at: [-86.51240, 32.27020], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:56, at: [-86.53660, 32.26930], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T17:59, at: [-86.57130, 32.26850], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:01, at: [-86.58450, 32.26920], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:02, at: [-86.59680, 32.26680], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:04, at: [-86.61790, 32.26600], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:06, at: [-86.64330, 32.26200], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:09, at: [-86.67790, 32.26170], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:11, at: [-86.69770, 32.26750], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:12, at: [-86.71390, 32.26800], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:14, at: [-86.73640, 32.27090], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:15, at: [-86.74693, 32.27347], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:17, at: [-86.76060, 32.27770], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:18, at: [-86.76700, 32.28130], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:21, at: [-86.80310, 32.29020], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:23, at: [-86.82020, 32.30340], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:24, at: [-86.83330, 32.30780], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:26, at: [-86.85390, 32.30960], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:27, at: [-86.86470, 32.31290], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:30, at: [-86.89370, 32.31750], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:31, at: [-86.90960, 32.32420], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:34, at: [-86.93730, 32.32700], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:35, at: [-86.94140, 32.32870], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:36, at: [-86.94780, 32.33480], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:38, at: [-86.97230, 32.35520], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:39, at: [-86.97740, 32.35830], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:41, at: [-87.00290, 32.36870], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:42, at: [-87.00700, 32.37180], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:45, at: [-87.01655, 32.40150], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:46, at: [-87.01728, 32.40322], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:47, at: [-87.01923, 32.40659], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:48, at: [-87.01991, 32.40779], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:49, at: [-87.01492, 32.40986], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T18:50, at: [-87.01640, 32.41235], frontage_m: 3, depth_m: 5, state: formed, note: "Their passengers get out near Brown Chapel."}
+      - {t: 1965-03-25T19:18, at: [-87.01640, 32.41235], frontage_m: 3, depth_m: 5, state: moving, note: "They start back to Montgomery to fetch more people."}
+      - {t: 1965-03-25T19:19, at: [-87.01492, 32.40986], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:20, at: [-87.01991, 32.40779], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:21, at: [-87.01923, 32.40659], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:22, at: [-87.01728, 32.40322], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:23, at: [-87.01655, 32.40150], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:24, at: [-87.00700, 32.37180], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:25, at: [-87.00290, 32.36870], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:26, at: [-86.97740, 32.35830], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:27, at: [-86.97230, 32.35520], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:29, at: [-86.94780, 32.33480], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:30, at: [-86.94140, 32.32870], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:31, at: [-86.93730, 32.32700], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:32, at: [-86.90960, 32.32420], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:34, at: [-86.89370, 32.31750], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:36, at: [-86.86470, 32.31290], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:37, at: [-86.85390, 32.30960], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:39, at: [-86.83330, 32.30780], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:40, at: [-86.82020, 32.30340], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:42, at: [-86.80310, 32.29020], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:45, at: [-86.76700, 32.28130], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:46, at: [-86.76060, 32.27770], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:47, at: [-86.74693, 32.27347], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:48, at: [-86.73640, 32.27090], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:50, at: [-86.71390, 32.26800], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:52, at: [-86.69770, 32.26750], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:54, at: [-86.67790, 32.26170], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1965-03-25T19:57, at: [-86.64372, 32.26177], frontage_m: 3, depth_m: 5, state: disabled, note: "The car runs off the road and stops at a fence."}
+      - {t: 1965-03-25T22:30, at: [-86.64372, 32.26177], frontage_m: 3, depth_m: 5, state: disabled}
+
+people:
+  - id: jackson
+    name: Jimmie Lee Jackson
+    role: "Farmer and church deacon in Marion, 26. He has tried five times to register as a voter"
+    side: march
+    track:
+      - {t: 1965-02-18T21:15, with: marion-march}
+      - {t: 1965-02-18T21:40, at: [-87.31935, 32.63275], indoors: true}
+      - {t: 1965-02-18T22:15, at: [-87.31935, 32.63275]}
+    events:
+      - {t: 1965-02-18T21:40, kind: wounded, text: "In Mack’s Café a trooper shoots him twice in the stomach while he tries to protect his mother Viola and his grandfather Cager Lee, 82."}
+      - {t: 1965-02-18T22:15, kind: leaves, text: "He is taken 50 km to the Catholic hospital in Selma, which treats Black people."}
+      - {t: 1965-02-26T08:00, kind: action, text: "He dies in the hospital."}
+    later: "The trooper was James Fowler. His name became public in 2005. In 2010 he pleaded guilty to manslaughter and was sentenced to six months in jail."
+  - id: boynton
+    name: Amelia Boynton
+    role: "Organiser in Selma for thirty years, 59"
+    side: march
+    track:
+      - {t: 1965-03-07T13:30, with: sunday}
+      - {t: 1965-03-07T16:32, at: [-87.01690, 32.40255]}
+      - {t: 1965-03-07T17:10, at: [-87.01690, 32.40255]}
+      - {t: 1965-03-25T13:10, at: [-86.30230, 32.37772]}
+      - {t: 1965-03-25T16:00, at: [-86.30230, 32.37772]}
+    events:
+      - {t: 1965-03-07T13:30, kind: action, text: "She registered as a voter in 1934 and has helped others to do so ever since. Last year she stood for Congress."}
+      - {t: 1965-03-07T16:32, kind: wounded, text: "Clubbed until she is unconscious, and gassed as she lies on the road. The photograph of her goes round the world."}
+      - {t: 1965-03-07T17:10, kind: leaves}
+      - {t: 1965-03-25T13:10, kind: action, text: "She is in the group that is to give the governor the marchers’ petition."}
+      - {t: 1965-03-25T16:00, kind: leaves}
+    later: "She was President Johnson’s guest when he signed the Voting Rights Act. In 2015, at 103 or 109 by different accounts of her birth, she crossed the bridge again beside President Obama. She died that August."
+  - id: foster
+    name: Marie Foster
+    role: "Dental hygienist and teacher of voters, 47"
+    side: march
+    track:
+      - {t: 1965-03-07T13:30, with: sunday}
+      - {t: 1965-03-07T18:30, with: sunday}
+      - {t: 1965-03-21T11:00, with: great-march}
+      - {t: 1965-03-25T16:00, with: great-march}
+    events:
+      - {t: 1965-03-07T13:30, kind: action, text: "She failed the voters’ test eight times before she passed. Since 1963 she has taught others for it."}
+      - {t: 1965-03-07T16:32, kind: wounded, text: "A trooper clubs her, and her knees swell."}
+      - {t: 1965-03-07T18:30, kind: leaves}
+      - {t: 1965-03-21T11:00, kind: action, text: "With her knees still bad she sets out to walk the whole way."}
+      - {t: 1965-03-25T16:00, kind: leaves}
+  - id: lewis
+    name: John Lewis
+    role: "Chairman of the students’ committee SNCC, 25"
+    side: march
+    track:
+      - {t: 1965-03-07T13:30, with: sunday}
+      - {t: 1965-03-07T16:28, at: [-87.01693, 32.40255]}
+      - {t: 1965-03-07T16:45, at: [-87.01693, 32.40255]}
+      - {t: 1965-03-07T16:54, at: [-87.01923, 32.40659]}
+      - {t: 1965-03-07T16:57, at: [-87.01991, 32.40779]}
+      - {t: 1965-03-07T17:06, at: [-87.01492, 32.40986]}
+      - {t: 1965-03-07T17:10, at: [-87.01622, 32.41250], indoors: true}
+      - {t: 1965-03-07T18:00, at: [-87.01622, 32.41250], indoors: true}
+      - {t: 1965-03-21T11:00, with: great-march}
+      - {t: 1965-03-25T16:00, with: great-march}
+    events:
+      - {t: 1965-03-07T13:30, kind: action, text: "SNCC has voted not to take part, but its members may. He walks at the front."}
+      - {t: 1965-03-07T16:32, kind: wounded, text: "A trooper’s club breaks his skull."}
+      - {t: 1965-03-07T17:10, kind: action, text: "In the church he asks how President Johnson can send troops to Vietnam and not to Selma."}
+      - {t: 1965-03-07T18:00, kind: leaves, text: "He is taken to hospital."}
+      - {t: 1965-03-25T16:00, kind: leaves}
+    later: "He sat in Congress for Georgia from 1987 until his death in 2020."
+  - id: williams
+    name: Hosea Williams
+    role: "Organiser of King’s Southern Christian Leadership Conference, 39"
+    side: march
+    track:
+      - {t: 1965-03-07T13:30, with: sunday}
+      - {t: 1965-03-07T16:28, at: [-87.01688, 32.40253]}
+      - {t: 1965-03-07T16:33, with: sunday}
+      - {t: 1965-03-07T18:30, with: sunday}
+      - {t: 1965-03-21T11:00, with: great-march}
+      - {t: 1965-03-25T16:00, with: great-march}
+    events:
+      - {t: 1965-03-07T13:30, kind: action, text: "Three men have tossed coins, and he is to lead the march with John Lewis."}
+      - {t: 1965-03-07T16:34, kind: action, text: "He picks up Sheyann Webb, 8 years old, and carries her out of the gas."}
+      - {t: 1965-03-07T18:30, kind: leaves}
+      - {t: 1965-03-21T11:00, kind: action, text: "He is in charge of tents, food, water and toilets for the march."}
+      - {t: 1965-03-25T16:00, kind: leaves}
+  - id: clark
+    name: Jim Clark
+    role: Sheriff of Dallas County
+    side: state
+    track:
+      - {t: 1965-03-07T13:30, at: [-87.01665, 32.40150]}
+      - {t: 1965-03-07T16:34, at: [-87.01665, 32.40150]}
+      - {t: 1965-03-07T16:58, with: posse}
+      - {t: 1965-03-07T17:20, with: posse}
+    events:
+      - {t: 1965-03-07T13:30, kind: action, text: "For months he and his men have hit, jailed and used electric cattle prods on people who come to register."}
+      - {t: 1965-03-07T17:05, kind: action, text: "He fires tear gas into a house. The city’s police chief, Wilson Baker, tells him to stop, and he refuses."}
+      - {t: 1965-03-07T17:20, kind: leaves}
+    later: "In 1966 the new Black voters helped to vote him out. Wilson Baker became sheriff."
+  - id: cloud
+    name: John Cloud
+    role: Major of the state troopers
+    side: state
+    track:
+      - {t: 1965-03-07T16:20, at: [-87.01655, 32.40165]}
+      - {t: 1965-03-07T16:34, with: troopers}
+      - {t: 1965-03-07T17:20, with: troopers}
+      - {t: 1965-03-09T15:00, at: [-87.01655, 32.40165]}
+      - {t: 1965-03-09T15:27, at: [-87.01655, 32.40165]}
+    events:
+      - {t: 1965-03-07T16:32, kind: command, text: "“Troopers, advance!”"}
+      - {t: 1965-03-07T17:20, kind: leaves}
+      - {t: 1965-03-09T15:25, kind: command, text: "“Troopers, withdraw!”"}
+      - {t: 1965-03-09T15:27, kind: leaves}
+  - id: king
+    name: Martin Luther King
+    role: "Preacher, 36, head of the Southern Christian Leadership Conference"
+    side: march
+    track:
+      - {t: 1965-03-09T12:00, with: tuesday}
+      - {t: 1965-03-09T18:00, with: tuesday}
+      - {t: 1965-03-21T11:00, with: great-march}
+      - {t: 1965-03-22T06:55, with: great-march}
+      - {t: 1965-03-22T20:00, at: [-86.71405, 32.26789]}
+      - {t: 1965-03-22T23:00, at: [-86.71405, 32.26789]}
+      - {t: 1965-03-25T10:30, with: great-march}
+      - {t: 1965-03-25T13:15, at: [-86.30160, 32.37772]}
+      - {t: 1965-03-25T16:00, at: [-86.30160, 32.37772]}
+    events:
+      - {t: 1965-03-09T15:02, kind: action, text: "“I am aware of the order,” he tells the marshal."}
+      - {t: 1965-03-09T18:00, kind: leaves}
+      - {t: 1965-03-22T06:55, kind: leaves}
+      - {t: 1965-03-22T20:00, kind: action, text: "He comes to the camp by helicopter."}
+      - {t: 1965-03-22T23:00, kind: leaves}
+      - {t: 1965-03-25T10:30, kind: action, text: "The sentries do not know him and will not let his car into the camp."}
+      - {t: 1965-03-25T15:00, kind: action, text: "He speaks from the back of a lorry, because the governor has closed the Capitol’s ground."}
+      - {t: 1965-03-25T16:00, kind: leaves}
+  - id: reeb
+    name: James Reeb
+    role: "Unitarian minister from Boston, 38, father of four"
+    side: march
+    track:
+      - {t: 1965-03-09T12:00, with: tuesday}
+      - {t: 1965-03-09T18:00, with: tuesday}
+      - {t: 1965-03-09T18:20, at: [-87.01985, 32.40990]}
+      - {t: 1965-03-09T19:05, at: [-87.01985, 32.40990]}
+      - {t: 1965-03-09T19:08, at: [-87.01952, 32.40930]}
+      - {t: 1965-03-09T19:20, at: [-87.01790, 32.40863]}
+      - {t: 1965-03-09T19:40, at: [-87.01790, 32.40863]}
+    events:
+      - {t: 1965-03-09T19:08, kind: wounded, text: "A man hits him on the head with a club. Orloff Miller and Clark Olsen, ministers too, are beaten beside him."}
+      - {t: 1965-03-09T19:40, kind: leaves, text: "A hearse is his ambulance. It has a flat tyre, and it takes four hours to get him to a surgeon in Birmingham."}
+      - {t: 1965-03-11T18:55, kind: action, text: "He dies in the hospital in Birmingham."}
+    later: "Three men were tried for his murder in December 1965. A jury of white men found them not guilty."
+  - id: judge
+    name: Frank Johnson
+    role: Federal judge in Montgomery
+    side: federal
+    track:
+      - {t: 1965-03-17T09:00, at: [-86.30991, 32.37497], indoors: true}
+      - {t: 1965-03-17T18:00, at: [-86.30991, 32.37497], indoors: true}
+    events:
+      - {t: 1965-03-17T09:00, kind: action, text: "He rules that the march may take place, and that the state has to protect it."}
+      - {t: 1965-03-17T18:00, kind: leaves}
+  - id: cager-lee
+    name: Cager Lee
+    role: "Jimmie Lee Jackson’s grandfather, 82"
+    side: march
+    track:
+      - {t: 1965-03-21T11:00, with: great-march}
+      - {t: 1965-03-21T17:45, with: great-march}
+    events:
+      - {t: 1965-03-21T13:15, kind: action, text: "He walks in the first row."}
+      - {t: 1965-03-21T17:45, kind: leaves}
+  - id: letherer
+    name: Jim Letherer
+    role: "Marcher with one leg"
+    side: march
+    track:
+      - {t: 1965-03-21T11:00, with: great-march}
+      - {t: 1965-03-25T16:00, with: great-march}
+    events:
+      - {t: 1965-03-22T07:00, kind: action, text: "He is one of the 300. He goes the whole way on crutches."}
+      - {t: 1965-03-25T16:00, kind: leaves}
+  - id: hall
+    name: David Hall
+    role: "Caretaker of the Carver Homes, with a farm of 80 acres"
+    side: march
+    track:
+      - {t: 1965-03-21T14:00, at: [-86.94930, 32.32440]}
+      - {t: 1965-03-22T08:00, at: [-86.94930, 32.32440]}
+    events:
+      - {t: 1965-03-21T14:00, kind: action, text: "He has lent his field and sent his family to relatives, so that they are safe."}
+      - {t: 1965-03-22T08:00, kind: leaves}
+    later: "His bank in Selma closed his account, and white men rode past his farm with threats. He kept his job and his land."
+  - id: steele
+    name: Rosie Steele
+    role: "Shopkeeper and landowner in Lowndes County, 78"
+    side: march
+    track:
+      - {t: 1965-03-22T14:00, at: [-86.71440, 32.26760]}
+      - {t: 1965-03-23T08:00, at: [-86.71440, 32.26760]}
+    events:
+      - {t: 1965-03-22T17:00, kind: action, text: "“I almost feel like I might live long enough to vote myself,” she says."}
+      - {t: 1965-03-23T08:00, kind: leaves}
+    later: "White customers stopped buying in her shop. It burned down in 1967, and the cause was never found. No bank would lend her money to build a house."
+  - id: gardner
+    name: Robert Gardner
+    role: "Farmer, whose grandfather was born a slave and sat in Alabama’s House of Representatives"
+    side: march
+    track:
+      - {t: 1965-03-23T12:00, at: [-86.53680, 32.26870]}
+      - {t: 1965-03-24T08:00, at: [-86.53680, 32.26870]}
+    events:
+      - {t: 1965-03-23T14:30, kind: action, text: "People have telephoned all day to threaten him. He and his neighbours spread hay on the mud."}
+      - {t: 1965-03-24T08:00, kind: leaves}
+    later: "A neighbour was seen aiming a rifle at the farm. Federal officers guarded the family for months. The farm is still theirs."
+  - id: parks
+    name: Rosa Parks
+    role: "She was arrested in 1955 in this city, because she would not give up her seat on a bus"
+    side: march
+    track:
+      - {t: 1965-03-25T10:30, with: great-march}
+      - {t: 1965-03-25T16:00, with: great-march}
+    events:
+      - {t: 1965-03-25T10:45, kind: action, text: "People who want to be photographed beside King push her away from the front."}
+      - {t: 1965-03-25T16:00, kind: leaves}
+  - id: wallace
+    name: George Wallace
+    role: "Governor of Alabama"
+    side: state
+    track:
+      - {t: 1965-03-25T11:00, at: [-86.30072, 32.37782], indoors: true}
+      - {t: 1965-03-25T17:30, at: [-86.30072, 32.37782], indoors: true}
+    events:
+      - {t: 1965-03-25T16:20, kind: action, text: "He stays in his office and will not see those who bring the petition."}
+      - {t: 1965-03-25T17:30, kind: leaves}
+  - id: liuzzo
+    name: Viola Liuzzo
+    role: "White student and mother of five from Detroit, 39"
+    side: march
+    track:
+      - {t: 1965-03-21T11:00, with: great-march}
+      - {t: 1965-03-21T17:45, with: great-march}
+      - {t: 1965-03-25T11:00, with: great-march}
+      - {t: 1965-03-25T16:00, with: great-march}
+      - {t: 1965-03-25T17:20, with: oldsmobile}
+    events:
+      - {t: 1965-03-21T11:00, kind: action, text: "She saw Bloody Sunday on television and drove here alone. She has offered her car to fetch and carry people."}
+      - {t: 1965-03-21T17:45, kind: leaves}
+      - {t: 1965-03-25T19:57, kind: killed, text: "Shot in the head from the other car."}
+    later: "The head of the FBI, J. Edgar Hoover, spread lies about her. One of the four Klansmen was his paid informant. Juries in Lowndes County did not convict the other three. A federal court gave them ten years in prison."
+  - id: moton
+    name: Leroy Moton
+    role: "Marcher from Selma, 19"
+    side: march
+    track:
+      - {t: 1965-03-25T17:20, with: oldsmobile}
+      - {t: 1965-03-25T20:20, with: oldsmobile}
+    events:
+      - {t: 1965-03-25T19:59, kind: action, text: "The Klansmen come back with a torch. He is covered with her blood, lies still and is taken for dead."}
+      - {t: 1965-03-25T20:20, kind: leaves, text: "He stops a lorry full of marchers, which takes him to Selma."}
+
+moments:
+  - t: 1965-02-18T21:35
+    title: A shot in Marion
+    view: {center: [-87.25, 32.59], size_km: [60, 40]}
+    body:
+      - "In Marion, 50 km by road from Selma, about 400 people walk out of a church at night. An organiser is in jail, and they want to sing to him. State troopers stop them, the street lights go out, and the beating starts."
+      - "Troopers follow people into a café. There James Fowler shoots Jimmie Lee Jackson, who is trying to shield his mother. Jackson dies eight days later. James Bevel, a preacher, says at a service for him that people should walk to Montgomery, the capital, and ask the governor about it."
+    doubt: "How many marched is told as 300 by the court and 400 by the Movement Archive. Who had the idea of the march is told in more than one way."
+  - t: 1965-03-07T13:30
+    title: Why they march
+    view: {center: [-87.0165, 32.4110], size_km: [1, 0.7]}
+    body:
+      - "More than half of the adults in Dallas County are Black, and 2 in 100 of them are registered to vote. The office opens on two days a month. There is a test, and the white registrars decide who has passed. In Wilcox County, next door, no Black person is registered, and every white one is."
+      - "Amelia Boynton, Marie Foster and others in the Dallas County Voters League have worked at this for years. Eight of them asked Martin Luther King to help. Since January about 4,000 people have gone to jail for it."
+      - "King is in Atlanta today. John Lewis and Hosea Williams lead the march in his place."
+    facts: [["Registered in Dallas County", "2.2 % of Black adults"], ["In Lowndes County", "none"], ["Source", "Judge Johnson’s ruling, March 1965"]]
+  - t: 1965-03-07T16:29
+    title: Two minutes
+    view: {center: [-87.0174, 32.4033], size_km: [0.6, 0.55]}
+    body:
+      - "From the top of the bridge the marchers see what waits: troopers across the road, men on horses beside them, and white onlookers with flags of the Confederacy. “Can you swim?” Williams asks Lewis. Neither can."
+      - "They walk on and stop in front of the line. Major Cloud tells them to turn back within two minutes. The leaders have the people kneel. After about one minute he orders his men forward."
+    doubt: "The hour is an estimate. The National Park Service has the marchers gather at about four o’clock, and the Movement Archive has them leave in the middle of the afternoon."
+  - t: 1965-03-07T16:35
+    title: Bloody Sunday
+    view: {center: [-87.0177, 32.4038], size_km: [0.75, 0.6]}
+    body:
+      - "The troopers knock the first rows down and go on hitting them on the ground. They throw tear gas. The mounted posse rides into the cloud with whips and clubs. Nobody among the marchers fights back."
+      - "Troopers and posse chase the people over the bridge and through a kilometre and a half of streets to Brown Chapel. They hit whoever is Black. Posse men throw a boy through a window of First Baptist Church. It lasts half an hour."
+    facts: [["Marchers", "about 600"], ["Hurt", "75 to 80 (the judge), about 100 (Movement Archive)"], ["Marchers armed", "none"]]
+  - t: 1965-03-07T21:30
+    title: The film reaches New York
+    view: {center: [-87.0163, 32.4118], size_km: [0.8, 0.55]}
+    body:
+      - "Television crews have rushed their film to a plane. In the evening the ABC network breaks into a film about the trial of the Nazis and shows the bridge for a quarter of an hour. Some 48 million people are watching."
+      - "In Brown Chapel people cry and hold their heads. Late in the evening somebody hums, and then the whole church sings. “We was singing and telling the world that we hadn’t been whipped,” remembered Sheyann Webb, who was eight. King calls on ministers of all faiths to come to Selma for a second march on Tuesday."
+  - t: 1965-03-09T15:15
+    title: Turnaround Tuesday
+    view: {center: [-87.0178, 32.4040], size_km: [0.8, 0.55]}
+    body:
+      - "Two days later at least 1,500 people stand on the same spot, and about a third of them are white. Judge Johnson has forbidden the march until he has heard both sides. King has let the president’s men persuade him to go only this far, and has not told the marchers."
+      - "They pray. Then the troopers draw aside and the road lies open. King fears a trap and turns round. Many are relieved. The young people of SNCC feel betrayed. James Forman asks: “Why was there violence on Sunday and none on Tuesday?” His answer is that the police do not beat white people."
+    facts: [["National Park Service", "1,500 to 2,000 marchers"], ["Movement Archive", "more than 3,000"]]
+  - t: 1965-03-09T19:05
+    title: James Reeb
+    view: {center: [-87.0194, 32.4097], size_km: [0.45, 0.3]}
+    body:
+      - "James Reeb and two other white ministers have stayed for the night. After supper in a Black café they turn into the wrong street. Men with clubs come at them from beside the Silver Moon Café. The hospital in Selma that treats Black people cannot operate on Reeb’s skull, and Birmingham is 140 km away. He dies on Thursday."
+      - "President Johnson telephones his widow. People in Selma mourn Reeb, and notice that no president rang Jimmie Lee Jackson’s mother."
+  - t: 1965-03-17T09:00
+    title: The judge decides
+    view: {center: [-86.3060, 32.3762], size_km: [1.8, 1.2]}
+    body:
+      - "On 15 March President Johnson lays a voting law before Congress and ends with the movement’s own words: “We shall overcome.” Two days later Judge Frank Johnson decides the case that Williams, Lewis and Boynton have brought against the governor."
+      - "He writes that the right to march grows with the wrongs that people march against, and that here “the wrongs are enormous”. Everybody may walk where the highway has four lanes, and 300 where it has two. Governor Wallace asks the president to help guard the march. The president sends soldiers and puts the state’s National Guard under his own command."
+  - t: 1965-03-21T13:15
+    title: The third time
+    view: {center: [-87.0165, 32.4102], size_km: [1.5, 1.15]}
+    body:
+      - "Thousands walk six abreast down Sylvan Street and over the bridge. In front are King, John Lewis and Cager Lee, whose grandson was shot in Marion. Soldiers with bayonets stand at the corners, and helicopters fly above. White people by the road shout abuse."
+      - "Nobody stops them now. To Sheyann Webb the people “just seemed like something had been lifted from their shoulders”."
+    facts: [["At the start", "3,000 or 8,000, by source"], ["Whole way", "54 miles, 87 km"], ["Allowed on the two-lane road", "300"]]
+  - t: 1965-03-21T17:30
+    title: The first field
+    view: {center: [-86.957, 32.336], size_km: [9, 6]}
+    body:
+      - "David Hall is caretaker of the houses round Brown Chapel and owns a farm. Women in the kitchen of Green Street Baptist Church in Selma have cooked spaghetti and beans, which come in new dustbins."
+      - "In the night it freezes. Men of the movement keep watch, since they do not trust the National Guard, whose soldiers are white Alabamians."
+    facts: [["Walked today", "7 miles, 11 km"], ["Sleep in the camp", "about 400"], ["Coldest", "28 °F, 2 degrees of frost"]]
+  - t: 1965-03-22T14:00
+    title: Lowndes County
+    view: {center: [-86.755, 32.283], size_km: [16, 11]}
+    body:
+      - "Now 300 go on, chosen from those who were beaten or jailed: 157 from Dallas County, 89 from Perry, 21 from Wilcox, 15 from Marengo and some guests from outside. Nobody from Lowndes dares. White men there have killed Black people and gone free."
+      - "Yet people come to the road. At Trickem a score of them walk up to the marchers and sing. In the evening the tents stand on the land of Rosie Steele, who is 78 and has never been able to vote. Stokely Carmichael of SNCC uses the day to get to know people here. He will come back to work with them."
+    facts: [["Walked today", "16 miles, 26 km"], ["Counted by the FBI", "308 marchers"]]
+  - t: 1965-03-23T12:30
+    title: Rain and mud
+    view: {center: [-86.59, 32.267], size_km: [13, 9]}
+    body:
+      - "It rains nearly all day. Cheap shoes fall apart, and the bedding on the lorry gets soaked. They sing against it."
+      - "The third field belongs to the family of Robert and Mary Gardner. The mud pulls the marchers’ shoes off. Students from the Black college at Tuskegee bring chicken and peas, and people eat standing. Few sleep."
+    facts: [["Walked today", "about 11 miles, 17 km"]]
+  - t: 1965-03-24T15:30
+    title: Ten thousand in a muddy field
+    view: {center: [-86.334, 32.340], size_km: [6, 4.2]}
+    body:
+      - "The sun comes out. In Montgomery County the road has four lanes again, buses bring more marchers, and 300 become 5,000. They camp at the City of St. Jude, a Catholic church with a hospital and school. More people keep arriving, and in the evening there are over 10,000."
+      - "At night Harry Belafonte, Nina Simone, Joan Baez, Sammy Davis and others sing for them. The stage is laid on coffins lent by Black undertakers. Afterwards many white donors stopped giving money to St. Jude."
+  - t: 1965-03-25T12:40
+    title: At the Capitol
+    view: {center: [-86.3068, 32.3774], size_km: [1.8, 1.2]}
+    body:
+      - "The 300 walk in front in orange vests. They pass the church where the bus boycott began in 1955. About 25,000 people fill Dexter Avenue below the Capitol. The number comes from the police. The marchers thought that there were more."
+      - "King asks how long justice will take, and answers: “Not long.” A small group carries a petition for the vote to the governor. His secretary tells them that the building is closed."
+  - t: 1965-03-25T19:45
+    title: Viola Liuzzo
+    view: {center: [-86.70, 32.272], size_km: [16, 11]}
+    body:
+      - "Thousands need a lift home, and the guard on the road is being taken away. Viola Liuzzo has driven one carload to Selma. She and Leroy Moton are on the way back for more. Four Klansmen follow them through the dark for 40 km, draw level and shoot."
+      - "She is the third person to be killed in this campaign, after Jackson and Reeb."
+    doubt: "The hour is an estimate. The sources say dusk and nightfall."
+  - t: 1965-03-25T21:30
+    title: "The law, and what is left of it"
+    view: {center: [-86.68, 32.33], size_km: [75, 40]}
+    body:
+      - "The Voting Rights Act was signed on 6 August 1965. It banned the tests in states and counties where few people had voted, sent federal officials there to register voters, and made those places ask Washington before they changed any voting rule. In Alabama 19 in 100 Black adults were registered in 1965, and 73 in 2004."
+      - "Those who tried it paid for it. By the end of 1965 landowners in Lowndes County had driven more than twenty families from their homes, and these lived in tents beside this road, some for eighteen months. In 1970 the county elected John Hulett, a Black man, as sheriff."
+      - "On 25 June 2013 the Supreme Court decided Shelby County v. Holder by five votes to four. Shelby is a county in Alabama. The court struck down the list of places that had to ask first, because it rested on figures from the 1960s and 1970s. Congress has made no new list, so no place has to ask on account of it any more. The majority held that the South had changed. The minority held that the rule was the reason, and still needed."
+    facts: [["Black adults registered in Alabama, 1965", "19.3 %"], ["White adults, 1965", "69.2 %"], ["Black adults, 2004", "72.9 %"], ["White adults, 2004", "73.8 %"]]
+notes:
+  - "The account follows the Civil Rights Movement Archive, which veterans of the movement keep, the National Park Service’s studies of the trail, Judge Johnson’s ruling in Williams v. Wallace, the Supreme Court’s opinion in Shelby County v. Holder, and Wikipedia."
+  - "The way is that of US Highway 80 as it runs today, taken from OpenStreetMap, with the streets that the judge’s order names. On 21 March the marchers took Water Avenue in Selma, as the National Park Service says. The highway has been widened since."
+  - "Few hours are recorded: the evening in Marion, the gathering at four on 7 March, the start at 13:15 on 21 March, seven in the morning on the days after. All others are estimates. Between these the marchers are shown at an even pace with a few halts."
+  - "Where single people stood is estimated. So are the places of Mack’s Café and of the café where Reeb had eaten. The hospitals in Selma and Birmingham are not shown."
+  - "Newspapers and the police wrote “Negro” in 1965. The words here are those of today, except in quotations."
+sources:
+  - {title: "Civil Rights Movement Archive, history of the movement: 1965, Selma and the march to Montgomery", url: "https://www.crmvet.org/tim/timhis65.htm"}
+  - {title: "Williams v. Wallace, 240 F. Supp. 100 (Middle District of Alabama, 17 March 1965)", url: "https://static.case.law/f-supp/240/cases/0100-01.json"}
+  - {title: "National Park Service, Selma to Montgomery National Historic Trail, Special Resource Study (2023)", url: "https://npshistory.com/publications/semo/srs.pdf"}
+  - {title: "National Park Service, Cultural Landscape Report: Selma to Montgomery National Historic Trail (2021)", url: "https://npshistory.com/publications/semo/clr.pdf"}
+  - {title: "National Park Service, Selma to Montgomery, Historic Trail Study (1993)", url: "https://npshistory.com/publications/semo/trail-study.pdf"}
+  - {title: "Shelby County v. Holder, 570 U.S. 529 (2013), Legal Information Institute", url: "https://www.law.cornell.edu/supremecourt/text/12-96"}
+  - {title: "Department of Justice, History of federal voting rights laws", url: "https://www.justice.gov/crt/history-federal-voting-rights-laws"}
+  - {title: "Wikipedia, Selma to Montgomery marches", url: "https://en.wikipedia.org/wiki/Selma_to_Montgomery_marches"}
+  - {title: "Wikipedia, Selma to Montgomery march campsites", url: "https://en.wikipedia.org/wiki/Selma_to_Montgomery_march_campsites"}
+  - {title: "Wikipedia, Amelia Boynton Robinson", url: "https://en.wikipedia.org/wiki/Amelia_Boynton_Robinson"}
+  - {title: "Wikipedia, Marie Foster", url: "https://en.wikipedia.org/wiki/Marie_Foster"}
+  - {title: "Wikipedia, Murder of Jimmie Lee Jackson", url: "https://en.wikipedia.org/wiki/Murder_of_Jimmie_Lee_Jackson"}
+  - {title: "Wikipedia, James Reeb", url: "https://en.wikipedia.org/wiki/James_Reeb"}
+  - {title: "Wikipedia, Viola Liuzzo", url: "https://en.wikipedia.org/wiki/Viola_Liuzzo"}

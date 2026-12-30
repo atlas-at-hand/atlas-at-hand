@@ -1760,6 +1760,18 @@ The holy place in the valley of the Alpheios, from a mound of the Bronze Age to 
 - **Speed:** on the build machine 60 frames a second in a large sharp window in 396 BCE with all tents (3.8 ms a frame, 4.3 million triangles). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes about two minutes with other work running beside it.
 
+## The city of Sparta (2026-12-30)
+
+The valley of the Eurotas from 2000 BCE to today in 36 stages: the tomb of Vapheio, the mansions of the Menelaion, the palace of Ayios Vasileios, the villages, the helots and perioikoi, Orthia, the throne of Apollo, the earthquake, Thucydides on a city without fine buildings, Epaminondas, Pyrrhus, the wall of Nabis, the Roman town and its floggings for visitors, the late wall, Lakedaimon, Mystras from the castle of 1249 to the fire of 1825, the grid of 1834 and the town of today. Mystras and the summit of Taygetos are on its ground.
+
+- **What is known:** 58 landmarks. The ruins, walls and lanes of Mystras stand where OpenStreetMap's mappers drew them. Today's 13,058 houses are Overture's outlines.
+- **The villages:** Classical Sparta is drawn as loose hamlets with fields between them. Where the houses stood is not known, and the texts say so.
+- **The ground:** the acropolis has no hollow before the theatre was built (`ground_before`). `crags` in a city's `grounds/` file is new: from which height mountains are bare limestone, with cliffs below. Other cities do not set it.
+- **What is estimated:** every house before about 1975 and how full each place was, the lines of the palisade, of the wall of Nabis and of most of the late wall, the ancient streets, the places of the agora, the Persian Stoa and the council house, the look of the throne, the older houses of Magoula, most groves and every tree of the past.
+- **Known flaws:** the wall of Nabis is 7.5 kilometres long here and was 48 stades, about 9. The Eurotas keeps today's bed. Houses on the slope of Mystras stand on level floors, so their downhill walls look tall.
+- **Speed** on the build machine, with other work running beside it, in a large sharp window while the map turns over the town: 50 to 53 frames a second in 480 BCE, 1430 and today (5 to 8 ms and up to 2.6 million triangles), and 35 over Mystras in 1430. In a window of a phone's size it is 40 today. It has not been measured on a real phone.
+- **Size:** 8 MB on disk for all dates. Deriving takes about 100 seconds while other work runs beside it.
+
 ## The city of Thessaloniki (2026-12-30)
 
 Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 stages: the towns by the bay, Cassander's foundation, the Roman agora, the palace, arch and Rotunda of Galerius, Constantine's harbour, the great walls and churches, the sacks of 904, 1185 and 1430, the Ottoman city, the Jewish city after 1492, the first quay, the fire of 1917 and Hébrard's plan, the exchange of populations, the deportation of 1943 and the city of today. Toumba, Karabournaki, Kalamaria, the plain in the west and the airport are on its ground too.
@@ -1808,6 +1820,19 @@ From villages, salt pans and pearl boats in 700 to today in 31 stages: the state
 - **Shared code:** six new landmark shapes at the end of their list (`web/src/city/hongkong.ts`), and no new house style. `along` in `lisbon/quays.py` is split off for the sea walls, and `_village` in `beijing/fabric.py` no longer stops at a short stream, and `laid_out` in `city/quarters.py` can be told how few years a house may stand. No other city's files change.
 - **Speed** on the build machine while the map turns over Central, in a window of 1,400 by 900 at double sharpness: 60 frames a second in 1904 (3.8 ms and 3.2 million triangles) and today (3.8 ms, 3.0 million). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes 3 and a half minutes, or 5 with other work beside it.
+
+## The city of Jericho (2026-12-30)
+
+The oasis below the sea, from the camps at its spring about 10,000 BCE to today in 45 stages: the tower and the wall, the plastered skulls, the walled towns of the Bronze Age, the walls in the Book of Joshua and what the diggers found, Judah, the winter palaces of the Hasmoneans and of Herod with their pools and balsam, the churches and synagogues of Ericha, Hisham's Palace and the two earthquakes, sugar, the shrine of Moses, the Ottoman village, the camps of 1948, 1967, the handover of 1994, the trench of 2001 and the World Heritage list.
+
+- **What is known:** 65 landmarks. The outline of the mound is OpenStreetMap's, and the sizes of the tower, the first wall, the Hasmonean palace and pools, Herod's first two palaces and the bath hall are published ones. Today's 15,626 houses are Overture's outlines.
+- **The ground:** `derivations/jericho/relief.py` makes nine ages, in which the mound grows from the plain to 17 metres. An entry of `ground_before` can now be a `patch` of the finer ground, so eight more ages take 0.2 MB. A house on the mound stands on the ground of its own age (`Building.ground`).
+- **The oasis:** the blue of the land picture is how near a place lies to a spring, and the shader lets the green grow and shrink with the year (`oasis` and `withered` in ages.ts).
+- **Below the sea:** heights, water, camera and shadows work at -450 metres. The world's landscape has blue wedges along the line of 0 metres west of the city, because `dry_land` in `derivations/landscape.py` marks only cells below zero. The city covers them up to about 30 km, and they show above that.
+- **What is estimated:** the height of the mound in each age, most lines of the walls, every house before today's, how far the water reached, the channels, the hippodrome, Kypros, the great pool, the sunken garden, the plan of Hisham's Palace, the sugar mill, and the Dead Sea before 1930.
+- **Known flaws:** the Dead Sea has one level for all ages before 1935, so the end of Lake Lisan is not shown. The house of the skulls stands without its roof, to show them. The cliffs of the Mount of Temptation are smoother than in truth, so its monastery stands on a slope.
+- **Speed** on the build machine while the map turns over the oasis, with other builds running: 60 frames a second in 81 BCE and today, both at a phone's size (4.5 to 4.7 ms a frame, 3.4 million triangles) and at 1400 by 900 at double sharpness (4.6 to 6.4 ms, 4.4 million). It has not been measured on a real phone.
+- **Size:** 7 MB on disk for all dates. Deriving takes two to two and a half minutes with other work running beside it.
 
 ## The city of York (2026-12-30)
 
@@ -1887,6 +1912,19 @@ The city that William Penn planned between the Delaware and the Schuylkill, with
 - **Shared code:** `rowhouse` is a new style of house, at the end of both lists. `washington/waters.py` can take other rivers, `washington/fabric.py` another rule for paved ground, and `new_york/ground_3dep.py` another source. `Woods` in `city/trees.py` can place its stands loosely, and `aside` in `mexico_city/work.py` runs a step beside the others. Other cities stay as they were.
 - **Speed** on the build machine while the map turns over the middle of the city today: 60 frames a second in a window of 1400 by 900 (2.3 ms and 3.1 million triangles) and in the size of a phone (2 ms and 2.9 million). It has not been measured on a real phone.
 - **Size:** 20 MB on disk for all dates. Deriving takes 6 to 6.5 minutes with 8 workers while other cities build beside it, which is more than the 5 that the skill asks for. A third of that goes to today's 508,000 outlines, from their years to their joined rows.
+
+## The city of Riga (2026-12-30)
+
+The town on the Daugava from the Liv and Curonian villages on the Rīdzene to today in 29 stages: Bishop Albert's town of 1201, the Sword Brothers and the cathedral, the Hanse, the castle of the Livonian Order, the Reformation, Poland and Sweden, the citadel and the bastions, the siege and the plague of 1709 to 1710, the spires of St Peter's, the open ground of the 1770s, the burnt suburbs of 1812, the boulevards on the ramparts, art nouveau, the wars, the first republic and its Central Market, the ghetto and Rumbula, the Soviet city with Purvciems and the television tower, the barricades of 1991, and the library.
+
+- **What is known:** 140 landmarks. What stands has its outline from OpenStreetMap, and sizes and years from the articles that each entry links. The cadastre gives most of today's houses in the city their year, floors and walls. The ground is Latvia's own model from laser scanning. Three new shapes (`riga`, `tripod`, `gaisma`) draw the churches with galleries one over another, the television tower and the National Library.
+- **The river:** the Daugava of 1843 with its islands was read by eye from Colonel Novitskoff's survey, laid over today's map by 14 places, and that of 1939 was traced from a plan. Both are in `content/riga/water.json`. Between the plans each part changes in one estimated year.
+- **What is estimated:** the river before 1843, which is drawn as it was then; every house before today's, which stand along today's streets; the edge of the town between the plans, the areas of the fires, and the shape and size of the villages. The cadastre's round years are spread over the years around them. The moats and ramparts can be wrong by some tens of metres.
+- **Where the sources disagree:** the Latvian article gives the cathedral a tower of 140 metres about 1300 and the German one in 1595, and the text on the cathedral tells both. For the town hall (2001 or 2003) and the riflemen's museum (1970 or 1971) the atlas takes the later year.
+- **Known flaws:** the ground is today's, without the sand hills that were levelled before the ramparts, and at the reservoir's level above the dam before 1974. The river front has a green bank where there are quays. The art nouveau houses have no ornaments.
+- **Shared code:** `filled_in` in `derivations/city/terrain.py` is the second half of `without_embankments` under its own name, and the waters of St Petersburg take the number of `corners` on a round bank. Both do the same as before for the other cities.
+- **Speed** on the Linux workstation with many builds running beside it, while the map turns over the old town: 60 frames a second in a window of 1,600 by 1,000 at double sharpness in 1700 and 2024 (5 to 6 ms and 6.5 to 6.8 million triangles), and 41 to 59 in several runs at a phone's size (6 to 11 ms and 4.6 to 5.2 million). It has not been measured on a real phone.
+- **Size:** 16 MB on disk for all dates. Deriving took 7 minutes on the same machine at full load, more than the five minutes aimed at. The waters of 21 ages and the houses along the streets take most of it.
 
 ## Not decided here
 

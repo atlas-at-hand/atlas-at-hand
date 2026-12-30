@@ -74,11 +74,12 @@ KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palaz
          "shikumen",
          "redwood",
          "ragusan",
-         "rowhouse")
+         "rowhouse",
+         "canvas")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Styles whose HIP roof over four corners web/src/city/tiles.ts draws as a gable instead: a ridge along the two longer
 # sides, as high as the hip's rise, with the wall going up to it at both ends. `roofed` gives them that roof.
-GABLED = ("swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", "danish_tiled", "danish_brick", "flemish", "flemish_wooden", "shikumen", "rowhouse")
+GABLED = ("swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", "danish_tiled", "danish_brick", "flemish", "flemish_wooden", "shikumen", "rowhouse", "canvas")
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.
 FLAT, HIP, RING, MANSARD = 0, 1, 2, 3
@@ -103,6 +104,8 @@ class Building:
     seed: int = 0
     # Whether streets and yards lie around it, or grass.
     paved: bool = True
+    # The ground it stands on, where that of its years is not today's (ground.Ground).
+    ground: object | None = None
 
 
 def inset(ring: np.ndarray, by: float) -> np.ndarray:
@@ -219,7 +222,8 @@ def _write_tile(tile: tuple[int, int]) -> dict:
     low, high = np.inf, -np.inf
     for b in group:
         rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]
-        heights = (earlier[1] if earlier and b.end <= earlier[0] else ground).at(rings[0][:, 0], rings[0][:, 1])
+        under = b.ground or (earlier[1] if earlier and b.end <= earlier[0] else ground)
+        heights = under.at(rings[0][:, 0], rings[0][:, 1])
         foot, floor = float(heights.min()) - 1.5, float(np.median(heights))
         numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot - datum), _tenths(floor - datum),
                     _tenths(b.height), _tenths(b.rise), _tenths(b.inset), b.start, b.end]
@@ -253,6 +257,30 @@ def _write_tile(tile: tuple[int, int]) -> dict:
     return {"path": name, "x": x0, "y": y0, "buildings": len(group),
             "from": min((a for a, _ in years), default=0), "to": max((b for _, b in years), default=0),
             "low": round(low, 1), "high": round(high, 1)}
+
+
+def read(folder: Path, tiles: list[dict]) -> tuple[list[Building], np.ndarray]:
+    """The buildings and the trees of a city from its tiles, for changes to a city whose sources are away. `tiles` are their
+    entries in the index, with paths from `folder`. The tiles do not say which buildings stand in grass, so all count as
+    paved, and stands of woods are not read."""
+    out, trees = [], []
+    for tile in tiles:
+        numbers = np.frombuffer(gzip.decompress((folder / tile["path"]).read_bytes()), "<i2").astype(int)
+        if numbers[0] != VERSION:
+            raise ValueError(f"{tile['path']} has stands of woods, which cannot be read back")
+        at, middle_ = 4, (tile["x"], tile["y"])
+        for _ in range(numbers[1] + 32_768 * numbers[3]):
+            look, corners, courts, seed, _, _, height, rise, step, start, end = numbers[at:at + 11].tolist()
+            sizes = [corners, *numbers[at + 11:at + 11 + courts].tolist()]
+            at += 11 + courts
+            rings = []
+            for size in sizes:
+                rings.append(numbers[at:at + 2 * size].reshape(-1, 2) / 10 + middle_)
+                at += 2 * size
+            out.append(Building(shapely.Polygon(rings[0], rings[1:]), KINDS[look % 256], height / 10, start, end, look // 256, rise / 10, step / 10, seed))
+        rows = numbers[at:at + 6 * numbers[2]].reshape(-1, 6)
+        trees.append(np.column_stack([rows[:, :2] / 10 + middle_, rows[:, 2] / 10, rows[:, 3:]]))
+    return out, np.vstack(trees) if trees else np.empty((0, 6))
 
 
 def _tenths(metres: float) -> int:

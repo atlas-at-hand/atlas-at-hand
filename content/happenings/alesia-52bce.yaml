@@ -13,6 +13,11 @@ sides:
   - { id: gauls, name: "Gauls", ink: blue, polities: [gallic-peoples] }
   - { id: townspeople, name: "People of Alesia", ink: gold }
   - { id: romans, name: "Roman army", ink: red, polities: [roman-empire] }
+lines:
+  - { id: inner-line, side: romans, name: "Inner Roman line", kind: wall, ground: [Inner Roman line], basis: "It follows a plan of the digs of Napoleon III and may be some 300 m off. Known by spade in the plain and at some points on the hills only" }
+  - { id: outer-line, side: romans, name: "Outer Roman line", kind: wall, ground: [Outer Roman line], basis: "It follows a plan of the digs of Napoleon III and may be some 300 m off. Round Mont Réa and on Mont Pennevelle nobody knows its course" }
+  - { id: ditch, side: romans, name: "Ditch of twenty feet", kind: trench, ground: [Ditch of twenty feet], basis: "Caesar tells of it (7.72), and Napoleon III’s men drew it across the plain" }
+  - { id: gallic-wall, side: gauls, name: "Wall of the Gallic camp", kind: wall, ground: [Wall of the Gallic camp], basis: "Caesar tells of a ditch and a rough wall six feet high (7.69). Its place is taken roughly from Stoffel’s plan" }
 units:
   - id: garrison-east
     side: gauls

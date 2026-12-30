@@ -17,6 +17,8 @@ clock: true                      # false for a voyage, which tells days and no h
 days: false                      # optional, with clock: false: only the years are known, roughly. The map then writes "c. 1003" for every date
 hypothetical: true               # optional: no source tells the ways between the places. The map then draws them dashed and says so
 streets: true                    # optional, in a city: its people keep to the streets of their year, see below
+ways: false                      # optional: no lines behind or ahead of anybody, where a unit stands for many small groups over a country and years
+frozen: true                     # optional, in a city: snow lies on it and ice on its water, out to some 4 km. The map draws a day in summer otherwise
 passages:                        # with it: yards and alleys that the 3D city lacks, as lines
   - [[12.4760, 41.8950], [12.4762, 41.8953]]
 start: -44-03-14T20:00           # -44 is 44 BCE. Dates before 15 October 1582 are Julian
@@ -31,6 +33,7 @@ units:                           # groups that move together
     type: crowd                  # crowd: people on foot, as figures. Travellers go by ship, train or aircraft. TYPES in happenings.py has the rest
     commander: brutus            # optional: the id of a person of this file
     strength: 300
+    figures: 400                 # optional, for a crowd: more than the usual 70 figures, up to 600. A phone draws 250 at most
     track:                       # where it was. Between two points it moves in a straight line, or along the streets, and its state holds until the next one
       - {t: -44-03-15T08:00, at: [12.4762, 41.8953], frontage_m: 40, depth_m: 25}
       - {t: -44-03-15T11:46, at: [12.4762, 41.8953], state: routed, note: "They run out without a word."}
@@ -47,6 +50,17 @@ people:
     later: "..."                 # optional, for a unit too: what became of them after the story. Their card tells it
     events:                      # killed, wounded and captured mark the person. leaves takes them off the map, with or without a text
       - {t: -44-03-15T11:46, kind: killed, text: "Killed with 23 wounds."}
+lines:                           # optional: walls and trenches that people built, drawn in the ink of their side
+  - id: siege-wall
+    side: romans
+    name: The Roman siege wall
+    kind: wall                   # or trench
+    from: 0070-06-03T08:00       # optional, as is until. Without them it stands all the while
+    points: [[35.2270, 31.7806], [35.2305, 31.7840]]   # or ground: [The inner line], names in the battle's file in content/battlefields/
+    estimate: true               # the default. false only where the line was measured
+    basis: "How its place is known, without a full stop"
+snow:                            # optional: snow on the ground around a place
+  - {from: 1942-11-19T06:00, until: 1943-02-03T00:00, center: [44.3, 48.7], radius_km: 250, basis: "Who tells of it, and what is estimated"}
 moments:                         # what the reader steps through, 6 to 15, or more for a story of several nights
   - t: -44-03-15T11:40
     title: The murder
@@ -74,7 +88,9 @@ sources:
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **Where only the places are known,** write `hypothetical: true`, and `route: told` on the point where a stretch begins whose way a source does tell. Where only the years are known, write `days: false`: `t` still needs a day, but nobody sees it.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
-- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. Water in the streets is one of the type `flood`, a soft patch over the ground that is flooded, drawn fainter while its state is `routed` and the water runs off. Its outline is always an estimate, so say so in the notes. List them before the people, so that a click finds the people first.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. Water in the streets is one of the type `flood`, a soft patch over the ground that is flooded, drawn fainter while its state is `routed` and the water runs off. A lane sawn through the ice of a `frozen` city is a `flood` too, long and narrow. Smoke, tear gas or poison gas is one of the type `smoke`, a pale cloud over the ground, thinner while it is `routed` and blows away. The outline of a flood or a cloud is always an estimate, so say so in the notes. List them before the people, so that a click finds the people first.
+- **A wall or a trench** that somebody built during the story, or before it, is an entry of `lines`, and not a row of units. Its place follows what the sources say of its course, and the map writes "(estimate)" behind its name. `estimate: false` is only for one that was measured, such as a trench built again on its old place. Where the battle's own ground in `content/battlefields/` already has the line, name it with `ground`, so that it is drawn once and its times come from there. The panel tells the `basis` of each.
+- **Snow** lies where a source says that it does, and not only because it was winter. `from` and `until` say when, and the `basis` says which of it is an estimate. The map whitens the land around `center`, with a soft edge, and puts the cover `snow` over the whole ground of a battle. Over a state's colour it is faint. The 3D city has `frozen` instead. A ground under snow all the while can have the cover `snow` in its own file, which also holds the ice.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets
@@ -87,7 +103,7 @@ which needs the city derived, writes the ways to `ways/<id>.json`, to be committ
 
 - **Put nobody who stands outdoors into a house,** or they walk through its wall. `happening_ways.py` cannot know the doors.
 - **Where a river or a wall has a crossing that the city lacks,** as the bridges over the Fleet in London, give it as a line in `passages`.
-- **`mounted: true`** on a person who rides or drives lets them go faster than a runner. Units of riders and coaches do so by their type.
+- **`mounted: true`** on a person who rides or drives lets them go faster than a runner. Units of riders, coaches and tanks do so by their type.
 - **Give a point at each corner that a source names**, as for a constable's round. The rest is the shortest way.
 - **Somebody whom nobody saw for hours is off the map:** `kind: leaves`, and a point of the track when they are seen again. They do not walk in between.
 - **Look at who meets whom.** Two people whose ways cross must have seen each other, or the text says why not.

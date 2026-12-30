@@ -45,6 +45,13 @@ export interface Ground {
    * far west to how far east of the ground's middle in metres, and over how many metres it ends. Only with `dry`.
    */
   rock?: { pale: readonly [number, number, number]; dark: readonly [number, number, number]; belt: readonly [west: number, east: number, soft: number] };
+  /** Between which heights in metres mountains go over into bare grey limestone. Below, only cliffs show it. */
+  crags?: readonly [from: number, to: number];
+  /**
+   * 1 where the watered land is an oasis that grew and shrank around its springs. The blue of the land picture is then how near to them
+   * the ground lies (`valley` in atlas/derivations/city/ground.py), and `withered` is the nearness below which it was dry. Only with `dry`.
+   */
+  oasis?: number;
   /** 1 where fields climb slopes, as in the Andes, and not only the flat land. */
   slopes?: number;
   /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */

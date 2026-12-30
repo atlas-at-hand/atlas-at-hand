@@ -1,0 +1,614 @@
+id: tiananmen-1989
+name: Tiananmen, the spring of 1989
+kind: event
+checked: true
+city: beijing
+streets: true
+passages:   # the open square, and the avenue from the west to Jianguomen
+  - [[116.24000, 39.90630], [116.26200, 39.90627], [116.29000, 39.90628], [116.30200, 39.90624], [116.31400, 39.90619], [116.32600, 39.90615], [116.33400, 39.90610], [116.34200, 39.90593], [116.35000, 39.90586], [116.35800, 39.90583], [116.37000, 39.90577], [116.37800, 39.90579], [116.38350, 39.90594], [116.38650, 39.90604], [116.39100, 39.90620], [116.39650, 39.90640], [116.40000, 39.90652], [116.41000, 39.90681], [116.41800, 39.90699], [116.42800, 39.90713]]
+  - [[116.39145, 39.90620], [116.39145, 39.90380], [116.39230, 39.90320], [116.39330, 39.90150], [116.39360, 39.90000], [116.39330, 39.89880], [116.38800, 39.89870], [116.38000, 39.89880], [116.37790, 39.89892], [116.37775, 39.90295], [116.37657, 39.90471], [116.37657, 39.90577]]
+  - [[116.38920, 39.90600], [116.38920, 39.90000], [116.39000, 39.89880], [116.39160, 39.89750]]
+summary: >-
+  In April 1989 students in Beijing mourn a leader who had wanted reform, and then ask for freedom and an end to corruption. Up to a million people
+  join them. The government sends the army. In the night of 3 June it shoots its way along Chang'an Avenue to Tiananmen Square. Most of the dead fall in the
+  west of the city, among them workers, pupils and people in their homes. In China nobody may speak of it in public to this day.
+start: 1989-04-15T16:00
+end: 1989-09-05T18:00
+view: {center: [116.3600, 39.9060], height: 7000, tilt: 45, heading: 0}
+sides:
+  - {id: students, name: Students, ink: blue}
+  - {id: people, name: Workers and residents, ink: green}
+  - {id: army, name: Army and police, ink: red}
+  - {id: party, name: The leaders, ink: brown}
+
+places:
+  - {name: Wukesong, at: [116.26800, 39.90650], text: "The crossing where Song Xiaoming, a technician of 32, was shot at about ten in the evening. He is the first of the dead whose name is known."}
+  - {name: Gongzhufen, at: [116.30410, 39.90650]}
+  - {name: Muxidi bridge, at: [116.32880, 39.90640], text: "The avenue crosses a canal here, five kilometres west of the square. The 3D city shows the road without its canal."}
+  - {name: Buildings 22 and 24, at: [116.33200, 39.90680], text: "Flats of high officials on the north side of the avenue. Bullets hit people inside them. Which house bore which number is an estimate."}
+  - {name: Fuxing Hospital, at: [116.33385, 39.90423], text: "The nearest hospital to Muxidi."}
+  - {name: Fuxingmen, at: [116.35040, 39.90620]}
+  - {name: Xidan, at: [116.36800, 39.90610]}
+  - {name: Liubukou, at: [116.37657, 39.90545]}
+  - {name: Military hospital of Xu Qinxian, at: [116.42253, 39.92971], text: "The general hospital of the Beijing Military Region."}
+  - {name: Beijing Hotel, at: [116.40411, 39.90767], text: "Foreign reporters watched the avenue from its balconies."}
+
+units:
+  - id: fire-muxidi
+    side: people
+    name: Burning buses at Muxidi
+    type: fire
+    track:
+      - {t: 1989-06-03T22:50, at: [116.32920, 39.90612], frontage_m: 40, depth_m: 12, note: "People have pushed buses across the road at the bridge. They burn."}
+      - {t: 1989-06-04T05:00, at: [116.32920, 39.90612], frontage_m: 40, depth_m: 12, state: gone}
+  - id: fire-truck
+    side: people
+    name: Burning lorry of the 38th Army
+    type: fire
+    track:
+      - {t: 1989-06-04T01:10, at: [116.29800, 39.90628], frontage_m: 10, depth_m: 10, note: "A lorry overturns in a hail of stones at Cuiwei Road and burns. Six soldiers cannot get out: Wang Qifu, Li Qiang, Du Huaiqing, Li Dongguo, Wang Xiaobing and Xu Rujun."}
+      - {t: 1989-06-04T03:00, at: [116.29800, 39.90628], frontage_m: 10, depth_m: 10, state: gone}
+  - id: fire-tents
+    side: army
+    name: Burning tents of the workers
+    type: fire
+    track:
+      - {t: 1989-06-04T02:00, at: [116.38950, 39.90570], frontage_m: 24, depth_m: 14, note: "The tents of the workers’ federation burn at the corner of the square."}
+      - {t: 1989-06-04T04:30, at: [116.38950, 39.90570], frontage_m: 24, depth_m: 14, state: gone}
+  - id: fire-28th
+    side: people
+    name: Burning vehicles of the 28th Army
+    type: fire
+    track:
+      - {t: 1989-06-04T09:30, at: [116.32300, 39.90616], frontage_m: 60, depth_m: 14, note: "People set the empty vehicles on fire. By the end 74 are burnt out, 31 of them armoured."}
+      - {t: 1989-06-04T12:00, at: [116.32300, 39.90616], frontage_m: 300, depth_m: 16}
+      - {t: 1989-06-04T20:00, at: [116.32300, 39.90616], frontage_m: 300, depth_m: 16, state: gone}
+  - id: mourners
+    side: students
+    name: Mourners
+    type: crowd
+    track:
+      - {t: 1989-04-15T16:00, at: [116.39143, 39.90370], frontage_m: 30, depth_m: 12, facing: 180, strength: 100, note: "Small groups bring wreaths and poems to the Monument to the People’s Heroes."}
+      - {t: 1989-04-16T20:00, at: [116.39143, 39.90370], frontage_m: 50, depth_m: 20, facing: 180, strength: 500}
+      - {t: 1989-04-18T01:00, at: [116.39143, 39.90385], frontage_m: 90, depth_m: 40, facing: 180, strength: 4000, note: "Some 4,000 students have walked here from their universities in the north-west. They write down seven demands."}
+      - {t: 1989-04-18T12:00, at: [116.39143, 39.90385], frontage_m: 90, depth_m: 40, facing: 180, state: gone}
+      - {t: 1989-04-22T06:00, at: [116.39080, 39.90450], frontage_m: 230, depth_m: 260, facing: 270, strength: 100000, note: "About 100,000 have come in the night, before the police could close the square."}
+      - {t: 1989-04-22T14:00, at: [116.39080, 39.90450], frontage_m: 230, depth_m: 260, facing: 270, state: gone}
+  - id: april-march
+    side: students
+    name: The march of 27 April
+    type: crowd
+    strength: 75000
+    track:
+      - {t: 1989-04-27T13:00, at: [116.35400, 39.90585], frontage_m: 26, depth_m: 420, facing: 90, note: "Between 50,000 and 100,000 students from all the universities. Factory workers cheer them from the side of the road."}
+      - {t: 1989-04-27T15:00, at: [116.38600, 39.90603], frontage_m: 26, depth_m: 420, facing: 90, note: "They have pushed through the lines of the police without a blow."}
+      - {t: 1989-04-27T17:30, at: [116.42400, 39.90707], frontage_m: 26, depth_m: 420, facing: 90, state: gone}
+  - id: hunger-strike
+    side: students
+    name: Hunger strikers
+    type: crowd
+    track:
+      - {t: 1989-05-13T17:30, at: [116.39143, 39.90400], frontage_m: 60, depth_m: 30, facing: 0, note: "They have white bands round their heads and drink only water."}
+      - {t: 1989-05-16T12:00, at: [116.39143, 39.90400], frontage_m: 80, depth_m: 40, facing: 0, note: "Ambulances fetch those who faint. The Red Cross helps."}
+      - {t: 1989-05-19T21:00, at: [116.39143, 39.90400], frontage_m: 80, depth_m: 40, facing: 0, state: gone, note: "They have ended the strike."}
+  - id: million
+    side: people
+    name: The people of Beijing
+    type: crowd
+    track:
+      - {t: 1989-05-13T16:00, at: [116.39143, 39.90500], frontage_m: 360, depth_m: 130, facing: 180, strength: 300000}
+      - {t: 1989-05-17T10:00, at: [116.39143, 39.90500], frontage_m: 420, depth_m: 190, facing: 180, strength: 1000000, note: "About a million people are in the streets today and tomorrow: workers, policemen, soldiers without arms and party members among them."}
+      - {t: 1989-05-18T20:00, at: [116.39143, 39.90500], frontage_m: 420, depth_m: 190, facing: 180, state: gone}
+  - id: suburbs
+    side: people
+    name: Residents round the lorries
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1989-05-20T06:00, at: [116.26860, 39.90627], frontage_m: 40, depth_m: 70, facing: 270, note: "Old people, workers and students stand and sit in front of the lorries. They talk to the soldiers and do not let them pass."}
+      - {t: 1989-05-22T18:00, at: [116.26860, 39.90627], frontage_m: 40, depth_m: 70, facing: 270}
+      - {t: 1989-05-24T08:00, at: [116.26860, 39.90627], frontage_m: 40, depth_m: 70, facing: 270, state: gone}
+  - id: may-lorries
+    side: army
+    name: Lorries of the army
+    type: baggage
+    track:
+      - {t: 1989-05-20T06:00, at: [116.26660, 39.90627], frontage_m: 24, depth_m: 260, facing: 90, state: disabled, note: "They cannot go on or back."}
+      - {t: 1989-05-24T06:00, at: [116.26660, 39.90627], frontage_m: 24, depth_m: 260, facing: 270, state: moving, note: "They are ordered back."}
+      - {t: 1989-05-24T08:00, at: [116.24400, 39.90630], frontage_m: 24, depth_m: 260, facing: 270, state: gone}
+  - id: square
+    side: students
+    name: Students from the square
+    type: crowd
+    track:
+      - {t: 1989-05-20T08:00, at: [116.39143, 39.90430], frontage_m: 200, depth_m: 140, facing: 0, strength: 20000}
+      - {t: 1989-05-30T10:00, at: [116.39143, 39.90430], frontage_m: 160, depth_m: 130, facing: 0, strength: 10000, note: "They live in tents. Many who are here now have come from other cities."}
+      - {t: 1989-06-03T23:00, at: [116.39143, 39.90430], frontage_m: 160, depth_m: 130, facing: 0, note: "Wounded people are brought in from the west. Ambulances drive over the square."}
+      - {t: 1989-06-04T01:30, at: [116.39143, 39.90430], frontage_m: 160, depth_m: 130, facing: 0}
+      - {t: 1989-06-04T01:50, at: [116.39143, 39.90330], frontage_m: 90, depth_m: 60, facing: 0, strength: 4000, note: "A few thousand have stayed. They sit close together on the steps of the monument."}
+      - {t: 1989-06-04T04:00, at: [116.39143, 39.90330], frontage_m: 90, depth_m: 60, facing: 0, note: "The lights go out. They sing the Internationale."}
+      - {t: 1989-06-04T04:40, at: [116.39143, 39.90330], frontage_m: 60, depth_m: 60, facing: 130, state: moving, route: told, note: "They leave behind the flags of their schools, many in tears, between two rows of soldiers."}
+      - {t: 1989-06-04T05:10, at: [116.39360, 39.90000], frontage_m: 14, depth_m: 160, facing: 180, note: "The last of them go out by the south-east corner."}
+      - {t: 1989-06-04T05:35, at: [116.38000, 39.89880], frontage_m: 14, depth_m: 160, facing: 270}
+      - {t: 1989-06-04T06:00, at: [116.37657, 39.90525], frontage_m: 9, depth_m: 90, facing: 0, note: "They walk home to their universities. At Liubukou they come back to the avenue and keep to the cycle lane."}
+      - {t: 1989-06-04T06:06, at: [116.37480, 39.90562], frontage_m: 8, depth_m: 200, facing: 270, state: routed, note: "Three tanks come up from behind and drive into them."}
+      - {t: 1989-06-04T06:40, at: [116.36800, 39.90562], frontage_m: 8, depth_m: 160, facing: 270}
+      - {t: 1989-06-04T07:10, at: [116.35400, 39.90570], frontage_m: 8, depth_m: 160, facing: 270, state: gone}
+  - id: federation
+    side: people
+    name: Workers’ federation
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1989-05-18T12:00, at: [116.38950, 39.90570], frontage_m: 24, depth_m: 14, facing: 0, note: "Workers have founded a union that does not belong to the party. They speak of prices and of corrupt officials."}
+      - {t: 1989-06-04T01:30, at: [116.38950, 39.90570], frontage_m: 24, depth_m: 14, facing: 0, state: gone}
+  - id: west-crowd
+    side: people
+    name: Residents in the west
+    type: crowd
+    strength: 3000
+    track:
+      - {t: 1989-06-03T20:30, at: [116.30500, 39.90622], frontage_m: 50, depth_m: 50, facing: 270, note: "People have come out of their houses to stop the army, as they did in May. Nobody believes that it will shoot."}
+      - {t: 1989-06-03T21:40, at: [116.30500, 39.90622], frontage_m: 50, depth_m: 50, facing: 270, state: engaged, note: "They throw stones. The soldiers use sticks and tear gas."}
+      - {t: 1989-06-03T22:05, at: [116.31700, 39.90617], frontage_m: 50, depth_m: 50, facing: 270, state: routed, note: "The soldiers have fired into the crowd. People run east along the avenue."}
+      - {t: 1989-06-03T22:20, at: [116.32700, 39.90615], frontage_m: 50, depth_m: 40, facing: 270, state: gone}
+  - id: muxidi-crowd
+    side: people
+    name: The crowd at Muxidi
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1989-06-03T21:30, at: [116.33040, 39.90612], frontage_m: 60, depth_m: 100, facing: 270, note: "Workers, students, pupils and people from the flats. They build a barrier of buses at the bridge."}
+      - {t: 1989-06-03T22:40, at: [116.33040, 39.90612], frontage_m: 60, depth_m: 100, facing: 270, state: engaged, note: "They hold the bridge against the riot troops. Then the soldiers fire."}
+      - {t: 1989-06-03T23:10, at: [116.33330, 39.90608], frontage_m: 60, depth_m: 110, facing: 270, state: routed, note: "People take the wounded away on the carts of tricycles. Others lie flat on the road."}
+      - {t: 1989-06-03T23:50, at: [116.34650, 39.90588], frontage_m: 60, depth_m: 70, facing: 270, state: routed}
+      - {t: 1989-06-04T00:40, at: [116.36800, 39.90577], frontage_m: 50, depth_m: 50, facing: 270, state: routed}
+      - {t: 1989-06-04T01:00, at: [116.37000, 39.90480], frontage_m: 40, depth_m: 40, facing: 0, state: gone}
+  - id: east-crowd
+    side: people
+    name: The crowd east of the gate
+    type: crowd
+    strength: 2000
+    track:
+      - {t: 1989-06-04T01:40, at: [116.39860, 39.90647], frontage_m: 50, depth_m: 50, facing: 270, note: "People stand before the soldiers and call to them. The soldiers fire, the people run, and then they come back."}
+      - {t: 1989-06-04T07:58, at: [116.39860, 39.90647], frontage_m: 50, depth_m: 50, facing: 270}
+      - {t: 1989-06-04T08:00, at: [116.39930, 39.90649], frontage_m: 50, depth_m: 50, facing: 270, note: "Some are parents who look for their children on the square."}
+      - {t: 1989-06-04T10:55, at: [116.39930, 39.90649], frontage_m: 50, depth_m: 50, facing: 270}
+      - {t: 1989-06-04T11:00, at: [116.40080, 39.90655], frontage_m: 50, depth_m: 40, facing: 270, state: routed}
+      - {t: 1989-06-04T11:15, at: [116.40300, 39.90660], frontage_m: 50, depth_m: 40, facing: 270, state: gone}
+  - id: morning-crowd
+    side: people
+    name: People at Muxidi in the morning
+    type: crowd
+    strength: 10000
+    track:
+      - {t: 1989-06-04T07:00, at: [116.32860, 39.90613], frontage_m: 60, depth_m: 120, facing: 270, note: "They show the soldiers bloodstained clothes from a hospital near by."}
+      - {t: 1989-06-04T12:00, at: [116.32860, 39.90613], frontage_m: 60, depth_m: 120, facing: 270}
+      - {t: 1989-06-04T18:00, at: [116.32860, 39.90613], frontage_m: 60, depth_m: 120, facing: 270, state: gone}
+  - id: army-38
+    side: army
+    name: 38th Army, soldiers on foot
+    short: 38th Army
+    type: infantry
+    track:
+      - {t: 1989-06-03T21:30, at: [116.30300, 39.90624], frontage_m: 44, depth_m: 60, facing: 90, note: "The people stop them at Gongzhufen. Their orders are to be on the square in a few hours, whatever it takes."}
+      - {t: 1989-06-03T22:00, at: [116.30550, 39.90622], frontage_m: 44, depth_m: 60, facing: 90, state: engaged, note: "They open fire with live rounds.", told: ["about 10 p.m. (the historian Wu Renhua)", "21:50", "22:10"]}
+      - {t: 1989-06-03T22:35, at: [116.32780, 39.90615], frontage_m: 44, depth_m: 60, facing: 90, state: engaged, note: "They stand before the barrier at the bridge."}
+      - {t: 1989-06-03T22:55, at: [116.32780, 39.90615], frontage_m: 44, depth_m: 60, facing: 90, state: engaged}
+      - {t: 1989-06-03T23:05, at: [116.33000, 39.90613], frontage_m: 44, depth_m: 60, facing: 90, state: engaged, note: "They are across the bridge. They fire along the avenue and at the windows of the flats."}
+      - {t: 1989-06-03T23:35, at: [116.33800, 39.90600], frontage_m: 44, depth_m: 60, facing: 90, state: engaged}
+      - {t: 1989-06-04T00:05, at: [116.35000, 39.90586], frontage_m: 44, depth_m: 60, facing: 90, state: engaged}
+      - {t: 1989-06-04T00:45, at: [116.36800, 39.90577], frontage_m: 44, depth_m: 60, facing: 90, state: engaged, note: "At Xidan more barriers burn, and they fire again."}
+      - {t: 1989-06-04T01:30, at: [116.38950, 39.90612], frontage_m: 44, depth_m: 60, facing: 90, note: "They have reached Tiananmen. It took them four hours for seven kilometres.", told: ["1.30 a.m. (Wu Renhua)", "01:30"]}
+      - {t: 1989-06-04T02:20, at: [116.39143, 39.90600], frontage_m: 420, depth_m: 24, facing: 180}
+      - {t: 1989-06-04T04:34, at: [116.39143, 39.90600], frontage_m: 420, depth_m: 24, facing: 180}
+      - {t: 1989-06-04T04:35, at: [116.39143, 39.90590], frontage_m: 420, depth_m: 30, facing: 180, state: moving, note: "The lights are on again, and they walk forward. Some run up the monument and shoot the loudspeakers to pieces."}
+      - {t: 1989-06-04T05:20, at: [116.39143, 39.90430], frontage_m: 420, depth_m: 40, facing: 180}
+      - {t: 1989-06-05T18:00, at: [116.39143, 39.90430], frontage_m: 420, depth_m: 40, facing: 180, state: gone}
+  - id: army-38-vehicles
+    side: army
+    name: Armoured vehicles and lorries of the 38th Army
+    short: Vehicles
+    type: armour
+    track:
+      - {t: 1989-06-03T20:00, at: [116.24800, 39.90630], frontage_m: 24, depth_m: 500, facing: 90, note: "The army sets out from its quarters in the west.", told: ["at 8 p.m., by one account", "20:00"]}
+      - {t: 1989-06-03T21:30, at: [116.29700, 39.90628], frontage_m: 24, depth_m: 500, facing: 90}
+      - {t: 1989-06-03T22:35, at: [116.32100, 39.90616], frontage_m: 24, depth_m: 500, facing: 90}
+      - {t: 1989-06-03T23:25, at: [116.33200, 39.90611], frontage_m: 24, depth_m: 500, facing: 90, note: "The armoured vehicles push the burning buses aside."}
+      - {t: 1989-06-04T01:30, at: [116.38500, 39.90598], frontage_m: 24, depth_m: 500, facing: 90}
+      - {t: 1989-06-04T06:00, at: [116.38500, 39.90598], frontage_m: 24, depth_m: 500, facing: 90, state: gone}
+  - id: airborne-15
+    side: army
+    name: 15th Airborne Corps
+    short: 15th Airborne
+    type: infantry
+    track:
+      - {t: 1989-06-03T23:30, at: [116.39270, 39.88330], frontage_m: 24, depth_m: 100, facing: 0, note: "They come from the south, through the streets of the old outer city."}
+      - {t: 1989-06-04T00:10, at: [116.39190, 39.88950], frontage_m: 24, depth_m: 100, facing: 0, state: engaged, note: "They fire at Zhushikou. Wang Zhiying, a lathe operator of 35, is killed there."}
+      - {t: 1989-06-04T01:25, at: [116.39160, 39.89760], frontage_m: 60, depth_m: 40, facing: 0, note: "They are at the south end of the square.", told: ["1.25 a.m. (Wu Renhua)", "01:25"]}
+      - {t: 1989-06-04T08:00, at: [116.39160, 39.89760], frontage_m: 60, depth_m: 40, facing: 0, state: gone}
+  - id: carrier
+    side: army
+    name: Armoured vehicle on the square
+    type: armour
+    track:
+      - {t: 1989-06-04T00:15, at: [116.38700, 39.90606], frontage_m: 6, depth_m: 12, facing: 90}
+      - {t: 1989-06-04T00:25, at: [116.39280, 39.90626], frontage_m: 6, depth_m: 12, facing: 90, state: disabled, note: "It drove ahead of the others. The crowd stops it with a road barrier and sets it on fire."}
+      - {t: 1989-06-04T06:00, at: [116.39280, 39.90626], frontage_m: 6, depth_m: 12, facing: 90, state: gone}
+  - id: three-tanks
+    side: army
+    name: Three tanks of the 1st Tank Division
+    type: armour
+    strength: 3
+    track:
+      - {t: 1989-06-04T06:00, at: [116.38900, 39.90612], frontage_m: 14, depth_m: 60, facing: 270, note: "They drive west from the square and fire tear gas."}
+      - {t: 1989-06-04T06:07, at: [116.37600, 39.90570], frontage_m: 14, depth_m: 60, facing: 270, state: engaged, note: "One of them, number 106, drives into the marching students."}
+      - {t: 1989-06-04T06:20, at: [116.36800, 39.90577], frontage_m: 14, depth_m: 60, facing: 270, state: gone}
+  - id: army-28
+    side: army
+    name: 28th Army
+    type: armour
+    track:
+      - {t: 1989-06-04T07:00, at: [116.32500, 39.90615], frontage_m: 20, depth_m: 500, facing: 90, state: disabled, note: "They come from the west and meet tens of thousands of people at Muxidi. Their commander and their commissar give no order to shoot."}
+      - {t: 1989-06-04T09:20, at: [116.32500, 39.90615], frontage_m: 20, depth_m: 500, facing: 90, state: disabled, note: "The soldiers leave their vehicles and walk away. A helicopter over them calls on them to go on."}
+      - {t: 1989-06-04T20:00, at: [116.32500, 39.90615], frontage_m: 20, depth_m: 500, facing: 90, state: gone}
+    later: "The commander, He Yanran, and the commissar, Zhang Mingchun, were moved to lower posts in the provinces."
+  - id: tank-column
+    side: army
+    name: Column of tanks
+    type: armour
+    strength: 18
+    track:
+      - {t: 1989-06-05T12:04, at: [116.39250, 39.90625], frontage_m: 8, depth_m: 260, facing: 90, note: "The tanks leave the square and drive east."}
+      - {t: 1989-06-05T12:09, at: [116.39580, 39.90637], frontage_m: 8, depth_m: 260, facing: 90, state: disabled, note: "The first tank stops before the man. It turns right, then left, and he steps in front of it each time. The others stop behind it."}
+      - {t: 1989-06-05T12:16, at: [116.39580, 39.90637], frontage_m: 8, depth_m: 260, facing: 90, state: moving, note: "They drive on."}
+      - {t: 1989-06-05T12:30, at: [116.41600, 39.90694], frontage_m: 8, depth_m: 260, facing: 90, state: gone}
+
+people:
+  - id: goddess
+    name: Goddess of Democracy
+    role: "Statue of foam and papier-mâché, ten metres tall"
+    side: students
+    track:
+      - {t: 1989-05-30T09:00, at: [116.39145, 39.90560], note: "Art students set her up, face to face with the portrait of Mao on the gate."}
+      - {t: 1989-06-04T05:23, at: [116.39145, 39.90560]}
+    events:
+      - {t: 1989-06-04T05:23, kind: leaves, text: "An armoured vehicle knocks her down."}
+  - id: three-petitioners
+    name: Three students with a petition
+    side: students
+    track:
+      - {t: 1989-04-22T12:30, at: [116.38860, 39.90350]}
+      - {t: 1989-04-22T13:15, at: [116.38860, 39.90350]}
+    events:
+      - {t: 1989-04-22T12:32, kind: action, text: "They kneel on the steps of the Great Hall and hold up a petition for the prime minister. Nobody comes out to take it."}
+      - {t: 1989-04-22T13:15, kind: leaves}
+  - id: xu-qinxian
+    name: Xu Qinxian
+    role: "Major general, commander of the 38th Army"
+    side: army
+    track:
+      - {t: 1989-05-17T10:00, at: [116.42253, 39.92971], indoors: true, note: "He is in hospital after an operation on his kidney stones."}
+      - {t: 1989-05-18T20:00, at: [116.42253, 39.92971], indoors: true}
+    events:
+      - {t: 1989-05-17T18:00, kind: action, text: "He is told to bring his army against the protest. He asks for the order in writing, and refuses."}
+      - {t: 1989-05-18T20:00, kind: captured, text: "He is arrested in the hospital."}
+      - {t: 1989-05-18T21:00, kind: leaves}
+    later: "A military court gave him five years in prison, and the party expelled him. He was not allowed to live in Beijing again. He said that he had no regrets, and died in Shijiazhuang on 8 January 2021. A film of his trial came out abroad in 2025."
+  - id: zhao-ziyang
+    name: Zhao Ziyang
+    role: General secretary of the Communist Party
+    side: party
+    track:
+      - {t: 1989-05-19T04:45, at: [116.39100, 39.90420]}
+      - {t: 1989-05-19T05:10, at: [116.39100, 39.90420]}
+    events:
+      - {t: 1989-05-19T04:50, kind: action, text: "He speaks to the hunger strikers through a megaphone: “Students, we came too late. We are sorry.”"}
+      - {t: 1989-05-19T05:12, kind: leaves}
+    later: "He lost all his offices and was kept under guard in his house in Beijing until he died in 2005. He was never seen in public again after that night."
+  - id: song-xiaoming
+    name: Song Xiaoming
+    role: "Technician in a factory, 32"
+    side: people
+    track:
+      - {t: 1989-06-03T21:45, at: [116.26760, 39.90600]}
+    events:
+      - {t: 1989-06-03T22:00, kind: killed, text: "He is shot on the pavement at Wukesong, the first of the dead whose name is known."}
+      - {t: 1989-06-04T02:00, kind: leaves}
+  - id: jiang-jielian
+    name: Jiang Jielian
+    role: "Pupil, 17"
+    side: people
+    track:
+      - {t: 1989-06-03T22:50, at: [116.33060, 39.90580], note: "He left home through the bathroom window at half past ten, on his way to the square with a friend."}
+    events:
+      - {t: 1989-06-03T23:08, kind: killed, text: "He is shot in front of a block of flats. “Run!” he tells his friend. “I think I have been hit.”"}
+      - {t: 1989-06-04T04:00, kind: leaves}
+    later: "His mother, Ding Zilin, taught philosophy at Renmin University. With Zhang Xianling she founded the Tiananmen Mothers."
+  - id: xiao-bo
+    name: Xiao Bo
+    role: "Lecturer in chemistry at Peking University, 27"
+    side: people
+    track:
+      - {t: 1989-06-03T22:40, at: [116.33160, 39.90585], note: "He has come to call his students back. It is his birthday."}
+    events:
+      - {t: 1989-06-03T23:12, kind: killed, text: "He is shot at Muxidi. His twins are 70 days old."}
+      - {t: 1989-06-04T04:00, kind: leaves}
+  - id: wang-weiping
+    name: Wang Weiping
+    role: "Young doctor, 25"
+    side: people
+    track:
+      - {t: 1989-06-03T23:00, at: [116.33260, 39.90632], note: "She has just finished her studies. She came to Muxidi on her own account to bandage the wounded."}
+    events:
+      - {t: 1989-06-03T23:30, kind: killed, text: "She is shot while she helps a wounded person."}
+      - {t: 1989-06-04T04:00, kind: leaves}
+  - id: lu-peng
+    name: Lü Peng
+    role: "Pupil in the third class, 9"
+    side: people
+    track:
+      - {t: 1989-06-03T23:45, at: [116.35120, 39.90605], note: "He has slipped out of the house without telling his parents, to see what is going on."}
+    events:
+      - {t: 1989-06-04T00:03, kind: killed, text: "He is shot near the bridge of Fuxingmen."}
+      - {t: 1989-06-04T04:00, kind: leaves}
+  - id: wang-nan
+    name: Wang Nan
+    role: "Pupil, 19"
+    side: people
+    track:
+      - {t: 1989-06-04T01:15, at: [116.38560, 39.90622], note: "He left home at eleven with his camera. He wants to record what happens."}
+    events:
+      - {t: 1989-06-04T01:30, kind: wounded, text: "He is shot at the south end of Nanchang Street. The soldiers do not let the ambulance crews get to him."}
+      - {t: 1989-06-04T03:30, kind: killed, text: "He dies. He is buried with others in the grass in front of a school beside the gate."}
+    later: "The school asked for the bodies to be moved when they began to smell. His mother, Zhang Xianling, found him on 14 June. She is one of the founders of the Tiananmen Mothers."
+  - id: yu-ronglu
+    name: Yu Ronglu
+    role: Major of the 39th Army
+    side: army
+    track:
+      - {t: 1989-06-04T01:45, at: [116.39700, 39.90643], note: "He is out in plain clothes to take pictures."}
+    events:
+      - {t: 1989-06-04T02:00, kind: killed, text: "He is shot by soldiers of his own side, who take him for one of the crowd."}
+      - {t: 1989-06-04T03:00, kind: leaves, text: "People carry him to a hospital."}
+  - id: hou-dejian
+    name: Hou Dejian
+    role: "Singer from Taiwan, on hunger strike"
+    side: students
+    track:
+      - {t: 1989-06-02T16:00, at: [116.39143, 39.90330]}
+      - {t: 1989-06-04T03:20, at: [116.39143, 39.90330], note: "He has stayed with three friends on the steps of the monument."}
+      - {t: 1989-06-04T03:35, at: [116.39330, 39.90590], note: "He and one of his friends have come by ambulance. They ask an officer to let the students go."}
+      - {t: 1989-06-04T03:50, at: [116.39330, 39.90590]}
+      - {t: 1989-06-04T04:00, at: [116.39143, 39.90330]}
+      - {t: 1989-06-04T06:30, at: [116.39143, 39.90330]}
+    events:
+      - {t: 1989-06-04T04:05, kind: action, text: "He tells the students through the loudspeaker that the army will let them leave, and begs them to go."}
+      - {t: 1989-06-04T06:30, kind: leaves}
+    later: "He said that he had seen nobody killed on the square itself in those hours, and that it helps no one to say otherwise. He spoke against the government in 1990, when hardly anybody in China dared to."
+  - id: liu-xiaobo
+    name: Liu Xiaobo
+    role: "Writer and critic, on hunger strike"
+    side: students
+    track:
+      - {t: 1989-06-02T16:00, at: [116.39150, 39.90333]}
+      - {t: 1989-06-04T04:45, at: [116.39150, 39.90333]}
+    events:
+      - {t: 1989-06-04T03:10, kind: action, text: "He wanted to stay. His friends persuade him that the students must be led out."}
+      - {t: 1989-06-04T04:45, kind: leaves}
+    later: "He went to prison for it, and again later. He received the Nobel Peace Prize in 2010 and died as a prisoner in 2017."
+  - id: liu-guogeng
+    name: Liu Guogeng
+    role: "Lieutenant of the 63rd Army, 25"
+    side: army
+    track:
+      - {t: 1989-06-04T05:15, at: [116.37180, 39.90577], note: "He is on foot with one other man, to look for the lorries of his regiment, which the crowd holds up."}
+    events:
+      - {t: 1989-06-04T05:30, kind: killed, text: "He is beaten to death by people in the avenue. The other soldier is hurt, and students take him to a hospital."}
+      - {t: 1989-06-05T06:00, kind: leaves}
+  - id: fang-zheng
+    name: Fang Zheng
+    role: Student of sports
+    side: students
+    track:
+      - {t: 1989-06-04T06:00, with: square}
+      - {t: 1989-06-04T06:07, at: [116.37580, 39.90562]}
+    events:
+      - {t: 1989-06-04T06:08, kind: wounded, text: "He pushes a fainting student out of the way of a tank. It runs over his legs, and he loses both."}
+      - {t: 1989-06-04T07:00, kind: leaves, text: "He is taken to a hospital."}
+    later: "The authorities pressed him to call it a traffic accident, and he refused. He threw the discus for disabled athletes and won two national titles, until officials learned how he had been hurt. He lives in the United States and speaks about that morning."
+  - id: tank-man
+    name: The man before the tanks
+    role: Nobody knows his name
+    side: people
+    track:
+      - {t: 1989-06-05T12:07, at: [116.39760, 39.90643]}
+      - {t: 1989-06-05T12:09, at: [116.39740, 39.90643], note: "He has a white shirt, dark trousers and two shopping bags."}
+      - {t: 1989-06-05T12:15, at: [116.39740, 39.90643]}
+      - {t: 1989-06-05T12:18, at: [116.39800, 39.90620]}
+    events:
+      - {t: 1989-06-05T12:12, kind: action, text: "He climbs on the first tank and speaks to the men inside."}
+      - {t: 1989-06-05T12:18, kind: leaves, text: "People pull him to the side of the road."}
+    later: "Who he was and what became of him is unknown. A British newspaper gave him the name Wang Weilin, which nobody has been able to confirm. Asked about him in 1990, the party leader Jiang Zemin said that he thought the man was never killed."
+  - id: ding-zilin
+    name: Ding Zilin and Zhang Xianling
+    role: "Mothers of Jiang Jielian and Wang Nan"
+    side: people
+    track:
+      - {t: 1989-09-05T14:30, at: [116.31600, 39.96900], indoors: true}
+      - {t: 1989-09-05T18:00, at: [116.31600, 39.96900], indoors: true}
+    events:
+      - {t: 1989-09-05T15:10, kind: action, text: "They meet for the first time, and begin to look for others who have lost somebody."}
+    later: "The police have watched them ever since, and held them at times. Their list of the dead has 202 names."
+
+moments:
+  - t: 1989-04-15T18:00
+    title: A man is mourned
+    view: {center: [116.3914, 39.9036], height: 520, tilt: 55, heading: 0}
+    body:
+      - "China has opened its economy, and many people are better off. But prices rise fast, officials enrich themselves, and nobody may criticize the Communist Party. Hu Yaobang, who once led the party and wanted it to loosen its grip, had to resign after student protests two years ago. Today he dies of a heart attack."
+      - "People bring wreaths to the stone in the middle of Tiananmen Square. Two days later students march there at night. They ask for a free press, for the incomes of the leaders to be made public, and for more money for schools."
+  - t: 1989-04-22T12:20
+    title: Three on their knees
+    view: {center: [116.3896, 39.9038], height: 480, tilt: 55, heading: -70}
+    body:
+      - "The leaders hold the funeral inside the Great Hall of the People. About 100,000 students have spent the night outside and listen to it over loudspeakers."
+      - "Afterwards three of them kneel on the steps with a petition held high, as people once did before the emperor. They ask for the prime minister, Li Peng. Nobody comes. Many in the crowd weep with anger, and the students decide to stay away from their classes."
+    doubt: "The hour is an estimate."
+  - t: 1989-04-27T14:30
+    title: The march past the police
+    view: {center: [116.3830, 39.9062], height: 1300, tilt: 50, heading: 0}
+    body:
+      - "Yesterday the People’s Daily called the protest a planned “turmoil” against the party. The words came from Deng Xiaoping, the most powerful man in China. The students fear that they will be punished for years."
+      - "Today they march all the same, from every university, for hours. The police let themselves be pushed aside. People along the way cheer them."
+    facts: [["Marchers", "50,000 to 100,000"]]
+    doubt: "The map shows only the part of the march on the avenue, at estimated hours."
+  - t: 1989-05-17T11:00
+    title: Hunger strike
+    view: {center: [116.3914, 39.9045], height: 800, tilt: 52, heading: 0}
+    body:
+      - "Since 13 May students have refused food on the square. They want the government to take back the article and to talk with them in public. Mikhail Gorbachev, the leader of the Soviet Union, is in Beijing for the first visit in 30 years, and the reporters of the world with him. He cannot be welcomed on the square."
+      - "Now the city comes out. On these two days about a million people march for the students, workers, policemen and even lower officials of the party. In some 400 other cities people march too."
+    facts: [["In the streets on 17 and 18 May", "about a million"], ["Cities with protests", "about 400"]]
+  - t: 1989-05-17T17:30
+    title: The general who said no
+    view: {center: [116.4225, 39.9297], height: 520, tilt: 52, heading: 0}
+    body:
+      - "The leaders meet at Deng’s house and decide to send the army. In a military hospital lies Xu Qinxian, who commands the 38th Army, one of the best in China. Officers bring him the order. He says that this is no war, and that he will not lead his men against the people."
+      - "He would rather be executed than be a criminal to history, he tells his friends. He is arrested. His army will march under another man."
+    doubt: "This is how the historian Yang Jisheng tells it. Other accounts have him refuse at his headquarters in Baoding a few days later. A film of his trial, which came out in 2025, confirms that the order was only spoken and that he refused it."
+  - t: 1989-05-19T04:46
+    title: "“We came too late”"
+    view: {center: [116.3912, 39.9041], height: 320, tilt: 55, heading: 10}
+    body:
+      - "Before dawn Zhao Ziyang, the head of the party, walks among the hunger strikers. He has spoken against using the army and has lost. He asks them to eat, for they are young and must live. He bows, and some of them weep."
+      - "He is never seen in public again. In the evening the students end their hunger strike."
+  - t: 1989-05-20T10:00
+    title: The city stops the army
+    view: {center: [116.2680, 39.9063], height: 900, tilt: 50, heading: 0}
+    body:
+      - "Li Peng has declared martial law. Troops drive towards the city from all sides, and in every suburb the people come out and stand in their way. Pensioners and housewives stand round the lorries by the thousand. “You’re not coming in,” they say, by the account of the human rights worker Robin Munro. “Sorry, this is our city.”"
+      - "After four days the army draws back. Many believe that they have won."
+    facts: [["Divisions called up", "at least 30"]]
+    doubt: "This happened at many crossings. The lorries at Wukesong stand for them all, and their place is an estimate."
+  - t: 1989-05-30T12:00
+    title: The Goddess of Democracy
+    view: {center: [116.3913, 39.9050], height: 620, tilt: 55, heading: 0}
+    body:
+      - "Most students of Beijing have gone back to their universities. Others have come from all over China. They quarrel about whether to leave. Art students set up a white statue of foam and paper, ten metres tall, face to face with the portrait of Mao."
+      - "At the corner of the square the workers’ federation has its tents. Reporters who were there think that the workers frightened the government more than the students did. On 2 June four older men begin a last hunger strike at the monument, among them the critic Liu Xiaobo and the singer Hou Dejian."
+    doubt: "Historians differ on how many members the federation had. It claimed between 3,000 and 20,000."
+  - t: 1989-06-03T21:30
+    title: The army comes back
+    view: {center: [116.2970, 39.9063], height: 2600, tilt: 48, heading: 0}
+    body:
+      - "Radio and television have told people since the evening to stay at home. Troops move in from every side. The strongest column comes from the west, down the long avenue that leads to the square. At Gongzhufen thousands stand in its way and throw stones."
+      - "At about ten the soldiers fire live bullets. Song Xiaoming, a factory technician, is hit at Wukesong. Many cannot believe that the bullets are real, and stay where they are."
+    facts: [["From Gongzhufen to the square", "7 km"]]
+    doubt: "When the first shot fell is not certain. The Mothers’ list has a farmer of 22 shot at Yongding Road soon after nine. Others give half past ten."
+  - t: 1989-06-03T22:35
+    title: The bridge at Muxidi
+    view: {center: [116.3305, 39.9062], height: 520, tilt: 55, heading: 0}
+    body:
+      - "Where the avenue crosses the canal, people have pushed buses across the road. Riot troops with sticks cannot clear the bridge. Then the soldiers behind them fire, first into the air and then into the crowd."
+      - "This is where most people die, five kilometres from the square. They are workers, pupils, teachers and passers-by. Xiao Bo, a lecturer of 27, had come to call his students home. Jiang Jielian was 17."
+    facts: [["Dead at Muxidi on the Mothers’ list", "about 36"]]
+    doubt: "The list gives a place and often an hour for each of them, from what families and witnesses said. Nobody has been able to search the files of the hospitals and the police."
+  - t: 1989-06-03T23:18
+    title: Behind the windows
+    view: {center: [116.3328, 39.9062], height: 420, tilt: 55, heading: 20}
+    body:
+      - "Officials of high rank live in the flats beside the road. People shout from the windows, and the soldiers fire at the houses. A man is killed in his kitchen on the eighth floor, and so is a housekeeper from the countryside. Nobody noted down her name."
+      - "Residents bring the wounded to Fuxing Hospital on the carts of tricycles. Wang Weiping, who has just become a doctor, is shot while she bandages someone. A military hospital in the west takes in 89 people with wounds from bullets, as its head surgeon Jiang Yanyong wrote in 2004. Seven of them die."
+  - t: 1989-06-04T00:00
+    title: Down the avenue
+    view: {center: [116.3560, 39.9063], height: 1700, tilt: 50, heading: 0}
+    body:
+      - "The column goes on past Fuxingmen and Xidan. The crowd falls back, comes together again and throws stones and burning bottles. Near the bridge of Fuxingmen Lü Peng is killed. He is nine."
+      - "Now the anger turns on the soldiers too. Six of them die when their lorry overturns and burns at Cuiwei Road. At Xidan Liu Yanpo of the armed police is hit by a stone, and he is killed on the way to the hospital."
+    facts: [["Soldiers and police killed, by the army’s list of honour", "13 in these days"], ["Before the army first fired", "none"]]
+    doubt: "The Mothers’ list says that Lü Peng had slipped out of the house, and the historian Wu Renhua that he was with his mother. The government says that rioters attacked first and the army had to defend itself. Wu, who has traced each of the dead soldiers, found that all of them died after one in the morning, three hours after the first civilians."
+  - t: 1989-06-04T01:25
+    title: The square is closed in
+    view: {center: [116.3905, 39.9040], height: 1500, tilt: 50, heading: 0}
+    body:
+      - "The army stands at both ends of the square. Loudspeakers say that a “counter-revolutionary riot” has broken out and that everybody must leave. Most do. A few thousand students stay on the steps of the monument."
+      - "At the corner of Nanchang Street Wang Nan, 19, is shot with his camera. East of the gate people stand before the soldiers all night, are fired at, run and come back. Yu Ronglu, a major in plain clothes, dies by the bullets of his own side."
+    doubt: "What happened to the crew of the armoured vehicle that burned here is told in two ways. One witness says that students led them to safety, another that the crowd killed them. No such deaths are on the army’s list. Where Yu Ronglu was shot is not known."
+  - t: 1989-06-04T03:20
+    title: The lights go out
+    view: {center: [116.3920, 39.9040], height: 700, tilt: 55, heading: 0}
+    body:
+      - "The four men of the last hunger strike want no fighting here. Liu Xiaobo smashes a rifle that workers had brought. Hou Dejian and another of them drive to the soldiers in an ambulance and ask an officer for a way out. He passes the question on and comes back with a yes."
+      - "At four all lamps go out. The students vote by shouting, stay or go. It is hard to say which is louder. They get up and leave by the south-east corner, while the soldiers come closer."
+    doubt: "People who stayed to the end, among them Hou and foreign reporters, saw nobody killed at the monument. The Mothers’ list has several dead on or beside the square in that night, such as Cheng Renxing, a student of 25, at the flagpole. The first reports of hundreds shot or crushed in their tents have not been confirmed."
+  - t: 1989-06-04T06:04
+    title: Liubukou
+    view: {center: [116.3782, 39.9054], height: 720, tilt: 52, heading: 0}
+    body:
+      - "The students walk home round the south of the old city. At Liubukou they turn into the avenue again and keep to the lane for bicycles. Three tanks come from the square behind them, fire gas and drive into the line."
+      - "Eleven people are killed. Fang Zheng, a student of sports, loses his legs. The government has said that tanks ran over nobody."
+    facts: [["Killed here", "11"]]
+    doubt: "Accounts give the hour as soon after six or as about seven. The way from the square to Liubukou is an estimate."
+  - t: 1989-06-04T07:10
+    title: An army that does not shoot
+    view: {center: [116.3265, 39.9062], height: 900, tilt: 50, heading: 0}
+    body:
+      - "In the morning another column comes to Muxidi from the west, the 28th Army. Thousands of people stand on the bridge again and show the soldiers bloody clothes. The commander and the commissar give no order to fire, though a helicopter calls on them to go on. Their men climb down and leave. The crowd burns the vehicles."
+      - "At other places soldiers are caught alone and beaten to death. One is Liu Guogeng, a lieutenant of 25. State television shows such pictures. It does not show the other dead."
+    facts: [["Vehicles of the 28th Army burnt", "74"]]
+  - t: 1989-06-05T12:08
+    title: One man
+    view: {center: [116.3970, 39.9065], height: 300, tilt: 55, heading: -60}
+    body:
+      - "The square and the avenue belong to the army. Around noon a column of tanks rolls east from Tiananmen. A man with two shopping bags steps into the road and stops. The first tank tries to go round him. He moves with it."
+      - "He climbs up and talks to the crew. Then people take him away by the arms. Reporters film it from the balconies of the Beijing Hotel, and the world sees it in the evening. In China hardly anybody may see it to this day."
+    doubt: "Some who saw it think that the men who took him away were policemen, and others that they were worried passers-by. The number of tanks in the column is an estimate."
+  - t: 1989-06-22T10:00
+    title: Arrests and executions
+    view: {center: [116.3900, 39.9100], height: 5200, tilt: 45, heading: 0}
+    body:
+      - "Deng Xiaoping has praised the soldiers on television. The police hunt the leaders of the students, 21 of them with pictures on the screen. Some escape through Hong Kong. Those who are punished hardest are workers. Of eight people sentenced to death in Beijing on 17 June for attacking soldiers or burning vehicles, seven are executed today."
+      - "In Shanghai a train had run into a crowd on the tracks on 6 June and killed six. People set it on fire. Three men, Xu Guoming, Bian Hanwu and Yan Xuerong, have been shot for that. None of them was a student."
+    facts: [["Arrested in Beijing by 30 June", "1,103"], ["Known to have been imprisoned in China", "1,602, by one count"], ["The two men called the “black hands”", "13 years each"]]
+    doubt: "Nobody outside the government knows how many were arrested, imprisoned or executed in all of China. The executions in Shanghai took place on 21 or 22 June."
+  - t: 1989-06-30T12:00
+    title: How many died
+    view: {center: [116.3500, 39.9060], height: 7000, tilt: 45, heading: 0}
+    body:
+      - "The government speaks of nearly 300 dead, soldiers among them. In a report to the leaders Beijing’s party secretary has 241: 218 civilians, 36 of them students, and 23 soldiers and policemen. It has never published the names of the civilians."
+      - "Eleven hospitals of the city counted at least 478 dead. A figure of 2,600 was said to come from the Chinese Red Cross, which denied it. The reporter Nicholas Kristof reckoned with 400 to 800 civilians and Amnesty International with several hundred to close to a thousand. The British ambassador cabled 10,000, which he had heard at second hand from a member of the State Council. He later spoke of 2,700 to 3,400."
+    facts: [["The government", "241"], ["Eleven hospitals", "at least 478"], ["The Mothers’ list, with names", "202"], ["British cable", "10,000, doubted by historians"]]
+    doubt: "The true number is not known. The historian Timothy Brook, who collected the figures of the hospitals, thinks that they are too low and that 10,000 is not credible."
+  - t: 1989-09-05T15:00
+    title: The mothers
+    view: {center: [116.3150, 39.9690], height: 900, tilt: 55, heading: 0}
+    body:
+      - "Beijing is still under martial law. Ding Zilin and her husband teach at Renmin University, and their son Jiang Jielian died at Muxidi. Today the parents of Wang Nan, Zhang Xianling and Wang Fandi, come to see them. It is the first time that two such families meet. The two mothers begin to look for others, and write down who died, where and at what hour. The Tiananmen Mothers ask for three things: the truth, compensation, and that those responsible answer for it."
+      - "The government calls it a political disturbance that it was right to stop. A minister of defence said so again in 2019. In China the subject is taken out of the internet, the newspapers and the schoolbooks, and people who remember it in public are arrested. In Hong Kong tens of thousands lit candles every year until 2019. Those vigils are banned since 2020, and people who organized them went to prison."
+    facts: [["Names on the list", "202, by 2011"], ["The youngest", "Lü Peng, 9"]]
+    doubt: "They met on a day early in September. The map takes the 5th, and their flat lies on the campus only roughly where it is shown."
+
+notes:
+  - "Everybody who is named here is dead, or has spoken in public under their own name. Other people who were there are described without a name."
+  - "The hours of the night come mainly from the chronology of the historian Wu Renhua, who was on the square until the end and has collected the evidence since, and from the list of the Tiananmen Mothers. Where people and units stood between those places is an estimate."
+  - "The crowds on the map show where people were, and not how many. The troops from the north, the east and the south, and the dead of the days after 4 June, are mostly left out."
+  - "The 3D city shows about how Beijing stood in 1989, with the hall, the museum, the monument and Mao’s tomb. The barriers, the tents, the statue and the canal at Muxidi are missing. The houses along the avenue are estimates."
+  - "The Chinese government has not opened its files. What it says is told here as its own account."
+sources:
+  - {title: "Tiananmen Mothers, list of the victims (in Chinese)", url: "http://www.tiananmenmother.org/the%20truth%20and%20victims/The%20list%20of%20the%20victimes/name01.htm"}
+  - {title: "The Mothers’ list of 202 people in English, translated by Gao Dawei", url: "https://gaodawei.wordpress.com/2020/06/03/list-of-202-people-killed-in-the-massacre-collected-by-the-tiananmen-mothers-group-1989-2011/"}
+  - {title: "Jiang Qisheng, report on the dead, the wounded and the prisoners (in Chinese)", url: "http://www.tiananmenmother.org/64%20forum/64forum20230604003.htm"}
+  - {title: "Wu Renhua, chronology of 1989, 3 June (in Chinese)", url: "https://www.chinesepen.org/blog/archives/82430"}
+  - {title: "Wu Renhua, chronology of 1989, 4 June (in Chinese)", url: "https://www.chinesepen.org/blog/archives/82433"}
+  - {title: "Wu Renhua, chronology of 1989, 5 June (in Chinese)", url: "https://www.chinesepen.org/blog/archives/82436"}
+  - {title: "Zeng Huiyan, interview with Wu Renhua on the clearing of the square (in Chinese)", url: "https://www.chinesepen.org/blog/archives/48346"}
+  - {title: "PBS Frontline, The Tank Man, transcript", url: "https://www.pbs.org/wgbh/pages/frontline/tankman/etc/transcript.html"}
+  - {title: "BBC, Tiananmen Square protest death toll “was 10,000”, 2017", url: "https://www.bbc.com/news/world-asia-china-42465516"}
+  - {title: "BBC, Tiananmen: China’s defence minister defends the crackdown, 2019", url: "https://www.bbc.com/news/world-asia-china-48489002"}
+  - {title: "Wikipedia, 1989 Tiananmen Square protests and massacre", url: "https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre"}
+  - {title: "Wikipedia (Chinese), 六四事件", url: "https://zh.wikipedia.org/wiki/六四事件"}
+  - {title: "Wikipedia (Chinese), 共和国卫士, on the soldiers who died", url: "https://zh.wikipedia.org/wiki/共和国卫士"}
+  - {title: "Wikipedia, Xu Qinxian", url: "https://en.wikipedia.org/wiki/Xu_Qinxian"}
+  - {title: "Wikipedia, Tiananmen Mothers", url: "https://en.wikipedia.org/wiki/Tiananmen_Mothers"}
+  - {title: "Wikipedia, Tank Man", url: "https://en.wikipedia.org/wiki/Tank_Man"}

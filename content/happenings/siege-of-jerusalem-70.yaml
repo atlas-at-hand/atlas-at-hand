@@ -26,6 +26,40 @@ places:
   - {name: Yavne, at: [34.74600, 31.86700]}
   - {name: Pool of Siloam, at: [35.23490, 31.77040]}
 
+lines:
+  - id: siege-wall
+    side: romans
+    name: The Roman siege wall
+    kind: wall
+    from: 0070-06-03T08:00
+    points:
+      # From the camp of Titus along the lower New City to the Kidron, over the slope of the Mount of Olives,
+      - [35.22700, 31.78060]
+      - [35.23050, 31.78400]
+      - [35.23500, 31.78430]
+      - [35.23900, 31.78280]
+      - [35.24330, 31.78180]
+      - [35.24400, 31.77800]
+      - [35.24330, 31.77450]
+      # over the hill beside the valley of Siloam, down to the spring in the south and up past the tomb of Ananus,
+      - [35.24080, 31.77100]
+      - [35.23830, 31.76820]
+      - [35.23540, 31.76640]
+      - [35.23250, 31.76760]
+      # round the hill where Pompey had camped, north past Herod's monument, and back to the camp.
+      - [35.22980, 31.76470]
+      - [35.22560, 31.76560]
+      - [35.22360, 31.77000]
+      - [35.22310, 31.77400]
+      - [35.22230, 31.77820]
+      - [35.22350, 31.78130]
+      - [35.22700, 31.78060]
+    basis: >-
+      Josephus names the places that it passed (The Jewish War 5.12.2): the camp of Titus, the lower New City, the Kidron valley, the Mount of Olives,
+      the rock called Peristereon, the hill above Siloam, the valley of the spring, the tomb of the high priest Ananus, the hill where Pompey had camped,
+      the village of Erebinthi and Herod’s monument. He gives 39 stadia, about 7 km. Where some of these places lay is a guess, and
+      its 13 forts are not drawn
+
 units:
   - id: simons-men
     side: simon
@@ -188,42 +222,6 @@ units:
       - {t: 0070-05-30T10:00, at: [35.22900, 31.77740], frontage_m: 50, depth_m: 25}
       - {t: 0070-05-30T20:00, at: [35.22900, 31.77740], frontage_m: 90, depth_m: 35, state: destroyed}
       - {t: 0070-06-06T08:00, at: [35.22900, 31.77740], state: gone}
-  - id: guard-west
-    side: romans
-    name: Guards on the siege wall
-    short: Siege wall
-    type: infantry
-    track:
-      - {t: 0070-06-01T08:00, at: [35.22560, 31.77400], facing: 90, frontage_m: 320, depth_m: 12, note: "Every legion builds a stretch of the wall, and they race each other."}
-      - {t: 0070-09-02T06:00, at: [35.22560, 31.77400], facing: 90}
-      - {t: 0070-09-03T08:00, at: [35.22560, 31.77400], state: gone}
-  - id: guard-south
-    side: romans
-    name: Guards on the siege wall
-    named: false
-    type: infantry
-    track:
-      - {t: 0070-06-01T08:00, at: [35.23150, 31.76790], facing: 0, frontage_m: 420, depth_m: 12}
-      - {t: 0070-09-02T06:00, at: [35.23150, 31.76790], facing: 0}
-      - {t: 0070-09-03T08:00, at: [35.23150, 31.76790], state: gone}
-  - id: guard-east
-    side: romans
-    name: Guards on the siege wall
-    named: false
-    type: infantry
-    track:
-      - {t: 0070-06-01T08:00, at: [35.23960, 31.77350], facing: 280, frontage_m: 420, depth_m: 12}
-      - {t: 0070-09-02T06:00, at: [35.23960, 31.77350], facing: 280}
-      - {t: 0070-09-03T08:00, at: [35.23960, 31.77350], state: gone}
-  - id: guard-olives
-    side: romans
-    name: Guards on the siege wall
-    named: false
-    type: infantry
-    track:
-      - {t: 0070-06-01T08:00, at: [35.24050, 31.78050], facing: 270, frontage_m: 420, depth_m: 12}
-      - {t: 0070-09-02T06:00, at: [35.24050, 31.78050], facing: 270}
-      - {t: 0070-09-03T08:00, at: [35.24050, 31.78050], state: gone}
   - id: night-party
     side: romans
     name: A small party by night
@@ -394,6 +392,7 @@ people:
   - id: titus
     name: Titus
     role: Son of the emperor Vespasian and commander of the Roman army
+    commander: titus
     side: romans
     mounted: true
     track:
@@ -689,7 +688,7 @@ notes:
   - "The other voices are few: short passages of Tacitus, Cassius Dio and Sulpicius Severus, and stories in the Talmud (Gittin 55b to 57a), which Jews told and retold for centuries before they were written down. The excavations agree with Josephus on the burning, on the stones thrown down and on people hiding underground."
   - "Josephus dates by months with Macedonian names. The atlas takes them for the Jewish months, with 14 Nisan on 14 April 70 and 9 Av on Saturday 4 August, because Dio says that the city fell on the day of Saturn. Other reckonings differ by days or weeks."
   - "Josephus gives a few hours, as for the night attack on the Antonia and the fighting on 10 Av. All other hours, the ways across the map, the camps to the metre, the size of the fires and the numbers of figures are estimates."
-  - "Where the legions broke through the outer wall, and where the siege wall ran, is known only roughly. The wall itself is shown by its guards."
+  - "Where the legions broke through the outer wall, and where the siege wall ran, is known only roughly. Its line follows the places that Josephus names."
   - "The 3D city stands as it was in the year before, until the captives are sorted. From then on it shows the city after its fall, although most of its houses are drawn unharmed."
 sources:
   - {title: "Josephus, The Jewish War, translated by William Whiston", url: "https://www.gutenberg.org/ebooks/2850"}

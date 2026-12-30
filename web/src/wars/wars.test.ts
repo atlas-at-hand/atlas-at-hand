@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { formatSpan, formatWritten } from '../chronology';
 import type { RegionIndex } from '../regions/timeline';
+import { lifeYears } from '../views/words';
 import { groundOf, legendOf, type LegendWords, type War, type WarEntry, warsIn } from './wars';
 
 // The made-up world of the pipeline's tests (pipeline/tests/made_up_world.py).
@@ -49,4 +50,11 @@ it('formats the years of a war, and the dates of its source', () => {
   expect(formatSpan(-2333, -2278, { ...span, approximate: [true, false] })).toBe('c. 2334–2279 BCE');
   expect(['1945-09-02', '1679-09', '-480', '-0480-08', 'c. -2334', '1679', 'Spring 1676', '1674–1675'].map((date) => formatWritten(date, { locale: 'en', ...span })))
     .toEqual(['2 September 1945', 'September 1679', '480 BCE', 'August 480 BCE', 'c. 2334 BCE', '1679', 'Spring 1676', '1674–1675']);
+});
+
+it('says which years of a life are estimates', () => {
+  expect(lifeYears({ born: -229, died: -195, circa: 's' })).toBe('c. 230–196 BCE');
+  expect(lifeYears({ born: 1441, died: 1493, circa: 'se' })).toBe('c. 1441–c. 1493 CE');
+  // As in releases that do not say.
+  expect(lifeYears({ born: 1769, died: 1821 })).toBe('1769–1821 CE');
 });
