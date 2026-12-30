@@ -618,6 +618,10 @@ VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, ba
 # the river in Lake Ilmen on the rest. The river runs about 18 m up and the hills around reach no more than 40 m.
 NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 
+# The Altis, so that the sanctuary, the hippodrome, the hill of Kronos and today's village lie on the finer ground, and the valley of the
+# Alpheios with Pisa, Miraka, Krestena and Skillous on the rest. The valley floor lies 25 to 40 m up and the hills reach 800 m.
+OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

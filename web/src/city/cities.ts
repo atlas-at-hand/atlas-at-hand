@@ -640,6 +640,11 @@ export const CITIES = [
     id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
     home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
   },
+  {
+    // From over the Alpheios, across the temples to the hill of Kronos.
+    id: 'olympia', lat: 37.64, lon: 21.628, reach: 13_000,
+    home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

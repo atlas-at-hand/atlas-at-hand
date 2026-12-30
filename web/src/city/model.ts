@@ -126,6 +126,8 @@ export type Shape =
       kind: 'greek'; width: number; depth: number; step: number; column: number; front: number; side: number;
       order?: 'doric' | 'ionic' | 'corinthian'; rows?: 1 | 2; around?: boolean; stone?: 'marble' | 'poros'; painted?: boolean; open?: boolean;
       gap?: [from: number, to: number]; standing?: number; minaret?: number; inside?: [width: number, depth: number, height: number];
+      /** Tiles of marble over walls of poros. */
+      tiles?: 'marble';
     }
   /** Their plans are like no other building's, so the sizes are in the drawing. */
   | { kind: 'erechtheion' }
@@ -1266,7 +1268,7 @@ export type Shape =
       step?: number; stone?: 'marble' | 'poros'; prostyle?: number; painted?: boolean; stands?: number;
     }
   /** A round building with columns around a round `room`, or around nothing. `standing` columns are left in a ruin, or were put up again. */
-  | { kind: 'peripteros'; diameter: number; height: number; columns: number; room: number; step?: number; stone?: 'marble' | 'poros'; standing?: number }
+  | { kind: 'peripteros'; diameter: number; height: number; columns: number; room: number; step?: number; stone?: 'marble' | 'poros'; standing?: number; ionic?: boolean }
   /** A `gift` that is `crown` high on a tall shaft with a `foot` so wide and so deep. A ruin keeps `stump` metres of the shaft. */
   | {
       kind: 'votive'; height: number; foot: [width: number, depth: number]; shaft: 'column' | 'pillar' | 'acanthus' | 'snakes';
@@ -1399,6 +1401,18 @@ export type Shape =
    * altar's `floor` is the core of its podium, and `early` the hall as a church.
    */
   | { kind: 'pergamene'; form: 'altar' | 'redhall'; width: number; depth: number; height: number }
+  /**
+   * Olympia (olympia.ts), by `form`: the altar of ash; a track for runners or horses between banks of earth, `bank` metres deep, on the sides
+   * named in `banks` (r, l, b and f), with the judges' `seat`, the horses' `gates` and turning `posts`; the tunnel to the stadium; the council house
+   * with its `porch`; the guest house, later with a `pool` in its court; the fountain house; the temple of Zeus without the roof over its statue,
+   * of which `height` is the statue's; the Victory on her pillar; the pillar of Oenomaus; a house with a round end; and the crowd's tents, each
+   * with its place and height in metres from the landmark's, its size, its turn, and its kind (0 a tent, 1 a booth, 2 a shelter of boughs).
+   */
+  | {
+      kind: 'olympian'; form: 'ashaltar' | 'track' | 'tunnel' | 'council' | 'guesthouse' | 'nymphaeum' | 'zeus' | 'victory' | 'oenomaus' | 'apsidal' | 'camp' | 'fallen' | 'drums';
+      width: number; depth: number; height: number; bank?: number; banks?: string; seat?: boolean; gates?: boolean; posts?: boolean; porch?: boolean; pool?: boolean; side?: number; standing?: number;
+      tents?: [x: number, y: number, z: number, size: number, turn: number, kind: number][];
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1438,6 +1452,8 @@ export interface Phase {
   to: number;
   look: Look;
   shape?: Shape;
+  /** Where it shows only in every so many years from the first on, as a camp at games that were held every fourth year. */
+  every?: number;
 }
 
 export interface Landmark {
@@ -1540,6 +1556,14 @@ export interface TileEntry {
   high: number;
 }
 
+/** The ground until a year. A city that has several of them lists them in the order of their years. */
+export interface GroundBefore {
+  until: number;
+  path: string;
+  /** The finer middle, where the change reaches into it. */
+  inner?: string;
+}
+
 export interface CityIndex {
   id: string;
   name: string;
@@ -1556,7 +1580,7 @@ export interface CityIndex {
   ground: string;
   inner_ground: string;
   /** The heights of the whole ground before a year in which people changed the land itself, such as by cutting a canal through it. */
-  ground_before?: { until: number; path: string; /** The finer middle, where the change reaches into it. */ inner?: string };
+  ground_before?: GroundBefore | GroundBefore[];
   cover: string;
   land: string;
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */
@@ -1603,7 +1627,7 @@ export interface CityIndex {
   sources: { name: string; licence: string; url: string }[];
 }
 
-export const shownIn = (year: number, { from, to }: { from: number; to: number }): boolean => year >= from && year < to;
+export const shownIn = (year: number, { from, to, every = 1 }: { from: number; to: number; every?: number }): boolean => year >= from && year < to && (year - from) % every === 0;
 
 /** What the city is called in a year. */
 export const cityNameIn = ({ name, names }: Pick<CityIndex, 'name' | 'names'>, year: number): string => names?.find(({ until }) => year < until)?.name ?? name;

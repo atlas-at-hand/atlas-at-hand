@@ -1,0 +1,454 @@
+# The landmarks of Olympia and its valley, with the recipe each one is drawn from (web/src/city/landmarks.ts, delphi.ts and olympia.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. Places are the middles of what OpenStreetMap's mappers drew of the ruins, right to a few
+# metres. Sizes are published ones where the README's sources give them, else those of the map. Heights are mostly estimates. New here: the shapes of the kind
+# `olympian`, and a fifth entry in a phase: the camp shows in every fourth year only, the years of games. The pipeline sets up its tents (derivations/olympia/camp.py).
+
+# Before the temples
+- {id: tumulus, name: "Mound of Pelops", at: [37.638471, 21.629976], turn: 167, rank: 2, evidence: excavated,
+   shape: {kind: earthwork, width: 27, depth: 27, height: 2.6, form: cone},
+   phases: [[2500 BCE, 2400 BCE, whole], [2400 BCE, 1100 BCE, grass], [1100 BCE, 420, grass, {kind: earthwork, width: 27, depth: 27, height: 1.8, form: cone}], [1878, now, grass, {kind: earthwork, width: 27, depth: 27, height: 0.7, form: cone}]],
+   built: "about 2600 to 2500 BCE; its fence 6th century BCE",
+   text: "The oldest thing that people built here is a round mound of the Early Bronze Age, with a ring of stones around it. Nobody lies under it. Greeks of later times took it for the grave of Pelops, the hero whose name is in the word Peloponnese. They fenced it in and killed a black ram for him each year.",
+   wiki: "Pelopion", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)", "https://www.theoi.com/Text/Pausanias5A.html"]}
+- {id: house-1, name: "House with a round end", at: [37.638741, 21.630340], turn: 200, rank: 2, evidence: excavated,
+   shape: {kind: olympian, form: apsidal, width: 5.2, depth: 11, height: 4},
+   phases: [[2250 BCE, 2050 BCE, whole], [1908, now, ruin, {kind: olympian, form: apsidal, width: 3.5, depth: 6.6, height: 4}]],
+   built: "about 2200 to 2000 BCE",
+   text: "Houses with one round end stood around the old mound, of mud brick on a footing of stones. Wilhelm Doerpfeld found some of them from 1906 on. At least three seem to have burned. The footing that visitors see is of one such house. The size and the roof are estimates.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece"]}
+- {id: house-2, name: "House of the Bronze Age", at: [37.638417, 21.630226], turn: 150, rank: 4, evidence: inferred,
+   shape: {kind: olympian, form: apsidal, width: 5, depth: 10, height: 4},
+   phases: [[2230 BCE, 2050 BCE, whole]],
+   built: "about 2200 to 2000 BCE",
+   text: "Houses with one round end stood around the old mound, of mud brick on a footing of stones. Wilhelm Doerpfeld found some of them from 1906 on. At least three seem to have burned. The place, the size and the roof of this one are guesses.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece"]}
+- {id: house-3, name: "House of the Bronze Age", at: [37.638561, 21.630521], turn: 235, rank: 4, evidence: inferred,
+   shape: {kind: olympian, form: apsidal, width: 5, depth: 10.5, height: 4},
+   phases: [[2230 BCE, 2050 BCE, whole]],
+   built: "about 2200 to 2000 BCE",
+   text: "Houses with one round end stood around the old mound, of mud brick on a footing of stones. Wilhelm Doerpfeld found some of them from 1906 on. At least three seem to have burned. The place, the size and the roof of this one are guesses.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece"]}
+- {id: house-4, name: "House of the Bronze Age", at: [37.638741, 21.629794], turn: 170, rank: 4, evidence: inferred,
+   shape: {kind: olympian, form: apsidal, width: 4.8, depth: 9.5, height: 4},
+   phases: [[2200 BCE, 2050 BCE, whole]],
+   built: "about 2200 to 2000 BCE",
+   text: "Houses with one round end stood around the old mound, of mud brick on a footing of stones. Wilhelm Doerpfeld found some of them from 1906 on. At least three seem to have burned. The place, the size and the roof of this one are guesses.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece"]}
+- {id: house-5, name: "House of the Bronze Age", at: [37.638327, 21.630612], turn: 120, rank: 4, evidence: inferred,
+   shape: {kind: olympian, form: apsidal, width: 5, depth: 10, height: 4},
+   phases: [[2200 BCE, 2050 BCE, whole]],
+   built: "about 2200 to 2000 BCE",
+   text: "Houses with one round end stood around the old mound, of mud brick on a footing of stones. Wilhelm Doerpfeld found some of them from 1906 on. At least three seem to have burned. The place, the size and the roof of this one are guesses.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece"]}
+
+# The gods of the grove
+- {id: ash-altar, name: "Altar of Zeus", at: [37.638596, 21.630376], turn: 90, rank: 1, evidence: inferred,
+   shape: {kind: olympian, form: ashaltar, width: 12.2, depth: 12.2, height: 6.7},
+   phases: [[1050 BCE, 700 BCE, whole, {kind: olympian, form: ashaltar, width: 5, depth: 5, height: 1.1}], [700 BCE, 450 BCE, whole, {kind: olympian, form: ashaltar, width: 9, depth: 9, height: 1.9}], [450 BCE, 391, whole]],
+   built: "from the 11th century BCE; as high as a house of two floors by the 2nd century CE",
+   text: "The holiest spot of Olympia was a heap of ash. Priests burned thigh bones of cattle for Zeus, mixed the ash with water of the Alpheios and plastered it on. Pausanias saw a cone 22 feet high on a step 125 feet around. Women could go up only as far as the step. At the great games a hundred oxen died here. Nothing of it was found, so its place is a guess.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://www.theoi.com/Text/Pausanias5A.html", "http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Altar+of+Zeus&object=Building"]}
+- {id: temple-hera, name: "Temple of Hera", at: [37.638849, 21.629865], turn: 86, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 18.76, depth: 50.01, step: 1, column: 5.2, front: 6, side: 16, stone: poros, painted: true},
+   phases: [[600 BCE, 305, whole], [305, 640, ruin, {kind: greek, width: 18.76, depth: 50.01, step: 1, column: 5.2, front: 6, side: 16, stone: poros, standing: 9}], [1878, 1905, ruin, {kind: olympian, form: fallen, width: 18.76, depth: 50.01, height: 5.2, side: 16}], [1905, now, ruin, {kind: olympian, form: fallen, width: 18.76, depth: 50.01, height: 5.2, side: 16, standing: 4}]],
+   built: "about 600 BCE; fell in an earthquake early in the 4th century",
+   text: "One of the oldest Doric temples of Greece, given by the town of Skillous. Its 40 columns were of oak at first. Stone ones replaced them one by one, each in the fashion of its day, and Pausanias still saw one of wood. Here lay the table with the crowns of olive, and the Hermes of Praxiteles was found in it. Two sides of columns are drawn a little simpler than they were.",
+   wiki: "Temple of Hera, Olympia", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)", "https://en.wikipedia.org/wiki/Hermes_and_the_Infant_Dionysus"]}
+- {id: altar-hera, name: "Altar of Hera", at: [37.638856, 21.630342], turn: 86, rank: 2, evidence: excavated,
+   shape: {kind: platform, width: 5.8, depth: 3.6, height: 1.1, colour: stone},
+   phases: [[590 BCE, 391, whole], [1878, now, whole, {kind: platform, width: 5.8, depth: 3.6, height: 0.5, colour: stone}]],
+   built: "6th century BCE, an estimate",
+   text: "A low altar before the temple of Hera. Since 1936 women dressed as priestesses light the flame of the modern Olympic Games here with a curved mirror that gathers the light of the sun. That rite was invented for the Games of Berlin.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://en.wikipedia.org/wiki/Olympic_flame"]}
+- {id: temple-zeus, name: "Temple of Zeus", at: [37.637928, 21.63031], turn: 83, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 27.68, depth: 64.12, step: 1.5, column: 10.43, front: 6, side: 13, stone: poros, painted: true, tiles: marble},
+   phases: [[456 BCE, 437 BCE, whole], [437 BCE, 430 BCE, whole, {kind: olympian, form: zeus, width: 27.68, depth: 64.12, height: 12.4}], [430 BCE, 426, whole], [426, 551, ruin, {kind: greek, width: 27.68, depth: 64.12, step: 1.5, column: 10.43, front: 6, side: 13, stone: poros, tiles: marble, gap: [0.35, 0.6]}], [551, 640, ruin, {kind: olympian, form: fallen, width: 27.68, depth: 64.12, height: 10.43, side: 13, posts: true}], [1760, 1878, ruin, {kind: block, width: 2.1, depth: 2.1, height: 6.2, style: marble}], [1878, now, ruin, {kind: olympian, form: fallen, width: 27.68, depth: 64.12, height: 10.43, side: 13, posts: true}]],
+   built: "472 to 456 BCE; burned about 426; thrown down by earthquakes of 522 and 551; one column put up again in 2004",
+   text: "Libon of Elis built it of shell limestone under white plaster, 64 metres long, with a roof of marble, from the spoils of a war with Pisa. Its gables showed the chariot race of Pelops and the fight of Lapiths and centaurs. Inside sat the Zeus of Phidias. In the years 437 to 431 BCE this map leaves off the ceiling, so that you can see the statue. The great drums of the columns still lie in rows as an earthquake threw them.",
+   wiki: "Temple of Zeus, Olympia", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)", "http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Temple+of+Zeus&object=Building"]}
+- {id: statue-zeus, name: "Statue of Zeus", at: [37.637905, 21.63019], turn: 83, rank: 1, evidence: inferred,
+   shape: {kind: platform, width: 6.6, depth: 9.9, height: 1.1, colour: stone},
+   phases: [[437 BCE, 426, whole]],
+   built: "about 435 BCE; lost before the end of the 6th century",
+   text: "Phidias of Athens made Zeus on his throne, about 12 metres high, of gold and ivory over a frame of wood: one of the seven wonders of the world. Strabo wrote that he would lift off the roof if he stood up. Oil kept the ivory from splitting in the damp grove. Caligula wanted to give him his own head. One late story says that he burned in Constantinople in 475. He stood inside the temple, where the map shows him only from 437 to 431 BCE.",
+   wiki: "Statue of Zeus at Olympia", also: ["https://www.theoi.com/Text/Pausanias5A.html"]}
+- {id: column-zeus, name: "Column of the temple of Zeus", at: [37.638015, 21.630000], turn: 83, rank: 3, evidence: standing,
+   shape: {kind: olympian, form: drums, width: 2.25, depth: 2.25, height: 10.43},
+   phases: [[2004, now, whole]],
+   built: "put up again in 2004",
+   text: "The one column of the temple of Zeus that stands, the second from the west on the north side. For the Games of Athens masons set its old drums on top of each other again and cut new ones for those that were lost.",
+   wiki: "Temple of Zeus, Olympia", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)"]}
+- {id: metroon, name: "Metroon", at: [37.638811, 21.630793], turn: 100, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 10.62, depth: 20.67, step: 0.8, column: 4.6, front: 6, side: 11, stone: poros},
+   phases: [[400 BCE, 267, whole], [267, 640, ruin, {kind: greek, width: 10.62, depth: 20.67, step: 0.8, column: 4.6, front: 6, side: 11, stone: poros, standing: 0}], [1878, now, ruin, {kind: greek, width: 10.62, depth: 20.67, step: 0.8, column: 4.6, front: 6, side: 11, stone: poros, standing: 0}]],
+   built: "about 400 BCE",
+   text: "A small temple of the Mother of the Gods. Under Augustus it became a temple of the emperors, whose statues took her place. In the 3rd century people took it apart for the wall that was to keep raiders out.",
+   wiki: "de:Metroon (Olympia)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Metroon&object=Building"]}
+- {id: philippeion, name: "Philippeion", at: [37.638712, 21.629334], turn: 130, rank: 1, evidence: standing,
+   shape: {kind: peripteros, diameter: 15.24, height: 11.5, columns: 18, room: 8.4, step: 1, stone: marble, ionic: true},
+   phases: [[336 BCE, 391, whole], [391, 640, ruin, {kind: peripteros, diameter: 15.24, height: 11.5, columns: 18, room: 8.4, step: 1, stone: marble, ionic: true, standing: 5}], [1878, 2005, ruin, {kind: peripteros, diameter: 15.24, height: 11.5, columns: 18, room: 8.4, step: 1, stone: marble, ionic: true, standing: 0}], [2005, now, ruin, {kind: peripteros, diameter: 15.24, height: 11.5, columns: 18, room: 8.4, step: 1, stone: marble, ionic: true, standing: 3}]],
+   built: "begun after 338 BCE; three columns put up again in 2004 and 2005",
+   text: "After Philip of Macedon had beaten Athens and Thebes at Chaeronea he had this round house begun in the grove, and his son Alexander had it finished. Inside stood Philip, his parents, Olympias and Alexander, by Leochares, in gold and ivory like gods. No living people had been shown so here before.",
+   wiki: "Philippeion", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Philippeion&object=Building"]}
+- {id: pillar-oenomaus, name: "Pillar of Oenomaus", at: [37.638309, 21.630680], turn: 120, rank: 4, evidence: inferred,
+   shape: {kind: olympian, form: oenomaus, width: 2.8, depth: 2.8, height: 4.6},
+   phases: [[500 BCE, 391, whole]],
+   built: "seen by Pausanias in the 2nd century; the year of its roof is an estimate",
+   text: "An old pillar of wood, held together with bands, under a roof on four columns. The Eleans said that it was the last of the house of king Oenomaus, which lightning had burned. He made the suitors of his daughter race him and killed those who lost, until Pelops won. Its place is a guess from the words of Pausanias.",
+   wiki: "https://www.theoi.com/Text/Pausanias5B.html"}
+- {id: hippodameion, name: "Precinct of Hippodameia", at: [37.638237, 21.631225], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 26, depth: 28, height: 1.6, porch: 0.6, ground: grass, open: true, stone: true},
+   phases: [[500 BCE, 391, whole]],
+   built: "date not known; from 500 BCE by estimate",
+   text: "A walled plot of a quarter of an acre for Hippodameia, whom Pelops won in his race. Once a year women might go in to sacrifice to her. Her story also says that she chose sixteen women and began the races of girls for Hera. Nobody has found the place, so this one is a guess.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias5A.html"]}
+- {id: eileithyia, name: "Shrine of Eileithyia", at: [37.642357, 21.630815], turn: 178, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 6, depth: 9, height: 4.6, order: plain, stone: poros},
+   phases: [[400 BCE, 391, whole], [1955, now, floor]],
+   built: "date not known; from 400 BCE by estimate",
+   text: "At the foot of the hill women had a shrine of Eileithyia, who helps in childbirth, and of a holy child, Sosipolis, that turned into a snake and drove off an army. An old priestess washed him and brought him cakes of honey. The name of these ruins is a suggestion, and the building over them is a guess.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html"}
+
+# The terrace of the treasuries, from west to east
+- {id: treasury-sicyon, name: "Treasury of the Sicyonians", at: [37.639028, 21.630655], turn: 176, rank: 2, evidence: excavated,
+   shape: {kind: treasury, width: 6.7, depth: 11.9, height: 6.2, order: doric, stone: poros, painted: true},
+   phases: [[470 BCE, 268, whole], [268, 640, floor], [1878, now, ruin, {kind: treasury, width: 6.7, depth: 11.9, height: 6.2, order: doric, stone: poros, stands: 0.5}]],
+   built: "about 470 BCE or a little later",
+   text: "Greek cities, most of them in the west and overseas, kept their gifts to Zeus in small houses in a row above the grove. This was the first from the west. Pausanias saw two chambers of bronze in it, which the tyrant Myron had given, and quoits for the five-fold contest. Myron won a chariot race in 648 BCE, long before this house was built. Part of its front has been put up again.",
+   wiki: "de:Schatzhaus der Sikyonier (Olympia)", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-carthage, name: "Treasury of the Carthaginians", at: [37.639006, 21.630741], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 5.4, depth: 10.9, height: 5, order: doric, stone: poros, painted: true},
+   phases: [[480 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "early 5th century BCE, an estimate",
+   text: "Named so because Gelon and the Syracusans filled it with spoils from Carthage: a great Zeus and three breastplates of linen. Pausanias names the houses in their order, but he counts fewer than the diggers found, so the name can belong to a neighbour.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-epidamnus, name: "Treasury of the Epidamnians", at: [37.638986, 21.63084], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 6.9, depth: 10.4, height: 5.2, order: doric, stone: poros, painted: true},
+   phases: [[520 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "6th century BCE, an estimate",
+   text: "Epidamnus lay where Durres in Albania is today. Its house held Atlas under the sky and the tree of the Hesperides, carved in cedar. Pausanias names the houses in their order, but he counts fewer than the diggers found, so the name can belong to a neighbour.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-byzantium, name: "Treasury of the Byzantines", at: [37.639017, 21.630938], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 6.5, depth: 10, height: 5, order: doric, stone: poros, painted: true},
+   phases: [[530 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "6th century BCE, an estimate",
+   text: "A gift of Byzantium, the city that is now Istanbul. Pausanias names the houses in their order, but he counts fewer than the diggers found, so the name can belong to a neighbour.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-sybaris, name: "Treasury of the Sybarites", at: [37.639, 21.631049], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 8.4, depth: 7.9, height: 4.8, order: plain, stone: poros, painted: false},
+   phases: [[540 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "before 510 BCE, when Sybaris was destroyed",
+   text: "Sybaris in the south of Italy was known for its wealth, until its neighbours of Croton razed it. Pausanias names the houses in their order, but he counts fewer than the diggers found, so the name can belong to a neighbour.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-cyrene, name: "Treasury of the Cyreneans", at: [37.639021, 21.631157], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 6.2, depth: 8.1, height: 4.8, order: doric, stone: poros, painted: true},
+   phases: [[540 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "6th century BCE, an estimate",
+   text: "A gift of the Greeks of Cyrene in Libya. Later it held statues of Roman emperors. Pausanias names the houses in their order, but he counts fewer than the diggers found, so the name can belong to a neighbour.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-selinus, name: "Treasury of the Selinuntines", at: [37.639061, 21.631419], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 7.8, depth: 11.4, height: 5.2, order: doric, stone: poros, painted: true},
+   phases: [[530 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "6th century BCE, an estimate",
+   text: "Selinus in Sicily gave it before Carthage destroyed the city in 409 BCE. It held a Dionysus with a face, hands and feet of ivory.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-metapontum, name: "Treasury of the Metapontines", at: [37.639075, 21.631514], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: treasury, width: 8.1, depth: 13.3, height: 5.4, order: doric, stone: poros, painted: true},
+   phases: [[550 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "6th century BCE, an estimate",
+   text: "A gift of Metapontum in the south of Italy, with an Endymion of ivory. When Pausanias came, nothing but a theatre and walls was left of that city.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-megara, name: "Treasury of the Megarians", at: [37.639074, 21.63161], turn: 176, rank: 3, evidence: excavated,
+   shape: {kind: treasury, width: 7.2, depth: 13.3, height: 5.8, order: doric, stone: poros, painted: true},
+   phases: [[510 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "about 510 BCE, an estimate",
+   text: "Megara paid for it with spoils taken from Corinth. The fight of gods and giants from its gable is in the museum, where part of the front has been put together again.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+- {id: treasury-gela, name: "Treasury of the Geloans", at: [37.639086, 21.631748], turn: 176, rank: 3, evidence: excavated,
+   shape: {kind: treasury, width: 13.2, depth: 14.5, height: 6.6, order: doric, stone: poros, painted: true},
+   phases: [[600 BCE, 268, whole], [268, 640, floor], [1878, now, floor]],
+   built: "about 600 to 560 BCE; its porch later",
+   text: "The largest and one of the oldest, right by the way to the stadium, a gift of Gela in Sicily. Painted plates of clay covered the edges of its roof.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://www.theoi.com/Text/Pausanias6B.html"]}
+
+# Gifts and fines
+- {id: zanes, name: "Zanes", at: [37.638861, 21.631256], turn: 178, rank: 2, evidence: excavated,
+   shape: {kind: exvoto, width: 46, depth: 1.4, height: 1, figures: 16, tall: 2},
+   phases: [[388 BCE, 332 BCE, whole, {kind: exvoto, width: 18, depth: 1.4, height: 1, figures: 6, tall: 2}], [332 BCE, 125, whole, {kind: exvoto, width: 40, depth: 1.4, height: 1, figures: 14, tall: 2}], [125, 391, whole], [391, 640, ruin], [1878, now, ruin]],
+   built: "from 388 BCE to 125 CE",
+   text: "Bronze figures of Zeus that cheats had to pay for. The first six came from the boxer Eupolus of Thessaly, who had bribed three opponents, and from those who took his money. Verses under them said that one wins at Olympia with speed of foot and strength of body, not with money. They stood where every athlete went in. Only their bases are left.",
+   wiki: "Zanes of Olympia", also: ["https://de.wikipedia.org/wiki/Zanes", "https://www.theoi.com/Text/Pausanias5B.html"]}
+- {id: nike, name: "Victory of Paionios", at: [37.637923, 21.630703], turn: 83, rank: 1, evidence: standing,
+   shape: {kind: olympian, form: victory, width: 2.6, depth: 2.6, height: 10.4},
+   phases: [[420 BCE, 400, whole], [400, 640, ruin], [1878, now, ruin]],
+   built: "about 420 BCE",
+   text: "Victory comes down through the air with the wind in her robe, on a pillar with three sides. The Messenians and Naupactians set her up from the spoils of a war with Sparta, before the eyes of all Greeks. Paionios of Mende carved her. Most of her is in the museum. Articles give her pillar 6 to 8 metres.",
+   wiki: "Nike of Paionios", also: ["https://de.wikipedia.org/wiki/Arch\u00e4ologisches_Museum_Olympia"]}
+- {id: achaeans, name: "Heroes of the Achaeans", at: [37.637856, 21.630868], turn: 260, rank: 4, evidence: excavated,
+   shape: {kind: exvoto, width: 12, depth: 6, height: 0.8, figures: 9, tall: 2.1, round: true},
+   phases: [[470 BCE, 391, whole], [1878, now, ruin]],
+   built: "early 5th century BCE, an estimate",
+   text: "Nine heroes of the war against Troy cast lots who shall fight Hector, and Nestor stands across from them with the lots in his helmet. The Achaeans gave the group, and Onatas of Aegina made it. Nero took the Odysseus, says Pausanias.",
+   wiki: "https://www.theoi.com/Text/Pausanias5B.html"}
+- {id: zeus-plataea, name: "Zeus of the Greeks", at: [37.637752, 21.630975], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: votive, height: 6.2, foot: [2.2, 2.2], shaft: pillar, gift: figure, crown: 4.5},
+   phases: [[476 BCE, 391, whole]],
+   built: "after 479 BCE",
+   text: "After the battle of Plataea the cities that had stood against the Persians gave Zeus a bronze of 10 cubits, some 4.5 metres, as Herodotus says. Pausanias still read their names on its base. Its place here is a guess from the way that he went.",
+   wiki: "https://www.theoi.com/Text/Pausanias5B.html", also: ["https://www.gutenberg.org/ebooks/2456"]}
+- {id: bull-eretria, name: "Bull of the Eretrians", at: [37.638108, 21.630919], turn: 255, rank: 4, evidence: inferred,
+   shape: {kind: votive, height: 3.2, foot: [2, 4], shaft: pillar, gift: bull, crown: 2.1},
+   phases: [[480 BCE, 391, whole], [1878, now, ruin, {kind: votive, height: 3.2, foot: [2, 4], shaft: pillar, gift: bull, crown: 2.1, stump: 0.8}]],
+   built: "about 500 to 480 BCE, an estimate",
+   text: "Pausanias saw two bronze oxen, one from Corcyra and one from Eretria. A child playing under one of them lifted its head, struck it and died. The Eleans wanted to throw the ox out, but the oracle of Delphi told them to make it clean with the rites that they used for a killing among people.",
+   wiki: "https://www.theoi.com/Text/Pausanias5B.html"}
+- {id: column-ptolemy, name: "Column of Ptolemy II", at: [37.638633, 21.631498], turn: 263, rank: 3, evidence: excavated,
+   shape: {kind: votive, height: 11, foot: [2.6, 2.6], shaft: column, gift: gold, crown: 2.4},
+   phases: [[270 BCE, 391, whole], [1878, now, ruin, {kind: votive, height: 11, foot: [2.6, 2.6], shaft: column, gift: gold, crown: 2.4, stump: 1.4}]],
+   built: "about 278 to 270 BCE, an estimate",
+   text: "Before the painted hall two columns carried king Ptolemy II of Egypt and his sister and queen Arsinoe, a gift of their admiral Callicrates. The height and the look are estimates.",
+   wiki: "Callicrates of Samos"}
+- {id: column-arsinoe, name: "Column of Arsinoe", at: [37.638345, 21.631543], turn: 263, rank: 3, evidence: excavated,
+   shape: {kind: votive, height: 11, foot: [2.6, 2.6], shaft: column, gift: gold, crown: 2.4},
+   phases: [[270 BCE, 391, whole], [1878, now, ruin, {kind: votive, height: 11, foot: [2.6, 2.6], shaft: column, gift: gold, crown: 2.4, stump: 1.4}]],
+   built: "about 278 to 270 BCE, an estimate",
+   text: "Before the painted hall two columns carried king Ptolemy II of Egypt and his sister and queen Arsinoe, a gift of their admiral Callicrates. The height and the look are estimates.",
+   wiki: "Callicrates of Samos"}
+
+# Where people ran and rode
+- {id: stadium-1, name: "First stadium", at: [37.638741, 21.631998], turn: 67, rank: 3, evidence: inferred,
+   shape: {kind: olympian, form: track, width: 24, depth: 192, height: 1, bank: 6, banks: r},
+   phases: [[700 BCE, 560 BCE, early, {kind: olympian, form: track, width: 24, depth: 192, height: 0.5, bank: 5, banks: r}], [560 BCE, 500 BCE, whole]],
+   built: "races from about 700 BCE; laid out about 560 BCE",
+   text: "At first the runners raced toward the altar of Zeus on level ground, with no bank but the foot of the hill. Wells that visitors dug and filled show crowds from about 700 BCE, later than the year 776 that the Greeks counted from. The first track with a low bank was laid out about 560 BCE. Its line here is an estimate.",
+   wiki: "Stadium at Olympia", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece", "http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Stadium&object=Building"]}
+- {id: stadium-2, name: "Second stadium", at: [37.638975, 21.632543], turn: 67, rank: 3, evidence: inferred,
+   shape: {kind: olympian, form: track, width: 28, depth: 205, height: 2.8, bank: 13, banks: rlb},
+   phases: [[500 BCE, 350 BCE, whole]],
+   built: "about 500 BCE",
+   text: "The track moved a little east, and earth was heaped into banks on both sides. The end of the race still lay open to the grove. This is the stadium of Pindar and of the great days after the Persian wars. Its line is an estimate.",
+   wiki: "Stadium at Olympia", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece", "https://de.wikipedia.org/wiki/Olympia_(Griechenland)"]}
+- {id: stadium, name: "Stadium", at: [37.639244, 21.633338], turn: 67, rank: 1, evidence: standing,
+   shape: {kind: olympian, form: track, width: 30, depth: 212.5, height: 4.6, bank: 19, banks: rlbf, seat: true},
+   phases: [[350 BCE, 551, whole], [551, 640, grass], [1961, now, ruin]],
+   built: "about 350 BCE; dug out and laid out again by 1961",
+   text: "The third stadium lies 75 metres farther from the altar than the second. The line from start to finish is 192 metres. Some 40,000 to 45,000 people sat on the grass, and only the judges had seats of stone. Married women were shut out, and by most accounts so were the enslaved. The one married woman with a seat was the priestess of Demeter, on an altar across from the judges. Girls ran here for Hera, on another day. In 2004 women and men put the shot here for the Games of Athens.",
+   wiki: "Stadium at Olympia", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Stadium&object=Building", "https://www.theoi.com/Text/Pausanias6B.html", "https://de.wikipedia.org/wiki/Olympia_(Griechenland)"]}
+- {id: altar-demeter, name: "Altar of Demeter Chamyne", at: [37.639343, 21.632897], turn: 157, rank: 3, evidence: excavated,
+   shape: {kind: platform, width: 3.2, depth: 2.4, height: 1.3, colour: white},
+   phases: [[350 BCE, 391, whole], [1961, now, whole, {kind: platform, width: 3.2, depth: 2.4, height: 0.9, colour: white}]],
+   built: "the seat of marble that is left is from Roman times",
+   text: "On this altar the priestess of Demeter Chamyne sat and watched the games, the only married woman who was allowed to. In 153 CE she was Regilla, who gave Olympia its fountain house.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://en.wikipedia.org/wiki/Nymphaeum_(Olympia)"]}
+- {id: krypte, name: "Tunnel to the stadium", at: [37.638931, 21.631917], turn: 254, rank: 2, evidence: standing,
+   shape: {kind: olympian, form: tunnel, width: 5.5, depth: 32, height: 4.6},
+   phases: [[200 BCE, 551, whole], [1878, now, ruin]],
+   built: "about 200 BCE, an estimate",
+   text: "Athletes and judges went from the grove to the track through this vaulted way, past the statues that cheats had paid for. Pausanias calls it the Hidden Entrance. One arch stands again.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)"]}
+- {id: hippodrome, name: "Hippodrome", at: [37.638813, 21.636200], turn: 247, rank: 1, evidence: inferred,
+   shape: {kind: olympian, form: track, width: 64, depth: 690, height: 3.2, bank: 14, banks: l, gates: true, posts: true},
+   phases: [[680 BCE, 480 BCE, early, {kind: olympian, form: track, width: 64, depth: 690, height: 1.4, bank: 9, banks: l, gates: false, posts: true}], [480 BCE, 391, whole], [391, 640, grass, {kind: olympian, form: track, width: 64, depth: 690, height: 3.2, bank: 14, banks: l, gates: false, posts: false}]],
+   built: "chariots from 680 BCE by tradition; washed away by the Alpheios in the Middle Ages",
+   text: "Chariots with four horses raced here from the 25th festival on. They waited in stalls that met in a point like the prow of a ship, with a bronze eagle and a dolphin that moved at the start. The owner won, not the driver, who was often enslaved. So Kyniska of Sparta could win in 396 and 392 BCE without being let in. The river carried the place off. In 2008 a survey found lines in the ground that may be its banks. The size here is one of several that scholars give.",
+   wiki: "Hippodrome of Olympia", also: ["https://www.theoi.com/Text/Pausanias6B.html", "https://en.wikipedia.org/wiki/Cynisca"]}
+- {id: taraxippus, name: "Taraxippus", at: [37.639559, 21.639391], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: olympian, form: ashaltar, width: 4.4, depth: 4.4, height: 1.6},
+   phases: [[600 BCE, 391, whole]],
+   built: "seen by Pausanias in the 2nd century",
+   text: "A round altar by the turn, called the Terror of Horses. When teams came by, they shied and chariots broke. Drivers prayed here first. Pausanias tells of several men who might lie under it, and he thinks that the name belongs to Poseidon of the horses. Its place is a guess.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html"}
+- {id: chamyne, name: "Sanctuary of Demeter Chamyne", at: [37.640986, 21.637772], turn: 160, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 42, depth: 16, height: 5, yards: [[0, 0, 24, 8]]},
+   phases: [[480 BCE, 391, whole], [2007, now, floor]],
+   built: "5th century BCE, an estimate",
+   text: "North of the hippodrome lay the shrine of Demeter, whose priestess watched the games. Herodes Atticus gave it new statues of marble. Diggers came on it a few years ago. The building is drawn as a plain court.",
+   wiki: "https://www.theoi.com/Text/Pausanias6B.html"}
+
+# Around the grove
+- {id: prytaneion, name: "Prytaneion", at: [37.639133, 21.629379], turn: 190, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 32.7, depth: 27.3, height: 5.5, yards: [[-9, 1, 8, 12], [9, 1, 8, 12]]},
+   phases: [[470 BCE, 391, whole], [391, 640, ruin], [1878, now, ruin]],
+   built: "about 470 BCE",
+   text: "The house of the officials of the sanctuary. On its hearth burned a fire that never went out, and its ash went onto the altar of Zeus. The winners were feasted here.",
+   wiki: "Prytaneion", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Prytaneion&object=Building", "https://en.wikipedia.org/wiki/Olympia,_Greece"]}
+- {id: bouleuterion, name: "Council house", at: [37.637361, 21.63087], turn: 75, rank: 2, evidence: excavated,
+   shape: {kind: olympian, form: council, width: 44, depth: 38, height: 8, porch: true},
+   phases: [[550 BCE, 480 BCE, whole, {kind: hall, width: 14, depth: 31, height: 7}], [480 BCE, 374 BCE, whole, {kind: olympian, form: council, width: 44, depth: 32, height: 8, porch: false}], [374 BCE, 391, whole], [391, 640, ruin], [1878, now, ruin]],
+   built: "6th and 5th century BCE; porch after 374 BCE",
+   text: "Two long halls with a round end, and between them an open room with Zeus of the Oaths, who held a thunderbolt in each hand. Before him the athletes, their fathers, brothers and trainers swore on slices of a boar that they would do nothing against the rules, and that they had trained for ten months.",
+   wiki: "de:Olympia (Griechenland)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Bouleuterion&object=Building", "https://www.theoi.com/Text/Pausanias5B.html"]}
+- {id: echo-stoa, name: "Echo Stoa", at: [37.638367, 21.631669], turn: 263, rank: 2, evidence: excavated,
+   shape: {kind: stoa, width: 97.3, depth: 11.5, height: 8.4, stone: poros},
+   phases: [[330 BCE, 268, whole], [268, 640, ruin], [1878, now, ruin]],
+   built: "begun about 350 to 330 BCE",
+   text: "A painted hall almost 100 metres long that shut the grove off from the new stadium. A word called in it came back seven times. Trumpeters and heralds had their contest nearby. Its stones went into the late wall.",
+   wiki: "Echo Stoa", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Echo+Hall+(Painted+Stoa)&object=Building", "https://www.theoi.com/Text/Pausanias5B.html"]}
+- {id: south-stoa, name: "South Stoa", at: [37.637022, 21.630853], turn: 166, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 80.6, depth: 14.1, height: 8, stone: poros},
+   phases: [[350 BCE, 640, whole], [1878, now, ruin]],
+   built: "about 350 BCE",
+   text: "The grove ended in the south with this hall, whose front looked to the river and to the road on which the processions came. In late antiquity it became one side of the fort. A porch that stood out from its middle is not drawn.",
+   wiki: "de:Olympia (Griechenland)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+South+Stoa&object=Building"]}
+- {id: southeast-building, name: "Southeast building", at: [37.637736, 21.631738], turn: 265, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 36.4, depth: 14.6, height: 6.6, stone: poros},
+   phases: [[375 BCE, 66, whole]],
+   built: "about 375 to 350 BCE",
+   text: "Four rooms behind a porch of Doric columns. What it was for is not certain: a shrine of Hestia, or rooms of the judges. The house of Nero took its place.",
+   wiki: "de:Olympia (Griechenland)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Southeast+Building&object=Building", "https://en.wikipedia.org/wiki/Villa_of_Nero"]}
+- {id: workshop, name: "Workshop of Phidias", at: [37.637777, 21.628791], turn: 88, rank: 1, evidence: standing,
+   shape: {kind: treasury, width: 14.6, depth: 32.2, height: 10.5, order: plain, stone: poros},
+   phases: [[440 BCE, 435, whole], [435, 560, whole, {kind: church, width: 14.6, depth: 32.2, height: 10, brick: true}], [560, 640, ruin, {kind: treasury, width: 14.6, depth: 32.2, height: 10.5, order: plain, stone: poros, stands: 0.6}], [1878, now, ruin, {kind: treasury, width: 14.6, depth: 32.2, height: 10.5, order: plain, stone: poros, stands: 0.45}]],
+   built: "about 440 BCE; church from the 5th century",
+   text: "Phidias made his Zeus here, in a room as large as the inner room of the temple. Diggers of the 1950s found moulds for the robe, tools and a jug with the words: I belong to Phidias. In the 5th century the village of Christians made the hall its church.",
+   wiki: "Statue of Zeus at Olympia", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)", "http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Workshop+of+Pheidias&object=Building"]}
+- {id: theokoleon, name: "Theokoleon", at: [37.638009, 21.628954], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 39, depth: 32, height: 5.5, gardens: [[0, 0, 18, 16]]},
+   phases: [[350 BCE, 267, whole, {kind: domus, width: 19, depth: 19, height: 5.5, yards: [[0, 0, 7, 7]]}], [267, 500, ruin], [1878, now, ruin]],
+   built: "about 350 BCE; larger in Roman times",
+   text: "The house of the priests, with rooms around a well. A larger house with a garden court was built onto it later.",
+   wiki: "de:Olympia (Griechenland)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Theokoleon&object=Building"]}
+- {id: heroon, name: "Heroon", at: [37.637954, 21.628649], turn: 265, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 10.7, depth: 12, height: 4.5},
+   phases: [[430 BCE, 391, whole], [1878, now, ruin]],
+   built: "about 450 BCE, or later",
+   text: "A round room inside a square building, with an altar of earth and ash under a coat of stucco. It was a shrine of a hero whose name is not known. The building may have been a bath before.",
+   wiki: "de:Olympia (Griechenland)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Heroon+(Sanctuary+of+a+Hero)&object=Building"]}
+- {id: greek-baths, name: "Greek baths and pool", at: [37.638363, 21.62815], turn: 97, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 20, depth: 37, height: 4, yards: [[0, -9, 16, 12]]},
+   phases: [[450 BCE, 100, whole], [1878, now, ruin]],
+   built: "from about 480 to 450 BCE",
+   text: "Tubs to sit in along a wall, and beside them a pool for swimming in the open, rare in Greece. They were for the athletes. The crowd had no baths until Roman times. The river took part of the pool.",
+   wiki: "Greek Baths in ancient Olympia", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Greek+Baths&object=Building"]}
+- {id: palaestra, name: "Palaestra", at: [37.638534, 21.628656], turn: 173, rank: 2, evidence: standing,
+   shape: {kind: court, width: 66.4, depth: 66.8, height: 6, porch: 12.5, ground: grass},
+   phases: [[250 BCE, 391, whole, {kind: court, width: 66.4, depth: 66.8, height: 6, porch: 12.5}], [391, 640, ruin], [1878, now, ruin]],
+   built: "3rd century BCE",
+   text: "Here wrestlers and boxers trained in an open court with halls and rooms around it. Athletes had to train for at least a month before the games, by one account in Elis, by another here. Some of its columns stand again.",
+   wiki: "Palaestra at Olympia", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Palaestra&object=Building"]}
+- {id: gymnasium, name: "Gymnasium", at: [37.639856, 21.627977], turn: 169, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 120, depth: 214, height: 6.5, porch: 11.5, ground: grass},
+   phases: [[180 BCE, 391, whole], [391, 640, ruin, {kind: stoa, width: 212, depth: 11.5, height: 6, stone: poros}]],
+   built: "2nd century BCE",
+   text: "Runners could train under a roof as long as the track of the stadium, and throwers in the open field beside it. After antiquity the Kladeos broke through its wall and carried the west side away. The west and north halls are drawn like the east one, by guess.",
+   wiki: "de:Olympia (Griechenland)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Gymnasium&object=Building", "https://en.wikipedia.org/wiki/Palaestra_at_Olympia"]}
+- {id: gymnasium-ruin, name: "East hall of the gymnasium", at: [37.63955, 21.628677], turn: 259, rank: 4, evidence: standing,
+   shape: {kind: stoa, width: 122, depth: 11.5, height: 6.4, stone: poros},
+   phases: [[1878, now, ruin]],
+   built: "2nd century BCE; dug out from the 1870s on",
+   text: "What the river left of the gymnasium: the feet of the columns of its east hall. The road to the village covers its north end.",
+   wiki: "de:Olympia (Griechenland)", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Gymnasium&object=Building"]}
+- {id: leonidaion, name: "Leonidaion", at: [37.637047, 21.629196], turn: 160, rank: 2, evidence: excavated,
+   shape: {kind: olympian, form: guesthouse, width: 74.8, depth: 81.1, height: 9},
+   phases: [[330 BCE, 120, whole], [120, 280, whole, {kind: olympian, form: guesthouse, width: 74.8, depth: 81.1, height: 9, pool: true}], [280, 640, ruin, {kind: olympian, form: guesthouse, width: 74.8, depth: 81.1, height: 9, pool: true}], [1887, now, ruin, {kind: olympian, form: guesthouse, width: 74.8, depth: 81.1, height: 9, pool: true}]],
+   built: "about 330 BCE; a garden with water from the 2nd century; the year in which it fell is an estimate",
+   text: "The largest building of Olympia, given by a man called Leonidas of Naxos, who drew the plan too. Guests of rank stayed here. In the time of Pausanias the Roman governors did. A walk of 138 Ionic columns ran around the outside. Romans dug a pool with an island into the court.",
+   wiki: "Leonidaion", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Leonidaion&object=Building", "https://de.wikipedia.org/wiki/Olympia_(Griechenland)"]}
+- {id: nero-house, name: "House of Nero", at: [37.637766, 21.632016], turn: 265, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 44, depth: 46, height: 6, gardens: [[-6, 0, 20, 26]]},
+   phases: [[66, 260, whole], [260, 640, ruin], [1878, now, ruin]],
+   built: "65 to 67 CE; baths from the 3rd century",
+   text: "Nero had the games moved to 67 CE so that he could take part. He raced with ten horses, fell off and was crowned all the same. A pipe of lead with his name came to light in this villa, for which the older house beside the grove had to go. After his death his crowns were struck from the lists.",
+   wiki: "Villa of Nero", also: ["http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+House+of+Nero&object=Building", "https://en.wikipedia.org/wiki/Ancient_Olympic_Games"]}
+- {id: octagon, name: "Octagon of the baths", at: [37.637733, 21.632474], turn: 84, rank: 4, evidence: excavated,
+   shape: {kind: octagon, diameter: 14, height: 9},
+   phases: [[240, 520, whole], [1878, now, ruin]],
+   built: "3rd century",
+   text: "The hot room of the baths that took the place of the house of Nero, eight-sided under a vault.",
+   wiki: "Villa of Nero"}
+- {id: nymphaeum, name: "Nymphaeum of Herodes Atticus", at: [37.638985, 21.630332], turn: 175, rank: 1, evidence: standing,
+   shape: {kind: olympian, form: nymphaeum, width: 33, depth: 18, height: 13},
+   phases: [[153, 480, whole], [480, 640, ruin], [1878, now, ruin]],
+   built: "about 153 to 160 CE",
+   text: "For almost a thousand years the crowds had thirsted in the August heat. Then Regilla, priestess of Demeter, and her husband Herodes Atticus, one of the richest men of the empire, brought water from springs in the hills, kilometres away. The statues stood in two rows: the family of the emperor below or beside their own. The philosopher Peregrinus called it a thing for the soft, and the crowd almost stoned him. He drank of it too.",
+   wiki: "Nymphaeum (Olympia)", also: ["https://en.wikipedia.org/wiki/Peregrinus_Proteus", "https://en.wikipedia.org/wiki/Ancient_Olympic_Games"]}
+- {id: kladeos-baths, name: "Baths by the Kladeos", at: [37.638041, 21.627977], turn: 256, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 20.6, depth: 23.8, height: 6},
+   phases: [[100, 480, whole], [1878, now, ruin]],
+   built: "about 100 CE",
+   text: "Baths that the Romans built on the foundations of the old Greek ones.",
+   wiki: "fr:Olympie", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)"]}
+- {id: hostels, name: "Roman guest houses", at: [37.637632, 21.628124], turn: 167, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 37.7, depth: 44, height: 6, yards: [[-8, 0, 10, 14], [9, 0, 8, 12]]},
+   phases: [[170, 400, whole], [1878, now, ruin]],
+   built: "2nd century, an estimate",
+   text: "Rooms for visitors around two courts, close to the baths and the river.",
+   wiki: "de:Olympia (Griechenland)"}
+- {id: kronion-baths, name: "Baths of Kronion", at: [37.639508, 21.629205], turn: 170, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 27, depth: 30.7, height: 6, yards: [[0, 2, 11, 11]]},
+   phases: [[100 BCE, 150, whole, {kind: domus, width: 27, depth: 30.7, height: 6, yards: [[0, 2, 15, 15]]}], [150, 500, whole], [1878, now, ruin]],
+   built: "2nd century BCE; rebuilt in Roman times",
+   text: "Baths at the foot of the hill of Kronos, also called the northern baths.",
+   wiki: "fr:Olympie", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)"]}
+- {id: south-baths, name: "South baths", at: [37.637255, 21.630051], turn: 166, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 44, depth: 34, height: 6, yards: [[0, 0, 14, 10]]},
+   phases: [[200, 480, whole], [1955, now, ruin]],
+   built: "about 200 CE, an estimate",
+   text: "Late baths between the guest house and the council house. Restorers finished their work on them in the spring of 2026.",
+   wiki: "fr:Olympie"}
+- {id: southwest-building, name: "Club house of the athletes", at: [37.636195, 21.628828], turn: 159, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 36, depth: 36.8, height: 7, gardens: [[0, 3, 17, 17]]},
+   phases: [[80, 480, whole], [1994, now, ruin]],
+   built: "1st century CE, begun under Nero by one view",
+   text: "A house of the guild of athletes. In 1994 a bronze plate with the names of winners of four centuries came to light here. The last are two brothers from Athens, in 381 and 385.",
+   wiki: "Ancient Olympic Games", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)", "https://en.wikipedia.org/wiki/Aurelios_Zopyros"]}
+
+# The crowd
+- {id: camp, name: "Camp of the visitors", at: [37.635503, 21.629363], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.9},
+   phases: [[776 BCE, 576 BCE, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.05}, 4], [576 BCE, 472 BCE, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.35}, 4], [472 BCE, 80 BCE, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 1}, 4], [80 BCE, 76 BCE, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.12}, 4], [76 BCE, 65, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.7}, 4], [67, 68, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.8}, 4], [69, 261, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 1}, 4], [261, 389, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.35}, 4], [389, 394, whole, {kind: olympian, form: camp, width: 3, depth: 3, height: 3, share: 0.12}, 4]],
+   built: "every fourth summer, by tradition from 776 BCE to 393 CE",
+   text: "Nobody lived here. But every fourth August tens of thousands came, for five days of games. Rich and poor slept in tents or under boughs, among traders, singers and horses. They had heat, flies, noise and too little water, and people fell ill. Heralds had called a truce for the roads. Married women had to stay on the far side of the Alpheios. The enslaved could not compete, and by one account not even watch, though many must have worked in the camp. This camp shows only in years of games. Where the tents stood and how many is a guess.",
+   wiki: "Ancient Olympic Games", also: ["https://en.wikipedia.org/wiki/Olympic_Truce", "https://de.wikipedia.org/wiki/Olympische_Spiele_der_Antike", "https://www.theoi.com/Text/Pausanias5A.html"]}
+
+# After the games
+- {id: late-fort, name: "Late fort", at: [37.637302, 21.630975], turn: 350, rank: 3, evidence: excavated,
+   shape: {kind: tower, side: 6, height: 8, stone: true},
+   phases: [[268, 640, whole]],
+   built: "267 or 268, or later",
+   text: "When the Heruli raided Greece in 267, people pulled down halls and treasuries and piled the stones into a wall between the temple of Zeus and the South Stoa. Most scholars think that the raiders never came here, though some books say so. Others date the wall to the 5th century. The diggers of the 1870s took it apart and found half of Olympia in it. This tower stands for its gate, by guess.",
+   wiki: "Heruli", also: ["https://de.wikipedia.org/wiki/Olympia_(Griechenland)", "http://www.perseus.tufts.edu/hopper/artifact?name=Olympia%2C+Metroon&object=Building"]}
+
+# Olympia dug out
+- {id: dig-house, name: "House of the German diggers", osm: w200795848, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 6.4, colour: white, roof: {kind: hipped, pitch: 22, colour: tiles}},
+   phases: [[1875, now, whole]],
+   built: "1875, an estimate",
+   text: "On the hill of Drouva stands the house of the German dig. Up to 450 Greek workers did the digging, with picks, carts and rails. By the treaty of 1874 nearly all finds stayed in Greece, which was new. The shape of the house is a guess.",
+   wiki: "de:Olympia (Griechenland)", also: ["https://en.wikipedia.org/wiki/Ernst_Curtius"]}
+- {id: old-museum, name: "Old museum", osm: w932223975, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 8.5, colour: sand, roof: {kind: hipped, pitch: 22, colour: tiles}},
+   phases: [[1885, now, whole]],
+   built: "1883 to 1888",
+   text: "The first museum of Greece outside Athens, on a hill above the Kladeos. The banker Andreas Syngros paid for it, and the German architects Adler and Doerpfeld drew it like a temple. An earthquake broke it in 1954. Since 2004 it tells the story of the ancient games. In February 2012 robbers tied up the guard and took dozens of pieces, which the police found that November.",
+   wiki: "de:Museum der Geschichte der antiken Olympischen Spiele", also: ["https://en.wikipedia.org/wiki/Archaeological_Museum_of_Olympia"]}
+- {id: spap-hotel, name: "Railway hotel", osm: w932223976, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: ochre, roof: {kind: hipped, pitch: 20, colour: tiles}},
+   phases: [[1895, now, whole]],
+   built: "about 1890 to 1900, an estimate",
+   text: "The old hotel of the railway company SPAP, for the first travellers who came by train. It is a hall for meetings and shows now.",
+   wiki: "https://www.openstreetmap.org/way/932223976"}
+- {id: station, name: "Railway station", osm: w200783871, turn: 70, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 6.5, colour: yellow, roof: {kind: hipped, pitch: 24, colour: tiles}},
+   phases: [[1891, now, whole]],
+   built: "1891",
+   text: "The narrow rails from Pyrgos and the port of Katakolo reached Olympia in 1891, and scholars and travellers with them. The architect Ernst Ziller drew the station. Today the trains carry people from cruise ships.",
+   wiki: "Olympia railway station", also: ["https://de.wikipedia.org/wiki/Archea_Olymbia"]}
+- {id: museum, name: "Archaeological museum", osm: r1980861, turn: 225, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: flat},
+   phases: [[1975, now, whole]],
+   built: "1966 to 1975; open in full since 1982",
+   text: "Patroklos Karantinos drew it. In its great hall are the gables of the temple of Zeus. The Victory of Paionios, the Hermes of Praxiteles, the jug of Phidias and the marble bull of Regilla are here, with one of the largest collections of old bronzes anywhere. In 2007 the fire came within a few steps of it.",
+   wiki: "Archaeological Museum of Olympia", also: ["https://de.wikipedia.org/wiki/Arch\u00e4ologisches_Museum_Olympia"]}
+- {id: coubertin, name: "Stele of Coubertin", at: [37.640539, 21.637086], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 4, base: false},
+   phases: [[1938, now, whole]],
+   built: "1937 to 1938",
+   text: "Pierre de Coubertin, who began the modern Olympic Games, had his heart buried at Olympia. It lies in this stone, before which each new flame stops first. He did not want women to compete. The place on this map is right to some hundred metres.",
+   wiki: "Pierre de Coubertin", also: ["https://en.wikipedia.org/wiki/Olympia,_Greece"]}
+- {id: academy, name: "International Olympic Academy", osm: w122081461, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: tiles},
+   phases: [[1967, now, whole]],
+   built: "founded in 1961; the buildings later, year estimated",
+   text: "Students, teachers and athletes from many countries meet here each summer to talk about the ideas behind the Games. Carl Diem, who had run the Games of Berlin in 1936, and Ioannis Ketseas had the idea.",
+   wiki: "International Olympic Academy"}

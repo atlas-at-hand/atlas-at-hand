@@ -1652,6 +1652,18 @@ The capital of the Attalid kings on its rock above the Kaikos, today's Bergama, 
 - **Known flaws:** the ground does not change with time but for that valley, so the hollows of the theatres are there before them. The rivers are drawn 20 metres wide and more, so that they show. The temple of Augustus and Roma is missing, because its place is not known.
 - **Size:** 8 MB on disk for all dates. Deriving takes 3 to 4 minutes with other cities being built beside it.
 
+## The city of Olympia (2026-12-30)
+
+The holy place in the valley of the Alpheios, from a mound of the Bronze Age to today's village in 40 stages: houses with round ends, the altar of ash, 776 BCE and what the wells say instead, the temple of Hera, the treasuries, the temple of Zeus and its statue, the races of girls for Hera, who was shut out, the battle in the grove of 364 BCE, the Philippeion, the guest house, Sulla, Herod's money, Nero, the fountain of Regilla, the late wall, the last names, the church in the workshop, the earthquakes, the mud, the French and the German dig, the railway, the torch of 1936, the war, the stadium of 1961, the shot put of 2004 and the fires of 2007.
+
+- **What is known:** 72 landmarks. The ruins stand where OpenStreetMap's mappers drew them, and their sizes are published ones where the sources give them. Today's 15,831 houses are Overture's outlines.
+- **The ground:** `derivations/olympia/relief.py` makes three: the floor of antiquity, the mud of 640 to 1878, and today's with the hollow of the dig. `ground_before` in the index can be a list for that. The Alpheios has three beds.
+- **The camp:** a phase of a landmark can show in every so many years only (`every`). The tents stand in the years of games, up to 2,166 of them, and the place is empty in the three years between.
+- **What is estimated:** the altar of Zeus, the hippodrome, the first two stadiums, the fields and the number of the tents, the levels of the old floor, the depth and the years of the mud, the old beds of both rivers, most heights, every house before about 1975 and every tree.
+- **Known flaws:** the mud comes in one year, though the floods took centuries. The Kladeos always holds water. The burned hills of 2007 lose their trees, but the ground there is not black. For six years the temple of Zeus is drawn without its ceiling, to show the statue, and its stage says so.
+- **Speed:** on the build machine 60 frames a second in a large sharp window in 396 BCE with all tents (3.8 ms a frame, 4.3 million triangles). It has not been measured on a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes about two minutes with other work running beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
