@@ -2,7 +2,7 @@ id: peasants-revolt
 name: Peasants’ Revolt
 start: "1381-05-30"
 end: "1381-07-15"
-tier: C
+tier: B
 summary: A rising in England in the summer of 1381, set off by the third poll tax in four years, raised to pay for the war with France. Rebels from Essex and Kent, led by Wat Tyler and inspired by the preacher John Ball, entered London on 13 June, burned John of Gaunt’s Savoy Palace and killed the Archbishop of Canterbury and the Treasurer. The fourteen-year-old Richard II met the rebels at Mile End and at Smithfield, where Tyler was killed on 15 June. The king’s promises to end serfdom were revoked, and the revolt, which had spread to East Anglia and beyond, was put down.
 countries: [gb]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Rebels
     polities: []
     ink: orange
+    moves: Rebel moves
+    success: Rebel success
   - id: crown
     name: Richard II’s government
     polities: [england]
     ink: red
+    moves: Government moves
+    success: Government success
 notes:
   - Also called Wat Tyler’s Rebellion or the Great Rising. John Ball was executed at St Albans on 15 July 1381.
 sources:
@@ -23,3 +27,134 @@ sources:
     url: https://www.britannica.com/event/Peasants-Revolt
   - title: Wat Tyler (Wikipedia)
     url: https://en.wikipedia.org/wiki/Wat_Tyler
+  - title: Battle of North Walsham (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_North_Walsham
+steps:
+  - title: The march on London
+    date: 30 May – 15 June 1381
+    when: "1381-05-30"
+    borders: "1381-06-13"
+    view:
+      center: [0.5, 51.45]
+      size: [170, 120]
+    body:
+      - England had asked everyone over 15 for twelve pence, rich or poor, and many villages had hidden people from the list. On 1 June the men of Fobbing told John Bampton at Brentwood that they had paid and would pay no more. He tried to arrest their spokesman, and was driven out. Within days bands in Essex and Kent opened prisons and burned the court rolls that said who was a serf. They were mostly villagers who held some land, with bailiffs, craftsmen and women among them.
+      - Wat Tyler led the Kentish rebels to Canterbury and then to Blackheath, where John Ball preached. On 13 June Londoners let them in. They burned the Savoy Palace. The next day Richard II promised the Essex rebels at Mile End that serfdom would end. Others went into the Tower and beheaded the archbishop and the treasurer. Crowds hunted Flemish weavers, and forty bodies lay in one ward. On 15 June, at Smithfield, the mayor’s party killed Tyler in front of the king.
+    facts:
+      - [Third poll tax, "12 pence a head, three times the rate of 1377"]
+      - [Flemings killed in London, "at least 75, in two places that were counted"]
+    markers:
+      - kind: event
+        side: reb
+        name: Brentwood
+        date: 1 June 1381
+        text: Villagers from Fobbing, Corringham and Stanford drove the king’s commissioner away. The first deaths followed.
+        lonlat: [0.305, 51.62]
+        lp: t
+      - kind: taken
+        side: reb
+        name: Rochester Castle
+        date: 6 June 1381
+        text: Given up without a fight. The rebels freed Robert Belling, whom a knight had claimed as his serf.
+        lonlat: [0.501, 51.39]
+        lp: r
+      - kind: event
+        side: reb
+        name: Canterbury
+        date: 10 June 1381
+        text: The rebels declared the archbishop deposed and made his monks swear loyalty. Suspected enemies were dragged from their houses and killed.
+        lonlat: [1.083, 51.28]
+        lp: b
+      - kind: taken
+        side: reb
+        name: London
+        date: 13–15 June 1381
+        text: Held for three days. Many Londoners joined them.
+        lonlat: [-0.09, 51.513]
+        lp: l
+    arrows:
+      - side: reb
+        label: Wat Tyler
+        phase: 1
+        via: [[0.52, 51.28], [0.75, 51.31], [1.02, 51.29]]
+      - side: reb
+        phase: 2
+        via: [[1.0, 51.33], [0.7, 51.38], [0.35, 51.43], [0.05, 51.465]]
+      - side: reb
+        label: Essex rebels
+        phase: 2
+        via: [[0.45, 51.73], [0.25, 51.62], [0.0, 51.535]]
+  - title: The bishop in armour
+    date: 12 June – 26 June 1381
+    when: "1381-06-12"
+    borders: "1381-06-20"
+    body:
+      - The revolt had reached East Anglia before Tyler died. At Bury St Edmunds, where the abbey owned the town, a band under the priest John Wrawe killed the prior and the chief justice. In Cambridge the townspeople burned the university’s library and archives, and Margery Starre led the dance around the fire. St Albans forced its abbot to sign away his rights. At Norwich the dyer Geoffrey Litster held court like a king, with captured knights to wait on him.
+      - Henry Despenser, bishop of Norwich, was at Stamford with a small armed following when he heard. He rode home through Peterborough, Huntingdon, Ely and Cambridge, putting down each town in turn, and gentry who had been in hiding joined him. On 25 or 26 June he met Litster’s men on the heath at North Walsham. One chronicler tells of a hard fight, another says that most gave up without one.
+    facts:
+      - [Last battle, "North Walsham, 25 or 26 June 1381"]
+      - [Farther off, "riots in York, Scarborough, Beverley and Bridgwater"]
+    markers:
+      - kind: taken
+        side: reb
+        name: Bury St Edmunds
+        date: 13–15 June 1381
+        text: The prior and the chief justice, Sir John Cavendish, were killed on the run nearby.
+        lonlat: [0.715, 52.245]
+        lp: r
+      - kind: event
+        side: reb
+        name: Cambridge
+        date: 15 June 1381
+        text: “Away with the learning of clerks, away with it!” the dancers cried.
+        lonlat: [0.12, 52.205]
+        lp: l
+      - kind: event
+        side: reb
+        name: St Albans
+        date: 14–16 June 1381
+        text: Townspeople under William Grindecobbe burned the abbey’s records and made the abbot sign a new charter.
+        lonlat: [-0.34, 51.75]
+        lp: b
+      - kind: taken
+        side: reb
+        name: Norwich
+        date: 17 June 1381
+        text: Sir Robert Salle came out to talk and was killed. The town then opened its gates.
+        lonlat: [1.295, 52.63]
+        lp: r
+      - kind: battle
+        side: crown
+        name: North Walsham
+        date: 25 or 26 June 1381
+        text: Litster was caught after the fight. The bishop had him executed without the king’s leave.
+        lonlat: [1.385, 52.82]
+        lp: l
+    arrows:
+      - side: reb
+        label: Wrawe
+        phase: 1
+        via: [[0.73, 52.05], [0.76, 52.14], [0.73, 52.22]]
+      - side: crown
+        label: Despenser
+        phase: 2
+        via: [[-0.48, 52.65], [-0.24, 52.57], [-0.18, 52.34], [0.24, 52.4], [0.14, 52.23]]
+        label_at: [-0.55, 52.75]
+      - side: crown
+        phase: 3
+        via: [[0.2, 52.24], [0.75, 52.42], [1.25, 52.6], [1.36, 52.79]]
+    areas:
+      - style: contested
+        side: reb
+        label: Counties in revolt, June 1381 (approximate)
+        polygons: [[[0.95, 51.3], [1.35, 51.35], [1.3, 51.15], [0.9, 51.1], [0.5, 51.15], [0.2, 51.25], [-0.15, 51.4], [-0.45, 51.7], [-0.4, 51.85], [0.0, 52.1], [-0.05, 52.35], [0.2, 52.5], [0.4, 52.75], [0.9, 52.93], [1.35, 52.9], [1.7, 52.65], [1.65, 52.3], [1.3, 51.98], [0.95, 51.8], [0.75, 51.57], [0.4, 51.48], [0.7, 51.42]]]
+outcome:
+  title: “Rustics you were, and rustics you are still”
+  body:
+    - "The government won. Richard took back the letters of freedom on 2 July, and a chronicler has him tell the men of Essex: “Rustics you were, and rustics you are still.” Judges went from county to county with about 4,000 soldiers behind them. By November at least 1,500 rebels had been executed or killed in fighting. No woman is known to have been executed. Pardons came at the end of the year."
+    - Serfdom was not abolished. It faded over the next century for economic reasons. But Parliament dropped the poll tax. Every chronicle of the revolt was written by people who condemned it, so we have the rebels’ demands and few of their own words.
+  facts:
+    - [Result, "Government victory; the king’s promises revoked"]
+    - [Land, "None changed hands"]
+    - [Rebels dead, "at least 1,500 by November 1381"]
+    - [Poll tax, "dropped; Parliament made no new attempt"]

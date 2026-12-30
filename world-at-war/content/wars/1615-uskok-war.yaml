@@ -2,7 +2,7 @@ id: uskok-war
 name: Uskok War
 start: "1615-12"
 end: "1617-11"
-tier: C
+tier: B
 summary: A war between Venice and Archduke Ferdinand of Inner Austria, also called the War of Gradisca, fought mainly around Gradisca and Gorizia on the Isonzo. Its cause was the Uskoks of Senj, refugees from the Ottoman advance who served the Habsburgs as frontier troops and, often unpaid, raided Ottoman and Venetian shipping in the Adriatic. After Uskok raids on Venetian territory in late 1615, Venice besieged the Habsburg fortress of Gradisca in 1616 and again in 1617, without taking it; the young Albrecht von Wallenstein helped to relieve it. Venice hired some 4,000 Dutch soldiers and English volunteers, while Spain, Ferdinand’s ally, sent money, and the Duke of Osuna, viceroy of Naples, sent his ships into the Adriatic, where his fleet fought the Venetians off Ragusa in November 1617. The Peace of Madrid of September 1617 restored the conquests; many Uskoks were executed or driven from Senj, and a permanent imperial garrison was placed in the town.
 countries: [it, si, hr, at]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Venice
     polities: [venice]
     ink: teal
+    moves: Venetian moves
+    success: Venetian success
   - id: aus
     name: Archduke Ferdinand and the Uskoks
     polities: [habsburg]
     ink: red
+    moves: Habsburg and Uskok moves
+    success: Habsburg and Uskok success
 notes:
   - Dates are Gregorian. A truce on the Isonzo front was agreed on 6 November 1617, and fighting at sea went on into that month.
   - The war ran alongside the War of the Montferrat Succession and was settled by the same treaties. Ferdinand, soon to be emperor, made peace partly to be free for the troubles in Bohemia that began the Thirty Years’ War.
@@ -24,3 +28,101 @@ sources:
     url: https://en.wikipedia.org/wiki/Uskoks
   - title: Treaty of Madrid (1617) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Madrid_(1617)
+  - title: Uskokenkrieg (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Uskokenkrieg
+  - title: Wallenstein (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Wallenstein
+steps:
+  - title: The first siege of Gradisca
+    date: December 1615 – 1616
+    when: "1615-12"
+    borders: "1616-02-24"
+    countries: [it, si, hr, at]
+    body:
+      - The Uskoks were refugees from the Ottoman advance, settled at Senj to guard the Habsburg border and often not paid for it. They lived by robbing ships, Ottoman and Venetian. By 1615 the escorts and watchtowers against them cost Venice 360,000 thalers a year. Archduke Ferdinand of Inner Austria, their lord, would not call them to order, and in December Venice went to war with him.
+      - The war was fought far from the pirates, over the hills and villages on the Isonzo. On 24 February 1616 a Venetian army came before Gradisca, a fortress that Venice itself had built and later lost. The siege guns and the attacks failed, and after 29 days the Venetians drew back. Both sides stayed where they were, facing each other across the river country.
+    facts:
+      - [Cost to Venice of guarding its ships, "360,000 thalers a year by 1615"]
+      - [First siege of Gradisca, "29 days from 24 February 1616"]
+    markers:
+      - kind: event
+        side: aus
+        name: Senj
+        date: to 1617
+        text: The home port of the Uskoks. They rowed small fast boats and hid among the islands.
+        lonlat: [14.905, 44.99]
+      - kind: siege
+        side: aus
+        name: Gradisca
+        date: February – March 1616
+        text: The fortress on the Isonzo held out against the first Venetian siege.
+        lonlat: [13.502, 45.891]
+        lp: l
+      - kind: held
+        side: aus
+        name: Gorizia
+        date: 1616–1617
+        text: The archduke’s commanders held the hills behind the river from here.
+        lonlat: [13.622, 45.944]
+        lp: r
+    arrows:
+      - side: ven
+        label: Venetian army
+        via: [[13.05, 45.85], [13.31, 45.9], [13.48, 45.9]]
+  - title: Wallenstein’s wagons
+    date: "1617"
+    when: "1617-07-13"
+    borders: "1617-07-13"
+    countries: [it, si, hr, at, es]
+    commanders: [wallenstein]
+    body:
+      - In February 1617 Ferdinand asked for help. Albrecht von Wallenstein, a rich young colonel from Moravia, answered at once. He hired 180 cuirassiers and 80 musketeers at his own cost and led them some 700 km by Graz to the Isonzo. Meanwhile 3,000 to 4,000 men from the Dutch Republic had landed for Venice, which now had 20,000 soldiers there. They took the heights above the river at the start of June, but disease then halved the Dutch.
+      - Gradisca was starving. On 13 July Wallenstein’s horsemen fought a long train of wagons with food through to the fortress and brought the sick and wounded out. Another attack followed on 22 September. By then the diplomats had nearly finished. In the Treaty of Madrid of 26 September Venice agreed to leave the land it had occupied, and Ferdinand to remove the Uskoks from the coast and put regular soldiers in Senj. The fighting on the Isonzo stopped in November. At sea it went on, because the Spanish viceroy of Naples, the Duke of Osuna, ignored the peace.
+    facts:
+      - [Wallenstein’s company, "180 cuirassiers and 80 musketeers"]
+      - [Venetian army, "about 20,000 men, up to 4,000 of them Dutch"]
+      - [Treaty of Madrid, "26 September 1617"]
+    markers:
+      - kind: siege
+        side: aus
+        name: Gradisca
+        date: June – November 1617
+        text: The second siege was a blockade. Supplies brought in by Wallenstein in July let the garrison hold on.
+        lonlat: [13.502, 45.891]
+        lp: l
+      - kind: event
+        side: ven
+        name: Monfalcone
+        date: May 1617
+        text: Count John Ernest of Nassau-Siegen landed here with the Dutch soldiers.
+        lonlat: [13.533, 45.805]
+        lp: b
+      - kind: naval
+        name: Battle of Ragusa
+        date: November 1617
+        text: Osuna’s ships from Naples fought the Venetian fleet off the coast of Dalmatia after the peace had been signed.
+        lonlat: [17.3, 42.6]
+      - kind: event
+        side: ven
+        name: Senj
+        date: 1617–1618
+        text: The Uskoks were moved inland, their boats destroyed and a regular garrison put in.
+        lonlat: [14.905, 44.99]
+    arrows:
+      - side: aus
+        label: Wallenstein
+        phase: 2
+        via: [[15.44, 47.07], [15.64, 46.55], [15.26, 46.23], [14.51, 46.05], [13.75, 45.92]]
+      - side: ven
+        label: Dutch soldiers
+        phase: 1
+        via: [[13.2, 45.3], [13.45, 45.6], [13.52, 45.78]]
+outcome:
+  title: The land unchanged, the Uskoks gone
+  body:
+    - "No border moved. Venice gave back what it held on the Isonzo and got what it had asked for before the war, an end to the raids from Senj. An agreement of 1618 sent the Uskoks and their families away from the coast to the hills of the interior. Venice discharged its Dutch and English soldiers."
+    - "Ferdinand kept Gradisca and had his hands free. The help Spain gave him was part of a bargain that also cleared his way to the imperial crown. Within a year he had a revolt in Bohemia to deal with, and he remembered the colonel who had come to Gradisca."
+  facts:
+    - [Result, "The borders as before; the Uskoks removed from the coast"]
+    - [Venice gave back, "The villages and heights it had taken around Gradisca and Gorizia"]
+    - [Treaty, "Madrid, 26 September 1617"]

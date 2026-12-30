@@ -2,7 +2,7 @@ id: second-war-of-scottish-independence
 name: Second War of Scottish Independence
 start: "1332-08-06"
 end: "1357-10-03"
-tier: C
+tier: A
 summary: The war that followed the death of Robert I, when Edward Balliol, son of King John, and the “Disinherited” nobles invaded Scotland in 1332 with English backing and routed the regent’s army at Dupplin Moor. Edward III joined in and won at Halidon Hill in 1333, and Balliol ceded much of southern Scotland to him, but supporters of the young David II, who was sent to safety in France, won back most of the kingdom by 1341. David was captured at Neville’s Cross in 1346 and released by the Treaty of Berwick in 1357 for a ransom of 100,000 marks.
 countries: [gb]
 sides:
@@ -10,12 +10,17 @@ sides:
     name: David II’s Scotland
     polities: [scotland]
     ink: navy
+    moves: Scottish moves
+    success: Scottish success
   - id: eng
     name: Edward Balliol and England
     polities: [england]
     ink: red
+    moves: English and Balliol’s moves
+    success: English and Balliol’s success
 notes:
   - The war became bound up with the Hundred Years’ War, as France backed David II and the Scots invaded England in 1346 to help Philip VI. Balliol gave up his claim to the Scottish crown to Edward III in 1356, the year of the English raid on Lothian remembered as the Burnt Candlemas. Berwick stayed in English hands.
+  - Dates are Julian, with years beginning on 1 January. The chronicles give Scottish armies of tens of thousands, which is not possible. No good figures exist.
 sources:
   - title: Second War of Scottish Independence (Wikipedia)
     url: https://en.wikipedia.org/wiki/Second_War_of_Scottish_Independence
@@ -25,3 +30,374 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Halidon_Hill
   - title: Treaty of Berwick (1357) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Berwick_(1357)
+  - title: Siege of Berwick (1333) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Berwick_(1333)
+  - title: Battle of Culblean (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Culblean
+  - title: Siege of Dunbar (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Dunbar
+  - title: Battle of Neville’s Cross (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Neville%27s_Cross
+  - title: Burnt Candlemas (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Burnt_Candlemas
+  - title: "Sir Thomas Gray, Scalacronica, tr. Herbert Maxwell, 1907 (Internet Archive)"
+    url: https://archive.org/details/scalacronicareig01grayuoft
+  - title: "The Chronicle of Lanercost, tr. Herbert Maxwell, 1913 (Internet Archive)"
+    url: https://archive.org/details/chronicleoflaner00maxwuoft
+steps:
+  - title: Dupplin Moor and Annan
+    date: August–December 1332
+    when: "1332-08-06"
+    borders: "1332-12-16"
+    countries: [gb]
+    body:
+      - The peace of 1328 had given Scotland its independence, but it left out the “Disinherited”, lords who had lost their Scottish lands for siding with England. After Robert I died, leaving a son of five, they gathered round Edward Balliol, whose father had once been king. On 6 August 1332 they landed in Fife with about 2,000 men. Edward III had forbidden them to cross the border by land, and he looked away when they went by sea.
+      - The regent, the Earl of Mar, met them near Perth with a much larger army. In the night to 11 August Balliol’s men forded the river Earn. At Dupplin Moor the Scots charged in a crowd against spearmen on foot, with archers on both sides. Many were crushed or suffocated in the press. Mar was killed with much of the nobility, and in September Balliol was crowned at Scone.
+      - Few in Scotland followed him. On 16 December supporters of the child king David II surprised him at Annan at night. He fled to England on a horse without a saddle, half dressed, and asked Edward III for help.
+    facts:
+      - [Battle of Dupplin Moor, "11 August 1332, victory for Balliol"]
+      - [Balliol crowned, "24 September 1332, Scone"]
+      - [Attack at Annan, "16 December 1332, Balliol driven out"]
+    markers:
+      - kind: battle
+        side: eng
+        name: Battle of Dupplin Moor
+        date: 11 August 1332
+        text: The way of fighting used here, men-at-arms on foot with archers on the wings, was Edward III’s own at Halidon Hill and Crécy.
+        lonlat: [-3.545, 56.357]
+        lp: l
+      - kind: event
+        side: eng
+        name: Scone
+        date: 24 September 1332
+        text: Balliol was crowned where Scottish kings were made.
+        lonlat: [-3.438, 56.423]
+        lp: t
+      - kind: battle
+        side: sco
+        name: Annan
+        date: 16 December 1332
+        text: Archibald Douglas and John Randolph attacked before dawn and killed Balliol’s brother Henry.
+        lonlat: [-3.26, 54.987]
+    arrows:
+      - side: eng
+        label: Balliol
+        phase: 1
+        via: [[-0.2, 53.65], [-0.8, 55.0], [-1.7, 56.0], [-3.1, 56.05]]
+      - side: eng
+        phase: 2
+        via: [[-3.2, 56.08], [-3.45, 56.15], [-3.52, 56.33]]
+      - side: sco
+        label: Archibald Douglas
+        phase: 3
+        via: [[-3.45, 55.33], [-3.38, 55.15], [-3.28, 55.01]]
+  - title: Berwick and Halidon Hill
+    date: March–July 1333
+    when: "1333-05-09"
+    borders: "1333-07-20"
+    countries: [gb]
+    commanders: [edward-iii]
+    body:
+      - Edward III now said openly that the peace of 1328 had been made when he was a child and did not bind him. Balliol laid siege to Berwick, then Scotland’s richest port, in March 1333, and Edward joined him on 9 May. Stone-throwing machines wrecked houses and churches, and much of the town burned.
+      - The townspeople agreed to give up the town unless help came by a set day, and gave the children of leading men as hostages. When the English judged the day to be past, Edward had Thomas Seton, a son of the town’s governor, hanged before the walls where his parents could see it, and said that two more would die each day. A new agreement was made. The Scots had until 20 July to win a battle or to get 200 men into the town.
+      - So Archibald Douglas, the regent, had to attack uphill. On 19 July his men waded through a bog and climbed Halidon Hill under a rain of arrows, and the English on the top drove them back and hunted them for miles. Douglas and five earls were killed with thousands of others. The English chronicles count seven to fourteen of their own dead. Next day Edward had some 100 prisoners beheaded, and Berwick surrendered.
+    facts:
+      - [Battle of Halidon Hill, "19 July 1333, English victory"]
+      - [Berwick surrendered, 20 July 1333]
+      - [Killed at Halidon Hill, "thousands of Scots; 7 to 14 English, by their own chronicles"]
+    markers:
+      - kind: siege
+        side: eng
+        name: Berwick
+        date: March–July 1333
+        text: The town changed hands more than a dozen times in the wars between the two kingdoms.
+        lonlat: [-2.002, 55.769]
+        lp: r
+      - kind: battle
+        side: eng
+        name: Battle of Halidon Hill
+        date: 19 July 1333
+        text: The hill lies three kilometres from the town, on the road that the Scots had to take.
+        lonlat: [-2.045, 55.79]
+        lp: l
+      - kind: event
+        side: sco
+        name: Bamburgh
+        date: July 1333
+        text: The Scots besieged Queen Philippa in the castle here to draw Edward away from Berwick. He knew that it could hold out, and stayed.
+        lonlat: [-1.71, 55.609]
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[-1.62, 54.98], [-1.72, 55.4], [-1.98, 55.74]]
+      - side: sco
+        label: Archibald Douglas
+        phase: 2
+        via: [[-2.2, 55.72], [-1.98, 55.62], [-1.75, 55.6]]
+      - side: sco
+        phase: 3
+        via: [[-1.8, 55.57], [-2.2, 55.65], [-2.25, 55.79], [-2.07, 55.79]]
+  - title: Half a kingdom given away
+    date: 1334–1335
+    when: "1334-06-19"
+    borders: "1335-09-01"
+    countries: [gb]
+    commanders: [edward-iii]
+    body:
+      - David II, ten years old, was taken to France in May 1334 and lived in Château Gaillard as a guest of Philip VI. On 19 June Balliol knelt before Edward at Newcastle and did homage for Scotland. He had already signed away the south-east, from the border to beyond Edinburgh. Within months his own lords quarrelled, most of the country rose, and he fled to Berwick again.
+      - Edward came north in November and spent the winter at Roxburgh. His men burned farms in Ettrick and the Lothians, those of friends among them, and found no army. In July 1335 he came back with more than 13,000 men, the largest army he ever led against the Scots. One half went with him from Carlisle and the other with Balliol from Berwick, and in August they met near Perth.
+      - The Scots drove off their cattle, carried away their food and hid in the hills. English and Welsh soldiers plundered monasteries, and sailors from Newcastle burned a friary at Dundee. Some Scottish lords made their peace. Then Edward went home, and on 30 November the regent Andrew Murray killed Balliol’s lieutenant in the north, the Earl of Atholl, at Culblean.
+    facts:
+      - [Balliol’s homage, "19 June 1334, Newcastle"]
+      - [English army in 1335, "more than 13,000 men"]
+      - [Battle of Culblean, "30 November 1335, Scottish victory"]
+    markers:
+      - kind: treaty
+        name: Newcastle
+        date: 19 June 1334
+        text: Balliol did homage in the church of the Black Friars.
+        lonlat: [-1.614, 54.974]
+      - kind: held
+        side: eng
+        name: Roxburgh
+        date: November 1334 – February 1335
+        text: Edward stayed in the castle through a hard winter.
+        lonlat: [-2.456, 55.596]
+      - kind: taken
+        side: eng
+        name: Perth
+        date: August 1335
+        text: The two armies joined hands here and wasted the country round.
+        lonlat: [-3.43, 56.396]
+        lp: r
+      - kind: battle
+        side: sco
+        name: Culblean
+        date: 30 November 1335
+        text: Andrew Murray attacked the besiegers of Kildrummy Castle, which his wife Christina Bruce was holding.
+        lonlat: [-2.95, 57.08]
+        lp: r
+    arrows:
+      - side: eng
+        label: Edward III, 1335
+        phase: 1
+        via: [[-2.95, 54.9], [-3.4, 55.2], [-4.2, 55.82], [-3.95, 56.12], [-3.48, 56.37]]
+      - side: eng
+        label: Balliol, 1335
+        phase: 1
+        via: [[-2.05, 55.75], [-2.8, 55.93], [-3.9, 55.98], [-3.98, 56.1]]
+      - side: sco
+        label: Andrew Murray
+        phase: 2
+        via: [[-3.1, 56.6], [-3.1, 56.9], [-2.97, 57.05]]
+    areas:
+      - style: occupied
+        side: eng
+        label: Ceded to Edward III, 1334 (roughly)
+        atoms: [GB-SCB, GB-DGY, GB-ELN, GB-MLN, GB-EDH, GB-WLN]
+  - title: The ride to Lochindorb
+    date: June–December 1336
+    when: "1336-06-28"
+    borders: "1336-07-20"
+    countries: [gb]
+    commanders: [edward-iii]
+    body:
+      - In 1336 Edward heard that the French were fitting out ships to land soldiers in Scotland. He rode north with so few men that, Sir Thomas Gray writes, everyone at Perth marvelled when he came in. Gray’s father had fought in these wars, and Gray wrote his chronicle as a prisoner of the Scots.
+      - In the middle of July he set out with some 800 men through the mountains to Lochindorb, a castle on an island in a lake. The widowed Countess of Atholl had been besieged there since the winter. The besiegers left when he came near.
+      - Then he rode back along the coast and had the crops and villages burned on the way, so that a French army would find nothing to eat. Forres was burned, and so was Aberdeen, down to the last houses. The French did not come. In the autumn he had Stirling and Bothwell fortified and went home in December. The Scots took the castles back one by one.
+    facts:
+      - [With Edward, "about 800 men; one chronicle has only 400 men-at-arms"]
+      - [Aberdeen burned, "July 1336"]
+    markers:
+      - kind: event
+        side: eng
+        name: Perth
+        date: 28 June 1336
+        text: Edward arrived unannounced and took over the army.
+        lonlat: [-3.43, 56.396]
+        lp: r
+      - kind: event
+        side: eng
+        name: Lochindorb
+        date: July 1336
+        text: Ruins of the castle still fill the island.
+        lonlat: [-3.706, 57.408]
+        lp: l
+      - kind: taken
+        side: eng
+        name: Aberdeen
+        date: July 1336
+        text: Burned as a harbour the French might use.
+        lonlat: [-2.1, 57.147]
+      - kind: held
+        side: eng
+        name: Stirling
+        date: October 1336
+        text: Edward had a fort of earth and timber built on the castle rock.
+        lonlat: [-3.947, 56.124]
+        lp: l
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[-3.45, 56.42], [-3.75, 56.75], [-4.05, 57.05], [-3.75, 57.37]]
+      - side: eng
+        phase: 2
+        via: [[-3.68, 57.43], [-3.6, 57.61], [-2.8, 57.55], [-2.15, 57.18]]
+      - side: eng
+        phase: 3
+        via: [[-2.15, 57.12], [-2.5, 56.75], [-3.0, 56.5], [-3.38, 56.41]]
+  - title: The castles won back
+    date: 1337–1342
+    when: "1341-12-25"
+    borders: "1342-03-31"
+    countries: [gb]
+    commanders: [edward-iii]
+    body:
+      - From 1337 Edward was at war with France, and Scotland got what he could spare. In 1338 the Earl of Salisbury besieged Dunbar for five months. Its lady, Agnes Randolph, called Black Agnes, held it with her servants and a few soldiers while her husband was away. The story goes that she had her maids dust the walls where the stones had hit. Salisbury gave up in June.
+      - Perth fell to the Scots in 1339, with help from French ships, and Edinburgh in 1341, when men dressed as merchants dropped their loads in the castle gate. On 2 June 1341 David II, now 17, came home with his wife Joan, Edward’s sister. That winter his men burned Northumberland as far as the Tyne.
+      - Edward went north and kept Christmas at Melrose Abbey. He rode through Ettrick Forest in very bad weather, lost men to Scottish ambushes, made a truce and left, Sir Thomas Gray writes, “half in a melancholy with them that movid him to that yornay”. At Easter 1342 the Scots climbed the walls of Roxburgh, and Stirling gave up soon after. Only Berwick and a few border places stayed English.
+    facts:
+      - [Siege of Dunbar, "January–June 1338, given up"]
+      - [David II came home, 2 June 1341]
+      - [Stirling and Roxburgh lost, spring 1342]
+    markers:
+      - kind: siege
+        side: sco
+        name: Dunbar
+        date: January–June 1338
+        text: Alexander Ramsay came by sea at night with forty men and food, and the garrison then drove the besiegers back to their camp.
+        lonlat: [-2.515, 56.005]
+      - kind: taken
+        side: sco
+        name: Edinburgh
+        date: 16 April 1341
+        text: William Douglas took the castle by a trick.
+        lonlat: [-3.2, 55.949]
+        lp: l
+      - kind: event
+        side: eng
+        name: Melrose
+        date: Christmas 1341
+        text: The Earl of Derby jousted here with William Douglas while the king looked on.
+        lonlat: [-2.718, 55.599]
+        lp: l
+      - kind: taken
+        side: sco
+        name: Roxburgh
+        date: 30 March 1342
+        text: Alexander Ramsay’s men climbed the walls at dawn. Douglas, who had wanted the honour, later starved Ramsay to death.
+        lonlat: [-2.456, 55.596]
+        lp: r
+      - kind: taken
+        side: sco
+        name: Stirling
+        date: spring 1342
+        text: The last English garrison north of the Forth and the Lothians was starved out.
+        lonlat: [-3.947, 56.124]
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[-1.62, 54.98], [-2.1, 55.35], [-2.65, 55.58]]
+      - side: eng
+        phase: 2
+        via: [[-2.75, 55.6], [-3.05, 55.5], [-3.0, 55.62], [-2.76, 55.62]]
+  - title: Neville’s Cross
+    date: October 1346
+    when: "1346-10-17"
+    borders: "1346-10-17"
+    countries: [gb]
+    body:
+      - After Crécy Philip VI asked the Scots to help him by attacking England, which he believed to be empty of soldiers. David II crossed the border in October 1346 with a large army, plundered the abbeys of Lanercost and Hexham and camped near Durham. Edward was before Calais. The Archbishop of York and the lords Percy and Neville gathered the men of the north.
+      - On 17 October the two armies met at an old stone cross outside Durham. Broken ground and arrows split the Scottish attack, and the last of its three divisions left the field without David. David fought on with an arrow wound in the face and was taken. By the tale he knocked out two teeth of the squire who seized him.
+      - The English took back much of the south. David was a prisoner for eleven years, and Robert Stewart, his nephew and heir, who had left the battle, ruled Scotland meanwhile.
+    facts:
+      - [Battle of Neville’s Cross, "17 October 1346, English victory"]
+      - [Prisoner in England, "David II, for eleven years"]
+    markers:
+      - kind: battle
+        side: eng
+        name: Battle of Neville’s Cross
+        date: 17 October 1346
+        text: More than fifty Scottish lords were killed or captured, among them two earls dead. Of the foot soldiers nobody kept count.
+        lonlat: [-1.6, 54.776]
+        lp: r
+      - kind: taken
+        side: sco
+        name: Hexham
+        date: October 1346
+        text: The Scots plundered the priory.
+        lonlat: [-2.101, 54.972]
+        lp: t
+    arrows:
+      - side: sco
+        label: David II
+        via: [[-2.95, 55.2], [-2.7, 54.97], [-2.1, 54.93], [-1.65, 54.8]]
+      - side: eng
+        label: The northern lords
+        via: [[-1.72, 54.53], [-1.68, 54.66], [-1.61, 54.75]]
+  - title: The Burnt Candlemas and the ransom
+    date: 1355–1357
+    when: "1356-01-13"
+    borders: "1357-10-03"
+    countries: [gb]
+    commanders: [edward-iii]
+    body:
+      - With French money the Scots took the town of Berwick on 6 November 1355, but not its castle. Edward had just come back from a raid out of Calais. He kept Christmas at Newcastle, and the town gave up when he appeared on 13 January. At Roxburgh on 20 January Edward Balliol, old and tired of it, handed him his crown and a piece of Scottish soil in return for a pension.
+      - Then Edward marched through the Lothians in a band some 80 kilometres wide and burned towns, farms and churches, Edinburgh and Haddington among them. The Scots had driven away their animals and hidden their corn. A winter storm scattered the ships that carried his food. After ten days at Haddington he had to turn back, and Scottish bands cut off those who strayed. People remembered it as the Burnt Candlemas, after the feast of 2 February.
+      - He never led an army into Scotland again. In October 1357 the Treaty of Berwick let David go for 100,000 marks, to be paid over ten years, and a long truce began. The treaty did not mention Edward’s claim to be Scotland’s overlord. Taxes in Scotland went up. The first part was paid on time and the second late, and then the money ran out.
+    facts:
+      - [Balliol gave up his claim, "20 January 1356, Roxburgh"]
+      - [Treaty of Berwick, "3 October 1357, ransom of 100,000 marks"]
+    markers:
+      - kind: taken
+        side: eng
+        name: Berwick
+        date: 13 January 1356
+        text: The Scots in the town could not hold it while the English held the castle, and were let go.
+        lonlat: [-2.002, 55.769]
+      - kind: event
+        side: eng
+        name: Roxburgh
+        date: 20 January 1356
+        text: Balliol lived on his pension in Yorkshire until he died in 1364.
+        lonlat: [-2.456, 55.596]
+        lp: b
+      - kind: taken
+        side: eng
+        name: Haddington
+        date: February 1356
+        text: The church of the Franciscans, admired as the Lamp of Lothian, was burned with the town.
+        lonlat: [-2.775, 55.955]
+        lp: r
+      - kind: taken
+        side: eng
+        name: Edinburgh
+        date: February 1356
+        text: The town was burned.
+        lonlat: [-3.19, 55.95]
+        lp: l
+    arrows:
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[-1.62, 54.98], [-1.72, 55.4], [-1.98, 55.74]]
+      - side: eng
+        phase: 2
+        via: [[-2.05, 55.75], [-2.42, 55.62], [-2.7, 55.93], [-3.15, 55.94]]
+      - side: eng
+        phase: 3
+        via: [[-3.1, 55.9], [-2.75, 55.62], [-2.8, 55.3], [-2.93, 54.93]]
+outcome:
+  title: Two kingdoms still, and a ransom to pay
+  body:
+    - "Scotland kept its independence and its own king. Edward III had beaten Scottish armies in the field, burned the south and east several times and had two kings of Scots kneel to him or sit in his prison, and he could still not hold the country. The treaty of 1357 left open the question the war had been about, his claim to be Scotland’s overlord."
+    - "England kept Berwick, parts of the border country and the Isle of Man, which it had taken in 1333, and lost the rest of what Balliol had signed away in 1334 by 1342, some of it won back after Neville’s Cross and lost again over the next decades. No figures exist for the dead. The chronicles write of thousands of Scots at Dupplin Moor and Halidon Hill. Farming families on both sides of the border suffered most, as each army burned what it could not carry."
+  facts:
+    - [Result, "Scotland stayed independent under David II; Edward Balliol’s claim ended"]
+    - [Land, "Berwick, the Isle of Man and parts of the border country stayed with England"]
+    - [Killed, "Thousands of Scots at Dupplin Moor and at Halidon Hill, by the chronicles; few English"]
+    - [Money, "100,000 marks for David II, of which the Scots paid a part"]
+    - [Treaties, "Treaty of Berwick, 3 October 1357"]
