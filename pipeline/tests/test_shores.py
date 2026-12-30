@@ -411,6 +411,8 @@ def test_an_estimated_way_stays_out_of_the_water_of_its_time():
     assert ground.cut(away, 200, 1500) == [(200, 1500, away)]
     short = shapely.LineString([(30.8, 31.5), (30.81, 31.5)])
     assert ground.cut(short, 200, 400) == [(200, 400, short)]
+    # Always on dry ground, but from before the time that the file knows.
+    assert [(a, b) for a, b, _ in ground.cut(short, -100, 400)] == [(0, 400)]
 
 
 def test_old_ways_of_a_release_are_cut_again(tmp_path):
