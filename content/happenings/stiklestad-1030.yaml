@@ -1,0 +1,593 @@
+id: stiklestad-1030
+name: Battle of Stiklestad
+kind: battle
+summary: >-
+  Olaf Haraldsson, driven out of Norway two years before, comes back through Sweden with a small army to win his kingdom again. The farmers of Trøndelag meet him with a larger one and kill him. A year later they pray to him as a saint. Almost everything told of the day was written down 150 to 200 years after it.
+checked: false
+war: battle-of-stiklestad-1030
+step: 2
+start: 1030-07-29T03:00
+end: 1030-07-31T08:00
+view: {center: [11.5650, 63.7955], size_km: [4.2, 3.2]}
+sides:
+  - {id: olaf, name: "Olaf and his men", ink: red}
+  - {id: farmers, name: "The farmers' army", ink: navy}
+  - {id: people, name: "People of the valley", ink: olive}
+units:
+  - id: olaf-men
+    side: olaf
+    name: "Olaf’s own men"
+    short: "Olaf’s men"
+    type: infantry
+    commander: olaf
+    track:
+      - {t: 1030-07-29T03:00, at: [11.70100, 63.78060], state: formed, facing: 270, note: "They have slept in the open, each man under his shield.", frontage_m: 240, depth_m: 45}
+      - {t: 1030-07-29T08:00, at: [11.70100, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T08:22, at: [11.68600, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T08:47, at: [11.67000, 63.78300], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T09:21, at: [11.65000, 63.78800], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T09:48, at: [11.63300, 63.79150], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:14, at: [11.61600, 63.79400], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:38, at: [11.60000, 63.79500], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T11:00, at: [11.58500, 63.79650], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T11:20, at: [11.56900, 63.79880], state: formed, facing: 235, note: "They get off their horses and form up on rising ground beside the farm.", frontage_m: 240, depth_m: 45}
+      - {t: 1030-07-29T13:22, at: [11.56900, 63.79880], state: formed, facing: 235, frontage_m: 240, depth_m: 45}
+      - {t: 1030-07-29T13:34, at: [11.56280, 63.79700], state: engaged, facing: 240, note: "They run down the slope, and the farmers’ line gives way before them.", frontage_m: 240, depth_m: 45}
+      - {t: 1030-07-29T14:00, at: [11.56000, 63.79610], state: engaged, facing: 240, frontage_m: 200, depth_m: 45}
+      - {t: 1030-07-29T14:32, at: [11.56040, 63.79640], state: engaged, facing: 240, frontage_m: 110, depth_m: 40, note: "They stand round the banner in the half dark."}
+      - {t: 1030-07-29T14:50, at: [11.56060, 63.79660], state: engaged, facing: 240, frontage_m: 60, depth_m: 40, note: "Most of those who came forward with the king fall around him."}
+      - {t: 1030-07-29T15:10, at: [11.56060, 63.79660], state: destroyed, frontage_m: 240, depth_m: 45}
+  - id: forest-men
+    side: olaf
+    name: "Men of the forests"
+    short: "Forest men"
+    type: infantry
+    commander: arnljot
+    track:
+      - {t: 1030-07-29T03:00, at: [11.69700, 63.78000], state: formed, facing: 270, note: "Robbers and charcoal burners from the borderlands, Snorri says. Olaf had them baptised before he took them on.", frontage_m: 150, depth_m: 20}
+      - {t: 1030-07-29T07:50, at: [11.70100, 63.78020], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T08:12, at: [11.68600, 63.78020], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T08:37, at: [11.67000, 63.78320], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T09:11, at: [11.65000, 63.78820], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T09:38, at: [11.63300, 63.79170], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:04, at: [11.61600, 63.79420], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:28, at: [11.60000, 63.79520], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:50, at: [11.58500, 63.79670], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T11:20, at: [11.56720, 63.79820], state: formed, facing: 235, frontage_m: 150, depth_m: 20}
+      - {t: 1030-07-29T13:22, at: [11.56720, 63.79820], state: formed, facing: 235, frontage_m: 150, depth_m: 20}
+      - {t: 1030-07-29T13:34, at: [11.56120, 63.79640], state: engaged, facing: 240, note: "“Forward, Christ’s men, cross men, king’s men!”", frontage_m: 150, depth_m: 20}
+      - {t: 1030-07-29T13:55, at: [11.55880, 63.79560], state: engaged, facing: 240, frontage_m: 60, depth_m: 20}
+      - {t: 1030-07-29T14:05, at: [11.55880, 63.79560], state: destroyed, frontage_m: 150, depth_m: 20}
+  - id: uplanders
+    side: olaf
+    name: "Men of the Uplands and Swedes"
+    short: "Uplanders, Swedes"
+    type: infantry
+    track:
+      - {t: 1030-07-29T03:00, at: [11.70500, 63.78120], state: formed, facing: 270, note: "The king of the Swedes has lent Olaf 400 men.", frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T08:20, at: [11.70500, 63.78120], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T08:27, at: [11.70100, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T08:47, at: [11.68600, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T09:11, at: [11.67000, 63.78300], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T09:42, at: [11.65000, 63.78800], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:08, at: [11.63300, 63.79150], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:32, at: [11.61600, 63.79400], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:54, at: [11.60000, 63.79500], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T11:15, at: [11.58500, 63.79650], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T11:35, at: [11.57220, 63.79680], state: formed, facing: 235, frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T13:22, at: [11.57220, 63.79680], state: formed, facing: 235, frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T13:36, at: [11.56520, 63.79460], state: engaged, facing: 240, frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T14:30, at: [11.56420, 63.79450], state: engaged, facing: 240, frontage_m: 130, depth_m: 40}
+      - {t: 1030-07-29T15:12, at: [11.56500, 63.79480], state: routed, facing: 70, frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T15:45, at: [11.58500, 63.79680], state: routed, frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T17:00, at: [11.63300, 63.79180], state: routed, frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T19:00, at: [11.70000, 63.78020], state: routed, frontage_m: 200, depth_m: 40}
+      - {t: 1030-07-29T20:00, at: [11.73800, 63.78350], state: gone, frontage_m: 200, depth_m: 40}
+  - id: dag-men
+    side: olaf
+    name: "Dag Ringsson’s men"
+    short: "Dag’s men"
+    type: infantry
+    commander: dag
+    track:
+      - {t: 1030-07-29T03:00, at: [11.70900, 63.77900], state: formed, facing: 270, note: "Dag and his men came in on the way, almost 1,200, Snorri says.", frontage_m: 220, depth_m: 40}
+      - {t: 1030-07-29T08:30, at: [11.70900, 63.77900], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T09:27, at: [11.68500, 63.77600], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T10:47, at: [11.65000, 63.77450], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T11:56, at: [11.62000, 63.77350], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T12:44, at: [11.60000, 63.77600], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T13:29, at: [11.58800, 63.78300], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T14:10, at: [11.58000, 63.79000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T14:25, at: [11.57380, 63.79260], state: formed, facing: 290, note: "They have taken another way and arrive late. In the dark they can hardly see whom they have in front of them.", frontage_m: 220, depth_m: 40}
+      - {t: 1030-07-29T15:00, at: [11.56900, 63.79380], state: engaged, facing: 290, note: "Dag’s storm, as the attack was called ever after.", frontage_m: 220, depth_m: 40}
+      - {t: 1030-07-29T15:30, at: [11.56900, 63.79380], state: engaged, facing: 290, frontage_m: 120, depth_m: 40}
+      - {t: 1030-07-29T15:38, at: [11.57200, 63.79300], state: routed, facing: 110, frontage_m: 220, depth_m: 40}
+      - {t: 1030-07-29T16:10, at: [11.58800, 63.78500], state: routed, frontage_m: 220, depth_m: 40}
+      - {t: 1030-07-29T17:30, at: [11.64000, 63.77450], state: routed, frontage_m: 220, depth_m: 40}
+      - {t: 1030-07-29T19:00, at: [11.69500, 63.77750], state: routed, frontage_m: 220, depth_m: 40}
+      - {t: 1030-07-29T20:00, at: [11.73800, 63.78250], state: gone, frontage_m: 220, depth_m: 40}
+  - id: centre
+    side: farmers
+    name: "Men of Trøndelag and Hålogaland"
+    short: "Trøndelag, Hålogaland"
+    type: infantry
+    commander: kalf
+    track:
+      - {t: 1030-07-29T03:00, at: [11.50000, 63.79720], state: formed, facing: 80, note: "Farmers of the fjord, tenants and labourers, under the banner of Kalf Arnesson.", frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T11:00, at: [11.50000, 63.79720], state: moving, frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T12:25, at: [11.55400, 63.79500], state: formed, facing: 60, note: "They halt within calling distance and wait for those behind.", frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T13:20, at: [11.55400, 63.79500], state: engaged, facing: 60, frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T13:45, at: [11.55120, 63.79430], state: engaged, facing: 60, note: "They are pushed back. Many think of home, says the poet Sigvat.", frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T14:15, at: [11.55560, 63.79530], state: engaged, facing: 60, frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T14:50, at: [11.55750, 63.79570], state: engaged, facing: 60, frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T15:05, at: [11.55900, 63.79500], state: engaged, facing: 100, frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T15:35, at: [11.56200, 63.79430], state: formed, facing: 100, frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T16:30, at: [11.56000, 63.79500], state: formed, facing: 100, note: "They look for brothers and neighbours among the dead.", frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T18:30, at: [11.56000, 63.79500], state: moving, frontage_m: 420, depth_m: 90}
+      - {t: 1030-07-29T21:00, at: [11.50000, 63.79720], state: gone, note: "A great many have gone home already.", frontage_m: 420, depth_m: 90}
+  - id: tore-men
+    side: farmers
+    name: "Tore Hund’s men"
+    short: "Tore’s men"
+    type: infantry
+    commander: tore
+    track:
+      - {t: 1030-07-29T03:00, at: [11.49700, 63.79620], state: formed, facing: 80, note: "Men from the far north, who came with Tore in his ships.", frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T11:30, at: [11.49700, 63.79620], state: moving, note: "They walk at the back, to stop anyone who wants to slip away.", frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T13:05, at: [11.55200, 63.79470], state: moving, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T13:16, at: [11.55660, 63.79570], state: formed, facing: 60, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T13:20, at: [11.55660, 63.79570], state: engaged, facing: 60, note: "“Forward, forward, farmers!”", frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T13:45, at: [11.55320, 63.79480], state: engaged, facing: 60, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T14:20, at: [11.55860, 63.79600], state: engaged, facing: 60, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T14:50, at: [11.55940, 63.79620], state: engaged, facing: 60, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T15:05, at: [11.56200, 63.79500], state: engaged, facing: 110, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T15:40, at: [11.56400, 63.79450], state: formed, facing: 110, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T18:40, at: [11.56400, 63.79450], state: formed, facing: 90, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-29T18:50, at: [11.56400, 63.79600], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T19:24, at: [11.60000, 63.79500], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T19:39, at: [11.61600, 63.79400], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T19:56, at: [11.63300, 63.79150], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T20:13, at: [11.65000, 63.78800], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T20:35, at: [11.67000, 63.78300], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T20:51, at: [11.68600, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T21:05, at: [11.70100, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T21:40, at: [11.73800, 63.78250], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-29T21:50, at: [11.73950, 63.78320], state: gone, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-30T08:30, at: [11.73800, 63.78300], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T09:12, at: [11.70100, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T09:29, at: [11.68600, 63.78000], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T09:48, at: [11.67000, 63.78300], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T10:14, at: [11.65000, 63.78800], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T10:35, at: [11.63300, 63.79150], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T10:55, at: [11.61600, 63.79400], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T11:13, at: [11.60000, 63.79500], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T11:30, at: [11.58500, 63.79650], state: moving, frontage_m: 14, depth_m: 170}
+      - {t: 1030-07-30T11:45, at: [11.56500, 63.79550], state: formed, facing: 250, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-30T13:30, at: [11.56500, 63.79550], state: moving, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-30T15:30, at: [11.50000, 63.79650], state: moving, frontage_m: 110, depth_m: 30}
+      - {t: 1030-07-30T16:10, at: [11.48400, 63.79800], state: gone, frontage_m: 110, depth_m: 30}
+  - id: west-men
+    side: farmers
+    name: "Men of the west coast"
+    short: "West coast men"
+    type: infantry
+    track:
+      - {t: 1030-07-29T03:00, at: [11.50100, 63.79460], state: formed, facing: 80, note: "From Rogaland, Hordaland, Sogn and the Fjords.", frontage_m: 280, depth_m: 60}
+      - {t: 1030-07-29T11:00, at: [11.50100, 63.79460], state: moving, frontage_m: 280, depth_m: 60}
+      - {t: 1030-07-29T12:35, at: [11.55920, 63.79250], state: formed, facing: 60, frontage_m: 280, depth_m: 60}
+      - {t: 1030-07-29T13:20, at: [11.55920, 63.79250], state: engaged, facing: 60, frontage_m: 280, depth_m: 60}
+      - {t: 1030-07-29T14:55, at: [11.56100, 63.79300], state: engaged, facing: 80, frontage_m: 280, depth_m: 60}
+      - {t: 1030-07-29T15:04, at: [11.55950, 63.79250], state: engaged, facing: 90, note: "Dag’s men break into them. Their banner falls, and some run.", frontage_m: 280, depth_m: 60}
+      - {t: 1030-07-29T15:35, at: [11.56000, 63.79250], state: formed, facing: 100, frontage_m: 220, depth_m: 60}
+      - {t: 1030-07-29T18:30, at: [11.56000, 63.79250], state: moving, frontage_m: 280, depth_m: 60}
+      - {t: 1030-07-29T21:00, at: [11.50000, 63.79500], state: gone, frontage_m: 280, depth_m: 60}
+  - id: north-wing
+    side: farmers
+    name: "The other wing"
+    short: "Farmers"
+    type: infantry
+    named: false
+    track:
+      - {t: 1030-07-29T03:00, at: [11.50300, 63.79900], state: formed, facing: 80, frontage_m: 260, depth_m: 60}
+      - {t: 1030-07-29T11:10, at: [11.50300, 63.79900], state: moving, frontage_m: 260, depth_m: 60}
+      - {t: 1030-07-29T12:40, at: [11.55100, 63.79800], state: formed, facing: 80, frontage_m: 260, depth_m: 60}
+      - {t: 1030-07-29T13:20, at: [11.55100, 63.79800], state: engaged, facing: 90, frontage_m: 260, depth_m: 60}
+      - {t: 1030-07-29T14:30, at: [11.55450, 63.79850], state: engaged, facing: 100, frontage_m: 260, depth_m: 60}
+      - {t: 1030-07-29T15:20, at: [11.55450, 63.79850], state: formed, facing: 100, frontage_m: 260, depth_m: 60}
+      - {t: 1030-07-29T18:00, at: [11.55450, 63.79850], state: moving, frontage_m: 260, depth_m: 60}
+      - {t: 1030-07-29T21:00, at: [11.50300, 63.79900], state: gone, frontage_m: 260, depth_m: 60}
+  - id: hrut-men
+    side: farmers
+    name: "Hrut’s scouts"
+    short: "Scouts"
+    type: infantry
+    strength: 30
+    track:
+      - {t: 1030-07-29T09:55, at: [11.60700, 63.79660], state: moving, facing: 250, note: "Thirty men who have been out to spy come down from the hills, close beside Olaf’s army.", frontage_m: 18, depth_m: 8}
+      - {t: 1030-07-29T10:20, at: [11.59300, 63.79720], state: engaged, facing: 130, frontage_m: 18, depth_m: 8}
+      - {t: 1030-07-29T10:35, at: [11.59300, 63.79720], state: destroyed, frontage_m: 18, depth_m: 8}
+  - id: farm
+    side: people
+    name: "People of Stiklestad farm"
+    short: "Farm people"
+    type: crowd
+    track:
+      - {t: 1030-07-29T03:00, at: [11.56080, 63.79770], state: formed, frontage_m: 26, depth_m: 20}
+      - {t: 1030-07-29T11:00, at: [11.56080, 63.79770], state: moving, note: "Whoever cannot help goes out of the way of the armies.", frontage_m: 26, depth_m: 20}
+      - {t: 1030-07-29T11:30, at: [11.55750, 63.80100], state: formed, frontage_m: 26, depth_m: 20}
+      - {t: 1030-07-29T15:50, at: [11.55750, 63.80100], state: moving, frontage_m: 26, depth_m: 20}
+      - {t: 1030-07-29T16:10, at: [11.56060, 63.79790], state: formed, note: "Every house in the neighbourhood is full of wounded. Women wash and bind the wounds.", frontage_m: 26, depth_m: 20}
+      - {t: 1030-07-31T04:00, at: [11.56060, 63.79790], state: gone, frontage_m: 26, depth_m: 20}
+  - id: beggars
+    side: people
+    name: "Beggars"
+    short: "Beggars"
+    type: crowd
+    track:
+      - {t: 1030-07-29T12:50, at: [11.54400, 63.79660], state: formed, note: "Many beggars and poor people have followed both armies in the hope of food.", frontage_m: 26, depth_m: 18}
+      - {t: 1030-07-29T17:30, at: [11.54400, 63.79660], state: moving, frontage_m: 26, depth_m: 18}
+      - {t: 1030-07-29T18:20, at: [11.55900, 63.79860], state: formed, note: "They look for a place to sleep among the farm’s houses.", frontage_m: 26, depth_m: 18}
+      - {t: 1030-07-30T09:00, at: [11.55900, 63.79860], state: gone, frontage_m: 26, depth_m: 18}
+  - id: boat
+    side: people
+    name: "The rowing boat"
+    short: "Boat"
+    type: ship
+    track:
+      - {t: 1030-07-31T04:30, at: [11.51500, 63.78310], state: formed, facing: 270, note: "A large rowing boat, with eight or nine men from the neighbourhood.", frontage_m: 8, depth_m: 26}
+      - {t: 1030-07-31T05:00, at: [11.51500, 63.78310], state: moving, frontage_m: 8, depth_m: 26}
+      - {t: 1030-07-31T05:40, at: [11.48300, 63.78300], state: moving, frontage_m: 8, depth_m: 26}
+      - {t: 1030-07-31T06:10, at: [11.47400, 63.79400], state: moving, frontage_m: 8, depth_m: 26}
+      - {t: 1030-07-31T06:40, at: [11.45500, 63.80500], state: moving, frontage_m: 8, depth_m: 26}
+      - {t: 1030-07-31T07:10, at: [11.42300, 63.81000], state: gone, frontage_m: 8, depth_m: 26}
+people:
+  - id: olaf
+    name: "Olaf Haraldsson"
+    role: "King of Norway until 1028, now 35"
+    side: olaf
+    later: "Within two years people prayed to him. As Saint Olaf he became the patron of Norway, and pilgrims walked to his shrine in Nidaros for 500 years."
+    track:
+      - {t: 1030-07-29T03:00, with: olaf-men}
+      - {t: 1030-07-29T11:22, with: olaf-men}
+      - {t: 1030-07-29T11:40, at: [11.56950, 63.79900]}
+      - {t: 1030-07-29T12:20, at: [11.56950, 63.79900]}
+      - {t: 1030-07-29T12:26, with: olaf-men}
+      - {t: 1030-07-29T14:20, with: olaf-men}
+      - {t: 1030-07-29T14:30, at: [11.56020, 63.79630]}
+      - {t: 1030-07-29T14:45, at: [11.56050, 63.79650]}
+    events:
+      - {t: 1030-07-29T07:30, kind: action, text: "He gives a farmer silver to be used for the souls of those who will fall on the other side."}
+      - {t: 1030-07-29T11:42, kind: action, text: "He leans his head on Finn Arnesson’s knee and falls asleep. He dreams of a ladder that reaches into heaven."}
+      - {t: 1030-07-29T14:10, kind: action, text: "He steps out from behind the shields and goes forward with his banner."}
+      - {t: 1030-07-29T14:40, kind: wounded, text: "An axe hits him above the left knee. He leans on a stone and lets go of his sword."}
+      - {t: 1030-07-29T14:45, kind: killed, text: "Tore Hund’s spear goes in under his mail coat, and a man called Kalf strikes him in the neck."}
+  - id: kalf
+    name: "Kalf Arnesson"
+    role: "Chieftain of Egge, once Olaf’s man"
+    side: farmers
+    mounted: true
+    later: "Cnut did not make him earl, as he had promised. Five years later he went to Rus himself to bring Olaf’s son home as king."
+    track:
+      - {t: 1030-07-29T03:00, with: centre}
+      - {t: 1030-07-29T15:40, with: centre}
+      - {t: 1030-07-29T16:00, at: [11.56080, 63.79620]}
+      - {t: 1030-07-29T17:00, at: [11.56080, 63.79620]}
+    events:
+      - {t: 1030-07-29T09:40, kind: command, text: "The others press the command on each other. He takes it."}
+      - {t: 1030-07-29T16:00, kind: action, text: "He finds his brothers Finn and Torberg among the fallen, alive. Finn throws a knife at him. He has them carried to a ship."}
+      - {t: 1030-07-29T17:05, kind: leaves, text: "He takes his brothers home to Egge."}
+  - id: tore
+    name: "Tore Hund"
+    role: "Chieftain from Bjarkøy in the far north"
+    side: farmers
+    later: "Snorri has him tell of the first miracle himself, and leave soon after for Jerusalem."
+    track:
+      - {t: 1030-07-29T03:00, with: tore-men}
+      - {t: 1030-07-29T14:52, with: tore-men}
+      - {t: 1030-07-29T15:36, with: tore-men}
+      - {t: 1030-07-29T15:45, at: [11.56070, 63.79640]}
+      - {t: 1030-07-29T16:10, at: [11.56070, 63.79640]}
+      - {t: 1030-07-29T18:40, with: tore-men}
+      - {t: 1030-07-30T16:05, with: tore-men}
+    events:
+      - {t: 1030-07-29T09:35, kind: action, text: "Olaf’s men have killed his nephews. But he declines to lead: the men of Trøndelag would not obey a northerner, he says."}
+      - {t: 1030-07-29T15:45, kind: action, text: "He lays Olaf’s body straight on the ground and covers it with a cloak."}
+      - {t: 1030-07-30T12:00, kind: action, text: "He asks everybody for the king’s body. Nobody can say where it is."}
+  - id: harek
+    name: "Hárek of Tjøtta"
+    role: "An old chieftain, related to the kings"
+    side: farmers
+    track:
+      - {t: 1030-07-29T03:00, with: centre}
+      - {t: 1030-07-29T18:00, with: centre}
+    events:
+      - {t: 1030-07-29T09:30, kind: action, text: "He declines the command. He is too old, he says, and it would not be right for a kinsman."}
+      - {t: 1030-07-29T18:05, kind: leaves}
+  - id: bishop
+    name: "Bishop Sigurd"
+    role: "A Dane, court bishop for King Cnut"
+    side: farmers
+    later: "A year later people blamed him for the battle, and he had to go to England."
+    track:
+      - {t: 1030-07-29T03:00, with: centre}
+      - {t: 1030-07-29T10:50, with: centre}
+    events:
+      - {t: 1030-07-29T07:10, kind: action, text: "He tells the army that Olaf has always lived by plunder and has now come with robbers, and that the dead should not have graves in a churchyard."}
+      - {t: 1030-07-29T10:55, kind: leaves}
+  - id: torgeir
+    name: "Torgeir of Kvistad"
+    role: "A chieftain whom Olaf had raised from a poor family"
+    side: farmers
+    track:
+      - {t: 1030-07-29T12:26, with: centre}
+      - {t: 1030-07-29T14:14, with: centre}
+      - {t: 1030-07-29T14:17, at: [11.55920, 63.79600]}
+    events:
+      - {t: 1030-07-29T12:52, kind: action, text: "“You shall have the same peace that many have had from you.”"}
+      - {t: 1030-07-29T14:18, kind: killed, text: "Olaf’s sword kills him."}
+  - id: shipwright
+    name: "Torstein Knarresmed"
+    role: "A shipbuilder. Olaf took his best ship as a fine"
+    side: farmers
+    track:
+      - {t: 1030-07-29T13:00, with: tore-men}
+      - {t: 1030-07-29T14:34, with: tore-men}
+      - {t: 1030-07-29T14:38, at: [11.56030, 63.79630]}
+    events:
+      - {t: 1030-07-29T14:40, kind: action, text: "He strikes the king with his axe."}
+      - {t: 1030-07-29T14:41, kind: killed, text: "Finn Arnesson kills him on the spot."}
+  - id: finn
+    name: "Finn Arnesson"
+    role: "Kalf’s brother, on Olaf’s side"
+    side: olaf
+    track:
+      - {t: 1030-07-29T03:00, with: olaf-men}
+      - {t: 1030-07-29T11:36, with: olaf-men}
+      - {t: 1030-07-29T11:42, at: [11.56958, 63.79905]}
+      - {t: 1030-07-29T12:20, at: [11.56958, 63.79905]}
+      - {t: 1030-07-29T12:28, with: olaf-men}
+      - {t: 1030-07-29T14:44, with: olaf-men}
+      - {t: 1030-07-29T14:52, at: [11.56090, 63.79630]}
+      - {t: 1030-07-29T16:10, at: [11.56090, 63.79630]}
+    events:
+      - {t: 1030-07-29T14:55, kind: wounded, text: "He falls exhausted under the weight of his weapons."}
+      - {t: 1030-07-29T16:15, kind: leaves, text: "Kalf’s men carry him down to a ship."}
+  - id: bjorn
+    name: "Bjørn the marshal"
+    role: "Commander of Olaf’s household"
+    side: olaf
+    track:
+      - {t: 1030-07-29T03:00, with: olaf-men}
+      - {t: 1030-07-29T14:33, with: olaf-men}
+      - {t: 1030-07-29T14:36, at: [11.56040, 63.79610]}
+    events:
+      - {t: 1030-07-29T14:37, kind: killed, text: "He strikes Tore Hund with the back of his axe, and Tore’s spear kills him."}
+  - id: tord
+    name: "Tord Folason"
+    role: "Carries Olaf’s banner"
+    side: olaf
+    track:
+      - {t: 1030-07-29T13:22, with: olaf-men}
+      - {t: 1030-07-29T14:16, with: olaf-men}
+      - {t: 1030-07-29T14:19, at: [11.56010, 63.79620]}
+    events:
+      - {t: 1030-07-29T14:20, kind: killed, text: "Dying, he drives the pole so hard into the ground that the banner stays up."}
+  - id: thormod
+    name: "Thormod Kolbrunarskald"
+    role: "A poet from Iceland"
+    side: olaf
+    track:
+      - {t: 1030-07-29T03:00, with: olaf-men}
+      - {t: 1030-07-29T15:08, with: olaf-men}
+      - {t: 1030-07-29T15:16, at: [11.56120, 63.79680]}
+      - {t: 1030-07-29T15:40, at: [11.56120, 63.79770]}
+      - {t: 1030-07-29T16:20, at: [11.56120, 63.79770], indoors: true}
+      - {t: 1030-07-29T17:00, at: [11.56120, 63.79770], indoors: true}
+    events:
+      - {t: 1030-07-29T03:40, kind: action, text: "He sings the old song of Bjarki so loudly that the whole army wakes. The king gives him a gold ring for it."}
+      - {t: 1030-07-29T15:14, kind: wounded, text: "An arrow hits him in the left side. He breaks off the shaft and walks to the houses."}
+      - {t: 1030-07-29T17:00, kind: killed, text: "He pulls the iron out himself, looks at it and says: “The king has fed us well.” Then he dies."}
+  - id: arnljot
+    name: "Arnljot Gelline"
+    role: "A giant of a man from Jämtland"
+    side: olaf
+    track:
+      - {t: 1030-07-29T11:20, with: forest-men}
+      - {t: 1030-07-29T13:52, with: forest-men}
+      - {t: 1030-07-29T13:55, at: [11.55900, 63.79570]}
+    events:
+      - {t: 1030-07-29T11:34, kind: action, text: "Until now he has believed only in his own strength. He is baptised before the battle and put in the first row."}
+      - {t: 1030-07-29T13:58, kind: killed, text: "Killed in the first charge, with the men of the forests."}
+  - id: dag
+    name: "Dag Ringsson"
+    role: "A kinsman of Olaf, driven from Norway"
+    side: olaf
+    mounted: true
+    track:
+      - {t: 1030-07-29T03:00, with: dag-men}
+      - {t: 1030-07-29T19:50, with: dag-men}
+    events:
+      - {t: 1030-07-29T15:00, kind: command, text: "He leads the last attack of the day."}
+  - id: harald
+    name: "Harald Sigurdsson"
+    role: "Olaf’s half-brother, 15 years old"
+    side: olaf
+    later: "He served the emperor in Constantinople, became king of Norway as Harald Hardrada and was killed at Stamford Bridge in England in 1066."
+    track:
+      - {t: 1030-07-29T03:00, with: olaf-men}
+      - {t: 1030-07-29T14:55, with: olaf-men}
+      - {t: 1030-07-29T15:15, at: [11.56500, 63.79750]}
+      - {t: 1030-07-29T16:30, at: [11.57000, 63.80100]}
+      - {t: 1030-07-29T21:30, at: [11.57000, 63.80100]}
+      - {t: 1030-07-29T23:20, at: [11.59500, 63.80680]}
+    events:
+      - {t: 1030-07-29T11:50, kind: action, text: "Olaf wants to keep him out of the battle. He would rather have his sword tied to his hand, he says."}
+      - {t: 1030-07-29T14:56, kind: wounded, text: "Badly wounded."}
+      - {t: 1030-07-29T23:25, kind: leaves, text: "Ragnvald Brusason brings him to a farmer in the forest, who heals him in secret."}
+  - id: torgils
+    name: "Torgils Halmason"
+    role: "Farmer at Stiklestad"
+    side: people
+    track:
+      - {t: 1030-07-29T10:40, at: [11.56120, 63.79720]}
+      - {t: 1030-07-29T11:10, at: [11.56120, 63.79720]}
+      - {t: 1030-07-29T11:35, with: farm}
+      - {t: 1030-07-29T21:00, with: farm}
+      - {t: 1030-07-29T21:20, at: [11.56050, 63.79660]}
+      - {t: 1030-07-29T21:30, at: [11.56050, 63.79660]}
+      - {t: 1030-07-29T21:45, at: [11.56300, 63.79850]}
+      - {t: 1030-07-29T22:50, at: [11.56300, 63.79850]}
+      - {t: 1030-07-29T23:10, at: [11.56340, 63.79790]}
+      - {t: 1030-07-30T00:30, at: [11.56080, 63.79760]}
+      - {t: 1030-07-30T23:00, at: [11.56080, 63.79760]}
+      - {t: 1030-07-31T04:20, at: [11.51500, 63.78330]}
+      - {t: 1030-07-31T04:35, with: boat}
+      - {t: 1030-07-31T07:05, with: boat}
+    events:
+      - {t: 1030-07-29T10:50, kind: action, text: "He offers to fight for Olaf. The king asks him instead to look after the wounded and bury the dead."}
+      - {t: 1030-07-29T21:30, kind: action, text: "At dusk he and his son Grim lift the king’s body and carry it to an empty hut. They wash it and hide it under firewood."}
+      - {t: 1030-07-29T23:10, kind: action, text: "They move the body once more, to an enclosed plot behind the farm."}
+      - {t: 1030-07-30T12:05, kind: action, text: "“I was not in the battle and know little about it,” he tells Tore Hund."}
+  - id: healer
+    name: "A woman of the farm"
+    role: "Tends the wounded"
+    side: people
+    track:
+      - {t: 1030-07-29T16:15, at: [11.56130, 63.79770], indoors: true}
+      - {t: 1030-07-29T21:00, at: [11.56130, 63.79770], indoors: true}
+    events:
+      - {t: 1030-07-29T16:40, kind: action, text: "She gives the wounded a broth of leek. If a wound smells of leek afterwards, it goes into the belly."}
+      - {t: 1030-07-29T21:05, kind: leaves}
+  - id: blind
+    name: "A blind beggar"
+    role: "Led by a boy"
+    side: people
+    track:
+      - {t: 1030-07-29T18:20, with: beggars}
+      - {t: 1030-07-29T22:05, with: beggars}
+      - {t: 1030-07-29T22:20, at: [11.56300, 63.79840]}
+      - {t: 1030-07-29T22:36, at: [11.56300, 63.79840]}
+      - {t: 1030-07-29T22:50, at: [11.56070, 63.79770]}
+    events:
+      - {t: 1030-07-29T22:30, kind: action, text: "He gropes about on the wet floor of the hut and wipes his eyes. Outside he says that he can see."}
+      - {t: 1030-07-30T08:00, kind: leaves}
+places:
+  - {name: "Stiklestad", at: [11.56090, 63.79770], text: "The farm of Torgils Halmason, by the saga. The houses are drawn beside today’s church."}
+  - {name: "Olaf’s stone", at: [11.56050, 63.79650], text: "Where he is said to have leaned when he was killed. A church was built over it in the 12th century and still stands."}
+  - {name: "The rise", at: [11.57000, 63.79920], text: "The saga has Olaf’s army on higher ground. This is the likeliest place beside the church."}
+  - {name: "The slope that gave way", at: [11.62500, 63.78600], text: "In 1893 the ground here slid out over the valley. The hollow it left is levelled on this map."}
+  - {name: "Verdal", at: [11.66500, 63.77700], text: "The valley leads from the pass to Jämtland down to the fjord. Its river has moved, and nobody knows where it ran in 1030."}
+moments:
+  - t: 1030-07-29T03:36
+    title: A song at dawn
+    view: {center: [11.6930, 63.7815], size_km: [3.0, 2.3]}
+    body:
+      - "It is getting light over the valley of Verdal. Some 3,000 men have slept in the open under their shields. Their leader, Olaf, was king of Norway for a dozen years, until the chieftains went over to Cnut of England and Denmark. He fled to Rus. Now he has come back through Sweden and over the mountains."
+      - "He is awake before the others and asks the poet Thormod for a song. Thormod sings of an old battle in which every man died with his king. It wakes the army."
+    facts: [["Olaf’s men", "More than 3,000, by Snorri. Unknown"], ["From Sweden", "400 men lent by the king"]]
+    doubt: "This story is from Snorri Sturluson, who wrote in Iceland about 1230. He had older sagas and many verses by poets of the time. The talk between people is his or theirs."
+  - t: 1030-07-29T07:05
+    title: The other army
+    view: {center: [11.5010, 63.7965], size_km: [3.0, 2.3]}
+    body:
+      - "Down the valley a larger army has gathered. There are rich farmers in it, but most are tenants, labourers and cottars, free and unfree. Bishop Sigurd, a Dane, speaks to them. This Olaf has lived by plunder since he was a boy, he says, and he has brought robbers to rob you again."
+      - "Many have reasons of their own. Olaf had men maimed or killed who would not be baptised, and he took farms and ships as fines. He was as hard on the great as on the small, and the great did not forgive it."
+    facts: [["The farmers’ army", "“A hundred times a hundred”, by Snorri. Unknown"]]
+    doubt: "The bishop’s speech is Snorri’s. But it shows that even the saint’s own saga knew the case against him. Snorri’s hundred may be 120, which would make 14,400 men, and that is too many to believe."
+  - t: 1030-07-29T09:30
+    title: Who will lead?
+    view: {center: [11.5000, 63.7968], size_km: [2.0, 1.5]}
+    body:
+      - "The chieftains discuss who shall lead, and nobody wants to. Hárek is too old, he says, and the king’s kinsman. Tore Hund has relatives to avenge, but doubts that the men of Trøndelag will follow a northerner."
+      - "So Kalf Arnesson takes it. He was once Olaf’s man. Four of his brothers are in the army on the other side."
+  - t: 1030-07-29T10:18
+    title: Down the valley
+    view: {center: [11.5850, 63.7955], size_km: [4.4, 3.3]}
+    body:
+      - "Olaf’s army comes down the north side of the valley. Olaf has forbidden his men to burn the farms on the way, though some advised it. Farmers join him or keep out of sight."
+      - "Thirty scouts of the other side come too close. Olaf sends his Icelanders after them with a joke about slaughtering sheep, and all thirty are killed."
+    doubt: "This was not the ground of today. In 1893 a slope of clay slid out just here and changed the valley and the river. We have levelled the hollow on the map, by eye."
+  - t: 1030-07-29T11:40
+    title: The ladder
+    view: {center: [11.5650, 63.7980], size_km: [1.7, 1.3]}
+    body:
+      - "The army forms up on a rise by the farm of Stiklestad. The farmer, Torgils, is asked to look after the wounded. A huge man from Jämtland, who has believed only in his own strength, lets himself be baptised."
+      - "Then there is nothing to do but wait. Olaf sleeps with his head on Finn Arnesson’s knee. He dreams that he climbs a ladder to heaven, and is annoyed when Finn wakes him before the last step."
+    doubt: "Dream, silver for the enemy’s souls and baptism are what a saint’s story needs. The dream was already told about 1075, by Adam of Bremen."
+  - t: 1030-07-29T12:46
+    title: Within calling distance
+    view: {center: [11.5620, 63.7974], size_km: [1.7, 1.3]}
+    body:
+      - "The armies stand so close that people know each other. Olaf asks Kalf why he is there, against four of his brothers. Kalf talks of a settlement. “When he speaks fair he means harm,” says his brother Finn."
+      - "Torgeir, whom Olaf once raised from poverty, ends the talk. “You shall have the same peace that many have had from you.” Neither side begins. Both are waiting for men who are still on the way."
+  - t: 1030-07-29T13:26
+    title: Down the slope
+    view: {center: [11.5605, 63.7960], size_km: [1.4, 1.1]}
+    body:
+      - "Tore Hund’s men come up at last, and the farmers shout and shoot. Olaf’s army runs down the slope into them. The farmers’ line gives way, and some are already on the way home."
+      - "The chieftains and their men hold. Then the larger army closes in from all sides. On the outer wings farmers mistake each other for the enemy, and kill each other."
+    facts: [["Begun", "Shortly before half past one, by Snorri"]]
+  - t: 1030-07-29T14:00
+    title: The dark
+    view: {center: [11.5605, 63.7960], size_km: [1.4, 1.1]}
+    body:
+      - "The sky is clear, Snorri writes, but sun and air turn red, and then it is as dark as night. Olaf goes forward with his banner. Tord, who carries it, is killed and drives the pole into the ground as he falls."
+    facts: [["The church’s date", "29 July 1030, a Wednesday"], ["The eclipse", "31 August 1030, about two in the afternoon"]]
+    doubt: "There was an eclipse in 1030 that covered all or nearly all of the sun over this part of Norway, but on 31 August. The poet Sigvat wrote about ten years later that the sun gave no warmth that day, though there were no clouds. He was not there and had heard it. Either people joined two memories, or the battle was in August and the date is wrong. Most historians keep to 29 July, which the church has celebrated since soon after his death. Both cannot be right."
+  - t: 1030-07-29T14:38
+    title: Olaf falls
+    view: {center: [11.5604, 63.7963], size_km: [0.62, 0.47]}
+    body:
+      - "Torstein, a shipbuilder whose best ship the king had taken as a fine, strikes him with an axe above the knee. Olaf leans on a stone and lets go of his sword. Tore Hund’s spear hits him under the mail coat. A man named Kalf strikes him in the neck."
+      - "Most of the men who came forward with him are killed around him."
+    doubt: "Sources disagree on who gave which wound and on which side, and whether this Kalf was Kalf Arnesson. An older saga says that Olaf wore neither helmet nor mail. The Anglo-Saxon Chronicle, from the time itself, says only that his own people killed him."
+  - t: 1030-07-29T15:02
+    title: Dag’s storm
+    view: {center: [11.5650, 63.7940], size_km: [1.6, 1.2]}
+    body:
+      - "Now Dag Ringsson, who has come by another way, attacks with fresh men. He breaks into the men from the west coast, and two chieftains fall. For a while it looks as if the day might turn."
+      - "Then Kalf, Hárek and Tore turn everything they have against him. His men run up the valley. The farmers follow only a short way. They want to go back and look for their own people."
+  - t: 1030-07-29T16:22
+    title: The barn
+    view: {center: [11.5608, 63.7970], size_km: [0.8, 0.6]}
+    body:
+      - "Every house near the field is full of wounded from both sides. In one a woman heats water and washes wounds. Thormod the poet comes in with an arrow in his side. “Why are you so pale?” she asks, and sends him for firewood."
+      - "She cannot pull the iron out. He gives her the gold ring from the morning, takes the tongs and does it himself. On the field Kalf finds two of his brothers alive. One of them throws a knife at him."
+    doubt: "The death of Thormod is told in several sagas in different ways. No list of the dead exists. One of the oldest texts, from Roskilde in Denmark, has Olaf killed by a few men, and some doubt that there was a great battle."
+  - t: 1030-07-29T19:00
+    title: Fear in the valley
+    view: {center: [11.6180, 63.7890], size_km: [8.8, 6.7]}
+    body:
+      - "The farmers of Verdal cannot go home. Beaten men are in the valley, hungry and armed, and are breaking into their houses. They ask the chieftains to go after them and let none escape. Tore Hund goes up the valley with 600 men, but the others have reached the mountains."
+      - "Olaf’s half-brother Harald, 15 years old, is badly wounded. A friend hides him with a farmer in the forest."
+  - t: 1030-07-29T21:22
+    title: The body
+    view: {center: [11.5618, 63.7975], size_km: [0.6, 0.46]}
+    body:
+      - "At dusk the farmer Torgils and his son Grim go to the field and carry the king’s body to an empty hut. They have heard people say that it should be burnt or sunk in the sea. They wash it and hide it under firewood."
+      - "Beggars have followed both armies for food and look for somewhere to sleep. One of them is blind. He creeps into the wet hut, wipes his eyes, and comes out saying that he can see."
+    doubt: "This is the first of the miracles, and it is told as such. Nobody can check it."
+  - t: 1030-07-31T04:40
+    title: To Nidaros
+    view: {center: [11.4900, 63.7930], size_km: [5.6, 4.2]}
+    body:
+      - "Torgils and his friends row down the fjord to Nidaros, today’s Trondheim. They have two coffins. The bishop’s men sink the one that stands in sight, which is full of stones. The other they bury at night in a sandbank by the river."
+      - "Cnut’s son Svein and his mother Ælfgifu rule Norway now, and there are new taxes on malt, meat and butter. People begin to pray to Olaf. In August 1031 a new bishop opens the grave and says that the body is whole. Bodies rot slowly in sand, says Ælfgifu. But the king whom these farmers killed is their saint from then on."
+    facts: [["Declared a saint", "3 August 1031"], ["Oldest witness", "A poem made for King Svein, soon after 1030"]]
+    doubt: "The day of the journey is a guess. The poem by Torarin Loftunga, made at Svein’s court within a few years, already has the sick healed at Olaf’s shrine. So the worship is older than any saga."
+notes:
+  - "Three layers have to be kept apart. From the time itself we have a line in the Anglo-Saxon Chronicle and verses by Olaf’s poets. Short histories by churchmen in Norway followed about 1180 to 1190. Snorri’s Heimskringla, about 1230, has nearly all the detail that is shown here."
+  - "The hours from midday to three are Snorri’s. The others, the ways and the lines are estimates. The place rests on the church, which was built in the 12th century where Olaf was said to have fallen."
+  - "The year is 1030 in the Chronicle and in Snorri. A Norwegian history of about 1180 has 1029."
+  - "No find has been tied to the battle. A survey with ground radar in 2008 showed only buildings."
+  - "The numbers are Snorri’s and cannot be checked. Sigvat’s verse says that the enemy had more than twice as many men."
+sources:
+  - {title: "Snorri Sturluson, Heimskringla, the saga of Olaf Haraldsson, translated by Samuel Laing, Project Gutenberg", url: "https://www.gutenberg.org/ebooks/598"}
+  - {title: "Snorri Sturluson, Heimskringla II, translated by Alison Finlay and Anthony Faulkes (Viking Society for Northern Research)", url: "http://www.vsnrweb-publications.org.uk/Heimskringla%20II.pdf"}
+  - {title: "Theodoricus Monachus, An Account of the Ancient History of the Norwegian Kings, translated by David and Ian McDougall (Viking Society for Northern Research)", url: "http://vsnrweb-publications.org.uk/Text%20Series/Theodoricus.pdf"}
+  - {title: "Ágrip af Nóregskonungasǫgum, translated by M. J. Driscoll (Viking Society for Northern Research)", url: "http://vsnrweb-publications.org.uk/Text%20Series/Agrip.pdf"}
+  - {title: "The Anglo-Saxon Chronicle, translated by James Ingram, Project Gutenberg", url: "https://www.gutenberg.org/ebooks/657"}
+  - {title: "Slaget på Stiklestad (Store norske leksikon, in Norwegian)", url: "https://snl.no/slaget_på_Stiklestad"}
+  - {title: "Slaget på Stiklestad (Wikipedia, in Norwegian)", url: "https://no.wikipedia.org/wiki/Slaget_på_Stiklestad"}
+  - {title: "Battle of Stiklestad (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Stiklestad"}
+  - {title: "Five Millennium Catalog of Solar Eclipses, 1001 to 1100, F. Espenak and J. Meeus (NASA)", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE1001-1100.html"}
