@@ -1,0 +1,17 @@
+// Names readers may look for that differ from the ones shown, for Thessaloniki (search.ts).
+
+export default {
+  'Thessaloniki': 'Θεσσαλονίκη Thessalonica Thessalonike Salonica Salonika Saloniki Selanik Selânik Solun Солун Thessalonique Salonique Salonicco Tessalonica Saloniko שאלוניקי סלוניקי Therma',
+  'White Tower': 'Lefkos Pyrgos Λευκός Πύργος Beyaz Kule Tower of Blood Kanlı Kule Lion Tower', 'Rotunda': 'Rotonda Ροτόντα Agios Georgios Saint George Tomb of Galerius Hortacı Süleyman Efendi',
+  'Arch of Galerius': 'Kamara Καμάρα Αψίδα του Γαλερίου Arc de Galère', 'Palace of Galerius': 'Navarinou Square Galerian complex Ανάκτορα Γαλερίου', 'Forum': 'Ancient Agora Roman Forum Αρχαία Αγορά Ρωμαϊκή Αγορά', 'Odeon of the forum': 'Odeion Ωδείο',
+  'Las Incantadas': 'Incantadas Enchanted Ones Louvre Suret Maleh Μαγεμένες', 'Hippodrome': 'Ippodromos Ιππόδρομος Massacre of Thessalonica Theodosius', 'Golden Gate': 'Porta Aurea Vardar Gate Vardar Kapısı Χρυσή Πύλη',
+  'Hagios Demetrios': 'Agios Dimitrios Saint Demetrius Άγιος Δημήτριος Kasımiye Camii', 'Hagia Sophia': 'Agia Sofia Αγία Σοφία Ayasofya', 'Acheiropoietos': 'Acheiropoiitos Αχειροποίητος Eski Cuma Camii', 'Panagia Chalkeon': 'Our Lady of the Coppersmiths Παναγία Χαλκέων Kazancılar Camii',
+  'Holy Apostles': 'Agioi Apostoloi Άγιοι Απόστολοι Soğuksu Camii', 'Hosios David': 'Osios David Latomos Monastery Όσιος Δαυίδ', 'Saint Nicholas Orphanos': 'Agios Nikolaos Orfanos Άγιος Νικόλαος Ορφανός', 'Saint Catherine': 'Agia Aikaterini Αγία Αικατερίνη Yakup Paşa Camii',
+  'Saint Panteleimon': 'Agios Panteleimonas Άγιος Παντελεήμων Ishakiye Camii', 'Prophet Elijah': 'Profitis Ilias Προφήτης Ηλίας Saraylı Camii', 'Church of the Saviour': 'Metamorfosi tou Sotiros Σωτήρας', 'Vlatades Monastery': 'Vlatadon Μονή Βλατάδων Çavuş Manastırı',
+  'Heptapyrgion (Yedi Kule)': 'Eptapyrgio Επταπύργιο Yedikule Genti Koule Seven Towers prison', 'Trigonion Tower': 'Chain Tower Alysseos Πύργος Τριγωνίου Zincirli Kule', 'Fort of Vardar (Top Hane)': 'Vardari Tophane',
+  'Bey Hamam': 'Baths of Paradise Loutra Paradeisos Μπέη Χαμάμ', 'Bezesten': 'Bezesteni Bedesten Μπεζεστένι', 'Hamza Bey Mosque': 'Alcazar Hamza Bey Camii Αλκαζάρ', 'Alaca Imaret': 'Ishak Pasha Mosque Αλατζά Ιμαρέτ', 'Yahudi Hamam': 'Louloudadika Flower Market Bath',
+  'Yeni Mosque': 'Yeni Camii Γενί Τζαμί Dönme mosque New Mosque', 'Government House': 'Dioikitirio Διοικητήριο Konak Ministry of Macedonia and Thrace', 'Birthplace of Atatürk': 'Atatürk Museum Atatürk Evi Mustafa Kemal', 'Villa Allatini': 'Alatini Köşkü Abdul Hamid II',
+  'Monastir Synagogue': 'Monastirioton Συναγωγή Μοναστηριωτών', 'Talmud Torah': 'Talmud Tora Hagadol', 'Memorial of the Jewish cemetery': 'Jewish cemetery of Salonica Holocaust', 'Old railway station': 'Baron Hirsch ghetto Holocaust deportation', 'Modiano Market': 'Αγορά Μοδιάνο Stoa Modiano',
+  'Kapani Market': 'Vlali Market Καπάνι', 'Heptapyrgion': 'Eptapyrgio', 'OTE Tower': 'Πύργος ΟΤΕ', 'Alexandreio Melathron': 'Palais des Sports Nick Galis Hall', 'Toumba Stadium': 'PAOK Stadium Τούμπα', 'Kleanthis Vikelidis Stadium': 'Aris Stadium Χαριλάου',
+  'Concert Hall': 'Megaron Mousikis Μέγαρο Μουσικής', 'Makedonia Airport': 'SKG Thessaloniki Airport Mikra', 'Palataki': 'Little Palace Government House Kalamaria Mikro Emvolo', 'Serbian Mausoleum': 'Zeitenlik Ζέιτενλικ', 'Old Customs House': 'Port passenger terminal',
+} satisfies Record<string, string>;

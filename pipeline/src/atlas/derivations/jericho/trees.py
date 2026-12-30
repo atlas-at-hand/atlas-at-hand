@@ -31,6 +31,8 @@ def plant(green: list, outer: list, thicket: BaseGeometry, geography: dict, near
     trees = Planting(waters.today, buildings, seed=8300)
     rng = trees.rng
     trees.parks(green, {"palm": 0.35, "round": 0.5, "pine": 0.15})
+    # The parks of today are young: before them this was desert or orchard.
+    trees.rows = [(*row[:4], int(rng.integers(1965, 1995)), row[5]) for row in trees.rows]
     _oasis(trees, geography, near)
     wild = place.area(geography["oasis"]["wild"])
     for x, y in scatter(wild, int(wild.area / WILD), rng):

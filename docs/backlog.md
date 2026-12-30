@@ -39,6 +39,12 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Sugar cane as a cover for battle grounds.** The plain of Le Cap in 1791 is drawn as gardens. *Suggested place.*
 - [ ] **Blackened ground after a fire.** The hills around Olympia lose their trees in 2007, but the ground stays green. *Suggested place.*
 - [ ] **Olympia's village in the wars of the 20th century.** No source was found yet. *Suggested place.*
+- [ ] **The border of Sind around 1000 crosses the flooded Rann of Kutch** in straight lines, now that `content/shores/indus-delta.yaml` shows the water there. *Suggested place.*
+- [ ] **The Thermaic Gulf through time** in `content/shores/`. Beyond Thessaloniki's square the map draws today's delta as land in antiquity. *Suggested place.*
+- [ ] **Check Torres's way through the strait against Hilder's book of 1980.** *Suggested place.*
+- [ ] **A war for the southern Plains, 1867 to 1869** (Hancock's War, the Washita). *Suggested place.*
+- [ ] **Move the grounds of Mohács and the Granicus** if the new digs and Körpe's survey settle where they were fought. *Suggested place.*
+- [ ] **Draw floods and fires whose middle lies behind the camera.** They vanish when a reader moves close to the ground inside one. *Suggested place.*
 - [ ] **States before 800 have no French or Swedish names** on World at War's own site. *Suggested place.*
 - [ ] **The Mughal road from Lahore to Thatta** runs in a straight line over the hills south of Sehwan, and Keenjhar Lake is not drawn (`content/shores/indus-delta.yaml`). *Suggested place.*
 - [ ] **More commanders of the Andes:** Huayna Capac, Manco Inca and Diego de Almagro. *Suggested place.*
@@ -60,8 +66,12 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Borders on the coast of their time.** World at War's borders follow today's delta of the Po, so before the 18th century some of them run over the sea. Ground beside old lagoons of the Danube delta has no state's colour. The other coasts of `content/shores/` may have the same fault. *Suggested place.*
 - [ ] **War areas under a 3D city.** The areas of a war's step do not show where a 3D city is drawn, as in Paris in 1871. *Suggested place.*
 - [ ] **Real years for Seville's houses.** Its houses of today have estimated years, because the Spanish cadastre's services gave no answers in December 2026. `importers/catastro.py` reads its files for Madrid, and `houses` in `derivations/seville/modern.py` could take the years from them. *Suggested place.*
-- [ ] **Palaces without a court have a hole in the roof.** `palace` in `web/src/city/landmarks.ts` divides by `courts`, so `courts: 0` leaves the middle open. Landmarks in Cahokia, Cologne, Granada, Milan and Tokyo have it. *Suggested place.*
 - [ ] **Better heights for Cologne.** North Rhine-Westphalia's and the city's models of buildings and ground are open under "Datenlizenz Deutschland – Zero – Version 2.0", the licence of Berlin's data. They would give real heights and roofs, and finer ground. *Suggested place.*
+- [ ] **Three battles of Hannibal to check.** Brizzi and Gambini's book on Lake Trasimene is still to be read. World at War's step on the Metaurus has Hasdrubal's head thrown into Hannibal's camp, but Livy says before the outposts. *Suggested place.*
+- [ ] **Serbia in 924 to 926 and the border of 904.** The map shows a Serbian state while the text says it was emptied, and Bulgaria's border ends short of the stones at Narash, 20 km from Thessalonica. *Suggested place.*
+- [ ] **Hiroshima and Nagasaki in the survivors' own books.** Read Hachiya, Southard and Braw in full, then set `checked`. *Suggested place.*
+- [ ] **The massacre at Toxcatl and the siege of Tenochtitlan** against the books of Townsend, Restall and Hassig. *Suggested place.*
+- [ ] **Hong Kong's buildings from the Lands Department.** Its terms do not say whether the data may be changed and published. Somebody has to ask. *Suggested place.*
 
 ## Priority 3: open to everyone
 

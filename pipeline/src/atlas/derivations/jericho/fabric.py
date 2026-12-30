@@ -12,7 +12,7 @@ import numpy as np
 import shapely
 
 from atlas.derivations.city import place
-from atlas.derivations.city.buildings import Building
+from atlas.derivations.city.buildings import HIP, Building
 from atlas.derivations.city.lots import courtyard
 from atlas.derivations.city.quarters import Quarter, laid_out, quarters
 from atlas.derivations.jericho.relief import Ages
@@ -76,7 +76,7 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if style == "tents":
         # The first winter in tents, then huts of clay bricks that the refugees made themselves.
         if start < 1953:
-            return Building(shapely.affinity.scale(shape, 0.5, 0.5), "tent", rng.uniform(2, 2.6), start, min(end, 1951 + int(rng.integers(0, 4))), seed=seed, paved=False)
+            return Building(shapely.affinity.scale(shape, 0.5, 0.5), "canvas", 1.1, start, min(end, 1951 + int(rng.integers(0, 4))), HIP, 1.5, seed=seed, paved=False)
         return Building(courtyard(shape, 3.2) if throw < 0.4 else shapely.affinity.scale(shape, 0.8, 0.8), "mudbrick", rng.uniform(2.3, 2.9), start, end, seed=seed)
     if style == "town" and start < 1187:
         return Building(courtyard(shape, 4.5) if throw < 0.6 else shape, "mudbrick" if rng.random() < 0.6 else "adobe", rng.uniform(3, 5.6), start, end, seed=seed)

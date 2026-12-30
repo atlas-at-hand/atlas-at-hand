@@ -1,0 +1,783 @@
+# The bombing of Hiroshima. Times are those of Japan. Tinian's clocks were one hour ahead.
+id: hiroshima-1945
+name: The atomic bombing of Hiroshima
+kind: event
+summary: >-
+  On the morning of 6 August 1945 one American aeroplane drops one bomb on Hiroshima, a city of about 350,000 people. It bursts above a hospital.
+  Tens of thousands die that day, and by the end of the year between 90,000 and 166,000 have. Among them are thousands of schoolchildren
+  and Koreans, and twelve or more captured Americans. This is the story of some who were there, and of those who lived on as hibakusha.
+war: pacific-war
+step: 13
+clock: true
+start: 1945-08-05T21:20
+end: 1970-04-10T12:00
+view: {center: [132.4560, 34.3880], size_km: [9, 9]}
+sides:
+  - {id: city, name: People of Hiroshima, ink: blue}
+  - {id: korea, name: Koreans, ink: green}
+  - {id: students, name: Students from other countries, ink: teal}
+  - {id: army, name: Japanese army, ink: olive}
+  - {id: us, name: United States, ink: navy}
+  - {id: fire, name: The fire, ink: orange}
+
+places:
+  - {name: Aioi bridge, at: [132.45281, 34.39630], text: "A bridge in the shape of a T, easy to see from the air. The crew aimed at it."}
+  - {name: Shima hospital, at: [132.45481, 34.39479], text: "Dr Kaoru Shima’s hospital for surgery, opened in 1933. The bomb burst about 600 metres above it."}
+  - {name: Industrial Promotion Hall, at: [132.45355, 34.39548], text: "An exhibition hall with a dome. Its shell is still there and is called the A-Bomb Dome."}
+  - {name: Hiroshima castle, at: [132.45915, 34.40270], text: "The army had its regional headquarters in the castle grounds."}
+  - {name: Red Cross Hospital, at: [132.45430, 34.38080], text: "The biggest hospital of the city, 1,650 yards from the centre by Hersey’s account."}
+  - {name: Communications Hospital, at: [132.46500, 34.40480], text: "The hospital for post and telegraph workers, whose director is Michihiko Hachiya."}
+  - {name: Asano Park, at: [132.46790, 34.40050], text: "An old garden by the river, now called Shukkeien. Many neighbourhoods were told to go there after a raid."}
+  - {name: Miyuki bridge, at: [132.46102, 34.37479], text: "2,300 metres from the centre."}
+  - {name: Hijiyama, at: [132.47120, 34.38500], text: "A hill of about 70 metres. It shelters the houses behind it."}
+  - {name: Hiroshima station, at: [132.47530, 34.39750]}
+  - {name: Ujina harbour, at: [132.46500, 34.35500], text: "The army’s port."}
+  - {name: Ninoshima, at: [132.43700, 34.31900], text: "An island with the army’s quarantine station. The wounded are taken there by boat."}
+
+units:
+  - id: fire-centre
+    side: fire
+    name: Fire around the centre
+    named: false
+    type: fire
+    track:
+      - {t: 1945-08-06T08:25, at: [132.4560, 34.3940], frontage_m: 300, depth_m: 300, state: engaged, note: "Fires start near the centre, lit by the heat of the bomb."}
+      - {t: 1945-08-06T10:30, at: [132.4560, 34.3935], frontage_m: 1500, depth_m: 1500, state: engaged, note: "The fires near the centre have joined. The hot air rises and draws a wind of 30 to 40 miles an hour in from all sides."}
+      - {t: 1945-08-06T17:00, at: [132.4560, 34.3935], frontage_m: 1500, depth_m: 1500, state: gone}
+  - id: fire-east
+    side: fire
+    name: Fire in the east
+    named: false
+    type: fire
+    track:
+      - {t: 1945-08-06T08:45, at: [132.4650, 34.3930], frontage_m: 150, depth_m: 150, state: engaged, note: "Farther out, houses have fallen on the stoves that were lit for breakfast."}
+      - {t: 1945-08-06T12:00, at: [132.4650, 34.3930], frontage_m: 900, depth_m: 1200, state: engaged}
+      - {t: 1945-08-06T18:00, at: [132.4650, 34.3930], frontage_m: 900, depth_m: 1200, state: gone}
+  - id: fire-west
+    side: fire
+    name: Fire in the west
+    named: false
+    type: fire
+    track:
+      - {t: 1945-08-06T08:45, at: [132.4430, 34.3950], frontage_m: 150, depth_m: 150, state: engaged}
+      - {t: 1945-08-06T12:00, at: [132.4430, 34.3950], frontage_m: 800, depth_m: 1400, state: engaged}
+      - {t: 1945-08-06T18:00, at: [132.4430, 34.3950], frontage_m: 800, depth_m: 1400, state: gone}
+  - id: fire-north
+    side: fire
+    name: Fire at Yokogawa
+    named: false
+    type: fire
+    track:
+      - {t: 1945-08-06T09:00, at: [132.4500, 34.4075], frontage_m: 120, depth_m: 120, state: engaged}
+      - {t: 1945-08-06T13:00, at: [132.4500, 34.4085], frontage_m: 700, depth_m: 900, state: engaged}
+      - {t: 1945-08-06T18:00, at: [132.4500, 34.4085], frontage_m: 700, depth_m: 900, state: gone}
+  - id: fire-south
+    side: fire
+    name: Fire in the south
+    named: false
+    type: fire
+    track:
+      - {t: 1945-08-06T09:10, at: [132.4590, 34.3840], frontage_m: 150, depth_m: 150, state: engaged}
+      - {t: 1945-08-06T12:30, at: [132.4590, 34.3835], frontage_m: 900, depth_m: 700, state: engaged}
+      - {t: 1945-08-06T18:00, at: [132.4590, 34.3835], frontage_m: 900, depth_m: 700, state: gone}
+
+  - id: enola-gay
+    side: us
+    name: Enola Gay
+    type: aircraft
+    commander: tibbets
+    strength: 12
+    track:
+      - {t: 1945-08-06T01:45, at: [145.6200, 15.0700], state: moving, note: "The bomber takes off from Tinian, where the clocks say 2:45."}
+      - {t: 1945-08-06T04:55, at: [141.3000, 24.8000], state: moving, note: "Over Iwo Jima the two other planes join it."}
+      - {t: 1945-08-06T07:25, at: [134.5000, 32.5000], state: moving, note: "The report of the weather plane comes in: “Advice: bomb primary.” That means the first target on the list, Hiroshima."}
+      - {t: 1945-08-06T08:05, at: [133.2500, 34.2000], state: gone}
+  # The plane once more, near the city, so that the line of its long way does not lie over the streets.
+  - id: enola-gay-near
+    side: us
+    name: Enola Gay
+    type: aircraft
+    commander: tibbets
+    strength: 12
+    track:
+      - {t: 1945-08-06T08:10, at: [132.9000, 34.4000], state: moving, note: "The run to the target begins, from the east."}
+      - {t: 1945-08-06T08:15, at: [132.4700, 34.3966], state: engaged, note: "Thomas Ferebee lets the bomb go."}
+      - {t: 1945-08-06T08:17, at: [132.4700, 34.5200], state: moving, note: "The plane has turned away steeply. Shocks of air shake it."}
+      - {t: 1945-08-06T08:25, at: [132.7500, 34.6500], state: gone}
+    later: "It landed on Tinian after a flight of a little more than twelve hours."
+  - id: great-artiste
+    side: us
+    name: The Great Artiste
+    type: aircraft
+    track:
+      - {t: 1945-08-06T08:10, at: [132.8900, 34.3950], state: moving, note: "Charles Sweeney flies the plane with the measuring instruments."}
+      - {t: 1945-08-06T08:15, at: [132.4780, 34.3925], state: engaged, note: "It drops instruments on parachutes, which will measure the blast."}
+      - {t: 1945-08-06T08:18, at: [132.5500, 34.2600], state: moving}
+      - {t: 1945-08-06T08:25, at: [132.7500, 34.0500], state: gone}
+  - id: weather-plane
+    side: us
+    name: Straight Flush, the weather plane
+    short: Straight Flush
+    type: aircraft
+    track:
+      - {t: 1945-08-06T07:06, at: [132.7000, 34.3800], state: moving}
+      - {t: 1945-08-06T07:12, at: [132.4560, 34.3960], state: moving, note: "Claude Eatherly’s plane crosses the city to look at the weather. The sky is nearly clear."}
+      - {t: 1945-08-06T07:20, at: [132.2500, 34.2500], state: gone}
+
+  - id: girls-zaimoku
+    side: city
+    name: Girls of the First Municipal Girls’ School
+    short: First Municipal Girls’ School
+    type: crowd
+    strength: 544
+    track:
+      - {t: 1945-08-06T07:20, at: [132.4560, 34.3855], frontage_m: 60, depth_m: 12}
+      - {t: 1945-08-06T07:50, at: [132.4522, 34.3905], frontage_m: 70, depth_m: 30, note: "The first and second years have been called up to clear a fire lane near the Prefectural Office. They are 12 to 14 years old."}
+      - {t: 1945-08-06T08:14, at: [132.4522, 34.3905], frontage_m: 70, depth_m: 30, note: "The morning assembly is over, and they start work."}
+      - {t: 1945-08-06T08:16, at: [132.4522, 34.3905], state: gone}
+    later: "541 of the 544 girls died. Their school lost more pupils than any other in the city."
+  - id: boys-honkawa
+    side: city
+    name: Boys of the Second Prefectural Junior High School
+    short: Second Junior High School
+    type: crowd
+    strength: 321
+    track:
+      - {t: 1945-08-06T07:25, at: [132.4490, 34.3890], frontage_m: 40, depth_m: 12}
+      - {t: 1945-08-06T07:50, at: [132.4502, 34.3921], frontage_m: 60, depth_m: 15, facing: 90}
+      - {t: 1945-08-06T08:14, at: [132.4502, 34.3921], frontage_m: 60, depth_m: 15, facing: 90, note: "The first years stand in rows on the bank of the Honkawa, for the roll-call."}
+      - {t: 1945-08-06T08:16, at: [132.4502, 34.3921], state: gone}
+    later: "All 321 died."
+  - id: pupils-dobashi
+    side: city
+    name: Pupils of eleven schools at Dobashi
+    short: Pupils at Dobashi
+    type: crowd
+    strength: 1530
+    track:
+      - {t: 1945-08-06T07:30, at: [132.4462, 34.3930], frontage_m: 130, depth_m: 40, note: "They carry away beams and tiles of the houses that soldiers and grown-ups pull down."}
+      - {t: 1945-08-06T08:14, at: [132.4462, 34.3930], frontage_m: 130, depth_m: 40}
+      - {t: 1945-08-06T08:16, at: [132.4462, 34.3930], state: gone}
+    later: "1,264 of the 1,530 died, among them all 223 first years of the First Prefectural Girls’ School."
+  - id: pupils-tsurumi
+    side: city
+    name: Pupils at the Tsurumi bridge
+    type: crowd
+    strength: 1936
+    track:
+      - {t: 1945-08-06T07:30, at: [132.4670, 34.3866], frontage_m: 140, depth_m: 45}
+      - {t: 1945-08-06T08:15, at: [132.4670, 34.3866], frontage_m: 140, depth_m: 45, note: "The bomb catches them in the open, 1,400 metres away."}
+      - {t: 1945-08-06T08:40, at: [132.4672, 34.3866], state: routed, frontage_m: 120, depth_m: 30, note: "Those who can walk cross the bridge to Hijiyama."}
+      - {t: 1945-08-06T09:20, at: [132.4705, 34.3852], state: routed, frontage_m: 90, depth_m: 40}
+      - {t: 1945-08-06T18:00, at: [132.4705, 34.3852], state: gone}
+    later: "579 of the 1,936 died."
+  - id: korean-workers
+    side: korea
+    name: Koreans called up to clear houses
+    short: Korean workers
+    type: crowd
+    track:
+      - {t: 1945-08-06T07:30, at: [132.4478, 34.3972], frontage_m: 40, depth_m: 20, note: "At Tokaichi, Korean women and men of the neighbourhood pull down houses too. The mother of Jeong Sang-seok is one of them."}
+      - {t: 1945-08-06T08:14, at: [132.4478, 34.3972], frontage_m: 40, depth_m: 20}
+      - {t: 1945-08-06T08:16, at: [132.4478, 34.3972], state: gone}
+    later: "How many Koreans died in the city nobody counted. Estimates run from 5,000 to 30,000."
+  - id: prisoners
+    side: us
+    name: Captured American airmen
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1945-08-05T21:20, at: [132.4578, 34.3973], indoors: true, note: "Crews of planes that were shot down off Kure sit in the cells of the military police. They do not know what is coming, and the bomber’s crew does not know of them."}
+      - {t: 1945-08-06T08:15, at: [132.4578, 34.3973], indoors: true, note: "The building stands about 400 metres from the point below the bomb. Most of the men are killed."}
+      - {t: 1945-08-06T08:16, at: [132.4578, 34.3973], state: gone}
+    later: "At least twelve American prisoners died. Shigeaki Mori, who had survived the bomb as a boy of eight, spent years finding their names and writing to their families."
+
+  - id: to-koi
+    side: city
+    name: People walking west
+    type: crowd
+    track:
+      - {t: 1945-08-06T08:50, at: [132.4400, 34.3950], frontage_m: 60, depth_m: 200, state: routed, note: "Hundreds of people walk out of the city towards the hills. Many are burned, and they hardly make a sound."}
+      - {t: 1945-08-06T10:30, at: [132.4275, 34.3975], frontage_m: 60, depth_m: 200, state: routed}
+      - {t: 1945-08-06T19:00, at: [132.4260, 34.3980], state: gone}
+  - id: to-asano
+    side: city
+    name: People in Asano Park
+    type: crowd
+    track:
+      - {t: 1945-08-06T09:00, at: [132.4660, 34.3990], frontage_m: 60, depth_m: 40, state: routed}
+      - {t: 1945-08-06T10:00, at: [132.4679, 34.4006], frontage_m: 130, depth_m: 90, state: formed, note: "All day people come into the park. Its trees are still green."}
+      - {t: 1945-08-07T12:00, at: [132.4679, 34.4006], frontage_m: 130, depth_m: 90, state: formed}
+      - {t: 1945-08-08T12:00, at: [132.4679, 34.4006], state: gone}
+  - id: to-parade
+    side: city
+    name: People on the East Parade Ground
+    type: crowd
+    track:
+      - {t: 1945-08-06T09:30, at: [132.4800, 34.4000], frontage_m: 150, depth_m: 80, state: formed}
+      - {t: 1945-08-07T12:00, at: [132.4800, 34.4000], frontage_m: 250, depth_m: 120, state: formed, note: "An aid station of the army works here among thousands of patients."}
+      - {t: 1945-08-09T12:00, at: [132.4800, 34.4000], state: gone}
+  - id: at-miyuki
+    side: city
+    name: People at the Miyuki bridge
+    type: crowd
+    track:
+      - {t: 1945-08-06T09:20, at: [132.4600, 34.3762], frontage_m: 20, depth_m: 60, state: routed}
+      - {t: 1945-08-06T10:20, at: [132.4603, 34.3751], frontage_m: 50, depth_m: 18, state: formed, note: "Helpers put cooking oil on burns. There is nothing else."}
+      - {t: 1945-08-06T14:00, at: [132.4603, 34.3751], frontage_m: 50, depth_m: 18, state: formed}
+      - {t: 1945-08-06T16:00, at: [132.4640, 34.3640], state: gone}
+  - id: at-red-cross
+    side: city
+    name: Patients at the Red Cross Hospital
+    type: crowd
+    track:
+      - {t: 1945-08-06T08:50, at: [132.4550, 34.3812], frontage_m: 40, depth_m: 20, state: formed}
+      - {t: 1945-08-06T18:30, at: [132.4550, 34.3812], frontage_m: 110, depth_m: 60, state: formed, note: "Ten thousand people have come to a hospital of 600 beds."}
+      - {t: 1945-08-09T08:00, at: [132.4550, 34.3812], state: gone}
+  - id: ujina-soldiers
+    side: army
+    name: Soldiers of the Ujina shipping command
+    short: Soldiers from Ujina
+    type: landing-craft
+    track:
+      - {t: 1945-08-06T09:30, at: [132.4640, 34.3520], state: formed, note: "The army’s sailors at the port are far enough away to be unhurt. They take their boats up the rivers, some of them motor boats that were built for suicide attacks."}
+      - {t: 1945-08-06T10:15, at: [132.4550, 34.3640], state: moving}
+      - {t: 1945-08-06T10:30, at: [132.4588, 34.3680], state: moving}
+      - {t: 1945-08-06T10:45, at: [132.4608, 34.3733], state: moving}
+      - {t: 1945-08-06T12:00, at: [132.4608, 34.3733], state: moving}
+      - {t: 1945-08-06T12:40, at: [132.4530, 34.3560], state: moving}
+      - {t: 1945-08-06T13:30, at: [132.4440, 34.3260], state: formed, note: "They bring wounded people to the quarantine station on Ninoshima."}
+      - {t: 1945-08-07T12:00, at: [132.4440, 34.3260], state: gone}
+  - id: ninoshima-wounded
+    side: city
+    name: Wounded people on Ninoshima
+    type: crowd
+    track:
+      - {t: 1945-08-06T13:30, at: [132.4395, 34.3215], frontage_m: 40, depth_m: 30, state: formed}
+      - {t: 1945-08-10T12:00, at: [132.4395, 34.3215], frontage_m: 90, depth_m: 60, state: formed}
+      - {t: 1945-08-25T12:00, at: [132.4395, 34.3215], state: gone}
+
+people:
+  - id: hatsuyo-nakamura
+    name: Hatsuyo Nakamura
+    role: Seamstress and widow, with three children
+    side: city
+    track:
+      - {t: 1945-08-05T23:50, at: [132.4676, 34.3970], note: "She dresses her sleeping children: Toshio, 10, Yaeko, 8, and Myeko, 5. Then they walk to the East Parade Ground."}
+      - {t: 1945-08-06T00:20, at: [132.4800, 34.4000]}
+      - {t: 1945-08-06T02:05, at: [132.4800, 34.4000]}
+      - {t: 1945-08-06T02:35, at: [132.4676, 34.3970], indoors: true, note: "She hears a new warning on the radio, looks at the tired children and puts them to bed."}
+      - {t: 1945-08-06T08:15, at: [132.4676, 34.3970], indoors: true, note: "She stands at the kitchen window and watches a neighbour who is pulling down his own house for a fire lane."}
+      - {t: 1945-08-06T08:50, at: [132.4676, 34.3970], note: "She has dug all three children out of the ruin of the house. They are hardly hurt."}
+      - {t: 1945-08-06T09:30, at: [132.4684, 34.4003], note: "They reach Asano Park and sit down by the water."}
+      - {t: 1945-08-07T12:00, at: [132.4684, 34.4003]}
+      - {t: 1945-08-07T14:00, at: [132.4640, 34.4260], note: "Jesuit priests take the family to their house in Nagatsuka, outside the city."}
+    events:
+      - {t: 1945-08-07T15:00, kind: leaves}
+      - {t: 1945-08-20T09:00, kind: action, at: [132.4640, 34.4260], text: "While she combs her hair, a whole handful comes out. A few days on she is bald."}
+    later: "She lived, and so did her children. She had her sewing machine pulled out of a water tank and went back to sewing."
+  - id: kiyoshi-tanimoto
+    name: Kiyoshi Tanimoto
+    role: Pastor of the Methodist church
+    side: city
+    track:
+      - {t: 1945-08-06T06:00, at: [132.4600, 34.3930], note: "He helps a friend push a handcart with a heavy cupboard out to Koi."}
+      - {t: 1945-08-06T08:10, at: [132.4215, 34.3990], note: "They stop to rest before a rich man’s house, two miles from the centre."}
+      - {t: 1945-08-06T08:40, at: [132.4215, 34.3990], note: "He has thrown himself between two rocks and is unhurt. He begins to run into the city, against the stream of people."}
+      - {t: 1945-08-06T09:40, at: [132.4440, 34.4100]}
+      - {t: 1945-08-06T11:00, at: [132.4600, 34.4260]}
+      - {t: 1945-08-06T13:00, at: [132.4800, 34.4000]}
+      - {t: 1945-08-06T14:30, at: [132.4690, 34.4008], note: "He finds a flat boat, and with a bamboo pole he takes wounded people across the river, away from the fire."}
+      - {t: 1945-08-07T10:00, at: [132.4690, 34.4008]}
+      - {t: 1945-08-07T10:40, at: [132.4798, 34.3998], note: "He asks an army doctor to come to the park. The doctor says that his first duty is to those whose lives he can still save."}
+    events:
+      - {t: 1945-08-08T12:00, kind: leaves}
+    later: "In 1955 he took young women with scars from the bomb to the United States for operations. On a television show there he met, without being told before, Robert Lewis, the co-pilot of the Enola Gay."
+  - id: terufumi-sasaki
+    name: Terufumi Sasaki
+    role: Surgeon at the Red Cross Hospital, 25 years old
+    side: city
+    track:
+      - {t: 1945-08-06T07:15, at: [132.4753, 34.3975], note: "He has come in from the country by an earlier train than usual."}
+      - {t: 1945-08-06T07:40, at: [132.4543, 34.3808], indoors: true}
+      - {t: 1945-08-06T08:15, at: [132.4543, 34.3808], indoors: true, note: "He is walking down a corridor with a blood sample, one step past an open window. He is the only doctor in the building who is not hurt."}
+      - {t: 1945-08-06T09:00, at: [132.4543, 34.3808], indoors: true, note: "He puts on the glasses of a wounded nurse, since his own are gone, and begins to bandage."}
+      - {t: 1945-08-09T09:00, at: [132.4543, 34.3808], indoors: true, note: "He has worked for three days with one hour of sleep."}
+    events:
+      - {t: 1945-08-09T10:00, kind: leaves}
+    later: "He went on to treat survivors for years and was among the first to describe the stages of the illness."
+  - id: michihiko-hachiya
+    name: Michihiko Hachiya
+    role: Director of the Communications Hospital
+    side: city
+    track:
+      - {t: 1945-08-05T22:00, at: [132.4650, 34.4048], indoors: true, note: "He has the night watch for air raids at his hospital."}
+      - {t: 1945-08-06T06:30, at: [132.4650, 34.4048]}
+      - {t: 1945-08-06T06:40, at: [132.4638, 34.4038], indoors: true}
+      - {t: 1945-08-06T08:15, at: [132.4638, 34.4038], indoors: true, note: "He is resting at home after the night watch. The house falls in, and he and his wife are badly hurt."}
+      - {t: 1945-08-06T08:40, at: [132.4638, 34.4038]}
+      - {t: 1945-08-06T09:20, at: [132.4650, 34.4048], indoors: true, note: "They have walked to his own hospital, where he is now a patient."}
+      - {t: 1945-09-30T12:00, at: [132.4650, 34.4048], indoors: true, note: "The last entry of the diary that he has kept since the first day."}
+    events:
+      - {t: 1945-09-30T18:00, kind: leaves}
+    later: "His “Hiroshima Diary” came out in English in 1955. He died in 1980."
+  - id: kaoru-shima
+    name: Kaoru Shima
+    role: Surgeon and owner of the Shima hospital
+    side: city
+    track:
+      - {t: 1945-08-06T21:00, at: [132.4600, 34.3930], note: "He had gone to a country town with one nurse to operate there. When he hears the news, he comes back the same night."}
+      - {t: 1945-08-06T22:00, at: [132.4550, 34.3946], note: "Nothing of his hospital stands. About 80 patients and staff were in it."}
+      - {t: 1945-08-07T10:00, at: [132.4550, 34.3946]}
+    events:
+      - {t: 1945-08-07T10:30, kind: leaves}
+    later: "He built a new hospital on the same ground in 1948. His family still runs a clinic there."
+  - id: yoshie-oka
+    name: Yoshie Oka
+    role: Schoolgirl of 14 on the telephones of the army
+    side: city
+    track:
+      - {t: 1945-08-05T21:20, at: [132.4602, 34.4012], indoors: true, note: "She works in the bunker of the regional headquarters, by the castle moat, and passes on alarms."}
+      - {t: 1945-08-06T08:13, at: [132.4602, 34.4012], indoors: true, note: "She is passing on an order to sound the alarm. It never gets out."}
+      - {t: 1945-08-06T08:40, at: [132.4602, 34.4012], note: "She has seen the ruins outside. By telephone she and her schoolmates tell the army base in Fukuyama that Hiroshima is destroyed."}
+      - {t: 1945-08-06T09:30, at: [132.4602, 34.4012], indoors: true}
+    events:
+      - {t: 1945-08-06T18:00, kind: leaves}
+    later: "About 90 girls of her school worked at the headquarters. 67 of them died. She told her story to schoolchildren until she died in 2017."
+  - id: nobuko-oshita
+    name: Nobuko Oshita
+    role: First-year pupil of the First Prefectural Girls’ School, 13 years old
+    side: city
+    track:
+      - {t: 1945-08-06T07:30, at: [132.4466, 34.3927], note: "She wears a school blouse that she has sewn herself."}
+      - {t: 1945-08-06T08:15, at: [132.4466, 34.3927]}
+      - {t: 1945-08-06T10:30, at: [132.4300, 34.3965], note: "She has walked out to the west. People there take her to her home in Otake, 30 kilometres away."}
+    events:
+      - {t: 1945-08-06T11:00, kind: leaves}
+    later: "She died at home that night, with her parents beside her. They kept the blouse, which is now in the city’s museum."
+  - id: yoshito-matsushige
+    name: Yoshito Matsushige
+    role: Newspaper photographer
+    side: city
+    track:
+      - {t: 1945-08-06T08:15, at: [132.4680, 34.3730], indoors: true, note: "He is at home, 2.7 kilometres away."}
+      - {t: 1945-08-06T09:00, at: [132.4680, 34.3730]}
+      - {t: 1945-08-06T10:00, at: [132.4590, 34.3790], note: "The fire turns him back."}
+      - {t: 1945-08-06T10:40, at: [132.4607, 34.3750], note: "At the Miyuki bridge he holds his camera for twenty minutes and cannot press the button."}
+      - {t: 1945-08-06T11:00, at: [132.4607, 34.3750], note: "He takes two pictures."}
+      - {t: 1945-08-06T11:30, at: [132.4607, 34.3750]}
+      - {t: 1945-08-06T14:00, at: [132.4680, 34.3730], note: "He takes the last of his five pictures at home."}
+    events:
+      - {t: 1945-08-06T18:00, kind: leaves}
+    later: "His five are the only photographs known to have been taken in the city that day. He died in 2005."
+  - id: eizo-nomura
+    name: Eizo Nomura
+    role: Man in the cellar of a concrete building
+    side: city
+    track:
+      - {t: 1945-08-06T08:10, at: [132.4530, 34.3937], indoors: true, note: "He is in the cellar of a strong building by the Motoyasu bridge."}
+      - {t: 1945-08-06T08:40, at: [132.4530, 34.3937], note: "He climbs out, 170 metres from the point below the bomb. Nobody is known to have lived through it nearer than he."}
+      - {t: 1945-08-06T10:30, at: [132.4300, 34.3970]}
+    events:
+      - {t: 1945-08-06T11:00, kind: leaves}
+    later: "He died in 1982, aged 84. The building is still there, as the rest house of the Peace Park."
+  - id: tsutomu-yamaguchi
+    name: Tsutomu Yamaguchi
+    role: Draftsman of Mitsubishi in Nagasaki, sent here for three months
+    side: city
+    track:
+      - {t: 1945-08-06T07:50, at: [132.4370, 34.3735], note: "It is his last day here. He was on his way to the station when he noticed that he had left his name seal behind."}
+      - {t: 1945-08-06T08:15, at: [132.4375, 34.3710], note: "He sees the plane and two parachutes. The flash burns his left side, three kilometres away."}
+      - {t: 1945-08-06T10:00, at: [132.4350, 34.3665], note: "He finds his colleagues Akira Iwanaga and Kuniyoshi Sato alive. They spend the night in a shelter."}
+      - {t: 1945-08-07T07:00, at: [132.4350, 34.3665]}
+      - {t: 1945-08-07T11:00, at: [132.4210, 34.3930], note: "They have crossed the city to find a train to Nagasaki."}
+      - {t: 1945-08-08T10:00, at: [129.8700, 32.7520]}
+      - {t: 1945-08-09T11:02, at: [129.8480, 32.7480], note: "He is telling his supervisor how one bomb destroyed a city. The supervisor says that he is mad. Then the second bomb bursts, again three kilometres away."}
+    events:
+      - {t: 1945-08-10T12:00, kind: leaves}
+    later: "In 2009 Japan recognised him as a survivor of both bombs. At least 160 people had lived through both. He died in 2010, aged 93."
+  - id: sadako-sasaki
+    name: Sadako Sasaki
+    role: Child of a barber, two years old
+    side: city
+    track:
+      - {t: 1945-08-06T08:15, at: [132.4490, 34.4092], indoors: true, note: "The blast throws her out of the house, 1.7 kilometres away. She has no wound."}
+      - {t: 1945-08-06T08:50, at: [132.4490, 34.4092], note: "Her mother carries her away from the flames."}
+      - {t: 1945-08-06T10:00, at: [132.4560, 34.4125], note: "Near the Misasa bridge a black rain falls on them."}
+      - {t: 1945-08-06T15:00, at: [132.4560, 34.4125]}
+      - {t: 1945-08-06T16:00, at: [132.4560, 34.4200]}
+      - {t: 1955-02-21T10:00, at: [132.4543, 34.3808], indoors: true, note: "She goes into the Red Cross Hospital with leukaemia. She is twelve and the fastest runner of her school."}
+      - {t: 1955-10-25T09:57, at: [132.4543, 34.3808], indoors: true}
+    events:
+      - {t: 1945-08-06T17:00, kind: leaves}
+      - {t: 1955-10-25T09:57, kind: killed, text: "She dies with her family beside her."}
+    later: "Her classmates collected money for a monument to all the children who died. It was unveiled in 1958, and children from everywhere send paper cranes to it."
+  - id: satoko-sasaguchi
+    name: Satoko Sasaguchi
+    role: Pupil of the tram company’s school, 14 years old
+    side: city
+    track:
+      - {t: 1945-08-06T08:15, at: [132.4640, 34.3776], indoors: true, note: "She is in the dormitory of the school, 2.1 kilometres away. It falls down."}
+      - {t: 1945-08-06T09:30, at: [132.4640, 34.3776]}
+      - {t: 1945-08-06T13:00, at: [132.4640, 34.3640]}
+      - {t: 1945-08-08T18:00, at: [132.4270, 34.3965], note: "She is told that a tram will run again tomorrow, and that she will be its conductor."}
+      - {t: 1945-08-09T08:00, at: [132.4283, 34.3972], note: "The first tram leaves Koi. She has been told to take no fares."}
+      - {t: 1945-08-09T08:20, at: [132.4405, 34.3942]}
+      - {t: 1945-08-09T08:30, at: [132.4405, 34.3942]}
+      - {t: 1945-08-09T08:50, at: [132.4283, 34.3972]}
+    events:
+      - {t: 1945-08-09T18:00, kind: leaves}
+    later: "The school was closed after the war, and none of its girls ever graduated."
+  - id: kwak-kwi-hoon
+    name: Kwak Kwi-hoon
+    role: Korean conscript in the Japanese army, 21 years old
+    side: korea
+    track:
+      - {t: 1945-08-05T21:20, at: [132.4650, 34.4108], indoors: true, note: "He was training to be a teacher in Korea when the army called him up. He has to use a Japanese name here."}
+      - {t: 1945-08-06T08:15, at: [132.4652, 34.4105], note: "He is in the yard of the engineers’ barracks, two kilometres away. His jacket catches fire."}
+      - {t: 1945-08-06T10:00, at: [132.4665, 34.4190]}
+    events:
+      - {t: 1945-08-06T10:30, kind: leaves}
+      - {t: 1945-08-15T12:00, kind: action, at: [132.4665, 34.4190], text: "In an army hospital outside the city he hears the emperor’s speech. He writes later that his tears came because Korea would be free."}
+    later: "He became a teacher in Korea. Japan paid an allowance only to survivors who lived in Japan. He went to court, and in 2002 the high court in Osaka said that “A-bomb survivors are A-bomb survivors no matter where they are”, in his words."
+  - id: yi-u
+    name: Yi U
+    role: Prince of the Korean royal house and staff officer of the Japanese army
+    side: korea
+    track:
+      - {t: 1945-08-06T08:00, at: [132.4390, 34.3950], note: "He is on his way to his office."}
+      - {t: 1945-08-06T08:15, at: [132.4500, 34.3965]}
+      - {t: 1945-08-06T15:00, at: [132.4500, 34.3965]}
+      - {t: 1945-08-06T19:00, at: [132.4395, 34.3222], note: "Badly hurt, he has been taken to the island of Ninoshima."}
+      - {t: 1945-08-07T05:00, at: [132.4395, 34.3222]}
+    events:
+      - {t: 1945-08-07T05:00, kind: killed, text: "He dies on Ninoshima, 32 years old."}
+    later: "His body was flown to Korea and buried on 15 August, the day of the surrender."
+  - id: nik-yusof
+    name: Nik Yusof
+    role: Student from Kota Bharu in Malaya, 19 years old
+    side: students
+    track:
+      - {t: 1945-08-05T21:20, at: [132.4530, 34.3868], indoors: true, note: "Japan has brought about 200 young people here from the lands it has occupied in South-East Asia. Nine study in Hiroshima."}
+      - {t: 1945-08-06T08:15, at: [132.4530, 34.3868], indoors: true, note: "The dormitory falls down, 900 metres from the centre. He gets out."}
+      - {t: 1945-08-06T09:00, at: [132.4530, 34.3868]}
+      - {t: 1945-08-06T13:00, at: [132.4200, 34.3900], note: "He walks west, towards Itsukaichi."}
+    events:
+      - {t: 1945-08-06T14:00, kind: leaves}
+    later: "He died on the way. The temple of Kozenji kept his ashes, and in 1964 its priest gave him a Muslim grave."
+  - id: abdul-razak
+    name: Abdul Razak
+    role: Student from Penang in Malaya, 20 years old
+    side: students
+    track:
+      - {t: 1945-08-06T08:15, at: [132.4578, 34.3817], indoors: true, note: "The lecture room comes down on him, 1.5 kilometres away. He wakes up under it."}
+      - {t: 1945-08-06T09:00, at: [132.4578, 34.3817], note: "He and Yura Halim of Brunei get out alive."}
+      - {t: 1945-08-14T12:00, at: [132.4578, 34.3817]}
+    events:
+      - {t: 1945-08-14T18:00, kind: leaves}
+    later: "He became a professor of Japanese in Malaysia and died in 2013."
+  - id: zhao-guiwen
+    name: Zhao Guiwen
+    role: Student from north-east China, 26 years old
+    side: students
+    track:
+      - {t: 1945-08-05T21:20, at: [132.4467, 34.3955], indoors: true, note: "She came to Hiroshima in 1944 to become a teacher, and lives in the dormitory for women."}
+      - {t: 1945-08-06T08:15, at: [132.4467, 34.3955], indoors: true}
+    events:
+      - {t: 1945-08-06T08:16, kind: leaves}
+    later: "She was never found. Six of the twelve students from China died."
+  - id: tibbets
+    name: Paul Tibbets
+    role: Colonel, pilot of the Enola Gay
+    side: us
+    track:
+      - {t: 1945-08-05T23:00, at: [145.6200, 15.0700], note: "He gives his crew the last briefing. He has had his mother’s name, Enola Gay, painted on the plane."}
+      - {t: 1945-08-06T01:45, with: enola-gay}
+      - {t: 1945-08-06T06:30, with: enola-gay, note: "He tells the whole crew that they carry an atomic bomb. Until now only he, Parsons and Ferebee have known."}
+      - {t: 1945-08-06T08:05, with: enola-gay}
+      - {t: 1945-08-06T08:10, with: enola-gay-near}
+    events:
+      - {t: 1945-08-06T08:25, kind: leaves}
+      - {t: 1945-08-06T13:58, kind: action, at: [145.6200, 15.0700], text: "He lands on Tinian. General Carl Spaatz pins a medal on him."}
+    later: "He defended the mission until he died in 2007, aged 92."
+
+moments:
+  - t: 1945-08-05T21:20
+    title: The evening before
+    view: {center: [132.4590, 34.3900], size_km: [8, 8]}
+    body:
+      - >-
+        The sirens sound over Hiroshima, as on almost every night of this summer. Most other large cities of Japan have been burned down from the air. This one has hardly been touched,
+        and its people are uneasy about it. It lies on six islands between the arms of the river Ota, where these run into the sea.
+      - >-
+        About 350,000 people are here tonight. Tens of thousands are soldiers, for the army that is to defend the south of Japan is led from this city.
+        Many are Koreans, some born here and some brought by force. Shortly before midnight Hatsuyo Nakamura, a tailor’s widow, wakes her three children and walks with them to an open field.
+        Nothing happens, and at half past two they are home again.
+    facts: [["People in the city", "340,000 to 350,000 (RERF)"], ["Koreans in the prefecture", "81,863 by the police count of late 1944"]]
+    doubt: "The sources give different minutes for the alarms of this night. The Bombing Survey reckons with only 245,000 people in the city, because many had been sent away."
+  - t: 1945-08-06T01:45
+    title: A plane takes off from Tinian
+    view: {center: [139.2, 25.0], size_km: [2600, 2600]}
+    body:
+      - >-
+        On the island of Tinian, 2,500 kilometres to the south, a bomber takes off with one bomb of uranium on board. Colonel Paul Tibbets has named the plane after his mother: Enola Gay.
+        It is so heavy that William Parsons arms the bomb only in the air. Most of the twelve men have been told that the bomb is very strong, and not what it is.
+      - >-
+        Hiroshima is first on the list of targets, before Kokura and Nagasaki. The planners wanted a large town that had not been bombed, so that the effect could be seen, and with
+        an army headquarters and a port. The people are not warned. A committee in Washington had advised using the bomb without warning and rejected a demonstration.
+    facts: [["The crew", "Paul Tibbets, Robert Lewis, Thomas Ferebee, Theodore Van Kirk, William Parsons, Morris Jeppson, Jacob Beser, Joseph Stiborik, Bob Caron, Wyatt Duzenbury, Robert Shumard, Richard Nelson"], ["Two planes with it", "The Great Artiste, with instruments, and one with cameras, later called Necessary Evil"]]
+    doubt: "The way between Tinian, Iwo Jima and Japan is drawn roughly."
+  - t: 1945-08-06T07:09
+    title: The all-clear
+    view: {center: [132.4560, 34.3900], size_km: [6, 6]}
+    body:
+      - >-
+        The alarm sounds again. A single American plane crosses the city, high up, and flies away. It has come to look at the weather and reports that the sky is clear enough. At 7:31 the
+        alarm is lifted. People come out of the shelters and go to work.
+      - >-
+        It is a hot Monday morning. The trams are full. Many are run by girls of 14 to 17, pupils of the tram company’s own school, since the men are in the army.
+        In the cells of the military police sit American airmen who were shot down a week ago. Tsutomu Yamaguchi, an engineer from Nagasaki, is to go home today. He has forgotten his name seal and turns back.
+    facts: [["Alarm", "7:09"], ["Lifted", "7:31"], ["Weather", "Clear, about 27 °C"]]
+    doubt: "The minutes are those of the Japanese record. Father Siemes, a Jesuit outside the city, remembered the all-clear at about eight."
+  - t: 1945-08-06T08:05
+    title: Children on the fire lanes
+    view: {center: [132.4515, 34.3920], height: 2600, tilt: 0}
+    body:
+      - >-
+        Hiroshima is a city of wood. To stop the fires that everybody expects, whole rows of houses are being pulled down, so that wide lanes are left open.
+        This morning about 8,200 schoolchildren help with it. Most are 12 or 13 years old. They sort tiles and carry beams.
+      - >-
+        Near the Prefectural Office stand 544 girls of one school and 321 boys of another. Nobuko Oshita works with her class at Dobashi, in a blouse that she has sewn herself.
+        Koreans who live here have been called up for the same work. At 8:13 the army sees three planes coming and orders an alarm. A schoolgirl on the telephone begins to pass it on.
+    facts: [["Children called up in the city", "about 26,800"], ["Of these, clearing houses", "about 8,200"], ["Died while clearing houses", "about 5,900"]]
+    doubt: "The figures are those of the city’s Peace Memorial Museum. An older page of the same museum says 6,300 of 8,400."
+  - t: 1945-08-06T08:15
+    title: A quarter past eight
+    view: {center: [132.4560, 34.3920], size_km: [5, 5]}
+    body:
+      - >-
+        The bomb falls for about 44 seconds and bursts about 600 metres above Dr Shima’s hospital. The crew had aimed at the Aioi bridge, some 240 metres away.
+        There is a flash. Hardly anybody in the city remembers a sound. Far out on the water people hear a roar. Heat, blast and radiation reach the ground almost together.
+      - >-
+        Near the centre almost everybody in the open is killed at once. Nearly every wooden house within two kilometres falls or burns. Of the children on the fire lanes close to the river
+        only a handful live until evening. Dr Shima himself is away in the country, operating on a patient.
+    facts: [["Height of the burst", "about 580 to 600 m"], ["Strength", "like about 15,000 tons of TNT"], ["Destroyed", "62,000 of 90,000 buildings (Bombing Survey)"], ["People within 1 km", "most died that day"]]
+    doubt: "American records give the time as 8:16. How many died in the first minutes nobody can know."
+  - t: 1945-08-06T08:50
+    title: One bomb, and nobody knows
+    view: {center: [132.4580, 34.3950], size_km: [6, 6]}
+    body:
+      - >-
+        Everybody thinks that a bomb has hit their own house. Hatsuyo Nakamura digs her three children out of the ruin. The pastor Kiyoshi Tanimoto, two miles away and unhurt,
+        runs into the city to look for his wife and his church. Towards him come people whose clothes and skin are burned. He is ashamed to be well, and says to them: “Excuse me for having no burden like yours.”
+      - >-
+        Fires break out everywhere, lit by the heat or by the stoves under fallen houses. In a bunker by the castle moat Yoshie Oka, 14, and her schoolmates get a line to the army base in Fukuyama.
+        They report that Hiroshima is destroyed. It is thought to be the first news to leave the city. Near the centre the cellar of a concrete building has held. Eizo Nomura, who was down there, climbs out alive.
+    facts: [["Fire engines that could be used", "16"], ["Water pipes broken", "70,000"]]
+    doubt: "Mr Tanimoto and Mrs Nakamura told their stories to the reporter John Hersey some months afterwards. The hours of their ways are estimates."
+  - t: 1945-08-06T10:00
+    title: Six doctors
+    view: {center: [132.4590, 34.3925], size_km: [5, 5]}
+    body:
+      - >-
+        More than 90 of every 100 doctors in the city are dead or hurt, and of 1,780 nurses 1,654. At the Red Cross Hospital six doctors out of thirty can work, and ten nurses.
+        Terufumi Sasaki, 25, is the only doctor there without a wound. He takes a nurse’s glasses and bandages whoever sits nearest. By night ten thousand people have come.
+        He will work for three days and sleep one hour.
+      - >-
+        Michihiko Hachiya, director of another hospital, walks to it from his fallen house, bleeding, with his wife. His own staff put him to bed. From that bed he keeps a diary.
+        His patients make a word for what has happened: pikadon, flash and bang.
+    facts: [["Doctors in the city", "more than 200, over 90% of them killed or hurt"], ["Nurses killed or hurt", "1,654 of 1,780"], ["Hospitals fit for use", "3 of 45"]]
+    doubt: "Hersey counts 150 doctors, 65 of them dead. The Bombing Survey counts more than 200. For this story only summaries of Hachiya’s diary were read, not the diary itself."
+  - t: 1945-08-06T11:00
+    title: At the Miyuki bridge
+    view: {center: [132.4600, 34.3752], height: 1300, tilt: 0}
+    body:
+      - >-
+        Burned people have gathered at the bridge, 2,300 metres from the centre. Many are schoolchildren who had been called up for work. Helpers put cooking oil on their skin, because there is nothing else.
+      - >-
+        Yoshito Matsushige is a photographer for the local newspaper. He stands here with his camera for twenty minutes before he can use it. Then he takes two pictures.
+        He takes three more that day. No other photographs from inside the city on this day are known.
+    facts: [["Photographs taken in the city that day", "5"]]
+    doubt: "His own words were not read for this story, only a summary of them. Its author gives the time as about eleven."
+  - t: 1945-08-06T14:00
+    title: Fire and black rain
+    view: {center: [132.4590, 34.3990], size_km: [5, 5]}
+    body:
+      - >-
+        The fires have joined into one. For two or three hours the wind blows towards it from all sides. It stops only where there is water, open ground or nothing left to burn.
+        More than eleven square kilometres are gone.
+      - >-
+        People crowd into Asano Park, by the river. When the fire comes close they are pressed towards the water, and some drown. Mr Tanimoto poles a flat boat back and forth and
+        carries over those who cannot walk. In the north and west a dark rain falls, full of soot and dust that the bomb has made radioactive. It wets Sadako Sasaki, two years old, on her mother’s arm. Thirsty people drink it.
+    facts: [["Burned area", "4.4 square miles, or 11.4 km² (Bombing Survey)"]]
+    doubt: "The fire is drawn as five patches that grow. Their outlines and hours are guesses, but the burned ground follows the Survey’s map."
+  - t: 1945-08-06T19:00
+    title: Who else was here
+    view: {center: [132.4500, 34.3580], size_km: [12.5, 12.5]}
+    body:
+      - >-
+        Soldiers from the port of Ujina bring wounded people to the island of Ninoshima. One is Yi U, a prince of the Korean royal house who had to serve in Japan’s army. He dies there
+        the next day. His adjutant kills himself. Of the thousands of other Koreans, few are noted down by anybody.
+      - >-
+        Of nine students from South-East Asia, eight were in the city. Nik Yusof from Malaya dies on the road, alone. Syed Omar, though hurt, helps others, and dies in Kyoto on his way home. Six of twelve students from China are dead.
+        So are most of the American prisoners. Hugh Atkinson of Seattle dies on the 8th. His father learns only in 1977 that it was the bomb.
+    facts: [["Koreans killed", "5,000 to 8,000 (book of the two cities, 1979), about 30,000 (Korean survivors, 1972)"], ["American prisoners killed", "at least 12"]]
+    doubt: "Nobody wrote down where Prince Yi was found. His place on the map is a guess. Some lists have more than twelve prisoners."
+  - t: 1945-08-07T00:15
+    title: Why this bomb? What was said, and what historians say
+    view: {center: [132.4560, 34.3900], size_km: [9, 9]}
+    body:
+      - >-
+        In Washington it is still Monday morning. Sixteen hours after the bomb, President Truman tells the world what it was. If Japan does not accept the terms, he says, it may expect “a rain of ruin from the air”.
+        Tokyo learns from him what has struck Hiroshima.
+      - >-
+        Why the United States used it is argued about to this day. These are some of the answers, each with the name of whoever gave it. The atlas does not choose between them.
+    facts:
+      - ["Henry Stimson, minister of war, 1947", "To end the war soon and spare the lives that an invasion would cost."]
+      - ["Richard B. Frank, historian", "Decoded messages showed that Japan’s forces were set on one last great battle at home."]
+      - ["Robert Maddox, historian", "Japan’s militants held out for easy terms even after both bombs. It would not have given in months earlier."]
+      - ["Gar Alperovitz, historian, 1965", "Japan was close to surrender, and Washington knew it. The bomb was also meant to impress the Soviet Union."]
+      - ["J. Samuel Walker, historian", "Several reasons worked together. To end the war soon came first, and the effect on the Soviet Union was second."]
+      - ["Admiral William Leahy, 1950", "“The Japanese were already defeated and ready to surrender.”"]
+    doubt: "Each view is given here in one sentence, mostly from surveys of the debate and not from the authors’ own books."
+  - t: 1945-08-09T08:00
+    title: A tram runs
+    view: {center: [132.4350, 34.3955], height: 3000, tilt: 0}
+    body:
+      - >-
+        Three days after the bomb a tram drives again, from Koi to the edge of the burned ground. The power comes from a town 15 kilometres away. Satoko Sasaguchi, 14, is the conductor.
+        About thirty girls of the tram company’s school, which is hers too, are dead. The passengers are looking for their families. They need not pay.
+      - >-
+        On the same morning, at 11:02, a second atomic bomb bursts over Nagasaki. Kokura had been the target, but clouds or smoke hid it. Between 60,000 and 80,000 people die there by the end of the year.
+        Tsutomu Yamaguchi has come home with his burns and is just telling his chief about Hiroshima.
+    facts: [["Trams damaged", "108 of 123"], ["Dead of the tram company", "211, with 30 of the girls"], ["First stretch open again", "Koi to Tenma-cho"]]
+    doubt: "Other lists of the tram company’s dead have 185 or 190 names. The hour of the first tram is an estimate."
+  - t: 1945-08-15T12:00
+    title: Why did Japan surrender?
+    view: {center: [132.4560, 34.3900], size_km: [9, 9]}
+    body:
+      - >-
+        At noon the emperor speaks on the radio and accepts the terms. He names “a new and most cruel bomb”. Two days later, in an order to his soldiers, he speaks of the Soviet Union, which had declared war on 8 August, and not of the bomb.
+        In a hospital bed the Korean conscript Kwak Kwi-hoon weeps, because his country will be free.
+      - >-
+        Historians still argue what decided it. Here too the answers stand side by side.
+    facts:
+      - ["Sadao Asada, historian", "The bombs came first, above all through what they did to the emperor’s mind. The decision was his own."]
+      - ["Tsuyoshi Hasegawa, historian", "The Soviet attack weighed more. It ended the hope that Moscow would arrange a peace."]
+      - ["Robert Pape, political scientist", "Neither. The leaders saw that they could no longer defend the home islands."]
+      - ["Ikuhiko Hata, historian", "He asked former officers. About half named the bombs and half the Soviet Union, and he thinks that neither alone would have been enough."]
+    doubt: "The views are shortened to one sentence each, from surveys of the debate."
+  - t: 1945-09-19T10:00
+    title: What could not be printed
+    view: {center: [132.4545, 34.3850], height: 4200, tilt: 0}
+    body:
+      - >-
+        People who seemed unhurt fall ill. Mrs Nakamura’s hair comes out. Dr Sasaki sees fever, bleeding and patients who die weeks after the day. Some neighbours think that it is catching and turn survivors away.
+        The Australian reporter Wilfred Burchett writes of it from Hiroshima, and gets his report to London in Morse code.
+      - >-
+        On 19 September the American occupation gives Japan’s newspapers a press code. The code does not name the bomb. The historian Monica Braw found in the censors’ own papers how much that was written about it they held back.
+        The army takes away a film that Japanese cameramen have shot in the ruins and gives it back in 1967. Most Japanese see photographs of the wounded only in August 1952, when the occupation has ended.
+    facts: [["Press code", "19 September 1945"], ["Film returned", "1967"], ["Photographs widely printed", "August 1952"]]
+    doubt: "Some authors have the press code end in 1949, others with the occupation in 1952. Braw’s book was read only in extracts. Survivors also kept silent of their own accord."
+  - t: 1945-12-31T12:00
+    title: Counting the dead
+    view: {center: [132.4560, 34.3900], size_km: [7, 7]}
+    body:
+      - >-
+        How many died? The registers burned, whole families were gone, and nobody had listed the soldiers and the forced workers. So every number is a reckoning.
+        American teams of 1945 and 1946 came to between 64,500 and 80,000. One of them started from schools whose lists had survived. Colonel Stafford Warren, a doctor who led one of the teams, was ashamed that he could give no number that was “more than a guess”.
+      - >-
+        In 1977 scientists, most of them Japanese, reckoned again. They added soldiers, Koreans and people who had come in to work that morning, and got 140,000 dead by the end of 1945, give or take 10,000.
+        The city uses this number. By 2019 it had the names of 89,025 who died in those months.
+    facts:
+      - ["Joint Commission, 1945", "64,500 by mid-November"]
+      - ["Bombing Survey, 1946", "70,000 to 80,000"]
+      - ["City of Hiroshima, August 1946", "122,338"]
+      - ["Scientists for the UN, 1977", "140,000, give or take 10,000"]
+      - ["RERF, today", "90,000 to 166,000"]
+    doubt: "The numbers count different people up to different days, which is one reason why they lie so far apart. The historian Alex Wellerstein, whose study is followed here, calls the true number probably unknowable."
+  - t: 1949-08-06T10:00
+    title: The commission on the hill
+    view: {center: [132.4680, 34.3880], height: 4200, tilt: 0}
+    body:
+      - >-
+        Since 1947 American and Japanese doctors of the Atomic Bomb Casualty Commission, the ABCC, have been examining survivors. It has its laboratories on Hijiyama, the hill above the city. It studies tens of thousands of people for
+        years, and most of what is known today of how radiation causes cancer comes from this work.
+      - >-
+        But it does not treat them. It says that this is no part of its task and would take work from Japanese doctors. Some of its doctors help all the same, on visits at home.
+        Many survivors feel used. The commission asks families for the bodies of the dead and sends parts of them to the United States. After protests these come back.
+        In 1975 it becomes a foundation that both countries run, the RERF.
+    facts: [["Founded", "by order of President Truman, November 1946"], ["It did", "examine, count, publish"], ["It did not", "treat, as a rule"]]
+    doubt: "The day of this moment stands for the whole time. When exactly it moved to the hill was not checked."
+  - t: 1955-10-25T09:57
+    title: Sadako
+    view: {center: [132.4545, 34.3850], height: 3600, tilt: 0}
+    body:
+      - >-
+        Sadako Sasaki had been two years old in the black rain. She grew up as a quick, cheerful girl who won the relay for her class. In the autumn of 1954 lumps came up on her neck, though she was never hurt in 1945. It was leukaemia, which in these years
+        struck many who had been near the bomb.
+      - >-
+        In hospital she sees paper cranes that schoolchildren have sent, and begins to fold her own, out of medicine wrappers when she has no paper. She dies this morning, twelve years old.
+        A well-known novel says that she had folded only 644. Her brother and the museum say that she had passed a thousand by August. Her class collects money for a monument to all the children.
+    facts: [["Born", "7 January 1943"], ["In hospital from", "21 February 1955"], ["Monument", "1958"]]
+    doubt: "Nobody can prove of one person that the bomb caused the illness. Among the survivors who were studied, nearly half of the deaths from leukaemia are put down to it."
+  - t: 1970-04-10T10:00
+    title: Hibakusha
+    view: {center: [132.4530, 34.3930], height: 2600, tilt: 0}
+    body:
+      - >-
+        Those who lived are called hibakusha, people whom the bomb reached. For years many hide it, because employers turn them away and families will not have them as sons- and daughters-in-law. In 1956 they form a union, Nihon Hidankyo.
+        In 1957 a law gives them free medical care. In 2024 their union is given the Nobel Peace Prize.
+      - >-
+        Koreans are left out for much longer. Today Koreans put up their own stone, outside the Peace Park. It is moved inside in 1999. Survivors who had gone home to Korea get no help at all. Son Jin-doo comes back to Japan as a stowaway to be
+        treated, is refused, and wins before the Supreme Court in 1978. Kwak Kwi-hoon wins in 2002. Only since 2016 does Japan pay the full cost of treatment abroad.
+    facts: [["Recognised as hibakusha since 1957", "about 650,000, for both cities"], ["Still living, March 2026", "91,105"]]
+    doubt: "The monument was not placed in the park at first for reasons that are told differently. This story follows the city’s own page, which gives only the dates."
+
+notes:
+  - >-
+    The times are those of Japan. The Americans on Tinian used a clock one hour ahead, so that their 9:15 is Hiroshima’s 8:15.
+  - >-
+    The main sources are the report of the United States Strategic Bombing Survey (1946), John Hersey’s “Hiroshima” (1946), pages of the Hiroshima Peace Memorial Museum and of the newspaper Chugoku Shimbun,
+    and Alex Wellerstein’s study of the numbers. For the crew’s flight, the timeline of the Atomic Heritage Foundation. Where only Wikipedia was read, it is named below.
+  - >-
+    Most ways on the map are straight lines between places that a source names. Where somebody stood is known to about 100 metres at best. The crowds stand for many more people than they show.
+  - >-
+    The bombing of Nagasaki has a story of its own, and is only touched on here.
+sources:
+  - {title: "United States Strategic Bombing Survey, The Effects of Atomic Bombs on Hiroshima and Nagasaki (1946)", url: "https://www.ibiblio.org/hyperwar/AAF/USSBS/AtomicEffects/AtomicEffects-2.html"}
+  - {title: "John Hersey, Hiroshima (The New Yorker, 31 August 1946)", url: "https://www.newyorker.com/magazine/1946/08/31/hiroshima"}
+  - {title: "The Atomic Bombings of Hiroshima and Nagasaki, by the Manhattan Engineer District (1946), with Father Siemes’s account", url: "https://www.gutenberg.org/ebooks/685"}
+  - {title: "Alex Wellerstein, Counting the dead at Hiroshima and Nagasaki (Bulletin of the Atomic Scientists, 2020)", url: "https://thebulletin.org/2020/08/counting-the-dead-at-hiroshima-and-nagasaki/"}
+  - {title: "Hiroshima Peace Memorial Museum, Mobilized students", url: "https://hpmmuseum.jp/virtual/VirtualMuseum_e/exhibit_e/exh0407_e/exh04075_e.html"}
+  - {title: "Chugoku Shimbun, Yoshie Oka dies, sent first message about annihilation of Hiroshima", url: "https://www.hiroshimapeacemedia.jp/?p=73999"}
+  - {title: "Hiroshima Peace Memorial Museum, Sadako Sasaki", url: "https://hpmmuseum.jp/virtual/VirtualMuseum_e/exhibit_e/exh0107_e/exh01071_e.html"}
+  - {title: "Hiroshima Peace Culture Foundation, Monument in Memory of the Korean Victims of the A-bomb", url: "https://www.pcf.city.hiroshima.jp/virtual/map-e/irei/tour_11_e.html"}
+  - {title: "Chugoku Shimbun, Streetcars run through the burnt ruins", url: "https://www.hiroshimapeacemedia.jp/?p=23559"}
+  - {title: "Mayors for Peace, Girl power: how Hiroshima’s young women kept the trams running", url: "https://www.mayorsforpeace.eu/briefing-paper-49-girl-power-how-hiroshimas-young-women-kept-the-trams-running/"}
+  - {title: "Chugoku Shimbun, on Kwak Kwi-hoon’s certificate", url: "https://www.hiroshimapeacemedia.jp/?p=146194"}
+  - {title: "Chugoku Shimbun, on the Korean survivors’ court cases", url: "https://www.hiroshimapeacemedia.jp/?p=122149"}
+  - {title: "Chugoku Shimbun, on Son Jin-doo and the survivors in Hapcheon", url: "https://www.hiroshimapeacemedia.jp/?p=27496"}
+  - {title: "Chugoku Shimbun, on the students from China", url: "https://www.hiroshimapeacemedia.jp/?p=133582"}
+  - {title: "Chugoku Shimbun, on Nik Yusof’s grave", url: "https://www.hiroshimapeacemedia.jp/?p=94462"}
+  - {title: "Hiroshima Peace Tourism, The ruins of the Konan dormitory", url: "https://peace-tourism.com/en/spot/entry-115.html"}
+  - {title: "HistoryLink, on the American prisoners in Hiroshima", url: "https://www.historylink.org/File/11152"}
+  - {title: "Atomic Heritage Foundation, Hiroshima and Nagasaki bombing timeline", url: "https://ahf.nuclearmuseum.org/ahf/history/hiroshima-and-nagasaki-bombing-timeline/"}
+  - {title: "Atomic Heritage Foundation, Survivors of Hiroshima and Nagasaki", url: "https://ahf.nuclearmuseum.org/ahf/history/survivors-hiroshima-and-nagasaki/"}
+  - {title: "John W. Dower, Ground Zero 1945 (MIT Visualizing Cultures)", url: "https://visualizingcultures.mit.edu/groundzero1945/gz_essay.pdf"}
+  - {title: "Monica Braw, The Atomic Bomb Suppressed (1991), extracts", url: "https://books.google.com/books/about/The_Atomic_Bomb_Suppressed.html?id=tzMrDwAAQBAJ"}
+  - {title: "Radiation Effects Research Foundation, Frequently asked questions", url: "https://www.rerf.or.jp/en/faq/"}
+  - {title: "Alex Wellerstein, The decision to use the bomb: a consensus view? (2013)", url: "https://blog.nuclearsecrecy.com/2013/03/08/the-decision-to-use-the-bomb-a-consensus-view/"}
+  - {title: "The Nobel Prize, Nihon Hidankyo", url: "https://www.nobelprize.org/prizes/peace/2024/nihon-hidankyo/facts/"}
+  - {title: "Wikipedia, Debate over the atomic bombings of Hiroshima and Nagasaki", url: "https://en.wikipedia.org/wiki/Debate_over_the_atomic_bombings_of_Hiroshima_and_Nagasaki"}
+  - {title: "Wikipedia, Atomic bombings of Hiroshima and Nagasaki", url: "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"}
+  - {title: "Wikipedia, Surrender of Japan", url: "https://en.wikipedia.org/wiki/Surrender_of_Japan"}
+  - {title: "Wikipedia, Enola Gay", url: "https://en.wikipedia.org/wiki/Enola_Gay"}
+  - {title: "Wikipedia, Hibakusha", url: "https://en.wikipedia.org/wiki/Hibakusha"}
+  - {title: "Wikipedia, Tsutomu Yamaguchi", url: "https://en.wikipedia.org/wiki/Tsutomu_Yamaguchi"}
+  - {title: "Wikipedia, Sadako Sasaki", url: "https://en.wikipedia.org/wiki/Sadako_Sasaki"}
+  - {title: "Wikipedia, Michihiko Hachiya", url: "https://en.wikipedia.org/wiki/Michihiko_Hachiya"}
+  - {title: "Wikipedia, Yoshito Matsushige", url: "https://en.wikipedia.org/wiki/Yoshito_Matsushige"}
+  - {title: "Wikipedia, Yi U", url: "https://en.wikipedia.org/wiki/Yi_U"}
+  - {title: "Wikipedia, Abdul Razak Abdul Hamid", url: "https://en.wikipedia.org/wiki/Abdul_Razak_Abdul_Hamid"}
+  - {title: "Japanese Wikipedia, 島病院 (Shima hospital)", url: "https://ja.wikipedia.org/wiki/島病院"}

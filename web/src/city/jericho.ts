@@ -27,7 +27,7 @@ const METAL: Surface = { ...S.lead, colour: [212, 212, 206] };
 
 export function ariha(out: Solids, shape: Recipe, look: Look, seed = 0): void {
   switch (shape.form) {
-    case 'tower': return tower(out, shape);
+    case 'tower': return tower(out, shape, look);
     case 'rooms': return rooms(out, shape, seed);
     case 'garden': return garden(out, shape, look, seed);
     case 'bath': return bath(out, shape, look, seed);
@@ -37,8 +37,8 @@ export function ariha(out: Solids, shape: Recipe, look: Look, seed = 0): void {
   }
 }
 
-/** A cone of unhewn stones. A low door at its foot, on the town's side, leads to a stair of 22 steps that comes out in the middle of its top. */
-function tower(out: Solids, { width, depth, height }: Recipe): void {
+/** A cone of unhewn stones. A low door at its foot, on the town's side, leads to a stair of 22 steps that comes out in the middle of its top. Today iron bars close both. */
+function tower(out: Solids, { width, depth, height }: Recipe, look: Look): void {
   const [foot, top] = [width / 2, depth / 2];
   const rings = 7;
   const at = (i: number) => foot + ((top - foot) * i) / rings;
@@ -51,7 +51,9 @@ function tower(out: Solids, { width, depth, height }: Recipe): void {
   const [half, long] = [0.55, top * 0.55];
   out.disc(0, 0, height, top, CLAY, 22);
   out.box(0, 0, half * 2 + 0.5, long * 2 + 0.5, height, height + 0.18, FIELDSTONE).box(0, 0, half * 2, long * 2, height, height + 0.2, S.dark);
-  for (let i = 0; i < 4; i++) out.box(0, -long + 0.25 + i * 0.5, half * 1.8, 0.4, height, height + 0.24 - i * 0.008, FIELDSTONE);
+  if (look !== 'whole') {
+    for (let i = -3; i <= 3; i++) out.box(0, i * long * 0.28, half * 2.2, 0.08, height + 0.2, height + 0.28, S.iron).box(i * 0.14, foot - 0.05, 0.04, 0.5, 0, 1.7, S.iron);
+  } else for (let i = 0; i < 4; i++) out.box(0, -long + 0.25 + i * 0.5, half * 1.8, 0.4, height, height + 0.24 - i * 0.008, FIELDSTONE);
   out.box(0, foot - 0.35, 1, 1, 0, 1.7, S.dark).box(0, foot - 0.3, 1.7, 1, 1.7, 2.05, FIELDSTONE);
   for (const side of [-1, 1]) out.box(side * 0.7, foot - 0.3, 0.4, 1, 0, 1.7, FIELDSTONE);
 }

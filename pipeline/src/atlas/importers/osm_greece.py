@@ -1,4 +1,4 @@
-"""Today's Athens, Corinth, Olympia and other places of Greece from OpenStreetMap (osm.py reads it)."""
+"""Today's Athens, Corinth, Olympia, Thessaloniki and other places of Greece from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 

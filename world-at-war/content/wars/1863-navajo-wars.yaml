@@ -38,6 +38,10 @@ sources:
     url: https://www.nps.gov/cach/learn/historyculture/index.htm
   - title: Manuelito (Wikipedia)
     url: https://en.wikipedia.org/wiki/Manuelito
+  - title: Indian Peace Commission (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Indian_Peace_Commission
+  - title: Memoirs of General William T. Sherman (1889 edition, Project Gutenberg)
+    url: https://www.gutenberg.org/ebooks/4361
 steps:
   - title: Raids, forts and Carleton’s ultimatum
     date: 1846 – July 1863
@@ -139,19 +143,17 @@ steps:
         label: The Navajo country in the 1860s (approximate)
         polygon: [[-111.5, 35.5], [-111.0, 36.6], [-109.8, 37.2], [-108.4, 37.2], [-107.2, 36.6], [-107.0, 35.7], [-107.6, 35.2], [-108.8, 34.9], [-110.3, 35.0]]
   - title: The Long Walk and Hwéeldi
-    date: 1864–1868
+    date: 1864–1867
     when: "1864-08"
     borders: "1865-03-01"
     countries: [us]
     body:
       - "From the spring of 1864 to the end of 1866 the army marched the Navajo who surrendered to Bosque Redondo in more than fifty groups by several routes, about 500 km by way of the Rio Grande near Albuquerque. Most walked; many were weak with hunger and poorly clothed, and those who could not keep up were left behind or shot. At least 200 people died on the walk, and Navajo accounts tell of many more. By the spring of 1865 9,022 Navajo were held at Bosque Redondo, with some 400 to 500 Mescalero Apache, on a reservation planned for 5,000."
       - "The water was brackish and firewood scarce, insects, floods and drought destroyed the crops year after year, and dysentery and other diseases spread. Comanche raiders attacked the camp. The Mescalero escaped in November 1865; Manuelito, who had held out in the west, surrendered in September 1866. Deaths during the march and the four years of captivity are estimated at about 3,000, and up to 3,500 by some counts. The army found the reservation ruinously expensive, and a government commission condemned it."
-      - "In May 1868 General William T. Sherman and Samuel Tappan came to Fort Sumner for the Peace Commission. Barboncito, speaking for the Navajo, refused removal to Indian Territory and asked to go home. By the treaty signed on 1 June 1868 the Navajo received a reservation on part of their old country, with sheep, goats and seed, and on 18 June they began the walk back, in a column said to be 16 km long. The reservation has since been enlarged many times and is today the Navajo Nation, the largest Native American reservation in the United States."
     facts:
       - [Forced marches, "more than 50, 1864–1866"]
       - [Held at Bosque Redondo, "9,022 Navajo in spring 1865"]
       - [Deaths in the march and the captivity, "about 3,000 to 3,500 (estimates)"]
-      - [Treaty of Bosque Redondo, "1 June 1868"]
     markers:
       - kind: event
         side: us
@@ -176,9 +178,36 @@ steps:
         label: The Long Walk
         phase: 1
         via: [[-109.07, 35.75], [-107.88, 35.10], [-106.65, 35.00], [-105.50, 34.85], [-104.25, 34.42]]
+  - title: Barboncito’s council and the way home
+    date: May – July 1868
+    when: "1868-06-01"
+    borders: "1868-06-01"
+    countries: [us]
+    commanders: [william-tecumseh-sherman]
+    body:
+      - "In May 1868 General William T. Sherman and Samuel Tappan came to Fort Sumner for the Peace Commission. Barboncito, speaking for the Navajo, refused removal to Indian Territory and asked to go home. By the treaty signed on 1 June 1868 the Navajo received a reservation on part of their old country, with sheep, goats and seed, and on 18 June they began the walk back, in a column said to be 16 km long. The reservation has since been enlarged many times and is today the Navajo Nation, the largest Native American reservation in the United States."
+      - "Sherman wrote that the Navajo “had sunk into a condition of absolute poverty and despair”. He first offered them land in Indian Territory, far to the east. He gave way when he saw that they would not go without force, and he thought their old country no use to white settlers. The talks went from Navajo into Spanish and from Spanish into English, and he told them that the reservation was nearly twice as large as it was."
+    facts:
+      - [Sherman and Tappan arrived, "28 May 1868"]
+      - [Treaty of Bosque Redondo, "1 June 1868"]
+      - [The walk home began, "18 June 1868"]
+    markers:
+      - kind: treaty
+        name: Fort Sumner and Bosque Redondo (Hwéeldi)
+        date: 28 May – 1 June 1868
+        text: Barboncito and other headmen signed the treaty here that let the Navajo go home.
+        lonlat: [-104.195, 34.402]
+      - kind: event
+        side: nav
+        name: Fort Defiance
+        date: "1868"
+        text: The country round the old fort was part of the new reservation.
+        lonlat: [-109.069, 35.748]
+        lp: b
+    arrows:
       - side: nav
         label: Return, June 1868
-        phase: 2
+        phase: 1
         via: [[-104.20, 34.50], [-105.50, 35.10], [-106.80, 35.20], [-108.50, 35.55]]
     areas:
       - style: outline

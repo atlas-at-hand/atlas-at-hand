@@ -376,8 +376,6 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The index mixes two sheet names for the same ground: `7.xxx` sheets of the old local grid and `M-34-...` sheets of the 1:5000 grid of PL-1992. Only the M-34 sheets cover the whole city; take the newest laser-scanned one of each.
 - The sheets are ARC/INFO ASCII grids of 1 metre, each about 2.5 km square and several million cells as text. Their cell corners lie on half metres (x 553000.5 and so on), so a 5 metre average must start half a metre in, or two sheets meet with a seam. `importers/gugik_nmt.py` averages each sheet while fetching and keeps a GeoTIFF of 5 metres.
 
-
-
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
 - Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
 - Around Nara it has 716,807 buildings in the 26 km square, so the city needs no Overture. Kofun are areas tagged `historic=archaeological_site`, often with their moats as separate areas of `water=moat`; some outlines take in the moat's bank, so their lengths run longer than published ones. PLATEAU (Flateau) has no files for Nara.
@@ -473,6 +471,15 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-guangdong-2026
 
 - The province of Guangdong from Geofabrik, as it was on 1 January 2026; its address is under `asia/china/guangdong/`. Around Guangzhou it has about 37,500 building outlines, a tenth of Overture's. The Pearl River is several `water=river` relations, and the bridges over it are highway ways that carry the bridge's name.
+
+### openstreetmap-hong-kong-2026
+
+- Hong Kong from Geofabrik, as it was on 1 January 2026; its address is under `asia/china/hong-kong/`. About half of the buildings have a number of floors and about 1,500 a `start_date`. Street names are in `name:en`, since `name` holds Chinese and English together. The large housing estates are areas with a name, which `modern.estates` uses to date their blocks.
+
+### openhistoricalmap-hong-kong-2026
+
+- Everything in a box around the harbour from OpenHistoricalMap's Overpass server, asked once on 2026-12-30. The large bays are relations, so the query needs `rel["natural"="water"]` beside the ways, and `out geom` for the shapes of their members. The pieces of filled sea are `natural=bay`, `strait` or `water` without a `start_date`, and `end_date` is the last year in which each was water. Some 50 large ones have no year, or one that is only that of the last map with water on it, and `content/hong_kong/geography.yaml` gives theirs by id. Years such as 1900 and 1960 often stand for a decade.
+- The Hong Kong government's data (data.gov.hk, portal.csdi.gov.hk) has the outline, height and age of every building, and was left out. Its terms allow people to "browse, download, distribute, reproduce, hyperlink to, and print the Data" for any purpose with a credit, but say nothing of changing it or of publishing works made from it, and they ask for an indemnity. Ask the Lands Department before using it.
 
 ### openstreetmap-mazowieckie-2026
 
@@ -582,6 +589,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
 - Around Shanghai (`overture-shanghai-2026`) 290,089 outlines come from Shi and others (2023) and 80,606 from OpenStreetMap.
 - Around Guangzhou (`overture-guangzhou-2026`) 391,106 outlines come from Shi and others (2023) and 37,521 from OpenStreetMap. In the villages inside the city the outlines hold whole blocks or nothing, so `xian/gaps.py` fills many hectares.
+- Around Hong Kong (`overture-hong-kong-2026`) 66,013 outlines come from OpenStreetMap and 26,244 from Shi and others (2023).
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 - Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 - Around Delphi, Amfissa and Itea (`overture-delphi-2026`) 15,045 outlines come from Microsoft and 3,548 from OpenStreetMap, none with a year. The programs took ruins for houses, so the outlines inside `sites` of `content/delphi/geography.yaml` are left out.
@@ -933,3 +941,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Squares inside Luxembourg do not exist, and those on the border have no data beyond the shared rivers.
 - The building files are CityGML 1.0 and 3 GB as text around Trier. `importers/lod2_rlp.py` keeps them gzipped. Many buildings are in parts with their own roofs, and the part's `roofType` counts. The model has no years.
 - The ground model is bare ground, with the embankments of today's railways and motorways in it. `without_embankments` in `derivations/city/terrain.py` takes them out.
+
+### openstreetmap-croatia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. The square around Dubrovnik has about 9,000 buildings, the villages too, so no other source is needed there. Hardly any has a year or a height.
+- Inside the walls of Dubrovnik one outline is often a whole block of houses, so `derivations/dubrovnik/modern.py` cuts those into lots.
+- The bastions and towers of the walls are buildings of their own, and some closed ways come twice, as an outline and as part of a relation. `left_out` in `content/dubrovnik/geography.yaml` names those that the atlas's own walls draw.
