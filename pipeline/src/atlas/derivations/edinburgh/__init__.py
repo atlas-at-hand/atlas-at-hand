@@ -98,18 +98,19 @@ def _heights(data_dir: Path, sea: BaseGeometry, flat: list[BaseGeometry]) -> gro
     return ground.Ground(*grids)
 
 
-def levelled(grid: np.ndarray, half: float, lochs: list[BaseGeometry]) -> np.ndarray:
+def levelled(grid: np.ndarray, half: float, lochs: list[BaseGeometry], low: float = 20, margin: float = LEVEL, bank: float = BANK) -> np.ndarray:
     """The ground of each drained loch at one level, low in today's ground there, rising smoothly to today's ground over
-    BANK metres around it, so that the old water's edge shows no step."""
+    `bank` metres around it, so that the old water's edge shows no step. `low` is the share of its ground below that level,
+    in hundredths."""
     x, y = ground.centres(half, grid.shape[0])
     step = 2 * half / grid.shape[0]
     out = grid.copy()
     for loch in lochs:
-        inside = shapely.contains_xy(loch.buffer(LEVEL), x.ravel(), y.ravel()).reshape(x.shape)
+        inside = shapely.contains_xy(loch.buffer(margin), x.ravel(), y.ravel()).reshape(x.shape)
         if not inside.any():
             continue
-        level = np.percentile(out[inside], 20)
-        rise = np.clip(ndimage.distance_transform_edt(~inside) * step / BANK, 0, 1)
+        level = np.percentile(out[inside], low)
+        rise = np.clip(ndimage.distance_transform_edt(~inside) * step / bank, 0, 1)
         out = level + (out - level) * rise * rise * (3 - 2 * rise)
     return out
 

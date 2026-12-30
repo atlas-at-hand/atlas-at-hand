@@ -376,8 +376,6 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The index mixes two sheet names for the same ground: `7.xxx` sheets of the old local grid and `M-34-...` sheets of the 1:5000 grid of PL-1992. Only the M-34 sheets cover the whole city; take the newest laser-scanned one of each.
 - The sheets are ARC/INFO ASCII grids of 1 metre, each about 2.5 km square and several million cells as text. Their cell corners lie on half metres (x 553000.5 and so on), so a 5 metre average must start half a metre in, or two sheets meet with a seam. `importers/gugik_nmt.py` averages each sheet while fetching and keeps a GeoTIFF of 5 metres.
 
-
-
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
 - Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
 - Around Nara it has 716,807 buildings in the 26 km square, so the city needs no Overture. Kofun are areas tagged `historic=archaeological_site`, often with their moats as separate areas of `water=moat`; some outlines take in the moat's bank, so their lengths run longer than published ones. PLATEAU (Flateau) has no files for Nara.
@@ -474,6 +472,15 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The province of Guangdong from Geofabrik, as it was on 1 January 2026; its address is under `asia/china/guangdong/`. Around Guangzhou it has about 37,500 building outlines, a tenth of Overture's. The Pearl River is several `water=river` relations, and the bridges over it are highway ways that carry the bridge's name.
 
+### openstreetmap-hong-kong-2026
+
+- Hong Kong from Geofabrik, as it was on 1 January 2026; its address is under `asia/china/hong-kong/`. About half of the buildings have a number of floors and about 1,500 a `start_date`. Street names are in `name:en`, since `name` holds Chinese and English together. The large housing estates are areas with a name, which `modern.estates` uses to date their blocks.
+
+### openhistoricalmap-hong-kong-2026
+
+- Everything in a box around the harbour from OpenHistoricalMap's Overpass server, asked once on 2026-12-30. The large bays are relations, so the query needs `rel["natural"="water"]` beside the ways, and `out geom` for the shapes of their members. The pieces of filled sea are `natural=bay`, `strait` or `water` without a `start_date`, and `end_date` is the last year in which each was water. Some 50 large ones have no year, or one that is only that of the last map with water on it, and `content/hong_kong/geography.yaml` gives theirs by id. Years such as 1900 and 1960 often stand for a decade.
+- The Hong Kong government's data (data.gov.hk, portal.csdi.gov.hk) has the outline, height and age of every building, and was left out. Its terms allow people to "browse, download, distribute, reproduce, hyperlink to, and print the Data" for any purpose with a credit, but say nothing of changing it or of publishing works made from it, and they ask for an indemnity. Ask the Lands Department before using it.
+
 ### openstreetmap-mazowieckie-2026
 
 - The Masovian voivodeship from Geofabrik, as it was on 1 January 2026 (`mazowieckie-260101.osm.pbf`, 288 MB). In the square of Warsaw it has about 285,000 building outlines, with `building:levels` on 86 percent of them but `start_date` on only about 360, so the years come from rules. The Vistula is many unnamed `water=river` areas. The Old Town walls are `barrier=city_wall` lines, listed by id in `geography.yaml`.
@@ -490,12 +497,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### voa-build-period-2026
 
 - Counts are rounded to tens, "-" hides 1 to 4 homes, and the areas are those of 2021. The outlines come in pages from the statistics office's map service.
+- York reads the areas of its own box (`YORK_BOX`, 153 of them), in files of their own beside London's. Take `areas(lock, data_dir, names)` for one city only.
 
 ### os-terrain-50-2026
 
 - A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
 - The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).
 - Edinburgh reads the squares NT16 to NT38 (`mosaic(..., square="nt")`). There the sea lies at 0 and the LiDAR of Scotland fills the middle.
+- York reads the squares SE43 to SE76 (`square="se"`). The Environment Agency's server for its LIDAR answered 429 to every request again on 2026-12-30.
 
 ### openstreetmap-scotland-2026
 
@@ -513,6 +522,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The Parquet's CRS says latitude comes first, but the outlines are longitude first.
 - No building of the wards has a year of construction, a roof type or a structure in `building_detail`. `class` tells concrete and steel (`堅ろう建物`) from wood (`普通建物`), and `無壁舎` are roofs without walls. `measured_height` is to the highest point, a ridge included, and about one building in fifteen has none.
 - The licence is CC BY 4.0, and PLATEAU's own terms (the Public Data License 1.0) ask that edited data say so and not look like the ministry's own. PLATEAU's FAQ says nobody needs to apply to use the models. The Geospatial Information Authority's elevation tiles were left out: they are basic survey results, and whether publishing a model made from them needs the Survey Act's approval was not clear.
+
+### plateau-osaka-sakai-2022
+
+- Two Parquet files from Flateau, one for the city of Osaka (616,364 buildings) and one for Sakai (307,278), with the same columns, licence and quirks as Tokyo's. Osaka's other neighbours, such as Higashiosaka, Yao and Suita, are not in them, so OpenStreetMap gives their houses.
+- Nearly all of Osaka was surveyed in 2017, so what was built since is missing or shows what stood before.
+- No building has a year. In Osaka 56,121 have no measured height, 115,132 no use and 117,415 no floors. Flats with shops below (`店舗等併用共同住宅`) are a use of their own that Tokyo does not have.
 
 ### openstreetmap-netherlands-2026
 
@@ -562,6 +577,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Palmyra (`overture-palmyra-2026`) 9,139 outlines come from Microsoft and 510 from OpenStreetMap, which alone has fewer than 500 houses in the box. Both have ancient walls as buildings, so inside `site` of `content/palmyra/geography.yaml` only those with a use of our time stay. It was read from the one release file that touches the city, found as for Babylon.
 - Around Ephesus (`overture-ephesus-2026`) 32,135 outlines come from Microsoft and 6,935 from OpenStreetMap, none with a year. OpenStreetMap has the Küçük Menderes only as a line and the ancient harbour as a marsh (way 183304731), and its ruins are partly buildings, partly bare lines. The Selçuk railway station is only a point.
 - Around Bergama (`overture-pergamon-2026`) 18,642 outlines come from Microsoft and 17,473 from OpenStreetMap, none with a year. OpenStreetMap has the ruins on the hill as buildings, so inside `sites` of `content/pergamon/geography.yaml` only those with a use of our time stay.
+- Around Olympia (`overture-olympia-2026`) 40,948 outlines come from Microsoft and 8,951 from OpenStreetMap, none with a year. OpenStreetMap has the ruins as buildings, so the outlines inside `sites` of `content/olympia/geography.yaml` are left out.
 - Around Antakya (`overture-antioch-2026`) 97,922 outlines come from OpenStreetMap and 19,599 from Microsoft. They show the city before the earthquakes of 2023, old town and all, and hardly any that was destroyed is marked.
 - Around Huế (`overture-hue-2026`) 321,220 outlines come from Google, 119,748 from Microsoft and 8,605 from OpenStreetMap.
 - Around Mohenjo-daro (`overture-mohenjo-daro-2026`) 43,030 outlines come from Google, 38,135 from Microsoft and 39 from OpenStreetMap. The programs took some excavated walls for houses, so `derivations/mohenjo_daro/modern.py` leaves out those inside the site.
@@ -581,6 +597,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
 - Around Shanghai (`overture-shanghai-2026`) 290,089 outlines come from Shi and others (2023) and 80,606 from OpenStreetMap.
 - Around Guangzhou (`overture-guangzhou-2026`) 391,106 outlines come from Shi and others (2023) and 37,521 from OpenStreetMap. In the villages inside the city the outlines hold whole blocks or nothing, so `xian/gaps.py` fills many hectares.
+- Around Hong Kong (`overture-hong-kong-2026`) 66,013 outlines come from OpenStreetMap and 26,244 from Shi and others (2023).
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 - Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 - Around Delphi, Amfissa and Itea (`overture-delphi-2026`) 15,045 outlines come from Microsoft and 3,548 from OpenStreetMap, none with a year. The programs took ruins for houses, so the outlines inside `sites` of `content/delphi/geography.yaml` are left out.
@@ -595,6 +612,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The northern row of charts is LiDAR of 2011; the others come from satellite pictures of 2017 to 2021. Both are of the ground without houses or trees, and both show today's city, which has sunk by up to about 9 m since 1900, so `derivations/mexico_city/lake.py` draws it level.
 - INEGI's terms of free use ask for the credit "Fuente: INEGI" with the product's name, a note that the data were changed, and no hint that INEGI endorses the atlas (`NOTICE.md`).
 
+### inegi-mdt-5m-el-tajin
+
+- Ten charts of the same product, eight of 2011 and two of 2016, for the ruins, Papantla, the land south of them and Poza Rica. INEGI has none of the land to the east, the north-east and the west, so `derivations/el_tajin/relief.py` fills it from Copernicus.
+- To find which charts exist, choose resolution 5 m and "terreno" in the app at https://www.inegi.org.mx/app/geo2/elevacionesmex/. Its answer names each chart's product number.
+- INEGI's program took the pyramids for buildings and left them out. Only the plazas, the terraces and the platform of Building 5 are in the ground, so their heights can be read from it, but no pyramid's.
+
 ### openstreetmap-mali-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Timbuktu the canal from Kabara is relation 15764188 with its banks as `waterway=canal` lines, and the floodplain of the Niger is areas of `natural=wetland` and `landuse=farmland`. The three great mosques are relation 6859531 (Djinguereber), relation 7500203 (Sankore) and way 308864956 (Sidi Yahya). Few buildings have a name, a use or a year.
@@ -607,6 +630,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Palenque it has the ruins in the centre as `historic=ruins` areas with their names, turned as the buildings are, and few houses of the town. The town's streets are complete. Of the streams of the ruins only the Otulum has a full line, and the river Michol begins as a line two kilometres north of the ruins. Two landmarks to name: way 160083180 is called "Templo XII", but is the temple that INAH calls XII-A. The Tren Maya and the older railway are both `railway=rail`, told apart by their names ("Tren Maya", "Línea FA").
 - Around Uxmal it maps the ruins of Uxmal and Kabah as `building` or `historic` areas turned as they are, 109 outlines in all, and nothing of Nohpat, Xcoch, the cisterns, the ponds or the city wall. The village of Santa Elena has its streets and its church, and its houses come from `overture-uxmal-2026`.
 - Around Monte Albán and Oaxaca it has only 3,434 buildings, but every street, 240 kilometres of rivers and streams and the plazas. The houses come from `overture-monte-alban-2026`, half from Microsoft and half from Google. The railways are `disused` or `abandoned`, not `rail`, the Atoyac has no name above the city, and the Jalatlaco is the part of the `Río San Felipe` with a `tunnel`.
+- Around El Tajín it has the numbered buildings of the park as areas turned as they are, many of them twice, once as a line and once as an area. The mounds outside the park, most ball courts' names and the streams between the buildings are missing. The wood around the ruins is way 333655062. The houses come from `overture-el-tajin-2026`: 106,487 outlines from Microsoft, 49,042 from Google and 13,089 from OpenStreetMap.
 
 ### openstreetmap-peru-2026
 
@@ -902,6 +926,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Spain, Overture has the buildings of the Instituto Geográfico Nacional (CC BY 4.0) wherever OpenStreetMap has none: 181,223 of the 230,566 around Seville, 172,400 of them with a number of floors. It gives no years.
 - The Spanish cadastre has the years, but in December 2026 its Atom download could not be reached. Its web feature service (`ovc.catastro.meh.es/INSPIRE/wfsBU.aspx`) refuses boxes above 4 square kilometres and answers 403 once an address has used up its requests for the hour, which was still so an hour later.
 
+### overture-volubilis-2026
+
+- Around Volubilis 17,743 outlines come from Microsoft and 276 from OpenStreetMap, none with a year. Programs took ruined walls for houses, so `derivations/volubilis/modern.py` leaves out what lies inside `site`.
+- In Moulay Idriss Zerhoun the outlines hold a whole block as one or miss it, so its houses are laid out by rule between OpenStreetMap's lanes. In the villages a ragged outline of more than 380 square metres is a block too, and is cut into lots.
+
 ### ign-mdt05-seville
 
 - Read like Madrid's, as 16 squares of 7 km. The open pit of the mine Cobre Las Cruces, north-west of the city, has 6,489 cells without a height, so `filled` in `derivations/seville/__init__.py` fills the pit from its rim, as the land lay before the mine.
@@ -931,6 +960,31 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Squares inside Luxembourg do not exist, and those on the border have no data beyond the shared rivers.
 - The building files are CityGML 1.0 and 3 GB as text around Trier. `importers/lod2_rlp.py` keeps them gzipped. Many buildings are in parts with their own roofs, and the part's `roofType` counts. The model has no years.
 - The ground model is bare ground, with the embankments of today's railways and motorways in it. `without_embankments` in `derivations/city/terrain.py` takes them out.
+
+### openstreetmap-croatia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. The square around Dubrovnik has about 9,000 buildings, the villages too, so no other source is needed there. Hardly any has a year or a height.
+- Inside the walls of Dubrovnik one outline is often a whole block of houses, so `derivations/dubrovnik/modern.py` cuts those into lots.
+- The bastions and towers of the walls are buildings of their own, and some closed ways come twice, as an outline and as part of a relation. `left_out` in `content/dubrovnik/geography.yaml` names those that the atlas's own walls draw.
+
+### openstreetmap-north-yorkshire-2026
+
+- North Yorkshire with York from Geofabrik. In York's square it has about 141,000 buildings, few with `start_date`. The city's walls are `barrier=city_wall` lines in many short pieces, and the bars, posterns and towers have outlines of their own. Every closed way comes as a line and an area with the same id.
+- Wormald's Cut, the arm of the Foss by Leetham's mill, is only a line (`waterway=canal`), so `dug` draws it with a width of its own.
+
+### ign-bd-topo-lyon-2026
+
+- IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
+- `date_d_apparition` is what an owner told the tax office. Before 1900 most years are round, 1 January 1800 or 1850 above all, and a third of the buildings around Lyon have none. The old quarters stand too late by them.
+- Leave out greenhouses (`Serre`) and outbuildings (`Annexe`) by `nature` and `usage_1`. The heights are of the eaves.
+
+### ign-rge-alti-lyon
+
+- As `ign-rge-alti-paris`, every 10 metres. Water has the height of its surface on the day of the flight.
+
+### openstreetmap-rhone-alpes-2026
+
+- Geofabrik's extract of the old region Rhône-Alpes as it was on 1 January 2026. The buildings around Lyon come from the cadastre and few have a year, so the houses are taken from BD TOPO.
 
 ### ign-bd-topo-marseille-2026
 

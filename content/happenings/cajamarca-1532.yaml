@@ -1,0 +1,681 @@
+id: cajamarca-1532
+name: The seizure of Atahualpa at Cajamarca
+kind: event
+war: spanish-conquest-of-the-inca-empire
+step: 2
+clock: true
+summary: >-
+  On 16 November 1532 the Inca Atahualpa comes with thousands of followers to meet Francisco Pizarro in the plaza of
+  Cajamarca. The 168 Spaniards lie in ambush. They seize him and kill thousands of people, in about an hour. He fills a room with
+  gold to buy his freedom, and in July 1533 they kill him all the same.
+checked: false
+start: 1532-11-15T15:00
+end: 1533-07-28T12:00
+view: {center: [-78.4910, -7.1600], size_km: [9, 6]}
+sides:
+  - {id: inca, name: "Atahualpa and his people", ink: gold}
+  - {id: town, name: "People of Cajamarca", ink: teal}
+  - {id: spain, name: "Spaniards", ink: red}
+  - {id: brought, name: "Africans and Indigenous people brought by the Spaniards", ink: purple}
+
+places:
+  - {name: The plaza, at: [-78.51745, -7.15690], text: "A great walled triangle, the witnesses say. It is drawn where the Plaza de Armas is today."}
+  - {name: Fort in the plaza, at: [-78.51705, -7.15675], text: "The usnu, a platform with a stair from which the Inca looks on. The Spaniards put their guns on it."}
+  - {name: Ransom room, at: [-78.51673, -7.15773], text: "The stone room that is shown today as the room of the ransom. Many doubt it."}
+  - {name: House of the baths, at: [-78.46400, -7.16250], text: "Atahualpa’s lodging beside hot springs. The place is called Baños del Inca today."}
+
+units:
+  - id: army
+    side: inca
+    name: Atahualpa’s army in its camp
+    short: Camp
+    type: infantry
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.45800, -7.16200], facing: 270, frontage_m: 1400, depth_m: 700, state: formed, note: "White tents stand for more than half a league round the baths. These men have just won a war between two brothers."}
+      - {t: 1532-11-16T11:30, at: [-78.45800, -7.16200], facing: 270, frontage_m: 1400, depth_m: 700, state: formed}
+      - {t: 1532-11-16T12:30, at: [-78.45800, -7.16200], facing: 270, frontage_m: 800, depth_m: 500, state: formed}
+      - {t: 1532-11-17T07:00, at: [-78.45800, -7.16200], facing: 270, frontage_m: 800, depth_m: 500, state: formed, note: "Those who are left hold crosses in their hands. Atahualpa has sent word that nobody shall flee or fight."}
+      - {t: 1532-11-17T12:00, at: [-78.45800, -7.16200], facing: 270, frontage_m: 800, depth_m: 500, state: moving}
+      - {t: 1532-11-18T12:00, at: [-78.45000, -7.17500], facing: 120, frontage_m: 400, depth_m: 400, state: gone, note: "The camp breaks up, and people go home."}
+  - id: outside
+    side: inca
+    name: Armed men left outside the town
+    short: Outside the town
+    type: infantry
+    track:
+      - {t: 1532-11-16T12:15, at: [-78.46900, -7.16330], facing: 275, frontage_m: 500, depth_m: 300, state: moving, note: "They walk in the fields on both sides of the road. Nobody but Atahualpa’s own train sets foot on it."}
+      - {t: 1532-11-16T15:30, at: [-78.50550, -7.15980], facing: 280, frontage_m: 600, depth_m: 260, state: formed}
+      - {t: 1532-11-16T18:15, at: [-78.50550, -7.15980], facing: 280, frontage_m: 600, depth_m: 260, state: routed, note: "They see people pour out of the town with horses behind them, and they run too."}
+      - {t: 1532-11-16T20:00, at: [-78.47600, -7.16450], facing: 95, frontage_m: 1200, depth_m: 700, state: gone, note: "Night falls. The whole valley is full of people in flight, writes Miguel de Estete."}
+  - id: women
+    side: inca
+    name: Women of the court beside the plaza
+    short: Women
+    type: crowd
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.51815, -7.15900], frontage_m: 40, depth_m: 28, state: formed, note: "Houses full of women who brew chicha, the maize beer, for the camp. A few hundred men guard the doors."}
+      - {t: 1532-11-16T18:30, at: [-78.51815, -7.15900], frontage_m: 40, depth_m: 28, state: formed}
+      - {t: 1532-11-17T10:00, at: [-78.51815, -7.15900], frontage_m: 40, depth_m: 28, state: captured, note: "The Spaniards take the women. Cieza de León writes that many were noblewomen, or lived for the service of the Sun."}
+      - {t: 1532-11-18T18:00, at: [-78.51815, -7.15900], frontage_m: 40, depth_m: 28, state: gone}
+  - id: townspeople
+    side: town
+    name: People of Cajamarca
+    type: crowd
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.51990, -7.15640], frontage_m: 70, depth_m: 40, state: formed, note: "Few are at home. Those who are left are mostly old, and many are women."}
+      - {t: 1532-11-16T17:50, at: [-78.51990, -7.15640], frontage_m: 70, depth_m: 40, state: moving}
+      - {t: 1532-11-16T19:30, at: [-78.52330, -7.16060], frontage_m: 160, depth_m: 100, state: formed, note: "Five or six thousand people stand on the hill above the town in the dark. The Spaniards keep watch against them all night."}
+      - {t: 1532-11-17T06:00, at: [-78.52330, -7.16060], frontage_m: 160, depth_m: 100, state: gone}
+      - {t: 1533-07-26T16:00, at: [-78.51800, -7.15640], frontage_m: 45, depth_m: 20, state: formed}
+      - {t: 1533-07-26T19:00, at: [-78.51800, -7.15640], frontage_m: 45, depth_m: 20, state: formed, note: "When Atahualpa is led out, all the people in the plaza throw themselves on the ground. They fall as if they were drunk, writes Pedro Pizarro."}
+      - {t: 1533-07-27T06:00, at: [-78.51800, -7.15640], frontage_m: 45, depth_m: 20, state: gone}
+  - id: followers
+    side: inca
+    name: Atahualpa’s followers
+    short: Followers
+    type: crowd
+    strength: 6000
+    track:
+      - {t: 1532-11-16T12:10, at: [-78.46560, -7.16300], facing: 275, frontage_m: 14, depth_m: 350, state: moving, note: "Several thousand people walk behind and before the litter, singing. Many wear discs of gold, silver or copper that flash in the sun."}
+      - {t: 1532-11-16T12:35, at: [-78.47600, -7.16450], facing: 272, frontage_m: 14, depth_m: 350, state: moving}
+      - {t: 1532-11-16T13:10, at: [-78.48370, -7.16420], facing: 285, frontage_m: 14, depth_m: 350, state: moving}
+      - {t: 1532-11-16T13:45, at: [-78.48960, -7.16250], facing: 280, frontage_m: 14, depth_m: 350, state: moving}
+      - {t: 1532-11-16T14:45, at: [-78.50060, -7.16050], facing: 280, frontage_m: 14, depth_m: 350, state: moving}
+      - {t: 1532-11-16T15:30, at: [-78.50720, -7.15915], facing: 278, frontage_m: 14, depth_m: 350, state: formed, note: "The train halts about 700 metres from the town. Tents go up."}
+      - {t: 1532-11-16T16:45, at: [-78.50720, -7.15915], facing: 278, frontage_m: 14, depth_m: 350, state: moving}
+      - {t: 1532-11-16T17:10, at: [-78.51500, -7.15730], facing: 305, frontage_m: 12, depth_m: 250, state: moving, note: "They enter by a narrow gate. Most of the armed men stay outside."}
+      - {t: 1532-11-16T17:28, at: [-78.51755, -7.15685], facing: 270, frontage_m: 105, depth_m: 85, state: formed, note: "The plaza is full. Some Spaniards write that men hide clubs, slings and stones under their tunics. Titu Cusi Yupanqui says they have only knives and ropes for catching animals."}
+      - {t: 1532-11-16T17:50, at: [-78.51755, -7.15685], facing: 90, frontage_m: 105, depth_m: 85, state: routed, note: "Nobody lifts a weapon against the Spaniards, writes Francisco de Xerez, who was there. People crowd to the gate and cannot get out."}
+      - {t: 1532-11-16T18:02, at: [-78.51665, -7.15690], facing: 110, frontage_m: 70, depth_m: 45, state: routed, note: "Those behind push a stretch of the wall over and climb out across the fallen."}
+      - {t: 1532-11-16T18:12, at: [-78.51480, -7.15755], facing: 110, frontage_m: 110, depth_m: 70, state: routed}
+      - {t: 1532-11-16T19:15, at: [-78.49500, -7.16150], facing: 100, frontage_m: 600, depth_m: 400, state: gone}
+  - id: fallen
+    side: inca
+    name: The dead in the plaza
+    type: crowd
+    track:
+      - {t: 1532-11-16T18:25, at: [-78.51735, -7.15688], frontage_m: 90, depth_m: 60, state: destroyed, note: "Many have no wound. They were crushed or could not breathe under the others."}
+      - {t: 1532-11-17T09:00, at: [-78.51735, -7.15688], frontage_m: 90, depth_m: 60, state: destroyed}
+      - {t: 1532-11-17T14:00, at: [-78.51735, -7.15688], frontage_m: 90, depth_m: 60, state: gone, note: "The prisoners have had to carry the dead out of the plaza."}
+  - id: prisoners
+    side: inca
+    name: Prisoners
+    type: crowd
+    strength: 3000
+    track:
+      - {t: 1532-11-16T21:30, at: [-78.51810, -7.15620], frontage_m: 70, depth_m: 30, state: captured, note: "The riders bring in more than 3,000 living people, by Xerez’s count."}
+      - {t: 1532-11-17T09:00, at: [-78.51810, -7.15620], frontage_m: 70, depth_m: 30, state: captured}
+      - {t: 1532-11-17T15:00, at: [-78.51755, -7.15680], frontage_m: 80, depth_m: 50, state: captured, note: "They stand in the plaza, and each Spaniard takes those whom he wants as servants."}
+      - {t: 1532-11-17T18:00, at: [-78.51755, -7.15680], frontage_m: 80, depth_m: 50, state: gone, note: "The rest may go home. Some Spaniards had wanted to kill the soldiers among them or to cut off their hands. Pizarro said no."}
+  - id: sweepers
+    side: inca
+    name: Men who sweep the road
+    short: Sweepers
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1532-11-16T12:10, at: [-78.46780, -7.16340], facing: 275, frontage_m: 14, depth_m: 40, state: moving, note: "They pick every straw and stone off the road, in tunics with squares like a chessboard."}
+      - {t: 1532-11-16T12:35, at: [-78.47830, -7.16445], facing: 272, frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 1532-11-16T13:10, at: [-78.48600, -7.16353], facing: 285, frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 1532-11-16T13:45, at: [-78.49200, -7.16210], facing: 280, frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 1532-11-16T14:45, at: [-78.50290, -7.16005], facing: 280, frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 1532-11-16T15:30, at: [-78.50960, -7.15870], facing: 278, frontage_m: 14, depth_m: 40, state: formed}
+      - {t: 1532-11-16T16:42, at: [-78.50960, -7.15870], facing: 278, frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 1532-11-16T17:02, at: [-78.51600, -7.15650], facing: 280, frontage_m: 12, depth_m: 40, state: moving, note: "They sweep once round the fort and sing. The Spaniards find the song frightening."}
+      - {t: 1532-11-16T17:10, at: [-78.51820, -7.15610], facing: 100, frontage_m: 40, depth_m: 14, state: formed, note: "They step aside to make room."}
+      - {t: 1532-11-16T17:50, at: [-78.51820, -7.15610], facing: 100, frontage_m: 40, depth_m: 14, state: routed}
+      - {t: 1532-11-16T18:05, at: [-78.51680, -7.15690], facing: 100, frontage_m: 40, depth_m: 20, state: gone}
+  - id: litter
+    side: inca
+    name: Atahualpa’s litter
+    short: Litter
+    type: crowd
+    strength: 80
+    commander: atahualpa
+    track:
+      - {t: 1532-11-16T12:10, at: [-78.46650, -7.16320], facing: 275, frontage_m: 9, depth_m: 14, state: moving, note: "Eighty lords in blue carry it on their shoulders. It is lined with parrot feathers and plated with gold and silver."}
+      - {t: 1532-11-16T12:35, at: [-78.47700, -7.16450], facing: 272, frontage_m: 9, depth_m: 14, state: moving}
+      - {t: 1532-11-16T13:10, at: [-78.48470, -7.16390], facing: 285, frontage_m: 9, depth_m: 14, state: moving}
+      - {t: 1532-11-16T13:45, at: [-78.49070, -7.16232], facing: 280, frontage_m: 9, depth_m: 14, state: moving}
+      - {t: 1532-11-16T14:45, at: [-78.50170, -7.16028], facing: 280, frontage_m: 9, depth_m: 14, state: moving}
+      - {t: 1532-11-16T15:30, at: [-78.50840, -7.15888], facing: 278, frontage_m: 9, depth_m: 14, state: formed}
+      - {t: 1532-11-16T16:42, at: [-78.50840, -7.15888], facing: 278, frontage_m: 9, depth_m: 14, state: moving}
+      - {t: 1532-11-16T17:12, at: [-78.51595, -7.15652], facing: 280, frontage_m: 9, depth_m: 14, state: moving}
+      - {t: 1532-11-16T17:22, at: [-78.51755, -7.15690], facing: 270, frontage_m: 9, depth_m: 14, state: formed, note: "The litter stops in the middle of the plaza. The bearers keep it high on their shoulders."}
+      - {t: 1532-11-16T17:50, at: [-78.51755, -7.15690], facing: 270, frontage_m: 9, depth_m: 14, state: engaged, note: "The bearers do not let go. Some whose hands are cut off hold the litter up with their shoulders, and others step in for the dead."}
+      - {t: 1532-11-16T18:10, at: [-78.51755, -7.15690], facing: 270, frontage_m: 9, depth_m: 14, state: destroyed, note: "All the bearers are dead."}
+      - {t: 1532-11-17T09:00, at: [-78.51755, -7.15690], facing: 270, frontage_m: 9, depth_m: 14, state: gone}
+  - id: soto-horse
+    side: spain
+    name: Soto’s horsemen
+    short: Soto
+    type: cavalry
+    strength: 20
+    commander: soto
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.52450, -7.14550], facing: 150, frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1532-11-15T15:50, at: [-78.51780, -7.15640], facing: 100, frontage_m: 30, depth_m: 10, state: formed, note: "The column stops in the plaza and stays in the saddle."}
+      - {t: 1532-11-15T16:20, at: [-78.51600, -7.15650], facing: 110, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T16:45, at: [-78.49000, -7.16240], facing: 200, frontage_m: 8, depth_m: 40, state: moving, note: "The paved road is broken where it crosses a swamp. They have to ride round it."}
+      - {t: 1532-11-15T17:00, at: [-78.48350, -7.17130], facing: 70, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T17:20, at: [-78.46800, -7.16330], facing: 80, frontage_m: 20, depth_m: 12, state: formed, note: "The horsemen wait on this side of the river. Soto rides through the water with an interpreter."}
+      - {t: 1532-11-15T18:20, at: [-78.46800, -7.16330], facing: 260, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T18:45, at: [-78.48350, -7.17130], facing: 300, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T19:00, at: [-78.49000, -7.16240], facing: 280, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T19:30, at: [-78.51600, -7.15650], facing: 290, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T19:35, at: [-78.51845, -7.15700], facing: 60, frontage_m: 50, depth_m: 8, state: formed, indoors: true, note: "Horses and men spend the night in one of the long halls. Nobody undresses."}
+      - {t: 1532-11-16T17:50, at: [-78.51845, -7.15700], facing: 60, frontage_m: 60, depth_m: 10, state: engaged, note: "They ride out of the doors with bells on the horses, into people who have never seen a horse charge."}
+      - {t: 1532-11-16T17:58, at: [-78.51740, -7.15670], facing: 90, frontage_m: 50, depth_m: 12, state: engaged}
+      - {t: 1532-11-16T18:12, at: [-78.51560, -7.15720], facing: 105, frontage_m: 40, depth_m: 20, state: engaged, note: "They ride after the fugitives over the broken wall."}
+      - {t: 1532-11-16T19:15, at: [-78.49600, -7.16130], facing: 100, frontage_m: 300, depth_m: 40, state: engaged}
+      - {t: 1532-11-16T21:00, at: [-78.49600, -7.16130], facing: 280, frontage_m: 60, depth_m: 30, state: moving, note: "A gun and trumpets call the riders back."}
+      - {t: 1532-11-16T21:45, at: [-78.51600, -7.15650], facing: 290, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-16T22:00, at: [-78.51845, -7.15700], facing: 60, frontage_m: 50, depth_m: 8, state: formed, indoors: true}
+      - {t: 1532-11-20T12:00, at: [-78.51845, -7.15700], facing: 60, frontage_m: 50, depth_m: 8, state: gone}
+  - id: hernando-horse
+    side: spain
+    name: Hernando Pizarro’s horsemen
+    short: H. Pizarro
+    type: cavalry
+    strength: 20
+    commander: hernando
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.52500, -7.14490], facing: 150, frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1532-11-15T15:55, at: [-78.51790, -7.15660], facing: 100, frontage_m: 30, depth_m: 10, state: formed}
+      - {t: 1532-11-15T16:40, at: [-78.51600, -7.15650], facing: 110, frontage_m: 8, depth_m: 40, state: moving, note: "Francisco Pizarro has seen from the fort how many men stand before the tents. He sends his brother after Soto."}
+      - {t: 1532-11-15T17:05, at: [-78.49000, -7.16240], facing: 200, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T17:20, at: [-78.48350, -7.17130], facing: 70, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T17:40, at: [-78.46830, -7.16380], facing: 80, frontage_m: 20, depth_m: 12, state: formed}
+      - {t: 1532-11-15T18:22, at: [-78.46830, -7.16380], facing: 260, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T18:50, at: [-78.48350, -7.17130], facing: 300, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T19:05, at: [-78.49000, -7.16240], facing: 280, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T19:35, at: [-78.51600, -7.15650], facing: 290, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-15T19:40, at: [-78.51764, -7.15586], facing: 195, frontage_m: 50, depth_m: 8, state: formed, indoors: true}
+      - {t: 1532-11-16T17:50, at: [-78.51764, -7.15586], facing: 195, frontage_m: 60, depth_m: 10, state: engaged}
+      - {t: 1532-11-16T17:58, at: [-78.51720, -7.15640], facing: 150, frontage_m: 50, depth_m: 12, state: engaged}
+      - {t: 1532-11-16T18:15, at: [-78.51520, -7.15700], facing: 105, frontage_m: 40, depth_m: 20, state: engaged}
+      - {t: 1532-11-16T19:15, at: [-78.49300, -7.16000], facing: 100, frontage_m: 300, depth_m: 40, state: engaged, note: "The hunt over the fields goes on until it is dark."}
+      - {t: 1532-11-16T21:00, at: [-78.49300, -7.16000], facing: 280, frontage_m: 60, depth_m: 30, state: moving}
+      - {t: 1532-11-16T21:50, at: [-78.51600, -7.15650], facing: 290, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-16T22:00, at: [-78.51764, -7.15586], facing: 195, frontage_m: 50, depth_m: 8, state: formed, indoors: true}
+      - {t: 1533-01-05T09:00, at: [-78.51764, -7.15586], facing: 195, frontage_m: 50, depth_m: 8, state: formed, indoors: true}
+      - {t: 1533-01-05T09:30, at: [-78.51600, -7.15650], facing: 110, frontage_m: 8, depth_m: 45, state: moving, note: "Twenty horsemen and a few men with arquebuses set out. They go on to the temple of Pachacamac on the coast, to fetch its gold."}
+      - {t: 1533-01-05T11:00, at: [-78.49900, -7.17500], facing: 150, frontage_m: 8, depth_m: 45, state: gone}
+      - {t: 1533-04-25T13:00, at: [-78.49900, -7.17500], facing: 330, frontage_m: 8, depth_m: 45, state: moving, note: "They come back after sixteen weeks, some of the horses shod with silver and gold."}
+      - {t: 1533-04-25T14:30, at: [-78.51600, -7.15650], facing: 290, frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1533-04-25T14:45, at: [-78.51764, -7.15586], facing: 195, frontage_m: 50, depth_m: 8, state: formed, indoors: true}
+      - {t: 1533-06-20T09:00, at: [-78.51764, -7.15586], facing: 195, frontage_m: 50, depth_m: 8, state: gone}
+  - id: benalcazar-horse
+    side: spain
+    name: Benalcázar’s horsemen
+    short: Benalcázar
+    type: cavalry
+    strength: 20
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.52540, -7.14430], facing: 150, frontage_m: 8, depth_m: 45, state: moving}
+      - {t: 1532-11-15T16:00, at: [-78.51740, -7.15740], facing: 45, frontage_m: 30, depth_m: 10, state: formed}
+      - {t: 1532-11-15T17:00, at: [-78.51696, -7.15765], facing: 315, frontage_m: 50, depth_m: 8, state: formed, indoors: true, note: "It rains and hails. Everybody goes into the halls."}
+      - {t: 1532-11-16T17:50, at: [-78.51696, -7.15765], facing: 315, frontage_m: 60, depth_m: 10, state: engaged}
+      - {t: 1532-11-16T17:58, at: [-78.51725, -7.15730], facing: 40, frontage_m: 50, depth_m: 12, state: engaged}
+      - {t: 1532-11-16T18:18, at: [-78.51500, -7.15790], facing: 105, frontage_m: 40, depth_m: 20, state: engaged}
+      - {t: 1532-11-16T19:15, at: [-78.49700, -7.16350], facing: 100, frontage_m: 300, depth_m: 40, state: engaged}
+      - {t: 1532-11-16T21:00, at: [-78.49700, -7.16350], facing: 280, frontage_m: 60, depth_m: 30, state: moving}
+      - {t: 1532-11-16T21:55, at: [-78.51600, -7.15650], facing: 290, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-16T22:05, at: [-78.51696, -7.15765], facing: 315, frontage_m: 50, depth_m: 8, state: formed, indoors: true}
+      - {t: 1532-11-20T12:00, at: [-78.51696, -7.15765], facing: 315, frontage_m: 50, depth_m: 8, state: gone}
+  - id: foot
+    side: spain
+    name: Pizarro’s men on foot
+    short: Foot
+    type: infantry
+    strength: 24
+    commander: pizarro
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.52600, -7.14350], facing: 150, frontage_m: 8, depth_m: 60, state: moving, note: "168 Spaniards come down from the mountains, 62 of them on horses. They see the camp and dare not show that they are afraid."}
+      - {t: 1532-11-15T16:10, at: [-78.51790, -7.15700], facing: 90, frontage_m: 30, depth_m: 12, state: formed}
+      - {t: 1532-11-15T17:00, at: [-78.51804, -7.15806], facing: 45, frontage_m: 10, depth_m: 8, state: formed, indoors: true}
+      - {t: 1532-11-16T17:49, at: [-78.51804, -7.15806], facing: 45, frontage_m: 10, depth_m: 8, state: engaged}
+      - {t: 1532-11-16T17:54, at: [-78.51768, -7.15705], facing: 45, frontage_m: 14, depth_m: 8, state: engaged, note: "They cut their way to the litter with swords."}
+      - {t: 1532-11-16T18:10, at: [-78.51768, -7.15705], facing: 45, frontage_m: 14, depth_m: 8, state: engaged, note: "Seven or eight of them grip the edge of the litter and tip it over."}
+      - {t: 1532-11-16T18:20, at: [-78.51690, -7.15745], facing: 135, frontage_m: 8, depth_m: 12, state: moving}
+      - {t: 1532-11-16T18:30, at: [-78.51690, -7.15765], facing: 135, frontage_m: 20, depth_m: 8, state: formed, indoors: true}
+      - {t: 1533-07-26T18:55, at: [-78.51690, -7.15765], facing: 315, frontage_m: 20, depth_m: 8, state: formed, indoors: true}
+      - {t: 1533-07-26T19:05, at: [-78.51740, -7.15710], facing: 315, frontage_m: 20, depth_m: 8, state: formed, note: "Soldiers stand round the stake."}
+      - {t: 1533-07-26T22:00, at: [-78.51740, -7.15710], facing: 315, frontage_m: 20, depth_m: 8, state: formed}
+      - {t: 1533-07-26T22:15, at: [-78.51690, -7.15765], facing: 315, frontage_m: 20, depth_m: 8, state: formed, indoors: true}
+      - {t: 1533-07-28T12:00, at: [-78.51690, -7.15765], facing: 315, frontage_m: 20, depth_m: 8, state: formed, indoors: true}
+  - id: guns
+    side: spain
+    name: Pedro de Candia’s guns
+    short: Guns
+    type: artillery
+    commander: candia
+    track:
+      - {t: 1532-11-15T17:00, at: [-78.51705, -7.15675], facing: 270, frontage_m: 12, depth_m: 8, state: formed}
+      - {t: 1532-11-16T17:49, at: [-78.51705, -7.15675], facing: 270, frontage_m: 12, depth_m: 8, state: engaged, note: "Four small guns stand on the fort. Two of them fire into the crowd. The gunners cannot get off more."}
+      - {t: 1532-11-16T18:30, at: [-78.51705, -7.15675], facing: 270, frontage_m: 12, depth_m: 8, state: formed}
+      - {t: 1532-11-20T12:00, at: [-78.51705, -7.15675], facing: 270, frontage_m: 12, depth_m: 8, state: gone}
+  - id: brought-people
+    side: brought
+    name: Enslaved Africans and Indigenous servants
+    short: Servants
+    type: crowd
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.52650, -7.14290], facing: 150, frontage_m: 8, depth_m: 60, state: moving, note: "They carry the loads. Nobody writes down how many they are."}
+      - {t: 1532-11-15T16:20, at: [-78.51840, -7.15640], facing: 90, frontage_m: 24, depth_m: 10, state: formed}
+      - {t: 1532-11-15T17:00, at: [-78.51870, -7.15755], facing: 90, frontage_m: 14, depth_m: 8, state: formed, indoors: true}
+      - {t: 1532-11-17T07:00, at: [-78.51870, -7.15755], facing: 90, frontage_m: 14, depth_m: 8, state: formed, indoors: true}
+      - {t: 1532-11-17T07:15, at: [-78.51600, -7.15650], facing: 110, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-17T07:55, at: [-78.49000, -7.16240], facing: 200, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-17T08:20, at: [-78.48350, -7.17130], facing: 70, frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1532-11-17T09:00, at: [-78.46250, -7.16350], facing: 80, frontage_m: 60, depth_m: 40, state: formed, note: "They pick up the gold and the cloth in the tents, while the Spaniards stand guard with their weapons ready."}
+      - {t: 1532-11-17T10:00, at: [-78.46250, -7.16350], facing: 270, frontage_m: 8, depth_m: 60, state: moving}
+      - {t: 1532-11-17T10:35, at: [-78.48350, -7.17130], facing: 300, frontage_m: 8, depth_m: 60, state: moving}
+      - {t: 1532-11-17T11:00, at: [-78.49000, -7.16240], facing: 280, frontage_m: 8, depth_m: 60, state: moving}
+      - {t: 1532-11-17T11:45, at: [-78.51600, -7.15650], facing: 290, frontage_m: 8, depth_m: 60, state: moving}
+      - {t: 1532-11-17T12:00, at: [-78.51680, -7.15740], facing: 135, frontage_m: 14, depth_m: 8, state: gone}
+  - id: almagro-men
+    side: spain
+    name: Almagro’s men
+    type: infantry
+    strength: 150
+    commander: almagro
+    track:
+      - {t: 1533-04-12T14:00, at: [-78.52450, -7.14550], facing: 150, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1533-04-12T15:30, at: [-78.51800, -7.15640], facing: 100, frontage_m: 40, depth_m: 16, state: formed, note: "About 150 more Spaniards arrive. They have had no part in the attack and will get little of the gold."}
+      - {t: 1533-04-12T18:00, at: [-78.51842, -7.15690], facing: 60, frontage_m: 60, depth_m: 8, state: formed, indoors: true}
+      - {t: 1533-07-28T12:00, at: [-78.51842, -7.15690], facing: 60, frontage_m: 60, depth_m: 8, state: formed, indoors: true}
+  - id: bearers
+    side: inca
+    name: Bearers with the gold of Cusco
+    short: Bearers
+    type: crowd
+    strength: 800
+    track:
+      - {t: 1533-06-13T12:00, at: [-78.49900, -7.17500], facing: 330, frontage_m: 6, depth_m: 400, state: moving, note: "Four people carry each load on a frame, by Xerez’s account. The road from Cusco is over a thousand kilometres long."}
+      - {t: 1533-06-13T13:20, at: [-78.50980, -7.15865], facing: 285, frontage_m: 6, depth_m: 400, state: moving}
+      - {t: 1533-06-13T14:00, at: [-78.51640, -7.15700], facing: 225, frontage_m: 6, depth_m: 90, state: formed, note: "Two hundred loads of gold and twenty-five of silver. Most of it is plates, with the holes of the nails that held them on a temple wall."}
+      - {t: 1533-06-13T18:00, at: [-78.51640, -7.15700], facing: 225, frontage_m: 6, depth_m: 90, state: gone}
+  - id: smiths
+    side: inca
+    name: Andean goldsmiths at the furnaces
+    short: Goldsmiths
+    type: crowd
+    track:
+      - {t: 1533-05-03T08:00, at: [-78.51775, -7.15785], facing: 0, frontage_m: 18, depth_m: 8, state: formed, note: "Goldsmiths of the country melt the vessels and plates into bars, at nine furnaces."}
+      - {t: 1533-07-25T18:00, at: [-78.51775, -7.15785], facing: 0, frontage_m: 18, depth_m: 8, state: gone, note: "On St James’s Day the last bars are weighed and shared out."}
+
+people:
+  - id: atahualpa
+    name: Atahualpa
+    role: "Inca, ruler of the empire since he defeated his brother Huáscar, about 30 years old"
+    side: inca
+    commander: atahualpa
+    track:
+      - {t: 1532-11-15T15:00, at: [-78.46435, -7.16275], note: "He is fasting. He sits on a low stool at the door of his house, with women round him."}
+      - {t: 1532-11-15T20:00, at: [-78.46435, -7.16275]}
+      - {t: 1532-11-15T20:30, at: [-78.46400, -7.16250], indoors: true}
+      - {t: 1532-11-16T11:30, at: [-78.46400, -7.16250], indoors: true}
+      - {t: 1532-11-16T12:10, with: litter}
+      - {t: 1532-11-16T18:10, with: litter}
+      - {t: 1532-11-16T18:25, at: [-78.51673, -7.15773], indoors: true, note: "He is given a bed in the room where Pizarro sleeps, with guards."}
+      - {t: 1533-07-26T18:55, at: [-78.51673, -7.15773], indoors: true}
+      - {t: 1533-07-26T19:10, at: [-78.51755, -7.15695]}
+      - {t: 1533-07-27T09:00, at: [-78.51755, -7.15695]}
+    events:
+      - {t: 1532-11-16T17:35, kind: action, text: "The friar’s book ends up on the ground. How it got there, each witness tells differently."}
+      - {t: 1532-11-16T18:10, kind: captured, text: "Dragged from his litter. His clothes are torn off him."}
+      - {t: 1532-12-10T12:00, kind: action, text: "He learns to play chess from his guards. The day is an estimate."}
+      - {t: 1533-07-26T19:20, kind: killed, text: "Baptised, and then strangled at a stake."}
+  - id: pizarro
+    name: Francisco Pizarro
+    role: "Governor, leader of the Spaniards"
+    side: spain
+    commander: francisco-pizarro
+    later: "Spaniards of Almagro’s party stabbed him to death in Lima in 1541."
+    track:
+      - {t: 1532-11-15T15:00, with: foot}
+      - {t: 1532-11-15T16:30, at: [-78.51709, -7.15679], note: "He climbs the fort in the plaza to look at the camp."}
+      - {t: 1532-11-15T16:50, at: [-78.51709, -7.15679]}
+      - {t: 1532-11-15T17:00, with: foot}
+      - {t: 1533-07-28T12:00, with: foot}
+    events:
+      - {t: 1532-11-16T18:06, kind: wounded, text: "Cut in the hand by one of his own men, as he keeps a knife away from Atahualpa."}
+      - {t: 1533-07-26T19:40, kind: action, text: "“I saw the Marquis weep,” writes his cousin Pedro Pizarro, who uses a title that he got later."}
+  - id: valverde
+    name: Vicente de Valverde
+    role: Dominican friar
+    side: spain
+    later: "He became bishop of Cusco. People of the island of Puná killed him."
+    track:
+      - {t: 1532-11-15T17:00, with: foot}
+      - {t: 1532-11-16T17:30, with: foot}
+      - {t: 1532-11-16T17:33, at: [-78.51766, -7.15694], note: "He walks through the crowd with a cross and a book."}
+      - {t: 1532-11-16T17:42, at: [-78.51766, -7.15694]}
+      - {t: 1532-11-16T17:46, with: foot}
+      - {t: 1533-07-26T18:55, with: foot}
+      - {t: 1533-07-26T19:10, at: [-78.51759, -7.15699], note: "He urges Atahualpa to be baptised, and baptises him."}
+      - {t: 1533-07-28T12:00, at: [-78.51759, -7.15699]}
+  - id: martinillo
+    name: Martinillo
+    role: "Interpreter, a young man of the northern coast whom the Spaniards took with them"
+    side: brought
+    track:
+      - {t: 1532-11-15T15:00, with: hernando-horse}
+      - {t: 1532-11-15T17:42, with: hernando-horse}
+      - {t: 1532-11-15T17:50, at: [-78.46442, -7.16281], note: "He interprets between Hernando Pizarro and Atahualpa."}
+      - {t: 1532-11-15T18:15, at: [-78.46442, -7.16281]}
+      - {t: 1532-11-15T18:22, with: hernando-horse}
+      - {t: 1532-11-15T19:45, with: foot}
+      - {t: 1532-11-16T17:30, with: foot}
+      - {t: 1532-11-16T17:33, at: [-78.51764, -7.15700], note: "He has to put the friar’s sermon into Quechua. By another account the interpreter was Felipillo."}
+      - {t: 1532-11-16T17:42, at: [-78.51764, -7.15700]}
+      - {t: 1532-11-16T17:45, with: foot}
+      - {t: 1532-11-20T12:00, with: foot}
+    events:
+      - {t: 1532-11-16T17:40, kind: action, text: "He runs after the book and brings it back to the friar, writes Cristóbal de Mena."}
+      - {t: 1532-11-20T12:00, kind: leaves}
+  - id: felipillo
+    name: Felipillo
+    role: "Interpreter, a young man of the northern coast whom the Spaniards took with them"
+    side: brought
+    later: "In 1536 the Spaniards executed him in Chile."
+    track:
+      - {t: 1532-11-15T15:00, with: foot}
+      - {t: 1533-07-28T12:00, with: foot}
+    events:
+      - {t: 1533-07-26T12:00, kind: action, text: "He interprets what the witnesses say against Atahualpa. Two Spanish writers accuse him of twisting their words."}
+  - id: soto
+    name: Hernando de Soto
+    role: Captain of horse
+    side: spain
+    later: "He led an expedition through what is now the south of the United States and died there in 1542."
+    track:
+      - {t: 1532-11-15T15:00, with: soto-horse}
+      - {t: 1532-11-15T17:20, with: soto-horse}
+      - {t: 1532-11-15T17:26, at: [-78.46448, -7.16270], note: "He rides so close that the breath of his horse stirs the red fringe on Atahualpa’s forehead."}
+      - {t: 1532-11-15T18:15, at: [-78.46448, -7.16270]}
+      - {t: 1532-11-15T18:20, with: soto-horse}
+      - {t: 1532-11-20T10:00, with: soto-horse}
+      - {t: 1533-07-22T09:00, at: [-78.51600, -7.15650], note: "He is sent out to look for the army that is said to be coming."}
+      - {t: 1533-07-22T10:30, at: [-78.49900, -7.17500]}
+      - {t: 1533-07-28T10:00, at: [-78.49900, -7.17500], note: "He comes back. There is no army."}
+      - {t: 1533-07-28T11:30, at: [-78.51600, -7.15650]}
+    events:
+      - {t: 1532-11-20T11:00, kind: leaves}
+      - {t: 1533-07-22T10:30, kind: leaves}
+  - id: hernando
+    name: Hernando Pizarro
+    role: "Captain of horse, brother of Francisco"
+    side: spain
+    track:
+      - {t: 1532-11-15T15:00, with: hernando-horse}
+      - {t: 1532-11-15T17:42, with: hernando-horse}
+      - {t: 1532-11-15T17:50, at: [-78.46440, -7.16286]}
+      - {t: 1532-11-15T18:15, at: [-78.46440, -7.16286]}
+      - {t: 1532-11-15T18:22, with: hernando-horse}
+      - {t: 1533-06-20T08:00, with: hernando-horse}
+    events:
+      - {t: 1533-01-05T11:00, kind: leaves, text: "Rides south to look for troops and gold."}
+      - {t: 1533-04-25T13:00, kind: arrives, text: "Back from Pachacamac and Jauja with 27 loads of gold and 2,000 marks of silver."}
+      - {t: 1533-06-20T09:00, kind: leaves, text: "Leaves for Spain with 100,000 pesos of gold for the king. The day is an estimate."}
+  - id: candia
+    name: Pedro de Candia
+    role: "Captain of the guns, a Greek from Crete"
+    side: spain
+    track:
+      - {t: 1532-11-15T17:00, with: guns}
+      - {t: 1532-11-20T10:00, with: guns}
+    events:
+      - {t: 1532-11-20T10:00, kind: leaves}
+  - id: chincha
+    name: The lord of Chincha
+    role: "Ruler of a rich valley on the coast. The accounts give no name"
+    side: inca
+    track:
+      - {t: 1532-11-16T12:10, at: [-78.46600, -7.16312], note: "He is carried in a litter of his own behind Atahualpa. Nobody else may do that."}
+      - {t: 1532-11-16T12:35, at: [-78.47650, -7.16452]}
+      - {t: 1532-11-16T13:10, at: [-78.48420, -7.16405]}
+      - {t: 1532-11-16T13:45, at: [-78.49020, -7.16240]}
+      - {t: 1532-11-16T14:45, at: [-78.50120, -7.16038]}
+      - {t: 1532-11-16T15:30, at: [-78.50790, -7.15900]}
+      - {t: 1532-11-16T16:42, at: [-78.50790, -7.15900]}
+      - {t: 1532-11-16T17:15, at: [-78.51595, -7.15652]}
+      - {t: 1532-11-16T17:24, at: [-78.51735, -7.15705]}
+      - {t: 1532-11-16T18:00, at: [-78.51735, -7.15705]}
+    events:
+      - {t: 1532-11-16T18:00, kind: killed, text: "Killed in his litter by the men of Juan Pizarro."}
+  - id: unnamed
+    name: "A Black man whose name nobody wrote down"
+    role: "Came with the Spaniards, probably enslaved"
+    side: brought
+    track:
+      - {t: 1532-11-15T15:00, with: brought-people}
+      - {t: 1532-11-16T17:48, with: brought-people}
+      - {t: 1532-11-16T17:58, at: [-78.51790, -7.15715]}
+      - {t: 1532-11-16T18:05, at: [-78.51790, -7.15715]}
+    events:
+      - {t: 1532-11-16T18:05, kind: killed, text: "Killed in the attack. Only Miguel de Estete mentions him, and says no more."}
+  - id: envoy
+    name: "A Black man on the road to Cusco"
+    role: "Goes with three Spaniards to fetch the gold. His name is not known"
+    side: brought
+    track:
+      - {t: 1533-02-05T08:00, at: [-78.51640, -7.15680]}
+      - {t: 1533-02-05T09:00, at: [-78.51640, -7.15680]}
+      - {t: 1533-02-05T12:00, at: [-78.49900, -7.17500]}
+      - {t: 1533-04-28T12:00, at: [-78.49900, -7.17500], note: "He comes back from Jauja in charge of 107 loads of gold and seven of silver."}
+      - {t: 1533-04-28T14:30, at: [-78.51640, -7.15680]}
+      - {t: 1533-04-28T18:00, at: [-78.51640, -7.15680]}
+    events:
+      - {t: 1533-02-05T12:00, kind: leaves}
+      - {t: 1533-04-28T18:00, kind: leaves}
+  - id: chalcuchimac
+    name: Chalcuchimac
+    role: Atahualpa’s best general
+    side: inca
+    track:
+      - {t: 1533-04-25T13:00, with: hernando-horse}
+      - {t: 1533-04-25T14:45, with: hernando-horse}
+      - {t: 1533-04-25T14:55, at: [-78.51668, -7.15778], indoors: true, note: "Before he goes in to his lord he takes off his shoes and puts a load on his back. He weeps."}
+      - {t: 1533-04-25T17:00, at: [-78.51668, -7.15778], indoors: true}
+      - {t: 1533-04-25T18:00, at: [-78.51770, -7.15590], indoors: true}
+      - {t: 1533-07-28T12:00, at: [-78.51770, -7.15590], indoors: true}
+    events:
+      - {t: 1533-04-27T12:00, kind: wounded, text: "Tied to a stake and burned until he speaks of hidden gold. The day is an estimate."}
+  - id: almagro
+    name: Diego de Almagro
+    role: "Pizarro’s partner"
+    side: spain
+    later: "The two partners went to war over Cusco. Hernando Pizarro had him strangled in 1538."
+    track:
+      - {t: 1533-04-12T14:00, with: almagro-men}
+      - {t: 1533-07-28T12:00, with: almagro-men}
+  - id: mena
+    name: Cristóbal de Mena
+    role: "Soldier. His account was the first to be printed, in 1534, without his name"
+    side: spain
+    track:
+      - {t: 1532-11-15T15:00, with: foot}
+      - {t: 1533-05-03T08:00, with: foot}
+      - {t: 1533-05-03T09:00, at: [-78.51678, -7.15781], note: "He guards the house of the gold and watches it melt."}
+      - {t: 1533-07-25T18:00, at: [-78.51678, -7.15781]}
+    events:
+      - {t: 1533-07-25T18:00, kind: leaves}
+
+moments:
+  - t: 1532-11-15T15:10
+    title: A town almost empty
+    view: {center: [-78.4920, -7.1530], size_km: [9.5, 6.3]}
+    body:
+      - "Francisco Pizarro comes down from the mountains with 168 Spaniards and an unknown number of enslaved Africans and Indigenous people who carry the loads. Nobody has invited them. For months they have marched into the empire of the Incas."
+      - "Cajamarca is a town of 2,000 people, but few are at home. Beyond it, round hot springs a league away, white tents cover the slopes. There camps Atahualpa, who has just beaten his brother Huáscar in a war for the empire. He has known for months that the strangers are coming."
+    facts:
+      - ["Spaniards", "168, of them 62 on horses (Xerez)"]
+      - ["In the camp", "30,000 to over 80,000 (the Spaniards’ guesses)"]
+    doubt: "Cristóbal de Mena says that the scouts reported 40,000 men to give the others courage, and that they thought it was twice as many. Nobody counted."
+  - t: 1532-11-15T17:22
+    title: The man who does not stir
+    view: {center: [-78.4655, -7.1629], size_km: [1.1, 0.73]}
+    body:
+      - "Two captains ride to the baths with some forty horsemen. Hernando de Soto brings his horse so close that its breath moves the red fringe on Atahualpa’s forehead. The Inca does not move, and does not look up."
+      - "He lets a lord answer for him. At last he smiles and says that he is fasting, and will come tomorrow. Two women bring chicha in cups of gold. Soto makes his horse rear and turn, and some guards shrink back. That night Atahualpa has them killed, the Spaniards write."
+    facts:
+      - ["What he has heard of the visitors", "That they put his chiefs in chains (Xerez)"]
+    doubt: "By some accounts the guards’ wives and children died too. Titu Cusi Yupanqui, a son of Atahualpa’s half-brother Manco, tells it from the other side. The Spaniards poured the Inca’s drink on the ground, and this was the first insult."
+  - t: 1532-11-15T21:00
+    title: Like a sky full of stars
+    view: {center: [-78.4910, -7.1550], size_km: [9.5, 6.3]}
+    body:
+      - "It has rained and hailed. From the plaza the Spaniards see the fires of the camp on the slope, so close together that it looks “like a sky full of stars”, writes Miguel de Estete."
+      - "Nobody sleeps much, and all go on watch, great and small. They are weeks away from any help. Estete fears their own Indigenous companions too: at the first sign of weakness, he thinks, those would kill them."
+    doubt: "What the companions thought, nobody asked them."
+  - t: 1532-11-16T08:00
+    title: The trap
+    view: {center: [-78.5174, -7.1569], size_km: [0.72, 0.48]}
+    body:
+      - "Hernán Cortés once seized the ruler of the Aztecs, and Pizarro means to do the same here. He hides his horsemen in the long halls on the plaza, with bells on the harness to make more noise. Pedro de Candia takes the small guns up into the fort."
+      - "Pizarro himself waits with some twenty men on foot. They are to take Atahualpa alive. Spies tell the Inca that the strangers are cowering in the halls, and this is true. Many wet themselves from fear, writes Pedro Pizarro, a young cousin of the governor."
+    facts:
+      - ["Horsemen", "About 60, in three groups"]
+      - ["Guns", "1 to 4 small ones, by different accounts"]
+    doubt: "The plaza, the halls and the fort are drawn from descriptions. The witnesses place the fort differently, and nobody says which captain stood in which hall."
+  - t: 1532-11-16T12:12
+    title: The procession
+    view: {center: [-78.4910, -7.1550], size_km: [9.5, 6.3]}
+    body:
+      - "At noon Atahualpa sets out. Hundreds of men in tunics chequered red and white go ahead and pick every straw off the road. Behind them come singers, and lords with crowns of gold and silver. Eighty lords in blue carry the Inca on a litter lined with parrot feathers."
+      - "It takes them all afternoon to cross the valley. Fighting men walk in the fields on both sides."
+    doubt: "Hernando Pizarro and Mena say that he left at noon. By Estete’s account the train set out at four."
+  - t: 1532-11-16T15:35
+    title: He stops
+    view: {center: [-78.5125, -7.1572], size_km: [2.2, 1.5]}
+    body:
+      - "A short walk from the town the procession halts, and tents go up. Atahualpa sends word that he will stay here tonight and come in the morning."
+      - "The Spaniards have stood ready since dawn and cannot bear another night. Pizarro sends a soldier, Hernando de Aldana, to beg him to come while there is light. And Atahualpa comes. He leaves most of his armed men outside and says that he will sleep in the town."
+    facts:
+      - ["With him in the plaza", "5,000 to 7,000 people (Hernando Pizarro, Estete)"]
+    doubt: "Why did he walk into the trap? He later said that he had thought they were hiding from fear, and that he had meant to seize them himself. We know this only from the Spaniards."
+  - t: 1532-11-16T17:14
+    title: Where are they?
+    view: {center: [-78.5170, -7.1567], size_km: [0.72, 0.48]}
+    body:
+      - "The sweepers go round the fort and sing. Group after group enters and steps aside, until the plaza is full. The litter stops in the middle, high above the heads."
+      - "There is no Spaniard to be seen. “Where are they?” asks Atahualpa. They are hiding because they are afraid, his people answer."
+    doubt: "Did the crowd carry weapons? Xerez, Mena and Hernando Pizarro write of clubs, slings and stones under the clothes. All agree that nobody used them. Titu Cusi says that they brought only knives and ropes, because they took the strangers so lightly."
+  - t: 1532-11-16T17:33
+    title: The book
+    view: {center: [-78.5176, -7.1569], size_km: [0.36, 0.24]}
+    body:
+      - "A friar comes out instead, Vicente de Valverde, with a cross, a book and a young interpreter. He speaks of God, the pope and the king of Spain. Atahualpa asks to see the book. He turns it over, and then it lies on the ground. He will not leave this place, he says, until the Spaniards have given back all that they took in his land."
+      - "Those who were there say that he threw it. In Xerez’s telling he cannot open it, strikes the friar’s arm away, and does not marvel at the letters. In Estete’s he leafs through it, red with anger. Titu Cusi says that it happened at an earlier meeting, after a Spaniard had poured away his drink."
+      - "Guaman Poma, an Andean writer, lets him ask the book to speak to him: “Why does it not tell me?” In Garcilaso de la Vega, the son of an Inca woman, he throws nothing. The friar jumps up and drops it."
+    facts:
+      - ["The book", "A Bible (Xerez, Estete) or a breviary (Pedro Pizarro, Trujillo)"]
+      - ["The interpreter", "Martinillo (Estete, Pedro Pizarro) or Felipillo (Cieza, Guaman Poma)"]
+    doubt: "Titu Cusi spoke in 1570, Guaman Poma and Garcilaso wrote about eighty years after the day. The Spaniards who were there needed a reason for what came next. And nobody knows what the young interpreter made of the sermon. Cieza thinks that the Inca did not understand it."
+  - t: 1532-11-16T17:48
+    title: The attack
+    view: {center: [-78.5172, -7.1567], size_km: [0.6, 0.4]}
+    body:
+      - "The friar hurries back to Pizarro. “Come out, I absolve you!” he says in Estete’s account. A signal goes up to the fort. Two guns fire into the crowd, trumpets sound, and the horsemen ride out of the doors on all sides."
+      - "Pizarro’s men cut their way to the litter. The bearers do not run. When their hands are cut off, they hold it up with their shoulders, and when they fall, others take their place. In the end some Spaniards tip the litter over. One strikes at the Inca with a knife, and Pizarro catches the blow with his own hand."
+    doubt: "What the friar shouted differs from witness to witness, as does the hour. Xerez has the sun already set."
+  - t: 1532-11-16T18:03
+    title: The wall
+    view: {center: [-78.5140, -7.1570], size_km: [1.3, 0.87]}
+    body:
+      - "The gate is narrow. People climb over one another, and many suffocate. Then the crowd pushes down a piece of the wall as thick as a man is tall, and those who can run out into the fields. The horsemen ride after them with lances until it is dark."
+      - "Nobody has fought back. On the Spaniards’ side Xerez reports a wounded horse and Pizarro’s hand. One man of their party is dead all the same. He was Black, writes Estete, and gives no name. The other witnesses leave him out."
+    facts:
+      - ["Killed in the plaza and the fields", "2,000 (Xerez), 6,000 to 7,000 (Mena), 8,000 (Trujillo)"]
+      - ["Killed, by later Andean writers", "Over 5,000 (Garcilaso), over 10,000 (Titu Cusi)"]
+      - ["How long it lasts", "Half an hour (Xerez) to two hours (Mena)"]
+    doubt: "Garcilaso says that 1,500 of the dead were old people, women and children. Guaman Poma alone writes of five dead Spaniards, trampled in the crush."
+  - t: 1532-11-17T09:00
+    title: The morning after
+    view: {center: [-78.4915, -7.1540], size_km: [9.5, 6.3]}
+    body:
+      - "Thirty horsemen ride to the camp. People there hold up crosses made in haste, because they have heard that it will save them. The Africans and Indigenous servants have to collect gold, silver and cloth from the tents, while the Spaniards keep their hands on their weapons."
+      - "In the town the prisoners carry their own dead out of the plaza. Then each Spaniard picks out the people whom he wants as servants. The others may go."
+    facts:
+      - ["Found in the camp", "80,000 pesos of gold and 7,000 marks of silver (Xerez)"]
+      - ["Prisoners", "More than 3,000 (Xerez), more than 5,000 (Cieza)"]
+  - t: 1532-11-18T10:00
+    title: A room full of gold
+    view: {center: [-78.5170, -7.1570], size_km: [0.6, 0.4]}
+    body:
+      - "Atahualpa has seen what the strangers want. He offers to fill a room with gold for his freedom, up to a white line higher than a man can reach, and to fill it twice more with silver. It will take two months. Pizarro agrees, and a notary writes it down."
+      - "From his prison he goes on ruling. Lords come from all over the empire and kiss his hands and feet. His guards teach him chess. But Huáscar, the brother whom he defeated, is a prisoner of his army far away. If the Spaniards got hold of him, they could make him Inca. So Atahualpa has him killed, or his captains do it."
+    facts:
+      - ["The room", "22 by 17 feet (Xerez), 25 by 15 (Mena), 35 by 17 or 18 (Hernando Pizarro)"]
+      - ["The room shown today", "11.8 by 7.3 metres"]
+    doubt: "The stone room that visitors see is larger than Xerez’s and Mena’s. It may be where Atahualpa was held, or neither. The day of the offer is an estimate. Atahualpa denied that he had ordered Huáscar’s death."
+  - t: 1533-04-25T13:30
+    title: The general with a load on his back
+    view: {center: [-78.5100, -7.1590], size_km: [3.6, 2.4]}
+    body:
+      - "Five months have passed. The gold comes slowly, so in January Hernando Pizarro rode off to a great temple on the coast. Now he returns and brings Chalcuchimac, the best general of the Inca. Before he enters, Chalcuchimac lays a load on his shoulders, as everybody must who comes before Atahualpa. He weeps and kisses his lord’s face, hands and feet. Atahualpa does not look at him."
+      - "Later the Spaniards tie the general to a stake and burn him to make him say where more gold is. Two weeks ago Diego de Almagro arrived with 150 men. They want to go on and get rich, and the captive Inca is in their way."
+    facts:
+      - ["Spaniards in Cajamarca now", "Over 300"]
+    doubt: "Xerez puts Almagro’s arrival on Easter Eve and calls it 14 April. In 1533 that day was 12 April."
+  - t: 1533-06-13T13:30
+    title: The walls of a temple
+    view: {center: [-78.5120, -7.1580], size_km: [2.2, 1.5]}
+    body:
+      - "Bearers come up the road with the gold of Cusco. Most of it is plates as long as an arm, with nail holes. They were torn from the walls of a temple of the Sun. People there had refused to help, and three men sent by Pizarro broke the plates off with copper bars."
+      - "Andean goldsmiths have been melting since May. At nine furnaces they turn cups, jars, figures and plates into bars, tonnes of them. A fifth goes to the king. A horseman gets 8,880 pesos of gold, a foot soldier about half as much. Almagro’s men get next to nothing, and the goldsmiths and bearers are not in the list."
+    facts:
+      - ["Gold", "1,326,539 pesos, about 6 tonnes"]
+      - ["Silver", "51,610 marks, about 12 tonnes"]
+      - ["Melted in a day", "50,000 to 60,000 pesos, once 80,000"]
+    doubt: "The ransom may never have been declared complete. Hardly any of these works of art survive, only their weight in the notaries’ lists."
+  - t: 1533-07-26T12:00
+    title: A rumour
+    view: {center: [-78.5140, -7.1574], size_km: [2.2, 1.5]}
+    body:
+      - "People say that an army is on its way to free Atahualpa. He laughs at it: nobody in the land moves without his word, and he is in their hands. Soto has ridden out to look and is not back yet."
+      - "The king’s officials and Almagro’s men demand his death. Witnesses are heard, and Felipillo interprets. Pedro Pizarro and Cieza de León say that he turned their words round, because he wanted one of the Inca’s wives. He never had the chance to answer. Pizarro gives way and signs."
+    doubt: "Francisco de Xerez, Pizarro’s secretary, writes that the plot was real and the sentence just. Pedro Pizarro and Cieza write that there was no army. The day is worked out from Xerez, who says that it was a Saturday. Older books give 29 August."
+  - t: 1533-07-26T19:02
+    title: "“Why are they killing me?”"
+    view: {center: [-78.5173, -7.1571], size_km: [0.4, 0.27]}
+    body:
+      - "After nightfall they lead him to a stake in the plaza. “Why are they killing me? What have I done, my children and my wives?” he says on the way, as Cieza was told. The people in the plaza throw themselves on the ground."
+      - "He is to be burned. For the Incas the body of a dead ruler has to last, for it goes on taking part in life. The friar tells him that a Christian will not be burned. So Atahualpa lets himself be baptised, and is strangled."
+    facts:
+      - ["His age", "About 30 (Xerez)"]
+    doubt: "Why he chose baptism is what historians suppose. No witness tells his reason. Guaman Poma, who was not there, draws him with his head cut off."
+  - t: 1533-07-27T09:00
+    title: What was left
+    view: {center: [-78.5172, -7.1570], size_km: [0.72, 0.48]}
+    body:
+      - "The Spaniards bury him like a Christian, in the hall that they use as a church. Women of his household want to be buried with him. They are kept away, and some hang themselves."
+      - "Then Soto comes back. He has found no army, only quiet villages. Cieza de León, who asked many who had been there, calls the killing the worst deed that the Spaniards did in all the Indies."
+      - "Pizarro has a son of the old Inca Huayna Capac crowned and marches on Cusco. The war has almost forty years to go."
+    facts:
+      - ["From the ambush to his death", "36 weeks"]
+    doubt: "Mena, who left with his gold, writes that the whole country rejoiced at the death. Cieza writes that many wept."
+
+notes:
+  - "Everything on the day comes from Spaniards who took part: Francisco de Xerez, Pizarro’s secretary, Cristóbal de Mena, Miguel de Estete, Hernando Pizarro, Pedro Pizarro and Diego de Trujillo. The first four wrote within three years, the other two about forty years later. Pedro de Cieza de León came to Peru after 1540 and asked those who were still alive."
+  - "No Andean eyewitness was ever written down in full. Titu Cusi Yupanqui, a ruler of the free Incas in Vilcabamba, dictated his account in 1570, and had his own claims to defend. Guaman Poma de Ayala finished his chronicle about 1615, and Garcilaso de la Vega’s was printed in 1617."
+  - "The order of events is told by several witnesses. The hours are estimates, made from “noon”, “vespers” and “near sunset”. So are the ways across the plaza and the number of people in each group."
+  - "The days are those of the old Julian calendar. Xerez calls 15 November a Friday, which is right. Estete calls it a Thursday."
+  - "Excavations by Rogger Ravines and others in Cajamarca have found walls of Inca halls. We could not get at the reports, so the plaza here is not drawn from them."
+sources:
+  - {title: "Francisco de Xerez, Miguel de Estete and Hernando Pizarro in Reports on the Discovery of Peru, translated by C. R. Markham (1872)", url: "https://archive.org/details/reportsondiscove04mark"}
+  - {title: "Cristóbal de Mena, La conquista del Perú (1534)", url: "https://intiyana.org/bibliodig/files/original/d508640fc6312f4e34d72d250399b60e3ccc7a67.pdf"}
+  - {title: "Miguel de Estete, Noticia del Perú (about 1535)", url: "https://archive.org/details/noticias-del-peru-1535"}
+  - {title: "Pedro Pizarro, Relation of the Discovery and Conquest of the Kingdoms of Peru (1571), translated by P. A. Means (1921)", url: "https://archive.org/details/relationofdiscov00pizauoft"}
+  - {title: "Diego de Trujillo, Relación del descubrimiento del reino del Perú (1571)", url: "https://archive.org/details/relacion-del-descubrimiento-del-reino-del-peru-1571"}
+  - {title: "Pedro de Cieza de León, Descubrimiento y conquista del Perú (about 1550)", url: "https://archive.org/details/cieza-de-leon-pedro-de.-descubrimiento-y-conquista-del-peru-ocr-1986"}
+  - {title: "Titu Cusi Yupanqui, Relación de la conquista del Perú (1570), edited by H. H. Urteaga (1916)", url: "https://archive.org/details/relacion-de-la-conquista-de-peru-y-hechos-del-inca-manco-ii"}
+  - {title: "Felipe Guaman Poma de Ayala, Nueva corónica y buen gobierno (about 1615)", url: "https://archive.org/details/guaman-poma-de-ayala-felipe.-nueva-coronica.-tomo-i-ocr-1980"}
+  - {title: "Inca Garcilaso de la Vega, Historia general del Perú (1617)", url: "https://archive.org/details/historia-general-del-peru"}
+  - {title: "William H. Prescott, History of the Conquest of Peru (1847)", url: "https://www.gutenberg.org/ebooks/1209"}
+  - {title: "Wikipedia, Battle of Cajamarca", url: "https://en.wikipedia.org/wiki/Battle_of_Cajamarca"}
+  - {title: "Wikipedia, Atahualpa", url: "https://en.wikipedia.org/wiki/Atahualpa"}
+  - {title: "Wikipedia, Ransom Room", url: "https://en.wikipedia.org/wiki/Ransom_Room"}
+  - {title: "Wikipedia in Spanish, Felipillo", url: "https://es.wikipedia.org/wiki/Felipillo"}

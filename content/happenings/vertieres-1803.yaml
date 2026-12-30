@@ -1,0 +1,514 @@
+id: vertieres-1803
+name: "Battle of Vertières and the independence of Haiti"
+kind: battle
+summary: "Napoleon has sent an army to Saint-Domingue, where slavery has been abolished. Yellow fever and a people who will not be enslaved again have destroyed most of it. On 18 November 1803 Jean-Jacques Dessalines attacks the last great position of the French, outside Le Cap. Twelve days later they sail away, and on 1 January 1804 Haiti is born."
+checked: false
+war: haitian-revolution
+step: 12
+start: 1803-11-14T08:00
+end: 1804-01-01T18:00
+view: {center: [-72.2270, 19.7340], size_km: [7, 4.7]}
+sides:
+  - {id: indigenous, name: "The Indigenous Army", ink: red}
+  - {id: french, name: "French army", ink: blue}
+  - {id: british, name: "British squadron", ink: navy}
+  - {id: people, name: "People of Le Cap", ink: olive}
+units:
+  - id: fire-vertieres
+    side: french
+    name: "Vertières on fire"
+    named: false
+    type: fire
+    track:
+      - {t: 1803-11-18T21:00, at: [-72.2209, 19.7362], facing: 0, frontage_m: 15, depth_m: 15, state: engaged, note: "The French set fire to the fort and leave it."}
+      - {t: 1803-11-18T22:00, at: [-72.2209, 19.7362], facing: 0, frontage_m: 60, depth_m: 50}
+      - {t: 1803-11-19T04:00, at: [-72.2209, 19.7362], facing: 0, frontage_m: 60, depth_m: 50, state: destroyed}
+      - {t: 1803-11-30T12:00, at: [-72.2209, 19.7362], facing: 0, frontage_m: 60, depth_m: 50, state: gone}
+  - id: british-ships
+    side: british
+    name: "Commodore Loring’s ships"
+    short: "British squadron"
+    type: ship
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.1700, 19.7960], state: formed, facing: 90, frontage_m: 45, depth_m: 140, note: "They let no ship in or out of Le Cap."}
+      - {t: 1803-11-30T18:00, at: [-72.1700, 19.7960], state: formed, facing: 90, frontage_m: 45, depth_m: 140}
+      - {t: 1803-12-01T06:00, at: [-72.1700, 19.7960], state: gone, facing: 90, frontage_m: 45, depth_m: 140}
+  - id: british-ships-2
+    side: british
+    name: "Commodore Loring’s ships"
+    short: "British squadron"
+    named: false
+    type: ship
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.1670, 19.7938], state: formed, facing: 90, frontage_m: 45, depth_m: 140}
+      - {t: 1803-11-30T18:00, at: [-72.1670, 19.7938], state: formed, facing: 90, frontage_m: 45, depth_m: 140}
+      - {t: 1803-12-01T06:00, at: [-72.1670, 19.7938], state: gone, facing: 90, frontage_m: 45, depth_m: 140}
+  - id: british-ships-3
+    side: british
+    name: "Commodore Loring’s ships"
+    short: "British squadron"
+    named: false
+    type: ship
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.1726, 19.7980], state: formed, facing: 90, frontage_m: 45, depth_m: 140}
+      - {t: 1803-11-30T18:00, at: [-72.1726, 19.7980], state: formed, facing: 90, frontage_m: 45, depth_m: 140}
+      - {t: 1803-12-01T06:00, at: [-72.1726, 19.7980], state: gone, facing: 90, frontage_m: 45, depth_m: 140}
+  - id: french-ships
+    side: french
+    name: "French ships"
+    type: ship
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.1935, 19.7620], state: formed, facing: 0, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-30T10:00, at: [-72.1935, 19.7620], state: moving, facing: 10, frontage_m: 40, depth_m: 120, note: "The ships leave with the garrison and thousands of civilians on board."}
+      - {t: 1803-11-30T14:00, at: [-72.1740, 19.7920], state: captured, facing: 45, frontage_m: 40, depth_m: 120, note: "Outside the harbour they fire their guns and become British prizes."}
+      - {t: 1803-12-01T06:00, at: [-72.1740, 19.7920], state: gone, facing: 45, frontage_m: 40, depth_m: 120}
+  - id: french-ships-2
+    side: french
+    name: "French ships"
+    named: false
+    type: ship
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.1919, 19.7642], state: formed, facing: 0, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-30T10:00, at: [-72.1919, 19.7642], state: moving, facing: 10, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-30T14:00, at: [-72.1724, 19.7942], state: captured, facing: 45, frontage_m: 40, depth_m: 120}
+      - {t: 1803-12-01T06:00, at: [-72.1724, 19.7942], state: gone, facing: 45, frontage_m: 40, depth_m: 120}
+  - id: french-ships-3
+    side: french
+    name: "French ships"
+    named: false
+    type: ship
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.1937, 19.7590], state: formed, facing: 0, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-30T10:00, at: [-72.1937, 19.7590], state: moving, facing: 10, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-30T14:00, at: [-72.1742, 19.7890], state: captured, facing: 45, frontage_m: 40, depth_m: 120}
+      - {t: 1803-12-01T06:00, at: [-72.1742, 19.7890], state: gone, facing: 45, frontage_m: 40, depth_m: 120}
+  - id: french-ships-4
+    side: french
+    name: "French ships"
+    named: false
+    type: ship
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.1911, 19.7606], state: formed, facing: 0, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-30T10:00, at: [-72.1911, 19.7606], state: moving, facing: 10, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-30T14:00, at: [-72.1716, 19.7906], state: captured, facing: 45, frontage_m: 40, depth_m: 120}
+      - {t: 1803-12-01T06:00, at: [-72.1716, 19.7906], state: gone, facing: 45, frontage_m: 40, depth_m: 120}
+  - id: townspeople
+    side: people
+    name: "People of Le Cap"
+    type: crowd
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.2030, 19.7590], state: formed, facing: 0, frontage_m: 60, depth_m: 40}
+      - {t: 1803-12-01T12:00, at: [-72.2030, 19.7590], state: formed, facing: 0, frontage_m: 60, depth_m: 40}
+      - {t: 1803-12-01T18:00, at: [-72.2030, 19.7590], state: gone, facing: 0, frontage_m: 60, depth_m: 40}
+  - id: breda
+    side: french
+    name: "Garrison of Fort Bréda"
+    short: "Fort Bréda"
+    type: infantry
+    strength: 600
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.2315, 19.7243], state: formed, facing: 225, frontage_m: 70, depth_m: 40}
+      - {t: 1803-11-18T06:15, at: [-72.2315, 19.7243], state: engaged, facing: 225, frontage_m: 70, depth_m: 40, note: "The drums are beating reveille when the first ball hits the wall. The French guns answer and silence the battery."}
+      - {t: 1803-11-18T17:15, at: [-72.2315, 19.7243], state: formed, facing: 225, frontage_m: 70, depth_m: 40}
+      - {t: 1803-11-20T09:00, at: [-72.2315, 19.7243], state: moving, facing: 30, frontage_m: 40, depth_m: 60, note: "They lay down their arms. Dessalines gives their commander back his sword and has them led to the town."}
+      - {t: 1803-11-20T11:00, at: [-72.2075, 19.7490], state: moving, facing: 30, frontage_m: 40, depth_m: 60}
+      - {t: 1803-11-20T12:00, at: [-72.2050, 19.7560], state: gone, facing: 30, frontage_m: 40, depth_m: 60}
+  - id: vertieres
+    side: french
+    name: "Garrison of Vertières"
+    short: "Vertières"
+    type: infantry
+    strength: 300
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.2208, 19.7362], state: formed, facing: 200, frontage_m: 60, depth_m: 35}
+      - {t: 1803-11-18T07:00, at: [-72.2208, 19.7362], state: engaged, facing: 200, frontage_m: 60, depth_m: 35, note: "Twelve guns fire on the road and the ravine."}
+      - {t: 1803-11-18T17:15, at: [-72.2208, 19.7362], state: formed, facing: 200, frontage_m: 60, depth_m: 35}
+      - {t: 1803-11-18T21:05, at: [-72.2206, 19.7366], state: moving, facing: 40, frontage_m: 40, depth_m: 40, note: "The men who are left march back to the town. Nobody attacks them."}
+      - {t: 1803-11-18T22:15, at: [-72.2080, 19.7485], state: gone, facing: 40, frontage_m: 40, depth_m: 40}
+  - id: guard
+    side: french
+    name: "Rochambeau’s guard"
+    type: cavalry
+    strength: 200
+    commander: rochambeau
+    track:
+      - {t: 1803-11-18T06:40, at: [-72.2080, 19.7480], state: moving, facing: 220, frontage_m: 40, depth_m: 40}
+      - {t: 1803-11-18T07:20, at: [-72.2186, 19.7383], state: formed, facing: 210, frontage_m: 90, depth_m: 25, note: "They stand between Vertières and Champin and watch."}
+      - {t: 1803-11-18T16:20, at: [-72.2186, 19.7383], state: moving, facing: 250, frontage_m: 90, depth_m: 25, note: "They try to go round through a wood and take Charrier back."}
+      - {t: 1803-11-18T16:40, at: [-72.2236, 19.7371], state: engaged, facing: 200, frontage_m: 70, depth_m: 25, note: "Soldiers hidden in the trees fire into their side."}
+      - {t: 1803-11-18T16:50, at: [-72.2236, 19.7371], state: routed, facing: 60, frontage_m: 70, depth_m: 25}
+      - {t: 1803-11-18T17:15, at: [-72.2186, 19.7383], state: formed, facing: 210, frontage_m: 90, depth_m: 25}
+      - {t: 1803-11-18T19:00, at: [-72.2186, 19.7383], state: moving, facing: 40, frontage_m: 40, depth_m: 40}
+      - {t: 1803-11-18T19:45, at: [-72.2080, 19.7480], state: gone, facing: 40, frontage_m: 40, depth_m: 40}
+  - id: square
+    side: french
+    name: "Grenadiers outside the fort"
+    short: "Grenadiers"
+    type: infantry
+    track:
+      - {t: 1803-11-18T13:15, at: [-72.2203, 19.7357], state: formed, facing: 200, frontage_m: 45, depth_m: 45, note: "They leave the fort, which is full of smoke, and form a square with two guns."}
+      - {t: 1803-11-18T13:30, at: [-72.2203, 19.7357], state: engaged, facing: 200, frontage_m: 45, depth_m: 45}
+      - {t: 1803-11-18T14:20, at: [-72.2207, 19.7361], state: gone, facing: 200, frontage_m: 45, depth_m: 45}
+  - id: barge
+    side: french
+    name: "Barge with a gun"
+    type: landing-craft
+    track:
+      - {t: 1803-11-18T14:30, at: [-72.2058, 19.7444], state: moving, facing: 184, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T14:40, at: [-72.2060, 19.7420], state: moving, facing: 229, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T14:50, at: [-72.2076, 19.7407], state: moving, facing: 235, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T15:00, at: [-72.2102, 19.7390], state: moving, facing: 216, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T15:10, at: [-72.2112, 19.7377], state: moving, facing: 171, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T15:20, at: [-72.2109, 19.7359], state: moving, facing: 242, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T15:30, at: [-72.2129, 19.7349], state: moving, facing: 283, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T15:40, at: [-72.2147, 19.7353], state: moving, facing: 212, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T15:50, at: [-72.2159, 19.7335], state: moving, facing: 260, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:00, at: [-72.2182, 19.7331], state: engaged, facing: 300, frontage_m: 8, depth_m: 20, note: "It fires on Charrier from the river, until muskets drive it off."}
+      - {t: 1803-11-18T16:20, at: [-72.2182, 19.7331], state: moving, facing: 80, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:25, at: [-72.2159, 19.7335], state: moving, facing: 32, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:30, at: [-72.2147, 19.7353], state: moving, facing: 103, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:35, at: [-72.2129, 19.7349], state: moving, facing: 62, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:40, at: [-72.2109, 19.7359], state: moving, facing: 351, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:45, at: [-72.2112, 19.7377], state: moving, facing: 36, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:50, at: [-72.2102, 19.7390], state: moving, facing: 55, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T16:55, at: [-72.2076, 19.7407], state: moving, facing: 49, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T17:00, at: [-72.2060, 19.7420], state: moving, facing: 4, frontage_m: 8, depth_m: 20}
+      - {t: 1803-11-18T17:05, at: [-72.2058, 19.7444], state: gone, facing: 4, frontage_m: 8, depth_m: 20}
+  - id: reserve
+    side: indigenous
+    name: "Headquarters and reserve"
+    short: "Headquarters"
+    type: infantry
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.4020, 19.7080], state: formed, facing: 90, frontage_m: 400, depth_m: 150, note: "Rain has held the army up at Limbé for a week."}
+      - {t: 1803-11-15T07:00, at: [-72.4020, 19.7080], state: moving, facing: 90, frontage_m: 100, depth_m: 600}
+      - {t: 1803-11-15T15:00, at: [-72.2590, 19.7205], state: formed, facing: 90, frontage_m: 400, depth_m: 150, note: "Dessalines sets up his headquarters on the Lenormand plantation."}
+      - {t: 1803-11-17T20:00, at: [-72.2590, 19.7205], state: moving, facing: 90, frontage_m: 200, depth_m: 100}
+      - {t: 1803-11-17T22:00, at: [-72.2480, 19.7165], state: formed, facing: 70, frontage_m: 300, depth_m: 100, note: "They dig in round Vaudreuil in the dark."}
+      - {t: 1803-11-29T06:00, at: [-72.2480, 19.7165], state: formed, facing: 70, frontage_m: 300, depth_m: 100}
+      - {t: 1803-11-29T08:00, at: [-72.2480, 19.7165], state: moving, facing: 40, frontage_m: 60, depth_m: 500}
+      - {t: 1803-11-29T11:00, at: [-72.2050, 19.7560], state: formed, facing: 30, frontage_m: 120, depth_m: 250, note: "The army enters Le Cap, and people sing in the streets."}
+      - {t: 1803-12-04T12:00, at: [-72.2050, 19.7560], state: formed, facing: 30, frontage_m: 120, depth_m: 250}
+      - {t: 1803-12-04T18:00, at: [-72.2050, 19.7560], state: gone, facing: 30, frontage_m: 120, depth_m: 250}
+  - id: battery
+    side: indigenous
+    name: "Clervaux’s battery"
+    short: "Battery"
+    type: artillery
+    track:
+      - {t: 1803-11-17T23:30, at: [-72.2345, 19.7215], state: formed, facing: 45, frontage_m: 40, depth_m: 15, note: "Three guns are brought up in the night, about 400 metres from Fort Bréda."}
+      - {t: 1803-11-18T06:10, at: [-72.2345, 19.7215], state: engaged, facing: 45, frontage_m: 40, depth_m: 15}
+      - {t: 1803-11-18T07:30, at: [-72.2345, 19.7215], state: destroyed, facing: 45, frontage_m: 40, depth_m: 15, note: "Many of the gunners are down, and the guns are out of action."}
+      - {t: 1803-11-19T12:00, at: [-72.2345, 19.7215], state: gone, facing: 45, frontage_m: 40, depth_m: 15}
+  - id: ninth
+    side: indigenous
+    name: "The 9th, from Port-de-Paix"
+    short: "9th"
+    type: infantry
+    commander: capois
+    track:
+      - {t: 1803-11-15T15:00, at: [-72.2560, 19.7175], state: formed, facing: 90, frontage_m: 150, depth_m: 40}
+      - {t: 1803-11-18T04:00, at: [-72.2560, 19.7175], state: moving, facing: 90, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-18T06:20, at: [-72.2335, 19.7205], state: moving, facing: 45, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-18T07:15, at: [-72.2262, 19.7310], state: moving, facing: 30, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-18T07:45, at: [-72.2214, 19.7343], state: engaged, facing: 10, frontage_m: 90, depth_m: 40, note: "At the half broken bridge four guns fire into them."}
+      - {t: 1803-11-18T08:10, at: [-72.2230, 19.7326], state: engaged, facing: 20, frontage_m: 90, depth_m: 40, note: "The first attack is thrown back."}
+      - {t: 1803-11-18T08:35, at: [-72.2214, 19.7343], state: engaged, facing: 10, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-18T09:00, at: [-72.2230, 19.7326], state: engaged, facing: 20, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-18T09:25, at: [-72.2212, 19.7349], state: engaged, facing: 10, frontage_m: 90, depth_m: 40, note: "Grenadiers reach the barricades and fall there."}
+      - {t: 1803-11-18T10:00, at: [-72.2216, 19.7341], state: engaged, facing: 10, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-18T17:15, at: [-72.2216, 19.7341], state: formed, facing: 10, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-18T22:30, at: [-72.2216, 19.7341], state: moving, facing: 40, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-18T23:30, at: [-72.2125, 19.7440], state: formed, facing: 40, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-29T08:00, at: [-72.2125, 19.7440], state: moving, facing: 40, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-29T10:00, at: [-72.2010, 19.7610], state: gone, facing: 40, frontage_m: 40, depth_m: 120}
+  - id: vernet
+    side: indigenous
+    name: "Vernet’s 7th and 14th"
+    short: "7th and 14th"
+    type: infantry
+    track:
+      - {t: 1803-11-18T06:20, at: [-72.2352, 19.7198], state: moving, facing: 45, frontage_m: 40, depth_m: 140}
+      - {t: 1803-11-18T07:50, at: [-72.2240, 19.7318], state: engaged, facing: 25, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T10:00, at: [-72.2228, 19.7334], state: engaged, facing: 25, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T16:00, at: [-72.2228, 19.7334], state: engaged, facing: 25, frontage_m: 120, depth_m: 40, note: "A ball shatters the arm of their colonel, Guerrier."}
+      - {t: 1803-11-18T17:15, at: [-72.2228, 19.7334], state: formed, facing: 25, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T22:00, at: [-72.2212, 19.7353], state: formed, facing: 25, frontage_m: 90, depth_m: 40, note: "They take the burning fort and fight the fire."}
+      - {t: 1803-11-29T08:00, at: [-72.2212, 19.7353], state: moving, facing: 40, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-29T10:30, at: [-72.2040, 19.7580], state: gone, facing: 40, frontage_m: 40, depth_m: 120}
+  - id: gabart
+    side: indigenous
+    name: "Gabart’s and Daut’s battalions, 4th and 10th"
+    short: "4th and 10th"
+    type: infantry
+    track:
+      - {t: 1803-11-18T06:20, at: [-72.2370, 19.7190], state: moving, facing: 60, frontage_m: 50, depth_m: 140}
+      - {t: 1803-11-18T08:00, at: [-72.2285, 19.7270], state: formed, facing: 40, frontage_m: 50, depth_m: 140}
+      - {t: 1803-11-18T10:30, at: [-72.2285, 19.7270], state: moving, facing: 30, frontage_m: 50, depth_m: 120, note: "They run up the avenue. Whole ranks fall, and the next step over them."}
+      - {t: 1803-11-18T11:00, at: [-72.2243, 19.7341], state: engaged, facing: 40, frontage_m: 90, depth_m: 40, note: "They reach the top of Charrier."}
+      - {t: 1803-11-18T17:15, at: [-72.2243, 19.7341], state: formed, facing: 40, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-29T08:00, at: [-72.2243, 19.7341], state: moving, facing: 40, frontage_m: 40, depth_m: 120}
+      - {t: 1803-11-29T10:45, at: [-72.2030, 19.7600], state: gone, facing: 40, frontage_m: 40, depth_m: 120}
+  - id: sixth
+    side: indigenous
+    name: "Clervaux’s 6th"
+    short: "6th"
+    type: infantry
+    commander: clervaux
+    track:
+      - {t: 1803-11-17T23:30, at: [-72.2362, 19.7203], state: formed, facing: 45, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T06:10, at: [-72.2362, 19.7203], state: engaged, facing: 45, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T11:20, at: [-72.2362, 19.7203], state: moving, facing: 45, frontage_m: 50, depth_m: 120}
+      - {t: 1803-11-18T12:00, at: [-72.2249, 19.7334], state: engaged, facing: 40, frontage_m: 90, depth_m: 40, note: "With them comes a small gun. They throw up earth against the canister shot."}
+      - {t: 1803-11-18T17:15, at: [-72.2249, 19.7334], state: formed, facing: 40, frontage_m: 90, depth_m: 40}
+      - {t: 1803-11-29T08:00, at: [-72.2249, 19.7334], state: gone, facing: 40, frontage_m: 90, depth_m: 40}
+  - id: dragoons
+    side: indigenous
+    name: "Dragoons of the Artibonite"
+    short: "Dragoons"
+    type: dragoons
+    commander: prompt
+    track:
+      - {t: 1803-11-18T06:30, at: [-72.2440, 19.7180], state: formed, facing: 60, frontage_m: 90, depth_m: 30, note: "They wear old helmets with green plumes."}
+      - {t: 1803-11-18T13:05, at: [-72.2440, 19.7180], state: moving, facing: 50, frontage_m: 40, depth_m: 80}
+      - {t: 1803-11-18T13:35, at: [-72.2212, 19.7348], state: engaged, facing: 20, frontage_m: 70, depth_m: 30, note: "They ride against the square, are thrown back, and ride again."}
+      - {t: 1803-11-18T14:20, at: [-72.2212, 19.7348], state: routed, facing: 210, frontage_m: 70, depth_m: 30}
+      - {t: 1803-11-18T14:50, at: [-72.2440, 19.7180], state: formed, facing: 60, frontage_m: 80, depth_m: 30, note: "They bring back the body of their leader."}
+      - {t: 1803-11-19T12:00, at: [-72.2440, 19.7180], state: gone, facing: 60, frontage_m: 80, depth_m: 30}
+  - id: christophe-men
+    side: indigenous
+    name: "Christophe’s men at La Vigie"
+    short: "Christophe"
+    type: infantry
+    commander: christophe
+    track:
+      - {t: 1803-11-17T12:00, at: [-72.2150, 19.7745], state: formed, facing: 130, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T06:30, at: [-72.2150, 19.7745], state: moving, facing: 130, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T08:00, at: [-72.2090, 19.7690], state: engaged, facing: 150, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-18T11:00, at: [-72.2090, 19.7690], state: engaged, facing: 150, frontage_m: 120, depth_m: 40, note: "Their guns fire down into the town."}
+      - {t: 1803-11-18T17:15, at: [-72.2090, 19.7690], state: formed, facing: 150, frontage_m: 120, depth_m: 40}
+      - {t: 1803-11-29T08:00, at: [-72.2090, 19.7690], state: gone, facing: 150, frontage_m: 120, depth_m: 40}
+  - id: gonaives
+    side: indigenous
+    name: "Soldiers and people at Gonaïves"
+    short: "Crowd at Gonaïves"
+    type: crowd
+    track:
+      - {t: 1804-01-01T06:00, at: [-72.6890, 19.4470], state: formed, facing: 0, frontage_m: 120, depth_m: 90, note: "At dawn the drums beat, and people come in from the country."}
+      - {t: 1804-01-01T18:00, at: [-72.6890, 19.4470], state: formed, facing: 0, frontage_m: 120, depth_m: 90}
+people:
+  - id: dessalines
+    name: "Jean-Jacques Dessalines"
+    commander: jean-jacques-dessalines
+    role: "General in chief, about 45 years old, enslaved until the revolution"
+    side: indigenous
+    later: "He ruled Haiti, from the autumn of 1804 as emperor. Some of his own officers had him killed on 17 October 1806."
+    track:
+      - {t: 1803-11-14T08:00, with: reserve}
+      - {t: 1803-11-17T11:30, with: reserve}
+      - {t: 1803-11-17T12:15, at: [-72.2350, 19.7212], note: "He rides up to Fort Bréda and studies it. Bullets fly round him as he turns back."}
+      - {t: 1803-11-17T12:45, at: [-72.2350, 19.7212]}
+      - {t: 1803-11-17T14:00, with: reserve}
+      - {t: 1803-11-18T17:20, with: reserve}
+      - {t: 1803-11-18T18:00, at: [-72.2246, 19.7338], note: "He climbs to Charrier in the rain and asks after the wounded, who lie in the ruins of the house."}
+      - {t: 1803-11-18T20:00, at: [-72.2246, 19.7338]}
+      - {t: 1803-11-18T21:00, with: reserve}
+      - {t: 1803-11-19T14:00, with: reserve}
+      - {t: 1803-11-19T15:00, at: [-72.2275, 19.7285]}
+      - {t: 1803-11-29T08:00, at: [-72.2275, 19.7285]}
+      - {t: 1803-11-29T11:00, with: reserve}
+      - {t: 1803-12-04T10:00, with: reserve}
+      - {t: 1803-12-29T12:00, at: [-72.6880, 19.4475]}
+      - {t: 1804-01-01T18:00, at: [-72.6880, 19.4475]}
+    events:
+      - {t: 1803-12-04T11:00, kind: leaves}
+      - {t: 1803-12-29T12:00, kind: arrives, text: "The generals come together at Gonaïves. The day is an estimate."}
+  - id: capois
+    name: "François Capois, “Capois-la-Mort”"
+    role: "General, commander of the 9th"
+    side: indigenous
+    later: "He was killed in an ambush near Limonade in October 1806, on the orders of Christophe. His tomb is there."
+    track:
+      - {t: 1803-11-15T15:00, with: ninth}
+      - {t: 1803-11-29T09:00, with: ninth}
+    events:
+      - {t: 1803-11-18T09:20, kind: action, text: "A ball kills his horse. He gets up and walks on with his sword, and another ball takes his hat."}
+      - {t: 1803-11-22T15:00, kind: action, text: "Rochambeau sends him a horse with rich trappings."}
+      - {t: 1803-11-29T09:30, kind: leaves}
+  - id: clervaux
+    name: "Augustin Clervaux"
+    role: "General, commander of the 6th"
+    side: indigenous
+    track:
+      - {t: 1803-11-17T23:30, with: sixth}
+      - {t: 1803-11-28T12:00, with: sixth}
+    events:
+      - {t: 1803-11-28T12:00, kind: leaves}
+  - id: christophe
+    name: "Henri Christophe"
+    role: "General"
+    side: indigenous
+    later: "He became King Henri I of the north of Haiti."
+    track:
+      - {t: 1803-11-17T12:00, with: christophe-men}
+      - {t: 1803-11-28T12:00, with: christophe-men}
+    events:
+      - {t: 1803-11-28T12:00, kind: leaves}
+  - id: prompt
+    name: "Paul Prompt"
+    role: "Squadron leader of the dragoons"
+    side: indigenous
+    track:
+      - {t: 1803-11-18T06:30, with: dragoons}
+      - {t: 1803-11-18T14:15, with: dragoons}
+    events:
+      - {t: 1803-11-18T14:15, kind: killed, text: "Killed in the ditch of the fort."}
+  - id: rochambeau
+    name: "Donatien de Rochambeau"
+    role: "Commander of the French army"
+    side: french
+    later: "The British held him prisoner until 1811. He was killed at the battle of Leipzig in October 1813."
+    track:
+      - {t: 1803-11-14T08:00, at: [-72.2020, 19.7605]}
+      - {t: 1803-11-18T06:00, at: [-72.2020, 19.7605]}
+      - {t: 1803-11-18T06:40, with: guard}
+      - {t: 1803-11-18T19:40, with: guard}
+      - {t: 1803-11-18T20:30, at: [-72.2020, 19.7605]}
+      - {t: 1803-11-28T18:00, at: [-72.2020, 19.7605]}
+      - {t: 1803-11-29T10:00, with: french-ships}
+      - {t: 1803-11-30T18:00, with: french-ships}
+    events:
+      - {t: 1803-11-30T18:00, kind: leaves}
+  - id: boisrond
+    name: "Louis Boisrond-Tonnerre"
+    role: "Secretary of Dessalines"
+    side: indigenous
+    track:
+      - {t: 1803-12-31T18:00, at: [-72.6884, 19.4478], note: "He shuts himself in a room to write the declaration."}
+      - {t: 1804-01-01T18:00, at: [-72.6884, 19.4478]}
+moments:
+  - t: 1803-11-14T09:00
+    title: "The last town"
+    view: {center: [-72.2020, 19.7600], size_km: [6, 4]}
+    body:
+      - "Slavery ended here in 1793. In 1802 Napoleon sent an army to take the colony back from its Black governor, Toussaint Louverture. Toussaint was seized by a trick and died in a cold French fort. Then news came that Napoleon was keeping slavery elsewhere and had brought it back in Guadeloupe, and nearly everybody took up arms."
+      - "Yellow fever has done the rest. Now the French hold little more than Le Cap. British warships block the harbour, and people starve. In October General Rochambeau had a merchant named Fédon shot because he could not pay a forced loan in time."
+    facts:
+      - ["French soldiers sent since 1802", "35,000 to 55,000 (Madiou, Lacroix)"]
+      - ["Fit to fight at Le Cap now", "1,500 to 2,500 (French reports), 5,000 (Madiou)"]
+    doubt: "Pamphile de Lacroix, a general who was there, counts more than 20,000 French soldiers dead of disease in the first nine months alone. Haitian deaths in this war were many more. Estimates run from 200,000 to 350,000 for the years since 1791, and nobody counted them."
+  - t: 1803-11-14T20:00
+    title: "What is in the bay"
+    view: {center: [-72.1960, 19.7620], size_km: [4, 2.7]}
+    body:
+      - "Many bodies lie in this harbour. In October 1802, when Black generals began to change sides, the French took about a thousand of their own Black soldiers here on board ships and drowned them. General Maurepas died in the same way with his family. Under Rochambeau it became a method. There was a joke for it: to drown two hundred people was “a national haul of fish”."
+      - "He also had hundreds of large dogs brought from Cuba. Before invited guests, a young Black servant was tied to a post and killed by them. Some French officers stayed away or refused such orders, and a few saved people."
+    doubt: "Madiou tells of the dogs from what older people had told him. The joke is in the memoirs of Boisrond-Tonnerre, who hated the French. That the drownings happened is told by Frenchmen too. Lacroix’s table of losses has 4,000 Black people and people of colour drowned or murdered under Leclerc alone. Haitian soldiers killed prisoners as well."
+  - t: 1803-11-15T15:30
+    title: "The same plantation"
+    view: {center: [-72.2560, 19.7190], size_km: [5, 3.4]}
+    body:
+      - "After weeks of rain the Indigenous Army comes down to Morne-Rouge. Its general, Jean-Jacques Dessalines, makes his headquarters on the Lenormand plantation. Here enslaved men planned the great rising twelve years ago."
+      - "He himself was enslaved. Most of his soldiers have no shoes and hardly any clothes. They carry goatskin bags and wear straw hats, but they have good muskets and enough powder. Many of them were born in Africa."
+    facts:
+      - ["The army, says Madiou", "27,000"]
+      - ["Say French reports", "8,000 to 17,000"]
+    doubt: "The army calls itself indigenous, in the sense of people of this land. Not everybody was on its side. Bands of African-born fighters, whom Madiou calls Congos, had old quarrels with its generals and attacked its supplies."
+  - t: 1803-11-17T12:20
+    title: "A ride to Fort Bréda"
+    view: {center: [-72.2360, 19.7220], size_km: [3.4, 2.3]}
+    body:
+      - "Two forts bar the road to Le Cap. Bréda comes first, and Vertières a mile behind it. At noon Dessalines rides close to Bréda and takes his time. There is a ditch, and behind it a hedge of aloes and thorns. The French let him come, and shoot when he turns."
+      - "In the night his men drag three guns up to 400 metres from the wall. The reserve digs in at Vaudreuil. To Capois, the boldest of his generals, he gives the advance guard and the order not to stop before the town gate."
+  - t: 1803-11-18T06:15
+    title: "Reveille"
+    view: {center: [-72.2300, 19.7250], size_km: [3.4, 2.3]}
+    body:
+      - "Friday, 18 November, first light. The drums in Fort Bréda are beating reveille when a cannonball strikes the wall. All the forts answer. Soon the three guns are silent and their gunners lie beside them."
+      - "Dessalines sees that he cannot take one fort after another. He sends Capois past Bréda, straight on to Vertières. Rochambeau rides out from the town with his guard."
+    doubt: "Almost everything about the course of this day comes from Thomas Madiou, who wrote in the 1840s after talking with old soldiers. We have not read the French reports themselves. The hours before eleven are estimates."
+  - t: 1803-11-18T08:40
+    title: "“Forward!”"
+    view: {center: [-72.2215, 19.7348], size_km: [1.5, 1]}
+    body:
+      - "Below Vertières the road crosses a ravine on a half broken bridge, and four guns point at it. Capois leads the 9th against them. They are thrown back, come again, and are thrown back again. Then a ball kills his horse. He gets up and walks on. “Forward! Forward!” Another shot takes his plumed hat."
+      - "On the French side people shout bravo. A drum rolls, and the guns fall silent. A hussar rides to the bridge. General Rochambeau, he calls, sends his admiration to the officer who has just covered himself with so much glory. He rides back, and the killing goes on."
+    doubt: "This is the most famous scene of the battle in Haiti. It rests on Madiou, and we know of no report of the time that has it."
+  - t: 1803-11-18T10:45
+    title: "Charrier"
+    view: {center: [-72.2240, 19.7325], size_km: [1.9, 1.3]}
+    body:
+      - "After three hours Vertières still stands. A hillock called Charrier looks down on it, and the French have left it empty. Dessalines wants his flag on it within half an hour, even if he has to see his regiments disappear one by one."
+      - "Generals Gabart and Daut go first, Gabart with a musket in his hand. The road leads under the guns of three forts. Whole ranks fall. Those behind close up and run on, and about eleven they stand on the hill."
+    doubt: "Where Charrier was is an estimate. Madiou puts it 200 paces from Vertières."
+  - t: 1803-11-18T13:20
+    title: "Smoke in the fort"
+    view: {center: [-72.2215, 19.7350], size_km: [1.5, 1]}
+    body:
+      - "A small gun has been brought up to Charrier and now fires down into the fort. An ammunition wagon blows up. The French come out through the smoke and form a square. Paul Prompt leads his dragoons against the bayonets, twice. They break the square, and he dies in the ditch."
+      - "A battalion leader called Dominique has lost his command for weakness. Dessalines promises it back to him if he charges well. He rides into the bayonets."
+    doubt: "Madiou gives no hour for the explosion. It is set between noon and four."
+  - t: 1803-11-18T16:35
+    title: "Rain"
+    view: {center: [-72.2230, 19.7350], size_km: [2.4, 1.6]}
+    body:
+      - "By four the smoke is so thick that the two sides can hardly see each other. Rochambeau makes a last try for Charrier, through a wood, and runs into an ambush. About five a thunderstorm breaks. Water pours down from the hills and no musket will fire."
+      - "Dessalines comes up to Charrier and asks after the wounded. They have lain all day in the ruins of the house, without any help. In the evening the French burn Vertières and go back to the town. The road is open."
+    facts:
+      - ["Dessalines’ army", "1,200 killed, 2,000 wounded (Madiou)"]
+      - ["French", "150 to 194 lost, 300 sent to hospital (French reports)"]
+    doubt: "Rochambeau himself put the dead of his enemies at 1,200 to 1,500, which fits with Madiou. He wrote that two thirds of the men in the fort were lost, which does not fit well with his 150."
+  - t: 1803-11-19T17:00
+    title: "Ten days"
+    view: {center: [-72.2230, 19.7370], size_km: [6, 4]}
+    body:
+      - "At midnight a French officer comes to ask for a truce. Rochambeau first tries the British, but they want his soldiers as prisoners. So on the afternoon of 19 November his envoy signs with Dessalines at Haut-du-Cap. The French will leave within ten days. Those too sick to move will stay, and Dessalines will have them nursed until they are well."
+      - "Three days later three horses arrive with French grooms. One of them is for Capois, in place of the one that was shot."
+  - t: 1803-11-25T10:00
+    title: "Soldiers of a lost country"
+    view: {center: [-72.2020, 19.7600], size_km: [6, 4]}
+    body:
+      - "About 5,000 of the soldiers sent here were Poles. Russia, Prussia and Austria had divided their country among them, and they had joined Napoleon in the hope of getting it back. Many did not know that they were to fight people who wanted to stay free. About 4,000 died, most of them of yellow fever."
+      - "Some would not kill prisoners, and a few hundred went over to the other side. Dessalines spares the Poles and later makes them citizens. In the village of Cazale people still trace their families to them."
+    doubt: "How many Poles changed sides, and how many were simply captured, is disputed. About 400 to 500 are thought to have stayed."
+  - t: 1803-11-30T11:00
+    title: "The French sail"
+    view: {center: [-72.1900, 19.7750], size_km: [7, 4.7]}
+    body:
+      - "On 29 November the army marches into Le Cap. Men, women and children go singing through the streets. The next morning Rochambeau makes terms with the British after all. His ships leave the harbour, fire their guns and lower their flags. About 8,000 people are taken away."
+      - "Around 800 sick and wounded have stayed in the hospitals. Three days later soldiers tell them that they are going home. Boats take them out at night, and they are killed with bayonets and thrown into the sea. Dessalines had promised to nurse them. Madiou, a Haitian, calls it a great crime."
+    doubt: "Madiou gives the number of about 800 and says that Dessalines ordered it. The number of people on the ships is a modern estimate."
+  - t: 1804-01-01T07:30
+    title: "The declaration"
+    view: {center: [-72.6890, 19.4470], size_km: [30, 20]}
+    body:
+      - "Gonaïves, 1 January 1804. The square is full since dawn, and the man with the text is missing. Boisrond-Tonnerre has written all night. They break open his door and find him asleep at the table, with a light still burning."
+      - "Dessalines climbs the altar beside the tree of liberty. In Creole he tells what the French have done, and all swear to fight for independence to their last breath. “We have dared to be free. Let us dare to be so by ourselves and for ourselves.” The country takes back the name that the Taíno, its first people, gave it: Haiti."
+    facts:
+      - ["Printed copies known today", "2, both in the National Archives in London"]
+    doubt: "Boisrond-Tonnerre is said to have asked for a white man’s skin as parchment. Madiou tells it, and tells of the night too."
+  - t: 1804-01-01T14:00
+    title: "A free country, and what followed"
+    view: {center: [-72.4500, 19.6000], size_km: [90, 60]}
+    body:
+      - "No other state has been founded by enslaved people who rose and won. Haiti is also the second in the Americas to break free from Europe. The declaration also calls for revenge. Between February and April 1804 Dessalines has most of the French who stayed killed, women and children too. Historians estimate 3,000 to 5,000 dead, and some up to 7,000. Poles, Germans, doctors and priests are spared, and some Haitians hide neighbours."
+      - "France recognises Haiti in 1825, and only for 150 million francs, later 90 million. The money goes to the former slaveholders. Haiti is still paying off the loans in the twentieth century. Haitians celebrate the battle every 18 November."
+notes:
+  - "Our main source is the third volume of Thomas Madiou’s History of Haiti, printed in 1848. He knew people who had fought here. He admires the army and does not hide its crimes. The numbers and the speeches in his battle are those that people remembered forty years later."
+  - "We have the French figures from the French Wikipedia, which takes them from the historian Jean-Pierre Le Glaunec. We have not read his book or the reports themselves."
+  - "Madiou writes that the 11th light infantry held Vertières, and two days later has the same regiment leave Fort Bréda. We give neither garrison a name."
+  - "The proclamation of 29 November 1803 that many books print is a forgery, says Madiou. On that day Dessalines was not in the town where it is dated."
+  - "The places of the forts, except Vertières, are estimates, and so are the ways of the regiments and all hours that the texts do not give."
+sources:
+  - {title: "Thomas Madiou, Histoire d’Haïti, volume III (1848)", url: "https://archive.org/details/histoiredhaiti03madi"}
+  - {title: "Thomas Madiou, Histoire d’Haïti, volume II (1847), on Leclerc and Rochambeau", url: "https://archive.org/details/histoiredhaiti02madi"}
+  - {title: "Louis Boisrond-Tonnerre, Mémoires pour servir à l’histoire d’Haïti (1804, edition of Joseph Saint-Rémy)", url: "https://archive.org/details/mmoirespourser00bois"}
+  - {title: "Pamphile de Lacroix, Mémoires pour servir à l’histoire de la révolution de Saint-Domingue, volume II (1819)", url: "https://archive.org/details/mmoirespourser02lacr"}
+  - {title: "Bataille de Vertières (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Bataille_de_Verti%C3%A8res"}
+  - {title: "François Capois (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Capois"}
+  - {title: "Saint-Domingue expedition (Wikipedia)", url: "https://en.wikipedia.org/wiki/Saint-Domingue_expedition"}
+  - {title: "Polish Haitians (Wikipedia)", url: "https://en.wikipedia.org/wiki/Polish_Haitians"}
+  - {title: "Haitian Declaration of Independence (Wikipedia)", url: "https://en.wikipedia.org/wiki/Haitian_Declaration_of_Independence"}
+  - {title: "Haitian Revolution (Wikipedia)", url: "https://en.wikipedia.org/wiki/Haitian_Revolution"}
+  - {title: "Jean-Jacques Dessalines (Wikipedia)", url: "https://en.wikipedia.org/wiki/Jean-Jacques_Dessalines"}
+  - {title: "1804 Haitian massacre (Wikipedia)", url: "https://en.wikipedia.org/wiki/1804_Haitian_massacre"}

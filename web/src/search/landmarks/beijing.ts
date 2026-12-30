@@ -6,4 +6,6 @@ export default {
   'Yonghe Temple': 'Lama Temple Yonghegong', Zhengyangmen: 'Qianmen', 'Tower of Buddhist Incense': 'Summer Palace Foxiangge Yiheyuan', 'White Dagoba of Beihai': 'Beihai Park',
   'National Stadium': 'Bird\'s Nest', 'National Aquatics Center': 'Water Cube', 'National Centre for the Performing Arts': 'NCPA Egg Opera House', 'CITIC Tower': 'China Zun',
   'Mausoleum of Mao Zedong': 'Chairman Mao Memorial Hall', 'Great Fountain of the Old Summer Palace': 'Yuanmingyuan Dashuifa', 'Drum Tower': 'Gulou', 'Bell Tower': 'Zhonglou',
+  'Church of the Saviour': 'Beitang Xishiku North Cathedral', 'Cathedral of the Immaculate Conception': 'Nantang', 'Saint Joseph\'s Church': 'Dongtang Wangfujing',
+  'British Legation': 'Siege of the Legations', 'Mansion of Prince Su': 'Su Wang Fu', 'Hanlin Academy': 'Hanlin Yuan',
 } satisfies Record<string, string>;
