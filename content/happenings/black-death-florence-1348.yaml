@@ -1,0 +1,400 @@
+id: black-death-florence-1348
+name: The Black Death in Florence
+kind: event
+checked: false
+city: florence
+streets: true
+clock: false
+summary: >-
+  In the spring of 1348 a sickness that nobody knows reaches Florence, one of the largest cities of Europe. By autumn it has killed about
+  half of the people or more. Three men who lived there wrote down what they saw or were told. This is their city, from the first deaths to
+  the maids who ask for higher wages.
+start: 1348-03-08T08:00
+end: 1348-11-06T16:00
+view: {center: [11.2540, 43.7715], height: 1500, tilt: 50, heading: 10}
+sides:
+  - {id: sick, name: The sick and their families, ink: purple}
+  - {id: carers, name: Those who nurse and bury, ink: teal}
+  - {id: rulers, name: City and Church, ink: gold}
+  - {id: writers, name: Those who wrote it down, ink: blue}
+  - {id: tale, name: Boccaccio’s ten, ink: orange}
+
+places:
+  - {name: Church of the Dominicans, at: [11.24940, 43.77465], text: "Santa Maria Novella. Boccaccio’s tale of the ten young people begins and ends here."}
+  - {name: Churchyard, at: [11.25010, 43.77465], text: "The trench is placed here as an example. One was dug at nearly every church."}
+  - {name: Piazza of the Priors, at: [11.25550, 43.76972], text: "In front of the palace of the city’s government, today the Piazza della Signoria."}
+  - {name: Grain market, at: [11.25500, 43.77072], text: "The hall of Orsanmichele. A painting of Mary under its arches is said to work miracles, and a brotherhood here gives alms to the poor."}
+  - {name: Unfinished bell tower, at: [11.25565, 43.77282], text: "Begun by Giotto in 1334. Work on it stops in the plague."}
+  - {name: Santa Maria Nuova, at: [11.25985, 43.77345], text: "The city’s great hospital."}
+  - {name: Porta Romana, at: [11.24200, 43.76090]}
+  - {name: Porta San Gallo, at: [11.26170, 43.78365]}
+  - {name: The new university, at: [11.25665, 43.77215], text: "Between the houses of the Donati and the Visdomini. The street is called Via dello Studio."}
+  - {name: Toulon, at: [5.9300, 43.1250], text: "In April 1348 the Jewish quarter was sacked and forty people were murdered in their homes."}
+  - {name: Avignon, at: [4.8070, 43.9510], text: "Seat of Pope Clement VI, who took the Jews under his protection."}
+  - {name: Basel, at: [7.5890, 47.5570], text: "In January 1349 the Jews of the town were burned in a wooden house on an island in the Rhine."}
+  - {name: Strasbourg, at: [7.7510, 48.5820], text: "On 14 February 1349 the Jewish community was burned. It is said to have had 2,000 people."}
+
+passages:
+  - [[11.25344, 43.76850], [11.25313, 43.76801], [11.25272, 43.76735]]     # the Ponte Vecchio
+
+units:
+  - id: buyers
+    side: sick
+    name: Buyers of grain
+    type: crowd
+    track:
+      - {t: 1348-03-08T08:00, at: [11.25540, 43.77068], frontage_m: 5, depth_m: 24, note: "People buy grain and flour under the arches of Orsanmichele."}
+      - {t: 1348-04-20T18:00, at: [11.25540, 43.77068], frontage_m: 5, depth_m: 24, state: gone, note: "The market empties. In the end only churches and apothecaries are open."}
+
+  - id: officers
+    side: rulers
+    name: Officers and street cleaners
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1348-03-24T08:00, at: [11.25550, 43.76972], frontage_m: 5, depth_m: 5, note: "Officers appointed for it have the city cleaned of much filth."}
+      - {t: 1348-03-24T10:00, at: [11.25550, 43.76972], frontage_m: 5, depth_m: 5}
+      - {t: 1348-03-24T10:08, at: [11.25535, 43.77300], frontage_m: 5, depth_m: 5}
+      - {t: 1348-04-10T09:00, at: [11.25535, 43.77300], frontage_m: 5, depth_m: 5, note: "They set out for the gate."}
+      - {t: 1348-04-10T09:30, at: [11.26120, 43.78270], frontage_m: 5, depth_m: 5, note: "The sick are not let in at the gates. Unripe plums, almonds, beans and figs are turned away too."}
+      - {t: 1348-05-10T18:00, at: [11.26120, 43.78270], frontage_m: 5, depth_m: 5, state: gone}
+
+  - id: procession
+    side: rulers
+    name: Procession with the painting of Impruneta
+    short: Procession
+    type: crowd
+    track:
+      - {t: 1348-04-27T09:00, at: [11.24238, 43.76180], frontage_m: 5, depth_m: 60, note: "Priests and people bring a painting of Mary from the village of Impruneta. They call out for mercy."}
+      - {t: 1348-04-27T09:35, at: [11.25272, 43.76735], frontage_m: 5, depth_m: 60, note: "They come to the Ponte Vecchio, three years old."}
+      - {t: 1348-04-27T09:50, at: [11.25550, 43.76972], frontage_m: 35, depth_m: 25, note: "On the Piazza of the Priors enemies make peace over old quarrels, wounds and deaths."}
+      - {t: 1348-04-27T18:00, at: [11.25550, 43.76972], frontage_m: 35, depth_m: 25, state: gone}
+
+  - id: shut-in
+    side: sick
+    name: A household that has shut its door
+    short: Behind a shut door
+    type: crowd
+    track:
+      - {t: 1348-05-01T08:00, at: [11.25330, 43.77170], frontage_m: 6, depth_m: 6, indoors: true, note: "They eat and drink with measure, let nobody in and ask for no news of the dead."}
+      - {t: 1348-06-15T18:00, at: [11.25330, 43.77170], frontage_m: 6, depth_m: 6, state: gone, note: "Matteo Villani writes that those who shut themselves up died like the others."}
+
+  - id: leaving
+    side: sick
+    name: People who leave the city
+    type: baggage
+    track:
+      - {t: 1348-05-08T06:00, at: [11.25535, 43.77300], frontage_m: 4, depth_m: 18, note: "Families load what they can and leave for their own country houses or those of others."}
+      - {t: 1348-05-08T06:30, at: [11.26120, 43.78270], frontage_m: 4, depth_m: 18, note: "They go out by the Porta San Gallo. Some carry the sickness to places that did not have it."}
+      - {t: 1348-05-08T18:00, at: [11.26120, 43.78270], frontage_m: 4, depth_m: 18, state: gone}
+
+  - id: diners
+    side: sick
+    name: Ten friends at supper
+    type: crowd
+    strength: 10
+    track:
+      - {t: 1348-05-08T18:00, at: [11.25760, 43.77145], frontage_m: 4, depth_m: 4, indoors: true, note: "Each evening one of them gives a supper for ten, to keep up their courage."}
+      - {t: 1348-06-10T21:00, at: [11.25760, 43.77145], frontage_m: 4, depth_m: 4, state: gone, note: "Two or three of the ten do not come. Another evening the host has cooked nothing, because he is sick."}
+
+  - id: sick-house
+    side: sick
+    name: Somebody sick, alone in a house
+    short: Alone and sick
+    type: crowd
+    strength: 1
+    track:
+      - {t: 1348-05-20T20:00, at: [11.24790, 43.77490], frontage_m: 2, depth_m: 2, indoors: true, note: "The family has put sweets, wine and water by the bed. When the sick one sleeps, they go and do not come back."}
+      - {t: 1348-05-23T05:00, at: [11.24790, 43.77490], frontage_m: 2, depth_m: 2, state: gone, note: "The neighbours find the body by its smell."}
+
+  - id: nurses
+    side: carers
+    name: Hired nurses and servants
+    type: crowd
+    track:
+      - {t: 1348-05-01T08:00, at: [11.25985, 43.77345], frontage_m: 12, depth_m: 10, indoors: true, note: "Men and women who never did such work nurse the sick for one to three florins a day. Many die with the money they have earned."}
+      - {t: 1348-09-05T18:00, at: [11.25985, 43.77345], frontage_m: 12, depth_m: 10, state: gone}
+
+  - id: bearers
+    side: carers
+    name: Gravediggers
+    type: crowd
+    strength: 4
+    track:
+      - {t: 1348-05-23T04:30, at: [11.24795, 43.77538], frontage_m: 3, depth_m: 3, note: "Four hired men come with a bier. The Florentines call them beccamorti."}
+      - {t: 1348-05-23T05:00, at: [11.24795, 43.77538], frontage_m: 3, depth_m: 3, note: "They carry the dead, not to the church that they had chosen, but to the nearest."}
+      - {t: 1348-05-23T05:06, at: [11.25010, 43.77465], frontage_m: 3, depth_m: 3, note: "They lay the bodies in the trench. In the morning others cover them with a little earth."}
+      - {t: 1348-06-12T07:30, at: [11.25010, 43.77465], frontage_m: 3, depth_m: 3}
+      - {t: 1348-06-12T08:00, at: [11.25765, 43.77005], frontage_m: 3, depth_m: 3, note: "Each of the four wants a florin for carrying a rich man."}
+      - {t: 1348-06-12T09:00, at: [11.25765, 43.77005], frontage_m: 3, depth_m: 3}
+      - {t: 1348-06-12T09:10, at: [11.26150, 43.76888], frontage_m: 3, depth_m: 3}
+      - {t: 1348-06-13T07:40, at: [11.26150, 43.76888], frontage_m: 3, depth_m: 3}
+      - {t: 1348-06-13T08:00, at: [11.25010, 43.77465], frontage_m: 3, depth_m: 3}
+      - {t: 1348-09-05T18:00, at: [11.25010, 43.77465], frontage_m: 3, depth_m: 3, state: gone, note: "Many of them have died. A few are rich."}
+
+  - id: trench
+    side: carers
+    name: Men who dig the trench
+    type: crowd
+    strength: 8
+    track:
+      - {t: 1348-05-15T06:00, at: [11.25020, 43.77490], frontage_m: 3, depth_m: 12, note: "When the graves are full they dig a trench down to the ground water."}
+      - {t: 1348-08-28T18:00, at: [11.25020, 43.77490], frontage_m: 3, depth_m: 12, state: gone}
+
+  - id: friars
+    side: rulers
+    name: Six friars
+    type: crowd
+    strength: 6
+    track:
+      - {t: 1348-06-12T08:40, at: [11.25763, 43.76985], frontage_m: 3, depth_m: 4, note: "The city allows six friars at a burial and two large candles."}
+      - {t: 1348-06-12T09:00, at: [11.25763, 43.76985], frontage_m: 3, depth_m: 4}
+      - {t: 1348-06-12T09:11, at: [11.26138, 43.76892], frontage_m: 3, depth_m: 4, note: "No bell rings. The city has forbidden it, because the sick hate to hear it and the healthy lose heart."}
+      - {t: 1348-06-13T08:00, at: [11.26138, 43.76892], frontage_m: 3, depth_m: 4, state: gone}
+
+  - id: ten
+    side: tale
+    name: Seven women and three men
+    short: Boccaccio’s ten
+    type: crowd
+    strength: 10
+    track:
+      - {t: 1348-07-08T09:00, at: [11.24940, 43.77440], frontage_m: 5, depth_m: 5, indoors: true, note: "In the tale seven young women meet in the church after mass, and three young men walk in."}
+      - {t: 1348-07-08T12:00, at: [11.24940, 43.77440], frontage_m: 5, depth_m: 5}
+      - {t: 1348-07-08T12:02, at: [11.24935, 43.77360], frontage_m: 5, depth_m: 5, state: gone}
+      - {t: 1348-07-09T04:30, at: [11.24935, 43.77360], frontage_m: 5, depth_m: 8, note: "On Wednesday at daybreak they leave the city with their servants, for a house on a hill two miles away."}
+      - {t: 1348-07-09T05:00, at: [11.26120, 43.78270], frontage_m: 5, depth_m: 8}
+      - {t: 1348-07-09T05:10, at: [11.26120, 43.78270], frontage_m: 5, depth_m: 8, state: gone}
+
+  - id: captains
+    side: rulers
+    name: Captains of the brotherhood of Orsanmichele
+    short: Captains of Orsanmichele
+    type: crowd
+    strength: 6
+    track:
+      - {t: 1348-08-20T08:00, at: [11.25500, 43.77072], frontage_m: 8, depth_m: 8, indoors: true, note: "The dead have left them more than 350,000 gold florins for the poor."}
+      - {t: 1348-11-06T16:00, at: [11.25500, 43.77072], frontage_m: 8, depth_m: 8, indoors: true}
+
+  - id: returning
+    side: sick
+    name: People who come back
+    type: crowd
+    track:
+      - {t: 1348-09-08T08:00, at: [11.26120, 43.78270], frontage_m: 4, depth_m: 25, note: "People return to look after their houses."}
+      - {t: 1348-09-08T08:30, at: [11.25535, 43.77300], frontage_m: 15, depth_m: 12, note: "They find house after house full of goods and without an owner."}
+      - {t: 1348-09-20T18:00, at: [11.25535, 43.77300], frontage_m: 15, depth_m: 12, state: gone}
+
+  - id: government
+    side: rulers
+    name: The Priors
+    type: headquarters
+    strength: 9
+    track:
+      - {t: 1348-10-01T08:00, at: [11.25618, 43.76930], frontage_m: 10, depth_m: 10, indoors: true, note: "With the bishop they have asked how many are dead."}
+      - {t: 1348-11-06T16:00, at: [11.25618, 43.76930], frontage_m: 10, depth_m: 10, indoors: true}
+
+  - id: servants
+    side: carers
+    name: Maids, stable boys and craftsmen
+    short: Maids and stable boys
+    type: crowd
+    track:
+      - {t: 1348-10-20T08:00, at: [11.25550, 43.76972], frontage_m: 25, depth_m: 18, note: "They want two or three times the old wages, and they get them."}
+      - {t: 1348-11-01T18:00, at: [11.25550, 43.76972], frontage_m: 25, depth_m: 18, state: gone}
+
+  - id: students
+    side: rulers
+    name: Teachers and students
+    type: crowd
+    track:
+      - {t: 1348-11-06T09:00, at: [11.25665, 43.77215], frontage_m: 10, depth_m: 8, indoors: true, note: "The first lectures begin."}
+      - {t: 1348-11-06T16:00, at: [11.25665, 43.77215], frontage_m: 10, depth_m: 8, indoors: true}
+
+people:
+  - id: giovanni
+    name: Giovanni Villani
+    role: Merchant and chronicler
+    side: writers
+    track:
+      - {t: 1348-03-08T08:00, at: [11.25432, 43.77110], indoors: true, note: "He has written the history of Florence for some twenty-five years. Where he lived we do not know, and this place is an estimate."}
+      - {t: 1348-06-25T12:00, at: [11.25432, 43.77110], indoors: true}
+    events:
+      - {t: 1348-06-25T12:00, kind: killed, text: "He dies of the plague in the middle of a sentence. The day is an estimate."}
+
+  - id: matteo
+    name: Matteo Villani
+    role: Giovanni’s brother
+    side: writers
+    track:
+      - {t: 1348-06-25T12:00, at: [11.25440, 43.77112], indoors: true}
+      - {t: 1348-11-06T16:00, at: [11.25440, 43.77112], indoors: true}
+    events:
+      - {t: 1348-06-26T12:00, kind: action, text: "He goes on with his brother’s chronicle, and begins it with the plague."}
+    later: "He wrote on until a later wave of the plague killed him in 1363. His son Filippo wrote the end."
+
+  - id: boccaccio
+    name: Giovanni Boccaccio
+    role: Writer, about 35 years old
+    side: writers
+    track:
+      - {t: 1348-04-20T10:00, at: [11.24935, 43.77360], note: "He says that he saw two pigs tear at the rags of a dead man, turn round and round, and fall dead."}
+      - {t: 1348-04-20T11:00, at: [11.24935, 43.77360]}
+    events:
+      - {t: 1348-04-20T11:00, kind: leaves}
+    later: "He lost his father, his stepmother and many friends in the plague. He wrote the Decameron in the years after, probably from 1349 to 1351 or 1353."
+
+  - id: stefani
+    name: Marchionne di Coppo Stefani
+    role: A boy of twelve
+    side: writers
+    track:
+      - {t: 1348-04-27T09:45, at: [11.25530, 43.76985], note: "The boy lives in the city. That he watches the procession is an estimate."}
+      - {t: 1348-04-27T12:00, at: [11.25530, 43.76985]}
+    events:
+      - {t: 1348-04-27T12:00, kind: leaves}
+    later: "He wrote his chronicle some thirty years later. No other source tells so much of nurses, gravediggers and prices."
+
+  - id: daddi
+    name: Bernardo Daddi
+    role: Painter
+    side: sick
+    track:
+      - {t: 1348-03-08T08:00, at: [11.25492, 43.77070], indoors: true, note: "The leading painter of Florence. His new picture of Mary has hung here since last year."}
+      - {t: 1348-04-20T18:00, at: [11.25492, 43.77070], indoors: true}
+    events:
+      - {t: 1348-04-20T18:00, kind: leaves}
+    later: "He died in 1348. The day and the cause are not told, but the plague is likely."
+
+moments:
+  - t: 1348-03-08T09:00
+    title: A crowded city
+    view: {center: [11.2553, 43.7722], height: 520, tilt: 55, heading: 5}
+    body:
+      - "Florence has between 90,000 and 120,000 people inside walls that were finished fifteen years ago. It lives on wool and on lending money. Its two greatest banks have failed in the last few years. Giotto’s bell tower stands unfinished beside the old cathedral, and the new one is hardly begun."
+      - "Since autumn people have talked of a great dying in the east. Ships have brought it to Sicily, Genoa and Pisa. Pisa lies 70 kilometres down the river."
+    doubt: "Nobody counted the people. The number is an estimate by historians."
+  - t: 1348-03-24T08:00
+    title: What the city orders
+    view: {center: [11.2556, 43.7698], height: 330, tilt: 52, heading: 10}
+    body:
+      - "The government appoints officers who have the streets cleaned. The sick may not enter the city. Butchers get strict rules, and animals are kept out. Prostitutes and men who love men are driven away, to calm the anger of God."
+      - "The town of Pistoia, less than 30 kilometres away, writes such rules down, and they survive. Nobody may travel to Pisa or Lucca or bring in used cloth. The dead must lie in nailed boxes and two and a half ells deep."
+    doubt: "Boccaccio names the officers of Florence, but not how many there were or what they could do. The day is an estimate."
+  - t: 1348-04-08T09:00
+    title: The third day
+    view: {center: [11.2536, 43.7718], height: 420, tilt: 52, heading: -20}
+    body:
+      - "It begins with a swelling in the groin or under the arm. Fever follows, and some spit blood. Most are dead by the third or fourth day."
+      - "The doctors know no cure. Some feel the pulse with their face turned away and a scented cloth under the nose. Others give back the money that they have taken, because their art has failed."
+    doubt: "Stefani lets the plague begin in March, Matteo Villani at the start of April."
+  - t: 1348-04-27T09:38
+    title: The painting from Impruneta
+    view: {center: [11.2543, 43.7688], height: 420, tilt: 52, heading: 30}
+    body:
+      - "Processions cross the city. One brings the painting of Mary from Impruneta, a village in the hills to the south. On the square before the palace enemies make peace with each other."
+      - "The dying goes on, and grows worse in May."
+    doubt: "Stefani gives neither the day nor the way. Both are estimates."
+  - t: 1348-05-08T06:15
+    title: Shut in, make merry or flee
+    view: {center: [11.2585, 43.7775], height: 1100, tilt: 52, heading: 10}
+    body:
+      - "Everybody looks for a rule. Some lock their doors and live quietly. Some go from tavern to tavern and laugh at everything. Some carry herbs and flowers to their nose. Those who have a house in the country leave, and take the plague along."
+      - "Boccaccio, who tells this, says that some of each kind died and some lived. For the poor there is no choice. They stay in their houses and fall sick by the thousand."
+  - t: 1348-05-20T20:00
+    title: A voice from a window
+    view: {center: [11.2483, 43.7750], height: 260, tilt: 50, heading: 0}
+    body:
+      - "“I am going for the doctor,” they say, and do not come back. Stefani tells of sick people who drag themselves to the window and call for half an hour before anybody walks by. Nobody comes up."
+      - "Not all run away. Matteo Villani knew many who stayed to nurse their families, and lived. Others hire a nurse, for one to three florins a day. Before the plague a maid earned less than twelve in a year."
+    doubt: "This house and its day are an example. Stefani names nobody. That a maid earned less than twelve florins follows from Matteo Villani’s complaint about the new wages."
+  - t: 1348-05-23T05:00
+    title: Layer on layer
+    view: {center: [11.2498, 43.7748], height: 260, tilt: 52, heading: -15}
+    body:
+      - "Neighbours carry the dead to the street, and hired men fetch them. The churchyards are full. At nearly every church a trench is dug, and the dead are laid in it in rows with a little earth between, “just like one puts layers of cheese in a lasagna”."
+      - "The men who do this are called beccamorti. The rich despise them and pay whatever they ask. Many catch the sickness and die."
+  - t: 1348-06-12T09:03
+    title: Six friars and two candles
+    view: {center: [11.2588, 43.7696], height: 300, tilt: 52, heading: 0}
+    body:
+      - "Even for a rich man there are four bearers and one clerk with a cross. Priests and friars run to such burials, because they pay. So the city sets limits. There may be six friars, two large candles and no bells, and nobody may cry out the names of the dead."
+      - "Wax, sugar and eggs cost more than ever. All shops are shut but the apothecaries. Outside, Stefani writes, you find almost no one."
+    facts: [["A pound of sugar", "3 to 8 florins"], ["Mourning clothes for a woman", "30 florins, 3 before"]]
+  - t: 1348-06-25T12:00
+    title: A sentence that stops
+    view: {center: [11.2544, 43.7710], height: 260, tilt: 50, heading: 0}
+    body:
+      - "Giovanni Villani has filled twelve books with the history of his city, down to the number of its bakeries. The plague kills him in the middle of a sentence. His brother Matteo takes up the pen."
+      - "Bernardo Daddi, the best-known painter in the city, dies this year too. So do the father and the stepmother of Giovanni Boccaccio."
+    doubt: "Only the year of these deaths is certain."
+  - t: 1348-07-08T09:00
+    title: Ten people in a church
+    view: {center: [11.2494, 43.7742], height: 300, tilt: 52, heading: 0}
+    body:
+      - "On a Tuesday, Boccaccio writes, seven young women sit in the nearly empty church of Santa Maria Novella. They decide to leave for a house in the hills, and take three young men along. There they tell each other a hundred stories. The ten are invented. The city that they leave is real."
+      - "Yet even that picture is partly borrowed. Parents who forsake their children, corn that nobody reaps and cattle without a herdsman stand already in Paul the Deacon, who wrote in the 8th century of a plague two hundred years before his time."
+    doubt: "Boccaccio says that he saw it with his own eyes. He had lived in Forlì the year before, and it is not certain how much of the spring he spent in Florence. He gives no date for the Tuesday. This one is an estimate, and so is the gate."
+  - t: 1348-08-20T09:00
+    title: Alms for beggars who are dead
+    view: {center: [11.2552, 43.7707], height: 230, tilt: 50, heading: -30}
+    body:
+      - "The dying have left their money to the poor. The brotherhood of Orsanmichele finds itself with more than 350,000 florins. But the beggars, Matteo Villani writes, are almost all dead."
+      - "The captains of the brotherhood buy the best things for themselves at a low price and give alms where they please. The hospital of Santa Maria Nuova is left 25,000 florins and uses them well."
+  - t: 1348-09-08T08:20
+    title: It stops
+    view: {center: [11.2565, 43.7750], height: 650, tilt: 52, heading: 10}
+    body:
+      - "At the start of September the dying ends, five months after it began. Those who fled come home. Houses stand open, full of goods, and heirs turn up whom nobody knows."
+      - "Matteo Villani expected the living to be better people. Instead, he complains, they eat, drink and dress as never before, and maids wear the fine clothes of dead ladies. The courts are full of quarrels over inheritances."
+  - t: 1348-09-26T12:00
+    title: Blamed for it elsewhere
+    view: {center: [7.8, 46.0], size_km: [900, 750]}
+    body:
+      - "In other countries people look for somebody to blame. They say that Jews have poisoned the wells. In April forty Jews are murdered in Toulon. In July and again on 26 September Pope Clement VI forbids it. The plague, he writes, kills the Jews too, and strikes peoples who never lived near them."
+      - "It does not stop. Men are tortured until they confess. In January 1349 the Jews of Basel are burned, and in February those of Strasbourg, before the plague has even come there. Guilds and nobles wanted power, and debtors wanted to be free of their debts."
+    facts: [["Killed in Basel", "300 to 600 in the chronicles, 50 to 70 according to some historians"], ["Killed in Strasbourg", "Up to 2,000"]]
+    doubt: "The three Florentine writers tell of no such murders in their city."
+  - t: 1348-10-01T10:00
+    title: How many died?
+    view: {center: [11.2540, 43.7715], height: 1500, tilt: 50, heading: 10}
+    body:
+      - "The bishop and the government ask how many have died. The answer is 96,000, Stefani writes. Boccaccio says more than 100,000 within the walls, and wonders if the city ever held so many. Matteo Villani says three of every five, more among the poor, who fell sick first and had less help."
+      - "Nobody can check it. There were no lists of the living and none of the dead, and many had fled. The first good count of the Florentines was made in 1427."
+    facts: [["Historians today", "40 to 60 percent of the city, or more"], ["People left", "About 50,000, by other estimates 25,000 to 30,000"]]
+  - t: 1348-10-20T09:00
+    title: Twelve florins for a maid
+    view: {center: [11.2556, 43.7698], height: 300, tilt: 52, heading: 10}
+    body:
+      - "There are few hands left. An untrained maid or a stable boy now wants at least twelve florins a year, a skilled one up to twenty-four. Wet nurses and craftsmen ask three times the old pay. Peasants choose the best land and want oxen and seed from the owner."
+      - "The rich call this greed, and it is they who write the chronicles. The city makes laws against it. In 1362 Matteo Villani notes that they have not worked."
+  - t: 1348-11-06T09:00
+    title: What it was
+    view: {center: [11.2566, 43.7723], height: 480, tilt: 52, heading: 0}
+    body:
+      - "On 6 November the city opens a university, to draw people and fame. Its teachers do not know what has struck them. Astrologers name a meeting of three planets, and Matteo Villani the judgement of God."
+      - "In 2010 and 2011 researchers found the bacterium Yersinia pestis in the bones and teeth of people buried in plague graves elsewhere in Europe. In 2022 others found its forerunner in graves of 1338 and 1339 in Kyrgyzstan. It lives in rodents and their fleas. Whether rats carried it from house to house, or the fleas and lice of people, is still debated."
+    facts: [["It came back", "Again and again in Europe until the 18th century"]]
+    doubt: "We found no study of a grave of 1348 in Florence itself."
+
+notes:
+  - "Nobody in the sources tells one day of the plague by its date. All days here are estimates, except the pope’s letter of 26 September, the count at the beginning of October and the first lectures on 6 November. All ways through the city are estimates too."
+  - "The sick person, the bearers, the friars, the friends at supper and the procession are taken from Stefani and Boccaccio, who give no names. Their houses and churches are examples."
+  - "Stefani was twelve in 1348 and wrote about thirty years later. Matteo Villani wrote within fifteen years. Boccaccio wrote within five, as the opening of a book of stories. We found no account by a gravedigger, a nurse or a maid."
+  - "We read Stefani in an English translation from the University of Virginia, Boccaccio in John Payne’s, and Matteo Villani in Italian in the edition of 1825. The part on the murders of Jews rests on encyclopedia articles, and so does the part on the bacterium."
+sources:
+  - {title: "Marchionne di Coppo Stefani, The Florentine Chronicle, rubrics 643, 635 and 636", url: "https://web.archive.org/web/2015/http://www2.iath.virginia.edu/osheim/marchione.html"}
+  - {title: "Giovanni Boccaccio, The Decameron, translated by John Payne, introduction to the first day", url: "https://www.gutenberg.org/ebooks/23700"}
+  - {title: "Matteo Villani, Cronica, volume 1, book I, chapters 1 to 8 and 57", url: "https://www.gutenberg.org/ebooks/69898"}
+  - {title: "Pistoia, Ordinances for Sanitation in a Time of Mortality, 1348", url: "https://web.archive.org/web/2015/http://www2.iath.virginia.edu/osheim/pistoia.html"}
+  - {title: "Paul the Deacon, Historia Langobardorum, book II, chapter 4", url: "https://www.thelatinlibrary.com/pauldeacon/hist2.shtml"}
+  - {title: "Black Death in Italy", url: "https://en.wikipedia.org/wiki/Black_Death_in_Italy"}
+  - {title: "Black Death, for the bacterium and the numbers", url: "https://en.wikipedia.org/wiki/Black_Death"}
+  - {title: "Storia di Firenze, for the numbers", url: "https://it.wikipedia.org/wiki/Storia_di_Firenze"}
+  - {title: "Giovanni Villani", url: "https://it.wikipedia.org/wiki/Giovanni_Villani"}
+  - {title: "Giovanni Boccaccio", url: "https://it.wikipedia.org/wiki/Giovanni_Boccaccio"}
+  - {title: "Orsanmichele", url: "https://it.wikipedia.org/wiki/Chiesa_di_Orsanmichele"}
+  - {title: "Campanile di Giotto", url: "https://it.wikipedia.org/wiki/Campanile_di_Giotto"}
+  - {title: "Persecution of Jews during the Black Death", url: "https://en.wikipedia.org/wiki/Persecution_of_Jews_during_the_Black_Death"}
+  - {title: "Basel massacre", url: "https://en.wikipedia.org/wiki/Basel_massacre"}
+  - {title: "Strasbourg massacre", url: "https://en.wikipedia.org/wiki/Strasbourg_massacre"}

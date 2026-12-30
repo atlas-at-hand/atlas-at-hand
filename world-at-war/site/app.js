@@ -867,11 +867,11 @@ function clearStepLayers() {
 }
 // ---------- A trip's journey ----------
 // Each leg a smooth line, not an arrow, for it was no move in a war: by land
-// solid, by sea or river dashed (GLOSSARY.md, "Journey"). Both flow the way
-// the commander went: the dashes by water, and light dots over the line by
-// land. Both run a little to the right of that way, so that a way back lies
-// beside the way out; a dot marks the start, the end and each change between
-// land and water.
+// solid, by sea or river dashed, by air dotted (GLOSSARY.md, "Journey"). All
+// flow the way the commander went: the dashes by water, the dots by air, and
+// light dots over the line by land. All run a little to the right of that way,
+// so that a way back lies beside the way out; a dot marks the start, the end
+// and each change between land, water and air.
 const JOURNEY_SIDE = 2.2;
 const journeyClass = (by) => JOURNEY_BY[by];
 function buildJourney(journey) {
@@ -1402,8 +1402,8 @@ function renderLegend(war, step, commander) {
   const mSides = war.sides.length ? [...new Set(step.markers.filter((m) => m.kind !== 'toll' && m.kind !== 'treaty').map((m) => m.side))] : [];
   for (const sid of mSides) { const s = sideOf(sid); h.push(`<span>${markSw('taken', s?.ink || 'none')}${esc(step.sideNames?.[sid] || s?.success || (s ? t('sideSuccess', { side: s.name }) : t('neutral')))}</span>`); }
   if (commander && step.journey) {
-    // A swatch for each kind of line the journey has: by land, by water.
-    const swatches = ['journey-land', 'journey-water'].filter((cls) => step.journey.some((leg) => journeyClass(leg.by) === cls))
+    // A swatch for each kind of line the journey has: by land, by water, by air.
+    const swatches = ['journey-land', 'journey-water', 'journey-air'].filter((cls) => step.journey.some((leg) => journeyClass(leg.by) === cls))
       .map((cls) => `<svg width="22" height="12" aria-hidden="true"><path d="M2,6H20" class="journey-casing"/><path d="M2,6H20" class="${cls}"/>${cls === 'journey-land' ? '<path d="M2,6H20" class="journey-flow"/>' : ''}</svg>`);
     h.push(`<span>${swatches.join('')}${esc(t('commanderJourney', { commander: commander.name }))}</span>`);
   }

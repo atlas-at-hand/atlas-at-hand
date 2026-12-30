@@ -20,7 +20,7 @@ import { useObservations } from './data/observations';
 import { activeVectors, EARLY_PEOPLES, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
 import { covers, roadsOf, useRoads, useRoadScenes, useRoutes } from './data/roads';
-import { useShores, useShoreScenes, useWithRivers } from './data/shores';
+import { inSight, isShores, useShores, useShoreScenes, useWithRivers } from './data/shores';
 import { type Battlefield, cameraFor, loadField, loadHappening, openField, useHappenings } from './data/happenings';
 import { isOfWars, loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { Player } from './happenings/player';
@@ -395,7 +395,9 @@ export function App() {
     const year = second ? state.compareYear! : state.year;
     const under = second ? compareGround : ground;
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
-    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : []), ...(battlefield ? [battlefield.set] : [])];
+    // Each region of shores has sources of its own, too many to name where none of it is on screen.
+    const near = new Set(inSight(shores, state.camera).map(({ set }) => set));
+    const mapped = [...shown, ...listed.filter((v) => covers(v, year) && (!isShores(v) || near.has(v))), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : []), ...(battlefield ? [battlefield.set] : [])];
     const { scene, loading } = second ? compareRegions : regions;
     const roadsLoading = roadSets.some((set, i) => covers(set, year) && roadIndexes[i] === null);
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));

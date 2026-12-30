@@ -2,7 +2,7 @@ id: kalmyk-exodus
 name: Kalmyk (Torghut) exodus
 start: "1771-01"
 end: "1771-07"
-tier: C
+tier: B
 summary: "The flight of most of the Kalmyks of the lower Volga, led by Ubashi Khan, across the Kazakh steppe to Dzungaria, then under the Qing. The Kalmyks, Oirat Mongols who had come to the Volga in the 1630s, saw their pastures taken by Russian and German settlers and Cossack lines, their khan’s power curbed by a council the Russian government imposed, their horsemen called up for Russia’s wars and their people pressed to convert to Orthodoxy. With the blessing of the Dalai Lama, who chose the date, the uluses on the left (eastern) bank of the Volga set out in January 1771; the ice on the Volga was too weak for those on the right bank, mostly Dörbets, to cross, and they stayed in Russia. Estimates of the number who left range from about 140,000 to 200,000 people, with millions of animals. They crossed the Ural, where they killed Cossacks at Vetlyaninskaya, and were harried across the steppe by Kazakhs of the Junior Zhuz under Nurali Khan and later by Ablai Khan’s men, while a Russian corps under Traubenberg set out from Orsk and gave up the pursuit. Fighting, cold, thirst and hunger killed tens of thousands; estimates of those who reached the Ili valley in July 1771 range from about 70,000–85,000 to, in some Kazakh accounts, only 15,000–20,000. The Qianlong emperor received them as subjects, gave Ubashi the title of khan and settled the Torghuts in separate banners across Dzungaria. In October 1771 Catherine II abolished the Kalmyk Khanate; the Kalmyks who remained on the Volga came under the governor of Astrakhan."
 countries: [ru, kz, cn]
 sides:
@@ -41,3 +41,153 @@ sources:
     url: https://www.encyclopedia.com/people/history/historians-european-biographies/kalmyks
   - title: Ksenia Konchieva, About Ubashi Khan and the 1771 Exodus (Voices of Kalmyk oral history, University of Cambridge)
     url: https://www.repository.cam.ac.uk/handle/1810/271352
+  - title: Торгутский побег (The flight of the Torghuts, Russian Wikipedia)
+    url: https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D1%80%D0%B3%D1%83%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BE%D0%B1%D0%B5%D0%B3
+  - title: Битва на реке Моинты (Battle of the Moiynty river, Russian Wikipedia)
+    url: https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D1%82%D0%B2%D0%B0_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B5_%D0%9C%D0%BE%D0%B8%D0%BD%D1%82%D1%8B
+  - title: 土爾扈特東歸 (The Torghuts’ return to the east, Chinese Wikipedia)
+    url: https://zh.wikipedia.org/wiki/%E5%9C%9F%E7%88%BE%E6%89%88%E7%89%B9%E6%9D%B1%E6%AD%B8
+steps:
+  - title: Away from the Volga
+    date: January 1771
+    when: "1771-01"
+    borders: "1770-12"
+    countries: [ru, kz]
+    body:
+      - The Kalmyks had herded on the lower Volga for more than a century and fought in Russia’s wars. By 1770 settlers and Cossack forts had closed off much of their pasture. A hard winter had killed their cattle, and since 1768 they could buy grain only where the government allowed it. Many starved. That autumn the young khan Ubashi, back from the war against the Turks, and his nobles swore in secret to go to Dzungaria, the old home of their people, now under China.
+      - They left on 5 January 1771, on the eastern bank, with children, old people, tents and herds. The governor counted 30,909 tents, and estimates run from 140,000 to 170,000 people. Those on the western bank stayed behind. Horsemen went ahead and on both sides. On 18 January they reached the Ural river, broke through the Cossack line, burned its forts for some 75 km and took a week to bring everyone across.
+    facts:
+      - [Departure, "5 January 1771 (16 January, new style)"]
+      - [Left, "about 31,000–33,000 tents, 140,000–170,000 people (estimates)"]
+      - [Cossack line, "13 killed and 102 captured, by the Russian count"]
+    markers:
+      - kind: event
+        side: kalmyk
+        name: The camps on the Volga
+        date: 5 January 1771
+        text: The tribes on the eastern bank struck their tents here. The place is an estimate.
+        lonlat: [47.6, 47.6]
+        lp: t
+      - kind: taken
+        side: kalmyk
+        name: Kulagina and the Ural forts
+        date: 18 January 1771
+        text: The Cossacks could not hold the line. The Kalmyks burned forts such as Kalmykov and Saraichik too.
+        lonlat: [51.55, 48.37]
+        lp: t
+    arrows:
+      - phase: 1
+        side: kalmyk
+        label: Ubashi
+        via: [[47.8, 47.6], [49.0, 47.9], [50.3, 48.2], [51.4, 48.3]]
+      - phase: 2
+        side: kalmyk
+        via: [[51.7, 48.3], [53.3, 48.3], [55.0, 48.3], [56.6, 48.4]]
+    areas:
+      - style: lost
+        side: kalmyk
+        label: Pastures left behind (approximate)
+        polygon: [[46.6, 49.2], [48.2, 49.4], [50.0, 48.9], [51.2, 48.3], [51.4, 47.4], [50.0, 46.8], [48.6, 46.6], [47.4, 47.0], [46.6, 48.0]]
+  - title: Across the Kazakh steppe
+    date: February – June 1771
+    when: "1771-02"
+    borders: "1771-06"
+    countries: [kz, ru]
+    body:
+      - They rested nearly a month at the Emba river. The road led through the pastures of the Kazakhs, and spring grass was all that anyone’s animals had. From 15 March Khan Nurali of the Junior Zhuz and his brothers attacked again and again. Both sides lost many men. Kazakh riders then followed the column and took those who fell behind. A Russian corps of 7,000 under Traubenberg left Orsk in April, ran out of food and turned back in May.
+      - Early in June the column came to the Moiynty river and Lake Balkhash after weeks without good water. People and animals drank the brackish lake, and thousands died. There some 50,000 Kazakhs under Nurali and Ablai Khan surrounded them. Ubashi offered to give back his captives and won a truce of three days. In the third night his men broke out to the south. Nurali later accused Ablai of having let them go.
+    facts:
+      - [Rest at the Emba, "18 February – 15 March 1771"]
+      - [Traubenberg’s corps, "7,000 men; it never caught up"]
+      - [Kazakhs at the Moiynty, "about 50,000 horsemen (estimate)"]
+    markers:
+      - kind: battle
+        side: kaz
+        name: The Emba
+        date: 15 – 23 March 1771
+        text: The first Kazakh attacks. The Kalmyks drove them off but could not stop them.
+        lonlat: [57.0, 48.5]
+        lp: b
+      - kind: event
+        side: rus
+        name: Orsk
+        date: 12 April 1771
+        text: The Russian pursuit started from this fort, two months late.
+        lonlat: [58.47, 51.23]
+        lp: t
+      - kind: battle
+        side: kalmyk
+        name: The Moiynty river
+        date: June 1771
+        text: Encircled for three days, then a break-out by night. A camp of 500 tents that could not move was destroyed.
+        lonlat: [73.4, 47.1]
+        lp: t
+    arrows:
+      - phase: 1
+        side: kalmyk
+        via: [[57.1, 48.6], [58.6, 48.9], [61.2, 49.2], [63.5, 49.4]]
+      - phase: 1
+        side: kaz
+        label: Nurali
+        via: [[54.4, 50.0], [55.5, 49.4], [56.7, 48.75]]
+      - phase: 2
+        side: rus
+        label: Traubenberg
+        via: [[58.6, 51.1], [60.3, 50.8], [62.3, 50.9], [63.6, 52.2], [64.0, 54.2]]
+      - phase: 3
+        side: kalmyk
+        via: [[63.8, 49.3], [66.8, 48.5], [70.2, 47.7], [73.1, 47.1]]
+      - phase: 3
+        side: kaz
+        label: Ablai Khan
+        via: [[70.8, 50.2], [72.0, 48.8], [73.2, 47.45]]
+  - title: The last road to the Ili
+    date: June – August 1771
+    when: "1771-06"
+    borders: "1771-08"
+    countries: [kz, cn]
+    body:
+      - Ubashi led the strongest around the western shore of Lake Balkhash through the Hungry Steppe. Some 20,000 of the weakest, most of them on foot, took the northern shore and were raided by Kazakhs of the Middle Zhuz. Thousands of them died or were taken captive. Kazakh and Kyrgyz bands harried both groups to the end. Nine tenths of the herds were gone.
+      - The survivors reached the Ili in July and August. The nobles talked for seven days and then asked the Qianlong emperor to take them as subjects. About half of those who had left the Volga were there. The emperor’s officials handed out grain, tea, clothing, sheep and cattle, and in the autumn Ubashi and the nobles were taken to the emperor’s summer palace at Rehe and given titles and feasts. The people were not asked.
+    facts:
+      - [Arrival, "July – August 1771, after about seven months"]
+      - [Arrived, "75,000–85,000 by most estimates; 15,000–20,000 in some Kazakh accounts"]
+      - [Herds lost, "about nine tenths"]
+    markers:
+      - kind: event
+        side: kaz
+        name: Northern shore of Lake Balkhash
+        date: June 1771
+        text: The group on foot was raided here.
+        lonlat: [76.6, 46.9]
+        lp: t
+      - kind: event
+        side: kalmyk
+        name: The Ili valley
+        date: July – August 1771
+        text: Here the wanderers became subjects of the Qing, on 24 July by the Chinese account.
+        lonlat: [81.2, 43.95]
+        lp: b
+    arrows:
+      - phase: 1
+        side: kalmyk
+        label: Ubashi
+        via: [[73.2, 46.8], [73.1, 45.7], [74.6, 44.7], [77.0, 44.2], [79.4, 43.9], [81.0, 43.9]]
+      - phase: 1
+        side: kalmyk
+        label: Those on foot
+        via: [[73.7, 47.0], [75.4, 47.0], [77.6, 47.0], [79.6, 46.2], [80.7, 44.7]]
+      - phase: 2
+        side: kaz
+        via: [[76.0, 48.8], [76.3, 48.0], [76.5, 47.2]]
+outcome:
+  title: Two halves of a people
+  date: 1771 and after
+  body:
+    - The Torghuts got away from Russia and lost perhaps half of their people on the road, to fighting, thirst, cold and hunger, or as captives among the Kazakhs. The Qing praised their coming as a homecoming, and Chinese books still do. They also split them up, from Karashar and Kur-Karausu to Tarbagatai and Khovd, so that no khan could lead them all again. Their descendants still live in Xinjiang and in western Mongolia.
+    - In October 1771 Catherine II abolished the Kalmyk Khanate. Some 11,000 tents had stayed on the Volga, most of them Dörbets, and Russian governors now ruled them. Kazakhs moved into the empty pastures east of the river. In 1943 Stalin deported the Kalmyks of Russia to Siberia. They were allowed home from 1957, to what is now the Republic of Kalmykia.
+  facts:
+    - [Result, "The Torghuts reached China; the Kalmyk Khanate was abolished"]
+    - [Land, "Russia took the khanate’s lands; Kazakhs moved into the pastures in the east"]
+    - [Dead or captive, "about 60,000–90,000 by most estimates, more by others"]
+    - [Stayed on the Volga, "11,198 tents, by the governor’s count"]

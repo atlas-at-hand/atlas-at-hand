@@ -9,7 +9,7 @@ import { holdCity, LIGHT, PHONE } from './phone';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
 import { RoadLayer, type RoadScene } from './roadLayer';
-import { ShoreImages, type ShoreScene } from './shoreImages';
+import { nearest, ShoreImages, type ShoreScene } from './shoreImages';
 import { touches } from '../roads/roads';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
@@ -88,13 +88,13 @@ const KEYS: Record<string, [number, number]> = {
 };
 const BACKGROUND = [11 / 255, 15 / 255, 20 / 255] as const;
 
-/** Every grid that a layer needs, and every tiled set, the terrain first. */
 /** The height in metres above which a region is too small to see its shores. */
 const SHORES_BELOW = 12_000_000;
 /** Below this height in metres, shores load in full, and only once their region comes into view. From higher up most of a side of the
  *  Earth shows, and images of half the size do. */
 const SHORES_SOUGHT_BELOW = 2_000_000;
 
+/** Every grid that a layer needs, and every tiled set, the terrain first. */
 const gridsOf = (layer: GridLayer) => (layer.kind === 'landscape' ? [layer.grid, layer.change, layer.wild, layer.present] : [layer.grid]);
 const terrainsOf = (layer: GridLayer) => ('terrain' in layer ? [layer.terrain, ...(layer.kind === 'landscape' ? [layer.picture] : [])] : []);
 
@@ -262,7 +262,8 @@ export class GlobeMap {
     const { camera } = this.view;
     if (camera.height > SHORES_BELOW) return gpu.shores.want([], this.shores, true);
     const far = camera.height >= SHORES_SOUGHT_BELOW;
-    gpu.shores.want(far ? this.shores : this.shores.filter(({ box }) => touches(box, camera, sightKm(this.view))), this.shores, far);
+    const near = nearest(this.shores, camera);
+    gpu.shores.want(far ? near : near.filter(({ box }) => touches(box, camera, sightKm(this.view))), this.shores, far);
   }
 
   /** Show a city close up, or none. */

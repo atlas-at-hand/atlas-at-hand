@@ -129,3 +129,17 @@ def test_a_source_of_several_files_is_read_whole_and_only_once(tmp_path, monkeyp
     assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2"]
     assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2"]
     assert reads == ["aa", "bb"]
+
+
+def test_a_source_of_several_files_is_read_whole_and_each_feature_once(monkeypatch, tmp_path):
+    road = lambda id: osm.Feature(id, {"highway": "track"}, shapely.LineString([(10.01, 50.01), (10.02, 50.02)]))
+    states = {"a" * 64: [road("w1"), road("w2")], "b" * 64: [road("w2"), road("w3")]}
+    files = [SimpleNamespace(sha256=sha) for sha in states]
+    monkeypatch.setattr(battlegrounds, "load_lock", lambda folder, source: SimpleNamespace(files=files))
+    monkeypatch.setattr(battlegrounds, "raw_path", lambda data, sha: sha)
+    monkeypatch.setattr(osm, "read", lambda path, box: states[path])
+    one = ground()
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2", "w3"]
+    # The second time it comes from what was kept.
+    states.clear()
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2", "w3"]
