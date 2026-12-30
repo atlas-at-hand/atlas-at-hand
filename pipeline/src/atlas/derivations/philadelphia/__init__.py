@@ -90,7 +90,7 @@ def _philadelphia(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet
     others = [p for p in lakes if not p.within(river.buffer(5))]
     water = waters.waters(features, geography, river, others)
     first = water.before(water.years[0])
-    ground.write_land(folder / "land.webp", [river, *others], [*(s for s, _ in green), *(place.area(g["area"]) for g in geography["gardens"] if g.get("lawn"))], fields)
+    ground.write_land(folder / "land.webp", [river, *others], [s for s, _ in green], fields)
     earlier = shores.write(folder, water)
 
     heights = washington_waters.floored(ground_3dep.heights(data_dir, usgs_3dep_philadelphia), tidal)
