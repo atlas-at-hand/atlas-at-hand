@@ -1602,8 +1602,8 @@ San Francisco and its bay, from the first shellmounds to today in 32 stages: the
 - **The bay:** 12 ages of shores. Houses, streets and wharves follow them: nothing stands on made land before it is land, and a wharf ends where the cove under it is filled. Of the survey of 1882 only the old port can be used, so elsewhere the shores of the 1850s stay until 1900.
 - **Known flaws:** the hills are today's at every date, so the dunes downtown, the old top of Rincon Hill and the uncut side of Telegraph Hill are missing. The roads of both bridges are level. The freeways that are gone have one deck instead of two. The yards of the army and the navy have few of their buildings. Cable cars are not drawn, only their streets. Today's parks are green at every date, so the plaza before the Ferry Building is grass before it was laid out.
 - **Shared code:** `landmarks.cleared` and `replaced` take a `shortest`, for houses that stood less than 4 years between two fires, `miami/roads.py` a `first` year for made ground, and `los_angeles/fabric.py` a size of lots. Their defaults give the other cities what they had. `rotunda` can be of glass, and the house style `redwood` is new.
-- **Speed:** SPEED
-- **Size:** SIZE
+- **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 1905 (2.4 ms and 2.3 million triangles) and today (2.1 ms, 1.4 million). It has not been measured on a real phone.
+- **Size:** 17 MB on disk for all dates. Deriving takes 6 to 13 minutes with 8 workers beside other builds. It has not been timed alone.
 
 ## Not decided here
 
