@@ -465,6 +465,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The province of Zhejiang from Geofabrik, as it was on 1 January 2026, 86 MB; its address is under `asia/china/zhejiang/`. Around Hangzhou it has about 35,000 building outlines, a fifth of Overture's, so the houses come from Overture. West Lake is one relation (`r2308774`), its islands holes and its causeways the gaps between its parts. The Grand Canal is `r7338285` with pieces, and the bridges over the Qiantang are highway ways that carry the bridge's name, so `bridge_years` finds them. Of the walls only the Fengshan Water Gate and one short piece are `barrier=city_wall`.
 - OpenStreetMap in China is drawn over satellite pictures in WGS 84, but coordinates in Chinese web maps and some articles are in the shifted GCJ-02 system, off by several hundred metres. Take places from OpenStreetMap, not from such maps.
 
+### openstreetmap-shanghai-2026
+
+- The municipality of Shanghai from Geofabrik, as it was on 1 January 2026; its address is under `asia/china/shanghai/`. It has about a fifth of Overture's outlines, and some 300 buildings with a `start_date`. The Huangpu is cut into seven pieces (ids in `content/shanghai/geography.yaml`), and Suzhou Creek is `w8002009`. Small ponds and some creeks have `natural=water` without saying whether they flow.
+
 ### openstreetmap-mazowieckie-2026
 
 - The Masovian voivodeship from Geofabrik, as it was on 1 January 2026 (`mazowieckie-260101.osm.pbf`, 288 MB). In the square of Warsaw it has about 285,000 building outlines, with `building:levels` on 86 percent of them but `start_date` on only about 360, so the years come from rules. The Vistula is many unnamed `water=river` areas. The Old Town walls are `barrier=city_wall` lines, listed by id in `geography.yaml`.
@@ -569,6 +573,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Timbuktu (`overture-timbuktu-2026`) 13,308 outlines come from Microsoft and 11,629 from OpenStreetMap. OpenStreetMap alone lacks many houses in the old town and most in the villages on the river.
 
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
+- Around Shanghai (`overture-shanghai-2026`) 290,089 outlines come from Shi and others (2023) and 80,606 from OpenStreetMap.
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 - Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 - Around Delphi, Amfissa and Itea (`overture-delphi-2026`) 15,045 outlines come from Microsoft and 3,548 from OpenStreetMap, none with a year. The programs took ruins for houses, so the outlines inside `sites` of `content/delphi/geography.yaml` are left out.
@@ -716,6 +721,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The census of Liguria shares its table of counts with Lazio's and has its own shapes (region 7). Genoa's ground needs the TINITALY tiles `w49045` and `w49050`.
 - The region's own terrain of 5 metres is tagged as open data in its INSPIRE records, but they name no licence, so Genoa does not use it.
 
+### istat-census-2011-emilia-romagna
+
+- The census of Emilia-Romagna shares its table of counts with Lazio's and has its own shapes (region 8). Ravenna's ground needs the TINITALY tiles `w49070` and `w49075`.
+
 ### openstreetmap-nepal-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.
@@ -857,3 +866,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The map is a set of vector layers in metres on a grid of its own: x is the easting in UTM zone 35N less 515,471, and y the northing less 4,330,665. `importers/pergamon_map.py` reads them.
 - Its contour lines have no heights, only a layer for the tens, the fives, the even and the odd metres. `derivations/pergamon/relief.py` finds each line's height from the Copernicus model, which lies about 1.6 metres lower than the numbers printed on the map. The lines were drawn from a grid of about 30 metres, so they need smoothing.
 - The repository, its API and the README in the archive say CC BY 4.0. The institute's blog asked readers of an older version to write before publishing it, and that page could not be read on 2026-12-29.
+
+### openstreetmap-bosnia-herzegovina-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Sarajevo only 92 of 34,142 buildings carry a `start_date`, so the ground of 1914 in `content/battlefields/sarajevo-1914.yaml` shows today's houses and says so.
+- The old bridges are areas with their names, such as the Latin Bridge (w543582059). The governor's residence, the Konak, has no name, and the quay and the streets have the names of today.

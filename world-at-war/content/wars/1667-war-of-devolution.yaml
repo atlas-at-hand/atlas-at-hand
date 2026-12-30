@@ -2,7 +2,7 @@ id: war-of-devolution
 name: War of Devolution
 start: "1667-05-24"
 end: "1668-05-02"
-tier: C
+tier: B
 summary: Louis XIV’s war to claim part of the Spanish Netherlands for his wife, Maria Theresa, daughter of Philip IV of Spain, under a custom of Brabant (the right of “devolution”) that favoured the children of a first marriage over those of a second. After Philip’s death in 1665, Turenne’s army invaded in May 1667 and took Charleroi, Tournai, Douai, Oudenaarde and, on 28 August, Lille, meeting little resistance from the weak Spanish forces. In February 1668 the Prince of Condé overran Franche-Comté in about two weeks. Alarmed by French success, England, the Dutch Republic and Sweden formed the Triple Alliance in January 1668 to press for peace. In the Treaty of Aix-la-Chapelle (Aachen) of 2 May 1668 France gave back Franche-Comté but kept Lille, Douai, Tournai, Oudenaarde, Courtrai, Charleroi and other towns in Flanders and Hainaut, which Vauban soon fortified. Louis resented the Dutch for the alliance, and four years later attacked them.
 countries: [fr, be, es]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: France
     polities: [france]
     ink: navy
+    moves: French moves
+    success: French success
   - id: es
     name: Spain
     polities: [spain, habsburg-netherlands]
     ink: gold
+    moves: Spanish moves
+    success: Spanish success
 sources:
   - title: War of Devolution (Wikipedia)
     url: https://en.wikipedia.org/wiki/War_of_Devolution
@@ -21,3 +25,154 @@ sources:
     url: https://www.britannica.com/event/War-of-Devolution
   - title: Treaty of Aix-la-Chapelle (1668) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Aix-la-Chapelle_(1668)
+  - title: Siège de Lille (1667) (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_Lille_(1667)
+  - title: Conquête de la Franche-Comté (1668) (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_la_Franche-Comt%C3%A9_(1668)
+  - title: Triple Alliance (1668) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Triple_Alliance_(1668)
+steps:
+  - title: Towns in Flanders
+    date: May – October 1667
+    when: "1667-05-24"
+    borders: "1667-08-28"
+    countries: [fr, be]
+    commanders: [turenne]
+    body:
+      - On 8 May 1667 French ambassadors all over Europe read out a declaration that Louis XIV was taking lands that were his by his wife’s right. On 24 May his army crossed into the Spanish Netherlands, the king with it and Marshal Turenne in command. Turenne had 35,000 men, with smaller corps on either side, and the Spanish governor, the Marquis of Castelo Rodrigo, had 27,000 for the whole country. He blew up the works of Charleroi and left it, and Tournai, Douai, Courtrai and Oudenaarde gave themselves up after a few days each.
+      - Turenne then turned on Dendermonde, on the way to Antwerp, but Castelo Rodrigo opened the sluices and the flooded land stopped him. The French besieged Lille instead. To clear the field of fire the governor had houses in the suburbs pulled down, and shells drove people from the poor quarter of Saint-Sauveur. When the outworks fell, the city’s magistrates asked him to give up before the town was sacked. Louis rode in on 28 August and swore to keep the city’s privileges. Three days later his horsemen beat a Spanish relief force on the road to Bruges. Few French soldiers had died in the fighting, but many fell sick, and in October the campaign ended.
+    facts:
+      - [Armies, "about 50,000 French; 27,000 in the Spanish Netherlands"]
+      - [Siege of Lille, "surrendered 27 August 1667"]
+      - [Turned back, "at Dendermonde, by flooding"]
+    markers:
+      - kind: taken
+        side: fr
+        name: Charleroi
+        date: 2 June 1667
+        text: The Spaniards left the fortress they had built the year before. Vauban began to rebuild it for France.
+        lonlat: [4.444, 50.411]
+        lp: b
+      - kind: taken
+        side: fr
+        name: Tournai
+        date: June 1667
+        text: The town surrendered after a short siege. France kept it until 1709.
+        lonlat: [3.389, 50.606]
+        lp: r
+      - kind: taken
+        side: fr
+        name: Douai
+        date: July 1667
+        text: The university town on the Scarpe fell in a few days and has been French almost ever since.
+        lonlat: [3.08, 50.37]
+        lp: b
+      - kind: taken
+        side: fr
+        name: Oudenaarde
+        date: July 1667
+        text: Taken with Courtrai by the French corps that advanced along the Lys and the Scheldt.
+        lonlat: [3.605, 50.845]
+        lp: r
+      - kind: held
+        side: es
+        name: Dendermonde
+        date: August 1667
+        text: The Spaniards let in the water, and Turenne gave up his march on Antwerp.
+        lonlat: [4.101, 51.028]
+      - kind: siege
+        side: fr
+        name: Siege of Lille
+        date: 18–27 August 1667
+        text: A garrison of 2,400 foot and 900 horse, helped by the citizens’ companies, faced 35,000 men. Some of the citizens would rather have fought on.
+        lonlat: [3.063, 50.637]
+        lp: l
+      - kind: taken
+        side: fr
+        name: Aalst
+        date: 12 September 1667
+        text: Turenne’s last conquest of the year.
+        lonlat: [4.036, 50.938]
+        lp: b
+    arrows:
+      - side: fr
+        label: Turenne
+        phase: 1
+        via: [[4.72, 49.77], [4.55, 50.05], [4.45, 50.37]]
+      - side: fr
+        phase: 2
+        via: [[4.35, 50.45], [3.9, 50.52], [3.45, 50.59]]
+      - side: fr
+        phase: 3
+        via: [[3.45, 50.65], [3.75, 50.88], [4.05, 51.0]]
+      - side: fr
+        phase: 4
+        via: [[3.95, 51.0], [3.5, 50.8], [3.13, 50.66]]
+  - title: Franche-Comté in seventeen days
+    date: January – May 1668
+    when: "1668-02-04"
+    borders: "1668-02-19"
+    countries: [fr, be, nl, de]
+    body:
+      - The Dutch did not want France for a neighbour. On 23 January 1668 the Dutch Republic and England, at war with each other until the summer before, signed an alliance, which Sweden joined later. In public they offered to make peace between France and Spain on terms Louis had already named. A secret clause said that they would fight him if he asked for more. Louis had meanwhile agreed with the Emperor on how to divide the Spanish empire if its sickly child king died.
+      - To have something to bargain with, he struck at Franche-Comté in the middle of winter. The province had lost much of its people in the Thirty Years’ War, had no army and expected none. Condé, given a command for the first time since his years on the Spanish side, crossed the border with some 15,000 to 19,000 men at the start of February. Besançon and Salins opened their gates on the 7th, Dole fell on the 14th and Gray on the 19th. In the peace signed at Aachen on 2 May Louis gave the province back and kept his towns in Flanders. In Franche-Comté crowds rioted and accused the judges of the province’s parlement of having sold the country to France.
+    facts:
+      - [Triple Alliance, "23 January 1668, England and the Dutch Republic; Sweden joined in the spring"]
+      - [Franche-Comté overrun, "in about 17 days, February 1668"]
+      - [French losses at Dole, "400 to 500"]
+    markers:
+      - kind: treaty
+        name: The Hague
+        date: 23 January 1668
+        text: Johan de Witt and the English envoy William Temple brought two recent enemies together against France.
+        lonlat: [4.309, 52.08]
+      - kind: taken
+        side: fr
+        name: Besançon
+        date: 7 February 1668
+        text: The city surrendered to Condé without a fight.
+        lonlat: [6.02, 47.24]
+      - kind: taken
+        side: fr
+        name: Salins
+        date: 7 February 1668
+        text: A second column under the future Marshal Luxembourg took the salt town the same day.
+        lonlat: [5.878, 46.94]
+        lp: b
+      - kind: siege
+        side: fr
+        name: Dole
+        date: 9–14 February 1668
+        text: Louis came to see the siege of the capital, which had held out for months in 1636. This time it lasted days.
+        lonlat: [5.49, 47.093]
+        lp: l
+      - kind: taken
+        side: fr
+        name: Gray
+        date: 19 February 1668
+        text: The last fortress to fall.
+        lonlat: [5.592, 47.447]
+      - kind: treaty
+        name: Peace of Aix-la-Chapelle
+        date: 2 May 1668
+        text: Signed at Aachen, under the eyes of the Triple Alliance.
+        lonlat: [6.084, 50.776]
+    arrows:
+      - side: fr
+        label: Condé
+        via: [[5.39, 47.2], [5.6, 47.27], [5.97, 47.25]]
+    areas:
+      - style: occupied
+        side: fr
+        label: Occupied by France, February – May 1668
+        atoms: [FR-25, FR-39, FR-70]
+outcome:
+  title: Eleven towns for France
+  body:
+    - "The peace left France the towns it had taken in Flanders and Hainaut: Lille, Armentières, Bergues and Douai, which are French to this day, and Tournai, Oudenaarde, Courtrai, Veurne, Binche, Charleroi and Ath, which lay like islands in Spanish land. They made the next attack easier, and Vauban began to fortify them. Spain got back Franche-Comté and Cambrai, Aire and Saint-Omer. Turenne and Condé had wanted to go on. The ministers Colbert, Le Tellier and Lionne advised peace, because of the cost."
+    - "Louis XIV later wrote that the Dutch had been ungrateful, and set about winning England and Sweden away from them. By 1672 both were on his side and he attacked the Republic. Spain, which had lost Portugal in February 1668 as well, no longer trusted the people of Franche-Comté and gave their offices to outsiders. That made friends for France there, and in 1674 Louis took the province for good."
+  facts:
+    - [Result, "French gains in Flanders; Franche-Comté returned"]
+    - [Spain lost, "Lille, Douai, Tournai, Courtrai, Oudenaarde, Charleroi and other towns with the land around them"]
+    - [France gave back, "Franche-Comté"]
+    - [Treaty, "Aix-la-Chapelle, 2 May 1668"]
