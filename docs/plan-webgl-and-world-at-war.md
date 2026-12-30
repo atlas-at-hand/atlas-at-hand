@@ -1594,15 +1594,16 @@ The city of pyramids in the Supe valley of Peru, one of the oldest of the Americ
 
 ## The city of Guangzhou (2026-12-30)
 
-The port on the Pearl River from the shore of 235 BCE to today in 31 stages: Panyu of the Qin, the kingdom of Nanyue, the fire of 111 BCE, Bu Zhi's wall, the monk Dharmayasas, the landing of Bodhidharma, the foreign quarter of the Tang, the raid of 758, Huang Chao, the capital of the Southern Han, the three walled cities of the Song, the one wall of the Ming, the new city, the siege of 1650, the only port open to Europe, opium and two wars, Shamian, the cathedral and the Chen hall, 1911, the fall of the walls, the strike of 1925, the Haizhu Bridge, 1949, the Canton Fair, the reforms, Tianhe, the Asian Games and today.
+The port on the Pearl River from the shore of 250 BCE to today in 31 stages: Panyu of the Qin, the kingdom of Nanyue, the fire of 111 BCE, Bu Zhi's wall, the monk Dharmayasas, the landing of Bodhidharma, the foreign quarter of the Tang, the raid of 758, Huang Chao, the capital of the Southern Han, the three walled cities of the Song, the one wall of the Ming, the new city, the siege of 1650, the only port open to Europe, opium and two wars, Shamian, the cathedral and the Chen hall, 1911, the fall of the walls, the strike of 1925, the Haizhu Bridge, 1949, the Canton Fair, the reforms, Tianhe, the Asian Games and today.
 
 - **The river:** two kilometres wide at the old city when Panyu was founded, and about 260 metres today. `river` in `content/guangzhou/geography.yaml` has both banks in eleven years, from the widths and streets that the Guangzhou Daily printed on 9 March 2022, and `derivations/guangzhou/river.py` makes the river of 16 ages from them. Houses follow the bank as it moves.
 - **What is known:** 160 landmarks. Those that stand are on their places in OpenStreetMap. The palace, pool and tomb of the kings of Nanyue lie where they were dug up. The Ming walls follow the streets that took their place.
 - **What is estimated:** the banks away from the old city, the walls before the Song, the look and size of every building that is gone, the places of the thirteen factories in their row, all ordinary houses before today, the villages and the number of boats. Today's houses take their years from the satellites, and about 15,700 hectares where the outlines miss houses that the satellites see are filled by rule.
 - **Debated, and said so in the texts:** where Nanyue's walls ran, how old the mosque's tower is, how many people died in 879 and 1650, who shot first in 1925, and how wide the river was under the Tang.
 - **Known flaws:** the ground is today's, although the floors of Nanyue lie metres under it. The atlas's own landscape has sea on low land of the delta where there was none. `lowland` in the city's index covers that within the square, and outside it the false water still shows. A file in `content/shores/` for the Pearl River's delta would mend it.
-- **Speed:** SPEED
-- **Size:** 18 MB on disk for all dates. DERIVE
+- **Shared code:** `seoul/modern.py` and `xian/gaps.py` can now share their work between processes, and `city/shores.py` gives its pictures as jobs. Seoul, Xi'an, Hanoi and Hangzhou come out byte for byte as before.
+- **Speed** on the build machine while the map turns over the city, in a large sharp window with other work running: 60 frames a second in 1600 (2.7 ms and 4 million triangles) and today (2.6 ms, 3.3 million). It has not been measured on a real phone.
+- **Size:** 20 MB on disk for all dates. Deriving took 269 seconds with other cities being built beside it.
 
 ## Not decided here
 
