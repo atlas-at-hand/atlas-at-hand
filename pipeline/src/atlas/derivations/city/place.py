@@ -639,6 +639,10 @@ SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
 # the rest. The hills of the city rise to 283 m, and San Bruno Mountain to 400. Its story begins with the shellmounds of the Ohlone and those before them.
 SAN_FRANCISCO = City("san_francisco", 37.7900, -122.4200, first=-2999)
 
+# By the Plaça de Catalunya, so that the old town, the Eixample, Montjuïc and the port lie on the finer ground, and the ridge of
+# Collserola, the airport in the delta of the Llobregat, Sant Cugat and Badalona on the rest. A third of the square is the sea.
+BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

@@ -121,7 +121,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "pearl", "jinmao", "aperture", "helix", "dougong",
          "giralda", "torreoro", "hispalense", "hemiciclo", "setas",
          "canton", "zhongshan",
-         "fleet", "ladies", "transamerica", "sutro", "saddles"}
+         "fleet", "ladies", "transamerica", "sutro", "saddles",
+         "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -171,7 +172,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "kushite", "meroitic",
          "pergamene",
          "ravennate", "vitale", "teodorico",
-         "hispalense", "hemiciclo"}
+         "hispalense", "hemiciclo",
+         "sagrada", "catalana"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -228,7 +230,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "gopura": 3, "mandapa": 2, "koil": 4, "salu": 1, "dibba": 5, "aramane": 3, "kamal": 3, "gajashala": 3, "snana": 3, "kaval": 1, "ratha": 2, "murti": 2,
           "kushite": 2, "meroitic": 1,
           "pergamene": 3,
-          "ravennate": 2, "vitale": 4, "teodorico": 6}
+          "ravennate": 2, "vitale": 4, "teodorico": 6,
+          "sagrada": 6, "catalana": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -257,7 +260,7 @@ NEAR = 1_000.0
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
     """The land a landmark takes, in metres."""
     kind = shape["kind"]
-    if kind == "outline" or (kind == "facade" and outline is not None):
+    if kind == "outline" or (kind in ("facade", "gaudi") and outline is not None):
         return outline
     if kind == "bastions":
         return ramparts(shape, x, y)
@@ -938,6 +941,8 @@ def top(shape: dict) -> float:
         highs.append(shape.get("tower", 0))
     if shape["kind"] == "kalyani":
         highs.append(4)
+    if shape["kind"] == "catalana":
+        highs += [shape.get("spire", 0), *(bell["height"] for bell in shape.get("bells", []))]
     if shape["kind"] in ("stadium", "tent"):
         highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
     if shape["kind"] == "fleet":
@@ -1086,7 +1091,7 @@ def spot_of(entry: dict, outline: BaseGeometry | None) -> tuple[float, float]:
     """The middle of a landmark. A mosque's hall lies behind its court where the outline holds both."""
     if "at" in entry:
         return place.spot(entry["at"])
-    if entry["shape"]["kind"] in ("outline", "facade", "bastions"):
+    if entry["shape"]["kind"] in ("outline", "facade", "bastions", "gaudi"):
         return outline.centroid.coords[0]
     corners = box_around(shapely.convex_hull(outline))
     x, y = corners.mean(axis=0)
@@ -1159,7 +1164,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), **told,
         }
-        if outline is not None and entry["shape"]["kind"] in ("outline", "facade"):
+        if outline is not None and entry["shape"]["kind"] in ("outline", "facade", "gaudi"):
             landmark["outline"] = [
                 [[[round(px - x, 1), round(py - y, 1)] for px, py in list(ring.coords)[:-1]] for ring in (part.exterior, *part.interiors)]
                 for part in (shapely.geometry.polygon.orient(p) for p in shapely.get_parts(outline.simplify(0.4)))

@@ -6,6 +6,8 @@ content/<city>/geography.yaml, each of which was water until a year.
 
 from __future__ import annotations
 
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,6 +16,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations.city import ground, place
+from atlas.derivations.common import worker_count
 from atlas.importers.osm import Feature
 
 # Smaller specks of land in the sea, in square metres, are rocks, piers or scraps of a lost quay. The islet of Maiden's Tower is larger.
@@ -111,8 +114,13 @@ def pictures(folder: Path, sea_: Shores | Waters) -> list[tuple[Path, list[BaseG
 
 def write(folder: Path, sea_: Shores | Waters) -> list[dict]:
     """Writes the pictures of the earlier shores and gives their entries for the index."""
-    entries = []
-    for path, waters, own in pictures(folder, sea_):
-        ground.write_shores(path, waters)
-        entries += own
-    return entries
+    jobs = pictures(folder, sea_)
+    paths, waters = [path for path, _, _ in jobs], [water for _, water, _ in jobs]
+    # A city with many shores waits for them most of all, and a picture needs only its own water.
+    if (workers := min(worker_count(), len(jobs))) > 1:
+        with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("fork")) as pool:
+            list(pool.map(ground.write_shores, paths, waters))
+    else:
+        for path, water in zip(paths, waters, strict=True):
+            ground.write_shores(path, water)
+    return [entry for _, _, entries in jobs for entry in entries]

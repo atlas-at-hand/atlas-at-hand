@@ -1610,3 +1610,16 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the sam
 Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks, banks of the river and outlines in `content/guangzhou/` are the
 atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, water and trees of Barcelona (`barcelona/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these. The
+years of most of today's houses in the municipality are drawn from the counts of
+buildings by year of construction and the outlines of the census sections of the
+Ajuntament de Barcelona, Open Data BCN (CC BY 4.0), changed. The city names the
+Dirección General del Catastro as the source of the counts. The heights of the
+ground come from the terrain model MDT05 of the Instituto Geográfico Nacional:
+"MDT05 CC BY 4.0 scne.es", changed. The years of the houses beyond the
+municipality, and heights where OpenStreetMap has no floors, come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed. The texts, landmarks and outlines in `content/barcelona/` are
+the atlas's own.

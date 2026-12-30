@@ -664,6 +664,11 @@ export const CITIES = [
     id: 'guangzhou', lat: 23.123, lon: 113.268, reach: 13_000,
     home: { lat: 23.1230, lon: 113.2620, height: 3_600, tilt: 58, heading: 10 },
   },
+  {
+    // From over the harbour, across the Barceloneta and the old town to the grid of the Eixample, with the Sagrada Família behind and Collserola at the back.
+    id: 'barcelona', lat: 41.385, lon: 2.17, reach: 13_000,
+    home: { lat: 41.3868, lon: 2.1745, height: 3_600, tilt: 60, heading: 330 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

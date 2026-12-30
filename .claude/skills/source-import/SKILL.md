@@ -903,3 +903,16 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-seville
 
 - Read like Madrid's, as 16 squares of 7 km. The open pit of the mine Cobre Las Cruces, north-west of the city, has 6,489 cells without a height, so `filled` in `derivations/seville/__init__.py` fills the pit from its rim, as the land lay before the mine.
+
+### openstreetmap-cataluna-2026
+
+- Catalonia from Geofabrik, as it was on 1 January 2026. In the box around Barcelona 518,000 of 690,000 building features have `building:levels`, and few have a `start_date`.
+
+### open-data-bcn-buildings-2026
+
+- Two files of Open Data BCN: how many of the cadastre's buildings each of the 1,068 census sections has from each period, and the outlines of the sections as WKT, in degrees and in EPSG:25831. The periods are before 1901, 1901 to 1940, and decades from 1941 on. The counts come anew each year under a new file name.
+- They take the place of the cadastre, whose services failed on 30 December 2026: the zips of `catastro-buildings-*` timed out, and the web feature service, which answers with 5,000 records and 4 km² at most, began to refuse every request and still did so 45 minutes later. If the cadastre answers, take it, because it has the year of each house.
+
+### ign-mdt05-barcelona
+
+- Read like Madrid's, as 16 squares of 7 km from the corner 918350, 4580400. Barcelona lies in UTM zone 31, but the service gives all of mainland Spain in zone 30, so the squares lie turned by about three degrees and just hold the city's square.

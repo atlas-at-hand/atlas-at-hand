@@ -388,6 +388,7 @@ const en = {
   'cityEnterText.amsterdam': 'See Amsterdam grow from a dam in the Amstel to a city of canals, up close.',
   'cityEnterText.bangkok': 'See Bangkok grow among canals and rice fields, from the customs town in the river\'s loop to today, up close.',
   'cityEnterText.berlin': 'See Berlin grow from two towns on the Spree to a divided and rejoined capital, up close.',
+  'cityEnterText.barcelona': 'See Barcelona grow from a small walled Roman town into a port of merchants and mills, with its Gothic churches, the Citadel, the grid of the Eixample and Gaudí\'s buildings, up close.',
   'cityEnterText.madrid': 'See Mayrit grow from a fortress above the Manzanares into the capital of Spain, up close.',
   'cityEnterText.samarkand': 'See Samarkand up close, from Marakanda on Afrasiab to Timur\'s capital and today.',
   'cityEnterText.bukhara': 'See Bukhara grow beside its citadel into the capital of the Samanids and of the Uzbek khans, up close.',
