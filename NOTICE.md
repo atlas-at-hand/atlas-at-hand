@@ -1493,3 +1493,14 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms, and the years of many of today's houses
+from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. In `content/thessaloniki/`, the streets and the shore before 1917 are
+traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struck
+(1905). The course of the walls and the harbour that are gone follows Struck and
+the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
+and outlines are the atlas's own, under CC BY-SA 4.0.

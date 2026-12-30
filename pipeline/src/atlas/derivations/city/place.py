@@ -593,6 +593,11 @@ GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 # the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
 CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
 
+# Between the walled city and Kalamaria, so that the port, the old town up to the Heptapyrgion, Toumba and the cape of Karabournaki lie on the finer
+# ground in the middle, and Oraiokastro, the hill forts, Pylaia, Panorama, the fields toward the Axios in the west and the airport at Mikra, 11 km to the
+# south, on the rest. The story begins with the village on the mound of Toumba.
+THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
