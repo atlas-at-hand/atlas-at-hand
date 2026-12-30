@@ -133,6 +133,18 @@ def test_a_bay_drawn_by_hand_may_have_islands(data):
             region(waters=[{"name": "Bay", "shapes": [{"year": 1000, "islands": [island], **wrong}]}])
 
 
+def test_todays_water_cuts_into_the_ground_of_creeks(data):
+    # A lake of 20 km and a ditch of 500 metres.
+    path = data / "derived" / "shores" / "made-up.json"
+    kept = json.loads(path.read_text())
+    path.write_text(json.dumps({**kept, "lakes": shapely.to_wkt(shapely.union_all([shapely.box(31.5, 30.3, 31.7, 30.5), shapely.box(31.0, 30.2, 31.005, 30.8)]))}))
+    creeks = [[[30.8, 30.1], [31.9, 30.1], [31.9, 30.9], [30.8, 30.9]]]
+    coasts = [{"year": 1000, "line": [[30, 31.5], [32, 31.5]]}, {"year": 1500, "line": [[30, 31.5], [32, 31.5]], "creeks": creeks}, {"year": 2000, "today": True, "creeks": creeks}]
+    made = shores.Shores(region(coasts=coasts, waters=[]), data)
+    assert land(made, 1000, 31.6, 30.4) > 0 and land(made, 1500, 31.6, 30.4) < 0 and land(made, 2000, 31.6, 30.4) < 0
+    assert land(made, 1500, 31.002, 30.5) > 0 and land(made, 1500, 31, 31.7) < 0
+
+
 def test_a_traced_outline_has_no_made_up_bends(data):
     ring = [*([round(30.5 + i / 10, 1), 30.5] for i in range(11)), [31.5, 30.9], [30.5, 30.9]]
     drawn, traced = (shores.Shores(region(waters=[{"name": "Lagoon", "traced": traced, "shapes": [{"year": 1000, "area": ring}]}]), data) for traced in (False, True))
@@ -224,6 +236,13 @@ def test_todays_water_is_read_again_only_after_a_change(data, monkeypatch):
     assert shores._wanted(region()) != shores._wanted(region(box=(30, 30, 32, 31.9)))
 
 
+def test_wide_rivers_are_read_only_where_a_region_asks(monkeypatch):
+    monkeypatch.setattr(shores, "load_lock", lambda *_: type("Lock", (), {"files": []}))
+    assert shores._wanted(region(wide_rivers=True))["wide_rivers"] is True
+    # The kept files of the other regions stay good.
+    assert "wide_rivers" not in shores._wanted(region())
+
+
 def test_files(data):
     root = data / "web" / "r"
     (root / "world-at-war").mkdir(parents=True)
@@ -240,6 +259,11 @@ def test_files(data):
     assert {row[4] for row in json.loads((root / "rivers" / "near.json").read_text())} == {"Old arm", "New arm"}
     image = grids.encode(made.land(1000), np.rint(made.counts(1000) * 255).astype(np.uint8))
     assert image[:4] == b"RIFF"
+
+
+def test_an_arm_goes_on_across_a_gap_in_its_name():
+    north, south, away = np.array([[30, 31.0], [30, 31.5]]), np.array([[30, 30.98], [30, 30.0]]), np.array([[31, 31.0], [31, 31.4]])
+    assert shores.joined([north, away, south])[[0, -1]].tolist() == [[30, 31.5], [30, 30]]
 
 
 def test_a_trade_route_may_follow_an_arm(data, monkeypatch):
