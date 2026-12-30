@@ -32,6 +32,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **The Mughal road from Lahore to Thatta** runs in a straight line over the hills south of Sehwan, and Keenjhar Lake is not drawn (`content/shores/indus-delta.yaml`). *Suggested place.*
 - [ ] **More commanders of the Andes:** Huayna Capac, Manco Inca and Diego de Almagro. *Suggested place.*
 - [ ] **Stockholm's quay in 1520:** a strip of today's street north-east of the castle already shows, partly in the water. *Suggested place.*
+- [ ] **Steps for the Suez war of 1956,** where Eisenhower stopped his allies, and Lombok under its own ruler until 1894, since the map draws it with Bali. *Suggested place.*
 - [ ] **French and Swedish for the older commanders.** 941 strings are missing in each language. *Suggested place.*
 - [ ] **Check Samori's steps against Yves Person's work,** which was not read when they were written. *Suggested place.*
 - [ ] **Wars of Oceania without steps,** ten of them, such as Whanganui in 1847, the Dog Tax War, Castle Hill and New Britain in 1943. *Suggested place.*
