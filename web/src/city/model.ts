@@ -594,8 +594,8 @@ export type Shape =
     }
   /** A bridge of three flat arches, `depth` long and its `deck` above the water, with shops on both sides up to `height` and a covered `corridor` over those on its left. */
   | { kind: 'shopbridge'; width: number; depth: number; height: number; deck: number; corridor?: boolean }
-  /** Giotto's bell tower of marble, with a flat top. */
-  | { kind: 'giotto'; side: number; height: number }
+  /** Giotto's bell tower of marble, with a flat top. `built` is how many of its four storeys stand, all without it. */
+  | { kind: 'giotto'; side: number; height: number; built?: number }
   /** An eight-sided chapel `width` across, its walls up to `height`, under a pointed dome of tiles with a lantern up to `top`. `foot` is where it begins, over a church. */
   | { kind: 'ottagono'; width: number; depth: number; height: number; top: number; foot?: number; stone?: 'plaster' | 'stone' | 'marble' | 'brick' }
   /**
