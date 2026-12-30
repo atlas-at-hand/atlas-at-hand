@@ -12,7 +12,8 @@ import shapely
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.lots import Growth
-from atlas.derivations.dublin import modern, waters
+from atlas.derivations.dublin import fabric, modern, waters
+from atlas.derivations.london import fabric as london
 from atlas.fetch import LockedFile, SourceLock, raw_path
 from atlas.importers import niah
 from atlas.importers.osm import Feature
@@ -106,9 +107,44 @@ def test_houses_where_the_civil_war_burned_end_with_it_and_todays_come_after():
     area = {"from": 1922, "area": latlon([(-50, -50), (50, -50), (50, 50), (-50, 50)])}
     old = [Building(shapely.box(-5, -5, 5, 5), "georgian", 10, 1780, 1990)]
     standing = [Building(shapely.box(-5, -5, 5, 5), "victorian", 12, 1880, place.NOW), Building(shapely.box(200, 200, 210, 210), "victorian", 12, 1880, place.NOW)]
-    modern.civil_war(standing, old, area)
+    modern.burned_out(standing, old, area)
     assert old[0].end == 1922
     assert 1922 < standing[0].start < 1940 and standing[1].start == 1880
+
+
+def test_burned_houses_leave_ruins_that_are_cleared_within_three_years():
+    burned = {"from": 1916, "area": latlon([(-50, -50), (50, -50), (50, 50), (-50, 50)])}
+    house, far = shapely.box(-6, -6, 6, 6), shapely.box(200, 200, 212, 212)
+    old = [Building(house, "georgian", 12, 1790, 1916), Building(far, "georgian", 12, 1790, 1916), Building(shapely.box(20, 20, 32, 32), "georgian", 12, 1790, 1960)]
+    walls = fabric.shells(old, [], burned)
+    # Only the house that ended with the fire, inside the area, leaves walls. They are lower than it was and stand on its edge.
+    assert walls and all(w.kind == "ruin" and w.start == 1916 and 1917 <= w.end < 1920 and w.height < 12 for w in walls)
+    assert all(house.buffer(0.01).contains(w.shape) for w in walls) and sum(w.shape.area for w in walls) < house.area / 2
+    # A new house on the ground takes the place of the walls.
+    rebuilt = Building(house, "victorian", 14, 1918, place.NOW)
+    assert all(w.end <= 1918 for w in fabric.shells(old, [rebuilt], burned))
+
+
+def street(name, line, kind="tertiary"):
+    return Feature(name, {"highway": kind, "name": name}, globe(shapely.LineString(line)))
+
+
+def test_a_street_cut_through_the_town_gets_houses_on_both_sides_from_its_year_on():
+    square = [(-150, -150), (150, -150), (150, 150), (-150, 150)]
+    geography = {
+        "growth": [{"year": 1700, "areas": [latlon(square)]}], "streets": [], "lost": {"areas": [], "streets": []},
+        "opened": [{"street": "New Street", "year": 1757, "width": 12, "front": 15}],
+        "burned": {"from": 1916, "area": latlon([(0, 0), (100, 0), (100, 100), (0, 100)])},
+    }
+    features = [street("New Street", [(0, -150), (0, 150)]), street("Old Street", [(-150, 0), (150, 0)])]
+    # The blocks of the old town run across the new street, as it was not there yet.
+    assert any(b.contains(shapely.Point(0, 60)) for b in london.blocks_today(features, geography, shapely.Point(900, 900).buffer(1)))
+    houses = fabric.fronts(features, geography, shapely.Point(900, 900).buffer(1))
+    sides = [h.shape.centroid.x for h in houses]
+    assert min(sides) < 0 < max(sides) and all(14 < abs(x) < 40 for x in sides)
+    assert all(1757 < h.start < 1770 for h in houses)
+    assert {h.end for h in houses if h.shape.centroid.x > 0 and 0 < h.shape.centroid.y < 95} == {1916}
+    assert {h.end for h in houses if h.shape.centroid.x < 0} == {place.NOW}
 
 
 def test_land_won_earlier_stays_land_under_a_later_piece():
