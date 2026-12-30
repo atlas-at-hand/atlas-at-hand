@@ -2,11 +2,13 @@
 // figure on the ground with a pin above it. All are drawn again for every frame of the map and every step of the clock.
 
 import type { GlobeMap } from '../gl/map';
+import { PHONE } from '../gl/phone';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { t } from '../i18n';
 import { INKS } from '../wars/looks';
+import { drawCrowd, drawFigure, figuresOf } from './crowd';
 import type { Field } from './field/field';
-import { drawFire, drawFlood, drawFloats, reachOf } from './fireAndFloats';
+import { drawFire, drawFlood, drawFloats, drawSmoke, reachOf, roomOf } from './fireAndFloats';
 import { goesFar, guesses, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 import { drawWave } from './wave';
@@ -37,8 +39,8 @@ interface PlacedPerson {
 }
 
 /** The least size of a block in pixels, across and along. */
-const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], rail: [6, 22], fire: [12, 12], floats: [20, 4], wave: [24, 6], flood: [12, 12] } as const;
-const FIGURES = { most: 70, metres: 1.75, least: 9 };
+const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], rail: [6, 22], fire: [12, 12], floats: [20, 4], wave: [24, 6], flood: [12, 12], smoke: [12, 12] } as const;
+const FIGURES = { metres: 1.75, least: 9 };
 /** A person's own figure is a little larger, to stand out in a crowd. */
 const PERSON = 1.4;
 const PIN = 11;
@@ -346,6 +348,7 @@ export class ActorLayer {
     const [paper, dark] = this.dark ? ['#0f151c', '#e6eaee'] : ['#fdfdfb', '#1c232b'];
     if (unit.looks === 'fire') drawFire(context, block, state !== 'destroyed', perPixel);
     if (unit.looks === 'flood') drawFlood(context, block, state !== 'routed');
+    if (unit.looks === 'smoke') drawSmoke(context, block, state !== 'routed', this.dark);
     if (unit.looks === 'floats') drawFloats(context, block, state !== 'destroyed', perPixel, ink, paper);
     if (unit.looks === 'wave') drawWave(context, block, state === 'formed' || state === 'moving' ? 1 : 0.45);
     if (lies(unit)) {
@@ -412,8 +415,9 @@ export class ActorLayer {
   }
 
   /** People as small figures, spread over their ground. */
-  private crowd({ unit, standing: { state, moving, width, depth }, spot, right, ahead, half, ink }: PlacedUnit, perPixel: number): void {
-    const many = Math.min(FIGURES.most, unit.strength ?? FIGURES.most, Math.max(12, Math.round((width * depth) / 9)));
+  private crowd(block: PlacedUnit, perPixel: number): void {
+    const { unit, standing: { state, moving, width, depth }, spot, right, ahead, half, ink } = block;
+    const many = figuresOf(unit, width * depth, roomOf(block), PHONE);
     const tall = Math.max(FIGURES.least, FIGURES.metres / perPixel);
     const [spread, stir] = state === 'routed' ? [1.35, 0.13] : state === 'engaged' ? [0.92, 0.09] : moving ? [1, 0.05] : [1, 0.015];
     const now = performance.now() / 1000;
@@ -426,7 +430,7 @@ export class ActorLayer {
       return { x: spot.x + right.x * across + ahead.x * along, y: spot.y + right.y * across + ahead.y * along };
     }).sort((a, b) => a.y - b.y);
     this.context.globalAlpha = state === 'routed' ? 0.75 : 1;
-    for (const at of figures) this.figure(at, tall, ink);
+    drawCrowd(this.context, figures, tall, ink, this.dark);
     this.context.globalAlpha = 1;
     if (unit.id === this.chosen) this.ring(spot, Math.hypot(right.x, right.y) * half[0] + 8);
   }
@@ -434,23 +438,10 @@ export class ActorLayer {
   /** A person seen from the side, with the feet on a spot. */
   private figure({ x, y }: Spot, tall: number, ink: string, lying = false): void {
     const { context } = this;
-    context.fillStyle = ink;
-    context.strokeStyle = this.dark ? 'rgb(10 14 19 / 85%)' : 'rgb(255 255 255 / 90%)';
-    context.lineWidth = Math.max(0.8, tall * 0.09);
     context.save();
     context.translate(x, y);
     if (lying) context.rotate(Math.PI / 2);
-    context.beginPath();
-    context.moveTo(-tall * 0.2, 0);
-    context.quadraticCurveTo(-tall * 0.24, -tall * 0.72, 0, -tall * 0.74);
-    context.quadraticCurveTo(tall * 0.24, -tall * 0.72, tall * 0.2, 0);
-    context.closePath();
-    context.stroke();
-    context.fill();
-    context.beginPath();
-    context.arc(0, -tall * 0.87, tall * 0.15, 0, Math.PI * 2);
-    context.stroke();
-    context.fill();
+    drawFigure(context, tall, ink, this.dark);
     context.restore();
   }
 

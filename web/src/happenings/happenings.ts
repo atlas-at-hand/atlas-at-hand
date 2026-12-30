@@ -72,10 +72,12 @@ export interface Unit {
   /** False for a unit that gets no name on the map. */
   named?: false;
   type: string;
-  looks: 'land' | 'crowd' | 'ship' | 'air' | 'rail' | 'fire' | 'floats' | 'wave' | 'flood';
+  looks: 'land' | 'crowd' | 'ship' | 'air' | 'rail' | 'fire' | 'floats' | 'wave' | 'flood' | 'smoke';
   size: [width: number, depth: number];
   echelon?: string;
   strength?: number;
+  /** Of a crowd: how many figures it has, if not the usual number. */
+  figures?: number;
   track: UnitPoint[];
   /** What became of it after the story. */
   later?: string;
@@ -404,8 +406,8 @@ export const during = ({ from = -Infinity, until = Infinity }: Pick<Span, 'from'
 /** The snow that lies at a minute, or null. */
 export const snowAt = ({ snow = [] }: Pick<Happening, 'snow'>, minute: number): Snow | null => snow.find((one) => isThere(one, minute)) ?? null;
 
-/** Whether it is a fire, a line of floats, a wave of the sea or a flood: nobody goes there, so it leaves no trail. */
-export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats' || looks === 'wave' || looks === 'flood';
+/** Whether it is a fire, a line of floats, a wave of the sea, a flood or smoke: nobody goes there, so it leaves no trail. */
+export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats' || looks === 'wave' || looks === 'flood' || looks === 'smoke';
 
 /** The shortest way in metres that counts as a route, rather than a few steps. */
 const ROUTE = 20;

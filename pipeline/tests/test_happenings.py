@@ -69,6 +69,8 @@ def test_days_follow_the_calendar_of_their_time():
     ({"lines": [{**WALL, "ground": ["Rampart"]}]}, "either `points` or `ground`"),
     ({"lines": [{**DITCH, "ground": ["Moat"]}]}, "no line 'Moat'"),
     ({"lines": [{**WALL, "until": "-44-03-14T20:00"}]}, "begin before it ends"),
+    ({"units": [{**EVENT["units"][0], "type": "infantry", "figures": 200}]}, "only a crowd"),
+    ({"units": [{**EVENT["units"][0], "figures": 5000}]}, "less than or equal to 600"),
     ({"snow": [{"center": [12.48, 41.89], "radius_km": 0, "basis": "A guess"}]}, "greater than 0"),
 ])
 def test_faults_are_named(tmp_path, monkeypatch, changes, fault):

@@ -108,6 +108,8 @@ TYPES: dict[str, tuple[str, float, float]] = {
     "wave": ("wave", 5000, 1000),
     # Ground under water, roughly: a flood in the streets. While it is `routed` the water is running off, and it is drawn fainter.
     "flood": ("flood", 1000, 1000),
+    # Smoke or gas over the ground. While it is `routed` it blows away, and it is drawn thinner.
+    "smoke": ("smoke", 100, 60),
 }
 State = Literal["formed", "moving", "engaged", "routed", "disabled", "destroyed", "captured", "gone"]
 Metres = Annotated[float, Field(gt=0, le=200_000)]
@@ -190,6 +192,8 @@ class Unit(Strict):
     type: str
     echelon: str | None = None
     strength: int | None = None
+    # A crowd is drawn with 70 figures at most, or with as many as this, and 250 at most on a phone.
+    figures: Annotated[int, Field(gt=70, le=600)] | None = None
     # One of the people of the same file.
     commander: Id | None = None
     track: Annotated[list[UnitPoint], Field(min_length=1)]
@@ -357,6 +361,7 @@ class Happening(Strict):
         for unit in self.units:
             wrong += [f"{unit.id}: no type {unit.type}"] if unit.type not in TYPES else []
             wrong += [f"{unit.id}: no person {unit.commander}"] if unit.commander not in (None, *people) else []
+            wrong += [f"{unit.id}: only a crowd has figures"] if unit.figures and unit.type != "crowd" else []
             wrong += [f"{unit.id}: no side {p.side}" for p in unit.track if p.side is not None and p.side not in sides]
         wrong += [f"{line.id}: no side {line.side}" for line in self.lines if line.side not in sides]
         wrong += [f"{person.id}: no unit {p.with_}" for person in self.people for p in person.track if p.with_ is not None and p.with_ not in units]
@@ -559,7 +564,7 @@ def written(one: Happening) -> dict:
         **_some(streets=one.streets or None, hypothetical=one.hypothetical or None, frozen=one.frozen or None, reported=any(p.told for p in timed) or None),
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
         "units": [{
-            **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander, later=u.later),
+            **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, figures=u.figures, commander=u.commander, later=u.later),
             "looks": TYPES[u.type][0], "size": TYPES[u.type][1:], **({} if u.named else {"named": False}), "track": [unit_point(p, state, way) for p, state, way in zip(u.track, _states(u.track), onward(u.track))],
         } for u in one.units],
         "people": [{

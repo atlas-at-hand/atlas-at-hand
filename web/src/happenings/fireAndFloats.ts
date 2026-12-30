@@ -1,4 +1,4 @@
-// Things in a story that are no people and no ships: a fire on the ground, a flood in the streets, and a line of floats
+// Things in a story that are no people and no ships: a fire on the ground, smoke, a flood in the streets, and a line of floats
 // across the water, as a harbour boom or a bridge of barrels. All are drawn to scale over the map.
 
 type Spot = { x: number; y: number };
@@ -14,6 +14,8 @@ export interface Ground {
 const TURN = Math.PI * (3 - Math.sqrt(5));
 /** Flames over burning houses: about so many metres high, but no lower than so many pixels, and one to so many square pixels. */
 const FLAMES = { metres: 14, least: 9, room: 190, most: 90 };
+/** Puffs of smoke: how far each reaches, as a part of half the cloud, and how many a small and a large cloud have. */
+const PUFFS = { size: 0.42, fewest: 7, most: 26, room: 2600 };
 /** Metres between two floats of a line, and pixels where that would be too close to tell them apart. */
 const FLOATS = { metres: 9, least: 7 };
 
@@ -27,7 +29,7 @@ export const reachOf = ({ right, ahead, half }: Ground): [across: number, along:
   [Math.abs(right.x) * half[0] + Math.abs(ahead.x) * half[1], Math.abs(right.y) * half[0] + Math.abs(ahead.y) * half[1]];
 
 /** The size on the screen of the box around a ground, in square pixels. */
-const roomOf = ({ right, ahead, half }: Ground) => Math.abs(right.x * ahead.y - right.y * ahead.x) * half[0] * half[1] * 4;
+export const roomOf = ({ right, ahead, half }: Ground) => Math.abs(right.x * ahead.y - right.y * ahead.x) * half[0] * half[1] * 4;
 
 /** Where the flames of a fire stand, those further back first. They lie evenly over its ground, and none leaves it. */
 export function flamesOf(ground: Ground): Spot[] {
@@ -64,6 +66,40 @@ function fillGround(context: CanvasRenderingContext2D, { spot, right, ahead, hal
 export function drawFlood(context: CanvasRenderingContext2D, ground: Ground, high: boolean): void {
   const strength = high ? 1 : 0.5;
   fillGround(context, ground, [`rgb(38 92 128 / ${46 * strength}%)`, `rgb(48 104 138 / ${36 * strength}%)`, 'rgb(48 104 138 / 0%)']);
+}
+
+/** Smoke or gas over the ground, as puffs that drift a little. It is thinner while it blows away. */
+export function drawSmoke(context: CanvasRenderingContext2D, ground: Ground, thick: boolean, dark: boolean): void {
+  const colour = dark ? '190 196 202' : '205 207 208';
+  const strength = thick ? 1 : 0.45;
+  const puff = context.createRadialGradient(0, 0, 0, 0, 0, 1);
+  puff.addColorStop(0, `rgb(${colour} / ${78 * strength}%)`);
+  puff.addColorStop(0.55, `rgb(${colour} / ${50 * strength}%)`);
+  puff.addColorStop(1, `rgb(${colour} / 0%)`);
+  const now = performance.now() / 1000;
+  const [across, along] = reachOf(ground);
+  const size = Math.max(across, along) * PUFFS.size;
+  context.save();
+  context.fillStyle = puff;
+  for (const [i, { x, y }] of puffsOf(ground).entries()) {
+    context.save();
+    context.translate(x + size * 0.12 * Math.sin(now * 0.7 + i * 2.1), y + size * 0.08 * Math.cos(now * 0.5 + i * 1.3));
+    context.scale(size * (0.85 + 0.3 * Math.sin(i * 12.99) ** 2), size * 0.7);
+    context.beginPath();
+    context.arc(0, 0, 1, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+  }
+  context.restore();
+}
+
+/** Where the puffs of a cloud have their middle: evenly over its ground, and none at its edge. */
+export function puffsOf(ground: Ground): Spot[] {
+  const many = Math.round(Math.max(PUFFS.fewest, Math.min(PUFFS.most, roomOf(ground) / PUFFS.room)));
+  return Array.from({ length: many }, (_, i) => {
+    const out = Math.sqrt((i + 0.5) / many) * (1 - PUFFS.size / 2);
+    return placeAt(ground, Math.cos(i * TURN) * out, Math.sin(i * TURN) * out);
+  });
 }
 
 /** The burnt ground, and on it the flames while it burns. */
