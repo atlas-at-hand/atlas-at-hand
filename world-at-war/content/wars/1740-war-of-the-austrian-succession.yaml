@@ -90,6 +90,12 @@ sources:
     url: https://militarymaps.rct.uk/war-of-the-austrian-succession-1740-8
   - title: Statistics of wars, oppressions and atrocities of the eighteenth century (Matthew White)
     url: http://necrometrics.com/wars18c.htm
+  - title: "Jean-Baptiste-Donatien de Vimeur de Rochambeau, Mémoires militaires, historiques et politiques, volume 1 (1809)"
+    url: https://archive.org/details/mmoiresmilitai06172roch
+  - title: Battle of Lauffeld (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Lauffeld
+  - title: Siege of Namur (1746) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Namur_(1746)
 steps:
   - title: Frederick seizes Silesia
     date: December 1740 – May 1741
@@ -459,18 +465,20 @@ steps:
         label: Leopold of Anhalt-Dessau
         phase: 3
         via: [[12.37, 51.34], [13.2, 51.17], [13.57, 51.04]]
-  - title: The Peace of Aachen
-    date: 1745–1748
-    when: "1745-05-11"
-    borders: "1748-10-18"
-    countries: [be, nl, fr, de, at, gb, it, es]
+  - title: Saxe in the Low Countries
+    date: May 1745 – May 1748
+    when: "1747-07-02"
+    borders: "1747-07-02"
+    countries: [be, nl, fr]
+    commanders: [comte-de-rochambeau]
     body:
-      - Away from Silesia the war was fought above all in the Low Countries and Italy, and there it went on after Prussia made peace. In Flanders the French under Marshal Maurice de Saxe beat the allied armies at Fontenoy in May 1745, Rocoux in 1746 and Lauffeld in 1747, and conquered the Austrian Netherlands. In Italy Austrian and Sardinian troops fought the Spanish and French. Britain and France also fought at sea, in North America and in India. In 1748, as the French besieged Maastricht, a Russian corps paid for by Britain and the Dutch was marching west across Germany.
-      - A peace congress opened at Aachen (Aix-la-Chapelle) in April 1748, and the treaty was signed on 18 October. It confirmed Maria Theresa’s inheritance and her husband’s title as emperor, and guaranteed Silesia to Prussia. France gave back the Austrian Netherlands, and Britain and France returned each other’s colonial conquests. The Spanish Infante Philip received Parma, Piacenza and Guastalla, and Sardinia gained land in Lombardy. Silesia was the only great change north of the Alps, and Maria Theresa never accepted its loss; within a few years she had reformed her army and found new allies to win it back.
+      - "While Prussia fought Austria in Silesia and made peace, the French army under Marshal Maurice de Saxe took the Austrian Netherlands fortress by fortress. It beat the British, Hanoverian, Dutch and Austrian army under the Duke of Cumberland at Fontenoy on 11 May 1745, and Tournai and the towns of Flanders fell after it. Brussels surrendered in February 1746. Namur followed in September, after the French guns had set off the powder store of the garrison and destroyed many buildings, a church among them. In October Saxe won again at Rocoux, outside Liège."
+      - "At Lauffeld on 2 July 1747 Cumberland’s men first burned the village and then held it. The French took it only in their fifth attack. Each side lost between about 5,000 and 11,000 men, and the allies escaped across the Meuse. The young comte de Rochambeau led an infantry regiment there and was shot in the head and the thigh in the first charge. Of the six colonels of the reserve, he wrote, five were killed or wounded that day. In the spring of 1748 Saxe besieged Maastricht, while the peace was already being made."
     facts:
-      - [Treaty of Aix-la-Chapelle, 18 October 1748]
-      - [Prussia, "Silesia guaranteed"]
-      - ["Parma, Piacenza and Guastalla", To the Spanish Infante Philip]
+      - [Battle of Fontenoy, "11 May 1745, French victory"]
+      - [Siege of Namur, "6 – 30 September 1746"]
+      - [Battle of Lauffeld, "2 July 1747, French victory"]
+      - [Losses at Lauffeld, "about 5,000 to 11,000 on each side (estimates)"]
     markers:
       - kind: battle
         side: fr
@@ -498,6 +506,44 @@ steps:
         date: April – May 1748
         text: Saxe’s last siege of the war. The Dutch fortress was handed over in May, after the preliminary peace had been agreed.
         lonlat: [5.69, 50.85]
+      - kind: taken
+        side: fr
+        name: Namur
+        date: September 1746
+        text: The Dutch and Austrian garrison of about 7,000 surrendered after a siege of three weeks.
+        lonlat: [4.866, 50.461]
+        lp: b
+    arrows:
+      - side: fr
+        label: Saxe, 1745
+        phase: 1
+        via: [[3.52, 50.36], [3.39, 50.6], [3.72, 51.05]]
+      - side: fr
+        label: Saxe, 1746
+        phase: 2
+        via: [[4.35, 50.84], [4.75, 50.62], [5.2, 50.58], [5.5, 50.67]]
+      - side: fr
+        label: Saxe, 1747
+        phase: 3
+        via: [[4.7, 50.88], [5.2, 50.82], [5.46, 50.78], [5.56, 50.82]]
+    areas:
+      - style: occupied
+        side: fr
+        label: Occupied by France by 1748 (approximate)
+        atoms: [BE-VWV, BE-VOV, BE-VAN, BE-VBR, BE-BRU, BE-WBR, BE-WHT, BE-WNA]
+  - title: The Peace of Aachen
+    date: April – October 1748
+    when: "1748-10-18"
+    borders: "1748-10-18"
+    countries: [be, nl, fr, de, at, gb, it, es]
+    body:
+      - Away from Silesia the war was fought above all in the Low Countries and Italy, and there it went on after Prussia made peace. In Flanders the French under Marshal Maurice de Saxe beat the allied armies at Fontenoy in May 1745, Rocoux in 1746 and Lauffeld in 1747, and conquered the Austrian Netherlands. In Italy Austrian and Sardinian troops fought the Spanish and French. Britain and France also fought at sea, in North America and in India. In 1748, as the French besieged Maastricht, a Russian corps paid for by Britain and the Dutch was marching west across Germany.
+      - A peace congress opened at Aachen (Aix-la-Chapelle) in April 1748, and the treaty was signed on 18 October. It confirmed Maria Theresa’s inheritance and her husband’s title as emperor, and guaranteed Silesia to Prussia. France gave back the Austrian Netherlands, and Britain and France returned each other’s colonial conquests. The Spanish Infante Philip received Parma, Piacenza and Guastalla, and Sardinia gained land in Lombardy. Silesia was the only great change north of the Alps, and Maria Theresa never accepted its loss; within a few years she had reformed her army and found new allies to win it back.
+    facts:
+      - [Treaty of Aix-la-Chapelle, 18 October 1748]
+      - [Prussia, "Silesia guaranteed"]
+      - ["Parma, Piacenza and Guastalla", To the Spanish Infante Philip]
+    markers:
       - kind: treaty
         name: Treaty of Aix-la-Chapelle
         date: 18 October 1748

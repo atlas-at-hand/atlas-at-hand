@@ -607,6 +607,19 @@ describe('shapes', () => {
     expect(highest({ kind: 'ahuehuete', diameter: 44, height: 35, trunk: 12 })).toBeCloseTo(35, -1);
   });
 
+  it('builds the great pyramid of Calakmul as high as its highest temple in every age', () => {
+    const tops: Extract<Shape, { kind: 'triada' }>['tops'] = [{ at: [0, -22], size: [52, 40, 15], shrine: 5 }, { at: [-28, 20], size: [20, 20, 7], turn: 90, shrine: 3.5 }];
+    const pyramid: Shape = { kind: 'triada', width: 122, depth: 130, height: 30, tiers: 5, flights: 3, tops };
+    expect(highest(pyramid)).toBeCloseTo(50, 0);
+    expect(highest(pyramid, 'ruin')).toBeLessThan(50);
+    expect(highest(pyramid, 'grass')).toBeGreaterThan(40);
+    // The masks lean on its front and do not rise over it.
+    expect(highest({ ...pyramid, masks: 3 })).toBeCloseTo(50, 0);
+    // A house on a wide terrace stands as high as one on a narrow one.
+    const house: Shape = { kind: 'vaulted', width: 24, depth: 8, height: 5, base: 5 };
+    expect(highest({ ...house, terrace: [40, 22] })).toBeCloseTo(highest(house), 1);
+  });
+
   it('builds Uxmal as high as it was, and lets its roofs and towers of masks fall', () => {
     const magician: Shape = { kind: 'adivino', width: 69, depth: 49, height: 28, temple: 6 };
     expect(highest(magician)).toBeCloseTo(34, 0);

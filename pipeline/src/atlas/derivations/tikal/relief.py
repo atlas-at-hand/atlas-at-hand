@@ -55,8 +55,8 @@ def sample(grid: np.ndarray, x, y) -> np.ndarray:
     return ndimage.map_coordinates(grid, [(place.HALF - np.asarray(y)) / step - 0.5, (np.asarray(x) + place.HALF) / step - 0.5], order=1, mode="nearest")
 
 
-def bare(surface: ground.Ground, land: np.ndarray) -> ground.Ground:
-    """The ground under the forest. `land` is from `dry`."""
+def bare(surface: ground.Ground, land: np.ndarray, ridge: float = RIDGE, swamp: float = SWAMP) -> ground.Ground:
+    """The ground under a forest `ridge` metres high on the dry land and `swamp` in the swamps. `land` is from `dry`."""
     grids = []
     for grid, half in ((surface.all, place.HALF), (surface.inner, place.INNER)):
         step = 2 * half / grid.shape[0]
@@ -66,7 +66,7 @@ def bare(surface: ground.Ground, land: np.ndarray) -> ground.Ground:
         cut = _smooth(ndimage.grey_opening(_smooth(grid, 25, step), footprint=disk), 40, step)
         near = np.clip((CENTRE - np.hypot(x + 250, y)) / 400, 0, 1)
         even = _smooth(grid, SMOOTH, step) * (1 - near) + cut * near
-        grids.append(even - (SWAMP + (RIDGE - SWAMP) * sample(land, x, y)))
+        grids.append(even - (swamp + (ridge - swamp) * sample(land, x, y)))
     return ground.Ground(*grids)
 
 

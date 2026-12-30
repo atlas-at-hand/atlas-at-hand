@@ -1,0 +1,661 @@
+# The atlas knows only whole years, and its Warsaw of 1944 is in ruins with the bridges gone. So `city_year` is 1943 until the Old Town falls, and 1944 from then on.
+id: warsaw-rising-1944
+name: The Warsaw Rising of 1944
+kind: event
+summary: >-
+  On 1 August 1944 the Polish Home Army rises against the Germans in Warsaw, to free the city before the Red Army takes it. It has weapons for a few days and fights for 63. The Germans murder tens of thousands of people in the first week. In all about 150,000 civilians die. The Germans drive out the rest and destroy the city.
+checked: false
+city: warsaw
+war: second-world-war
+step: 36
+streets: true
+passages:   # the sewer under Krasiński Square and Krakowskie Przedmieście to the shaft at Warecka Street, and the way over the Vistula
+  - [[21.00589, 52.24865], [21.00930, 52.24620], [21.01260, 52.24450], [21.01560, 52.24050], [21.01836, 52.23562]]
+  - [[21.05350, 52.23350], [21.04299, 52.22872]]
+start: 1944-07-31T17:30
+end: 1953-07-22T14:00
+view: {center: [21.0050, 52.2400], height: 4200, tilt: 50, heading: 0}
+sides:
+  - {id: ak, name: Home Army and other insurgents, ink: blue}
+  - {id: civ, name: People of Warsaw, ink: gold}
+  - {id: de, name: Germany and its auxiliaries, ink: slate}
+  - {id: east, name: Red Army and Polish First Army, ink: red}
+  - {id: air, name: Airmen of the Allies, ink: teal}
+units:
+  # --- fires, first, so that a click finds the people
+  - id: fire-wola
+    side: de
+    name: Fire in Wola
+    type: fire
+    named: false
+    track:
+      - {t: 1944-08-05T08:00, at: [20.9640, 52.2345], frontage_m: 200, depth_m: 150, state: engaged}
+      - {t: 1944-08-05T18:00, at: [20.9670, 52.2350], frontage_m: 900, depth_m: 500, state: engaged}
+      - {t: 1944-08-08T12:00, at: [20.9700, 52.2355], frontage_m: 1200, depth_m: 600, state: destroyed}
+      - {t: 1944-08-12T12:00, at: [20.9700, 52.2355], state: gone}
+  - id: fire-old
+    side: de
+    name: Fire in the Old Town
+    type: fire
+    named: false
+    track:
+      - {t: 1944-08-19T08:00, at: [21.0110, 52.2500], frontage_m: 150, depth_m: 120, state: engaged}
+      - {t: 1944-08-28T12:00, at: [21.0105, 52.2503], frontage_m: 420, depth_m: 380, state: engaged}
+      - {t: 1944-09-02T08:00, at: [21.0100, 52.2505], frontage_m: 520, depth_m: 480, state: engaged}
+      - {t: 1944-09-05T12:00, at: [21.0100, 52.2505], state: gone}
+  - id: fire-burning
+    side: de
+    name: Fires lit by the burning detachments
+    type: fire
+    named: false
+    track:
+      - {t: 1944-10-10T08:00, at: [21.0165, 52.2235], frontage_m: 200, depth_m: 150, state: engaged}
+      - {t: 1944-11-15T12:00, at: [21.0155, 52.2205], frontage_m: 350, depth_m: 250, state: engaged}
+      - {t: 1945-01-16T12:00, at: [21.0155, 52.2205], frontage_m: 350, depth_m: 250, state: destroyed}
+      - {t: 1945-01-17T06:00, at: [21.0155, 52.2205], state: gone}
+  # --- the people of the city
+  - id: wola-people
+    side: civ
+    name: People driven to the Ursus works
+    short: Wolska Street
+    type: crowd
+    track:
+      - {t: 1944-08-05T09:00, at: [20.96420, 52.23310], facing: 80, frontage_m: 8, depth_m: 120, state: formed, note: "Soldiers drive them out of the cellars and along Wolska Street. Most are women, children and old people."}
+      - {t: 1944-08-05T12:00, at: [20.96700, 52.23365], facing: 80, frontage_m: 8, depth_m: 80, state: formed, note: "At the gate of the works they are taken in by twenties."}
+      - {t: 1944-08-05T18:00, at: [20.96700, 52.23365], facing: 80, state: gone, note: "By the evening several thousand people have been shot in the yard."}
+  - id: fled
+    side: civ
+    name: People fleeing from Wola
+    short: Fleeing
+    type: crowd
+    track:
+      - {t: 1944-08-05T10:00, at: [20.98050, 52.23790], facing: 90, frontage_m: 8, depth_m: 120, state: moving, note: "Tens of thousands run from the burning streets to the Old Town and the centre."}
+      - {t: 1944-08-05T14:00, at: [21.00330, 52.24720], facing: 45, frontage_m: 8, depth_m: 120, state: formed}
+      - {t: 1944-08-06T08:00, at: [21.00330, 52.24720], facing: 45, state: gone}
+  - id: barricade
+    side: civ
+    name: People building a barricade
+    short: Barricade
+    type: crowd
+    track:
+      - {t: 1944-08-01T18:00, at: [21.01250, 52.23330], facing: 90, frontage_m: 20, depth_m: 10, state: formed, note: "People drag paving stones, furniture and trams into the street, before anyone has asked them to."}
+      - {t: 1944-08-08T12:00, at: [21.01250, 52.23330], facing: 90, frontage_m: 20, depth_m: 10, state: formed}
+      - {t: 1944-08-08T20:00, at: [21.01250, 52.23330], state: gone}
+  - id: barley
+    side: civ
+    name: Bearers with barley
+    short: Barley
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1944-08-08T11:00, at: [20.98900, 52.23500], facing: 90, frontage_m: 4, depth_m: 60, state: formed, note: "The barley of the Haberbusch brewery feeds the centre. Bearers fetch it under fire, sack by sack."}
+      - {t: 1944-08-08T12:00, at: [20.98900, 52.23500], facing: 90, frontage_m: 4, depth_m: 60, state: moving}
+      - {t: 1944-08-08T14:00, at: [21.00900, 52.23250], facing: 90, frontage_m: 4, depth_m: 60, state: formed}
+      - {t: 1944-08-08T20:00, at: [21.00900, 52.23250], state: gone}
+  - id: kilinski-crowd
+    side: civ
+    name: Crowd round the captured vehicle
+    short: Kilińskiego Street
+    type: crowd
+    track:
+      - {t: 1944-08-13T17:00, at: [21.00850, 52.24965], facing: 300, frontage_m: 8, depth_m: 60, state: formed, note: "People come out of the cellars, children too. For once there is something to be glad about."}
+      - {t: 1944-08-13T18:00, at: [21.00850, 52.24965], facing: 300, frontage_m: 8, depth_m: 60, state: destroyed, note: "The vehicle explodes. It has carried several hundred kilos of explosive."}
+      - {t: 1944-08-14T18:00, at: [21.00850, 52.24965], state: gone}
+  - id: cellars
+    side: civ
+    name: People in the cellars
+    short: Cellars
+    type: crowd
+    track:
+      - {t: 1944-08-28T09:00, at: [21.01150, 52.25050], frontage_m: 60, depth_m: 40, state: formed, indoors: true, note: "They live in the cellars, which are joined by holes in the walls. Neighbours cook on bricks and pray together."}
+      - {t: 1944-09-02T09:00, at: [21.01150, 52.25050], frontage_m: 60, depth_m: 40, state: formed, indoors: true, note: "Those who could not go into the sewers wait for the Germans."}
+      - {t: 1944-09-02T12:00, at: [21.01150, 52.25050], frontage_m: 60, depth_m: 40, state: formed, note: "The Germans order them out. The young and the healthy go to the camp at Pruszków. Many of the old, the sick and the wounded are killed."}
+      - {t: 1944-09-02T20:00, at: [21.01150, 52.25050], state: gone}
+  - id: wounded-old
+    side: ak
+    name: Wounded in the cellar hospital
+    short: Hospital
+    type: crowd
+    track:
+      - {t: 1944-08-28T09:00, at: [21.00861, 52.24996], frontage_m: 25, depth_m: 15, state: formed, indoors: true}
+      - {t: 1944-09-02T09:00, at: [21.00861, 52.24996], frontage_m: 25, depth_m: 15, state: formed, indoors: true, note: "They cannot walk, so they stay. Some nurses and doctors stay with them."}
+      - {t: 1944-09-02T16:00, at: [21.00861, 52.24996], frontage_m: 25, depth_m: 15, state: destroyed, note: "German soldiers kill most of them and set the building on fire."}
+      - {t: 1944-09-03T16:00, at: [21.00861, 52.24996], state: gone}
+  - id: exodus
+    side: civ
+    name: People leaving the city
+    short: Leaving
+    type: crowd
+    track:
+      - {t: 1944-10-03T10:00, at: [20.99900, 52.23270], facing: 265, frontage_m: 8, depth_m: 200, state: formed, note: "They take what they can carry."}
+      - {t: 1944-10-05T09:00, at: [20.99900, 52.23270], facing: 265, frontage_m: 8, depth_m: 200, state: moving, note: "German soldiers stand along the road and look for the young and the armed."}
+      - {t: 1944-10-05T12:00, at: [20.96420, 52.22030], facing: 250, frontage_m: 8, depth_m: 200, state: formed, note: "Trains take them to the camp in the railway workshops of Pruszków, 15 kilometres to the west."}
+      - {t: 1944-10-07T18:00, at: [20.96420, 52.22030], state: gone}
+  # --- the insurgents
+  - id: west-centre
+    side: ak
+    name: Insurgents at the Prudential building
+    short: Prudential
+    type: infantry
+    track:
+      - {t: 1944-08-01T16:30, at: [21.01150, 52.23520], facing: 60, frontage_m: 30, depth_m: 10, state: formed, note: "They come one by one, with pistols under their coats. Many have no weapon at all."}
+      - {t: 1944-08-01T17:00, at: [21.01150, 52.23520], facing: 60, frontage_m: 30, depth_m: 10, state: engaged}
+      - {t: 1944-08-01T19:00, at: [21.01220, 52.23560], facing: 60, frontage_m: 30, depth_m: 10, state: formed, note: "They take the Prudential, the tallest house in Warsaw, and hang out the Polish flag."}
+      - {t: 1944-08-08T20:00, at: [21.01220, 52.23560], state: gone}
+  - id: zoska
+    side: ak
+    name: Zośka battalion with a captured tank
+    short: Zośka
+    type: armour
+    commander: micuta
+    track:
+      - {t: 1944-08-05T09:30, at: [20.98150, 52.24830], facing: 110, frontage_m: 10, depth_m: 40, state: formed, note: "The battalion, most of them scouts, has captured two German tanks on 2 August."}
+      - {t: 1944-08-05T10:30, at: [20.98150, 52.24830], facing: 110, frontage_m: 10, depth_m: 40, state: moving}
+      - {t: 1944-08-05T10:45, at: [20.98620, 52.24790], facing: 110, frontage_m: 10, depth_m: 40, state: engaged, note: "The tank breaks through the gate and shoots at the watchtowers. The scouts run in behind it."}
+      - {t: 1944-08-05T12:00, at: [20.98620, 52.24790], facing: 110, frontage_m: 10, depth_m: 40, state: formed, note: "One man and one woman of the battalion have been killed."}
+      - {t: 1944-08-06T08:00, at: [20.98620, 52.24790], state: gone}
+  - id: gesiowka
+    side: civ
+    name: Prisoners of the Gęsiówka camp
+    short: Prisoners
+    type: crowd
+    strength: 348
+    track:
+      - {t: 1944-08-05T09:30, at: [20.98800, 52.24745], frontage_m: 40, depth_m: 25, state: formed, indoors: true, note: "348 Jews are held here to clear the ruins of the ghetto and burn the dead. Most have come from Auschwitz, from Greece, Hungary and other countries."}
+      - {t: 1944-08-05T11:15, at: [20.98740, 52.24770], facing: 290, frontage_m: 40, depth_m: 12, state: formed, note: "They run out to their liberators. Many ask for weapons at once."}
+      - {t: 1944-08-06T08:00, at: [20.98740, 52.24770], state: gone}
+    later: "Most of them joined the Rising, as fighters, mechanics and bearers. Few lived to see its end."
+  - id: past
+    side: ak
+    name: Kiliński battalion
+    type: infantry
+    track:
+      - {t: 1944-08-20T03:00, at: [21.00690, 52.23600], facing: 300, frontage_m: 30, depth_m: 10, state: formed}
+      - {t: 1944-08-20T04:00, at: [21.00640, 52.23625], facing: 300, frontage_m: 25, depth_m: 10, state: engaged, note: "They pump petrol into the lower floors and light it."}
+      - {t: 1944-08-20T14:00, at: [21.00640, 52.23625], facing: 300, frontage_m: 25, depth_m: 10, state: formed, note: "The Germans in the tower give up. 115 are taken prisoner."}
+      - {t: 1944-08-21T14:00, at: [21.00640, 52.23625], state: gone}
+  - id: old-town
+    side: ak
+    name: Defenders of the Old Town
+    short: Old Town
+    type: infantry
+    track:
+      - {t: 1944-08-28T09:00, at: [21.00980, 52.25160], facing: 0, frontage_m: 250, depth_m: 30, state: engaged, note: "They lose the State Printing Works and the cathedral today, room by room."}
+      - {t: 1944-09-01T20:00, at: [21.00700, 52.25000], facing: 0, frontage_m: 150, depth_m: 30, state: formed}
+      - {t: 1944-09-02T06:00, at: [21.00700, 52.25000], state: gone, note: "The last posts have gone down the shaft."}
+  - id: sewer
+    side: ak
+    name: People in the sewer
+    short: In the sewer
+    type: infantry
+    track:
+      - {t: 1944-09-01T20:00, at: [21.00589, 52.24865], frontage_m: 4, depth_m: 60, state: formed, note: "They queue at the shaft on Krasiński Square, which German posts can see."}
+      - {t: 1944-09-01T23:00, at: [21.00589, 52.24865], frontage_m: 3, depth_m: 200, state: moving, note: "They wade in the dark, each holding on to the one before. Nobody may speak, since the Germans listen at the shafts."}
+      - {t: 1944-09-02T04:00, at: [21.01836, 52.23562], frontage_m: 4, depth_m: 40, state: formed, note: "They climb out on the corner of Warecka Street, among houses that still have windows."}
+      - {t: 1944-09-02T20:00, at: [21.01836, 52.23562], state: gone}
+  - id: czerniakow
+    side: ak
+    name: Radosław’s men at Czerniaków
+    short: Radosław
+    type: infantry
+    track:
+      - {t: 1944-09-14T18:00, at: [21.04000, 52.23030], facing: 270, frontage_m: 150, depth_m: 30, state: engaged, note: "They hold a few streets by the river, so that help can land."}
+      - {t: 1944-09-19T22:00, at: [21.04050, 52.23080], facing: 270, frontage_m: 80, depth_m: 30, state: routed, note: "About 260 of them leave through a sewer to Mokotów."}
+      - {t: 1944-09-23T10:00, at: [21.04050, 52.23110], state: gone, note: "The last houses by the river fall. Germans murder prisoners and civilians."}
+  - id: surrender
+    side: ak
+    name: Home Army marching out
+    short: Home Army
+    type: infantry
+    commander: bor
+    track:
+      - {t: 1944-10-02T18:00, at: [21.00950, 52.23200], facing: 260, frontage_m: 10, depth_m: 150, state: formed, note: "They hear that it is over. They wait for the day when they must hand over their weapons."}
+      - {t: 1944-10-04T12:00, at: [21.00950, 52.23200], facing: 260, frontage_m: 10, depth_m: 150, state: formed}
+      - {t: 1944-10-05T09:00, at: [21.00950, 52.23200], facing: 260, frontage_m: 10, depth_m: 150, state: moving, note: "They march in ranks with their armbands on, 15,000 in all, 2,000 of them women, and lay down their arms."}
+      - {t: 1944-10-05T12:00, at: [20.98800, 52.22950], facing: 260, frontage_m: 10, depth_m: 150, state: captured}
+      - {t: 1944-10-06T12:00, at: [20.98800, 52.22950], state: gone}
+  # --- the Germans
+  - id: reinefarth-men
+    side: de
+    name: Police and Dirlewanger’s unit
+    short: Police and SS
+    type: infantry
+    commander: reinefarth
+    track:
+      - {t: 1944-08-05T08:00, at: [20.95600, 52.23230], facing: 80, frontage_m: 300, depth_m: 40, state: moving}
+      - {t: 1944-08-05T12:00, at: [20.96900, 52.23400], facing: 80, frontage_m: 300, depth_m: 40, state: engaged, note: "They have orders to take no prisoners and to kill the people who live here. Dirlewanger’s men are convicts, poachers and prisoners."}
+      - {t: 1944-08-07T12:00, at: [20.98100, 52.23600], facing: 80, frontage_m: 300, depth_m: 40, state: engaged}
+      - {t: 1944-08-12T12:00, at: [20.98100, 52.23600], state: gone}
+  - id: camp-guard
+    side: de
+    name: Guards of the camp
+    short: Guards
+    type: infantry
+    track:
+      - {t: 1944-08-05T09:30, at: [20.98760, 52.24720], facing: 290, frontage_m: 30, depth_m: 8, state: formed}
+      - {t: 1944-08-05T11:00, at: [20.98760, 52.24720], facing: 110, frontage_m: 30, depth_m: 8, state: routed, note: "They flee towards the Pawiak prison."}
+      - {t: 1944-08-05T11:30, at: [20.98980, 52.24660], state: gone}
+  - id: old-siege
+    side: de
+    name: German assault groups
+    short: Assault groups
+    type: engineers
+    track:
+      - {t: 1944-08-19T08:00, at: [21.00950, 52.25420], facing: 180, frontage_m: 300, depth_m: 30, state: engaged, note: "Dive bombers, heavy mortars and an armoured train shell the quarter. Then the infantry goes in."}
+      - {t: 1944-08-28T09:00, at: [21.00950, 52.25330], facing: 180, frontage_m: 300, depth_m: 30, state: engaged}
+      - {t: 1944-09-02T10:00, at: [21.00950, 52.25120], facing: 180, frontage_m: 300, depth_m: 30, state: engaged}
+      - {t: 1944-09-03T12:00, at: [21.00950, 52.25120], state: gone}
+  - id: burners
+    side: de
+    name: Burning detachments
+    short: Burning detachment
+    type: engineers
+    track:
+      - {t: 1944-10-10T08:00, at: [21.01600, 52.22000], facing: 180, frontage_m: 30, depth_m: 10, state: engaged, note: "They empty the houses first, load the goods on trains and then set fire to house after house, by street and number."}
+      - {t: 1944-11-15T12:00, at: [21.01480, 52.21850], facing: 180, frontage_m: 30, depth_m: 10, state: engaged}
+      - {t: 1945-01-16T12:00, at: [21.01480, 52.21850], state: gone, note: "Today they burn the public library."}
+  # --- from the air and from the east
+  - id: liberator
+    side: air
+    name: Liberator from Brindisi
+    short: Liberator
+    type: aircraft
+    named: false
+    commander: eyssen
+    track:
+      - {t: 1944-08-15T00:20, at: [21.0560, 52.2150], facing: 330, state: moving, note: "It has come from Italy over the Carpathians, through thunderclouds and without escort. The crew has heard jazz from Radio Warsaw, and has seen the city from far away as a glow."}
+      - {t: 1944-08-15T00:23, at: [21.0140, 52.2570], facing: 310, state: engaged, note: "It flies down to 60 metres over the Vistula and turns over the Old Town. The crew looks for a light signal from the ground."}
+      - {t: 1944-08-15T00:25, at: [21.0060, 52.2490], facing: 170, state: engaged, note: "It drops its twelve containers. From below even rifles and pistols shoot at it."}
+      - {t: 1944-08-15T00:28, at: [21.0500, 52.1950], state: gone}
+  - id: fortresses
+    side: air
+    name: American bombers
+    short: B-17
+    type: aircraft
+    strength: 107
+    track:
+      - {t: 1944-09-18T13:30, at: [20.9100, 52.2700], facing: 120, frontage_m: 700, depth_m: 420, state: moving}
+      - {t: 1944-09-18T13:45, at: [21.0050, 52.2400], facing: 120, frontage_m: 700, depth_m: 420, state: engaged, note: "The containers come down on parachutes. Most drift to the German side."}
+      - {t: 1944-09-18T14:00, at: [21.1100, 52.2100], state: gone, note: "They fly on to airfields in Ukraine."}
+  - id: red-army
+    side: east
+    name: Red Army in Praga
+    short: Red Army
+    type: infantry
+    commander: rokossovsky
+    track:
+      - {t: 1944-09-13T08:00, at: [21.0650, 52.2480], facing: 300, frontage_m: 500, depth_m: 60, state: engaged}
+      - {t: 1944-09-14T18:00, at: [21.0300, 52.2500], facing: 240, frontage_m: 300, depth_m: 60, state: formed, note: "They have taken Praga and stand on the bank. Between them and the insurgents lies the river, 400 metres wide or more."}
+      - {t: 1945-01-17T08:00, at: [21.0300, 52.2500], facing: 240, frontage_m: 300, depth_m: 60, state: formed}
+      - {t: 1945-01-19T08:00, at: [21.0300, 52.2500], state: gone}
+  - id: berling-men
+    side: east
+    name: Soldiers of Berling’s Polish army
+    short: Berling’s men
+    type: landing-craft
+    commander: berling
+    track:
+      - {t: 1944-09-15T22:00, at: [21.05350, 52.23350], facing: 240, frontage_m: 60, depth_m: 30, state: formed, note: "They belong to the least trained division of the army. Many are Poles whom the Soviet Union had once deported."}
+      - {t: 1944-09-16T02:00, at: [21.05350, 52.23350], facing: 240, frontage_m: 60, depth_m: 30, state: moving, note: "They cross in small boats, under fire."}
+      - {t: 1944-09-16T04:00, at: [21.04299, 52.22872], facing: 270, frontage_m: 60, depth_m: 30, state: engaged}
+      - {t: 1944-09-23T10:00, at: [21.04150, 52.23070], facing: 270, frontage_m: 40, depth_m: 20, state: destroyed, note: "The bridgehead is lost."}
+      - {t: 1944-09-25T10:00, at: [21.04150, 52.23070], state: gone}
+  - id: first-army
+    side: east
+    name: Polish First Army
+    short: First Army
+    type: infantry
+    track:
+      - {t: 1945-01-17T10:00, at: [21.0222, 52.2055], facing: 350, frontage_m: 12, depth_m: 150, state: formed}
+      - {t: 1945-01-17T12:00, at: [21.0222, 52.2055], facing: 350, frontage_m: 12, depth_m: 150, state: moving, note: "The soldiers walk through streets without people."}
+      - {t: 1945-01-17T15:00, at: [21.0130, 52.2290], facing: 350, frontage_m: 12, depth_m: 150, state: formed}
+      - {t: 1945-01-19T08:00, at: [21.0130, 52.2290], state: gone}
+  - id: masons
+    side: civ
+    name: People rebuilding the Old Town
+    short: Masons
+    type: crowd
+    track:
+      - {t: 1953-07-22T10:00, at: [21.01220, 52.24980], frontage_m: 45, depth_m: 35, state: formed, note: "People come to see the square opened."}
+      - {t: 1953-07-22T14:00, at: [21.01220, 52.24980], frontage_m: 45, depth_m: 35, state: formed}
+people:
+  - id: bor
+    name: Tadeusz Bór-Komorowski
+    role: Commander of the Home Army
+    side: ak
+    track:
+      - {t: 1944-07-31T17:30, at: [20.99700, 52.23200], indoors: true, note: "He asks the government’s delegate, Jan Stanisław Jankowski, and gets his consent."}
+      - {t: 1944-07-31T19:30, at: [20.99700, 52.23200], indoors: true, note: "His head of intelligence comes in and says that the news of the tanks was exaggerated. Bór answers that it is too late."}
+      - {t: 1944-10-05T09:00, with: surrender}
+      - {t: 1944-10-05T12:00, with: surrender}
+    events:
+      - {t: 1944-07-31T18:00, kind: command, text: "He orders the Rising for five in the afternoon tomorrow."}
+      - {t: 1944-07-31T20:00, kind: leaves}
+      - {t: 1944-10-05T12:00, kind: captured, text: "He goes into captivity with his soldiers."}
+      - {t: 1944-10-05T18:00, kind: leaves}
+    later: "He spent the rest of the war in German captivity and lived in London until he died in 1966."
+  - id: monter
+    name: Antoni Chruściel, “Monter”
+    role: Commander in Warsaw
+    side: ak
+    track:
+      - {t: 1944-07-31T17:30, at: [20.99720, 52.23210], indoors: true, note: "He has come in late, and reports that Soviet tanks have been seen in Praga."}
+      - {t: 1944-07-31T18:10, at: [20.99720, 52.23210], indoors: true}
+      - {t: 1944-07-31T19:00, at: [20.98564, 52.21951], indoors: true, note: "He signs the order for tomorrow. Women couriers carry it through the city before the curfew."}
+      - {t: 1944-07-31T20:00, at: [20.98564, 52.21951], indoors: true}
+    events:
+      - {t: 1944-07-31T20:00, kind: leaves}
+    later: "He was a prisoner of war and then lived in exile. He died in Washington in 1960."
+  - id: krahelska
+    name: Krystyna Krahelska
+    role: Nurse and poet, 30
+    side: ak
+    track:
+      - {t: 1944-08-01T16:30, at: [21.01760, 52.21420], note: "The insurgents sing a song that she has written. She was also the model for the mermaid, the statue by the Vistula."}
+      - {t: 1944-08-01T18:00, at: [21.01760, 52.21420]}
+    events:
+      - {t: 1944-08-01T17:30, kind: wounded, text: "She is shot while she runs to help a wounded man."}
+      - {t: 1944-08-01T18:00, kind: leaves}
+    later: "She died the next morning."
+  - id: fundalinska
+    name: Krystyna Fundalińska
+    role: Factory worker and nurse, 23
+    side: ak
+    track:
+      - {t: 1944-08-01T17:00, at: [21.01350, 52.23150], note: "She is on her way home from work. Young men with armbands run into the doorway and say: “Ladies and gentlemen, the Uprising has started.”"}
+      - {t: 1944-08-01T19:00, at: [21.01350, 52.23150]}
+    events:
+      - {t: 1944-08-01T19:00, kind: leaves}
+    later: "That evening she sewed the flag that hung over the factory in which she worked. She was badly wounded in the fighting, and lived."
+  - id: lurie
+    name: Wanda Lurie
+    role: Mother of three
+    side: civ
+    track:
+      - {t: 1944-08-05T09:00, at: [20.96560, 52.23560], indoors: true, note: "She sits in the cellar with her three children. Her husband is with the insurgents, and she is in the last month of pregnancy."}
+      - {t: 1944-08-05T11:45, at: [20.96560, 52.23560], note: "The Germans order everyone out. She hangs back until the last."}
+      - {t: 1944-08-05T12:15, at: [20.96745, 52.23320], indoors: true}
+      - {t: 1944-08-08T08:00, at: [20.96745, 52.23320], indoors: true}
+    events:
+      - {t: 1944-08-05T13:00, kind: wounded, text: "Her children are shot, and she is wounded and left for dead."}
+      - {t: 1944-08-08T08:00, kind: leaves, text: "She has lain among the dead until the third day. For the sake of the unborn child she gets up."}
+    later: "Her son Mścisław was born on 20 August in the camp at Pruszków. She told a Polish commission what had happened, and died in 1989."
+  - id: reinefarth
+    name: Heinz Reinefarth
+    role: SS commander in Wola
+    side: de
+    track:
+      - {t: 1944-08-05T08:00, at: [20.95480, 52.23210]}
+      - {t: 1944-08-05T14:00, at: [20.95480, 52.23210], note: "A lieutenant, Hans Thieme, hears him complain that he has not enough ammunition to kill all the people who have been brought to him."}
+      - {t: 1944-08-05T20:00, at: [20.95480, 52.23210]}
+    events:
+      - {t: 1944-08-05T20:00, kind: leaves}
+    later: "He was never tried. After the war he was mayor of a German seaside town and a member of the parliament of Schleswig-Holstein."
+  - id: micuta
+    name: Wacław Micuta
+    role: Commander of the tank platoon
+    side: ak
+    track:
+      - {t: 1944-08-05T09:30, with: zoska}
+      - {t: 1944-08-05T12:00, with: zoska}
+    events:
+      - {t: 1944-08-05T12:00, kind: leaves}
+  - id: szeliski
+    name: Szeliski
+    role: Insurgent of the Gustaw battalion
+    side: ak
+    track:
+      - {t: 1944-08-13T17:00, at: [21.00810, 52.24985], indoors: true, note: "Shouting wakes him. He runs to the balcony on the second floor with three friends."}
+      - {t: 1944-08-13T18:00, at: [21.00810, 52.24985], indoors: true}
+      - {t: 1944-08-14T18:00, at: [21.00810, 52.24985], indoors: true}
+      - {t: 1944-09-01T20:00, with: sewer, note: "Danuta Magreczyńska goes ahead, and he holds on to her shoulders. He is still weak from his wounds."}
+      - {t: 1944-09-02T04:00, with: sewer}
+    events:
+      - {t: 1944-08-13T18:00, kind: wounded, text: "He wakes the next day on the floor of a big room, among the dead."}
+      - {t: 1944-08-14T18:00, kind: leaves}
+      - {t: 1944-09-02T04:00, kind: leaves, text: "Girl guides look after him in a café. One of them will be his wife."}
+  - id: bialoszewski
+    name: Miron Białoszewski
+    role: Poet, 22, a civilian
+    side: civ
+    track:
+      - {t: 1944-08-28T09:00, at: [21.01180, 52.25060], indoors: true, note: "He carries water, writes, and moves from cellar to cellar with friends."}
+      - {t: 1944-09-01T20:00, with: sewer}
+      - {t: 1944-09-02T04:00, with: sewer}
+    events:
+      - {t: 1944-08-28T18:00, kind: leaves}
+      - {t: 1944-09-02T04:00, kind: leaves}
+    later: "He was sent to a labour camp and came back. His memoir appeared in 1970. He wanted everyone to learn that not everyone had been shooting. Some veterans disliked it."
+  - id: eyssen
+    name: Van Eyssen
+    role: South African pilot
+    side: air
+    track:
+      - {t: 1944-08-15T00:20, with: liberator}
+      - {t: 1944-08-15T00:28, with: liberator}
+    events:
+      - {t: 1944-08-15T00:28, kind: leaves}
+    later: "His aircraft was shot down. He and the survivors of his crew came to Moscow, where Soviet officers questioned him."
+  - id: rokossovsky
+    name: Konstantin Rokossovsky
+    role: Commander of the First Belorussian Front
+    side: east
+    track:
+      - {t: 1944-09-14T18:00, at: [21.0325, 52.2510], note: "He comes from a Polish family. By some accounts he was born in Warsaw."}
+      - {t: 1944-09-14T23:00, at: [21.0325, 52.2510]}
+    events:
+      - {t: 1944-09-14T23:00, kind: leaves}
+  - id: berling
+    name: Zygmunt Berling
+    role: Commander of the Polish First Army
+    side: east
+    track:
+      - {t: 1944-09-15T22:00, at: [21.05420, 52.23380], note: "He sends his men over the river. Whether Soviet orders covered it is argued over."}
+      - {t: 1944-09-16T04:00, at: [21.05420, 52.23380]}
+    events:
+      - {t: 1944-09-16T04:00, kind: leaves}
+    later: "He lost his command soon after."
+  - id: szpilman
+    name: Władysław Szpilman
+    role: Pianist, in hiding
+    side: civ
+    track:
+      - {t: 1944-11-15T12:00, at: [21.00530, 52.21720], indoors: true, note: "He has lived in ruins for weeks, on what he finds. His parents, brother and sisters were taken to Treblinka from the ghetto in 1942."}
+      - {t: 1945-01-17T15:00, at: [21.00530, 52.21720], indoors: true}
+    events:
+      - {t: 1945-01-17T15:00, kind: leaves}
+    later: "He played on Polish Radio again in 1945, and wrote down his story in the same year. He died in Warsaw in 2000."
+  - id: hosenfeld
+    name: Wilm Hosenfeld
+    role: German captain
+    side: de
+    track:
+      - {t: 1944-11-15T12:00, at: [21.00545, 52.21710], indoors: true, note: "He finds Szpilman in the house, does not give him away, and helps him."}
+      - {t: 1944-11-16T12:00, at: [21.00545, 52.21710], indoors: true}
+    events:
+      - {t: 1944-11-16T12:00, kind: leaves}
+    later: "He died in a Soviet prison camp in 1952. Yad Vashem named him one of the Righteous in 2009."
+places:
+  - {name: Ursus works, at: [20.96745, 52.23320]}
+  - {name: Gęsiówka camp, at: [20.98800, 52.24740]}
+  - {name: Kilińskiego Street, at: [21.00850, 52.24965]}
+  - {name: Sewer shaft on Krasiński Square, at: [21.00589, 52.24865]}
+  - {name: Warecka Street, at: [21.01836, 52.23562]}
+  - {name: PAST tower, at: [21.0063, 52.23631]}
+moments:
+  - t: 1944-07-31T17:30
+    title: The order
+    city_year: 1943
+    view: {center: [20.9970, 52.2318], height: 420, tilt: 58, heading: 10}
+    body:
+      - "For five years a Polish state has lived underground, with schools, courts and an army. Now the Germans are falling back, and Soviet guns can be heard in the east. Stalin has set up a Polish government of his own. The Home Army wants Warsaw free, and in Polish hands, before the Red Army comes in."
+      - "Its commanders disagree. They have weapons for a few days at most. This evening “Monter” reports Soviet tanks at the edge of the city, and General Bór decides on tomorrow. An hour later others tell him that the report was wrong."
+    facts: [["Soldiers called up", "about 36,500 to 40,000"], ["With a weapon", "1,500 to 3,500"]]
+    doubt: "Poles have argued ever since whether the Rising should have begun. Some say that it could not have been held back, and that Poland had to show itself. Others hold that its leaders could have known how it would end. The place of the meeting is estimated."
+  - t: 1944-08-01T17:00
+    title: Five in the afternoon
+    view: {center: [21.0125, 52.2335], height: 620, tilt: 56, heading: 0}
+    body:
+      - "In a street full of people going home, shooting begins. By night the insurgents hold much of the centre, the Old Town and part of Wola. They have not taken the bridges, the airfields or the police quarter. About 2,000 of them are killed or wounded on the first day, and some 500 Germans."
+      - "About a tenth of the army are women. They carry orders and wounded, often without a weapon. In the streets people build barricades."
+    doubt: "Fundalińska and Krahelska stand here where the sources put them, to within a house or two. The figures of the first day are estimates."
+  - t: 1944-08-05T09:00
+    title: Wola
+    view: {center: [20.9630, 52.2342], height: 760, tilt: 56, heading: 10}
+    body:
+      - "Hitler and Himmler have ordered that Warsaw be razed and its people killed. In the working-class quarter of Wola, police and SS units go from house to house. They lead the people to factory yards, railway banks and cemeteries, and shoot them. They kill the patients and staff of the hospitals too."
+      - "Wanda Lurie is driven to the Ursus works with her three children. She will be one of the few who can tell of it. In the evening General von dem Bach forbids the killing of women and children. Men are shot for another week."
+    facts: [["Killed in Wola in about a week", "between 15,000 and 65,000"], ["At the Ursus works alone", "about 6,000 to 7,500"]]
+    doubt: "Nobody could count the dead, since prisoners had to burn the bodies. Older Polish works give up to 65,000. Many historians now write of 30,000 to 40,000, and some of 20,000 or 15,000. Ochota, to the south, suffered in the same days under the Russian unit of Bronislav Kaminski, and about 10,000 people died there."
+  - t: 1944-08-05T10:30
+    title: Gęsiówka
+    view: {center: [20.9836, 52.2481], height: 520, tilt: 56, heading: 95}
+    body:
+      - "In the ruins of the ghetto the SS keeps a camp. The Zośka battalion, most of them scouts, frees it this morning. They go in behind a captured tank."
+      - "348 Jews are alive. In Warsaw thousands more are hidden, and some of them come out to fight, Marek Edelman, Zivia Lubetkin and Simcha Rotem of the ghetto among them. Some meet hatred in the ranks, and several are killed by antisemitic Poles."
+    doubt: "How many Jews fought is not known. Some put it at up to a thousand. The camp stood somewhat larger than the 3D city shows it."
+  - t: 1944-08-08T12:00
+    title: A free city behind barricades
+    view: {center: [20.9893, 52.2352], height: 480, tilt: 56, heading: 40}
+    body:
+      - "Behind the barricades there is a Polish city again, with newspapers, a cinema newsreel and a radio station. Scouts carry the post. House committees dig wells and share out soup."
+      - "It is made from barley of the Haberbusch brewery, with the husks in it, so people call it spit soup. Many people are proud of these days. As the weeks go on, more and more of them are angry at those who have begun it."
+    facts: [["Civilians in the city", "several hundred thousand"], ["Letters sent by the scouts’ post in August", "116,317"]]
+    doubt: "The way of the bearers is estimated. They went in much greater numbers than the map shows."
+  - t: 1944-08-13T17:00
+    title: The vehicle on Kilińskiego Street
+    view: {center: [21.0084, 52.2497], height: 300, tilt: 60, heading: 20}
+    body:
+      - "A small German tracked vehicle has been left at a barricade. Insurgents drive it through the Old Town, hung with Polish flags. It turns out to be a carrier for explosives."
+      - "About six in the evening it goes off in the crowd. At least 220 people die, and by most accounts more than 300. For years people spoke of a “tank trap”."
+    doubt: "Whether the Germans meant it as a trap is argued over. The driver had fled when the carrier got stuck at the barricade, and the insurgents did not know what it was. Szeliski remembers the crowd at about five."
+  - t: 1944-08-15T00:23
+    title: The airmen
+    view: {center: [21.0145, 52.2525], height: 2200, tilt: 52, heading: -20}
+    body:
+      - "Polish, British and South African crews fly from Brindisi in Italy, some 1,300 kilometres each way, to drop weapons on a few squares and streets. Stalin refuses to let them land behind his front. Van Eyssen remembers rows of burning buildings and smoke that hides the rest."
+      - "Of the 26 aircraft of this night eight do not come back. Much of what they drop falls to the Germans. In the city a British airman who has escaped from a camp, John Ward, sends reports to London by radio: “They are ours; they are British.”"
+    doubt: "Van Eyssen’s account does not give the date of his flight, so his place in this night is estimated, as is the path of the aircraft. The losses of the whole airlift are counted differently, from about 30 to 41 aircraft."
+  - t: 1944-08-20T04:00
+    title: The telephone tower
+    view: {center: [21.0064, 52.2363], height: 320, tilt: 60, heading: 20}
+    body:
+      - "For three weeks Germans in the telephone exchange, one of the tallest houses of the city, have shot at everything that moves around it. Tonight the Kiliński battalion sets the tower on fire from below, and by the afternoon it has it."
+      - "It is one of the great successes of the Rising, and 115 Germans are taken prisoner. The centre holds out for six more weeks. The Old Town, a kilometre to the north, is already under full attack."
+    doubt: "The hours are approximate."
+  - t: 1944-08-28T09:00
+    title: The cellars of the Old Town
+    view: {center: [21.0105, 52.2507], height: 560, tilt: 57, heading: 10}
+    body:
+      - "Bombers come over the Old Town every few minutes. Tens of thousands of people sit under it. The poet Miron Białoszewski is 22 and does not fight. He writes down how one lives in a cellar: where the water is, who has a pot, how the next wall falls."
+      - "Late in August some people hang out white flags, ask for a surrender and try to pull down barricades. Insurgents use their weapons against them. The soldiers have orders to hold. When they break out to the south on the night of 31 August, the attempt fails with heavy losses."
+    doubt: "Białoszewski’s cellar is put here on an estimated spot. This story was written after descriptions of his memoir, and not after the whole book."
+  - t: 1944-09-01T23:00
+    title: Into the sewers
+    view: {center: [21.0085, 52.2470], height: 900, tilt: 54, heading: 0}
+    body:
+      - "The Old Town cannot be held. Through a manhole on Krasiński Square about 4,500 people go down in two nights and walk, bent over and in cold water a metre deep, under the German lines to the centre. It takes hours."
+      - "The soldiers and the wounded who can walk go first. Few civilians can go with them. An insurgent called Szeliski, wounded three weeks ago, walks with his hands on the shoulders of a nurse, Danuta Magreczyńska."
+    facts: [["To the centre", "about 4,500"], ["To Żoliborz", "about 800"]]
+    doubt: "One count gives 5,300 in all, with 150 German prisoners. The line on the map follows the streets and is estimated."
+  - t: 1944-09-02T09:00
+    title: Those who stay
+    view: {center: [21.0098, 52.2500], height: 420, tilt: 58, heading: 20}
+    body:
+      - "About 35,000 civilians and at least 2,500 badly wounded are left behind. Some doctors and nurses stay with the wounded. When the Germans come, they kill most of the people in the hospitals, and set houses on fire over them."
+      - "Mathias Schenk, a Belgian drafted into the German army at eighteen, tells of it sixty years later. A nurse opened the door of such a hospital with a small white flag. German wounded lay there too, and begged the SS men to spare the Poles. They killed them all the same."
+    facts: [["Killed in the hospitals of the Old Town", "at least 3,000, about 1,000 of them insurgents"]]
+    doubt: "Other counts give 7,000 wounded left behind. How many people died under the Old Town in August is estimated at up to 30,000."
+  - t: 1944-09-14T18:00
+    title: The other bank
+    city_year: 1944
+    view: {center: [21.0330, 52.2470], height: 2300, tilt: 52, heading: 20}
+    body:
+      - "The Red Army has taken Praga, and the Germans have blown up the bridges. For six weeks the city has asked why it does not come. Many Poles say that Stalin let the Home Army bleed. He called its leaders a handful of criminals, refused the Allies his airfields until 10 September, and had its soldiers disarmed elsewhere in Poland."
+      - "Others point out that German tanks threw the Soviet spearhead back at Wołomin in the first days of August, and that the front was worn out after an advance of hundreds of kilometres."
+    doubt: "The historian David Glantz thinks that the Red Army could not have taken Warsaw before September. After that it could have done more, and Stalin chose not to. Russian historians blame the Home Army for not having told Moscow of its plans. From here on the 3D city shows the ruins of the end of 1944. In September many of these houses still stood."
+  - t: 1944-09-15T22:00
+    title: Berling’s men cross
+    view: {center: [21.0515, 52.2327], height: 1150, tilt: 55, heading: -60}
+    body:
+      - "General Berling’s Polish army fights under Soviet command. In four nights some 2,000 of its soldiers cross to Czerniaków, where insurgents hold a few blocks. They are badly trained. Soviet guns help a little, and no Soviet infantry follows."
+      - "On 23 September the last houses on Wilanowska Street fall. Of 1,254 men of one division who crossed here, 293 get back over the river."
+    facts: [["Lost in the crossings", "about 3,800 to 5,600 men, killed, wounded and missing"]]
+    doubt: "How many crossed is given differently, up to 4,000 for all the landings. The hour and the boats’ line are estimated."
+  - t: 1944-09-18T13:45
+    title: Parachutes
+    view: {center: [21.0050, 52.2400], height: 4200, tilt: 48, heading: 0}
+    body:
+      - "Stalin has at last allowed American bombers to land behind his lines. 107 of them drop about 1,250 containers from more than four kilometres up. The Rising now holds only islands of the city, and perhaps one container in five reaches it."
+      - "Soviet aircraft have also begun to drop food and weapons, without parachutes, so that much of it breaks. The pilots of September can do little for a city that is almost lost."
+    doubt: "The number of containers that reached the insurgents is given as 288 or as about a fifth. The hour is estimated."
+  - t: 1944-10-02T20:00
+    title: The end
+    view: {center: [21.0080, 52.2320], height: 700, tilt: 55, heading: -30}
+    body:
+      - "Mokotów and Żoliborz have fallen. There is no food left. After 63 days Bór’s envoys sign the surrender at Ożarów outside the city. The Germans treat the insurgents as prisoners of war, women too, which the Allies have demanded. Everyone else has to leave Warsaw."
+      - "Some thousands of fighters go out among the civilians instead. For the Jews among them there is no safe way: to be found out means death."
+    facts: [["Civilians killed", "about 150,000, by some 200,000"], ["Insurgents killed or missing", "about 16,000"], ["German dead", "1,570 by a count of October 1944, over 10,000 by a later one"]]
+    doubt: "The civilian dead were never counted. 150,000 is the usual estimate today, 180,000 to 200,000 an older one. Von dem Bach gave the higher German number after the war, when he had reasons of his own. Sources give eight in the evening or two at night as the hour."
+  - t: 1944-10-05T09:00
+    title: The road to Pruszków
+    view: {center: [21.0000, 52.2318], height: 900, tilt: 55, heading: -80}
+    body:
+      - "The Germans empty a city that had 1.3 million people before the war. Through the railway workshops of Pruszków pass some 400,000 from Warsaw, in dark, wet halls. Officers sort them in minutes, and families are torn apart."
+      - "Polish nurses, doctors and interpreters of the camp write false papers, and get out more than 30,000 people as sick. Peasants and townspeople around take in others."
+    facts: [["Sent to forced labour or camps in Germany", "about 150,000"], ["Of them to concentration camps", "about 55,000 to 60,000"]]
+    doubt: "Counts of those who passed through Pruszków run from 390,000 to over 600,000."
+  - t: 1944-11-15T12:00
+    title: A city to be erased
+    view: {center: [21.0100, 52.2182], height: 850, tilt: 55, heading: 0}
+    body:
+      - "“The city must completely disappear”, Himmler has told his officers. Detachments burn it street by street through the autumn, with its libraries and archives. They blow up the castle, the cathedral and the Saxon Palace."
+      - "Some hundreds of people are hidden in the ruins, most of them Jews. They are called Robinsons, after the man on the island. One is the pianist Władysław Szpilman. A German officer, Wilm Hosenfeld, finds him in an attic, has him play Chopin on a piano, and helps him to live."
+    facts: [["Destroyed on the left bank by January 1945", "84 per cent of the buildings"], ["Of it after the fighting", "30 per cent"]]
+    doubt: "How many Robinsons there were is estimated at 400 to 2,000. The day of the meeting and the house on Aleja Niepodległości are put here approximately. The fires on the map stand for many more."
+  - t: 1945-01-17T12:00
+    title: Nobody in the streets
+    city_year: 1945
+    view: {center: [21.0218, 52.2070], height: 700, tilt: 55, heading: 0}
+    body:
+      - "The Red Army breaks out of its bridgeheads, and the Germans leave Warsaw almost without a fight. Berling’s old army walks into it from the south. It finds ruins, and graves in the pavements. The Robinsons come out."
+      - "The first people come back within days. The new rulers have the Home Army’s soldiers hunted and many of them imprisoned. For years the Rising may hardly be spoken of in public."
+    doubt: "The way of the soldiers through the city is estimated."
+  - t: 1953-07-22T10:00
+    title: Built again
+    city_year: 1953
+    view: {center: [21.0122, 52.2495], height: 420, tilt: 58, heading: 10}
+    body:
+      - "In February 1945 an Office for the Rebuilding of the Capital set to work under the architect Roman Piotrowski. Jan Zachwatowicz had charge of the old buildings. By the summer some 1,500 people worked there."
+      - "Today the Old Town Market is opened. It has been rebuilt from old drawings and what was left of the walls. Of the Jewish city almost nothing is rebuilt. A new housing estate stands on its rubble."
+    doubt: "The 3D city shows houses with the year in which they were finished as far as it is known. The Royal Castle followed only in 1971 to 1984."
+notes:
+  - "This story follows witnesses where it can: Wanda Lurie’s statement to the Polish commission, Krystyna Fundalińska, Szeliski, the pilot van Eyssen, John Ward’s dispatches, and two men of the German army, Hans Thieme and Mathias Schenk. They were read on the site warsawuprising.org, in English. The texts of Białoszewski and Szpilman are in copyright and were read only in descriptions."
+  - "The figures disagree, often by half. Nobody counted the dead of Wola or of the cellars. Where the text gives one figure, it is the one most often given today, and the doubt beside it names others."
+  - "The 3D city knows only whole years. It stands unharmed until 2 September 1944, though Wola and the Old Town burnt in August, and from 14 September it shows the ruins of the end of the year, though much of the centre fell only after the surrender."
+  - "The front lines, the crowds and the ways through the streets are estimated. A few units stand here for hundreds, and Mokotów, Żoliborz, Powiśle and Ochota are only named."
+sources:
+  - {title: "Statements to the Central Commission for the Investigation of German Crimes in Poland, no. 63 (Warsawuprising.org)", url: "http://www.warsawuprising.org/witness/atrocities4.htm"}
+  - {title: "Krystyna Fundalińska, You will be lame, but you won’t die (Warsawuprising.org)", url: "http://www.warsawuprising.org/witness/fundalinska.htm"}
+  - {title: "Hans Thieme on Reinefarth in Wola (Warsawuprising.org)", url: "http://www.warsawuprising.org/witness/thieme.htm"}
+  - {title: "Mathias Schenk, a Belgian engineer in the German army (Warsawuprising.org)", url: "http://www.warsawuprising.org/witness/schenk.htm"}
+  - {title: "Szeliski of the Gustaw battalion (Warsawuprising.org)", url: "http://www.warsawuprising.org/witness/szeliski.htm"}
+  - {title: "Van Eyssen, a South African pilot over Warsaw (Warsawuprising.org)", url: "http://www.warsawuprising.org/witness/vaneyssen.htm"}
+  - {title: "John Ward’s dispatches from Warsaw (Warsawuprising.org)", url: "http://www.warsawuprising.org/doc/dispatches1.htm"}
+  - {title: "Wojciech Rostafinski, How the last Jews in Warsaw were saved (Warsawuprising.org)", url: "http://www.warsawuprising.org/savejews.htm"}
+  - {title: "The sewers in the Rising (Warsawuprising.org)", url: "http://www.warsawuprising.org/paper/sewers.htm"}
+  - {title: "Timeline of the Rising (Warsawuprising.org)", url: "http://www.warsawuprising.org/timeline.htm"}
+  - {title: "Wikipedia: Powstanie warszawskie (in Polish)", url: "https://pl.wikipedia.org/wiki/Powstanie_warszawskie"}
+  - {title: "Wikipedia: Warsaw Uprising", url: "https://en.wikipedia.org/wiki/Warsaw_Uprising"}
+  - {title: "Wikipedia: Rzeź Woli, with the estimates of the dead (in Polish)", url: "https://pl.wikipedia.org/wiki/Rze%C5%BA_Woli"}
+  - {title: "Wikipedia: Wanda Lurie (in Polish)", url: "https://pl.wikipedia.org/wiki/Wanda_Lurie"}
+  - {title: "Wikipedia: Ochota massacre", url: "https://en.wikipedia.org/wiki/Ochota_massacre"}
+  - {title: "Wikipedia: Lack of outside support during the Warsaw Uprising", url: "https://en.wikipedia.org/wiki/Lack_of_outside_support_during_the_Warsaw_Uprising"}
+  - {title: "Wikipedia: Warsaw airlift", url: "https://en.wikipedia.org/wiki/Warsaw_airlift"}
+  - {title: "Wikipedia: Przyczółek czerniakowski (in Polish)", url: "https://pl.wikipedia.org/wiki/Przycz%C3%B3%C5%82ek_czerniakowski"}
+  - {title: "Wikipedia: Pamiętnik z powstania warszawskiego, on Białoszewski’s memoir (in Polish)", url: "https://pl.wikipedia.org/wiki/Pami%C4%99tnik_z_powstania_warszawskiego"}
+  - {title: "Wikipedia: Dulag 121 Pruszków (in Polish)", url: "https://pl.wikipedia.org/wiki/Dulag_121_Pruszk%C3%B3w"}
+  - {title: "Wikipedia: Destruction of Warsaw", url: "https://en.wikipedia.org/wiki/Destruction_of_Warsaw"}
+  - {title: "Wikipedia: Robinson Crusoes of Warsaw", url: "https://en.wikipedia.org/wiki/Robinson_Crusoes_of_Warsaw"}
+  - {title: "Wikipedia: Wilm Hosenfeld", url: "https://en.wikipedia.org/wiki/Wilm_Hosenfeld"}
+  - {title: "Wikipedia: Biuro Odbudowy Stolicy (in Polish)", url: "https://pl.wikipedia.org/wiki/Biuro_Odbudowy_Stolicy"}
