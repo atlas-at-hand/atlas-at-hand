@@ -1,6 +1,6 @@
 # Osaka
 
-The city of Osaka, with Naniwa before it, Sakai's old town and the tombs of Mozu: `uv run atlas derive osaka` (MINUTES), after fetching `openstreetmap-kansai-2026`, `plateau-osaka-sakai-2022`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. PLATEAU gives the outlines and measured heights of the buildings of Osaka and Sakai, and OpenStreetMap those of the towns around them.
+The city of Osaka, with Naniwa before it, Sakai's old town and the tombs of Mozu: `uv run atlas derive osaka` (8 minutes with 8 workers on a busy machine), after fetching `openstreetmap-kansai-2026`, `plateau-osaka-sakai-2022`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. PLATEAU gives the outlines and measured heights of the buildings of Osaka and Sakai, and OpenStreetMap those of the towns around them.
 
 `content/osaka/geography.yaml` has the water: `shores` is the whole water of an older time until a year, and with `below` its shore follows today's ground at so many metres. `fills` is the land won from the bay since the harbour works, and `dug` the moats, canals and rivers that were dug, led away or filled. A water that was filled and dug again has `spans`. The castle's waters are marked `castle: true`. `late_parks` are parks of today that were town until a year. `growth`, `chonin`, `temples` and `burned` are as for Tokyo. In `landmarks.yaml`, `minor: true` marks a building that stands beside a landmark and is drawn without a name.
 

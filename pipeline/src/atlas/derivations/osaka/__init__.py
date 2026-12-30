@@ -54,7 +54,7 @@ METHOD = (
     "ground was land or built up and never before 1946 where the raids of 1945 burned. More than 3.8 km from the middle of the old town, low houses close "
     "together are drawn as one block. Houses before today's are laid out by rule within about 2.9 km of the middle of the old town and around Shitennō-ji, "
     "Sumiyoshi, Hirano, Sakai, Ikaino and the first mills: rows of shops along today's streets, with tenements in the yards behind. Farther out, low blocks of wooden houses stand "
-    "where today's houses stand until those replace them. All of them start in the year the town reached a place, which is drawn by hand for fourteen dates. "
+    "where today's houses stand until those replace them. All of them start in the year the town reached a place, which is drawn by hand for seventeen dates. "
     "The sieges and fires of 1576, 1615, 1724, 1837, 1909, 1912 and 1945 end the houses in their areas, and others go up a few years later. The shore of the bay "
     "in 4000 BCE follows today's ground at eight metres. The later shores, the lake, the rivers, the canals and the land won from the sea are drawn by hand."
 )
