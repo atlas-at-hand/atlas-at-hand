@@ -980,6 +980,13 @@ canvas.ground,
   animation: journey-flow 0.8s linear infinite;
 }
 
+.journey .air {
+  stroke: light-dark(#6a3d9a, #cbaef0);
+  stroke-width: 2.8;
+  stroke-dasharray: 0.1 5.4;
+  animation: journey-flow 0.8s linear infinite;
+}
+
 .journey .flow {
   stroke: light-dark(#fff, #11161c);
   stroke-width: 1.4;
@@ -993,7 +1000,7 @@ canvas.ground,
   stroke-width: 1.4;
 }
 
-/* Both dash patterns are 11 pixels long. */
+/* Every dash pattern repeats in 11 pixels. */
 @keyframes journey-flow {
   to {
     stroke-dashoffset: -11;
