@@ -2,7 +2,7 @@ id: first-samoan-civil-war
 name: First Samoan Civil War
 start: "1886"
 end: "1894"
-tier: C
+tier: B
 summary: "The wars of 1886–1894 over the Samoan kingship, fought between the parties of Malietoa Laupepa, Tupua Tamasese Titimaea and Mataʻafa Iosefo and drawn into the rivalry of Germany, Britain and the United States. In 1887 Germany, whose firms dominated the plantations around Apia, backed Tamasese as king with the German Eugen Brandeis as his premier and deported King Laupepa. In September 1888 most chiefs rallied to Mataʻafa, and on 18 December his warriors defeated a German landing party at Vailele (or Fagaliʻi), killing 16 and wounding about 40. The cyclone of 15–16 March 1889 wrecked six American and German warships facing each other in Apia harbour. The Berlin General Act of June 1889 restored Laupepa under joint supervision of the three powers. When Mataʻafa claimed the kingship again in 1893, government forces defeated his party in July, and he was exiled to Jaluit in the Marshall Islands; a rising by Tamasese’s son was put down in 1894."
 countries: [ws, de, us, gb]
 sides:
@@ -27,6 +27,7 @@ sides:
 notes:
   - Alliances shifted during the war. Mataʻafa fought against Tamasese and the Germans in 1888–1889 on behalf of the Malietoa cause, then against Laupepa’s government in 1893; Britain and the United States opposed the German-backed government in 1887–1889 but did not fight, and in 1893 British and German warships helped Laupepa’s government against Mataʻafa.
   - The author Robert Louis Stevenson, who lived near Apia from 1890, wrote a critical history of these events, A Footnote to History (1892). Death tolls among Samoans are not known.
+  - "Stevenson took Mataʻafa’s side and wrote of Samoans with affection and condescension. He printed letters by Laupepa and other chiefs and used what he called Mataʻafa’s official account, which says that the Germans fired first at Fagaliʻi; he himself thought that the Samoans had. Samoa kept the calendar day of Australia until 1892, so his dates in December 1888 are a day later than those of European histories."
 sources:
   - title: First Samoan Civil War (Wikipedia)
     url: https://en.wikipedia.org/wiki/First_Samoan_Civil_War
@@ -34,3 +35,173 @@ sources:
     url: https://en.wikipedia.org/wiki/Samoan_crisis
   - title: 1889 Apia cyclone (Wikipedia)
     url: https://en.wikipedia.org/wiki/1889_Apia_cyclone
+  - title: "A Footnote to History: Eight Years of Trouble in Samoa (Robert Louis Stevenson, 1892, Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/536
+  - title: "History of Samoa (R. M. Watson, 1918, Internet Archive)"
+    url: https://archive.org/details/historyofsamoa00wats
+steps:
+  - title: A king taken away by the German navy
+    date: "August 1887 – October 1888"
+    when: "1888-09-12"
+    borders: "1888-09-12"
+    countries: [ws, de]
+    view: {center: [-171.934, -13.822], size: [56, 23]}
+    body:
+      - "Samoa’s high titles were held by several families, and for a generation their parties had fought over who should be king. German firms owned the biggest plantations. In August 1887 German sailors landed at Apia and set up Tupua Tamasese Titimaea as king, with a German, Eugen Brandeis, to run his government. King Malietoa Laupepa gave himself up in September and was shipped away. He wrote that he did not want the blood of Samoa to be spilt for him again."
+      - "Brandeis’s taxes and the seizure of land turned most districts against the new government. On 9 September 1888 they crowned Mataʻafa Iosefo at Faleʻula. Three days later his men beat Tamasese’s in the streets of Matautu, at the east end of Apia. Tamasese was left with the point of Mulinuʻu, under the guns of a German ship. In October he and Brandeis slipped away by night to the east."
+    facts:
+      - [Germans landed, "About 700 men, August 1887"]
+      - [Matautu, "12 September 1888; some 40 killed, by one account on each side"]
+    markers:
+      - kind: event
+        side: mat
+        name: Faleʻula
+        date: "9 September 1888"
+        text: "Mataʻafa was crowned king here."
+        lonlat: [-171.831, -13.795]
+        lp: t
+      - kind: battle
+        side: mat
+        name: Matautu
+        date: "12 September 1888"
+        text: "Mataʻafa’s warriors took the eastern end of Apia."
+        lonlat: [-171.757, -13.827]
+        lp: r
+      - kind: capital
+        side: tam
+        name: Mulinuʻu
+        date: "1887 – 1888"
+        text: "Seat of Tamasese’s government, given up in October 1888."
+        lonlat: [-171.778, -13.818]
+        lp: t
+      - kind: event
+        side: tam
+        name: Manono
+        date: "5 September 1888"
+        text: "The German warship Adler shelled this island, which was on Mataʻafa’s side."
+        lonlat: [-172.11, -13.85]
+        lp: t
+    arrows:
+      - side: mat
+        label: Mataʻafa
+        via: [[-171.825, -13.812], [-171.79, -13.845], [-171.762, -13.842]]
+  - title: Lotoanuʻu, Fagaliʻi and the storm
+    date: "October 1888 – March 1889"
+    when: "1888-12-18"
+    borders: "1888-12-18"
+    countries: [ws, de, us, gb]
+    view: {center: [-171.690, -13.836], size: [28, 12]}
+    body:
+      - "Tamasese dug in on the steep hills at Lotoanuʻu, and Mataʻafa camped across a gorge at Lauliʻi. In the lines at Saluafata, Stevenson was told, women from the two sides sat smoking and talking while their relatives shot at each other. Late in November Mataʻafa stormed the hill forts and lost about 60 men. The women gathered the dead of both sides. American and British traders sent him food and cartridges."
+      - "The German consul decided to disarm Mataʻafa by force. Before dawn on 18 December about 140 sailors landed at Fagaliʻi and Vailele. Samoans attacked them in the dark and shut them up in a plantation house until the warship Eber came. More than 50 Germans were killed or wounded. Seven warships of three nations were soon crowded into Apia harbour. On 15 and 16 March 1889 a cyclone wrecked six of them and drowned about 145 sailors. Samoans waded out to save men of both nations, Germans too."
+    facts:
+      - [German landing, "About 140 sailors; 16 killed and about 40 wounded"]
+      - [Samoan losses at Fagaliʻi, "Not known"]
+      - [Cyclone, "15–16 March 1889; three German and three American warships wrecked, about 145 of their men dead"]
+    markers:
+      - kind: battle
+        side: mat
+        name: Fagaliʻi and Vailele
+        date: "18 December 1888"
+        text: "The German landing. It was 19 December by the calendar that Samoa then kept."
+        lonlat: [-171.73, -13.844]
+        lp: r
+      - kind: held
+        side: tam
+        name: Lotoanuʻu (approximate)
+        date: "October 1888 – 1889"
+        text: "Tamasese’s hill forts, near today’s Luatuanuʻu. They were never taken."
+        lonlat: [-171.676, -13.868]
+        lp: b
+      - kind: event
+        side: mat
+        name: Lauliʻi
+        date: "November 1888"
+        text: Mataʻafa’s camp.
+        lonlat: [-171.704, -13.864]
+        lp: b
+      - kind: battle
+        side: mat
+        name: Saluafata
+        date: "20 – 28 November 1888"
+        text: "Taken by Mataʻafa’s men and given up a week later."
+        lonlat: [-171.602, -13.872]
+        lp: t
+      - kind: naval
+        name: Apia harbour
+        date: "15 – 16 March 1889"
+        text: "No battle: the cyclone sank or stranded the German and American ships. Only the British Calliope got out to sea."
+        lonlat: [-171.765, -13.822]
+        lp: l
+    arrows:
+      - side: tam
+        phase: 1
+        label: Tamasese, October
+        via: [[-171.778, -13.802], [-171.72, -13.8], [-171.678, -13.822], [-171.672, -13.857]]
+      - side: mat
+        phase: 2
+        label: Mataʻafa, November
+        via: [[-171.76, -13.838], [-171.735, -13.856], [-171.712, -13.868]]
+      - side: tam
+        phase: 3
+        label: German sailors
+        via: [[-171.755, -13.812], [-171.74, -13.819], [-171.732, -13.836]]
+  - title: Mataʻafa against Laupepa
+    date: "1889 – July 1893"
+    when: "1893-07-08"
+    borders: "1893-07-08"
+    countries: [ws, de, us, gb]
+    view: {center: [-171.917, -13.820], size: [61, 26]}
+    body:
+      - "At Berlin in June 1889 the three powers agreed to run Samoa together. They brought Laupepa back as king and shut Mataʻafa out of the kingship at Germany’s wish, though most Samoans had fought for him. He lived at Malie, the old seat of the Malietoa family, and many districts paid their taxes to nobody. In April 1893 he raised his flag there as king."
+      - "On 8 July more than 1,000 of the government’s men beat his smaller force at Vailele. He fled to Manono, and Savaiʻi turned him away. Ten days later a British and a German warship came to Manono, and he gave himself up to them."
+    facts:
+      - [Government force, "More than 1,000 men at Vailele, 8 July 1893"]
+      - [Surrender, "18 July 1893, to a British and a German warship"]
+    markers:
+      - kind: battle
+        side: mal
+        name: Vailele
+        date: "8 July 1893"
+        text: "Mataʻafa’s force was beaten here, where the Germans had been in 1888."
+        lonlat: [-171.723, -13.846]
+        lp: r
+      - kind: event
+        side: mat
+        name: Malie
+        date: "1891 – 1893"
+        text: "Mataʻafa’s seat, given up after the battle."
+        lonlat: [-171.847, -13.8]
+        lp: t
+      - kind: capital
+        side: mal
+        name: Mulinuʻu
+        date: "1889 – 1893"
+        text: "Seat of Laupepa’s government."
+        lonlat: [-171.778, -13.818]
+        lp: t
+      - kind: event
+        side: mat
+        name: Manono
+        date: "18 July 1893"
+        text: "Mataʻafa surrendered here to the two warships."
+        lonlat: [-172.11, -13.85]
+        lp: b
+    arrows:
+      - side: mat
+        label: Mataʻafa’s flight
+        via: [[-171.86, -13.79], [-171.96, -13.795], [-172.06, -13.83]]
+outcome:
+  title: A king kept by foreign warships
+  borders: "1894"
+  countries: [ws, de, us, gb]
+  view: {center: [-171.856, -13.831], size: [80, 33]}
+  land: false  # the map gives Samoa no owner before 1900
+  body:
+    - "Mataʻafa and some of his chiefs were sent to the Union Islands, today’s Tokelau, and then to Jaluit in the Marshall Islands. In 1894 the younger Tamasese led the district of Aʻana against Laupepa. British and German ships shelled the rebels’ forts in August, and an uneasy peace followed."
+    - "Nothing had been settled. Laupepa died in August 1898, and by then the powers had let Mataʻafa come home. War broke out between him and Laupepa’s son the next year, with American and British ships shelling the villages. At the end of it Germany and the United States divided Samoa. The Samoans who had died for one king or another were never counted."
+  facts:
+    - [Result, "The three powers’ choice, Malietoa Laupepa, stayed king; Mataʻafa was exiled"]
+    - [Land, "None changed hands; the islands were divided only after the next war, in 1899"]
+    - [Killed, "Samoans not known; 16 Germans at Fagaliʻi and about 145 sailors in the cyclone"]
+    - [Treaties, "General Act of Berlin, 14 June 1889"]
