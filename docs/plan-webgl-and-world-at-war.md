@@ -1806,7 +1806,7 @@ The town between the Rhône and the Saône from traders with Marseille about 550
 - **Known flaws:** the rivers have eleven states and jump from one to the next, so the ground of Perrache appears at once in 1826. The ground is today's at all times, with the hollows of the theatres before they were dug. The traboules and their yards are not drawn, but for the Cour des Voraces. Houses of the Middle Ages stand with gaps between them. Of the four aqueducts only the pieces above the ground are drawn, without the lead pipes of the siphons, and the one from the Monts d'Or not at all, because it ran in the ground.
 - **Shared code:** none changed but the lists where a city is added.
 - **Speed** on the build machine while the map turns over the middle, in a large sharp window: 60 frames a second in 150 (4.8 ms and 3.8 million triangles) and today (4.7 ms, 4.8 million), and 38 to 48 in moments when other builds used the same graphics card, which also slowed Paris. It has not been measured on a real phone.
-- **Size:** 16 MB on disk for all dates, with 224,000 houses and 187,000 trees in 256 tiles. Deriving took 456 seconds with many other builds beside it, more than the five minutes aimed at.
+- **Size:** 16 MB on disk for all dates, with 224,000 houses and 187,000 trees in 256 tiles. Deriving took 456 to 534 seconds with many other builds beside it, more than the five minutes aimed at.
 
 ## Not decided here
 

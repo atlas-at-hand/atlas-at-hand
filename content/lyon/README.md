@@ -1,6 +1,6 @@
 # Lyon
 
-The city of Lyon: `uv run atlas derive lyon` (5 to 8 minutes), after fetching `openstreetmap-rhone-alpes-2026`, `ign-bd-topo-lyon-2026`, `ign-rge-alti-lyon` and `ghs-built-s-r2023a`. OpenStreetMap gives today's streets, parks and rivers. IGN's BD TOPO gives today's houses with their heights and, for two in three, a year. IGN's RGE ALTI gives the bare ground.
+The city of Lyon: `uv run atlas derive lyon` (5 to 9 minutes), after fetching `openstreetmap-rhone-alpes-2026`, `ign-bd-topo-lyon-2026`, `ign-rge-alti-lyon` and `ghs-built-s-r2023a`. OpenStreetMap gives today's streets, parks and rivers. IGN's BD TOPO gives today's houses with their heights and, for two in three, a year. IGN's RGE ALTI gives the bare ground.
 
 `content/lyon/geography.yaml` has the oldest part of the town (`old_town`), the `zones` with the oldest year that a house of today can have there, the places before the medieval streets in `early`, the `districts` with the share of their lots built on in each year, what fires, sieges and works `destroyed`, the villages, the arms and islands of the two rivers through time, the walls, the aqueduct, the bridges with the houses on the old one over the Saône, the Roman streets and those of the 19th century that were `opened` through older blocks.
 
