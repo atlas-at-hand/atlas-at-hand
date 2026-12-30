@@ -1,0 +1,451 @@
+# The pogrom of 9 and 10 November 1938 in Berlin. Times are those of the witnesses where they gave one.
+id: november-pogrom-berlin-1938
+name: The November pogrom in Berlin
+kind: event
+city: berlin
+streets: true
+summary: >-
+  In the night of 9 November 1938 men of the Nazi party break the windows of Jewish shops all over Germany and set synagogues on fire. The party has ordered it
+  and calls it the anger of the people. This is how Jews in Berlin live through that night and the day after it, when the police come for the men and drive them
+  to the concentration camp of Sachsenhausen.
+start: 1938-11-09T18:00
+end: 1938-11-12T18:00
+view: {center: [13.3650, 52.5100], height: 11000, tilt: 40, heading: 0}
+sides:
+  - {id: jews, name: Jews of Berlin, ink: blue}
+  - {id: party, name: Men of the Nazi party, ink: brown}
+  - {id: police, name: Police and firemen, ink: olive}
+  - {id: others, name: Other Berliners, ink: slate}
+  - {id: fire, name: Fire, ink: orange}
+
+places:
+  - {name: Synagogue in Fasanenstraße, at: [13.32836, 52.50439], text: "Under three domes in a row, with room for about 2,000 people. The state forced it to close in 1936. Its place and size are measured on an aerial photograph of 1928, and its height is an estimate."}
+  - {name: Synagogue in Prinzregentenstraße, at: [13.33385, 52.48475], text: "A round hall for more than 2,000 people, opened in 1930. It is drawn from its architect’s plan, without the wings of its front building."}
+  - {name: New Synagogue, at: [13.39435, 52.52497], text: "In Oranienburger Straße. The largest synagogue of Germany, with a gilded dome and 3,000 seats."}
+  - {name: Police precinct 16, at: [13.40180, 52.52330], text: "At Hackescher Markt 1. The house is gone."}
+  - {name: Reich Representation of German Jews, at: [13.32900, 52.50590], text: "The office in Kantstraße of those who speak for the Jews of Germany. Its place in the street is an estimate."}
+  - {name: Office of the Centralverein, at: [13.31990, 52.49700], text: "The largest association of German Jews, which gives them legal help. It is at Emser Straße 42. Its place in the street is an estimate."}
+  - {name: Meinekestraße, at: [13.32905, 52.50100], text: "The house of the Zionist organisations, where Jews ask how to emigrate to Palestine."}
+  - {name: Israel’s department store, at: [13.40680, 52.51870], text: "Nathan Israel’s store in Königstraße, one of the oldest and largest of Berlin."}
+  - {name: Police headquarters, at: [13.41500, 52.51960], text: "The Polizeipräsidium at Alexanderplatz. The house is gone."}
+  - {name: Jewish boys’ school, at: [13.39930, 52.52500], text: "In Große Hamburger Straße."}
+  - {name: Sachsenhausen, at: [13.26360, 52.76580], text: "A concentration camp beside Oranienburg, 30 kilometres north of the city. The SS has run it since 1936."}
+
+units:
+  # The fires first, so that a click finds the people.
+  - id: fire-oranienburger
+    side: fire
+    name: Fire in the New Synagogue
+    type: fire
+    track:
+      - {t: 1938-11-10T00:10, at: [13.39430, 52.52490], frontage_m: 9, depth_m: 9, state: engaged, note: "It burns in the entrance rooms and in the hall for weddings."}
+      - {t: 1938-11-10T01:30, at: [13.39430, 52.52490], frontage_m: 9, depth_m: 9, state: gone, note: "The fire brigade puts it out."}
+  - id: fire-fasanen
+    side: fire
+    name: Fire in the synagogue in Fasanenstraße
+    type: fire
+    track:
+      - {t: 1938-11-10T03:40, at: [13.32845, 52.50438], frontage_m: 15, depth_m: 15, state: engaged, note: "The hour is an estimate. No report that was read gives it."}
+      - {t: 1938-11-10T05:00, at: [13.32836, 52.50439], frontage_m: 32, depth_m: 50, state: engaged}
+      - {t: 1938-11-10T08:30, at: [13.32836, 52.50439], frontage_m: 32, depth_m: 50, state: engaged, note: "Smoke comes from the windows and out of the dome."}
+      - {t: 1938-11-10T17:00, at: [13.32836, 52.50439], frontage_m: 32, depth_m: 50, state: destroyed, note: "Late in the day the ruin still smokes."}
+  - id: fire-prinz
+    side: fire
+    name: Fire in the synagogue in Prinzregentenstraße
+    type: fire
+    track:
+      - {t: 1938-11-10T04:30, at: [13.33392, 52.48475], frontage_m: 12, depth_m: 12, state: engaged, note: "Firemen put out this first fire. The hour is an estimate."}
+      - {t: 1938-11-10T05:30, at: [13.33392, 52.48475], frontage_m: 12, depth_m: 12, state: gone}
+      - {t: 1938-11-10T06:30, at: [13.33392, 52.48475], frontage_m: 20, depth_m: 20, state: engaged, note: "It has been set on fire a second time."}
+      - {t: 1938-11-10T08:00, at: [13.33392, 52.48475], frontage_m: 36, depth_m: 44, state: engaged}
+      - {t: 1938-11-10T15:00, at: [13.33392, 52.48475], frontage_m: 36, depth_m: 44, state: destroyed, note: "The hall is burnt out."}
+
+  - id: arsonists-oranienburger
+    side: party
+    name: SA men
+    type: crowd
+    strength: 15
+    track:
+      - {t: 1938-11-10T00:05, at: [13.39400, 52.52470], frontage_m: 14, depth_m: 5, facing: 37, state: engaged, note: "They have broken into the entrance and lay a fire. How many they are is an estimate."}
+      - {t: 1938-11-10T00:35, at: [13.39400, 52.52470], frontage_m: 14, depth_m: 5, facing: 37, state: routed, note: "Policemen with a drawn pistol drive them off."}
+      - {t: 1938-11-10T00:42, at: [13.39175, 52.52535], frontage_m: 14, depth_m: 5, state: gone}
+  - id: precinct
+    side: police
+    name: Policemen of precinct 16
+    type: crowd
+    strength: 10
+    commander: bellgardt
+    track:
+      - {t: 1938-11-10T00:20, at: [13.40175, 52.52350], frontage_m: 8, depth_m: 4, note: "News comes that men are laying a fire in the synagogue. Whoever is free leaves the office."}
+      - {t: 1938-11-10T00:32, at: [13.39450, 52.52450], frontage_m: 10, depth_m: 4, facing: 300, state: engaged, note: "They force the SA men to go, and send for the fire brigade."}
+      - {t: 1938-11-10T01:30, at: [13.39450, 52.52450], frontage_m: 10, depth_m: 4, facing: 37, state: formed}
+      - {t: 1938-11-10T01:50, at: [13.40175, 52.52350], frontage_m: 8, depth_m: 4, state: gone}
+  - id: wreckers
+    side: party
+    name: Men in plain clothes
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1938-11-10T03:00, at: [13.32620, 52.50264], facing: 70, frontage_m: 24, depth_m: 40, state: engaged, note: "They break the windows of a Jewish shop under the flat of a businessman, who wakes up.", told: ["At the stroke of 3 (a businessman from the Kurfürstendamm)", "03:00"]}
+      - {t: 1938-11-10T03:25, at: [13.32840, 52.50317], facing: 70, frontage_m: 24, depth_m: 60, state: engaged, note: "One group turns into Fasanenstraße, towards the synagogue."}
+      - {t: 1938-11-10T04:00, at: [13.33292, 52.50414], facing: 70, frontage_m: 24, depth_m: 60, state: engaged, note: "The businessman sees two men get out of a small car, smash what glass is left, and drive to the next house.", told: ["An hour later (the businessman)", "04:00"]}
+      - {t: 1938-11-10T06:00, at: [13.33807, 52.50352], facing: 110, frontage_m: 14, depth_m: 60, state: engaged, note: "A third gang finishes the work of the first two.", told: ["About 6 o’clock (the businessman)", "05:50", "06:10"]}
+      - {t: 1938-11-10T06:40, at: [13.33949, 52.50296], facing: 110, frontage_m: 14, depth_m: 60, state: gone}
+  - id: arsonists-fasanen
+    side: party
+    name: Men who lay the fire
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1938-11-10T03:28, at: [13.32805, 52.50328], frontage_m: 5, depth_m: 14, state: moving}
+      - {t: 1938-11-10T03:33, at: [13.32778, 52.50440], frontage_m: 18, depth_m: 6, facing: 95, state: engaged, note: "They break into the synagogue and set it on fire."}
+      - {t: 1938-11-10T06:30, at: [13.32778, 52.50440], frontage_m: 18, depth_m: 6, facing: 275, state: formed, note: "SA men keep the firemen from laying out their hoses, writes a man who saw it."}
+      - {t: 1938-11-10T06:45, at: [13.32778, 52.50440], frontage_m: 18, depth_m: 6, state: gone}
+  - id: firemen
+    side: police
+    name: Firemen
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1938-11-10T04:20, at: [13.32772, 52.50395], frontage_m: 8, depth_m: 40, facing: 5, note: "People passing by have called them. They may not put out the fire."}
+      - {t: 1938-11-10T09:00, at: [13.32772, 52.50395], frontage_m: 8, depth_m: 40, facing: 5, note: "Fire engines fill the street. They protect the houses beside the synagogue."}
+      - {t: 1938-11-10T17:30, at: [13.32772, 52.50395], frontage_m: 8, depth_m: 40, facing: 5, state: gone}
+  - id: looters
+    side: party
+    name: Bands in the shops
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1938-11-10T11:00, at: [13.33060, 52.50372], frontage_m: 24, depth_m: 50, facing: 75, state: engaged, note: "They climb through the broken windows and wreck what is inside."}
+      - {t: 1938-11-10T16:00, at: [13.32342, 52.50222], frontage_m: 24, depth_m: 50, facing: 255, state: engaged, note: "They go on for hours after Goebbels has called on the people to stop."}
+      - {t: 1938-11-10T19:00, at: [13.32342, 52.50222], frontage_m: 24, depth_m: 50, state: gone}
+  - id: onlookers
+    side: others
+    name: Onlookers
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1938-11-10T09:00, at: [13.32835, 52.50322], frontage_m: 40, depth_m: 12, facing: 345, note: "Some jeer. Some shake their heads, and say it only under their breath."}
+      - {t: 1938-11-10T17:00, at: [13.32835, 52.50322], frontage_m: 40, depth_m: 12, facing: 345, state: gone}
+  - id: taxi
+    side: police
+    name: Taxi
+    type: baggage
+    named: false
+    strength: 4
+    track:
+      - {t: 1938-11-10T16:00, at: [13.32000, 52.49560], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1938-11-10T16:20, at: [13.40660, 52.51830], frontage_m: 3, depth_m: 5, state: moving, note: "In Königstraße people crowd before Israel’s department store. All its great windows are broken."}
+      - {t: 1938-11-10T16:27, at: [13.41480, 52.51900], frontage_m: 3, depth_m: 5, state: gone}
+  - id: prisoners
+    side: jews
+    name: Arrested men
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1938-11-10T15:30, at: [13.41471, 52.51953], frontage_m: 25, depth_m: 12, state: captured, note: "In the yard of the police headquarters. Every minute more men are brought in."}
+      - {t: 1938-11-10T17:25, at: [13.41471, 52.51953], frontage_m: 25, depth_m: 12, state: captured, note: "They must jump on to the lorries in groups of thirty."}
+      - {t: 1938-11-10T17:30, at: [13.41471, 52.51953], frontage_m: 25, depth_m: 12, state: gone}
+  - id: lorries
+    side: police
+    name: Lorries to Sachsenhausen
+    type: baggage
+    track:
+      - {t: 1938-11-10T17:30, at: [13.41480, 52.51900], frontage_m: 5, depth_m: 45, state: moving, note: "Covers hide the men on the lorries."}
+      - {t: 1938-11-10T17:50, at: [13.38880, 52.53160], frontage_m: 5, depth_m: 45, state: moving, note: "In the streets round Stettiner Bahnhof people look and are silent."}
+      - {t: 1938-11-10T18:50, at: [13.24500, 52.75500], frontage_m: 5, depth_m: 45, state: moving, note: "Oranienburg."}
+      - {t: 1938-11-10T19:00, at: [13.26000, 52.76500], frontage_m: 5, depth_m: 45, note: "At the gate of the camp SS men drag the prisoners down and beat them. It is dark, and arc lamps shine on them.", told: ["about 7 p.m. (Hans Reichmann)", "18:45", "19:15"]}
+      - {t: 1938-11-10T20:00, at: [13.26000, 52.76500], frontage_m: 5, depth_m: 45, state: gone}
+  - id: detectives-car
+    side: police
+    name: Car of the detectives
+    type: baggage
+    named: false
+    strength: 3
+    track:
+      - {t: 1938-11-10T21:40, at: [13.33255, 52.49711], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1938-11-10T22:05, at: [13.41480, 52.51900], frontage_m: 3, depth_m: 5}
+      - {t: 1938-11-10T22:10, at: [13.41480, 52.51900], frontage_m: 3, depth_m: 5, state: gone}
+  - id: women
+    side: jews
+    name: Wives and mothers
+    type: crowd
+    strength: 60
+    track:
+      - {t: 1938-11-11T09:00, at: [13.41405, 52.52045], frontage_m: 24, depth_m: 6, facing: 140, note: "They ask where their men are. The police let nobody in. How many stand here is an estimate."}
+      - {t: 1938-11-11T14:00, at: [13.41405, 52.52045], frontage_m: 24, depth_m: 6, facing: 140, state: gone}
+
+people:
+  - id: reichmann
+    name: Hans Reichmann
+    role: Lawyer of the Centralverein, 38
+    side: jews
+    track:
+      - {t: 1938-11-09T18:00, at: [13.32900, 52.50590], indoors: true, note: "He helps to write a telegram to Hitler. It says that German Jews abhor the murder in Paris."}
+      - {t: 1938-11-09T19:30, at: [13.32900, 52.50590]}
+      - {t: 1938-11-09T19:55, at: [13.32030, 52.49430], indoors: true, note: "He tells a friend that he expects to be arrested the next day."}
+      - {t: 1938-11-10T08:20, at: [13.32032, 52.49445], note: "He puts on his oldest suit and strong shoes, and an old coat. Then the telephone rings. “The synagogues are burning.”"}
+      - {t: 1938-11-10T08:35, at: [13.31990, 52.49700], indoors: true, note: "In the office he sends most of the staff home."}
+      - {t: 1938-11-10T13:30, at: [13.31990, 52.49700], indoors: true, note: "Six men of the Gestapo push open his door and close the office.", told: ["towards 1.30", "13:25", "13:35"]}
+      - {t: 1938-11-10T13:55, at: [13.31999, 52.49699]}
+      - {t: 1938-11-10T14:20, at: [13.32797, 52.50350], note: "He passes the smoking synagogue. The firemen seem in no hurry."}
+      - {t: 1938-11-10T14:28, at: [13.32900, 52.50570], note: "The Gestapo has closed the office in Kantstraße too. Its staff stand in the street."}
+      - {t: 1938-11-10T14:50, at: [13.32900, 52.50570]}
+      - {t: 1938-11-10T15:15, at: [13.32030, 52.49430], indoors: true, note: "At home. There is still no word of his wife Eva, whom the Gestapo summoned for eight in the morning."}
+      - {t: 1938-11-10T15:35, at: [13.32032, 52.49445], note: "Two detectives take him away. He asks to bring some handkerchiefs."}
+      - {t: 1938-11-10T16:00, with: taxi}
+      - {t: 1938-11-10T16:28, at: [13.41471, 52.51953], note: "He stands with about a hundred men in the half dark yard.", told: ["it may be 4.30", "16:20", "16:40"]}
+      - {t: 1938-11-10T17:30, with: lorries}
+      - {t: 1938-11-10T19:40, at: [13.26360, 52.76580], note: "A prisoner who writes down the new men asks him, “What is your name, comrade?”"}
+    events:
+      - {t: 1938-11-10T15:36, kind: captured, text: "Arrested at home. A quarter of an hour before, the Gestapo had given his name to the police once more."}
+      - {t: 1938-11-10T22:00, kind: leaves}
+    later: "He was let go in December and emigrated to London, where he wrote down in 1939 what he had seen. His colleagues Cora Berliner and Arthur Lilienthal stayed, and were deported and murdered in 1942."
+  - id: kruetzfeld
+    name: Wilhelm Krützfeld
+    role: Head of police precinct 16
+    side: police
+    track:
+      - {t: 1938-11-10T00:55, at: [13.39480, 52.52440], note: "By one account his office has rung him up at home, and he comes to the synagogue. By an older one he led his men there himself."}
+      - {t: 1938-11-10T01:30, at: [13.39480, 52.52440]}
+      - {t: 1938-11-10T01:48, at: [13.40180, 52.52330], indoors: true}
+    events:
+      - {t: 1938-11-10T02:30, kind: leaves}
+    later: "The next day the police president, Count Helldorff, rebuked him. He kept his post, and later asked to be retired. He died in 1953. A plaque at the synagogue honours him."
+  - id: bellgardt
+    name: Otto Bellgardt
+    role: Officer on duty at precinct 16
+    side: police
+    track:
+      - {t: 1938-11-10T00:20, with: precinct}
+      - {t: 1938-11-10T01:49, at: [13.40180, 52.52330], indoors: true}
+    events:
+      - {t: 1938-11-10T02:30, kind: leaves}
+    later: "He died in Berlin in 1945. Former neighbours remembered him as the policeman who helped them."
+  - id: andreas-friedrich
+    name: Ruth Andreas-Friedrich
+    role: Journalist, 37
+    side: others
+    track:
+      - {t: 1938-11-10T06:55, at: [13.34320, 52.45260], indoors: true, note: "A Jewish lawyer stands at her door in a torn coat. “We are hunted like hares.”", told: ["at seven in the morning", "06:45", "07:10"]}
+      - {t: 1938-11-10T08:30, at: [13.34320, 52.45260], indoors: true}
+    events:
+      - {t: 1938-11-10T08:30, kind: leaves}
+    later: "With Leo Borchard and other friends she hid Jews through the war and found papers and food for them. The atlas meets her again in the story of the battle of Berlin."
+  - id: hertha
+    name: Hertha Nathorff
+    role: Doctor who may no longer practise
+    side: jews
+    track:
+      - {t: 1938-11-10T07:40, at: [13.33270, 52.49700], indoors: true, note: "The maid says that the windows of the furrier next door are broken."}
+      - {t: 1938-11-10T07:55, at: [13.33262, 52.49708]}
+      - {t: 1938-11-10T08:15, at: [13.33125, 52.49050], note: "She walks over broken glass in Kaiserallee. A well dressed lady says that it serves the Jews right."}
+      - {t: 1938-11-10T08:40, at: [13.33270, 52.49700], indoors: true, note: "The telephone does not stop. Many people have had heart attacks, and call for her husband."}
+      - {t: 1938-11-10T13:20, at: [13.33270, 52.49700], indoors: true, note: "Their son comes home from school. “The synagogue in Prinzregentenstraße is burning.”"}
+      - {t: 1938-11-10T17:30, at: [13.33270, 52.49700], indoors: true, note: "Her sister’s husband has been taken away. She goes out to beg her own not to come home."}
+      - {t: 1938-11-10T21:00, at: [13.33270, 52.49700], indoors: true, note: "She is back with her son. She sits by the radio and waits.", told: ["9 in the evening", "21:00"]}
+      - {t: 1938-11-10T21:30, at: [13.33270, 52.49700], indoors: true, note: "Two detectives ring. One holds a revolver to her face and asks where she has hidden her husband.", told: ["half past nine in the evening", "21:30"]}
+      - {t: 1938-11-11T03:00, at: [13.33270, 52.49700], indoors: true, note: "She sits up in her clothes and hears her child breathe in the next room.", told: ["It is almost 3 o’clock", "02:50", "03:00"]}
+      - {t: 1938-11-11T08:50, at: [13.33270, 52.49700], indoors: true}
+      - {t: 1938-11-11T10:00, at: [13.41400, 52.52040], note: "At the gate an official says, “Go home. You will hear in writing.”"}
+      - {t: 1938-11-11T10:30, at: [13.41400, 52.52040]}
+    events:
+      - {t: 1938-11-10T17:35, kind: leaves}
+      - {t: 1938-11-11T03:10, kind: leaves}
+      - {t: 1938-11-11T10:31, kind: leaves}
+    later: "They sent their son to England in March 1939 and followed him in the spring. From 1940 she lived in New York, where she never worked as a doctor again."
+  - id: erich
+    name: Erich Nathorff
+    role: Doctor, her husband
+    side: jews
+    track:
+      - {t: 1938-11-10T21:28, at: [13.33240, 52.49618], note: "He comes home from his patients. The evening papers have said that the action is over."}
+      - {t: 1938-11-10T21:33, at: [13.33262, 52.49708]}
+      - {t: 1938-11-10T21:40, with: detectives-car}
+      - {t: 1938-11-10T22:06, at: [13.41500, 52.51960], indoors: true}
+    events:
+      - {t: 1938-11-10T21:34, kind: captured, text: "He unlocks the door while the detectives are on their way out, and they take him as he stands."}
+      - {t: 1938-11-10T23:30, kind: leaves}
+    later: "He came home on 16 December, his head and beard shaved. In the spring of 1939 he and his wife left Germany."
+  - id: davidsohn
+    name: Magnus Davidsohn
+    role: Cantor of the synagogue in Fasanenstraße, 61
+    side: jews
+    track:
+      - {t: 1938-11-10T08:50, at: [13.32775, 52.50455], note: "He has sung here since the synagogue opened in 1912. Now he bows before it and says Kaddish, the prayer of those who mourn."}
+      - {t: 1938-11-10T09:20, at: [13.32775, 52.50455]}
+    events:
+      - {t: 1938-11-10T09:21, kind: leaves}
+    later: "He fled to Britain with his wife Henriette in the summer of 1939, and sang again in a synagogue of refugees in London. He died in 1958."
+  - id: hirschberg
+    name: Hans Hirschberg
+    role: Schoolboy, a tailor’s son
+    side: jews
+    track:
+      - {t: 1938-11-10T07:40, at: [13.40070, 52.52370], note: "He leaves home in Oranienburger Straße for school."}
+      - {t: 1938-11-10T07:50, at: [13.39930, 52.52490], indoors: true, note: "Boys who come by the city railway have seen the synagogue in Fasanenstraße burn. The school closes for the day."}
+      - {t: 1938-11-10T09:20, at: [13.39930, 52.52490]}
+      - {t: 1938-11-10T09:30, at: [13.40070, 52.52370], indoors: true}
+      - {t: 1938-11-10T20:00, at: [13.40070, 52.52370], indoors: true, note: "The telephone rings. The head of the police precinct tells his father to go on a journey."}
+      - {t: 1938-11-11T03:50, at: [13.40070, 52.52370]}
+      - {t: 1938-11-11T04:00, at: [13.40230, 52.52260], note: "He and his father Siegmund get on the city railway. They change from line to line until late in the evening, so that nobody finds them at home."}
+    events:
+      - {t: 1938-11-11T04:10, kind: leaves}
+    later: "The parents emigrated to Shanghai, and Hans to Palestine. After the war his father came back and asked for the policeman who had warned them."
+
+moments:
+  - t: 1938-11-09T18:00
+    title: A telegram to Hitler
+    city_year: 1937
+    view: {center: [13.3288, 52.5054], height: 900, tilt: 52, heading: 15}
+    body:
+      - "On the evening of 9 November 1938 a few men and women sit in an office in Kantstraße. They speak for the Jews of Germany, and they are afraid of the night."
+      - "Two weeks ago Germany drove more than 12,000 Polish Jews over the border. A family from Hanover was among them. On 7 November their son Herschel Grynszpan, 17 years old, shot a German diplomat in Paris, Ernst vom Rath. He died this afternoon. Jews have already been attacked in several towns."
+      - "The lawyer Hans Reichmann helps to write a telegram to Hitler. It says that German Jews abhor the murder as everybody does. None of them expects much of it."
+    doubt: "Reichmann wrote all this down in London the next year."
+  - t: 1938-11-09T23:30
+    title: The order
+    view: {center: [13.3650, 52.5100], height: 11000, tilt: 40, heading: 0}
+    body:
+      - "The leaders of the Nazi party are in Munich for a feast. There the minister of propaganda, Joseph Goebbels, has told them with Hitler’s knowledge that the party is not to stop attacks on Jews. They understand, and go to the telephones."
+      - "Goebbels orders by name that the synagogue in Fasanenstraße be smashed, and notes it in his diary. The police all over Germany are told not to hinder the “demonstrations”, and firemen to protect only the houses next to a synagogue."
+    doubt: "How much Hitler ordered himself has been argued over for long. Goebbels’s diary shows that he knew and agreed."
+  - t: 1938-11-10T00:20
+    title: Precinct 16
+    view: {center: [13.3965, 52.5243], height: 650, tilt: 55, heading: 20}
+    body:
+      - "SA men have broken into the New Synagogue in Oranienburger Straße and laid a fire. Somebody runs to the police at Hackescher Markt. Policemen come from there with a drawn pistol and drive the men off. They send for the fire brigade, and it comes and puts the fire out."
+      - "The synagogue is damaged inside, but it stands. In the spring there will be services in it again."
+    doubt: "Who stopped the fire? In the 1980s the writer Heinz Knobloch found that Wilhelm Krützfeld had headed the precinct, and made him known as the man who saved the synagogue. In 1993 Regina Scheer named his officer on duty, Otto Bellgardt, whom three former neighbours remembered. Krützfeld then stood by his men. It is only said, not shown, that somebody held up the law that protects the building. The hour is that of a later retelling, “shortly after midnight”. Other reports have the attacks in Berlin begin at three or four."
+  - t: 1938-11-10T03:00
+    title: Glass
+    view: {center: [13.3295, 52.5030], height: 750, tilt: 52, heading: 60}
+    body:
+      - "“At the stroke of 3, I was suddenly awakened,” says a businessman who lives near the Kurfürstendamm. The windows of the Jewish shop in his house are being smashed. An hour later two men in ordinary clothes get out of a small car and break what is left. At about six a third gang comes."
+      - "They need not look for the shops. Since the summer every Jewish shop in Berlin has had to show its owner’s name in white letters. Hans Reichmann calls these signs the guide to the pogrom."
+      - "At the barber’s the next day the businessman hears a man say that they had been drinking until three, “’cos we had to be there in time”."
+    doubt: "The report does not name the businessman, to protect him. It was printed in Amsterdam in 1939 by the office that later became the Wiener Library. The Jewish Telegraphic Agency wrote that the attacks in Berlin began at four."
+  - t: 1938-11-10T04:20
+    title: The firemen may not put it out
+    view: {center: [13.3283, 52.5042], height: 330, tilt: 58, heading: 40}
+    body:
+      - "Men have broken into the synagogue in Fasanenstraße and set it on fire. People passing by call the fire brigade, and it comes."
+      - "“The firemen were not allowed to put it out, and the police were not allowed to drive off the mob,” writes a man from the district. SA men keep them from laying out their hoses. The police turn their backs. The firemen wet the houses next door."
+    doubt: "Goebbels denied it to the foreign press on 11 November. The hours of this fire are estimates, and so is the spread of the flames."
+  - t: 1938-11-10T06:55
+    title: “Like hares”
+    view: {center: [13.3432, 52.4530], height: 500, tilt: 50, heading: 0}
+    body:
+      - "At seven in the morning the bell rings at the flat of the journalist Ruth Andreas-Friedrich in Steglitz. Before her stands a Jewish lawyer she knows, beaten, his coat torn. “We are hunted like hares,” he says."
+      - "And the police? “The police look on.” She takes him in. In the years to come she and her friends will hide many."
+    doubt: "She changed names in her diary to protect people. It came out in 1947."
+  - t: 1938-11-10T07:55
+    title: Most walk by in silence
+    view: {center: [13.3328, 52.4905], height: 1500, tilt: 48, heading: 0}
+    body:
+      - "Hertha Nathorff is a doctor. Since September she may no longer practise, because she is a Jew. On her way along Kaiserallee she steps over glass and still does not see what has happened. Then a well dressed lady says to her husband that it serves the damned Jews right, “revenge is sweet”."
+      - "Now she looks round her. “Glass, glass, wrecked shops.” She hears a few people grumble at it. Most go by “shy and silent”."
+      - "South of her the synagogue in Prinzregentenstraße burns. Firemen had put out a first fire there. Then it was lit again."
+    doubt: "Most of her diary was lost on the way to America. She wrote it down again in New York in 1940, from notes and from memory."
+  - t: 1938-11-10T08:50
+    title: Kaddish
+    city_year: 1938
+    view: {center: [13.3282, 52.5043], height: 280, tilt: 58, heading: 60}
+    body:
+      - "Magnus Davidsohn has been the cantor in Fasanenstraße since the synagogue opened in 1912. In the morning he stands before the smoking building, bows, and says the prayer for the dead."
+      - "Heinemann Stern, the head of a Jewish school, sees thick smoke come out of the windows and the dome. The street is full of fire engines, “but they did not work”."
+      - "In Meinekestraße, three streets away, the offices are wrecked where Jews ask how to get to Palestine. Benno Cohn walks over the furniture and murmurs, “This should be photographed.”"
+    doubt: "The 3D city shows the burnt walls without their domes. How much of the domes fell that night is not known here. Bombs broke the ruin further in 1943."
+  - t: 1938-11-10T09:20
+    title: No school today
+    view: {center: [13.4000, 52.5243], height: 550, tilt: 52, heading: 0}
+    body:
+      - "Hans Hirschberg’s school in Große Hamburger Straße is untouched, but it sends the boys home. Those who came by the city railway have seen the fire from the train."
+      - "His father Siegmund makes ladies’ coats in Oranienburger Straße. Two weeks ago a customer turned out to be the head of the police precinct. He promised to ring if there were lists of people to be arrested. This evening he rings. For days father and son ride on the city railway from before dawn until nine or ten at night."
+    doubt: "Hirschberg told this many years later, and no longer knew the policeman’s name."
+  - t: 1938-11-10T13:30
+    title: The office is closed
+    view: {center: [13.3225, 52.5005], height: 1500, tilt: 48, heading: 20}
+    body:
+      - "All morning people have rung Hans Reichmann. The synagogue in Essen burns, and the one in Freiburg. In Stettin and Munich the men are being arrested. In Polzin a man he knew well has been shot in his house."
+      - "At half past one the Gestapo comes and shuts the office. To his surprise they let him go. He walks past the synagogue to Kantstraße, where the other office has been closed too."
+      - "He cannot tell what the people round him feel. “Between us and them stands a wall.”"
+  - t: 1938-11-10T15:00
+    title: An afternoon in the shops
+    view: {center: [13.3285, 52.5030], height: 700, tilt: 52, heading: 70}
+    body:
+      - "In broad daylight bands climb through the broken windows and wreck what is inside. In some streets people carry off the goods. The police stroll by."
+      - "“Mob law ruled in Berlin throughout the afternoon and evening,” writes Hugh Greene of the Daily Telegraph. He sees well dressed women clap their hands. A doctor from Scandinavia sees a Jew beaten in Fasanenstraße. He finds many workers shocked, but they say so only in secret."
+      - "Goebbels now calls on the people to stop. The answer to the Jews, he says, will be given by law."
+    doubt: "Reports to the exiled Social Democrats said that most Germans condemned the pogrom. Others saw crowds that jeered. Nobody could ask people openly what they thought."
+  - t: 1938-11-10T15:35
+    title: A name on a slip of paper
+    view: {center: [13.3203, 52.4950], height: 600, tilt: 52, heading: 0}
+    body:
+      - "Two detectives stand at Hans Reichmann’s door. The older one stammers something about questions. Reichmann says that he knows where he is going, and packs handkerchiefs."
+      - "In the street the glass is being swept up. “I can do nothing about it,” says the policeman, and shows him the slip with his name. He lets him buy chocolate and write a few lines for his wife. She has been held at the Gestapo since the morning, with the other editors of the Jewish newspapers."
+      - "They take a taxi, so as not to be noticed."
+  - t: 1938-11-10T16:28
+    title: In the yard
+    view: {center: [13.4143, 52.5195], height: 500, tilt: 55, heading: 30}
+    body:
+      - "About a hundred men stand in the yard of the police headquarters at Alexanderplatz, and more come every minute. They are lawyers, merchants and doctors. Many have fought for Germany in the world war. At the windows above young officials grin."
+      - "One man cannot bear it and screams that he has done nothing. The others are silent. Then lorries drive in, and the men climb on, thirty to each."
+    facts: [["Arrested in Berlin by 11 November", "about 3,000 (Jewish Telegraphic Agency)"], ["Arrested in Germany and Austria", "about 30,000"]]
+  - t: 1938-11-10T17:30
+    title: “And is silent”
+    view: {center: [13.3370, 52.6400], height: 48000, tilt: 25, heading: 0}
+    body:
+      - "The lorries drive north in the dusk. At Stettiner Bahnhof, in a district of workers, people can see the men through the open back. “The people of Berlin look after us and are silent,” Reichmann writes."
+      - "At about seven they pass the gate of Sachsenhausen. SS men wait in a half circle and beat the prisoners as they jump down. A banker breaks his leg. A prisoner whispers to the new men that they must stay together, and that the others will help them."
+    facts: [["Taken to Sachsenhausen", "about 6,000 (estimate of historians)"], ["Older estimates", "more than 10,000"], ["Of these dead in the camp", "80 to 90"]]
+    doubt: "The road the lorries took is an estimate. Only Stettiner Bahnhof and Oranienburg are named."
+  - t: 1938-11-10T21:28
+    title: The doctor comes home
+    view: {center: [13.3326, 52.4970], height: 420, tilt: 55, heading: 0}
+    body:
+      - "All day Erich Nathorff has gone to people whose hearts failed when their men were taken. His wife has begged him to sleep at a friend’s house. But the papers say that it is over, and he wants to go home."
+      - "At half past nine two detectives search the flat. They are about to leave when his key turns in the lock."
+      - "She runs after them into the street. “Ask for him tomorrow at Alexanderplatz.” The porter holds her by the arm. Had he known, he says, he would have hidden the good doctor under the coal."
+  - t: 1938-11-11T09:30
+    title: The women ask
+    view: {center: [13.4143, 52.5201], height: 380, tilt: 55, heading: 150}
+    body:
+      - "In the morning women stand before the police headquarters. Hertha Nathorff has bought bananas for her husband. Nobody is let in. “Your husband is no longer with us.”"
+      - "In these weeks it is the wives who go from office to office. A man is let go if he can show that he will leave the country. The next day Hertha Nathorff queues for hours in the rain before the American consulate."
+      - "“I can bear it no longer,” another woman writes from Berlin to friends abroad. “Help me! No matter which country.”"
+  - t: 1938-11-12T12:00
+    title: The bill
+    view: {center: [13.3650, 52.5100], height: 9000, tilt: 45, heading: 0}
+    body:
+      - "On 12 November Hermann Göring calls the ministers together. The Jews must pay a billion marks for the murder in Paris, and for the damage to their own shops. From the new year they may no longer run one."
+      - "Of Berlin’s twelve large synagogues nine have been set on fire. Hundreds of Jews in Germany are dead. Some were murdered. Others died in the camps, or took their own lives, and nobody in Berlin was allowed to count them."
+      - "Whoever can now leaves. For most of those who cannot find a country that takes them, the trains to the ghettos and death camps will begin in October 1941."
+    facts:
+      - ["Dead, counted by the police on 11 November", "36 in all Germany"]
+      - ["Murdered, by the party’s own court", "91"]
+      - ["Murdered or driven to suicide", "about 400 (Jewish Museum Berlin)"]
+      - ["With those who died in the camps", "1,300 to 1,500 (Konrad Adenauer Foundation)"]
+      - ["Synagogues destroyed in Germany and Austria", "more than 1,400"]
+    doubt: "No number was found for the dead of Berlin alone. Others count fourteen synagogues in the city, eleven of them burnt down and three badly damaged."
+
+notes:
+  - "The voices come first from Jews who wrote soon afterwards. Hans Reichmann wrote in London in 1939, Hertha Nathorff in New York in 1940, and the office in Amsterdam printed its reports in 1939. What was said in German is translated here."
+  - "The ways through the streets are estimates, and so are the sizes of the crowds and the outlines of the fires."
+  - "A famous picture shows the New Synagogue in flames. It is not from 1938. It was made or much retouched later, after bombs had burnt the building in 1943."
+sources:
+  - {title: "Hans Reichmann, Deutscher Bürger und verfolgter Jude, written 1939, ed. Michael Wildt 1998 (open access)", url: "https://doi.org/10.1515/9783486707830"}
+  - {title: "Das Tagebuch der Hertha Nathorff, ed. Wolfgang Benz 1987 (Institut für Zeitgeschichte, open access)", url: "https://open.ifz-muenchen.de"}
+  - {title: "Jewish Central Information Office, The German Pogrom, November 1938, Amsterdam 1939", url: "https://www.bjpa.org/content/upload/bjpa/the_/THE%20GERMAN%20POGROM%20NOVEMBER%201938-AMSTERDAM%201939.pdf"}
+  - {title: "Jewish Telegraphic Agency, 25,000 Jews Under Arrest, 13 November 1938", url: "https://www.jta.org/archive/25000-jews-under-arrest-in-wake-of-worst-pogrom-in-modern-german-history-4-dead"}
+  - {title: "Heinz Knobloch, Der beherzte Revolutionär, taz, 8 March 1989", url: "https://taz.de/Der-beherzte-Revolutionaer/!1819721/"}
+  - {title: "Lutz Herden, 1938: Der Mann von Revier 16, der Freitag", url: "https://www.freitag.de/autoren/lutz-herden/1938-der-mann-von-revier-16"}
+  - {title: "Wilhelm Krützfeld, German Wikipedia (Regina Scheer’s findings on Otto Bellgardt)", url: "https://de.wikipedia.org/wiki/Wilhelm_Krützfeld"}
+  - {title: "Synagoge Fasanenstraße, with a report from 250 Jahre Charlottenburg, 1955 (berlin.de)", url: "https://www.berlin.de/ba-charlottenburg-wilmersdorf/ueber-den-bezirk/bauwerke/gebaeude-und-anlagen/religionshaeuser/artikel.111001.php"}
+  - {title: "Testimony of Franz Meier (Yad Vashem)", url: "https://wwv.yadvashem.org/odot_pdf/Microsoft%20Word%20-%203268.pdf"}
+  - {title: "Heldentenor mit Allüren, on Magnus Davidsohn, Jüdische Allgemeine", url: "https://www.juedische-allgemeine.de/kultur/heldentenor-mit-allueren/"}
+  - {title: "9 November 1938 (Jewish Museum Berlin)", url: "https://www.jmberlin.de/en/topic-9-november-1938"}
+  - {title: "Aktionsjuden, German Wikipedia", url: "https://de.wikipedia.org/wiki/Aktionsjuden"}
+  - {title: "Novemberpogrome 1938, German Wikipedia", url: "https://de.wikipedia.org/wiki/Novemberpogrome_1938"}
+  - {title: "Kristallnacht, Wikipedia (Hugh Greene’s report)", url: "https://en.wikipedia.org/wiki/Kristallnacht"}
+  - {title: "Aerial photographs of Berlin, 1928, 1:4,000 (State of Berlin)", url: "https://gdi.berlin.de/services/wms/luftbild_1928_04?request=GetCapabilities&service=WMS"}
