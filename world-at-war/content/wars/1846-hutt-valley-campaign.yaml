@@ -2,7 +2,7 @@ id: hutt-valley-campaign
 name: Hutt Valley campaign
 start: "1846-03-03"
 end: "1846-08"
-tier: C
+tier: B
 summary: "A campaign of the New Zealand Wars in the Hutt Valley and the hills north of Wellington in 1846. The New Zealand Company’s disputed purchase of 1839 had brought settlers onto land that Ngāti Toa, Ngāti Rangatahi and Ngāti Tama still occupied, and the Wairau affray of 1843 had left tensions high. Governor George Grey brought troops, declared martial law on 3 March 1846 and had the Māori cultivators driven out of the Hutt. On 16 May about 200 warriors of Ngāti Toa and Ngāti Hāua-te-rangi under Te Mamaku attacked the outpost at Boulcott’s Farm, killing six to eight soldiers. On 23 July Grey had the old Ngāti Toa leader Te Rauparaha seized in a dawn raid at Taupō (Plimmerton) and held without trial until 1848. Troops, militia and kūpapa under Te Rauparaha’s nephew Rāwiri Puaha then attacked Te Rangihaeata’s position at Horokiri (Battle Hill) in August; he withdrew north to Poroutawhao, and the fighting moved to Whanganui."
 countries: [nz, gb]
 sides:
@@ -20,6 +20,7 @@ sides:
     success: British and colonial success
 notes:
   - "The Waitangi Tribunal found in 2003 that the Port Nicholson deed of 1839 was invalid and that the Crown had breached the Treaty of Waitangi in the Wellington district. Casualty figures for Boulcott’s Farm differ between six and eight soldiers killed."
+  - "Māori accounts of the campaign in print include the life of Te Rauparaha by his son Tāmihana Te Rauparaha. James Cowan, whose history of 1922 the steps mostly follow, also asked veterans on both sides and their children. British officers counted their own dead with care and could only guess at the others’."
 sources:
   - title: Hutt Valley campaign (Wikipedia)
     url: https://en.wikipedia.org/wiki/Hutt_Valley_campaign
@@ -27,3 +28,130 @@ sources:
     url: https://en.wikipedia.org/wiki/Wairau_Affray
   - title: Te Rangihaeata (Wikipedia)
     url: https://en.wikipedia.org/wiki/Te_Rangihaeata
+  - title: "The New Zealand Wars, volume 1 (James Cowan, 1922, Internet Archive)"
+    url: https://archive.org/details/newzealandwarshi01cowa
+  - title: Battle of Battle Hill (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Battle_Hill
+  - title: Te Rauparaha (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Te_Rauparaha
+steps:
+  - title: Driven off the Hutt
+    date: "February – June 1846"
+    when: "1846-05-16"
+    borders: "1846-05-16"
+    countries: [nz, gb]
+    view: {center: [174.868, -41.195], size: [23, 29]}
+    body:
+      - "The settlers’ company said that it had bought the Hutt valley, Heretaunga, in 1839. Ngāti Tama and Ngāti Rangatahi, who farmed there, had not been paid or asked. Governor Grey told them to go and sent soldiers. The people of Maraenuku left on 25 February 1846. Soldiers and settlers plundered the village and burned it, and the chapel and the fences around the graves with it. Grey’s own law officer had told him that he had no right to drive them out by force."
+      - "Raids on farms followed, and a settler and his son were killed in April. At dawn on 16 May about 200 men led by Tōpine Te Mamaku, a chief from the upper Whanganui, attacked the army’s post at Boulcott’s Farm. Fifty soldiers held it, but eight people on the British side died. Two chiefs, Te Rauparaha and Te Puni, had warned that an attack was coming."
+    facts:
+      - [Boulcott’s Farm, "16 May 1846; about 200 attackers, 50 soldiers"]
+      - [Killed there, "Six soldiers at once, and two more people of their wounds; Māori losses not known, two seen dead"]
+    markers:
+      - kind: taken
+        side: cr
+        name: Maraenuku (approximate)
+        date: "25 – 27 February 1846"
+        text: "Village of Ngāti Rangatahi. Its people left under threat, and it was plundered and burned."
+        lonlat: [174.905, -41.21]
+        lp: l
+      - kind: battle
+        side: mt
+        name: Boulcott’s Farm
+        date: "16 May 1846"
+        text: "Te Mamaku’s men surprised the soldiers in the farm buildings at dawn and withdrew across the river."
+        lonlat: [174.926, -41.202]
+        lp: b
+      - kind: battle
+        side: cr
+        name: Taitā
+        date: "16 June 1846"
+        text: A patrol of soldiers and Te Āti Awa allies fought a short action near here.
+        lonlat: [174.96, -41.179]
+        lp: r
+      - kind: event
+        side: mt
+        name: Pāuatahanui
+        date: "1846"
+        text: "Te Rangihaeata’s pā at the head of the harbour. The raiders came over the hills from this side."
+        lonlat: [174.917, -41.103]
+        lp: t
+      - kind: event
+        side: cr
+        name: Wellington
+        date: "3 March 1846"
+        text: Governor Grey declared martial law for the district.
+        lonlat: [174.776, -41.287]
+        lp: b
+    arrows:
+      - side: cr
+        phase: 1
+        label: Troops, February
+        via: [[174.79, -41.27], [174.85, -41.235], [174.895, -41.214]]
+      - side: mt
+        phase: 2
+        label: Te Mamaku
+        via: [[174.925, -41.115], [174.955, -41.15], [174.94, -41.19]]
+  - title: The seizure of Te Rauparaha and the fight in the hills
+    date: "July – August 1846"
+    when: "1846-08-06"
+    borders: "1846-08-06"
+    countries: [nz, gb]
+    view: {center: [174.947, -41.038], size: [21, 22]}
+    body:
+      - "Grey held that the old chief Te Rauparaha of Ngāti Toa was helping the raiders in secret. Before dawn on 23 July about 200 soldiers and sailors took him from his bed at Taupō pā, at today’s Plimmerton. He was never charged. He spent some ten months on a warship and was then kept at Auckland. His nephew Te Rangihaeata, who opposed the settlers openly, came too late to free him."
+      - "When troops reached Pāuatahanui on 1 August, the pā was empty. Te Rangihaeata had dug in on a steep, wooded ridge above the Horokiri valley, now called Battle Hill. Soldiers, militia, police, Te Āti Awa and part of Ngāti Toa under Rāwiri Puaha attacked it on 6 August and could not get up. Three of them and at least nine Ngāti Toa were killed in the hills that week. After two days of mortar fire the soldiers went back. On 13 August the allies found the ridge empty."
+    facts:
+      - [Government force, "About 250 soldiers, militia and police, with 150 Te Āti Awa and 100 Ngāti Toa"]
+      - [Killed on the ridge, "3 on the British side and at least 9 Ngāti Toa"]
+    markers:
+      - kind: event
+        side: cr
+        name: Taupō pā (Plimmerton)
+        date: "23 July 1846"
+        text: "Te Rauparaha was seized here at night and carried off to the warship Calliope."
+        lonlat: [174.865, -41.082]
+        lp: l
+      - kind: taken
+        side: cr
+        name: Pāuatahanui
+        date: "1 August 1846"
+        text: "Te Rangihaeata’s pā, given up before the troops came. A church stands on the site."
+        lonlat: [174.917, -41.103]
+        lp: b
+      - kind: held
+        side: mt
+        name: Battle Hill
+        date: "6 – 13 August 1846"
+        text: "Te Rangihaeata held the ridge behind logs and rifle pits and then slipped away in the rain."
+        lonlat: [174.938, -41.052]
+        lp: r
+      - kind: event
+        side: cr
+        name: Paremata
+        date: "September 1846"
+        text: "Army post on the harbour. Te Whareaitu, a prisoner, was hanged here after a trial by officers."
+        lonlat: [174.866, -41.099]
+        lp: b
+    arrows:
+      - side: cr
+        label: Government force
+        phase: 1
+        via: [[174.875, -41.1], [174.905, -41.106], [174.932, -41.095], [174.936, -41.064]]
+      - side: mt
+        label: Te Rangihaeata
+        phase: 2
+        via: [[174.941, -41.043], [174.975, -41.015], [175.03, -40.97]]
+outcome:
+  title: The valley taken by settlers
+  borders: "1848-01"
+  countries: [nz, gb]
+  view: {center: [174.903, -41.129], size: [31, 50]}
+  land: false  # the iwi own no land on the map, which draws New Zealand as one colony
+  body:
+    - "Te Rangihaeata settled with about 100 people at Poroutāwhao, in swampy country to the north, and lived there until he died about 1855. Te Mamaku went home up the Whanganui, where fighting broke out in 1847. Te Whareaitu was hanged and five others were shipped to Tasmania as convicts. One of them, Te Umuroa, died there; the others were pardoned after two years."
+    - "Te Rauparaha came home in January 1848 and died the next year. In a poetic speech that his son wrote down, he said of his time on the ship: “In my mind I am abiding here as a chief.” In 2003 the Waitangi Tribunal found that the company’s deed of 1839 was not valid and that the Crown had broken the Treaty of Waitangi in the Wellington district."
+  facts:
+    - [Result, "British and colonial victory; the Hutt valley opened to settlers"]
+    - [Ngāti Rangatahi and Ngāti Tama lost, "Their villages and gardens in the Hutt valley"]
+    - [Punished, "One man hanged, five transported to Tasmania, Te Rauparaha held without charge until 1848"]
