@@ -101,6 +101,9 @@ Place place() {
 }
 `;
 
+/** Regions with shores of their own that show at once. */
+export const SHORES = 6;
+
 /**
  * Height above the sea level of the date: modern terrain plus the change since
  * present, as in pipeline/src/atlas/terrain.py. Terrain comes from the finest tile
@@ -132,20 +135,28 @@ float modern(vec2 uv, vec2 dx, vec2 dy) {
   return textureGrad(tiles, vec3(inside, float(found.x - 1u)), dx * scale, dy * scale).r;
 }
 
-// Shores of a region through time (atlas.derivations.shores) in the years around the date: metres to the nearest one, above 0
-// on land, and from 0 to 255 how far they count. The box is its corner in the north-west and its size. Without a size there is none.
-uniform sampler2D shoreBefore;
-uniform sampler2D shoreAfter;
-uniform vec4 shoreBox;
-uniform float shoreTurn;
+// Shores of regions through time (atlas.derivations.shores) in the years around the date: metres to the nearest one, above 0
+// on land, and from 0 to 255 how far they count (shoreImages.ts). For each region its box, as the corner in the north-west and
+// the size, the part of a layer that its images fill with the layers of the one before and the one after the date, and how far
+// the date lies between them. The boxes do not overlap.
+const int SHORES = ${SHORES};
+uniform sampler2DArray shores;
+uniform int shoreCount;
+uniform vec4 shoreBox[SHORES];
+uniform vec4 shorePart[SHORES];
+uniform float shoreTurn[SHORES];
 
 vec2 shoreAt(vec2 uv, vec2 dx, vec2 dy) {
-  if (shoreBox.z == 0.0) return vec2(0.0);
-  vec2 at = (vec2(fract(uv.x), uv.y) - shoreBox.xy) / shoreBox.zw;
-  if (at != clamp(at, 0.0, 1.0)) return vec2(0.0);
-  vec2 across = dx / shoreBox.zw, down = dy / shoreBox.zw;
-  vec2 found = mix(textureGrad(shoreBefore, at, across, down).rg, textureGrad(shoreAfter, at, across, down).rg, shoreTurn);
-  return vec2(found.x, found.y / 255.0);
+  for (int i = 0; i < shoreCount; i++) {
+    vec4 box = shoreBox[i], part = shorePart[i];
+    vec2 at = (vec2(fract(uv.x), uv.y) - box.xy) / box.zw;
+    if (at != clamp(at, 0.0, 1.0)) continue;
+    vec2 scale = part.xy / box.zw;
+    at *= part.xy;
+    vec2 found = mix(textureGrad(shores, vec3(at, part.z), dx * scale, dy * scale).rg, textureGrad(shores, vec3(at, part.w), dx * scale, dy * scale).rg, shoreTurn[i]);
+    return vec2(found.x, found.y / 255.0);
+  }
+  return vec2(0.0);
 }
 
 float elevation(vec2 uv, vec2 dx, vec2 dy) {
