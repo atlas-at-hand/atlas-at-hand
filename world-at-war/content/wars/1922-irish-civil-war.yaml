@@ -2,7 +2,7 @@ id: irish-civil-war
 name: Irish Civil War
 start: "1922-06-28"
 end: "1923-05-24"
-tier: C
+tier: B
 summary: A war between the government of the new Irish state, which accepted the Anglo-Irish Treaty of 1921, and the republicans of the anti-Treaty IRA, who saw the Treaty as a betrayal of the Irish Republic. Anti-Treaty fighters had occupied the Four Courts in Dublin in April 1922, and on 28 June the National Army began shelling them with field guns lent by Britain. The government took Dublin within a week and the towns of the self-styled “Munster Republic” in the south by August, but a bitter guerrilla war went on for months. Michael Collins, the army’s commander-in-chief, was killed in an ambush at Béal na Bláth in County Cork on 22 August 1922. Republicans killed a member of the Dáil and burned the houses of senators; the government executed 81 republican prisoners, and its troops killed others out of hand, as at Ballyseedy in Kerry. After the IRA’s chief of staff, Liam Lynch, was killed in April 1923, his successor Frank Aiken ordered his men on 24 May to dump their arms. Estimates of the dead range from about 1,500 to just under 2,000. The split shaped Irish politics for generations; Fine Gael and Fianna Fáil both trace their origins to the two sides.
 countries: [ie]
 sides:
@@ -10,11 +10,16 @@ sides:
     name: Provisional Government and Irish Free State
     polities: [ireland]
     ink: green
+    moves: Government moves
+    success: Government success
   - id: rep
     name: Anti-Treaty IRA
     ink: olive
+    moves: Republican moves
+    success: Republican success
 notes:
   - The pro-Treaty government was the Provisional Government set up under the Treaty until the Irish Free State came into being on 6 December 1922.
+  - The map draws the south as part of the United Kingdom until the Irish Free State began on 6 December 1922, though the new government had run it since January.
 sources:
   - title: Irish Civil War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Irish_Civil_War
@@ -22,3 +27,143 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Dublin
   - title: Executions during the Irish Civil War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Executions_during_the_Irish_Civil_War
+  - title: Irish Free State offensive (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Irish_Free_State_offensive
+  - title: Irish Civil War Fatalities Project (University College Cork)
+    url: https://www.ucc.ie/en/theirishrevolution/irish-civil-war-fatalities-project/
+  - title: Death and killing in the Irish Civil War (RTÉ)
+    url: https://www.rte.ie/history/civil-war-fatalities/2024/0306/1436312-death-and-killing-in-the-irish-civil-war/
+steps:
+  - title: Shells on the Four Courts
+    date: 28 June – August 1922
+    when: "1922-06-28"
+    borders: "1922-07-15"
+    body:
+      - The Treaty of 1921 gave Ireland a government of its own but not a republic. Members of its parliament had to swear faithfulness to the British king, and the six counties of the north stayed out. Friends who had fought the British together split over it. In April about 200 of those against the Treaty occupied the Four Courts in Dublin. Britain pressed the new government to act, and on 28 June its army opened fire with borrowed British guns. As the building fell, an explosion destroyed the Public Record Office, with records that went back centuries. Each side blamed the other.
+      - The republicans had more men at first, about 12,000 against 8,000, and held the south from Limerick to Waterford. They had no artillery and no clear plan. The government’s army took both cities within a month, then went round by sea. Troops landed in Mayo and Kerry and, on 8 August, at Passage West below Cork. Two days later the city was theirs, and the republicans turned to guerrilla war.
+    facts:
+      - [Battle of Dublin, "28 June – 5 July 1922"]
+      - [Killed in Dublin, "65 by one count, at least 80 by another"]
+      - [Cork taken, "10 August 1922"]
+    markers:
+      - kind: taken
+        side: gov
+        name: Dublin
+        date: 28 June – 5 July 1922
+        text: The Four Courts fell on 30 June. The fighting then moved to O’Connell Street.
+        lonlat: [-6.273, 53.346]
+        lp: r
+      - kind: taken
+        side: gov
+        name: Limerick
+        date: 11–21 July 1922
+        text: The republicans burned their barracks and left soon after the government brought up a gun.
+        lonlat: [-8.63, 52.66]
+        lp: l
+      - kind: taken
+        side: gov
+        name: Waterford
+        date: 18–20 July 1922
+        text: Taken in three days after a bombardment.
+        lonlat: [-7.11, 52.26]
+        lp: b
+      - kind: battle
+        side: gov
+        name: Kilmallock
+        date: July – 5 August 1922
+        text: The only real field battle between the two armies was fought here.
+        lonlat: [-8.575, 52.4]
+        lp: r
+      - kind: taken
+        side: gov
+        name: Fenit
+        date: 2 August 1922
+        text: Landing for Tralee and Kerry.
+        lonlat: [-9.86, 52.28]
+        lp: l
+      - kind: taken
+        side: gov
+        name: Cork
+        date: 10 August 1922
+        text: The last city in republican hands. They burned their barracks and left.
+        lonlat: [-8.47, 51.9]
+        lp: b
+    arrows:
+      - side: gov
+        phase: 1
+        via: [[-6.45, 53.3], [-7.4, 53.1], [-8.1, 52.85], [-8.55, 52.7]]
+      - side: gov
+        phase: 1
+        via: [[-6.4, 53.25], [-6.9, 52.85], [-7.2, 52.6], [-7.13, 52.32]]
+      - side: gov
+        label: Landing in Mayo
+        phase: 2
+        via: [[-10.45, 53.85], [-10.1, 53.86], [-9.65, 53.83]]
+      - side: gov
+        phase: 3
+        via: [[-10.6, 52.45], [-10.2, 52.38], [-9.93, 52.3]]
+      - side: gov
+        label: Landings by sea
+        phase: 4
+        via: [[-6.1, 53.2], [-5.9, 52.6], [-6.3, 51.95], [-7.6, 51.65], [-8.22, 51.76], [-8.32, 51.86]]
+    areas:
+      - style: contested
+        side: rep
+        label: “Munster Republic”, July 1922 (approximate)
+        polygon: [[-8.6, 52.65], [-8.15, 52.6], [-7.6, 52.45], [-7.15, 52.27], [-7.1, 52.17], [-7.6, 52.05], [-7.95, 51.9], [-8.4, 51.78], [-9.0, 51.6], [-9.5, 51.55], [-9.75, 51.6], [-9.95, 51.8], [-10.2, 51.95], [-10.15, 52.15], [-9.8, 52.28], [-9.75, 52.4], [-9.35, 52.57], [-8.9, 52.63]]
+  - title: Ambush, reprisal, firing squad
+    date: August 1922 – May 1923
+    when: "1922-08-22"
+    borders: "1923-03-07"
+    body:
+      - Michael Collins, who had signed the Treaty and led the army, was shot in an ambush on 22 August, in his own county. The war became one of blown bridges and revenge. In November the government began to execute men caught with weapons. When republicans shot Seán Hales, a member of the Dáil, it had four leaders shot the next morning who had been in prison since the summer. In all it executed 81.
+      - Kerry had it worst. On 6 March 1923 a booby trap at Knocknagoshel killed five soldiers. That night soldiers tied nine prisoners to a mine at Ballyseedy and set it off. Eight died, and Stephen Fuller was blown clear and lived to tell of it. More prisoners were killed the same way within days. Republicans burned 192 country houses of landlords and politicians. On 10 April Liam Lynch, who had refused to give up, was shot in the Knockmealdown Mountains. His successor stopped the fighting on 30 April and told the men on 24 May to dump their arms.
+    facts:
+      - [Official executions, "81; republicans count 77"]
+      - [Killed without trial, "at least 109 prisoners; other counts go to 153"]
+    markers:
+      - kind: battle
+        side: rep
+        name: Béal na Bláth
+        date: 22 August 1922
+        text: Michael Collins was shot here.
+        lonlat: [-8.87, 51.81]
+        lp: r
+      - kind: taken
+        side: rep
+        name: Kenmare
+        date: 9 September 1922
+        text: Retaken by the republicans, who shot an army officer in his home. They held the town until 6 December.
+        lonlat: [-9.58, 51.88]
+        lp: b
+      - kind: event
+        side: gov
+        name: Ballyseedy
+        date: 7 March 1923
+        text: Eight prisoners were killed with a mine.
+        lonlat: [-9.63, 52.25]
+        lp: l
+      - kind: event
+        side: gov
+        name: Knockmealdown
+        date: 10 April 1923
+        text: Liam Lynch, chief of staff of the IRA, was killed here.
+        lonlat: [-7.95, 52.24]
+        lp: r
+      - kind: event
+        side: gov
+        name: Dublin
+        date: 8 December 1922
+        text: Rory O’Connor, Liam Mellows, Richard Barrett and Joe McKelvey were shot without trial.
+        lonlat: [-6.26, 53.35]
+        lp: l
+outcome:
+  title: No surrender, no peace treaty
+  body:
+    - The government won, and the Irish Free State lived. There was no treaty and no surrender. Some 12,000 republicans were in prison when the war ended, and thousands went on hunger strike that autumn. A count by University College Cork found 1,485 killed on the whole island. In the Free State they were 648 on the government side, 438 republicans, 336 civilians and four of the Crown’s forces.
+    - The war cost the young state about 17 million pounds, with damage of some 50 million more. The Protestant share of the population fell from about 10 to 7 per cent between 1911 and 1926. How much of that was due to threats is still disputed. The two sides became the two large parties of Irish politics.
+  facts:
+    - [Result, "Victory of the pro-Treaty government"]
+    - [Land, "None changed hands; the border with Northern Ireland stayed"]
+    - [Killed, "1,485 by the count of 2023; older estimates of up to 4,000 are thought too high"]
+    - [Prisoners, "about 12,000 republicans"]

@@ -27,8 +27,8 @@ interface Props {
   active: ActiveLayer[];
   /** Layers at the compare date, when comparing. */
   compare: ActiveLayer[] | null;
-  /** The shores and river arms of a region through time. */
-  shores: Shores | null;
+  /** The regions with shores and river arms through time. */
+  shores: readonly Shores[];
   observations: Observation[];
   /** The reconstruction the observations are compared against. */
   reconstructionId: string | null;
@@ -74,7 +74,8 @@ export function Inspector(props: Props) {
     () => rows.flatMap(({ entry, others, compared }) => [entry, ...others, ...(compared ? [compared] : [])]),
     [rows],
   );
-  const { shores, compareYear } = props;
+  const { compareYear } = props;
+  const shores = (point && props.shores.find(({ index }) => holds(index.box, point))) ?? null;
   const shoreOf = useCallback(
     async (entry: ActiveLayer) => (shores && point ? shoreAt(release, shores, compare?.includes(entry) && compareYear !== null ? compareYear : year, point) : null),
     [release, shores, point, compare, compareYear, year],
@@ -96,8 +97,8 @@ export function Inspector(props: Props) {
   const legsHere = useLegsHere(release, props.routeIndexes, point, year, quietly)?.slice(0, MAX_ROADS) ?? [];
 
   const arms = useNear<WaterLine>(release, useMemo(() => (shores?.rivers ? [shores.rivers] : []), [shores]), point, ROADS_KM, quietly);
-  const watered = point !== null && shores !== null && holds(shores.index.box, point);
-  const near = watered && arms ? arms.flatMap(({ parts, rows }) => rows.filter(([, first, last, line]) => year >= first && year <= last && away(line, parts, point) <= ROADS_KM)) : [];
+  const watered = shores !== null;
+  const near = point && arms ? arms.flatMap(({ parts, rows }) => rows.filter(([, first, last, line]) => year >= first && year <= last && away(line, parts, point) <= ROADS_KM)) : [];
 
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
   const readable = rows.filter(({ entry }) => entry.snapshot.values);

@@ -2,7 +2,7 @@ id: wendish-crusade
 name: Wendish Crusade
 start: "1147"
 end: "1147"
-tier: C
+tier: B
 summary: A crusade of Saxon, Danish and Polish princes and bishops against the Slav peoples east of the Elbe, launched alongside the Second Crusade with the same indulgences, after the Saxons asked to fight their pagan neighbours instead of going to the Holy Land. The Obotrite prince Niklot struck first by raiding Wagria; one army besieged his fortress of Dobin and left after a token baptism of its defenders, while another, led by Albert the Bear and the bishops, retook Havelberg, failed before Demmin and turned on Szczecin, which was already Christian. The crusade won few converts, but it opened the way for German settlement east of the Elbe.
 countries: [de, pl, dk]
 sides:
@@ -20,7 +20,7 @@ sides:
     success: Wendish success
 notes:
   - Pope Eugenius III authorised the crusade in the bull Divina dispensatione of 11 April 1147, after Bernard of Clairvaux had urged a fight against the Wends until they were converted or destroyed. The main source is Helmold of Bosau’s Chronicle of the Slavs, written two decades later.
-  - At Szczecin Bishop Albert of Pomerania and Duke Ratibor I met the crusaders, and Albert told the crusaders that if they had come to strengthen the faith, they should have done so by preaching, not by arms. Duke Henry the Lion of Saxony and the rival Danish kings Sweyn III and Canute V led the army at Dobin.
+  - Duke Henry the Lion of Saxony, Archbishop Adalbero of Bremen and the rival Danish kings Sweyn III and Canute V led the army at Dobin. The crusaders’ numbers, 100,000 Germans and as many Danes in one source, are not credible.
 sources:
   - title: Wendish Crusade (Wikipedia)
     url: https://en.wikipedia.org/wiki/Wendish_Crusade
@@ -28,3 +28,153 @@ sources:
     url: https://en.wikipedia.org/wiki/Niklot
   - title: Northern Crusades (Britannica)
     url: https://www.britannica.com/event/Northern-Crusades
+  - title: Wendenkreuzzug (Wikipedia, in German)
+    url: https://de.wikipedia.org/wiki/Wendenkreuzzug
+  - title: Niklot (Wikipedia, in German)
+    url: https://de.wikipedia.org/wiki/Niklot
+  - title: Mihai Dragnea, Divine Vengeance and Human Justice in the Wendish Crusade of 1147 (Collegium Medievale, 2016)
+    url: https://ojs.novus.no/index.php/CM/article/view/1366/1351
+steps:
+  - title: Niklot strikes first
+    date: March – June 1147
+    when: "1147"
+    borders: "1147-06"
+    body:
+      - While kings gathered for a crusade to the Holy Land, Saxon nobles at Frankfurt said that they would rather fight the pagans next door. Bernard of Clairvaux gave them the cross and the same forgiveness of sins. He forbade any truce until the Wends’ religion or their nation was destroyed. Niklot, prince of the Obotrites, was at peace with his neighbour, Count Adolf of Holstein. He fortified Dobin and asked Adolf for a meeting. Adolf refused.
+      - Niklot kept his word to give warning, by one day. On the morning of 26 June his ships came up the Trave to Lübeck, wrecked the town and killed more than 300 people, Helmold says. The fort held out for two days. Horsemen rode through Wagria, where the count had settled families from Flanders and Frisia a few years before. They burned the villages and took people away as captives.
+    facts:
+      - [Raid on Lübeck, "26 June 1147"]
+      - [Killed at Lübeck, "over 300, by Helmold"]
+    markers:
+      - kind: battle
+        side: wend
+        name: Lübeck
+        date: 26 June 1147
+        text: A trading place that Count Adolf had founded a few years before. It was plundered and burned, but the fort beside it held.
+        lonlat: [10.69, 53.87]
+        lp: l
+      - kind: held
+        side: cru
+        name: Süsel
+        date: June 1147
+        text: The small fort here held out against the riders.
+        lonlat: [10.7, 54.07]
+        lp: l
+      - kind: held
+        side: wend
+        name: Dobin
+        date: spring of 1147
+        text: Niklot’s fortress on a neck of land between two lakes, built up for his people to flee to.
+        lonlat: [11.47, 53.77]
+        lp: r
+    arrows:
+      - side: wend
+        label: Niklot’s ships
+        phase: 1
+        via: [[11.35, 53.98], [11.1, 54.03], [10.9, 53.97], [10.74, 53.89]]
+        label_at: [11.15, 54.13]
+      - side: wend
+        phase: 2
+        via: [[10.72, 53.92], [10.62, 53.98], [10.55, 54.1], [10.62, 54.2]]
+    areas:
+      - style: contested
+        side: wend
+        label: Wagria, raided by Niklot’s riders (approximate)
+        polygon: [[10.75, 53.93], [10.45, 53.95], [10.3, 54.12], [10.5, 54.28], [10.85, 54.32], [10.95, 54.2], [10.78, 54.08]]
+  - title: Dobin, Demmin and the crosses of Szczecin
+    date: July – September 1147
+    when: "1147-07"
+    borders: "1147-08"
+    body:
+      - Two armies crossed the Elbe. In the north the young Duke Henry the Lion and the Danes besieged Dobin from opposite ends, with lakes on both sides. The Obotrites sallied out against the Danes and killed many before the Saxons could come round. The Rani of Rügen attacked the Danish fleet. Henry’s knights wondered why they should ruin a country that paid them. “Is not the land we are devastating our land, and the people we are fighting our people?”
+      - The larger army, with Albert the Bear and most of the bishops, left Magdeburg late in July. It took Havelberg, burned a temple at Malchow and sat before Demmin in vain. Part of it went on to Szczecin. The people there hung crosses on the walls, for they had been baptised twenty years before. Their bishop, Adalbert, came out and told the crusaders that those who wished to strengthen the faith should preach.
+    facts:
+      - [Siege of Dobin, "about three months by one account; ended by a baptism"]
+      - [Papal legate, "Bishop Anselm of Havelberg, who had never been able to live in his see"]
+    markers:
+      - kind: siege
+        side: wend
+        name: Dobin
+        date: summer of 1147
+        text: The siege ended with a baptism that nobody took seriously and a promise to free Danish prisoners.
+        lonlat: [11.47, 53.77]
+        lp: l
+      - kind: taken
+        side: cru
+        name: Havelberg
+        date: summer of 1147
+        text: Lost to the Slavs in the rising of 983.
+        lonlat: [12.08, 52.83]
+        lp: l
+      - kind: event
+        side: cru
+        name: Malchow
+        date: summer of 1147
+        text: The crusaders burned the temple and its idols here.
+        lonlat: [12.43, 53.47]
+        lp: l
+      - kind: siege
+        side: wend
+        name: Demmin
+        date: late summer of 1147
+        text: A fortress of the Liutizi among rivers and marshes. It was not taken.
+        lonlat: [13.03, 53.91]
+        lp: t
+      - kind: siege
+        side: wend
+        name: Szczecin
+        date: late summer of 1147
+        text: Besieged though it was Christian. The siege ended in talks with Bishop Adalbert and Duke Ratibor, and the army went home.
+        lonlat: [14.55, 53.43]
+        lp: r
+    arrows:
+      - side: cru
+        label: Henry the Lion
+        phase: 1
+        via: [[10.62, 53.38], [10.95, 53.5], [11.35, 53.7]]
+      - side: cru
+        label: Danes
+        phase: 1
+        via: [[11.5, 54.5], [11.4, 54.15], [11.42, 53.88]]
+      - side: cru
+        label: Albert the Bear
+        phase: 1
+        via: [[11.65, 52.17], [11.85, 52.45], [12.05, 52.78]]
+      - side: cru
+        phase: 2
+        via: [[12.12, 52.9], [12.25, 53.2], [12.4, 53.42]]
+      - side: cru
+        phase: 3
+        via: [[12.5, 53.53], [12.75, 53.7], [12.98, 53.87]]
+      - side: cru
+        phase: 4
+        via: [[13.12, 53.88], [13.7, 53.65], [14.45, 53.45]]
+    areas:
+      - style: outline
+        side: wend
+        label: Obotrites and Liutizi (approximate)
+        polygon: [[10.95, 53.93], [11.2, 53.65], [11.6, 53.25], [12.2, 53.1], [13.0, 53.2], [13.6, 53.4], [13.75, 53.7], [13.55, 54.05], [13.0, 54.25], [12.4, 54.2], [11.95, 54.1], [11.45, 53.93]]
+outcome:
+  title: Baptism for show
+  body:
+    - The crusade ended in deals. Neither religion nor nation was destroyed, which Bernard had set as the only end. The defenders of Dobin went back to their gods as soon as the army had gone. Helmold blamed the princes, who thought of tribute and land. Niklot kept his country but became Henry the Lion’s man and paid him.
+    - The conquest came later. Henry’s men killed Niklot in 1160, the Danes took Rügen in 1168, and lords and bishops brought in settlers from Holland, Zeeland and Flanders. Slavs lived on beside them.
+  facts:
+    - [Result, "No conversion and no conquest; Niklot paid tribute to Henry the Lion"]
+    - [Land, "Havelberg to the Saxons; nothing that shows on this map"]
+    - [Killed, "over 300 at Lübeck by Helmold; no count for the sieges"]
+  markers:
+    - kind: event
+      side: cru
+      name: Werle
+      date: "1160"
+      text: Niklot was killed near this fortress thirteen years later, in an ambush by Henry the Lion’s men.
+      lonlat: [12.02, 53.9]
+      lp: r
+    - kind: event
+      side: cru
+      name: Rügen
+      date: "1168"
+      text: The Danes conquered the island of the Rani.
+      lonlat: [13.4, 54.45]
+      lp: r

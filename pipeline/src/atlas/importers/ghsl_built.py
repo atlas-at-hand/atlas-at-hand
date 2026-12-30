@@ -9,7 +9,7 @@ from atlas.fetch import Download
 SOURCE_ID = "ghs-built-s-r2023a"
 EPOCHS = tuple(range(1975, 2021, 5))
 # Tiles of 1,000 by 1,000 km, counted from the map's north-west corner.
-TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus and Corinth
+TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus, Corinth and Pergamon
          "R6_C21",  # Cairo and Alexandria
          "R5_C28",  # Beijing and Xi'an
          "R5_C22", "R5_C23",  # Baghdad and Damascus
