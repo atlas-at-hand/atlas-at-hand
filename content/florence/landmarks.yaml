@@ -57,8 +57,10 @@
    built: "11th and 12th centuries, its lantern 1150",
    text: "All Florentines were baptized here until the end of the 19th century, Dante among them. Its bronze doors are by Andrea Pisano and Lorenzo Ghiberti, whose eastern pair Michelangelo is said to have called the Gates of Paradise.", wiki: Florence_Baptistery}
 - {id: campanile, name: Giotto's Campanile, osm: w251650632, turn: 271, rank: 1, evidence: standing,
-   shape: {kind: giotto, side: 14.5, height: 84.7}, phases: [[1359, now, whole]], built: "1334 to 1359",
-   text: "Giotto began the bell tower in 1334 and saw only its lowest storey. Andrea Pisano and Francesco Talenti finished it, without the spire that Giotto had drawn.", wiki: Giotto's_Campanile}
+   shape: {kind: giotto, side: 14.5, height: 84.7},
+   # How high the walls stood when the plague stopped the work is an estimate: Giotto's lowest storey, and Pisano's with the niches over it.
+   phases: [[1337, 1359, whole, {kind: giotto, side: 14.5, height: 84.7, built: 1}], [1359, now, whole]], built: "1334 to 1359",
+   text: "Giotto began the bell tower in 1334 and saw only its lowest storey. Andrea Pisano built on until the plague of 1348, and Francesco Talenti finished it, without the spire that Giotto had drawn.", wiki: Giotto's_Campanile}
 - {id: bigallo, name: Loggia del Bigallo, osm: w166821304, turn: 0, rank: 3, evidence: standing,
    shape: {kind: outline, height: 14, wall: travertine, arcades: 6}, phases: [[1358, now, whole]], built: "1352 to 1358",
    text: "Lost and abandoned children were shown under this small loggia so that their families might find them.", wiki: Loggia_del_Bigallo}
@@ -106,7 +108,8 @@
    text: "Six-sided and pointed, with rows of twin windows.", wiki: Badia_Fiorentina}
 - {id: orsanmichele, name: Orsanmichele, osm: w442508011, turn: 270, rank: 2, evidence: standing,
    shape: {kind: block, width: 22, depth: 33, height: 40, style: brick, roof: hip}, base: low,
-   phases: [[1290, 1337, whole, {kind: hall, width: 22, depth: 33, height: 13, face: arches}], [1380, now, whole]], built: "1337 to 1404",
+   # Matteo Villani (I, 57) saw the new hall of 1337 left under a low roof after the plague.
+   phases: [[1290, 1380, whole, {kind: hall, width: 22, depth: 33, height: 13, face: arches}], [1380, now, whole]], built: "1337 to 1404",
    text: "A grain market with stores above it, turned into the church of the guilds from 1380. Each guild paid for a statue in its outer walls, by Donatello, Ghiberti and Verrocchio among others.", wiki: Orsanmichele}
 - {id: arte-lana, name: Palazzo dell'Arte della Lana, osm: w95537272, turn: 270, rank: 3, evidence: standing,
    shape: {kind: comune, width: 20, depth: 24, height: 22}, phases: [[1308, now, whole]], built: "1308, restored in 1905",
@@ -162,8 +165,8 @@
 - {id: santa-maria-novella, name: Santa Maria Novella, osm: w449369047, turn: 182, rank: 1, evidence: standing,
    shape: {kind: toscana, width: 28, depth: 99, height: 31, transept: 61, front: marble, tower: {x: 25, y: -25.8, side: 7, height: 57, top: 69}},
    phases: [[1094, 1290, whole, {kind: toscana, width: 16, depth: 34, height: 12, front: rough, open: true}],
-     [1360, 1470, whole, {kind: toscana, width: 28, depth: 99, height: 31, transept: 61, front: rough, tower: {x: 25, y: -25.8, side: 7, height: 57, top: 69}}], [1470, now, whole]],
-   built: "1279 to about 1360, its front 1470",
+     [1333, 1470, whole, {kind: toscana, width: 28, depth: 99, height: 31, transept: 61, front: rough, tower: {x: 25, y: -25.8, side: 7, height: 57, top: 69}}], [1470, now, whole]],
+   built: "1279 to about 1360, its bell tower 1333, its front 1470",
    text: "The church of the Dominicans. Leon Battista Alberti finished its marble front in 1470 for Giovanni Rucellai, whose name runs across it. Masaccio's Trinity is inside.", wiki: Santa_Maria_Novella}
 - {id: smn-cloister, name: Great Cloister of Santa Maria Novella, at: [43.77560, 11.24850], turn: 182, rank: 3, evidence: standing,
    shape: {kind: court, width: 62, depth: 58, height: 11, porch: 6, ground: grass}, phases: [[1360, now, whole]], built: "1340 to 1360",
@@ -171,9 +174,10 @@
 - {id: santa-croce, name: Santa Croce, osm: w777563049, turn: 299, rank: 1, evidence: standing,
    shape: {kind: toscana, width: 39, depth: 115, height: 34, transept: 74, front: gothic, tower: {x: -26.4, y: -48, side: 6.5, height: 58, top: 78}},
    phases: [[1230, 1294, whole, {kind: toscana, width: 20, depth: 45, height: 13, front: rough, open: true}],
-     [1385, 1842, whole, {kind: toscana, width: 39, depth: 115, height: 34, transept: 74, front: rough}],
+     # In use from 1320, though the builders took until 1385.
+     [1320, 1842, whole, {kind: toscana, width: 39, depth: 115, height: 34, transept: 74, front: rough}],
      [1842, 1863, whole, {kind: toscana, width: 39, depth: 115, height: 34, transept: 74, front: rough, tower: {x: -26.4, y: -48, side: 6.5, height: 58, top: 78}}], [1863, now, whole]],
-   built: "1294 to 1385, consecrated in 1442, its tower 1842, its front 1863",
+   built: "1294 to 1385, in use from 1320, consecrated in 1442, its tower 1842, its front 1863",
    text: "The church of the Franciscans, with frescoes by Giotto. Michelangelo, Galileo, Machiavelli and Rossini are buried in it.", wiki: "Santa_Croce,_Florence"}
 - {id: pazzi-chapel, name: Pazzi Chapel, osm: w307539790, turn: 299, rank: 2, evidence: standing,
    shape: {kind: domed, width: 18, depth: 19, height: 13, dome: {diameter: 11.5, top: 24, surface: lead}, porticos: 1}, phases: [[1478, now, whole]], built: "about 1442 to 1478",
