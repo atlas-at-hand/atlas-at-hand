@@ -580,6 +580,17 @@ export type Shape =
   | { kind: 'zvonnitsa'; width: number; depth: number; height: number; arches: number }
   | { kind: 'logchurch'; width: number; depth: number; height: number; top: number; domes?: 1 | 13; tented?: boolean }
   /**
+   * Riga (riga.ts). A brick church with a square tower at its front up to `square`, which carries `tiers` galleries one over another and
+   * a needle up to `top`. `low` is the eaves of its aisles where the nave rises above them. Its metal is copper, or `tin` under a roof of tiles.
+   */
+  | {
+      kind: 'riga'; width: number; depth: number; height: number; side: number; square: number; top: number; tiers: 1 | 2 | 3;
+      low?: number; tin?: boolean; plaster?: boolean;
+    }
+  /** The TV tower on its three legs, `diameter` across at their feet, and the National Library, a hill of glass along `depth`. */
+  | { kind: 'tripod'; diameter: number; height: number }
+  | { kind: 'gaisma'; width: number; depth: number; height: number }
+  /**
    * Florence (florence.ts). Santa Maria del Fiore with its front to the west: `width` over its apses, `depth` long, the nave's
    * roof at `height`, the top of the `drum`, the dome `across` and the cross at `top`. `built` is how far it had come, and
    * `front` clads its front in marble.

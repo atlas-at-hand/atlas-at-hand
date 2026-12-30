@@ -1569,6 +1569,11 @@ describe('shapes', () => {
     expect(top({ kind: 'zvonnitsa', width: 19, depth: 5, height: 20, arches: 5 })).toBeGreaterThan(19);
     expect(top({ kind: 'logchurch', width: 9, depth: 9, height: 7, top: 26, tented: true })).toBeCloseTo(26, 0);
     expect(top({ kind: 'logchurch', width: 20, depth: 20, height: 12, top: 30, domes: 13 })).toBeCloseTo(30, -1);
+    // Riga: a brick church with two galleries in its spire, the TV tower on three legs and the National Library.
+    expect(top({ kind: 'riga', width: 36, depth: 86, height: 35, side: 15, square: 50, top: 90, tiers: 2, low: 13 })).toBeCloseTo(90, 0);
+    expect(top({ kind: 'riga', width: 40, depth: 86, height: 32, side: 14, square: 62, top: 123, tiers: 3, low: 15 })).toBeCloseTo(123, 0);
+    expect(top({ kind: 'tripod', diameter: 80, height: 368 })).toBeCloseTo(368, 0);
+    expect(top({ kind: 'gaisma', width: 44, depth: 172, height: 68 })).toBeCloseTo(68, 0);
     expect(top({ kind: 'kremlin', side: 13, height: 40, top: 80, tiers: 3, star: true })).toBeCloseTo(80, 0);
     expect(top({ kind: 'kremlin', side: 18, height: 13.5, round: true })).toBeLessThan(17);
     expect(top({ kind: 'kremlin', side: 8, height: 15, top: 32, tiers: 1, pair: 18 })).toBeCloseTo(32, 0);

@@ -679,6 +679,11 @@ export const CITIES = [
     id: 'trier', lat: 49.755, lon: 6.642, reach: 13_000,
     home: { lat: 49.7556, lon: 6.6425, height: 900, tilt: 62, heading: 255 },
   },
+  {
+    // From over the Daugava, with the towers of the old town on the bank in front and the boulevards behind them.
+    id: 'riga', lat: 56.955, lon: 24.11, reach: 13_000,
+    home: { lat: 56.9490, lon: 24.1070, height: 3_000, tilt: 58, heading: 60 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

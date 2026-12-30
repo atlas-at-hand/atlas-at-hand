@@ -66,6 +66,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "cantilever",
          "kata", "longhouse", "barn", "klockstapel",
          "millennium", "zvonnitsa", "logchurch",
+         "riga", "tripod", "gaisma",
          "fiore", "battistero", "comune", "shopbridge", "giotto", "ottagono", "toscana",
          "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen",
          "ark", "darvoza", "samanid", "kalon", "chorminor", "toqi",
@@ -455,7 +456,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, side, side, turn)
     if kind == "sphinx":
         return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
-    if kind in ("spire", "forum", "lotus", "pagoda", "tvtower", "muqarnas", "shaheed", "pod", "hyperboloid", "telecom"):
+    if kind in ("spire", "forum", "lotus", "pagoda", "tvtower", "tripod", "muqarnas", "shaheed", "pod", "hyperboloid", "telecom"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "roundhall":
         return shapely.Point(x, y).buffer(max(shape["diameter"], (shape.get("terrace") or [0])[0], (shape.get("ring") or [0])[0]) / 2)

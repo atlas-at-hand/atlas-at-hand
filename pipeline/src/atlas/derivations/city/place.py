@@ -660,6 +660,11 @@ TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 
+# In the new town north-east of the old one, so that the mouth of the Daugava with its forts, Mežaparks and Ķīšezers in the
+# north, the airport in the west and Rumbula in the south-east lie on its ground. It begins with the villages of the
+# Livs by the Ridzene.
+RIGA = City("riga", 56.9550, 24.1100, first=900)
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

@@ -931,3 +931,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Squares inside Luxembourg do not exist, and those on the border have no data beyond the shared rivers.
 - The building files are CityGML 1.0 and 3 GB as text around Trier. `importers/lod2_rlp.py` keeps them gzipped. Many buildings are in parts with their own roofs, and the part's `roofType` counts. The model has no years.
 - The ground model is bare ground, with the embankments of today's railways and motorways in it. `without_embankments` in `derivations/city/terrain.py` takes them out.
+
+### openstreetmap-latvia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Of the 186,644 buildings in and around Riga only 665 have a `start_date`, so the years come from the cadastre.
+- The islands and arms of the Daugava are drawn as they are today. The reservoir above the dam is part of the river's area.
+
+### lgia-dtm-20m
+
+- One text file of `x y z` for the whole country in EPSG:10306 (LKS-2020), packed with 7-Zip. The archive holds one LZMA2 stream that starts at byte 32, which Python's `lzma` reads as a raw stream with the dictionary size from the archive's own header. The points come in columns from the west to the east, so reading can stop at the box's east edge.
+
+### vzd-cadastre-riga-2026
+
+- The map of Riga (`KKBuilding.shp`, one folder for each group of parcels) and the register of the whole country's buildings, one XML file for each municipality. They join on the cadastre number (`CODE` and `BuildingCadastreNr`). Both files change every week under the same address, so the stored files are the only copies of their day.
+- The register has a year for most buildings (`BuildingExploitYear`, the first year of use). Many old houses have a round year such as 1900, and the medieval ones mostly the year of their last rebuilding.
+- The map covers the municipality of Riga only. Jūrmala, Ķekava, Mārupe and Salaspils, which reach into the city's square, have files of their own that were not fetched.
