@@ -8,6 +8,7 @@ import shapely
 
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building
+from atlas.derivations.city.shores import Shores
 from atlas.derivations.city.trees import Planting, scatter
 
 KINDS = {"round": 0.93, "scots": 0.05, "palm": 0.02}
@@ -26,7 +27,7 @@ def plant(green: list, avenues: list, geography: dict, water, buildings: list[Bu
     shapely.prepare(island)
     for shape, dense in green:
         far = float(np.hypot(*shape.centroid.coords[0]))
-        for x, y in scatter(shape, int(shape.area / (dense * (1.6 if far < 5000 else 3.6))), rng):
+        for x, y in scatter(shape, int(shape.area / (dense * (2.1 if far < 5000 else 5.0))), rng):
             kind = rng.choice(names, p=shares)
             high = rng.uniform(6, 13)
             if island.contains(shapely.Point(x, y)) and rng.random() < PLANTED:
@@ -51,3 +52,14 @@ def plant(green: list, avenues: list, geography: dict, water, buildings: list[Bu
             trees.add(x + away * np.cos(angle), y + away * np.sin(angle), rng.uniform(8, 15), "round", min(built) + int(rng.integers(0, 40)), max(built) + int(rng.integers(0, 15)))
     trees.country(500, {"round": 0.9, "scots": 0.1})
     return trees.all()
+
+
+def dry(trees: np.ndarray, shore: Shores, airport: tuple[int, shapely.Geometry]) -> np.ndarray:
+    """Trees on land won from the sea begin once the land is there, and those on the airport once it has gone."""
+    trees = trees.copy()
+    for made, shape in [*shore.fills, airport]:
+        ground = shape.buffer(3)
+        shapely.prepare(ground)
+        won = shapely.contains_xy(ground, trees[:, 0], trees[:, 1])
+        trees[won, 4] = np.maximum(trees[won, 4], made + 1)
+    return trees[trees[:, 5] - trees[:, 4] >= 3]

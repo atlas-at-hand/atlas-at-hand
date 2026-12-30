@@ -23,6 +23,8 @@ from atlas.importers.osm import Feature
 SMALL, LOOSE = 150.0, 8_000.0
 # Water left over between two filled pieces, up to this many square metres, is a fault of the outlines and no pond.
 PUDDLE = 30_000.0
+# Before this year no pier or breakwater is part of the shore, so land thinner than twice so many metres is a fault too.
+SPITS = (1960, 7.0)
 # How far the pieces reach into each other, so that no thread of land stays between two of them.
 OVER = 2.0
 # The coast keeps its corners to within so many metres, a tenth of a cell of the map's pictures.
@@ -40,6 +42,9 @@ class Harbour(Shores):
         water = super().before(year)
         parts = shapely.get_parts(water)
         water = shapely.union_all(parts[(shapely.area(parts) > PUDDLE) | shapely.intersects(parts, self.today)])
+        if year < SPITS[0]:
+            # Threads of land between two pieces, or between a piece and today's sea, are faults of the outlines.
+            water = water.union(water.buffer(SPITS[1], join_style="mitre").buffer(-SPITS[1], join_style="mitre"))
         later = [shape.buffer(4, quad_segs=2) for made, shape in self.lakes if made >= year]
         return water.difference(shapely.union_all(later)) if later else water
 

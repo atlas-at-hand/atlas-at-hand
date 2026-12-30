@@ -28,6 +28,8 @@ FAR = ((3500, 60), (5500, 90), (8000, 130), (10500, 200))
 HEIGHTS = ((14.0, (1948, 1968, 2005)), (32.0, (1954, 1965, 1992)), (62.0, (1963, 1980, 2006)), (100.0, (1972, 1990, 2014)), (400.0, (1986, 2003, 2022)))
 # Of the low houses where the city stood in 1941, so many are older than the war.
 OLD, WAR = 0.06, 1941
+# Houses built before these years were no higher than so many metres, unless they say so.
+LOW = ((1910, 13.0), (1946, 18.0), (1962, 34.0))
 # The roads that can follow an old street.
 STREETS = {"trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service", "pedestrian", "footway", "steps", "trunk_link", "primary_link"}
 
@@ -54,6 +56,7 @@ def buildings(rows: list[today.Outline], features: list[Feature], data_dir: Path
     mean = built.heights(data_dir, x, y)
     zones = [(year, prep(shape)) for year, shape in grown(geography["later"])]
     homes = estates(features, geography["estates"])
+    airport = prep(shapely.union_all([place.area(area) for area in geography["airport"]["areas"]]))
     tree = shapely.STRtree([shape for shape, _ in homes])
     inside = {}
     for row, home in tree.query([r.middle for r in rows], predicate="within").T.tolist():
@@ -70,6 +73,11 @@ def buildings(rows: list[today.Outline], features: list[Feature], data_dir: Path
             year = int(own.choice(homes[inside[i]][1])) + int(own.integers(-1, 2))
         if year is None:
             year = _year(high, zone, drawn, own)
+            if airport.contains(row.middle):
+                year = max(year, geography["airport"]["years"][1] + int(own.integers(0, 10)))
+        if not (row.tags.get("height") or row.tags.get("building:levels")):
+            # The mean of the hectare is that of the towers around an old house.
+            high = min(high, next((top for until, top in LOW if year < until), high))
         out.append(_dressed(row, year, kind, high, seed, own))
     return out
 

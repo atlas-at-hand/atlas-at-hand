@@ -42,6 +42,9 @@ WOODED, PARK = 300, 6000
 # Fields lay on ground lower than so many metres that climbs less than so many metres in one, within so many metres of a village.
 LOW, GENTLE, FIELDS = 42.0, 0.13, 420.0
 
+# A taxiway that OpenHistoricalMap draws in loops over the bay.
+BENT = "w202313684"
+
 METHOD = (
     "Landmarks are drawn from their published sizes and dates as simple solids, most of them on their outlines in OpenStreetMap or OpenHistoricalMap. "
     "The sea of each age is today's with the pieces of land put back that were won from it. OpenHistoricalMap has nearly every piece, traced from old plans, "
@@ -139,9 +142,10 @@ def _hong_kong(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
         # A road on land won from the sea came after the land.
         if won := shore.land_since(shapely.LineString(road["points"]).interpolate(0.5, normalized=True)):
             road["from"] = max(road["from"], won + 1)
-    roads += [*_streets(olds, shore), *_airfield(historic, water), *city.streets(geography["streets"], water)]
+    roads += [*_streets(olds, shore), *_airfield(historic, water, geography), *city.streets(geography["streets"], water)]
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1960) + 6) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 8000]
-    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken))
+    planted = trees.dry(trees.plant(green, avenues, geography, water, houses + city.taken_land(taken)), shore,
+                        (geography["airport"]["years"][0], shapely.union_all([place.area(area) for area in geography["airport"]["areas"]])))
     tiles = write(folder / "tiles", [*houses, *moored], planted, heights)
 
     parts = {
@@ -218,16 +222,18 @@ def _streets(olds: list, shore: harbour.Harbour) -> list[dict]:
     return out
 
 
-def _airfield(historic: list[Feature], water: shapely.Geometry) -> list[dict]:
+def _airfield(historic: list[Feature], water: shapely.Geometry, geography: dict) -> list[dict]:
     """The runway and taxiways of Kai Tak."""
     out = []
     for f in historic:
         kind = f.tags.get("aeroway")
-        if kind not in ("runway", "taxiway") or f.shape.geom_type != "LineString" or f.tags.get("runway") == "displaced_threshold":
+        if f.id == BENT or kind not in ("runway", "taxiway") or f.shape.geom_type != "LineString" or f.tags.get("runway") == "displaced_threshold":
             continue
         first, last = ohm.years(f)
+        # Its runway lay there for some years after the last flight.
+        last = max(last, geography["airport"]["years"][0]) if last and last >= 1998 else last
         for piece in shapely.get_parts(place.plane(f.shape).difference(water)):
-            out.append({"from": first or 1963, "to": last or 1998, "width": 61 if kind == "runway" else 23, "surface": "asphalt", "points": np.round(np.array(piece.coords), 1).tolist()})
+            out.append({"from": first or 1963, "to": last or geography["airport"]["years"][0], "width": 61 if kind == "runway" else 23, "surface": "asphalt", "points": np.round(np.array(piece.coords), 1).tolist()})
     return out
 
 

@@ -14,6 +14,7 @@ from collections.abc import Iterator
 
 import numpy as np
 import shapely
+import shapely.affinity
 from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations.beijing import fabric as beijing
@@ -43,6 +44,8 @@ WALLED, REBUILT = (22.33215, 114.19027), (1964, 1979)
 # Boats are about so long and wide, and lie in rows so far apart, in metres.
 BOAT, MOORED = ((7.0, 11.0), (2.4, 3.2)), (5.0, 19.0)
 FARMS = 150
+# The front and the depth of a house in a walled village.
+ROW_HOUSE = (3.2, 5.6)
 
 
 def storeys(year: int, rng: np.random.Generator) -> float:
@@ -94,7 +97,7 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, part: 
                 return shanghai.house(style, shape, start, end, rng)
 
             made = laid_out([quarter], ground, geography["gardens"], build, turns=(), rng=rng, lot=max(quarter.lot, 100), block=max(500.0, quarter.lot * 2.5),
-                            lasts=(60, 130) if style != "shanty" else (12, 26), ranks=order, gap=2.0 if style == "shanty" else None)
+                            lasts=(60, 130) if style != "shanty" else (12, 26), ranks=order, gap=2.0 if style == "shanty" else None, shortest=3 if style == "shanty" else 12)
         if style == "garden":
             made = [villa for b in made if (villa := _in_garden(b, rng)) is not None]
         out += made
@@ -109,9 +112,34 @@ def village(shape: shapely.Polygon, start: int, end: int, rng: np.random.Generat
 
 
 def villages(geography: dict, closed: BaseGeometry, features: list[Feature], seed: int = 1420) -> list[Building]:
-    """The villages, by Beijing's rule for their shapes."""
+    """The villages, by Beijing's rule for their shapes, and a walled one in rows."""
     rng = np.random.default_rng(seed)
-    return [village(b.shape, b.start, b.end, rng) for b in beijing.villages(geography, closed, features, seed)]
+    loose = geography | {"villages": [v for v in geography["villages"] if "rows" not in v]}
+    out = [village(b.shape, b.start, b.end, rng) for b in beijing.villages(loose, closed, features, seed)]
+    for entry in geography["villages"]:
+        if "rows" in entry:
+            out += _in_rows(entry, rng)
+    return out
+
+
+def _in_rows(entry: dict, rng: np.random.Generator) -> list[Building]:
+    """The houses inside the walls of a village, in rows on both sides of the lane from its gate. `rows` has its corners, the first two at the gate's side."""
+    corners = np.array([place.spot(at) for at in entry["rows"]])
+    across, deep = corners[1] - corners[0], corners[3] - corners[0]
+    wide, long = float(np.hypot(*across)), float(np.hypot(*deep))
+    (wx, wy), (dx, dy) = across / wide, deep / long
+    frame = shapely.affinity.affine_transform
+    years, shares = zip(*entry["levels"], strict=True)
+    quarter = Quarter(entry["name"], place.area(entry["rows"]), np.array(years), np.array(shares, float), 40)
+    (front, depth), (lane, alley) = ROW_HOUSE, (3.0, 1.8)
+    out = []
+    for row in range(int(long // (depth + alley))):
+        for side in (0, 1):
+            for i in range(int((wide - lane) / 2 // front)):
+                x, y = side * (wide + lane) / 2 + i * front, row * (depth + alley) + alley / 2
+                house = frame(shapely.box(x, y, x + front, y + depth), (wx, dx, wy, dy, *corners[0]))
+                out += [village(shapely.geometry.polygon.orient(house), start, end, rng) for start, end in quarter.spans(rng.random(), rng) if end - start >= 3]
+    return out
 
 
 def _in_garden(building: Building, rng: np.random.Generator) -> Building | None:
