@@ -356,9 +356,12 @@ def today(record: SourceRecord, _lock, data: Path, release: str) -> list[VectorS
     return []
 
 
-def sea(coast: list[shapely.LineString], box: Box) -> BaseGeometry:
+def sea(coast: list[shapely.LineString], box: Box, narrow: float = NARROW, simpler: float = SIMPLER) -> BaseGeometry:
     """The water beside the coastline, which OpenStreetMap draws with the land on its left, without channels that are too narrow to see."""
-    window, coast = shapely.box(*box), shapely.simplify(coast, SIMPLER).tolist()
+    window = shapely.box(*box)
+    if not coast:
+        return shapely.Polygon()
+    coast = shapely.simplify(coast, simpler).tolist() if simpler else coast
     edges = shapely.node(shapely.union_all([window.exterior, *(line.intersection(window) for line in coast)]))
     areas = shapely.get_parts(shapely.polygonize([edges])).tolist()
     corners = [np.array(line.coords) for line in coast]
@@ -372,7 +375,7 @@ def sea(coast: list[shapely.LineString], box: Box) -> BaseGeometry:
         area, spot = shapely.STRtree(shapely.points(middles + right * side * 1e-6)).query(areas, predicate="contains")
         np.add.at(votes, area, long[spot] * side)
     whole_sea = shapely.union_all([area for area, vote in zip(areas, votes) if vote > 0])
-    return whole_sea.buffer(-NARROW / 2).buffer(NARROW / 2).intersection(window)
+    return whole_sea.buffer(-narrow / 2).buffer(narrow / 2).intersection(window)
 
 
 @cache

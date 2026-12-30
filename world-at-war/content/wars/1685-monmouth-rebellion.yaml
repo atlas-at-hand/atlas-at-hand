@@ -2,7 +2,7 @@ id: monmouth-rebellion
 name: Monmouth Rebellion
 start: "1685-06-11"
 end: "1685-07-15"
-tier: C
+tier: B
 summary: A rising in the West Country by James Scott, Duke of Monmouth, the Protestant illegitimate son of Charles II, against his Catholic uncle, James II. Monmouth landed at Lyme Regis on 11 June 1685 with 82 followers and raised an army of several thousand, mostly farm workers and craftsmen, and was proclaimed king at Taunton. He failed to take Bristol, and on 6 July his night attack on the royal army under the Earl of Feversham and John Churchill at Sedgemoor was beaten off and his army routed. Monmouth was captured and beheaded on Tower Hill on 15 July. At the “Bloody Assizes” led by Judge George Jeffreys, more than 1,400 prisoners were tried; fewer than 300 were hanged and some 800 transported to the West Indies. A linked rising in Scotland by the Earl of Argyll failed in June.
 countries: [gb]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Monmouth’s rebels
     polities: []
     ink: purple
+    moves: Rebel moves
+    success: Rebel success
   - id: gov
     name: James II
     polities: [england]
     ink: red
+    moves: Royal moves
+    success: Royal success
 notes:
   - Dates are Old Style (Julian). Sedgemoor is often called the last pitched battle fought on English soil.
 sources:
@@ -25,3 +29,66 @@ sources:
     url: https://en.wikipedia.org/wiki/Bloody_Assizes
   - title: Argyll’s Rising (Wikipedia)
     url: https://en.wikipedia.org/wiki/Argyll%27s_Rising
+steps:
+  - title: From Lyme Regis to Sedgemoor
+    date: 11 June – 6 July 1685
+    when: "1685-06-11"
+    borders: "1685-07-06"
+    countries: [gb]
+    commanders: [marlborough]
+    body:
+      - Monmouth landed at Lyme Regis on 11 June with 82 followers and a long proclamation against his uncle. The first regiments he met were local militia, and many of the militiamen went over to him. Within days he had thousands of men, most of them craftsmen, cloth workers and farm hands from Protestant congregations outside the Church of England, and some of them armed with scythes and pitchforks. The gentry stayed away. On 20 June he was proclaimed king at Taunton. John Churchill, who commanded the king’s regular foot, had reached Chard the day before and hung on his heels, while the Earl of Feversham took overall command and hurried troops into Bristol.
+      - Monmouth got as far as Keynsham, outside Bristol, then turned away. He beat off Feversham’s advance guard at Norton St Philip on 27 June, but the next day he learned that the Earl of Argyll’s rising in Scotland had failed, and men began to slip home. Hemmed in at Bridgwater, he led his army out at about ten in the evening of 5 July to surprise the royal camp on Sedgemoor in the dark. A shot gave the alarm while the rebels were still finding their way over the deep drainage ditches. Churchill ordered the line while Feversham was still coming from his quarters, and at daybreak the regulars broke the untrained army. Between 727 and 2,700 rebels were killed, by different counts, many of them as they fled.
+    facts:
+      - [Landed at Lyme Regis, "11 June 1685, with 82 men"]
+      - [Proclaimed king, "20 June 1685, at Taunton"]
+      - [Battle of Sedgemoor, "6 July 1685, royal victory"]
+    markers:
+      - kind: event
+        side: reb
+        name: Lyme Regis
+        date: 11 June 1685
+        text: Monmouth lands with three small ships, four light guns and 1,500 muskets. About 300 men join him on the first day.
+        lonlat: [-2.94, 50.72]
+      - kind: event
+        side: reb
+        name: Taunton
+        date: 20 June 1685
+        text: Monmouth is proclaimed king. The town corporation is made to watch at sword point.
+        lonlat: [-3.1, 51.02]
+        lp: l
+      - kind: battle
+        side: reb
+        name: Norton St Philip
+        date: 27 June 1685
+        text: The rebels trap the vanguard of the royal army in the lanes of the village. Churchill helps it get away.
+        lonlat: [-2.33, 51.3]
+      - kind: battle
+        side: gov
+        name: Battle of Sedgemoor
+        date: 6 July 1685
+        text: Monmouth’s night attack is stopped at a ditch, the Bussex Rhine, and his army is destroyed at daybreak.
+        lonlat: [-2.93, 51.11]
+        lp: t
+    arrows:
+      - side: reb
+        label: Monmouth
+        phase: 1
+        via: [[-2.94, 50.73], [-3.0, 50.78], [-2.96, 50.87], [-3.1, 51.02], [-3.0, 51.13], [-2.72, 51.15], [-2.55, 51.19], [-2.55, 51.38], [-2.49, 51.41]]
+      - side: gov
+        label: Churchill
+        phase: 1
+        via: [[-2.44, 50.71], [-2.76, 50.73], [-2.96, 50.87]]
+      - side: reb
+        phase: 2
+        via: [[-2.49, 51.41], [-2.36, 51.37], [-2.33, 51.3], [-2.32, 51.23], [-2.55, 51.19], [-2.65, 51.21], [-2.72, 51.15], [-3.0, 51.13]]
+outcome:
+  title: The rising crushed, and the king’s position weakened by his own revenge
+  body:
+    - Monmouth was found in a ditch on 8 July and beheaded on Tower Hill on 15 July, with several strokes of the axe. Soldiers hanged some of the captured rebels by the roadside. Hundreds were locked in the church at Westonzoyland, and more than 1,400 prisoners came before Chief Justice Jeffreys and four other judges at Winchester, Salisbury, Dorchester, Exeter, Taunton and Wells. Most were condemned to death. Counts of those executed run from under 300 to 320, and their remains were put on show around the villages they came from. Some 800 to 850 were shipped to the West Indies as forced labour, and others died of typhus in prison. Alice Lisle, an elderly widow, was beheaded for sheltering a fugitive.
+    - James II used the rising to keep a larger army and gave commissions to Catholics. When Parliament objected he dismissed it in November 1685. Three years later William of Orange landed in the same part of England, and John Churchill, who had won promotion at Sedgemoor, was among the officers who left James for him.
+  facts:
+    - [Result, "Victory for James II"]
+    - [Executed, "under 300 to 320, by different counts"]
+    - [Sent to the West Indies, "about 800–850"]
+    - [Killed at Sedgemoor, "727–2,700 rebels, by different counts; 27 of the king’s men by one count"]

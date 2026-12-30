@@ -2,7 +2,7 @@ id: battle-of-kosovo-1448
 name: Second Battle of Kosovo
 start: "1448-10-17"
 end: "1448-10-20"
-tier: C
+tier: B
 summary: A three-day battle on the Field of Blackbirds in Kosovo, where Sultan Murad II defeated a Hungarian-led army under the regent John Hunyadi on the same ground as the battle of 1389. Seeking revenge for Varna, Hunyadi crossed the Danube in September 1448 with Hungarians, Wallachians and German and Bohemian mercenaries, hoping to join Skanderbeg’s Albanians, who were held up on the way; the Serbian despot Đurađ Branković, bound by his truce with the Ottomans, refused to join. Fighting from a wagon fort from 17 October, Hunyadi’s army was worn down by the larger Ottoman army, in which the young Mehmed fought his first battle; on the third day the Wallachians went over to the sultan, by some accounts, and the rest of the army was destroyed. Hunyadi escaped but was held prisoner by Branković until he paid a ransom. It was the last great Hungarian offensive into the Balkans for decades.
 countries: [xk, hu, ro, rs, tr]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Hungary and Wallachia
     polities: [hungary, wallachia]
     ink: olive
+    moves: Hungarian and Wallachian moves
+    success: Hungarian success
   - id: ott
     name: Ottoman Empire
     polities: [ottoman]
     ink: teal
+    moves: Ottoman moves
+    success: Ottoman success
 notes:
   - Numbers are uncertain; modern estimates give the crusaders about 22,000–30,000 men and the Ottomans perhaps 40,000–60,000. Some historians doubt that the Wallachians really changed sides.
 sources:
@@ -21,3 +25,57 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Kosovo_(1448)
   - title: John Hunyadi (Wikipedia)
     url: https://en.wikipedia.org/wiki/John_Hunyadi
+steps:
+  - title: Three days on the Field of Blackbirds
+    date: 17–20 October 1448
+    when: "1448-10-17"
+    borders: "1448-10-20"
+    countries: [xk, hu, ro, rs, tr]
+    commanders: [mehmed-ii]
+    body:
+      - Hunyadi waited for a month on the Danube for his allies, then marched south through Serbia without Skanderbeg, who was held up on the way. He thought the sultan was far off. On 17 October Murad II stood before him on the Field of Blackbirds with a larger army, his janissaries and guns in the middle behind a stockade. The right wing, the troops of Anatolia, was given to his son Mehmed, sixteen years old and in battle for the first time.
+      - Hunyadi drew his wagons into a fort on a hill at Plemetina. For two days horsemen fought on the wings without a decision, and a night attack with wagons and guns failed too. On 19 October Murad’s cavalry rode round Hunyadi’s left wing and cut it down. The Hungarian knights broke through the centre as far as the sultan’s camp, where the janissaries stopped them. The next day the janissaries stormed the wagon fort and killed those left in it. Hunyadi had fled during the night.
+    facts:
+      - [Crusaders, "22,000–30,000"]
+      - [Ottomans, "40,000–60,000"]
+      - [Mehmed’s command, "the Anatolian troops on the right wing"]
+    markers:
+      - kind: battle
+        side: ott
+        name: Field of Kosovo
+        date: 17–20 October 1448
+        text: Hunyadi’s wagon fort stood near Plemetina, northwest of Pristina. The site is approximate.
+        lonlat: [21.05, 42.72]
+      - kind: event
+        side: ott
+        name: Sofia
+        date: September 1448
+        text: Murad gathered his army here when he heard that Hunyadi had crossed the Danube.
+        lonlat: [23.32, 42.7]
+        lp: r
+      - kind: event
+        side: hun
+        name: Smederevo
+        date: Autumn 1448
+        text: The Serbian despot held Hunyadi here after the battle until he agreed to pay a ransom.
+        lonlat: [20.93, 44.67]
+    arrows:
+      - side: hun
+        label: Hunyadi
+        phase: 1
+        via: [[20.98, 44.75], [21.1, 44.2], [21.45, 43.6], [21.2, 43.1], [21.08, 42.8]]
+      - side: ott
+        label: Murad II
+        phase: 1
+        via: [[23.2, 42.68], [22.5, 42.6], [21.9, 42.55], [21.2, 42.65]]
+outcome:
+  title: The last crusade of Hunyadi
+  body:
+    - No treaty followed, and no land changed hands at once, but Hungary did not send an army into the Balkans to drive out the Ottomans again for decades. Constantinople, which had hoped for such an army, fell five years later to the prince who had fought his first battle here.
+    - The losses were told very differently at the time. Laonikos Chalkokondyles gives 17,000 dead on Hunyadi’s side and 4,000 Turks, Antonio Bonfini 8,000 and 30,000. A writer in Constantinople put the crusaders’ losses, with the prisoners, at 6,000 to 7,000.
+    - Đurađ Branković, whose country Hunyadi’s army had plundered on the way, caught him and let him go for the promise of a large ransom, the return of the despot’s estates and a marriage between their families. In 1449 Murad made Wallachia submit, and in 1450 he marched against Skanderbeg in Albania.
+  facts:
+    - [Result, "Ottoman victory"]
+    - [Land, "None changed hands at once"]
+    - [Dead, "Crusaders 17,000 and Ottomans 4,000 (Chalkokondyles); 8,000 and 30,000 (Bonfini)"]
+    - [Ransom of Hunyadi, "100,000 florins, by one account"]

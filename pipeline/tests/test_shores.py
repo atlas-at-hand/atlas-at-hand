@@ -146,6 +146,9 @@ def test_the_sea_lies_to_the_right_of_its_coastline():
     south = shores.sea(coast, BOX)
     assert south.contains(shapely.Point(31, 31.9)) and not south.contains(shapely.Point(31, 31))
     assert shores.sea([shapely.reverse(coast[0])], BOX).contains(shapely.Point(31, 31))
+    assert shores.sea([], BOX).is_empty
+    bent = [shapely.linestrings([(33, 31.5), (31, 31.5003), (29, 31.5)])]
+    assert shores.sea(bent, BOX, narrow=0).bounds[1] == pytest.approx(31.5) and not shores.sea(bent, BOX, narrow=0, simpler=0).contains(shapely.Point(31, 31.5002))
 
 
 def test_only_undated_rivers_wholly_inside_are_replaced():

@@ -1,0 +1,257 @@
+id: zhang-qian-138bce
+name: Zhang Qian looks for the Yuezhi
+kind: voyage
+summary: >-
+  In 138 BCE the Chinese emperor sends the courtier Zhang Qian to find allies in the far west against the Xiongnu, the riders of the northern
+  steppe. The Xiongnu catch him and hold him for ten years. He escapes, goes on with his errand and comes home after 13 years, with
+  one companion left. He brings no alliance, but the first report in China of the lands between the Pamirs and Persia.
+checked: true
+city: xian
+clock: false
+start: -138-04-01T08:00
+end: -126-08-01T08:00
+view: {center: [88, 39], size_km: [4400, 2500]}
+sides:
+  - {id: han, name: Zhang Qian and his men, ink: red}
+  - {id: xiongnu, name: The Xiongnu, ink: teal}
+  - {id: west, name: Peoples of the west, ink: gold}
+
+places:
+  - {name: Chang’an, at: [108.88, 34.31], text: "The Han capital, beside today’s Xi’an."}
+  - {name: Longxi, at: [103.86, 35.37], text: "The western commandery of the Han. Its seat was at today’s Lintao."}
+  - {name: Shule, at: [75.99, 39.47], text: "Now Kashgar. No source says which towns he saw on this way."}
+  - {name: Dayuan, at: [70.9, 40.75], text: "The valley of Ferghana."}
+  - {name: Guishan, at: [69.62, 40.28], text: "The king’s town of Dayuan, perhaps at Khujand."}
+  - {name: Kangju, at: [69.28, 41.31], text: "A people of herders on the Syr Darya, around Tashkent."}
+  - {name: Yuezhi, at: [67.40, 38.05], text: "Their court lay north of the Amu Darya. The place is an estimate."}
+  - {name: Lanshi, at: [66.90, 36.76], text: "The chief town of Daxia, usually taken for Bactra, now Balkh."}
+  - {name: Yutian, at: [79.92, 37.11], text: "Now Khotan. No source says which towns he saw on this way."}
+
+units:
+  - id: embassy
+    side: han
+    name: Zhang Qian’s mission
+    type: crowd
+    commander: zhang-qian
+    later: "Of more than 100 men two come back. The histories do not say what became of the others."
+    track:
+      - {t: -138-04-01T08:00, at: [108.9000, 34.3100], note: "More than 100 men leave Chang'an. The day is an estimate."}
+      - {t: -138-04-07T15:15, at: [107.1500, 34.3700]}
+      - {t: -138-04-12T20:28, at: [105.7200, 34.5800]}
+      - {t: -138-04-20T08:00, at: [103.8600, 35.3700], note: "Out by Longxi, the last commandery in the west."}
+      - {t: -138-04-24T22:45, at: [103.8000, 36.0600]}
+      - {t: -138-05-08T20:53, at: [102.6400, 37.9300]}
+      - {t: -138-05-15T08:00, at: [101.6000, 38.4500], state: captured, note: "Xiongnu riders stop them. The place is an estimate."}
+      - {t: -138-05-20T08:00, at: [101.6000, 38.4500], state: captured}
+      - {t: -138-06-03T05:07, at: [103.5000, 40.2000]}
+      - {t: -138-07-05T08:00, at: [109.5000, 43.0000], state: captured, note: "Before the chanyu."}
+      - {t: -138-08-20T08:00, at: [109.5000, 43.0000], state: captured}
+      - {t: -138-10-10T08:00, at: [98.6000, 41.9000], state: captured, note: "They are held in the west of the Xiongnu lands. The place is an estimate."}
+      - {t: -129-04-01T08:00, at: [98.6000, 41.9000], state: moving, note: "Zhang Qian and some of his men get away."}
+      - {t: -129-04-13T05:32, at: [94.0000, 42.6000]}
+      - {t: -129-04-25T08:57, at: [89.1900, 42.9500]}
+      - {t: -129-05-02T15:38, at: [86.5700, 42.0600]}
+      - {t: -129-05-11T22:08, at: [82.9600, 41.7200]}
+      - {t: -129-05-19T02:25, at: [80.2600, 41.1700]}
+      - {t: -129-05-31T16:05, at: [75.9900, 39.4700]}
+      - {t: -129-06-02T19:13, at: [75.2500, 39.7200]}
+      - {t: -129-06-06T07:56, at: [73.9100, 39.6900]}
+      - {t: -129-06-08T01:46, at: [73.2500, 39.7300]}
+      - {t: -129-06-10T02:53, at: [73.4400, 40.3100]}
+      - {t: -129-06-11T22:48, at: [72.8000, 40.5300]}
+      - {t: -129-06-16T18:55, at: [70.9400, 40.5300]}
+      - {t: -129-06-20T08:00, at: [69.6200, 40.2800], note: "In Dayuan. The mark is at Khujand."}
+      - {t: -129-07-20T08:00, at: [69.6200, 40.2800]}
+      - {t: -129-08-01T08:00, at: [69.2800, 41.3100], note: "Among the people of Kangju."}
+      - {t: -129-08-20T08:00, at: [69.2800, 41.3100]}
+      - {t: -129-08-31T17:06, at: [68.0000, 40.0000]}
+      - {t: -129-09-06T17:58, at: [66.9700, 39.6500]}
+      - {t: -129-09-14T21:45, at: [66.7000, 38.5000]}
+      - {t: -129-09-20T08:00, at: [67.4000, 37.9500], note: "At the court of the Yuezhi, north of the river Gui."}
+      - {t: -128-02-20T08:00, at: [67.4000, 37.9500]}
+      - {t: -128-02-27T13:19, at: [67.1900, 37.2700]}
+      - {t: -128-03-05T08:00, at: [66.9000, 36.7600], note: "In Lanshi, the chief town of Daxia."}
+      - {t: -128-07-01T08:00, at: [66.9000, 36.7600], note: "They start for home."}
+      - {t: -128-07-05T10:33, at: [67.6900, 36.7000]}
+      - {t: -128-07-11T11:58, at: [68.8600, 36.7300]}
+      - {t: -128-07-20T17:27, at: [70.5800, 37.1200]}
+      - {t: -128-07-26T07:12, at: [71.5300, 36.7100]}
+      - {t: -128-07-31T01:20, at: [72.4000, 36.9500]}
+      - {t: -128-08-05T11:29, at: [73.4500, 36.9900]}
+      - {t: -128-08-10T19:49, at: [74.4800, 37.0900]}
+      - {t: -128-08-16T15:54, at: [75.2300, 37.7700]}
+      - {t: -128-08-20T23:42, at: [75.7500, 38.3000]}
+      - {t: -128-08-28T14:46, at: [77.2500, 38.4100]}
+      - {t: -128-09-13T14:56, at: [79.9200, 37.1100]}
+      - {t: -128-09-22T17:46, at: [81.6600, 36.8600]}
+      - {t: -128-09-28T05:01, at: [82.6900, 37.0600]}
+      - {t: -128-10-14T07:47, at: [85.5300, 38.1400]}
+      - {t: -128-10-28T19:27, at: [88.1700, 39.0200]}
+      - {t: -128-11-10T08:00, at: [90.6000, 38.6000], state: captured, note: "Xiongnu riders catch them again. The place is an estimate."}
+      - {t: -128-11-15T08:00, at: [90.6000, 38.6000], state: captured}
+      - {t: -128-12-13T12:01, at: [94.6600, 40.1400]}
+      - {t: -127-01-10T08:00, at: [98.6000, 41.9000], state: captured, note: "Held for more than a year. The place is an estimate."}
+      - {t: -126-02-10T08:00, at: [98.6000, 41.9000], state: moving, note: "They flee during the fight over the throne."}
+      - {t: -126-02-22T13:02, at: [99.6000, 40.4000]}
+      - {t: -126-03-10T04:22, at: [101.6000, 38.9000]}
+      - {t: -126-04-02T13:34, at: [103.8000, 36.2000]}
+      - {t: -126-04-08T14:44, at: [103.8600, 35.3700]}
+      - {t: -126-04-21T02:26, at: [105.7200, 34.5800]}
+      - {t: -126-04-29T19:30, at: [107.1500, 34.3700]}
+      - {t: -126-05-10T08:00, at: [108.9000, 34.3100], note: "Home after 13 years."}
+      - {t: -126-08-01T08:00, at: [108.9000, 34.3100], state: gone}
+  - id: court
+    side: xiongnu
+    name: The court of the chanyu
+    type: cavalry
+    track:
+      - {t: -138-06-01T08:00, at: [111.2000, 43.9000], note: "The chanyu's tents. The place is an estimate."}
+      - {t: -138-09-20T08:00, at: [111.2000, 43.9000], state: gone}
+  - id: yuezhi
+    side: west
+    name: The Great Yuezhi
+    type: cavalry
+    later: "They stay by the Amu Darya. From one of their tribes come the Kushan kings, who rule from there to northern India more than a century later."
+    track:
+      - {t: -129-09-01T08:00, at: [66.9500, 38.4500], note: "They live in tents and move with their herds, with Daxia under them."}
+      - {t: -128-04-20T08:00, at: [66.9500, 38.4500], state: gone}
+
+people:
+  - id: zhang-qian
+    name: Zhang Qian
+    role: Gentleman at the court of Emperor Wu
+    side: han
+    later: "He goes to war with the army, loses his rank and wins it back with a second mission. He dies about 114 BCE."
+    track:
+      - {t: -138-04-01T08:00, with: embassy}
+  - id: gan-fu
+    name: Gan Fu
+    role: Xiongnu archer, once a slave in China
+    side: han
+    later: "The emperor gives him a title of honour. After that the histories are silent about him."
+    track:
+      - {t: -138-04-01T08:00, with: embassy}
+  - id: wife
+    name: The wife of Zhang Qian
+    role: A Xiongnu woman whose name no source gives
+    side: xiongnu
+    later: "The histories say that she came to China with him, and nothing more."
+    track:
+      - {t: -137-06-01T08:00, with: embassy}
+      - {t: -129-03-25T08:00, at: [98.6, 41.95]}
+      - {t: -127-01-15T08:00, at: [98.6, 41.95]}
+      - {t: -126-02-10T08:00, with: embassy}
+
+moments:
+  - t: -138-04-01T08:00
+    title: A skull and a plan
+    view: {center: [106.5, 34.8], size_km: [900, 520]}
+    body:
+      - "The Xiongnu rule the steppe north of China. Every few years the Han emperor sends them silk and a bride so that they keep the peace. Emperor Wu, who is young, wants to end this."
+      - "Prisoners tell him that the Xiongnu have beaten a people called the Yuezhi and made a drinking cup of their king’s skull. The Yuezhi fled west and hate them. Nobody at court knows where they are now. The emperor asks who will go and find them, and Zhang Qian offers to."
+      - "He leaves with more than 100 men. One of them is Gan Fu, a Xiongnu who was a slave in a Chinese house and shoots well."
+    facts: [["Men", "more than 100"]]
+    doubt: "The year is counted back from his return after 13 years. It may have been 139 BCE. No source gives the day."
+  - t: -138-05-15T08:00
+    title: Caught
+    view: {center: [102.5, 37.6], size_km: [900, 560]}
+    body:
+      - "The only road west runs between mountains and desert, through land that the Xiongnu hold. They stop the Chinese and take them to their ruler, the chanyu."
+    doubt: "The histories say only that they left by Longxi and were caught. The atlas places it in the Hexi Corridor, the narrow plain on the way west."
+  - t: -138-07-05T08:00
+    title: Before the chanyu
+    view: {center: [108, 41.5], size_km: [1200, 800]}
+    body:
+      - "“The Yuezhi are to the north of us,” the chanyu says. “How can the Han send envoys there? If I wanted to send men to Yue, would the Han let me?” Yue is a kingdom south of China."
+      - "He does not kill the strangers, but he does not let them go."
+    doubt: "The words are from the historian Sima Qian, who wrote a generation later. The chanyu’s tents moved with the herds, and their place here is an estimate."
+  - t: -138-10-10T08:00
+    title: Ten years
+    view: {center: [99, 41], size_km: [1100, 700]}
+    body:
+      - "The Xiongnu keep Zhang Qian for more than ten years. They give him a wife, and she has a son by him. He lives among people who move with their animals, and learns their land and language."
+      - "All this time he keeps the emperor’s staff, the sign that he is an envoy."
+    facts: [["Held", "more than ten years"]]
+    doubt: "The Book of Han says that he lived in the west of the Xiongnu lands. Where exactly is unknown. That he learned the language is likely, but no source says it."
+  - t: -129-04-01T08:00
+    title: Away to the west
+    view: {center: [85, 41], size_km: [2600, 1500]}
+    body:
+      - "The guards grow careless. Zhang Qian gets away with some of his men. He could turn home, but he goes on towards the Yuezhi."
+      - "They hurry west for some tens of days, past the great desert and over high passes. When they have no food, Gan Fu shoots birds and other animals. His wife and son stay behind."
+    doubt: "The way is unknown. The atlas draws it along the northern edge of the Tarim Basin, as many do. The year follows from the numbers in the histories."
+  - t: -129-06-20T08:00
+    title: Dayuan
+    view: {center: [71, 40.6], size_km: [760, 480]}
+    body:
+      - "They come down into the valley of Ferghana, which the Chinese call Dayuan. Its people farm rice and wheat, make wine from grapes and live in more than 70 walled towns. Their horses are said to sweat blood."
+      - "The king has heard how rich the Han are and would like to trade. Zhang Qian promises him gifts if he helps. The king gives him guides and interpreters."
+    facts: [["Towns, by the report", "more than 70"]]
+    doubt: "The mark is at Khujand, which some take for the king’s town Guishan. The Shiji seems to know the town as Ershi. Other places in the valley are possible."
+  - t: -129-08-01T08:00
+    title: Handed on through Kangju
+    view: {center: [68.6, 40.4], size_km: [760, 680]}
+    body:
+      - "The guides bring him to Kangju, a land of herders on the Syr Darya. The people there take him on to the Yuezhi."
+      - "Nobody in China has known these lands. He asks everywhere how many archers they have, what they grow and whom they fear."
+    facts: [["Archers of Kangju, by the report", "80,000 to 90,000"]]
+    doubt: "The herders moved about, and their winter seat is not found. The mark at Tashkent shows only the region."
+  - t: -129-09-20T08:00
+    title: The Yuezhi do not want revenge
+    view: {center: [67.3, 38.0], size_km: [520, 420]}
+    body:
+      - "He has found them at last. The Yuezhi live north of the Amu Darya and have made Daxia, the land south of it, their subject. The soil is good and few robbers come."
+      - "They live in peace and feel far away from China. They no longer think of taking revenge on the Xiongnu. Zhang Qian talks with them for months and gets no clear answer."
+    facts: [["Archers, by the report", "100,000 to 200,000"]]
+    doubt: "The Shiji says that the dead king’s son now rules. The Book of Han says it is his widow. The court has not been found, and the mark is an estimate."
+  - t: -128-03-05T08:00
+    title: Bamboo in the market
+    view: {center: [67, 36.9], size_km: [420, 300]}
+    body:
+      - "He crosses to Daxia, which the Greeks call Bactria. More than a million people live there, in walled towns without a common king. They are poor soldiers and good traders."
+      - "In the market of Lanshi he sees bamboo canes and cloth that he knows from Shu, in the south-west of China. The merchants bought them in Shendu, a hot and damp land whose people ride elephants into war. It is India."
+    facts: [["People of Daxia, by the report", "over a million"]]
+    doubt: "Lanshi is usually taken for Bactra, now Balkh in Afghanistan. How the goods came to India nobody knows."
+  - t: -128-07-01T08:00
+    title: Home by the southern mountains
+    view: {center: [80, 38], size_km: [2600, 1300]}
+    body:
+      - "After more than a year he starts for home. To keep clear of the Xiongnu he takes the way along the southern mountains and means to pass through the land of the Qiang, herders of the high plateau."
+    doubt: "The histories name no town on this way. The atlas draws it over the Pamirs and by the oases south of the desert."
+  - t: -128-11-10T08:00
+    title: Caught again
+    view: {center: [94, 40], size_km: [1300, 800]}
+    body:
+      - "The Xiongnu catch him a second time. They hold him for more than a year, and he is back with his wife."
+    doubt: "Where it happened and where they held him is not told. That he lived with his wife again follows only from their flight together."
+  - t: -126-02-10T08:00
+    title: A fight over the throne
+    view: {center: [103, 39.6], size_km: [1500, 1400]}
+    body:
+      - "The chanyu dies in the winter. His brother attacks the heir and takes the throne for himself. While the Xiongnu fight one another, Zhang Qian flees with his wife and Gan Fu."
+      - "His son is no longer mentioned."
+  - t: -126-05-10T08:00
+    title: Two men come home
+    view: {center: [88, 39], size_km: [4400, 2500]}
+    body:
+      - "After 13 years they reach Chang’an. Of more than 100 men only Zhang Qian and Gan Fu come back. The emperor gives both a title."
+      - "He has no alliance to show. But he can tell of Dayuan, Kangju, the Yuezhi and Daxia, which he saw, and of five or six large countries beyond, of which he heard. One is Anxi, the Parthian kingdom in Persia. For the court it is a new world."
+    facts: [["Away", "13 years"], ["Men who came back", "2 of more than 100"]]
+    doubt: "Only the year of his return is known. The day is an estimate."
+
+notes:
+  - "The story comes from two Chinese histories. Sima Qian wrote the Shiji within a few decades of the journey and lived at the same court. Ban Gu’s Book of Han is from the 1st century CE."
+  - "The histories tell the years only by their number: more than ten as a captive, more than a year in the west, more than a year as a captive again, 13 in all. The days in this story are estimates that fit them."
+  - "The line on the map joins the few places that the histories name. The ways between them, north and south of the Tarim Basin, follow the usual reading. No source names the oases that he passed."
+
+sources:
+  - {title: "Friedrich Hirth, The Story of Chang K’ién, China’s Pioneer in Western Asia (1917), a translation of Shiji 123", url: "https://archive.org/details/jstor-592911"}
+  - {title: "Sima Qian, Shiji, chapter 123 (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷123"}
+  - {title: "Sima Qian, Shiji, chapter 110 on the Xiongnu (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷110"}
+  - {title: "Ban Gu, Book of Han, chapter 61 (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷061"}
+  - {title: "Ban Gu, Book of Han, chapter 96 on the western lands (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷096上"}
+  - {title: "Ulrich Theobald, Zhang Qian (ChinaKnowledge)", url: "http://www.chinaknowledge.de/History/Han/personszhangqian.html"}
+  - {title: "Zhang Qian (Wikipedia)", url: "https://en.wikipedia.org/wiki/Zhang_Qian"}
+  - {title: "Dayuan (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dayuan"}
+  - {title: "Kangju (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kangju"}
+  - {title: "Yuezhi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yuezhi"}
