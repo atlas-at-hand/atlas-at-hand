@@ -1,0 +1,324 @@
+# The landmarks of Aksum, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. New here (web/src/city/aksum.ts): `aksumite`, in eleven forms. A `stela` with
+# `storeys` is carved as a house of so many floors, and one without is plain. `fallen` is a stela on the ground, `depth` its length and `height` its thickness,
+# with its head to the front. `field` holds `count` rough stones up to `height`. `palace` is a mansion around a pavilion `side` metres wide. `basilica` and
+# `zion` are the great church and the smaller later ones on its platform, whose size `width` and `depth` are. `tombs` are two tombs side by side,
+# `slab` a flat stone over a tomb, `door` a tomb's door in a court, `thrones` stone chairs in a row, and `rooms` square rooms around a yard.
+# Where a text gives no source for a year or a size, `built` says that it is an estimate.
+
+
+# The main field of stelae
+- {id: great-stela, name: "Great Stela (Stela 1)", at: [14.13180, 38.71893], turn: 182, rank: 1, evidence: standing,
+   shape: {kind: aksumite, form: fallen, width: 3.1, depth: 32.6, height: 2.1, storeys: 13},
+   phases: [[350, now, whole]], built: "Middle of the 4th century (the year is an estimate)",
+   text: "The largest stone that people anywhere are known to have tried to set up: about 33 m long and over 500 tonnes. It is carved as a house of 13 floors and lies broken where it fell. D. Phillipson and S. Munro-Hay think that it fell while it was being raised. B. Poissonnier thinks that it stood, and that people pulled it down later.",
+   wiki: "https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf", also: ["https://journals.openedition.org/palethnologie/5778", "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", "Obelisk of Axum"]}
+- {id: stela-2, name: "Stela 2 (Obelisk of Axum)", at: [14.13195, 38.71919], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: aksumite, form: stela, width: 2.4, depth: 1.35, height: 24, storeys: 11},
+   phases: [[335, 620, whole], [2008, now, whole]], built: "First half of the 4th century (the year is an estimate), set up again in 2008",
+   text: "A stela of about 24 m and some 160 tonnes, carved as a house with false doors and rows of windows. It fell long ago and broke. In 1937 the Italian army took its pieces to Rome, where they stood before the Ministry for Italian Africa. Italy promised in 1947 to give it back, and flew it home in April 2005. It was unveiled here on 4 September 2008.",
+   wiki: "Obelisk of Axum", also: ["https://whc.unesco.org/document/102654"]}
+- {id: stela-2-fallen, name: "Stela 2, broken on the ground", at: [14.13183, 38.71920], turn: 178, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: fallen, width: 2.4, depth: 24.6, height: 1.35, storeys: 11},
+   phases: [[620, 1937, whole]], built: "Fell perhaps in the 7th century",
+   text: "The second largest stela lay here in pieces for centuries. People who looked for graves had dug under its foot. B. Poissonnier dates its fall to about the 7th century by a coin. Others name an earthquake or the wars of the 16th century. In 1937 trucks took the pieces to the port of Massawa, in five trips over two months.",
+   wiki: "https://journals.openedition.org/palethnologie/5778", also: ["Obelisk of Axum"]}
+- {id: stela-3, name: "Stela of King Ezana (Stela 3)", at: [14.13213, 38.71928], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: aksumite, form: stela, width: 2.65, depth: 1.2, height: 21, storeys: 10},
+   phases: [[320, now, whole]], built: "First half of the 4th century (the year is an estimate)",
+   text: "The largest stela that never fell, about 21 m above the ground and some 150 to 160 tonnes. It is carved as a house of several floors, with a door that does not open, beam ends and windows. The name of King Ezana is a later custom: no inscription says whose tomb it marks. Engineers made it firm in 2007 and 2008.",
+   wiki: "King Ezana's Stele", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"]}
+- {id: stela-4, name: "Stela 4", at: [14.13275, 38.72018], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: aksumite, form: stela, width: 2.4, depth: 0.8, height: 18.2, storeys: 6},
+   phases: [[310, 700, whole], [700, now, whole, {kind: aksumite, form: fallen, width: 2.4, depth: 18.2, height: 0.8, storeys: 6}]], built: "About 300 (the years are estimates)",
+   text: "One of three smaller carved stelae in the bed of the stream Mai Hejja, 18.2 m long. All three lie broken. When they fell is not known, so the year here is a guess.",
+   wiki: "Axum", also: ["https://journals.openedition.org/palethnologie/5778"]}
+- {id: stela-6, name: "Stela 6", at: [14.13384, 38.72045], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: aksumite, form: stela, width: 2.2, depth: 0.7, height: 15.3, storeys: 4},
+   phases: [[300, 700, whole], [700, now, whole, {kind: aksumite, form: fallen, width: 2.2, depth: 15.3, height: 0.7, storeys: 4}]], built: "About 300 (the years are estimates)",
+   text: "A carved stela 15.3 m long, broken on the ground in the northern part of the field. When it fell is not known, so the year here is a guess.",
+   wiki: "Axum", also: ["https://journals.openedition.org/palethnologie/5778"]}
+- {id: main-field-1, name: "Rough stelae of the main field", at: [14.13203, 38.71972], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 34, depth: 18, height: 5.5, count: 13},
+   phases: [[180, now, whole]], built: "2nd to 4th century (the years are estimates)",
+   text: "Hundreds of stones mark graves here, most of them rough and small. The oldest platforms of the field are of the 1st century. Each stone in this picture is drawn by chance: only the large carved ones have their own places.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"]}
+- {id: main-field-2, name: "Rough stelae by the stream", at: [14.13241, 38.72005], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 26, depth: 22, height: 4.5, count: 10},
+   phases: [[270, now, whole]], built: "2nd to 4th century (the years are estimates)",
+   text: "Hundreds of stones mark graves here, most of them rough and small. The oldest platforms of the field are of the 1st century. Each stone in this picture is drawn by chance: only the large carved ones have their own places.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"]}
+- {id: main-field-3, name: "Rough stelae behind the giants", at: [14.13232, 38.71949], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 20, depth: 16, height: 4, count: 7},
+   phases: [[320, now, whole]], built: "2nd to 4th century (the years are estimates)",
+   text: "Hundreds of stones mark graves here, most of them rough and small. The oldest platforms of the field are of the 1st century. Each stone in this picture is drawn by chance: only the large carved ones have their own places.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"]}
+- {id: main-field-4, name: "Stelae of the northern park", at: [14.13315, 38.72026], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 22, depth: 34, height: 6, count: 9},
+   phases: [[250, now, whole]], built: "2nd to 4th century (the years are estimates)",
+   text: "Hundreds of stones mark graves here, most of them rough and small. The oldest platforms of the field are of the 1st century. Each stone in this picture is drawn by chance: only the large carved ones have their own places.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"]}
+- {id: geza-agmai-stelae, name: "Stelae of Geza Agmai", at: [14.13655, 38.72169], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 30, depth: 34, height: 6, count: 12},
+   phases: [[230, now, whole]], built: "3rd century (the year is an estimate)",
+   text: "The northern group of the great field, below the slope of Beta Giyorgis: mostly plain stones. The places and sizes of the single stones are drawn by chance.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: southeast-stelae, name: "South-eastern stelae", at: [14.12508, 38.72536], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 34, depth: 26, height: 5, count: 11},
+   phases: [[230, now, whole]], built: "3rd century (the year is an estimate)",
+   text: "A smaller cemetery at the foot of Mai Qoho, beside the way in from the east, with rough stones over graves. The single stones are drawn by chance.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: gudit-field-1, name: "Gudit stelae field", at: [14.12572, 38.70651], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 38, depth: 30, height: 3.6, count: 12},
+   phases: [[230, now, whole]], built: "2nd to 4th century (the year is an estimate)",
+   text: "A cemetery at the western edge of the city, where people of lower rank lay in simple graves under small rough stones. It is named after Gudit, the queen who is said to have destroyed Aksum in the 10th century. It is older than her by some 700 years. The single stones are drawn by chance.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdaf44b8a922d1e3580800f/1541076046951/Nyame+Akuma+Issue+046-Article+07.pdf", also: ["Gudit", "https://tigray.nl/reference-docs/axum-history.pdf"]}
+- {id: gudit-field-2, name: "Gudit stelae field, west", at: [14.12532, 38.70609], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 38, depth: 30, height: 3.6, count: 9},
+   phases: [[230, now, whole]], built: "2nd to 4th century (the year is an estimate)",
+   text: "A cemetery at the western edge of the city, where people of lower rank lay in simple graves under small rough stones. It is named after Gudit, the queen who is said to have destroyed Aksum in the 10th century. It is older than her by some 700 years. The single stones are drawn by chance.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdaf44b8a922d1e3580800f/1541076046951/Nyame+Akuma+Issue+046-Article+07.pdf", also: ["Gudit", "https://tigray.nl/reference-docs/axum-history.pdf"]}
+- {id: gudit-field-3, name: "Gudit stelae field, east", at: [14.12540, 38.70702], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 38, depth: 30, height: 3.6, count: 9},
+   phases: [[230, now, whole]], built: "2nd to 4th century (the year is an estimate)",
+   text: "A cemetery at the western edge of the city, where people of lower rank lay in simple graves under small rough stones. It is named after Gudit, the queen who is said to have destroyed Aksum in the 10th century. It is older than her by some 700 years. The single stones are drawn by chance.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdaf44b8a922d1e3580800f/1541076046951/Nyame+Akuma+Issue+046-Article+07.pdf", also: ["Gudit", "https://tigray.nl/reference-docs/axum-history.pdf"]}
+
+# Tombs
+- {id: nefas-mawcha, name: "Nefas Mawcha", at: [14.13160, 38.71902], turn: 183, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: slab, width: 17.3, depth: 6.7, height: 1.8},
+   phases: [[260, now, whole]], built: "3rd century (the year is an estimate)",
+   text: "A tomb under one roof stone of about 17 by 7 m. The name means the place where the winds go out. The Great Stela struck a corner of the stone as it fell and pushed it out of balance. The tomb was meant to be covered with earth.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: mausoleum, name: "Mausoleum", at: [14.13191, 38.71877], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: aksumite, form: door, width: 10, depth: 8, height: 2.4},
+   phases: [[350, 750, whole], [1974, now, ruin]], built: "Middle of the 4th century",
+   text: "A tomb below the ground, 18 by 17 m, beside the foot of the Great Stela. A granite door leads to a passage with five rooms on each side, all robbed long ago. It was found in 1974 and dug out from 1993 to 1995. Only its entrance is drawn, and what showed above the ground is a guess.",
+   wiki: "https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf", also: ["https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdaf44b8a922d1e3580800f/1541076046951/Nyame+Akuma+Issue+046-Article+07.pdf"]}
+- {id: brick-arches, name: "Tomb of the Brick Arches", at: [14.13214, 38.71951], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: aksumite, form: door, width: 7, depth: 7, height: 2.0},
+   phases: [[330, 700, whole], [1974, now, ruin]], built: "3rd or 4th century",
+   text: "Stairs under granite slabs go down to an arch of baked bricks and four rooms cut in the rock. Among what robbers left were glass, metalwork and carved panels of ivory, perhaps from a chair. The building above the tomb has gone, and its shape here is a guess.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdaf44b8a922d1e3580800f/1541076046951/Nyame+Akuma+Issue+046-Article+07.pdf", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf", "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"]}
+- {id: false-door, name: "Tomb of the False Door", at: [14.13162, 38.71872], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: aksumite, form: door, width: 12, depth: 14, height: 2.6},
+   phases: [[410, 750, whole], [1974, now, ruin]], built: "Late 4th or 5th century",
+   text: "A tomb with a granite door carved from one stone, which does not open, in a paved court. It is younger than the giant stelae. Kings were by then Christians, and may have given up stelae for tombs of this kind. It was dug out in 1972 to 1974. Robbers had emptied it long before.",
+   wiki: "https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf", also: ["https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"]}
+- {id: kaleb-tombs, name: "Tombs of Kaleb and Gebre Meskel", at: [14.14220, 38.72928], turn: 271, rank: 1, evidence: standing,
+   shape: {kind: aksumite, form: tombs, width: 40, depth: 36, height: 8, level: true},
+   phases: [[550, 800, whole], [800, now, ruin]], built: "6th century (the year is an estimate)",
+   text: "Two tombs of large, finely joined stones under one terrace, with a church over each. Tradition gives them to King Kaleb, who sent an army to Yemen, and to his son. Kaleb himself is said to have retired to the monastery of Abba Pentalewon. Alvares heard in 1520 that chests of the Queen of Sheba's treasure lay here.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["Kaleb of Axum", "https://tigray.nl/reference-docs/axum-history.pdf"]}
+- {id: bazen-tomb, name: "Tomb of King Bazen", osm: w310818542, turn: 255, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: field, width: 5, depth: 4, height: 5.5, count: 3},
+   phases: [[200, now, whole]], built: "Year not known (the one used here is a guess)",
+   text: "Rooms cut in the rock at the end of a stair, with a rough stela beside it. Tradition says that Bazen was king when Christ was born, and some call him one of the three wise men. When the tomb was cut is not known.",
+   wiki: "Bazen of Axum", also: ["https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"]}
+
+# Mansions of the ancient city
+- {id: taakha-maryam, name: "Ta'akha Maryam", at: [14.12470, 38.71356], turn: 195, rank: 1, evidence: excavated,
+   shape: {kind: aksumite, form: palace, width: 80, depth: 120, height: 17, side: 24, level: true},
+   phases: [[480, 760, whole], [760, 1300, ruin], [1300, now, floor]], built: "5th or 6th century (the years are estimates)",
+   text: "The largest mansion known in Aksum, 120 by 80 m, with rooms around open courts and a pavilion 24 m square in the middle. The German expedition drew its foundations in 1906. It may have been a palace of the kings: a Greek visitor of the 6th century saw a royal house with four towers and bronze unicorns. All above the foundations is a reconstruction, and little can be seen today.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf", "https://tigray.nl/reference-docs/axum-history.pdf"]}
+- {id: enda-semon, name: "Enda Sem'on", at: [14.12681, 38.71282], turn: 195, rank: 2, evidence: excavated,
+   shape: {kind: aksumite, form: palace, width: 92, depth: 100, height: 17, side: 35, level: true},
+   phases: [[480, 760, whole], [760, 1300, ruin], [1300, now, floor]], built: "5th or 6th century (the years are estimates)",
+   text: "The largest pavilion found so far, 35 m square, with two halls of 28 pillars each. Only the pavilion was measured, so the courts and outer rooms around it are a guess, made smaller than their share.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: enda-mikael, name: "Enda Mika'el", at: [14.12817, 38.71490], turn: 195, rank: 2, evidence: excavated,
+   shape: {kind: aksumite, form: palace, width: 66, depth: 72, height: 15, side: 27, level: true},
+   phases: [[480, 760, whole], [760, 1300, ruin], [1300, now, floor]], built: "5th or 6th century (the years are estimates)",
+   text: "A mansion with a pavilion 27 m square and ten rooms on its lowest floor. The German expedition of 1906 drew its plan. The courts around it are a guess.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: dungur, name: "Dungur", at: [14.12684, 38.70651], turn: 201, rank: 1, evidence: excavated,
+   shape: {kind: aksumite, form: palace, width: 56, depth: 57, height: 13, side: 18, level: true},
+   phases: [[580, 800, whole], [800, 1000, ruin], [1000, 1966, floor], [1966, now, ruin]], built: "6th or 7th century",
+   text: "A mansion of some 3,250 square metres at the western edge of the city, with stairs up to a pavilion in the middle. F. Anfray dug it out from 1966 to 1968. Local tradition soon called it the palace of the Queen of Sheba, but it was built more than 1,500 years after the time in which the Bible sets her.",
+   wiki: "Dungur", also: ["https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"]}
+- {id: mansion-iw, name: "Mansion IW", at: [14.12649, 38.71345], turn: 195, rank: 4, evidence: excavated,
+   shape: {kind: aksumite, form: palace, width: 30, depth: 30, height: 11, side: 20, level: true},
+   phases: [[460, 740, whole], [740, 1100, ruin]], built: "5th century",
+   text: "Walls of another mansion between the large ones, of which the British dig of 1972 to 1974 saw a small part. Its size is a guess.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: mansion-es, name: "Mansion ES", at: [14.12650, 38.71473], turn: 195, rank: 4, evidence: excavated,
+   shape: {kind: aksumite, form: palace, width: 28, depth: 28, height: 11, side: 19, level: true},
+   phases: [[480, 740, whole], [740, 1100, ruin]], built: "5th or 6th century (an estimate)",
+   text: "A second mansion of which the dig of 1972 to 1974 found one part. It was filled with rubble by about 600. Its size is a guess.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: domestic-mansion, name: "House with granite steps", at: [14.13908, 38.71944], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: aksumite, form: palace, width: 26, depth: 26, height: 9, side: 18, level: true},
+   phases: [[440, 520, whole], [520, 700, ruin]], built: "5th century",
+   text: "A mansion a kilometre north of the town that did not stand long. Soon people built plain houses of rough stone here and took its slabs for their floors. The digs of 1994 and 1995 found their wheat, barley, linseed and cotton. The outer shape is a guess.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdaf44b8a922d1e3580800f/1541076046951/Nyame+Akuma+Issue+046-Article+07.pdf"}
+
+# The church of Mary of Zion
+- {id: maryam-tsion, name: "Church of Maryam Tsion", at: [14.12952, 38.71923], turn: 283, rank: 1, evidence: standing,
+   shape: {kind: aksumite, form: zion, width: 41, depth: 66, height: 17, level: true},
+   phases: [[345, 520, whole, {kind: hall, width: 14, depth: 26, height: 10, face: brick, level: true}], [520, 1535, whole, {kind: aksumite, form: basilica, width: 41, depth: 66, height: 21, level: true}], [1535, 1579, ruin, {kind: aksumite, form: basilica, width: 41, depth: 66, height: 21, level: true}], [1579, 1611, whole, {kind: aksumite, form: zion, width: 41, depth: 66, height: 13, thatch: true, level: true}], [1611, 1655, ruin, {kind: aksumite, form: zion, width: 41, depth: 66, height: 13, thatch: true, level: true}], [1655, now, whole]], built: "4th or 6th century, the church of today 1655",
+   text: "The holiest church of Ethiopia. Scholars disagree on whether King Ezana in the 4th or King Kaleb in the 6th century built the great church with five aisles; here a small one comes first. The army of Imam Ahmad burned it in 1535. Sarsa Dengel built a small thatched one in the ruins, which burned in 1611. Emperor Fasilides built today's church in 1655 on the old platform. Only men may enter it.",
+   wiki: "Church of Our Lady Mary of Zion", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf", "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", "https://tigray.nl/reference-docs/axum-history.pdf"]}
+- {id: new-cathedral, name: "New Cathedral of Mary of Zion", osm: w262791601, turn: 279, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 39, depth: 55, height: 13, porticos: 1, colour: grey, dome: {diameter: 24, top: 29, surface: green}},
+   phases: [[1965, now, whole]], built: "1955 to 1965",
+   text: "Emperor Haile Selassie had vowed a church to Mary for the end of the Italian occupation. It was begun in 1955 in a style after that of Byzantium, and was dedicated during the state visit of Elizabeth II. Women may enter it, unlike the old church. The heights are estimates.",
+   wiki: "Church of Our Lady Mary of Zion", also: ["Axum"]}
+- {id: ark-chapel-old, name: "Chapel of the Tablet", osm: w262791604, turn: 284, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 10, depth: 11, height: 6.5, colour: grey, dome: {diameter: 6.5, top: 13, surface: green}},
+   phases: [[1965, now, whole]], built: "About 1965",
+   text: "The Ethiopian Church teaches that the Ark of the Covenant is kept here. Only one monk, its guardian, may see it, and he stays until he dies. Edward Ullendorff said in 1992 that he had seen a medieval chest here in 1941. Empress Menen paid for the chapel.",
+   wiki: "Church of Our Lady Mary of Zion", also: ["Axum"]}
+- {id: ark-chapel-new, name: "New Chapel of the Ark", osm: w262791600, turn: 285, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 14, depth: 15, height: 8, colour: grey, dome: {diameter: 8, top: 16, surface: green}},
+   phases: [[2014, now, whole]], built: "2010s (an estimate)",
+   text: "A newer chapel beside the old one, from OpenStreetMap. When it was built is not known to this atlas, so the year is an estimate.",
+   wiki: "Church of Our Lady Mary of Zion"}
+- {id: old-treasury, name: "Old museum of the church", osm: w262791605, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: pietraforte, roof: flat},
+   phases: [[1872, now, whole]], built: "Year not known (the one used here is an estimate)",
+   text: "The church shows crowns, crosses and books that emperors gave it. Yohannes IV, crowned here in 1872, had a treasury built. Whether this house is that one is not certain.",
+   wiki: "https://tigray.nl/reference-docs/axum-history.pdf", also: ["Church of Our Lady Mary of Zion"]}
+- {id: new-museum, name: "New museum of the church", osm: w262791602, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: pietraforte, roof: flat},
+   phases: [[2018, now, whole]], built: "2010s (an estimate)",
+   text: "A large museum for the treasures of the church. OpenStreetMap has its outline. Its year and height are estimates.",
+   wiki: "Church of Our Lady Mary of Zion"}
+
+# Thrones and inscriptions
+- {id: judges-thrones, name: "Thrones of the judges", at: [14.12991, 38.71826], turn: 110, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: thrones, width: 34, depth: 2.6, height: 4, count: 12},
+   phases: [[400, 1535, whole], [1535, now, ruin]], built: "4th to 6th century (the years are estimates)",
+   text: "A row of stone seats on steps before the church. Kings of Aksum set up thrones like these after wars, with their deeds carved in the sides. Alvares saw twelve chairs here in 1520. Later emperors were crowned in this court: they were anointed, cut a cord that the daughters of Aksum held, and heard mass.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["Axum"]}
+- {id: mai-qoho-thrones, name: "Thrones below Mai Qoho", at: [14.12753, 38.72198], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: aksumite, form: thrones, width: 22, depth: 2.6, height: 4, count: 7},
+   phases: [[400, 900, whole], [900, now, ruin]], built: "4th to 6th century (the years are estimates)",
+   text: "Bases of thrones along the way into the city from the east. James Bruce wrote of 133 pedestals in 1770, far more than there are today. How many stood in this row is an estimate.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["James Bruce"]}
+- {id: south-thrones, name: "Southern thrones", at: [14.12519, 38.72376], turn: 210, rank: 3, evidence: standing,
+   shape: {kind: aksumite, form: thrones, width: 16, depth: 2.6, height: 4, count: 5},
+   phases: [[400, 900, whole], [900, now, ruin]], built: "4th to 6th century (the years are estimates)",
+   text: "The last thrones of the row beside the old way, near today's Ezana Park. Only their stepped bases are left.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+- {id: ezana-inscription, name: "Inscription of Ezana", at: [14.13785, 38.72287], turn: 43, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: stela, width: 1.1, depth: 0.4, height: 2.4},
+   phases: [[335, 900, whole], [1981, now, whole, {kind: shelter, width: 7, depth: 6, height: 3}]], built: "4th century",
+   text: "A stone with one text in three languages, Ge'ez, Sabaic and Greek, about a war of King Ezana against the Beja. It stands beside the old way north, at Geza Agmai. A hut covers it today, whose year is an estimate.",
+   wiki: "Ezana Stone"}
+- {id: ezana-stone, name: "Ezana Stone", at: [14.12423, 38.72474], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: stela, width: 1.2, depth: 0.4, height: 2.2},
+   phases: [[335, now, whole]], built: "4th century",
+   text: "Another copy of Ezana's words in Ge'ez, Sabaic and Greek. Here he still calls himself a son of the god Mahrem. In later inscriptions he thanks the Lord of Heaven, and on his coins a cross replaces the disc and the crescent.",
+   wiki: "Ezana Stone", also: ["https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", "https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"]}
+
+# Beta Giyorgis and the north
+- {id: beta-giyorgis-east, name: "Church on Beta Giyorgis, eastern", at: [14.13245, 38.70987], turn: 280, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 12, depth: 20, height: 9, face: brick, level: true},
+   phases: [[520, 850, whole], [850, 1700, ruin], [1971, now, floor]], built: "5th or 6th century (an estimate)",
+   text: "One of two early churches that L. Ricci dug out on the hill above the city. Their years and heights are estimates.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5c37d36b575d1f3076b596db/1547162476364/55_ch04.pdf"]}
+- {id: beta-giyorgis-west, name: "Church on Beta Giyorgis, western", at: [14.13281, 38.70923], turn: 280, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 11, depth: 18, height: 8, face: brick, level: true},
+   phases: [[540, 850, whole], [850, 1700, ruin], [1971, now, floor]], built: "6th century (an estimate)",
+   text: "The second of the two churches on the hill, close to the first. Its years and height are estimates.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5c37d36b575d1f3076b596db/1547162476364/55_ch04.pdf"]}
+- {id: ona-nagast, name: "Great house of Ona Nagast", at: [14.14050, 38.70702], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: aksumite, form: rooms, width: 26, depth: 20, height: 5.5, level: true},
+   phases: [[-150, 500, whole], [500, 900, ruin], [1995, now, floor]], built: "2nd century BCE (the year and shape are estimates)",
+   text: "The settlement on the flat top of the hill, more than 12 hectares large, is older than Aksum in the valley. Its people had large stone buildings, cisterns and dams. Archaeologists from Naples and Boston dug here from 1993. The building drawn here stands for several.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5c37d36b575d1f3076b596db/1547162476364/55_ch04.pdf", also: ["https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"]}
+- {id: aboi-zewge-1, name: "Stelae of Ona Enda Aboi Zewge", at: [14.14286, 38.71130], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: aksumite, form: field, width: 40, depth: 34, height: 4.6, count: 10},
+   phases: [[-300, now, whole]], built: "4th century BCE to 4th century",
+   text: "The cemetery of the early town on the hill: between 100 and 300 stelae over 17 hectares. People here marked graves with stelae some 600 years before the giants in the valley. The single stones and their exact places are drawn by chance.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5c37d36b575d1f3076b596db/1547162476364/55_ch04.pdf"}
+- {id: aboi-zewge-2, name: "Stelae of Ona Enda Aboi Zewge, south", at: [14.14160, 38.71175], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: aksumite, form: field, width: 40, depth: 34, height: 4.6, count: 10},
+   phases: [[-300, now, whole]], built: "4th century BCE to 4th century",
+   text: "The cemetery of the early town on the hill: between 100 and 300 stelae over 17 hectares. People here marked graves with stelae some 600 years before the giants in the valley. The single stones and their exact places are drawn by chance.",
+   wiki: "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5c37d36b575d1f3076b596db/1547162476364/55_ch04.pdf"}
+- {id: kidane-mehret, name: "Farm of Kidane Mehret", at: [14.13814, 38.71694], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: aksumite, form: rooms, width: 20, depth: 15, height: 3.2, level: true},
+   phases: [[-720, -430, whole], [-430, -100, ruin]], built: "8th to 5th century BCE",
+   text: "A group of square stone rooms and yards, where a family or more kept cattle and grew wheat and barley. Tools were of stone and a little copper. It is the oldest farm dug out near Aksum. Its place is known to within some hundred metres only.",
+   wiki: "https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"}
+- {id: pentalewon, name: "Abba Pentalewon", osm: w310822060, turn: 267, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6.5, wall: pietraforte, roof: flat},
+   phases: [[550, 1535, whole], [1600, now, whole]], built: "6th century by tradition, today's church later (year not known)",
+   text: "A church on a steep hill, named after a monk who came from the Roman east and spread the faith. King Kaleb is said to have retired here after giving up the throne. A much older stone from here names the kingdom of D'MT and the goddess Dhat-Ba'adan, so the hill was probably holy before.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf", also: ["Nine Saints"]}
+- {id: mentelyon, name: "Abune Mentelyon", osm: w989396557, turn: 261, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: pietraforte, roof: flat},
+   phases: [[1650, now, whole]], built: "Year not known (the one used here is a guess)",
+   text: "A village church among trees north-east of the town, from OpenStreetMap.",
+   wiki: "Axum"}
+- {id: st-yared, name: "Church of St Yared", osm: w911831938, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat},
+   phases: [[1960, now, whole]], built: "20th century (an estimate)",
+   text: "Named after Yared, whom Ethiopians honour as the maker of their church music. Tradition sets him in Aksum in the 6th century.",
+   wiki: "Yared"}
+- {id: mai-shum-steps, name: "Mai Shum (Queen of Sheba's bath)", at: [14.13397, 38.72172], turn: 325, rank: 1, evidence: standing,
+   shape: {kind: steps, width: 9, depth: 7, height: 3},
+   phases: [[200, now, whole]], built: "Perhaps ancient, said to be dug about 1473",
+   text: "The reservoir of the town, partly cut in the rock, with old steps down from the hill. A bishop named Samuel is said to have dug it about 1473. S. Munro-Hay thinks that he may only have cleared a pool of the ancient city, so it is here from the 3rd century.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+
+# The quarries of Gobedra
+- {id: unfinished-stela, name: "Unfinished stela", at: [14.11411, 38.68047], turn: 130, rank: 2, evidence: standing,
+   shape: {kind: aksumite, form: fallen, width: 3, depth: 27, height: 1.7},
+   phases: [[350, now, whole]], built: "4th century (the year is an estimate)",
+   text: "A long stone still in the quarry, west of the town. Masons cut rows of holes, split the rock along them, and dragged the stones some 4 km to the city. This one never left. Its size here is a guess.",
+   wiki: "https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"}
+- {id: quarry-blocks, name: "Quarry of Gobedra", at: [14.11471, 38.68114], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 46, depth: 32, height: 5},
+   phases: [[-799, now, whole]], built: "Used in the 3rd and 4th centuries",
+   text: "The hill of hard grey stone from which the stelae came. Marks of wedges are still in the rock. The way along which the stones were moved was traced in the 1990s.",
+   wiki: "https://www.thebritishacademy.ac.uk/documents/2486/111p023.pdf"}
+- {id: lioness, name: "Lioness of Gobedra", at: [14.11708, 38.68170], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: boulders, width: 9, depth: 6, height: 4.5},
+   phases: [[-799, now, whole]], built: "The carving's age is not known",
+   text: "The figure of a lioness, over 2 m long, is carved on a rock at the foot of the hill. Nobody knows when it was made. The picture shows only a rock.",
+   wiki: "https://web.archive.org/web/2016/http://www.dskmariam.org/artsandlitreature/litreature/pdf/aksum.pdf"}
+
+# The town of the last 200 years
+- {id: nebura-ed, name: "House of the Nebura'ed", at: [14.12526, 38.72395], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: aksumite, form: rooms, width: 29, depth: 18, height: 7, level: true},
+   phases: [[1880, 1975, whole], [1975, now, ruin]], built: "19th century (the years are estimates)",
+   text: "The nebura'ed headed the church and the town of Aksum. OpenStreetMap marks the ruins of a palace of the nebura'ed in this park. When it was built and left is not known to this atlas.",
+   wiki: "Axum"}
+- {id: gebre-selassie-house, name: "House of Dejazmach Gebre Selassie", osm: w262791599, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: pietraforte, roof: flat},
+   phases: [[1905, now, whole]], built: "About 1900 (an estimate)",
+   text: "The house of Gebre Selassie Baria Gebir, a governor of the region, beside the field of stelae. Its year is an estimate.",
+   wiki: "Axum"}
+- {id: archaeological-museum, name: "Archaeological Museum", osm: w262791607, turn: 202, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: pietraforte, roof: flat},
+   phases: [[1973, now, whole]], built: "1970s (an estimate)",
+   text: "Coins, glass, pots and inscriptions from the digs around the town. Its year and height are estimates.",
+   wiki: "Axum"}
+- {id: st-mary-hospital, name: "St Mary Hospital", at: [14.12033, 38.72855], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 26, height: 8, style: plaster},
+   phases: [[1965, now, whole]], built: "1960s (an estimate)",
+   text: "The older hospital. On 19 November 2020 soldiers of Ethiopia and Eritrea looted its pharmacy and equipment, its staff told the Ethiopian Human Rights Commission. Patients died because medicine was gone. The building drawn stands for several.",
+   wiki: "https://ehrc.org/wp-content/uploads/2021/05/Investigation-into-Grave-Human-Rights-Violations-in-Aksum-City-Report-on-Preliminary-Findings-2-1-1.pdf"}
+- {id: referral-hospital, name: "Aksum Referral Hospital", at: [14.11040, 38.72791], turn: 196, rank: 3, evidence: standing,
+   shape: {kind: block, width: 96, depth: 34, height: 13, style: plaster},
+   phases: [[2014, now, whole]], built: "2010s (an estimate)",
+   text: "The large hospital of the region, south of the town. It was looted several times in November 2020, by the report of the Ethiopian Human Rights Commission. Its year is an estimate, and the building drawn stands for several.",
+   wiki: "https://ehrc.org/wp-content/uploads/2021/05/Investigation-into-Grave-Human-Rights-Violations-in-Aksum-City-Report-on-Preliminary-Findings-2-1-1.pdf"}
+- {id: university, name: "Aksum University", at: [14.10623, 38.70746], turn: 204, rank: 2, evidence: standing,
+   shape: {kind: block, width: 80, depth: 30, height: 15, style: plaster},
+   phases: [[2007, now, whole]], built: "Opened on 16 February 2007",
+   text: "A university on open ground 4 km from the middle of the town. Its buildings were looted and wrecked in the war of 2020 and 2021. The building drawn stands for its middle, and its shape is a guess.",
+   wiki: "Aksum University", also: ["Axum"]}
+- {id: terminal, name: "Yohannes IV Airport", osm: w262791598, turn: 251, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat},
+   phases: [[1998, now, whole]], built: "1990s (an estimate)",
+   text: "The airport is named after the emperor crowned in Aksum in 1872. Its runway was made ready for the great aircraft that brought Stela 2 home in April 2005. The runway was dug up in the war in November 2020. Pictures were published that blamed the Tigray People's Liberation Front, which denied it.",
+   wiki: "Axum Airport", also: ["Obelisk of Axum", "Axum massacre"]}
+- {id: city-hall, name: "Zonal administration", osm: w224089647, turn: 175, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: flat},
+   phases: [[1998, now, whole]], built: "1990s (an estimate)",
+   text: "Offices of the Central Zone of Tigray, from OpenStreetMap. Its year and height are estimates.",
+   wiki: "Axum"}

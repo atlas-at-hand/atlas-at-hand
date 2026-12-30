@@ -2,7 +2,7 @@ id: eastern-conquests-of-cyrus-the-great
 name: Eastern conquests of Cyrus the Great
 start: "c. -545"
 end: "c. -539"
-tier: C
+tier: B
 summary: "The campaigns in which Cyrus II brought eastern Iran and Central Asia into the Persian Empire, in the years between the fall of Sardis and the conquest of Babylon. Herodotus says that while Harpagus subdued western Asia Minor, Cyrus himself conquered “the upper parts of Asia, every nation without exception”, and names the Bactrians and the Sakas among the peoples he meant to fight; Ctesias tells of a war with the Bactrians and with Amorges, a king of the Sakas, who then became his ally. On the Syr Darya, the empire’s northern edge, he founded a fortified town the Greeks called Cyropolis, which Alexander besieged two centuries later. How the conquests unfolded is not known, but by 522 BCE Darius I lists Parthia, Aria, Drangiana, Arachosia, Chorasmia, Bactria, Sogdia, Gandhara and the Sakas among the lands of the empire, and all of them except perhaps the furthest had come under Persian rule in Cyrus’s reign."
 countries: [ir, af, tm, uz, tj]
 sides:
@@ -35,3 +35,84 @@ sources:
     url: https://www.iranicaonline.org/articles/cyrus-iii/
   - title: "Herodotus, Histories, book 1, chapters 153 and 177"
   - title: "Pierre Briant, From Cyrus to Alexander: A History of the Persian Empire (2002), chapter 1"
+  - title: "Photius’ excerpt of Ctesias, Persica (Livius.org)"
+    url: https://www.livius.org/sources/content/ctesias-overview-of-the-works/photius-excerpt-of-ctesias-persica/
+  - title: "Arrian, The Anabasis of Alexander, translated by E. J. Chinnock (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/46976
+  - title: "Diodorus Siculus, Library of History, book 17, chapter 81 (ToposText)"
+    url: https://topostext.org/work/134
+steps:
+  - title: The Bactrians and the Sakas
+    date: c. 545–540 BCE
+    when: "-545"
+    borders: "-544"
+    countries: [ir, af, tm, uz, tj]
+    commanders: [cyrus-the-great]
+    body:
+      - While Harpagus took the towns of the Aegean coast, Cyrus subdued the upper parts of Asia, “every nation and passing over none”. So Herodotus says, and then he leaves these wars out, because others gave Cyrus more trouble. No writer of the time and no inscription of Cyrus describes them.
+      - Ctesias has stories. Cyrus fought the Bactrians without beating them. When they heard that he had taken Astyages as his father and Astyages’ daughter as his wife, they submitted of their own accord. He captured Amorges, king of the Sakas. Then Amorges’ wife Sparethra came with an army of men and women, beat Cyrus and took a brother-in-law of his prisoner. The two sides exchanged their captives, and Amorges became Cyrus’s ally. The numbers in the tale, 300,000 men and 200,000 women, are not to be believed. Ctesias puts it before the war with Lydia.
+      - What Persia held in the end is better known. In about 520 BCE Darius I listed Parthia, Aria, Bactria, Sogdia, Chorasmia, Drangiana, Arachosia and the Sakas among the lands he ruled. Cyrus’s son Cambyses spent his reign on Egypt, so most historians give the east to Cyrus.
+    facts:
+      - [Accounts of the time, None]
+      - [King of the Sakas, "Amorges (Ctesias)"]
+      - [Lands under Persia by about 520 BCE, "Parthia, Aria, Bactria, Sogdia, Chorasmia, Drangiana, Arachosia and the Sakas (Behistun)"]
+    markers:
+      - kind: event
+        side: per
+        name: Bactra
+        date: c. 545–540 BCE
+        text: Chief town of the Bactrians, today Balkh. Ctesias says that they submitted without having been beaten.
+        lonlat: [66.9, 36.76]
+        lp: b
+      - kind: event
+        side: saka
+        name: Country of the Sakas
+        text: Where Amorges and Sparethra ruled is not known. The Sakas roamed the plains north of Bactria and Sogdia.
+        lonlat: [67.5, 41.8]
+        lp: t
+    arrows:
+      - side: per
+        label: Cyrus
+        via: [[51.5, 35.5], [54.3, 36.2], [57.5, 36.4], [60.0, 36.5], [62.1, 37.5], [64.5, 36.9], [66.7, 36.75]]
+  - title: Cyropolis and the Benefactors
+    date: before 530 BCE
+    when: "-541"
+    borders: "-539-12"
+    countries: [ir, af, uz, tj]
+    commanders: [cyrus-the-great]
+    body:
+      - Two stories told to Alexander’s army remember Cyrus on the edges of his empire. Near the Jaxartes, the Syr Darya, the Macedonians came upon the largest town of the district. It had a higher wall than the others, because Cyrus had founded it, Arrian says. The Greeks called it Cyropolis. Its people held it against Alexander in 329 BCE, and thousands of them were killed.
+      - In the south, on the lower Helmand, lived the Ariaspians, whom the Greeks called the Benefactors. Cyrus’s army had once run out of food in the desert, Diodorus writes, and the men had begun to eat each other. The Ariaspians came with 30,000 wagons of provisions. Cyrus freed them from taxes and gave them their new name. Arrian ties their help to a war of Cyrus against the Scythians.
+      - Neither story can be dated. The map puts them near the end of the eastern campaigns.
+    facts:
+      - [Cyropolis, "founded by Cyrus (Arrian 4.3); perhaps Istaravshan or Kurkat in Tajikistan"]
+      - [Honour of the Ariaspians, "freed from taxes (Diodorus 17.81)"]
+    markers:
+      - kind: event
+        side: per
+        name: Cyropolis
+        date: before 530 BCE
+        text: The fortified town that Cyrus founds near the Jaxartes. The marker is at Istaravshan, one of the places proposed.
+        lonlat: [69.0, 39.91]
+        lp: t
+      - kind: event
+        side: per
+        name: Ariaspians
+        date: before 530 BCE
+        text: The people on the lower Helmand who save Cyrus’s starving army. The place is approximate.
+        lonlat: [62.0, 30.9]
+        lp: b
+    arrows:
+      - side: per
+        label: Cyrus
+        via: [[66.9, 36.9], [67.1, 38.2], [66.95, 39.5], [68.0, 39.95], [68.85, 39.92]]
+outcome:
+  title: An empire as far as the Jaxartes
+  body:
+    - The outcome is clearer than the wars. By 522 BCE, when Darius I took the throne, Persia ruled from the Caspian Sea to the Hindu Kush and north to the Syr Darya. The peoples of the plains beyond the river stayed free, and Cyrus was killed fighting one of them, by most accounts.
+    - The east kept its own languages, and its peoples served in the armies of the Persian kings. How many were killed, moved or enslaved nobody wrote down. When Darius seized power in 522 BCE, Parthia, Hyrcania and Margiana were among the lands that rose against Persian rule.
+  facts:
+    - [Result, "Persian conquest of eastern Iran and Central Asia"]
+    - [Persia won, "Parthia, Aria, Drangiana, Arachosia, Bactria, Sogdia and Chorasmia"]
+    - [Losses, "Not recorded"]
+    - [Peace, "None recorded; Ctesias tells of an exchange of prisoners and an alliance with Amorges"]
