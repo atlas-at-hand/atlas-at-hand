@@ -321,7 +321,7 @@ export class ActorLayer {
     context.save();
     // From here on x runs to the unit's right and y to its back, in units of half its size.
     context.transform(right.x * half[0], right.y * half[0], -ahead.x * half[1], -ahead.y * half[1], spot.x, spot.y);
-    const shape = new Path2D(HULLS[unit.looks === 'land' ? 'block' : unit.looks === 'air' ? 'plane' : unit.type === 'carrier' ? 'deck' : 'hull']);
+    const shape = new Path2D(HULLS[unit.looks === 'land' ? 'block' : unit.type === 'balloon' ? 'balloon' : unit.looks === 'air' ? 'plane' : unit.type === 'carrier' ? 'deck' : 'hull']);
     context.globalAlpha = { formed: 1, moving: 1, engaged: 1, routed: 0.55, disabled: 0.55, destroyed: 0.4, captured: 0.45, gone: 0 }[state];
     context.fillStyle = ink;
     if (state === 'routed' && unit.looks === 'land') {
@@ -558,6 +558,8 @@ const HULLS = {
   block: 'M-1,-1H1V1H-1Z',
   hull: 'M0,-1Q1,-0.3 1,1H-1Q-1,-0.3 0,-1Z',
   deck: 'M-1,1V-0.75L-0.5,-1H0.5L1,-0.75V1Z',
+  /** From above, with the lines of its net. */
+  balloon: 'M0,-1A1,1 0 0 1 0,1A1,1 0 0 1 0,-1ZM0,-1Q0.8,0 0,1M0,-1Q-0.8,0 0,1M-1,0H1',
   plane: 'M0,-1L0.15,-0.2L1,0.1L0.15,0.15L0.12,0.7L0.4,1H-0.4L-0.12,0.7L-0.15,0.15L-1,0.1L-0.15,-0.2Z',
 } as const;
 
