@@ -1863,3 +1863,18 @@ Commission, Joint Research Centre, CC BY 4.0). The heights of the ground come fr
 the U.S. Geological Survey's 3D Elevation Program (public domain). All are
 changed. The texts, landmarks and outlines in `content/philadelphia/` are the
 atlas's own.
+
+The houses, streets, waters, walls, bridges and trees of Riga (`riga/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. The years, floors and walls of most of today's houses in the
+city come from the cadastre of the State Land Service of Latvia (Valsts zemes
+dienests, CC BY 4.0), and the heights of the ground from the digital terrain
+model of the Latvian Geospatial Information Agency (Latvijas Ģeotelpiskās
+informācijas aģentūra, CC BY 4.0), both changed, with the same Copernicus
+WorldDEM-30 as at Constantinople where that model has gaps, with the same terms.
+The heights and years of other houses come from GHS-BUILT-H and GHS-BUILT-S
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed. The
+Daugava of 1939 in `content/riga/water.json` is traced from the plan "Rīgas plāns
+par 1939. gadu" by Miksteips on Wikimedia Commons (CC BY-SA 4.0) and changed, and
+that file is under the same licence. The texts, landmarks and other outlines in
+`content/riga/` are the atlas's own.

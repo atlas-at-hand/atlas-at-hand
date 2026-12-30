@@ -429,6 +429,7 @@ const en = {
   'cityEnterText.hong_kong': 'See Hong Kong grow from villages and salt pans to a harbour of towers, and its shore move out into the sea, up close.',
   'cityEnterText.shanghai': 'See Shanghai grow from a cotton town by a creek to the foreign settlements, the Bund and the towers of Pudong, up close.',
   'cityEnterText.warsaw': 'See Warsaw grow from its castle on the Vistula, burn in 1944 and rise again, up close.',
+  'cityEnterText.riga': 'See Riga grow from the villages on the Rīdzene to the Hanseatic town behind its ramparts, the boulevards and today, up close.',
   'cityEnterText.vilnius': 'See Vilnius grow from the hill fort where the Vilnia meets the Neris to the Baroque town and today, up close.',
   'cityEnterText.luoyang': 'See the capitals of Luoyang on the Luo, from the Zhou and the Han to the Tang city of Wu Zetian and today, up close.',
   'cityEnterText.lima': 'See the temples of the Rímac valley, the City of the Kings and its port of Callao, and Lima today, up close.',

@@ -1008,3 +1008,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### usgs-3dep-13-philadelphia-2026
 
 - Two tiles, `n41w076` and `n40w076`, on both sides of 40 degrees north. Rail yards, dams and motorway banks of today stand out in the bare ground.
+
+### openstreetmap-latvia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Of the 186,644 buildings in and around Riga only 665 have a `start_date`, so the years come from the cadastre.
+- The islands and arms of the Daugava are drawn as they are today. The reservoir above the dam is part of the river's area.
+
+### lgia-dtm-20m
+
+- One text file of `x y z` for the whole country in EPSG:10306 (LKS-2020), packed with 7-Zip. The archive holds one LZMA2 stream that starts at byte 32, which Python's `lzma` reads as a raw stream with the dictionary size from the archive's own header. The points come in columns from the west to the east, so reading can stop at the box's east edge.
+
+### vzd-cadastre-riga-2026
+
+- The map of Riga (`KKBuilding.shp`, one folder for each group of parcels) and the register of the whole country's buildings, one XML file for each municipality. They join on the cadastre number (`CODE` and `BuildingCadastreNr`). Both files change every week under the same address, so the stored files are the only copies of their day.
+- The register has a year for most buildings (`BuildingExploitYear`, the first year of use). Many old houses have a round year such as 1900, and the medieval ones mostly the year of their last rebuilding.
+- The map covers the municipality of Riga only. Jūrmala, Ķekava, Mārupe and Salaspils, which reach into the city's square, have files of their own that were not fetched.
