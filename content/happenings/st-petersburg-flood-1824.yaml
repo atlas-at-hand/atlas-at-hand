@@ -1,0 +1,456 @@
+id: st-petersburg-flood-1824
+name: The flood of St Petersburg
+kind: event
+checked: false
+city: st_petersburg
+streets: true
+summary: >-
+  On 19 November 1824, the 7th in the Russian calendar of the time, a storm from the Gulf of Finland pushes the Neva back into St Petersburg.
+  Within a few hours two thirds of the city lie under water. The poor drown in the wooden suburbs by the sea and at the state ironworks.
+  The counts of the dead lie between 200 and 600. Nine years later Alexander Pushkin makes a poem of it, The Bronze Horseman.
+start: 1824-11-18T19:00
+end: 1824-11-27T18:00
+view: {center: [30.2850, 59.9340], height: 6500, tilt: 50, heading: 60}
+sides:
+  - {id: water, name: The water, ink: teal}
+  - {id: people, name: People of the city, ink: blue}
+  - {id: crown, name: The emperor and his men, ink: red}
+
+places:
+  - {name: The Galley Harbour, at: [30.24250, 59.93350], text: "Galernaya Gavan, a suburb of low wooden houses on the seaward end of Vasilievsky Island. Peter the Great had it built for his sailors."}
+  - {name: The state ironworks, at: [30.25600, 59.87800], text: "On the road to Peterhof. It is later the Putilov works, and today the Kirov works. The 3D city does not show its buildings of 1824."}
+  - {name: Baird’s works, at: [30.27450, 59.92200], text: "The factory of the Scottish engineer Charles Baird, who built Russia’s first steamship."}
+  - {name: The Neva’s embankment, at: [30.31350, 59.94170], text: "Before the Winter Palace."}
+
+units:
+  # The ground under water, roughly, after the parts of the city and the depths in streets that Samuil Aller lists. The outlines are estimates.
+  - id: water-harbour
+    side: water
+    name: The Galley Harbour under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T07:30, at: [30.24600, 59.93500], facing: 330, frontage_m: 630, depth_m: 525}
+      - {t: 1824-11-19T08:00, at: [30.24600, 59.93500], frontage_m: 900, depth_m: 750, note: "Water stands in the lanes of the Galley Harbour, the lowest part of the city."}
+      - {t: 1824-11-19T11:00, at: [30.24600, 59.93500], frontage_m: 1530, depth_m: 1275}
+      - {t: 1824-11-19T14:05, at: [30.24600, 59.93500], frontage_m: 1800, depth_m: 1500}
+      - {t: 1824-11-19T14:20, at: [30.24600, 59.93500], frontage_m: 1800, depth_m: 1500, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.24600, 59.93500], frontage_m: 1350, depth_m: 1125}
+      - {t: 1824-11-20T00:30, at: [30.24600, 59.93500], frontage_m: 720, depth_m: 600, state: gone}
+  - id: water-vasilievsky
+    side: water
+    name: Vasilievsky Island under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T08:00, at: [30.25600, 59.94000], facing: 330, frontage_m: 910, depth_m: 805}
+      - {t: 1824-11-19T11:00, at: [30.27200, 59.94250], frontage_m: 2210, depth_m: 1955}
+      - {t: 1824-11-19T14:05, at: [30.27200, 59.94250], frontage_m: 2600, depth_m: 2300}
+      - {t: 1824-11-19T14:20, at: [30.27200, 59.94250], frontage_m: 2600, depth_m: 2300, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.27200, 59.94250], frontage_m: 1950, depth_m: 1725}
+      - {t: 1824-11-20T00:30, at: [30.27200, 59.94250], frontage_m: 1040, depth_m: 920, state: gone}
+  - id: water-kolomna
+    side: water
+    name: Kolomna under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T08:00, at: [30.27800, 59.92050], facing: 0, frontage_m: 595, depth_m: 630}
+      - {t: 1824-11-19T11:00, at: [30.28500, 59.92250], frontage_m: 1445, depth_m: 1530}
+      - {t: 1824-11-19T14:05, at: [30.28500, 59.92250], frontage_m: 1700, depth_m: 1800}
+      - {t: 1824-11-19T14:20, at: [30.28500, 59.92250], frontage_m: 1700, depth_m: 1800, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.28500, 59.92250], frontage_m: 1275, depth_m: 1350}
+      - {t: 1824-11-20T00:30, at: [30.28500, 59.92250], frontage_m: 680, depth_m: 720, state: gone}
+  - id: water-admiralty
+    side: water
+    name: The water
+    type: flood
+    track:
+      - {t: 1824-11-19T10:30, at: [30.31300, 59.93450], facing: 325, frontage_m: 805, depth_m: 525}
+      - {t: 1824-11-19T11:45, at: [30.31300, 59.93450], frontage_m: 1955, depth_m: 1275}
+      - {t: 1824-11-19T14:05, at: [30.31300, 59.93450], frontage_m: 2300, depth_m: 1500, note: "The gauge at the Admiralty Canal stands 3.6 metres above its usual level. It does not rise any more.", told: ["until 2 o’clock (Samuil Aller)", "14:00", "14:15"]}
+      - {t: 1824-11-19T14:20, at: [30.31300, 59.93450], frontage_m: 2300, depth_m: 1500, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.31300, 59.93450], frontage_m: 1725, depth_m: 1125}
+      - {t: 1824-11-20T00:30, at: [30.31300, 59.93450], frontage_m: 920, depth_m: 600, state: gone}
+  - id: water-palace
+    side: water
+    name: The river before the palace
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T10:00, at: [30.31800, 59.94370], facing: 330, frontage_m: 525, depth_m: 196}
+      - {t: 1824-11-19T11:00, at: [30.31800, 59.94370], frontage_m: 1275, depth_m: 476}
+      - {t: 1824-11-19T14:05, at: [30.31800, 59.94370], frontage_m: 1500, depth_m: 560}
+      - {t: 1824-11-19T14:20, at: [30.31800, 59.94370], frontage_m: 1500, depth_m: 560, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.31800, 59.94370], frontage_m: 1125, depth_m: 420}
+      - {t: 1824-11-20T00:30, at: [30.31800, 59.94370], frontage_m: 600, depth_m: 224, state: gone}
+  - id: water-petersburg-side
+    side: water
+    name: The Petersburg Side under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T09:30, at: [30.30000, 59.95900], facing: 10, frontage_m: 945, depth_m: 490}
+      - {t: 1824-11-19T11:00, at: [30.30000, 59.95900], frontage_m: 2295, depth_m: 1190}
+      - {t: 1824-11-19T14:05, at: [30.30000, 59.95900], frontage_m: 2700, depth_m: 1400}
+      - {t: 1824-11-19T14:20, at: [30.30000, 59.95900], frontage_m: 2700, depth_m: 1400, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.30000, 59.95900], frontage_m: 2025, depth_m: 1050}
+      - {t: 1824-11-20T00:30, at: [30.30000, 59.95900], frontage_m: 1080, depth_m: 560, state: gone}
+  - id: water-islands
+    side: water
+    name: The islands under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T08:30, at: [30.26500, 59.97300], facing: 10, frontage_m: 1470, depth_m: 595}
+      - {t: 1824-11-19T11:00, at: [30.26500, 59.97300], frontage_m: 3570, depth_m: 1445}
+      - {t: 1824-11-19T14:05, at: [30.26500, 59.97300], frontage_m: 4200, depth_m: 1700}
+      - {t: 1824-11-19T14:20, at: [30.26500, 59.97300], frontage_m: 4200, depth_m: 1700, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.26500, 59.97300], frontage_m: 3150, depth_m: 1275}
+      - {t: 1824-11-20T00:30, at: [30.26500, 59.97300], frontage_m: 1680, depth_m: 680, state: gone}
+  - id: water-yekateringof
+    side: water
+    name: Yekateringof under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T08:00, at: [30.25600, 59.90700], facing: 0, frontage_m: 770, depth_m: 700}
+      - {t: 1824-11-19T11:00, at: [30.25600, 59.90700], frontage_m: 1870, depth_m: 1700}
+      - {t: 1824-11-19T14:05, at: [30.25600, 59.90700], frontage_m: 2200, depth_m: 2000}
+      - {t: 1824-11-19T14:20, at: [30.25600, 59.90700], frontage_m: 2200, depth_m: 2000, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.25600, 59.90700], frontage_m: 1650, depth_m: 1500}
+      - {t: 1824-11-20T00:30, at: [30.25600, 59.90700], frontage_m: 880, depth_m: 800, state: gone}
+  - id: water-ironworks
+    side: water
+    name: The shore by the ironworks under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T08:30, at: [30.25200, 59.87900], facing: 0, frontage_m: 630, depth_m: 1050}
+      - {t: 1824-11-19T11:00, at: [30.25200, 59.87900], frontage_m: 1530, depth_m: 2550}
+      - {t: 1824-11-19T14:05, at: [30.25200, 59.87900], frontage_m: 1800, depth_m: 3000}
+      - {t: 1824-11-19T14:20, at: [30.25200, 59.87900], frontage_m: 1800, depth_m: 3000, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.25200, 59.87900], frontage_m: 1350, depth_m: 2250}
+      - {t: 1824-11-20T00:30, at: [30.25200, 59.87900], frontage_m: 720, depth_m: 1200, state: gone}
+  - id: water-vyborg-side
+    side: water
+    name: The Vyborg Side under water
+    named: false
+    type: flood
+    track:
+      - {t: 1824-11-19T10:00, at: [30.34300, 59.96100], facing: 20, frontage_m: 315, depth_m: 525}
+      - {t: 1824-11-19T11:00, at: [30.34300, 59.96100], frontage_m: 765, depth_m: 1275}
+      - {t: 1824-11-19T14:05, at: [30.34300, 59.96100], frontage_m: 900, depth_m: 1500}
+      - {t: 1824-11-19T14:20, at: [30.34300, 59.96100], frontage_m: 900, depth_m: 1500, state: routed}
+      - {t: 1824-11-19T19:00, at: [30.34300, 59.96100], frontage_m: 675, depth_m: 1125}
+      - {t: 1824-11-20T00:30, at: [30.34300, 59.96100], frontage_m: 360, depth_m: 600, state: gone}
+
+  - id: hay-barge
+    side: people
+    name: A barge with hay
+    type: ship
+    track:
+      - {t: 1824-11-19T12:15, at: [30.30750, 59.94050], state: moving, note: "It is half under water and drifts up the river. The people on it cry for help."}
+      - {t: 1824-11-19T12:50, at: [30.31900, 59.94500], state: moving}
+      - {t: 1824-11-19T13:05, at: [30.32300, 59.94680], state: gone, note: "The people have been taken off."}
+  - id: cutter
+    side: crown
+    name: The emperor’s cutter
+    type: ship
+    strength: 18
+    track:
+      - {t: 1824-11-19T08:00, at: [30.31450, 59.94260], facing: 60, note: "Eighteen oarsmen are on duty by the palace."}
+      - {t: 1824-11-19T12:40, at: [30.31450, 59.94260], state: moving}
+      - {t: 1824-11-19T12:55, at: [30.32100, 59.94590], state: moving, note: "They reach the barge. Then they try to row back to the palace. Oars break, and the wind carries them on up the river."}
+      - {t: 1824-11-19T13:40, at: [30.33000, 59.95050], state: moving}
+      - {t: 1824-11-19T14:30, at: [30.33250, 59.95270], note: "On the Petersburg Side they take people off a wharf for tallow."}
+      - {t: 1824-11-20T06:30, at: [30.33250, 59.95270], state: moving, note: "The storm has dropped. They row back."}
+      - {t: 1824-11-20T07:00, at: [30.31450, 59.94260], facing: 240}
+      - {t: 1824-11-20T12:00, at: [30.31450, 59.94260], state: gone}
+  - id: governor-cutter
+    side: crown
+    name: The governor general’s cutter
+    type: ship
+    strength: 12
+    track:
+      - {t: 1824-11-19T13:50, at: [30.31750, 59.93680], state: moving, note: "A boat with twelve oars goes along Nevsky Prospekt."}
+      - {t: 1824-11-19T14:10, at: [30.32700, 59.93480], state: moving}
+      - {t: 1824-11-19T14:30, at: [30.33700, 59.93280], state: gone}
+  - id: steamship
+    side: people
+    name: Baird’s steamship
+    type: ship
+    track:
+      - {t: 1824-11-19T10:00, at: [30.27050, 59.92120], facing: 0}
+      - {t: 1824-11-19T12:00, at: [30.27050, 59.92120], state: moving, note: "The ship that takes travellers to Kronstadt breaks loose."}
+      - {t: 1824-11-19T13:45, at: [30.29000, 59.92400], facing: 60, note: "It comes to lie in Torgovaya, a street."}
+      - {t: 1824-11-21T18:00, at: [30.29000, 59.92400], state: gone}
+  - id: raft
+    side: people
+    name: A raft that breaks in two
+    type: ship
+    track:
+      - {t: 1824-11-19T12:30, at: [30.26300, 59.92820], frontage_m: 6, depth_m: 8, facing: 60, note: "A merchant named Larionov has tied beams and boards together, for his wife, himself and two small children."}
+      - {t: 1824-11-19T13:20, at: [30.26300, 59.92820], frontage_m: 6, depth_m: 8, state: moving, note: "A gust breaks the raft apart. The half with the children drives out over the Neva."}
+      - {t: 1824-11-19T13:50, at: [30.27450, 59.92230], frontage_m: 6, depth_m: 8, note: "Workmen at Baird’s factory pull the children out. Their parents are saved by the merchant’s brother."}
+      - {t: 1824-11-19T18:00, at: [30.27450, 59.92230], state: gone}
+  - id: stranded-ship
+    side: people
+    name: A big ship adrift
+    type: ship
+    track:
+      - {t: 1824-11-19T10:30, at: [30.23000, 59.92950], facing: 60, state: moving}
+      - {t: 1824-11-19T11:10, at: [30.24080, 59.93240], facing: 60, note: "It drives straight at a small house with a family on the roof, and sticks between two large trees."}
+      - {t: 1824-11-21T18:00, at: [30.24080, 59.93240], state: gone}
+  - id: harbour-people
+    side: people
+    name: People of the Galley Harbour
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1824-11-19T08:30, at: [30.24350, 59.93480], frontage_m: 160, depth_m: 120, note: "They climb to their lofts, then to their roofs."}
+      - {t: 1824-11-19T17:00, at: [30.24350, 59.93480], frontage_m: 160, depth_m: 120, note: "The water falls. Those who are alive wait for daylight, wet and in the cold."}
+      - {t: 1824-11-20T09:00, at: [30.24350, 59.93480], frontage_m: 160, depth_m: 120, note: "There was frost in the night. They look for their families among the wreckage."}
+      - {t: 1824-11-21T18:00, at: [30.24350, 59.93480], state: gone}
+  - id: ironworkers
+    side: people
+    name: Workers of the ironworks
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1824-11-19T09:30, at: [30.25700, 59.87900], frontage_m: 60, depth_m: 40, note: "They are told to stop work and go home to their barracks. The way there is already under water."}
+      - {t: 1824-11-19T11:00, at: [30.25700, 59.87900], frontage_m: 60, depth_m: 40, note: "They save themselves on the upper floor and the roofs of the works. From there they see their barracks, and cannot get to them."}
+      - {t: 1824-11-20T09:00, at: [30.25700, 59.87900], frontage_m: 60, depth_m: 40}
+      - {t: 1824-11-21T18:00, at: [30.25700, 59.87900], state: gone}
+  - id: ironworks-families
+    side: people
+    name: Their wives and children
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1824-11-19T08:00, at: [30.26050, 59.87650], frontage_m: 60, depth_m: 30, note: "They are at home, in barracks that stand apart from the works."}
+      - {t: 1824-11-19T12:30, at: [30.26050, 59.87650], state: gone, note: "Many of them drown."}
+
+people:
+  - id: martynov
+    name: Ivan Martynov
+    role: Translator of the Greek classics
+    side: people
+    track:
+      - {t: 1824-11-19T08:00, at: [30.26780, 59.94430], indoors: true, note: "He works at his translation of Herodotus. Outside, the water is coming up the street."}
+      - {t: 1824-11-19T10:00, at: [30.26780, 59.94430], indoors: true, note: "Water stands in his rooms. He and his family go up to the new floor under the roof. Nothing more can be saved below."}
+      - {t: 1824-11-19T14:00, at: [30.26780, 59.94430], indoors: true, note: "Outside it is deeper than a man is tall. His library of many years floats in the rooms."}
+      - {t: 1824-11-20T09:30, at: [30.26780, 59.94430]}
+      - {t: 1824-11-20T09:55, at: [30.25350, 59.94520], note: "He walks along Maly Prospekt to the cemetery. In one small house lie seven dead."}
+      - {t: 1824-11-20T10:20, at: [30.25350, 59.94520]}
+    events:
+      - {t: 1824-11-20T10:20, kind: leaves}
+    later: "He tells of the flood in letters to a friend in Irkutsk, in Siberia."
+  - id: griboyedov
+    name: Alexander Griboyedov
+    role: Diplomat and writer of comedies
+    side: people
+    track:
+      - {t: 1824-11-19T11:00, at: [30.28930, 59.92430], indoors: true, note: "He wakes, and sees a river in the street before his window.", told: ["an hour before noon", "11:00"]}
+      - {t: 1824-11-19T12:30, at: [30.28930, 59.92430], indoors: true, note: "From the roof window he sees roofs, bridges and firewood drive past. A horse in front of a cab struggles for a long time and is swept away."}
+      - {t: 1824-11-20T09:00, at: [30.28930, 59.92430]}
+      - {t: 1824-11-20T09:12, at: [30.28200, 59.92350], note: "He walks along the Pryazhka. The granite posts and iron rails of its bank lie flat."}
+      - {t: 1824-11-20T09:30, at: [30.28200, 59.92350]}
+      - {t: 1824-11-20T09:36, at: [30.27750, 59.92350], note: "On the other side of the river several hundred houses are gone. One has come to lie here, a heap of roof and stones."}
+      - {t: 1824-11-20T10:00, at: [30.27750, 59.92350]}
+    events:
+      - {t: 1824-11-20T10:00, kind: leaves}
+    later: "He writes down what he saw that same month. In 1829 a crowd kills him in Tehran, where he is Russia’s envoy."
+  - id: widow
+    name: A widow and her children
+    role: From the Galley Harbour. Their names are not told
+    side: people
+    track:
+      - {t: 1824-11-19T09:30, at: [30.24200, 59.93280], note: "They sit on the roof of their small house. The house begins to rock."}
+      - {t: 1824-11-20T08:30, at: [30.24200, 59.93280], note: "The ship has kept off the wind and the waves all night. They are all alive."}
+    events:
+      - {t: 1824-11-20T12:00, kind: leaves}
+  - id: tree-children
+    name: Two children in a tree
+    role: Ten and nine years old
+    side: people
+    track:
+      - {t: 1824-11-19T11:30, at: [30.24650, 59.93680], note: "The hut on whose loft they sit is carried against a large tree. They jump over to it and climb to the top. The hut drives on."}
+      - {t: 1824-11-20T08:30, at: [30.24650, 59.93680], note: "They have held on until morning."}
+    events:
+      - {t: 1824-11-20T12:00, kind: leaves}
+  - id: emperor
+    name: Alexander I
+    role: Emperor of Russia
+    side: crown
+    mounted: true
+    track:
+      - {t: 1824-11-19T08:00, at: [30.31420, 59.94080], indoors: true}
+      - {t: 1824-11-19T12:25, at: [30.31420, 59.94080], indoors: true, note: "From a window of the Winter Palace he sees people on a sinking barge, and sends help."}
+      - {t: 1824-11-19T18:10, at: [30.31420, 59.94080], indoors: true}
+      - {t: 1824-11-21T10:00, at: [30.28700, 59.92050], note: "He comes to Kolomna."}
+      - {t: 1824-11-21T10:30, at: [30.28700, 59.92050]}
+      - {t: 1824-11-21T11:15, at: [30.25850, 59.87950], note: "He walks over the rubble around the ironworks and speaks with those who have lost everything."}
+      - {t: 1824-11-21T12:45, at: [30.25850, 59.87950]}
+    events:
+      - {t: 1824-11-19T18:30, kind: leaves}
+      - {t: 1824-11-21T12:45, kind: leaves}
+    later: "He dies a year later in Taganrog, on 1 December 1825."
+  - id: benckendorff
+    name: Alexander von Benckendorff
+    role: General on duty at the palace
+    side: crown
+    track:
+      - {t: 1824-11-19T12:33, at: [30.31400, 59.94110], indoors: true}
+      - {t: 1824-11-19T12:36, at: [30.31400, 59.94160], note: "He wades through the icy water to the boat. It reaches his shoulders."}
+      - {t: 1824-11-19T12:40, with: cutter}
+    events:
+      - {t: 1824-11-20T07:20, kind: leaves}
+    later: "From 1826 he heads the emperor’s secret police, and watches over what Pushkin writes."
+  - id: belyaev
+    name: Pyotr Belyaev
+    role: Midshipman of 18, in command of the cutter
+    side: crown
+    track:
+      - {t: 1824-11-19T12:38, at: [30.31415, 59.94175]}
+      - {t: 1824-11-19T12:41, with: cutter}
+    events:
+      - {t: 1824-11-20T07:20, kind: leaves}
+    later: "He gets a medal, though he says he has done nothing to deserve it. When he comes home, his own rooms are wrecked. In December 1825 he takes part in the Decembrists’ rising, and is sent to Siberia."
+  - id: german
+    name: Colonel German
+    role: Aide of the emperor
+    side: crown
+    mounted: true
+    track:
+      - {t: 1824-11-19T09:30, at: [30.31300, 59.93930], note: "The emperor sends him to the sailors’ barracks in Kolomna, to have boats sent out."}
+      - {t: 1824-11-19T10:15, at: [30.28800, 59.91950], note: "He has left his cart on the way, changed to a horse, and come the last stretch by boat."}
+      - {t: 1824-11-19T10:40, at: [30.28800, 59.91950]}
+      - {t: 1824-11-19T17:40, at: [30.30600, 59.93300], note: "He goes back on foot, up to his waist in water. A sailor holds him up."}
+      - {t: 1824-11-19T18:00, at: [30.31300, 59.93930], told: ["at six o’clock in the evening (Samuil Aller)", "18:00"]}
+    events:
+      - {t: 1824-11-19T10:40, kind: leaves}
+      - {t: 1824-11-19T18:05, kind: leaves}
+  - id: miloradovich
+    name: Mikhail Miloradovich
+    role: Governor general of the city
+    side: crown
+    track:
+      - {t: 1824-11-19T13:50, with: governor-cutter}
+    events:
+      - {t: 1824-11-19T14:29, kind: leaves}
+  - id: sentry
+    name: Mikhail Petrov
+    role: Sentry of the Preobrazhensky guards
+    side: crown
+    track:
+      - {t: 1824-11-19T11:00, at: [30.33250, 59.94770], note: "He stays at his post on the embankment, because nobody has relieved him."}
+      - {t: 1824-11-19T13:30, at: [30.33250, 59.94770], note: "His corporal, Foma Malyshev, wades out to him through the waves and fetches him."}
+    events:
+      - {t: 1824-11-19T13:45, kind: leaves}
+
+moments:
+  - t: 1824-11-18T20:00
+    title: Wind from the gulf
+    city_year: 1823
+    view: {center: [30.2650, 59.9330], height: 6500, tilt: 52, heading: 70}
+    body:
+      - "It is Thursday evening, 18 November 1824. In Russia, which keeps the old Julian calendar, it is the 6th. St Petersburg lies on low islands where the Neva flows into the Gulf of Finland. A strong wind blows from the south-west, straight up the river."
+      - "Lanterns are hung on the tower of the Admiralty, the sign that the water is rising. In the night the guns are fired as a warning. People know this. The river comes over its banks every few years."
+    facts: [["Russian date", "6 November"]]
+  - t: 1824-11-19T08:30
+    title: Fountains from the drains
+    view: {center: [30.2900, 59.9330], height: 3600, tilt: 52, heading: 60}
+    body:
+      - "By Friday morning the storm uproots trees. It holds back the Neva, and the river runs the wrong way. At eight the water stands more than a metre above its usual level, and it climbs faster by the hour. It spouts from the drains in the streets."
+      - "Many go out to look. Women on their way through the town are caught by it, and wade home. In the low houses on the islands it is already in the rooms."
+    facts: [["Water at 8 o’clock", "1.2 m above the usual level"], ["At 10 o’clock", "2.0 m"], ["At 12 o’clock", "3.0 m"]]
+  - t: 1824-11-19T10:35
+    title: The Galley Harbour
+    view: {center: [30.2430, 59.9335], height: 1500, tilt: 55, heading: 60}
+    body:
+      - "Two hours later the Galley Harbour is worst off, the suburb nearest to the sea. Its houses are small and of wood. Ships have torn loose from their anchors, and the storm drives them through the lanes. Houses break under them, or float away with people inside."
+      - "A widow has climbed to her roof with her children. A big ship comes straight at them. It catches between two trees, and shelters them from the waves until the next day. Two children of ten and nine jump from a floating hut into a tree. A mother keeps two small ones alive on top of the stove, with a pan of potatoes. They are found on the third day."
+    doubt: "Samuil Aller collected these stories from those who lived through them, and printed them in 1826. He seldom gives names, and no hours. Where the houses stood is estimated."
+  - t: 1824-11-19T11:20
+    title: The ironworks
+    view: {center: [30.2580, 59.8780], height: 1300, tilt: 52, heading: 40}
+    body:
+      - "At the same time the sea breaks in at the state ironworks, on the shore south of the city. The workers had been told to stop and go home to their families. The barracks stand apart from the works, and the water between them is already too high."
+      - "They get to the upper floor and the roofs. From there they see how their wives and children perish."
+    facts: [["Dead at the ironworks", "152"]]
+    doubt: "The number is given by Russian Wikipedia. Aller tells of the place, and gives no number for it. How many people the works had, he does not say. The 3D city does not show the buildings, and the figures are only a sign for the people."
+  - t: 1824-11-19T12:05
+    title: A library on Vasilievsky Island
+    view: {center: [30.2675, 59.9444], height: 1100, tilt: 55, heading: 330}
+    body:
+      - "By noon all of Vasilievsky Island is under water, but for a few high spots. Ivan Martynov, who translates the old Greeks into Russian, sits with his family on the new upper floor of his wooden house. He was working on Herodotus this morning. Now his books float below him."
+      - "A gardener’s workman has come swimming on his master’s horse. A lodger, his wife and six children stand on a door for hours, with the water rising around it. All the people of the house live. The cow and the strange horse drown."
+  - t: 1824-11-19T12:30
+    title: From the emperor’s window
+    view: {center: [30.3180, 59.9435], height: 1100, tilt: 56, heading: 20}
+    body:
+      - "Waves run over the embankment before the Winter Palace. On the river a barge with hay drives past, half sunk, with people crying for help. Alexander I sees them from his window and sends the general on duty."
+      - "Alexander von Benckendorff wades out to a boat of the guards. Its officer, Pyotr Belyaev, is 18. They take the people off. Then they cannot get back, for eighteen strong men cannot row against the wind. So they let it carry them, and pick up whom they find. In the evening they break the window of a house on the other bank and get dry clothes and tea with rum."
+    doubt: "Belyaev’s brother tells this, many years later, and says that they came back in the morning. Aller says that they were out until three at night. The hour at which they left is estimated, and so is the place where they landed."
+  - t: 1824-11-19T13:15
+    title: Kolomna, seen from a roof
+    view: {center: [30.2888, 59.9242], height: 1100, tilt: 55, heading: 60}
+    body:
+      - "The writer Alexander Griboyedov lives in Kolomna, near the mouth of the river. An hour before noon he woke and found a river in his street. By now he stands under the roof and looks out. Bridges, roofs, barrels and firewood drive past. A cab horse fights for its life, and loses."
+      - "He sees no human being drown, he writes. But fifteen children have climbed over roofs and fences into his landlord’s house, and he asks himself where their fathers and mothers are."
+  - t: 1824-11-19T14:02
+    title: The highest water
+    view: {center: [30.3050, 59.9340], height: 4200, tilt: 50, heading: 50}
+    body:
+      - "At two in the afternoon the water stands still for a quarter of an hour. Two thirds of the city are flooded. A boat with twelve oars goes along Nevsky Prospekt, with the governor general in it. The pontoon bridge by the Senate has broken, and its pieces drift upstream. Coffin crosses from a cemetery float among the houses."
+      - "Then the wind turns to the north-west, and the water begins to fall. By midnight most streets are clear. In the night it freezes."
+    facts: [["At the Admiralty Canal", "3.6 m above the usual level"], ["Highest mark, measured in other ways", "up to 4.2 m"], ["Deepest streets by the sea", "3 to 5 m of water"]]
+    doubt: "The gauges had different zeros, so the numbers differ. 4.21 metres is the figure most often given today. The blue on the map is an estimate of the flooded ground, and it says nothing of the depth."
+  - t: 1824-11-20T09:35
+    title: The morning after
+    city_year: 1824
+    view: {center: [30.2740, 59.9330], height: 3300, tilt: 52, heading: 330}
+    body:
+      - "On Saturday Griboyedov walks along the broken banks. A steamship lies in his street. In a house nearby he looks through a window and sees three dead on three tables. On Vasilievsky Island Martynov passes a small house with seven."
+      - "Barges block the avenues. Where wooden suburbs stood there is firewood, and under it are cattle and people. At the exchange people scoop up syrup, all that is left of the sugar. An official named Ivanov has the drowned whom nobody claims buried at his own cost."
+    facts: [["Houses destroyed in the city", "324"], ["Damaged", "3,257"], ["Cattle dead", "3,600"], ["Sugar lost, about", "4,900 tonnes"]]
+  - t: 1824-11-21T11:20
+    title: The emperor at the ironworks
+    view: {center: [30.2590, 59.8785], height: 1100, tilt: 54, heading: 20}
+    body:
+      - "On the third day Alexander I goes to Kolomna and to the ironworks, and walks over the rubble. Later he comes to the Galley Harbour too."
+      - "He puts three generals in charge of the worst parts of the city, each with 100,000 roubles for those in need. People who have lost everything are given shelter, food and clothes. The theatres are closed."
+  - t: 1824-11-23T12:00
+    title: How many died
+    view: {center: [30.2800, 59.9330], height: 6500, tilt: 50, heading: 60}
+    body:
+      - "Two days later the emperor names a committee for the victims, and gives a million roubles. Others give too, in Russia and abroad. Lists are made of who has lost what."
+      - "Nobody knows how many are dead. Aller’s book counts 480 in the city, the country around it and the port of Kronstadt. Modern estimates run from 200 to 600. Most were poor, and lived in cellars or in the wooden houses by the sea."
+    facts: [["Counted by Aller in 1826", "480"], ["Of these, in the country around the city", "224"], ["In Kronstadt", "66"]]
+  - t: 1824-11-27T12:00
+    title: A poem, nine years later
+    city_year: 1833
+    view: {center: [30.3022, 59.9364], height: 260, tilt: 60, heading: 150}
+    body:
+      - "On 27 November, 15 November in Russia, the city holds a service for the drowned. Alexander Pushkin is not there. He lives in banishment on his family’s estate, far in the country."
+      - "In 1833 he writes The Bronze Horseman. A poor clerk, Yevgeny, loses the girl he loves in the Galley Harbour. He goes mad, and threatens the statue of Peter the Great, who built his city in such a place. Then he hears the bronze horse gallop after him. Pushkin says that the flood in it is true, and that he took it from the papers of the time. Yevgeny is invented. The poem is no witness, though many know the flood from it alone."
+      - "The censors did not pass the poem as it was, and only its beginning came out while Pushkin lived. The city stayed open to the sea until its dam was finished in 2011."
+
+notes:
+  - "Our main source is the book of Samuil Aller, printed in St Petersburg in 1826. He gives the gauge hour by hour, the depth street by street, and stories of single people. We read it in a scan whose text a machine had made, and checked the numbers against the pages."
+  - "Three people who were there wrote it down: Alexander Griboyedov and Ivan Martynov at once, and Alexander Belyaev, whose brother had the boat, more than fifty years later."
+  - "The map gives the dates of the calendar of today. Russia’s own was twelve days behind. The flood of 7 November there is that of 19 November here."
+  - "The blue ground is an estimate of what was under water. Its edges are soft because nobody drew them. The hours of single people are estimates, except where a source is named."
+  - "The buildings of the ironworks and many wooden houses of the suburbs are not in the 3D city as they were."
+
+sources:
+  - {title: "Samuil Aller, Описание наводнения, бывшего в Санктпетербурге 7 числа ноября 1824 года, St Petersburg 1826", url: "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BB%D0%B5%D1%80_%D0%A1._%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5_%D0%BD%D0%B0%D0%B2%D0%BE%D0%B4%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F,_%D0%B1%D1%8B%D0%B2%D1%88%D0%B5%D0%B3%D0%BE_%D0%B2_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5_7_%D1%87%D0%B8%D1%81%D0%BB%D0%B0_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F_1824_%D0%B3%D0%BE%D0%B4%D0%B0._(1826).pdf"}
+  - {title: "Alexander Griboyedov, Частные случаи петербургского наводнения, 1824", url: "https://ru.wikisource.org/wiki/%D0%A7%D0%B0%D1%81%D1%82%D0%BD%D1%8B%D0%B5_%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B8_%D0%BF%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B0%D0%B2%D0%BE%D0%B4%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_(%D0%93%D1%80%D0%B8%D0%B1%D0%BE%D0%B5%D0%B4%D0%BE%D0%B2)"}
+  - {title: "Ivan Martynov, Наводнение 7 ноября 1824 года, или письма в Иркутск, in his Записки", url: "https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_(%D0%9C%D0%B0%D1%80%D1%82%D1%8B%D0%BD%D0%BE%D0%B2)/%D0%94%D0%9E"}
+  - {title: "Alexander Belyaev, Воспоминания декабриста о пережитом и перечувствованном, 1882", url: "http://az.lib.ru/b/beljaew_a_p/text_1882_vospominania_dekabrista-1.shtml"}
+  - {title: "Wikipedia, Петербургское наводнение (1824)", url: "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B5_%D0%BD%D0%B0%D0%B2%D0%BE%D0%B4%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_(1824)"}
+  - {title: "Wikipedia, Кировский завод (the ironworks)", url: "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4"}
+  - {title: "Alexander Pushkin, Медный всадник, 1833, with his preface", url: "https://ru.wikisource.org/wiki/%D0%9C%D0%B5%D0%B4%D0%BD%D1%8B%D0%B9_%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA_(%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD)"}
+  - {title: "Wikipedia, Floods in Saint Petersburg", url: "https://en.wikipedia.org/wiki/Floods_in_Saint_Petersburg"}
+  - {title: "Wikipedia, The Bronze Horseman (poem)", url: "https://en.wikipedia.org/wiki/The_Bronze_Horseman_(poem)"}
