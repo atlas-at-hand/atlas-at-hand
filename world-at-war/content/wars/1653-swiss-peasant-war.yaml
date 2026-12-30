@@ -2,17 +2,21 @@ id: swiss-peasant-war
 name: Swiss Peasant War
 start: "1653-02"
 end: "1653-09"
-tier: C
-summary: A rising of the rural subjects of Lucerne, Bern, Solothurn and Basel against their city governments, set off when the end of the Thirty Years’ War brought falling grain prices and Bern, Fribourg and Solothurn devalued their coins in December 1652. It began in February 1653 in the Entlebuch valley of Lucerne and spread to the Emmental and beyond, and on 14 May peasants from all four territories swore a league at Huttwil under Niklaus Leuenberger of Bern, demanding the right to hold their own assemblies. Peasant armies blockaded Bern and Lucerne, and Bern made terms at Murifeld on 28 May, but the Confederation’s army under Konrad Werdmüller beat the rebels at Wohlenschwil on 3 June and Bernese troops crushed them at Herzogenbuchsee on 8 June. Bern then repudiated its treaty. Leaders were executed, including Christian Schybi of the Entlebuch and Leuenberger, beheaded in Bern on 6 September, and many others were sent to the galleys or banished.
+tier: B
+summary: A rising of the rural subjects of Lucerne, Bern, Solothurn and Basel against their city governments, set off when the end of the Thirty Years’ War brought falling grain prices and Bern, Fribourg and Solothurn devalued their coins in December 1652. It began in February 1653 in the Entlebuch valley of Lucerne and spread to the Emmental and beyond, and on 14 May peasants from all four territories swore a league at Huttwil under Niklaus Leuenberger of Bern, demanding the right to hold their own assemblies. Peasant armies blockaded Bern and Lucerne, and Bern made terms at Murifeld on 28 May, but the Confederation’s army under Konrad Werdmüller beat the rebels at Wohlenschwil on 3 June and Bernese troops crushed them at Herzogenbuchsee on 7 June. Bern then repudiated its treaty. Leaders were executed, including Christian Schybi of the Entlebuch and Leuenberger, beheaded in Bern on 6 September, and many others were sent to the galleys or banished.
 countries: [ch]
 sides:
   - id: peas
     name: Peasants of Lucerne, Bern, Solothurn and Basel
     ink: red
+    moves: Peasant moves
+    success: Peasant success
   - id: gov
     name: The city governments and the Confederation’s Diet
     polities: [switzerland]
     ink: slate
+    moves: Government moves
+    success: Government success
 notes:
   - Bern and the other Protestant cantons used the Julian calendar until 1701, ten days behind the Gregorian calendar of the Catholic cantons such as Lucerne; dates here are as usually given.
   - Some sources date the treaty of Murifeld to 28 May and others to 29 May.
@@ -23,3 +27,145 @@ sources:
     url: https://hls-dhs-dss.ch/de/articles/008909/
   - title: Niklaus Leuenberger (Wikipedia)
     url: https://en.wikipedia.org/wiki/Niklaus_Leuenberger
+  - title: Schweizer Bauernkrieg (Wikipedia, in German)
+    url: https://de.wikipedia.org/wiki/Schweizer_Bauernkrieg
+steps:
+  - title: The league of Huttwil
+    date: December 1652 – 28 May 1653
+    when: "1653-02"
+    borders: "1653-05-14"
+    view:
+      center: [8.0, 47.13]
+      size: [150, 115]
+    body:
+      - During the Thirty Years’ War Swiss farmers had sold grain at high prices, bought land and gone into debt. Peace brought the prices down. In December 1652 Bern halved the value of its small coin, the Batzen, and gave people three days to change them. Savings shrank, debts did not. In February 1653 the men of the Entlebuch swore at the church of Heiligkreuz to pay nothing more until Lucerne listened. It answered with threats.
+      - The quarrel crossed the border between Catholic Lucerne and Protestant Bern. On 14 May villagers of both faiths swore a league at Huttwil, with written articles like those of the cantons, and chose Niklaus Leuenberger, a farmer from Rüderswil, to lead it. When talks failed, about 16,000 men stood before Bern and Lucerne and stopped the food carts. Bern gave way and signed at the Murifeld. The league was to disband. Many of its men refused.
+    facts:
+      - [Coin devalued, "the Batzen by half, December 1652"]
+      - [Peasants under arms, "about 16,000 in May 1653"]
+    markers:
+      - kind: event
+        side: peas
+        name: Heiligkreuz
+        date: 10 February 1653
+        text: A pilgrimage church above Schüpfheim, where the Entlebuch took its oath.
+        lonlat: [8.03, 46.95]
+        lp: r
+      - kind: event
+        side: peas
+        name: Huttwil
+        date: 14 May 1653
+        text: Thousands gathered here to swear the league. Each of the four regions got a sealed copy.
+        lonlat: [7.85, 47.115]
+        lp: t
+      - kind: siege
+        side: peas
+        name: Bern
+        date: 22–28 May 1653
+        text: Leuenberger’s army camped outside the city until it signed.
+        lonlat: [7.447, 46.948]
+        lp: l
+      - kind: siege
+        side: peas
+        name: Lucerne
+        date: 21 May – early June 1653
+        text: Besieged by the men of the Entlebuch until a truce.
+        lonlat: [8.306, 47.05]
+        lp: r
+    arrows:
+      - side: peas
+        label: Leuenberger
+        phase: 1
+        via: [[7.83, 47.08], [7.72, 46.99], [7.6, 46.95], [7.48, 46.945]]
+      - side: peas
+        label: Emmenegger
+        phase: 1
+        via: [[8.05, 46.98], [8.08, 47.05], [8.17, 47.06], [8.28, 47.05]]
+    areas:
+      - style: contested
+        side: peas
+        label: Countryside in revolt (approximate)
+        polygon: [[7.5, 46.98], [7.55, 46.82], [7.8, 46.78], [8.05, 46.83], [8.2, 46.98], [8.27, 47.12], [8.33, 47.27], [8.3, 47.4], [8.1, 47.43], [7.95, 47.4], [7.85, 47.48], [7.65, 47.46], [7.6, 47.3], [7.45, 47.2], [7.4, 47.08]]
+  - title: Cannon at Wohlenschwil
+    date: 30 May – 20 June 1653
+    when: "1653-06-03"
+    borders: "1653-06-03"
+    view:
+      center: [8.0, 47.13]
+      size: [150, 115]
+    body:
+      - Zürich raised an army for the Confederation, 8,000 men with 18 guns, and marched it to the bridge at Mellingen. Leuenberger and Christian Schybi came with a much larger host, 24,000 by the usual figure, and no cannon. They showed the general, Konrad Werdmüller, the treaty signed at the Murifeld six days before. He had not heard of it and would not accept it. They attacked on 3 June and were beaten. The next day they had to give up the league and go home.
+      - Bern now sent its own troops against its own villages. Sigmund von Erlach’s 6,000 men plundered along the road, tore down the walls of Wiedlisbach and beat Leuenberger’s last 2,000 at Herzogenbuchsee, which burned. A neighbour betrayed Leuenberger two days later. The Entlebuch held out until 20 June.
+    facts:
+      - [Wohlenschwil, "8,000 men with guns against about 24,000 without"]
+      - [Bernese force, "6,000 men, 19 guns"]
+    markers:
+      - kind: battle
+        side: gov
+        name: Wohlenschwil
+        date: 3 June 1653
+        text: The peace that followed at Mellingen promised pardon to all but the leaders. Bern said that it was not bound by it.
+        lonlat: [8.258, 47.415]
+        lp: l
+      - kind: battle
+        side: gov
+        name: Gisikon
+        date: 5 June 1653
+        text: Schybi tried in vain to take the bridge over the Reuss from the troops of Lucerne and its allies.
+        lonlat: [8.4, 47.125]
+        lp: r
+      - kind: battle
+        side: gov
+        name: Herzogenbuchsee
+        date: 7 June 1653
+        text: The village went up in flames during the fight.
+        lonlat: [7.707, 47.188]
+        lp: b
+      - kind: event
+        side: gov
+        name: Wiedlisbach
+        date: June 1653
+        text: It lost its walls and its rights as a town.
+        lonlat: [7.65, 47.25]
+        lp: l
+    arrows:
+      - side: gov
+        label: Werdmüller
+        phase: 1
+        via: [[8.52, 47.38], [8.42, 47.4], [8.29, 47.42]]
+      - side: peas
+        label: Leuenberger
+        phase: 1
+        via: [[7.9, 47.18], [8.0, 47.32], [8.12, 47.39], [8.23, 47.41]]
+      - side: gov
+        label: Erlach
+        phase: 2
+        via: [[7.47, 46.97], [7.54, 47.12], [7.63, 47.23], [7.7, 47.2]]
+outcome:
+  title: The rope, and lower taxes
+  view:
+    center: [8.0, 47.13]
+    size: [150, 115]
+  body:
+    - The cities won. Bern declared its own treaty void. Courts tortured the leaders and passed 38 death sentences in Bern, Lucerne and Basel, besides those of Erlach’s courts-martial, and sent others to the galleys. Schybi was executed at Sursee on 9 July. Leuenberger was beheaded and quartered at Bern on 6 September, and his head was nailed to the gallows beside the Huttwil charter. The villages had to pay for the troops that had come to put them down.
+    - The peasants had lost, but the cities had been frightened. They eased taxes in the following years, and Bern tried and banished the bailiff Samuel Tribolet, the man who had arrested Leuenberger. Singing the rebels’ songs was forbidden on pain of death. The historian Andreas Suter argues that the war kept Switzerland from going the way of absolute rule, as France did.
+  facts:
+    - [Result, "Victory of the city governments, which then lowered some taxes"]
+    - [Land, "None changed hands"]
+    - [Death sentences, "23 in Bern, 8 in Lucerne, 7 in Basel, and more by courts-martial"]
+    - [Killed in battle, "no reliable count"]
+  markers:
+    - kind: event
+      side: gov
+      name: Sursee
+      date: 9 July 1653
+      text: Christian Schybi was executed here.
+      lonlat: [8.11, 47.17]
+      lp: r
+    - kind: event
+      side: gov
+      name: Basel
+      date: July 1653
+      text: Seven men from the villages of Basel were executed here.
+      lonlat: [7.59, 47.56]
+      lp: r

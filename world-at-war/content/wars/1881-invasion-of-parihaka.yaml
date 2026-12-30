@@ -2,8 +2,8 @@ id: invasion-of-parihaka
 name: Invasion of Parihaka
 start: "1881-11-05"
 end: "1881-11-22"
-tier: C
-summary: "The occupation of Parihaka in Taranaki by government forces on 5 November 1881. Parihaka, founded around 1866 on confiscated land by the prophets Te Whiti o Rongomai and Tohu Kākahi, had become a large Māori settlement and the centre of a peaceful resistance to the surveying and sale of the land. From 1879 its men ploughed settlers’ farms and from 1880 put up fences across new roads; hundreds were arrested and held without trial in the South Island. At dawn on 5 November about 1,600 Armed Constabulary and volunteers led by the Native Minister John Bryce marched in. They were met by singing children and some 2,000 people sitting quietly on the marae. Te Whiti and Tohu were arrested and held without trial until 1883; about 1,600 people were expelled, houses were destroyed and crops ruined. The Crown apologised to Parihaka in 2017."
+tier: B
+summary: "The occupation of Parihaka in Taranaki by government forces on 5 November 1881. Parihaka, founded around 1866 on confiscated land by the prophets Te Whiti o Rongomai and Tohu Kākahi, had become a large Māori settlement and the centre of a peaceful resistance to the surveying and sale of the land. From 1879 its men ploughed settlers’ farms and from 1880 put up fences across new roads; hundreds were arrested and held without trial in the South Island. On the morning of 5 November about 1,600 Armed Constabulary and volunteers led by the Native Minister John Bryce marched in. They were met by singing children and some 2,000 people sitting quietly on the marae. Te Whiti and Tohu were arrested and held without trial until 1883; about 1,600 people were expelled, houses were destroyed and crops ruined. The Crown apologised to Parihaka in 2017."
 countries: [nz]
 sides:
   - id: pa
@@ -20,8 +20,102 @@ sides:
     success: Government success
 notes:
   - "There was no armed fighting; the people of Parihaka offered only passive resistance. Numbers of arrests in the ploughing and fencing campaigns differ, from about 400 to more than 600. The Parihaka Reconciliation Act (Te Ture Haeata ki Parihaka) followed in 2019."
+  - "Parihaka tells its own story, in its songs and at the monthly gatherings that are held there to this day. The people of Taranaki told it to the Waitangi Tribunal in the 1990s, and the Tribunal’s report of 1996, followed here, set their evidence beside the government’s papers. The government kept reporters away in 1881 and held back its own reports for more than two years."
+  - "Witnesses said that soldiers raped women at Parihaka. A commission heard evidence of it in 1927."
 sources:
   - title: Parihaka (Wikipedia)
     url: https://en.wikipedia.org/wiki/Parihaka
   - title: Te Whiti o Rongomai (Wikipedia)
     url: https://en.wikipedia.org/wiki/Te_Whiti_o_Rongomai
+  - title: "The Taranaki Report: Kaupapa Tuatahi, chapter 8 (Waitangi Tribunal, 1996)"
+    url: https://forms.justice.govt.nz/search/Documents/WT/wt_DOC_68453721/Taranaki%201996.compressed.pdf
+  - title: Tohu Kākahi (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Tohu_K%C4%81kahi
+steps:
+  - title: The march on Parihaka
+    date: "October – November 1881"
+    when: "1881-11-05"
+    borders: "1881-11-05"
+    countries: [nz]
+    view: {center: [173.820, -39.302], size: [9, 9]}
+    body:
+      - "The government had declared this land confiscated in 1865 and then left it alone. In 1878 it sent surveyors to cut it up for sale. The prophets Te Whiti o Rongomai and Tohu Kākahi answered without weapons. From May 1879 their people ploughed up settlers’ fields all over Taranaki, and in 1880 they rebuilt the fences that road builders broke down around their crops. More than 600 were arrested. Most were kept in South Island prisons without trial, and some died there."
+      - "On 5 November 1881 nearly 1,600 constables and volunteers marched in, with a cannon on a hill above the village. The Native Minister, John Bryce, rode at their head. About 200 boys danced in the road and girls skipped with ropes. Some 2,500 people sat on the marae. Te Whiti and Tohu let themselves be arrested. “We looked for peace and we find war,” Te Whiti told the people, and asked them not to resist."
+    facts:
+      - [Government force, "1,589 men and a six-pounder gun"]
+      - [On the marae, "About 2,500 people, unarmed"]
+      - [Arrested before, "About 420 ploughmen in 1879 and 216 fencers in 1880"]
+    markers:
+      - kind: taken
+        side: cr
+        name: Parihaka
+        date: "5 November 1881"
+        text: "The largest Māori village in the country. Nobody in it fought back."
+        lonlat: [173.8404, -39.2883]
+        lp: r
+      - kind: event
+        side: cr
+        name: Rāhotu
+        date: "1880 – 1881"
+        text: "Camp of the Armed Constabulary, who built the road to Parihaka."
+        lonlat: [173.8, -39.33]
+        lp: b
+      - kind: event
+        side: cr
+        name: Pungarehu
+        date: "1880 – 1881"
+        text: "Another constabulary camp. Prisoners from Parihaka were held here."
+        lonlat: [173.8, -39.275]
+        lp: l
+    arrows:
+      - side: cr
+        label: From Rāhotu
+        via: [[173.803, -39.325], [173.815, -39.308], [173.833, -39.293]]
+      - side: cr
+        label: From Pungarehu
+        via: [[173.804, -39.277], [173.818, -39.281], [173.834, -39.286]]
+  - title: The village emptied
+    date: "7 – 22 November 1881"
+    when: "1881-11-22"
+    borders: "1881-11-22"
+    countries: [nz]
+    view: {center: [173.954, -39.174], size: [33, 36]}
+    body:
+      - "The people went on sitting on the marae after their leaders were gone. The soldiers sorted them by the place that they came from and marched them off, group by group. By 22 November about 1,600 had been driven out. Some 600 were allowed to stay, and each had to carry a pass. An officer, W. B. Messenger, later told the historian James Cowan that there had been robbery. Government men took greenstone and other treasures from the houses."
+      - "Then they pulled the houses down and destroyed the crops for miles around. By the middle of December people who had been sent away were hungry. An official warned that the winter would be very serious for them. The minister offered them work on the roads."
+    facts:
+      - [Driven out, "About 1,600 people"]
+      - [Allowed to stay, "About 600, with passes"]
+    markers:
+      - kind: event
+        side: cr
+        name: Parihaka
+        date: "7 – 22 November 1881"
+        text: "Houses around the marae were pulled down, and the fields were laid waste."
+        lonlat: [173.8404, -39.2883]
+        lp: r
+      - kind: event
+        side: cr
+        name: New Plymouth
+        date: "November 1881"
+        text: "Te Whiti and Tohu were brought to court here. They were never tried."
+        lonlat: [174.083, -39.06]
+        lp: r
+    arrows:
+      - side: cr
+        label: Prisoners
+        via: [[173.832, -39.275], [173.825, -39.21], [173.92, -39.145], [174.065, -39.068]]
+outcome:
+  title: Prison without trial, and a village rebuilt
+  borders: "1883-03"
+  countries: [nz]
+  view: {center: [173.942, -39.195], size: [36, 42]}
+  land: false  # Parihaka owns no land on the map, which draws New Zealand as one colony
+  body:
+    - "The government’s own lawyer thought the case against Te Whiti and Tohu weak. Parliament passed a law to hold them without a trial and another to excuse whatever the soldiers had done outside the law. The two men came home in March 1883. The government kept 5,000 acres of the land that it had meant to leave to Parihaka, as payment for the cost of the invasion. Most of the rest was leased to settlers for ever, at low rents."
+    - "Te Whiti and Tohu built the village up again, with streets, a bakery and electric light, and sent out ploughmen once more in 1886. Both died in 1907. In 2017 the Crown came to Parihaka to apologise. Its minister called what had been done there “among the most shameful” things in the country’s history."
+  facts:
+    - [Result, "The government occupied Parihaka; its people did not fight"]
+    - [Parihaka lost, "5,000 acres of its promised reserves, its houses and its crops"]
+    - [Held without trial, "Te Whiti and Tohu until March 1883"]
+    - [Killed, "Nobody in the invasion; some of the earlier prisoners died in gaol"]
