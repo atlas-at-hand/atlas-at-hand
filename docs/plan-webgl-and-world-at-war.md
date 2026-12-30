@@ -1602,7 +1602,7 @@ Ravenna in Romagna with its port of Classe, from huts on piles in 480 BCE to tod
 - **Known flaws:** the pinewoods before today's show only from nearby, because the map draws single trees up to 5 kilometres away. The ground is today's at all times, though it sank by as much as a metre in places in the last century. The rivers keep one width from end to end. From about 30 kilometres up the map fades to its own coarse terrain, whose coast is today's.
 - **Shared code:** seven kinds of landmark are new, at the end of their lists: the basilica of Ravenna, San Vitale, the mausoleum of Theoderic, the small church in the shape of a cross, the round bell tower, moored warships and a cooling tower. The eight-sided church and the fortress can now be of brick. Other cities come out as before.
 - **Speed** on the Linux workstation with many builds running beside it, in a large sharp window while the map turns over the town: 60 frames a second in 1700 (5.5 ms and 2.4 million triangles) and 58 today (8.9 ms, 2.2 million). It has not been measured on a real phone.
-- **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
+- **Size:** 10 MB on disk for all dates. Deriving takes 3 to 4 minutes, or up to 6 on a busy machine.
 
 ## Not decided here
 
