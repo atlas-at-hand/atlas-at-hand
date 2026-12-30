@@ -33,7 +33,7 @@ dams:                                   # land across the water from a year on, 
 known: [[3.2, 51.40], ...]              # optional: the ground the file knows. Outside it the terrain's own shore shows
 
 waters:                                 # lakes, lagoons and bays
-  - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it
+  - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it, and `traced: true` for outlines traced from a map, which then get no made-up bends
     shapes:
       - {year: 1200 BCE, area: none}
       - {year: 600 BCE, area: [[29.51, 30.90], ...]}
