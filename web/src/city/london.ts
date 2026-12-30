@@ -75,7 +75,7 @@ function barrel(out: Solids, x: number, y: number, across: number, long: number,
 const needle = (out: Solids, x: number, y: number, low: number, high: number, r: number, surface: Surface, sides = 8) => out.round(x, y, low, high, r, 0.08, surface, sides);
 
 /** Small blocks along the edge of a flat roof. */
-function battlements(out: Solids, x: number, y: number, width: number, depth: number, z: number, surface: Surface, size = 1): void {
+export function battlements(out: Solids, x: number, y: number, width: number, depth: number, z: number, surface: Surface, size = 1): void {
   const ring = rectangle(x, y, width - size, depth - size);
   ring.forEach(([ax, ay], i) => {
     const [bx, by] = ring[(i + 1) % 4]!;

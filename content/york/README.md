@@ -1,0 +1,11 @@
+# York
+
+The city of York: `uv run atlas derive york` (about 5 minutes), after fetching `openstreetmap-north-yorkshire-2026`, `os-terrain-50-2026`, `voa-build-period-2026`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. OpenStreetMap gives today's houses, streets, parks and rivers. The ground is OS Terrain 50, bare ground on a grid of 50 metres. The Council Tax lists count the homes of each age in each small area, and GHSL gives the years and heights of what was built after 1975.
+
+`content/york/geography.yaml` has the `fortress` (its west corner, bearing, length and width), the places before the Vikings in `early`, the `growth` of the town for twelve dates from 920 to 1970, the `zones` inside the walls where today's buildings take their years by rule, the `fires` of 1069 and 1137 and of the siege of 1644, the villages, and the rivers. In `banks` the Ouse and the Foss are wider by some metres until a year. The `fills` are the King's Fishpool, in pieces that were water from 1069 until each `year`, and the castle's moat, which has `flat: false` because its ground is not levelled. `dug` holds the waters dug later. Walls, bars, bridges and the streets cut through the town in `opened` follow.
+
+In `derivations/york/`, `waters.py` makes the rivers and the pool of each age, `legion.py` lays the barracks out inside the fortress, `fabric.py` the houses along today's streets from the Vikings on and the villages, and `modern.py` gives today's houses their years: it shares out the ages that the Council Tax lists count in an area, the oldest where the town came first. `trees.py` plants the Forest of Galtres and the orchards. `__init__.py` sets the ground of the pool level and puts the city together.
+
+`web/src/city/york.ts` draws the shapes of the kind `eboracan`: the minster in its stages and with one part burned, the castle mounds with four sorts of keep, the bars with or without a barbican, and the towers of many sides of the Roman river front. No house style is York's own.
+
+The heights of the Environment Agency's LIDAR would show the ramparts and the banks of the rivers better. On 30 December 2026 its server answered with "too many requests" (HTTP 429), so they are not used.

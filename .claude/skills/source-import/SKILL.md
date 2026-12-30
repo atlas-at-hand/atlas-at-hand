@@ -481,12 +481,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### voa-build-period-2026
 
 - Counts are rounded to tens, "-" hides 1 to 4 homes, and the areas are those of 2021. The outlines come in pages from the statistics office's map service.
+- York reads the areas of its own box (`YORK_BOX`, 153 of them), in files of their own beside London's. Take `areas(lock, data_dir, names)` for one city only.
 
 ### os-terrain-50-2026
 
 - A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
 - The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).
 - Edinburgh reads the squares NT16 to NT38 (`mosaic(..., square="nt")`). There the sea lies at 0 and the LiDAR of Scotland fills the middle.
+- York reads the squares SE43 to SE76 (`square="se"`). The Environment Agency's server for its LIDAR answered 429 to every request again on 2026-12-30.
 
 ### openstreetmap-scotland-2026
 
@@ -857,3 +859,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The map is a set of vector layers in metres on a grid of its own: x is the easting in UTM zone 35N less 515,471, and y the northing less 4,330,665. `importers/pergamon_map.py` reads them.
 - Its contour lines have no heights, only a layer for the tens, the fives, the even and the odd metres. `derivations/pergamon/relief.py` finds each line's height from the Copernicus model, which lies about 1.6 metres lower than the numbers printed on the map. The lines were drawn from a grid of about 30 metres, so they need smoothing.
 - The repository, its API and the README in the archive say CC BY 4.0. The institute's blog asked readers of an older version to write before publishing it, and that page could not be read on 2026-12-29.
+
+### openstreetmap-north-yorkshire-2026
+
+- North Yorkshire with York from Geofabrik. In York's square it has about 141,000 buildings, few with `start_date`. The city's walls are `barrier=city_wall` lines in many short pieces, and the bars, posterns and towers have outlines of their own. Every closed way comes as a line and an area with the same id.
+- Wormald's Cut, the arm of the Foss by Leetham's mill, is only a line (`waterway=canal`), so `dug` draws it with a width of its own.

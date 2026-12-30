@@ -1549,3 +1549,14 @@ Centre, CC BY 4.0), changed, and the heights of the ground around the map from
 the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
 changed. The texts, landmarks and outlines in `content/pergamon/` are the
 atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, rivers, walls and trees of York (`york/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground come from OS Terrain 50, contains OS data © Crown
+copyright and database right 2026, changed. The ages of today's homes follow the
+Valuation Office Agency's counts in the areas of the Office for National
+Statistics. All three are licensed under the Open Government Licence v3.0. The
+years and heights of what was built after 1975 come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/york/` are the atlas's
+own, under CC BY-SA 4.0.

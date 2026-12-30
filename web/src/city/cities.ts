@@ -640,6 +640,11 @@ export const CITIES = [
     id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
     home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
   },
+  {
+    // From over the castle and the Ouse, across the walled town to the minster.
+    id: 'york', lat: 53.9590, lon: -1.0830, reach: 13_000,
+    home: { lat: 53.9590, lon: -1.0825, height: 1_900, tilt: 58, heading: 350 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

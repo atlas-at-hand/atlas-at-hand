@@ -1165,6 +1165,28 @@ describe('shapes', () => {
     expect(highest(hall, 'ruin')).toBeGreaterThan(12);
   });
 
+  it('builds the minster, mounds, bars and Roman tower of York, and opens the roof over the part of the minster that burned', () => {
+    const minster: Shape = { kind: 'eboracan', form: 'minster', width: 33, depth: 160, height: 36, transept: 76, crossing: 71.6, towers: 60, chapter: true };
+    expect(highest(minster)).toBeGreaterThan(70);
+    expect(highest(minster)).toBeLessThan(80);
+    const triangles = (shape: Shape) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 269, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      return out.count;
+    };
+    for (const burned of ['nave', 'choir', 'transept'] as const) expect(triangles({ ...minster, burned })).not.toBe(triangles(minster));
+    const mound: Shape = { kind: 'eboracan', form: 'motte', width: 60, height: 14 };
+    expect(highest(mound)).toBeCloseTo(14, 0);
+    for (const keep of ['timber', 'stone', 'shell', 'deck'] as const) expect(highest({ ...mound, keep, tall: 14 })).toBeGreaterThan(26);
+    const bar: Shape = { kind: 'eboracan', form: 'bar', width: 10, depth: 8, height: 15 };
+    expect(highest(bar)).toBeGreaterThan(14);
+    expect(triangles({ ...bar, barbican: 15 })).toBeGreaterThan(triangles(bar));
+    const tower: Shape = { kind: 'eboracan', form: 'multangular', width: 14.8, height: 9 };
+    // Rome's tower has a roof of tiles, and the one that was raised in the Middle Ages lies open.
+    expect(highest(tower)).toBeCloseTo(13.5, 1);
+    expect(highest({ ...tower, raised: 3.4 })).toBeCloseTo(9, 1);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

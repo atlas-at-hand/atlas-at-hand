@@ -618,6 +618,12 @@ VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, ba
 # the river in Lake Ilmen on the rest. The river runs about 18 m up and the hills around reach no more than 40 m.
 NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 
+# On the Ouse just below the Guildhall, so that the fortress, the colonia over the river, the walls, the castles, the Rowntree works in the
+# north and Terry's in the south lie on the finer ground in the middle, and Fulford, Heslington, Marston Moor 12 km to the west and Stamford
+# Bridge 11 km to the east on the rest. The rivers lie at about 5 m, the city on a low ridge of a moraine at 10 to 20 m, and the edge of
+# the Wolds in the east rises to about 50 m.
+YORK = City("york", 53.9590, -1.0830, base=12.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
