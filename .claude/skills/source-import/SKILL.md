@@ -714,6 +714,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Castilla–La Mancha from Geofabrik, as it was on 1 January 2026, 100 MB. Its address redirects to the folder `castilla-la-mancha/` under `spain/`, so the source record names that one. The Tagus is a `waterway=river` line named Río Tajo. The walls of Toledo are `barrier=city_wall` lines, and the gates and bridge towers are buildings with `historic=city_gate`.
 
+### openstreetmap-extremadura-2026
+
+- Extremadura from Geofabrik, as it was on 1 January 2026, for the ground of Sagrajas. It stops at the border with Portugal, 5 km west of Badajoz. The rivers are `waterway=river` lines named Río Guadiana and Río Gévora.
+
+### openstreetmap-valencia-2026
+
+- The Valencian Community, which Geofabrik calls Valencia, as it was on 1 January 2026, for the siege of 1093 and 1094. The old bed of the Turia is a row of parks named Jardí del Túria, and the `waterway=river` line follows the new bed south of the city. Two pieces of the wall of the 11th century are `historic=ruins` named Muralla Àrab.
+
 ### catastro-buildings-toledo-2026
 
 - The same INSPIRE buildings of the cadastre as `catastro-buildings-madrid-2026`, for Toledo (45900-TOLEDO by the cadastre's own number) and the six municipalities around it, read by the same code. As in Madrid, many old buildings say 1900.
