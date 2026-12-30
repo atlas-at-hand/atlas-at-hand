@@ -123,20 +123,42 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Camperdown
   - title: Battle of the Nile (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_the_Nile
+  - title: "Jean-Baptiste-Donatien de Vimeur de Rochambeau, Mémoires militaires, historiques et politiques, volume 1 (1809)"
+    url: https://archive.org/details/mmoiresmilitai06172roch
+  - title: "Charles Ross (ed.), Correspondence of Charles, First Marquis Cornwallis, volume 3 (1859)"
+    url: https://archive.org/details/correspondencec06rossgoog
+  - title: Battle of Marquain (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Marquain
 steps:
   - title: Valmy and Jemappes
     date: April – December 1792
     when: "1792-04-20"
     borders: "1792-12-01"
     countries: [fr, be, de, at]
+    commanders: [comte-de-rochambeau]
     body:
-      - Revolutionary France declared war on Austria on 20 April 1792, and Prussia joined Austria. An early French advance into the Austrian Netherlands collapsed in panic. In July the allied commander, the Duke of Brunswick, threatened Paris with destruction if the royal family were harmed, which helped bring down the monarchy on 10 August. His Prussian, Austrian and Hessian army, with French émigrés, crossed the border, took Longwy and Verdun and advanced into Champagne. On 20 September at Valmy the armies of Dumouriez and Kellermann stood firm under Prussian cannon fire, and Brunswick, his army sick with dysentery and short of supplies, broke off and retreated. The next day the National Convention abolished the monarchy.
+      - Revolutionary France declared war on Austria on 20 April 1792, and Prussia joined Austria. The comte de Rochambeau, who commanded the Army of the North, wanted to train his raw troops in fortified camps first, but the ministers ordered an attack. On 29 April the column from Lille fled at Marquain, outside Tournai, and its soldiers murdered their general, Théobald Dillon. The next day the main force ran from Quiévrain, and Rochambeau rode out from Valenciennes to cover its flight. He asked to be replaced, and the king let him go.
+      - In July the allied commander, the Duke of Brunswick, threatened Paris with destruction if the royal family were harmed, which helped bring down the monarchy on 10 August. His Prussian, Austrian and Hessian army, with French émigrés, crossed the border, took Longwy and Verdun and advanced into Champagne. On 20 September at Valmy the armies of Dumouriez and Kellermann stood firm under Prussian cannon fire, and Brunswick, his army sick with dysentery and short of supplies, broke off and retreated. The next day the National Convention abolished the monarchy.
       - The French now went over to the attack everywhere. An Austrian bombardment of Lille failed in October. In the south French armies occupied Savoy and Nice, lands of the King of Sardinia, and on the Rhine General Custine took Speyer, Worms and Mainz. In the north Dumouriez beat the Austrians at Jemappes, near Mons, on 6 November, the first great battle won by the Republic’s new armies, and by the end of the year the French held almost all of the Austrian Netherlands and Liège. On 19 November the Convention offered help to all peoples who wished to recover their liberty, and in December it ordered revolutionary government in the lands it occupied.
     facts:
       - [War declared on Austria, "20 April 1792"]
       - [Battle of Valmy, "20 September 1792, French victory"]
       - [Battle of Jemappes, "6 November 1792, French victory"]
     markers:
+      - kind: battle
+        side: pr
+        name: Marquain
+        date: 29 April 1792
+        text: The first fight of the war. The French panicked almost before it began and fled back to Lille, crying treason.
+        lonlat: [3.32, 50.61]
+        lp: r
+      - kind: battle
+        side: pr
+        name: Quiévrain
+        date: 30 April 1792
+        text: Two French regiments fired on each other when Austrian lancers appeared, and Biron’s whole force ran for Valenciennes.
+        lonlat: [3.68, 50.41]
+        lp: b
       - kind: taken
         side: pr
         name: Verdun
@@ -182,25 +204,33 @@ steps:
         lonlat: [7.27, 43.7]
         lp: l
     arrows:
+      - side: fr
+        label: Dillon
+        phase: 1
+        via: [[3.07, 50.63], [3.2, 50.61], [3.31, 50.61]]
+      - side: fr
+        label: Biron
+        phase: 1
+        via: [[3.52, 50.36], [3.68, 50.41], [3.85, 50.44]]
       - side: pr
         label: Brunswick
-        phase: 1
+        phase: 2
         via: [[7.6, 50.36], [6.2, 49.6], [5.4, 49.17], [4.85, 49.1]]
       - side: fr
         label: Dumouriez
-        phase: 2
+        phase: 3
         via: [[4.94, 49.7], [4.87, 49.35], [4.88, 49.13]]
       - side: fr
         label: Kellermann
-        phase: 2
+        phase: 3
         via: [[6.17, 49.12], [5.4, 49.0], [4.82, 49.06]]
       - side: fr
         label: Dumouriez, November
-        phase: 4
+        phase: 5
         via: [[3.52, 50.36], [3.89, 50.45], [4.35, 50.84], [5.57, 50.64]]
       - side: fr
         label: Custine
-        phase: 3
+        phase: 4
         via: [[8.0, 49.0], [8.43, 49.32], [8.27, 49.98]]
     areas:
       - style: occupied
@@ -724,9 +754,10 @@ steps:
     when: "1801-02-09"
     borders: "1802-03-25"
     countries: [fr, de, at, gb, it, nl, es]
+    commanders: [charles-cornwallis]
     body:
       - By the Treaty of Lunéville on 9 February 1801 Austria, signing also for the Holy Roman Empire, confirmed the terms of Campo Formio. France gained the whole left bank of the Rhine, and Austria recognised the Batavian, Helvetic, Cisalpine and Ligurian republics. The German princes who lost land on the left bank were to be compensated with church lands and free cities on the right bank, which led to the great redrawing of the German map in 1803. Naples made peace at Florence in March. Britain fought on alone; in Egypt a British army landed at Aboukir in March 1801 and forced the French army, which Bonaparte had left behind in 1799, to surrender at Cairo and Alexandria by September.
-      - Exhausted by nine years of war, Britain and France made peace at Amiens on 25 March 1802, together with Spain and the Batavian Republic. Britain returned most of its conquests overseas except Trinidad, taken from Spain, and Ceylon, taken from the Dutch, and promised to give Malta back to the Knights of St John; France agreed to leave southern Italy, and Egypt went back to the Ottoman Empire. In August Bonaparte was made First Consul for life. The peace lasted only fourteen months. Quarrels over Malta and French expansion in Switzerland, Italy and the Netherlands led Britain to declare war again in May 1803, the beginning of the Napoleonic Wars.
+      - Exhausted by nine years of war, Britain and France made peace at Amiens on 25 March 1802, together with Spain and the Batavian Republic. Lord Cornwallis had bargained there since the end of November with Joseph Bonaparte, the First Consul’s brother. Britain returned most of its conquests overseas except Trinidad, taken from Spain, and Ceylon, taken from the Dutch, and promised to give Malta back to the Knights of St John; France agreed to leave southern Italy, and Egypt went back to the Ottoman Empire. In August Bonaparte was made First Consul for life. The peace lasted only fourteen months. Quarrels over Malta and French expansion in Switzerland, Italy and the Netherlands led Britain to declare war again in May 1803, the beginning of the Napoleonic Wars.
     facts:
       - [Treaty of Lunéville, "9 February 1801, France and Austria"]
       - [Treaty of Amiens, "25 March 1802, France and Britain"]
