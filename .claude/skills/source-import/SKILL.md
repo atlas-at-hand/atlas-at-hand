@@ -1031,3 +1031,15 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The map of Riga (`KKBuilding.shp`, one folder for each group of parcels) and the register of the whole country's buildings, one XML file for each municipality. They join on the cadastre number (`CODE` and `BuildingCadastreNr`). Both files change every week under the same address, so the stored files are the only copies of their day.
 - The register has a year for most buildings (`BuildingExploitYear`, the first year of use). Many old houses have a round year such as 1900, and the medieval ones mostly the year of their last rebuilding.
 - The map covers the municipality of Riga only. Jūrmala, Ķekava, Mārupe and Salaspils, which reach into the city's square, have files of their own that were not fetched.
+
+### openstreetmap-oxfordshire-2026
+
+- Geofabrik's extract of the county holds the whole square around Oxford. St Ebbes Street, St Clements Street and St Thomas Street have no apostrophe there, and the ring road is written `By-pass` in some places and `By-Pass` in others.
+- A college is often dozens of small buildings, so `parts` in `content/oxford/landmarks.yaml` joins them.
+
+### ea-lidar-composite-2022
+
+- England's laser survey at 1 or 2 metres, bare ground (`lidar_composite_dtm`) and last return (`lidar_composite_last_return_dsm`, which sees through part of the leaves), under the Open Government Licence v3.0, one zip for each square of 5 km. Which squares exist is answered by a POST of a polygon to `https://environment.data.gov.uk/tiles/collections/survey/search`. `importers/ea_lidar.py` names squares from kilometres of the national grid, so another English city needs only its ranges.
+- The zips are packed anew at each download, so their checksums differ though the heights inside are the same. The lock holds those of the first download. A square that answers 404 can be there a minute later: run the fetch again.
+- The service that cuts out areas (WCS) answers 429 after a few requests.
+- Between surveys of different years a new building can be missing. Lead roofs, water and glass often have no height.

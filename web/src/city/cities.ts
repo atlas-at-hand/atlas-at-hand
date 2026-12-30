@@ -751,6 +751,11 @@ export const CITIES = [
     id: 'riga', lat: 56.955, lon: 24.11, reach: 13_000,
     home: { lat: 56.9490, lon: 24.1070, height: 3_000, tilt: 58, heading: 60 },
   },
+  {
+    // From over the southern meadows, across Christ Church and the towers of the old town to North Oxford.
+    id: 'oxford', lat: 51.756, lon: -1.268, reach: 13_000,
+    home: { lat: 51.7529, lon: -1.2560, height: 950, tilt: 62, heading: 345 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

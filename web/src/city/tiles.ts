@@ -267,6 +267,9 @@ const STYLES: Style[] = [
   // canvas (the tents of a refugee camp, of pale cloth under a ridge)
   style(MATERIAL.plain, 0, 0, some('#d9d2c0', '#cfc7b3', '#e2dccd', '#c8bfa9'),
     { gable: true, tiled: 100, roof: MATERIAL.plain, roofs: some('#dcd5c4', '#d1c9b6', '#e6e0d2', '#c9c0ab') }),
+  // cotswold (the stone houses of Oxford and the Cotswolds: rubble and ashlar in grey, buff and honey, under gables and split slates of stone)
+  style(MATERIAL.windows, 2.8, 3, some('#cdb88f', '#c2ae88', '#d6c39c', '#b8a684', '#c9b48a', '#dccba8', '#bfa980', '#d0bd98'),
+    { gable: true, tiled: 98, roofs: some('#8a7f6b', '#7e7463', '#968a73', '#857a68', '#a0927a', '#77705f'), flats: some('#a39a87', '#968e7d') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

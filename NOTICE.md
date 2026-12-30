@@ -1878,3 +1878,15 @@ Daugava of 1939 in `content/riga/water.json` is traced from the plan "Rīgas pl�
 par 1939. gadu" by Miksteips on Wikimedia Commons (CC BY-SA 4.0) and changed, and
 that file is under the same licence. The texts, landmarks and other outlines in
 `content/riga/` are the atlas's own.
+
+The houses, streets, waters, bridges and trees of Oxford (`oxford/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground and of today's roofs come from the LIDAR Composite of
+the Environment Agency: © Environment Agency copyright and/or database right 2022.
+All rights reserved. It is used under the Open Government Licence v3.0
+(https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
+changed. The years of many of today's houses come from GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/oxford/` are the atlas's own, under CC BY-SA
+4.0. They follow the descriptions of the Victoria County History of Oxfordshire,
+whose maps are not copied.

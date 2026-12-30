@@ -675,6 +675,26 @@ describe('shapes', () => {
     expect(highest({ kind: 'shrine', side: 5.3, foot: 4.5, height: 23, square: true, solid: true })).toBeCloseTo(23, 1);
   });
 
+  it('builds the colleges, spires and the Camera of Oxford to their heights', () => {
+    const church = { kind: 'quad', width: 50, depth: 16, height: 14, windows: 'tracery', buttresses: 5, edge: 'battlements', roof: { kind: 'gable', rise: 2 } } as const;
+    expect(highest(church)).toBeCloseTo(16, 0);
+    for (const tip of ['spire', 'ogee', 'cupola', 'rotunda', 'octagon', 'saddle', 'pyramid'] as const) {
+      expect(highest({ ...church, towers: [{ at: [0, 0], side: 9, height: 30, top: 55, tip }] }), tip).toBeCloseTo(55, 0);
+    }
+    expect(highest({ kind: 'camera', diameter: 31, height: 41.7 })).toBeCloseTo(41.7, 0);
+  });
+
+  it('lays grass in a court of Oxford, and leaves one open that reaches past the side', () => {
+    const grass = (court: [number, number, number, number]) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape: { kind: 'quad', width: 60, depth: 60, height: 10, courts: [court] }, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => view.getUint8(i * SOLID_STRIDE + 28)).includes(MATERIAL.grass);
+    };
+    expect([grass([0, 0, 40, 40]), grass([0, 0, 8, 8]), grass([10, 0, 45, 40])]).toEqual([true, false, false]);
+    expect(highest({ kind: 'quad', width: 60, depth: 60, height: 10, courts: [[10, 0, 45, 40]] })).toBeCloseTo(10, 0);
+  });
+
   it.each<Shape>([
     { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 },
     { kind: 'kukulkan', width: 55.3, height: 24 },

@@ -1,0 +1,70 @@
+# Years of today's buildings that rules would get wrong (modern.py). A pair is a span of which each building takes a year by chance.
+
+# Buildings by their numbers in OpenStreetMap, with years from Wikipedia, the Victoria County History or OpenStreetMap itself.
+buildings:
+  r2646732: 1967  # Denys Wilkinson Building
+  w66710279: 1960  # Thom Building
+  w23762474: 1962  # Sacher Building of New College
+  w318503697: 1938  # Oxford Playhouse
+  w77900543: 1896  # Indian Institute
+  w1293659185: 2025  # Schwarzman Centre
+  w1259077504: 2025  # Life and Mind Building
+  w242287396: 2013  # Andrew Wiles Building
+  w131313832: 2018  # Sultan Nazrin Shah Centre
+  w391543908: 2018  # Beecroft Building
+  w146508038: 1968  # Christ Church Picture Gallery
+  w97816601: 1702  # St Giles' House
+  w111835087: 1836  # St Paul's, Walton Street
+  w131390404: 1865  # St Luke's Chapel
+  w23604325: 2001  # Kassam Stadium
+  w25168886: 1984  # Oxford Ice Rink
+  w77378881: 1929  # Blackfriars
+
+# The grounds of colleges, schools, hospitals and works: `survived` is the share of their buildings from the years `since`, and
+# the others are of the years `later`. The first ground that holds a building counts. The shares are estimates. The well-known
+# buildings are landmarks with years of their own.
+grounds:
+  - {name: Wolfson, osm: w9057465, survived: 0.8, since: [1971, 1975], later: [1995, 2020]}
+  - {name: St Catherine's, osm: w21319072, survived: 0.6, since: [1961, 1965], later: [1994, 2020]}
+  - {name: Harris Manchester, osm: w23597727, survived: 0.7, since: [1889, 1893], later: [1995, 2015]}
+  - {name: Hertford, osm: w23678932, survived: 0.8, since: [1820, 1915], later: [1970, 1990]}
+  - {name: The Queen's, osm: w23679234, survived: 0.85, since: [1690, 1760], later: [1960, 2000]}
+  - {name: Keble, osm: w23679616, survived: 0.5, since: [1868, 1882], later: [1970, 2002]}
+  - {name: Lincoln, osm: w23680168, survived: 0.9, since: [1430, 1700], later: [1900, 2015]}
+  - {name: Brasenose, osm: w23680177, survived: 0.7, since: [1509, 1670], later: [1880, 1961]}
+  - {name: Exeter, osm: w23680304, survived: 0.5, since: [1610, 1710], later: [1833, 1970]}
+  - {name: Jesus, osm: w23680440, survived: 0.6, since: [1571, 1713], later: [1890, 2021]}
+  - {name: Oriel, osm: w23694356, survived: 0.8, since: [1620, 1790], later: [1880, 1950]}
+  - {name: St Hugh's, osm: w23694793, survived: 0.5, since: [1914, 1937], later: [1960, 2014]}
+  - {name: Worcester, osm: w23927356, survived: 0.4, since: [1430, 1790], later: [1930, 2017]}
+  - {name: St Hilda's, osm: w24062165, survived: 0.4, since: [1865, 1935], later: [1960, 2020]}
+  - {name: St Anne's, osm: w24062818, survived: 0.4, since: [1860, 1938], later: [1960, 2017]}
+  - {name: St Antony's, osm: w24065679, survived: 0.4, since: [1866, 1895], later: [1968, 2015]}
+  - {name: St Peter's, osm: w24243160, survived: 0.4, since: [1790, 1935], later: [1960, 2018]}
+  - {name: Mansfield, osm: w24654514, survived: 0.5, since: [1887, 1890], later: [1960, 2018]}
+  - {name: The Science Area, osm: w29431366, survived: 0.35, since: [1900, 1941], later: [1950, 2020]}
+  - {name: University College, osm: w112557739, survived: 0.6, since: [1634, 1850], later: [1902, 2000]}
+  - {name: St Edmund Hall, osm: w112466246, survived: 0.5, since: [1590, 1750], later: [1927, 1970]}
+  - {name: Trinity, osm: w113575673, survived: 0.5, since: [1620, 1730], later: [1885, 2021]}
+  - {name: Pembroke, osm: r2894207, survived: 0.7, since: [1624, 1848], later: [1950, 2012]}
+  - {name: Wadham, osm: w113969414, survived: 0.4, since: [1613, 1700], later: [1950, 2020]}
+  - {name: All Souls, osm: w113969416, survived: 0.8, since: [1550, 1760], later: [1850, 1900]}
+  - {name: Corpus Christi, osm: r3995827, survived: 0.7, since: [1517, 1737], later: [1880, 2010]}
+  - {name: New College, osm: w130536383, survived: 0.6, since: [1480, 1710], later: [1872, 1965]}
+  - {name: Merton, osm: r4007477, survived: 0.6, since: [1300, 1640], later: [1860, 1965]}
+  - {name: Lady Margaret Hall, osm: w165941249, survived: 0.5, since: [1879, 1932], later: [1961, 2017]}
+  - {name: Balliol, osm: w187925177, survived: 0.5, since: [1714, 1877], later: [1900, 1970]}
+  - {name: Somerville, osm: w242287393, survived: 0.5, since: [1829, 1933], later: [1958, 2013]}
+  - {name: St John's, osm: w292047265, survived: 0.4, since: [1600, 1909], later: [1933, 2011]}
+  - {name: Magdalen, osm: r12605258, survived: 0.6, since: [1480, 1735], later: [1880, 1998]}
+  - {name: Nuffield, osm: r11641571, survived: 1.0, since: [1949, 1960], later: [1960, 1965]}
+  - {name: Christ Church, osm: r15595647, survived: 0.8, since: [1525, 1783], later: [1862, 1968]}
+  - {name: Green Templeton, osm: w87344223, survived: 0.3, since: [1772, 1800], later: [1979, 2010]}
+  - {name: Radcliffe Observatory Quarter, osm: w187362455, survived: 0.2, since: [1770, 1870], later: [2012, 2025]}
+  - {name: The Dragon School, osm: r13055506, survived: 0.5, since: [1895, 1935], later: [1950, 2010]}
+  - {name: St Edward's School, osm: r12695051, survived: 0.4, since: [1873, 1930], later: [1950, 2021]}
+  - {name: Oxford University Press, osm: w25611290, survived: 0.5, since: [1830, 1910], later: [1950, 1995]}
+  - {name: John Radcliffe Hospital, osm: w21806280, survived: 0.5, since: [1971, 1979], later: [1985, 2020]}
+  - {name: Churchill Hospital, osm: w25845956, survived: 0.3, since: [1940, 1944], later: [1960, 2015]}
+  - {name: The works at Cowley, osm: w4254723, survived: 0.5, since: [1926, 1960], later: [1960, 2005]}
+  - {name: Brookes at Wheatley, osm: w4685486, survived: 0.7, since: [1960, 1970], later: [1970, 2000]}

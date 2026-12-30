@@ -147,7 +147,7 @@ export type Shape =
   /** A small round house of columns on a tall foot, or a square one. `solid` is a pillar tomb without rooms, as at Igel. */
   | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean; solid?: boolean }
   /** Roofs side by side, for ships drawn out of the water. */
-  | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
+  | { kind: 'sheds'; width: number; depth: number; height: number; count: number; roof?: 'tiles' | 'slate' }
   /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. A `saddle` tip is a saddle roof between stepped gables. */
   | {
       kind: 'steeple'; width: number; depth: number; height: number; side: number; top: number; tip: 'none' | 'spire' | 'lantern' | 'stages' | 'saddle';
@@ -1601,6 +1601,28 @@ export type Shape =
       hall?: [width: number, depth: number, height: number]; piers?: number; storeys?: 1 | 2; columns?: 1; battlements?: number; stones?: number; kept?: boolean; lift?: number;
       alley?: number; sloped?: boolean; panels?: number; count?: number; colour?: 'red' | 'blue' | 'white' | 'fret';
     }
+  /**
+   * A college, a hall, a chapel or a church of Oxford (oxford.ts), on its outline of today, or on a plan `width` by `depth` with `courts` in it. One
+   * that reaches past the right side leaves it open there.
+   * `height` is where its walls end. `buttresses` are so many metres apart. Without a pitched `roof` it is flat behind the `edge` of its walls.
+   */
+  | {
+      kind: 'quad'; height: number; width?: number; depth?: number; courts?: [x: number, y: number, width: number, depth: number][]; storey?: number;
+      stone?: 'gold' | 'grey' | 'white' | 'rubble' | 'brick' | 'keble' | 'plaster' | 'timber' | 'concrete';
+      windows?: 'small' | 'sash' | 'tracery' | 'wide' | 'none'; edge?: 'battlements' | 'balustrade'; buttresses?: number; roof?: 'lead' | 'flat' | 'glass' | Pitched;
+      /** How wide the way through the middle of a gate is, on a plan. */
+      gate?: number;
+      /**
+       * In metres east and north of its place on an outline, or to the right and to the front on a plan. Its walls end at `height`, and its
+       * tip at `top`. `from` is where it begins, on a roof, `turn` its own turn, and `plain` one with windows at the top alone.
+       */
+      towers?: {
+        at: [x: number, y: number]; side: number; height: number; top?: number; tip?: 'spire' | 'ogee' | 'pyramid' | 'cupola' | 'rotunda' | 'octagon' | 'saddle';
+        pinnacles?: number; sides?: number; turn?: number; from?: number; plain?: boolean; stone?: 'gold' | 'grey' | 'white' | 'rubble' | 'brick';
+      }[];
+    }
+  /** The Radcliffe Camera, a round library under a dome. */
+  | { kind: 'camera'; diameter: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1689,6 +1711,8 @@ export interface Line {
   towerSide?: 1 | -1;
   /** Metres between the merlons along the outer edge of a wall's top. */
   merlons?: number;
+  /** The top of a bridge in the grey of a road instead of pale paving. */
+  deck?: 'road';
   /** Whether its sides meet at each bend and its ends are closed. Without it a thick wall has a gap at the outer side of every bend. */
   joined?: boolean;
   /** x, y, and the heights of its foot and its top above the sea. */
@@ -1700,7 +1724,7 @@ export interface Way {
   from: number;
   to: number;
   width: number;
-  surface: 'stone' | 'earth' | 'asphalt' | 'rail' | 'water';
+  surface: 'stone' | 'earth' | 'asphalt' | 'rail' | 'water' | 'grass' | 'stream';
   points: [number, number][];
 }
 

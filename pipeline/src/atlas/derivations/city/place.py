@@ -695,6 +695,11 @@ LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
 # swamp lies some 210 m up and the plaza about 240 m. The story begins with the first houses of about 550 BCE.
 CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0)
 
+# A little north-west of Carfax, so that the whole old town, the castle, Osney, Jericho, North Oxford and the meadows of both rivers lie on the
+# finer ground in the middle, and Cowley, Headington, Cutteslowe, Iffley, Wytham, Abingdon, Woodstock and Blenheim on the rest. The rivers'
+# meadows lie 55 to 58 m up, the gravel under the town 60 to 65, and the hills around reach 165. The story begins with the ford.
+OXFORD = City("oxford", 51.7560, -1.2680, first=700, base=60.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

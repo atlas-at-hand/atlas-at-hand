@@ -74,6 +74,7 @@ import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
 import { pharos, tilted } from './alexandria';
+import { camera, quad } from './oxford';
 import { kofun } from './nara';
 import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
@@ -141,6 +142,8 @@ const WALLS: Record<string, Surface> = {
 };
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
+/** The deck of a bridge like the road that leads to it. */
+const ROAD: Surface = { ...S.paving, colour: [112, 110, 106] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
 const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes', 'flyover', 'fleet']);
@@ -645,6 +648,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'aula': return aula(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'caldarium': return caldarium(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'krahnen': return krahnen(out, shape);
+    case 'quad': return quad(out, shape, landmark);
+    case 'camera': return camera(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -1343,7 +1348,7 @@ export function addLine(out: Solids, line: Line): void {
       out.quad(corner(p, side, lp), corner(q, side, lq), corner(q, side, hq), corner(p, side, hp), sides,
         [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
     }
-    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
+    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.deck ? ROAD : line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
     if (line.merlons && line.kind === 'wall') {
       const side = line.towerSide ?? 1;
       const turn = (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI;

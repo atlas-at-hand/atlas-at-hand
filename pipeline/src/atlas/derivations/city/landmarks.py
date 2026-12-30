@@ -133,7 +133,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "eboracan",
          "volubilitan",
          "tajin",
-         "lakonian"}
+         "lakonian",
+         "quad", "camera"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -288,7 +289,7 @@ NEAR = 1_000.0
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
     """The land a landmark takes, in metres."""
     kind = shape["kind"]
-    if kind == "outline" or (kind in ("facade", "gaudi") and outline is not None):
+    if kind == "outline" or (kind in ("facade", "gaudi") and outline is not None) or (kind == "quad" and "width" not in shape):
         return outline
     if kind == "bastions":
         return ramparts(shape, x, y)
@@ -343,7 +344,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone", "shaftgraves", "rundbau", "kouloura", "lobed", "icehouse", "hafezieh", "teodorico", "cilindro", "refrigerante", "helix", "torreoro", "krahnen"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone", "shaftgraves", "rundbau", "kouloura", "lobed", "icehouse", "hafezieh", "teodorico", "cilindro", "refrigerante", "helix", "torreoro", "krahnen", "camera"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "hemiciclo":
         # Half an oval behind its open side, with the two towers at the ends (web/src/city/seville.ts).
@@ -1064,6 +1065,8 @@ def top(shape: dict) -> float:
         highs += [shape.get("spire", 0), *(bell["height"] for bell in shape.get("bells", []))]
     if shape["kind"] in ("stadium", "tent"):
         highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
+    if shape["kind"] == "quad":
+        highs += [t.get("top", t["height"] + t.get("pinnacles", 0)) for t in shape.get("towers", [])]
     if shape["kind"] == "fleet":
         highs.append(shape["depth"])
     if shape["kind"] == "lakonian":
@@ -1077,7 +1080,7 @@ def check_roof(shape: dict, name: str) -> None:
     if not isinstance(roof, dict):
         return
     wrong = []
-    if shape["kind"] not in ("facade", "outline"):
+    if shape["kind"] not in ("facade", "outline", "quad"):
         wrong.append(f"a {shape['kind']} has no pitched roof")
     if unknown := roof.keys() - ROOF_KEYS:
         wrong.append(f"unknown {', '.join(sorted(unknown))}")
@@ -1117,7 +1120,7 @@ def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None,
     A part more than `near` metres from the place raises: it was most likely written in metres, and would stand thousands of
     kilometres away.
     """
-    if shape["kind"] == "outline":
+    if shape["kind"] in ("outline", "quad"):
         # The parts of an outline are written in metres already. Degrees would stand up to 180 metres off, unnoticed.
         city = place.here()
         if any(abs(p["at"][0] - city.lat) < 0.5 and abs(p["at"][1] - city.lon) < 0.5 for key in ("towers", "domes", "minarets") for p in shape.get(key, []) if "at" in p):
@@ -1212,7 +1215,7 @@ def spot_of(entry: dict, outline: BaseGeometry | None) -> tuple[float, float]:
     """The middle of a landmark. A mosque's hall lies behind its court where the outline holds both."""
     if "at" in entry:
         return place.spot(entry["at"])
-    if entry["shape"]["kind"] in ("outline", "facade", "bastions", "gaudi"):
+    if entry["shape"]["kind"] in ("outline", "facade", "bastions", "gaudi", "quad"):
         return outline.centroid.coords[0]
     corners = box_around(shapely.convex_hull(outline))
     x, y = corners.mean(axis=0)
@@ -1287,7 +1290,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), **told,
         }
-        if outline is not None and entry["shape"]["kind"] in ("outline", "facade", "gaudi"):
+        if outline is not None and entry["shape"]["kind"] in ("outline", "facade", "gaudi", "quad"):
             landmark["outline"] = [
                 [[[round(px - x, 1), round(py - y, 1)] for px, py in list(ring.coords)[:-1]] for ring in (part.exterior, *part.interiors)]
                 for part in (shapely.geometry.polygon.orient(p) for p in shapely.get_parts(outline.simplify(0.4)))
