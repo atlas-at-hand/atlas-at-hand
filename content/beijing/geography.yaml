@@ -67,11 +67,11 @@ towns:
     style: palace
     lot: 1300
     levels: [[1179, 0], [1190, 0.08], [1265, 0.1], [1280, 0.4], [1368, 0.4], [1372, 0.1], [1420, 0.55], [1900, 0.6], [1950, 0.55], [2000, 0.45]]
-    area: [[39.9073, 116.3790], [39.9073, 116.4040], [39.9322, 116.4040], [39.9322, 116.3745], [39.9120, 116.3745], [39.9120, 116.3790]]
+    area: [[39.9073, 116.3790], [39.9073, 116.4009], [39.9149, 116.4004], [39.9230, 116.4002], [39.9322, 116.4002], [39.9318, 116.3710], [39.9228, 116.3713], [39.9211, 116.3717], [39.9122, 116.3714], [39.9120, 116.3790]]
   - name: Legation Quarter
     style: legation
     levels: [[1270, 0], [1300, 0.2], [1420, 0.7], [1860, 0.75], [1861, 0.75], [1900, 0.7], [1901, 0.3], [1910, 0.6], [1950, 0.6], [2000, 0.5]]
-    area: [[39.8998, 116.3965], [39.8998, 116.4075], [39.9062, 116.4075], [39.9062, 116.3965]]
+    area: [[39.8998, 116.3945], [39.8998, 116.4116], [39.9066, 116.4116], [39.9066, 116.3990], [39.9060, 116.3990], [39.9060, 116.3945]]
   - name: South of the Yuan wall
     style: hutong
     stays: true
@@ -213,7 +213,7 @@ walls:
   - {name: Forbidden City wall, osm: [w638176319, w1341826250, w1341826249, w638252480], from: 1420, to: now, width: 8.6, height: 10, surface: red}
   - {name: Imperial City wall, osm: [w637830346], from: 1420, to: now, width: 2.4, height: 6, surface: red}
   - {name: Imperial City wall, from: 1420, to: 1927, width: 2.4, height: 6, surface: red, beside: w637830346,
-     points: [[39.9073, 116.3790], [39.9073, 116.4040], [39.9322, 116.4040], [39.9322, 116.3745], [39.9120, 116.3745], [39.9120, 116.3790], [39.9073, 116.3790]]}
+     points: [[39.9073, 116.3790], [39.9073, 116.4009], [39.9149, 116.4004], [39.9230, 116.4002], [39.9322, 116.4002], [39.9318, 116.3710], [39.9228, 116.3713], [39.9211, 116.3717], [39.9122, 116.3714], [39.9120, 116.3790], [39.9073, 116.3790]]}
   - {name: Walls of Ji, from: 300 BCE, to: 600, width: 12, height: 7, surface: earth,
      points: [[39.8820, 116.3370], [39.8820, 116.3620], [39.8970, 116.3620], [39.8970, 116.3370], [39.8820, 116.3370]]}
   - {name: Walls of Youzhou, from: 600, to: 1151, width: 14, height: 9, surface: earth, towers: 120, tower: [10, 12, 1], around: [39.8880, 116.3490],
@@ -251,14 +251,25 @@ aqueducts: []
 streets:
   - {name: Way along the axis, from: 1267, to: now, width: 28, surface: stone, points: [[39.9075, 116.3915], [39.9010, 116.3915]]}
   - {name: Qianmen Street, from: 1420, to: now, width: 24, surface: earth, points: [[39.8985, 116.3916], [39.8900, 116.3920], [39.8820, 116.3925], [39.8720, 116.3932]]}
-  - {name: Dongdan and Dongsi streets, from: 1285, to: now, width: 24, surface: earth, points: [[39.8999, 116.4170], [39.9100, 116.4171], [39.9240, 116.4171], [39.9400, 116.4170], [39.9474, 116.4170]]}
-  - {name: Xidan and Xisi streets, from: 1285, to: now, width: 24, surface: earth, points: [[39.8993, 116.3738], [39.9100, 116.3737], [39.9238, 116.3735], [39.9400, 116.3735], [39.9470, 116.3735]]}
-  - {name: Chaoyangmen street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9240, 116.4171], [39.9243, 116.4286]]}
-  - {name: Fuchengmen street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9238, 116.3506], [39.9238, 116.3735]]}
-  - {name: Dongzhimen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9410, 116.4170], [39.9410, 116.4274]]}
-  - {name: Xizhimen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9405, 116.3504], [39.9405, 116.3735]]}
-  - {name: Gulou street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9322, 116.3952], [39.9360, 116.3951], [39.9395, 116.3950]]}
-  - {name: Andingmen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9322, 116.4083], [39.9475, 116.4083]]}
+  - {name: Dongdan and Dongsi streets, from: 1285, to: now, width: 24, surface: earth, points: [[39.8999, 116.4121], [39.9080, 116.4118], [39.9230, 116.4113], [39.9395, 116.4107], [39.9472, 116.4106]]}
+  - {name: Xidan and Xisi streets, from: 1285, to: now, width: 24, surface: earth, points: [[39.8995, 116.3680], [39.9100, 116.3677], [39.9222, 116.3670], [39.9391, 116.3668], [39.9465, 116.3668]]}
+  - {name: Chaoyangmen street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9230, 116.4113], [39.9229, 116.4286]]}
+  - {name: Fuchengmen street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9222, 116.3506], [39.9222, 116.3670]]}
+  - {name: Dongzhimen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9395, 116.4107], [39.9400, 116.4274]]}
+  - {name: Xizhimen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9391, 116.3504], [39.9391, 116.3668]]}
+  - {name: Gulou street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9320, 116.3902], [39.9352, 116.3897], [39.9388, 116.3899]]}
+  - {name: Andingmen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9322, 116.4021], [39.9473, 116.4021]]}
+  # Legation Street, which was River Rice Lane before the legations came. East of the axis stood the ministries, whose
+  # yards it met. The canal beside it, and the lanes that the siege of 1900 was fought in, follow today's streets.
+  - {name: Legation Street, from: 1420, to: now, width: 11, surface: earth, points: [[39.9006, 116.3946], [39.9009, 116.4005], [39.9012, 116.4121]]}
+  # The canal carried the water of the palace moats south through a gate in the city wall, with a road on each bank. It
+  # was dry for most of the year, and in June 1900 people walked in its bed. It was covered in about 1925.
+  - {name: Imperial Canal and its banks, from: 1420, to: 1925, width: 40, surface: earth, points: [[39.8998, 116.4005], [39.9066, 116.4006]]}
+  - {name: Taijichang, from: 1420, to: now, width: 9, surface: earth, points: [[39.8999, 116.4055], [39.9066, 116.4055]]}
+  - {name: Chang'an Street, from: 1420, to: now, width: 26, surface: earth, points: [[39.9069, 116.3990], [39.9071, 116.4060], [39.9073, 116.4119]]}
+  - {name: Wangfujing, from: 1420, to: now, width: 12, surface: earth, points: [[39.9073, 116.4050], [39.9230, 116.4048]]}
+  - {name: Zongbu Hutong, from: 1420, to: now, width: 8, surface: earth, points: [[39.9107, 116.4119], [39.9107, 116.4206]]}
+  - {name: Dongtangzi Hutong, from: 1420, to: now, width: 7, surface: earth, points: [[39.9128, 116.4116], [39.9129, 116.4205]]}
   - {name: Street through the outer city, from: 1553, to: now, width: 14, surface: earth, points: [[39.8935, 116.3448], [39.8935, 116.3650], [39.8930, 116.3916], [39.8928, 116.4150], [39.8928, 116.4361]]}
   - {name: Main street of Zhongdu, from: 1153, to: 1420, width: 20, surface: earth, points: [[39.8610, 116.3450], [39.8730, 116.3440]]}
   - {name: Main street of Zhongdu, from: 1153, to: 1420, width: 16, surface: earth, points: [[39.8800, 116.3160], [39.8800, 116.3385]]}
@@ -282,7 +293,7 @@ quarters:
   - {name: Old city of the south, at: [39.8800, 116.3450], kind: quarter, from: 1267, to: 1553}
   - {name: Dadu, at: [39.9400, 116.3900], kind: quarter, from: 1267, to: 1368}
   - {name: Forbidden City, at: [39.9165, 116.3908], kind: quarter, from: 1420, to: now}
-  - {name: Imperial City, at: [39.9280, 116.4000], kind: quarter, from: 1420, to: 1927}
+  - {name: Imperial City, at: [39.9280, 116.3970], kind: quarter, from: 1420, to: 1927}
   - {name: Zhongnanhai, at: [39.9135, 116.3775], kind: quarter, from: 1949, to: now}
   - {name: Inner city, at: [39.9300, 116.3600], kind: quarter, from: 1420, to: 1969}
   - {name: Outer city, at: [39.8820, 116.3700], kind: quarter, from: 1553, to: 1958}
@@ -290,11 +301,11 @@ quarters:
   - {name: Dashilan, at: [39.8955, 116.3880], kind: quarter, from: 1500, to: now}
   - {name: Liulichang, at: [39.8945, 116.3810], kind: quarter, from: 1770, to: now}
   - {name: Legation Quarter, at: [39.9030, 116.4020], kind: quarter, from: 1861, to: 1959}
-  - {name: Wangfujing, at: [39.9140, 116.4110], kind: quarter, from: 1420, to: now}
-  - {name: Xidan, at: [39.9100, 116.3730], kind: quarter, from: 1420, to: now}
-  - {name: Dongsi, at: [39.9300, 116.4180], kind: quarter, from: 1420, to: now}
-  - {name: Xisi, at: [39.9240, 116.3730], kind: quarter, from: 1420, to: now}
-  - {name: Nanluoguxiang, at: [39.9370, 116.4030], kind: quarter, from: 1267, to: now}
+  - {name: Wangfujing, at: [39.9140, 116.4050], kind: quarter, from: 1420, to: now}
+  - {name: Xidan, at: [39.9100, 116.3677], kind: quarter, from: 1420, to: now}
+  - {name: Dongsi, at: [39.9250, 116.4113], kind: quarter, from: 1420, to: now}
+  - {name: Xisi, at: [39.9225, 116.3670], kind: quarter, from: 1420, to: now}
+  - {name: Nanluoguxiang, at: [39.9370, 116.3969], kind: quarter, from: 1267, to: now}
   - {name: Tiananmen Square, at: [39.9030, 116.3915], kind: quarter, from: 1959, to: now}
   - {name: Financial Street, at: [39.9160, 116.3600], kind: quarter, from: 1995, to: now}
   - {name: Temple of Heaven, at: [39.8810, 116.4040], kind: quarter, from: 1420, to: now}

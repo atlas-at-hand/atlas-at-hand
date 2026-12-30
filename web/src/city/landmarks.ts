@@ -10,6 +10,8 @@ import { olympian } from './olympia';
 import { ragusan } from './dubrovnik';
 import { lakonian } from './sparta';
 import { pergamene } from './pergamon';
+import { eboracan } from './york';
+import { volubilitan } from './volubilis';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
@@ -32,6 +34,7 @@ import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
 import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { akhet } from './amarna';
+import { tajin } from './tajin';
 import { supe } from './caral';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
@@ -500,6 +503,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'ciudadela': return ciudadela(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'huaca': return huaca(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'akhet': return akhet(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'tajin': return tajin(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'supe': return supe(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'caballitos': return caballitos(out, shape, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'kukulkan': return kukulkan(out, shape, look);
@@ -592,8 +596,10 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'ratsturm': return ratsturm(out, shape);
     case 'schraegseil': return schraegseil(out, shape);
     case 'kranhaus': return kranhaus(out, shape);
+    case 'volubilitan': return volubilitan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'pergamene': return pergamene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'olympian': return olympian(out, shape, look, seedOf(landmark));
+    case 'eboracan': return eboracan(out, shape, look, seedOf(landmark));
     case 'lakonian': return lakonian(out, shape, look, seedOf(landmark));
     case 'tyrian': return tyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ragusan': return ragusan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
@@ -1262,7 +1268,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   for (const [outer, ...holes] of rings) {
     if (!outer) continue;
     if (look === 'ruin') {
-      ragged(out, outer, 0, shape.height, S.brick, 1.5, Math.round(outer[0]![0] * 10));
+      // Walls of cut stone, as those of the General Post Office in Dublin, leave ruins of stone.
+      ragged(out, outer, 0, shape.height, shape.wall === 'travertine' ? S.travertine : S.brick, 1.5, Math.round(outer[0]![0] * 10));
       continue;
     }
     for (const ring of [outer, ...holes]) {
