@@ -592,7 +592,7 @@ GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 # around `fine`, and Hospet, the lake and dam of the Tungabhadra 12 km to the west, Krishnadevaraya's tank between the Sandur hills and
 # the canals down the river on the rest. The river lies about 440 m up and the hills reach 1,000 m. Its story begins with the people who
 # lived among the boulders in the late Stone Age.
-VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1999, low=300.0, base=460.0, fine=(3200.0, 1900.0))
+VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, base=460.0, fine=(3200.0, 1900.0))
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
