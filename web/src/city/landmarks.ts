@@ -67,6 +67,7 @@ import { campanario, mezquita, noria } from './cordoba';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
+import { canton, zhongshan } from './guangzhou';
 import { motherland, rainbow } from './kyiv';
 import { cantilever } from './neworleans';
 import { barn, kata, klockstapel, longhouse } from './umea';
@@ -541,6 +542,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'pirellone': return pirellone(out, shape);
     case 'caselli': return caselli(out, shape);
     case 'colonne': return colonne(out, shape);
+    case 'canton': return canton(out, shape);
+    case 'zhongshan': return zhongshan(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

@@ -110,6 +110,8 @@ uniform float tide;
 uniform float tideBelow;
 // Ground higher than this lies at its own height while it is water, as a loch above the sea does.
 uniform float seaBelow;
+// 1 where the landscape has sea on low ground that is land.
+uniform float lowland;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
 `;
 
@@ -415,6 +417,10 @@ void main() {
     soil = mix(soil, vec3(0.17, 0.23, 0.21), ditch * drained * 0.8);
   }
 
+  // From high up low ground stays where the landscape has sea, in the landscape's duller green.
+  float lowGround = lowland * (1.0 - smoothstep(9.0, 15.0, at.z));
+  soil = mix(soil, mix(vec3(dot(soil, vec3(0.3, 0.5, 0.2))), vec3(0.42), 0.4) * vec3(1.06, 1.04, 0.66), lowGround * (1.0 - country) * 0.9);
+
   // Streets and yards between the buildings: earth at first, basalt and travertine, and asphalt in our time.
   float town = built(at.xy);
   if (park.z > 0.0) town *= smoothstep(0.92, 1.04, length((at.xy - park.xy) / park.zw));
@@ -471,8 +477,8 @@ void main() {
     }
     coast = max(min(coast / 4.0, 1.0), 1.0 - smoothstep(4.0, 9.0, at.z));
   }
-  float shown = mix(country, 1.0, max(max(max(streets, water), coast), fieldsKept * (1.0 - water)));
-  colour = vec4(hazed(result, away), (1.0 - smoothstep(mix(0.35, 0.80, country), 0.98, edge)) * shown);
+  float shown = mix(country, 1.0, max(max(max(streets, water), max(coast, lowGround)), fieldsKept * (1.0 - water)));
+  colour = vec4(hazed(result, away), (1.0 - smoothstep(mix(0.35, 0.80, max(country, lowGround)), 0.98, edge)) * shown);
   colour.rgb *= colour.a;
 }`;
 

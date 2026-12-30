@@ -26,6 +26,9 @@ def _shape(feature: Feature) -> BaseGeometry:
 
 
 def _entry(entry: dict, by_id: dict[str, Feature]) -> BaseGeometry:
+    if "shape" in entry:
+        # Made by a city's own code, as Guangzhou's river is.
+        return entry["shape"]
     if "within" in entry:
         return _entry({k: v for k, v in entry.items() if k != "within"}, by_id).intersection(place.area(entry["within"]))
     if "area" in entry:

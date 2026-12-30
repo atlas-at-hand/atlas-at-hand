@@ -610,6 +610,11 @@ export const CITIES = [
     id: 'milan', lat: 45.47, lon: 9.185, reach: 13_000,
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
+  {
+    // From over Honam in the south, across the Pearl River to the old city, with Yuexiu Hill and the hills of Baiyun behind.
+    id: 'guangzhou', lat: 23.123, lon: 113.268, reach: 13_000,
+    home: { lat: 23.1230, lon: 113.2620, height: 3_600, tilt: 58, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

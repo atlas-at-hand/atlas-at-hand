@@ -98,12 +98,21 @@ def shores(water: BaseGeometry, entries: list[dict]) -> Shores:
     return Shores(water, fills)
 
 
-def write(folder: Path, sea_: Shores | Waters) -> list[dict]:
-    """The pictures of the earlier shores, three to a file, and their entries for the index."""
-    entries, years = [], sea_.years
+def pictures(folder: Path, sea_: Shores | Waters) -> list[tuple[Path, list[BaseGeometry], list[dict]]]:
+    """The pictures of the earlier shores, three to a file: each file, its waters and their entries for the index."""
+    out, years = [], sea_.years
     for first in range(0, len(years), 3):
         group = years[first:first + 3]
         name = f"shores-{first // 3}.webp"
-        ground.write_shores(folder / name, [sea_.before(year) for year in group])
-        entries += [{"until": year, "path": f"{folder.name}/{name}", "channel": i} for i, year in enumerate(group)]
+        entries = [{"until": year, "path": f"{folder.name}/{name}", "channel": i} for i, year in enumerate(group)]
+        out.append((folder / name, [sea_.before(year) for year in group], entries))
+    return out
+
+
+def write(folder: Path, sea_: Shores | Waters) -> list[dict]:
+    """Writes the pictures of the earlier shores and gives their entries for the index."""
+    entries = []
+    for path, waters, own in pictures(folder, sea_):
+        ground.write_shores(path, waters)
+        entries += own
     return entries

@@ -1477,3 +1477,15 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, waters, walls and trees of Guangzhou (`guangzhou/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation (release 2026-12-16.0), which joins those of OpenStreetMap with
+the outlines of Shi and others (2023), A first high-quality vector data of
+buildings in East Asian countries (CC BY 4.0). Overture offers them under the Open
+Database License, and so are these. The years of many of today's houses and their
+heights come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks, banks of the river and outlines in `content/guangzhou/` are the
+atlas's own, under CC BY-SA 4.0.
