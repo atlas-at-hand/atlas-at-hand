@@ -971,3 +971,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - North Yorkshire with York from Geofabrik. In York's square it has about 141,000 buildings, few with `start_date`. The city's walls are `barrier=city_wall` lines in many short pieces, and the bars, posterns and towers have outlines of their own. Every closed way comes as a line and an area with the same id.
 - Wormald's Cut, the arm of the Foss by Leetham's mill, is only a line (`waterway=canal`), so `dug` draws it with a width of its own.
+
+### ign-bd-topo-lyon-2026
+
+- IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
+- `date_d_apparition` is what an owner told the tax office. Before 1900 most years are round, 1 January 1800 or 1850 above all, and a third of the buildings around Lyon have none. The old quarters stand too late by them.
+- Leave out greenhouses (`Serre`) and outbuildings (`Annexe`) by `nature` and `usage_1`. The heights are of the eaves.
+
+### ign-rge-alti-lyon
+
+- As `ign-rge-alti-paris`, every 10 metres. Water has the height of its surface on the day of the flight.
+
+### openstreetmap-rhone-alpes-2026
+
+- Geofabrik's extract of the old region Rhône-Alpes as it was on 1 January 2026. The buildings around Lyon come from the cadastre and few have a year, so the houses are taken from BD TOPO.

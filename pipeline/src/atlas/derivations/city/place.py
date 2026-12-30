@@ -678,6 +678,12 @@ YORK = City("york", 53.9590, -1.0830, base=12.0)
 # begins when the sea reached the foot of Mount Ikoma.
 OSAKA = City("osaka", 34.6550, 135.5000, first=-3999, fine=(900.0, 2800.0))
 
+# South-east of Fourvière on the Saône, so that the Roman hill, the sanctuary on the Croix-Rousse, the Presqu'île down to the confluence of
+# today, Vaise and the Part-Dieu lie on the finer ground in the middle, and Villeurbanne, Vénissieux, the quarries of the Monts d'Or and the
+# aqueducts at Chaponost and Beaunant on the rest. The rivers run about 162 m up and the hills reach 600 m. The story begins with the
+# traders of Vaise in the 6th century BCE.
+LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

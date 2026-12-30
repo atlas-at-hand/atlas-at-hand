@@ -123,8 +123,9 @@ def _guessed(middle: shapely.Point, seen: int, growth: Growth, shore: Ages, own:
     return seen if seen > reached + 25 else reached + int(own.integers(0, 6))
 
 
-def civil_war(standing: list, old: list, area: dict, seed: int = 1922) -> None:
-    """Houses in an area that burned in a year: those before end with it, and those that stand today come after it."""
+def burned_out(standing: list, old: list, area: dict, seed: int = 1922, rebuilt: tuple[int, int] = (2, 12)) -> None:
+    """Houses in an area that burned in a year: those before end with it, and those that stand today come after it, by so
+    many years as `rebuilt` says."""
     rng = np.random.default_rng(seed)
     shape, year = prep(place.area(area["area"])), place.year(area["from"])
     for b in old:
@@ -132,4 +133,4 @@ def civil_war(standing: list, old: list, area: dict, seed: int = 1922) -> None:
             b.end = year
     for b in standing:
         if b.start <= year and shape.contains(b.shape.centroid):
-            b.start = year + int(rng.integers(2, 12))
+            b.start = year + int(rng.integers(*rebuilt))

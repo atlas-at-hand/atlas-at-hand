@@ -1,0 +1,26 @@
+// Names readers may look for that differ from the ones shown, for Lyon and its landmarks (search.ts).
+
+export default {
+  Lyon: 'Lugdunum Lugudunum Lyons Liyon Lione Lión Condate Canabae Vaise Croix-Rousse Guillotière Colonia Copia Claudia Augusta Lugdunum',
+  "Traders' settlement of Vaise": 'Vaise âge du fer', 'Gathering place on Fourvière': 'Fourvière gaulois Segusiavi Ségusiaves', 'Roman Theatre': 'Théâtre antique de Lyon Nuits de Fourvière',
+  Odeon: 'Odéon antique de Lyon', 'Great house above the theatre': 'Insula basilicale Prétoire Praetorium of Agrippa Temple of Cybele Temple de Cybèle', Forum: 'Forum vetus Forum de Trajan',
+  'Temple by the forum': 'Capitole Clos du Verbe-Incarné', 'Baths of the Rue des Farges': 'Thermes de la rue des Farges', Circus: 'Cirque antique de Lyon', 'Tombs of Trion': 'Mausolées de Trion Tombeau de Turpio Tomb of Turpio place Eugène-Wernert',
+  'Siphon Bridge of the Gier': 'Pont-siphon de Beaunant Aqueduc du Gier', 'Arches of Chaponost': 'Aqueduc du Gier Plat de l’Air', 'Altar of the Three Gauls': 'Sanctuaire fédéral des Trois Gaules Autel de Rome et Auguste',
+  'Amphitheatre of the Three Gauls': 'Amphithéâtre des Trois Gaules Croix-Rousse martyrs Blandina Blandine', 'Warehouses of the Canabae': 'Entrepôts Canabae Presqu’île',
+  "Potters' and glassmakers' workshops": 'La Butte quai Saint-Vincent atelier de potiers', 'Basilica of Saint-Just': 'Basilique Saint-Just funéraire', 'Church of Saint-Irénée': 'Église Saint-Irénée Irenaeus crypt',
+  'Church of Saint-Étienne': 'Baptistère Saint-Étienne', 'Cathedral of Saint-Jean': 'Cathédrale Primatiale Saint-Jean-Baptiste de Lyon astronomical clock', Manécanterie: 'Manecanterie',
+  'Church of Saint-Paul': 'Église Saint-Paul', 'Church of Saint-Georges': 'Église Saint-Georges', 'Abbey of the Île Barbe': 'Abbaye de l’Île-Barbe Ile Barbe', 'Castle of Pierre Scize': 'Château de Pierre-Scize',
+  "Basilica of Saint-Martin d'Ainay": 'Basilique Abbaye d’Ainay', 'Church of Saint-Nizier': 'Église Saint-Nizier', 'Church of Saint-Bonaventure': 'Basilique Saint-Bonaventure Cordeliers', 'Church of the Jacobins': 'Couvent des Jacobins Dominicans',
+  'Tower of the Rhône Bridge': 'Pont de la Guillotière Tour du pont', 'Hôtel de Gadagne': 'Musées Gadagne Musée des marionnettes Musée d’histoire de Lyon', 'Pink Tower': 'Tour Rose Maison du Crible', 'Hôtel de la Couronne': 'Musée de l’Imprimerie Printing Museum',
+  'Old Hôtel-Dieu': 'Hospital Rabelais', 'Statue of Louis XIV': 'Place Bellecour Statue équestre', 'Town Hall': 'Hôtel de Ville Terreaux', 'Palais Saint-Pierre': 'Musée des Beaux-Arts Museum of Fine Arts', 'Chapel of the Trinity': 'Chapelle de la Trinité',
+  'College of the Trinity': 'Lycée Ampère Collège de la Trinité', 'Loge du Change': 'Temple du Change', 'Hospital of the Charité': 'Hôpital de la Charité', 'Bell Tower of the Charité': 'Clocher de la Charité', 'Grand Hôtel-Dieu': 'Hôtel-Dieu Soufflot Cité de la Gastronomie',
+  Antiquaille: 'Hôpital de l’Antiquaille', 'Church of Saint-Bruno': 'Saint-Bruno-les-Chartreux', 'Veterinary School': 'École vétérinaire Conservatoire CNSMD', 'Castle of La Motte': 'Château de La Motte', 'Cour des Voraces': 'Traboule Maison de la République',
+  'Courthouse of the 24 Columns': 'Palais de justice historique 24 colonnes Barbie', Opera: 'Opéra national de Lyon Opéra Nouvel', 'Prison of Saint-Joseph': 'Prison Saint-Joseph Université catholique', 'Prison of Saint-Paul': 'Prison Saint-Paul',
+  'Fort Lamothe': 'Caserne Sergent-Blandan', 'Perrache Station': 'Gare de Perrache', 'Palais de la Bourse': 'Palais du Commerce', 'Grande Synagogue': 'Great Synagogue', 'Saint-Paul Station': 'Gare Saint-Paul', "Greenhouses of the Tête d'Or": 'Grandes serres Parc de la Tête d’Or',
+  'Basilica of Fourvière': 'Basilique Notre-Dame de Fourvière', 'Metal Tower of Fourvière': 'Tour métallique de Fourvière', 'Bartholdi Fountain': 'Fontaine Bartholdi Place des Terreaux', 'University on the Rhône': 'Université Lumière Lyon 2 Jean Moulin Lyon 3',
+  'Guimet Museum': 'Musée Guimet Muséum d’histoire naturelle', 'Villa Lumière': 'Institut Lumière Monplaisir', 'Brotteaux Station': 'Gare des Brotteaux', 'Édouard-Herriot Hospital': 'Hôpital Grange-Blanche', 'United States Quarter': 'Quartier des États-Unis Cité Tony-Garnier',
+  'Memorial of the Île du Souvenir': 'Monument aux morts Île aux Cygnes', 'Bourse du Travail': 'Labour Exchange', 'Les Gratte-Ciel': 'Villeurbanne skyscrapers', 'Palais du Travail and TNP': 'Théâtre national populaire', 'Tobacco Factory': 'Manufacture des tabacs',
+  'Montluc Prison': 'Prison Montluc Mémorial', 'Seat of the Gestapo': 'CHRD Centre d’histoire de la résistance et de la déportation École de santé militaire', "Doctor Dugoujon's House": 'Maison du docteur Dugoujon Jean Moulin Caluire',
+  'Perrache Exchange Centre': 'Centre d’échanges de Perrache', 'Tour Part-Dieu': 'Le Crayon Crédit Lyonnais', 'Halles Paul Bocuse': 'Halles de Lyon', 'Lugdunum Museum': 'Musée gallo-romain de Fourvière', 'Part-Dieu Station': 'Gare de la Part-Dieu',
+  'Great Mosque of Lyon': 'Grande mosquée', 'Parc Olympique Lyonnais': 'Groupama Stadium OL', 'Feyzin Refinery': 'Raffinerie de Feyzin', 'Passerelle Paul-Couturier': 'Passerelle Saint-Georges', 'Passerelle de la Paix': 'Peace footbridge',
+} satisfies Record<string, string>;
