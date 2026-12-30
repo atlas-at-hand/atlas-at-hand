@@ -180,18 +180,22 @@ def everything() -> tuple[list[Ground], list[str]]:
 
 
 def today(one: Ground, data: Path) -> list[osm.Feature]:
-    """What OpenStreetMap has in the box and may be asked for, kept from the first reading of the large file."""
+    """What OpenStreetMap has in the box and may be asked for, kept from the first reading of the large file, or of several, as for New York."""
     if one.openstreetmap is None:
         return []
-    [file] = load_lock(SOURCES_DIR, one.openstreetmap).files
+    # Some sources hold an extract for each of several states.
+    files = [file.sha256 for file in load_lock(SOURCES_DIR, one.openstreetmap).files]
+    stamp = " ".join(files)
     kept = data / "derived" / SOURCE_ID / f"{one.id}.json"
     if kept.exists():
         found = json.loads(kept.read_text())
-        if found["sha256"] == file.sha256 and shapely.box(*found["box"]).covers(shapely.box(*one.box)):
+        if found["sha256"] == stamp and shapely.box(*found["box"]).covers(shapely.box(*one.box)):
             return [osm.Feature(id, tags, shapely.from_wkt(shape)) for id, tags, shape in found["features"]]
-    features = [f for f in osm.read(raw_path(data, file.sha256), one.box) if not {"building", "building:part", "barrier", "amenity"} & f.tags.keys()]
+    # What crosses a border is in both states' files.
+    read = {(f.id, f.shape.geom_type): f for file in files for f in osm.read(raw_path(data, file), one.box)}
+    features = [f for f in read.values() if not {"building", "building:part", "barrier", "amenity"} & f.tags.keys()]
     kept.parent.mkdir(parents=True, exist_ok=True)
-    kept.write_text(json.dumps({"sha256": file.sha256, "box": one.box, "features": [(f.id, f.tags, shapely.to_wkt(f.shape, rounding_precision=6)) for f in features]}, ensure_ascii=False))
+    kept.write_text(json.dumps({"sha256": stamp, "box": one.box, "features": [(f.id, f.tags, shapely.to_wkt(f.shape, rounding_precision=6)) for f in features]}, ensure_ascii=False))
     return features
 
 

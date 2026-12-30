@@ -2,7 +2,7 @@ id: oghuz-revolt-1153
 name: Oghuz revolt and the captivity of Sanjar
 start: "1153"
 end: "1157-05"
-tier: C
+tier: B
 summary: In 1153 Oghuz (Ghuzz) Turkmen tribes who grazed their flocks in the uplands around Balkh rose against the Seljuk sultan Ahmad Sanjar, the last ruler of the Great Seljuk Empire, after a quarrel over the tribute of sheep they owed his court and the killing of one of his officials. Sanjar’s governor of Balkh, Qumach, attacked them and was beaten, and when Sanjar marched out with his army in the spring of 1153 he too was defeated near Balkh and taken prisoner. The Oghuz then plundered Khorasan for several years. Merv and Nishapur were largely destroyed and, according to the chroniclers, tens of thousands of people were killed. Sanjar was carried around with the tribes as a captive sultan for two to three years, the sources differ, until he escaped in 1156; he died at Merv in May 1157. His death ended Seljuk rule in the east. Khorasan was divided among his former slave commanders, such as Mu’ayyad Ay-Aba at Nishapur, Oghuz bands held towns such as Ghazni and moved into Kerman, and the Khwarazmshahs and the Ghurids competed for what was left.
 countries: [tm, af, ir]
 sides:
@@ -29,3 +29,163 @@ sources:
     url: https://www.iranicaonline.org/articles/gozz/
   - title: "Khorasan vii. History from the Ghaznavids to the Mongol Conquest (Encyclopaedia Iranica)"
     url: https://www.iranicaonline.org/articles/khorasan-vii-history-from-the-ghaznavids-to-the-mongol-conquest/
+  - title: Nishapur i. Historical Geography and History to the Beginning of the 20th Century (Encyclopaedia Iranica)
+    url: https://www.iranicaonline.org/articles/nishapur-i/
+  - title: Anwarī (Encyclopaedia Iranica)
+    url: https://www.iranicaonline.org/articles/anwari/
+  - title: Mu’ayyid al-Din Ai-Aba (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mu%27ayyid_al-Din_Ai-Aba
+  - title: Ahmad Sandschar (Wikipedia, in German)
+    url: https://de.wikipedia.org/wiki/Ahmad_Sandschar
+steps:
+  - title: A quarrel over sheep
+    date: spring 1153
+    when: "1153"
+    borders: "1153"
+    countries: [af, tm]
+    body:
+      - Sultan Sanjar had ruled Khorasan for more than fifty years, and he was himself of Oghuz descent. Oghuz herders around Balkh paid his court 20,000 sheep a year for their pastures, or 24,000 by another account. They killed a tax collector who had treated them with contempt. Qumach, the governor of Balkh, saw a chance to be rid of them and attacked with 10,000 or 12,000 horsemen. They beat him.
+      - The Oghuz did not want a war with the sultan. They offered him more tribute and payment for the dead. Sanjar was nearly seventy, and his emirs talked him out of it. He marched from Merv. Some of his commanders were at odds with one another and fought badly, and the herders won, to everyone’s surprise and their own. Sanjar and his queen Turkan Khatun were taken prisoner.
+    facts:
+      - [Yearly tribute, "20,000 or 24,000 sheep"]
+      - [Battle near Balkh, "spring 1153, Oghuz victory"]
+      - [Oghuz leaders, "Tuti Beg, Qorqut and Bakhtiyar"]
+    markers:
+      - kind: battle
+        side: og
+        name: Battle near Balkh
+        date: spring 1153
+        text: Qumach was killed and the sultan captured. The exact place is not known.
+        lonlat: [66.75, 36.6]
+        lp: b
+      - kind: capital
+        side: sel
+        name: Merv
+        date: "1153"
+        text: Sanjar’s capital, known for its libraries. One modern estimate gives it 200,000 people.
+        lonlat: [62.17, 37.66]
+        lp: t
+    arrows:
+      - phase: 1
+        side: sel
+        label: Qumach
+        via: [[66.9, 36.85], [67.7, 37.0], [68.6, 37.2]]
+      - phase: 2
+        side: og
+        via: [[68.7, 36.9], [67.8, 36.65], [67.0, 36.6]]
+      - phase: 2
+        side: sel
+        label: Sanjar
+        via: [[62.3, 37.6], [63.6, 36.9], [65.1, 36.7], [66.5, 36.65]]
+    areas:
+      - style: outline
+        side: og
+        label: Pastures of the Oghuz (approximate)
+        polygon: [[66.3, 37.0], [67.5, 37.2], [68.6, 37.9], [69.8, 38.1], [69.9, 37.2], [68.8, 36.3], [67.2, 35.9], [66.2, 36.2]]
+  - title: The sack of Khorasan
+    date: 1153–1154
+    when: "1153"
+    borders: "1154"
+    countries: [tm, ir]
+    body:
+      - The Oghuz took the sultan along to Merv and plundered it. Then they moved on through Tus to Nishapur. They set fire to mosques, colleges and libraries, eight libraries in Nishapur alone. Those who could fled to the suburb of Shadyakh. Many scholars and preachers were killed. They had served the sultan’s state and were rich enough to rob.
+      - Khorasan had been one of the richest lands of the Islamic world, and its cities had no army left to defend them. The poet Anvari wrote a long letter in verse to the ruler of Samarkand and begged him to come. It is known in English as “The Tears of Khorasan”. The tribes had grievances of their own, but we know them only through the people they robbed. No Oghuz account survives.
+    facts:
+      - [Sack of Merv, "1153"]
+      - [Sack of Nishapur, "1153 or 1154"]
+      - [Killed at Nishapur, "30,000 is often written; no count exists"]
+    markers:
+      - kind: taken
+        side: og
+        name: Merv
+        date: "1153"
+        text: Plundered while its sultan was a prisoner in the camp outside.
+        lonlat: [62.17, 37.66]
+        lp: t
+      - kind: taken
+        side: og
+        name: Tus
+        date: 1153 or 1154
+        text: Taken on the road west, and later won back by the commander Ay-Aba.
+        lonlat: [59.52, 36.48]
+        lp: t
+      - kind: taken
+        side: og
+        name: Nishapur
+        date: 1153 or 1154
+        text: The Mani’i mosque, colleges and libraries burned. The old city was later given up for Shadyakh.
+        lonlat: [58.8, 36.21]
+        lp: b
+    arrows:
+      - phase: 1
+        side: og
+        via: [[66.4, 36.7], [65.0, 36.75], [63.5, 37.0], [62.4, 37.55]]
+      - phase: 2
+        side: og
+        via: [[61.9, 37.5], [61.2, 36.6], [60.2, 36.45], [59.7, 36.5]]
+      - phase: 3
+        side: og
+        via: [[59.4, 36.4], [59.1, 36.2], [58.9, 36.19]]
+    areas:
+      - style: occupied
+        side: og
+        label: Overrun by the Oghuz (approximate)
+        polygon: [[58.2, 36.7], [60.0, 37.2], [61.6, 38.1], [63.0, 38.0], [65.5, 37.3], [67.4, 37.2], [67.6, 36.2], [65.5, 35.9], [63.2, 35.8], [61.2, 35.7], [59.3, 35.6], [58.2, 35.9]]
+  - title: A sultan without a throne
+    date: 1154–1157
+    when: "1154"
+    borders: "1157"
+    countries: [tm, ir, af]
+    body:
+      - In public the Oghuz still treated Sanjar as sultan, and they killed some of his emirs. After he had tried to escape, they shut him in an iron cage, one account says. His wife died in April 1156. That autumn he got away, after three years or three and a half.
+      - His emirs had meanwhile set up other sultans, first his nephew Sulayman and then Mahmud Khan, a son of his sister. Neither could stop the raids. One of Sanjar’s former slave soldiers, Ay-Aba, did better. He drove the Oghuz from Nishapur, Tus and Damghan, lowered taxes and won over the landowners, and he did it for himself.
+    facts:
+      - [Captivity, "spring 1153 – autumn 1156"]
+      - [Substitute sultans, "Sulayman Shah, then Mahmud Khan"]
+      - [Death of Sanjar, "Merv, spring 1157"]
+    markers:
+      - kind: event
+        side: sel
+        name: Merv
+        date: autumn 1156 – spring 1157
+        text: Sanjar came home to a ruined city and died there. His domed tomb still stands.
+        lonlat: [62.17, 37.66]
+        lp: t
+      - kind: taken
+        side: sel
+        name: Nishapur
+        date: after 1154
+        text: Ay-Aba drove the Oghuz out and moved the city to walled Shadyakh.
+        lonlat: [58.8, 36.21]
+        lp: b
+      - kind: held
+        side: og
+        name: Balkh
+        date: 1153–1157
+        text: The Oghuz kept the country they had fought for.
+        lonlat: [66.9, 36.76]
+        lp: t
+    arrows:
+      - phase: 1
+        side: sel
+        label: Ay-Aba
+        via: [[58.6, 36.3], [57.0, 36.35], [55.4, 36.4], [54.5, 36.2]]
+      - phase: 1
+        side: sel
+        via: [[58.95, 36.25], [59.2, 36.42], [59.45, 36.52]]
+      - phase: 2
+        side: sel
+        label: Sanjar
+        via: [[66.6, 37.0], [65.2, 37.35], [63.6, 37.6], [62.45, 37.68]]
+outcome:
+  title: The end of the Great Seljuks
+  date: May 1157 and after
+  land: false  # the Oghuz bands held towns but no state the map can draw
+  body:
+    - The Oghuz won the war and founded no state with it. Sanjar died in 1157, and with him the empire his family had built from these same tribes. Seljuk sultans went on ruling in western Iran and Iraq. In the east Ay-Aba held Nishapur until 1174, Oghuz chiefs held Merv, Balkh and, for more than ten years, Ghazni. Another band under Malik Dinar later took Kerman.
+    - For townspeople it meant years of raids and flight. Some places recovered. The geographer Yaqut called Nishapur the finest city of Khorasan in 1216, although the scars of the Oghuz and of earthquakes still showed. The Khwarazmshahs took the province in the end, and in 1221 the Mongols destroyed Merv and Nishapur far more thoroughly.
+  facts:
+    - [Result, "Oghuz victory; Seljuk rule in the east ended"]
+    - [Land, "Khorasan split among Ay-Aba, Oghuz chiefs and neighbouring rulers"]
+    - [Killed, "unknown; chroniclers speak of tens of thousands"]
+    - [Lost, "eight libraries in Nishapur, says one account"]

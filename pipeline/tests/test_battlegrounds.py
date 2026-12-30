@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -111,3 +112,34 @@ def test_a_ground_comes_out_as_the_map_reads_it(monkeypatch, tmp_path):
     xs = [x for c in out["contours"] for line in c["lines"] for x in line[::2]]
     assert out["contours"] and min(xs) > -3000
     assert "Estimated: The lake." in out["about"] and out["about"][0] == "Nobody was there."
+
+
+def test_a_source_of_several_files_is_read_whole_and_only_once(tmp_path, monkeypatch):
+    lock = SimpleNamespace(files=[SimpleNamespace(sha256="aa"), SimpleNamespace(sha256="bb")])
+    reads = []
+
+    def read(path, box):
+        reads.append(path.name)
+        return [osm.Feature(f"w{len(reads)}", {"waterway": "river"}, shapely.LineString([(0, 0), (1, 1)]))]
+
+    monkeypatch.setattr(battlegrounds, "load_lock", lambda folder, source: lock)
+    monkeypatch.setattr(battlegrounds, "raw_path", lambda data, sha256: tmp_path / sha256)
+    monkeypatch.setattr(battlegrounds.osm, "read", read)
+    one = SimpleNamespace(id="made-up", openstreetmap="two-states", box=(0.0, 0.0, 1.0, 1.0))
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2"]
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2"]
+    assert reads == ["aa", "bb"]
+
+
+def test_a_source_of_several_files_is_read_whole_and_each_feature_once(monkeypatch, tmp_path):
+    road = lambda id: osm.Feature(id, {"highway": "track"}, shapely.LineString([(10.01, 50.01), (10.02, 50.02)]))
+    states = {"a" * 64: [road("w1"), road("w2")], "b" * 64: [road("w2"), road("w3")]}
+    files = [SimpleNamespace(sha256=sha) for sha in states]
+    monkeypatch.setattr(battlegrounds, "load_lock", lambda folder, source: SimpleNamespace(files=files))
+    monkeypatch.setattr(battlegrounds, "raw_path", lambda data, sha: sha)
+    monkeypatch.setattr(osm, "read", lambda path, box: states[path])
+    one = ground()
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2", "w3"]
+    # The second time it comes from what was kept.
+    states.clear()
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2", "w3"]

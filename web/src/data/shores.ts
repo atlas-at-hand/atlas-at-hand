@@ -1,12 +1,14 @@
 // The shores of regions through time, from the files that pipeline/src/atlas/derivations/shores.py describes.
 
 import { useMemo } from 'react';
-import type { ShoreScene } from '../gl/shoreImages';
+import { degreesAway, type ShoreScene } from '../gl/shoreImages';
 import type { RoadScene } from '../gl/roadLayer';
 import type { RoadIndex } from '../roads/roads';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
 import { useFiles } from './files';
 import { loadImage } from '../gl/device';
+
+const METRES_A_DEGREE = 111_190;
 
 export interface ShoreIndex {
   name: string;
@@ -49,6 +51,12 @@ export function useShores(release: string, catalogue: Catalogue | null, onError:
   const loaded = [...indexes, ...rivers].filter((file) => file !== null).length;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   return useMemo(() => ({ shores: sets.flatMap((set, i) => (indexes[i] ? [{ set, index: indexes[i], rivers: rivers[i] ?? null }] : [])), loading: loaded < 2 * sets.length }), [sets, release, loaded]);
+}
+
+/** The regions that a map of any shape may show from here, to name their sources. A leaning camera sees further. */
+export function inSight(shores: readonly Shores[], camera: { lat: number; lon: number; height: number; tilt?: number }): Shores[] {
+  const reach = (camera.height / METRES_A_DEGREE) * (camera.tilt ? 5 : 2.5);
+  return shores.filter(({ index }) => degreesAway(index.box, camera) <= reach);
 }
 
 export function useShoreScenes(release: string, shores: readonly Shores[], year: number | null): readonly ShoreScene[] {

@@ -22,6 +22,8 @@ FILLING = (-580, -260)
 # Roads outside the city were lined with tombs up to this far, in metres from the middle.
 TOMBS_WITHIN = 6_500
 LAST_ANCIENT = 1_000
+# The city shrank from about this year on, so nobody built houses over a garden that was given up after it.
+SHRINKS = 400
 
 
 def ancient(geography: dict, ground, river: BaseGeometry, seed: int = 64) -> list[Building]:
@@ -37,17 +39,19 @@ def ancient(geography: dict, ground, river: BaseGeometry, seed: int = 64) -> lis
     out: list[Building] = []
 
     def add(shape: shapely.Polygon, kind: str, height: float, start: int, end: int, pitch: float | None, paved: bool = True) -> None:
-        at = shape.representative_point()
+        at, fallow = shape.representative_point(), False
         for opened, closed, garden in gardens:
             if garden.contains(at):
                 if start < opened:
                     end = min(end, opened)
                 elif start < closed:
-                    start = closed
+                    start, fallow = closed, closed >= SHRINKS
         if end - start < 5:
             return
         building = Building(shape, kind, height, start, end, seed=int(rng.integers(1, 32000)), paved=paved)
-        out.append(roofed(building, pitch) if pitch else building)
+        # Only after its number is drawn, so that the other houses keep theirs.
+        if not fallow:
+            out.append(roofed(building, pitch) if pitch else building)
 
     # Huts of wattle and clay, about 5 by 8 metres.
     for circle in next(e for e in geography["growth"] if place.year(e["year"]) == -699)["circles"]:

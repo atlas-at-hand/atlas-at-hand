@@ -102,7 +102,7 @@ Place place() {
 `;
 
 /** Regions with shores of their own that show at once. */
-export const SHORES = 6;
+export const SHORES = 8;
 
 /**
  * Height above the sea level of the date: modern terrain plus the change since

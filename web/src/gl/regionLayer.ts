@@ -201,6 +201,7 @@ export class RegionLayer {
       terrain?.(areaOverlay);
       gl.uniform1i(areaOverlay.at('shaded'), terrain ? 1 : 0);
       gl.uniform1i(areaOverlay.at('natural'), terrain && this.scene!.natural ? 1 : 0);
+      gl.uniform3fv(areaOverlay.at('lakeInk'), rgb(this.scene!.water?.lake ?? '#000000'));
     });
     if (this.fading < 1 || this.marks.busy || this.ground.busy) this.changed();
   }

@@ -1063,13 +1063,95 @@ routes:
     note: >-
       The towns of the Indus civilisation lie along the river and its branches, and their seals show boats. Later the river
       joins the Punjab with the ports of the delta. Steamers sail on it from 1835, until a railway along the river opens in
-      1878. The bed has moved many times, so the line shows the river of today. The years are estimates.
+      1878. The bed has moved many times, and south of Sukkur the line moves with it. The years are estimates.
     sources: [{title: "Indus Valley Civilisation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"}, {title: "Tim Willasey-Wilsey, The High Hopes and Sad Demise of the Indus Flotilla, Victorian Web, 2014", url: "https://victorianweb.org/history/empire/india/76.html"}, {title: "Indus Flotilla, FIBIS wiki", url: "https://wiki.fibis.org/w/Indus_Flotilla"}]
     legs:
-      - way: river
+      - name: Above Sukkur
+        way: river
         periods: [[2600 BCE, 1900 BCE], [500 BCE, 1880]]
         certainty: conjectured
-        stops: [[67.95, 24.75], [68.35, 25.40], [67.90, 26.42], [68.16, 27.32], [68.87, 27.70], [69.70, 28.45], [70.45, 28.95], [71.10, 29.40], [71.40, 30.15]]
+        stops: [[69.70, 28.45], [70.45, 28.95], [71.10, 29.40], [71.40, 30.15]]
+      # The beds are those of content/shores/indus-valley.yaml and indus-delta.yaml.
+      - name: Indus past Mohenjo-daro
+        way: river
+        periods: [[2600 BCE, 1900 BCE]]
+        certainty: conjectured
+        arm: Indus past Mohenjo-daro
+      - name: Indus above the delta
+        way: river
+        periods: [[2600 BCE, 1900 BCE]]
+        certainty: conjectured
+        arm: Indus above the delta
+      - name: Eastern arms of the Indus
+        way: river
+        periods: [[2600 BCE, 1900 BCE]]
+        certainty: conjectured
+        arm: Eastern arms of the Indus
+      - name: Indus past Aror
+        way: river
+        periods: [[500 BCE, 962]]
+        certainty: conjectured
+        arm: Indus past Aror
+      - name: Indus past Patala
+        way: river
+        periods: [[500 BCE, 700]]
+        certainty: conjectured
+        arm: Indus past Patala
+      - name: Western arm of the Indus
+        way: river
+        periods: [[500 BCE, 60]]
+        certainty: conjectured
+        arm: Western arm of the Indus
+      - name: Middle arm of the Indus
+        way: river
+        periods: [[61, 700]]
+        certainty: conjectured
+        arm: Middle arm of the Indus
+      - name: Indus past Aror to Mansura
+        way: river
+        periods: [[701, 962]]
+        certainty: conjectured
+        arm: Indus past Aror to Mansura
+      - name: Indus between Sehwan and Mansura
+        way: river
+        periods: [[963, 1300]]
+        certainty: conjectured
+        arm: Indus between Sehwan and Mansura
+      - name: Indus past Mansura
+        way: river
+        periods: [[701, 1300]]
+        certainty: conjectured
+        arm: Indus past Mansura
+      - name: Indus past Nasarpur
+        way: river
+        periods: [[1301, 1758]]
+        certainty: conjectured
+        arm: Indus past Nasarpur
+      - name: Old Indus to Thatta
+        way: river
+        periods: [[701, 1758]]
+        certainty: conjectured
+        arm: Old Indus to Thatta
+      - name: Baghar arm
+        way: river
+        periods: [[701, 1758]]
+        certainty: conjectured
+        arm: Baghar arm
+      - name: Sukkur to Sehwan
+        way: river
+        periods: [[963, 1880]]
+        certainty: conjectured
+        stops: [[68.05, 26.20], [67.90, 26.42], [68.16, 27.32], [68.87, 27.70], [69.70, 28.45]]
+      - name: Sehwan to Nasarpur
+        way: river
+        periods: [[1301, 1758]]
+        certainty: conjectured
+        stops: [[68.42, 25.68], [68.05, 26.20]]
+      - name: Sehwan to the sea
+        way: river
+        periods: [[1759, 1880]]
+        certainty: conjectured
+        stops: [[67.66, 24.11], [67.95, 24.75], [68.35, 25.40], [68.05, 26.20]]
 
   - id: khotan-jade
     name: Jade of Khotan to early China
@@ -1369,11 +1451,12 @@ routes:
       rafts trade mainly between 1840 and 1938. The other years are estimates.
     sources: [{title: "Sheepskin raft (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sheepskin_raft"}, {title: "Sanmenxia Dam Scenic Park, China Daily, 2018", url: "https://govt.chinadaily.com.cn/s/201804/02/WS5b788556498e855160e8f5ec/sanmenxia-dam-scenic-park.html"}]
     legs:
-      - name: Kaifeng to Chang'an
+      # The river turned north-east here until 1128, far from Kaifeng, which boats reached by canal.
+      - name: The plain to Chang'an
         way: river
         periods: [[200 BCE, 907]]
         certainty: conjectured
-        stops: [[114.30, 34.90], [113.40, 34.92], [112.45, 34.83], [111.35, 34.83], [110.30, 34.62], [109.50, 34.55], chang-an]
+        stops: [[113.74, 34.94], [113.40, 34.92], [112.45, 34.83], [111.35, 34.83], [110.30, 34.62], [109.50, 34.55], chang-an]
       - name: Lanzhou to Baotou
         way: river
         periods: [[1840, 1957]]
