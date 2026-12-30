@@ -15,10 +15,11 @@ export interface ShoreScene {
 
 /** Layers for the images as they are, where the camera is near, and for those of half the size, further up. */
 const NEAR_LAYERS = PHONE ? 4 : 8;
-const FAR_LAYERS = PHONE ? 10 : 16;
+const FAR_LAYERS = PHONE ? 10 : 20;
 /** The sides of a layer are a multiple of this, so that its mipmap levels halve without a rest. */
 const SIDE = 64;
 const LEVELS = 7;
+const RAD = Math.PI / 180;
 
 interface Sheet {
   texture: WebGLTexture;
@@ -27,6 +28,18 @@ interface Sheet {
   layers: number;
   /** Which layer holds an image, and how large that is. The one that was wanted longest ago comes first. */
   held: Map<string, { layer: number; width: number; height: number }>;
+}
+
+/** The regions, the one closest to a place first, by the angle to the nearest corner or side of each box. */
+export function nearest<S extends Pick<ShoreScene, 'box'>>(scenes: readonly S[], { lat, lon }: { lat: number; lon: number }): S[] {
+  const away = ({ box: [west, south, east, north] }: S) => {
+    // How far east of the box's middle the place lies, the short way round the Earth.
+    const aside = Math.abs(((((lon - (west + east) / 2 + 180) % 360) + 360) % 360) - 180);
+    const [a, b] = [lat * RAD, Math.min(north, Math.max(south, lat)) * RAD];
+    const turn = Math.max(0, aside - (east - west) / 2) * RAD;
+    return Math.sin((a - b) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(turn / 2) ** 2;
+  };
+  return scenes.map((scene) => ({ scene, away: away(scene) })).sort((a, b) => a.away - b.away).map(({ scene }) => scene);
 }
 
 const urlsOf = (scenes: readonly ShoreScene[]) => [...new Set(scenes.flatMap(({ before, after }) => [before, after]))];
