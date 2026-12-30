@@ -359,6 +359,11 @@ export const CITIES = [
     home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
   },
   {
+    // From over Hongkou up the Huangpu, with the Bund and the old city to the right of the river and Lujiazui to the left.
+    id: 'shanghai', lat: 31.233, lon: 121.485, reach: 13_000,
+    home: { lat: 31.2370, lon: 121.4920, height: 3_400, tilt: 60, heading: 200 },
+  },
+  {
     // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
     // centre behind.
     id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,

@@ -623,6 +623,11 @@ NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 # a metre or two above the sea, and in the drained lagoons below it.
 RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
 
+# On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
+# lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the
+# Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
+SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
+
 # On the market of Trier's old town, so that the whole Roman town inside its wall, Saint Matthias, the Petrisberg and the west bank lie on the
 # finer ground in the middle, and Pfalzel, Ehrang and the harbour down the Mosel, Igel with its column, Konz on the mouth of the Saar, and the
 # corner of Luxembourg on the rest. The river lies some 125 m up and the hills beside it reach 400 m. The story begins with the farms of the Treveri.
