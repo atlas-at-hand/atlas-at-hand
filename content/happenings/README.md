@@ -66,11 +66,12 @@ sources:
 - **People, not only leaders.** Show what happened to those who had no say. Do not describe violence for its own sake.
 - **A note says what happens at its own time.** The panel lists the notes with their hours and days as the clock runs, so nobody may be told at three in the night what they do that afternoon. Give what comes later its own time, also after the person has left the map (`kind: action`), or put it in `later`. The check finds the plain cases. Say who "he" and "they" are, since each note stands alone.
 - **One thread.** Each moment begins where the last one ended: how much time has gone by, and who this is. Tell what happens first, and then the person's past.
-- **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week.
+- **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week. A unit may come back at a later point. No line is drawn for the time between.
 - **Give two points to whoever waits:** one when they come and one when they go. With one alone they creep towards the next place all the while.
 - **Say who is `indoors: true`,** on the point from which they are inside a house. The map then draws no figures on its roof, and writes "(indoors)" behind the name. It ends when they move, or with the next point.
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets
