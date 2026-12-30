@@ -42,8 +42,8 @@ FLAT, WIDE = 1.3, 2.6
 # A large building of these uses is a hall, unless its walls are this high in metres: then it has floors with windows.
 FLOORED = {"yes", "office", "school", "university", "college", "hospital", "retail", "commercial"}
 STOREYS = 10
-# No wide hall with a flat roof is older than this.
-HALL = 1880
+# No wide hall with a flat roof is older than this, and no building of so many square metres among the houses of the town.
+HALL, LARGE = 1880, 700
 # How far the old town reaches from its middle, in metres on the plane.
 MIDDLE, TOWN = (700.0, -450.0), 1100
 # Beyond it, the share of houses of each look that count as paved ground. The rest stand in gardens, so that a suburb is grey and green.
@@ -61,6 +61,8 @@ class Zone:
     since: tuple[int, int]
     later: tuple[int, int]
     area: object
+    # Whether a college or another large owner has it, whose old buildings are large too.
+    owned: bool = False
 
     def year(self, rng: np.random.Generator) -> int:
         return int(rng.integers(*(self.since if rng.random() < self.survived else self.later)))
@@ -75,7 +77,7 @@ def grounds(dated: dict, features: list[Feature]) -> list[Zone]:
     shapes = {f.id: place.plane(f.shape) for f in features if f.shape.geom_type.endswith("Polygon")}
     if missing := {e["osm"] for e in dated["grounds"]} - shapes.keys():
         raise ValueError(f"OpenStreetMap has no area {', '.join(sorted(missing))}")
-    return [Zone(e["name"], e["survived"], tuple(e["since"]), tuple(e["later"]), prep(shapes[e["osm"]])) for e in dated["grounds"]]
+    return [Zone(e["name"], e["survived"], tuple(e["since"]), tuple(e["later"]), prep(shapes[e["osm"]]), owned=True) for e in dated["grounds"]]
 
 
 def outlines(features: list[Feature], taken: set[str], ground: shapely.Geometry, inner: shapely.Geometry) -> list[Outline]:
@@ -150,8 +152,8 @@ def _year(row: Outline, zone: Zone | None, drawn: int, walls: float, reached: Re
     """The year of a house without one: by its zone, by the satellites or by its size, and no older than the city there."""
     if zone is not None:
         year = zone.year(own)
-        if year < HALL and _is_hall(row, walls):
-            # A wide hall for a shop or workshop took the place of what stood there.
+        if year < HALL and (_is_hall(row, walls) or (row.shape.area > LARGE and not zone.owned)):
+            # A block of shops or offices, or a workshop, took the place of what stood there.
             year = int(own.integers(1955, 1995))
     elif drawn > SEEN:
         year = drawn

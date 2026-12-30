@@ -1,6 +1,6 @@
 # Oxford
 
-The city of Oxford: `uv run atlas derive oxford` (about 5 minutes on a busy machine), after fetching `openstreetmap-oxfordshire-2026`, `ea-lidar-composite-2022` and `ghs-built-s-r2023a`. OpenStreetMap gives today's houses, streets, parks and rivers. The ground and the heights of today's roofs are England's laser survey at 2 metres. GHSL gives the years of each hectare built after 1975.
+The city of Oxford: `uv run atlas derive oxford` (4 to 6 minutes on a busy machine), after fetching `openstreetmap-oxfordshire-2026`, `ea-lidar-composite-2022` and `ghs-built-s-r2023a`. OpenStreetMap gives today's houses, streets, parks and rivers. The ground and the heights of today's roofs are England's laser survey at 2 metres. GHSL gives the years of each hectare built after 1975.
 
 `content/oxford/geography.yaml` has the `zones` where today's buildings take their years by rule, the settlement before the burh in `early`, the `districts` with the share of their lots built on in each year, what fires, the sack of 1009, Stephen's army, the Civil War and the clearing of St Ebbe's `destroyed`, the villages, the waters `dug` later, the walls and the bridges. Some keys are Oxford's own:
 

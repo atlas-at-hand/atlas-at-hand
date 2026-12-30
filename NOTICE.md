@@ -1831,6 +1831,7 @@ Commission, Joint Research Centre, CC BY 4.0). The heights of the ground come fr
 the U.S. Geological Survey's 3D Elevation Program (public domain). All are
 changed. The texts, landmarks and outlines in `content/philadelphia/` are the
 atlas's own.
+
 The houses, streets, waters, bridges and trees of Oxford (`oxford/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground and of today's roofs come from the LIDAR Composite of

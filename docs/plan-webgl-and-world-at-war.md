@@ -1898,8 +1898,8 @@ Oxford on its gravel between the Thames and the Cherwell, from the ford of about
 - **The rivers:** arms narrower than 12 metres are strips (`stream`), because the map's water has cells of 13 metres. The ground without the castle's mound shows until 1071.
 - **Shared code:** two new kinds of landmark, `quad` for colleges, halls and churches and `camera` for the Radcliffe Camera, the house style `cotswold`, the surfaces `grass` and `stream` for ways, `deck: road` for bridges and `roof: slate` for sheds. Other cities stay as they were. `importers/ea_lidar.py` can fetch the ground of any English city.
 - **Known flaws:** all gravel pits fill with water in 1970, though they were dug over decades. The first station of 1844 at Grandpont has no line. Medieval houses stand apart from each other more than they did.
-- **Speed** on the build machine with many builds running beside it, while the map turns over the city: SPEED. It has not been measured on a real phone.
-- **Size:** 12 MB on disk for all dates. Deriving takes 5 to 6 minutes on the same busy machine.
+- **Speed** on the build machine with many builds running beside it, while the map turns over the city: 60 frames a second in 1300 and today, in a window of 1,600 by 1,000 at double sharpness (3 ms a frame and 2 to 2.7 million triangles) and in one the size of a phone (2 ms and 2 million). It has not been measured on a real phone.
+- **Size:** 12 MB on disk for all dates. Deriving takes 4 to 6 minutes on the same busy machine.
 
 ## Not decided here
 
