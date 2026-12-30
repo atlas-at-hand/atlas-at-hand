@@ -34,6 +34,12 @@ sources:
     url: https://en.wikipedia.org/wiki/Porongos_Massacre
   - title: Lanceiros Negros (Portuguese Wikipedia)
     url: https://pt.wikipedia.org/wiki/Lanceiros_Negros
+  - title: Anita Garibaldi (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Anita_Garibaldi
+  - title: Battle of Curitibanos (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Curitibanos
+  - title: "Autobiography of Giuseppe Garibaldi, volume 1, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi04garigoog
 steps:
   - title: Porto Alegre and the Riograndense Republic
     date: September 1835 – 1837
@@ -91,13 +97,15 @@ steps:
         label: Largely held by the republic (approximate; the empire held Porto Alegre and the coast)
         atoms: [BR-RS]
   - title: Garibaldi and the Juliana Republic
-    date: 1838–1840
+    date: 1838 – November 1839
     when: "1839-07-22"
-    borders: "1839-11-15"
+    borders: "1839-07-29"
     countries: [br]
+    commanders: [giuseppe-garibaldi]
     body:
       - "The republic was at its height in 1838–1839. On 30 April 1838 its army defeated an imperial force at Rio Pardo, and the capital moved to Caçapava in 1839. Lacking a port, it turned to the sea. Giuseppe Garibaldi, an Italian revolutionary in exile, built two armed launches on the Lagoa dos Patos, and in July 1839, unable to pass the imperial forts at Rio Grande, had them hauled some 80 km overland on carts drawn by oxen from the Capivari to the ocean at Tramandaí. One was wrecked on the way north, but Garibaldi joined the army of Davi Canabarro, which took the port of Laguna in Santa Catarina on 22 July 1839."
-      - "On 29 July a republican assembly at Laguna proclaimed the Juliana Republic, allied to the Riograndense one. At Laguna Garibaldi met Ana Maria de Jesus Ribeiro, Anita, who joined him and fought beside him. The new republic found little support inland, and on 15 November 1839 an imperial squadron forced its way into the lagoon and destroyed the republican boats while imperial troops advanced from the north; Canabarro and Garibaldi retreated to Rio Grande do Sul. An attack on Porto Alegre and the siege of São José do Norte in 1840 also failed, and the empire began to win back the coast and the river towns."
+      - "On 29 July a republican assembly at Laguna proclaimed the Juliana Republic, allied to the Riograndense one. At Laguna Garibaldi met Ana Maria de Jesus Ribeiro, Anita, who was 18 and the wife of a shoemaker away with the imperial army. She went on board his ship in October. The new republic found little support inland. When the village of Imaruí turned back to the empire, Garibaldi was ordered to punish it, and his drunken men plundered it. He wrote later that he hoped never to have to sack another town."
+      - "On 15 November 1839 an imperial squadron forced its way into the lagoon while troops advanced from the north. By Garibaldi’s account Anita fired the first gun and then rowed to and fro under fire to save the powder and the weapons. The republicans burned their boats, and Canabarro and Garibaldi went back over the hills to Rio Grande do Sul."
     facts:
       - [Battle of Rio Pardo, "30 April 1838"]
       - [Laguna taken, "22 July 1839"]
@@ -123,6 +131,13 @@ steps:
         text: Garibaldi’s launches, dragged overland from the Lagoa dos Patos, were put to sea here.
         lonlat: [-50.13, -29.98]
         lp: t
+      - kind: event
+        side: rr
+        name: Imaruí
+        date: early November 1839
+        text: Garibaldi’s men plundered the village after it had gone back to the empire.
+        lonlat: [-48.82, -28.34]
+        lp: l
       - kind: taken
         side: br
         name: Laguna
@@ -146,6 +161,68 @@ steps:
         side: rr
         label: Juliana Republic, July – November 1839 (approximate)
         polygon: [[-48.62, -28.10], [-49.20, -28.10], [-49.40, -28.60], [-49.00, -28.90], [-48.70, -28.70]]
+  - title: Anita, and the retreat over the hills
+    date: November 1839 – early 1841
+    when: "1840-01-12"
+    borders: "1840-01-12"
+    countries: [br]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "About 500 republicans crossed the coastal mountains on foot and on horseback. They won a fight at the ford of Santa Vitória in December and lost one near Curitibanos on 12 January 1840. Anita, who was with the ammunition, was captured there. She asked leave to look for Garibaldi among the dead. That night she got hold of a horse and rode off through the forest, and after about a week she found him at Vacaria. The imperial commander wrote later that she had fought sword in hand."
+      - "On 16 September 1840 their son Menotti was born in a hut near Mostardas. Twelve days later an imperial troop fell on the men there. It killed most of a company of freed Black lancers. Garibaldi was away, and Anita got onto a horse with the child and hid in the woods until he found her."
+      - "The attacks on Porto Alegre and on São José do Norte failed as well, and the empire began to win back the coast and the river towns. That winter the republicans retreated through the Serra das Antas in endless rain. Many women and small children who followed the army died in the forest, he writes. Garibaldi carried his son in a cloth round his neck and warmed him with his breath. In 1841 he asked for leave to go."
+    facts:
+      - [Curitibanos, "12 January 1840, imperial victory"]
+      - [Menotti Garibaldi born, "16 September 1840"]
+      - [Main witness, "Garibaldi’s memoirs, written ten years later and more"]
+    markers:
+      - kind: battle
+        side: rr
+        name: Santa Vitória (approximate)
+        date: 14 December 1839
+        text: The republicans beat an imperial troop at a ford of the Pelotas river.
+        lonlat: [-50.75, -28.23]
+        lp: r
+      - kind: battle
+        side: br
+        name: Curitibanos (approximate)
+        date: 12 January 1840
+        text: The republicans rode into an ambush at the river Marombas. Anita was captured and got away.
+        lonlat: [-50.75, -27.33]
+        lp: t
+      - kind: event
+        side: rr
+        name: Vacaria
+        date: January 1840
+        text: Anita found Garibaldi again here after about a week alone.
+        lonlat: [-50.93, -28.51]
+        lp: l
+      - kind: battle
+        side: br
+        name: São José do Norte
+        date: winter of 1840
+        text: The republicans broke into the town and were driven out again.
+        lonlat: [-52.04, -32.01]
+        lp: b
+      - kind: event
+        side: rr
+        name: Mostardas
+        date: September 1840
+        text: Menotti was born near here. Twelve days later Anita had to flee with him.
+        lonlat: [-50.92, -31.11]
+        lp: r
+    arrows:
+      - side: rr
+        label: Garibaldi and Anita
+        phase: 1
+        via: [[-48.85, -28.55], [-49.7, -29.2], [-50.2, -28.9], [-50.7, -28.3], [-50.33, -27.82], [-50.70, -27.40]]
+      - side: rr
+        phase: 2
+        via: [[-50.70, -27.40], [-50.45, -27.95], [-50.93, -28.51], [-50.75, -29.4], [-50.85, -30.1], [-50.55, -30.6], [-50.92, -31.11], [-52.0, -31.95]]
+      - side: rr
+        label: Serra das Antas
+        phase: 3
+        via: [[-50.90, -30.10], [-50.9, -29.5], [-51.2, -29.0], [-51.6, -28.6], [-52.8, -28.5], [-53.6, -28.64], [-54.0, -29.5], [-54.32, -30.3]]
   - title: Caxias, Porongos and Ponche Verde
     date: 1840 – March 1845
     when: "1844-11-14"

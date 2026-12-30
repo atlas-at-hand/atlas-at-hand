@@ -536,6 +536,12 @@ export const CITIES = [
     home: { lat: 20.6832, lon: -88.5685, height: 900, tilt: 60, heading: 25 },
   },
   {
+    // Between the ruins and the hills, so that Papantla and Poza Rica lie on its ground too. It opens over the south of the plazas, with the
+    // Pyramid of the Niches in the middle and Tajín Chico on its hill behind.
+    id: 'el_tajin', lat: 20.454, lon: -97.386, reach: 13_000,
+    home: { lat: 20.4482, lon: -97.3777, height: 620, tilt: 60, heading: 5 },
+  },
+  {
     // From over the north-east of the ruins, with the Palace and its tower in the middle, the Temple of the Inscriptions behind it and the mountains beyond.
     id: 'palenque', lat: 17.489, lon: -92.035, reach: 13_000,
     home: { lat: 17.4841, lon: -92.0463, height: 750, tilt: 60, heading: 205 },
@@ -666,6 +672,11 @@ export const CITIES = [
     home: { lat: 15.3235, lon: 76.4680, height: 3_600, tilt: 58, heading: 345 },
   },
   {
+    // From the south-west over the forum and the arch, along the main street to the Zerhoun.
+    id: 'volubilis', lat: 34.07, lon: -5.548, reach: 13_000,
+    home: { lat: 34.0738, lon: -5.5540, height: 1_300, tilt: 58, heading: 35 },
+  },
+  {
     // From over the town, up the steep southern and western sides of the hill to the theatre and Trajan's temple.
     id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
     home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
@@ -699,6 +710,21 @@ export const CITIES = [
     // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
     id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
     home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },
+  },
+  {
+    // From over the castle and the Ouse, across the walled town to the minster.
+    id: 'york', lat: 53.9590, lon: -1.0830, reach: 13_000,
+    home: { lat: 53.9590, lon: -1.0825, height: 1_900, tilt: 58, heading: 350 },
+  },
+  {
+    // From the south-west over the harbour side of the merchants' city, with its rivers in front and the castle on its ridge behind.
+    id: 'osaka', lat: 34.655, lon: 135.5, reach: 13_000,
+    home: { lat: 34.6835, lon: 135.511, height: 4_800, tilt: 59, heading: 55 },
+  },
+  {
+    // From over the Rhône, with the cathedral across the Saône and the theatres and the basilica on the hill behind it.
+    id: 'lyon', lat: 45.758, lon: 4.832, reach: 13_000,
+    home: { lat: 45.7605, lon: 4.8265, height: 1_700, tilt: 62, heading: 290 },
   },
 ] as const satisfies readonly CityPlace[];
 

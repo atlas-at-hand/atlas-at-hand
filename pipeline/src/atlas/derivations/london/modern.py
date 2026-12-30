@@ -224,10 +224,10 @@ def buildings(found: list[House]) -> list[Building]:
     return out
 
 
-def _joined(found: list[House], looks: list[tuple[str, str, float]]) -> list[list[int]]:
-    """Houses outside the middle that touch and are alike, as groups. Every other house is a group of its own."""
+def _joined(found: list[House], looks: list[tuple[str, str, float]], middle: float = MIDDLE) -> list[list[int]]:
+    """Houses more than `middle` metres out that touch and are alike, as groups. Every other house is a group of its own."""
     shapes = np.array([h.shape for h in found], dtype=object)
-    can = np.array([np.hypot(h.x, h.y) > MIDDLE and h.shape.area < 260 and look[0] in ("georgian", "victorian", "semi", "council") for h, look in zip(found, looks, strict=True)])
+    can = np.array([np.hypot(h.x, h.y) > middle and h.shape.area < 260 and look[0] in ("georgian", "victorian", "semi", "council") for h, look in zip(found, looks, strict=True)])
     alike = np.array([zlib.crc32(f"{look[0]}{h.start // 12}".encode()) for h, look in zip(found, looks, strict=True)])
     tall = np.array([look[2] for look in looks])
     spots = np.flatnonzero(can)

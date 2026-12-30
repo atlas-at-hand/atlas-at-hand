@@ -2,7 +2,7 @@ id: anglo-satsuma-war
 name: Anglo-Satsuma War
 start: "1863-08-15"
 end: "1863-08-17"
-tier: C
+tier: B
 summary: "A brief war between Britain and the Satsuma domain, fought as the bombardment of Kagoshima. On 14 September 1862 samurai escorting Shimazu Hisamitsu, the father and regent of the Satsuma daimyo, cut down British merchants who had failed to make way for his procession at Namamugi near Yokohama, killing Charles Lennox Richardson. Britain demanded £100,000 and an apology from the shogunate, which paid, and £25,000 and the trial and execution of the killers from Satsuma, which refused. In August 1863 Admiral Augustus Kuper sailed from Yokohama with seven warships and anchored in Kagoshima Bay on 11 August. When talks failed he seized three Satsuma steamers on 15 August; the shore batteries opened fire, and in a typhoon the British squadron bombarded the town and the forts for two days. The British lost 13 killed, among them Captain Josling and Commander Wilmot of the flagship Euryalus, killed by the same shot from a shore battery, and 50 to 69 wounded by different counts; Satsuma reported 5 killed. About 500 houses burned, between 5 and 10 per cent of the town in different accounts, together with Satsuma’s modern factory complex, the Shūseikan, and five Ryukyuan junks in the harbour. Short of coal and ammunition, the squadron withdrew on 17 August. In talks at Yokohama that autumn Satsuma agreed to pay the £25,000, borrowed from the shogunate, and promised to look for the killers, who were never handed over. The war convinced Satsuma’s leaders that they could not drive out the Western powers by force; the domain soon bought British ships and arms, sent students to Britain in 1865 and became one of Britain’s main partners in Japan."
 countries: [jp, gb]
 sides:
@@ -27,3 +27,55 @@ sources:
     url: https://en.wikipedia.org/wiki/Namamugi_incident
   - title: 薩英戦争 (Japanese Wikipedia)
     url: https://ja.wikipedia.org/wiki/%E8%96%A9%E8%8B%B1%E6%88%A6%E4%BA%89
+  - title: Tōgō Heihachirō (Wikipedia)
+    url: https://en.wikipedia.org/wiki/T%C5%8Dg%C5%8D_Heihachir%C5%8D
+steps:
+  - title: The bombardment of Kagoshima
+    date: 15–17 August 1863
+    when: "1863-08-15"
+    borders: "1863-08-15"
+    countries: [jp, gb]
+    commanders: [togo-heihachiro]
+    body:
+      - Seven British warships under Admiral Augustus Kuper lay in the bay of Kagoshima to demand money and the punishment of the men who had killed a British merchant on the road near Yokohama. On the morning of 15 August, in rising wind, they seized three Satsuma steamers. Satsuma took this as war, and at noon its batteries opened fire. The British burned the steamers and steamed in line past the forts. A shell burst on the flagship Euryalus and killed her captain and her commander, and the Racehorse ran aground under the guns.
+      - One of the gun crews had a boy of fifteen, Tōgō Heihachirō, later the admiral of Tsushima. Rockets and shells set fire to the wooden town in the storm. Some 500 houses burned, with the domain’s modern factories and trading junks from the Ryukyu Islands. Most of the townspeople had been sent away, and few died. On 17 August the squadron left, short of coal and shells. Each side could say that it had won.
+    facts:
+      - [British losses, "13 killed"]
+      - [Satsuma losses, "about 5 killed, some 500 houses burned"]
+    markers:
+      - kind: naval
+        side: gb
+        name: Kagoshima
+        date: 15–16 August 1863
+        text: The squadron passed the forts at close range in a storm.
+        lonlat: [130.578, 31.592]
+      - kind: event
+        side: gb
+        name: Shūseikan
+        date: 15 August 1863
+        text: Satsuma’s foundry and workshops burned down. They were soon rebuilt with British machines.
+        lonlat: [130.577, 31.618]
+        lp: t
+      - kind: event
+        side: sat
+        name: Tenpōzan battery
+        date: 15 August 1863
+        text: The first shot was fired from here at noon.
+        lonlat: [130.567, 31.572]
+        lp: b
+    arrows:
+      - side: gb
+        label: Euryalus
+        via: [[130.592, 31.612], [130.578, 31.602], [130.573, 31.59], [130.578, 31.572]]
+    view:
+      center: [130.585, 31.595]
+      size: [13, 10]
+outcome:
+  title: A town burned, and an unlikely friendship
+  body:
+    - Neither side forced its will on the other. The British left without the men they wanted, and Satsuma had lost part of its town, three steamers and its factories. At Yokohama that autumn it agreed to pay £25,000, which it borrowed from the shogunate and did not pay back.
+    - Satsuma’s leaders had seen what modern guns could do. They bought ships and arms from Britain, and five years later their navy and army helped to bring down the shogun.
+  facts:
+    - [Result, "No clear victor. Satsuma paid £25,000 and did not hand over the killers"]
+    - [British losses, "13 killed"]
+    - [Satsuma losses, "about 5 killed, some 500 houses burned"]

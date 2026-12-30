@@ -69,10 +69,10 @@ class Row:
     tags: dict
 
 
-def rows(data_dir: Path, features: list[Feature]) -> list[Row]:
+def rows(data_dir: Path, features: list[Feature], source: str = plateau.SOURCE_ID) -> list[Row]:
     """PLATEAU's buildings, and OpenStreetMap's where PLATEAU has none."""
     lon, lat = place.to_globe([-place.HALF, place.HALF], [-place.HALF, place.HALF])
-    paths = [raw_path(data_dir, f.sha256) for f in city.lock(plateau.SOURCE_ID).files]
+    paths = [raw_path(data_dir, f.sha256) for f in city.lock(source).files]
     houses = [h for h in plateau.read(paths, (lon[0], lat[0], lon[1], lat[1])) if h.kind not in SHEDS]
     shapes = shapely.make_valid(place.plane(np.array([h.shape for h in houses])))
     # Every polygon of each outline, which make_valid can nest one level deep.
@@ -151,9 +151,10 @@ class Context:
     burned: shapely.Geometry
 
 
-def buildings(found: list[Row], data_dir: Path, context: Context, holy: shapely.Geometry, taken: list) -> list[Building]:
+def buildings(found: list[Row], data_dir: Path, context: Context, holy: shapely.Geometry, taken: list, middle: tuple[float, float] = (0.0, 0.0)) -> list[Building]:
     """Every building of today with its years, kind and height, without those whose ground a landmark takes, the low
-    ones outside the middle joined into blocks. A tile of the map at a time, in parallel."""
+    ones outside the middle joined into blocks. A tile of the map at a time, in parallel. `middle` is where the dense
+    town lies, if that is not the ground's own middle."""
     middles = shapely.get_coordinates(shapely.centroid(np.array([r.shape for r in found])))
     x, y = middles[:, 0], middles[:, 1]
     throws = np.array([zlib.crc32(r.name.encode()) for r in found]) / 2**32
@@ -178,7 +179,7 @@ def buildings(found: list[Row], data_dir: Path, context: Context, holy: shapely.
     for i, (px, py) in enumerate(middles.tolist()):
         tiles.setdefault(tile_of(px, py), []).append(i)
     common.SHARED.clear()
-    common.SHARED.update(found=found, seen=seen, mean=mean, sacred=sacred, fired=fired, land=land, reached=reached, taken=taken)
+    common.SHARED.update(found=found, seen=seen, mean=mean, sacred=sacred, fired=fired, land=land, reached=reached, taken=taken, middle=middle)
     try:
         gc.freeze()
         with ProcessPoolExecutor(WORKERS, mp_context=multiprocessing.get_context("fork")) as pool:
@@ -213,13 +214,14 @@ def _tile(indices: list[int]) -> list[Building]:
     shared = common.SHARED
     out = [b for i in indices if (b := _building(i, shared)) is not None]
     out = landmarks.cleared(out, shared["taken"]) if shared["taken"] else out
-    far = bool(len(out)) and float(np.hypot(*out[0].shape.centroid.coords[0])) > FAR
-    alone = [b for b in out if single(b)]
+    middle = shared["middle"]
+    far = bool(len(out)) and _away(out[0], middle) > FAR
+    alone = [b for b in out if single(b, middle)]
     if far:
         for b in alone:
             if not b.rise:
                 b.shape = clean(b.shape, 1.2) or b.shape
-    return alone + _join([b for b in out if not single(b)], *((FAR_JOIN, FAR_SMOOTH) if far else (JOIN, SMOOTH)))
+    return alone + _join([b for b in out if not single(b, middle)], *((FAR_JOIN, FAR_SMOOTH) if far else (JOIN, SMOOTH)))
 
 
 def _building(i: int, shared: dict) -> Building | None:
@@ -241,14 +243,19 @@ def _building(i: int, shared: dict) -> Building | None:
     shape = clean(row.shape, 0.4)
     if shape is None:
         return None
-    b = Building(shape, kind, walls, min(year, 2025), place.NOW, seed=int(rng.integers(1, 32000)))
+    b = Building(shape, kind, walls, int(min(year, 2025)), place.NOW, seed=int(rng.integers(1, 32000)))
     return roofed(b, pitch) if pitch else b
 
 
-def single(b: Building) -> bool:
+def _away(b: Building, middle: tuple[float, float]) -> float:
+    x, y = b.shape.centroid.coords[0]
+    return float(np.hypot(x - middle[0], y - middle[1]))
+
+
+def single(b: Building, middle: tuple[float, float] = (0.0, 0.0)) -> bool:
     """Whether a building stands on its own on the map, or joins its neighbours in a block. Beyond FAR all but the high
     ones and the very large ones join."""
-    away = float(np.hypot(*b.shape.centroid.coords[0]))
+    away = _away(b, middle)
     if away < MIDDLE or b.kind == "jiin":
         return True
     if away > FAR:

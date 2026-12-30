@@ -60,7 +60,7 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
     parks = prep(green.difference(lost))
     cleared = [(place.year(c["year"]), prep(place.area(c["area"]))) for c in geography["cleared"]]
     lots, owns, sizes = [], [], []
-    for block in london.blocks(features, reach.with_roads(geography), closed):
+    for block in london.blocks_today(features, reach.with_roads(geography), closed):
         middle = block.representative_point()
         first = reach.years(np.array([middle.coords[0]]))[0][0]
         if np.isnan(first):
