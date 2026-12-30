@@ -21,7 +21,14 @@ sides:
 notes:
   - "The dates follow the chronology John Rowe drew in 1945 from the chronicler Miguel Cabello Valboa, which most general histories still use. They are uncertain: the Inca accounts were kept in quipus and oral histories by rival royal lineages and written down by Spaniards after the conquest, and radiocarbon dates from Inca sites suggest that the expansion began decades earlier, perhaps around 1400. Which ruler conquered which region also differs between the chronicles."
   - "The conquest of the Quito region and the Caranqui war are told in more detail in the separate story of the Inca conquest of Quito; the Chanka war and the conquest of Chimor have their own catalogue entries."
+  - "Every account speaks for someone. Betanzos wrote what his wife’s family told him, and she came of Pachacuti’s line. Garcilaso de la Vega descended from Topa Inca. Sarmiento de Gamboa wrote for the viceroy Toledo, who wanted the Incas shown as tyrants. The peoples they conquered left almost no account of their own."
 sources:
+  - title: "Pedro Sarmiento de Gamboa, History of the Incas (1572), translated by Clements Markham (1907)"
+    url: https://www.gutenberg.org/ebooks/20218
+  - title: "Pedro Cieza de León, Segunda parte de la crónica del Perú (about 1553), 1880 edition"
+    url: https://www.gutenberg.org/ebooks/25255
+  - title: "Erik Marsh and others, Dating the Expansion of the Inca Empire (Radiocarbon, 2017)"
+    url: https://doi.org/10.1017/RDC.2016.118
   - title: Inca Empire (Wikipedia)
     url: https://en.wikipedia.org/wiki/Inca_Empire
   - title: Pachacuti (Wikipedia)
@@ -37,18 +44,19 @@ sources:
   - title: Inca road system (Wikipedia)
     url: https://en.wikipedia.org/wiki/Inca_road_system
 steps:
-  - title: Pachacuti and the conquest of the central Andes
-    date: about 1438–1463
-    when: "1438"
-    borders: "1463"
-    countries: [pe, bo]
+  - title: Pachacuti’s first wars around Cusco
+    date: about 1438–1450
+    when: "1440"
+    borders: "1445"
+    countries: [pe]
+    commanders: [pachacuti]
     body:
-      - "Before the 15th century the Incas were one of many small polities in the southern highlands of Peru, centred on the valley of Cusco. By their own account, they became an empire after the Chanka attacked Cusco and Cusi Yupanqui, a younger son of the ruler Viracocha Inca, defeated them. He took the name Pachacuti (“turner of the world”), rebuilt Cusco as an imperial capital and began to conquer his neighbours, together with his brother Cápac Yupanqui."
-      - "The Incas subdued the peoples of the Apurímac and the Vilcas region, the Soras and Lucanas, and then turned to the rich kingdoms of the Aymara-speaking Colla and Lupaca around Lake Titicaca, playing one against the other. The Colla, defeated at the battle of Ayaviri and in their capital Hatun Colla, rose again later and were crushed. Cápac Yupanqui led an army north through the central highlands, past Jauja and Huánuco, as far as Cajamarca; Pachacuti, by one account fearing his brother’s success, had him executed on his return."
+      - "Before the 15th century the Incas were one of many small polities in the southern highlands of Peru, centred on the valley of Cusco. By their own account, they became an empire after the Chanka attacked Cusco and Cusi Yupanqui, a younger son of the ruler Viracocha Inca, defeated them. He took the name Pachacuti (“turner of the world”) and began to conquer his neighbours."
+      - "The first of them lived within a day’s walk. Sarmiento de Gamboa, who questioned Inca nobles in 1572, tells that Pachacuti beat the Ayarmaca, who had been as strong as the Incas, and kept their lord Tocay Capac in prison until he died. He destroyed the Cuyo of the Pisac valley and burned Ollantaytambo. The people of the villages around Cusco had to leave, and he gave their fields to his own town. The people of Acos wounded him in the head with a stone. When he had beaten them he moved the survivors some 270 km west, near today’s Ayacucho, where a village still bears the name Acos."
+      - "Then he went west, carried in a litter by Cieza de León’s account, over the Apurímac and through the Chanka country to the Soras. The people of the Vilcas region held a rock against him until their food ran out. Afterwards the Incas built the town of Vilcas Huamán in their land."
     facts:
-      - [Chanka war, "about 1438 (traditional date)"]
       - [Pachacuti’s reign, "about 1438–1471"]
-      - [Conquests, "central Peru and the Titicaca basin"]
+      - [Moved by force, "The villages around Cusco and the people of Acos"]
     markers:
       - kind: capital
         side: inca
@@ -56,18 +64,27 @@ steps:
         date: about 1438
         text: The Inca capital, rebuilt by Pachacuti as the centre of the empire.
         lonlat: [-71.968, -13.517]
+        lp: b
+      - kind: taken
+        side: inca
+        name: Ollantaytambo
+        date: about 1440s
+        text: Pachacuti burned the town and later rebuilt it as an estate of his own.
+        lonlat: [-72.264, -13.258]
+        lp: t
       - kind: battle
         side: inca
-        name: Hatun Colla
-        date: about 1450s
-        text: The capital of the Colla kingdom north-west of Lake Titicaca, taken by the Incas.
-        lonlat: [-70.200, -15.630]
-      - kind: event
+        name: Acos
+        date: about 1440s
+        text: Pachacuti was wounded here. The survivors were resettled near today’s Ayacucho.
+        lonlat: [-71.74, -13.95]
+        lp: b
+      - kind: taken
         side: inca
-        name: Chucuito
-        date: about 1450s
-        text: The capital of the Lupaca kingdom, which allied with the Incas against the Colla and was later absorbed.
-        lonlat: [-69.890, -15.890]
+        name: Soras
+        date: about 1440s
+        text: The Soras submitted after a fight, by the chroniclers’ account.
+        lonlat: [-73.61, -14.11]
         lp: b
       - kind: taken
         side: inca
@@ -76,49 +93,174 @@ steps:
         text: Conquered from the Chanka region’s neighbours and made an Inca provincial centre.
         lonlat: [-73.954, -13.653]
         lp: l
+    arrows:
+      - side: inca
+        label: Pachacuti
+        phase: 1
+        via: [[-72.0, -13.49], [-72.15, -13.38], [-72.25, -13.28]]
+      - side: inca
+        phase: 2
+        via: [[-71.95, -13.56], [-71.82, -13.75], [-71.75, -13.92]]
+      - side: inca
+        label: Pachacuti
+        phase: 3
+        via: [[-72.05, -13.53], [-72.55, -13.52], [-73.38, -13.66], [-73.6, -14.05]]
+      - side: inca
+        phase: 4
+        via: [[-73.62, -14.02], [-73.8, -13.85], [-73.93, -13.69]]
+    areas:
+      - style: gained
+        side: inca
+        label: Inca conquests, about 1440–1450
+        atoms: [PE-APU, PE-AYA, PE-HUV]
+  - title: The war against the Colla
+    date: about 1450–1460
+    when: "1450"
+    borders: "1451"
+    countries: [pe, bo]
+    commanders: [pachacuti]
+    body:
+      - "South-east of Cusco lay the high grassland around Lake Titicaca, rich in llamas, alpacas and wool. Several Aymara-speaking kingdoms shared it. The strongest were the Colla of Hatun Colla in the north and the Lupaca of Chucuito on the western shore, who were rivals. By most accounts the Lupaca kept out of the war or sided with the Incas, and were taken into the empire later."
+      - "Pachacuti led this war himself. The Colla lord Chuchi Capac met him near Hatun Colla and was captured. Pachacuti took him to Cusco in his triumph and had him beheaded. Cieza de León travelled here in 1549 and heard that the people of Ayaviri had fought to the end. So many were killed that the Inca filled their land with settlers from other provinces. These settlers, the mitmaq, had to stay where they were put. In this way the empire broke up peoples it did not trust."
+      - "Cieza also has Pachacuti cross the lake to its islands and order a temple of the Sun there. The Colla did not accept their defeat. Sons of their dead lord, held as captives and put to work on the Inca’s buildings at Ollantaytambo, escaped and raised the country again. Pachacuti marched a second time, as far as Lampa, and sent his sons on into what is now Bolivia."
+    facts:
+      - [Colla lord, "Chuchi Capac, beheaded in Cusco"]
+      - [Ayaviri, "Its people killed and replaced with settlers, by Cieza’s account"]
+      - [Second Colla rising, "Put down by Pachacuti and his sons"]
+    markers:
+      - kind: battle
+        side: inca
+        name: Ayaviri
+        date: about 1450s
+        text: Its people resisted. Cieza de León was told that the Incas killed most of them.
+        lonlat: [-70.59, -14.88]
+        lp: l
+      - kind: battle
+        side: inca
+        name: Hatun Colla
+        date: about 1450s
+        text: The capital of the Colla kingdom north-west of Lake Titicaca, taken by the Incas.
+        lonlat: [-70.200, -15.630]
+        lp: l
+      - kind: event
+        side: inca
+        name: Chucuito
+        date: about 1450s
+        text: The capital of the Lupaca kingdom, which allied with the Incas against the Colla and was later absorbed.
+        lonlat: [-69.890, -15.890]
+        lp: b
+      - kind: event
+        side: inca
+        name: Islands of Titicaca
+        date: about 1450s
+        text: The Incas built a temple of the Sun on the larger island, on a place that was holy before them.
+        lonlat: [-69.17, -16.02]
+        lp: r
+    arrows:
+      - side: inca
+        label: Pachacuti
+        via: [[-71.800, -13.700], [-71.000, -14.400], [-70.6, -14.95], [-70.25, -15.55]]
+    areas:
+      - style: gained
+        side: inca
+        label: Inca conquests around Lake Titicaca
+        atoms: [PE-PUN, BO-L!, BO-O]
+  - title: Cápac Yupanqui goes too far north
+    date: about 1460
+    when: "1460"
+    borders: "1461"
+    countries: [pe]
+    body:
+      - "Pachacuti stayed in Cusco and sent his brother Cápac Yupanqui north with an army that Sarmiento puts at 70,000 men. Cápac Yupanqui had orders to turn back at a set place. The Huanca of the Jauja valley fought him and lost. By Cieza’s account the captives were then set free, and the valley became a centre of Inca roads and storehouses."
+      - "Chanka soldiers marched with the Incas under their lord Anco Ayllo. In the fighting they did better than the Incas themselves, and Sarmiento says that Pachacuti sent word to have their leaders killed. A sister of Anco Ayllo, who was Cápac Yupanqui’s wife, warned her brother. In the Huánuco region he and his people slipped away by night and went down to the forest in the east. They never came back."
+      - "Cápac Yupanqui went after them, lost them, and went on past the limit he had been given to take the rich valley of Cajamarca, whose lord had help from the coastal kingdom of Chimor. He brought home great spoils. At Limatambo, a day from Cusco, he was met by the Inca’s order and executed, for letting the Chanka escape and for going farther than he had been told. Sarmiento adds that Pachacuti envied him."
+    facts:
+      - [Farthest north, "Cajamarca, about 1460"]
+      - [Chanka under Anco Ayllo, "Fled into the forest"]
+      - [Cápac Yupanqui, "Executed at Limatambo on his brother’s order"]
+    markers:
+      - kind: battle
+        side: inca
+        name: Jauja
+        date: about 1460
+        text: The Huanca of the valley were beaten. The Incas built the town of Hatun Xauxa here.
+        lonlat: [-75.498, -11.775]
+        lp: l
+      - kind: event
+        side: an
+        name: The Chanka flee (approximate)
+        date: about 1460
+        text: Anco Ayllo and his people left the Inca army at night and went into the forest.
+        lonlat: [-76.1, -9.75]
+        lp: r
       - kind: taken
         side: inca
         name: Cajamarca
         date: about 1460
         text: The northern limit of Cápac Yupanqui’s campaign.
         lonlat: [-78.513, -7.164]
+      - kind: event
+        side: inca
+        name: Limatambo
+        date: about 1460
+        text: Cápac Yupanqui was executed here on his way home.
+        lonlat: [-72.446, -13.48]
+        lp: b
     arrows:
       - side: inca
         label: Cápac Yupanqui
         via: [[-72.300, -13.500], [-74.200, -13.000], [-75.500, -11.700], [-76.400, -9.900], [-78.400, -7.300]]
-      - side: inca
-        label: Pachacuti
-        via: [[-71.800, -13.700], [-71.000, -14.400], [-70.500, -15.100], [-70.250, -15.580]]
+      - side: an
+        label: Anco Ayllo’s Chanka
+        via: [[-76.35, -9.8], [-75.95, -9.5], [-76.0, -8.6], [-76.5, -7.4]]
     areas:
       - style: gained
         side: inca
-        label: Inca conquests under Pachacuti
-        atoms: [PE-CUS, PE-APU, PE-AYA, PE-HUV, PE-PUN, PE-JUN]
-  - title: Topa Inca, from Quito to the Maule
-    date: about 1463–1493
-    when: "1470"
-    borders: "1493"
-    countries: [pe, ec, bo, ar, cl]
+        label: Inca conquests, about 1460
+        atoms: [PE-JUN, PE-PAS, PE-HUC, PE-ANC, PE-CAJ]
+  - title: Topa Inca in the north and on the coast
+    date: about 1463–1475
+    when: "1463"
+    borders: "1475"
+    countries: [pe, ec]
+    commanders: [topa-inca-yupanqui]
     body:
-      - "Pachacuti’s son Topa Inca Yupanqui led the armies from about 1463 and ruled alone from 1471. In the north he conquered the Cañari and other peoples of what is now southern Ecuador and the Quito region, then came down to the coast and took the kingdom of Chimor, the largest state the Incas ever conquered, carrying its king Minchançaman and its craftsmen to Cusco. On the way back he took the coastal valleys of central Peru, among them the trading kingdom of Chincha, which submitted without a fight. The Chachapoya of the north-eastern cloud forests were also conquered, after hard fighting."
-      - "In the south Topa Inca put down a great revolt of the Colla, then led his armies across the altiplano of present-day Bolivia, through north-western Argentina and down into Chile, building roads, forts and storehouses. In central Chile the Incas met fierce resistance from the Mapuche (Picunche and others); after a battle near the Maule river, fought by one account for three days, the frontier was set at or near the Maule. Campaigns into the eastern lowlands, the Antisuyu, gained little."
+      - "Pachacuti chose his son Topa Inca Yupanqui as his heir and put him at the head of the armies from about 1463. On his first march he took the hill forts of the Quechua and the Angaraes, crossed the conquered valleys of Jauja and Huaylas and fought the Chachapoya of the cloud forests. Their fortress of Piajajalca fell and their lord Chuqui Sota was taken. Then he went on to the Palta and the Cañari, in what is now southern Ecuador."
+      - "On his second march, which Sarmiento says kept him six years away from Cusco, he made Tumebamba in the Cañari country his base, and his son Huayna Capac was born there. The people of Quito fought beside the Cañari against him and lost. Then he came down to the coast and took the kingdom of Chimor, the largest state the Incas ever conquered. He carried its king Minchançaman and its craftsmen to Cusco. The coastal valleys of central Peru followed, among them the trading kingdom of Chincha, which submitted without a fight."
+      - "Conquest also meant moving people. Many Cañari were settled near Cusco. Thousands of Palta were sent to the Collao, more than 1,500 km from home, and settlers from other provinces took their places. Chachapoya too were taken from their forests to serve far away. In Cusco the Cañari and the Chachapoya became guards and soldiers of the Incas. Their grandchildren would remember it when the Spaniards came."
     facts:
-      - [Topa Inca’s reign, "about 1471–1493"]
       - [Conquest of Chimor, "about 1470"]
-      - [Southern frontier, "the Maule river in central Chile"]
+      - [Quito reached, "about 1463 in Rowe’s dates"]
+      - [Moved by force, "Cañari, Palta and Chachapoya; not counted"]
     markers:
-      - kind: taken
+      - kind: battle
         side: inca
-        name: Chan Chan
-        date: about 1470
-        text: The capital of Chimor, taken by Topa Inca; its king and craftsmen were taken to Cusco.
-        lonlat: [-79.075, -8.106]
+        name: Chachapoyas
+        date: about 1460s–1475
+        text: Topa Inca took the Chachapoya fortress of Piajajalca and captured the lord Chuqui Sota.
+        lonlat: [-77.870, -6.230]
+        lp: r
       - kind: taken
         side: inca
         name: Tumebamba
         date: about 1460s–1470s
         text: The Cañari country, where Topa Inca and later Huayna Capac built a northern capital.
         lonlat: [-79.005, -2.900]
+        lp: r
+      - kind: taken
+        side: inca
+        name: Quito
+        date: about 1463–1480
+        text: Its people fought with the Cañari against the Incas and lost.
+        lonlat: [-78.512, -0.220]
+        lp: r
+      - kind: taken
+        side: inca
+        name: Chan Chan
+        date: about 1470
+        text: The capital of Chimor, taken by Topa Inca; its king and craftsmen were taken to Cusco.
+        lonlat: [-79.075, -8.106]
+        lp: l
       - kind: event
         side: inca
         name: Chincha
@@ -126,6 +268,48 @@ steps:
         text: The trading kingdom of the south coast submitted to the Incas.
         lonlat: [-76.130, -13.420]
         lp: l
+    arrows:
+      - side: inca
+        label: Topa Inca
+        phase: 1
+        via: [[-72.200, -13.400], [-75.500, -11.300], [-78.400, -7.000], [-79.100, -3.000], [-78.500, -0.400]]
+      - side: inca
+        label: Topa Inca
+        phase: 2
+        via: [[-78.900, -1.500], [-80.100, -4.500], [-79.0, -7.95], [-77.75, -10.3], [-76.7, -12.1], [-76.08, -13.35]]
+    areas:
+      - style: gained
+        side: inca
+        label: Inca conquests in the north and on the coast
+        atoms: [EC-L, EC-A, EC-F, EC-H, EC-B, EC-N, EC-X, EC-P, PE-LAL, PE-LAM, PE-PIU, PE-TUM, PE-LIM, PE-AMA~chachapoyas, PE-ICA]
+  - title: Topa Inca in the south, to the Maule
+    date: about 1471–1493
+    when: "1475"
+    borders: "1486"
+    countries: [pe, bo, ar, cl]
+    commanders: [topa-inca-yupanqui]
+    body:
+      - "Pachacuti died around 1471 and Topa Inca ruled alone. While he was fighting in the eastern forests, a man named Coaquiri fled from the army, spread the news that the Inca was dead and raised the Colla. They held strong places at Llallaua, Asillo, Arapa and Pucara. By Sarmiento’s account it took years to beat them. The heads of the leaders were brought to Cusco, and drums were made of their skins."
+      - "From there Topa Inca led his armies across the altiplano of present-day Bolivia, through north-western Argentina and down into Chile, building roads, forts and storehouses. In central Chile the Incas met fierce resistance from the Mapuche (Picunche and others). Some chroniclers tell of a great battle at the Maule river, and later historians made it a fight of three days. Betanzos knows nothing of it. He says that scouts looked at the river, reported many people beyond it, and that the Inca and his captains wanted to go home."
+      - "They came back through the Atacama desert. Betanzos describes how the pools on the way were dug wider beforehand, and how the army crossed in small parties with water in leather bags. A garrison stayed in Chile to send gold to Cusco each year."
+    facts:
+      - [Topa Inca’s reign, "about 1471–1493"]
+      - [Southern frontier, "the Maule river in central Chile"]
+      - [Dates, "Radiocarbon puts the Incas near Mendoza decades earlier than Rowe’s 1480s"]
+    markers:
+      - kind: battle
+        side: inca
+        name: Pucara
+        date: about 1470s
+        text: One of the forts of the Colla rising, taken by Topa Inca.
+        lonlat: [-70.37, -15.05]
+        lp: l
+      - kind: event
+        side: inca
+        name: Tucumán
+        date: about 1480s
+        text: The Incas built forts and roads through the valleys of north-western Argentina.
+        lonlat: [-66.050, -26.400]
       - kind: battle
         side: an
         name: Maule river
@@ -134,25 +318,25 @@ steps:
         lonlat: [-72.000, -35.600]
       - kind: event
         side: inca
-        name: Tucumán
+        name: Atacama desert
         date: about 1480s
-        text: The Incas built forts and roads through the valleys of north-western Argentina.
-        lonlat: [-66.050, -26.400]
+        text: The army came home this way in small parties, from pool to pool.
+        lonlat: [-68.6, -23.3]
+        lp: l
     arrows:
       - side: inca
         label: Topa Inca
-        via: [[-72.200, -13.400], [-75.500, -11.300], [-78.400, -7.000], [-79.100, -3.000], [-78.500, -0.400]]
+        phase: 1
+        via: [[-71.000, -14.6], [-67.500, -19.500], [-66.000, -25.000], [-69.800, -30.500], [-71.500, -35.000]]
       - side: inca
-        label: Topa Inca
-        via: [[-78.900, -1.500], [-80.200, -4.500], [-79.150, -8.000], [-77.100, -12.000], [-76.150, -13.350]]
-      - side: inca
-        label: Topa Inca
-        via: [[-71.000, -15.000], [-67.500, -19.500], [-66.000, -25.000], [-69.800, -30.500], [-71.500, -35.000]]
+        label: The way home
+        phase: 2
+        via: [[-70.75, -33.2], [-70.45, -27.5], [-68.7, -23.2], [-69.0, -19.6], [-70.3, -15.9]]
     areas:
       - style: gained
         side: inca
-        label: Inca conquests under Topa Inca
-        atoms: [EC-A, EC-F, EC-L, EC-H, EC-B, EC-X, EC-P, EC-Z, EC-O, EC-G, EC-SE, PE-TUM, PE-PIU, PE-LAM, PE-CAJ, PE-LAL, PE-ANC, PE-AMA, PE-LIM, PE-ICA, PE-ARE, PE-MOQ, PE-TAC, BO-L, BO-O, BO-P, BO-C, BO-H, BO-T, AR-Y, AR-A, AR-T, AR-K, AR-F, AR-J, AR-M, CL-AP, CL-TA, CL-AN, CL-AT, CL-CO, CL-VS, CL-RM, CL-LI, CL-ML]
+        label: Inca conquests in the south
+        atoms: [BO-P, BO-H!, BO-C!, PE-ARE, PE-MOQ, PE-TAC, CL-AP, CL-TA, BO-T!, CL-AN, CL-AT, CL-CO, CL-VS!, CL-RM, CL-LI, CL-ML, AR-Y, AR-A~lerma, AR-A~calchaqui, AR-A~puna, AR-T, AR-K, AR-F, AR-J, AR-M~oases]
   - title: Huayna Capac and the frontier wars
     date: about 1493–1527
     when: "1500"

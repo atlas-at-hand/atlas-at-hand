@@ -50,18 +50,18 @@ sources:
     url: https://en.wikipedia.org/wiki/Pedro_de_la_Gasca
 steps:
   - title: Pizarros against Almagros
-    date: 1537–1542
+    date: 1537–1538
     when: "1538-04-06"
-    borders: "1542-09-16"
+    borders: "1538-07-08"
     countries: [pe]
+    commanders: [francisco-pizarro]
     body:
       - "Almagro came back from his failed expedition to Chile in 1537 claiming that Cusco lay within his governorship. He took the city on 18 April, imprisoning Hernando and Gonzalo Pizarro, and on 12 July beat a relief army under Alonso de Alvarado at Abancay. Talks with Francisco Pizarro at Mala, on the coast, led him to release Hernando, who at once raised an army. On 6 April 1538 Hernando Pizarro defeated the Almagrists at Las Salinas, just outside Cusco, while Andean spectators watched from the hills; Almagro’s general Rodrigo Orgóñez was killed, and Almagro was garrotted in Cusco in July."
-      - "The defeated “men of Chile” were left without encomiendas. On 26 June 1541 a group of them broke into Francisco Pizarro’s palace in Lima and killed him, and proclaimed Almagro’s mestizo son, Diego de Almagro the Younger, governor. The crown had already sent the judge Cristóbal Vaca de Castro to Peru; he gathered the Pizarrist captains, and on 16 September 1542 his army defeated the young Almagro’s at Chupas, near Huamanga, in one of the bloodiest battles among Spaniards in the Americas. Almagro the Younger was beheaded in Cusco."
+      - "Francisco Pizarro stayed on the coast and in Jauja while his brother fought. He was on the road to Cusco when he heard that his old partner was dead. His friends said that he was deeply moved. Others said that he had answered Hernando’s question about the prisoner with an order to see to it that Almagro gave them no more trouble. The Andean peoples of the valleys between Lima and Cusco paid for the quarrel. Both armies took their food and made them carry the baggage."
     facts:
       - [Battle of Abancay, "12 July 1537, Almagrist victory"]
       - [Battle of Las Salinas, "6 April 1538, Pizarrist victory"]
-      - [Francisco Pizarro killed, "26 June 1541, Lima"]
-      - [Battle of Chupas, "16 September 1542, royal victory"]
+      - [Diego de Almagro executed, "July 1538, Cusco"]
     markers:
       - kind: battle
         side: alm
@@ -83,6 +83,23 @@ steps:
         text: Pizarro and Almagro met here to negotiate; the talks failed.
         lonlat: [-76.630, -12.660]
         lp: l
+    arrows:
+      - side: gov
+        label: Hernando Pizarro
+        via: [[-76.900, -12.300], [-75.300, -12.900], [-73.500, -13.600], [-72.100, -13.570]]
+  - title: Pizarro’s murder and the battle of Chupas
+    date: 1541–1542
+    when: "1541-06-26"
+    borders: "1542-09-16"
+    countries: [pe]
+    commanders: [francisco-pizarro]
+    body:
+      - "The defeated “men of Chile” were left without encomiendas. On 26 June 1541 a group of them broke into Francisco Pizarro’s palace in Lima and killed him, and proclaimed Almagro’s mestizo son, Diego de Almagro the Younger, governor. The crown had already sent the judge Cristóbal Vaca de Castro to Peru; he gathered the Pizarrist captains, and on 16 September 1542 his army defeated the young Almagro’s at Chupas, near Huamanga, in one of the bloodiest battles among Spaniards in the Americas. Almagro the Younger was beheaded in Cusco."
+      - "Pizarro was in his sixties. Friends had warned him, and he stayed at home from mass that Sunday. He was at table with guests when the attackers came across the square, and most of the guests fled. His half-brother Francisco Martín de Alcántara died beside him. The body was first buried in the yard of the church."
+    facts:
+      - [Francisco Pizarro killed, "26 June 1541, Lima"]
+      - [Battle of Chupas, "16 September 1542, royal victory"]
+    markers:
       - kind: event
         side: alm
         name: Lima
@@ -97,17 +114,11 @@ steps:
         text: Vaca de Castro’s royal army defeated Diego de Almagro the Younger.
         lonlat: [-74.300, -13.200]
     arrows:
-      - side: gov
-        label: Hernando Pizarro
-        phase: 1
-        via: [[-76.900, -12.300], [-75.300, -12.900], [-73.500, -13.600], [-72.100, -13.570]]
       - side: alm
         label: Almagro the Younger
-        phase: 2
         via: [[-71.980, -13.500], [-72.900, -13.600], [-74.250, -13.230]]
       - side: gov
         label: Vaca de Castro
-        phase: 2
         via: [[-75.500, -11.800], [-74.800, -12.600], [-74.350, -13.150]]
   - title: Gonzalo Pizarro’s rebellion
     date: 1544–1548

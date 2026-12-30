@@ -21,7 +21,14 @@ sides:
 notes:
   - "The war is known from accounts written after the conquest by Spanish chroniclers and by people close to one party or the other: Juan de Betanzos wrote from the side of Atahualpa’s kin, through his Inca wife, while Garcilaso de la Vega and other sources tell it from Huáscar’s. Dates, the order of the battles and the numbers of soldiers, given in the hundreds of thousands, are uncertain; some historians date the start of the war to 1531."
   - "Huáscar and Atahualpa were half-brothers. Whether Huayna Capac meant to divide the empire between them, as some Spanish writers claimed, is doubted by most historians today."
+  - "Atahualpa was born in Cusco according to Cieza de León, Betanzos and Sarmiento. The story that his mother was a princess of Quito was made popular by the priest Juan de Velasco in the 18th century, and most historians reject it."
 sources:
+  - title: "Juan de Betanzos, Suma y narración de los Incas (1551), 2004 edition"
+    url: https://archive.org/details/betanzos-juan-de.-suma-y-narracion-de-los-incas-ocr-2004
+  - title: "Pedro Cieza de León, Segunda parte de la crónica del Perú (about 1553), 1880 edition"
+    url: https://www.gutenberg.org/ebooks/25255
+  - title: "Pedro Sarmiento de Gamboa, History of the Incas (1572), translated by Clements Markham (1907)"
+    url: https://www.gutenberg.org/ebooks/20218
   - title: Inca Civil War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Inca_Civil_War
   - title: Huáscar (Wikipedia)
@@ -33,19 +40,20 @@ sources:
   - title: Atahuallpa (Britannica)
     url: https://www.britannica.com/biography/Atahuallpa
 steps:
-  - title: Huáscar against Atahualpa
-    date: about 1527–1531
+  - title: The quarrel, and Atahualpa’s capture
+    date: about 1527–1530
     when: "1529"
-    borders: "1531"
+    borders: "1530"
     countries: [ec, pe]
+    commanders: [atahualpa]
     body:
-      - "When Huayna Capac and his heir Ninan Cuyochi died in the epidemic around 1527, the nobles of Cusco accepted Huáscar as ruler. Atahualpa, who had grown up with his father on the northern campaigns, remained in Quito with the generals and the seasoned army. Huáscar suspected him of planning to seize the throne; according to the chronicles, he rejected Atahualpa’s gifts, had some of his envoys killed and sent others back humiliated. Around 1529 the two sides went to war."
-      - "Huáscar’s army, under the general Atoc, marched north and was joined by the Cañari of Tumebamba. By one story Atahualpa was captured there and escaped. He then gathered his forces and defeated Huáscar’s army on the plains near Ambato; Atoc was captured and killed. Atahualpa took a terrible revenge on the Cañari, who had sided with Huáscar: Tumebamba was destroyed and, by Spanish accounts, many thousands of Cañari were killed. Huáscar’s commanders fell back to the south."
+      - "When Huayna Capac and his heir Ninan Cuyochi died in the epidemic around 1527, the nobles of Cusco accepted Huáscar as ruler. Atahualpa, who had grown up with his father on the northern campaigns, remained in Quito with the generals and the seasoned army. Huáscar was angry that his brother had not come with the body of their father. He had nobles who brought it to Cusco tortured and killed, which turned many great families against him. He sent Atahualpa’s envoys back humiliated, by one account with women’s clothes and ornaments."
+      - "The Cañari around Tumebamba sided with Cusco. Atahualpa came there with the generals, and several chroniclers tell that he was taken prisoner and shut in a building of the Inca road. A woman passed him a bar of metal, he broke through the wall by night while the guards drank, and in Quito he said that the Sun, his father, had turned him into a snake so that he could slip out."
+      - "Juan de Betanzos, whose wife had been married to Atahualpa, asked about this story and denies it. He says that it was Huáscar’s captain who was captured and got away."
     facts:
       - [Huayna Capac dies, "about 1527"]
       - [War begins, "about 1529"]
-      - [Battle near Ambato, "Atahualpa’s victory; Atoc killed"]
-      - [Tumebamba, "destroyed by Atahualpa"]
+      - [Atahualpa’s capture, "Told by Cieza and Pedro Pizarro, denied by Betanzos"]
     markers:
       - kind: capital
         side: at
@@ -53,25 +61,72 @@ steps:
         date: 1527–1532
         text: Atahualpa’s seat, with the veteran northern army.
         lonlat: [-78.512, -0.220]
-      - kind: battle
-        side: at
-        name: Ambato
-        date: about 1530–1531
-        text: Atahualpa’s generals defeated Huáscar’s army under Atoc, who was captured and killed.
-        lonlat: [-78.620, -1.240]
-        lp: l
-      - kind: taken
-        side: at
+      - kind: event
+        side: hu
         name: Tumebamba
-        date: about 1531
-        text: The northern Inca capital, where the Cañari had sided with Huáscar; Atahualpa had it destroyed.
+        date: about 1529–1530
+        text: The Cañari held Atahualpa prisoner here, by a story that not every chronicler believed.
         lonlat: [-79.005, -2.900]
+        lp: l
       - kind: capital
         side: hu
         name: Cusco
         date: 1527–1532
         text: Huáscar’s capital.
         lonlat: [-71.968, -13.517]
+    arrows:
+      - side: at
+        label: Atahualpa
+        phase: 1
+        via: [[-78.550, -0.300], [-78.600, -1.150], [-78.900, -2.300], [-79.000, -2.820]]
+      - side: hu
+        label: Atoc
+        phase: 2
+        via: [[-72.1, -13.4], [-75.4, -11.8], [-77.0, -9.6], [-78.5, -7.1], [-79.2, -4.0], [-79.03, -3.0]]
+  - title: Ambato and the punishment of the Cañari
+    date: about 1530–1531
+    when: "1530"
+    borders: "1531"
+    countries: [ec, pe]
+    commanders: [atahualpa]
+    view: {center: [-79.1, -2.2], size: [330, 460]}
+    body:
+      - "Huáscar’s army under the general Atoc marched north with Cañari troops and met Atahualpa’s near Ambato. Some chroniclers place the battle at Riobamba, and some tell of two battles, the first of them lost. Atoc was captured and killed. Cieza de León was told of 15,000 or 16,000 dead. He passed the place years later and thought from the bones that there had been more."
+      - "Atahualpa moved south and beat a second army under Huanca Auqui, watching from a hill by Sarmiento’s account. At Tumebamba he put on the fringe of the ruler. The town was wrecked, and by Spanish accounts many thousands of Cañari were killed. Cieza writes that children came out with green branches to beg for mercy and were cut down. The old nobles whom Betanzos asked denied that, but they agreed that Atahualpa’s generals had punished the Cañari so hard that he found the land empty."
+      - "Some chroniclers add an attack by raft on the island of Puná, whose people held to Huáscar. Atahualpa was wounded in the leg and turned back, and the islanders burned Tumbes. The Spaniards found it in ruins in 1532."
+    facts:
+      - [Battle near Ambato, "Atahualpa’s victory; Atoc killed"]
+      - [Dead at Ambato, "15,000–16,000, by Cieza’s account"]
+      - [Tumebamba, "destroyed by Atahualpa"]
+    markers:
+      - kind: battle
+        side: at
+        name: Ambato
+        date: about 1530–1531
+        text: Atahualpa’s generals defeated Huáscar’s army under Atoc, who was captured and killed.
+        lonlat: [-78.620, -1.240]
+        lp: r
+      - kind: taken
+        side: at
+        name: Tumebamba
+        date: about 1531
+        text: The northern Inca capital, where the Cañari had sided with Huáscar; Atahualpa had it destroyed.
+        lonlat: [-79.005, -2.900]
+        lp: r
+      - kind: naval
+        side: hu
+        name: Puná
+        date: about 1531
+        text: The islanders beat off Atahualpa’s men on rafts, by some accounts.
+        lonlat: [-80.13, -2.85]
+        lp: l
+      - kind: event
+        side: hu
+        name: Tumbes
+        date: about 1531
+        text: Burned by the people of Puná.
+        lonlat: [-80.43, -3.62]
+        lp: l
     arrows:
       - side: hu
         label: Atoc
@@ -81,6 +136,59 @@ steps:
         label: Atahualpa
         phase: 2
         via: [[-78.550, -0.300], [-78.600, -1.150], [-78.900, -2.300], [-79.000, -2.850]]
+  - title: Atahualpa’s road to Cajamarca
+    date: about 1531 – November 1532
+    when: "1531"
+    borders: "1531-12-31"
+    countries: [ec, pe]
+    commanders: [atahualpa]
+    body:
+      - "Atahualpa sent Quizquiz and Chalcuchimac ahead with the main army and followed with the rest. Betanzos describes the march. In the Palta country the village of Cocora hid from him and its people were killed. He rested at Huambos, went down to the coast at Zaña to punish the valleys that had been slow to submit, and climbed again to Cajamarca."
+      - "At Huamachuco he sent to ask the oracle of Catequil, one of the most honoured in the north, how the war would end. The old priest answered that he had shed too much blood. Atahualpa went up to the shrine himself, struck off the heads of the idol and the priest, burned the place and kept his men for about three months levelling the hill."
+      - "There he heard that Huáscar was a prisoner. He sent his kinsman Cuxi Yupanqui to Cusco to kill Huáscar’s family, and planned a new capital at Quito, to be peopled by moving everyone who lived near Cusco. Then messengers came from the coast with news of bearded strangers. The envoy he sent to look at them reported that they were ordinary men, who took what they liked and led Indians in ropes to carry their loads. Atahualpa went to the hot baths near Cajamarca to keep a feast, and waited for them there."
+    facts:
+      - [Shrine of Catequil, "Destroyed, 1532, by Betanzos’s account"]
+      - [Spaniards arrive, "15 November 1532"]
+    markers:
+      - kind: event
+        side: at
+        name: Zaña
+        date: about 1531–1532
+        text: Atahualpa came down here to punish the people of the coast.
+        lonlat: [-79.58, -6.92]
+        lp: l
+      - kind: event
+        side: at
+        name: Huamachuco
+        date: about 1532
+        text: Atahualpa stayed here for months, and here he heard of the victory near Cusco.
+        lonlat: [-78.05, -7.81]
+        lp: r
+      - kind: taken
+        side: at
+        name: Shrine of Catequil (approximate)
+        date: about 1532
+        text: Atahualpa killed the priest and had the shrine destroyed after a bad answer.
+        lonlat: [-78.16, -8.03]
+        lp: b
+      - kind: capital
+        side: at
+        name: Cajamarca
+        date: November 1532
+        text: Atahualpa was resting here on his way south when the Spaniards arrived.
+        lonlat: [-78.513, -7.164]
+        lp: r
+    arrows:
+      - side: at
+        label: Atahualpa
+        phase: 1
+        via: [[-79.02, -2.95], [-79.4, -4.0], [-79.35, -5.3], [-78.95, -6.4]]
+      - side: at
+        phase: 2
+        via: [[-79.0, -6.5], [-79.3, -6.75], [-79.55, -6.9]]
+      - side: at
+        phase: 3
+        via: [[-79.4, -7.1], [-78.9, -7.25], [-78.4, -7.3], [-78.1, -7.75]]
   - title: The march on Cusco and the battle of Quipaipan
     date: 1531–1532
     when: "1532"
