@@ -2,7 +2,7 @@ id: lazic-war
 name: Lazic War
 start: "540"
 end: "562"
-tier: C
+tier: B
 summary: The twenty-year war between the Eastern Roman and Sasanian empires that followed the end of the Eternal Peace. In 540, while Justinian’s armies were in Italy, Khosrow I invaded Syria, burned Beroea (Aleppo), sacked Antioch and deported its people to a new city near Ctesiphon, and extorted ransoms from the cities of Syria and Mesopotamia. The next year the Lazi of the eastern Black Sea coast called in the Persians, who took the Roman fortress of Petra, and Lazica became the main field of war. Khosrow besieged Edessa in 544 without success, and truces from 545 ended the fighting in Mesopotamia, while the war in Lazica went on until the Romans gained the upper hand there in the 550s. By the Fifty-Year Peace of 562 Persia left Lazica, Rome agreed to pay 30,000 gold coins a year, and the two powers set rules for trade and the frontier at Dara.
 countries: [sy, tr, iq, ge]
 sides:
@@ -28,3 +28,163 @@ sources:
   - title: Siege of Petra (541) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Siege_of_Petra_(541)
   - title: "Geoffrey Greatrex and Samuel N. C. Lieu, The Roman Eastern Frontier and the Persian Wars, Part II: AD 363–630 (Routledge, 2002)"
+  - title: Siege of Edessa (544) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Edessa_(544)
+  - title: "Procopius, History of the Wars, books I–II, tr. H. B. Dewing (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/16764
+steps:
+  - title: Khosrow in Syria
+    date: 540 CE
+    when: "540"
+    borders: "540"
+    countries: [sy, tr, iq]
+    body:
+      - "Justinian’s best troops were in Italy, and envoys of the Goths had urged Khosrow to strike before the emperor grew too strong. In the spring of 540 the king marched up the Euphrates and burned Sura. After that most cities offered him silver to stay away. Beroea could not pay all that he asked, and he burned much of it."
+      - "Antioch was the greatest Roman city in the East. The soldiers who had come to help left by a gate when the Persians climbed the wall, and young men of the city fought on in the streets, most of them with only stones. Khosrow plundered the city, burned it and led its people away to Persia. He settled them near Ctesiphon in a new town with baths and a racecourse, under his own protection."
+    facts:
+      - [Taken, "Sura, Beroea and Antioch, 540"]
+      - [People of Antioch, "deported to a new city near Ctesiphon"]
+    markers:
+      - kind: taken
+        side: sas
+        name: Sura
+        date: "540"
+        text: The first Roman town on the Euphrates to be taken and burned.
+        lonlat: [38.75, 35.9]
+        lp: b
+      - kind: taken
+        side: sas
+        name: Beroea
+        date: "540"
+        text: The city, now Aleppo, paid what silver it could and was burned.
+        lonlat: [37.16, 36.2]
+        lp: t
+      - kind: taken
+        side: sas
+        name: Antioch
+        date: June 540
+        text: Khosrow stormed the city, burned it and took its people to Persia.
+        lonlat: [36.16, 36.2]
+        lp: l
+      - kind: event
+        side: sas
+        name: Ctesiphon
+        date: from 540
+        text: The people of Antioch were given a new town close to the Persian capital.
+        lonlat: [44.58, 33.09]
+    arrows:
+      - side: sas
+        label: Khosrow
+        via: [[44.5, 33.2], [43.0, 33.6], [41.6, 34.3], [40.2, 35.2], [38.85, 35.85], [38.0, 36.3], [37.2, 36.25], [36.25, 36.22]]
+  - title: Petra, Nisibis and the Euphrates
+    date: 541–542
+    when: "541-06"
+    borders: "541"
+    countries: [ge, tr, sy, iq]
+    commanders: [belisarius]
+    body:
+      - "The Lazi on the Black Sea were allies of Rome. A Roman officer, John Tzibus, had made himself sole trader in salt and grain at the port of Petra, and they called in the Persians to be rid of him. In 541 Khosrow marched through the forests of Iberia. Petra gave in after its commander was killed and a tower was undermined."
+      - "Meanwhile Belisarius crossed the frontier from Dara. Near Nisibis a sortie routed the officer Peter, who had camped too close to the walls, and Belisarius drove the Persians back into the city. He left Nisibis alone and took the fort of Sisauranon by hunger. Its Christian townspeople went free and its 800 Persian horsemen were later sent to fight in Italy. Then a fever put a third of the army on the sick list, and he went home, blamed by some for not doing more."
+      - "In 542 Khosrow came up the Euphrates again. Belisarius camped at Europus and received the king’s envoy as if he were out hunting, with 6,000 of his tallest men around him. Khosrow went home across the river, perhaps for fear of the plague, which had reached the East. On the way he took Callinicum, whose wall was half pulled down for repairs, and led off its people and the farmers who had fled there."
+    facts:
+      - [Petra taken by the Persians, "541"]
+      - [Sisauranon taken by the Romans, "541"]
+      - [Garrison of Sisauranon, "800 horsemen (Procopius)"]
+    markers:
+      - kind: taken
+        side: sas
+        name: Petra
+        date: "541"
+        text: The Roman port in Lazica gave in to Khosrow. This Petra lies in Georgia.
+        lonlat: [41.75, 41.77]
+        lp: t
+      - kind: battle
+        side: byz
+        name: Nisibis
+        date: "541"
+        text: Belisarius beat a sortie but did not try to take the city.
+        lonlat: [41.22, 37.07]
+        lp: l
+      - kind: taken
+        side: byz
+        name: Sisauranon
+        date: "541"
+        text: The fort gave in for lack of food, and its walls were pulled down.
+        lonlat: [41.55, 37.2]
+        lp: r
+      - kind: event
+        side: byz
+        name: Europus
+        date: "542"
+        text: Belisarius met Khosrow’s envoy here on the bank of the Euphrates.
+        lonlat: [38.02, 36.83]
+        lp: t
+      - kind: taken
+        side: sas
+        name: Callinicum
+        date: "542"
+        text: The people of the city and the farmers around it were carried off.
+        lonlat: [39.05, 35.95]
+        lp: b
+    arrows:
+      - side: sas
+        label: Khosrow, 541
+        phase: 1
+        via: [[45.2, 41.2], [44.2, 41.85], [43.3, 42.1], [42.4, 42.1], [41.85, 41.85]]
+      - side: byz
+        label: Belisarius, 541
+        phase: 1
+        via: [[40.95, 37.18], [41.2, 37.12], [41.5, 37.2]]
+      - side: sas
+        label: Khosrow, 542
+        phase: 2
+        via: [[43.0, 33.6], [41.4, 34.4], [40.0, 35.2], [38.9, 35.75], [38.15, 36.3], [38.1, 36.75]]
+  - title: Edessa and the long war in Lazica
+    date: 543–562
+    when: "543"
+    borders: "557"
+    countries: [tr, ge]
+    body:
+      - "In 544 Khosrow besieged Edessa and raised a great mound of earth and timber against its wall. The defenders dug a tunnel under it and set it on fire. On the last day women, children and old people carried stones up to the soldiers. The king took 500 pounds of gold and left. A truce in 545, for which Justinian paid 2,000 pounds of gold, ended the fighting in Mesopotamia but not in Lazica."
+      - "The Lazi liked Persian rule even less than Roman, and in 548 their king Gubazes asked Justinian to take them back. The Romans failed once before Petra, and the old general Bessas took it in 551 and pulled down its walls. In 555 Roman officers whom Gubazes had accused of bad leadership murdered him. The Lazi stopped fighting until Justinian had the killers tried and executed and gave them the king’s brother as their new king. A Persian attack on the port of Phasis failed in 556, and the next year both sides laid down their arms."
+    facts:
+      - [Siege of Edessa, "544; the Persians left for 500 pounds of gold"]
+      - [Petra taken by the Romans, "551"]
+      - [Armistice, "557"]
+    markers:
+      - kind: siege
+        side: byz
+        name: Edessa
+        date: "544"
+        text: The city burned Khosrow’s siege mound and held out.
+        lonlat: [38.79, 37.15]
+      - kind: taken
+        side: byz
+        name: Petra
+        date: "551"
+        text: Bessas stormed the fortress after a long siege and razed it.
+        lonlat: [41.75, 41.77]
+        lp: b
+      - kind: siege
+        side: byz
+        name: Phasis
+        date: "556"
+        text: The Persians were driven back from the port at the mouth of the river.
+        lonlat: [41.67, 42.15]
+        lp: t
+    arrows:
+      - side: byz
+        label: Romans
+        via: [[39.75, 41.02], [40.6, 41.1], [41.35, 41.45], [41.7, 41.72]]
+outcome:
+  title: Fifty years of peace, bought by the year
+  body:
+    - "The peace of 562 was made near Dara for fifty years. The Persians left Lazica, which gave Rome the coast of the Black Sea and kept Persia away from it. Rome promised 30,000 gold coins a year, which also paid for guarding the passes of the Caucasus. The Lazi, who had changed sides twice, were ruled by a king of their own under Rome."
+    - "The war had cost the towns of Syria and Mesopotamia most. Sura, Beroea and Antioch were burned, and the people of Antioch and Callinicum were taken away to Persia. No count of the dead has come down, and the plague that struck both empires in 541–542 hides what the war alone did."
+    - "The fifty years lasted ten. The two empires were at war again in 572."
+  facts:
+    - [Result, "Persia left Lazica; Fifty-Year Peace of 562"]
+    - [Persia lost, "Lazica"]
+    - [Money, "30,000 gold coins a year from Rome to Persia; 2,000 pounds of gold for the truce of 545"]
+    - [Deported, "The people of Antioch, 540, and Callinicum, 542"]
+    - [Treaties, "Truce of 545, armistice of 557, peace of 562"]

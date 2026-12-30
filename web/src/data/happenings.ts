@@ -35,11 +35,13 @@ export interface Battlefield {
 
 const reachOf = ([[x0, y0], [x1, y1]]: Field['box']) => Math.hypot(x1 - x0, y1 - y0) / 2;
 
-/** Let the camera close to the ground of a happening, if it has one. Returns whether it has. */
-export async function openField(release: string, set: VectorSet | undefined, id: string): Promise<boolean> {
-  const ground = set && (await loadFile<FieldIndex>(dataUrl(release, set.index)))[id];
+/** Let the camera close to the ground of a happening, if one of the sets has it. Returns that set, or null. */
+export async function openField(release: string, sets: readonly VectorSet[], id: string): Promise<VectorSet | null> {
+  const indexes = await Promise.all(sets.map((set) => loadFile<FieldIndex>(dataUrl(release, set.index))));
+  const at = indexes.findIndex((index) => id in index);
+  const ground = indexes[at]?.[id];
   setOpenGround(ground ? { lon: ground.center[0], lat: ground.center[1], reach: reachOf(ground.box) } : null);
-  return ground !== undefined;
+  return sets[at] ?? null;
 }
 
 export async function loadField(release: string, set: VectorSet, id: string): Promise<Battlefield> {

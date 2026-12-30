@@ -2,7 +2,7 @@ id: texas-indian-wars
 name: Texas–Indian wars
 start: "1836"
 end: "1875-06-02"
-tier: C
+tier: B
 summary: "The wars between Texas, as a republic, a state of the United States and a Confederate state, and the Comanche, the Kiowa and other Native nations of Texas, from Texan independence to the surrender of the last free Comanche band in 1875. In May 1836 Comanche, Kiowa and allied fighters attacked Fort Parker and carried off five captives, among them the nine-year-old Cynthia Ann Parker. Sam Houston sought treaties, but his successor Mirabeau Lamar (1838–1841) made war: in July 1839 Texan forces drove the Cherokee and their allies out of East Texas, killing their leader Duwali (Chief Bowl) at the Neches. On 19 March 1840, at a peace council in the Council House at San Antonio, Texan officials tried to hold the Comanche delegation of the Penateka leader Muguara hostage for the return of captives; 35 Comanche, among them 12 leaders, and 7 Texans were killed, and the Comanche killed 13 of the captives they held in reply. In August Buffalo Hump (Potsanaquahip) led several hundred Comanche and Kiowa to the coast, sacking Victoria and burning Linnville, and on the way back Texan militia and Rangers attacked them at Plum Creek on 12 August; in October John Henry Moore’s volunteers destroyed a Comanche village on the upper Colorado River. Houston returned to treaty-making in 1843–1844. After annexation (1845) the United States built lines of forts and in 1854 a reservation on the Brazos, whose Caddo, Anadarko and Tonkawa scouts fought beside the Rangers at Antelope Hills in 1858, where the Comanche leader Iron Jacket was killed, but in 1859 attacks by Texan vigilantes forced the reservation peoples into Indian Territory. At Pease River in December 1860 Rangers attacked a Comanche camp and recaptured Cynthia Ann Parker, the mother of Quanah. During the Civil War Comanche and Kiowa raids, such as the Elm Creek raid of October 1864, pushed the line of settlement back by more than 160 km, and Kickapoo migrating to Mexico defeated Confederate Texans at Dove Creek in January 1865. After the war the Kiowa leaders Satanta, Satank and Big Tree attacked a wagon train on Salt Creek Prairie in May 1871, and Ranald Mackenzie’s cavalry began campaigning on the Llano Estacado; the Red River War of 1874–1875 ended with Quanah Parker’s Quahadi Comanche surrendering at Fort Sill on 2 June 1875."
 countries: [us]
 sides:
@@ -10,14 +10,20 @@ sides:
     name: Republic of Texas, then the State of Texas, the Confederacy and the United States (Texas Rangers, militia and US Army)
     polities: [texas, united-states, confederate-states]
     ink: navy
+    moves: Texan and US moves
+    success: Texan and US success
   - id: com
     name: Comanche and Kiowa (Muguara, Buffalo Hump, Iron Jacket, Satanta, Quanah Parker)
     polities: [comanche, kiowa]
     ink: orange
+    moves: Comanche and Kiowa moves
+    success: Comanche and Kiowa success
   - id: che
     name: Cherokee and allied peoples of East Texas (Duwali), 1839
     polities: [cherokee]
     ink: green
+    moves: Cherokee moves
+    success: Cherokee success
 notes:
   - The Lipan Apache and the Tonkawa often fought beside the Texans against the Comanche, and Caddo, Wichita, Kickapoo and Lipan bands fought on both sides at different times. The Comanche raids into Mexico are told in the Comanche–Mexico Wars, and the last campaign in the Red River War.
   - "Texan accounts call the deaths at Fort Parker a massacre and the Council House killings a fight; this entry calls the first an attack and the second the Council House Fight, the name the Handbook of Texas uses, and gives the numbers for both."
@@ -36,3 +42,177 @@ sources:
     url: https://en.wikipedia.org/wiki/Great_Raid_of_1840
   - title: Battle of the Neches (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_the_Neches
+  - title: Fort Parker massacre (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Fort_Parker_massacre
+  - title: Battle of Little Robe Creek (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Little_Robe_Creek
+  - title: Battle of Pease River (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Pease_River
+  - title: Warren Wagon Train raid (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Warren_Wagon_Train_raid
+  - title: Battle of Palo Duro Canyon (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Palo_Duro_Canyon
+steps:
+  - title: The republic’s wars
+    date: "1836 – 1844"
+    when: "1840-08-12"
+    borders: "1840-08-12"
+    countries: [us]
+    body:
+      - "In May 1836 Comanche, Kiowa, Caddo and Wichita fighters took Fort Parker and carried off five people. President Lamar later chose war. In July 1839 some 500 Texans attacked the Cherokee and their allies on the Neches. Houston had promised them their land in a treaty of 1836, but the Texan legislature never ratified it. Over a hundred of them were killed by Texan estimates, among them the old leader Duwali. The rest fled to Indian Territory and Mexico."
+      - "In March 1840 the killing of a Comanche delegation in the Council House at San Antonio ended the talks. In August Buffalo Hump led more than 400 fighters, with their families, to the Gulf. They raided Victoria, burned the port of Linnville and turned home with well over a thousand horses. Texans and Tonkawa scouts struck them at Plum Creek on 12 August. Houston, president again, made peace with some Comanche leaders in 1844."
+    facts:
+      - [Council House, "35 Comanche and 7 Texans killed, 19 March 1840"]
+      - [Horses taken in the Great Raid, "1,500 to 3,000"]
+    markers:
+      - kind: taken
+        side: com
+        name: Fort Parker
+        date: "19 May 1836"
+        text: "Five settlers were killed and five carried off, among them Cynthia Ann Parker."
+        lonlat: [-96.548, 31.564]
+        lp: t
+      - kind: battle
+        side: tx
+        name: Neches
+        date: "15–16 July 1839"
+        text: Texans drove the Cherokee and their allies out of East Texas and killed Duwali.
+        lonlat: [-95.65, 32.45]
+        lp: r
+      - kind: event
+        side: tx
+        name: San Antonio
+        date: "19 March 1840"
+        text: A Comanche peace delegation was killed or seized in the Council House.
+        lonlat: [-98.495, 29.425]
+        lp: l
+      - kind: taken
+        side: com
+        name: Linnville
+        date: "8 August 1840"
+        text: The townspeople watched from boats while the port was looted and burned.
+        lonlat: [-96.639, 28.668]
+        lp: r
+      - kind: battle
+        side: tx
+        name: Plum Creek
+        date: "12 August 1840"
+        text: Texans caught the raiders on their way home. Most of the Comanche got away with many horses.
+        lonlat: [-97.668, 29.884]
+        lp: t
+    arrows:
+      - side: tx
+        label: Attack on the Cherokee
+        phase: 1
+        via: [[-95.3, 31.75], [-95.45, 32.05], [-95.6, 32.35]]
+      - side: com
+        label: Buffalo Hump
+        phase: 2
+        via: [[-99.2, 30.9], [-98.4, 30.2], [-97.6, 29.4], [-97, 28.85], [-96.68, 28.7]]
+  - title: Rangers across the Red River
+    date: "1854 – 1860"
+    when: "1858-05-12"
+    borders: "1858-05-12"
+    countries: [us]
+    view: {center: [-99.4, 34.45], size: [480, 420]}
+    body:
+      - "In the 1850s the state set aside land on the Brazos for Caddo, Anadarko, Waco, Tonkawa and others. Over a hundred of their men rode with John S. Ford’s hundred Rangers in May 1858. Led by Placido of the Tonkawa, they helped him attack Comanche camps on Little Robe Creek, in Indian Territory, where Texas had no right to send troops. Iron Jacket was killed there."
+      - "That did not protect the reservation peoples. Settlers attacked them, and in August 1859 the agent Robert Neighbors led them out of Texas. He was murdered when he came back. In December 1860 Rangers and soldiers attacked a camp on the Pease River. The victors claimed a battle, but Quanah later said that the dead were mostly women and children. Cynthia Ann Parker was taken from her Comanche family there."
+    facts:
+      - [Ford’s force, "About 100 Rangers and more than 110 Native allies"]
+      - [Brazos reservation closed, "August 1859"]
+    markers:
+      - kind: battle
+        side: tx
+        name: Little Robe Creek
+        date: "12 May 1858"
+        text: Rangers and their Native allies attacked Comanche camps near the Antelope Hills.
+        lonlat: [-99.908, 35.973]
+        lp: t
+      - kind: event
+        name: Brazos reservation
+        date: "1854 – 1859"
+        text: "Home of the Caddo, Tonkawa and other allies of Texas until settlers drove them out."
+        lonlat: [-98.74, 33.12]
+        lp: b
+      - kind: battle
+        side: tx
+        name: Pease River
+        date: "December 1860"
+        text: "Rangers attacked a Comanche camp and took Cynthia Ann Parker, who had lived with the Comanche for 24 years."
+        lonlat: [-99.595, 34.07]
+        lp: l
+    arrows:
+      - side: tx
+        label: Ford
+        phase: 1
+        via: [[-98.8, 33.2], [-99.3, 34], [-99.75, 35], [-99.9, 35.85]]
+  - title: From Elm Creek to Fort Sill
+    date: "1864 – 1875"
+    when: "1874-09-28"
+    borders: "1874-09-28"
+    countries: [us]
+    view: {center: [-100.1, 34.45], size: [560, 420]}
+    body:
+      - "During the Civil War the frontier was thinly guarded. In October 1864 several hundred Comanche and Kiowa struck the farms on Elm Creek, and the line of settlement fell back. In May 1871 Kiowa led by Satanta, Satank and Big Tree killed seven teamsters on Salt Creek Prairie. Satank was shot trying to escape, and a Texas court tried Satanta and Big Tree for murder."
+      - "The army now went after the camps themselves. Ranald Mackenzie took over 120 women and children on McClellan Creek in September 1872 to force their families in. Buffalo hunters were killing the herds the Comanche lived on, and an attack on the hunters at Adobe Walls failed in June 1874. On 28 September Mackenzie burned the camps in Palo Duro Canyon and had most of the captured horses shot. Few people died, but they faced winter without food or horses."
+    facts:
+      - [Horses taken at Palo Duro, "1,500 to 2,000, most of them shot"]
+      - [Last surrender, "Quanah’s band at Fort Sill, 2 June 1875"]
+    markers:
+      - kind: battle
+        side: com
+        name: Elm Creek
+        date: "October 1864"
+        text: Several hundred Comanche and Kiowa raided the farms along this creek.
+        lonlat: [-98.85, 33.13]
+        lp: l
+      - kind: battle
+        side: com
+        name: Salt Creek Prairie
+        date: "18 May 1871"
+        text: Kiowa attacked a wagon train here. General Sherman had passed the same way a short time before.
+        lonlat: [-98.48, 33.21]
+        lp: r
+      - kind: held
+        side: tx
+        name: Adobe Walls
+        date: "27 June 1874"
+        text: "Buffalo hunters held off Comanche, Kiowa and Cheyenne fighters led by Quanah and Isatai."
+        lonlat: [-101.162, 35.894]
+        lp: t
+      - kind: battle
+        side: tx
+        name: Palo Duro Canyon
+        date: "28 September 1874"
+        text: Mackenzie’s cavalry burned the camps and killed the horses.
+        lonlat: [-101.606, 34.878]
+        lp: l
+      - kind: event
+        side: tx
+        name: Fort Sill
+        date: "2 June 1875"
+        text: Quanah and his people came in to the reservation.
+        lonlat: [-98.4, 34.667]
+        lp: r
+    arrows:
+      - side: tx
+        label: Mackenzie
+        phase: 1
+        via: [[-100.9, 33.55], [-101.3, 34], [-101.55, 34.45], [-101.6, 34.78]]
+      - side: com
+        label: Quanah’s band
+        phase: 2
+        via: [[-101.8, 33.6], [-100.8, 34], [-99.6, 34.45], [-98.55, 34.65]]
+outcome:
+  title: "The Comanche confined, Texas opened"
+  countries: [us]
+  land: false  # the Native nations own no land on the map; the land Texas and the United States took from Mexico belongs to other wars
+  body:
+    - "Texas and the United States won. By 1875 the Comanche and Kiowa had lost all their land in Texas and were confined to a reservation around Fort Sill. The Cherokee, Caddo, Tonkawa and most other nations had already been driven out, including those who had fought for Texas."
+    - "The end came less from battles than from the loss of horses, winter stores and buffalo, and from disease. Quanah became a leader on the reservation and a cattleman. Cynthia Ann Parker never settled among her Texan relatives. She stopped eating after her daughter died, and she did not see Quanah again."
+  facts:
+    - [Result, "Texan and US victory"]
+    - [Comanche and Kiowa lost, "All their land in Texas"]
+    - [Cherokee lost, "Their land in East Texas, 1839"]
+    - [Killed, "No total in the sources read"]
