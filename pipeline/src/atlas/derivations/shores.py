@@ -141,6 +141,8 @@ class River(Strict):
     lines: list[Annotated[list[Point], Field(min_length=2)]] | None = None
     openstreetmap: list[Text] | None = None
     natural_earth: Text | None = None
+    # Only the part of the course inside this, since the rest of it had other years.
+    area: Ring | None = None
     periods: Annotated[list[tuple[Year, Year]], Field(min_length=1)]
 
     @model_validator(mode="after")
@@ -218,16 +220,14 @@ def replaced(water: dict, boxes: list[Box]) -> list[dict]:
 
 
 def cut_rivers(water: dict, boxes: list[Box]) -> list[dict]:
-    """The rivers without a date that cross the edge of a box, which now show only outside it. Adds those parts to `water` as rivers of their
-    own, marked `cut`, and returns the whole ones, whose lines the trade routes follow."""
+    """The rivers without a date that cross the edge of a box, which now show only outside it, and all that lie within one. Adds the parts
+    outside to `water` as rivers of their own, marked `cut`, and returns the whole ones, whose lines the trade routes follow."""
     scale, start = np.array(water["scale"]), np.array(water["translate"])
     inside, whole_ones = shapely.union_all([shapely.box(*box) for box in boxes]), []
     for river in list(water["rivers"]) if boxes else ():
-        if "w" in river:
-            continue
         lines = [shapely.linestrings(np.cumsum(np.array(water["arcs"][a if a >= 0 else ~a], float), axis=0) * scale + start) for a in _numbers(river["arcs"])]
         crossed = [line.intersects(inside) for line in lines]
-        if not any(crossed):
+        if not any(crossed) or "w" in river and not all(line.within(inside) for line in lines):
             continue
         kept = [[a] for a, over in zip(_numbers(river["arcs"]), crossed) if not over]
         for line, over in zip(lines, crossed):
@@ -284,6 +284,8 @@ def _read_today(region: Region, data: Path) -> str:
             elif line.get("waterway") == "river" and kind == "LineString":
                 for key in {line.get("name"), line.get("name:en")} & rivers.keys():
                     rivers[key].append(feature.shape)
+    if missing := [name for name, lines in rivers.items() if not lines]:
+        raise ValueError(f"OpenStreetMap has no river named {', '.join(missing)} in the box of {region.id}")
     path = _today_file(region, data)
     path.parent.mkdir(parents=True, exist_ok=True)
     made = path.with_suffix(f".{os.getpid()}.part")
@@ -330,7 +332,8 @@ def arm(name: str) -> list[tuple[float, float]]:
             if river.lines is not None:
                 return [tuple(point) for point in rounded(np.array(river.lines[0], float), closed=False, times=3).tolist()]
             drawn = json.loads(_today_file(region, data_dir()).read_text())["rivers"]
-            return list(max((part for key in river.openstreetmap or () for part in shapely.get_parts(shapely.from_wkt(drawn[key]))), key=shapely.length).coords)
+            lines = [shapely.get_coordinates(part) for key in river.openstreetmap or () for part in shapely.get_parts(shapely.from_wkt(drawn[key]))]
+            return [tuple(point) for point in max(within(lines, river.area) if river.area else lines, key=lambda line: shapely.length(shapely.linestrings(line))).tolist()]
     raise ValueError(f"content/shores has no river named {name}")
 
 
@@ -616,9 +619,17 @@ def rivers(shores: Shores, years: list[int], borders: Path, early: dict[tuple[in
             lines = [shapely.get_coordinates(part) for name in river.openstreetmap for part in shapely.get_parts(shores.arms[name])]
         else:
             lines = natural_earth(borders, river.natural_earth)
+        if river.area is not None:
+            lines = within(lines, river.area)
         for first, last in river.periods:
             out += [[river.name, *row] for row in on_land(lines, first, last, lands, shores.grid)]
     return out
+
+
+def within(lines: list[np.ndarray], area: Ring) -> list[np.ndarray]:
+    """The parts of lines inside an area, joined where they meet."""
+    parts = shapely.intersection(shapely.multilinestrings([shapely.linestrings(line) for line in lines]), shapely.Polygon(area))
+    return [shapely.get_coordinates(part) for part in shapely.get_parts(shapely.line_merge(parts)) if part.length > 0]
 
 
 Lands = dict[tuple[int, int], np.ndarray]
