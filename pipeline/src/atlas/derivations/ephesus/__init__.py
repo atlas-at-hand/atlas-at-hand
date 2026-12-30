@@ -36,7 +36,7 @@ NAMES = [{"name": "Çukuriçi Höyük", "until": -2745}, {"name": "Perhaps Apasa
 FARMS = (((-420, -200, 260, 615), 260, (11, 20)), ((1450, 1700, 1850, 1960), 70, (8, 13)))
 
 # Kuşadası and its hills, where the towns of the geography are the only old houses.
-KUSADASI = shapely.box(-place.HALF, -place.HALF, -3000, -5000)
+KUSADASI = shapely.box(-2 * place.HALF, -2 * place.HALF, -3000, -5000)
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, "
