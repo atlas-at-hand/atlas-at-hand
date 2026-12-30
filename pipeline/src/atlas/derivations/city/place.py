@@ -666,6 +666,24 @@ OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
 # south, on the rest. The story begins with the village on the mound of Toumba.
 THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 
+# On the Ouse just below the Guildhall, so that the fortress, the colonia over the river, the walls, the castles, the Rowntree works in the
+# north and Terry's in the south lie on the finer ground in the middle, and Fulford, Heslington, Marston Moor 12 km to the west and Stamford
+# Bridge 11 km to the east on the rest. The rivers lie at about 5 m, the city on a low ridge of a moraine at 10 to 20 m, and the edge of
+# the Wolds in the east rises to about 50 m.
+YORK = City("york", 53.9590, -1.0830, base=12.0)
+
+# Between Shitennō-ji and Dōtonbori, so that the castle, Naniwa's palaces and the merchants' city lie on the finer ground around `fine`, and
+# the tombs of Mozu 10 to 12 km to the south, the harbour islands as far as Yumeshima in the west, the new channels of the Yodo and the Yamato and
+# the plain of Kawachi, once a bay, on the rest. The exhibition ground of 1970 in Suita, 17 km north, does not fit with the tombs. Its story
+# begins when the sea reached the foot of Mount Ikoma.
+OSAKA = City("osaka", 34.6550, 135.5000, first=-3999, fine=(900.0, 2800.0))
+
+# South-east of Fourvière on the Saône, so that the Roman hill, the sanctuary on the Croix-Rousse, the Presqu'île down to the confluence of
+# today, Vaise and the Part-Dieu lie on the finer ground in the middle, and Villeurbanne, Vénissieux, the quarries of the Monts d'Or and the
+# aqueducts at Chaponost and Beaunant on the rest. The rivers run about 162 m up and the hills reach 600 m. The story begins with the
+# traders of Vaise in the 6th century BCE.
+LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
@@ -680,6 +698,15 @@ JERICHO = City("jericho", 31.8620, 35.4480, first=-9999, low=-450.0, base=-250.0
 # North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
 # and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
 DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)
+# Between the ruins of Volubilis and Moulay Idriss Zerhoun on its two hills 3 km to the south-east, nearer to the ruins, so that both lie on
+# the finer ground, and the Zerhoun mountains with their villages in the north and east, and the plain with the sites of the Roman camps
+# towards Meknes in the south on the rest. The town lies some 370 to 420 m up, the plain below at 250 to 350 and the mountain reaches 1,100 m.
+# The story begins with the first town of the 3rd century BCE.
+VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
+
+# North-west of the ruins, so that El Tajín with its two streams lies on the finer ground, and Papantla 7 km to the east and the oil town of
+# Poza Rica 12 km to the north-west on the rest. The low hills between the rivers reach about 300 m.
+EL_TAJIN = City("el_tajin", 20.4540, -97.3860, first=-99, base=120.0)
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 

@@ -66,6 +66,12 @@ sources:
     url: https://www.treccani.it/enciclopedia/carlo-filangieri_(Dizionario-Biografico)/
   - title: Fort Marghera and the fighting of 1848–1849 (City of Venice)
     url: https://www.comune.venezia.it/it/content/commemorazione-dei-caduti-18481849
+  - title: "Autobiography of Giuseppe Garibaldi, volume 1, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi04garigoog
+  - title: "Autobiography of Giuseppe Garibaldi, volume 2, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi00garigoog
+  - title: "George Macaulay Trevelyan, Garibaldi’s Defence of the Roman Republic (1907, Internet Archive)"
+    url: https://archive.org/details/garibaldisdefenc00trevuoft
 steps:
   - title: The Five Days of Milan
     date: 18 March – 30 April 1848
@@ -137,7 +143,7 @@ steps:
     countries: [it, at]
     body:
       - In April and May an Austrian relief army under Laval Nugent marched from the Isonzo through Friuli and Venetia, retaking the towns that had risen, and joined Radetzky at Verona. Radetzky then swung south around the Piedmontese flank. On 29 May Tuscan and Neapolitan volunteers, many of them students, held him for a day at Curtatone and Montanara. On 30 May the Piedmontese beat him at Goito, and the same day the fortress of Peschiera surrendered to them; Lombardy, the duchies and later Venice voted to join Sardinia. But the King of the Two Sicilies, after crushing a rising in Naples on 15 May, recalled his army, and on 10 June Radetzky took Vicenza from Papal troops.
-      - In July Radetzky, now reinforced, attacked the Piedmontese line, which stretched for about 70 km along the Mincio. Around the hills of Custoza, south-west of Verona, he defeated Charles Albert’s main army on 24–25 July, and it fell back in disorder to Milan. Charles Albert agreed to give up the city on 4 August; crowds who felt betrayed fired on his residence, and he left under escort in the night. The armistice signed by General Carlo Canera di Salasco on 9 August returned Lombardy to Austria. Giuseppe Garibaldi, back from exile in South America, fought on with about a thousand volunteers near Lake Maggiore, winning a skirmish at Luino on 15 August, before escaping to Switzerland.
+      - "In July Radetzky, now reinforced, attacked the Piedmontese line, which stretched for about 70 km along the Mincio. Around the hills of Custoza, south-west of Verona, he defeated Charles Albert’s main army on 24–25 July, and it fell back in disorder to Milan. Charles Albert agreed to give up the city on 4 August; crowds who felt betrayed fired on his residence, and he left under escort in the night. The armistice signed by General Carlo Canera di Salasco on 9 August returned Lombardy to Austria."
     facts:
       - [Battle of Goito, "30 May 1848, Sardinian victory"]
       - [Battle of Custoza, "24–25 July 1848, Austrian victory"]
@@ -208,6 +214,54 @@ steps:
         side: sa
         label: Voted to join Sardinia, May–June 1848; held until August (approximate)
         atoms: [IT-MI, IT-MB, IT-LO, IT-CO, IT-LC, IT-VA, IT-BG, IT-BS, IT-CR, IT-SO, IT-PC, IT-PR, IT-MO, IT-RE]
+  - title: Garibaldi’s war on the lakes
+    date: August 1848
+    when: "1848-08-15"
+    borders: "1848-08-15"
+    countries: [it, at, ch]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "Giuseppe Garibaldi had come home from South America in June and offered his sword to Charles Albert, who received him coldly. Milan gave him volunteers. He had led them as far as Bergamo when the king gave up the war. He had a proclamation printed that rejected the armistice, and went on fighting without the king."
+      - "He had about a thousand men, and fewer each day. At Arona he took two steamers and sailed up Lake Maggiore. On 15 August he beat an Austrian detachment at Luino, and at Varese people came out to cheer him. Then several thousand Austrians closed in from all sides, and the villages were afraid to help. After a fight at Morazzone on the 26th he slipped through the lines at night with a few dozen men, dressed as a farmer, and crossed into Switzerland."
+      - "He was ill with fever and had won nothing. In his memoirs he says that he now saw for the first time that the peasants did not care about the national cause. He blamed the priests, and also the landlords, whom the peasants had their own reasons to dislike."
+    facts:
+      - [Volunteers, "about 1,000 at the start, about 30 at the end"]
+      - [Luino, "15 August 1848"]
+      - [Over the border, "27 August 1848"]
+    markers:
+      - kind: event
+        side: rev
+        name: Arona
+        date: 14 August 1848
+        text: Garibaldi seized two lake steamers.
+        lonlat: [8.56, 45.76]
+        lp: l
+      - kind: battle
+        side: rev
+        name: Luino
+        date: 15 August 1848
+        text: The volunteers drove off an Austrian detachment around an inn by the lake.
+        lonlat: [8.745, 46.0]
+        lp: l
+      - kind: battle
+        side: at
+        name: Morazzone
+        date: 26 August 1848
+        text: Shelled in the village at evening, Garibaldi’s last men broke out in the dark.
+        lonlat: [8.83, 45.76]
+        lp: r
+    arrows:
+      - side: rev
+        label: Garibaldi
+        phase: 1
+        via: [[9.67, 45.69], [9.27, 45.58], [9.08, 45.80], [8.85, 45.75], [8.62, 45.73], [8.57, 45.76]]
+      - side: rev
+        phase: 2
+        via: [[8.58, 45.78], [8.62, 45.90], [8.72, 45.99]]
+      - side: rev
+        label: To Switzerland
+        phase: 3
+        via: [[8.75, 45.99], [8.83, 45.82], [8.83, 45.76], [8.78, 45.86], [8.85, 45.96], [8.87, 46.0]]
   - title: Novara
     date: March – August 1849
     when: "1849-03-20"
@@ -266,13 +320,15 @@ steps:
         phase: 2
         via: [[8.45, 45.32], [8.55, 45.4], [8.62, 45.43]]
   - title: The Roman Republic
-    date: November 1848 – August 1849
+    date: November 1848 – July 1849
     when: "1848-11-15"
     borders: "1849-07-03"
-    countries: [it, fr, sm, at]
+    countries: [it, fr, at]
+    commanders: [giuseppe-garibaldi]
     body:
       - In Rome the Pope’s chief minister, Pellegrino Rossi, was stabbed to death on 15 November 1848, and Pius IX fled in disguise to the Neapolitan fortress of Gaeta. An elected assembly proclaimed the Roman Republic on 9 February 1849, and Giuseppe Mazzini led it in a triumvirate with Carlo Armellini and Aurelio Saffi. In Tuscany the Grand Duke Leopold II also fled, and a democratic government held Florence until April. The Pope appealed to the Catholic powers. France, whose president, Louis Napoleon Bonaparte, wanted Catholic support at home and to keep Austria out of central Italy, sent an army under General Charles Oudinot, which landed at Civitavecchia on 24 April.
-      - On 30 April Oudinot’s attack on Rome was beaten back by Giuseppe Garibaldi’s legion and other defenders, and in May Garibaldi drove off a Neapolitan army at Palestrina and Velletri, while Austrian troops took Bologna and Ancona. French reinforcements opened a siege on 3 June. After a month of shelling and fighting on the Janiculum hill, the assembly gave up the defence, and the French entered Rome on 3 July. Garibaldi left with about 4,000 men, hoping to reach Venice. Pursued by French and Austrian troops, he disbanded them in San Marino at the end of July, and his wife Anita died during his flight through the marshes near Ravenna.
+      - "On 30 April Oudinot’s attack on Rome was beaten back by Giuseppe Garibaldi’s legion and other defenders, and in May Garibaldi drove off a Neapolitan army at Palestrina and Velletri, while Austrian troops took Bologna and Ancona. French reinforcements opened a siege on 3 June. After a month of shelling and fighting on the Janiculum hill, the assembly gave up the defence, and the French entered Rome on 3 July."
+      - "Garibaldi spent that month in the ruined villas on the hill. He could lead a charge like nobody else, and on 3 June he sent one small party after another up the same garden slope to be shot down. On 26 June Anita stood in the door of his shattered headquarters, pregnant again. She had come from Nice without telling him."
     facts:
       - [Roman Republic proclaimed, "9 February 1849"]
       - [French attack repulsed, "30 April 1849"]
@@ -291,6 +347,13 @@ steps:
         text: Garibaldi’s counter-attack drove Oudinot’s first assault back from the walls; the French lost several hundred men taken prisoner.
         lonlat: [12.455, 41.884]
         lp: l
+      - kind: battle
+        side: rev
+        name: Palestrina
+        date: 9 May 1849
+        text: Garibaldi drove back a Neapolitan column.
+        lonlat: [12.89, 41.84]
+        lp: r
       - kind: battle
         side: rev
         name: Velletri
@@ -314,12 +377,6 @@ steps:
         date: 16 May 1849
         text: Taken by the Austrians after a siege and bombardment of eight days.
         lonlat: [11.343, 44.494]
-      - kind: event
-        side: rev
-        name: San Marino
-        date: 31 July 1849
-        text: Garibaldi found refuge in the republic and released his men from service; he escaped with a few companions.
-        lonlat: [12.447, 43.936]
     arrows:
       - side: fr
         label: Oudinot
@@ -332,7 +389,7 @@ steps:
       - side: rev
         label: Garibaldi
         phase: 3
-        via: [[12.5, 41.93], [12.11, 42.72], [11.88, 43.46], [12.42, 43.92]]
+        via: [[12.51, 41.89], [12.70, 41.90], [12.86, 41.84], [12.84, 41.74], [12.79, 41.70]]
       - side: at
         phase: 2
         via: [[11.62, 44.84], [11.45, 44.65], [11.36, 44.52]]
@@ -341,6 +398,66 @@ steps:
         side: rev
         label: Roman Republic, February–July 1849
         atoms: [IT-RN, IT-PU, IT-FE, IT-RA, IT-FC, IT-AN, IT-MC, IT-FM, IT-AP, IT-LT!, IT-RM, IT-VT, IT-RI!, IT-BO, IT-TR, IT-PG, IT-FR!]
+  - title: The retreat, and Anita’s death
+    date: 2 July – 8 August 1849
+    when: "1849-08-04"
+    borders: "1849-08-04"
+    countries: [it, fr, sm, at]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "“I offer neither pay, nor quarters, nor provisions,” Garibaldi told the crowd on St Peter’s Square, “I offer hunger, thirst, forced marches, battles and death.” About 4,000 followed him out of Rome on the night of 2 July. Four armies looked for them. He marched by night, left the roads and sent riders the wrong way to mislead them. Some people brought bread. Others shut their gates, and peasants near Arezzo hunted men who had fallen behind. Every day hundreds went home. He had men who stole from the peasants shot."
+      - "Anita rode with him, dressed as a man in the clothes of the legion. On 31 July he let the soldiers go in San Marino. She was feverish, and he begged her to stay there. “You want to leave me,” she said. With about 200 they reached Cesenatico and sailed in fishing boats for Venice, which still held out. Austrian ships caught most of the boats off the mouths of the Po."
+      - "Garibaldi carried her ashore. Farm workers and a landowner, Nino Bonnet, passed them from hut to hut through the lagoons. She died on the evening of 4 August in a farmhouse at Mandriole, 27 years old. There was no time for a grave, and days later a girl saw a hand sticking out of the sand. The priest Ugo Bassi, who had come with them from Rome, was shot at Bologna on 8 August. The Roman workman Ciceruacchio was shot with his two sons, one of them about 13."
+    facts:
+      - [Out of Rome, "about 4,000 men, night of 2 July 1849"]
+      - [Disbanded, "San Marino, 31 July 1849"]
+      - [Anita Garibaldi, "died on 4 August 1849, aged 27"]
+    markers:
+      - kind: event
+        side: rev
+        name: Arezzo
+        date: 23 July 1849
+        text: The town shut its gates.
+        lonlat: [11.88, 43.46]
+        lp: l
+      - kind: event
+        side: rev
+        name: San Marino
+        date: 31 July 1849
+        text: Garibaldi found refuge in the republic and released his men from service; he escaped with a few companions.
+        lonlat: [12.447, 43.936]
+      - kind: event
+        side: rev
+        name: Cesenatico
+        date: night of 1–2 August 1849
+        text: Garibaldi seized 13 fishing boats and put to sea.
+        lonlat: [12.40, 44.20]
+        lp: r
+      - kind: event
+        side: rev
+        name: Mandriole
+        date: 4 August 1849
+        text: Anita Garibaldi died here.
+        lonlat: [12.22, 44.56]
+        lp: l
+      - kind: event
+        side: at
+        name: Bologna
+        date: 8 August 1849
+        text: Ugo Bassi and Giovanni Livraghi were shot.
+        lonlat: [11.343, 44.494]
+        lp: l
+    arrows:
+      - side: rev
+        label: Garibaldi and Anita
+        phase: 1
+        via: [[12.51, 41.89], [12.80, 41.96], [12.62, 42.05], [12.65, 42.56], [12.41, 42.78], [12.11, 42.72], [11.97, 42.94], [11.78, 43.10], [11.87, 43.44], [12.11, 43.50], [12.28, 43.61], [12.40, 43.66], [12.33, 43.80], [12.43, 43.92]]
+      - side: rev
+        phase: 2
+        via: [[12.44, 43.95], [12.38, 44.11], [12.40, 44.20]]
+      - side: rev
+        phase: 3
+        via: [[12.42, 44.22], [12.55, 44.45], [12.55, 44.75], [12.30, 44.68]]
   - title: Venice and Sicily
     date: September 1848 – August 1849
     when: "1849-04-28"

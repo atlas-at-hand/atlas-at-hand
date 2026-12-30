@@ -42,6 +42,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Whitestone_Hill
   - title: Battle of Killdeer Mountain (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_Killdeer_Mountain
+  - title: Battle of the Badlands (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_the_Badlands
+  - title: Sitting Bull (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Sitting_Bull
   - title: Sisseton and Wahpeton Bands of Sioux Indians v. United States, 277 U.S. 424 (1928) (Legal Information Institute)
     url: https://www.law.cornell.edu/supremecourt/text/277/424
 steps:
@@ -162,19 +166,17 @@ steps:
         label: Non-combatants to Fort Snelling
         phase: 2
         via: [[-94.96, 44.53], [-94.47, 44.31], [-93.91, 44.53], [-93.18, 44.89]]
-  - title: Exile and the expeditions onto the plains
-    date: 1863–1864
+  - title: Exile and the expedition of 1863
+    date: "1863"
     when: "1863-07"
     borders: "1863-09-03"
     countries: [us]
     body:
       - "In 1863 Congress abolished the Dakota and Ho-Chunk reservations in Minnesota and declared the Dakota treaties void, and the state offered a bounty for the scalps of Dakota men found within its borders. In May about 1,300 surviving Dakota from the Fort Snelling camp were crowded onto steamboats and taken to Crow Creek on the Missouri, a drought-stricken site where more than 200 died within six months, many of them children; the convicted men were held at Davenport, Iowa, until 1866, by which time a third of them had died. On 3 July 1863 Taoyateduta, who had returned to Minnesota, was shot by a settler near Hutchinson while picking berries with his son."
-      - "Sibley led an expedition into Dakota Territory in the summer of 1863 and fought the Dakota and their Lakota allies at Big Mound, Dead Buffalo Lake and Stony Lake in late July. On 3 September Alfred Sully’s cavalry attacked a large camp of Yanktonai, Dakota and Lakota at Whitestone Hill, killing by various estimates between about 150 and 300 people, many of them women and children, and destroying their food for the winter. In 1864 Sully defeated a gathering of Lakota, Yanktonai and Dakota at Killdeer Mountain on 28 July and fought his way through the Badlands of the Little Missouri in August."
-      - "The expeditions carried the war from the Dakota to the Lakota and led into the wars of the northern plains that followed. In 1866 the Dakota prisoners and the Crow Creek exiles were moved to the Santee Reservation in Nebraska; other Dakota went to reservations in Dakota Territory or to Canada, and a few families slowly returned to Minnesota. In 2012 the governor of Minnesota formally repudiated Ramsey’s call for extermination."
+      - "Sibley led an expedition into Dakota Territory in the summer of 1863 and fought the Dakota and their Lakota allies at Big Mound, Dead Buffalo Lake and Stony Lake in late July. On 3 September Alfred Sully’s cavalry attacked a large camp of Yanktonai, Dakota and Lakota at Whitestone Hill, killing by various estimates between about 150 and 300 people, many of them women and children, and destroying their food for the winter."
     facts:
       - [Removed to Crow Creek, "about 1,300 people, May 1863"]
       - [Battle of Whitestone Hill, "3 September 1863"]
-      - [Battle of Killdeer Mountain, "28 July 1864"]
     markers:
       - kind: event
         side: us
@@ -195,13 +197,6 @@ steps:
         date: 3 September 1863
         text: Sully’s cavalry attacked a camp of Yanktonai, Dakota and Lakota families, killing by various estimates between about 150 and 300 people and burning their winter food.
         lonlat: [-98.856, 46.170]
-      - kind: battle
-        side: us
-        name: Killdeer Mountain
-        date: 28 July 1864
-        text: Sully’s army drove a large gathering of Lakota, Yanktonai and Dakota from their camp below the mountain.
-        lonlat: [-102.918, 47.425]
-        lp: l
       - kind: event
         side: dak
         name: Hutchinson
@@ -211,16 +206,54 @@ steps:
     arrows:
       - side: us
         label: Sibley, 1863
-        phase: 1
         via: [[-95.10, 44.55], [-96.50, 45.60], [-98.20, 46.60], [-99.60, 47.00]]
       - side: us
         label: Sully, 1863
-        phase: 1
         via: [[-99.80, 44.40], [-100.20, 45.20], [-99.60, 45.90], [-98.90, 46.15]]
+  - title: Sully against the Lakota
+    date: July – September 1864
+    when: "1864-07-28"
+    borders: "1864-07-28"
+    countries: [us]
+    commanders: [sitting-bull]
+    body:
+      - "In the summer of 1864 Sully marched west of the Missouri with about 2,200 men and eight howitzers. He was to punish the Dakota who had fled and to protect the steamboats that supplied the gold fields. On 28 July he found a great camp below Killdeer Mountain. Most of its people were Lakota, many of whom had never fought the United States, with Yanktonai and a few Santee Dakota. The Hunkpapa Sitting Bull and Gall and the Dakota Inkpaduta were among the leaders."
+      - "The warriors, about 1,600 by the Lakota count, had mostly bows and arrows, and the cannon kept them at a distance. When the shells came close to the camp they fought to give the women and children time to get away. Three to five soldiers were killed. Sully claimed 100 to 150 Lakota and Dakota dead, and they themselves counted 31. The next day 700 soldiers burned the lodges and the dried meat for the winter. Winnebago scouts killed some people, children among them, who had been left behind in the camp."
+      - "Warriors harried Sully’s column through the Badlands of the Little Missouri in August. In September Sitting Bull and about a hundred Hunkpapa came upon a few men of Captain James Fisk’s wagon train who had stopped to mend a wagon near today’s Marmarth. He led the attack and was shot through the left hip, but recovered."
+      - "The expeditions carried the war from the Dakota to the Lakota and led into the wars of the northern plains that followed. In 1866 the Dakota prisoners and the Crow Creek exiles were moved to the Santee Reservation in Nebraska; other Dakota went to reservations in Dakota Territory or to Canada, and a few families slowly returned to Minnesota. In 2012 the governor of Minnesota formally repudiated Ramsey’s call for extermination."
+    facts:
+      - [Battle of Killdeer Mountain, "28–29 July 1864"]
+      - [Battle of the Badlands, "7–9 August 1864"]
+      - [Killed at Killdeer Mountain, "3 to 5 soldiers; 31 Lakota and Dakota by their own count, 100 to 150 by Sully’s"]
+    markers:
+      - kind: battle
+        side: us
+        name: Killdeer Mountain
+        date: 28 July 1864
+        text: Sully’s army drove a large gathering of Lakota, Yanktonai and Dakota from their camp below the mountain.
+        lonlat: [-102.918, 47.425]
+        lp: l
+      - kind: battle
+        side: us
+        name: The Badlands
+        date: 7–9 August 1864
+        text: Warriors harried Sully’s column on its way through the Badlands of the Little Missouri, but could not stop it.
+        lonlat: [-103.678, 46.872]
+        lp: l
+      - kind: battle
+        name: Fisk’s wagon train
+        date: September 1864
+        text: Sitting Bull was shot in the hip as he attacked men left behind by a wagon train, near today’s Marmarth (marker approximate).
+        lonlat: [-103.90, 46.29]
+        lp: b
+    arrows:
       - side: us
-        label: Sully, 1864
+        label: Sully
+        phase: 1
+        via: [[-100.58, 46.51], [-101.70, 46.75], [-102.40, 47.10], [-102.88, 47.40]]
+      - side: us
         phase: 2
-        via: [[-100.35, 44.55], [-100.60, 45.60], [-101.70, 46.80], [-102.85, 47.40]]
+        via: [[-102.92, 47.40], [-103.10, 47.05], [-103.40, 46.90], [-103.75, 46.90], [-104.40, 47.10]]
 outcome:
   title: The eastern Dakota expelled from Minnesota
   body:

@@ -20,9 +20,24 @@ sides:
     ink: red
     moves: Danish–Norwegian moves
     success: Danish–Norwegian success
+  - id: mk
+    name: Albert of Mecklenburg and his allies
+    polities: []
+    ink: brown
+    moves: Moves by Albert’s side
+    success: Success for Albert’s side
+  - id: to
+    name: Teutonic Order
+    polities:
+      - teutonic-order
+    ink: slate
+    moves: Moves by the Teutonic Order
+    success: Success for the Teutonic Order
 notes:
   - Medieval dates are as given in the chronicles.
   - Migrated from Sweden at War, so the story is told from Sweden’s side.
+  - Albert’s side in the first steps was Mecklenburg, his German knights, the German burghers of Stockholm, and the Victual Brothers, who sailed for him and for themselves. Many Swedes changed sides, so “Sweden” means the lords who fought against him.
+  - Most of what we know of these years comes from letters and treaties. The chronicles take sides. Detmar wrote in Lübeck, close to the events. The Swedish rhymed chronicle on Margaret and Eric was written about 1440, when Swedish lords wanted to be rid of the union, and it paints her as greedy and hard.
 sources:
   - url: https://en.wikipedia.org/wiki/Battle_of_%C3%85sle
     title: Battle of Åsle (Wikipedia)
@@ -36,93 +51,215 @@ sources:
     title: Stockholm Bloodbath (Wikipedia)
   - url: https://en.wikipedia.org/wiki/Christian_II_of_Denmark
     title: Christian II of Denmark (Wikipedia)
+  - title: "Erik Lönnroth, Margareta, in Svenskt biografiskt lexikon"
+    url: https://sok.riksarkivet.se/sbl/artikel/9097
+  - title: "Aksel E. Christensen, Margrete 1., in Dansk Biografisk Leksikon"
+    url: https://biografiskleksikon.lex.dk/Margrete_1.
+  - title: "Anders Bøgh, Vivian Etting and Stefan Pajung, Margrete 1., 1353-1412 (danmarkshistorien.lex.dk)"
+    url: https://danmarkshistorien.lex.dk/Margrete_1.,_1353-1412
+  - title: "Karlskrönikan, in G. E. Klemming (ed.), Svenska medeltidens rim-krönikor 2 (1866), Internet Archive"
+    url: https://archive.org/details/SvenskaMedeltidensRim2
+  - title: Albrekt av Mecklenburg (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Albrekt_av_Mecklenburg
+  - title: Slaget vid Åsle (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Slaget_vid_%C3%85sle
+  - title: Käpplingemorden (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/K%C3%A4pplingemorden
+  - title: Vitalienbrüder (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Vitalienbr%C3%BCder
+  - title: Abraham Brodersson (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Abraham_Brodersson
+  - title: Gotlands historia (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Gotlands_historia
 steps:
-  - title: Margaret, Albert and the Kalmar Union
-    date: 1364–1397
+  - title: A German king for Sweden
+    date: 1364–1386
     when: "1364"
-    borders: "1397"
-    countries:
-      - se
-      - dk
-      - no
-      - de
-    view:
-      center:
-        - 13.6615
-        - 58.1889
-      size:
-        - 805
-        - 843
+    borders: "1364"
+    countries: [se, "no", dk, de]
+    view: { center: [15.0, 57.6], size: [820, 820] }
     body:
-      - In 1364 Swedish nobles deposed Magnus Eriksson and chose a German prince, Albert of Mecklenburg, as king. By the 1380s Albert had fallen out with the same nobles, and the Swedish council turned for help to Margaret, the widowed queen who already ruled Denmark and Norway.
-      - On 24 February 1389 Margaret’s army defeated Albert at Åsle near Falköping and captured him and his son. His German supporters held out in Stockholm, supplied by the Victual Brothers, until the Hanseatic League stepped in. Albert was released in 1395 and Stockholm passed to Margaret in 1398. In June 1397 her great-nephew Eric of Pomerania was crowned at Kalmar as king of all three kingdoms.
+      - Sweden and Norway were ruled by a father and son, Magnus Eriksson and Haakon VI. In 1363 Haakon broke his engagement to a count’s daughter from Holstein and married Margaret, the ten-year-old daughter of King Valdemar of Denmark. Magnus drove his leading Swedish lords into exile that year. They offered his crown to Albert, a son of the duke of Mecklenburg in northern Germany. Albert landed with 1,600 men and was made king in February 1364.
+      - The next year Magnus and Haakon came back with an army and were beaten at Gata near Enköping. Magnus was held captive for six years. Farmers who hated the German bailiffs rose for Haakon, and in 1371 he camped outside Stockholm. The Swedish lords saved Albert, but they made him promise to do as they decided. Haakon kept much of the west.
+      - The richest of them, Bo Jonsson Grip, held most of the kingdom’s castles when he died in 1386. Albert tried to take back what the lords had won from the crown. They turned to Margaret for help. By then her husband was dead, and she governed Denmark and Norway for her son Olaf.
     facts:
-      - - Battle of Åsle
-        - 24 February 1389
-      - - Kalmar Union
-        - Eric of Pomerania crowned 17 June 1397
+      - [Albert king, "1364, chosen at Mora near Uppsala on 18 February"]
+      - [Peace with Haakon, "1371"]
     markers:
+      - kind: battle
+        side: mk
+        name: Battle of Gata
+        date: "1365"
+        text: Magnus Eriksson was taken prisoner here. He bought his freedom in 1371 with a large ransom.
+        lonlat: [16.95, 59.62]
+        lp: l
+      - kind: siege
+        side: mk
+        name: Stockholm
+        date: 1363 and 1371
+        text: The city opened its gates to Albert. German merchants were its leading men. In 1371 it was besieged by Haakon and held out.
+        lonlat: [18.07, 59.325]
+        lp: r
+    arrows:
+      - side: mk
+        label: Albert, 1363
+        label_at: [18.6, 56.7]
+        phase: 1
+        via: [[11.6, 54.1], [13.2, 54.95], [15.5, 55.6], [17.2, 56.4], [17.7, 57.6], [18.3, 58.6], [18.6, 59.15]]
+      - side: dk
+        label: Magnus and Haakon, 1365
+        label_at: [13.2, 59.75]
+        phase: 2
+        via: [[10.9, 59.9], [12.2, 59.75], [13.5, 59.4], [15.2, 59.3], [16.4, 59.5]]
+  - title: Dalaborg and Åsle
+    date: March 1388 – February 1389
+    when: "1388-03-22"
+    borders: "1389-02-24"
+    countries: [se, dk, "no", de]
+    commanders: [margaret-i-of-denmark]
+    view: { center: [13.4, 57.7], size: [480, 480] }
+    side_names:
+      dk: Margaret’s army, with the Swedish lords
+    body:
+      - Margaret’s son Olaf died suddenly in August 1387. Within half a year Denmark and Norway had both taken her as ruler. On Palm Sunday 1388 she met the Swedish rebels at Dalaborg castle. They named her Sweden’s “lady and rightful master”, promised to accept the king she chose, and gave her castles. Albert mocked her in return. Later stories say that he called her King Breechless and sent her a whetstone for her needles.
+      - He went to Germany for soldiers and came back at the turn of the year with perhaps a thousand horsemen. They marched to relieve his garrison at Axvall. Margaret was no field commander. She waited at Varberg on the coast. Her army was led by Henrik Parow, a hired knight who came from Mecklenburg himself. It had up to 1,500 men, Danes, Norwegians and Swedes.
+      - They met at Åsle, east of Falköping, on 24 February 1389. Parow was killed, but his army won. Albert, his son and the bishop of Skara were captured. The Swedish chronicle counts 20 dead knights on Albert’s side and 8 on the other, and leaves out the ordinary men. Stories that the German horses sank in a bog are later inventions, by the historian Lars-Olof Larsson.
+    facts:
+      - [Armies, "At most 1,500 for Margaret and about 1,000 for Albert"]
+      - [Margaret’s commander, "Henrik Parow, killed in the battle"]
+      - [Captured, "King Albert and his son Eric"]
+    markers:
+      - kind: treaty
+        side: dk
+        name: Dalaborg
+        date: 22 March 1388
+        text: The Swedish lords accepted Margaret as ruler for life, with the right to name the next king.
+        lonlat: [12.53, 58.62]
+        lp: l
+      - kind: siege
+        side: dk
+        name: Axvall
+        date: 1388–1389
+        text: Albert’s German garrison was shut in here by Nils Svarte Skåning. Albert was on his way to relieve it.
+        lonlat: [13.57, 58.39]
+        lp: r
       - kind: battle
         side: dk
         name: Battle of Åsle
         date: 24 February 1389
-        lonlat:
-          - 13.6501
-          - 58.1682
+        text: Margaret’s army stood with Mösseberg hill on one side and a marsh on the other. No detailed account of the fight exists.
+        lonlat: [13.68, 58.18]
+        lp: r
+      - kind: taken
+        side: mk
+        name: Rumlaborg
+        date: Early 1389
+        text: Albert took this castle by Lake Vättern on his way west.
+        lonlat: [14.27, 57.79]
+        lp: r
+      - kind: event
+        side: dk
+        name: Varberg
+        date: February 1389
+        text: Margaret was here when the news of Åsle came. She had the prisoners brought to Bohus castle.
+        lonlat: [12.24, 57.106]
         lp: l
-        text: Fought east of Falköping. Margaret’s army won and took King Albert and his son prisoner.
-      - kind: held
-        side: none
+    arrows:
+      - side: dk
+        label: Henrik Parow
+        label_at: [12.85, 57.45]
+        phase: 1
+        via: [[12.86, 56.67], [13.05, 57.0], [13.75, 57.35], [14.0, 57.75], [13.8, 58.05]]
+      - side: mk
+        label: Albert
+        label_at: [15.4, 57.35]
+        phase: 1
+        via: [[16.3, 56.68], [15.3, 57.1], [14.4, 57.65], [14.1, 58.05], [13.65, 58.33]]
+  - title: Stockholm and the Victual Brothers
+    date: 1389–1395
+    when: "1389-06"
+    borders: "1391"
+    countries: [se, dk, "no", de]
+    commanders: [margaret-i-of-denmark]
+    view: { center: [13.0, 57.8], size: [1250, 1050] }
+    body:
+      - Margaret now held Sweden except Stockholm, where German burghers and soldiers held out for Albert. In June 1389, or by another account in 1392, armed Germans seized Swedish townsmen as traitors. They shut a number of them in a building on an islet by the town and burned it. The sources give between 15 and 76 dead.
+      - Margaret’s men besieged the city. One of their leaders in 1393 and 1394 was the Swedish knight Abraham Brodersson. She had too few ships to close it off. The dukes of Mecklenburg and the towns of Rostock and Wismar opened their harbours to anyone who would harm Denmark. Those who came were called the Victual Brothers. In 1393 they plundered Bergen. That winter eight of their large ships brought food through to starving Stockholm.
+      - They robbed friend and foe, and by 1394 trade on the Baltic had almost stopped. Merchants, fishermen and towns that had no part in the quarrel paid for it. The Hanseatic towns wanted an end. They brought Margaret and the Mecklenburgers to talks.
+    facts:
+      - [Stockholm’s relief, "Eight large ships in the winter of 1393–1394"]
+      - [Burned in Stockholm, "Between 15 and 76 Swedes, June 1389 or 1392"]
+    markers:
+      - kind: siege
+        side: mk
         name: Siege of Stockholm
-        date: 1389–1398
-        lonlat:
-          - 18.0729
-          - 59.3281
+        date: 1389–1395
+        text: The city never fell. It was handed over by treaty.
+        lonlat: [18.07, 59.325]
+        lp: r
+      - kind: taken
+        side: mk
+        name: Bergen
+        date: April 1393
+        text: The Victual Brothers plundered Norway’s largest town.
+        lonlat: [5.32, 60.39]
+        lp: r
+      - kind: event
+        side: mk
+        name: Rostock and Wismar
+        date: "1391"
+        text: The two towns let the privateers sell their catch on their markets.
+        lonlat: [11.8, 54.05]
+        lp: b
+      - kind: taken
+        side: mk
+        name: Visby
+        date: "1394"
+        text: Albrecht von Pecatel took the town for Mecklenburg with the help of the Victual Brothers. Margaret’s captain Sven Sture held the rest of Gotland.
+        lonlat: [18.29, 57.638]
         lp: l
-        text: Albert’s supporters held the city for years. It was handed to Margaret in 1398 after Hanseatic mediation.
+    arrows:
+      - side: mk
+        label: Food for Stockholm
+        label_at: [19.9, 56.6]
+        via: [[12.1, 54.25], [14.2, 55.0], [16.9, 55.75], [18.0, 56.7], [19.35, 57.7], [19.4, 58.7], [18.7, 59.25]]
+  - title: From Lindholm to Kalmar
+    date: 1395–1398
+    when: "1395-06-17"
+    borders: "1397"
+    countries: [se, dk, "no", de, fi]
+    commanders: [margaret-i-of-denmark]
+    view: { center: [15.2, 57.4], size: [760, 760] }
+    body:
+      - The peace was made at Lindholm castle in Scania in 1395, where Albert was a prisoner. He and his son went free. Within three years they were to pay 60,000 marks or give up Stockholm. Until then a garrison from the Hanseatic towns held the city. The money was not paid, and in 1398 Stockholm’s keys went to Margaret. The towns got their trading rights confirmed.
+      - On 17 June 1397 Eric of Pomerania, the grandson of Margaret’s sister, was crowned at Kalmar as king of Denmark, Norway and Sweden. He was about fifteen. The great men of all three kingdoms swore to hold their castles as he and Margaret wished. A second letter set out rules for an everlasting union, in which each kingdom kept its own laws and all helped each other in war. It was written on paper, only ten men sealed it, and it was never completed. Historians have argued about it ever since. Some think that Margaret did not want rules that would bind her.
+      - She governed until she died, though Eric bore the title. She put her own bailiffs, many of them Danes, in Swedish castles, and took back land that nobles had gained from the crown. She taxed hard. The Swedish chronicle speaks for those who paid, and complains that the Swedes had “hailed a Danish woman”.
+    facts:
+      - [Albert’s ransom, "60,000 marks within three years, or Stockholm"]
+      - [Coronation, "17 June 1397"]
+      - [Stockholm to Margaret, "1398"]
+    markers:
+      - kind: treaty
+        side: dk
+        name: Lindholm
+        date: June 1395
+        text: Nobles of all three kingdoms acted together here for the first time as one body.
+        lonlat: [13.27, 55.46]
+        lp: r
       - kind: treaty
         side: none
         name: Kalmar
-        date: 17 June 1397
-        lonlat:
-          - 16.3612
-          - 56.6603
-        text: Eric of Pomerania was crowned king of Denmark, Norway and Sweden, founding the Kalmar Union.
+        date: 17 June – July 1397
+        text: Two Kalmar ships had been taken by Prussian warships the year before, and their crews killed. That may be why the meeting was held in this town.
+        lonlat: [16.36, 56.66]
+        lp: r
       - kind: event
-        side: none
-        name: Victual Brothers
-        date: 1390s
-        lonlat:
-          - 18.29
-          - 57.6383
-        text: Privateers first hired to bring supplies to besieged Stockholm. They turned to piracy and made Visby their base.
-    arrows:
-      - side: dk
-        label: Margaret’s army
-        label_at:
-          - 12.4031
-          - 57.4497
-        bezier:
-          - - 12.9027
-            - 56.1491
-          - - 12.9755
-            - 56.3072
-          - - 13.2446
-            - 56.8243
-          - - 13.3524
-            - 57.0997
-          - - 13.4619
-            - 57.375
-          - - 13.5061
-            - 57.6322
-          - - 13.5515
-            - 57.7998
-          - - 13.5977
-            - 57.965
-          - - 13.6076
-            - 58.048
-          - - 13.6197
-            - 58.0982
+        side: dk
+        name: Stockholm
+        date: "1398"
+        text: The Hanseatic towns gave the city to Margaret after three years.
+        lonlat: [18.07, 59.325]
+        lp: r
     areas:
       - style: outline
         label: Kalmar Union, from 1397
@@ -200,6 +337,47 @@ steps:
           - SE-X
           - SE-Y
           - SE-Z
+  - title: Gotland and the Teutonic Order
+    date: 1398–1408
+    when: "1398-03-21"
+    borders: "1398-06"
+    countries: [se, dk, de, pl]
+    commanders: [margaret-i-of-denmark]
+    view: { center: [17.6, 56.4], size: [780, 700] }
+    body:
+      - The Teutonic Order was a state of German knights in Prussia, and its towns lived by trade. The Victual Brothers were robbing them from Gotland. In March 1398 the grand master, Konrad von Jungingen, sent 84 ships and 4,000 men under Johann von Pfirt. They took Visby, pulled down three robbers’ castles and drove the pirates out. Then the Order kept the island.
+      - Margaret claimed it as Danish. In November 1403 she sent a Danish and Swedish army under Abraham Brodersson, Algot Sture and Sven Sture. The farmers swore loyalty at once and five forts were built, but Visby held out behind its walls. Then a fleet came from Prussia and took the forts. For the farmers of Gotland it was the third army in ten years.
+      - She went back to bargaining. The Order was more afraid of Poland and Lithuania, and in 1408 it sold its hold on the island for 9,000 English gold nobles. The Swedish chronicle makes it 20,000. It complains that every hearth in Sweden paid 12 öre so that Gotland should come back to Sweden. It went to Denmark.
+    facts:
+      - [The Order’s fleet, "84 ships, 4,000 men and 400 horses"]
+      - [Margaret’s commanders, "Abraham Brodersson, Algot Sture and Sven Sture"]
+      - [Price of Gotland, "9,000 nobles"]
+    markers:
+      - kind: taken
+        side: to
+        name: Visby
+        date: April 1398
+        text: Duke John of Mecklenburg handed over the town and harbour to the Order on 5 April. In 1403 and 1404 Margaret’s army could not take it back.
+        lonlat: [18.29, 57.638]
+        lp: l
+      - kind: event
+        side: to
+        name: Danzig
+        date: March 1398
+        text: The Order’s largest port. The grand master ruled from Marienburg, a day’s ride away.
+        lonlat: [18.65, 54.35]
+        lp: r
+    arrows:
+      - side: to
+        label: Johann von Pfirt, 1398
+        label_at: [20.3, 56.1]
+        phase: 1
+        via: [[18.75, 54.5], [19.3, 55.2], [18.8, 56.2], [17.9, 57.0], [18.1, 57.55]]
+      - side: dk
+        label: Margaret’s army, 1403
+        label_at: [15.7, 57.3]
+        phase: 2
+        via: [[16.5, 56.65], [16.45, 56.15], [17.0, 56.35], [17.7, 56.95], [18.05, 57.3]]
   - title: Engelbrekt’s rebellion
     date: 1434–1436
     when: "1434"
