@@ -147,7 +147,7 @@ export type Shape =
   /** A small round house of columns on a tall foot, or a square one. `solid` is a pillar tomb without rooms, as at Igel. */
   | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean; solid?: boolean }
   /** Roofs side by side, for ships drawn out of the water. */
-  | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
+  | { kind: 'sheds'; width: number; depth: number; height: number; count: number; roof?: 'tiles' | 'slate' }
   /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. A `saddle` tip is a saddle roof between stepped gables. */
   | {
       kind: 'steeple'; width: number; depth: number; height: number; side: number; top: number; tip: 'none' | 'spire' | 'lantern' | 'stages' | 'saddle';
@@ -1423,8 +1423,9 @@ export type Shape =
   /**
    * Sailing ships at anchor or laid up, about `depth` metres long, one at each point of the path, which is in metres east and north of the
    * place. They head `heading` degrees from north, each up to `spread` more or less. `bare` ships have lost their upper masts.
+   * `single` ones have one mast with one long yard, as many merchant ships had before the 15th century, and `yachts` are white boats of today.
    */
-  | { kind: 'fleet'; path: [x: number, y: number][]; depth: number; heading?: number; spread?: number; bare?: boolean }
+  | { kind: 'fleet'; path: [x: number, y: number][]; depth: number; heading?: number; spread?: number; bare?: boolean; single?: boolean; yachts?: boolean }
   /** A row of `count` painted houses of wood with bays, porches and steep gables, each `step` metres higher than the one before it. */
   | { kind: 'ladies'; count: number; width: number; depth: number; height: number; step?: number }
   /** The Transamerica Pyramid, `side` metres wide at its foot. The Sutro Tower, its three legs `side` metres apart. */
@@ -1601,6 +1602,49 @@ export type Shape =
       hall?: [width: number, depth: number, height: number]; piers?: number; storeys?: 1 | 2; columns?: 1; battlements?: number; stones?: number; kept?: boolean; lift?: number;
       alley?: number; sloped?: boolean; panels?: number; count?: number; colour?: 'red' | 'blue' | 'white' | 'fret';
     }
+  /**
+   * A college, a hall, a chapel or a church of Oxford (oxford.ts), on its outline of today, or on a plan `width` by `depth` with `courts` in it. One
+   * that reaches past the right side leaves it open there.
+   * `height` is where its walls end. `buttresses` are so many metres apart. Without a pitched `roof` it is flat behind the `edge` of its walls.
+   */
+  | {
+      kind: 'quad'; height: number; width?: number; depth?: number; courts?: [x: number, y: number, width: number, depth: number][]; storey?: number;
+      stone?: 'gold' | 'grey' | 'white' | 'rubble' | 'brick' | 'keble' | 'plaster' | 'timber' | 'concrete';
+      windows?: 'small' | 'sash' | 'tracery' | 'wide' | 'none'; edge?: 'battlements' | 'balustrade'; buttresses?: number; roof?: 'lead' | 'flat' | 'glass' | Pitched;
+      /** How wide the way through the middle of a gate is, on a plan. */
+      gate?: number;
+      /**
+       * In metres east and north of its place on an outline, or to the right and to the front on a plan. Its walls end at `height`, and its
+       * tip at `top`. `from` is where it begins, on a roof, `turn` its own turn, and `plain` one with windows at the top alone.
+       */
+      towers?: {
+        at: [x: number, y: number]; side: number; height: number; top?: number; tip?: 'spire' | 'ogee' | 'pyramid' | 'cupola' | 'rotunda' | 'octagon' | 'saddle';
+        pinnacles?: number; sides?: number; turn?: number; from?: number; plain?: boolean; stone?: 'gold' | 'grey' | 'white' | 'rubble' | 'brick';
+      }[];
+    }
+  /** The Radcliffe Camera, a round library under a dome. */
+  | { kind: 'camera'; diameter: number; height: number }
+  /**
+   * Abydos in Egypt (abydos.ts). By its `form`: the tomb of a `royal` person under a low mound with two `stelae` and `graves` small ones in rows around it, laid open with `rooms` across and
+   * along, or a hollow between banks of `sherds`; the walled enclosure of a king (`fort`) with walls `thick` metres deep, a lower `outer` one and a `chapel`, of which a ruin keeps the share `left`; `count` graves of
+   * `boats`; the hall of the `osireion`, `sunk` that many metres into the ground at the end of a passage `reach` long; a `brewery` of `count` sheds; a field of `count` small `chapels`; and a monastery (`deir`)
+   * with `rooms` domes across and along.
+   */
+  | {
+      kind: 'abydene'; form: 'royal' | 'fort' | 'boats' | 'osireion' | 'brewery' | 'chapels' | 'deir'; width: number; depth: number; height: number;
+      rooms?: [across: number, along: number]; graves?: number; sherds?: boolean; stelae?: boolean; thick?: number; outer?: boolean; chapel?: boolean; left?: number;
+      sunk?: number; reach?: number; count?: number;
+      /** Heights of the ground under a field of chapels, in rows from its back to its front. The pipeline adds them. */
+      relief?: number[][];
+      /** Whether the pipeline levels the ground under it. */
+      level?: boolean;
+    }
+  /**
+   * Marseille (marseille.ts): the church of the Garde, `height` to the top of its statue; the cathedral; the transporter bridge, `depth` its beam's length and
+   * `width` the way between its legs, of which a ruin has the southern pylon alone; the Unité d'habitation; the Mucem; the Villa Méditerranée; the mirror roof by the harbour; and
+   * Palais Longchamp, `width` from the end of one colonnade to that of the other.
+   */
+  | { kind: 'marseillais'; form: 'garde' | 'major' | 'transporter' | 'unite' | 'mucem' | 'villa' | 'ombriere' | 'longchamp'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1689,6 +1733,8 @@ export interface Line {
   towerSide?: 1 | -1;
   /** Metres between the merlons along the outer edge of a wall's top. */
   merlons?: number;
+  /** The top of a bridge in the grey of a road instead of pale paving. */
+  deck?: 'road';
   /** Whether its sides meet at each bend and its ends are closed. Without it a thick wall has a gap at the outer side of every bend. */
   joined?: boolean;
   /** x, y, and the heights of its foot and its top above the sea. */
@@ -1700,7 +1746,7 @@ export interface Way {
   from: number;
   to: number;
   width: number;
-  surface: 'stone' | 'earth' | 'asphalt' | 'rail' | 'water';
+  surface: 'stone' | 'earth' | 'asphalt' | 'rail' | 'water' | 'grass' | 'stream';
   points: [number, number][];
 }
 

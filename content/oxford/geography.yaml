@@ -1,0 +1,373 @@
+# Where Oxford was built up and when, what fires and wars destroyed, its walls, its rivers, squares, gardens, bridges and the
+# villages around it. Places are latitude and longitude. The lines of the walls that stand and of the streets are those of
+# OpenStreetMap. The rest is drawn by hand from the descriptions in the Victoria County History of Oxfordshire, volume 4
+# (1979), and in Wikipedia, and is approximate. `osm` takes an area or a line from OpenStreetMap.
+
+# The land inside the wall of the 13th century, with the castle.
+old_town: &inside [[51.75240, -1.26437], [51.75285, -1.26321], [51.75290, -1.26212], [51.75314, -1.26117], [51.75344, -1.25986], [51.75380, -1.25870], [51.75390, -1.25795], [51.75398, -1.25696], [51.75432, -1.25492], [51.75463, -1.25384], [51.75462, -1.25315], [51.75440, -1.25086], [51.75424, -1.24900], [51.75303, -1.24906], [51.75238, -1.24923], [51.75159, -1.24955], [51.75092, -1.24984], [51.75060, -1.25173], [51.75032, -1.25289], [51.75011, -1.25395], [51.74979, -1.25522], [51.74978, -1.25703], [51.74996, -1.25928], [51.75011, -1.26008], [51.75069, -1.26175], [51.75096, -1.26321], [51.75150, -1.26411]]
+
+# Parts of today's city whose houses without a year of their own take one by rule (modern.py): `survived` is the share of its
+# houses that are of the years `since`, and the others are of the years `later`. The first area that holds a house counts.
+zones:
+  - {name: The walled town, survived: 0.72, since: [1610, 1905], later: [1920, 2010], area: *inside}
+  - {name: St Giles and Beaumont Street, survived: 0.75, since: [1720, 1880], later: [1920, 2010], area: &giles [[51.75380, -1.25870], [51.75344, -1.25986], [51.75314, -1.26117], [51.75483, -1.26175], [51.75501, -1.26321], [51.75870, -1.26321], [51.75978, -1.25986], [51.75987, -1.25841], [51.75735, -1.25783], [51.75537, -1.25667], [51.75528, -1.25376], [51.75463, -1.25384], [51.75432, -1.25492], [51.75398, -1.25696]]}
+  - {name: Holywell, survived: 0.7, since: [1650, 1900], later: [1920, 2010], area: &holywell [[51.75463, -1.25384], [51.75528, -1.25376], [51.75546, -1.25158], [51.75519, -1.24897], [51.75429, -1.24868], [51.75424, -1.24900], [51.75440, -1.25086], [51.75462, -1.25315]]}
+  - {name: Jericho, survived: 0.8, since: [1826, 1890], later: [1960, 2015], area: &jericho [[51.76104, -1.27149], [51.75681, -1.27018], [51.75627, -1.26655], [51.75654, -1.26321], [51.75870, -1.26321], [51.76104, -1.26364], [51.76283, -1.26611], [51.76265, -1.27105]]}
+  - {name: St Thomas and the station, survived: 0.35, since: [1840, 1910], later: [1970, 2015], area: &thomas [[51.75303, -1.26989], [51.75375, -1.26437], [51.75240, -1.26437], [51.75150, -1.26411], [51.75024, -1.26364], [51.74827, -1.26509], [51.74881, -1.26945]]}
+  - {name: Osney Town, survived: 0.9, since: [1852, 1885], later: [1950, 2000], area: &osney [[51.75006, -1.27701], [51.75006, -1.27221], [51.75240, -1.27221], [51.75249, -1.27614]]}
+  - {name: St Ebbe's and the river, survived: 0.06, since: [1820, 1880], later: [1972, 1995], area: &ebbes [[51.75060, -1.26379], [51.75069, -1.26175], [51.75011, -1.26008], [51.74996, -1.25928], [51.74979, -1.25761], [51.74647, -1.25754], [51.74629, -1.26190], [51.74647, -1.26379]]}
+  - {name: St Aldate's below the wall, survived: 0.45, since: [1650, 1900], later: [1930, 1990], area: &aldates [[51.74978, -1.25761], [51.74979, -1.25522], [51.74620, -1.25522], [51.74620, -1.25754]]}
+  - {name: Walton Manor, survived: 0.82, since: [1860, 1895], later: [1950, 2010], area: [[51.76104, -1.26364], [51.75978, -1.25986], [51.76499, -1.26117], [51.76949, -1.26320], [51.76877, -1.26974], [51.76283, -1.26611]]}
+  - {name: Norham Manor and Park Town, survived: 0.8, since: [1853, 1900], later: [1955, 2010], area: [[51.75978, -1.25986], [51.75987, -1.25841], [51.76544, -1.25274], [51.76949, -1.25347], [51.76949, -1.26320], [51.76499, -1.26117]]}
+  - {name: Victorian North Oxford, survived: 0.8, since: [1885, 1912], later: [1930, 2005], area: [[51.76877, -1.26974], [51.76949, -1.26320], [51.76949, -1.25347], [51.77444, -1.25492], [51.77489, -1.26727], [51.77309, -1.27163]]}
+  - {name: Summertown, survived: 0.75, since: [1890, 1936], later: [1950, 2010], area: [[51.77309, -1.27163], [51.77489, -1.26727], [51.77444, -1.25492], [51.78433, -1.25564], [51.78433, -1.27454], [51.77668, -1.27527]]}
+  - {name: Cutteslowe and Wolvercote, survived: 0.75, since: [1926, 1939], later: [1948, 1990], area: [[51.78433, -1.27454], [51.78433, -1.25564], [51.79287, -1.25782], [51.79287, -1.27527], [51.78747, -1.28690]]}
+  - {name: Botley Road, survived: 0.75, since: [1888, 1935], later: [1950, 2005], area: [[51.75249, -1.27701], [51.75420, -1.27614], [51.75375, -1.28979], [51.75015, -1.28979], [51.75060, -1.27701]]}
+  - {name: Grandpont and New Hinksey, survived: 0.88, since: [1872, 1914], later: [1930, 1990], area: [[51.74584, -1.26364], [51.74602, -1.25551], [51.74251, -1.25260], [51.73172, -1.24912], [51.73127, -1.25421], [51.74071, -1.25783], [51.74341, -1.26219]]}
+  - {name: St Clement's, survived: 0.6, since: [1820, 1890], later: [1960, 2005], area: &clements [[51.74880, -1.24476], [51.75114, -1.24389], [51.75465, -1.23677], [51.75285, -1.23459], [51.74835, -1.23967]]}
+  - {name: East Oxford, survived: 0.82, since: [1862, 1912], later: [1950, 2005], area: [[51.74880, -1.24476], [51.74835, -1.23967], [51.75285, -1.23459], [51.74790, -1.22878], [51.74250, -1.22661], [51.73891, -1.23460], [51.74251, -1.24331]]}
+  - {name: Iffley Fields and Donnington, survived: 0.8, since: [1892, 1938], later: [1950, 1990], area: [[51.74251, -1.24331], [51.73891, -1.23460], [51.73531, -1.23024], [51.73261, -1.23605], [51.73666, -1.24259]]}
+  - {name: Florence Park and Cowley, survived: 0.75, since: [1924, 1939], later: [1946, 1990], area: [[51.73891, -1.23460], [51.74250, -1.22661], [51.73889, -1.20265], [51.72990, -1.20121], [51.72901, -1.22444], [51.73531, -1.23024]]}
+  - {name: Rose Hill, survived: 0.8, since: [1934, 1955], later: [1960, 1995], area: [[51.73261, -1.23605], [51.72946, -1.22444], [51.72272, -1.22445], [51.72362, -1.23606]]}
+  - {name: Blackbird Leys, survived: 0.85, since: [1957, 1970], later: [1970, 2005], area: [[51.72631, -1.20992], [51.72630, -1.19105], [51.71865, -1.19106], [51.71866, -1.20993]]}
+  - {name: Greater Leys, survived: 0.85, since: [1989, 1999], later: [1999, 2010], area: [[51.71866, -1.20993], [51.71865, -1.18526], [51.70921, -1.18527], [51.71102, -1.20994]]}
+  - {name: Old Headington, survived: 0.6, since: [1690, 1880], later: [1920, 1990], area: [[51.76228, -1.21714], [51.76228, -1.20770], [51.76633, -1.20769], [51.76633, -1.21714]]}
+  - {name: Headington Quarry, survived: 0.5, since: [1800, 1910], later: [1920, 1990], area: [[51.75733, -1.20189], [51.75733, -1.19463], [51.76182, -1.19462], [51.76183, -1.20189]]}
+  - {name: Headington, survived: 0.72, since: [1892, 1939], later: [1948, 2000], area: [[51.75240, -1.22878], [51.75328, -1.20263], [51.76228, -1.20189], [51.76229, -1.22005], [51.75869, -1.22877]]}
+  - {name: Wood Farm and Northway, survived: 0.85, since: [1949, 1960], later: [1960, 2005], area: [[51.74474, -1.20700], [51.74474, -1.19392], [51.75148, -1.19391], [51.75149, -1.20699]]}
+  - {name: Northway, survived: 0.85, since: [1949, 1960], later: [1960, 2005], area: [[51.76544, -1.22877], [51.76543, -1.21787], [51.77218, -1.21786], [51.77218, -1.22876]]}
+  - {name: Barton, survived: 0.85, since: [1946, 1977], later: [1955, 2020], area: [[51.76408, -1.20261], [51.76407, -1.18808], [51.77126, -1.18807], [51.77127, -1.20260]]}
+  - {name: Risinghurst and Sandhills, survived: 0.85, since: [1930, 1939], later: [1950, 1990], area: [[51.75643, -1.19681], [51.75642, -1.17938], [51.76676, -1.17936], [51.76407, -1.18808], [51.76272, -1.19680]]}
+  - {name: New Marston, survived: 0.85, since: [1926, 1939], later: [1948, 1990], area: [[51.75825, -1.24330], [51.75824, -1.23168], [51.77308, -1.23021], [51.77308, -1.24475]]}
+
+# The settlement by the ford, before the streets of the walled town, laid out by rule. Where its houses stood is not known but for
+# finds along St Aldate's.
+early:
+  - name: The settlement at the ford
+    lot: 700
+    levels: [[640, 0], [660, 0.05], [727, 0.08], [780, 0.2], [880, 0.35], [905, 0.35], [925, 0]]
+    area: [[51.75096, -1.25783], [51.75096, -1.25522], [51.74970, -1.25493], [51.74898, -1.25565], [51.74737, -1.25682], [51.74737, -1.25747], [51.74898, -1.25732], [51.74970, -1.25798]]
+  - name: Farms on the gravel by the crossroads
+    lot: 1200
+    levels: [[640, 0], [660, 0.03], [780, 0.05], [890, 0.08], [905, 0.05], [925, 0]]
+    area: [[51.75330, -1.26016], [51.75393, -1.25405], [51.75096, -1.25391], [51.75096, -1.25783], [51.75096, -1.26016]]
+
+# The city from the 10th century on, along today's streets: the share of the lots that had a house in each year. The first
+# district that holds a place counts. The shares are estimates. They rise to the 13th century and fall with the Black Death.
+districts:
+  - {name: Carfax and the four streets, old: true, levels: [[895, 0], [912, 0.3], [1000, 0.6], [1066, 0.8], [1086, 0.5], [1130, 0.7], [1230, 0.9], [1330, 0.9], [1348, 0.88], [1352, 0.68], [1450, 0.6], [1560, 0.7], [1640, 0.92], [1800, 0.94], [1870, 0.96]],
+     area: [[51.75330, -1.26045], [51.75380, -1.25841], [51.75407, -1.25405], [51.75213, -1.25369], [51.75096, -1.25398], [51.75060, -1.25696], [51.75087, -1.26030]]}
+  - {name: St Ebbe's inside the wall, old: true, levels: [[905, 0], [925, 0.15], [1066, 0.5], [1086, 0.3], [1230, 0.7], [1330, 0.72], [1352, 0.45], [1450, 0.35], [1560, 0.42], [1640, 0.75], [1800, 0.82], [1870, 0.95]],
+     area: [[51.75110, -1.26219], [51.75087, -1.26030], [51.75060, -1.25696], [51.74978, -1.25703], [51.74996, -1.25928], [51.75011, -1.26008], [51.75069, -1.26175]]}
+  - {name: The east of the walled town, old: true, levels: [[1005, 0], [1030, 0.3], [1066, 0.42], [1086, 0.25], [1200, 0.55], [1300, 0.75], [1348, 0.7], [1352, 0.42], [1400, 0.35], [1560, 0.4], [1640, 0.6], [1800, 0.62], [1870, 0.7]],
+     area: [[51.75465, -1.25369], [51.75462, -1.25315], [51.75440, -1.25086], [51.75424, -1.24900], [51.75303, -1.24906], [51.75238, -1.24923], [51.75159, -1.24955], [51.75092, -1.24984], [51.75060, -1.25173], [51.75032, -1.25289], [51.75011, -1.25395], [51.75096, -1.25405], [51.75213, -1.25369]]}
+  - {name: The west of the walled town, old: true, levels: [[905, 0], [925, 0.15], [1066, 0.45], [1071, 0.2], [1230, 0.55], [1330, 0.6], [1352, 0.4], [1560, 0.4], [1640, 0.65], [1800, 0.72], [1870, 0.9]], area: *inside}
+  - {name: St Aldate's below the wall, old: true, levels: [[905, 0], [925, 0.35], [1066, 0.55], [1086, 0.35], [1200, 0.65], [1300, 0.8], [1348, 0.75], [1352, 0.5], [1560, 0.5], [1640, 0.8], [1800, 0.85], [1900, 0.9], [1935, 0.55]], area: *aldates}
+  - {name: St Thomas's and the streams, levels: [[1130, 0], [1160, 0.2], [1230, 0.42], [1300, 0.5], [1352, 0.32], [1560, 0.35], [1640, 0.6], [1800, 0.65], [1880, 0.82], [1930, 0.7]], area: *thomas}
+  - {name: St Giles and the north gate, levels: [[1030, 0], [1066, 0.1], [1130, 0.2], [1200, 0.38], [1300, 0.55], [1352, 0.32], [1560, 0.4], [1640, 0.65], [1700, 0.72], [1800, 0.8], [1870, 0.92]], area: *giles}
+  - {name: Holywell, levels: [[1150, 0], [1300, 0.06], [1600, 0.08], [1640, 0.2], [1670, 0.72], [1800, 0.85]], area: *holywell}
+  - {name: St Clement's, levels: [[1005, 0], [1100, 0.12], [1300, 0.3], [1352, 0.18], [1560, 0.22], [1640, 0.35], [1700, 0.35], [1800, 0.45], [1840, 0.8], [1900, 0.88]], area: [[51.74970, -1.24418], [51.75114, -1.24330], [51.75303, -1.23967], [51.75465, -1.23677], [51.75375, -1.23560], [51.75096, -1.23967], [51.74970, -1.24258]]}
+  - {name: The new streets of St Ebbe's, levels: [[1812, 0], [1822, 0.35], [1832, 0.8], [1850, 0.92], [1930, 0.94]], area: *ebbes}
+  - {name: Jericho, levels: [[1824, 0], [1832, 0.35], [1850, 0.5], [1870, 0.75], [1890, 0.92]], area: *jericho}
+
+# What fires and wars ended. Inside an area, each house that stands in `year` ends then with the chance of `share`; it may be
+# built again within `until` with the chance of `rebuilt`. The first area that holds a house counts for each year. The areas
+# and shares are estimates. The chronicles say only that the town burned.
+destroyed:
+  - {name: The fire of 979, year: 979, share: 0.4, until: 984, rebuilt: 0.95, area: *inside}
+  - {name: The sack by the Danish army, year: 1009, share: 0.7, until: 1022, rebuilt: 0.9, area: *inside}
+  - {name: The fire of 1138, year: 1138, share: 0.6, until: 1143, rebuilt: 0.95, area: *inside}
+  - {name: Stephen's army burns the town, year: 1142, share: 0.6, until: 1152, rebuilt: 0.95, area: *inside}
+  - {name: The fire of 1190, year: 1190, share: 0.4, until: 1196, rebuilt: 0.97, area: *inside}
+  - {name: The fire of 1236, year: 1236, share: 0.15, until: 1241, rebuilt: 0.97, area: *inside}
+  - {name: St Clement's is cleared for the earthworks, year: 1643, share: 0.9, until: 1672, rebuilt: 0.95, area: *clements}
+  - {name: The great fire of October 1644, year: 1644, share: 0.75, until: 1662, rebuilt: 0.97, area: [[51.75483, -1.26175], [51.75429, -1.25928], [51.75330, -1.25798], [51.75204, -1.25827], [51.75096, -1.25870], [51.75015, -1.25987], [51.75069, -1.26161], [51.75240, -1.26117], [51.75375, -1.26219]]}
+  - {name: The slums of St Ebbe's are cleared, year: 1962, share: 0.97, until: 1963, rebuilt: 0, area: *ebbes}
+
+# Villages around the town, by their churches in OpenStreetMap, with the share of their lots built on in each year. Domesday Book
+# names most of them in 1086; the shares are estimates.
+villages:
+  - {name: Headington, at: [51.76435, -1.21278], radius: 210, levels: &village [[850, 0], [950, 0.12], [1086, 0.25], [1330, 0.42], [1352, 0.25], [1550, 0.26], [1700, 0.36], [1850, 0.48], [1920, 0.45], [1950, 0]]}
+  - {name: Cowley, at: [51.72829, -1.21834], radius: 170, levels: *village}
+  - {name: Temple Cowley, at: [51.73836, -1.21049], radius: 150, levels: *village}
+  - {name: Iffley, at: [51.72830, -1.23751], radius: 190, levels: *village}
+  - {name: Marston, at: [51.77542, -1.23719], radius: 210, levels: *village}
+  - {name: Lower Wolvercote, at: [51.78325, -1.29199], radius: 160, levels: *village}
+  - {name: Upper Wolvercote, at: [51.78469, -1.28225], radius: 150, levels: *village}
+  - {name: Binsey, at: [51.76643, -1.29009], radius: 90, levels: *village}
+  - {name: Wytham, at: [51.77901, -1.31699], radius: 170, levels: *village}
+  - {name: North Hinksey, at: [51.74593, -1.28441], radius: 140, levels: *village}
+  - {name: South Hinksey, at: [51.73316, -1.26829], radius: 130, levels: *village}
+  - {name: Seacourt, at: [51.75483, -1.30214], radius: 110, levels: [[950, 0], [1086, 0.2], [1300, 0.4], [1352, 0.2], [1400, 0.04], [1440, 0]]}
+  - {name: Cumnor, at: [51.73440, -1.33306], radius: 200, levels: *village}
+  - {name: Elsfield, at: [51.79493, -1.22656], radius: 150, levels: *village}
+  - {name: Woodeaton, at: [51.81175, -1.22902], radius: 120, levels: *village}
+  - {name: Noke, at: [51.81444, -1.21170], radius: 120, levels: *village}
+  - {name: Islip, at: [51.82282, -1.23745], radius: 200, levels: *village}
+  - {name: Beckley, at: [51.80094, -1.18714], radius: 160, levels: *village}
+  - {name: Stanton St John, at: [51.77979, -1.16363], radius: 170, levels: *village}
+  - {name: Forest Hill, at: [51.76359, -1.15931], radius: 150, levels: *village}
+  - {name: Wheatley, at: [51.74783, -1.13799], radius: 230, levels: *village}
+  - {name: Horspath, at: [51.74517, -1.17722], radius: 160, levels: *village}
+  - {name: Garsington, at: [51.71729, -1.16784], radius: 190, levels: *village}
+  - {name: Cuddesdon, at: [51.72086, -1.14461], radius: 160, levels: *village}
+  - {name: Littlemore, at: [51.71912, -1.22227], radius: 160, levels: *village}
+  - {name: Sandford, at: [51.70833, -1.22881], radius: 150, levels: *village}
+  - {name: Nuneham, at: [51.68944, -1.21432], radius: 150, levels: *village}
+  - {name: Kennington, at: [51.71553, -1.25203], radius: 110, levels: *village}
+  - {name: Radley, at: [51.69080, -1.24624], radius: 140, levels: *village}
+  - {name: Sunningwell, at: [51.70150, -1.28411], radius: 140, levels: *village}
+  - {name: Wootton, at: [51.71570, -1.32098], radius: 150, levels: *village}
+  - {name: Appleton, at: [51.71091, -1.35900], radius: 170, levels: *village}
+  - {name: Eynsham, at: [51.77951, -1.37397], radius: 270, levels: *village}
+  - {name: Cassington, at: [51.79465, -1.34245], radius: 160, levels: *village}
+  - {name: Yarnton, at: [51.80815, -1.30727], radius: 170, levels: *village}
+  - {name: Begbroke, at: [51.82200, -1.32183], radius: 110, levels: *village}
+  - {name: Kidlington, at: [51.82965, -1.27993], radius: 230, levels: *village}
+  - {name: Bladon, at: [51.84725, -1.35695], radius: 170, levels: *village}
+  - {name: Woodstock, at: [51.85624, -1.35536], radius: 220, levels: [[1160, 0], [1180, 0.35], [1330, 0.55], [1352, 0.38], [1550, 0.45], [1750, 0.65], [1900, 0.7], [1950, 0]]}
+  - {name: Abingdon, at: [51.67434, -1.27670], radius: 380, levels: [[670, 0], [700, 0.05], [960, 0.2], [1086, 0.35], [1330, 0.65], [1352, 0.45], [1540, 0.5], [1750, 0.65], [1900, 0.72], [1950, 0]]}
+
+# Waters of today that were dug or dammed later, with the year from which they held water. All other lakes and ponds of the map
+# are pits for gravel, flooded in the second half of the 20th century, and take the year `pits`, an estimate.
+pits: 1970
+dug:
+  - {name: The lakes of Blenheim, from: 1764, osm: [r19870600, r2209239]}
+  - {name: Worcester College's lake, from: 1820, osm: [r1103089]}
+  - {name: Oxford Canal, from: 1790, osm: [w262565993, r19465032, r17880270, r19465031, w262609497, w276014153, w219347444, w219347465, r3527978, w219347432]}
+  - {name: Hinksey's reservoir and the pit of the railway, from: 1850, osm: [r19069558, w51425434, w51425436]}
+  - {name: Duke's Lake, from: 1938, osm: [w20181766]}
+  - {name: Farmoor Reservoir, from: 1967, osm: [r1332424]}
+
+# The narrow arms of the rivers and the mill streams, by their names in OpenStreetMap, with the metres that they are drawn wide and
+# the years in which they lay open. The polygons of the map hold the wider ones.
+streams:
+  - {names: [Castle Mill Stream], width: 9}
+  - {names: [Hinksey Stream, Seacourt Stream, Bulstake Stream, Wytham Stream], width: 9}
+  - {names: [Botley Stream, Osney Stream, Osney Ditch, Osney Mill Stream, Wareham Stream], width: 7}
+  - {names: [Holywell Mill Stream, Weirs Mill Stream, Kings Mill Stream, Wolvercote Mill Stream], width: 8}
+  - {names: [Trill Mill Stream, Shire Lake Ditch], width: 5}
+  - {names: [Boundary Brook, Chilswell Brook, Hinksey Drain, Eastwyke Ditch, Hogacre Ditch, Marston Brook, Bayswater Brook, Peasmoor Brook, Littlemore Brook], width: 3}
+  - {names: [River Cherwell], width: 14}
+  - {names: [Oxford Canal], width: 10, from: 1790}
+  # The end of the canal by New Road, until Nuffield College was built on it.
+  - {name: The canal basin, width: 32, from: 1790, to: 1951, points: [[51.75286, -1.26424], [51.75320, -1.26305]]}
+  # The Trill Mill Stream ran through St Ebbe's until it was covered in 1863, by a line drawn from the names of streets.
+  - {name: The Trill Mill Stream, width: 6, to: 1863, from: 900, points: [[51.75011, -1.26364], [51.74979, -1.26219], [51.74939, -1.26045], [51.74916, -1.25870], [51.74909, -1.25718], [51.74907, -1.25565]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The castle, from: 1071, to: 1785, area: &castle [[51.75254, -1.26382], [51.75274, -1.26299], [51.75265, -1.26204], [51.75213, -1.26139], [51.75150, -1.26129], [51.75096, -1.26190], [51.75096, -1.26321], [51.75146, -1.26390]]}
+  - {name: The prison, from: 1785, to: 1996, area: [[51.75254, -1.26382], [51.75274, -1.26299], [51.75265, -1.26219], [51.75222, -1.26183], [51.75150, -1.26161], [51.75096, -1.26190], [51.75096, -1.26321], [51.75146, -1.26390]]}
+  - {name: Gloucester Green, from: 1601, to: 1935, area: [[51.75429, -1.26292], [51.75438, -1.26175], [51.75380, -1.26183], [51.75375, -1.26299]]}
+  - {name: The gasworks, from: 1818, to: 1960, area: [[51.74737, -1.26321], [51.74737, -1.26117], [51.74665, -1.26117], [51.74665, -1.26321]]}
+  - {name: Radcliffe Square, from: 1737, to: now, area: [[51.75384, -1.25456], [51.75375, -1.25347], [51.75303, -1.25340], [51.75308, -1.25449]]}
+  - {name: The ground before the Schools, from: 1613, to: 1737, area: [[51.75429, -1.25478], [51.75429, -1.25362], [51.75384, -1.25362], [51.75384, -1.25478]]}
+  - {name: St Giles, from: 1120, to: now, area: [[51.75654, -1.25965], [51.75654, -1.25896], [51.75488, -1.25870], [51.75488, -1.25931]]}
+  - {name: Broad Street, from: 1240, to: now, area: [[51.75422, -1.25834], [51.75474, -1.25492], [51.75452, -1.25488], [51.75400, -1.25830]]}
+  - {name: Bonn Square, from: 1130, to: now, area: [[51.75177, -1.26045], [51.75170, -1.25994], [51.75143, -1.26001], [51.75150, -1.26052]]}
+
+# The grounds of the abbeys and friaries, and gardens and churchyards that the city kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Broken Hayes, from: 1100, to: 1601, spread: 1100, area: [[51.75447, -1.26321], [51.75456, -1.26161], [51.75366, -1.26161], [51.75357, -1.26321]]}
+  - {name: The open ground round the minster, spread: 1100, from: 727, to: 1525, area: [[51.75060, -1.25594], [51.75060, -1.25369], [51.74952, -1.25369], [51.74952, -1.25594]]}
+  - {name: The house of the Blackfriars, spread: 1100, from: 1236, to: 1560, area: &blackfriars [[51.74890, -1.26045], [51.74890, -1.25870], [51.74791, -1.25870], [51.74791, -1.26045]]}
+  - {name: The house of the Greyfriars, spread: 1100, from: 1230, to: 1560, area: &greyfriars [[51.75060, -1.26197], [51.75024, -1.26004], [51.74930, -1.26016], [51.74930, -1.26204]]}
+  - {name: The palace of the king, spread: 1100, from: 1132, to: 1318, area: &beaumont [[51.75474, -1.26292], [51.75465, -1.26045], [51.75636, -1.26037], [51.75636, -1.26292]]}
+  - {name: The house of the Whitefriars, spread: 1100, from: 1318, to: 1560, area: [[51.75474, -1.26292], [51.75465, -1.26045], [51.75636, -1.26037], [51.75636, -1.26292]]}
+  - {name: Osney Abbey, spread: 1100, from: 1129, to: 1650, area: &abbey [[51.74890, -1.27112], [51.74890, -1.26829], [51.75060, -1.26829], [51.75060, -1.27112]]}
+  - {name: Rewley Abbey, spread: 1100, from: 1281, to: 1600, area: &rewley [[51.75384, -1.26960], [51.75375, -1.26626], [51.75501, -1.26611], [51.75519, -1.26887]]}
+  - {name: St John's Hospital, spread: 1100, from: 1231, to: 1458, area: [[51.75150, -1.24810], [51.75150, -1.24606], [51.75258, -1.24606], [51.75258, -1.24810]]}
+  - {name: The burial ground of the Jews, spread: 1100, from: 1231, to: 1290, area: &jews [[51.75096, -1.24766], [51.75060, -1.24621], [51.75015, -1.24665], [51.75060, -1.24781]]}
+  - {name: The Botanic Garden, spread: 420, from: 1621, to: now, area: [[51.75096, -1.24781], [51.75069, -1.24650], [51.74970, -1.24672], [51.75024, -1.24803]]}
+  - {name: The grounds of New College, spread: 420, from: 1400, to: now, area: [[51.75420, -1.25020], [51.75415, -1.24911], [51.75312, -1.24914], [51.75321, -1.25020]]}
+  - {name: The gardens of St John's, spread: 330, from: 1600, to: now, area: [[51.75582, -1.25725], [51.75600, -1.25492], [51.75717, -1.25492], [51.75699, -1.25725]]}
+  - {name: The gardens of Trinity, spread: 330, from: 1580, to: now, area: [[51.75546, -1.25652], [51.75546, -1.25551], [51.75627, -1.25536], [51.75618, -1.25667]]}
+  - {name: The gardens of Wadham, spread: 330, from: 1620, to: now, area: [[51.75636, -1.25347], [51.75636, -1.25216], [51.75708, -1.25216], [51.75717, -1.25347]]}
+  - {name: The gardens of Worcester, spread: 330, from: 1290, to: now, area: [[51.75474, -1.26626], [51.75465, -1.26451], [51.75573, -1.26466], [51.75582, -1.26655]]}
+  - {name: The grove of Magdalen, spread: 300, from: 1480, to: now, area: [[51.75528, -1.24810], [51.75519, -1.24621], [51.75348, -1.24577], [51.75330, -1.24766]]}
+  - {name: Merton's garden, spread: 330, from: 1300, to: now, area: [[51.75141, -1.25158], [51.75150, -1.24999], [51.75096, -1.24999], [51.75069, -1.25158]]}
+  - {name: Paradise Garden, spread: 220, from: 1240, to: 1840, area: [[51.75060, -1.26364], [51.75051, -1.26219], [51.74952, -1.26219], [51.74952, -1.26364]]}
+  - {name: The gardens of the friars, spread: 300, from: 1240, to: 1810, area: [[51.74934, -1.26350], [51.74916, -1.26074], [51.74773, -1.26074], [51.74773, -1.26350]]}
+  - {name: The gardens of Osney, spread: 260, from: 1140, to: 1560, area: [[51.74881, -1.27112], [51.74881, -1.26829], [51.74791, -1.26829], [51.74791, -1.27018]]}
+  - {name: St Sepulchre's Cemetery, spread: 260, from: 1848, to: now, area: [[51.76068, -1.26611], [51.76068, -1.26509], [51.76140, -1.26509], [51.76140, -1.26611]]}
+  - {name: Osney Cemetery, spread: 260, from: 1848, to: now, osm: w48131950}
+
+# Orchards and gardens behind the houses, before streets took their ground.
+orchards:
+  - {count: 180, from: 1150, to: 1830, area: [[51.75654, -1.26640], [51.75672, -1.26321], [51.75960, -1.26321], [51.75960, -1.26684]]}
+  - {count: 160, from: 1150, to: 1850, area: [[51.75735, -1.25812], [51.75825, -1.25347], [51.76050, -1.25347], [51.76005, -1.25797]]}
+  - {count: 160, from: 1150, to: 1870, area: [[51.74745, -1.24331], [51.74745, -1.23895], [51.74431, -1.23895], [51.74476, -1.24331]]}
+  - {count: 120, from: 1100, to: 1700, area: [[51.75546, -1.25289], [51.75519, -1.24911], [51.75717, -1.24911], [51.75717, -1.25260]]}
+
+# Forests besides today's. How far the king's forest of Shotover and Stowood reached is an estimate. It was let go in 1660.
+forests:
+  - {name: Shotover Forest, from: 600, to: 1660, area: [[51.74789, -1.19973], [51.76137, -1.19244], [51.75956, -1.17646], [51.75325, -1.15323], [51.74605, -1.15180], [51.74787, -1.17068], [51.74338, -1.18521]]}
+  - {name: Stowood, from: 600, to: 1660, area: [[51.77128, -1.21568], [51.79016, -1.20548], [51.79465, -1.19093], [51.79014, -1.17495], [51.77665, -1.17643], [51.77217, -1.19533]]}
+  - {name: The woods of Cumnor and Bagley, from: 600, to: 1300, area: [[51.72991, -1.32027], [51.73531, -1.28978], [51.72632, -1.27671], [51.71463, -1.26219], [51.70924, -1.27671], [51.71732, -1.30574]]}
+  - {name: Woods in the north-west, from: 600, to: 1250, area: [[51.81437, -1.40620], [51.80991, -1.37709], [51.82970, -1.36986], [51.83686, -1.40627]]}
+
+# The walls. `osm` takes the lines of the walls that stand from the map.
+walls:
+  - {name: Rampart of the burh, from: 911, to: 1226, width: 9, height: 3.4, surface: mound, ditch: 9, around: [51.75213, -1.25696], points: &burh [[51.75380, -1.25870], [51.75390, -1.25795], [51.75398, -1.25696], [51.75422, -1.25551], [51.75445, -1.25420], [51.75375, -1.25402], [51.75276, -1.25391], [51.75204, -1.25384], [51.75132, -1.25369], [51.75060, -1.25369], [51.75011, -1.25395], [51.74979, -1.25522], [51.74978, -1.25703], [51.74996, -1.25928], [51.75011, -1.26004], [51.75096, -1.26018], [51.75186, -1.26033], [51.75258, -1.26042], [51.75330, -1.26033], [51.75344, -1.25986], [51.75380, -1.25870]]}
+  - {name: Palisade on the rampart, from: 911, to: 1010, width: 0.6, height: 5.6, surface: wood, around: [51.75213, -1.25696], points: *burh}
+  - {name: Stone face of the rampart, from: 1010, to: 1226, width: 1.4, height: 5.4, surface: tuff, around: [51.75213, -1.25696], points: *burh}
+  - {name: Eastern rampart, from: 1015, to: 1226, width: 8, height: 3.2, surface: mound, ditch: 8, around: [51.75258, -1.25158], points: &east [[51.75445, -1.25420], [51.75462, -1.25315], [51.75440, -1.25086], [51.75424, -1.24900], [51.75303, -1.24906], [51.75238, -1.24923], [51.75159, -1.24955], [51.75092, -1.24984], [51.75060, -1.25173], [51.75032, -1.25289], [51.75011, -1.25395]]}
+  - {name: Town wall, from: 1240, to: 1600, width: 2.2, height: 7.5, surface: tuff, towers: 62, tower: [8, 8, 2.4], merlons: 2.6, ditch: 10, around: [51.75213, -1.25696], points: &wallnorth [[51.75379, -1.25859], [51.75390, -1.25795], [51.75398, -1.25696], [51.75422, -1.25551], [51.75445, -1.25420], [51.75462, -1.25315], [51.75440, -1.25086], [51.75424, -1.24900], [51.75303, -1.24906], [51.75244, -1.24922]]}
+  - {name: Town wall in the south-east, from: 1240, to: 1600, width: 2.2, height: 7.5, surface: tuff, towers: 62, tower: [8, 8, 2.4], merlons: 2.6, ditch: 10, around: [51.75195, -1.25493], points: &wallsouth [[51.75229, -1.24929], [51.75159, -1.24955], [51.75092, -1.24984], [51.75060, -1.25173], [51.75032, -1.25289], [51.75011, -1.25395]]}
+  - {name: Town wall by the priory, from: 1240, to: 1525, width: 2.2, height: 7.5, surface: tuff, towers: 62, tower: [8, 8, 2.4], merlons: 2.6, ditch: 10, around: [51.75195, -1.25493], points: [[51.75011, -1.25395], [51.74979, -1.25522], [51.74977, -1.25689]]}
+  - {name: Town wall in the south-west, from: 1240, to: 1600, width: 2.2, height: 7.5, surface: tuff, towers: 62, tower: [8, 8, 2.4], merlons: 2.6, ditch: 10, around: [51.75195, -1.25783], points: &wallwest [[51.74979, -1.25722], [51.74996, -1.25928], [51.75011, -1.26008], [51.75024, -1.26074], [51.75068, -1.26164], [51.75089, -1.26183]]}
+  - {name: Town wall by the castle, from: 1240, to: 1600, width: 2.2, height: 7.5, surface: tuff, towers: 62, tower: [8, 8, 2.4], merlons: 2.6, ditch: 10, around: [51.75195, -1.25783], points: &wallcastle [[51.75281, -1.26190], [51.75314, -1.26117], [51.75344, -1.25986], [51.75377, -1.25879]]}
+  - {name: Outer wall, from: 1275, to: 1600, width: 1.4, height: 4.2, surface: tuff, merlons: 2.6, around: [51.75258, -1.25158], points: [[51.75471, -1.25333], [51.75449, -1.25083], [51.75433, -1.24884], [51.75301, -1.24890], [51.75244, -1.24906]]}
+  # From the 17th century on houses and colleges took the wall piece by piece. The years are estimates.
+  - {name: What was left of the town wall, from: 1600, to: 1780, width: 1.6, height: 5.5, surface: tuff, towers: 62, tower: [7, 7, 1], around: [51.75213, -1.25696], points: *wallnorth}
+  - {name: What was left of the town wall, from: 1600, to: 1800, width: 1.6, height: 5, surface: tuff, towers: 62, tower: [7, 7, 1], around: [51.75213, -1.25696], parts: [*wallwest, *wallcastle, *wallsouth]}
+  - {name: Town wall, from: 1780, to: now, width: 1.6, height: 6.5, surface: tuff, merlons: 2.6, osm: [w23762464]}
+  - {name: Town wall, from: 1800, to: now, width: 1.4, height: 4.5, surface: tuff, osm: [w59290375, w126369476, w230337328, w230337329, w230348065, w840309552, w1214818235, w991990898, w1214818921]}
+  - {name: Curtain wall of the castle, from: 1100, to: 1652, width: 2, height: 7, surface: tuff, towers: 55, tower: [8, 8, 3], merlons: 2.6, ditch: 14, around: [51.75186, -1.26277], points: &bailey [[51.75146, -1.26328], [51.75110, -1.26299], [51.75107, -1.26226], [51.75132, -1.26168], [51.75170, -1.26139], [51.75213, -1.26149], [51.75251, -1.26197], [51.75254, -1.26241]]}
+  - {name: Palisade of the castle, from: 1071, to: 1100, width: 0.7, height: 4, surface: wood, ditch: 14, around: [51.75186, -1.26277], points: *bailey}
+  - {name: Ruined wall of the castle, from: 1652, to: 1785, width: 1.6, height: 3, surface: tuff, points: *bailey}
+  # The banks of the Civil War, drawn from De Gomme's plan as the text of the Victoria County History describes it. Their line is a guess.
+  - {name: Royalist earthworks, from: 1643, to: 1651, width: 12, height: 3.2, surface: mound, ditch: 12, around: [51.75330, -1.25638], points: &royal [[51.75717, -1.26858], [51.75897, -1.26626], [51.76023, -1.26321], [51.75996, -1.26074], [51.76104, -1.25870], [51.76023, -1.25609], [51.76068, -1.25405], [51.75942, -1.25173], [51.75897, -1.24911], [51.75780, -1.24737]]}
+  - {name: Royalist earthworks by the ferry road, from: 1643, to: 1651, width: 10, height: 3, surface: mound, ditch: 10, around: [51.75060, -1.24418], points: [[51.75258, -1.24388], [51.75222, -1.24243], [51.75132, -1.24127], [51.74988, -1.24142], [51.74898, -1.24302]]}
+  - {name: Royalist earthworks in the south, from: 1643, to: 1651, width: 10, height: 3, surface: mound, ditch: 10, around: [51.75060, -1.25638], points: [[51.74543, -1.25856], [51.74494, -1.25696], [51.74512, -1.25493], [51.74575, -1.25406]]}
+  - {name: The grassy remains of the earthworks, from: 1651, to: 1760, width: 9, height: 1.3, surface: mound, points: *royal}
+  - {name: The walls of Cutteslowe, from: 1934, to: 1959, width: 0.4, height: 2.7, surface: brick, parts: [[[51.78524, -1.26511], [51.78542, -1.26511]], [[51.78698, -1.26592], [51.78716, -1.26592]]]}
+
+aqueducts: []
+
+# Bridges that are gone or changed, by their middle, compass direction and length. The rest of today's come from the map
+# (budapest/bridges.py), with their years in `bridge_years`: by name, or by the number of the way where the map gives no name. An
+# empty list is a bridge that is written here or is no bridge over the river.
+bridges:
+  - {name: Osney Bridge, from: 1790, to: 1885, at: [51.75255, -1.27263], bearing: 88, length: 36, width: 6, surface: tuff, span: 10}
+  - {name: East Bridge, from: 1004, to: 1400, at: [51.75083, -1.24563], bearing: 122, length: 130, width: 5, surface: wood, span: 8}
+  - {name: Hythe Bridge, from: 1210, to: 1861, at: [51.75349, -1.26501], bearing: 74, length: 26, width: 5, surface: tuff, span: 8}
+bridge_widths: {Magdalen Bridge: 14, Folly Bridge: 11, w658171409: 13}
+bridge_years:
+  Folly Bridge: [[1085, 1825], [1827, now]]
+  Magdalen Bridge: [[1400, 1772], [1778, now]]
+  Osney Bridge: 1888
+  w658171409: 1888
+  Donnington Bridge: 1962
+  Marston Ferry Road: 1971
+  High Bridge: 1924
+  Isis Bridge: 1965
+  Thames Bridge: 1961
+  Cherwell Bridge: 1935
+  Northern By-pass Road: 1935
+  Western By-pass Road: 1961
+  Southern By-pass Road: 1965
+  Swinford Toll Bridge: 1769
+  Newbridge: 1250
+  Abingdon Bridge: 1422
+  Burford Bridge: 1453
+  New Culham Bridge: 1928
+  Clifton Hampden Bridge: 1867
+  Sutton Bridge: 1807
+  The Airmen's Bridge: 1792
+  Gosford Bridge: 1250
+  Kennington Railway Bridge: 1923
+  w610925682: 1935
+
+# Streets by their names in OpenStreetMap, with the year from which people used them, and their width in metres. Those of the burh are
+# of about 900 (VCH), those in the east of the early 11th century. Where no year is known it is that of the first houses there.
+streets_since:
+  900: {Cornmarket Street: 14, Queen Street: 11, High Street: 16, St Aldate's: 14, New Inn Hall Street: 6, St Michael's Street: 6, Ship Street: 5, Turl Street: 6, Market Street: 5, Brasenose Lane: 4, Catte Street: 7, Pembroke Street: 5,
+        Blue Boar Street: 4.5, Bear Lane: 4.5, Alfred Street: 4.5, St Ebbes Street: 6, Pennyfarthing Place: 4, Oriel Street: 5, Oriel Square: 7}
+  1020: {Merton Street: 7, Magpie Lane: 4, Kybald Street: 4, Queen's Lane: 5, New College Lane: 5, Logic Lane: 3, Castle Street: 7, Paradise Street: 5, Beef Lane: 4, Brewer Street: 4}
+  1100: {The Plain: 9, St Giles': 16, Magdalen Street: 10, Magdalen Street East: 5, Broad Street: 16, George Street: 9, St Thomas Street: 6, Hythe Bridge Street: 8, Fisher Row: 4, Holywell Street: 7, Longwall Street: 7, St Cross Road: 7,
+         St Clements Street: 10, Walton Street: 8, Banbury Road: 11, Woodstock Road: 11, Parks Road: 8, Abingdon Road: 10, Iffley Road: 10, Cowley Road: 10, Speedwell Street: 6, Rose Lane: 4}
+  1590: {Bulwarks Lane: 4}
+  1610: {Gloucester Street: 5, Friars Entry: 3}
+  1769: {New Road: 10, Park End Street: 11}
+  1790: {Botley Road: 11}
+  1822: {Beaumont Street: 14, St John Street: 9, Beaumont Buildings: 6, Pusey Street: 8}
+  1826: {Wellington Square: 9, Great Clarendon Street: 8, Nelson Street: 7, Cardigan Street: 7, Albert Street: 6, Wellington Street: 6, Richmond Road: 7, Worcester Place: 6}
+  1855: {Juxon Street: 7, Cranham Street: 7, Bridge Street: 7, East Street: 6, West Street: 6, South Street: 6, Norham Gardens: 9, Norham Road: 9, Park Town: 8, St Barnabas Street: 6, Canal Street: 6}
+  1868: {South Parks Road: 9, Kingston Road: 9, Southmoor Road: 8, Observatory Street: 7, Plantation Road: 6}
+  1873: {King Edward Street: 12}
+  1885: {Mansfield Road: 9, Chalfont Road: 9, Polstead Road: 9, Bardwell Road: 9, Rawlinson Road: 9, St Margaret's Road: 9}
+  1968: {Thames Street: 14, Oxpens Road: 14}
+# Streets with these names that the map also has in other places are taken only this many metres from Carfax.
+streets_near: 2400
+streets_at: [51.75193, -1.25773]
+
+# Roads of the 20th century, wherever they run, with the year in which most of each opened.
+roads_since:
+  1935: {Northern By-pass Road: 12}
+  1938: {Western By-pass Road: 12}
+  1959: {Eastern By-pass Road: 12}
+  1962: {Donnington Bridge Road: 11}
+  1965: {Southern By-pass Road: 12}
+  1971: {Marston Ferry Road: 11}
+
+# Country roads that suburbs lie along today. Those outside the suburbs all count as old.
+old_roads: [Banbury Road, Woodstock Road, Cowley Road, Iffley Road, London Road, Old Road, Headington Road, Abingdon Road, Marston Road, Old Marston Road, Godstow Road,
+            Henley Avenue, Rose Hill, Hollow Way, Church Cowley Road, Between Towns Road, Garsington Road, Church Way, Oxford Road, Windmill Road, Barton Lane, Old High Street, Elsfield Road]
+# The line from Didcot came to the meadows south of Folly Bridge in 1844, and ran on past the town from 1850.
+railway: 1850
+
+# The foot of the castle's mound, which was not there before 1071.
+mound: [[51.75254, -1.26299], [51.75249, -1.26270], [51.75238, -1.26251], [51.75220, -1.26245], [51.75203, -1.26251], [51.75192, -1.26270], [51.75187, -1.26299], [51.75192, -1.26328], [51.75203, -1.26347], [51.75220, -1.26353], [51.75238, -1.26347], [51.75249, -1.26328]]
+
+# Streets drawn by hand, from before the streets of today and where they ran otherwise.
+streets:
+  - {name: Road to the ford, from: 700, to: 905, width: 6, surface: earth, points: [[51.76949, -1.25986], [51.76140, -1.25943], [51.75600, -1.25914], [51.75384, -1.25870], [51.75193, -1.25773], [51.74979, -1.25718], [51.74791, -1.25652], [51.74611, -1.25629], [51.74251, -1.25595], [51.73531, -1.25348]]}
+  - {name: Track from the west, from: 700, to: 905, width: 4, surface: earth, points: [[51.75114, -1.26422], [51.75132, -1.26219], [51.75150, -1.26008], [51.75193, -1.25773]]}
+  - {name: Track to the east, from: 700, to: 905, width: 4, surface: earth, points: [[51.75193, -1.25773], [51.75222, -1.25565], [51.75258, -1.25202], [51.75222, -1.24911], [51.75141, -1.24694]]}
+  - {name: Lane inside the rampart, from: 911, to: 1240, width: 4, surface: earth, points: [[51.75330, -1.25986], [51.75368, -1.25870], [51.75384, -1.25696], [51.75408, -1.25551], [51.75429, -1.25442]]}
+  - {name: Street of the town before the castle, from: 911, to: 1071, width: 5, surface: earth, points: [[51.75146, -1.26008], [51.75141, -1.26161], [51.75146, -1.26335], [51.75168, -1.26430]]}
+  - {name: Frideswide Lane, from: 911, to: 1525, width: 4, surface: earth, points: [[51.75060, -1.25718], [51.75069, -1.25594], [51.75069, -1.25369]]}
+  - {name: Shidyerd Street below the later wall of Oriel, from: 911, to: 1525, width: 4, surface: earth, points: [[51.75114, -1.25485], [51.75060, -1.25493]]}
+  - {name: Schools Street, from: 911, to: 1737, width: 5, surface: stone, points: [[51.75384, -1.25427], [51.75299, -1.25413], [51.75240, -1.25408]]}
+  - {name: Exeter Lane, from: 911, to: 1610, width: 4, surface: earth, points: [[51.75407, -1.25652], [51.75425, -1.25493], [51.75434, -1.25405]]}
+  - {name: Causeway of Osney, from: 1130, to: 1790, width: 5, surface: earth, points: [[51.75170, -1.26466], [51.75170, -1.26655], [51.75158, -1.26829], [51.75060, -1.26887]]}
+  - {name: Road over the meadows to Botley, from: 1210, to: 1790, width: 5, surface: earth, points: [[51.75349, -1.26501], [51.75321, -1.26713], [51.75276, -1.26945], [51.75254, -1.27236], [51.75240, -1.27701], [51.75213, -1.28543], [51.75186, -1.29560]]}
+
+# Streets of today that were laid out later through old houses, with the year they opened and their width.
+opened:
+  - {street: King Edward Street, year: 1873, width: 12}
+  - {street: Thames Street, year: 1968, width: 16}
+  - {street: Beaumont Street, year: 1822, width: 15}
+  - {street: New Road, year: 1769, width: 11}
+  - {street: Park End Street, year: 1769, width: 12}
+  - {street: Oxpens Road, year: 1968, width: 14}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: The ford, at: [51.74719, -1.25682], kind: quarter, from: 700, to: 1085}
+  - {name: Thames or Isis, at: [51.74116, -1.24868], kind: water, from: 700, to: now}
+  - {name: Cherwell, at: [51.74880, -1.24737], kind: water, from: 700, to: now}
+  - {name: Castle Mill Stream, at: [51.74979, -1.26408], kind: water, from: 1071, to: now}
+  - {name: Oxford Canal, at: [51.76068, -1.27076], kind: water, from: 1790, to: now}
+  - {name: Carfax, at: [51.75193, -1.25773], kind: quarter, from: 1200, to: now}
+  - {name: Jewry, at: [51.75096, -1.25718], kind: quarter, from: 1141, to: 1290}
+  - {name: Osney, at: [51.75096, -1.26974], kind: quarter, from: 1129, to: 1850}
+  - {name: Osney Town, at: [51.75132, -1.27454], kind: quarter, from: 1853, to: now}
+  - {name: Beaumont, at: [51.75546, -1.26161], kind: quarter, from: 1132, to: 1318}
+  - {name: St Thomas's, at: [51.75213, -1.26698], kind: quarter, from: 1190, to: now}
+  - {name: St Giles, at: [51.75708, -1.25928], kind: quarter, from: 1123, to: now}
+  - {name: St Clement's, at: [51.75096, -1.24142], kind: quarter, from: 1004, to: now}
+  - {name: St Ebbe's, at: [51.74863, -1.26103], kind: quarter, from: 1820, to: now}
+  - {name: Jericho, at: [51.75897, -1.26756], kind: quarter, from: 1826, to: now}
+  - {name: Christ Church Meadow, at: [51.74746, -1.25202], kind: quarter, from: 1546, to: now}
+  - {name: Port Meadow, at: [51.76949, -1.28253], kind: quarter, from: 1086, to: now}
+  - {name: Walton Manor, at: [51.76544, -1.26509], kind: quarter, from: 1862, to: now}
+  - {name: Norham Manor, at: [51.76409, -1.25608], kind: quarter, from: 1862, to: now}
+  - {name: Park Town, at: [51.76715, -1.25879], kind: quarter, from: 1854, to: now}
+  - {name: Summertown, at: [51.77848, -1.26509], kind: quarter, from: 1820, to: now}
+  - {name: Cutteslowe, at: [51.78883, -1.26509], kind: quarter, from: 1931, to: now}
+  - {name: Wolvercote, at: [51.78388, -1.28835], kind: quarter, from: 1086, to: now}
+  - {name: East Oxford, at: [51.74565, -1.23605], kind: quarter, from: 1870, to: now}
+  - {name: Grandpont, at: [51.74386, -1.25696], kind: quarter, from: 1085, to: now}
+  - {name: Cowley, at: [51.73440, -1.21137], kind: quarter, from: 1004, to: now}
+  - {name: Florence Park, at: [51.73459, -1.22473], kind: quarter, from: 1934, to: now}
+  - {name: Blackbird Leys, at: [51.72226, -1.19977], kind: quarter, from: 1957, to: now}
+  - {name: Headington, at: [51.75869, -1.21497], kind: quarter, from: 1004, to: now}
+  - {name: Marston, at: [51.77623, -1.23748], kind: quarter, from: 1100, to: now}
+  - {name: Iffley, at: [51.72902, -1.23678], kind: quarter, from: 1004, to: now}
+  - {name: Shotover Hill, at: [51.75147, -1.17503], kind: hill, from: 700, to: now}
+  - {name: Wytham Hill, at: [51.77306, -1.34067], kind: hill, from: 700, to: now}
+  - {name: Boars Hill, at: [51.71912, -1.30139], kind: hill, from: 700, to: now}
+  - {name: Headington Hill, at: [51.75510, -1.23168], kind: hill, from: 700, to: now}

@@ -4,7 +4,7 @@ import { dashSegments, moveSegments } from '../gl/regionLayer';
 import { EARTH_RADIUS_M } from '../gl/view';
 import { buildMesh, detailFor, LEVELS, type Mesh, shapeNumbers, VERTEX_FLOATS } from './mesh';
 import { type KnownFrom, overGlobe, type People, Peoples, peoplesAround, unwrap } from './peoples';
-import { tables, waterTier } from './tables';
+import { BARE, tables, waterTier } from './tables';
 import { type ChangeFile, inPeriod, polityName, type RegionIndex, shows, Timeline } from './timeline';
 import { atomAt, COAST, decode, type RegionFile, unit, weights } from './topology';
 import type { RegionInfo } from './worker';
@@ -210,11 +210,19 @@ describe('tables', () => {
 
   it('paints areas in premultiplied colours of their owners, and gives lines their two sides', () => {
     const { colours, holders, width, height } = tables(info, { states, water: null }, 1);
-    expect([WEST, EAST, ISLAND].map((atom) => pixel(colours, atom))).toEqual([[204, 0, 0, 204], [0, 0, 204, 204], [0, 0, 0, 0]]);
+    expect([WEST, EAST, ISLAND].map((atom) => pixel(colours, atom))).toEqual([[204, 0, 0, 204], [0, 0, 204, 204], [...BARE]]);
     expect([...holders.slice(0, 3)]).toEqual([RED, BLUE, -1]);
     expect(holders[numbers.nothing]).toBe(-1);
     expect(holders).toHaveLength(width * height);
     expect(width * height).toBeGreaterThan(numbers.nothing);
+  });
+
+  it('marks land without a state so that nothing else looks like it', () => {
+    // Premultiplied, no other pixel has more of a colour than its opacity, also once the veil has weakened both and rounded them.
+    for (const veil of [0.45, 0.6, 1]) expect(Math.round(BARE[0] * veil)).toBeGreaterThan(Math.round(BARE[3] * veil) + 1);
+    const { colours } = tables(info, { states, water: wet }, 5);
+    const more = [...Array(numbers.nothing).keys()].filter((shape) => pixel(colours, shape).slice(0, 3).some((v) => v > pixel(colours, shape)[3]!));
+    expect(more).toEqual([ISLAND]);
   });
 
   it('shows dated water in its time, and small lakes only near', () => {

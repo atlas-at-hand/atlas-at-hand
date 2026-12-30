@@ -1,0 +1,591 @@
+# The atlas knows only whole years. Its Budapest of 1956 no longer has the Stalin statue, so `city_year` is 1955 on 23 October and 1956 from the next morning.
+id: budapest-1956
+name: The Hungarian Revolution in Budapest
+kind: event
+summary: >-
+  On 23 October 1956 students march through Budapest and ask for free elections and for the Soviet troops to leave. By night there is shooting at the Radio. For a few days the rising seems to have won. On 4 November the Soviet army comes back with about 2,000 tanks. About 2,500 Hungarians and 700 Soviet soldiers die, and some 200,000 people flee.
+checked: false
+city: budapest
+war: hungarian-revolution-of-1956
+step: 1
+streets: true
+start: 1956-10-23T14:30
+end: 1989-06-16T14:00
+view: {center: [19.0600, 47.5000], height: 5200, tilt: 50, heading: 0}
+sides:
+  - {id: people, name: "Students, workers and other people", ink: gold}
+  - {id: fighters, name: Armed insurgents, ink: green}
+  - {id: gov, name: Imre Nagy’s government, ink: blue}
+  - {id: avh, name: Party and secret police, ink: slate}
+  - {id: su, name: Soviet army, ink: red}
+units:
+  # --- fires, first, so that a click finds the people
+  - id: fire-corvin
+    side: su
+    name: Fire at the Corvin cinema
+    type: fire
+    named: false
+    track:
+      - {t: 1956-11-05T14:00, at: [19.0716, 47.4863], frontage_m: 40, depth_m: 30, state: engaged}
+      - {t: 1956-11-05T18:00, at: [19.0716, 47.4863], frontage_m: 90, depth_m: 70, state: engaged}
+      - {t: 1956-11-06T12:00, at: [19.0716, 47.4863], frontage_m: 90, depth_m: 70, state: destroyed}
+      - {t: 1956-11-08T12:00, at: [19.0716, 47.4863], state: gone}
+  # --- the people of the city
+  - id: pest-march
+    side: people
+    name: Students from Pest
+    short: March from Pest
+    type: crowd
+    track:
+      - {t: 1956-10-23T14:30, at: [19.0513, 47.4927], facing: 0, frontage_m: 30, depth_m: 30, state: formed, note: "They stand around the statue of the poet Petőfi, where the revolution of 1848 is remembered every year."}
+      - {t: 1956-10-23T15:05, at: [19.0513, 47.4927], facing: 0, frontage_m: 12, depth_m: 80, state: moving, note: "They walk to the other side of the river, to the statue of the Polish general Bem. The Poles have just won some freedom from Moscow."}
+      - {t: 1956-10-23T16:15, at: [19.0394, 47.5123], facing: 270, frontage_m: 25, depth_m: 40, state: formed}
+      - {t: 1956-10-23T17:00, at: [19.03935, 47.51233], facing: 270, frontage_m: 12, depth_m: 80, state: moving, note: "Workers coming off their shifts join them on the way over Margaret Bridge."}
+      - {t: 1956-10-23T18:00, at: [19.0474, 47.5075], facing: 270, frontage_m: 60, depth_m: 100, state: formed}
+      - {t: 1956-10-24T00:30, at: [19.0474, 47.5075], state: gone}
+  - id: buda-march
+    side: people
+    name: Students of the Technical University
+    short: March from Buda
+    type: crowd
+    track:
+      - {t: 1956-10-23T14:30, at: [19.05543, 47.48220], facing: 345, frontage_m: 14, depth_m: 60, state: formed, note: "Last night they wrote down sixteen points. This morning the government banned their march, and then allowed it after all."}
+      - {t: 1956-10-23T15:00, at: [19.05543, 47.48220], facing: 345, frontage_m: 14, depth_m: 60, state: moving}
+      - {t: 1956-10-23T16:20, at: [19.03934, 47.51176], facing: 270, frontage_m: 25, depth_m: 40, state: formed}
+      - {t: 1956-10-23T17:05, at: [19.03934, 47.51176], facing: 270, frontage_m: 14, depth_m: 60, state: moving}
+      - {t: 1956-10-23T18:10, at: [19.0474, 47.5066], facing: 270, frontage_m: 50, depth_m: 60, state: formed}
+      - {t: 1956-10-24T00:30, at: [19.0474, 47.5066], state: gone}
+  - id: radio-crowd
+    side: people
+    name: Crowd at the Radio
+    short: At the Radio
+    type: crowd
+    track:
+      - {t: 1956-10-23T18:30, at: [19.06440, 47.49241], facing: 165, frontage_m: 60, depth_m: 8, state: formed, note: "They want their sixteen points read out on the air. A few of them have gone in to negotiate."}
+      - {t: 1956-10-23T21:00, at: [19.06440, 47.49241], facing: 165, frontage_m: 80, depth_m: 8, state: routed, note: "First comes tear gas, then shots. People drag the wounded into the doorways."}
+      - {t: 1956-10-23T23:00, at: [19.06440, 47.49241], facing: 165, frontage_m: 60, depth_m: 8, state: engaged, note: "Workers bring rifles from an arms factory that calls itself the Lamp Factory. Soldiers sent against the crowd give it their weapons."}
+      - {t: 1956-10-24T08:00, at: [19.06440, 47.49241], facing: 165, frontage_m: 60, depth_m: 8, state: formed, note: "They are in the building. The broadcasts now come from the Parliament."}
+      - {t: 1956-10-24T18:00, at: [19.06440, 47.49241], state: gone}
+  - id: stalin-crowd
+    side: people
+    name: Crowd at the Stalin statue
+    short: At the statue
+    type: crowd
+    track:
+      - {t: 1956-10-23T19:00, at: [19.0812, 47.5112], facing: 45, frontage_m: 60, depth_m: 25, state: formed, note: "They have tried for hours to pull it down."}
+      - {t: 1956-10-23T21:37, at: [19.0812, 47.5112], facing: 45, frontage_m: 60, depth_m: 25, state: formed, note: "The statue tips over and falls. Only the boots stay on the pedestal."}
+      - {t: 1956-10-23T23:30, at: [19.0812, 47.5112], state: gone, note: "A lorry drags it to Blaha Lujza Square, and there people break it to pieces."}
+  - id: astoria
+    side: people
+    name: Demonstrators from the Astoria
+    short: Demonstrators
+    type: crowd
+    track:
+      - {t: 1956-10-25T09:30, at: [19.0598, 47.4946], facing: 330, frontage_m: 14, depth_m: 60, state: formed, note: "Outside the Astoria hotel they talk with the crews of Soviet tanks and win some of them over."}
+      - {t: 1956-10-25T10:10, at: [19.0598, 47.4946], facing: 330, frontage_m: 14, depth_m: 60, state: moving, note: "They walk to the Parliament behind three Soviet tanks with Hungarian flags on them."}
+      - {t: 1956-10-25T10:50, at: [19.0474, 47.5069], facing: 270, frontage_m: 60, depth_m: 100, state: formed, note: "They call for Imre Nagy and want Gerő to go."}
+      - {t: 1956-10-25T11:15, at: [19.0474, 47.5069], facing: 270, frontage_m: 60, depth_m: 100, state: routed, note: "They run for the arcades and the side streets, or lie down behind the statue of Rákóczi. It lasts some minutes."}
+      - {t: 1956-10-25T12:00, at: [19.0474, 47.5069], state: gone}
+  - id: square-crowd
+    side: people
+    name: Crowd on Köztársaság Square
+    short: Crowd
+    type: crowd
+    track:
+      - {t: 1956-10-30T13:30, at: [19.07760, 47.49690], facing: 20, frontage_m: 60, depth_m: 30, state: formed, note: "Thousands come to look. Some spit on the dead. Others are appalled."}
+      - {t: 1956-10-31T12:00, at: [19.07760, 47.49690], facing: 20, frontage_m: 40, depth_m: 20, state: formed, note: "People dig for secret cells under the square. There are none."}
+      - {t: 1956-11-03T12:00, at: [19.07760, 47.49690], state: gone}
+  - id: refugees
+    side: people
+    name: People leaving for the border
+    short: Leaving
+    type: crowd
+    track:
+      - {t: 1956-11-21T08:00, at: [19.08290, 47.50007], facing: 90, frontage_m: 25, depth_m: 40, state: formed, note: "They take a train or a lorry to the west, with a briefcase or a rucksack, so that nobody asks where they are going."}
+      - {t: 1956-11-21T18:00, at: [19.08290, 47.50007], facing: 90, frontage_m: 25, depth_m: 40, state: formed}
+      - {t: 1956-11-22T08:00, at: [19.08290, 47.50007], state: gone}
+  - id: women
+    side: people
+    name: Women with flowers
+    short: Women
+    type: crowd
+    track:
+      - {t: 1956-12-04T10:30, at: [19.0777, 47.5147], facing: 60, frontage_m: 50, depth_m: 40, state: formed, note: "They have come in rows of two and three, with black flags and national flags. Many have their shopping bags with them."}
+      - {t: 1956-12-04T14:00, at: [19.0777, 47.5147], state: gone}
+  - id: mourners
+    side: people
+    name: Mourners on Heroes’ Square
+    short: Mourners
+    type: crowd
+    track:
+      - {t: 1989-06-16T09:00, at: [19.0777, 47.5147], facing: 150, frontage_m: 100, depth_m: 70, state: formed, note: "They file past six coffins with flowers. The sixth is empty, for all the others who died."}
+      - {t: 1989-06-16T14:00, at: [19.0777, 47.5147], facing: 150, frontage_m: 100, depth_m: 70, state: formed}
+  # --- the armed insurgents
+  - id: corvin
+    side: fighters
+    name: Fighters of the Corvin Passage
+    short: Corvin Passage
+    type: infantry
+    commander: ivan
+    track:
+      - {t: 1956-10-24T10:00, at: [19.07046, 47.48610], facing: 275, frontage_m: 25, depth_m: 8, state: engaged, note: "The first fifty or sixty choose the place well. The passage is too narrow for tanks, and two wide avenues meet in front of it."}
+      - {t: 1956-10-26T12:00, at: [19.07046, 47.48610], facing: 275, frontage_m: 25, depth_m: 8, state: engaged, note: "Many are workers of eighteen or twenty, and some are still children. They fill bottles from the petrol station behind the cinema."}
+      - {t: 1956-10-28T13:15, at: [19.07046, 47.48610], facing: 275, frontage_m: 25, depth_m: 8, state: formed, note: "The firing stops. By now there are more than a thousand of them."}
+      - {t: 1956-11-04T06:00, at: [19.07046, 47.48610], facing: 275, frontage_m: 25, depth_m: 8, state: engaged}
+      - {t: 1956-11-05T15:00, at: [19.07046, 47.48610], facing: 275, frontage_m: 25, depth_m: 8, state: engaged, note: "The guns have been firing at the passage for two hours."}
+      - {t: 1956-11-06T02:00, at: [19.07046, 47.48610], state: gone, note: "Whoever can still walk slips away in the dark."}
+  - id: square-attack
+    side: fighters
+    name: Armed groups on Köztársaság Square
+    short: Attackers
+    type: infantry
+    track:
+      - {t: 1956-10-30T09:45, at: [19.0777, 47.4971], facing: 10, frontage_m: 60, depth_m: 8, state: formed, note: "They have heard that prisoners are held in cellars under the building."}
+      - {t: 1956-10-30T10:15, at: [19.0777, 47.4971], facing: 10, frontage_m: 80, depth_m: 8, state: engaged}
+      - {t: 1956-10-30T13:05, at: [19.0777, 47.4971], facing: 10, frontage_m: 80, depth_m: 8, state: engaged}
+      - {t: 1956-10-30T13:15, at: [19.0780, 47.4974], facing: 10, frontage_m: 30, depth_m: 8, state: engaged, note: "They storm the building. Some of them kill men who have given themselves up. Others try to stop it."}
+      - {t: 1956-10-30T18:00, at: [19.0780, 47.4974], state: gone}
+  # --- party, secret police and army
+  - id: radio-guard
+    side: avh
+    name: Secret police in the Radio building
+    short: Secret police
+    type: infantry
+    track:
+      - {t: 1956-10-23T18:30, at: [19.0647, 47.4922], facing: 0, frontage_m: 30, depth_m: 10, state: formed, indoors: true, note: "Their commander is Major József Fehér. They have live ammunition. Most of the soldiers who come later have none."}
+      - {t: 1956-10-23T21:00, at: [19.0647, 47.4922], facing: 0, frontage_m: 30, depth_m: 10, state: engaged, indoors: true}
+      - {t: 1956-10-24T08:00, at: [19.0647, 47.4922], facing: 0, frontage_m: 30, depth_m: 10, state: captured, indoors: true, note: "The building is taken. Major Fehér has been shot dead, in circumstances that were never cleared up."}
+      - {t: 1956-10-24T12:00, at: [19.0647, 47.4922], state: gone}
+  - id: house-guard
+    side: avh
+    name: Guards of the party building
+    short: Guards
+    type: infantry
+    strength: 48
+    track:
+      - {t: 1956-10-30T09:30, at: [19.0779, 47.4979], facing: 190, frontage_m: 20, depth_m: 10, state: formed, indoors: true, note: "They are men of the secret police in police uniforms. Most are conscripts doing their two years of service."}
+      - {t: 1956-10-30T10:15, at: [19.0779, 47.4979], facing: 190, frontage_m: 20, depth_m: 10, state: engaged, indoors: true}
+      - {t: 1956-10-30T13:15, at: [19.0779, 47.4979], facing: 190, frontage_m: 20, depth_m: 10, state: captured, indoors: true}
+      - {t: 1956-10-30T16:00, at: [19.0779, 47.4979], state: gone}
+  - id: hun-tanks
+    side: gov
+    name: Hungarian tanks
+    type: armour
+    strength: 5
+    track:
+      - {t: 1956-10-30T12:15, at: [19.0769, 47.4975], facing: 60, frontage_m: 14, depth_m: 30, state: engaged, note: "They were sent to help the guards. The crews do not know the place, see where the shots go, and fire at the building itself."}
+      - {t: 1956-10-30T14:00, at: [19.0769, 47.4975], state: gone}
+  - id: kilian
+    side: gov
+    name: Soldiers in the Kilián Barracks
+    short: Kilián Barracks
+    type: infantry
+    commander: maleter
+    track:
+      - {t: 1956-10-25T14:00, at: [19.0709, 47.4849], facing: 30, frontage_m: 40, depth_m: 10, state: engaged, indoors: true, note: "Most are conscripts who do building work for the army. Some have gone over to the insurgents."}
+      - {t: 1956-10-28T13:15, at: [19.0709, 47.4849], facing: 30, frontage_m: 40, depth_m: 10, state: formed, indoors: true}
+      - {t: 1956-11-04T06:00, at: [19.0709, 47.4849], facing: 30, frontage_m: 40, depth_m: 10, state: engaged, indoors: true}
+      - {t: 1956-11-06T02:00, at: [19.0709, 47.4849], state: gone}
+  # --- the Soviet army
+  - id: first-tanks
+    side: su
+    name: First Soviet tanks
+    short: Soviet tanks
+    type: armour
+    track:
+      - {t: 1956-10-24T02:00, at: [19.0560, 47.4760], facing: 340, frontage_m: 10, depth_m: 150, state: moving, note: "They come from bases south-west of the city, without infantry and without maps of the streets."}
+      - {t: 1956-10-24T05:00, at: [19.05960, 47.49500], facing: 330, frontage_m: 10, depth_m: 100, state: formed}
+      - {t: 1956-10-25T09:00, at: [19.05960, 47.49500], state: gone}
+  - id: square-tanks
+    side: su
+    name: Soviet tanks at the Parliament
+    short: Soviet tanks
+    type: armour
+    strength: 7
+    track:
+      - {t: 1956-10-25T08:00, at: [19.0467, 47.5086], facing: 90, frontage_m: 30, depth_m: 12, state: formed, note: "They guard the building. Two men from Moscow are in the city, Mikoyan and Suslov."}
+      - {t: 1956-10-25T11:15, at: [19.0467, 47.5086], facing: 90, frontage_m: 30, depth_m: 12, state: engaged, note: "Some fire at the crowd and some at the roofs."}
+      - {t: 1956-10-28T12:00, at: [19.0467, 47.5086], state: gone}
+  - id: corvin-tanks
+    side: su
+    name: Soviet tanks on the boulevard
+    short: Soviet tanks
+    type: armour
+    track:
+      - {t: 1956-10-26T10:00, at: [19.0704, 47.4877], facing: 190, frontage_m: 10, depth_m: 60, state: engaged, note: "The guns cannot aim up at the roofs or down at the cellars. The crews are stuck inside. Many have been told that they are here against fascists."}
+      - {t: 1956-10-28T13:15, at: [19.0704, 47.4877], facing: 190, frontage_m: 10, depth_m: 60, state: formed}
+      - {t: 1956-10-29T18:00, at: [19.0704, 47.4877], state: gone, note: "They leave the city."}
+  - id: whirlwind
+    side: su
+    name: Soviet troops of Operation Whirlwind
+    short: Operation Whirlwind
+    type: armour
+    track:
+      - {t: 1956-11-04T04:25, at: [19.0733, 47.4711], facing: 330, frontage_m: 10, depth_m: 200, state: moving, note: "One column comes up the Soroksári road from the south, others from the north and the west. Seventeen divisions are in the country under Marshal Konev. Some of the soldiers think that they are in Berlin, or in Egypt at the Suez Canal."}
+      - {t: 1956-11-04T07:30, at: [19.0474, 47.5072], facing: 270, frontage_m: 40, depth_m: 60, state: formed, note: "They surround the Parliament. The guards lay down their arms."}
+      - {t: 1956-11-04T20:00, at: [19.0474, 47.5072], facing: 270, frontage_m: 40, depth_m: 60, state: formed}
+      - {t: 1956-12-15T12:00, at: [19.0474, 47.5072], state: gone}
+  - id: corvin-assault
+    side: su
+    name: Soviet guns and tanks at the Corvin Passage
+    short: Soviet assault
+    type: armour
+    track:
+      - {t: 1956-11-04T06:30, at: [19.0704, 47.4878], facing: 190, frontage_m: 10, depth_m: 80, state: engaged}
+      - {t: 1956-11-05T13:00, at: [19.0704, 47.4878], facing: 190, frontage_m: 10, depth_m: 80, state: engaged, note: "This time guns fire first, for two hours, and infantry comes with the tanks."}
+      - {t: 1956-11-06T12:00, at: [19.0704, 47.4878], state: gone}
+  - id: women-cars
+    side: su
+    name: Soviet armoured cars on Heroes’ Square
+    short: Armoured cars
+    type: armour
+    track:
+      - {t: 1956-12-04T10:30, at: [19.0776, 47.5141], facing: 40, frontage_m: 40, depth_m: 8, state: formed, note: "The soldiers push the women back at first. At half past eleven they begin to let them through."}
+      - {t: 1956-12-04T14:00, at: [19.0776, 47.5141], state: gone}
+people:
+  - id: nagy
+    name: Imre Nagy
+    role: Prime minister of the revolution
+    side: gov
+    track:
+      - {t: 1956-10-23T20:50, at: [19.0464, 47.5073], indoors: true, note: "He is 60, a communist for decades. From 1953 to 1955 he was prime minister, let people out of the camps and was then thrown out of the party."}
+      - {t: 1956-10-23T21:30, at: [19.0464, 47.5073], indoors: true, note: "Many remember that he begins with “Comrades!”, and that people do not want to be called that."}
+      - {t: 1956-10-28T13:30, at: [19.0464, 47.5073], indoors: true, note: "On the radio he promises that the Soviet troops will leave Budapest and that the secret police will be dissolved."}
+      - {t: 1956-11-01T19:50, at: [19.0464, 47.5073], indoors: true, note: "He declares on the radio that Hungary is neutral."}
+      - {t: 1956-11-04T05:20, at: [19.0464, 47.5073], indoors: true, note: "He speaks on the radio."}
+      - {t: 1956-11-04T06:30, at: [19.0781, 47.5131], indoors: true, note: "He has asked for refuge in the Yugoslav embassy, with colleagues, wives and children, 42 people in all."}
+      - {t: 1956-11-22T18:30, at: [19.0781, 47.5131], indoors: true}
+      - {t: 1958-06-09T10:00, at: [19.0295, 47.5075], indoors: true, note: "He does not ask for mercy. He says that history will judge him."}
+      - {t: 1958-06-15T18:00, at: [19.0295, 47.5075], indoors: true}
+      - {t: 1958-06-16T05:00, at: [19.1678, 47.4772]}
+    events:
+      - {t: 1956-11-22T18:40, kind: captured, text: "Soviet officers stop the bus that is to take him home."}
+      - {t: 1956-11-22T20:00, kind: leaves}
+      - {t: 1958-06-15T19:00, kind: leaves, text: "He has been sentenced to death."}
+      - {t: 1958-06-16T05:10, kind: killed, text: "Hanged in the yard of the prison."}
+    later: "The Soviets kept him in Romania until his trial. In 1961 his body was moved at night to a far corner of the cemetery next door, plot 301, under the name of a woman, Piroska Borbíró. On 16 June 1989 he was buried again with honours. In the same summer the court declared him innocent."
+  - id: kadar
+    name: János Kádár
+    role: Party leader from 25 October
+    side: gov
+    track:
+      - {t: 1956-11-01T18:00, at: [19.0463, 47.5068], indoors: true, note: "He has sat in the prisons of his own party. He is a minister of Nagy’s, and has recorded a speech that praises “the glorious uprising of our people”."}
+      - {t: 1956-11-01T21:00, at: [19.0463, 47.5068], indoors: true}
+      - {t: 1956-12-11T09:00, at: [19.0463, 47.5068], indoors: true}
+      - {t: 1957-01-10T09:00, at: [19.0463, 47.5068], indoors: true}
+    events:
+      - {t: 1956-11-01T22:00, kind: leaves, text: "He goes to the Soviet embassy and is flown to Moscow. He tells nobody."}
+      - {t: 1956-11-07T08:00, kind: action, text: "He comes back to Budapest with the Soviet army, as head of a new government."}
+      - {t: 1957-01-10T18:00, kind: leaves}
+    later: "He ruled Hungary until 1988. From 1963, when most prisoners were let go, life grew easier than in the neighbouring countries. In April 1989 he gave a confused speech about a man who had been hanged. He died on 6 July 1989, three weeks after Nagy’s funeral."
+  - id: andropov
+    name: Yuri Andropov
+    role: Soviet ambassador
+    side: su
+    track:
+      - {t: 1956-11-01T18:00, at: [19.0466, 47.5072], indoors: true, note: "Nagy asks him why new Soviet divisions are crossing the border. He says that they only protect the troops who are leaving."}
+      - {t: 1956-11-01T20:00, at: [19.0466, 47.5072], indoors: true}
+    events:
+      - {t: 1956-11-01T21:00, kind: leaves}
+    later: "He became head of the KGB in 1967 and leader of the Soviet Union in 1982. The historian Christopher Andrew writes that he never forgot the secret policemen whom he had seen hanging from lamp posts in Budapest."
+  - id: maleter
+    name: Pál Maléter
+    role: Colonel, later minister of defence
+    side: gov
+    track:
+      - {t: 1956-10-25T14:00, with: kilian, note: "He was sent with five tanks to bring order. He makes a truce with the insurgents. How long he fought against them, and when for them, is disputed."}
+      - {t: 1956-10-29T12:00, with: kilian}
+      - {t: 1958-06-09T10:00, at: [19.0295, 47.5076], indoors: true}
+      - {t: 1958-06-15T18:00, at: [19.0295, 47.5076], indoors: true}
+      - {t: 1958-06-16T05:00, at: [19.1679, 47.4773]}
+    events:
+      - {t: 1956-10-29T18:00, kind: leaves}
+      - {t: 1956-11-03T23:50, kind: action, text: "He is negotiating with Soviet generals at their base in Tököl, south of the city, when General Serov of the KGB comes in and arrests him."}
+      - {t: 1958-06-15T19:00, kind: leaves}
+      - {t: 1958-06-16T05:20, kind: killed, text: "Hanged in the yard of the prison, like the journalist Miklós Gimes."}
+  - id: ivan
+    name: László Iván Kovács
+    role: First leader in the Corvin Passage
+    side: fighters
+    track:
+      - {t: 1956-10-26T12:00, with: corvin, note: "He took part in the fight at the Radio. From today he leads the fighters here."}
+      - {t: 1956-10-31T18:00, with: corvin}
+    events:
+      - {t: 1956-11-01T10:00, kind: leaves, text: "The fighters have deposed him, since he trusted the government. Gergely Pongrátz leads them now."}
+    later: "He was arrested in March 1957 and hanged on 30 December."
+  - id: wittner
+    name: Mária Wittner
+    role: Typist of nineteen
+    side: fighters
+    track:
+      - {t: 1956-10-24T10:00, at: [19.0700, 47.48534], note: "She grew up with nuns and in a children’s home, and has a small son. With her friend Katalin Sticker she helps the wounded."}
+      - {t: 1956-11-04T06:30, at: [19.0700, 47.48534]}
+      - {t: 1956-11-04T12:00, at: [19.0700, 47.48534]}
+    events:
+      - {t: 1956-11-04T12:10, kind: wounded, text: "Splinters of a shell hit her."}
+      - {t: 1956-11-04T18:00, kind: leaves}
+    later: "She was sentenced to death in 1958 and waited 200 days. Her friend was hanged. Her own sentence was changed to prison for life. She was let out in 1970, sat in parliament from 2006 and died in 2022."
+  - id: mezo
+    name: Imre Mező
+    role: Party secretary for Budapest
+    side: avh
+    track:
+      - {t: 1956-10-30T10:00, at: [19.0778, 47.4980], indoors: true, note: "He is one of the communists who want reforms with Nagy. He telephones for help again and again."}
+      - {t: 1956-10-30T12:55, at: [19.0778, 47.4980], indoors: true}
+      - {t: 1956-10-30T13:00, at: [19.0779, 47.4976], note: "He comes out with two colonels and a white flag."}
+    events:
+      - {t: 1956-10-30T13:05, kind: wounded, text: "He is shot. The two colonels, János Asztalos and József Papp, are lynched."}
+      - {t: 1956-10-30T15:00, kind: leaves, text: "He is taken to a hospital."}
+    later: "He died there a few days after."
+  - id: szeles
+    name: Erika Szeles
+    role: Cook’s apprentice, aged fifteen
+    side: fighters
+    track:
+      - {t: 1956-11-01T14:00, at: [19.0703, 47.4968], note: "A Danish photographer, Vagn Hansen, takes her picture, with a quilted jacket, rubber boots and a submachine gun."}
+      - {t: 1956-11-01T17:00, at: [19.0703, 47.4968]}
+      - {t: 1956-11-07T13:30, at: [19.0705, 47.4966], note: "She wears the coat of the Red Cross and carries no weapon. She goes to help a wounded friend."}
+    events:
+      - {t: 1956-11-01T18:00, kind: leaves}
+      - {t: 1956-11-07T14:00, kind: killed, text: "She is shot in the street by Soviet soldiers."}
+  - id: toth
+    name: Ilona Tóth
+    role: Medical student of twenty-four
+    side: people
+    track:
+      - {t: 1956-11-05T08:00, at: [19.0786, 47.5025], indoors: true, note: "She has treated the wounded at this hospital since the first days, and now runs an outpost of it in Domonkos Street."}
+      - {t: 1956-11-17T18:00, at: [19.0786, 47.5025], indoors: true}
+      - {t: 1957-06-28T06:00, at: [19.1678, 47.4772]}
+    events:
+      - {t: 1956-11-18T08:00, kind: leaves}
+      - {t: 1956-11-20T02:00, kind: captured, text: "The police arrest her in Domonkos Street, at first because of leaflets."}
+      - {t: 1957-06-28T06:30, kind: killed, text: "She is hanged."}
+    later: "The verdict against her was annulled in 2001."
+  - id: racz
+    name: Sándor Rácz
+    role: Toolmaker, president of the Central Workers’ Council
+    side: people
+    track:
+      - {t: 1956-11-16T10:00, at: [19.0697, 47.5005], indoors: true, note: "He is 23 and makes tools in a telephone factory. The delegates of the big factories elect him today."}
+      - {t: 1956-12-10T18:00, at: [19.0697, 47.5005], indoors: true}
+      - {t: 1956-12-11T09:30, at: [19.0471, 47.5078]}
+      - {t: 1989-06-16T12:00, at: [19.0787, 47.5142], note: "He speaks at the coffins. He says that the Soviet army still stands in the country."}
+      - {t: 1989-06-16T14:00, at: [19.0787, 47.5142]}
+    events:
+      - {t: 1956-12-10T19:00, kind: leaves}
+      - {t: 1956-12-11T10:00, kind: captured, text: "Kádár has invited him to talk. He is arrested at the entrance."}
+      - {t: 1956-12-12T10:00, kind: leaves}
+    later: "He was sentenced to prison for life and let go in 1963. He died in 2013."
+places:
+  - {name: Petőfi statue, at: [19.0513, 47.4925]}
+  - {name: Statue of József Bem, at: [19.0386, 47.5121]}
+  - {name: Radio, at: [19.0647, 47.4922], text: "The studios in Bródy Sándor Street."}
+  - {name: Corvin Passage, at: [19.0715, 47.4862], text: "A round lane with a cinema in the middle. Only narrow gaps lead into it."}
+  - {name: Kilián Barracks, at: [19.0709, 47.4849]}
+  - {name: Köztársaság Square, at: [19.0778, 47.4966], text: "Today John Paul II Square."}
+  - {name: Yugoslav embassy, at: [19.0781, 47.5131]}
+  - {name: Péterfy Street hospital, at: [19.0786, 47.5025]}
+  - {name: Prison in Kozma Street, at: [19.1678, 47.4772]}
+  - {name: Plot 301, at: [19.2038, 47.4763]}
+moments:
+  - t: 1956-10-23T15:00
+    title: “Shall we be slaves?”
+    city_year: 1955
+    view: {center: [19.0512, 47.4930], height: 420, tilt: 58, heading: 10}
+    body:
+      - "Hungary has been a communist country under Soviet control for eight years. Many thousands have been locked up, sent to camps or killed. Since Stalin’s death it has become a little easier to speak, and last night students of the Technical University wrote down sixteen demands: free elections, a free press, and the Soviet army out of the country."
+      - "This afternoon they march. At the statue of the poet Petőfi the actor Imre Sinkovits calls out the verses that every child here knows: “Shall we be slaves? Shall we be free?”"
+    facts: [["Banned", "before noon"], ["Allowed again", "in the early afternoon"]]
+    doubt: "The clock follows the reports only roughly. The ways through the streets are estimated, except that both marches went to the Bem statue."
+  - t: 1956-10-23T16:20
+    title: A hole in the flag
+    view: {center: [19.0393, 47.5121], height: 420, tilt: 58, heading: -60}
+    body:
+      - "The two marches meet in Buda, at the statue of József Bem, a Pole who fought for Hungary in 1848. The writer Péter Veres reads a statement, and hardly anyone can hear him. Someone cuts the communist arms out of the middle of a flag. The flag with a hole becomes the sign of the revolution."
+      - "The crowd is unarmed and in good order. Offices and factories are closing. Instead of going home, people walk along to the Parliament."
+    facts: [["People here", "over 10,000"], ["Cadets of an army school who joined", "800"]]
+    doubt: "The figures are those of the United Nations report of 1957."
+  - t: 1956-10-23T20:50
+    title: “Comrades!”
+    view: {center: [19.0472, 47.5071], height: 520, tilt: 57, heading: -60}
+    body:
+      - "Now 200,000 people or more fill the square before the Parliament. The street lights have been turned off to make them go home. They roll up the party newspaper and light it as torches. They call for Imre Nagy, a communist whom the party has thrown out because he wanted to rule more mildly."
+      - "At eight the party leader Ernő Gerő has called the marchers nationalists on the radio. That has made everyone angry. At last Nagy comes to a window. Many hear him begin with “Comrades”, and he has nothing to offer them yet. He asks them to go home. Many go away disappointed, to the Radio or to Stalin’s statue."
+    doubt: "Estimates of the crowd run from 200,000 to 300,000. There were no microphones, and few heard Nagy. Some witnesses say that he said “Comrades” and annoyed the crowd, others that he began: “My friends, there are no more comrades.”"
+  - t: 1956-10-23T21:05
+    title: At the Radio
+    view: {center: [19.0645, 47.4924], height: 280, tilt: 52, heading: 165}
+    body:
+      - "Since the early evening a crowd has stood in the narrow street before the Radio. It wants the sixteen points read out. The director, Valéria Benke, sends out a van with a microphone, and people notice that it is not connected. The secret police throw tear gas. Then there are shots."
+      - "Soldiers are sent to help the police, and many of them hand their rifles to the crowd. Workers fetch more from the arms factories. The demonstration has become a fight. In the morning the building is taken."
+    facts: [["Killed by the first shots", "at least 3, by the United Nations report"], ["Defenders killed", "about 15"]]
+    doubt: "The United Nations report says that the secret police, the ÁVH, fired first from the building. The 1956 Institute in Budapest writes that the first shot came from inside in circumstances that are not clear. How many died that night is not known. Hungarian Wikipedia thinks 200 to 300 likely, and only some fifteen names of the dead in the crowd are known."
+  - t: 1956-10-23T21:34
+    title: Stalin’s boots
+    view: {center: [19.0814, 47.5113], height: 380, tilt: 60, heading: 40}
+    body:
+      - "At the same hour another crowd stands by the City Park. A church was pulled down near here in 1951, and a Stalin of bronze was put up, eight metres high. To take it down is one of the sixteen points. For hours they pull in vain. Then two workers, Béla Fráter and Lajos Darics, cut through the boots with a blowtorch."
+      - "Three minutes from now it falls. The boots stay on the pedestal."
+    facts: [["Weight of the statue", "about 6 tonnes"]]
+    doubt: "The statue is drawn as standing all the time, because the 3D city changes by whole years."
+  - t: 1956-10-24T05:00
+    title: Tanks before dawn
+    city_year: 1956
+    view: {center: [19.0600, 47.4940], height: 900, tilt: 55, heading: 0}
+    body:
+      - "Overnight Gerő has asked Moscow for help. The first Soviet tanks have been in the streets since two o’clock. In the morning the radio says that Imre Nagy is prime minister and that the government has called the troops. It does not say that they were called before he had a say in it."
+      - "Tanks alone are not much use in narrow streets. Young people throw bottles of burning petrol from the windows. In the factories workers elect councils, the first of them in the lamp works in Újpest."
+    doubt: "The written request for the troops was signed only days later by Nagy’s predecessor, András Hegedüs, and dated back."
+  - t: 1956-10-25T11:05
+    title: Blood on Kossuth Square
+    view: {center: [19.0474, 47.5070], height: 480, tilt: 58, heading: -20}
+    body:
+      - "The radio has said that the fighting is over and that people may go out. In front of the Astoria hotel a crowd makes friends with Soviet tank crews. Together they come to the Parliament, with flags on the tanks and women and children among them."
+      - "A few minutes after eleven someone opens fire on the full square. People run, but there is hardly any shelter. The historian Zoltán Tóth is among the dead. When it is over Gerő has lost his post, and János Kádár leads the party. In the afternoon marchers carry flags dipped in blood."
+    facts: [["Known by name", "at least 75 dead"], ["1956 Institute", "about 100 dead, 300 wounded"], ["United Nations report", "300 to 800 dead"]]
+    doubt: "Who fired first is disputed. Witnesses saw secret police on the roofs, above all on the Ministry of Agriculture. That has never been proved. The 1956 Institute writes that the KGB general Ivan Serov gave Soviet soldiers the order. Soviet tanks also fired at the roofs. Claims of up to 1,000 dead have no list behind them."
+  - t: 1956-10-26T12:00
+    title: Corvin Passage
+    view: {center: [19.0705, 47.4862], height: 380, tilt: 60, heading: 60}
+    body:
+      - "The next day the fighting is hardest here. A round lane runs about a cinema behind the houses of the boulevard. A tank cannot get in, and from the windows one can hit whatever comes along two avenues. The fighters put frying pans on the road that look like mines, and pour out oil."
+      - "Most are young workers, and some are fourteen or fifteen. Women fight, cook and bandage. One is Mária Wittner, a clerk of nineteen. In the barracks over the road is Colonel Pál Maléter, sent to restore order. He has made a truce with them. Later he is their hero, though some of them never trust him."
+    facts: [["Fighters at first", "50 to 60"], ["At the end", "800 to 2,000"]]
+  - t: 1956-10-28T14:00
+    title: The guns fall silent
+    view: {center: [19.0474, 47.5070], height: 900, tilt: 55, heading: -40}
+    body:
+      - "Two days later there is a truce. On the radio Nagy no longer speaks of a counter-revolution. He calls it a national and democratic movement. The Soviet troops will leave Budapest, he says, and the secret police, the ÁVH, will be dissolved."
+      - "On the 30th he ends the rule of one party. Old parties open offices again, new papers appear, and prisoners come home."
+    doubt: "The hour of the broadcast is estimated within the afternoon."
+  - t: 1956-10-30T10:00
+    title: Köztársaság Square
+    view: {center: [19.0777, 47.4975], height: 360, tilt: 60, heading: 10}
+    body:
+      - "Not everything in these days is noble. About 150 people are in the party building on this square, some with their families, and 48 men of the secret police guard them. This morning armed men come in to look around. There are shots. A siege begins, and people who go to the wounded are hit as well."
+      - "At about one the party secretary Imre Mező comes out with a white flag and two colonels, and is shot. The colonels are lynched. The conscripts who give themselves up are killed too, most of them boys of about twenty, and the dead are hung from the trees. The photographer Jean-Pierre Pedrazzini is hit as he takes pictures, and dies a week later."
+    facts: [["Dead of those inside", "23 to 25, among them 17 conscripts"], ["Dead of the attackers", "15 to 30"]]
+    doubt: "Who shot first is not certain. People searched for days for secret prisons under the square and found none. Kádár’s government used the pictures from here for thirty years to show what the revolution had been."
+  - t: 1956-11-01T18:30
+    title: Neutral
+    view: {center: [19.0468, 47.5071], height: 520, tilt: 58, heading: -90}
+    body:
+      - "New Soviet divisions are crossing the border. Nagy calls in the ambassador, Yuri Andropov, who says that they only protect the troops who are leaving. Nagy does not believe him. This evening his government leaves the Warsaw Pact, the alliance of the communist states, and he declares on the radio that Hungary is neutral. He asks the United Nations for help."
+      - "Kádár votes for it. In a recorded speech he praises “the glorious uprising of our people”. When it is broadcast he is gone. He has left by the back way for the Soviet embassy, and flies to Moscow. There the leaders have decided the day before to crush the revolution."
+    facts: [["In the same week", "Britain, France and Israel attack Egypt over the Suez Canal"]]
+    doubt: "Whether Kádár went as a traitor or was first pressed into it is disputed."
+  - t: 1956-11-04T05:20
+    title: “Today at daybreak”
+    view: {center: [19.0600, 47.4870], height: 3000, tilt: 50, heading: -15}
+    body:
+      - "Shortly before midnight Maléter, now minister of defence, was arrested while he was negotiating with Soviet generals. A little after four the guns begin. At twenty past five Nagy speaks on the radio. Soviet troops have attacked the capital, he says, “with the obvious intention of overthrowing the legal Hungarian democratic Government”."
+      - "He takes refuge in the Yugoslav embassy. The political thinker István Bibó, a minister for one day, stays alone in the Parliament and sends an appeal to the embassies of the West. At seven minutes past eight the radio falls silent."
+    facts: [["Soviet divisions in Hungary", "17"], ["Members of Nagy’s party in the embassy", "42 people"]]
+    doubt: "Nagy also said that Hungarian troops were in combat. He had in fact given no order to fight, and most of the army stayed in its barracks."
+  - t: 1956-11-05T15:00
+    title: The end of the passage
+    view: {center: [19.0705, 47.4862], height: 420, tilt: 60, heading: 60}
+    body:
+      - "The next afternoon Soviet guns fire at the Corvin Passage for two hours. The cinema burns. Then infantry comes in with the tanks, as it did not in October. By the early morning the passage is taken. Mária Wittner has been hit by splinters."
+      - "The factories of the island of Csepel hold out longest, until 11 November. Many Soviet soldiers do not know what they are doing here. The United Nations report tells of some who took the Danube for the Suez Canal."
+    facts: [["Soviet soldiers killed", "669 to 699"], ["Missing", "51"]]
+    doubt: "The 3D city shows no ruins. In fact the boulevard here was shot to pieces, as photographs show."
+  - t: 1956-11-07T13:30
+    title: Erika
+    view: {center: [19.0706, 47.4967], height: 330, tilt: 60, heading: 30}
+    body:
+      - "Erika Szeles is fifteen and learns to be a cook. A week ago a Danish photographer took her picture, and it will be on the covers of magazines from here to America: a smiling girl with a quilted jacket and a submachine gun."
+      - "Since then friends have talked her into putting the gun down, because she is too young. She works for the Red Cross. She runs to help a wounded friend and is shot. Who the girl in the picture was, the world learns only fifty years later."
+    doubt: "Her gravestone gives 7 November and a neighbour told of the 8th. The place, near Blaha Lujza Square, and the hour are estimated."
+  - t: 1956-11-21T10:00
+    title: The way out
+    view: {center: [19.0825, 47.5001], height: 500, tilt: 57, heading: 80}
+    body:
+      - "Fighting has ended, and a flight has begun. People travel west and walk the last kilometres at night, through reeds and over canals to Austria. The most famous crossing is a small wooden footbridge by the village of Andau, which about 70,000 have used. Today Soviet soldiers blow it up."
+      - "Those who go are mostly young. In the end 37 countries take them in."
+    facts: [["Fled in all", "about 200,000 people, 2 in every 100"]]
+    doubt: "The crowd at the Eastern Station is an example. The bridge lies 170 kilometres to the west and is not in the picture."
+  - t: 1956-11-22T18:30
+    title: The bus
+    view: {center: [19.0780, 47.5136], height: 420, tilt: 58, heading: 200}
+    body:
+      - "Nagy and the others have been in the embassy for eighteen days. Kádár has promised in writing that they can go home and that nothing will happen to them. This evening they get into a bus with their children. A Soviet officer gets in as well, and the bus drives to a Soviet base."
+      - "They are taken to Romania and kept in a villa. Nagy refuses to resign, and that will cost him his life."
+    doubt: "The embassy’s house is drawn as an ordinary house. Its place at the corner of the square is told, and the spot is estimated."
+  - t: 1956-12-04T10:30
+    title: The women
+    view: {center: [19.0776, 47.5145], height: 480, tilt: 58, heading: 40}
+    body:
+      - "A month after the attack, demonstrations are forbidden. So the women go. A leaflet has called on them: “Hungarian mothers! Hungarian girls and women! Now it is your turn!” They walk to the tomb of the Unknown Hero with flowers. Some push prams, and men watch from a distance. Soviet armoured cars stand across the square."
+      - "After an hour the soldiers let them through. For two and a half hours they file past the tomb. A foreign reporter sees tears in the eyes of Hungarian officers. In the afternoon the flowers cover the stone."
+    doubt: "How many came is not known. The sources write of several thousand. The words of the leaflet are translated here from Hungarian."
+  - t: 1956-12-11T09:30
+    title: The workers
+    view: {center: [19.0472, 47.5075], height: 420, tilt: 58, heading: -80}
+    body:
+      - "The longest resistance comes from the factories, in a state that calls itself the workers’ own. The councils that they have elected run the works, and a strike has stopped the country. The Central Workers’ Council of Budapest demands that Nagy come back and that the Soviet army leave. Its president is Sándor Rácz, a toolmaker of 23."
+      - "On 8 December police and soldiers fire on a crowd in the mining town of Salgótarján. The next day the council is banned. Today Kádár invites Rácz and his colleague Sándor Bali to the Parliament. They are arrested at the door."
+    facts: [["Dead in Salgótarján", "131 by the figure often given, others count fewer"]]
+  - t: 1957-06-20T12:00
+    title: Counting
+    city_year: 1957
+    view: {center: [19.0600, 47.5000], height: 5200, tilt: 48, heading: 0}
+    body:
+      - "Half a year later the United Nations publish a report. Its committee was not let into Hungary, and heard 111 witnesses abroad. It finds that this was a spontaneous national rising, and that a foreign army crushed it. Kádár’s government calls it a counter-revolution, planned in the West."
+      - "Had the West raised false hopes? Radio Free Europe, paid for by the United States, broadcast into Hungary day and night. The report finds that it did not promise an army, but that the tone of some programmes could make people believe that help was coming. President Eisenhower admired the Hungarians in public and sent nobody."
+    facts: [["Hungarians killed", "about 2,500"], ["Wounded", "about 20,000"], ["Civilians killed in Budapest", "1,569"], ["Under the age of 30", "about half of the dead"], ["Workers", "53 per cent"]]
+    doubt: "Hungary’s statistical office counted in secret in 1957, and its figures became known only later. Nobody has been able to count all who were buried in parks and yards. In January 1957 the German chancellor Konrad Adenauer said that some remarks of the station, which stood in Munich, were “liable to cause misinterpretations”."
+  - t: 1957-06-28T06:00
+    title: Ilona Tóth
+    view: {center: [19.1678, 47.4772], height: 700, tilt: 56, heading: 0}
+    body:
+      - "Kádár’s courts judge some 22,000 people. Today Ilona Tóth is hanged. She had only her last examinations in medicine to pass, and ran an emergency hospital after 4 November. She also printed leaflets. The court found that she and two men had murdered István Kollár, a worker whom they took for a secret policeman. She had confessed."
+      - "Whether she did it is disputed to this day. Many historians think that the confession was forced, or that she shielded others. László Eörsi, who has studied the files for years, thinks that she did take part. Her defender believed that she was innocent."
+    facts: [["Executed for the revolution", "almost 230 people"], ["Interned without trial", "13,000"]]
+    doubt: "Another count of the executed gives 350. That this prison in Kozma Street was the place of her death, and the hour, are assumed after other cases."
+  - t: 1958-06-16T05:00
+    title: Imre Nagy
+    city_year: 1958
+    view: {center: [19.1680, 47.4774], height: 420, tilt: 58, heading: 20}
+    body:
+      - "A year later Imre Nagy is brought out into the yard of the same prison at dawn. The trial was secret and took a week. He did not plead guilty and asked for no mercy. Pál Maléter and the journalist Miklós Gimes die after him."
+      - "They are buried in the yard. In 1961 workers of the prison dig them up at night and bury them in the cemetery next door, face down, in a corner full of weeds: plot 301. In the register Nagy is a woman called Piroska Borbíró. Whoever comes there with flowers on the anniversary has trouble with the police."
+    facts: [["Sentenced", "15 June 1958, by the judge Ferenc Vida"], ["Others of his circle", "Géza Losonczy died in prison and József Szilágyi was hanged before the trial"]]
+  - t: 1989-06-16T12:30
+    title: The sixth coffin
+    city_year: 1989
+    view: {center: [19.0780, 47.5148], height: 520, tilt: 57, heading: 150}
+    body:
+      - "On the same day 31 years later six coffins stand on Heroes’ Square. Five hold Nagy and his companions, and the sixth is empty, for the unknown dead. Actors read the names of the executed. At half past twelve the country stands still for a minute."
+      - "Sándor Rácz speaks, and so does a student leader of 26, Viktor Orbán, who demands that the Soviet troops go home. Then the coffins are taken to plot 301. Kádár dies three weeks later, on the day on which the court clears Nagy’s name. On 23 October Hungary becomes a republic again."
+    facts: [["On the square", "more than 200,000 people"], ["The last Soviet soldier leaves", "19 June 1991"]]
+notes:
+  - "The clock follows the report of the United Nations of 1957 and the history written by the 1956 Institute in Budapest. Where they give no hour, it is estimated. So are most ways through the streets, the places of single people and the size of the crowds on the map."
+  - "The report rests on people who had fled, and could not hear the other side. The files of Kádár’s police and courts hold many confessions made under pressure. Both are used here with that in mind."
+  - "Hungarians still argue about 1956. The questions with no settled answer are who fired first on Kossuth Square and at the Radio, what Maléter did in the first days, what Ilona Tóth did, and what Radio Free Europe led people to expect."
+  - "The 3D city shows no damage of the fighting. Hungarian names are given with the family name last."
+sources:
+  - {title: "United Nations, Report of the Special Committee on the Problem of Hungary (1957)", url: "https://digitallibrary.un.org/record/712474/files/A_3592-EN.pdf"}
+  - {title: "1956 Institute, The History of the 1956 Hungarian Revolution, lesson 2", url: "http://www.rev.hu/history_of_56/ora2/ora2_e.htm"}
+  - {title: "1956 Institute, The History of the 1956 Hungarian Revolution, lesson 3", url: "http://www.rev.hu/history_of_56/ora3/ora3_e.htm"}
+  - {title: "1956 Institute, The History of the 1956 Hungarian Revolution, lesson 4", url: "http://www.rev.hu/history_of_56/ora4/ora4_e.htm"}
+  - {title: "1956 Institute, The History of the 1956 Hungarian Revolution, lesson 5", url: "http://www.rev.hu/history_of_56/ora5/ora5_e.htm"}
+  - {title: "Hungarian Revolution of 1956, Wikipedia", url: "https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956"}
+  - {title: "A Magyar Rádió ostroma, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/A_Magyar_Rádió_ostroma"}
+  - {title: "Sortűz a Parlamentnél 1956-ban, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Sortűz_a_Parlamentnél_1956-ban"}
+  - {title: "A Köztársaság téri pártház ostroma, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/A_Köztársaság_téri_pártház_ostroma"}
+  - {title: "Corvin köz, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Corvin_köz"}
+  - {title: "Sztálin-szobor, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Sztálin-szobor"}
+  - {title: "Szeles Erika Kornélia, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Szeles_Erika_Kornélia"}
+  - {title: "Tóth Ilona, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Tóth_Ilona"}
+  - {title: "Wittner Mária, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Wittner_Mária"}
+  - {title: "Rácz Sándor (politikus), Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Rácz_Sándor_(politikus)"}
+  - {title: "Asszonyok tüntetése, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Asszonyok_tüntetése"}
+  - {title: "Nagy Imre-per, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Nagy_Imre-per"}
+  - {title: "Nagy Imre újratemetése, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/Nagy_Imre_újratemetése"}
+  - {title: "301-es parcella, Hungarian Wikipedia", url: "https://hu.wikipedia.org/wiki/301-es_parcella"}
+  - {title: "János Kádár, Wikipedia", url: "https://en.wikipedia.org/wiki/János_Kádár"}
+  - {title: "Yuri Andropov, Wikipedia", url: "https://en.wikipedia.org/wiki/Yuri_Andropov"}
+  - {title: "Pál Maléter, Wikipedia", url: "https://en.wikipedia.org/wiki/Pál_Maléter"}
+  - {title: "Bridge at Andau, German Wikipedia", url: "https://de.wikipedia.org/wiki/Brücke_von_Andau"}
+  - {title: "Radio Free Europe/Radio Liberty, Wikipedia", url: "https://en.wikipedia.org/wiki/Radio_Free_Europe/Radio_Liberty"}

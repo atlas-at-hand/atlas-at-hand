@@ -5,14 +5,16 @@ import json
 import numpy as np
 import pytest
 import shapely
+import yaml
 from pydantic import ValidationError
 
 from atlas import grids
 from atlas.derivations import shore_maps, shores
 from atlas.derivations.modern_roads import write_lines
 from atlas.derivations.road_files import NEAR, cut_again, unpacked
+from atlas.gebco_stream import half_minute_path
 from atlas.handwritten import NOW
-from atlas.paths import SOURCES_DIR
+from atlas.paths import SOURCES_DIR, data_dir
 from atlas.sources import load_source, publication_blockers
 
 BOX = (30.0, 30.0, 32.0, 32.0)
@@ -26,6 +28,9 @@ REGION = {
                {"name": "Lake", "shapes": [{"year": 1868, "area": "none"}, {"year": 1869, "today": True, "area": [[31.4, 30.2], [31.8, 30.2], [31.8, 30.6], [31.4, 30.6]]}]}],
     "rivers": [{"name": "Old arm", "lines": [[[31, 30.1], [31, 31.9]]], "periods": [["6000 BCE", 900]]}, {"name": "New arm", "openstreetmap": ["Arm"], "periods": [[500, "now"]]}],
 }
+
+
+BOX_RING = [[30.2, 30.2], [31.8, 30.2], [31.8, 31.8], [30.2, 31.8]]
 
 
 def region(**changes) -> shores.Region:
@@ -163,6 +168,64 @@ def test_the_ice_age_sea_is_the_reconstructions_own(data):
     sea, inland = (int(0.25 * shores.PARTS), shores.PARTS), (int(1.5 * shores.PARTS), shores.PARTS)
     assert early[sea] == 0 and early[inland] == 1 and late[sea] == 1
     assert late[0].max() < 0.02 and late[:, -1].max() < 0.02
+
+
+INLAND = {
+    "sea": [], "openstreetmap": [], "coasts": [], "reconstruction_until": None, "cells": 100, "waters": [], "rivers": [],
+    "levels": [{"name": "Salt sea", "area": [[30.2, 30.2], [31.8, 30.2], [31.8, 31.8], [30.2, 31.8]], "steps": 3,
+                "levels": [["12000 BCE", "none"], ["9000 BCE", 40], ["3000 BCE", 34], [1000, 40]]}],
+}
+
+
+@pytest.fixture
+def bowl(monkeypatch):
+    """Ground that rises by 100 metres a degree from 0 m in the middle of the box, on cells of a tenth of a degree."""
+    lat, lon = 90 - (np.arange(1800) + 0.5) / 10, (np.arange(3600) + 0.5) / 10 - 180
+    monkeypatch.setattr(shores, "_ground", lambda: np.hypot(lat[:, None] - 31, lon[None] - 31) * 100)
+    shores._heights.cache_clear()
+    yield
+    shores._heights.cache_clear()
+
+
+def test_an_inland_sea_follows_its_level(tmp_path, bowl):
+    made = shores.Shores(region(**INLAND), tmp_path)
+    assert made.grid.shape == (200, 200)
+    level = lambda year, east: float(made.land(year)[100, 100 + east])  # noqa: E731
+    # Dry before it begins. Then 0.4 degrees to each side at 40 m, and 0.34 at 34 m.
+    assert level(-11999, 0) > 0
+    assert level(-8999, 37) < 0 < level(-8999, 43)
+    assert level(-2999, 31) < 0 < level(-2999, 37)
+    # Every 3 metres on the way has a shore of its own.
+    assert region(**INLAND).years == [-19999, -11999, -8999, -5999, -2999, -999, 1000]
+    # Far from the box's edges the file knows the ground.
+    assert made.counts(1000)[100, 100] == 1
+
+
+def test_levels_without_steps_are_drawn_as_written():
+    lake, = region(**INLAND).levels
+    assert lake.model_copy(update={"steps": None}).drawn == lake.levels
+
+
+@pytest.mark.parametrize("changes", [
+    {"coasts": [{"year": 1000, "line": [[30, 31], [32, 31]]}]},
+    {"reconstruction_until": "8000 BCE"},
+    {"levels": [{"name": "Lake", "area": BOX_RING, "levels": [[1990, "today"]]}]},
+    {"cells": 300},
+    {"cut_rivers": True, "natural_earth": {"rivers": ["Jordan"]}},
+])
+def test_faults_of_inland_seas_are_found(changes):
+    region(**INLAND)
+    with pytest.raises(ValidationError):
+        region(**{**INLAND, **changes})
+
+
+def test_only_the_named_rivers_and_lakes_make_way():
+    water = {"scale": [0.01, 0.01], "translate": [0, 0],
+             "arcs": [[[3100, 3100], [0, 50]], [[3050, 3050], [500, 0]], [[3020, 3020], [20, 0], [0, 20]], [[3040, 3040], [-20, -20]], [[3150, 3150], [10, 10], [-10, 0]]],
+             "rivers": [{"n": "Syr  Darya", "arcs": [[1]]}, {"n": "Chu", "arcs": [[0]]}],
+             "lakes": [{"n": "sea", "arcs": [[[2, 3]]], "w": 4}, {"n": "pond", "arcs": [[[4]]]}]}
+    inland = region(**INLAND, natural_earth={"rivers": ["Syr Darya"], "lakes": [[30.1, 30.1], [31, 30.1], [31, 31], [30.1, 31]]})
+    assert [shape["n"] for shape in shores.named(water, inland)] == ["Syr  Darya", "sea"]
 
 
 def test_frames_that_say_nothing_new_are_left_out():
@@ -353,6 +416,8 @@ def test_an_estimated_way_stays_out_of_the_water_of_its_time():
     assert ground.cut(away, 200, 1500) == [(200, 1500, away)]
     short = shapely.LineString([(30.8, 31.5), (30.81, 31.5)])
     assert ground.cut(short, 200, 400) == [(200, 400, short)]
+    # Always on dry ground, but from before the time that the file knows.
+    assert [(a, b) for a, b, _ in ground.cut(short, -100, 400)] == [(0, 400)]
 
 
 def test_old_ways_of_a_release_are_cut_again(tmp_path):
@@ -385,5 +450,36 @@ def test_a_road_waits_until_its_ground_is_dry():
     assert ground.since([polder, old, bridge, away]).tolist() == [1942, 0, shores.FIRST_YEAR, shores.FIRST_YEAR]
 
 
+def test_mega_chad_has_the_published_area():
+    """Leblanc et al. (2006) found about 340,000 km² below the shore at 325 m."""
+    if not half_minute_path(data_dir(), "surface").exists():
+        pytest.skip("the terrain is not there")
+    made = shores.Shores(shores.read(shores.CONTENT / "lake-chad.yaml"), data_dir())
+    cell = np.cos(np.radians(made.grid.lat))[:, None] * (shores.KM / made.grid.parts) ** 2
+
+    def area(year):
+        return float(((made.land(year) < 0) * cell).sum())
+
+    assert area(-6000) == pytest.approx(340_000, rel=0.05)
+    assert area(1963) == pytest.approx(23_500, rel=0.05)
+    assert area(2015) == pytest.approx(1_900, rel=0.25)
+
+
+def test_the_lake_around_mexico_city_changes_with_the_citys_own():
+    lake = yaml.safe_load((shores.CONTENT.parent / "mexico_city" / "geography.yaml").read_text())["lake"]
+    texcoco = next(water for water in shores.read(shores.CONTENT / "basin-of-mexico.yaml").waters if water.name == "Lake Texcoco")
+    years = {shape.year for shape in texcoco.shapes}
+    # A shape for the year before each change and one for the year itself, so that both step at once.
+    for change in (*lake["retreat"], *lake["dried"], *({"year": year} for flood in lake["floods"] for year in (flood["from"], flood["until"]))):
+        assert {change["year"] - 1, change["year"]} <= years
+
+
 def test_the_source_can_be_published():
     assert load_source(SOURCES_DIR / "shores.yaml").id == shores.SOURCE_ID
+
+
+def test_a_river_with_side_arms_stays_whole_inside_its_area():
+    main, side = np.array([[-1.0, 0.5], [2.0, 0.5]]), np.array([[0.5, 0.5], [0.5, 2.0]])
+    found = shores.within([main, side, main + [0, 5]], [(0, 0), (1, 0), (1, 1), (0, 1)])
+    # The side arm begins on the main one and does not part it.
+    assert sorted(line.tolist() for line in found) == [[[0, 0.5], [1, 0.5]], [[0.5, 0.5], [0.5, 1]]]

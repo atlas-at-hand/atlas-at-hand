@@ -675,6 +675,26 @@ describe('shapes', () => {
     expect(highest({ kind: 'shrine', side: 5.3, foot: 4.5, height: 23, square: true, solid: true })).toBeCloseTo(23, 1);
   });
 
+  it('builds the colleges, spires and the Camera of Oxford to their heights', () => {
+    const church = { kind: 'quad', width: 50, depth: 16, height: 14, windows: 'tracery', buttresses: 5, edge: 'battlements', roof: { kind: 'gable', rise: 2 } } as const;
+    expect(highest(church)).toBeCloseTo(16, 0);
+    for (const tip of ['spire', 'ogee', 'cupola', 'rotunda', 'octagon', 'saddle', 'pyramid'] as const) {
+      expect(highest({ ...church, towers: [{ at: [0, 0], side: 9, height: 30, top: 55, tip }] }), tip).toBeCloseTo(55, 0);
+    }
+    expect(highest({ kind: 'camera', diameter: 31, height: 41.7 })).toBeCloseTo(41.7, 0);
+  });
+
+  it('lays grass in a court of Oxford, and leaves one open that reaches past the side', () => {
+    const grass = (court: [number, number, number, number]) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape: { kind: 'quad', width: 60, depth: 60, height: 10, courts: [court] }, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => view.getUint8(i * SOLID_STRIDE + 28)).includes(MATERIAL.grass);
+    };
+    expect([grass([0, 0, 40, 40]), grass([0, 0, 8, 8]), grass([10, 0, 45, 40])]).toEqual([true, false, false]);
+    expect(highest({ kind: 'quad', width: 60, depth: 60, height: 10, courts: [[10, 0, 45, 40]] })).toBeCloseTo(10, 0);
+  });
+
   it.each<Shape>([
     { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 },
     { kind: 'kukulkan', width: 55.3, height: 24 },
@@ -865,6 +885,35 @@ describe('shapes', () => {
     expect(corners({ ...stela, lost: true })).toBeLessThan(corners(stela));
     expect(highest({ ...stela, lost: true })).toBeGreaterThan(4);
     expect(corners({ kind: 'akhet', form: 'graves', width: 80, depth: 330, height: 0.6, count: 600 })).toBeGreaterThan(600 * 20);
+  });
+
+  it('builds the shapes of Abydos: mounds with graves around them, high walls that stay for ages, and the Osireion in its pit', () => {
+    const corners = (shape: Shape) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      return out.count;
+    };
+    const tomb: Shape = { kind: 'abydene', form: 'royal', width: 19, depth: 18, height: 2.2, rooms: [3, 2], graves: 318 };
+    expect(highest(tomb)).toBeGreaterThan(1);
+    // Every one of the people around the king has a grave.
+    expect(corners(tomb) - corners({ ...tomb, graves: 0 })).toBeGreaterThan(318 * 12);
+    const fort: Shape = { kind: 'abydene', form: 'fort', width: 77, depth: 137, height: 12, thick: 5.5, outer: true, chapel: true };
+    expect(highest(fort)).toBeGreaterThan(11);
+    expect(highest({ ...fort, left: 0.9 }, 'ruin')).toBeGreaterThan(8);
+    expect(highest({ ...fort, left: 0.1 }, 'ruin')).toBeLessThan(4);
+    // The hall lies under a mound until it is dug out, and then its pillars stay below the ground around it.
+    const hall: Shape = { kind: 'abydene', form: 'osireion', width: 31, depth: 39, height: 2, sunk: 9, reach: 70 };
+    expect(highest(hall)).toBeGreaterThan(1);
+    expect(highest(hall, 'floor')).toBeLessThan(2.5);
+    const chapels: Shape = { kind: 'abydene', form: 'chapels', width: 60, depth: 40, height: 3, count: 90 };
+    expect(highest({ ...chapels, relief: [[0, 0], [5, 5], [10, 10]] })).toBeGreaterThan(9);
+    expect(highest(chapels)).toBeLessThan(5);
+    for (const shape of [
+      { kind: 'abydene', form: 'boats', width: 60, depth: 23, height: 0.8, count: 14 }, { kind: 'abydene', form: 'brewery', width: 34, depth: 20, height: 1.6, count: 8 },
+      { kind: 'abydene', form: 'deir', width: 32, depth: 27, height: 5.5, rooms: [5, 4] },
+    ] as Extract<Shape, { kind: 'abydene' }>[]) {
+      for (const look of ['whole', 'ruin', 'floor'] as const) expect(highest(shape, look), `${shape.form} ${look}`).toBeLessThan(shape.height * 2 + 1);
+    }
   });
 
   it('sets the gifts of Delphi on their shafts, and leaves a stump of them', () => {
@@ -1190,6 +1239,21 @@ describe('shapes', () => {
     const fountain: Shape = { kind: 'lobed', diameter: 12, height: 4.2 };
     expect(highest(fountain)).toBeCloseTo(4.2, 1);
     expect(highest({ ...fountain, statue: true })).toBeGreaterThan(6);
+  });
+
+  it('builds the landmarks of Marseille to their heights, and half of the transporter bridge after 1944', () => {
+    const of = (form: Extract<Shape, { kind: 'marseillais' }>['form'], width: number, depth: number, height: number): Shape => ({ kind: 'marseillais', form, width, depth, height });
+    const bridge = of('transporter', 24, 239, 86.6);
+    expect(highest(bridge)).toBeCloseTo(86.6, 0);
+    const pieces = (look: Look) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 0, shape: bridge, phases: [{ from: 0, to: 1, look }] });
+      return out.count;
+    };
+    expect(pieces('ruin')).toBeLessThan(pieces('whole'));
+    for (const [form, width, depth, height] of [['garde', 17, 52, 65], ['major', 72, 142, 70], ['unite', 24, 137, 56], ['mucem', 72, 72, 19], ['longchamp', 76, 44, 34]] as const) {
+      expect(Math.abs(highest(of(form, width, depth, height)) - height)).toBeLessThan(12);
+    }
   });
 
   it('builds the churches and the gate of Antioch, and what an earthquake leaves of a house', () => {
@@ -1540,6 +1604,9 @@ describe('shapes', () => {
     const fleet: Parameters<typeof highest>[0] = { kind: 'fleet', path: [[0, 0], [60, 20], [130, -10]], depth: 36, heading: 40, spread: 20 };
     expect(highest(fleet)).toBeGreaterThan(20);
     expect(highest(fleet)).toBeLessThan(45);
+    // A merchant ship of antiquity is lower than one with three masts.
+    expect(highest({ ...fleet, single: true })).toBeGreaterThan(15);
+    expect(highest({ ...fleet, single: true })).toBeLessThan(highest(fleet));
   });
 
   it('builds Barcelona’s churches, Gaudí’s houses, the towers of 1992 and the hotel as high as their recipes say', () => {

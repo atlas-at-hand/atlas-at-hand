@@ -1,0 +1,667 @@
+id: savonarola-1494
+name: Savonarola’s Florence
+kind: event
+checked: true
+city: florence
+war: italian-wars
+step: 1
+streets: true
+passages:
+  - [[11.25344, 43.76850], [11.25313, 43.76801], [11.25272, 43.76735]]     # the Ponte Vecchio
+  - [[11.25062, 43.76945], [11.25034, 43.76901], [11.25006, 43.76858]]     # the bridge of Santa Trinita
+  - [[11.25538, 43.77273], [11.25512, 43.77300], [11.25535, 43.77340]]     # past the front of the cathedral
+  - [[11.25535, 43.77340], [11.25640, 43.77362], [11.25719, 43.77353]]     # along the north side of the cathedral
+  - [[11.25719, 43.77353], [11.25775, 43.77325], [11.25783, 43.77258]]     # round the choir of the cathedral
+  - [[11.26036, 43.77624], [11.26010, 43.77672], [11.25865, 43.77772], [11.25810, 43.77776]]     # from the Annunziata to San Marco
+  - [[11.25625, 43.76858], [11.25622, 43.76895], [11.25575, 43.76912], [11.25572, 43.76945]]     # round the south side of the palace
+  - [[11.25006, 43.76858], [11.24995, 43.76825], [11.25120, 43.76775], [11.25255, 43.76728], [11.25272, 43.76735]]     # Borgo San Jacopo, south of the river
+  - [[11.25618, 43.76930], [11.25592, 43.76940], [11.25572, 43.76945], [11.25550, 43.76966], [11.25527, 43.77001]]     # through the door of the palace
+summary: >-
+  In November 1494 Florence drives out the Medici and lets in the king of France. For three and a half years the city listens to a friar who
+  says that God speaks through him. Girolamo Savonarola gives more men a vote, sends boys out against finery and dice, and defies the pope. In May
+  1498 he is hanged and burned on the square where the vanities had burned.
+start: 1494-11-09T12:30
+end: 1498-05-26T12:00
+view: {center: [11.2566, 43.7725], height: 1700, tilt: 50, heading: 5}
+sides:
+  - {id: friars, name: Savonarola and his friars, ink: blue}
+  - {id: piagnoni, name: His followers, ink: teal}
+  - {id: enemies, name: His enemies in the city, ink: red}
+  - {id: medici, name: The Medici, ink: purple}
+  - {id: french, name: The French, ink: navy}
+  - {id: city, name: The government of Florence, ink: gold}
+  - {id: people, name: People of Florence, ink: slate}
+  - {id: fire, name: Fire, ink: orange}
+
+places:
+  - {name: Piazza of the Signoria, at: [11.25550, 43.76972], text: "The square before the palace of the city’s government. The Signoria is the board of nine men who sit there for two months at a time."}
+  - {name: San Marco, at: [11.25902, 43.77841], text: "Savonarola’s convent. He became its prior, or head, in 1491. The Medici had paid for it."}
+  - {name: Hall of the Great Council, at: [11.25675, 43.76925], text: "Built in a hurry behind the palace from 1495, for the largest council Florence had ever had."}
+  - {name: Medici palace, at: [11.25580, 43.77517]}
+  - {name: Grain market, at: [11.25625, 43.76860], text: "The Piazza del Grano, behind the palace. Its exact place in these years is an estimate."}
+  - {name: Landucci’s shop, at: [11.25195, 43.77170], text: "The shop of the apothecary Luca Landucci, on the corner called Canto de’ Tornaquinci. The place is roughly right."}
+
+units:
+  - id: palle
+    side: medici
+    name: Piero’s armed men
+    type: infantry
+    strength: 60
+    track:
+      - {t: 1494-11-09T12:40, at: [11.25611, 43.77516], facing: 38, frontage_m: 6, depth_m: 22, state: moving}
+      - {t: 1494-11-09T12:52, at: [11.25540, 43.76985], frontage_m: 14, depth_m: 8, note: "The government will let Piero into the palace, but not his men."}
+      - {t: 1494-11-09T13:05, at: [11.25540, 43.76985], frontage_m: 14, depth_m: 8, state: moving, note: "They turn back with him."}
+      - {t: 1494-11-09T13:17, at: [11.25611, 43.77516], facing: 38, frontage_m: 6, depth_m: 22, note: "They shout “Palle!”, for the balls in the arms of the Medici. Few people join them."}
+      - {t: 1494-11-09T15:20, at: [11.25611, 43.77516], facing: 38, frontage_m: 6, depth_m: 22, state: gone}
+  - id: popolo
+    side: people
+    name: Citizens in arms
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1494-11-09T13:20, at: [11.25528, 43.76975], facing: 100, frontage_m: 40, depth_m: 34, note: "The bell calls them. They shout “Popolo e Libertà”, the people and liberty."}
+      - {t: 1494-11-09T19:00, at: [11.25528, 43.76975], facing: 100, frontage_m: 40, depth_m: 34, state: gone, note: "Some go off to rob the houses of men who had served the Medici."}
+  - id: french-army
+    side: french
+    name: The king’s army
+    type: cavalry
+    commander: charles
+    strength: 1000
+    track:
+      - {t: 1494-11-17T15:00, at: [11.24330, 43.77075], frontage_m: 5, depth_m: 110, note: "They come in at the Porta San Frediano."}
+      - {t: 1494-11-17T15:35, at: [11.24330, 43.77075], frontage_m: 5, depth_m: 110, state: moving}
+      - {t: 1494-11-17T16:10, at: [11.25540, 43.76985], frontage_m: 5, depth_m: 110, note: "They pass before the palace, very slowly."}
+      - {t: 1494-11-17T16:45, at: [11.25540, 43.76985], frontage_m: 5, depth_m: 110, state: moving}
+      - {t: 1494-11-17T17:00, at: [11.25500, 43.77300], frontage_m: 7, depth_m: 40, note: "It is dark. Torches make two rows from the door of the cathedral to the altar."}
+      - {t: 1494-11-17T17:50, at: [11.25500, 43.77300], frontage_m: 7, depth_m: 40, state: moving}
+      - {t: 1494-11-17T18:00, at: [11.25611, 43.77516], facing: 38, frontage_m: 5, depth_m: 60}
+      - {t: 1494-11-28T10:00, at: [11.25611, 43.77516], facing: 38, frontage_m: 5, depth_m: 60, state: gone, note: "The army leaves for Siena and Rome."}
+  - id: welcome
+    side: people
+    name: People who cheer the king
+    type: crowd
+    strength: 2000
+    track:
+      - {t: 1494-11-17T15:30, at: [11.25525, 43.77328], facing: 180, frontage_m: 40, depth_m: 16, note: "“Viva Francia!” Landucci thinks that all Florence is here."}
+      - {t: 1494-11-17T18:10, at: [11.25525, 43.77328], facing: 180, frontage_m: 40, depth_m: 16, state: gone}
+  - id: sermon-men
+    side: piagnoni
+    name: Men at the sermon
+    type: crowd
+    strength: 13000
+    track:
+      - {t: 1494-12-14T08:00, at: [11.25600, 43.77307], facing: 100, frontage_m: 36, depth_m: 70, indoors: true, note: "Only men may come today, because he speaks about government. Landucci puts his crowds at thirteen to fourteen thousand."}
+      - {t: 1494-12-14T11:00, at: [11.25600, 43.77307], facing: 100, frontage_m: 36, depth_m: 70, state: gone}
+
+  - id: boys
+    side: piagnoni
+    name: The boys of the bands
+    short: The boys
+    type: crowd
+    strength: 6000
+    track:
+      - {t: 1496-02-16T14:30, at: [11.26010, 43.77672], facing: 45, frontage_m: 30, depth_m: 30, note: "Four bands from the four quarters of the city meet here, with olive branches in their hands."}
+      - {t: 1496-02-16T14:50, at: [11.26010, 43.77672], frontage_m: 6, depth_m: 120, state: moving, route: told}
+      - {t: 1496-02-16T14:54, at: [11.25860, 43.77772], frontage_m: 6, depth_m: 120, state: moving, route: told, note: "They come by San Marco."}
+      - {t: 1496-02-16T15:14, at: [11.25034, 43.76901], frontage_m: 6, depth_m: 120, state: moving, route: told, note: "They cross the bridge of Santa Trinita."}
+      - {t: 1496-02-16T15:22, at: [11.25313, 43.76801], frontage_m: 6, depth_m: 120, state: moving, route: told, note: "They come back over the Ponte Vecchio."}
+      - {t: 1496-02-16T15:29, at: [11.25545, 43.76980], frontage_m: 6, depth_m: 120, state: moving, route: told}
+      - {t: 1496-02-16T15:37, at: [11.25535, 43.77300], frontage_m: 24, depth_m: 24, note: "They give what they have collected for the poor who are ashamed to beg."}
+      - {t: 1496-02-16T17:30, at: [11.25535, 43.77300], frontage_m: 24, depth_m: 24, state: gone}
+      - {t: 1497-02-07T15:30, at: [11.25535, 43.77300], frontage_m: 6, depth_m: 90, note: "For days they have gone from door to door and asked for vanities. Some are dressed as angels."}
+      - {t: 1497-02-07T16:00, at: [11.25535, 43.77300], frontage_m: 6, depth_m: 90, state: moving}
+      - {t: 1497-02-07T16:08, at: [11.25534, 43.76981], facing: 170, frontage_m: 30, depth_m: 12, note: "They sing songs against Carnival."}
+      - {t: 1497-02-07T19:00, at: [11.25534, 43.76981], facing: 170, frontage_m: 30, depth_m: 12, state: gone}
+  - id: bonfire-crowd
+    side: people
+    name: People round the pyramid
+    short: The crowd
+    type: crowd
+    strength: 3000
+    track:
+      - {t: 1497-02-07T15:40, at: [11.25522, 43.76958], facing: 90, frontage_m: 34, depth_m: 14}
+      - {t: 1497-02-07T19:30, at: [11.25522, 43.76958], facing: 90, frontage_m: 34, depth_m: 14, state: gone}
+  - id: bonfire
+    side: fire
+    name: The bonfire of the vanities
+    type: fire
+    track:
+      - {t: 1497-02-07T16:20, at: [11.25558, 43.76962], frontage_m: 12, depth_m: 12, state: engaged, note: "Four men set light to the four sides. Trumpets sound and the palace bells ring."}
+      - {t: 1497-02-07T21:00, at: [11.25558, 43.76962], frontage_m: 14, depth_m: 14, state: destroyed}
+      - {t: 1497-02-09T08:00, at: [11.25558, 43.76962], state: gone}
+  - id: hungry
+    side: people
+    name: Women who ask for bread
+    type: crowd
+    strength: 80
+    track:
+      - {t: 1497-04-18T08:30, at: [11.25625, 43.76858], frontage_m: 14, depth_m: 10, note: "Two weeks ago many women fainted here in the crush for grain, and two of them died."}
+      - {t: 1497-04-18T09:30, at: [11.25625, 43.76858], frontage_m: 14, depth_m: 10}
+      - {t: 1497-04-18T09:35, at: [11.25572, 43.76945], facing: 90, frontage_m: 14, depth_m: 10, note: "They stand at the door of the palace and beg for bread."}
+      - {t: 1497-04-18T12:00, at: [11.25572, 43.76945], facing: 90, frontage_m: 14, depth_m: 10, state: gone}
+  - id: congregation
+    side: piagnoni
+    name: Listeners in the cathedral
+    type: crowd
+    strength: 6000
+    track:
+      - {t: 1497-05-04T07:30, at: [11.25600, 43.77307], facing: 100, frontage_m: 34, depth_m: 60, indoors: true, note: "In the night somebody has smeared the pulpit with filth."}
+      - {t: 1497-05-04T09:00, at: [11.25600, 43.77307], facing: 100, frontage_m: 34, depth_m: 60, state: gone, note: "There is a loud bang, people cry out “Jesu!” and swords are drawn. Everybody runs."}
+  - id: bier
+    side: medici
+    name: The bier of Lorenzo Tornabuoni
+    type: crowd
+    strength: 6
+    track:
+      - {t: 1497-08-22T04:20, at: [11.25760, 43.77015], frontage_m: 3, depth_m: 5, state: moving}
+      - {t: 1497-08-22T04:32, at: [11.25215, 43.77165], frontage_m: 3, depth_m: 5, note: "Luca Landucci sees the young man carried by, shortly before dawn, and weeps."}
+      - {t: 1497-08-22T05:00, at: [11.25215, 43.77165], frontage_m: 3, depth_m: 5, state: gone}
+  - id: second-crowd
+    side: piagnoni
+    name: Friars and followers in rings
+    short: The dance
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1498-02-27T16:40, at: [11.25534, 43.76981], facing: 170, frontage_m: 30, depth_m: 14, note: "They sing a hymn of thanks round the second pile. On the way young men have knocked the crosses out of their hands."}
+      - {t: 1498-02-27T17:40, at: [11.25534, 43.76981], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1498-02-27T18:02, at: [11.25862, 43.77772], frontage_m: 22, depth_m: 22, note: "They join hands in three rings on the square of San Marco and dance round a crucifix."}
+      - {t: 1498-02-27T19:30, at: [11.25862, 43.77772], frontage_m: 22, depth_m: 22, state: gone}
+  - id: second-bonfire
+    side: fire
+    name: The second bonfire
+    type: fire
+    track:
+      - {t: 1498-02-27T16:50, at: [11.25558, 43.76962], frontage_m: 12, depth_m: 12, state: engaged}
+      - {t: 1498-02-27T21:00, at: [11.25558, 43.76962], frontage_m: 14, depth_m: 14, state: destroyed}
+      - {t: 1498-03-01T08:00, at: [11.25558, 43.76962], state: gone}
+
+  - id: franciscans
+    side: enemies
+    name: Franciscan friars
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1498-04-07T11:50, at: [11.25565, 43.76918], facing: 0, frontage_m: 10, depth_m: 6, indoors: true, note: "They stand silent in their half of the loggia."}
+      - {t: 1498-04-07T17:30, at: [11.25565, 43.76918], facing: 0, frontage_m: 10, depth_m: 6, state: gone, note: "They go home first."}
+  - id: dominicans
+    side: friars
+    name: Friars of San Marco
+    type: crowd
+    strength: 250
+    track:
+      - {t: 1498-04-07T11:50, at: [11.25862, 43.77772], frontage_m: 4, depth_m: 80, state: moving, note: "About 250 friars walk two by two and sing “Let God arise”."}
+      - {t: 1498-04-07T12:12, at: [11.25545, 43.76935], facing: 60, frontage_m: 14, depth_m: 12, note: "They sing mass and wait."}
+      - {t: 1498-04-07T17:40, at: [11.25545, 43.76935], facing: 60, frontage_m: 14, depth_m: 12, state: moving, note: "They go back under the insults of the crowd."}
+      - {t: 1498-04-07T18:02, at: [11.25862, 43.77772], frontage_m: 14, depth_m: 14}
+      - {t: 1498-04-07T18:10, at: [11.25862, 43.77772], frontage_m: 14, depth_m: 14, state: gone}
+  - id: ordeal-crowd
+    side: people
+    name: People who wait for a miracle
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1498-04-07T10:30, at: [11.25528, 43.76976], facing: 170, frontage_m: 40, depth_m: 16, note: "They have come to see a man walk through fire."}
+      - {t: 1498-04-07T15:00, at: [11.25528, 43.76976], facing: 170, frontage_m: 40, depth_m: 16, note: "Thunder and rain drench them. They stay."}
+      - {t: 1498-04-07T18:00, at: [11.25528, 43.76976], facing: 170, frontage_m: 40, depth_m: 16, state: gone, note: "They have seen nothing, and are furious with the friar who had promised so much."}
+
+  - id: vespers
+    side: piagnoni
+    name: Worshippers in San Marco
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1498-04-08T15:00, at: [11.25900, 43.77838], frontage_m: 14, depth_m: 24, indoors: true, note: "Men and women have come for vespers and are shut in by the attack."}
+      - {t: 1498-04-08T18:00, at: [11.25900, 43.77838], frontage_m: 14, depth_m: 24, state: gone, note: "Most get out. Some of the men stay with the friars."}
+  - id: defenders
+    side: friars
+    name: Friars with weapons
+    type: crowd
+    strength: 16
+    track:
+      - {t: 1498-04-08T18:00, at: [11.25893, 43.77828], frontage_m: 8, depth_m: 8, indoors: true, note: "About sixteen friars have taken up arms. Savonarola has told them to put them down."}
+      - {t: 1498-04-09T02:00, at: [11.25893, 43.77828], frontage_m: 8, depth_m: 8, state: gone}
+  - id: attackers
+    side: enemies
+    name: The crowd that storms San Marco
+    short: The attackers
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1498-04-08T15:20, at: [11.25535, 43.77300], frontage_m: 20, depth_m: 24, state: moving, note: "“To the friars! To San Marco!” Children run along with stones."}
+      - {t: 1498-04-08T15:32, at: [11.25862, 43.77772], facing: 30, frontage_m: 36, depth_m: 30, state: engaged, note: "Fifteen or twenty people are killed in the city, and about a hundred hurt."}
+      - {t: 1498-04-09T02:10, at: [11.25862, 43.77772], frontage_m: 8, depth_m: 50, state: moving, note: "They kick and mock him all the way."}
+      - {t: 1498-04-09T02:28, at: [11.25540, 43.76975], frontage_m: 20, depth_m: 20}
+      - {t: 1498-04-09T04:00, at: [11.25540, 43.76975], frontage_m: 20, depth_m: 20, state: gone}
+  - id: valori-mob
+    side: enemies
+    name: Men before Valori’s house
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1498-04-08T17:00, at: [11.25540, 43.76975], frontage_m: 10, depth_m: 20, state: moving, note: "“To Francesco Valori’s house!”"}
+      - {t: 1498-04-08T17:09, at: [11.25870, 43.77108], frontage_m: 7, depth_m: 26, state: engaged, note: "They set fire to the door and rob the house."}
+      - {t: 1498-04-08T20:00, at: [11.25870, 43.77108], frontage_m: 7, depth_m: 26, state: gone}
+  - id: church-fire
+    side: fire
+    name: The doors of San Marco burn
+    type: fire
+    track:
+      - {t: 1498-04-09T01:00, at: [11.25884, 43.77817], frontage_m: 5, depth_m: 4, state: engaged}
+      - {t: 1498-04-09T03:00, at: [11.25884, 43.77817], frontage_m: 5, depth_m: 4, state: destroyed}
+      - {t: 1498-04-10T08:00, at: [11.25884, 43.77817], state: gone}
+
+  - id: council
+    side: city
+    name: The Great Council
+    type: crowd
+    strength: 1000
+    track:
+      - {t: 1498-04-19T09:00, at: [11.25675, 43.76925], frontage_m: 20, depth_m: 40, indoors: true, note: "The members and some other citizens hear the friar’s confession read out."}
+      - {t: 1498-04-19T12:00, at: [11.25675, 43.76925], frontage_m: 20, depth_m: 40, state: gone}
+  - id: execution-crowd
+    side: people
+    name: The crowd on 23 May
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1498-05-23T08:30, at: [11.25528, 43.76976], facing: 170, frontage_m: 40, depth_m: 16, note: "It is quiet, except near the gallows. Many hope for a sign."}
+      - {t: 1498-05-23T14:00, at: [11.25528, 43.76976], facing: 170, frontage_m: 40, depth_m: 16, state: gone}
+  - id: execution-fire
+    side: fire
+    name: The fire
+    type: fire
+    track:
+      - {t: 1498-05-23T10:20, at: [11.25555, 43.76962], frontage_m: 7, depth_m: 7, state: engaged}
+      - {t: 1498-05-23T15:00, at: [11.25555, 43.76962], frontage_m: 7, depth_m: 7, state: destroyed}
+      - {t: 1498-05-26T20:00, at: [11.25555, 43.76962], state: gone}
+  - id: carts
+    side: city
+    name: Carts with the ashes
+    type: baggage
+    track:
+      - {t: 1498-05-23T15:10, at: [11.25550, 43.76966], frontage_m: 3, depth_m: 10, note: "Mace-bearers go with them, so that nobody takes a relic."}
+      - {t: 1498-05-23T15:20, at: [11.25313, 43.76801], frontage_m: 3, depth_m: 10, note: "The ashes are thrown into the Arno. A few people fish some of them out in secret."}
+      - {t: 1498-05-23T16:00, at: [11.25313, 43.76801], frontage_m: 3, depth_m: 10, state: gone}
+  - id: kneeling
+    side: piagnoni
+    name: Women who kneel on the square
+    type: crowd
+    strength: 6
+    track:
+      - {t: 1498-05-26T07:00, at: [11.25547, 43.76968], facing: 120, frontage_m: 5, depth_m: 3, note: "They kneel where the fire was."}
+      - {t: 1498-05-26T12:00, at: [11.25547, 43.76968], facing: 120, frontage_m: 5, depth_m: 3, state: gone}
+
+people:
+  - id: savonarola
+    name: Girolamo Savonarola
+    role: Dominican friar from Ferrara, prior of San Marco
+    side: friars
+    track:
+      - {t: 1494-12-14T08:00, at: [11.25640, 43.77312], indoors: true, note: "He wants a government in which no one sets himself above the rest."}
+      - {t: 1494-12-14T11:00, at: [11.25640, 43.77312], indoors: true}
+      - {t: 1497-05-04T07:30, at: [11.25640, 43.77312], indoors: true, note: "He preaches although the government has asked him not to."}
+      - {t: 1497-05-04T09:00, at: [11.25640, 43.77312], indoors: true}
+      - {t: 1497-06-18T09:00, at: [11.25935, 43.77860], indoors: true, note: "The pope’s ban is read in five churches of the city. He stays in his convent and writes."}
+      - {t: 1498-02-26T09:00, at: [11.25935, 43.77860], indoors: true}
+      - {t: 1498-03-02T08:00, at: [11.25905, 43.77848], indoors: true, note: "He preaches in his own church, because the cathedral has become unsafe for him."}
+      - {t: 1498-03-18T09:00, at: [11.25905, 43.77848], indoors: true, note: "He preaches for the last time."}
+      - {t: 1498-03-18T11:00, at: [11.25905, 43.77848], indoors: true}
+      - {t: 1498-04-07T11:50, with: dominicans, note: "He carries the Host, the bread that is the body of Christ to him."}
+      - {t: 1498-04-07T18:10, with: dominicans}
+      - {t: 1498-04-08T15:00, at: [11.25935, 43.77860], indoors: true, note: "He prays with his friars."}
+      - {t: 1498-04-09T01:50, at: [11.25935, 43.77860], indoors: true, note: "In the library he says farewell to them."}
+      - {t: 1498-04-09T02:10, with: attackers, note: "He is led away."}
+      - {t: 1498-04-09T02:28, with: attackers}
+      - {t: 1498-04-09T02:32, at: [11.25618, 43.76930], indoors: true, note: "He is locked in a cell high up in the tower, called the Alberghetto."}
+      - {t: 1498-05-22T20:00, at: [11.25618, 43.76930], indoors: true, note: "He is told that he will be put to death. He goes on praying."}
+      - {t: 1498-05-23T08:58, at: [11.25618, 43.76930], indoors: true}
+      - {t: 1498-05-23T09:00, at: [11.25590, 43.76943], note: "On the steps of the palace they take his friar’s robes from him."}
+      - {t: 1498-05-23T09:55, at: [11.25590, 43.76943]}
+      - {t: 1498-05-23T10:00, at: [11.25557, 43.76962]}
+    events:
+      - {t: 1494-12-14T11:01, kind: leaves}
+      - {t: 1497-05-04T09:01, kind: leaves}
+      - {t: 1498-02-26T09:01, kind: leaves}
+      - {t: 1498-03-18T11:01, kind: leaves}
+      - {t: 1498-04-07T18:11, kind: leaves}
+      - {t: 1498-04-09T02:05, kind: captured, text: "He gives himself up."}
+      - {t: 1498-04-10T19:00, kind: action, text: "He is tortured with the rope. “Take me down, and I will write you my whole life”, he says."}
+      - {t: 1498-05-20T10:00, kind: action, text: "He takes back what he has confessed, is tortured again and gives way again."}
+      - {t: 1498-05-23T10:10, kind: killed, text: "He is hanged between his two brothers, without a word to the crowd."}
+      - {t: 1498-05-23T15:00, kind: leaves}
+  - id: domenico
+    name: Domenico da Pescia
+    role: Friar, who leads the bands of boys
+    side: friars
+    track:
+      - {t: 1497-02-07T15:30, with: boys}
+      - {t: 1497-02-07T19:00, with: boys}
+      - {t: 1498-04-07T11:50, with: dominicans, note: "He is ready to walk into the fire. He never doubts that he will come out."}
+      - {t: 1498-04-07T18:10, with: dominicans}
+      - {t: 1498-04-08T15:00, at: [11.25942, 43.77857], indoors: true}
+      - {t: 1498-04-09T02:09, at: [11.25942, 43.77857], indoors: true}
+      - {t: 1498-04-09T02:10, with: attackers}
+      - {t: 1498-04-09T02:28, with: attackers}
+      - {t: 1498-04-09T02:32, at: [11.25622, 43.76934], indoors: true, note: "Even under torture he says nothing against his teacher."}
+      - {t: 1498-05-23T08:58, at: [11.25622, 43.76934], indoors: true}
+      - {t: 1498-05-23T09:00, at: [11.25592, 43.76947], note: "He has asked to be burned alive. Savonarola has told him that nobody may choose his own death."}
+      - {t: 1498-05-23T09:55, at: [11.25592, 43.76947]}
+      - {t: 1498-05-23T10:00, at: [11.25559, 43.76964]}
+    events:
+      - {t: 1497-02-07T19:01, kind: leaves}
+      - {t: 1498-04-07T18:11, kind: leaves}
+      - {t: 1498-05-23T10:06, kind: killed, text: "He is the second to be hanged."}
+      - {t: 1498-05-23T15:00, kind: leaves}
+  - id: silvestro
+    name: Silvestro Maruffi
+    role: Friar, who sees visions in his sleep
+    side: friars
+    track:
+      - {t: 1498-04-08T15:00, at: [11.25950, 43.77866], indoors: true, note: "He has hidden himself in the convent."}
+      - {t: 1498-04-09T10:00, at: [11.25950, 43.77866], indoors: true, note: "He is found and handed over."}
+      - {t: 1498-04-09T10:20, at: [11.25615, 43.76926], indoors: true}
+      - {t: 1498-05-23T08:58, at: [11.25615, 43.76926], indoors: true}
+      - {t: 1498-05-23T09:00, at: [11.25589, 43.76939]}
+      - {t: 1498-05-23T09:55, at: [11.25589, 43.76939]}
+      - {t: 1498-05-23T10:00, at: [11.25555, 43.76960]}
+    events:
+      - {t: 1498-05-23T10:02, kind: killed, text: "He is hanged first."}
+      - {t: 1498-05-23T15:00, kind: leaves}
+  - id: piero
+    name: Piero de’ Medici
+    role: Son of Lorenzo the Magnificent, 22 years old
+    side: medici
+    later: "He tried several times to come back, and drowned in a river in 1503 while he fled with the French. His brother Giovanni became Pope Leo X. The family ruled Florence again from 1512."
+    track:
+      - {t: 1494-11-09T12:40, with: palle, note: "He has given the French king the fortresses of Florence without asking anybody."}
+      - {t: 1494-11-09T15:19, with: palle}
+      - {t: 1494-11-09T15:20, at: [11.25611, 43.77516], note: "He rides for the gate."}
+      - {t: 1494-11-09T15:27, at: [11.26170, 43.78365]}
+    events:
+      - {t: 1494-11-09T15:28, kind: leaves, text: "He leaves by the Porta San Gallo with his brother Giuliano."}
+    mounted: true
+  - id: giovanni
+    name: Giovanni de’ Medici
+    role: Cardinal, 18 years old
+    side: medici
+    later: "He came back to Florence with Spanish soldiers in 1512 and became Pope Leo X the year after."
+    track:
+      - {t: 1494-11-09T13:30, at: [11.25580, 43.77517], indoors: true}
+      - {t: 1494-11-09T17:00, at: [11.25580, 43.77517], indoors: true, note: "Landucci sees him kneel at a window and pray, and is sorry for him."}
+    events:
+      - {t: 1494-11-09T17:30, kind: leaves, text: "He gets away in the dress of a friar."}
+  - id: charles
+    name: Charles VIII
+    role: King of France, 24 years old
+    side: french
+    later: "He took Naples in 1495 and lost it within a few months. He died on 7 April 1498, the day of the trial by fire."
+    track:
+      - {t: 1494-11-17T15:00, with: french-army, note: "He rides in with his lance on his hip, as conquerors do."}
+      - {t: 1494-11-17T18:00, with: french-army}
+      - {t: 1494-11-17T18:05, at: [11.25580, 43.77517], indoors: true, note: "He lodges in the empty palace of the Medici. On foot he is a very small man, writes Landucci."}
+      - {t: 1494-11-28T10:00, at: [11.25580, 43.77517], indoors: true}
+    events:
+      - {t: 1494-11-28T10:01, kind: leaves}
+  - id: capponi
+    name: Piero Capponi
+    role: Citizen who bargains with the king
+    side: city
+    later: "He was killed in the war against Pisa in 1496."
+    track:
+      - {t: 1494-11-25T14:00, at: [11.25584, 43.77513], indoors: true}
+      - {t: 1494-11-25T17:00, at: [11.25584, 43.77513], indoors: true}
+    events:
+      - {t: 1494-11-25T15:10, kind: action, text: "He tears up the king’s terms in front of him."}
+      - {t: 1494-11-25T17:01, kind: leaves}
+  - id: landucci
+    name: Luca Landucci
+    role: Apothecary, who keeps a diary
+    side: people
+    later: "He wrote on until his death in 1516. Somebody else went on with the diary until 1542."
+    track:
+      - {t: 1494-11-09T13:30, at: [11.25602, 43.77503], note: "He sees most of what happens this afternoon."}
+      - {t: 1494-11-09T17:00, at: [11.25602, 43.77503]}
+      - {t: 1494-11-17T16:50, at: [11.25540, 43.77318]}
+      - {t: 1494-11-17T18:10, at: [11.25540, 43.77318]}
+      - {t: 1496-02-16T14:30, at: [11.26030, 43.77660], note: "Some of his own sons walk with the boys."}
+      - {t: 1496-02-16T14:50, at: [11.26030, 43.77660]}
+      - {t: 1497-05-04T07:30, at: [11.25585, 43.77306], indoors: true}
+      - {t: 1497-05-04T09:00, at: [11.25585, 43.77306], indoors: true}
+      - {t: 1497-08-22T04:25, at: [11.25200, 43.77162], note: "“I could not refrain from weeping”, he writes."}
+      - {t: 1497-08-22T05:00, at: [11.25200, 43.77162]}
+      - {t: 1498-04-07T12:00, at: [11.25530, 43.76983]}
+      - {t: 1498-04-07T18:00, at: [11.25530, 43.76983], note: "He is soaked through."}
+      - {t: 1498-04-08T15:00, at: [11.25900, 43.77838], indoors: true, note: "He is at vespers when the stones begin to fly."}
+      - {t: 1498-04-08T15:40, at: [11.25900, 43.77838], indoors: true, note: "He slips out through the cloister, towards the Porta San Gallo."}
+      - {t: 1498-04-08T15:49, at: [11.26130, 43.78290]}
+      - {t: 1498-04-19T09:00, at: [11.25678, 43.76930], indoors: true, note: "He hears the confession, and does not know what to believe."}
+      - {t: 1498-04-19T12:00, at: [11.25678, 43.76930], indoors: true}
+      - {t: 1498-05-23T09:00, at: [11.25530, 43.76983]}
+      - {t: 1498-05-23T14:00, at: [11.25530, 43.76983]}
+    events:
+      - {t: 1494-11-09T17:01, kind: leaves}
+      - {t: 1494-11-17T18:11, kind: leaves}
+      - {t: 1496-02-16T14:51, kind: leaves}
+      - {t: 1497-05-04T09:01, kind: leaves}
+      - {t: 1497-08-22T05:01, kind: leaves}
+      - {t: 1498-04-07T18:01, kind: leaves}
+      - {t: 1498-04-08T15:50, kind: leaves}
+      - {t: 1498-04-19T12:01, kind: leaves}
+      - {t: 1498-05-23T14:01, kind: leaves}
+  - id: valori
+    name: Francesco Valori
+    role: Leader of Savonarola’s party
+    side: piagnoni
+    track:
+      - {t: 1498-04-08T15:00, at: [11.25905, 43.77842], indoors: true}
+      - {t: 1498-04-08T17:20, at: [11.25905, 43.77842], indoors: true, note: "He climbs over the back wall and goes home, to gather men."}
+      - {t: 1498-04-08T17:36, at: [11.25900, 43.77118], indoors: true}
+      - {t: 1498-04-08T18:10, at: [11.25900, 43.77118], indoors: true, note: "He is summoned to the palace and promised his life."}
+      - {t: 1498-04-08T18:12, at: [11.25830, 43.77095]}
+    events:
+      - {t: 1498-04-08T18:12, kind: killed, text: "Kinsmen of the men beheaded last August kill him in the street."}
+  - id: valori-wife
+    name: Francesco Valori’s wife
+    role: A daughter of Giovanni Canigiani
+    side: piagnoni
+    later: "Guicciardini names her father and not her."
+    track:
+      - {t: 1498-04-08T17:00, at: [11.25895, 43.77122], indoors: true}
+      - {t: 1498-04-08T18:00, at: [11.25895, 43.77122], indoors: true, note: "She goes to the window to see what the noise is."}
+    events:
+      - {t: 1498-04-08T18:05, kind: killed, text: "A bolt from a crossbow hits her at the window. A grandchild asleep in the house is smothered while the beds are robbed."}
+  - id: machiavelli
+    name: Niccolò Machiavelli
+    role: 28 years old, not yet in office
+    side: people
+    later: "Soon after Savonarola’s death he was elected a secretary of the republic. Fifteen years later he wrote The Prince."
+    track:
+      - {t: 1498-03-02T08:00, at: [11.25897, 43.77832], indoors: true, note: "He listens, and takes the sermon apart in a letter to Florence’s envoy in Rome."}
+      - {t: 1498-03-03T11:00, at: [11.25897, 43.77832], indoors: true}
+    events:
+      - {t: 1498-03-03T11:01, kind: leaves}
+  - id: rondinelli
+    name: Giuliano Rondinelli
+    role: The Franciscan who is to enter the fire
+    side: enemies
+    track:
+      - {t: 1498-04-07T11:50, at: [11.25618, 43.76930], indoors: true, note: "He has said that he expects to burn. He stays in the palace all day, say the friar’s friends."}
+      - {t: 1498-04-07T17:30, at: [11.25618, 43.76930], indoors: true}
+    events:
+      - {t: 1498-04-07T17:31, kind: leaves}
+  - id: romolino
+    name: Francesco Romolino
+    role: The pope’s judge, a Spaniard
+    side: enemies
+    later: "Alexander VI made him a cardinal."
+    track:
+      - {t: 1498-05-20T09:00, at: [11.25620, 43.76928], indoors: true, note: "He has come from Rome to try the friars for the pope."}
+      - {t: 1498-05-22T20:00, at: [11.25620, 43.76928], indoors: true}
+      - {t: 1498-05-23T08:58, at: [11.25620, 43.76928], indoors: true}
+      - {t: 1498-05-23T09:00, at: [11.25593, 43.76935]}
+      - {t: 1498-05-23T11:00, at: [11.25593, 43.76935]}
+    events:
+      - {t: 1498-05-23T11:01, kind: leaves}
+
+moments:
+  - t: 1494-11-09T13:25
+    title: “People and liberty!”
+    view: {center: [11.25560, 43.77200], height: 900, tilt: 52, heading: 10}
+    city_year: 1494
+    body:
+      - "For sixty years the Medici, a family of bankers, have run Florence without being its princes. Now the king of France is marching through Italy with a great army, and young Piero de’ Medici has handed him the city’s fortresses, without asking anybody."
+      - "On a Sunday Piero comes to the palace with armed men. The government shuts the door on them. A bell rings, the square fills, and people shout “Popolo e Libertà!” His own men shout for the Medici, and few join in. In less than four hours he is out of the city, and his family’s friends are being robbed."
+      - "A friar at San Marco had long foretold that a sword would come over Italy. Many remember it today."
+    facts: [["Told by", "the diary of Luca Landucci, an apothecary"]]
+    doubt: "Italians counted the hours from sunset, and Landucci says “about 20”. That is about one in the afternoon in November. All hours in this story are worked out in that way or estimated."
+  - t: 1494-11-17T16:55
+    title: The king comes in
+    view: {center: [11.25545, 43.77260], height: 380, tilt: 55, heading: 15}
+    body:
+      - "Charles VIII enters by torchlight. Everyone shouts “Viva Francia!” Florence has hung out the arms of France and hopes that he will be its friend. Savonarola has gone to meet him, and told him that he is God’s tool to reform the Church, and must spare the city."
+      - "The army needs beds. Soldiers have gone ahead with chalk and marked the doors of the houses where they will sleep. Landucci has never seen so much joy, he writes, and it did not last."
+    facts: [["Told by", "Luca Landucci"]]
+    doubt: "The way from the gate to the square is not told. The atlas takes the king over the Ponte Vecchio."
+  - t: 1494-11-25T15:08
+    title: Trumpets and bells
+    view: {center: [11.25610, 43.77500], height: 300, tilt: 56, heading: -30}
+    body:
+      - "The French will not say how long they mean to stay. People hear that the city is to be sacked. They fill their houses with bread and stones, and shut up shop at every noise."
+      - "The king asks for more money than Florence can pay. “Then we will sound our trumpets”, he says. Piero Capponi tears the paper from the secretary’s hand and rips it up. “And we will ring our bells.” The treaty is signed within hours. Three days later the French are gone."
+    facts: [["What Florence pays", "120,000 florins"], ["Told by", "Pasquale Villari, from the Florentine historians, and Luca Landucci on the fear in the streets"]]
+    doubt: "Landucci does not know of the scene with the paper. The day is an estimate, just before the oath of 26 November. The words differ from book to book."
+  - t: 1494-12-14T09:00
+    title: A friar on government
+    view: {center: [11.25590, 43.77290], height: 420, tilt: 55, heading: 20}
+    body:
+      - "Who is to rule now? The great families each have their plan. Savonarola fills the cathedral, and on this Sunday he wants only men and the officials of the city. He tells them to share power widely, as Venice does. No one must set himself above the rest."
+      - "Before Christmas they vote for a Great Council, which chooses the officials and passes the laws. About 3,200 men have a seat, out of some 90,000 people. Women, labourers and most craftsmen have none. It is still far more than before."
+      - "He has the poor in mind too. “Sell all superfluous things, and bestow the money on the poor”, he preaches. And he wants men who love men punished without mercy. The law that is passed ends with burning."
+    facts: [["Members at a time", "about 1,000, in turns of six months"], ["Told by", "Luca Landucci, and Villari from the city’s records"]]
+    doubt: "How much of the new government was Savonarola’s idea is debated. He could hold no office, as a friar and a man from Ferrara."
+  - t: 1496-02-16T14:52
+    title: Six thousand boys
+    view: {center: [11.25930, 43.77690], height: 480, tilt: 55, heading: 20}
+    city_year: 1496
+    body:
+      - "At Carnival the boys of Florence used to block the streets for money and fight with stones. People were killed every year, and no law had stopped it. This year they walk through the city with olive branches, and collect for the poor. The youngest are five or six."
+      - "“Here come the boys of the friar!” is a cry that empties the gambling tables. They stop women whose dress they think too fine, and one day they pull the veil from a girl in the street. Her family is furious. Landucci is moved to tears by the procession. Some of his own sons are in it."
+      - "The friar’s friends found a public loan bank for the poor in the same months. Its law calls the Jews who lent money until now foes of God, and gives them a year to leave."
+    facts: [["Boys", "6,000 or more, says Landucci"], ["Age", "5 or 6 to 16"], ["Told by", "Luca Landucci. The law of the bank is in Villari"]]
+    doubt: "What the boys thought of it nobody wrote down. The route is told, by Landucci. In 1498 the council let Jews lend money again."
+  - t: 1497-02-07T16:25
+    title: The bonfire of the vanities
+    view: {center: [11.25550, 43.76968], height: 230, tilt: 57, heading: 150}
+    body:
+      - "On the last day of Carnival a pyramid of wood stands on the square, as high as a house of five floors. On its seven steps lie masks and false hair, mirrors and perfume, dice, lutes, books and pictures. The boys have asked for them from door to door. A figure of King Carnival sits on top."
+      - "The boys sing, the trumpets sound and it is lit. Some say that it would have been better to sell it all and feed the hungry."
+    facts: [["The pyramid", "about 18 m high and 73 m round, says Villari from an early Life of the friar"], ["Told by", "that Life, called Burlamacchi’s, and Girolamo Benivieni, who was there"]]
+    doubt: "Did great paintings burn? Benivieni, a friend of the friar, saw beautiful works that he thought worth several thousand ducats. A Venetian is said to have offered 20,000 crowns for the pile. No known masterpiece can be shown to have been in it. Vasari, fifty years later, says that Fra Bartolommeo burned his own drawings of nudes. That Botticelli did the same is a later guess."
+  - t: 1497-04-18T09:36
+    title: Bread
+    view: {center: [11.25590, 43.76900], height: 300, tilt: 56, heading: 0}
+    body:
+      - "Grain is dear, and Florence is at war with Pisa, the port that used to be its own. In March Landucci sees men, women and children fall down in the streets from hunger. Women faint in the crush at the grain market, and two die there."
+      - "In April some poor women go to the door of the palace and beg for bread. Shopkeepers hear shouting and pull down their shutters. The next day grain is a little cheaper."
+    facts: [["Told by", "Luca Landucci, who sold a little grain himself and called himself ungrateful"]]
+    doubt: "The names of the women are not told. Neither is what the officials said to them."
+  - t: 1497-05-04T08:40
+    title: Filth in the pulpit
+    view: {center: [11.25590, 43.77290], height: 380, tilt: 55, heading: -15}
+    body:
+      - "The city is split. Those who weep at the friar’s sermons are mocked as Piagnoni, the weepers. Young men of rich families, the Compagnacci, want their feasts back. On Ascension Day he finds the pulpit smeared with filth. In the middle of the sermon there is a crash, and swords are drawn."
+      - "In Rome Pope Alexander VI has more serious reasons. Florence will not join his league against France, and Savonarola preaches against the sins of Rome and will not come when he is called. On 18 June the pope’s ban is read by candlelight in the churches of Florence. Nobody may hear the friar or speak with him."
+    facts: [["The ban", "signed on 13 May 1497, read on 18 June"], ["Told by", "Luca Landucci and Villari"]]
+    doubt: "Savonarola held that the ban was void, since it rested on lies. The Church did not agree."
+  - t: 1497-08-22T04:31
+    title: Five heads
+    view: {center: [11.25320, 43.77120], height: 380, tilt: 54, heading: -30}
+    body:
+      - "Plague and fever fill the hospitals this summer. Then a plot to bring back Piero de’ Medici comes to light. Five men are condemned. One is Bernardo del Nero, over seventy, who had been head of the government in spring. One is Lorenzo Tornabuoni, young and well liked."
+      - "They ask to appeal to the Great Council. A right of appeal is what Savonarola himself had preached for, though before a smaller council. Francesco Valori, who leads the friar’s party, shouts it down, and they are beheaded in the night. The friar says nothing. Machiavelli will reproach him for not keeping to a law of his own."
+    facts: [["Told by", "Luca Landucci, Guicciardini, and Machiavelli’s Discourses"]]
+    doubt: "Savonarola said at his trial that he had left the case to others, and had only put in a cool word for Tornabuoni. Landucci’s editor puts the deaths in the night of 21 August."
+  - t: 1498-02-27T16:55
+    title: The second bonfire
+    view: {center: [11.25550, 43.76968], height: 260, tilt: 56, heading: 175}
+    body:
+      - "On Christmas Day he said mass in spite of the ban, and since February he preaches again. Landucci stays away. He believes in the friar, but he does not dare to disobey the pope."
+      - "At Carnival a second pile burns on the square, with a figure of Lucifer on top. This time the Compagnacci knock the crosses out of people’s hands and throw stones at them, and dead cats on the pile. In the evening friars and citizens dance in rings before San Marco."
+    facts: [["Told by", "Luca Landucci, and Villari from the early Lives"]]
+    doubt: "A hostile envoy lists mirrors, false hair, lutes and playing cards in the pile. Friends of the friar say that it was worth more than the first."
+  - t: 1498-03-02T09:00
+    title: A listener named Machiavelli
+    view: {center: [11.25900, 43.77790], height: 300, tilt: 55, heading: 20}
+    body:
+      - "The new government is against the friar, and he preaches at San Marco now. In the church sits Niccolò Machiavelli, 28 years old. Florence’s envoy in Rome wants to know what is being said."
+      - "The friar calls his followers good and his enemies wicked, Machiavelli reports. One day he warns of a tyrant in Florence. As soon as he feels safer at home, he turns on the pope. “Thus, in my judgment, he acts in accordance with the times and colors his lies accordingly.”"
+    facts: [["The letter", "9 March 1498, to Ricciardo Becchi"], ["Told by", "Machiavelli, as quoted by modern scholars"]]
+    doubt: "Nearly twenty years later Machiavelli wrote that one should speak of such a man with reverence. In The Prince he made him the example of a prophet without weapons."
+  - t: 1498-03-18T09:30
+    title: The last sermon
+    view: {center: [11.25900, 43.77790], height: 250, tilt: 57, heading: -10}
+    body:
+      - "The pope threatens to shut every church in Florence and to seize the goods of its merchants abroad. The government asks Savonarola to stop."
+      - "He tells his listeners that he has often left the pulpit and sworn to be silent. “The message of the Lord hath been as a consuming fire within my bones”, he says. God uses a tool and throws it away when he is done with it. Then he says goodbye."
+    facts: [["Told by", "his own printed sermon, in Linda Villari’s translation"]]
+    doubt: "His sermons were written down by listeners, and above all by a notary, Lorenzo Violi, as he spoke."
+  - t: 1498-04-07T14:50
+    title: The fire that was not lit
+    view: {center: [11.25552, 43.76962], height: 260, tilt: 56, heading: 170}
+    body:
+      - "A Franciscan has dared him to walk through fire and so prove that God is with him. Savonarola does not want to. His friend Domenico accepts for him, and then the whole city wants to see it. A platform thirty metres long is stacked with wood and oil, with a narrow path between."
+      - "The two orders stand in the loggia and argue. May Domenico keep his robes on, which may be bewitched? May he take a crucifix with him, or the Host? The hours go by. A thunderstorm soaks everybody. In the evening the government sends them all home."
+      - "The people have had no miracle. They blame the friar who had promised one."
+    facts: [["The platform", "50 by 10 braccia, or about 29 by 6 m"], ["Told by", "Luca Landucci, who stood in the rain, and Guicciardini"]]
+    doubt: "Each side said that the other had been afraid. Some thought that the government never meant to light it. The king of France died on the same day."
+  - t: 1498-04-08T17:10
+    title: Palm Sunday
+    view: {center: [11.25830, 43.77450], height: 1000, tilt: 52, heading: 15}
+    body:
+      - "The next day a brawl breaks out in the cathedral before the sermon, and a crowd runs to San Marco with stones. On the way they kill a man who walks along singing psalms, and a spectacle maker who comes out in the street to calm them."
+      - "Landucci gets out through the cloister. Another crowd goes to the house of Francesco Valori. His wife is shot at the window. He is killed in the street by kinsmen of the men who were beheaded in August."
+      - "Some friars fight with swords and burning torches. Savonarola wants no blood shed for him. At one in the morning the doors are on fire, and an hour later he gives himself up."
+    facts: [["Dead", "15 to 20, says Landucci"], ["Hurt", "about 100"], ["Told by", "Luca Landucci, Guicciardini and Villari"]]
+    doubt: "Guicciardini says that Valori’s wife died before her husband, Villari that she died after him."
+  - t: 1498-04-19T09:30
+    title: The confession
+    view: {center: [11.25650, 43.76925], height: 300, tilt: 55, heading: 30}
+    body:
+      - "The judges are his enemies. Savonarola is hung by his arms from a rope and dropped, again and again. Ten days after he was taken, a confession is read out in the hall of the Great Council. He is no prophet, it says. He made it up for the sake of glory."
+      - "Landucci sits there and is struck dumb. “My heart was grieved to see such an edifice fall to the ground on account of having been founded on a lie.” He had hoped for a new Jerusalem. The friars of San Marco write to the pope that they too have been deceived."
+    facts: [["The notary", "Ser Ceccone, paid to write it"], ["Told by", "Luca Landucci, and Villari from the records of the trial"]]
+    doubt: "Was it forged? His followers said that Ceccone had changed the text for money and later admitted it, and Villari believed them. Guicciardini says that Savonarola was asked before witnesses if it was true, and said yes. Most historians think that he said some of it under torture, and that other parts were bent or added."
+  - t: 1498-05-23T09:50
+    title: 23 May 1498
+    view: {center: [11.25560, 43.76958], height: 220, tilt: 57, heading: 150}
+    body:
+      - "The pope has sent two judges. When they question him, Savonarola takes his confession back. “I have denied Him from dread of torture.” They torture him again, and he gives way. One citizen asks that such a learned man be kept in prison to write. A dead enemy fights no more, he is told."
+      - "In the morning the three friars stand before the palace barefoot, in their woollen tunics. The bishop says that he parts Savonarola from the Church on earth and the Church in heaven. “Not from that in heaven”, answers the friar. “That is beyond you.” They are hanged one after the other, and then burned. He is 45."
+      - "Everybody has waited for a sign. None comes. Carts take the ashes to the Ponte Vecchio, and they are thrown into the river."
+    facts: [["Hanged and burned", "Silvestro Maruffi, Domenico da Pescia and Girolamo Savonarola"], ["Told by", "Luca Landucci, and Villari from the early Lives"]]
+    doubt: "The words of the bishop and the answer come from friends of the friar, and they vary. Landucci tells only that he died without speaking to the people."
+  - t: 1498-05-26T08:00
+    title: Women on the square
+    view: {center: [11.25552, 43.76968], height: 200, tilt: 57, heading: 160}
+    body:
+      - "Three days later some women kneel on the spot. The pope’s judge orders everyone to hand in the friar’s writings, on pain of excommunication. Many keep them. For many years somebody will lay flowers here in the night of 23 May."
+      - "The Great Council lasts until Spanish soldiers bring the Medici back in 1512. Luther will praise Savonarola as a martyr, and some Catholics still ask Rome to make him a saint. Others see in him a man who ruled by fear and set children to spy on their neighbours."
+      - "Guicciardini, fifteen when he saw it, could not make up his mind. If Savonarola was good, he wrote, we have seen a great prophet in our time. If he was bad, we have seen a very great man, for he fooled a whole city for years and was never caught in a lie."
+    facts: [["Told by", "Luca Landucci and Francesco Guicciardini"]]
+    doubt: "Whether he believed in his own visions is still an open question. His last writings, on two psalms, were done in the cell. In them he asks God for mercy."
+
+notes:
+  - "Luca Landucci was there for much of this and wrote it down as it happened. He believed in Savonarola, and then was not sure. Guicciardini wrote about ten years later. The early Lives were written by followers, and Pasquale Villari, who used them and the archives in the 19th century, admired the friar."
+  - "The numbers of people are those that the sources give. Crowds in the thousands may be too high."
+  - "The route of the boys in 1496 is told by Landucci. All other ways are estimates."
+  - "The platforms, the pyramid and the gallows on the square are not built in the 3D city. The hall of the Great Council stood where the wings behind the palace are drawn, at the size that the dukes gave them after 1540. Inside the cathedral and San Marco nobody can be seen, so the map writes (indoors) behind their names."
+  - "The dates are those of the Julian calendar, with the year from 1 January. Florence began its year on 25 March, so its own papers put February 1498 in 1497."
+sources:
+  - {title: "Luca Landucci, A Florentine Diary from 1450 to 1516, translated by Alice de Rosen Jervis, 1927", url: "https://archive.org/details/florentinediaryf00landuoft"}
+  - {title: "Pasquale Villari, Life and Times of Girolamo Savonarola, translated by Linda Villari", url: "https://archive.org/details/lifetimesofgirol00vill"}
+  - {title: "Francesco Guicciardini, Storie fiorentine dal 1378 al 1509, chapters 11 to 16", url: "https://it.wikisource.org/wiki/Storie_fiorentine_dal_1378_al_1509"}
+  - {title: "Alison McQueen, Politics in Apocalyptic Times: Machiavelli’s Savonarolan Moment", url: "https://static1.squarespace.com/static/56cbca73e707ebc39cef7c52/t/56cceba260b5e924dc8cb17e/1456270243330/McQueen-MachiavelliSavonarolanMoment.pdf"}
+  - {title: "Ian Chadwick, Machiavelli and Savonarola, with parts of the letter of 9 March 1498", url: "https://ianchadwick.com/machiavelli/machiavelli-and-savonarola/"}
+  - {title: "Girolamo Savonarola, Wikipedia", url: "https://en.wikipedia.org/wiki/Girolamo_Savonarola"}
+  - {title: "Bonfire of the vanities, Wikipedia", url: "https://en.wikipedia.org/wiki/Bonfire_of_the_vanities"}

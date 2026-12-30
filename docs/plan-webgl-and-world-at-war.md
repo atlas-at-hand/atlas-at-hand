@@ -1899,6 +1899,19 @@ The town between the Rhône and the Saône from traders with Marseille about 550
 - **Speed** on the build machine while the map turns over the middle, in a large sharp window: 60 frames a second in 150 (4.8 ms and 3.8 million triangles) and today (4.7 ms, 4.8 million), and 38 to 48 in moments when other builds used the same graphics card, which also slowed Paris. It has not been measured on a real phone.
 - **Size:** 16 MB on disk for all dates, with 224,000 houses and 187,000 trees in 256 tiles. Deriving took 456 to 534 seconds with many other builds beside it, more than the five minutes aimed at.
 
+<<<<<<< HEAD
+## The city of Abydos (2026-12-30)
+
+The cemetery of the first kings of Egypt and the city of Osiris, from the first graves about 4000 BCE to Arabah el-Madfuna today in 33 stages: the ruler with labels in his tomb, beer for a royal feast, those who are buried beside the king, boats in the sand, Khasekhemwy, the crime of Thinis, the way of Osiris, the chapels of the pilgrims, the tomb under the hill, life in Wah-Sut, Senebkay, the last royal pyramid, Seti's temple, the Osireion, the workers' notes, the Mother of Pots, the great brick wall, Strabo, the oracle of Bes, the monks, the buried village, Mariette, Petrie, Calverley and Broome, Omm Sety, the boats, the water under the temples.
+
+- **What is known:** 62 landmarks. The temples of Seti I and Ramesses II, the Shunet el-Zebib, the wall of Kom es-Sultan and the pyramid of Ahmose stand where OpenStreetMap or satellite pictures have them. Sizes and numbers of graves come from the articles that each entry links. The plans of the excavators have no open licence, so none was copied, and the royal tombs were placed one by one, by eye.
+- **What is debated:** how many of the people around the kings of the First Dynasty were killed for the burial, whether Senusret III lies here, and whether there was an Abydos Dynasty. The texts say so. Those who hold the Osireion to be far older than Seti I are named, with the finds that date it to him. The "helicopter" is told as two titles cut over each other.
+- **What is estimated:** the town of Osiris, which lies under the village: its edges, its houses in each century and its streets. So are the canal from the Nile, the form of the temple of Osiris in each age, most heights, the brewery's place, and every population figure before our time.
+- **The Nile:** drawn in its bed of today at all dates, because its older beds are not known here.
+- **The ground:** today's at all dates, but for the pit of the Osireion, which opens in 1913. The desert keeps the model as it is and the valley is smoothed, as at Amarna.
+- **Known flaws:** one mark in a cemetery stands for many graves. The desert fields of today are outlines drawn by eye, and all begin at one time.
+- **Shared code:** `abydene` is a new kind of landmark. Memphis' houses and Amarna's sloping graves take parameters now, and both cities stay as they were.
+=======
 ## The city of Philadelphia (2026-12-30)
 
 The city that William Penn planned between the Delaware and the Schuylkill, with Camden, Germantown, Manayunk and Frankford, from the towns of the Lenape in 1500 to today in 31 stages. They show Penn's plan and how slowly it filled from the Delaware side, the port, the years 1776 and 1787, the yellow fever, the mills and rail yards, the Centennial, City Hall, and Center City today. They also tell of Mother Bethel and the free Black community, the nine people whom the Washingtons enslaved in the President's House, the riots of 1844 and 1964, and the bombing on Osage Avenue in 1985.
@@ -1912,6 +1925,7 @@ The city that William Penn planned between the Delaware and the Schuylkill, with
 - **Shared code:** `rowhouse` is a new style of house, at the end of both lists. `washington/waters.py` can take other rivers, `washington/fabric.py` another rule for paved ground, and `new_york/ground_3dep.py` another source. `Woods` in `city/trees.py` can place its stands loosely, and `aside` in `mexico_city/work.py` runs a step beside the others. Other cities stay as they were.
 - **Speed** on the build machine while the map turns over the middle of the city today: 60 frames a second in a window of 1400 by 900 (2.3 ms and 3.1 million triangles) and in the size of a phone (2 ms and 2.9 million). It has not been measured on a real phone.
 - **Size:** 20 MB on disk for all dates. Deriving takes 6 to 6.5 minutes with 8 workers while other cities build beside it, which is more than the 5 that the skill asks for. A third of that goes to today's 508,000 outlines, from their years to their joined rows.
+>>>>>>> origin/main
 
 ## The city of Riga (2026-12-30)
 
@@ -1925,6 +1939,31 @@ The town on the Daugava from the Liv and Curonian villages on the Rīdzene to to
 - **Shared code:** `filled_in` in `derivations/city/terrain.py` is the second half of `without_embankments` under its own name, and the waters of St Petersburg take the number of `corners` on a round bank. Both do the same as before for the other cities.
 - **Speed** on the Linux workstation with many builds running beside it, while the map turns over the old town: 60 frames a second in a window of 1,600 by 1,000 at double sharpness in 1700 and 2024 (5 to 6 ms and 6.5 to 6.8 million triangles), and 41 to 59 in several runs at a phone's size (6 to 11 ms and 4.6 to 5.2 million). It has not been measured on a real phone.
 - **Size:** 16 MB on disk for all dates. Deriving took 7 minutes on the same machine at full load, more than the five minutes aimed at. The waters of 21 ages and the houses along the streets take most of it.
+
+## The city of Oxford (2026-12-30)
+
+Oxford on its gravel between the Thames and the Cherwell, from the ford of about 700 to today in 31 stages: the minster of St Frideswide, the burh with its streets of about 900, St Brice's Day in 1002, the castle, the siege of 1142, the Jewish quarter, the schools and halls, the first colleges, the friaries and Osney Abbey, the Black Death, St Scholastica's Day in 1355, New College, the end of the abbeys, the three bishops who burned, Charles I's capital, the Sheldonian and the Radcliffe Camera, the canal, the railway, Jericho and North Oxford, the degrees for women of 1920, the car works, the walls of Cutteslowe, the clearing of St Ebbe's and the city of today.
+
+- **What is known:** 176 landmarks, of which 140 stand, 11 are known from excavations and 25 are inferred. Today's 58,000 houses, streets and rivers follow OpenStreetMap, and the heights of the ground and the roofs England's laser survey at 2 metres. Listed colleges and churches have the years of their own parts, so that no spire stands before it was built. The story follows the Victoria County History.
+- **What is estimated:** every ordinary house before about 1900 and the years of most later ones, how full each quarter was, how many plots the plague emptied, the plans of the friaries, of Osney and Rewley and of the king's palace, the line of the Civil War's earthworks, the lawns' years, the arms of the rivers before today's maps, and the heights of two spires.
+- **Debated, and said so in the texts:** where the ford lay, when St George's Tower was built, and whether the bones found at St John's are those of the Danes killed in 1002.
+- **The rivers:** arms narrower than 12 metres are strips (`stream`), because the map's water has cells of 13 metres. The ground without the castle's mound shows until 1071.
+- **Shared code:** two new kinds of landmark, `quad` for colleges, halls and churches and `camera` for the Radcliffe Camera, the house style `cotswold`, the surfaces `grass` and `stream` for ways, `deck: road` for bridges and `roof: slate` for sheds. Other cities stay as they were. `importers/ea_lidar.py` can fetch the ground of any English city.
+- **Known flaws:** all gravel pits fill with water in 1970, though they were dug over decades. The first station of 1844 at Grandpont has no line. Medieval houses stand apart from each other more than they did.
+- **Speed** on the build machine with many builds running beside it, while the map turns over the city: 60 frames a second in 1300 and today, in a window of 1,600 by 1,000 at double sharpness (3 ms a frame and 2 to 2.7 million triangles) and in one the size of a phone (2 ms and 2 million). It has not been measured on a real phone.
+- **Size:** 12 MB on disk for all dates. Deriving takes 4 to 6 minutes on the same busy machine.
+
+## The city of Marseille (2026-12-30)
+
+The harbour town from the Greeks of about 600 BCE to today in 31 stages: the wall around three hills, Pytheas, the siege of 49 BCE, the Roman quays, the harbour that filled with mud, bishops and monks, the plague of 588, the sack of 739, Saint-Victor, the lower and the upper town, the plague of 1347, the sack of 1423, the forts of Francis I and Louis XIV, the larger city of 1666, the galleys, the plague of 1720, the Revolution, La Joliette, Rue Impériale, the transporter bridge, the round-ups of January 1943 and the blowing up of the old quarter, the bombs and the liberation of 1944, the Unité d'habitation, 1962, the ancient harbour at the Bourse, and 2013 with Rue d'Aubagne.
+
+- **What is known:** 127 landmarks, most of what stands on its outline in OpenStreetMap. Today's houses are IGN's BD TOPO with their heights, and the ground is RGE ALTI. The ancient shore runs through the digs at Place Jules-Verne, Place Villeneuve-Bargemon and the Bourse.
+- **What is debated or not known, and said so in the texts:** where the temples of Artemis and Apollo stood, on which day Massilia gave up in 49 BCE, how many died in 1720 and on 27 May 1944, and how many people lived here at most dates before 1700.
+- **What is estimated:** the shore between the digs, the walls away from them, the coast north of the town before 1844 and the plan of the arsenal, both drawn without an old map, every house before today's, how full each quarter was, how many houses the sack of 1423 and the bombs of 1944 took, and the heights of what is gone.
+- **Known flaws:** the harbour has five ancient states and jumps from one to the next. The ground is today's at all times, though the old town was lower and the hill of the Carmes was cut through in 1862. The islands of If and Frioul have only their castle, forts, hospital and the houses of today.
+- **Shared code:** one new kind of landmark, `marseillais`, at the end of the lists, with eight forms.
+- **Size:** 10 MB on disk for all dates. Deriving took 7 to 9 minutes with many other builds beside it, more than the five minutes aimed at.
+- **Speed** on the build machine while the map turns over the old harbour: 60 frames a second today in a window of 1400 by 900 (3.2 ms and 2.1 million triangles) and in the size of a phone (2.7 ms), and in 1700 (3.3 ms). It has not been measured on a real phone.
 
 ## Not decided here
 

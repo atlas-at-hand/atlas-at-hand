@@ -751,6 +751,21 @@ export const CITIES = [
     id: 'riga', lat: 56.955, lon: 24.11, reach: 13_000,
     home: { lat: 56.9490, lon: 24.1070, height: 3_000, tilt: 58, heading: 60 },
   },
+  {
+    // From over the southern meadows, across Christ Church and the towers of the old town to North Oxford.
+    id: 'oxford', lat: 51.756, lon: -1.268, reach: 13_000,
+    home: { lat: 51.7529, lon: -1.2560, height: 950, tilt: 62, heading: 345 },
+  },
+  {
+    // From the fields over the temple of Seti I, with that of Ramesses II, the enclosures and the desert way to the royal tombs behind it.
+    id: 'abydos', lat: 26.205, lon: 31.945, reach: 13_000,
+    home: { lat: 26.1862, lon: 31.9165, height: 1_500, tilt: 60, heading: 235 },
+  },
+  {
+    // From over the mouth of the Vieux-Port, between its two forts, up the harbour to the Canebière, with the hill of the Garde on the right.
+    id: 'marseille', lat: 43.295, lon: 5.376, reach: 13_000,
+    home: { lat: 43.2952, lon: 5.3700, height: 1_700, tilt: 62, heading: 95 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

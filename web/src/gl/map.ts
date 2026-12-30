@@ -9,7 +9,7 @@ import { holdCity, LIGHT, PHONE } from './phone';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
 import { RoadLayer, type RoadScene } from './roadLayer';
-import { nearest, ShoreImages, type ShoreScene } from './shoreImages';
+import { degreesAway, nearest, ShoreImages, type ShoreScene } from './shoreImages';
 import { touches } from '../roads/roads';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
@@ -90,7 +90,7 @@ const KEYS: Record<string, [number, number]> = {
 };
 const BACKGROUND = [11 / 255, 15 / 255, 20 / 255] as const;
 
-/** The height in metres above which a region is too small to see its shores. */
+/** The height in metres above which the shores of a region look like those of the terrain. Seas far from the ocean show from any height. */
 const SHORES_BELOW = 12_000_000;
 /** Below this height in metres, shores load in full, and only once their region comes into view. From higher up most of a side of the
  *  Earth shows, and images of half the size do. */
@@ -270,10 +270,13 @@ export class GlobeMap {
   /** Load the shores of the regions in view, once the camera is close enough, and show each when it is there. */
   private approachShores(gpu: Gpu): void {
     const { camera } = this.view;
-    if (camera.height > SHORES_BELOW) return gpu.shores.want([], this.shores, true);
     const far = camera.height >= SHORES_SOUGHT_BELOW;
-    const near = nearest(this.shores, camera);
-    gpu.shores.want(far ? near : near.filter(({ box }) => touches(box, camera, sightKm(this.view))), this.shores, far);
+    const near = nearest(this.shores, camera).filter(({ box, inland }) => {
+      if (!far) return touches(box, camera, sightKm(this.view));
+      // A globe hides its other side.
+      return camera.height <= SHORES_BELOW || (inland && (this.view.projection === 'flat' || degreesAway(box, camera) < 90));
+    });
+    gpu.shores.want(near, this.shores, far);
   }
 
   /** Show a city close up, or none. */

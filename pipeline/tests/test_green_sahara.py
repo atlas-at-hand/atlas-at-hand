@@ -120,7 +120,7 @@ def test_a_date_is_a_blend_of_the_model_and_the_evidence():
     area[100, 300] = 1
     drier = np.ones(3) / np.sqrt(3)
     sahara = green_sahara.GreenSahara(np.full((*shape, 3), 60.0), weight, np.full(shape, 19), weight, area,
-                                       {12: 0.4, 6: 1.0, 4: 0.5, 0: 0.0}, np.full(shape, 325.0), np.arange(720) == np.full(shape, 500), drier, np.zeros(shape))
+                                       {12: 0.4, 6: 1.0, 4: 0.5, 0: 0.0}, drier, np.zeros(shape))
     model, today = np.full((*shape, 3), 8.0), np.full((*shape, 3), 180.0)
     assert sahara.change(6, model, today, today)[100, 400, 0] == -120
     assert sahara.change(4, model, today, today)[100, 400, 0] == -56
@@ -139,36 +139,10 @@ def test_a_date_is_a_blend_of_the_model_and_the_evidence():
     olive = np.zeros((*shape, 3))
     olive[100, 300] = drier * 40 + np.array([1.0, -1.0, 0]) * 10
     assert np.abs(sahara.change(6, olive, today, today)[100, 300]).max() < 2.5
-    assert sahara.lake(8).any() and not sahara.lake(5).any() and not sahara.lake(12).any()
-    # A click names the same: grassland at (100, 400), the lake in column 500, and the model's class elsewhere.
+    # A click names the same: grassland at (100, 400), and the model's class elsewhere.
     biome = np.full(shape, 7)
-    assert [sahara.classes(6, biome)[100, column] for column in (400, 500, 600)] == [19, green_sahara.LAKE, 7]
-    assert [sahara.classes(12, biome)[100, column] for column in (400, 500, 600)] == [7, 7, 7]
-
-
-def test_lake_chad_fills_only_its_own_basin():
-    heights = np.full((1440, 2880), 500, np.int16)
-    # The basin, with an unconnected hollow next to it. Four rows per half degree.
-    heights[560:620, 1560:1600] = 200
-    heights[560:620, 1610:1620] = 200
-    level, mostly = green_sahara.chad_level(heights)
-    wet = np.argwhere(level > 0)
-    assert level.max() == green_sahara.CHAD_SHORE
-    assert wet.min(axis=0).tolist() == [139, 389] and wet.max(axis=0).tolist() == [155, 400]
-    assert np.argwhere(mostly).min(axis=0).tolist() == [140, 390] and mostly.sum() == 150
-    with pytest.raises(ValueError, match="Lake Chad"):
-        green_sahara.chad_level(np.full((1440, 2880), 100, np.int16))
-
-
-def test_lake_chad_at_its_old_shore_has_the_published_area():
-    """Leblanc et al. (2006) found about 340,000 km² below the shore at 325 m."""
-    path = half_minute_path(data_dir(), "surface")
-    if not path.exists():
-        pytest.skip("the terrain is not there")
-    _, mostly = green_sahara.chad_level(np.load(path, mmap_mode="r"))
-    rows, _ = np.nonzero(mostly)
-    area = sum((111.32 / 2) ** 2 * np.cos(np.radians(90 - (row + 0.5) / 2)) for row in rows)
-    assert area == pytest.approx(340_000, rel=0.1)
+    assert [sahara.classes(6, biome)[100, column] for column in (400, 600)] == [19, 7]
+    assert [sahara.classes(12, biome)[100, column] for column in (400, 600)] == [7, 7]
 
 
 def test_a_lake_is_stored_beside_the_change_in_colour():

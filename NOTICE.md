@@ -190,6 +190,11 @@ points read off Figure 1 of C. Zoccarato, P. S. J. Minderhoud and P. Teatini
 old bay are outlines made by a script from the GEBCO_2026 Grid. The shores of the
 Chao Phraya plain are the project's own lines, after points read by eye off maps
 of T. Hutangkura (2014), of which no line is traced.
+The lakes of the Basin of Mexico in 1803 are taken by a script from Figure 2 of the
+paper doi:10.3389/fenvs.2023.1217343 in Frontiers in Environmental Science 11 (2023),
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), which redraws Humboldt's map,
+and are changed: smoothed and joined to the shores of the atlas's Mexico City. Its other old
+shores, and all of Lake Chad's, are contours of the GEBCO_2026 Grid, changed.
 The shores of Ionia and the bay of Troy are the project's own lines. Single places
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the
@@ -201,8 +206,15 @@ and off those of D. Smith and others (2010), of which no line is traced. The edg
 of the low ground there was made by a script from OS Terrain 50, contains OS data ©
 Crown copyright and database right 2026, licensed under the Open Government Licence
 v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
-changed. Today's coast, lakes and rivers in all these regions are
-from © OpenStreetMap contributors and stay under the ODbL 1.0
+changed. The shores of the Aral Sea, Lake Sarykamysh and the Caspian Sea are contour
+lines of the GEBCO_2026 Grid, made by a script and changed. The levels of the
+Caspian follow the lists in Naderi Beni and others (2013),
+doi:10.5194/cp-9-1645-2013, CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/), and in Gelfan and others (2024),
+doi:10.5194/hess-28-241-2024, CC BY 4.0. The outline of the eastern Aral basin in
+2004 follows points read by eye off NASA's Blue Marble. The rivers there are Natural
+Earth's, in the public domain. Today's coast, lakes and rivers in all these regions
+are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The shores of the Pearl River delta of 5000, 3000, 1000 and 250 BCE and of 1350
@@ -214,6 +226,19 @@ simplified, smoothed, without narrow channels, and with other land at Zhuhai and
 Macau. Those of 800 to 1949 begin from the same lines. The shores of the Thermaic
 Gulf (`shores/thermaic-gulf/`) are drawn by hand after texts, and no map was
 traced for them. Today's coast and rivers in both are from © OpenStreetMap
+contributors and stay under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/).
+
+The shores around Lake Mälaren (`shores/malaren/`), those of the High Coast, Umeå
+and the Kvarken (`shores/kvarken/`) and those at Oulu (`shores/oulu/`) are made by a
+script. In Sweden they come from the shore displacement model
+(Strandförskjutningsmodell) 1.0 of the Geological Survey of Sweden (SGU), CC0, and in
+Finland from the Elevation model 10 m of the National Land Survey of Finland as
+delivered in 2019, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Both are
+changed: turned into the height at which each place left the sea, set on the atlas's
+grid and cut at the level of each year, without narrow channels and small islets. The
+levels follow the formulas of T. Påsse and J. Daniels (2015), SGU Rapporter och
+meddelanden 137. Today's coast, lakes and rivers there are from © OpenStreetMap
 contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
@@ -1356,6 +1381,17 @@ at Constantinople, with the same terms, changed. The texts, landmarks and
 outlines in `content/amarna/` are the atlas's own. They draw on the pages of the
 Amarna Project, of which no plan or picture was copied.
 
+The houses, streets, waters, walls and trees of Abydos in Upper Egypt and the
+valley beside it (`abydos/` in a release) are derived from OpenStreetMap and from
+the buildings of the Overture Maps Foundation, which joins data of OpenStreetMap,
+Google and Microsoft. Both are under the Open Database License, and so are these.
+The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms, changed. The texts, landmarks and
+outlines in `content/abydos/` are the atlas's own. They draw on the pages of the
+excavators and of the Penn Museum, of which no plan or picture was copied.
+
 The houses, roads, river and trees of Caral and the Supe valley (`caral/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap, Google and Microsoft. Both
@@ -1878,3 +1914,27 @@ Daugava of 1939 in `content/riga/water.json` is traced from the plan "Rīgas pl�
 par 1939. gadu" by Miksteips on Wikimedia Commons (CC BY-SA 4.0) and changed, and
 that file is under the same licence. The texts, landmarks and other outlines in
 `content/riga/` are the atlas's own.
+
+The houses, streets, waters, bridges and trees of Oxford (`oxford/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground and of today's roofs come from the LIDAR Composite of
+the Environment Agency: © Environment Agency copyright and/or database right 2022.
+All rights reserved. It is used under the Open Government Licence v3.0
+(https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
+changed. The years of many of today's houses come from GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/oxford/` are the atlas's own, under CC BY-SA
+4.0. They follow the descriptions of the Victoria County History of Oxfordshire,
+whose maps are not copied.
+
+The houses, streets, coast, walls and trees of Marseille (`marseille/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. Today's houses with their heights and years come from BD TOPO,
+and the heights of the ground from RGE ALTI, both by IGN, the French national
+institute of geographic and forest information, as served in December 2026,
+under the Licence Ouverte 2.0
+(https://www.etalab.gouv.fr/licence-ouverte-open-licence/), changed. The years of
+some houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/marseille/` are the atlas's own, written from the articles of the French
+and the English Wikipedia (CC BY-SA 4.0) that each landmark names.

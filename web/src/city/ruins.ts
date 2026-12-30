@@ -49,8 +49,9 @@ const BREAKS: Partial<Record<Look, ReadonlySet<Shape['kind']>>> = {
     'romanik', 'torburg', 'ratsturm', 'forum', 'kerk',
     'ravennate', 'sacello', 'cilindro',
     'riga',
+    'quad',
   ]),
-  floor: new Set(['amphitheatre', 'baths', 'block', 'church', 'conecourt', 'karaindash', 'monument', 'stoa', 'temple', 'tripartite', 'ravennate', 'sacello', 'ottagono', 'lombarda']),
+  floor: new Set(['amphitheatre', 'baths', 'block', 'church', 'conecourt', 'karaindash', 'monument', 'stoa', 'temple', 'tripartite', 'ravennate', 'sacello', 'ottagono', 'lombarda', 'quad']),
 };
 
 /** Whether a phase is drawn as what is left of its shape. */

@@ -25,7 +25,7 @@ export async function readLayer(release: string, entry: ActiveLayer, lat: number
     const bases = (product.values?.base ?? []).map((path) => dataUrl(release, path));
     if (!product.values?.change) {
       const [value, base] = await Promise.all([sampleAt(url, lat, lon), firstValue(bases, lat, lon)]);
-      return { entry, value: value === null || !shore || shore.counts <= 0.5 ? value : besides(entry.layer, value, shore.distance > 0), base, failed: false };
+      return { entry, value: value === null || !shore || shore.counts <= 0.5 ? value : besides(entry.layer, value, shore), base, failed: false };
     }
     const [change, base, surface] = await Promise.all([
       interpolateAt(url, lat, lon),
@@ -43,7 +43,10 @@ export async function readLayer(release: string, entry: ActiveLayer, lat: number
 }
 
 /** A class of a map without the shores of the date, put right by them: whether its place is land, though not whether it has ice. */
-function besides(layer: ActiveLayer['layer'], value: number, land: boolean): number {
+function besides(layer: ActiveLayer['layer'], value: number, { distance, inland }: Shore): number {
+  const land = distance > 0;
+  // The ice layer's class for water is the ocean, which a lake is not.
+  if (layer === 'ice' && inland) return value;
   if (layer === 'ice' || layer === 'coastline') return value > LAND ? value : land ? LAND : WATER;
   return layer === 'biome' && !land ? WATER : value;
 }

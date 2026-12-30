@@ -695,6 +695,16 @@ LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
 # swamp lies some 210 m up and the plaza about 240 m. The story begins with the first houses of about 550 BCE.
 CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0)
 
+# A little north-west of Carfax, so that the whole old town, the castle, Osney, Jericho, North Oxford and the meadows of both rivers lie on the
+# finer ground in the middle, and Cowley, Headington, Cutteslowe, Iffley, Wytham, Abingdon, Woodstock and Blenheim on the rest. The rivers'
+# meadows lie 55 to 58 m up, the gravel under the town 60 to 65, and the hills around reach 165. The story begins with the ford.
+OXFORD = City("oxford", 51.7560, -1.2680, first=700, base=60.0)
+
+# On the water of the Vieux-Port, so that the Greek town, Saint-Victor, the hill of the Garde, the Canebière and La Joliette lie on the
+# finer ground in the middle, and If, Frioul, L'Estaque, Mazargues, the Unité d'habitation and the first calanques on the rest. The
+# airport at Marignane and Aubagne lie beyond. The story begins with the Greeks, about 600 BCE.
+MARSEILLE = City("marseille", 43.2950, 5.3760, first=-599)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
@@ -728,6 +738,11 @@ SPARTA = City("sparta", 37.0660, 22.4300, first=-1999, low=50.0, base=200.0, ste
 # north, the airport in the west and Rumbula in the south-east lie on its ground. It begins with the villages of the
 # Livs by the Ridzene.
 RIGA = City("riga", 56.9550, 24.1100, first=900)
+
+# In the fields between the ruins and the Nile, so that el-Balyana on the river, Bardis and the villages of the valley lie on the ground together with the
+# whole of Abydos. The finer ground lies south-west of the middle, under the ruins from the town of Osiris to the cliffs behind the pyramid of Ahmose
+# and the royal tombs of Umm el-Qa'ab. The fields lie 66 m up, the low desert 70 to 120 and the plateau about 350. The story begins with the first graves about 4000 BCE.
+ABYDOS = City("abydos", 26.2050, 31.9450, first=-3999, base=70.0, fine=(-2500.0, -2450.0))
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 

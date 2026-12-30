@@ -2,7 +2,7 @@ id: battle-of-stiklestad-1030
 name: Battle of Stiklestad
 start: "1028"
 end: "1030-07-29"
-tier: C
+tier: B
 summary: The battle in which King Olaf Haraldsson, driven out of Norway in 1028 when Cnut the Great took the country, was killed on 29 July 1030 trying to win back his throne with an army raised in Sweden. He was defeated in the Verdal valley north of Trondheim by a peasant army led by Norwegian chieftains loyal to Cnut. Within a year Olaf was revered as a saint, and harsh Danish rule soon turned Norwegians against Cnut; Olaf’s son Magnus took the throne in 1035.
 countries: ["no", dk]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Olaf Haraldsson
     polities: [norway]
     ink: red
+    moves: "Olaf’s moves"
+    success: "Olaf’s success"
   - id: cnut
     name: Cnut’s supporters
     polities: [denmark]
     ink: navy
+    moves: "Moves of Cnut and the farmers’ army"
+    success: "Success of Cnut and the farmers’ army"
 notes:
   - The traditional date of 29 July comes from Snorri Sturluson’s saga, written about 200 years later. The sagas also describe a solar eclipse during the battle, but the eclipse visible in Norway in 1030 fell on 31 August, so the exact date is uncertain.
   - Olaf was declared a saint by the bishop of Nidaros in 1031. His shrine in Trondheim made Nidaros a pilgrimage centre, and Olsok, 29 July, is still kept in Norway.
@@ -24,3 +28,86 @@ sources:
     url: https://en.wikipedia.org/wiki/Olaf_II_of_Norway
   - title: Olaf II Haraldsson (Britannica)
     url: https://www.britannica.com/biography/Olaf-II-Haraldsson
+  - title: "The Anglo-Saxon Chronicle, translated by James Ingram (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/657
+  - title: "Snorri Sturluson, Heimskringla, translated by Samuel Laing (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/598
+steps:
+  - title: "Cnut takes Norway"
+    date: "1028–1029"
+    when: "1028"
+    borders: "1028"
+    countries: ["no", "dk"]
+    body:
+      - "Olaf Haraldsson had been king of Norway since about 1015. He forced the last heathen districts to be baptised, and he punished robbery by great men as hard as that of small ones. Many chieftains had lost relatives or land to him. Cnut, king of England and Denmark, sent them silver. In 1028 he sailed to Norway with fifty ships from England, says the Chronicle, and more from Denmark. Hardly anyone fought him, and a thing at Nidaros chose him king."
+      - "Olaf left his ships and crossed the forests to Sweden. In 1029 he sailed on to Prince Yaroslav in Rus with his small son Magnus. Earl Hakon, who governed Norway for Cnut, was lost at sea that autumn. When Olaf heard that the country had no ruler, he set out to win it back."
+    facts:
+      - ["Cnut’s ships", "50 from England, by the Chronicle"]
+    markers:
+      - kind: event
+        side: cnut
+        name: "Nidaros"
+        date: "1028"
+        text: "A thing for eight districts chose Cnut as king of all Norway."
+        lonlat: [10.395, 63.43]
+        lp: r
+      - kind: event
+        side: olaf
+        name: "Novgorod"
+        date: "1029–1030"
+        text: "The seat of Yaroslav, who had married Olaf’s kinswoman Ingegerd. Where in Rus Olaf stayed is not told."
+        lonlat: [31.275, 58.521]
+        lp: l
+    arrows:
+      - side: cnut
+        label: "Cnut"
+        phase: 1
+        via: [[9.6, 57.0], [7.6, 57.7], [5.2, 59.3], [5.0, 62.2], [8.6, 63.8], [10.3, 63.5]]
+      - side: olaf
+        label: "Olaf’s flight"
+        phase: 2
+        via: [[11.0, 60.2], [13.3, 59.9], [15.2, 59.2], [18.6, 58.8], [23.5, 59.5], [30.0, 59.9], [31.2, 58.6]]
+  - title: "Stiklestad"
+    date: "29 July 1030"
+    when: "1030-07-29"
+    borders: "1030-07-29"
+    countries: ["no", "se", "dk"]
+    body:
+      - "Olaf came back through Sweden in the summer of 1030. King Anund gave him 400 men, and others joined on the way through the forests and Jämtland. When he came down the valley of Verdal, the men of Trøndelag and Hålogaland were waiting. Free farmers, tenants and labourers had gathered under the chieftains Kalf Arnesson, Tore Hund and Hárek of Tjøtta. The Chronicle says only that Olaf was killed there by his own people."
+      - "The sagas, written 150 to 200 years later, tell the battle in detail, and they disagree. By all of them the farmers were more, and Olaf fell early. His body was hidden on the farm and brought secretly to Nidaros."
+    facts:
+      - ["Battle of Stiklestad", "29 July 1030, victory of the farmers’ army"]
+      - ["Numbers", "Unknown. Snorri has more than 3,000 men with Olaf and 14,400 against him"]
+    markers:
+      - kind: battle
+        side: cnut
+        name: "Battle of Stiklestad"
+        date: "29 July 1030"
+        text: "Olaf was killed. A church has stood on the place where he is said to have fallen since the 12th century."
+        lonlat: [11.5605, 63.7965]
+        lp: l
+      - kind: event
+        side: olaf
+        name: "Nidaros"
+        date: "1030–1031"
+        text: "The body was buried in secret, and raised a year later as a saint’s."
+        lonlat: [10.395, 63.43]
+        lp: l
+    arrows:
+      - side: olaf
+        label: "Olaf"
+        phase: 1
+        via: [[18.6, 59.6], [16.2, 60.6], [14.9, 62.2], [14.4, 63.3], [12.6, 63.75], [11.65, 63.79]]
+      - side: cnut
+        label: "Tore Hund and Hárek"
+        phase: 1
+        via: [[12.6, 65.8], [11.0, 64.9], [10.0, 63.95], [11.35, 63.8]]
+outcome:
+  title: "The loser becomes a saint"
+  body:
+    - "Cnut kept Norway and sent his young son Svein to rule it with his mother, Ælfgifu. The sagas tell of new taxes on every hearth and of Danes whose word outweighed that of ten Norwegians. People began to say that they had killed a holy man."
+    - "In August 1031 the grave was opened, and Bishop Grimkel declared Olaf a saint. A poem made at Svein’s own court within a few years already tells of cures at the shrine. In 1035 chieftains who had fought against Olaf fetched his son Magnus from Rus to be king."
+  facts:
+    - ["Result", "Victory of the farmers’ army; Cnut’s rule lasted five more years"]
+    - ["Land", "Norway stayed under Cnut until 1035"]
+    - ["Killed", "Olaf Haraldsson; how many others is unknown"]

@@ -1,4 +1,4 @@
-"""Today's Cairo, Memphis, Amarna and Luxor from OpenStreetMap (osm.py reads it)."""
+"""Today's Cairo, Memphis, Amarna, Abydos and Luxor from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 

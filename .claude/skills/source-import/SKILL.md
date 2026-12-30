@@ -232,6 +232,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Antakya the Turkish extract has the wall on Mount Silpius (`historic=citywalls`, some lines named `Wall of Justinian`), the citadel, the Iron Gate, remains of the hippodrome and the cave church, but nothing of the walls in the plain. Volunteers mapped nearly every house after the earthquakes of February 2023 from older pictures, so the outlines show the city **before** them. Only about 60 features carry `damage:type=earthquake` or `destroyed:building`. Container towns are `landuse=residential` or `tourism=camp_pitch` with names such as `Konteyner Kent`, `Geçici Yaşam Alanı` and `Geçici Barınma Merkezi`.
 - Around Memphis (`openstreetmap-egypt-2026`) nearly every pyramid and most tombs of Saqqara have an outline as `building` with `historic=tomb`, and Djoser's wall, the Gisr el-Mudir and the ruin field of Mit Rahina have lines. The valley temples, harbours and causeways are mostly missing, and the villages have hardly any houses.
 - Around Amarna (`openstreetmap-egypt-2026`) the walls of the excavated buildings are 405 lines with `barrier=wall`, the enclosures of the temples have outlines, and the southern tombs are points for their doors. The Nile is the only water with an outline: the Bahr Yussef and the Ibrahimiya canal are lines, and the villages have hardly any houses.
+- Around Abydos (`openstreetmap-egypt-2026`) the temples of Seti I and Ramesses II, the Shunet el-Zebib and the wall of Kom es-Sultan are drawn, and of the royal tombs only a point for the cemetery. No canal on the plain has a width, and the fields that pumps water on the desert are missing.
 
 ### istat-census-2011-lazio and tinitaly-1.1
 
@@ -566,6 +567,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Merv and Bayramaly (`overture-merv-2026`) 77,697 outlines come from Microsoft and 696 from OpenStreetMap. Some are old ramparts and manors, so inside `site` of `content/merv/geography.yaml` none is taken for a house.
 - Around Memphis and Helwan (`overture-memphis-2026`) 160,724 outlines come from Microsoft, 88,097 from Google and 3,452 from OpenStreetMap. Programs took pyramids and tombs for houses, so inside `site` of `content/memphis/geography.yaml` none is taken.
 - Around Amarna (`overture-amarna-2026`) 75,521 outlines come from Google, 64,706 from Microsoft and 92 from OpenStreetMap. Programs took rocks in the desert and walls of the ruins for houses, so inside `site` of `content/amarna/geography.yaml` none is taken.
+- Around Abydos (`overture-abydos-2026`) 168,138 outlines come from Microsoft, 100,545 from Google and 36 from OpenStreetMap. Programs took walls and spoil heaps of the ruins for houses, so inside `site` of `content/abydos/geography.yaml` none is taken.
 - Around Babylon and Hillah (`overture-babylon-2026`) 167,933 outlines come from Microsoft and 1,139 from OpenStreetMap. Among the ruins Microsoft's programs took walls that were dug out for houses, so inside `site` of `content/babylon/geography.yaml` only the named ones stay. When the network is slow, reading the box of all 512 files of a release fails again and again. Overture's STAC catalogue (`https://stac.overturemaps.org/<release>/buildings/building/collection.json`) gives the box of each file, and a dataset of only the files that touch the city holds the same outlines.
 - Around Samarra (`overture-samarra-2026`) 46,048 outlines come from Microsoft and 695 from OpenStreetMap. Microsoft's programs took banks of the caliphs' palaces for houses too, so inside `site` of `content/samarra/geography.yaml` only what OpenStreetMap has stays.
 - Around Mosul (`overture-nineveh-2026`) 183,695 outlines come from Microsoft and 25,706 from OpenStreetMap, none with a year. The programs took walls and mounds of Nineveh for houses, so only houses that OpenStreetMap has too are drawn inside `site` of `content/nineveh/geography.yaml`.
@@ -1002,6 +1004,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Geofabrik's extract of the old region Rhône-Alpes as it was on 1 January 2026. The buildings around Lyon come from the cadastre and few have a year, so the houses are taken from BD TOPO.
 
+### sgu-shore-displacement-1.0
+
+- The bulk download is one GeoPackage of 6.2 GB in a zip of 3.5 GB. SGU's OGC API Features gives the areas of one age that touch a box. Filter with `bp='1200'`, since `bp` is text there. An unknown query parameter such as `bp=1200` is ignored without an error.
+- There is no map for 1,100 years before 1950. The Baltic Ice Lake and the Ancylus Lake are class 2, not 1. Class 4, lakes, holds only hollows of the height model and few of the real lakes.
+- Areas come whole, so the Baltic reaches far beyond the box. The answer holds the time of asking, which the importer leaves out so that the SHA-256 stays the same.
+- Finland and the other countries around rest on heights of 1 to 10 km. Do not use the areas there.
+
+### nls-finland-dem-10m-2019
+
+- The Land Survey's own service needs a key. FUNET keeps the sheets of 2019 open, one GeoTIFF of 24 by 12 km each. The open sea is about 0.41 to 0.45 m in the sheets of the sea and slightly below 0 or without a height in others, so count everything below 0.46 m as sea.
+
 ### openstreetmap-pennsylvania-new-jersey-2026
 
 - Two extracts from Geofabrik, as they were on 1 January 2026, because the square around Philadelphia reaches over the Delaware. A closed way comes as a line and as an area, so keep each number once per kind of shape. The square has about 572,000 building outlines, and 478,000 of them have a height. Few have `start_date`.
@@ -1031,3 +1044,29 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The map of Riga (`KKBuilding.shp`, one folder for each group of parcels) and the register of the whole country's buildings, one XML file for each municipality. They join on the cadastre number (`CODE` and `BuildingCadastreNr`). Both files change every week under the same address, so the stored files are the only copies of their day.
 - The register has a year for most buildings (`BuildingExploitYear`, the first year of use). Many old houses have a round year such as 1900, and the medieval ones mostly the year of their last rebuilding.
 - The map covers the municipality of Riga only. Jūrmala, Ķekava, Mārupe and Salaspils, which reach into the city's square, have files of their own that were not fetched.
+
+### openstreetmap-oxfordshire-2026
+
+- Geofabrik's extract of the county holds the whole square around Oxford. St Ebbes Street, St Clements Street and St Thomas Street have no apostrophe there, and the ring road is written `By-pass` in some places and `By-Pass` in others.
+- A college is often dozens of small buildings, so `parts` in `content/oxford/landmarks.yaml` joins them.
+
+### ea-lidar-composite-2022
+
+- England's laser survey at 1 or 2 metres, bare ground (`lidar_composite_dtm`) and last return (`lidar_composite_last_return_dsm`, which sees through part of the leaves), under the Open Government Licence v3.0, one zip for each square of 5 km. Which squares exist is answered by a POST of a polygon to `https://environment.data.gov.uk/tiles/collections/survey/search`. `importers/ea_lidar.py` names squares from kilometres of the national grid, so another English city needs only its ranges.
+- The zips are packed anew at each download, so their checksums differ though the heights inside are the same. The lock holds those of the first download. A square that answers 404 can be there a minute later: run the fetch again.
+- The service that cuts out areas (WCS) answers 429 after a few requests.
+- Between surveys of different years a new building can be missing. Lead roofs, water and glass often have no height.
+
+### ign-bd-topo-marseille-2026
+
+- IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
+- `date_d_apparition` is what an owner told the tax office. Before 1914 most years are round, and a third of the buildings have none. North of the Vieux-Port some houses of the 1950s have the years of the quarter that was blown up in 1943.
+- Leave out greenhouses (`Serre`) and outbuildings (`Annexe`) by `nature` and `usage_1`. The heights are of the eaves.
+
+### ign-rge-alti-marseille
+
+- As `ign-rge-alti-paris`, every 10 metres. The sea has the height 0 or no data.
+
+### openstreetmap-provence-2026
+
+- Geofabrik's extract of Provence-Alpes-Côte d'Azur as it was on 1 January 2026. The sea is only the coastline, not an area. The buildings come from the cadastre and few have a year, so the houses are taken from BD TOPO.

@@ -1,0 +1,139 @@
+id: polish-cossack-tatar-war
+name: Polish–Cossack–Tatar War
+start: "1666"
+end: "1671"
+tier: B
+summary: Poland–Lithuania and Russia agreed to share Ukraine along the Dnieper. The Cossack hetman Petro Doroshenko would not accept it and turned to the sultan and the Crimean Tatars. In 1667 Jan Sobieski stopped them at Podhajce with a small army, many of them peasants. The Tatars went home with their captives. Fighting began again in 1671, and it drew the Ottoman army itself into the next war.
+countries: [ua, pl]
+sides:
+  - id: pl
+    name: Poland–Lithuania and its Cossack allies
+    polities: [poland, lithuania, poland-lithuania]
+    ink: magenta
+    moves: Polish–Lithuanian moves
+    success: Polish–Lithuanian success
+  - id: zc
+    name: Doroshenko’s Cossacks and the Crimean Tatars
+    polities: [cossack-hetmanate, crimean-khanate]
+    ink: gold
+    moves: Cossack and Tatar moves
+    success: Cossack and Tatar success
+notes:
+  - Dates are New Style (Gregorian).
+  - The numbers of the armies come from Polish accounts and differ a good deal. Polish Wikipedia follows Jan Wimmer and Leszek Podhorodecki, and English Wikipedia gives a larger Polish army at Podhajce.
+  - Podhajce is Pidhaitsi in Ukraine today.
+sources:
+  - title: Polish–Cossack–Tatar War (1666–1671) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Polish%E2%80%93Cossack%E2%80%93Tatar_War_(1666%E2%80%931671)
+  - title: Wojna polsko-kozacko-tatarska 1666–1671 (Polish Wikipedia)
+    url: https://pl.wikipedia.org/wiki/Wojna_polsko-kozacko-tatarska_(1666%E2%80%931671)
+  - title: Bitwa pod Podhajcami 1667 (Polish Wikipedia)
+    url: https://pl.wikipedia.org/wiki/Bitwa_pod_Podhajcami_(1667)
+  - title: Battle of Podhajce (1667) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Podhajce_(1667)
+  - title: Petro Doroshenko (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Petro_Doroshenko
+  - title: The Jewish history of Podhajce, in the memorial book of its Jews (JewishGen)
+    url: https://www.jewishgen.org/Yizkor/Podhajce/pod023.html
+steps:
+  - title: Podhajce
+    date: December 1666 – October 1667
+    when: "1666-12-19"
+    borders: "1667-10-19"
+    countries: [ua, pl]
+    commanders: [john-iii-sobieski]
+    body:
+      - Doroshenko wanted one Ukraine on both banks of the Dnieper. The truce that Poland–Lithuania and Russia were about to sign cut it in two. In December 1666 his Cossacks and the Crimean Tatars destroyed 6,000 Polish soldiers at Brahiłów, and the Tatars raided for captives into the new year. The nobles in the Sejm were tired of war taxes. They cut the army all the same. Jan Sobieski, now field hetman, had to find his own soldiers, among them the private troops of the great landowners.
+      - He put garrisons in the castles on the raiders’ roads and gave weapons to Ruthenian peasants. They were Orthodox like the Cossacks, but the Tatars had robbed them too often. Only Zborów opened its gates, and it was plundered. On 6 October 1667 the main force of the enemy came upon Sobieski at Podhajce, where he had about 3,000 soldiers between woods and ponds. The attacks failed, and a siege began. Then the news came that the Zaporozhian Ivan Sirko was burning villages in the Crimea, whose men were here.
+      - On 16 October the Tatars made peace for a yearly gift, and three days later Doroshenko swore to obey the king. The treaty made Sobieski famous. It also let the Tatars take home the people they had caught.
+    facts:
+      - [Battle of Podhajce, "6–16 October 1667, Polish success"]
+      - [Sobieski’s force, "3,000 soldiers and armed peasants; other accounts say 9,000"]
+      - [Doroshenko and the Tatars, "20,000 to 35,000"]
+    markers:
+      - kind: battle
+        side: zc
+        name: Battle of Brahiłów
+        date: 19 December 1666
+        text: The Polish commander, Sebastian Machowski, was taken to the Crimea as a prisoner.
+        lonlat: [28.17, 49.11]
+        lp: r
+      - kind: taken
+        side: zc
+        name: Zborów
+        date: Autumn 1667
+        text: The town gave up without a fight and was plundered.
+        lonlat: [25.15, 49.66]
+        lp: r
+      - kind: battle
+        side: pl
+        name: Battle of Podhajce
+        date: 6–16 October 1667
+        text: Camp servants and peasants joined the charge that drove the attackers back. By the town’s Jewish memorial book, its Jews helped to defend the walls.
+        lonlat: [25.14, 49.27]
+        lp: l
+      - kind: event
+        side: pl
+        name: Kamieniec
+        date: Summer 1667
+        text: Sobieski waited here first, at the great fortress of Podolia.
+        lonlat: [26.57, 48.68]
+        lp: r
+    arrows:
+      - side: zc
+        label: Doroshenko and the Tatars
+        phase: 1
+        via: [[29.6, 48.9], [28.0, 49.3], [26.4, 49.5], [25.3, 49.33]]
+      - side: pl
+        label: Sobieski
+        phase: 1
+        via: [[26.5, 48.72], [25.8, 48.95], [25.2, 49.2]]
+  - title: Bracław and Kalnik
+    date: August – October 1671
+    when: "1671-08-20"
+    borders: "1671-10-21"
+    countries: [ua, pl]
+    commanders: [john-iii-sobieski]
+    body:
+      - Doroshenko asked for wide self-rule for Ukraine. The Commonwealth took his office away in 1670 and gave it to a rival, Mykhailo Khanenko. The sultan put a new khan on the throne of the Crimea, and the war started again. In August 1671 Sobieski rode into Ukraine with 4,000 men. He beat the Cossacks and Tatars at Bracław and again at Kalnik, and took one small town after another.
+      - He hoped that King Michael would come with the noble levy, and the Lithuanians with their army. The king did not trust him, because Sobieski had wanted a French prince on the throne. He got as far as Lwów. The Lithuanian army was not paid and went home, which its hetman Michał Pac, Sobieski’s enemy, did not regret. In January 1672 a messenger brought the sultan’s declaration of war to Warsaw.
+    facts:
+      - [Bracław, 26 August 1671]
+      - [Kalnik, 21 October 1671]
+      - [Sobieski’s army, "About 4,000 men"]
+    markers:
+      - kind: battle
+        side: pl
+        name: Battle of Bracław
+        date: 26 August 1671
+        text: Sobieski beat Cossacks and Tatars of the Budjak horde.
+        lonlat: [28.94, 48.82]
+        lp: r
+      - kind: battle
+        side: pl
+        name: Battle of Kalnik
+        date: 21 October 1671
+        text: The last success of the campaign. There were too few soldiers to go on.
+        lonlat: [29.3, 49.05]
+        lp: r
+      - kind: event
+        side: pl
+        name: Lwów
+        date: Autumn 1671
+        text: King Michael stopped here with the noble levy.
+        lonlat: [24.03, 49.84]
+        lp: l
+    arrows:
+      - side: pl
+        label: Sobieski
+        via: [[25.0, 49.75], [26.6, 49.4], [27.9, 49.1], [28.8, 48.86]]
+outcome:
+  title: A truce, and a larger war
+  body:
+    - "Nothing was settled. The fights at Podhajce, Bracław and Kalnik were Polish successes, but the Commonwealth had neither the money nor the will to hold the country between the Dniester and the Dnieper. Doroshenko still had the sultan’s protection. In August 1672 the sultan came himself."
+    - "Both sides had fought over people who had little say in it. The peasants and townspeople of Podolia and the Bratslav lands were robbed by every army that passed. No one counted the men, women and children whom the Tatars sold in the slave markets of the Crimea. The treaty of 1667 confirmed the raiders in what they had taken."
+  facts:
+    - [Result, "Polish–Lithuanian successes, no lasting settlement"]
+    - [Poland–Lithuania kept, "The right bank of the Dnieper in name only"]
+    - [Doroshenko kept, "Chyhyryn and the sultan’s protection"]
+    - [Treaties, "With the Tatars on 16 October and with Doroshenko on 19 October 1667"]

@@ -1,0 +1,450 @@
+id: scottish-civil-war
+name: Scottish Civil War
+start: "1644"
+end: "1650"
+tier: A
+summary: In August 1644 the Marquess of Montrose raised the Highlands for Charles I, with three regiments from Ireland under Alasdair Mac Colla. They beat six armies of the Covenanters in a year. They also sacked Aberdeen and burned Argyll. In September 1645 David Leslie destroyed the last of Montrose’s army at Philiphaugh, and the wives and children of the Irish were killed after it. The war of the clans in the west went on to 1647. Montrose came back for Charles II in 1650, lost his army at Carbisdale and was hanged in Edinburgh.
+countries: [gb, ie]
+sides:
+  - id: roy
+    name: Royalists, Highland clans and Irish
+    polities: []
+    ink: red
+    moves: Royalist moves
+    success: Royalist success
+  - id: cov
+    name: Covenanters
+    polities: [scotland]
+    ink: navy
+    moves: Covenanter moves
+    success: Covenanter success
+notes:
+  - This war was a part of the Wars of the Three Kingdoms, which has its own story. Here the fighting in Scotland is told more closely.
+  - Dates are Old Style (Julian), as usual in British history, ten days behind the calendar used on the Continent, with the year starting on 1 January.
+  - Most of what is known of the campaigns comes from Royalists. George Wishart was Montrose’s chaplain. Patrick Gordon of Ruthven wrote to defend the Gordons. They made the enemy armies larger than they were and their own losses smaller. Where historians have worked out other numbers, this story gives both.
+  - Alasdair Mac Colla is called Alexander MacDonald, or by mistake Colkitto, in many books. Colkitto was his father Coll’s nickname, and means left-handed.
+sources:
+  - title: "George Wishart, The Memoirs of James, Marquis of Montrose, ed. A. D. Murdoch and H. F. Morland Simpson (Longmans, 1893), Internet Archive"
+    url: https://archive.org/details/memoirsofjamesma00wish
+  - title: "John Spalding, Memorialls of the Trubles in Scotland and in England, vol. 2 (Spalding Club, 1851), Internet Archive"
+    url: https://archive.org/details/memoriallsoftrub02spal
+  - title: "Patrick Gordon of Ruthven, A Short Abridgement of Britane’s Distemper (Spalding Club, 1844), Internet Archive"
+    url: https://archive.org/details/shortabridgement00gord
+  - title: "James Graham, 1st Marquess of Montrose (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/James_Graham,_1st_Marquess_of_Montrose
+  - title: "Alasdair Mac Colla (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Alasdair_Mac_Colla
+  - title: "Battle of Tippermuir (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Tippermuir
+  - title: "Battle of Aberdeen (1644) (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Aberdeen_(1644)
+  - title: "Battle of Inverlochy (1645) (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Inverlochy_(1645)
+  - title: "Battle of Auldearn (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Auldearn
+  - title: "Battle of Alford (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Alford
+  - title: "Battle of Kilsyth (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Kilsyth
+  - title: "Battle of Philiphaugh (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Philiphaugh
+  - title: "Dunoon massacre (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Dunoon_massacre
+  - title: "Battle of Dunaverty (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Dunaverty
+  - title: "Battle of Carbisdale (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Carbisdale
+steps:
+  - title: Tippermuir and Aberdeen
+    date: July – September 1644
+    when: "1644-08-28"
+    borders: "1644-09-13"
+    countries: [gb, ie]
+    commanders: [montrose]
+    body:
+      - The best soldiers of the Covenant were in England, fighting for Parliament. In July 1644 Alasdair Mac Colla landed in Ardnamurchan with about 1,600 men from Ireland. Many had served Spain in Flanders. His family, the MacDonalds of Dunnyveg, had lost its lands to the Campbells, and he wanted them back. Late in August he met Montrose at Blair Atholl, who had the king’s commission and no army. On 1 September they broke a hurried levy outside Perth. It was said that the Royalists had so little powder that Montrose told men without weapons to pick up stones.
+      - On 13 September they stood before Aberdeen. Montrose asked the town to surrender, or else to send out its old people, women and children. The council refused and gave the drummer who had come with the letter a drink and a coin. A trooper shot him on his way back. Montrose “grew mad”, John Spalding wrote, and told his men to kill and pardon none. The defenders were beaten in about two hours.
+      - The soldiers killed men in the streets and houses until the Monday. They made the well dressed strip first, so that the clothes would not be spoiled. They raped women and took some to their camp. “The wife durst not cry nor weep at her husband’s slaughter before her eyes”, wrote Spalding, who was a Royalist himself and lived in the town. He listed 118 dead. Alexander Jaffray, who fought on the other side, put it at about 160. Montrose had brought the Covenant to Aberdeen by force five years before. Now he punished the town for holding to it.
+    facts:
+      - [Tippermuir, "1 September 1644; 400 to 2,000 Covenanters killed, most of them as they fled"]
+      - [The armies, "About 2,000 to 3,000 Royalists. Wishart gave the Covenanters 6,800, and a modern estimate is 2,400"]
+      - [Killed at Aberdeen, "118 by Spalding’s list, about 160 by Jaffray’s account"]
+    markers:
+      - kind: event
+        side: roy
+        name: Mac Colla lands
+        date: July 1644
+        text: He took Mingary Castle on the shore of Ardnamurchan and then went looking for allies among the clans.
+        lonlat: [-6.08, 56.69]
+        lp: t
+      - kind: event
+        side: roy
+        name: Blair Atholl
+        date: Late August 1644
+        text: Montrose came out of hiding on foot, in Highland dress, just as the men of Atholl were getting ready to fight the Irish. The next day 800 of them joined him.
+        lonlat: [-3.85, 56.77]
+        lp: t
+      - kind: battle
+        side: roy
+        name: Battle of Tippermuir
+        date: 1 September 1644
+        text: The levies broke at the first charge. People from Perth who had come out to watch were cut down with them. Perth gave up the same day and was plundered.
+        lonlat: [-3.54, 56.39]
+        lp: l
+      - kind: battle
+        side: roy
+        name: Battle of Aberdeen
+        date: 13 September 1644
+        text: Fought at the Justice Mills, just outside the town. The victors followed the beaten men in and stayed for four days.
+        lonlat: [-2.108, 57.141]
+        lp: r
+    arrows:
+      - side: roy
+        label: Mac Colla
+        phase: 1
+        via: [[-6.0, 56.72], [-5.3, 57.05], [-4.68, 57.1], [-4.2, 57.0], [-3.9, 56.8]]
+      - side: roy
+        label: Montrose
+        phase: 2
+        via: [[-3.8, 56.73], [-3.8, 56.6], [-3.65, 56.45], [-3.5, 56.4]]
+      - side: roy
+        phase: 3
+        via: [[-3.35, 56.43], [-2.95, 56.62], [-2.62, 56.85], [-2.5, 57.04], [-2.15, 57.12]]
+  - title: The burning of Argyll and Inverlochy
+    date: December 1644 – February 1645
+    when: "1644-12-01"
+    borders: "1645-02-02"
+    countries: [gb]
+    commanders: [montrose]
+    body:
+      - The leader of the Covenanters was Archibald Campbell, Marquess of Argyll. He was also chief of the largest clan in the west, and nobody had believed that an army could reach his country in winter. Mac Colla and the MacDonalds talked Montrose into it. In December they came down on Inveraray. Argyll got away in a boat, and for some weeks his people had no defence. “Throughout all Argyll we left neither house nor hold unburned”, says a letter to Dublin by Mac Colla or one of his colonels, “nor corn nor cattle that belonged to the whole name of Campbell.” The people who lost their food in this way were tenants. They called him the destroyer of houses.
+      - At the end of January Montrose was in the Great Glen, with one army before him at Inverness and Argyll behind him at Inverlochy. He turned back over the mountains, through snow to the knee, and came down the side of Ben Nevis in the night. At sunrise on 2 February 1645 he attacked. Argyll watched from his galley. The fight was soon over and the killing went on for miles. More than 1,500 of Argyll’s men died. The Gaelic poet Iain Lom of the MacDonalds saw it and made a song of triumph. For Campbell women it was the day that took their fathers, husbands and sons.
+      - Montrose wrote to the king that he would soon come to his help with a brave army. The letter reached Charles while he was talking of peace with Parliament.
+    facts:
+      - [Battle of Inverlochy, "2 February 1645, Royalist victory"]
+      - [Killed, "Over 1,500 of about 2,000 Covenanters, by Royalist accounts"]
+      - [The flank march, "About 58 km in 36 hours"]
+    markers:
+      - kind: taken
+        side: roy
+        name: Inveraray
+        date: December 1644
+        text: The Campbells’ chief town. Raiding parties burned the glens round it into January.
+        lonlat: [-5.073, 56.231]
+        lp: r
+      - kind: event
+        side: roy
+        name: Kilcumin
+        date: 30 January 1645
+        text: Here, where Fort Augustus is now, Montrose learned that Argyll was behind him, and turned.
+        lonlat: [-4.68, 57.145]
+        lp: r
+      - kind: battle
+        side: roy
+        name: Battle of Inverlochy
+        date: 2 February 1645
+        text: The Irish on the wings broke the Lowland regiments, and the Campbells in the middle were left alone.
+        lonlat: [-5.082, 56.833]
+        lp: l
+    arrows:
+      - side: roy
+        label: Montrose
+        phase: 1
+        via: [[-3.9, 56.75], [-4.3, 56.55], [-4.7, 56.4], [-5.05, 56.27]]
+      - side: roy
+        phase: 2
+        via: [[-5.15, 56.3], [-5.2, 56.55], [-5.02, 56.8], [-4.75, 57.1]]
+      - side: roy
+        label: Over the mountains
+        phase: 3
+        via: [[-4.65, 57.1], [-4.6, 56.98], [-4.8, 56.89], [-5.03, 56.83]]
+  - title: Dundee, Auldearn and Alford
+    date: April – July 1645
+    when: "1645-04-04"
+    borders: "1645-07-02"
+    countries: [gb]
+    commanders: [montrose]
+    body:
+      - Many Highlanders went home with their plunder after each fight, and Montrose never had an army for long. On 4 April he stormed Dundee with 750 men. They were drinking and robbing when word came that 3,800 of the enemy were a mile away. He got them out just in time and marched them to the hills, about 100 kilometres with hardly a stop, by Wishart’s count. The town was left with burned houses and a broken wall.
+      - Baillie sent Sir John Hurry north against the Gordons, who gave Montrose his cavalry. Before dawn on 9 May Hurry came upon him at the village of Auldearn. Mac Colla held the houses almost alone until the Gordon horse charged from behind a hill. The Royalists followed the beaten men for 23 kilometres and killed as they went.
+      - On 2 July Baillie himself crossed the Don at Alford and was beaten too. Lord Gordon, who had brought Montrose his horsemen, was killed as the enemy ran. Wishart says that the soldiers forgot the victory and wept over him. He also tells of Scottish and Irish baggage boys, not yet fourteen, who charged on pack horses. Some of them were killed.
+    facts:
+      - [Dundee, 4 April 1645]
+      - [Auldearn, "9 May 1645, Royalist victory"]
+      - [Alford, "2 July 1645, Royalist victory"]
+    markers:
+      - kind: taken
+        side: roy
+        name: Dundee
+        date: 4 April 1645
+        text: Montrose got in where the wall was under repair, and had to leave within hours.
+        lonlat: [-2.97, 56.46]
+        lp: r
+      - kind: battle
+        side: roy
+        name: Battle of Auldearn
+        date: 9 May 1645
+        text: Hurry’s men fired their muskets to clear damp powder, and the sound gave the Royalists time to wake and form up.
+        lonlat: [-3.81, 57.575]
+        lp: l
+      - kind: battle
+        side: roy
+        name: Battle of Alford
+        date: 2 July 1645
+        text: Montrose hid most of his army behind a hill until Baillie had crossed the river.
+        lonlat: [-2.71, 57.235]
+        lp: r
+    arrows:
+      - side: roy
+        label: Montrose
+        phase: 1
+        via: [[-3.58, 56.56], [-3.3, 56.53], [-3.0, 56.48]]
+      - side: roy
+        label: The night march
+        phase: 2
+        via: [[-2.93, 56.48], [-2.6, 56.58], [-2.72, 56.72], [-2.9, 56.85]]
+      - side: roy
+        phase: 3
+        via: [[-2.4, 57.13], [-2.9, 57.38], [-3.3, 57.6], [-3.75, 57.58]]
+      - side: cov
+        label: Hurry
+        phase: 3
+        via: [[-4.2, 57.48], [-4.0, 57.53], [-3.85, 57.57]]
+  - title: Kilsyth
+    date: August – September 1645
+    when: "1645-08-15"
+    borders: "1645-08-15"
+    countries: [gb]
+    commanders: [montrose]
+    body:
+      - In August Montrose came down out of the hills for good, with Mac Colla back at his side and about 3,600 men. Near Kilsyth on 15 August Baillie wanted to wait for help. A committee of lords and ministers rode with his army, and it ordered him to march across the front of the enemy. The clansmen charged without waiting for orders and cut the column in two. About three in four of the Covenanter foot are thought to have died. Many of them were farm hands from Fife who had been fetched back once already when they tried to go home.
+      - Argyll and the other leaders fled. Glasgow opened its gates, and Edinburgh, where the plague was raging, let its Royalist prisoners go. Montrose had men put to death for plundering Glasgow, and called a parliament there for October. For a month Scotland had no other government.
+      - Then the army went home. The king had lost his own at Naseby and wanted Montrose at the border. Mac Colla was knighted for his victories. Then he left for the west to fight the Campbells, and only about 500 of the Irish stayed. The Gordons rode off, offended. Montrose went south with what was left.
+    facts:
+      - [Battle of Kilsyth, "15 August 1645, Royalist victory"]
+      - [The Covenanter army, "About 7,000 foot by Royalist accounts, perhaps 3,500"]
+      - [Its losses, "About three quarters of its men"]
+    markers:
+      - kind: battle
+        side: roy
+        name: Battle of Kilsyth
+        date: 15 August 1645
+        text: The last and largest of Montrose’s six victories.
+        lonlat: [-4.019, 55.984]
+        lp: t
+      - kind: taken
+        side: roy
+        name: Glasgow
+        date: August 1645
+        text: Montrose led the army out again on the second day, to Bothwell, to keep it from robbing the town.
+        lonlat: [-4.25, 55.86]
+        lp: l
+      - kind: event
+        name: Edinburgh
+        date: August 1645
+        text: Plague had closed the city. It surrendered to a small party of horse.
+        lonlat: [-3.19, 55.95]
+        lp: r
+    arrows:
+      - side: roy
+        label: Montrose
+        phase: 1
+        via: [[-3.6, 56.5], [-3.45, 56.21], [-3.85, 56.12], [-4.2, 56.12], [-4.05, 56.0]]
+      - side: cov
+        label: Baillie
+        phase: 1
+        via: [[-3.5, 56.37], [-3.7, 56.18], [-3.93, 56.11], [-3.95, 56.0]]
+      - side: roy
+        phase: 2
+        via: [[-4.08, 55.97], [-4.2, 55.88], [-4.08, 55.8]]
+  - title: Philiphaugh
+    date: 13 September 1645
+    when: "1645-09-13"
+    borders: "1645-09-13"
+    countries: [gb]
+    commanders: [montrose]
+    body:
+      - Few men joined in the Borders. On the night of 12 September Montrose slept in Selkirk, with his 500 Irish foot and the horses camped across the river at Philiphaugh. David Leslie had come from England with about 5,000 horse to cut him off. The morning was misty. Leslie was half a mile away when the alarm was raised, and part of his force had already gone round behind the hills. Montrose charged with a hundred riders and then let his friends pull him away over the moors.
+      - The Irish fought behind their ditches until about 50 or 100 were left. They laid down their arms on a promise of quarter. Ministers with the army told Leslie that a promise to such men should not be kept, and they were killed. The camp was full of women, children and servant boys. Patrick Gordon says that 300 were wives of the Irish, many with their children in their arms, and that the soldiers cut all of them to pieces. He called it cruelty that neither Turk nor Scythian was ever heard to have done. More prisoners were killed on the road at Linlithgow.
+      - Gordon was a Royalist, and he added that his own side had earned a punishment. The Irish, he wrote, had killed men with no more feeling than one kills a hen for supper. The Covenanters’ ministers saw the day as God’s answer to Aberdeen and Kilsyth. The colonels Manus O’Cahan and Thomas Laghtnan were put to death in Edinburgh, and several of Montrose’s officers beheaded in Glasgow and St Andrews.
+    facts:
+      - [Battle of Philiphaugh, "13 September 1645, Covenanter victory"]
+      - [The armies, "About 6,000 against perhaps 600"]
+      - [Women killed, "300 by Patrick Gordon’s account; the true number is not known"]
+    markers:
+      - kind: battle
+        side: cov
+        name: Battle of Philiphaugh
+        date: 13 September 1645
+        text: The Irish held out behind their ditches after Montrose had gone. The camp was plundered when they gave up.
+        lonlat: [-2.886, 55.54]
+        lp: l
+      - kind: event
+        side: cov
+        name: Linlithgow
+        date: September 1645
+        text: Captured Irish were murdered on the way to Edinburgh. Royalists wrote that women and children were thrown from the bridge into the Avon, 80 of them by one later account.
+        lonlat: [-3.6, 55.976]
+        lp: l
+      - kind: event
+        side: cov
+        name: St Andrews
+        date: January 1646
+        text: Four of Montrose’s followers were beheaded here, among them Nathaniel Gordon, who had led his cavalry.
+        lonlat: [-2.79, 56.34]
+        lp: r
+    arrows:
+      - side: roy
+        label: Montrose
+        phase: 1
+        via: [[-4.0, 55.78], [-3.2, 55.78], [-2.75, 55.62], [-2.45, 55.55], [-2.8, 55.54]]
+      - side: cov
+        label: Leslie
+        phase: 1
+        via: [[-2.0, 55.77], [-2.5, 55.95], [-2.95, 55.94], [-2.8, 55.75], [-2.73, 55.6], [-2.84, 55.56]]
+      - side: roy
+        label: Montrose escapes
+        phase: 2
+        via: [[-2.92, 55.55], [-3.19, 55.65], [-3.7, 55.7], [-4.1, 56.1], [-3.8, 56.7]]
+  - title: The clans in the west
+    date: "1646–1647"
+    when: "1646-06-03"
+    borders: "1647-11-13"
+    countries: [gb, ie]
+    body:
+      - In the west the war was about land. Mac Colla would not stop when the king told his followers to lay down their arms. He burned and killed among the Campbells, and they paid it back. The Lamonts had joined him. In June 1646 the Campbells took their castles at Toward and Ascog. They had signed terms, and broke them. At Dunoon they hanged 36 men and stabbed or buried alive about 200 more people, women and children too.
+      - It was said later that Mac Colla burned down a house at Lagganmore with Campbell women and children in it. People called the place the Barn of Bones. How much of it is true is not known.
+      - In May 1647 Leslie and Argyll came to Kintyre with an army. Mac Colla lost a fight on the moss of Rhunahaorine and crossed to Ireland with most of his men. Some 300 people were left in the castle of Dunaverty. When their water was cut off they gave up on a promise of fair terms, and nearly all were killed, women and children too. A minister, John Nevoy, and Argyll had asked for it. Mac Colla’s father, Coll, was taken on Islay and hanged. Mac Colla was killed in November after a lost battle in County Cork, when he had already surrendered.
+    facts:
+      - [Killed at Dunoon, "Over 200 Lamonts"]
+      - [Killed at Dunaverty, "About 300"]
+      - [Alasdair Mac Colla, "Killed on 13 November 1647, in his thirties"]
+    markers:
+      - kind: event
+        side: cov
+        name: Dunoon
+        date: 3 June 1646
+        text: The chief of the Lamonts was kept in prison for five years. The clan put up a memorial here in 1906.
+        lonlat: [-4.925, 55.945]
+        lp: r
+      - kind: event
+        side: roy
+        name: Lagganmore
+        date: About 1646
+        text: The Barn of Bones, known from what people told later. The year is not certain.
+        lonlat: [-5.47, 56.32]
+        lp: t
+      - kind: battle
+        side: cov
+        name: Battle of Rhunahaorine Moss
+        date: May 1647
+        text: Leslie’s cavalry surprised Mac Colla on flat ground. He crossed to Gigha and on to Islay.
+        lonlat: [-5.66, 55.66]
+        lp: r
+      - kind: siege
+        side: cov
+        name: Dunaverty
+        date: June 1647
+        text: A castle on a rock at the southern end of Kintyre. The garrison and those who had taken shelter there were killed after they had given up.
+        lonlat: [-5.644, 55.307]
+        lp: r
+      - kind: taken
+        side: cov
+        name: Dunyvaig
+        date: Summer 1647
+        text: Coll MacDonald held the family’s old castle on Islay until he was taken prisoner.
+        lonlat: [-6.124, 55.636]
+        lp: l
+      - kind: battle
+        side: cov
+        name: Battle of Knocknanuss
+        date: 13 November 1647
+        text: Mac Colla’s wing won its part of the battle against the army of the English Parliament. The rest of the Irish army ran.
+        lonlat: [-8.84, 52.19]
+        lp: r
+    arrows:
+      - side: cov
+        label: Leslie
+        phase: 1
+        via: [[-5.07, 56.23], [-5.44, 55.9], [-5.6, 55.7]]
+      - side: cov
+        phase: 2
+        via: [[-5.66, 55.62], [-5.68, 55.45], [-5.65, 55.34]]
+      - side: roy
+        label: Mac Colla
+        phase: 2
+        via: [[-5.72, 55.67], [-6.1, 55.6], [-6.15, 55.35], [-6.1, 55.2]]
+  - title: Carbisdale and the scaffold
+    date: March – May 1650
+    when: "1650-03-23"
+    borders: "1650-05-21"
+    countries: [gb]
+    commanders: [montrose]
+    body:
+      - Charles I had been beheaded in 1649. His son, in exile, named Montrose his lieutenant in Scotland, and at the same time bargained with the Covenanters. Montrose landed in Orkney in March 1650, with a few hundred Danes and Germans, and took about a thousand islanders who had never been to war. They crossed to Caithness and marched south. He hoped for the clans, but hardly anyone came.
+      - On 27 April Archibald Strachan surprised them at Carbisdale with about 220 horsemen and some foot. He let them see only one troop. Montrose moved his men down from their hill, and the rest rode out of the broom. The Danes and Germans fired and fell back in order. The Orkney men ran. Two hundred drowned in the Kyle of Sutherland, over 450 were killed, and the people of the country went on killing those who had got away for days. Strachan had lost two men or fewer.
+      - Montrose wandered in the hills for days in a shepherd’s clothes, without food, until someone in a cottage gave him milk and bread. Neil MacLeod of Assynt held him at Ardvreck and gave him up. On 18 May a cart drove him through Edinburgh with the hangman in front. Widows of his battles had been brought to throw stones, a Royalist wrote, but they wept instead. Parliament had fixed his sentence before it heard him. On 21 May he went to the gallows in a scarlet cloak laced with gold, and Wishart’s book about his victories was tied round his neck. His head stood on a spike on the Tolbooth for almost eleven years.
+    facts:
+      - [Battle of Carbisdale, "27 April 1650, Covenanter victory"]
+      - [Montrose’s army, "About 1,200 men; over 450 killed, 200 drowned and over 400 taken"]
+      - [Hanged, "Edinburgh, 21 May 1650, aged 37"]
+    markers:
+      - kind: event
+        side: roy
+        name: Kirkwall
+        date: March 1650
+        text: The islands’ gentry and ministers signed for the king. Few of the men who were taken along came home.
+        lonlat: [-2.96, 58.98]
+        lp: r
+      - kind: taken
+        side: roy
+        name: Dunbeath
+        date: April 1650
+        text: The castle gave up after a few days. Montrose left a garrison and marched on.
+        lonlat: [-3.42, 58.24]
+        lp: r
+      - kind: battle
+        side: cov
+        name: Battle of Carbisdale
+        date: 27 April 1650
+        text: Montrose’s men had camped on the hill above. In Gaelic it is Craigcaoinichean, which has been read as the hill of lamentation.
+        lonlat: [-4.42, 57.925]
+        lp: r
+      - kind: event
+        side: cov
+        name: Ardvreck
+        date: About 30 April 1650
+        text: MacLeod was promised 20,000 pounds Scots and 400 bolls of meal. He denied later that he had been at home.
+        lonlat: [-4.994, 58.166]
+        lp: t
+      - kind: event
+        side: cov
+        name: Edinburgh
+        date: 21 May 1650
+        text: Montrose was hanged at the Mercat Cross. His limbs were sent to Glasgow, Perth, Stirling and Aberdeen.
+        lonlat: [-3.19, 55.95]
+        lp: r
+    arrows:
+      - side: roy
+        label: Montrose
+        phase: 1
+        via: [[-2.95, 58.9], [-3.05, 58.65], [-3.45, 58.55], [-3.45, 58.28], [-3.95, 58.02], [-4.35, 57.96]]
+      - side: cov
+        label: Strachan
+        phase: 1
+        via: [[-4.22, 57.48], [-4.2, 57.7], [-4.06, 57.81], [-4.35, 57.9]]
+      - side: cov
+        label: The way to Edinburgh
+        phase: 2
+        via: [[-4.9, 58.12], [-4.3, 57.93], [-4.22, 57.48], [-3.3, 57.6], [-2.6, 57.3], [-2.6, 56.75], [-2.97, 56.46], [-3.1, 56.1]]
+outcome:
+  title: The Covenant wins, and is conquered
+  date: 1650–1661
+  body:
+    - "The Covenanters had won, and had hanged the man who beat them. A month later their new king landed in Scotland and swore to the Covenant that he disliked. That brought Cromwell north. He beat David Leslie at Dunbar in September 1650, and by 1652 Scotland was occupied by the English army. Archibald Strachan, the victor of Carbisdale, went over to Cromwell. His church cast him out, and he died of grief, it was said."
+    - "When Charles II had England too, he turned on the Covenanters. In January 1661 Montrose’s bones were dug up from beside the gallows on the Burgh Muir and his head was taken down. In May he got a great funeral in St Giles’. Sixteen days later Argyll was beheaded in Edinburgh too. In the west the feud of the MacDonalds and the Campbells went on past Glencoe in 1692. Nobody has counted the dead of the villages."
+  facts:
+    - [Result, "Covenanter victory, followed by English conquest"]
+    - [Royalists lost, "Every army they raised in Scotland, 1645 and 1650"]
+    - [Covenanters lost, "The country itself, to Cromwell, 1650–1652"]
+    - [Killed in battle, "Royalists claimed 15,000 enemies killed in six battles; historians think it was fewer"]

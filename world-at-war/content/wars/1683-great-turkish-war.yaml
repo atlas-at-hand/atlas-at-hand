@@ -95,16 +95,27 @@ sources:
     url: https://doi.org/10.57132/book4
   - title: The Crimean and Azov campaigns (Canadian Institute of Ukrainian Studies)
     url: https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CU%5CRusso6Turkishwars.htm
+  - title: "Listy Jana Trzeciego króla polskiego pisane do królowej Maryi Kazimiry, 1683 (Polish Wikisource)"
+    url: https://pl.wikisource.org/wiki/Listy_Jana_Trzeciego_Kr%C3%B3la_Polskiego
+  - title: Zweite Wiener Türkenbelagerung (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Zweite_Wiener_T%C3%BCrkenbelagerung
+  - title: Perchtoldsdorf (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Perchtoldsdorf
+  - title: Sobieski’s last attempt to take Moldavia, 1691 (Wilanów Palace Museum, in Polish)
+    url: https://www.wilanow-palac.pl/pasaz-wiedzy/ostatnia-proba-opanowania-moldawii-przez-jana-iii-sobieskiego-1691
+  - title: John III Sobieski timeline (Timelines and Soundtracks)
+    url: http://timelinesandsoundtracks.blogspot.com/2023/01/john-iii-sobieski-timeline.html
 steps:
   - title: The relief of Vienna
     date: 1683
     when: "1683-07"
     borders: "1683-09-12"
     countries: [at, pl, tr, de, sk]
-    commanders: [eugene-of-savoy]
+    commanders: [eugene-of-savoy, john-iii-sobieski]
     body:
       - In 1683 the grand vizier Kara Mustafa Pasha marched up the Danube with the main Ottoman army and on 14 July laid siege to Vienna, the Habsburg capital. Count Ernst Rüdiger von Starhemberg held the city with soldiers and armed citizens through two months of mining and assaults, while disease and hunger spread inside the walls. Emperor Leopold I had signed an alliance with Poland–Lithuania in March, and John III Sobieski came south with his army to join Imperial, Bavarian, Saxon and other German troops at Tulln.
       - The relief army, some 70,000–80,000 men under Sobieski’s overall command, came down from the Kahlenberg on 12 September. Late in the afternoon a huge cavalry charge, led by the Polish hussars, broke the Ottoman army, which fled leaving its camp behind. Sobieski followed up with a victory at Párkány on the Danube in October, after a defeat there two days before. Kara Mustafa was executed at Belgrade on the sultan’s orders that December, and in 1684 the Emperor, Poland, Venice and the Pope formed the Holy League.
+      - The country round Vienna had been burned in the first days of July. Hainburg was stormed after a short siege, and nine in ten of its people were killed or carried off. At Perchtoldsdorf the people gave up their fortified church on 16 July and were attacked all the same. Later books say that nearly all were killed. Of about 2,000 people, 300 to 400 probably died, and others were led away to be sold. After the battle Sobieski wrote to his wife of the many women whom the fleeing army had killed in its camp, and of a boy of three with his face cut open.
     facts:
       - [Battle of Vienna, "12 September 1683, allied victory"]
       - [Relief army, "About 70,000–80,000, roughly a quarter to a third of them Polish"]
@@ -144,6 +155,48 @@ steps:
         label: Kara Mustafa
         phase: 1
         via: [[19.04, 47.5], [17.9, 47.75], [16.5, 48.15]]
+  - title: Párkány and Esztergom
+    date: October 1683
+    when: "1683-10-07"
+    borders: "1683-10-27"
+    countries: [sk, hu, pl, tr]
+    commanders: [john-iii-sobieski]
+    body:
+      - Sobieski hurried after the beaten army with his own cavalry and did not wait for the Austrians. On 7 October he rode towards the bridge at Párkány with fewer than 5,000 men and met the whole Ottoman force. His dragoons were cut down, and his horsemen fled. He got away with seven companions, bruised black by the men who had ridden against him. The army thought that he was dead. He wrote to his wife that it was God’s punishment for the churches that his soldiers had robbed, and for their extortion and adultery on the march.
+      - Two days later he and Charles of Lorraine attacked together. The Ottomans were driven against the Danube, the bridge broke under them, and about 9,000 were killed or drowned. “Neither side takes prisoners now”, Sobieski wrote. He called it a greater victory than Vienna. Esztergom, Ottoman for most of 140 years, gave up before the end of the month. About 5,000 people walked out of it with what they could carry.
+    facts:
+      - [First battle, "7 October 1683, about 1,000 Poles killed"]
+      - [Second battle, "9 October 1683, about 9,000 Ottomans killed"]
+      - [Esztergom, "Surrendered in late October 1683"]
+    markers:
+      - kind: battle
+        name: Battles of Párkány
+        date: 7 and 9 October 1683
+        text: A defeat and a victory on the same ground. The town is Štúrovo in Slovakia now.
+        lonlat: [18.72, 47.80]
+        lp: t
+      - kind: taken
+        side: hb
+        name: Esztergom
+        date: October 1683
+        text: “If one squeezed a handful of this earth, blood would run out”, Sobieski wrote of the place.
+        lonlat: [18.74, 47.787]
+        lp: b
+      - kind: event
+        name: Vienna
+        date: September 1683
+        text: Sobieski sent the emperor some horses. He wrote home that Leopold had been thankful for them, and nothing more.
+        lonlat: [16.37, 48.21]
+        lp: l
+    arrows:
+      - side: pl
+        label: Sobieski
+        phase: 1
+        via: [[16.6, 48.15], [17.2, 48.05], [18.1, 47.85], [18.62, 47.83]]
+      - side: hb
+        label: Charles of Lorraine
+        phase: 2
+        via: [[17.3, 47.95], [18.0, 47.8], [18.6, 47.79]]
   - title: Podolia regained
     date: 1684–1699
     when: "1684"
@@ -314,6 +367,64 @@ steps:
         side: hb
         label: Taken by the Holy League, 1683–1686 (approximate)
         atoms: [SK-NI~hu1938, HU-KE, HU-TB, HU-BU, HU-ED, HU-PE, HU-NO, HU-ST, HU-SD, HU-CS, HU-HV, HU-PS, HU-BA!]
+  - title: Sobieski in Moldavia
+    date: 1686 and 1691
+    when: "1686-07-21"
+    borders: "1686-10-23"
+    countries: [md, ro, ua, pl]
+    commanders: [john-iii-sobieski]
+    body:
+      - Sobieski wanted a Poland that reached the Danube, and Moldavia lay in between. Holding it would also cut Kamianets off. In July 1686 he crossed the Dniester at Khotyn with 36,000 men and 88 guns, and in August he rode into Iași. The prince, Constantin Cantemir, had gone over to the Ottoman camp. Beyond Iași the grass was dry and the Tatars burned it. Horses starved, and Sobieski turned back in September. Iași burned while his army was there. Polish writers say that it was not his order, and that the fire began in the stores of the monasteries.
+      - He tried once more in 1691, old and ill, with about 30,000 men. They drove off the Tatars on the Prut in September. Cantemir went over to the other side again, and there was no bread. The army took the fortress of Neamț in October and then refused to go farther. Few of the villages on the way had anything left for the winter. Sobieski never led an army again.
+    facts:
+      - [First campaign, "21 July – 13 October 1686"]
+      - [Second campaign, "Late August – late October 1691"]
+      - [What was kept, "Neamț, Soroca and some castles, until the peace of 1699"]
+    markers:
+      - kind: event
+        side: pl
+        name: Khotyn
+        date: 21 July 1686
+        text: The army crossed the Dniester near the field of 1673.
+        lonlat: [26.5, 48.51]
+        lp: t
+      - kind: taken
+        side: pl
+        name: Iași
+        date: 16 August 1686
+        text: The capital was entered without a fight and burned the next month.
+        lonlat: [27.59, 47.16]
+        lp: r
+      - kind: battle
+        side: pl
+        name: Pererîta
+        date: 12–13 September 1691
+        text: Guns and infantry drove the Tatars from the river Prut.
+        lonlat: [26.93, 48.21]
+        lp: r
+      - kind: taken
+        side: pl
+        name: Neamț
+        date: 14 October 1691
+        text: The fortress gave up after a day of cannon fire.
+        lonlat: [26.36, 47.21]
+        lp: l
+      - kind: taken
+        side: pl
+        name: Soroca
+        date: Autumn 1691
+        text: A Polish garrison held this castle on the Dniester to stop supplies for Kamianets.
+        lonlat: [28.3, 48.16]
+        lp: r
+    arrows:
+      - side: pl
+        label: "1686"
+        phase: 1
+        via: [[26.5, 48.47], [27.1, 48.0], [27.6, 47.45], [27.7, 47.12], [27.75, 46.6]]
+      - side: pl
+        label: "1691"
+        phase: 2
+        via: [[25.6, 48.42], [26.3, 48.3], [26.9, 48.2], [27.1, 47.6], [26.9, 47.05], [26.45, 47.2]]
   - title: Golitsyn’s Crimean campaigns
     date: 1687 and 1689
     when: "1687-05"
@@ -716,7 +827,7 @@ outcome:
   borders: "1700-07-14"   # Russia’s peace, the Treaty of Constantinople, came a year after Karlowitz
   body:
     - "The Holy League won, and the Habsburg Monarchy won most. Its gain of some 60,000 square miles of Hungary, with the Banat taken eighteen years later, made it the dominant power in Central Europe. The war was costly on both sides: Bodart counts 300,000 imperial soldiers killed and wounded, about 120,000 of them killed, and Levy and Clodfelter put the Ottoman military dead at 384,000. The treaty also opened the Maros and the Tisza, where they formed the new border, to the shipping and fishing of both empires, and bound the sultan to let the Catholic churches in his lands near the border carry on."
-    - "Poland–Lithuania gave back the fortresses it had taken in Moldavia. The Ottomans released their prisoners, moved the Buda Tatars out of Moldavia and promised an end to Tatar raids, and the Commonwealth paid no more tribute; it never again fought the Ottomans, Wojtasik writes. Russia, which agreed only a truce at Karlowitz, had Azov recognised as its own in 1700 but had to give it back in 1711 after the failed Pruth campaign, and Venice lost the Morea again at Passarowitz in 1718. In Right-bank Ukraine, Polish again, the Sejm abolished the Cossack regiments in 1699, a main cause of the Paliy uprising that followed."
+    - "Poland–Lithuania gave back the fortresses it had taken in Moldavia. The Ottomans released their prisoners, moved the Budjak Tatars out of Moldavia and promised an end to Tatar raids, and the Commonwealth paid no more tribute; it never again fought the Ottomans, Wojtasik writes. Russia, which agreed only a truce at Karlowitz, had Azov recognised as its own in 1700 but had to give it back in 1711 after the failed Pruth campaign, and Venice lost the Morea again at Passarowitz in 1718. In Right-bank Ukraine, Polish again, the Sejm abolished the Cossack regiments in 1699, a main cause of the Paliy uprising that followed."
   facts:
     - [Result, "Holy League victory; the Ottoman Empire’s first great loss of land in Europe"]
     - [Habsburgs won, "Hungary except the Banat of Temesvár, Transylvania, Slavonia and most of Croatia, some 60,000 square miles"]

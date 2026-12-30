@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from atlas.derivations import landscape
+from atlas.derivations import landscape, shores
 from atlas.importers import beyer, blue_marble
 
 GRASS, SAND, WATER, MUD = (60, 90, 40), (180, 150, 100), (10, 25, 60), (90, 75, 35)
@@ -128,6 +128,28 @@ def test_the_sea_gives_way_to_the_colour_of_the_land_beside_it():
     np.testing.assert_allclose(out[180, 540], SAND, atol=2)
     np.testing.assert_array_equal(out[102, 102], landscape.LAKE)
     np.testing.assert_array_equal(out[180, 200], GRASS)
+
+
+def test_the_water_of_a_lake_with_shores_of_its_own_becomes_ground():
+    ring = [[60, 40], [80, 40], [80, 60], [60, 60]]
+    region = shores.Region.model_validate({
+        "id": "made-up", "name": "Made up", "box": (55, 35, 85, 65), "cells": 50, "sea": [], "note": "A sea.", "method": "Drawn.", "uncertainty": "Large.",
+        "sources": [{"title": "A book"}], "attribution": "Us", "openstreetmap": [], "rivers": [], "natural_earth": {"lakes": ring},
+        "levels": [{"name": "Sea", "area": ring, "levels": [[1900, 50], [2000, 20]]}]})
+    picture = np.full((1800, 3600, 3), SAND, np.uint8)
+    heights = np.full((1800, 3600), 45)
+    clear, green, pond, high, outside = (np.s_[row : row + 20, 2450 : 2450 + width] for row, width in ((320, 20), (350, 20), (380, 2), (410, 20), (510, 20)))
+    for part in (clear, pond, high, outside):
+        picture[part] = WATER
+    picture[green] = (40, 110, 30)
+    heights[high] = 60
+    gone = landscape.lake_beds(picture, heights, [region])
+    assert gone[clear].all() and gone[green].all()
+    assert not gone[pond].any() and not gone[high].any() and not gone[outside].any()
+    # Where the green is reeds, only the open water goes.
+    reeds = region.model_copy(update={"natural_earth": region.natural_earth.model_copy(update={"reeds": True})})
+    gone = landscape.lake_beds(picture, heights, [reeds])
+    assert gone[clear].all() and not gone[green].any()
 
 
 def test_a_change_is_stored_around_the_middle(tmp_path):

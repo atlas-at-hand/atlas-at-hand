@@ -1,0 +1,188 @@
+# The Aral Sea, Lake Sarykamysh and the Uzboy from 20,000 BCE to today. README.md says how to write such a file. Places are [longitude, latitude].
+#
+# Heights. The measured level is in the comment at each entry, and the number is the contour of GEBCO that encloses the area measured in that
+# year. The two agree down to 50 m. Below, GEBCO's sea floor lies up to 4 m too low, and its eastern basin is flat at 27 m.
+#   measured   53.4   51.4   49.0   45.8   41.9   38.2   33.3
+#   contour    53.4   49     46.7   43.8   40.5   34.3   29
+id: aral-sea
+name: Aral Sea, Lake Sarykamysh and the Uzboy
+box: [56.3125, 40.296, 62.4085, 47.2]    # it meets the box of the Caspian where no hollow below the ocean lies
+cells: 125
+sea: []                                 # a lake with a level of its own
+
+note: >-
+  The Aral Sea has no outlet. It lives on the Amu Darya and the Syr Darya, and it falls when they run elsewhere or people take their water.
+  It begins about 17,600 years ago, as the glaciers of the Pamir and the Tian Shan melt. For long times the Amu Darya fills Lake
+  Sarykamysh instead, whose overflow is the Uzboy, a river of 550 km to the Caspian. Forts, caravanserais and
+  graves line its dry bed. In 1221 the Mongols take Gurganj, now Kunya-Urgench, and break its dam. The river
+  turns to Sarykamysh, and in 1417 Hafiz-i Abru writes that the Aral is gone. People
+  build a mausoleum and houses at Kerderi, on ground that lies 19 metres under water in 1960. After about 1573 the river comes back and the sea fills.
+  In 1960 it is the fourth largest lake on Earth. Then the Soviet Union leads both rivers to its cotton fields. The sea splits
+  in two in 1987 and loses nine tenths of its water. The fishery dies, and the wind blows salt and
+  poison from the bed over the people of Karakalpakstan and Kyzylorda. A dam at Kokaral has kept the northern part at 42 metres since 2005. In 2014 the eastern basin
+  dries up wholly for the first time in some 600 years. Sarykamysh has filled again since the 1960s, with the waste water of the fields.
+
+method: >-
+  Shores are contour lines of the GEBCO_2026 Grid, averaged over a kilometre. The levels of 1780 to 2009 are those of cawater-info.net and of Giese and others
+  (1998), as German Wikipedia lists them. The atlas chose the contours after 1960 so that they enclose the measured areas, since the sea floor in GEBCO
+  is too low there. The shallow eastern basin after 2000 is drawn by hand after NASA's satellite picture of July 2004 and scaled to
+  the areas of later years. For the Middle Ages it takes the outline of 2001. The Uzboy, the Daryalyk and the bed of the Syr Darya past Kerderi follow the
+  lowest ground in GEBCO, found by a script. The other courses of the two rivers are Natural Earth's of today. The two waters of today
+  come from OpenStreetMap.
+uncertainty: >-
+  Levels before 1780 are estimates, and scholars disagree about them. That Kerderi stood dry gives a level of about 32 metres at most in the 13th to 15th centuries.
+  How early the sea fell is open. Krivonogov and others (2014) have it low from about 1200, and Sala (2019) blames irrigation and a shift of the Syr Darya
+  before the Mongols came. Older works give Aral levels of 65 and 73 metres around 3000 and 1000 BCE. Settlements at 42 to 46 metres from that time speak
+  against them, and the atlas follows the settlements. No level is known for the first ten thousand years. Lake Sarykamysh stood
+  at 50 to 62 metres in the 14th to 16th centuries, and 54 metres is drawn, where GEBCO has its outlet today. How much water went down the Uzboy, and whether it reached the Caspian all the time,
+  has been disputed since Barthold and Tolstov. Weinberg finds a steady flow from the 5th century BCE to the 4th century CE, others only floods.
+  Shores after 2000 changed with each season. One outline stands for a year.
+
+sources:
+  - {title: "Aralsee (German Wikipedia), with the levels of 1780 to 2009 from cawater-info.net and Giese and others (1998), the areas, and Kerderi at 32 m after Krivonogov and others (2014)", url: "https://de.wikipedia.org/wiki/Aralsee"}
+  - {title: "Аральское море (Russian Wikipedia), with levels and areas from 1960 to 2015", url: "https://ru.wikipedia.org/wiki/Аральское_море"}
+  - {title: "Aral Sea (Wikipedia)", url: "https://en.wikipedia.org/wiki/Aral_Sea"}
+  - {title: "Kerderi (Wikipedia), after Krivonogov (2009) and Krivonogov and others (2014)", url: "https://en.wikipedia.org/wiki/Kerderi"}
+  - {title: "World of Change: Aral Sea, NASA Earth Observatory", url: "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea"}
+  - {title: "The Aral Sea Loses Its Eastern Lobe (2014), NASA Earth Observatory, with Philip Micklin on the drying of the Middle Ages", url: "https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437"}
+  - {title: "South Aral Sea (Wikipedia), on the eastern basin from 2008 to 2014", url: "https://en.wikipedia.org/wiki/South_Aral_Sea"}
+  - {title: "Sala (2019), Quantitative Evaluation of the Impact on Aral Sea Levels by Anthropogenic Water Withdrawal and Syr Darya Course Diversion During the Medieval Period, abstract", url: "https://doi.org/10.1007/978-3-030-00728-7_5"}
+  - {title: "Ученые выяснили, каким был возраст Аральского моря (2019), on Burr and others (2019)", url: "https://aif.ru/society/science/uchenye_vyyasnili_kakim_byl_vozrast_aralskogo_morya_do_nachala_vysyhaniya"}
+  - {title: "Узбой (Russian Wikipedia), after Tolstov and Weinberg", url: "https://ru.wikipedia.org/wiki/Узбой"}
+  - {title: "Сарыкамышское озеро (Russian Wikipedia), with its levels and areas", url: "https://ru.wikipedia.org/wiki/Сарыкамышское_озеро"}
+  - {title: "Uzboy (Wikipedia)", url: "https://en.wikipedia.org/wiki/Uzboy"}
+  - {title: "Konye-Urgench (Wikipedia), on the dam of Gurganj", url: "https://en.wikipedia.org/wiki/Konye-Urgench"}
+
+attribution: "Shores of the Aral Sea and Lake Sarykamysh by Atlas at hand (CC BY-SA 4.0), after GEBCO_2026, NASA and the works it names, with Natural Earth and © OpenStreetMap contributors (ODbL)"
+openstreetmap: [openstreetmap-kazakhstan-2026, openstreetmap-uzbekistan-2026]
+natural_earth:
+  rivers: ["Amu Darya", "Syr Darya"]
+  # The Aral of the 1950s and its parts, and Sarykamysh. The lakes in the delta of the Syr Darya stay.
+  lakes: [[56.80, 41.30], [58.30, 41.30], [58.60, 43.10], [61.20, 43.10], [62.20, 44.20], [62.20, 45.60], [61.52, 45.88], [61.54, 46.30], [61.90, 46.60], [61.90, 47.00], [59.00, 47.00], [58.00, 46.00], [58.00, 44.00], [56.80, 42.60]]
+
+levels:
+  - name: Aral Sea
+    # South of this the ground lies as low, but Muynak was a port on the shore, and the lakes in the delta were lakes of their own.
+    area: [[58.00, 43.62], [58.55, 43.62], [58.80, 43.72], [58.93, 43.84], [59.10, 43.87], [59.25, 43.74], [59.60, 43.64], [60.00, 43.55], [60.50, 43.40], [61.40, 43.00], [62.25, 43.60], [62.25, 46.95], [59.00, 46.95], [58.00, 46.20]]
+    steps: 3
+    levels:
+      - [15650 BCE, none]               # Burr and others: the sea begins about 17.6 thousand years ago
+      - [13350 BCE, 46]                 # an estimate. The rivers bring much water until about 15.3 thousand years ago
+      - [9500 BCE, 46]
+      - [8000 BCE, 40]                  # an estimate. Little water comes while the Amu Darya fills Sarykamysh
+      - [500 BCE, 40]                   # people live at 42 to 46 m between 3000 and 500 BCE
+      - [100 BCE, 50]                   # an estimate. Later settlements lie some 10 m higher
+      - [1100, 50]                      # the Sea of Khwarazm of the Arab geographers. An estimate
+      - [1220, 40]                      # an estimate. Krivonogov and others have the sea low from about 1200
+      - [1290, 29]                      # Kerderi stands dry until the 15th century
+      - [1291, none]                    # from here on the two basins below
+      - [1573, none]
+      - [1574, 29]
+      - [1640, 50]                      # an estimate
+      - [1780, 51]                      # 51.84 m
+      - [1824, 47]                      # 49.10
+      - [1843, 48.6]                    # 51.10
+      - [1857, 47.6]                    # 49.90
+      - [1880, 47]                      # 49.35
+      - [1912, 53.3]                    # 53.35
+      - [1920, 51.5]                    # 52.50
+      - [1935, 53.2]                    # 53.25
+      - [1960, 53.4]                    # 53.4 to 53.5 m, 68,500 to 68,900 km2
+      - [1970, 49]                      # 51.4 m, 60,700 km2
+      - [1975, 46.7]                    # 49.0
+      - [1980, 43.8]                    # 45.8 m, 51,700 km2
+      - [1985, 41]                      # 41.9
+      - [1987, 39.5]                    # the two seas part
+      - [1990, 34.3]                    # 38.2 to 39.1 m, 32,400 km2 without the northern sea
+      - [1998, 30.7]                    # 25,700 km2 without the northern sea
+      - [2000, 29]                      # 33.3 to 33.8 m
+      - [2001, none]                    # from here on the two basins below
+  - name: Northern Aral Sea
+    # Its southern shore is the former island of Kokaral, and east of it the shoal in the Berg Strait, where the dam stands.
+    area: [[59.88, 46.38], [60.05, 46.20], [60.60, 46.16], [60.76, 46.12], [61.20, 46.08], [61.52, 45.98], [61.60, 46.50], [61.60, 46.95], [59.88, 46.95]]
+    levels:
+      - [15650 BCE, none]
+      - [13350 BCE, 41]                 # part of the great sea wherever that stands higher
+      - [1986, 41]
+      - [1990, 40.3]                    # about 40 m
+      - [2005, 40.3]                    # the dam at Kokaral closes in August
+      - [2006, today]                   # 42 m, which the dam has kept since
+  - name: Western Aral Sea
+    area: [[58.05, 44.20], [58.90, 44.20], [58.90, 45.60], [59.22, 45.72], [59.50, 46.10], [58.60, 46.10], [58.05, 45.40]]
+    levels:
+      - [1290, none]
+      - [1291, 29]
+      - [1573, 29]
+      - [1574, none]
+      - [2000, none]
+      - [2001, 29]
+      - [2010, 27.5]                    # 27.5 m in 2009
+      - [2026, today]
+  - name: Lake Sarykamysh
+    area: [[56.75, 40.86], [58.00, 40.86], [58.40, 41.50], [58.40, 42.70], [56.75, 42.70]]
+    levels:
+      - [5500 BCE, none]
+      - [5000 BCE, 54]                  # the lake, its delta and the Uzboy work from the Neolithic to the end of the third millennium
+      - [2200 BCE, 54]
+      - [2000 BCE, none]                # the lake would dry up within about a century. An estimate
+      - [750 BCE, none]                 # water comes back in the late 8th or early 7th century
+      - [500 BCE, 54]                   # Weinberg: the Uzboy flows from the 5th century BCE to the 4th century CE
+      - [350, 54]
+      - [450, none]
+      - [1221, none]                    # the Mongols break the dam of Gurganj
+      - [1300, 54]                      # 50 to 62 m in the 14th to 16th centuries
+      - [1573, 54]
+      - [1670, none]                    # an estimate. Dry when Petrusevich maps it in 1876
+      - [1962, none]                    # waste water from the fields begins to fill it
+      - [1985, 3]                       # 3,200 km2
+      - [2026, 3]                       # about 3,000 km2 in 2017
+
+waters:
+  # A bay of the great sea south-west of Kokaral that stayed as a lake of its own.
+  - name: Tushchybas Bay
+    shapes:
+      - {year: 2000, area: none}
+      - {year: 2001, today: true, area: [[59.42, 45.90], [59.88, 45.90], [59.88, 46.42], [59.42, 46.42]]}
+  # The shallow basin in the east. Its outline of July 2004 is read off NASA's picture, and the others are that one widened or narrowed to
+  # the area that is left after the western and the northern sea.
+  - name: Eastern Aral Sea
+    open: true
+    traced: true
+    shapes:
+      - {year: 1290, area: none}
+      - {year: 1291, area: [[59.20, 45.76], [59.45, 45.76], [59.66, 45.82], [59.76, 45.60], [60.10, 45.62], [60.36, 45.45], [60.34, 45.00], [60.34, 44.55], [60.26, 44.24], [59.98, 44.08], [59.65, 44.02], [59.35, 44.14], [59.15, 44.40],
+               [59.05, 44.68], [59.24, 44.90], [59.36, 45.08], [59.38, 45.30], [59.30, 45.52]]}
+      - {year: 1573, area: [[59.20, 45.76], [59.45, 45.76], [59.66, 45.82], [59.76, 45.60], [60.10, 45.62], [60.36, 45.45], [60.34, 45.00], [60.34, 44.55], [60.26, 44.24], [59.98, 44.08], [59.65, 44.02], [59.35, 44.14], [59.15, 44.40],
+               [59.05, 44.68], [59.24, 44.90], [59.36, 45.08], [59.38, 45.30], [59.30, 45.52]]}
+      - {year: 1574, area: none}
+      - {year: 2000, area: none}
+      # 21,000 km2 with the two others
+      - {year: 2001, area: [[59.20, 45.76], [59.45, 45.76], [59.66, 45.82], [59.76, 45.60], [60.10, 45.62], [60.36, 45.45], [60.34, 45.00], [60.34, 44.55], [60.26, 44.24], [59.98, 44.08], [59.65, 44.02], [59.35, 44.14], [59.15, 44.40],
+               [59.05, 44.68], [59.24, 44.90], [59.36, 45.08], [59.38, 45.30], [59.30, 45.52]]}
+      # July 2004, about 9,000 km2
+      - {year: 2004, area: [[59.30, 45.66], [59.48, 45.72], [59.62, 45.76], [59.72, 45.56], [60.02, 45.55], [60.10, 45.35], [60.08, 45.00], [60.07, 44.60], [60.03, 44.35], [59.90, 44.20], [59.70, 44.14], [59.50, 44.22], [59.30, 44.45],
+               [59.18, 44.68], [59.32, 44.90], [59.42, 45.08], [59.43, 45.30], [59.38, 45.50]]}
+      # 14,200 km2 with the two others
+      - {year: 2007, area: [[59.42, 45.62], [59.56, 45.68], [59.70, 45.52], [59.96, 45.48], [60.02, 45.20], [60.00, 44.70], [59.92, 44.42], [59.72, 44.32], [59.52, 44.42], [59.36, 44.62], [59.44, 44.90], [59.50, 45.10], [59.50, 45.40]]}
+      - {year: 2009, area: none}        # nearly dry in May
+      # Refilled in 2010. 13,800 km2 with the two others in August
+      - {year: 2010, area: [[59.42, 45.62], [59.56, 45.68], [59.70, 45.52], [59.96, 45.48], [60.02, 45.20], [60.00, 44.70], [59.92, 44.42], [59.72, 44.32], [59.52, 44.42], [59.36, 44.62], [59.44, 44.90], [59.50, 45.10], [59.50, 45.40]]}
+      # 9,000 to 9,300 km2 with the two others in 2011 to 2013
+      - {year: 2011, area: [[59.52, 45.40], [59.80, 45.38], [59.90, 45.10], [59.84, 44.80], [59.66, 44.72], [59.52, 44.90]]}
+      - {year: 2013, area: [[59.52, 45.40], [59.80, 45.38], [59.90, 45.10], [59.84, 44.80], [59.66, 44.72], [59.52, 44.90]]}
+      # Dry in August 2014. Since then snowmelt has now and then left a thin sheet of water there for some months, which is not drawn
+      - {year: 2014, area: none}
+
+rivers:
+  - {name: Amu Darya, natural_earth: "Amu Darya", area: [[59.95, 40.60], [62.40, 40.60], [62.40, 42.50], [59.95, 42.50]], periods: [[20000 BCE, now]]}
+  # Between these times nearly all of its water goes to Sarykamysh, or the sea was not yet there.
+  - {name: Amu Darya to the Aral Sea, natural_earth: "Amu Darya", area: [[56.60, 42.05], [59.95, 42.05], [59.95, 47.20], [56.60, 47.20]], periods: [[15650 BCE, 5500 BCE], [2200 BCE, 1221], [1573, now]]}
+  - {name: Daryalyk, lines: [[[59.97, 42.30], [59.72, 42.28], [59.46, 42.26], [59.15, 42.36], [58.80, 42.33], [58.65, 42.19], [58.25, 42.10], [57.85, 42.00], [57.50, 41.95]]], periods: [[5500 BCE, 2200 BCE], [750 BCE, 350], [1221, 1573]]}
+  # Found along the lowest ground from the outlet of the lake. The lower end lies in the box of the Caspian.
+  - name: Uzboy
+    lines: [[[57.75, 41.00], [57.62, 40.90], [57.53, 40.77], [57.47, 40.51], [57.38, 40.35], [57.39, 40.19], [57.25, 40.04], [57.09, 40.02], [56.95, 39.90], [56.85, 39.89], [56.81, 39.91], [56.70, 39.86], [56.51, 39.86], [56.39, 39.92], [56.28, 39.90], [56.00, 39.92],
+             [55.67, 39.90], [55.56, 39.77], [55.53, 39.68], [55.30, 39.66], [55.22, 39.60], [55.03, 39.57], [54.95, 39.50], [54.89, 39.50], [54.73, 39.40]]]
+    periods: [[5000 BCE, 2200 BCE], [500 BCE, 350], [1300, 1573]]
+  - {name: Syr Darya, natural_earth: "Syr Darya", area: [[60.80, 45.40], [62.40, 45.40], [62.40, 47.00], [60.80, 47.00]], periods: [[20000 BCE, now]]}
+  # Its bed over the floor of the sea in the Middle Ages, past Kerderi (60.26 E, 45.72 N). An estimate along the lowest ground.
+  - {name: Syr Darya past Kerderi, lines: [[[61.03, 46.10], [60.80, 46.05], [60.62, 46.02], [60.47, 45.87], [60.42, 45.87], [60.27, 45.74], [60.05, 45.52], [59.88, 45.33], [59.60, 45.20]]], periods: [[1221, 1573]]}

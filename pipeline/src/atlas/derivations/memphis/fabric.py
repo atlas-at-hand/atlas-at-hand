@@ -45,14 +45,14 @@ HAMLETS = (((-3130, -2900, -2200, -1900), 150, (3, 8)), ((-2000, -1700, -1100, -
 PLASTERED = 0.4
 
 
-def towns(geography: dict, waters: Waters, closed: BaseGeometry, seed: int = 1851) -> list[Building]:
-    """Every quarter of every age, with the heaps and the feet of walls that some of them left."""
+def towns(geography: dict, waters: Waters, closed: BaseGeometry, seed: int = 1851, turns: tuple[int, ...] = TURNS, left: dict = HEAPS) -> list[Building]:
+    """Every quarter of every age, with the heaps and the feet of walls that some of them left. Abydos has `turns` and heaps (`left`) of its own."""
     entries = geography["towns"]
     found = quarters(entries, lot=LOT)
     for quarter, entry in zip(found, entries, strict=True):
         if not entry.get("exact"):
             quarter.area = rough(quarter.area, 16, 190)
-    SHARED.update(found=found, closed=closed, entries=entries, gardens=geography["gardens"], here=place.here())
+    SHARED.update(found=found, turns=turns, closed=closed, entries=entries, gardens=geography["gardens"], here=place.here())
     try:
         with ProcessPoolExecutor(min(len(found), worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
             done = list(pool.map(_quarter, range(len(found)), [seed + i for i in range(len(found))]))
@@ -61,7 +61,7 @@ def towns(geography: dict, waters: Waters, closed: BaseGeometry, seed: int = 185
     out = []
     for entry, houses in zip(entries, done, strict=True):
         dry = on_land(houses, waters)
-        out += [*dry, *heaps(entry["name"], dry), *feet(entry["name"], dry, geography["excavated"])]
+        out += [*dry, *heaps(entry["name"], dry, left), *feet(entry["name"], dry, geography["excavated"])]
     return out
 
 
@@ -71,7 +71,7 @@ def _quarter(i: int, seed: int) -> list[Building]:
         lot = entry.get("lot", LOT)
         build = lambda _, shape, start, end, rng: house(entry["style"], shape, start, end, rng)  # noqa: E731
         block = 1100 if lot < 150 else 5200 if lot > 400 else 2600
-        return laid_out([quarter], SHARED["closed"], SHARED["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=lot, block=block, gap=2 if lot < 150 else 4)
+        return laid_out([quarter], SHARED["closed"], SHARED["gardens"], build, turns=SHARED["turns"], rng=np.random.default_rng(seed), lot=lot, block=block, gap=2 if lot < 150 else 4)
 
 
 def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
@@ -92,11 +92,11 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     return Building(courtyard(shape, 3.8) if throw < 0.3 else shape, "mudbrick", rng.uniform(3, 6), start, end, seed=seed)
 
 
-def heaps(name: str, houses: list[Building]) -> list[Building]:
+def heaps(name: str, houses: list[Building], left: dict = HEAPS) -> list[Building]:
     """What was left of the houses of a quarter that emptied."""
-    if name not in HEAPS:
+    if name not in left:
         return []
-    (first, last), share, lay = HEAPS[name]
+    (first, last), share, lay = left[name]
     out = []
     for b in houses:
         rng = np.random.default_rng(b.seed)
@@ -137,6 +137,6 @@ def villages(geography: dict, waters: Waters, closed: BaseGeometry, seed: int = 
     return on_land(laid_out(entries, closed, [], build, turns=(-1950, -665, 1250), rng=rng, lot=430, block=1500), waters)
 
 
-def farms(valley: BaseGeometry, near: BaseGeometry, waters: Waters, seed: int = 12) -> list[Building]:
+def farms(valley: BaseGeometry, near: BaseGeometry, waters: Waters, seed: int = 12, groups: tuple = HAMLETS) -> list[Building]:
     """Small groups of mud houses among the fields."""
-    return on_land(hamlets(valley, near, Dry(Waters(shapely.Polygon(), [])), seed, HAMLETS), waters)
+    return on_land(hamlets(valley, near, Dry(Waters(shapely.Polygon(), [])), seed, groups), waters)

@@ -1,0 +1,660 @@
+# The atlas knows only whole years. Its Nanjing of 1937 has the breached wall and the ruined gates already, so `city_year` is 1936 until the night of 12 December.
+id: nanjing-1937
+name: The Nanjing Massacre
+kind: event
+summary: >-
+  In December 1937 the Japanese army takes Nanjing, the capital of China. In the weeks that follow its soldiers kill prisoners and people of the city in great numbers and rape women and girls in their thousands. A few foreigners and many Chinese helpers keep a zone open for refugees. The two postwar tribunals counted over 200,000 and over 300,000 dead.
+checked: false
+city: nanjing
+war: second-sino-japanese-war
+step: 4
+streets: true
+start: 1937-09-22T10:00
+end: 2014-12-13T12:00
+view: {center: [118.7720, 32.0560], height: 5200, tilt: 48, heading: 0}
+sides:
+  - {id: people, name: People of Nanjing, ink: gold}
+  - {id: army, name: Chinese army, ink: blue}
+  - {id: zone, name: The Safety Zone and its helpers, ink: teal}
+  - {id: jp, name: Japanese army, ink: red}
+units:
+  # --- fires, first, so that a click finds the people
+  - id: fire-shelter
+    side: jp
+    name: Bombed refugee shelter
+    type: fire
+    named: false
+    track:
+      - {t: 1937-09-22T10:30, at: [118.7372, 32.0990], frontage_m: 90, depth_m: 70, state: engaged}
+      - {t: 1937-09-22T18:00, at: [118.7372, 32.0990], frontage_m: 90, depth_m: 70, state: destroyed}
+      - {t: 1937-09-25T12:00, at: [118.7372, 32.0990], state: gone}
+  - id: fire-retreat
+    side: army
+    name: Fires at the northern gate
+    type: fire
+    named: false
+    track:
+      - {t: 1937-12-12T18:00, at: [118.7480, 32.0880], frontage_m: 80, depth_m: 60, state: engaged}
+      - {t: 1937-12-13T02:00, at: [118.7480, 32.0880], frontage_m: 160, depth_m: 120, state: engaged}
+      - {t: 1937-12-13T16:00, at: [118.7480, 32.0880], state: gone}
+  - id: fire-south
+    side: jp
+    name: Fires in the shopping streets
+    type: fire
+    named: false
+    track:
+      - {t: 1937-12-19T20:00, at: [118.7868, 32.0360], frontage_m: 120, depth_m: 90, state: engaged}
+      - {t: 1937-12-21T12:00, at: [118.7868, 32.0350], frontage_m: 260, depth_m: 420, state: engaged}
+      - {t: 1937-12-26T12:00, at: [118.7868, 32.0350], frontage_m: 260, depth_m: 420, state: destroyed}
+      - {t: 1937-12-31T12:00, at: [118.7868, 32.0350], state: gone}
+  - id: fire-centre
+    side: jp
+    name: Fire on Zhongshan Road
+    type: fire
+    named: false
+    track:
+      - {t: 1937-12-20T19:00, at: [118.7803, 32.0500], frontage_m: 60, depth_m: 80, state: engaged}
+      - {t: 1937-12-21T16:00, at: [118.7803, 32.0500], frontage_m: 90, depth_m: 160, state: engaged}
+      - {t: 1937-12-22T18:00, at: [118.7803, 32.0500], frontage_m: 90, depth_m: 160, state: destroyed}
+      - {t: 1937-12-28T12:00, at: [118.7803, 32.0500], state: gone}
+  # --- the people of the city
+  - id: shelter
+    side: people
+    name: Refugees at Xiaguan
+    short: Refugees
+    type: crowd
+    track:
+      - {t: 1937-09-22T10:00, at: [118.73839, 32.09844], facing: 255, frontage_m: 14, depth_m: 14, state: formed, note: "They have fled from the fighting around Shanghai and live in a camp by the river, near the railway station."}
+      - {t: 1937-09-22T10:35, at: [118.73839, 32.09844], facing: 255, frontage_m: 14, depth_m: 14, state: routed, note: "Hundreds of them are killed."}
+      - {t: 1937-09-22T18:00, at: [118.73835, 32.09847], state: gone}
+  - id: leaving
+    side: people
+    name: People leaving up the river
+    short: Leaving
+    type: crowd
+    track:
+      - {t: 1937-11-22T14:00, at: [118.7300, 32.0895], facing: 300, frontage_m: 14, depth_m: 120, state: formed, note: "Officials, students and whoever can pay wait for a place on a ship to Wuhan. The poor stay behind."}
+      - {t: 1937-11-23T18:00, at: [118.7300, 32.0895], facing: 300, frontage_m: 14, depth_m: 120, state: formed}
+      - {t: 1937-11-24T18:00, at: [118.7300, 32.0895], state: gone}
+  - id: steamer
+    side: people
+    name: Steamer to Wuhan
+    short: Steamer
+    type: ship
+    named: false
+    track:
+      - {t: 1937-11-22T14:00, at: [118.7262, 32.0893], facing: 210, state: formed}
+      - {t: 1937-11-22T16:30, at: [118.7262, 32.0893], facing: 210, state: moving, note: "It goes up the Yangtze to Wuhan, several days away."}
+      - {t: 1937-11-22T18:30, at: [118.7080, 32.0700], state: gone}
+  - id: zone-crowd
+    side: people
+    name: People moving into the zone
+    short: Into the zone
+    type: crowd
+    track:
+      - {t: 1937-12-08T09:00, at: [118.7760, 32.0489], facing: 270, frontage_m: 8, depth_m: 80, state: moving, note: "They carry bedding, pots and children. Rickshaws and carts are piled high."}
+      - {t: 1937-12-08T12:00, at: [118.7690, 32.0500], facing: 0, frontage_m: 10, depth_m: 80, state: formed}
+      - {t: 1937-12-10T18:00, at: [118.7690, 32.0500], state: gone, note: "Some 200,000 to 250,000 people crowd into the zone in the end."}
+  - id: ginling-women
+    side: people
+    name: Women and children at Ginling College
+    short: Ginling College
+    type: crowd
+    track:
+      - {t: 1937-12-08T10:00, at: [118.7637, 32.0553], facing: 180, frontage_m: 40, depth_m: 20, state: formed, note: "The first families come today. The college is meant for women and children only."}
+      - {t: 1937-12-13T08:00, at: [118.7637, 32.0553], facing: 180, frontage_m: 60, depth_m: 30, state: formed}
+      - {t: 1937-12-15T08:30, at: [118.7637, 32.0553], facing: 180, frontage_m: 70, depth_m: 35, state: formed, note: "More than 3,000 come in through the gate in one day, up to six in the evening."}
+      - {t: 1937-12-17T18:00, at: [118.7637, 32.0553], facing: 180, frontage_m: 80, depth_m: 40, state: formed, note: "Over 4,000 sleep in classrooms, halls and on verandas. Some must sit up all night."}
+      - {t: 1937-12-22T12:00, at: [118.7637, 32.0553], facing: 180, frontage_m: 90, depth_m: 45, state: formed, note: "Now there are nine or ten thousand."}
+      - {t: 1938-02-18T10:00, at: [118.7637, 32.0553], facing: 180, frontage_m: 60, depth_m: 30, state: formed, note: "Many who went home have come back, because it was not safe there."}
+      - {t: 1938-05-31T18:00, at: [118.7637, 32.0553], facing: 180, frontage_m: 40, depth_m: 20, state: gone}
+  - id: rabe-garden
+    side: people
+    name: Refugees in John Rabe’s garden
+    short: Rabe’s garden
+    type: crowd
+    strength: 602
+    track:
+      - {t: 1937-12-13T12:00, at: [118.77795, 32.05309], facing: 180, frontage_m: 25, depth_m: 12, state: formed, note: "They sleep under roofs of straw in his garden and in his office."}
+      - {t: 1937-12-24T12:00, at: [118.77795, 32.05309], facing: 180, frontage_m: 25, depth_m: 12, state: formed, note: "A count today finds 602 of them: 302 men and boys and 300 women and girls. Of all these, 126 are children under ten."}
+      - {t: 1938-02-23T09:00, at: [118.77795, 32.05309], state: gone}
+  - id: river-crowd
+    side: people
+    name: People and soldiers at the river
+    short: At the river
+    type: crowd
+    track:
+      - {t: 1937-12-12T19:00, at: [118.7300, 32.0905], facing: 300, frontage_m: 200, depth_m: 20, state: formed, note: "Few boats are left. The river is some two kilometres wide, and it is December."}
+      - {t: 1937-12-13T08:00, at: [118.7300, 32.0905], facing: 300, frontage_m: 200, depth_m: 20, state: formed}
+      - {t: 1937-12-13T17:00, at: [118.7300, 32.0905], facing: 300, frontage_m: 200, depth_m: 20, state: destroyed, note: "Japanese warships come up the river and fire on the boats and the bank."}
+      - {t: 1937-12-14T17:00, at: [118.7300, 32.0905], state: gone}
+  - id: taken
+    side: people
+    name: Men taken from the zone
+    short: Taken from the zone
+    type: crowd
+    strength: 1300
+    track:
+      - {t: 1937-12-15T16:30, at: [118.76462, 32.06326], facing: 215, frontage_m: 8, depth_m: 100, state: formed, note: "They are tied together. Some were soldiers and have given up their rifles. Others only have marks on their shoulders that may come from a rucksack."}
+      - {t: 1937-12-15T17:30, at: [118.76462, 32.06326], facing: 215, frontage_m: 8, depth_m: 100, state: captured, note: "About a hundred Japanese soldiers lead them off. Rabe, Smythe and Mills cannot stop it."}
+      - {t: 1937-12-15T19:30, at: [118.7605, 32.0442], state: gone}
+  - id: wharf-men
+    side: people
+    name: Men from the Overseas Chinese Club
+    short: At the wharf
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1937-12-16T17:00, at: [118.7296, 32.0893], facing: 300, frontage_m: 20, depth_m: 100, state: captured, note: "Over 5,000 refugees have been marched here from a camp in the zone, with their hands tied."}
+      - {t: 1937-12-16T18:30, at: [118.7296, 32.0893], facing: 300, frontage_m: 20, depth_m: 100, state: destroyed, note: "They are shot with machine guns at the water’s edge, and the bodies are thrown into the river."}
+      - {t: 1937-12-17T12:00, at: [118.7296, 32.0893], state: gone}
+  - id: mufushan
+    side: army
+    name: Prisoners under Mufu Hill
+    short: Prisoners
+    type: infantry
+    track:
+      - {t: 1937-12-14T10:00, at: [118.7922, 32.1305], facing: 300, frontage_m: 120, depth_m: 60, state: captured, note: "They gave themselves up near the forts north of the city, soldiers and people who had fled with them. A Japanese newspaper reports 14,777."}
+      - {t: 1937-12-16T17:00, at: [118.7922, 32.1305], facing: 300, frontage_m: 120, depth_m: 60, state: captured}
+      - {t: 1937-12-16T18:30, at: [118.78910, 32.13260], facing: 330, frontage_m: 70, depth_m: 25, state: captured, note: "A third of them are led to the bank and shot this evening."}
+      - {t: 1937-12-17T18:30, at: [118.78910, 32.13260], facing: 330, frontage_m: 70, depth_m: 25, state: destroyed, note: "The rest, some ten thousand by a soldier’s diary, are shot this evening."}
+      - {t: 1937-12-19T12:00, at: [118.78910, 32.13260], state: gone}
+  - id: taken-women
+    side: people
+    name: Twelve women taken from the college
+    short: Taken
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1937-12-17T20:30, at: [118.7628, 32.0553], facing: 180, frontage_m: 4, depth_m: 6, state: captured, note: "Soldiers have fetched them from the rooms while the staff were held at the front gate."}
+      - {t: 1937-12-17T21:00, at: [118.7628, 32.0553], state: gone, note: "They are led out through the side gate, crying."}
+    later: "By Vautrin’s account twelve were taken, by Tsen’s eleven. All but one came back the next morning, Tsen writes."
+  - id: remember
+    side: people
+    name: Mourners at the memorial
+    short: Mourners
+    type: crowd
+    track:
+      - {t: 2014-12-13T09:30, at: [118.73778, 32.03730], facing: 90, frontage_m: 60, depth_m: 30, state: formed, note: "Survivors and families of the dead are among them."}
+      - {t: 2014-12-13T12:00, at: [118.73778, 32.03730], facing: 90, frontage_m: 60, depth_m: 30, state: formed}
+  # --- the Chinese army
+  - id: guanghua-men
+    side: army
+    name: Defenders of Guanghua Gate
+    short: Defenders
+    type: infantry
+    track:
+      - {t: 1937-12-09T06:00, at: [118.81061, 32.02483], facing: 120, frontage_m: 60, depth_m: 12, state: engaged, note: "The first Japanese appear at dawn. The gate is walled up with earth, timber and barbed wire."}
+      - {t: 1937-12-10T13:00, at: [118.81061, 32.02483], facing: 120, frontage_m: 60, depth_m: 12, state: engaged, note: "They have old rifles and few heavy guns. Many are recruits of a few weeks."}
+      - {t: 1937-12-13T01:30, at: [118.81061, 32.02483], facing: 120, frontage_m: 60, depth_m: 12, state: engaged}
+      - {t: 1937-12-13T02:00, at: [118.81061, 32.02483], state: gone, note: "The 87th Division leaves the gate in the dark. Some 400 men are too badly wounded to walk and stay behind."}
+  - id: gate-crush
+    side: army
+    name: Soldiers and refugees at Yijiang Gate
+    short: The crush
+    type: crowd
+    track:
+      - {t: 1937-12-12T18:00, at: [118.7437, 32.0874], facing: 300, frontage_m: 14, depth_m: 130, state: formed, note: "Only one half of the gate stands open. Behind the crowd come cars, carts and mules."}
+      - {t: 1937-12-12T21:00, at: [118.7437, 32.0874], facing: 300, frontage_m: 14, depth_m: 130, state: routed, note: "Whoever falls does not get up again. Hundreds are crushed or trampled. One of the dead is Colonel Xie Chengrui of the Training Division."}
+      - {t: 1937-12-13T06:00, at: [118.7437, 32.0874], state: gone}
+  - id: division-36
+    side: army
+    name: 36th Division
+    type: infantry
+    track:
+      - {t: 1937-12-12T17:30, at: [118.7405, 32.0891], facing: 110, frontage_m: 16, depth_m: 12, state: formed, note: "It has orders to stop every retreat over the river. No one has told it that the city is being given up."}
+      - {t: 1937-12-12T20:00, at: [118.7405, 32.0891], facing: 110, frontage_m: 16, depth_m: 12, state: engaged, note: "Its men on top of the gate take the crowd for deserters and shoot."}
+      - {t: 1937-12-13T03:00, at: [118.7405, 32.0891], state: gone}
+  # --- the Japanese army
+  - id: bombers
+    side: jp
+    name: Bombers of the Japanese navy
+    short: Bombers
+    type: aircraft
+    strength: 12
+    track:
+      - {t: 1937-09-22T10:25, at: [118.8300, 32.0700], facing: 300, frontage_m: 300, depth_m: 150, state: moving, note: "The navy counts about fifty raids on Nanjing between August and December."}
+      - {t: 1937-09-22T10:30, at: [118.7400, 32.0985], facing: 300, frontage_m: 300, depth_m: 150, state: engaged}
+      - {t: 1937-09-22T10:36, at: [118.6600, 32.1200], state: gone}
+  - id: guanghua-attack
+    side: jp
+    name: 9th Division at Guanghua Gate
+    short: 9th Division
+    type: infantry
+    track:
+      - {t: 1937-12-10T12:00, at: [118.81027, 32.02085], facing: 345, frontage_m: 20, depth_m: 20, state: formed}
+      - {t: 1937-12-10T13:00, at: [118.81055, 32.02329], facing: 0, frontage_m: 20, depth_m: 15, state: engaged, note: "Its guns blast holes in the gate. A small party gets inside and is almost wiped out."}
+      - {t: 1937-12-13T05:00, at: [118.81055, 32.02329], facing: 0, frontage_m: 20, depth_m: 15, state: formed}
+      - {t: 1937-12-13T12:00, at: [118.81055, 32.02329], state: gone}
+  - id: enter-east
+    side: jp
+    name: 16th Division at Zhongshan Gate
+    short: 16th Division
+    type: infantry
+    track:
+      - {t: 1937-12-13T07:00, at: [118.82368, 32.04056], facing: 270, frontage_m: 14, depth_m: 100, state: formed, note: "Its commander is Nakajima Kesago. He writes in his diary today that it is the policy not to take prisoners."}
+      - {t: 1937-12-13T08:00, at: [118.82368, 32.04056], facing: 270, frontage_m: 14, depth_m: 100, state: moving}
+      - {t: 1937-12-13T10:00, at: [118.80011, 32.0437], facing: 5, frontage_m: 14, depth_m: 100, state: engaged, note: "The soldiers search the streets. They shoot at people who run."}
+      - {t: 1937-12-14T18:00, at: [118.80011, 32.0437], facing: 5, frontage_m: 14, depth_m: 100, state: gone}
+  - id: enter-south
+    side: jp
+    name: 6th Division at Zhonghua Gate
+    short: 6th Division
+    type: infantry
+    commander: tani
+    track:
+      - {t: 1937-12-12T12:00, at: [118.7767, 32.01211], facing: 345, frontage_m: 60, depth_m: 20, state: engaged, note: "They have taken the hill of Yuhuatai and shoot at the gate from there."}
+      - {t: 1937-12-12T21:00, at: [118.7767, 32.01211], facing: 345, frontage_m: 60, depth_m: 20, state: engaged, note: "Some of them stand on top of the wall."}
+      - {t: 1937-12-13T08:00, at: [118.77665, 32.01193], facing: 0, frontage_m: 14, depth_m: 80, state: moving}
+      - {t: 1937-12-13T10:00, at: [118.77771, 32.0190], facing: 15, frontage_m: 14, depth_m: 80, state: engaged, note: "They go from house to house in the poor streets of the south."}
+      - {t: 1937-12-14T18:00, at: [118.77771, 32.0190], state: gone}
+  - id: xinlukou-soldiers
+    side: jp
+    name: Soldiers in Xinlukou
+    short: About 30 soldiers
+    type: infantry
+    strength: 30
+    track:
+      - {t: 1937-12-13T10:50, at: [118.78050, 32.01772], facing: 105, frontage_m: 4, depth_m: 8, state: formed}
+      - {t: 1937-12-13T11:00, at: [118.78061, 32.01734], facing: 90, frontage_m: 4, depth_m: 8, state: engaged, note: "They knock at number 5."}
+      - {t: 1937-12-13T12:00, at: [118.78061, 32.01734], state: gone}
+  - id: zone-searchers
+    side: jp
+    name: Soldiers in the zone
+    short: Searchers
+    type: infantry
+    strength: 100
+    track:
+      - {t: 1937-12-15T16:30, at: [118.7651, 32.0620], facing: 0, frontage_m: 8, depth_m: 12, state: formed}
+      - {t: 1937-12-15T17:30, at: [118.7651, 32.0620], facing: 0, frontage_m: 8, depth_m: 12, state: moving}
+      - {t: 1937-12-15T19:25, at: [118.7612, 32.0442], state: gone}
+  - id: yamada
+    side: jp
+    name: 65th Regiment of the Yamada Detachment
+    short: 65th Regiment
+    type: infantry
+    track:
+      - {t: 1937-12-16T17:00, at: [118.7920, 32.1300], facing: 330, frontage_m: 70, depth_m: 15, state: formed, note: "They have held the prisoners since the 14th. This evening an order comes to shoot a third of them."}
+      - {t: 1937-12-16T18:30, at: [118.78965, 32.13210], facing: 330, frontage_m: 70, depth_m: 15, state: engaged}
+      - {t: 1937-12-17T18:30, at: [118.78965, 32.13210], facing: 330, frontage_m: 70, depth_m: 15, state: engaged}
+      - {t: 1937-12-19T12:00, at: [118.78965, 32.13210], state: gone, note: "They have spent two days getting rid of the bodies."}
+  - id: parade
+    side: jp
+    name: Victory parade
+    type: cavalry
+    commander: matsui
+    track:
+      - {t: 1937-12-17T13:00, at: [118.8200, 32.04102], facing: 270, frontage_m: 12, depth_m: 160, state: formed, note: "Soldiers line both sides of the road. Newsreel cameras film for the cinemas in Japan."}
+      - {t: 1937-12-17T13:30, at: [118.8200, 32.04102], facing: 270, frontage_m: 12, depth_m: 160, state: moving}
+      - {t: 1937-12-17T14:15, at: [118.7950, 32.0426], facing: 270, frontage_m: 12, depth_m: 160, state: formed}
+      - {t: 1937-12-17T16:00, at: [118.7950, 32.0426], state: gone}
+  - id: college-soldiers
+    side: jp
+    name: Soldiers at the college gate
+    short: Soldiers
+    type: infantry
+    strength: 12
+    track:
+      - {t: 1937-12-17T19:00, at: [118.7657, 32.0552], facing: 90, frontage_m: 6, depth_m: 3, state: formed, note: "Their leader says that they are looking for Chinese soldiers. He is keeping the staff away from the rooms."}
+      - {t: 1937-12-17T21:00, at: [118.7657, 32.0552], state: gone}
+  # --- the foreigners’ march
+  - id: march
+    side: zone
+    name: Foreigners on the way to the embassy
+    short: The foreigners
+    type: crowd
+    strength: 22
+    commander: rabe
+    track:
+      - {t: 1937-12-21T14:00, at: [118.7768, 32.0596], facing: 270, frontage_m: 5, depth_m: 10, state: formed, note: "14 Americans, 5 Germans, 2 Russians and an Austrian meet in front of the hospital."}
+      - {t: 1937-12-21T14:15, at: [118.7768, 32.0596], facing: 270, frontage_m: 5, depth_m: 10, state: moving}
+      - {t: 1937-12-21T14:25, at: [118.7730, 32.0603], facing: 270, frontage_m: 5, depth_m: 10, state: formed, note: "They hand in a letter that all 22 have signed."}
+      - {t: 1937-12-21T15:30, at: [118.7730, 32.0603], state: gone}
+people:
+  - id: vautrin
+    name: Minnie Vautrin
+    role: American teacher, in charge of Ginling College
+    side: zone
+    track:
+      - {t: 1937-12-08T10:00, at: [118.76475, 32.05526], note: "She is 51 and has taught here for many years. She has decided to stay."}
+      - {t: 1937-12-13T20:00, at: [118.76475, 32.05526], note: "She writes: “Tonight Nanking has no lights, no water, no telephone, no telegraph, no city paper, no radio.”"}
+      - {t: 1937-12-15T18:00, at: [118.76475, 32.05526], note: "She has stood at the gate since half past eight in the morning."}
+      - {t: 1937-12-17T19:15, at: [118.76475, 32.05526]}
+      - {t: 1937-12-17T19:30, at: [118.76618, 32.05566], note: "A soldier has slapped her at the door of a hall, because she had no key and said that there were no Chinese soldiers inside."}
+      - {t: 1937-12-17T22:45, at: [118.76618, 32.05566], note: "Only now do she and the others dare to get up and look."}
+      - {t: 1937-12-17T23:00, at: [118.76475, 32.05526], indoors: true}
+      - {t: 1937-12-18T09:00, at: [118.76475, 32.05526], note: "She goes to the Japanese embassy and tells them of the night."}
+      - {t: 1938-02-18T10:00, at: [118.76475, 32.05526], note: "She cares for the women who have nowhere to go."}
+      - {t: 1938-05-31T12:00, at: [118.76475, 32.05526]}
+    events:
+      - {t: 1938-05-31T18:00, kind: leaves}
+    later: "She stayed until the spring of 1940, when she broke down and was taken home to America. On 14 May 1941 she took her own life. She was 54."
+  - id: tsen
+    name: Tsen Shuifang
+    role: Matron and nurse of Ginling College
+    side: zone
+    track:
+      - {t: 1937-12-08T10:00, at: [118.76434, 32.05553], note: "She is 62, a nurse, and helps Vautrin run the camp. She is also known as Cheng Ruifang."}
+      - {t: 1937-12-17T19:15, at: [118.76434, 32.05553]}
+      - {t: 1937-12-17T19:30, at: [118.7660, 32.0554], note: "She has to stand at the gate beside Vautrin. The servants kneel."}
+      - {t: 1937-12-17T22:45, at: [118.7660, 32.0554], note: "She writes in her diary: “Tonight I have experienced the taste of being a slave of a toppled country.”"}
+      - {t: 1937-12-17T23:00, at: [118.76434, 32.05553], indoors: true}
+      - {t: 1937-12-18T09:00, at: [118.76434, 32.05553], note: "She nurses the sick and helps when children are born. In one week there are more than ten births here, and three deaths."}
+      - {t: 1938-05-31T12:00, at: [118.76434, 32.05553]}
+    events:
+      - {t: 1938-05-31T18:00, kind: leaves}
+    later: "On 8 April 1946 she gave a sworn statement for the tribunal in Tokyo. She died in 1969. Her diary was published in English together with Vautrin’s in 2010."
+  - id: rabe
+    name: John Rabe
+    role: Head of Siemens in Nanjing, chairman of the committee
+    side: zone
+    track:
+      - {t: 1937-11-22T15:00, at: [118.7780, 32.0527], indoors: true, note: "He is 55, a German and a member of the Nazi party. This afternoon the committee for a safety zone makes him its chairman."}
+      - {t: 1937-12-13T13:00, at: [118.7780, 32.0527], indoors: true, note: "He has driven through the south of the city and seen a body every hundred to two hundred yards. Those of civilians that he looked at had bullet holes in their backs."}
+      - {t: 1937-12-15T16:25, at: [118.7780, 32.0527], indoors: true}
+      - {t: 1937-12-15T17:00, at: [118.76421, 32.0637], note: "He, Lewis Smythe and Wilson Mills plead with the soldiers to let the men go."}
+      - {t: 1937-12-15T18:00, at: [118.76421, 32.0637], note: "He writes in his diary: “It’s hard to see people driven off like animals.”"}
+      - {t: 1937-12-15T18:30, at: [118.76421, 32.0637]}
+      - {t: 1937-12-15T19:10, at: [118.7780, 32.0527], indoors: true}
+      - {t: 1937-12-21T13:30, at: [118.7780, 32.0527], indoors: true}
+      - {t: 1937-12-21T14:00, with: march}
+      - {t: 1937-12-21T14:30, with: march, note: "He is the speaker. An embassy official, Tanaka, denies with a smile that the city is to be burnt down."}
+      - {t: 1937-12-21T16:00, at: [118.7780, 32.0527], indoors: true}
+      - {t: 1937-12-24T09:30, at: [118.7780, 32.0527], indoors: true}
+      - {t: 1937-12-24T10:00, at: [118.7777, 32.0590], indoors: true, note: "Dr Wilson takes him to the wards and the morgue. He writes: “I wanted to see these atrocities with my own eyes, so that I can speak as an eyewitness later.”"}
+      - {t: 1937-12-24T11:30, at: [118.7777, 32.0590], indoors: true}
+      - {t: 1937-12-24T12:00, at: [118.7780, 32.0527], indoors: true}
+      - {t: 1937-12-24T16:00, at: [118.7780, 32.0527], indoors: true, note: "His helpers have found a fir tree and six long candles for him."}
+      - {t: 1938-02-23T09:00, at: [118.7780, 32.0527], indoors: true}
+    events:
+      - {t: 1938-02-23T10:00, kind: leaves, text: "He leaves Nanjing. His firm has called him home."}
+    later: "In Berlin he showed Magee’s film and wrote to Hitler. The Gestapo arrested him and forbade him to speak of it. After the war he lived in poverty, and in 1948 people in Nanjing sent him money and food. He died in 1950."
+  - id: wilson
+    name: Robert Wilson
+    role: American surgeon at the University Hospital
+    side: zone
+    track:
+      - {t: 1937-12-15T10:00, at: [118.7777, 32.0590], indoors: true, note: "He is 31, was born in Nanjing, and is the only surgeon left. He writes home: “The slaughter of civilians is appalling.”"}
+      - {t: 1937-12-18T20:00, at: [118.7777, 32.0590], indoors: true, note: "He calls it “the sixth day of the modern Dante’s Inferno, written in huge letters with blood and rape”."}
+      - {t: 1937-12-19T15:00, at: [118.7777, 32.0590], indoors: true, note: "He operates on Li Xiuying and saves her life."}
+      - {t: 1938-02-18T12:00, at: [118.7777, 32.0590], indoors: true}
+    events:
+      - {t: 1938-05-31T18:00, kind: leaves}
+    later: "He told the tribunal in Tokyo in 1946 what he had seen in his hospital."
+  - id: magee
+    name: John Magee
+    role: American priest with a film camera
+    side: zone
+    track:
+      - {t: 1937-12-21T14:00, with: march}
+      - {t: 1937-12-21T14:30, with: march}
+      - {t: 1937-12-24T14:00, at: [118.7776, 32.0594], note: "He films the wounded in the hospital with his 16 mm camera."}
+      - {t: 1938-01-15T10:00, at: [118.7776, 32.0594], note: "This month he goes to the house in Xinlukou, hears Xia Shuqin and her neighbours, and films there."}
+    events:
+      - {t: 1938-02-18T10:00, kind: leaves}
+    later: "Copies of his film were smuggled out and shown in Germany and the United States. He testified in Tokyo in 1946. In 2001 his son David gave the film to the memorial in Nanjing, and with it the camera."
+  - id: xia
+    name: Xia Shuqin
+    role: Girl of eight
+    side: people
+    track:
+      - {t: 1937-12-13T10:30, at: [118.7815, 32.0175], indoors: true, note: "She is at home with her parents, her grandparents and four sisters."}
+      - {t: 1937-12-27T10:00, at: [118.7815, 32.0175], indoors: true, note: "An old woman from a home for the aged finds her and her little sister. The two have lived on crusts of rice and water for about two weeks."}
+    events:
+      - {t: 1937-12-13T11:20, kind: wounded, text: "A soldier stabs her three times with a bayonet. She faints."}
+      - {t: 1937-12-27T12:00, kind: leaves}
+    later: "An uncle took the sisters in. From the age of twelve she earned her own living. When two Japanese authors called her a false witness she sued them, and won in China in 2006 and before Japan’s highest court in 2009."
+  - id: xia-shuyun
+    name: Xia Shuyun
+    role: Her sister, aged four
+    side: people
+    track:
+      - {t: 1937-12-13T10:30, at: [118.7816, 32.0174], indoors: true, note: "The soldiers do not notice her."}
+      - {t: 1937-12-27T10:00, at: [118.7816, 32.0174], indoors: true}
+    events:
+      - {t: 1937-12-27T12:00, kind: leaves}
+  - id: xia-father
+    name: Xia Ting’en
+    role: Their father
+    side: people
+    track:
+      - {t: 1937-12-13T10:30, at: [118.7813, 32.0175], indoors: true}
+    events:
+      - {t: 1937-12-13T11:05, kind: killed, text: "He kneels and begs the soldiers to spare the others. They shoot him."}
+  - id: li
+    name: Li Xiuying
+    role: Woman of nineteen, seven months pregnant
+    side: people
+    track:
+      - {t: 1937-12-18T12:00, at: [118.7706, 32.0511], indoors: true, note: "She shelters with her father in the cellar of a school."}
+      - {t: 1937-12-19T13:30, at: [118.7706, 32.0511], indoors: true}
+      - {t: 1937-12-19T15:00, at: [118.7778, 32.0590], indoors: true, note: "Her father has brought her to the hospital, barely alive."}
+      - {t: 1938-01-31T12:00, at: [118.7778, 32.0590], indoors: true}
+    events:
+      - {t: 1937-12-19T12:10, kind: wounded, text: "She has over thirty wounds in the face, the belly and the legs."}
+      - {t: 1938-01-31T18:00, kind: leaves}
+    later: "She lost the child. She testified in 1946 and 1947. In 1998 a Japanese author wrote that she was not the woman in Magee’s film. She sued him in Tokyo and won. She died in December 2004, a few weeks before the last ruling. Her last words were given as “Remember history, not hatred”."
+  - id: tang
+    name: Tang Shengzhi
+    role: Chinese commander of Nanjing
+    side: army
+    track:
+      - {t: 1937-12-08T09:00, at: [118.7702, 32.0672], indoors: true, note: "He has promised to hold the city to the last. He orders everyone who does not fight into the zone."}
+      - {t: 1937-12-12T17:00, at: [118.7702, 32.0672], indoors: true, note: "He gives his generals a written order to break out tonight. Most of the troops never hear of it."}
+      - {t: 1937-12-12T18:30, at: [118.7702, 32.0672]}
+    events:
+      - {t: 1937-12-12T20:00, kind: leaves, text: "He leaves through the gate and crosses the river to Pukou."}
+  - id: matsui
+    name: Matsui Iwane
+    role: Japanese commander at Shanghai and Nanjing
+    side: jp
+    track:
+      - {t: 1937-12-17T13:00, with: parade}
+      - {t: 1937-12-17T15:00, with: parade, note: "Of the crimes of his men he writes in his diary: “The truth is that some such acts are unavoidable.”"}
+    events:
+      - {t: 1937-12-17T16:00, kind: leaves}
+    later: "In February 1938 he rebuked his officers for what the army had done. He said afterwards that they had laughed at him. The tribunal in Tokyo found that he had known and had done nothing effective to stop it. He was hanged on 23 December 1948."
+  - id: tani
+    name: Tani Hisao
+    role: Commander of the Japanese 6th Division
+    side: jp
+    track:
+      - {t: 1937-12-12T12:00, with: enter-south}
+      - {t: 1937-12-14T17:00, with: enter-south}
+      - {t: 1947-04-26T10:00, at: [118.77863, 32.00614], note: "A Chinese court has sentenced him to death. He has denied everything."}
+    events:
+      - {t: 1937-12-14T17:30, kind: leaves}
+      - {t: 1947-04-26T11:00, kind: killed, text: "He is shot at Yuhuatai, outside the south gate."}
+places:
+  - {name: Ginling College, at: [118.7641, 32.0558], text: "China’s first college to give women a full degree. In 1937 a camp for women and children."}
+  - {name: Committee’s office, at: [118.7638, 32.0645], text: "Number 5, Ninghai Road. Its exact place is estimated. The 3D city does not show the house."}
+  - {name: University Hospital, at: [118.7778, 32.0590], text: "Also Drum Tower Hospital, after the tower beside it. It belongs to the University of Nanking."}
+  - {name: John Rabe’s house, at: [118.7781, 32.0527]}
+  - {name: Yijiang Gate, at: [118.7416, 32.0886], text: "The gate to the river port of Xiaguan."}
+  - {name: Guanghua Gate, at: [118.8103, 32.0242]}
+  - {name: Zhongshan Gate, at: [118.8221, 32.0408]}
+  - {name: Zhonghua Gate, at: [118.7765, 32.0144]}
+  - {name: Zhongshan Wharf, at: [118.7284, 32.0898]}
+  - {name: Number 5 Xinlukou, at: [118.7815, 32.0175], text: "The home of the families Ha and Xia. Its place is estimated."}
+moments:
+  - t: 1937-09-22T10:25
+    title: Bombs on the capital
+    city_year: 1936
+    view: {center: [118.7390, 32.0975], height: 900, tilt: 55, heading: -20}
+    body:
+      - "Japan has invaded China this summer, and the two armies are fighting for Shanghai, 270 kilometres to the east. Since 15 August Japanese aircraft have bombed Nanjing, the capital, with its million people. Today they hit a camp by the river. It is full of families who fled from the war around Shanghai."
+      - "Hundreds of them die. On 28 September the League of Nations condemns the bombing of open towns. The raids go on."
+    facts: [["Raids until December, by the navy’s count", "about 50"], ["People in the city that summer", "over a million"]]
+    doubt: "The hour of the raid, the number of bombers and the exact place of the camp are estimated."
+  - t: 1937-11-22T15:00
+    title: Up the river
+    view: {center: [118.7295, 32.0885], height: 900, tilt: 55, heading: -50}
+    body:
+      - "Two months later Shanghai has fallen. On 20 November the government has announced that it is moving to Chongqing, far up the Yangtze. Ministries, universities and everyone with money are leaving. Those who stay are mostly poor."
+      - "In the city some foreigners meet this afternoon. They want to mark off a few streets where civilians will be safe, as a priest has done in Shanghai. They choose the German John Rabe, head of Siemens here and a member of the Nazi party. Germany is Japan’s ally, so the Japanese may listen to him."
+    facts: [["Left in the city in early December", "fewer than 500,000 people"]]
+    doubt: "Which ship lay here at this hour is not told. The steamer and the queue stand for many."
+  - t: 1937-12-08T10:00
+    title: The zone
+    view: {center: [118.7690, 32.0560], height: 2600, tilt: 50, heading: 0}
+    body:
+      - "The Japanese are now a day’s march away. Chiang Kai-shek, the head of the government, flew out at dawn yesterday. Today the zone opens. White flags with a red cross in a red circle mark an area of under four square kilometres. The general in command, Tang Shengzhi, orders all civilians into it."
+      - "Ginling College, a women’s college in the zone, takes in women and children. Minnie Vautrin from Illinois is in charge, with the matron Tsen Shuifang. The American embassy has called on its citizens to leave. She writes: “Men are not asked to leave their ships when they are in danger and women are not asked to leave their children.”"
+    facts: [["Size of the zone", "3.86 square kilometres"], ["Camps in it", "25 or 26"], ["Westerners who stay", "about 27"]]
+    doubt: "Japan never quite agreed to the zone. It said only that it would not attack places without Chinese troops. Vautrin wrote her sentence earlier in the autumn. Counts of the Westerners run from 22 to 27."
+  - t: 1937-12-10T13:00
+    title: No answer at noon
+    view: {center: [118.8102, 32.0236], height: 560, tilt: 58, heading: -20}
+    body:
+      - "Yesterday Japanese aircraft dropped leaflets that called on the city to surrender by noon today. Nobody has come out to answer. At one o’clock General Matsui Iwane orders the attack on all the gates."
+      - "The heaviest fighting is here, at Guanghua Gate in the south-east. Guns blow holes in it, and a few Japanese get in. The Chinese throw grenades and burning beams soaked in petrol down on them. The gate holds for two more days."
+    facts: [["Defenders of the city", "about 81,500 by a common estimate"]]
+    doubt: "Estimates of the garrison differ widely. Many of its men were recruits without training."
+  - t: 1937-12-12T21:00
+    title: The gate to the river
+    view: {center: [118.7422, 32.0880], height: 620, tilt: 56, heading: 110}
+    body:
+      - "After two more days of shelling the southern wall is breached. At five this afternoon Tang gave the order to break out. He himself crosses the river. Most units hear only rumours, and tens of thousands run north to the one gate that leads to the boats. Others throw away their uniforms in the street and take the clothes of civilians. An American reporter calls it “the wholesale undressing of an army”."
+      - "The troops who guard the gate know of no retreat and fire at the crowd. Half the gate is barred. Hundreds are crushed to death in the passage. Whoever gets through finds the bank full of people and hardly any boats. Many drown."
+    doubt: "How many died at the gate and in the river is not known. The hours of the crush are estimated within the night."
+  - t: 1937-12-13T08:00
+    title: The city falls
+    city_year: 1937
+    view: {center: [118.8170, 32.0415], height: 850, tilt: 56, heading: 75}
+    body:
+      - "By morning the defenders are gone, dead or hiding. The Japanese walk in through the broken gates in the east and south. In the afternoon their ships reach the port and fire on the people who are still crossing the river."
+      - "Rabe drives through the south of the city: “We come across corpses every 100 to 200 yards. The bodies of civilians that I examined had bullet holes in their backs.” The commander of the 16th Division, Nakajima Kesago, writes in his diary that it is the policy not to take prisoners. Suzuki Jiro, a reporter from Tokyo, sees prisoners being killed with bayonets on top of the wall by this gate."
+    doubt: "Rabe wrote these lines about the first day. The hour of his drive is estimated. Suzuki told of what he saw only later, and the day is not certain."
+  - t: 1937-12-13T10:55
+    title: Number 5 Xinlukou
+    view: {center: [118.7811, 32.0177], height: 330, tilt: 58, heading: 10}
+    body:
+      - "In a small street near the southern gate two families share a house. The landlord, a Muslim called Ha, opens when soldiers knock, and is shot. So is Xia Ting’en, who kneels and begs for the others. The soldiers kill nearly everyone in the house. They rape the mother and her two eldest daughters, who are 16 and 14, before they kill them."
+      - "Xia Shuqin is eight. She is stabbed three times and faints. When she wakes, her sister of four is crying for their mother. The two are alone with the dead for about two weeks."
+    facts: [["Killed in the house", "11 people by Magee’s notes, 7 of them of Xia’s family"], ["Left alive", "Xia Shuqin and Xia Shuyun"]]
+    doubt: "The hour and the exact place of the house are estimated. Magee filmed there in January and wrote down what the girl and the neighbours told him. His notes and her own later accounts differ in small things, such as the ages."
+  - t: 1937-12-15T17:00
+    title: Taken from the zone
+    view: {center: [118.7646, 32.0634], height: 420, tilt: 58, heading: 20}
+    body:
+      - "Two days later the killing has reached the zone. Thousands of Chinese soldiers had fled into it and given up their weapons, and the committee had hoped to save them. Now the Japanese search the camps. They look for marks of a rucksack on the shoulders, and they take policemen and other men too. Colonel Isa Kazuo of the 7th Regiment notes that in three days his men have “sternly disposed of” about 6,500."
+      - "This evening they tie up 1,300 people near the committee’s office. Rabe and the Americans Smythe and Mills plead for them in vain. He writes: “It’s hard to see people driven off like animals.” They are led away to be shot."
+    doubt: "The street and the hour are estimated. Where these men were shot is not told, so their way is a guess. Other groups were shot outside Hanzhong Gate, to the west. Killing prisoners broke the laws of war, whether they wore uniform or not."
+  - t: 1937-12-16T18:00
+    title: At the wharf
+    view: {center: [118.7296, 32.0893], height: 600, tilt: 56, heading: -50}
+    body:
+      - "Many of those who are led out of the city are shot by the river, which carries the bodies away. This evening over 5,000 men from one refugee camp in the zone stand at Zhongshan Wharf, where the ships for Wuhan left four weeks ago."
+      - "In Ginling College Minnie Vautrin has seen four men led off on a rope, and has heard the shots. She writes: “There probably is no crime that has not been committed in this city today.” George Fitch of the committee calls it the blackest day of his life."
+    doubt: "The hour is estimated within the evening. The number comes from the trials after the war."
+  - t: 1937-12-16T18:30
+    title: Under Mufu Hill
+    view: {center: [118.7897, 32.1320], height: 800, tilt: 56, heading: 10}
+    body:
+      - "At the same hour, some seven kilometres down the river, the 65th Regiment holds a great crowd of prisoners from the forts. One of its soldiers notes: “The prisoners of war amounted to 17,025. In the evening received military order, took out one third of them to the banks and the 1st Battalion shot them.” The next evening the rest follow."
+      - "Another soldier writes that he bayoneted more than thirty, and that some were old and some were children."
+    facts: [["Killed here, by different historians", "4,000 to 20,000"], ["Diaries of the regiment that were found", "24"]]
+    doubt: "The places by the river are estimated. Ono Kenji, a factory worker, asked some 200 old soldiers in the late 1980s and after, and collected these diaries. He published them with changed names. Until then it was often said in Japan that most of the prisoners had been let go or had fled, and that the rest had rioted. The diaries tell of an order."
+  - t: 1937-12-17T13:30
+    title: The entry
+    view: {center: [118.8165, 32.0416], height: 600, tilt: 57, heading: 70}
+    body:
+      - "Matsui rides into the city on horseback, at the head of a parade. He has had malaria and was not here until now. On the 14th he insisted on this early day, although his officers asked for time. To make the streets safe for the parade the units then killed prisoners all the faster."
+      - "In Japan people celebrate with lanterns. The newsreel shows the horsemen and not the dead. Matsui has heard of the crimes. He writes in his diary: “The truth is that some such acts are unavoidable.”"
+    doubt: "Prince Asaka, an uncle of the Emperor, commanded the troops in the city. An order to kill all prisoners went out under his seal. Whether he knew of it is disputed."
+  - t: 1937-12-17T19:30
+    title: At the college gate
+    view: {center: [118.7650, 32.0554], height: 360, tilt: 58, heading: -40}
+    body:
+      - "The same evening soldiers come to Ginling College, where over 4,000 women and children sleep. They order the staff to the front gate. Vautrin and Tsen have to stand there for more than an hour while the servants kneel by the road. Three Americans of the committee drive up and are sent away again."
+      - "It was a trick. Meanwhile other soldiers take twelve women out through the side gate. Vautrin remembers the dried leaves rattling, the moaning of the wind and “the cry of women being led out”. This is how it goes all over the city, night after night. A missionary, James McCallum, guesses at a thousand rapes a night."
+    facts: [["Rapes in the first month, by the Tokyo tribunal", "about 20,000"]]
+    doubt: "Vautrin tells of twelve women and Tsen of eleven. The number of rapes is an estimate. Many women never spoke of it, and many were murdered."
+  - t: 1937-12-19T12:00
+    title: Li Xiuying
+    view: {center: [118.7715, 32.0518], height: 1300, tilt: 52, heading: 35}
+    body:
+      - "Two days later three soldiers find some women in the cellar of a school at Wutai Hill, in the zone. One of them is Li Xiuying, nineteen years old and seven months pregnant. She reaches for the bayonet on a soldier’s belt, bites him and fights. They stab her until she lies still."
+      - "Her father brings her to the hospital by the Drum Tower. The surgeon Robert Wilson, who works there day and night, sews up over thirty wounds. She loses the child and lives. John Magee films her in her bed."
+    facts: [["Her wounds", "29 to 37, in different accounts"]]
+    doubt: "The hour is estimated from “about noon”. Her way to the hospital is the shortest one by the streets."
+  - t: 1937-12-21T14:00
+    title: Twenty-two foreigners
+    view: {center: [118.7795, 32.0510], height: 2400, tilt: 52, heading: -10}
+    body:
+      - "The city is burning. Trucks stop before the shops, soldiers empty them, and soon after they are on fire. Last night Rabe counted six fires at once. He writes: “There can no longer be any doubt that the Japanese are burning the city.”"
+      - "This afternoon all the foreigners walk together from the hospital to the Japanese embassy with a letter. It asks that the burning be stopped and that the troops be brought to order. The officials are polite and promise to pass it on. Almost every day the committee hands in a list of new cases, with names and addresses."
+    facts: [["Cases reported by the committee", "about 450"], ["Share of the city burnt, by the Tokyo tribunal", "about a third"]]
+    doubt: "The embassy’s place and the outlines of the fires are estimated. The 3D city shows the houses of Nanjing by the year and not those that burnt that week."
+  - t: 1937-12-24T14:00
+    title: Six hundred in a garden
+    view: {center: [118.7781, 32.0533], height: 420, tilt: 58, heading: -10}
+    body:
+      - "On Christmas Eve a helper counts the people in Rabe’s house and garden. There are 602, and one of the children is two months old. When soldiers climb over the wall, Rabe bellows at them and points to his swastika armband and his party badge. It is the flag of an ally, and they go."
+      - "This morning he had Wilson lead him through the wards and the morgue. “A man cannot be silent about this kind of cruelty!”, he writes. Magee thinks the same. He films in the hospital, and his reels will be smuggled out of the city."
+    doubt: "The day on which Magee filmed here is estimated. The film was made in December and January."
+  - t: 1938-02-18T10:00
+    title: The zone ends
+    city_year: 1938
+    view: {center: [118.7690, 32.0560], height: 2600, tilt: 50, heading: 0}
+    body:
+      - "Two months after the fall the worst is over, though not the killing and the rapes. The Japanese have ordered everybody to go home by 4 February. Many come back to the camps. They say that they might as well be killed there as be raped, robbed or killed at home. Today the committee takes a new name as a relief committee. Its last camps close about June."
+      - "All winter the Red Swastika Society, a Chinese charity whose sign is an old Buddhist one, has been carrying the dead out of the streets and ponds. On 23 February Rabe goes home."
+    facts: [["Still at Ginling in the middle of March", "3,310 people"], ["Bodies buried by the charities, by their books", "155,300"]]
+    doubt: "Of the burials 112,266 stand in the books of another charity, the Chongshantang. Many historians doubt that number. Some of the dead fell in battle. Many bodies were burnt or thrown into the river and were never counted."
+  - t: 1947-04-26T10:30
+    title: The trials
+    city_year: 1947
+    view: {center: [118.7780, 32.0095], height: 1100, tilt: 55, heading: 0}
+    body:
+      - "Nine years later Japan has lost the war. Today Tani Hisao, whose division came in through the south gate, is shot on the hill of Yuhuatai, after a trial in Nanjing. Part of the evidence was an album of sixteen photographs. Luo Jin, a boy of fifteen in a photo shop, had to develop films for Japanese soldiers, and had secretly made prints for himself. Three officers follow in January 1948. Two of them had made a contest of killing with the sword, and newspapers in Japan had printed the score."
+      - "In Tokyo the Allies try Japan’s leaders. Wilson, Magee and other witnesses testify, and Tsen sends a sworn statement. On 12 November 1948 Matsui is sentenced to death because he did nothing effective to stop his army. Prince Asaka is not charged, because he belongs to the Emperor’s family."
+    doubt: "Kasahara Tokushi, who has written much about the massacre, finds the evidence against Tani himself not fully convincing. He thinks that a full inquiry would have led to men of higher rank. Many historians doubt that the contest took place as the newspapers told it."
+  - t: 1948-11-12T12:00
+    title: How many
+    view: {center: [118.7760, 32.0560], height: 6500, tilt: 45, heading: 0}
+    body:
+      - "The court in Nanjing counted more than 300,000 dead, and this is China’s official number. The tribunal in Tokyo wrote of more than 200,000 civilians and prisoners in six weeks. Rabe had guessed at 50,000 to 60,000. The Americans Bates and Smythe reckoned with about 42,000 in and near the walls."
+      - "Among historians in Japan, Kasahara counts 160,000 to 170,000, Fujiwara Akira about 200,000 and Hata Ikuhiko about 40,000. In China some, such as Sun Zhaiwei, hold that it was up to 400,000. They count different things: the city or its six counties too, six weeks or four months, only the murdered or fallen soldiers too."
+    facts: [["Tokyo tribunal", "over 200,000"], ["Nanjing tribunal", "over 300,000"], ["Many historians outside China", "from 40,000 to 200,000"]]
+    doubt: "No exact number can be known. Few records were kept, the Japanese army burnt its files in 1945, and the river took many of the dead. That it was a massacre of tens of thousands or more is not in doubt among historians."
+  - t: 2014-12-13T10:00
+    title: Remembered and denied
+    city_year: 2014
+    view: {center: [118.7370, 32.0376], height: 520, tilt: 55, heading: -20}
+    body:
+      - "For the first time 13 December is a national day of mourning in China. It is kept here, at the memorial of 1985, which stands over one of the mass graves. The last survivors are very old. By the end of 2025 there were 24."
+      - "In Japan writers and politicians have denied the massacre since the 1970s. That is not one side of a dispute among historians. Diaries of soldiers, orders, films and graves prove it, and Japan’s government says that the killing cannot be denied. In the 1980s a journal of old officers asked its readers for reports, in the hope of clearing the army’s name. They told of massacres. The editor, Katogawa Kotaro, ended the series in 1985 with the words: “I can do nothing but apologize to the Chinese people.”"
+      - "Xia Shuqin and Li Xiuying were called false witnesses in books. Both went to court in Japan, and both won."
+    facts: [["Memorial opened", "15 August 1985"], ["In UNESCO’s Memory of the World", "since 9 October 2015"]]
+    doubt: "Japan’s foreign ministry says that killings, looting and other acts occurred and that it is hard to say how many died."
+notes:
+  - "Nearly all the words come from people who were there and wrote at the time: the diaries of Minnie Vautrin, Tsen Shuifang and John Rabe, the letters of Robert Wilson and others, the notes to John Magee’s films, and the diaries of Japanese soldiers. Xia Shuqin and Li Xiuying told their stories to Magee and Wilson within weeks, and again as old women."
+  - "The hours are estimated unless a diary gives them. So are the places of the house in Xinlukou, the committee’s office, the Japanese embassy, the college gates and the fires, and every way through the streets. The crowds on the map stand for far more people."
+  - "The soldiers’ diaries were published with changed names, to protect the families. Their words are quoted here in the English of the page that is linked."
+  - "The Chinese names of the time are spelt in different ways. Tsen Shuifang is Cheng Ruifang in newer books, Nanking is Nanjing, and Hsiakwan is Xiaguan. Japanese and Chinese names have the family name first."
+sources:
+  - {title: "Diaries of Minnie Vautrin and Tsen Shui-fang (excerpts)", url: "https://edspace.american.edu/justinjacobs/wp-content/uploads/sites/986/2023/08/Excerpts-from-the-Diaries-of-Minnie-Vautrin-and-Tsen-Shui-fang.pdf"}
+  - {title: "John Rabe’s diary (excerpts)", url: "https://www.alpha-canada.org/wp-content/themes/bcalpha-theme/Testimonies/Nanking/Eyewitness2_Rabe.pdf"}
+  - {title: "Robert Wilson’s letters (excerpts)", url: "https://www.alpha-canada.org/wp-content/themes/bcalpha-theme/Testimonies/Nanking/Eyewitness4_RWilson.pdf"}
+  - {title: "Masato Kajimoto, The Nanking Atrocities: letters and diaries of Westerners", url: "https://thenanjingmassacre.wordpress.com/2015/07/04/what-westerners-witnessed-letters-and-diaries/"}
+  - {title: "Masato Kajimoto, The Nanking Atrocities: Japanese soldiers’ diaries", url: "https://thenanjingmassacre.wordpress.com/2015/07/04/japanese-soldiers-diaries/"}
+  - {title: "Masato Kajimoto, The Nanking Atrocities: killing prisoners of war", url: "https://thenanjingmassacre.wordpress.com/2015/07/04/killing-prisoners-of-war/"}
+  - {title: "Masato Kajimoto, The Nanking Atrocities: what Japanese journalists witnessed", url: "https://thenanjingmassacre.wordpress.com/2015/07/04/what-japanese-journalists-witnessed/"}
+  - {title: "Judgment of the International Military Tribunal for the Far East, chapter VIII", url: "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-8.html"}
+  - {title: "Ministry of Foreign Affairs of Japan, History issues Q&A", url: "https://www.mofa.go.jp/policy/q_a/faq16.html"}
+  - {title: "Li Xiuying, Memorial Hall of the Victims in Nanjing Massacre", url: "https://www.19371213.com.cn/en/information/news/201703/t20170307_2248204.html"}
+  - {title: "Xia Shuqin, China Daily", url: "https://www.chinadaily.com.cn/a/201805/04/WS5aebc276a3105cdcf651bf54.html"}
+  - {title: "Xia Shuqin, Baiduwiki", url: "https://baike.baidu.com/en/item/Xia%20Shuqin/925688"}
+  - {title: "Ono Kenji and the soldiers’ diaries, People’s Daily", url: "http://en.people.cn/n3/2017/1214/c90000-9304480.html"}
+  - {title: "Tsen Shui-fang, ALPHA Education", url: "http://www.alpha-canada.org/wp-content/themes/bcalpha-theme/pdfs/classroom-presentations/TSEN%20Shui-Fang.pdf"}
+  - {title: "Nanjing Massacre, Wikipedia", url: "https://en.wikipedia.org/wiki/Nanjing_Massacre"}
+  - {title: "Battle of Nanking, Wikipedia", url: "https://en.wikipedia.org/wiki/Battle_of_Nanking"}
+  - {title: "Nanking Safety Zone, Wikipedia", url: "https://en.wikipedia.org/wiki/Nanking_Safety_Zone"}
+  - {title: "Death toll of the Nanjing Massacre, Wikipedia", url: "https://en.wikipedia.org/wiki/Death_toll_of_the_Nanjing_Massacre"}
+  - {title: "Nanjing Massacre denial, Wikipedia", url: "https://en.wikipedia.org/wiki/Nanjing_Massacre_denial"}
+  - {title: "Iwane Matsui, Wikipedia", url: "https://en.wikipedia.org/wiki/Iwane_Matsui"}
+  - {title: "Hisao Tani, Wikipedia", url: "https://en.wikipedia.org/wiki/Hisao_Tani"}
+  - {title: "John Rabe, Wikipedia", url: "https://en.wikipedia.org/wiki/John_Rabe"}
+  - {title: "Minnie Vautrin, Wikipedia", url: "https://en.wikipedia.org/wiki/Minnie_Vautrin"}
+  - {title: "John Magee (missionary), Wikipedia", url: "https://en.wikipedia.org/wiki/John_Magee_(missionary)"}

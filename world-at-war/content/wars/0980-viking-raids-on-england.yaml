@@ -1,0 +1,187 @@
+id: viking-raids-on-england
+name: "Viking raids on England"
+start: "980"
+end: "1012"
+tier: B
+summary: "From 980 fleets from Scandinavia raided England again after a long quiet. After the battle of Maldon in 991 King Æthelred’s council bought peace with silver for the first time, and the price rose from 10,000 pounds then to 48,000 in 1012. The next year the Danish king came to take the country itself."
+countries: [gb, dk, "no"]
+sides:
+  - id: vik
+    name: "Danes, Norwegians and other raiders"
+    polities: [denmark, norway]
+    ink: red
+    moves: "Raiders’ moves"
+    success: "Raiders’ success"
+  - id: eng
+    name: "England"
+    polities: [england]
+    ink: navy
+    moves: "English moves"
+    success: "English success"
+notes:
+  - "Almost all of this comes from the Anglo-Saxon Chronicle. The part on Æthelred’s reign was written by one man after the defeat of 1016, and he blames the king’s council throughout. Nobody wrote down the raiders’ side at the time."
+  - "The sums of silver are the Chronicle’s. Historians disagree on whether they are exaggerated."
+sources:
+  - title: "The Anglo-Saxon Chronicle, translated by James Ingram (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/657
+  - title: "Battle of Maldon (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Maldon
+  - title: "Olaf Tryggvason (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Olaf_Tryggvason
+  - title: "Ælfheah of Canterbury (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/%C3%86lfheah_of_Canterbury
+steps:
+  - title: "The raids return; Maldon"
+    date: "980–991"
+    when: "0991-08-10"
+    borders: "0991"
+    countries: ["gb", "no", "dk"]
+    body:
+      - "In 980 seven ships plundered Southampton and killed or carried off most of its people. The same year raiders came to Thanet and to Cheshire, and in the next years to Cornwall, Devon and Portland. These were small fleets, and the harm fell on whoever lived by the shore."
+      - "In 991 a far larger fleet came, 93 ships by one version of the Chronicle. It plundered Folkestone, Sandwich and Ipswich and landed near Maldon in Essex. Ealdorman Byrhtnoth met it there in August with his own men and the levy of the county, and was killed. An Old English poem tells how his men fought on over his body. That year the king’s council paid the raiders to stop, on the advice of Archbishop Sigeric."
+    facts:
+      - ["First raid", "Southampton, 980, by seven ships"]
+      - ["Fleet of 991", "93 ships, by one version of the Chronicle"]
+      - ["First tribute", "10,000 pounds of silver"]
+    markers:
+      - kind: taken
+        side: vik
+        name: "Southampton"
+        date: "980"
+        text: "Seven ships plundered the town. Most of the people were killed or taken away."
+        lonlat: [-1.404, 50.9]
+        lp: l
+      - kind: taken
+        side: vik
+        name: "Portland"
+        date: "982"
+        text: "Three ships came to Dorset and plundered the island."
+        lonlat: [-2.44, 50.55]
+        lp: l
+      - kind: taken
+        side: vik
+        name: "Ipswich"
+        date: "991"
+        text: "Plundered shortly before the battle of Maldon."
+        lonlat: [1.156, 52.057]
+      - kind: battle
+        side: vik
+        name: "Battle of Maldon"
+        date: "August 991"
+        text: "Fought beside the river Blackwater, probably opposite Northey Island. Ealdorman Byrhtnoth of Essex was killed."
+        lonlat: [0.7, 51.716]
+        lp: l
+    arrows:
+      - side: vik
+        label: "The fleet of 991"
+        phase: 1
+        via: [[2.6, 51.6], [1.55, 51.1], [1.5, 51.4], [1.45, 51.95], [1.2, 51.72], [0.85, 51.73]]
+  - title: "Olaf and Sweyn, and the killing of the Danes"
+    date: "993–1002"
+    when: "0994-09-08"
+    borders: "0994"
+    countries: ["gb", "no", "dk"]
+    body:
+      - "In September 994 Olaf Tryggvason of Norway and Sweyn Forkbeard of Denmark attacked London with 94 ships and were beaten off by the townspeople. They then rode through the south-east, burning and killing, until they were promised 16,000 pounds and food for the winter. Olaf was led to the king at Andover, was confirmed by the bishop, and promised never to come to England as an enemy again. The Chronicle says that he kept his word. Soon after he became king of Norway."
+      - "Others stayed. From 997 an army sailed round Cornwall, burned the abbey of Tavistock and lived off Dorset, Wight and Kent. In 1002 it was paid 24,000 pounds. In November the king, told of a plot against his life, ordered all the Danes in England to be killed on St Brice’s day. How many died is unknown."
+    facts:
+      - ["Tribute of 994", "16,000 pounds and winter quarters"]
+      - ["Tribute of 1002", "24,000 pounds"]
+      - ["St Brice’s day", "13 November 1002"]
+    markers:
+      - kind: siege
+        side: eng
+        name: "London"
+        date: "8 September 994"
+        text: "The townspeople beat off Olaf and Sweyn, who tried to set the city on fire."
+        lonlat: [-0.09, 51.512]
+        lp: t
+      - kind: treaty
+        name: "Andover"
+        date: "994"
+        text: "Olaf was confirmed with King Æthelred as his sponsor and promised to leave England in peace."
+        lonlat: [-1.48, 51.208]
+        lp: l
+      - kind: taken
+        side: vik
+        name: "Tavistock"
+        date: "997"
+        text: "The army burned the abbey and carried its treasure to the ships."
+        lonlat: [-4.144, 50.55]
+      - kind: battle
+        side: vik
+        name: "Rochester"
+        date: "999"
+        text: "The men of Kent fought without the help they had been promised, and fled."
+        lonlat: [0.505, 51.389]
+    arrows:
+      - side: vik
+        label: "Olaf and Sweyn"
+        phase: 1
+        via: [[2.6, 51.75], [1.2, 51.55], [0.3, 51.47], [-0.03, 51.5]]
+      - side: vik
+        label: "The army of 997"
+        phase: 2
+        via: [[-1.6, 50.45], [-3.6, 50.0], [-5.9, 49.95], [-5.3, 50.75], [-3.35, 51.25]]
+  - title: "Famine, and Thorkell’s army"
+    date: "1003–1012"
+    when: "1012-04-19"
+    borders: "1012-04-19"
+    countries: ["gb", "dk"]
+    body:
+      - "Sweyn came back in 1003 and burned Wilton, and the next year Norwich and Thetford. Ulfcytel of East Anglia fought him so hard that the Danes said they had never met worse hand-play in England. A famine in 1005, the worst that anyone remembered, sent the fleet home for a short while. In 1007 the king paid 30,000 pounds, and then had ships built all over the country. A quarrel among his own nobles wrecked the new fleet in 1009."
+      - "That summer the army of Thorkell the Tall landed at Sandwich. In three years it plundered most of the south and east, and no shire would help another. In September 1011 it took Canterbury and carried off Archbishop Ælfheah with more people than anyone could count. He forbade that ransom be paid for him, and on 19 April 1012 drunken men killed him at Greenwich with ox bones and an axe. When 48,000 pounds had been paid the army broke up. The crews of 45 ships entered the king’s service."
+    facts:
+      - ["Tribute of 1007", "30,000 pounds"]
+      - ["Tribute of 1012", "48,000 pounds"]
+    markers:
+      - kind: taken
+        side: vik
+        name: "Norwich"
+        date: "1004"
+        text: "Sweyn’s fleet plundered and burned the whole town."
+        lonlat: [1.297, 52.628]
+      - kind: battle
+        side: vik
+        name: "Near Ipswich"
+        date: "May 1010"
+        text: "Thorkell’s army beat Ulfcytel. The men of Cambridgeshire held out longest."
+        lonlat: [1.0, 52.2]
+        lp: l
+      - kind: taken
+        side: vik
+        name: "Canterbury"
+        date: "September 1011"
+        text: "Taken by treachery, says the Chronicle. Clergy, men and women were led away captive."
+        lonlat: [1.083, 51.28]
+        lp: l
+      - kind: event
+        side: vik
+        name: "Greenwich"
+        date: "19 April 1012"
+        text: "Archbishop Ælfheah was killed here. London buried him in St Paul’s."
+        lonlat: [-0.005, 51.48]
+        lp: l
+    arrows:
+      - side: vik
+        label: "Sweyn"
+        phase: 1
+        via: [[3.4, 53.0], [1.9, 52.65], [1.35, 52.62]]
+      - side: vik
+        label: "Thorkell"
+        phase: 2
+        via: [[2.6, 51.4], [1.45, 51.3], [1.2, 50.8], [-1.2, 50.65]]
+      - side: vik
+        label: "Thorkell, 1010"
+        phase: 3
+        via: [[1.35, 51.9], [1.0, 52.2], [0.75, 52.41], [0.12, 52.2], [-0.47, 52.13], [-0.9, 52.24]]
+outcome:
+  title: "Paid for five times, and then conquered"
+  body:
+    - "No land changed hands in these 32 years, and no battle ended the raids. The army of 1012 broke up because it had been paid. The peace held for one year. In 1013 Sweyn Forkbeard landed to take the kingdom, and the people who had been taxed for the tribute and burned out all the same gave in to him one shire after another."
+    - "The Chronicle counts five great payments, 128,000 pounds in all. It says nothing of how many people were killed or sold."
+  facts:
+    - ["Result", "The raiders were paid to leave; Denmark invaded the next year"]
+    - ["Land", "None changed hands"]
+    - ["Tribute", "10,000 pounds in 991, 16,000 in 994, 24,000 in 1002, 30,000 in 1007 and 48,000 in 1012"]
+    - ["Killed", "Unknown. Among them Ealdorman Byrhtnoth in 991 and Archbishop Ælfheah in 1012"]
