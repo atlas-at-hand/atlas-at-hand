@@ -33,6 +33,7 @@ import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched
 import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
 import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
+import { abydene } from './abydos';
 import { akhet } from './amarna';
 import { tajin } from './tajin';
 import { supe } from './caral';
@@ -512,6 +513,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'vaults': return vaults(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ciudadela': return ciudadela(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'huaca': return huaca(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'abydene': return abydene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'akhet': return akhet(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'tajin': return tajin(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'supe': return supe(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));

@@ -485,6 +485,7 @@ const en = {
   'cityEnterText.trier': 'See Trier grow from a Roman bridge into the emperors\' capital of the west, shrink to a few hamlets among ruins, and rise again as a town of archbishops, vineyards and abbeys, up close.',
   'cityEnterText.osaka': 'See Osaka through 6,000 years, up close: a tongue of land between two bays, the great tombs of Mozu, the palaces of Naniwa, the castles and their sieges, the merchants\' canals, the mills, and the harbour of today.',
   'cityEnterText.lyon': 'See Lyon grow from a Gallic hill into Lugdunum, the capital of Roman Gaul, a town of merchants and silk weavers between two rivers, and the city of today, up close.',
+  'cityEnterText.abydos': 'See Abydos in Upper Egypt through 6,000 years, up close: the tombs of the first kings, the town and temple of Osiris, the chapels of the pilgrims, the temples of Seti I and Ramesses II, and the villages on the ruins today.',
   'cityEnterText.calakmul': 'See Calakmul grow around one of the largest pyramids of the Maya, become the seat of the snake kings who beat Tikal and were beaten by it, and go back to the forest, up close.',
   'cityEnterText.oxford': 'See Oxford grow from a ford for oxen into a walled town, a university of halls and colleges, a king\'s capital in war and a city of car makers, up close.',
   cityUpClose: 'the whole city, up close',

@@ -1623,6 +1623,21 @@ export type Shape =
     }
   /** The Radcliffe Camera, a round library under a dome. */
   | { kind: 'camera'; diameter: number; height: number }
+  /**
+   * Abydos in Egypt (abydos.ts). By its `form`: the tomb of a `royal` person under a low mound with two `stelae` and `graves` small ones in rows around it, laid open with `rooms` across and
+   * along, or a hollow between banks of `sherds`; the walled enclosure of a king (`fort`) with walls `thick` metres deep, a lower `outer` one and a `chapel`, of which a ruin keeps the share `left`; `count` graves of
+   * `boats`; the hall of the `osireion`, `sunk` that many metres into the ground at the end of a passage `reach` long; a `brewery` of `count` sheds; a field of `count` small `chapels`; and a monastery (`deir`)
+   * with `rooms` domes across and along.
+   */
+  | {
+      kind: 'abydene'; form: 'royal' | 'fort' | 'boats' | 'osireion' | 'brewery' | 'chapels' | 'deir'; width: number; depth: number; height: number;
+      rooms?: [across: number, along: number]; graves?: number; sherds?: boolean; stelae?: boolean; thick?: number; outer?: boolean; chapel?: boolean; left?: number;
+      sunk?: number; reach?: number; count?: number;
+      /** Heights of the ground under a field of chapels, in rows from its back to its front. The pipeline adds them. */
+      relief?: number[][];
+      /** Whether the pipeline levels the ground under it. */
+      level?: boolean;
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

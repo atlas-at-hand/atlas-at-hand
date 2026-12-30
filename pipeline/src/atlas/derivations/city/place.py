@@ -734,6 +734,11 @@ SPARTA = City("sparta", 37.0660, 22.4300, first=-1999, low=50.0, base=200.0, ste
 # Livs by the Ridzene.
 RIGA = City("riga", 56.9550, 24.1100, first=900)
 
+# In the fields between the ruins and the Nile, so that el-Balyana on the river, Bardis and the villages of the valley lie on the ground together with the
+# whole of Abydos. The finer ground lies south-west of the middle, under the ruins from the town of Osiris to the cliffs behind the pyramid of Ahmose
+# and the royal tombs of Umm el-Qa'ab. The fields lie 66 m up, the low desert 70 to 120 and the plateau about 350. The story begins with the first graves about 4000 BCE.
+ABYDOS = City("abydos", 26.2050, 31.9450, first=-3999, base=70.0, fine=(-2500.0, -2450.0))
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

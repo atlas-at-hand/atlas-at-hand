@@ -134,7 +134,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "volubilitan",
          "tajin",
          "lakonian",
-         "quad", "camera"}
+         "quad", "camera",
+         "abydene"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -676,6 +677,15 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
             return base
         return shapely.union_all([base, place.rectangle(x, y, shape["width"] * 0.4, shape["depth"] + 2 * out, turn),
                                   *([place.rectangle(x, y, shape["width"] + 2 * out, shape["depth"] * 0.4, turn)] if ramps > 2 else [])])
+    if kind == "abydene":
+        # The rows of small graves around a king's tomb or enclosure, and the mound over the sunken hall with its passage (web/src/city/abydos.ts).
+        if shape["form"] == "osireion":
+            reach, a = shape.get("reach", 110), np.radians(turn)
+            back, left = shape["depth"] / 2 + 5, shape["width"] / 2 + reach / 2 - 10
+            passage = place.rectangle(x - np.sin(a) * back - np.cos(a) * left, y - np.cos(a) * back + np.sin(a) * left, reach, 7, turn)
+            return shapely.union_all([place.rectangle(x, y, shape["width"] + 8, shape["depth"] + 6, turn), passage])
+        beside = 2 * grave_rows(shape)
+        return place.rectangle(x, y, shape["width"] + beside, shape["depth"] + beside, turn)
     if kind == "lying":
         return place.rectangle(x, y, shape["length"] * 0.4, shape["length"], turn)
     if kind == "zedi":
@@ -843,6 +853,19 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     return place.rectangle(x, y, width, depth, turn)
 
 
+def grave_rows(shape: dict) -> float:
+    """How many metres the rows of small graves around a tomb of Abydos reach beyond it, as web/src/city/abydos.ts lays them out."""
+    count, beyond = shape.get("graves", 0), 2.0
+    inside = 6 if shape["form"] == "fort" else 0
+    for row in range(12):
+        if count <= 0:
+            break
+        a, b = ((shape[key] + inside) / 2 + 3 + row * 3 for key in ("width", "depth"))
+        count -= 2 * int((2 * a - 3) / 1.7) + 2 * int(2 * b / 1.7)
+        beyond = inside / 2 + 3 + row * 3 + 1.3
+    return beyond
+
+
 def _sides(shape: dict, x: float, y: float, turn: float) -> list[BaseGeometry]:
     """The porches of a columned hall, with the towers at their ends, and the rooms along its other sides (web/src/city/persepolis.ts)."""
     out = []
@@ -931,6 +954,9 @@ def top(shape: dict) -> float:
         highs.append(shape["height"] + 2.8)
     if shape["kind"] == "akhet" and shape.get("kiosk"):
         highs.append(shape["height"] + 4.6)
+    if shape["kind"] == "abydene" and shape["form"] in ("royal", "deir"):
+        # The slabs before a tomb, and the cross on a monastery.
+        highs.append(max(2.3, shape["height"]) if shape["form"] == "royal" else shape["height"] + 3.2)
     if shape["kind"] == "pirellone":
         highs.append(shape.get("spire", 0))
     if shape["kind"] == "djeser":
