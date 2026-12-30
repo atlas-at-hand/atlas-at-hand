@@ -4,6 +4,7 @@
 import { type Device, loadImage, type Program } from './device';
 import { PHONE } from './phone';
 import { SHORES } from './shaders';
+import { wrapLongitude } from './view';
 
 /** The shores of a region around a date: its box in degrees, the images of the years before and after it, and how far it lies between them. */
 export interface ShoreScene {
@@ -30,16 +31,17 @@ interface Sheet {
   held: Map<string, { layer: number; width: number; height: number }>;
 }
 
-/** The regions, the one closest to a place first, by the angle to the nearest corner or side of each box. */
-export function nearest<S extends Pick<ShoreScene, 'box'>>(scenes: readonly S[], { lat, lon }: { lat: number; lon: number }): S[] {
-  const away = ({ box: [west, south, east, north] }: S) => {
-    // How far east of the box's middle the place lies, the short way round the Earth.
-    const aside = Math.abs(((((lon - (west + east) / 2 + 180) % 360) + 360) % 360) - 180);
-    const [a, b] = [lat * RAD, Math.min(north, Math.max(south, lat)) * RAD];
-    const turn = Math.max(0, aside - (east - west) / 2) * RAD;
-    return Math.sin((a - b) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(turn / 2) ** 2;
-  };
-  return scenes.map((scene) => ({ scene, away: away(scene) })).sort((a, b) => a.away - b.away).map(({ scene }) => scene);
+/** The angle in degrees between a place and the nearest corner or side of a box, 0 inside it. */
+export function degreesAway([west, south, east, north]: ShoreScene['box'], { lat, lon }: { lat: number; lon: number }): number {
+  // How far east or west of the box the place lies, the short way round the Earth.
+  const aside = Math.max(0, Math.abs(wrapLongitude(lon - (west + east) / 2)) - (east - west) / 2) * RAD;
+  const [a, b] = [lat * RAD, Math.min(north, Math.max(south, lat)) * RAD];
+  return (2 * Math.asin(Math.min(1, Math.sqrt(Math.sin((a - b) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(aside / 2) ** 2)))) / RAD;
+}
+
+/** The regions, the one closest to a place first. */
+export function nearest<S extends Pick<ShoreScene, 'box'>>(scenes: readonly S[], place: { lat: number; lon: number }): S[] {
+  return scenes.map((scene) => ({ scene, away: degreesAway(scene.box, place) })).sort((a, b) => a.away - b.away).map(({ scene }) => scene);
 }
 
 const urlsOf = (scenes: readonly ShoreScene[]) => [...new Set(scenes.flatMap(({ before, after }) => [before, after]))];
