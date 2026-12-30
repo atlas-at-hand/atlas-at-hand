@@ -1329,6 +1329,16 @@ export type Shape =
   | { kind: 'gantries'; count: number; spacing: number; height: number }
   /** The stadium of 1989: straight red stands and a square tower at each corner up to `tower`. */
   | { kind: 'ferraris'; width: number; depth: number; height: number; tower: number }
+  /**
+   * Aksum (aksum.ts): a stela, carved as a house of so many `storeys` or plain, one `fallen` and broken (`depth` is its length on the ground and
+   * `height` how thick it is), a field of `count` rough ones, a mansion around a pavilion `side` metres square, the church of five aisles on
+   * its platform, the later churches on the same platform (`zion`, one of them under `thatch`), two tombs under one terrace, a slab over a tomb,
+   * the door of a tomb in its court, and a row of `count` thrones.
+   */
+  | {
+      kind: 'aksumite'; form: 'stela' | 'fallen' | 'field' | 'palace' | 'basilica' | 'zion' | 'tombs' | 'slab' | 'door' | 'thrones' | 'rooms'; width: number; depth: number; height: number;
+      storeys?: number; count?: number; side?: number; thatch?: boolean; level?: boolean;
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

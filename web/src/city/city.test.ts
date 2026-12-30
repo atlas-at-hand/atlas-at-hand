@@ -1112,6 +1112,31 @@ describe('shapes', () => {
     expect(highest(arena, 'ruin')).toBeLessThan(6);
   });
 
+  it('raises the stelae, mansions, churches and tombs of Aksum, and lays the fallen stelae down', () => {
+    const stela: Shape = { kind: 'aksumite', form: 'stela', width: 2.65, depth: 1.2, height: 21, storeys: 10 };
+    expect(highest(stela)).toBeCloseTo(21, 0);
+    expect(highest({ kind: 'aksumite', form: 'stela', width: 1.2, depth: 0.4, height: 2.2 })).toBeCloseTo(2.2, 1);
+    expect(highest({ kind: 'aksumite', form: 'fallen', width: 3, depth: 32, height: 2, storeys: 13 })).toBeLessThan(2.5);
+    expect(highest({ kind: 'aksumite', form: 'field', width: 30, depth: 20, height: 5, count: 12 })).toBeCloseTo(5, 0);
+    const palace: Shape = { kind: 'aksumite', form: 'palace', width: 80, depth: 120, height: 17, side: 24 };
+    expect(highest(palace)).toBeCloseTo(17, 0);
+    expect(highest(palace, 'ruin')).toBeLessThan(5);
+    expect(highest(palace, 'floor')).toBeLessThan(1);
+    const basilica: Shape = { kind: 'aksumite', form: 'basilica', width: 41, depth: 66, height: 21 };
+    expect(highest(basilica)).toBeCloseTo(21, 0);
+    expect(highest(basilica, 'ruin')).toBeLessThan(11);
+    for (const thatch of [true, false]) expect(highest({ kind: 'aksumite', form: 'zion', width: 41, depth: 66, height: 15, thatch })).toBeCloseTo(15, 0);
+    const tombs: Shape = { kind: 'aksumite', form: 'tombs', width: 40, depth: 36, height: 8 };
+    expect(highest(tombs)).toBeCloseTo(8, 0);
+    expect(highest(tombs, 'ruin')).toBeLessThan(5);
+    expect(highest({ kind: 'aksumite', form: 'slab', width: 17, depth: 7, height: 1.8 })).toBeLessThan(2.4);
+    expect(highest({ kind: 'aksumite', form: 'door', width: 12, depth: 14, height: 2.6 })).toBeCloseTo(2.6, 0);
+    expect(highest({ kind: 'aksumite', form: 'thrones', width: 34, depth: 2.6, height: 4, count: 12 })).toBeCloseTo(4, 0);
+    const rooms: Shape = { kind: 'aksumite', form: 'rooms', width: 20, depth: 15, height: 3.4 };
+    expect(highest(rooms)).toBeCloseTo(3.4, 0);
+    expect(highest(rooms, 'ruin')).toBeLessThan(1.8);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
