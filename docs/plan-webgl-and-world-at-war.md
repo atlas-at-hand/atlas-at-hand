@@ -1579,6 +1579,18 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of Ravenna (2026-12-30)
+
+Ravenna in Romagna with its port of Classe, from huts on piles in 480 BCE to today in 32 stages: the Via Popilia, Caesar before the Rubicon, the fleet of Augustus, Trajan's aqueduct, the silted harbour, the court of Honorius, Galla Placidia, Odoacer, Theoderic and his tomb, San Vitale, Classe, the exarchs, Charlemagne's marbles, the round towers, Porto Fuori, Frederick II, Dante, Venice, the battle of 1512, the flood of 1636, the pinewoods, the Fiumi Uniti and the Canale Corsini, Byron, Garibaldi's flight, the day labourers, the fire of 1922, the bombs of 1944, oil and gas, the sinking ground and today.
+
+- **What is known:** 114 landmarks, most of the churches and palaces on their outlines in OpenStreetMap, the dug storehouses and churches of Classe, the walls, and today's coast, port and lagoons. Today's houses take their years from the census of 2011. The ground is TINITALY.
+- **What is estimated:** the coasts of 540 and 1000, to within some hundred metres, and those of other years and of the north to within a kilometre or more. The beds of the old rivers, where the pools of the marshes lay, the lines of the streets and roads before today, all bridges, every house before today's, the houses of Classe and Caesarea, the edges of the pinewoods in each century, and which houses the bombs hit.
+- **What is debated:** where the ships of Augustus lay, how many people lived here before 1606, how many died in the sack of 1512, and who built Santa Maria in Porto Fuori. The texts say so.
+- **Known flaws:** the pinewoods before today's show only from nearby, because the map draws single trees up to 5 kilometres away. The ground is today's at all times, though it sank by as much as a metre in places in the last century. The rivers keep one width from end to end. From about 30 kilometres up the map fades to its own coarse terrain, whose coast is today's.
+- **Shared code:** seven kinds of landmark are new, at the end of their lists: the basilica of Ravenna, San Vitale, the mausoleum of Theoderic, the small church in the shape of a cross, the round bell tower, moored warships and a cooling tower. The eight-sided church and the fortress can now be of brick. Other cities come out as before.
+- **Speed** on the Linux workstation with many builds running beside it, in a large sharp window while the map turns over the town: 60 frames a second in 1700 (5.5 ms and 2.4 million triangles) and 58 today (8.9 ms, 2.2 million). It has not been measured on a real phone.
+- **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
