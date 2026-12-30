@@ -1477,3 +1477,16 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, waters and trees of San Francisco (`san_francisco/` in a
+release) are derived from OpenStreetMap, © OpenStreetMap contributors, under the
+Open Database License, and so are these. The outlines, heights and years of the
+houses inside the city come from DataSF of the City and County of San Francisco
+(Open Data Commons Public Domain Dedication and License), changed. The older
+shores come from the surveys of the U.S. Coast Survey, its successors and NOAA's
+National Geodetic Survey, changed, and the heights of the ground from the 3D
+Elevation Program of the U.S. Geological Survey. Both are in the public domain.
+The years and heights of many houses around the bay come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/san_francisco/` are the
+atlas's own, but for the shores in `surveys.yaml`, which are in the public domain.

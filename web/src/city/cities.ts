@@ -610,6 +610,11 @@ export const CITIES = [
     id: 'milan', lat: 45.47, lon: 9.185, reach: 13_000,
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
+  {
+    // From over the bay by the Ferry Building, up Market Street to Twin Peaks, with the towers and Telegraph Hill on the right.
+    id: 'san_francisco', lat: 37.79, lon: -122.42, reach: 13_000,
+    home: { lat: 37.7945, lon: -122.3975, height: 3_600, tilt: 58, heading: 262 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

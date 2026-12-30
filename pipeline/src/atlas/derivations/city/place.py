@@ -588,6 +588,12 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# On Russian Hill's western foot, so that Yerba Buena Cove with the towers of today, Chinatown, Mission Dolores and the Presidio lie on the
+# finer ground in the middle, and the Golden Gate with its bridge, Alcatraz, Angel Island, the Marin Headlands and Sausalito, Ocean
+# Beach, Hunters Point, San Bruno Mountain, Treasure Island, the port of Oakland and the shellmound of Emeryville 12 km to the east on
+# the rest. The hills of the city rise to 283 m, and San Bruno Mountain to 400. Its story begins with the shellmounds of the Ohlone and those before them.
+SAN_FRANCISCO = City("san_francisco", 37.7900, -122.4200, first=-2999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

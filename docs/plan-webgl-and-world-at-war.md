@@ -1579,6 +1579,19 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of San Francisco (2026-12-30)
+
+San Francisco and its bay, from the first shellmounds to today in 32 stages: the mounds of West Berkeley and Emeryville, the Yelamu, the Presidio and Mission Dolores, Yerba Buena, the gold rush, the fires, the ships in the cove, the vigilantes, Fort Point and Alcatraz, the cable cars, the riot against the Chinese, Golden Gate Park, the Midwinter Fair, the Ferry Building, the plague, the earthquake and fire of 1906, the refugees' camps, Angel Island, the exposition of 1915, the strike of 1934, the two bridges, Treasure Island, the camps for Japanese Americans, the shipyards, the freeways and the clearing of the Fillmore, the Haight, the occupation of Alcatraz, Moscone and Milk, the earthquake of 1989 and the towers since.
+
+- **What is known:** 206 landmarks, those that stand mostly on their outlines in OpenStreetMap. The buildings of the city are its own outlines of 2010 with measured heights, and their years come from the assessor's roll. The shores of 1852, 1853, 1857, 1882, 1943 and 1979 are the surveys of the U.S. Coast Survey, its successors and NOAA. The ground is USGS 3DEP's bare ground.
+- **What is estimated:** the year the city reached each street block, which follows outlines drawn by hand until 1884 and the oldest of today's buildings after that; every house before today's; the outlines of the fires of 1850 and 1851; the places of the Yelamu's villages; how fast the shellmounds grew; the plans of the three fairs; the ships in the cove; and the years of most houses across the bay.
+- **The roll's years:** the papers burned in 1906, so the roll gives 1900 for any older house. Those houses get a year by chance between the city's arrival and 1908. The roll also keeps the year of a house whose lot now holds a tower, so a building over 98 metres that is not a landmark is never older than 1965.
+- **The bay:** 12 ages of shores. Houses, streets and wharves follow them: nothing stands on made land before it is land, and a wharf ends where the cove under it is filled. Of the survey of 1882 only the old port can be used, so elsewhere the shores of the 1850s stay until 1900.
+- **Known flaws:** the hills are today's at every date, so the dunes downtown, the old top of Rincon Hill and the uncut side of Telegraph Hill are missing. The roads of both bridges are level. The freeways that are gone have one deck instead of two. The yards of the army and the navy have few of their buildings. Cable cars are not drawn, only their streets. Today's parks are green at every date, so the plaza before the Ferry Building is grass before it was laid out.
+- **Shared code:** `landmarks.cleared` and `replaced` take a `shortest`, for houses that stood less than 4 years between two fires, `miami/roads.py` a `first` year for made ground, and `los_angeles/fabric.py` a size of lots. Their defaults give the other cities what they had. `rotunda` can be of glass, and the house style `redwood` is new.
+- **Speed:** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

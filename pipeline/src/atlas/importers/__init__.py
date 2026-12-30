@@ -157,6 +157,10 @@ from atlas.importers import (
     miami_dade_buildings,
     microsoft_buildings,
     noaa_shorelines_miami,
+    noaa_shorelines_san_francisco,
+    osm_norcal,
+    usgs_3dep_san_francisco,
+    sf_buildings,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -312,6 +316,10 @@ DOWNLOADS = {
     usgs_3dep_miami.SOURCE_ID: usgs_3dep_miami.DOWNLOADS,
     miami_dade_buildings.SOURCE_ID: miami_dade_buildings.DOWNLOADS,
     noaa_shorelines_miami.SOURCE_ID: noaa_shorelines_miami.DOWNLOADS,
+    noaa_shorelines_san_francisco.SOURCE_ID: noaa_shorelines_san_francisco.DOWNLOADS,
+    osm_norcal.SOURCE_ID: osm_norcal.DOWNLOADS,
+    usgs_3dep_san_francisco.SOURCE_ID: usgs_3dep_san_francisco.DOWNLOADS,
+    sf_buildings.SOURCE_ID: sf_buildings.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
