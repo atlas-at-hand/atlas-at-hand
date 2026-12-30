@@ -2,7 +2,7 @@ id: maratha-mysore-war
 name: Maratha–Mysore War
 start: "1785-02"
 end: "1787-04"
-tier: C
+tier: B
 summary: "A war between Tipu Sultan’s Mysore and the Maratha state, allied with the Nizam of Hyderabad, over the lands between the Krishna and the Tungabhadra that Hyder Ali had taken from the Marathas in the 1770s. It began in 1785, when Tipu besieged and took Nargund, whose chief, a tributary of Mysore since Hyder’s conquest of 1778, had refused a higher tribute and turned to the Marathas, and occupied Kittur. Nana Phadnavis, the leading minister at Pune (Poona), allied with the Nizam, and in May 1786 their armies stormed Badami. Tipu answered by taking the Nizam’s fortress of Adoni after the allied relief army withdrew, crossing the flooded Tungabhadra and defeating the Maratha army of Haripant Phadke at Savanur in October 1786; in January 1787 he took Bahadur Benda. Both sides feared the British more than each other, and in April 1787 they made peace at Gajendragad. Tipu agreed to pay the Marathas tribute, gave up Badami, and returned Nargund, Kittur and Adoni to their former holders, but kept most of his other conquests. Three years later the Marathas and the Nizam joined the British against him."
 countries: [in]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Mysore
     polities: [mysore]
     ink: green
+    moves: Mysorean moves
+    success: Mysorean success
   - id: mar
     name: Marathas and the Nizam of Hyderabad
     polities: [marathas, hyderabad]
     ink: orange
+    moves: Maratha moves
+    success: Maratha and allied success
 notes:
   - Some accounts treat this war as the last of a series of Maratha–Mysore wars that began in the 1760s under Hyder Ali. The amounts of tribute agreed at Gajendragad are given differently in different sources.
 sources:
@@ -27,3 +31,129 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Savanur
   - title: Tipu Sultan (Britannica)
     url: https://www.britannica.com/biography/Tipu-Sultan
+  - title: "Mohibbul Hasan, History of Tipu Sultan, 1951 (Internet Archive)"
+    url: https://archive.org/details/in.gov.ignca.35228
+  - title: "The Dreams of Tipu Sultan, tr. Mahmud Husain (Internet Archive)"
+    url: https://archive.org/details/dreamsoftipusult00tipprich
+steps:
+  - title: Nargund, Kittur and Badami
+    date: February 1785 – June 1786
+    when: "1785-02"
+    borders: "1786-05-21"
+    countries: [in]
+    body:
+      - "The chief of the hill fort of Nargund, Venkat Rao Bhave, and his minister Kalopant ruled a small land that Hyder Ali had made tributary to Mysore in 1778. When Tipu asked for a higher tribute they wrote to the Maratha court at Pune, and to the English too. Tipu’s general Burhan-ud-din, who was related to him by marriage, laid siege to the fort in February 1785 and drove off a relief army. In July it gave up for want of water, on a promise that the people in it could go free. Most were let go by September. The chief and Kalopant were sent in chains with their families to a hill prison near Srirangapatna."
+      - "Burhan-ud-din went on to Kittur, whose chief surrendered without a fight. Tipu’s collector squeezed large sums out of the people there until Burhan-ud-din stopped him. In Pune Nana Phadnavis made an alliance with the Nizam. In May 1786 their armies stormed the town of Badami, and on 21 May the fort above it gave up, also from thirst. In June the garrison of Gajendragad took a bribe and went home. Tukoji Holkar overran the villages around Dharwar with his horsemen."
+    facts:
+      - [Siege of Nargund, "February – July 1785, Mysorean victory"]
+      - [Badami surrenders, "21 May 1786"]
+    markers:
+      - kind: siege
+        side: mys
+        name: Nargund
+        date: February – July 1785
+        text: The small hill fort whose tribute set off the war.
+        lonlat: [75.39, 15.72]
+        lp: r
+      - kind: taken
+        side: mys
+        name: Kittur
+        date: autumn 1785
+        text: The chief surrendered, and his land was joined to Mysore.
+        lonlat: [74.79, 15.6]
+        lp: b
+      - kind: taken
+        side: mar
+        name: Badami
+        date: 21 May 1786
+        text: The old Chalukya capital, stormed by the Marathas and the Nizam’s troops.
+        lonlat: [75.68, 15.92]
+        lp: t
+      - kind: taken
+        side: mar
+        name: Gajendragad
+        date: June 1786
+        text: Handed over by its commander for money.
+        lonlat: [75.97, 15.74]
+        lp: r
+    arrows:
+      - side: mys
+        label: Burhan-ud-din
+        phase: 1
+        via: [[76.4, 14.22], [75.9, 14.65], [75.34, 14.97], [75.05, 15.4], [75.36, 15.66]]
+      - side: mys
+        phase: 2
+        via: [[75.34, 15.7], [75.05, 15.68], [74.84, 15.62]]
+      - side: mar
+        label: Nana Phadnavis and the Nizam
+        phase: 3
+        via: [[77.14, 16.77], [76.6, 16.45], [76.1, 16.15], [75.73, 15.96]]
+  - title: Adoni, Savanur and the peace
+    date: June 1786 – April 1787
+    when: "1786-06"
+    borders: "1787-04"
+    countries: [in]
+    commanders: [tipu-sultan]
+    body:
+      - "Tipu had been in Coorg when the alliance was made. He offered to pay and was refused. Instead of marching to help Burhan-ud-din he turned aside to Adoni, a strong fort of the Nizam’s nephew south of the Tungabhadra, with the women of the Nizam’s family inside. His assaults failed. A relief army of nearly 60,000 came, but the river behind it was rising with the rains, and on 2 July it took the family away and left the fort to him. In August he took his own army over the flood in basket boats and rafts, which nobody had expected."
+      - "The Maratha army of Haripant had far more horsemen. Tipu kept to the rocky ground by the rivers and came at night. Before one of these attacks he dreamt of a handsome young man who proved to be a woman, and took it as a sign about the Marathas. On the night of 1 October three of his four columns lost their way in the dark and rain near Savanur. He reached the camp at dawn with 300 men and found it empty, fought all day, and the Marathas drew off. The nawab of Savanur, whose family was tied to Tipu’s by two marriages, fled with them. In January Tipu took Bahadur Benda."
+      - "Tipu had been seeking peace since September. Lord Cornwallis was arming in Bengal, and he did not want to fight two enemies. Nana agreed only when Cornwallis had refused to help him."
+    facts:
+      - [Adoni left to Tipu, "2 July 1786"]
+      - [Battle of Savanur, "1–2 October 1786, Mysorean victory"]
+      - [Bahadur Benda taken, "January 1787"]
+    markers:
+      - kind: taken
+        side: mys
+        name: Adoni
+        date: July 1786
+        text: The Nizam’s frontier fort, given up by the allies before the river cut them off.
+        lonlat: [77.27, 15.63]
+        lp: r
+      - kind: battle
+        side: mys
+        name: Savanur
+        date: 1–2 October 1786
+        text: A night attack that began in confusion and ended with a Maratha retreat.
+        lonlat: [75.34, 14.97]
+        lp: b
+      - kind: taken
+        side: mys
+        name: Bahadur Benda
+        date: January 1787
+        text: A steep fort near Koppal, surrendered after its commander was killed.
+        lonlat: [76.18, 15.38]
+        lp: r
+      - kind: treaty
+        name: Gajendragad
+        date: April 1787
+        text: The peace is named after the fort in the country they had fought over.
+        lonlat: [75.97, 15.74]
+        lp: t
+    arrows:
+      - side: mys
+        label: Tipu
+        phase: 1
+        via: [[77.58, 12.96], [77.6, 13.7], [77.45, 14.7], [77.29, 15.55]]
+      - side: mys
+        phase: 2
+        via: [[77.2, 15.55], [76.8, 15.35], [76.35, 15.25], [75.9, 15.05], [75.42, 14.97]]
+      - side: mar
+        label: Haripant
+        phase: 2
+        via: [[76.0, 15.65], [75.85, 15.4], [75.6, 15.15], [75.4, 15.02]]
+      - side: mys
+        phase: 3
+        via: [[75.42, 14.93], [75.8, 14.97], [76.1, 15.15], [76.17, 15.32]]
+outcome:
+  title: Tipu wins the battles and pays for peace
+  body:
+    - "Tipu had the better of the fighting and still bought the peace. He wanted the Marathas as friends, or at least at home, when the British came. Nargund, Kittur and Adoni went back to those who had held them, and Kalopant was let out of prison. The Marathas got Badami. Tipu took back Gajendragad and the other places they had occupied, and kept Savanur."
+    - "He promised 48 lakh rupees of old tribute and 12 lakh a year from then on. He had asked to be called padshah, king of kings, in Maratha letters. They settled on Nabob Tipu Sultan. No count of the dead is known. The villages between the Krishna and the Tungabhadra had been fought over for two years. The friendship did not hold, and in 1790 the Marathas and the Nizam marched with Cornwallis."
+  facts:
+    - [Result, "Mysorean success in the field, a compromise at the peace"]
+    - [Marathas won, "Badami; Nargund and Kittur back under their chiefs"]
+    - [Nizam won, "Adoni back for his nephew"]
+    - [Mysore kept, "Savanur, and the rest of the land between the Tungabhadra and the Krishna"]
+    - [Tribute, "48 lakh rupees in arrears and 12 lakh a year"]
+    - [Treaties, "Gajendragad, April 1787"]
