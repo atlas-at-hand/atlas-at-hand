@@ -2,7 +2,7 @@ id: ninth-crusade
 name: Ninth Crusade
 start: "1271-05-09"
 end: "1272-09"
-tier: C
+tier: B
 summary: The expedition of the Lord Edward, heir to the English throne and later Edward I, who reached Acre in May 1271 with about a thousand men after his uncle Louis IX died at Tunis. He raided Mamluk territory and tried to work with the Mongol Ilkhan Abaqa, whose horsemen raided around Aleppo, but could not stop Sultan Baibars, and in May 1272 the Kingdom of Jerusalem made a ten-year truce with him at Caesarea. Edward survived an assassin’s poisoned dagger in June 1272 and sailed home that September, learning on the way that his father had died.
 countries: [il, lb, sy, gb]
 sides:
@@ -25,3 +25,120 @@ sources:
     url: https://en.wikipedia.org/wiki/Ninth_Crusade
   - title: Edward I of England (Wikipedia)
     url: https://en.wikipedia.org/wiki/Edward_I_of_England
+  - title: Lord Edward’s crusade (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Lord_Edward%27s_crusade
+  - title: "Al-Maqrizi, Histoire des sultans mamlouks de l’Égypte, translated by Étienne Quatremère, vol. I (Paris, 1837–1845)"
+    url: https://archive.org/details/b22006606_0001
+steps:
+  - title: Edward at Acre
+    date: May – July 1271
+    when: "1271-05-09"
+    borders: "1271-07"
+    countries: [il, cy, eg]
+    commanders: [baibars]
+    body:
+      - Edward sailed into Acre on 9 May 1271 with no more than a thousand men, 225 of them knights. Al-Maqrizi, who takes him for the king of England, has him come to visit Jerusalem. Baibars was before Tripoli with his army. He offered its prince a truce of ten years and turned south, and in June he took Montfort, some 20 km from Acre, before the eyes of the newcomers. One morning he rode up to the gates of Acre itself. Nobody came out.
+      - Edward found that Venetian merchants, with licences from the court at Acre, sold the Mamluks the timber and metal for their weapons. He could not stop them. In the summer heat he raided St Georges-de-Lebeyne, inland from Acre, where his men burned houses and crops and some of them died of the heat. Baibars had sent seventeen galleys, made to look like Christian ships, against Cyprus. They ran onto the rocks off Limassol, and the Cypriots took the crews prisoner.
+    facts:
+      - [Edward’s force, "no more than 1,000 men, 225 of them knights"]
+      - [Montfort taken, June 1271]
+      - [Mamluk ships sent to Cyprus, "17; most were wrecked"]
+    link: { href: "#/war/mamluk-conquest-of-the-crusader-states", text: Mamluk conquest of the crusader states }
+    markers:
+      - kind: event
+        side: cr
+        name: Acre
+        date: 9 May 1271
+        text: Edward lands with eight sailing ships and thirty galleys, by the count of Western sources.
+        lonlat: [35.082, 32.928]
+        lp: l
+      - kind: taken
+        side: ma
+        name: Montfort
+        date: June 1271
+        text: The castle of the Teutonic Knights surrendered to Baibars, who let the garrison go to Acre and had the walls pulled down.
+        lonlat: [35.226, 33.045]
+      - kind: naval
+        side: cr
+        name: Limassol
+        date: June or July 1271
+        text: The Mamluk fleet was wrecked on the rocks in the night. The date is not certain.
+        lonlat: [33.04, 34.62]
+        lp: l
+    arrows:
+      - side: cr
+        label: Edward
+        phase: 1
+        via: [[32.2, 34.2], [33.6, 33.6], [34.98, 32.95]]
+      - side: ma
+        label: Baibars
+        phase: 2
+        via: [[36.1, 34.6], [36.3, 33.6], [35.75, 33.15], [35.5, 32.97], [35.26, 33.04]]
+      - side: ma
+        label: Mamluk galleys
+        phase: 2
+        via: [[31.85, 31.6], [32.2, 32.8], [33.0, 34.4]]
+  - title: Qaqun, the Mongols and the truce
+    date: October 1271 – September 1272
+    when: "1271-11"
+    borders: "1272-05"
+    countries: [il, sy, tr, eg]
+    commanders: [baibars]
+    body:
+      - Edward had written to Abaqa, the Mongol ruler of Persia. In October 1271 some 10,000 horsemen came down from Anatolia under Samagar and raided the country around Aleppo. People fled from Damascus, where the price of a camel rose to a thousand pieces of silver. When Baibars came north with his army the Mongols went home with their booty. While he was at Aleppo, Edward rode out with the military orders and knights of Cyprus against Qaqun, in the plain south of Acre. They fell on a camp of Turkmen herders who had been settled there, reportedly killed some 1,500 people, and drove off 5,000 animals. The castle held.
+      - Baibars set out against Acre in December, but rain fell so hard that his men, who had no shelter, came close to dying of it, and he sent them home. Neither side could do the other much harm. At Caesarea in the spring of 1272 envoys agreed on a truce of ten years, ten months and ten days, and the people of Acre came out in crowds to watch the sultan’s army exercise with the lance. In June a man who had come to Edward as a friend stabbed him with a dagger that was said to be poisoned. Edward killed him. Who had sent the man is not known, though many said it was Baibars. Edward recovered slowly and sailed in September.
+    facts:
+      - [Raid on Qaqun, late November 1271]
+      - [Truce of Caesarea, "April or May 1272, for ten years, ten months and ten days"]
+      - [Attempt on Edward’s life, June 1272]
+      - [Edward leaves Acre, September 1272]
+    markers:
+      - kind: event
+        side: cr
+        name: Aleppo
+        date: October 1271
+        text: Samagar’s Mongol horsemen plundered the country around the city and left when Baibars came.
+        lonlat: [37.16, 36.2]
+      - kind: battle
+        side: cr
+        name: Qaqun
+        date: November 1271
+        text: Edward’s raid on the Turkmen camps. An emir was killed and the governor had to leave the castle, but the Franks did not take it.
+        lonlat: [34.995, 32.36]
+      - kind: treaty
+        name: Truce of Caesarea
+        date: spring 1272
+        text: Al-Maqrizi has Baibars camp here for it in April. Western histories date the truce to May.
+        lonlat: [34.892, 32.5]
+        lp: l
+      - kind: event
+        side: cr
+        name: Acre
+        date: June 1272
+        text: An assassin wounds Edward with a dagger and is killed.
+        lonlat: [35.082, 32.928]
+        lp: l
+    arrows:
+      - side: cr
+        label: Samagar’s Mongols
+        phase: 1
+        via: [[37.6, 38.2], [37.4, 37.2], [37.2, 36.3], [36.6, 35.6]]
+      - side: ma
+        label: Baibars
+        phase: 2
+        via: [[36.3, 33.52], [36.7, 34.73], [36.8, 35.4], [37.1, 36.1]]
+      - side: cr
+        label: Edward
+        phase: 3
+        via: [[35.1, 32.88], [35.12, 32.65], [35.02, 32.4]]
+outcome:
+  title: A truce, and nothing won
+  body:
+    - "The crusade changed nothing on the map. Baibars had taken Montfort while Edward stood by, and the Franks had not taken a single castle. The truce of Caesarea left the Kingdom of Jerusalem what it still had, Acre and a strip of coast, for ten years, ten months and ten days, and Baibars, who died in 1277, did not attack it again."
+    - "The burden fell on people who had little to do with either side: the Turkmen herders at Qaqun, the villagers inland from Acre whose houses and crops were burned, and those who fled from Damascus before the Mongols. Theobald Visconti, who had been with Edward at Acre, became Pope Gregory X in 1271 and called for a new crusade at Lyon in 1274. Nothing came of it."
+  facts:
+    - [Result, "Truce; no land changed hands"]
+    - [Mamluks lost, "Their fleet off Cyprus"]
+    - [Kingdom of Jerusalem kept, "Acre and the coast north of it"]
+    - [Killed at Qaqun, "Reportedly some 1,500"]
+    - [Treaty, "Truce of Caesarea, 1272, for ten years, ten months and ten days"]

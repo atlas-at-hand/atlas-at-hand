@@ -199,8 +199,8 @@ export function spire(out: Solids, { diameter, height, cap, tiled, stone, galler
  * Round towers, or square ones, with walls from each to the next. The towers stand east and north of the place, and a square
  * tower's sides run along the two walls it joins, or halfway between their directions where they meet at another angle.
  */
-export function fort(out: Solids, { towers, wall, cones, light, square }: Of<'fort'>): void {
-  const stone = patterned(light ? S.travertine : S.tuff, MATERIAL.blocks, 0, 0);
+export function fort(out: Solids, { towers, wall, cones, light, square, brick }: Of<'fort'>): void {
+  const stone = brick ? { ...S.brick, colour: [184, 122, 92] as const } : patterned(light ? S.travertine : S.tuff, MATERIAL.blocks, 0, 0);
   towers.forEach(([x, y, diameter, height], i) => {
     const [nx, ny] = towers[(i + 1) % towers.length]!;
     const length = Math.hypot(nx - x, ny - y);
@@ -214,7 +214,7 @@ export function fort(out: Solids, { towers, wall, cones, light, square }: Of<'fo
       const along = Math.atan2(angles.reduce((sum, a) => sum + Math.sin(4 * a), 0), angles.reduce((sum, a) => sum + Math.cos(4 * a), 0)) / 4;
       const [sin, cos] = [Math.sin(along), Math.cos(along)];
       out.prism(rectangle(0, 0, diameter, diameter).map(([a, b]) => [x + a * cos - b * sin, y + a * sin + b * cos] as const), -25, height, stone, S.paving);
-    } else out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, S.paving, 16);
+    } else out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, brick ? stone : S.paving, 16);
     if (cones) out.round(x, y, height, height + diameter * 0.8, diameter * 0.46, 0.1, S.lead, 16);
   });
 }
