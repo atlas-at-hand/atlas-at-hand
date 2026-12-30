@@ -1,0 +1,718 @@
+# The landmarks of Lyon, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys are
+# explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come from OpenStreetMap. What
+# is gone is placed from the French Wikipedia's coordinates and descriptions, to about 30 metres at best. Heights and forms of
+# what is gone are estimates unless the text gives them.
+
+# Before Rome
+- {id: vaise-traders, name: Traders' settlement of Vaise, at: [45.77418, 4.80389], turn: 160, rank: 1, evidence: excavated,
+   shape: {kind: longhouse, width: 7, depth: 18, height: 5.5}, phases: [[550 BCE, 420 BCE, whole]],
+   built: "in the 6th century BCE, left at the end of the 5th",
+   text: "People of the first Iron Age live here by the Saône and drink wine that came in jars from Marseille, a Greek city. Digs before new buildings in Vaise found their settlement. The house drawn stands for many smaller ones.",
+   wiki: "fr:Vaise"}
+- {id: gauls-fourviere, name: Gathering place on Fourvière, at: [45.76142, 4.81795], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: longhouse, width: 8, depth: 20, height: 6}, phases: [[140 BCE, 50 BCE, whole]],
+   built: "in the 2nd century BCE",
+   text: "Gauls met inside ditches on the hill, and archaeologists found many wine jars from Italy. They found no ordinary houses, so the place may have been for feasts and politics. The hall is a stand-in.",
+   wiki: "fr:Fourvière", also: ["fr:Lyon_pendant_l'Antiquité"]}
+
+# Lugdunum on the hill
+- {id: theatre, name: Roman Theatre, at: [45.75977, 4.81991], turn: 107, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 108, height: 22, orchestra: 26, angle: 180, stage: [62, 9, 16], arches: true},
+   phases: [[10 BCE, 120, whole, {kind: cavea, diameter: 89, height: 17, orchestra: 26, angle: 180, stage: [58, 8, 13], arches: true}], [120, 390, whole], [390, 1100, ruin], [1945, now, ruin]],
+   built: "perhaps under Augustus, made larger in the early 2nd century",
+   text: "Its seats rest on the slope of the hill. The first theatre held some 5,000 people, the larger one about 10,000. Builders took its stone in the Middle Ages, and earth covered the rest. The city dug it out from 1933, and plays and concerts are given here every summer.",
+   wiki: "fr:Théâtre_antique_de_Lyon"}
+- {id: odeon, name: Odeon, at: [45.75865, 4.81983], turn: 105, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 73, height: 17, orchestra: 18, angle: 180, stage: [44, 7, 11], arches: true}, phases: [[110, 390, whole], [390, now, ruin]],
+   built: "at the end of the 1st or in the early 2nd century",
+   text: "A smaller theatre for music and readings, with about 3,000 seats and a floor of coloured stone. Few towns of the empire had both a theatre and an odeon.",
+   wiki: "fr:Odéon_antique_de_Lyon"}
+- {id: insula-basilicale, name: Great house above the theatre, at: [45.75962, 4.81834], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 52, depth: 72, height: 9, porch: 6, ground: grass}, phases: [[20 BCE, 20, whole], [20, 250, whole, {kind: hall, width: 50, depth: 84, height: 15, face: arches}], [250, 700, ruin], [1978, now, ruin, {kind: court, width: 52, depth: 72, height: 3, porch: 6, ground: grass}]],
+   built: "a fine house around 20 BCE, a large public building over it in the 1st century",
+   text: "The first building may have been the governor's palace, or Agrippa's headquarters. Nobody knows what the second was. An altar of the year 160 for the bull sacrifice of the goddess Cybele was found close by, so people long called the walls her temple.",
+   wiki: "fr:Insula_basilicale"}
+- {id: forum, name: Forum, at: [45.76196, 4.82182], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: court, width: 62, depth: 100, height: 11, porch: 8, ground: paving}, phases: [[10, 420, whole], [420, 840, ruin]],
+   built: "its place and plan are not known",
+   text: "A chronicle tells that an old and wonderful building of Lugdunum fell in 840. By tradition that was the forum, sliding down the hill where the basilica now stands, and Fourvière would be named after it, 'forum vetus', the old forum. Archaeologists no longer take this for certain, and the forum has not been found. It is drawn at the old place.",
+   wiki: "fr:Fourvière", also: ["fr:Catastrophe_de_Fourvière", "fr:Lyon_pendant_l'Antiquité"]}
+- {id: capitol, name: Temple by the forum, at: [45.76223, 4.81718], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: temple, width: 30, depth: 42, podium: 4, column: 11, front: 6}, phases: [[20, 420, whole], [420, 840, ruin]],
+   built: "perhaps in the 1st century",
+   text: "A Roman colony had a main temple. Neither its place nor its plan is known at Lugdunum, so size and form are guesses.",
+   wiki: "fr:Lyon_pendant_l'Antiquité"}
+- {id: farges-baths, name: Baths of the Rue des Farges, osm: w113126963, turn: 120, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 46, depth: 30, height: 12, face: arches}, phases: [[50, 260, whole], [260, 500, ruin], [1980, now, ruin]],
+   built: "around the middle of the 1st century",
+   text: "Public baths on a terrace of the hill, among streets of houses. Archaeologists dug them out in the 1970s, and their walls stand in a small garden.",
+   wiki: "fr:Rue_des_Farges"}
+- {id: circus, name: Circus, at: [45.76142, 4.81402], turn: 5, rank: 2, evidence: inferred,
+   shape: {kind: circus, length: 340, width: 74, height: 8, obelisks: 1}, phases: [[110, 390, whole], [390, 600, ruin]],
+   built: "perhaps in the 2nd century",
+   text: "An inscription tells of 500 seats in the circus that an official, Sextus Julius Januarius, gave to the town. No wall of the circus has been found for certain. The flat ground west of the theatre, by the cemetery of Loyasse, is one guess for its place.",
+   wiki: "fr:Cirque_antique_de_Lyon", also: ["fr:Lyon_pendant_l'Antiquité"]}
+- {id: trion, name: Tombs of Trion, at: [45.75647, 4.81022], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: necropolis, length: 150, gap: 9, height: 7, rows: 1}, phases: [[20 BCE, 400, whole], [400, 700, ruin]],
+   built: "from the first years of the colony",
+   text: "Rich people had their tombs beside the road to Aquitania. The best kept is that of Turpio, a freed slave who became a priest of the emperor's cult. Five people whom he had freed in turn built it: Regilus, Chresimus, Murranus, Donatus and Chrestus. It was found in 1885 and stands on Place Eugène-Wernert.",
+   wiki: "fr:Tombeau_de_Turpio", also: ["fr:Lyon_pendant_l'Antiquité"]}
+- {id: gier-siphon, name: Siphon Bridge of the Gier, at: [45.72653, 4.78021], turn: 14, rank: 2, evidence: standing,
+   shape: {kind: conduit, length: 265, width: 7.4, height: 17}, phases: [[110, 390, whole], [390, now, whole, {kind: conduit, length: 265, width: 7.4, height: 17, fallen: 0.45}]],
+   built: "for the longest of the four aqueducts",
+   text: "The water of the Gier ran 85 kilometres to the top of Fourvière. Here lead pipes carried it over the Yzeron valley: down one side, over this bridge, and up the other under its own pressure. Some arches still stand at Beaunant.",
+   wiki: "fr:Aqueduc_du_Gier"}
+- {id: gier-arches, name: Arches of Chaponost, at: [45.72112, 4.76008], turn: 125, rank: 2, evidence: standing,
+   shape: {kind: conduit, length: 550, width: 3, height: 12}, phases: [[110, 390, whole], [390, now, whole, {kind: conduit, length: 550, width: 3, height: 12, fallen: 0.25}]],
+   built: "for the aqueduct of the Gier; its date is debated",
+   text: "The longest row of arches that still stands of Lyon's aqueducts. Nobody knows for certain whether Claudius, Trajan or Hadrian had it built.",
+   wiki: "fr:Aqueduc_du_Gier", also: ["fr:Aqueducs_antiques_de_Lyon"]}
+
+# Condate, the sanctuary and the river banks
+- {id: three-gauls-altar, name: Altar of the Three Gauls, at: [45.76996, 4.83277], turn: 175, rank: 1, evidence: inferred,
+   shape: {kind: monument, width: 48, depth: 14, height: 9}, phases: [[12 BCE, 390, whole]],
+   built: "dedicated on 1 August of 12 BCE by Drusus",
+   text: "Every August men sent by sixty peoples of Gaul met here to honour Rome and the emperor. Coins show an altar between two columns that carried figures of Victory. Its place on the slope is not known. The four granite columns inside Saint-Martin d'Ainay are thought to be those two, sawn in half.",
+   wiki: "fr:Sanctuaire_fédéral_des_Trois_Gaules", also: ["fr:Basilique_Saint-Martin_d'Ainay"]}
+- {id: amphitheatre, name: Amphitheatre of the Three Gauls, at: [45.77057, 4.83035], turn: 80, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 143, width: 117, height: 21, arena: [67, 42], storeys: 2, gap: [140, 250]},
+   phases: [[19, 130, whole, {kind: amphitheatre, length: 81, width: 60, height: 9, arena: [67, 42], storeys: 1}], [130, 390, whole], [390, 1100, ruin], [1978, now, ruin]],
+   built: "in the year 19, made larger in the 2nd century",
+   text: "Gaius Julius Rufus, a priest from Saintes, gave the first building for the people sent by the Gauls. In 177 Christians of Lyon and Vienne were killed here, among them the enslaved woman Blandina, as a letter tells that Eusebius copied. Stones with the gift's inscription came to light in 1957.",
+   wiki: "fr:Amphithéâtre_des_Trois_Gaules", also: ["fr:Martyrs_de_Lyon"]}
+- {id: canabae-warehouses, name: Warehouses of the Canabae, at: [45.75503, 4.82775], turn: 250, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 90, depth: 34, height: 9, count: 5}, phases: [[60, 260, whole]],
+   built: "as the low ground was drained with rows of old jars, by about 100",
+   text: "Dealers in wine and the boatmen of the Rhône and Saône had their storehouses on the peninsula, on ground that floods still reached. Earlier books show islands here; archaeologists now think of hollows that filled with water in floods. The building stands for many.",
+   wiki: "fr:Canabae", also: ["fr:Lyon_pendant_l'Antiquité"]}
+- {id: butte-potters, name: Potters' and glassmakers' workshops, at: [45.76814, 4.81962], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: sheds, width: 60, depth: 14, height: 5, count: 3}, phases: [[15 BCE, 90, whole]],
+   built: "in the first years of the colony",
+   text: "Kilns by the Saône made red tableware, lamps and jars, and glassmakers worked near them. Digs found workshops under Les Subsistances, at La Butte and at La Muette.",
+   wiki: "fr:Les_Subsistances", also: ["fr:Lyon_pendant_l'Antiquité"]}
+
+# The Christian town by the Saône
+- {id: saint-just-basilica, name: Basilica of Saint-Just, osm: w40557461, turn: 270, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 62, height: 15, transept: 36}, phases: [[390, 480, whole, {kind: church, width: 14, depth: 26, height: 10}], [480, 1190, whole], [1190, 1562, whole, {kind: cathedral, width: 24, depth: 62, height: 20, transept: 36, towers: [34, 0]}], [1980, now, floor]],
+   built: "first in the 4th century over the tombs of the first Christians, rebuilt twice",
+   text: "Its canons lived within a wall of their own, so strong that Pope Innocent IV stayed here from 1244 to 1251, out of reach of the emperor Frederick II. Protestant soldiers destroyed it in 1562. Its plan is marked in a garden.",
+   wiki: "fr:Basilique_Saint-Just_de_Lyon"}
+- {id: saint-irenee, name: Church of Saint-Irénée, osm: w40553093, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 20, depth: 44, height: 14}, phases: [[480, 1562, whole, {kind: church, width: 16, depth: 34, height: 11}], [1586, 1824, whole, {kind: church, width: 16, depth: 34, height: 11}], [1830, now, whole]],
+   built: "a church of the late 5th century, its crypt rebuilt in the 9th, the church above finished in 1830",
+   text: "It stands on a Roman burial ground and took the name of Irenaeus, bishop of Lyon and writer of the 2nd century. Its crypt is one of the few places in Lyon where walls of the early Middle Ages stand.",
+   wiki: "fr:Église_Saint-Irénée_de_Lyon"}
+- {id: baptistery-saint-etienne, name: Church of Saint-Étienne, at: [45.76113, 4.82746], turn: 291, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 14, depth: 32, height: 12}, phases: [[380, 850, whole, {kind: octagon, diameter: 14, height: 9}], [850, 1793, whole], [1977, now, floor]],
+   built: "a baptistery of the 4th century, later a church",
+   text: "The bishop's church had three churches side by side until the Revolution: Saint-Jean, Saint-Étienne and Sainte-Croix. This one grew out of the first baptistery. Its walls show in the garden beside the cathedral.",
+   wiki: "fr:Groupe_cathédral_de_Lyon", also: ["fr:Primatiale_Saint-Jean_de_Lyon"]}
+- {id: sainte-croix-old, name: Church of Sainte-Croix, at: [45.76135, 4.82755], turn: 291, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 13, depth: 30, height: 12}, phases: [[650, 1793, whole], [1977, now, floor]],
+   built: "in the early Middle Ages, rebuilt in the 15th century",
+   text: "The smallest of the three churches of the bishop, taken down in the Revolution.",
+   wiki: "fr:Groupe_cathédral_de_Lyon"}
+- {id: saint-jean, name: Cathedral of Saint-Jean, osm: w136200148, turn: 291, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 26, depth: 80, height: 32, transept: 34, towers: [42, 42]},
+   phases: [[450, 1185, whole, {kind: church, width: 24, depth: 56, height: 15}], [1185, 1390, whole, {kind: cathedral, width: 26, depth: 58, height: 26, transept: 34, towers: [0, 0]}], [1390, now, whole]],
+   built: "from about 1175 to 1480, in place of churches from the 4th century on",
+   text: "Its choir is Romanesque and its front Gothic, because the work took three centuries. The archbishop is called primate of the Gauls. Two councils of the Church met in it, in 1245 and 1274. A clock of the 14th century tells the feasts of the year.",
+   wiki: "fr:Primatiale_Saint-Jean_de_Lyon"}
+- {id: manecanterie, name: Manécanterie, osm: w136200147, turn: 291, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 28, colour: tiles}}, phases: [[1080, now, whole]],
+   built: "in the 11th and 12th centuries, over walls with bricks of about 800",
+   text: "The canons of the cathedral lived together here, and later their choirboys learned to sing in it.",
+   wiki: "fr:Manécanterie_(Lyon)"}
+- {id: saint-paul, name: Church of Saint-Paul, osm: w60798750, turn: 280, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 44, height: 14, side: 7, top: 48, tip: spire}, phases: [[830, 1200, whole, {kind: church, width: 15, depth: 32, height: 11}], [1200, 1817, whole], [1817, 1875, whole, {kind: church, width: 20, depth: 44, height: 14}], [1875, now, whole]],
+   built: "in the 12th and 13th centuries, a church named by the early 9th",
+   text: "Its eight-sided tower over the crossing is Romanesque. The stone spire came down in 1817, and a wooden one replaced it in 1875.",
+   wiki: "fr:Église_Saint-Paul_de_Lyon"}
+- {id: saint-georges, name: Church of Saint-Georges, at: [45.75607, 4.82440], turn: 115, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 17, depth: 40, height: 18, towers: [0, 0], spire: 67}, phases: [[800, 1315, whole, {kind: church, width: 12, depth: 26, height: 10}], [1315, 1842, whole, {kind: church, width: 14, depth: 32, height: 12}], [1848, now, whole]],
+   built: "from 1844, in place of churches from the 6th century on",
+   text: "The knights of Saint John had their house around the older church. Pierre Bossan, who later planned the basilica on the hill, built this one when he was young.",
+   wiki: "fr:Église_Saint-Georges_de_Lyon"}
+- {id: ile-barbe-abbey, name: Abbey of the Île Barbe, at: [45.79815, 4.83393], turn: 240, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 14, depth: 34, height: 12, choir: apse, west: [6, 20, 26]}, phases: [[460, 1070, whole, {kind: church, width: 11, depth: 24, height: 9}], [1070, 1562, whole], [1562, now, ruin]],
+   built: "founded in the 5th century, its church rebuilt in the 11th and 12th",
+   text: "One of the oldest monasteries of Gaul stood on this island of the Saône. Raiders plundered it several times, and Protestant soldiers destroyed most of it in 1562. A small chapel with its tower still stands.",
+   wiki: "fr:Abbaye_de_l'Île-Barbe", also: ["fr:Île_Barbe"]}
+- {id: pierre-scize, name: Castle of Pierre Scize, at: [45.76780, 4.81666], turn: 60, rank: 1, evidence: inferred,
+   shape: {kind: fort, light: true, wall: 11, cones: true, towers: [[45.76776, 4.81621, 9,22], [45.76805, 4.81646, 9,20], [45.76794, 4.81704, 8,18], [45.76760, 4.81698, 8,18], [45.76755, 4.81653, 12,28]]}, phases: [[1050, 1793, whole]],
+   built: "by the archbishops from the 10th or 11th century",
+   text: "It stood on a rock above the Saône, at what was then the edge of the kingdom of France, with more than 200 steps cut in the stone. The kings used it as a prison from the 15th century. The Revolution pulled it down in 1793.",
+   wiki: "fr:Château_de_Pierre_Scize"}
+
+# The peninsula in the Middle Ages
+- {id: ainay, name: Basilica of Saint-Martin d'Ainay, osm: w82254733, turn: 290, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 17, depth: 37, height: 13, choir: apse, west: [8, 24, 31], crossing: [9, 22, 26]}, phases: [[860, 1100, whole, {kind: church, width: 11, depth: 24, height: 10}], [1100, now, whole]],
+   built: "consecrated in 1107 by Pope Paschal II",
+   text: "The abbey church of a monastery that stood among gardens near the confluence. Four granite columns under its dome may come from the altar of the Three Gauls. Soldiers of the baron des Adrets burned the cloister in 1562.",
+   wiki: "fr:Basilique_Saint-Martin_d'Ainay"}
+- {id: saint-nizier, name: Church of Saint-Nizier, osm: w60801683, turn: 290, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 24, depth: 60, height: 24, transept: 30, towers: [60, 58]},
+   phases: [[580, 1310, whole, {kind: church, width: 18, depth: 40, height: 13}], [1310, 1480, whole, {kind: church, width: 24, depth: 52, height: 22}], [1480, 1855, whole, {kind: cathedral, width: 24, depth: 60, height: 24, transept: 30, towers: [60, 0]}], [1855, now, whole]],
+   built: "from the 14th to the 16th century, its south tower from 1843 to 1857",
+   text: "The church of the merchants of the peninsula, where the city's council was chosen. Bishops of the 6th century were buried in the church before it. It got its north tower in 1481 and had to wait almost four centuries for the south one.",
+   wiki: "fr:Église_Saint-Nizier_de_Lyon"}
+- {id: saint-bonaventure, name: Church of Saint-Bonaventure, osm: w60803772, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 30, depth: 74, height: 20}, phases: [[1327, now, whole]],
+   built: "1325 to 1327, for the Franciscans",
+   text: "The friars' church, wide and without towers. In April 1834 soldiers killed silk weavers who had taken shelter inside.",
+   wiki: "fr:Basilique_Saint-Bonaventure_de_Lyon"}
+- {id: jacobins-church, name: Church of the Jacobins, at: [45.76036, 4.83239], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 24, depth: 58, height: 18}, phases: [[1450, 1817, whole]],
+   built: "1450, with gifts of the merchants from Florence",
+   text: "The Dominicans were called Jacobins in France, and their convent gave the Place des Jacobins its name. The prefect moved into the convent after 1810. The church came down in 1817 and 1818, and its size is a guess.",
+   wiki: "fr:Place_des_Jacobins_(Lyon)"}
+- {id: saint-pierre-nuns, name: Church of Saint-Pierre, osm: w83999142, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: church, width: 15, depth: 40, height: 15, tower: {x: 0, y: 14, side: 6, height: 30}}, phases: [[660, 1150, whole, {kind: church, width: 12, depth: 26, height: 10}], [1150, now, whole]],
+   built: "in the 12th century, for an abbey of nuns from before the 9th",
+   text: "Only the porch is still Romanesque. The church now holds sculptures of the art museum.",
+   wiki: "fr:Musée_des_Beaux-Arts_de_Lyon"}
+- {id: saone-bridge, name: Chapel on the Saône Bridge, at: [45.76414, 4.83052], turn: 185, rank: 2, evidence: inferred, base: low,
+   shape: {kind: cathedral, width: 7, depth: 11, height: 17, towers: [0, 0]}, phases: [[1200, 1790, whole]],
+   built: "on the stone bridge of about 1076",
+   text: "The first stone bridge of Lyon since the Romans joined the two halves of the town until the 1840s. Goldsmiths lived in the houses at its ends. Most boats could pass only under one arch, whose fast water gave it the name of the death that slips by.",
+   wiki: "fr:Pont_du_Change"}
+- {id: rhone-bridge-tower, name: Tower of the Rhône Bridge, at: [45.75632, 4.84061], turn: 114, rank: 1, evidence: inferred, base: low,
+   shape: {kind: tower, side: 9, height: 21, stone: true}, phases: [[1330, 1818, whole]],
+   built: "on the bridge of La Guillotière, of wood in 1183 and in stone from about 1310",
+   text: "A tower with a drawbridge guarded the only bridge over the Rhône at Lyon until 1774. The first, of wood, fell in 1190 under the crusaders, after the kings of France and England had crossed. On 11 October 1711 a crowd coming home from a feast was blocked here, and 241 people died. The last arches went in 1952.",
+   wiki: "fr:Pont_de_la_Guillotière"}
+- {id: holy-spirit-chapel, name: Chapel of the Holy Spirit, at: [45.75753, 4.83698], turn: 114, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 8, depth: 14, height: 9}, phases: [[1200, 1771, whole]],
+   built: "with the bridge, to collect money for it",
+   text: "Travellers gave money for the bridge at this chapel.",
+   wiki: "fr:Pont_de_la_Guillotière"}
+
+# The merchants' city of the Renaissance
+- {id: gadagne, name: Hôtel de Gadagne, osm: w700244364, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, storey: 4, roof: {kind: hipped, pitch: 24, colour: tiles}, towers: [{at: [6, 4], side: 5, height: 23}]}, phases: [[1520, now, whole]],
+   built: "in the early 16th century, for the Pierrevive family",
+   text: "The Gadagne, bankers from Florence, took this house over, and 'rich as Gadagne' became a saying. It holds the museum of the city's history and one of puppets, the home of Guignol.",
+   wiki: "fr:Gadagne_(musées)"}
+- {id: tour-rose, name: Pink Tower, osm: r1708960, turn: 80, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: rose, storey: 3.6, roof: {kind: hipped, pitch: 24, colour: tiles}, towers: [{at: [0, 0], side: 5.5, height: 25}]}, phases: [[1550, now, whole]],
+   built: "in the 16th century",
+   text: "A round stair in a tower leads to the floors of this house and its courtyard, as in many of the merchants' houses of Vieux Lyon.",
+   wiki: "fr:Vieux_Lyon"}
+- {id: chamarier, name: Maison du Chamarier, osm: w125803069, turn: 80, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 4, roof: {kind: hipped, pitch: 24, colour: tiles}, towers: [{at: [2, 3], side: 5, height: 21}]}, phases: [[1498, now, whole]],
+   built: "in the 13th century, rebuilt by a chamarier in office from 1496",
+   text: "The chamarier kept the keys of the cathedral's close and its money. Madame de Sévigné stayed here in 1672 and 1673.",
+   wiki: "fr:Maison_du_Chamarier"}
+- {id: maison-thomassin, name: Maison Thomassin, osm: r1709020, turn: 80, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, storey: 4.5, roof: {kind: hipped, pitch: 24, colour: tiles}}, phases: [[1298, 1493, whole, {kind: outline, height: 12, wall: travertine, storey: 4.5, roof: {kind: hipped, pitch: 24, colour: tiles}}], [1493, now, whole]],
+   built: "named in 1298, its front from 1493",
+   text: "Its high Gothic windows look onto the Place du Change, where money changers sat at the four fairs of each year.",
+   wiki: "fr:Maison_Thomassin"}
+- {id: hotel-bullioud, name: Hôtel Bullioud, at: [45.76340, 4.82691], turn: 80, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 14, depth: 6, height: 11, colour: sand, storey: 5, roof: {kind: hipped, pitch: 22, colour: tiles}}, phases: [[1536, now, whole]],
+   built: "1536, by Philibert de l'Orme",
+   text: "The architect came home from Rome and joined two houses with this gallery in the courtyard, an early work of the Renaissance in France.",
+   wiki: "fr:Hôtel_Bullioud"}
+- {id: hotel-couronne, name: Hôtel de la Couronne, osm: w62271798, turn: 190, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 4, roof: {kind: hipped, pitch: 24, colour: tiles}}, phases: [[1495, now, whole]],
+   built: "at the end of the 15th century, for a merchant",
+   text: "The city's government sat here from 1604 until the new town hall was ready. Since 1964 it is the museum of printing. The Rue Mercière close by was the street of printers and booksellers in the 16th century.",
+   wiki: "fr:Musée_de_l'Imprimerie_et_de_la_Communication_graphique", also: ["fr:Rue_Mercière_(Lyon)"]}
+- {id: hotel-dieu-old, name: Old Hôtel-Dieu, at: [45.75845, 4.83625], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: palace, roof: tiles, width: 70, depth: 60, height: 11, courts: 1, wing: 11, colour: plaster}, phases: [[1184, 1493, whole, {kind: hall, width: 34, depth: 14, height: 9}], [1493, 1741, whole]],
+   built: "first named in 1184, at the head of the Rhône bridge",
+   text: "The hospital of the poor. François Rabelais was its doctor from 1532 and had his Pantagruel printed in the city in the same years. The size drawn is a guess.",
+   wiki: "fr:Hôtel-Dieu_de_Lyon"}
+- {id: saint-just, name: Church of Saint-Just, osm: w40550808, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 42, height: 16, facade: true}, phases: [[1590, 1663, whole, {kind: church, width: 20, depth: 32, height: 12}], [1663, now, whole]],
+   built: "1565 to 1663, its front from the early 18th century",
+   text: "When their old church lay in ruins outside the wall, the canons built a new one inside it, about 200 metres away.",
+   wiki: "fr:Église_Saint-Just_de_Lyon"}
+
+# The city of the kings
+- {id: bellecour-king, name: Statue of Louis XIV, at: [45.75780, 4.83213], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: statue, height: 12}, phases: [[1713, 1792, whole], [1825, now, whole]],
+   built: "1713, melted in 1792; the statue of today from 1825",
+   text: "The king rides in the middle of the Place Bellecour, one of the largest squares of Europe. The Revolution melted the first statue. François-Frédéric Lemot, a sculptor from Lyon, made the second.",
+   wiki: "fr:Statue_équestre_de_Louis_XIV_(Lyon)", also: ["fr:Place_Bellecour"]}
+- {id: hotel-de-ville, name: Town Hall, osm: w1221535523, turn: 260, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 21, colour: sand, storey: 6, roof: {kind: hipped, pitch: 32, colour: slate}, spires: [{at: [45.76760, 4.83455], side: 8, height: 38, top: 50, skin: lead}]}, phases: [[1672, now, whole]],
+   built: "1646 to 1672, by Simon Maupin; changed by Jules Hardouin-Mansart after a fire of 1674",
+   text: "It closes the Place des Terreaux, where Cinq-Mars and De Thou lost their heads in 1642 and the guillotine stood in 1793. The Republic was declared here on 4 September 1870, some hours before Paris.",
+   wiki: "fr:Hôtel_de_ville_de_Lyon", also: ["fr:Histoire_de_Lyon", "fr:Place_des_Terreaux"]}
+- {id: palais-saint-pierre, name: Palais Saint-Pierre, osm: r1694802, turn: 350, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 20, colour: sand, storey: 6, roof: {kind: hipped, pitch: 22, colour: tiles}}, phases: [[1685, now, whole]],
+   built: "in the 17th century, for the abbey of the ladies of Saint-Pierre",
+   text: "Nuns of noble families had this palace around their cloister. The Revolution drove them out, and the art museum opened in it in 1803.",
+   wiki: "fr:Musée_des_Beaux-Arts_de_Lyon"}
+- {id: trinite, name: Chapel of the Trinity, at: [45.76614, 4.83783], turn: 280, rank: 2, evidence: standing,
+   shape: {kind: church, width: 17, depth: 32, height: 20, facade: true}, phases: [[1622, now, whole]],
+   built: "1617 to 1622",
+   text: "The baroque chapel of the Jesuits' college. The emperor Napoleon was named king of Italy in it in 1802, when he was still First Consul.",
+   wiki: "fr:Chapelle_de_la_Trinité_de_Lyon"}
+- {id: college-trinite, name: College of the Trinity, osm: r968900, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 19, wall: plaster, storey: 4.5, roof: {kind: hipped, pitch: 22, colour: tiles}}, phases: [[1610, now, whole]],
+   built: "a school since 1519, its buildings from the 17th century",
+   text: "The city's school, given to the Jesuits in 1565. It is the Lycée Ampère since 1888.",
+   wiki: "fr:Collège-lycée_Ampère"}
+- {id: loge-change, name: Loge du Change, at: [45.76431, 4.82833], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 22, depth: 18, height: 15, colour: sand, storey: 7, roof: {kind: hipped, pitch: 22, colour: tiles}}, phases: [[1653, now, whole]],
+   built: "1631 to 1653, made larger from 1748 to 1750 after plans by Soufflot",
+   text: "The house of the money changers. In 1803 the Protestants of Lyon received it as their church, and they still use it.",
+   wiki: "fr:Temple_du_Change"}
+- {id: charite, name: Hospital of the Charité, at: [45.75670, 4.83426], turn: 25, rank: 2, evidence: inferred,
+   shape: {kind: palace, roof: tiles, width: 130, depth: 95, height: 15, courts: 3, wing: 12, colour: plaster}, phases: [[1630, 1934, whole]],
+   built: "from the early 17th century",
+   text: "The home of the city's charity: old people, orphans and beggars, who had to work. In the early 19th century between 1,300 and 2,000 children were left at its turning box every year. The city pulled it down in 1934.",
+   wiki: "fr:Hôpital_de_la_Charité_de_Lyon"}
+- {id: charite-tower, name: Bell Tower of the Charité, osm: w30472475, turn: 25, rank: 2, evidence: standing,
+   shape: {kind: campanile, side: 7, height: 28, belfry: 8, top: 45, spire: cone}, phases: [[1667, now, whole]],
+   built: "in the 17th century, by tradition after a sketch by Bernini",
+   text: "All that is left of the hospital. People of Lyon asked for it to be kept.",
+   wiki: "fr:Hôpital_de_la_Charité_de_Lyon"}
+- {id: hotel-dieu, name: Grand Hôtel-Dieu, osm: r300128, turn: 95, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 20, colour: sand, storey: 6, roof: {kind: hipped, pitch: 22, colour: tiles}, domes: [{at: [45.75858, 4.83682], diameter: 20, top: 52, surface: lead}]},
+   phases: [[1636, 1755, whole, {kind: facade, height: 14, colour: ochre, storey: 5, roof: {kind: hipped, pitch: 22, colour: tiles}}], [1764, 1944, whole], [1944, 1970, whole, {kind: facade, height: 20, colour: sand, storey: 6, roof: {kind: hipped, pitch: 22, colour: tiles}}], [1970, now, whole]],
+   built: "wards of 1622, its long front and great dome from 1741 to 1764 after plans by Soufflot",
+   text: "The dome was to draw bad air out of the wards. It burned on 4 September 1944, in the days of the liberation, and the money to build it again came only in the 1960s. The hospital closed in 2010. Shops and a hotel fill the building now.",
+   wiki: "fr:Hôtel-Dieu_de_Lyon"}
+- {id: hotel-dieu-chapel, name: Chapel of the Hôtel-Dieu, osm: w112734769, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 15, depth: 34, height: 17, towers: [30, 30]}, phases: [[1655, now, whole]],
+   built: "from 1637", text: "The church of the hospital, with two small towers.",
+   wiki: "fr:Hôtel-Dieu_de_Lyon"}
+- {id: antiquaille, name: Antiquaille, osm: w125690778, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 4, roof: {kind: hipped, pitch: 22, colour: tiles}}, phases: [[1640, now, whole]],
+   built: "a convent of the 17th century, a hospital from 1803 to 2003",
+   text: "Named after the Roman things that came out of its ground. The hospital first locked up beggars and people with mental illness. In May 1943 resisters freed three of their comrades from it.",
+   wiki: "fr:Hôpital_de_l'Antiquaille"}
+- {id: saint-bruno, name: Church of Saint-Bruno, osm: r1275295, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: church, width: 22, depth: 56, height: 17, facade: true, transept: 32, dome: {along: 0.1, diameter: 13, top: 45, lantern: 6}}, phases: [[1690, 1750, whole, {kind: church, width: 18, depth: 44, height: 14}], [1750, now, whole]],
+   built: "1590 to 1750, for the Carthusians",
+   text: "The only baroque church of its kind in Lyon, high on the slope among the gardens of the monks. Houses took their place in the 19th century.",
+   wiki: "fr:Église_Saint-Bruno-les-Chartreux_de_Lyon"}
+- {id: saint-polycarpe, name: Church of Saint-Polycarpe, osm: w84631832, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 56, height: 17, facade: true, dome: {along: 0.25, diameter: 12, top: 33, lantern: 4}}, phases: [[1670, 1836, whole, {kind: church, width: 18, depth: 34, height: 15, facade: true}], [1836, now, whole]],
+   built: "1665 to 1670, its front 1756, its dome from 1826 to 1836",
+   text: "Cannon balls of the siege of 1793 left their marks on its front.",
+   wiki: "fr:Église_Saint-Polycarpe_de_Lyon"}
+- {id: saint-francois, name: Church of Saint-François-de-Sales, osm: w82260098, turn: 110, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 24, depth: 46, height: 15, dome: {diameter: 13, top: 33, surface: lead}}, phases: [[1690, 1803, whole, {kind: church, width: 13, depth: 28, height: 11}], [1831, now, whole]],
+   built: "from 1803, its dome from 1828 to 1831",
+   text: "It stands where a church of penitent women and their closed house were.",
+   wiki: "fr:Église_Saint-François-de-Sales_de_Lyon"}
+- {id: saint-vincent, name: Church of Notre-Dame-Saint-Vincent, osm: w84629829, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 48, height: 16, facade: true}, phases: [[1330, 1759, whole, {kind: church, width: 16, depth: 40, height: 13}], [1789, now, whole]],
+   built: "1759 to 1789, for the Augustinian friars, who were here from 1319",
+   text: "The church of a convent outside the old town wall, on the bank of the Saône.",
+   wiki: "fr:Église_Notre-Dame-Saint-Vincent_de_Lyon"}
+- {id: grenier, name: Grenier d'Abondance, osm: w85562889, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 5.5, roof: {kind: hipped, pitch: 26, colour: tiles}}, phases: [[1728, now, whole]],
+   built: "finished in 1728",
+   text: "A long granary against famine. It was later an arsenal and a barracks, and dancers train in it now.",
+   wiki: "fr:Grenier_d'abondance_(Lyon)"}
+- {id: theatre-soufflot, name: Grand Théâtre, at: [45.76779, 4.83660], turn: 260, rank: 2, evidence: inferred,
+   shape: {kind: facade, width: 30, depth: 52, height: 16, colour: sand, roof: {kind: hipped, pitch: 32, colour: slate}}, phases: [[1756, 1826, whole]],
+   built: "1756, by Soufflot", text: "It opened on 30 August 1756 in the gardens of the town hall. It came down in 1826, and the opera stands in its place.",
+   wiki: "fr:Opéra_de_Lyon"}
+- {id: veterinary-school, name: Veterinary School, osm: w112396115, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 4.5, roof: {kind: hipped, pitch: 20, colour: tiles}}, phases: [[1845, now, whole]],
+   built: "in the 19th century, on the ground of a convent",
+   text: "Claude Bourgelat opened the first veterinary school of the world in La Guillotière in 1761. It moved to a convent in Vaise in the 1790s and left for Marcy-l'Étoile in the 1970s. The national conservatory of music and dance took the building over.",
+   wiki: "fr:École_nationale_vétérinaire_de_Lyon", also: ["fr:Conservatoire_national_supérieur_de_musique_et_de_danse_de_Lyon"]}
+- {id: chateau-motte, name: Castle of La Motte, osm: w64930077, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, storey: 4, roof: {kind: hipped, pitch: 40, colour: tiles}, towers: [{at: [-12, 6], side: 7, height: 21}, {at: [12, -6], side: 6, height: 19}]}, phases: [[1500, now, whole]],
+   built: "in the 15th and 16th centuries",
+   text: "A house on a small rise above the floods, near where the old roads to the east and to the south part. The army put Fort Lamothe around it in 1831.",
+   wiki: "fr:Château_de_La_Motte_(Lyon)"}
+
+# The city of silk and of the forts
+- {id: voraces, name: Cour des Voraces, at: [45.77197, 4.83467], turn: 200, rank: 1, evidence: standing,
+   shape: {kind: facade, width: 22, depth: 14, height: 23, colour: ochre, storey: 3.8, roof: {kind: hipped, pitch: 22, colour: tiles}}, phases: [[1840, now, whole]],
+   built: "about 1840",
+   text: "Six floors of open stairs in a yard that is also a passage through the block, a traboule. The Voraces were a society of silk weavers, the canuts, who took part in the risings of 1848 and 1849.",
+   wiki: "fr:Cour_des_Voraces", also: ["fr:Traboule"]}
+- {id: subsistances, name: Les Subsistances, osm: w85562871, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: palace, roof: tiles, width: 64, depth: 64, height: 18, courts: 1, wing: 15, colour: plaster}, phases: [[1853, now, whole]],
+   built: "a convent of the 17th century, then army mills and stores of the 19th",
+   text: "Three mills and a bakery made bread here for the army. The army left in 1991. Artists have used the halls since the late 1990s, and the school of art since 2007.",
+   wiki: "fr:Les_Subsistances"}
+- {id: palais-justice, name: Courthouse of the 24 Columns, osm: r6981666, turn: 107, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 20, colour: sand, storey: 10, roof: {kind: hipped, pitch: 16, colour: tiles}, portico: {at: [45.76180, 4.82842], width: 78, columns: 24, turn: 107}}, phases: [[1847, now, whole]],
+   built: "1835 to 1847, by Louis-Pierre Baltard",
+   text: "Klaus Barbie, who had led the Gestapo in Lyon, was tried here in 1987 and sentenced to prison for life for crimes against humanity. It was the first such sentence in France.",
+   wiki: "fr:Palais_de_justice_historique_de_Lyon", also: ["fr:Klaus_Barbie"]}
+- {id: opera, name: Opera, osm: w10061086, turn: 260, rank: 1, evidence: standing,
+   shape: {kind: crystal, width: 36, depth: 58, height: 42}, phases: [[1831, 1990, whole, {kind: facade, height: 20, colour: sand, storey: 9, roof: {kind: hipped, pitch: 32, colour: slate}}], [1993, now, whole]],
+   built: "1831, rebuilt from 1989 to 1993 by Jean Nouvel",
+   text: "Nouvel kept the outer walls and the foyer of the theatre of 1831, dug down for rehearsal rooms and set a half cylinder of glass on top, as high again as the old house.",
+   wiki: "fr:Opéra_de_Lyon"}
+- {id: saint-pothin, name: Church of Saint-Pothin, osm: w60809446, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 30, depth: 46, height: 13, dome: {diameter: 13, top: 27, surface: lead}, porticos: 1}, phases: [[1843, now, whole]],
+   built: "1841 to 1843", text: "The parish church of the new quarter that Morand had planned on the left bank.",
+   wiki: "fr:Église_Saint-Pothin_de_Lyon"}
+- {id: st-joseph-prison, name: Prison of Saint-Joseph, at: [45.74685, 4.82375], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: palace, roof: tiles, width: 100, depth: 70, height: 13, courts: 3, wing: 10, colour: plaster}, phases: [[1831, 2012, whole], [2015, now, whole]],
+   built: "1827 to 1831, by Louis-Pierre Baltard",
+   text: "Klaus Barbie, the Gestapo chief of Lyon, was held here after his trial and died here in 1991. This prison and its neighbour closed in 2009, and the Catholic University took them over.",
+   wiki: "fr:Prisons_Saint-Paul_et_Saint-Joseph"}
+- {id: st-paul-prison, name: Prison of Saint-Paul, at: [45.74730, 4.82266], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 60, height: 16}, phases: [[1865, now, whole]],
+   built: "1860 to 1865, by Antonin Louvier",
+   text: "Its wings meet in a star, so that one guard in the middle could look down all of them.",
+   wiki: "fr:Prisons_Saint-Paul_et_Saint-Joseph"}
+- {id: fort-saint-jean, name: Fort Saint-Jean, osm: w512708363, turn: 220, rank: 2, evidence: standing,
+   shape: {kind: bastions, height: 9, rampart: 14, gorge: 24, facing: limestone, faces: [{at: [45.77065, 4.81524], stone: 1834, granite: 1834}]}, phases: [[1834, now, whole]],
+   built: "on the bastion Saint-Jean of the 16th century, rebuilt from 1832 to 1834",
+   text: "One of the forts of the first ring around Lyon. After the revolts of the weavers some of the forts could also turn their guns on the city.",
+   wiki: "fr:Fort_Saint-Jean_(Lyon)", also: ["fr:Ceintures_de_Lyon"]}
+- {id: fort-loyasse, name: Fort of Loyasse, at: [45.76560, 4.80943], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: block, width: 48, depth: 14, height: 9, style: plaster, roof: hip}, phases: [[1840, now, whole]],
+   built: "1836 to 1840", text: "It guarded the plateau west of Fourvière. The barracks stand empty among trees.",
+   wiki: "fr:Fort_de_Loyasse"}
+- {id: fort-sainte-foy, name: Fort of Sainte-Foy, osm: r6136812, turn: 230, rank: 3, evidence: standing,
+   shape: {kind: bastions, height: 6, rampart: 16, gorge: 30, facing: limestone, faces: [{at: [45.74260, 4.80388], stone: 1843, granite: 1843}]}, phases: [[1843, now, whole]],
+   built: "1843", text: "The southern end of the ring on the hills, above the confluence.",
+   wiki: "fr:Fort_de_Sainte-Foy"}
+- {id: fort-lamothe, name: Fort Lamothe, at: [45.74545, 4.85404], turn: 340, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 230, depth: 17, height: 14}, phases: [[1853, now, whole]],
+   built: "1831 to 1853",
+   text: "Its barracks of 230 metres were the longest in France when they were new. National guards from the workers' quarters stormed the fort for arms on 4 September 1870. The city's community bought it in 2007 and opened a park here in 2013.",
+   wiki: "fr:Caserne_Sergent-Blandan"}
+- {id: perrache-vaults, name: Perrache Station, osm: w35143415, turn: 31, rank: 1, evidence: standing,
+   shape: {kind: shed, width: 55, depth: 210, height: 17, spans: 2, face: stone}, phases: [[1857, now, whole]],
+   built: "1855 to 1857, by François-Alexis Cendrier",
+   text: "Its embankment cut the peninsula in two. The town behind the vaults had the prisons, the arsenal, the gasworks and later the wholesale market. In the Second World War trains left from here for the camps, and a memorial to the murdered Jews opened by the station in January 2025.",
+   wiki: "fr:Gare_de_Lyon-Perrache"}
+- {id: terminus, name: Hôtel Terminus, osm: w82193796, turn: 31, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, storey: 4.5, roof: {kind: hipped, pitch: 45, colour: slate}}, phases: [[1905, now, whole]],
+   built: "1905",
+   text: "The railway's hotel, in Art Nouveau. The Gestapo used rooms in it as its first seat in Lyon, from late 1942 to 1943.",
+   wiki: "fr:Hôtel_Terminus_(Lyon)"}
+- {id: bourse, name: Palais de la Bourse, osm: w62268058, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 24, colour: sand, storey: 7, roof: {kind: hipped, pitch: 32, colour: slate}, spires: [{at: [45.76424, 4.83602], side: 11, height: 30, top: 37, skin: lead}, {at: [45.76422, 4.83671], side: 11, height: 30, top: 37, skin: lead}, {at: [45.76373, 4.83601], side: 11, height: 30, top: 37, skin: lead}, {at: [45.76371, 4.83669], side: 11, height: 30, top: 37, skin: lead}]}, phases: [[1860, now, whole]],
+   built: "1856 to 1860, by René Dardel",
+   text: "Prices of silk were set here. President Sadi Carnot was stabbed beside it on 24 June 1894 by the anarchist Sante Caserio, an Italian baker, and died the next morning.",
+   wiki: "fr:Palais_de_la_Bourse_(Lyon)", also: ["fr:Histoire_de_Lyon"]}
+- {id: synagogue, name: Grande Synagogue, osm: r6693983, turn: 290, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 19, depth: 30, height: 17}, phases: [[1864, now, whole]],
+   built: "1863 to 1864, by Abraham Hirsch",
+   text: "On 10 December 1943 men threw grenades into the evening prayer. On 13 June 1944 the French Milice arrested everyone in the building.",
+   wiki: "fr:Grande_synagogue_de_Lyon"}
+- {id: saint-paul-station, name: Saint-Paul Station, osm: w40702874, turn: 80, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 6, roof: {kind: hipped, pitch: 30, colour: slate}}, phases: [[1876, now, whole]],
+   built: "1876", text: "Trains to the hills in the west leave from here through a tunnel.",
+   wiki: "fr:Gare_de_Lyon-Saint-Paul"}
+- {id: sainte-blandine, name: Church of Sainte-Blandine, osm: w45173893, turn: 292, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 62, height: 20, side: 9, top: 70, tip: spire}, phases: [[1869, 1888, whole, {kind: church, width: 24, depth: 62, height: 20}], [1888, now, whole]],
+   built: "1863 to 1888, by Clair Tisseur",
+   text: "It stood so alone south of the railway that people called it Sainte-Blandine in the desert.",
+   wiki: "fr:Église_Sainte-Blandine_de_Lyon"}
+- {id: saint-bernard, name: Church of Saint-Bernard, osm: w42390860, turn: 170, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 22, depth: 48, height: 22, transept: 28, towers: [0, 0]}, phases: [[1866, now, whole]],
+   built: "1857 to 1866", text: "A church for the weavers of the slopes that never got its tower. Tunnels under it made it unsafe, and it is closed.",
+   wiki: "fr:Église_Saint-Bernard_de_Lyon"}
+- {id: saint-pierre-vaise, name: Church of Saint-Pierre-aux-Liens, osm: w125104037, turn: 152, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 50, height: 16}, phases: [[1050, 1843, whole, {kind: church, width: 12, depth: 28, height: 9}], [1846, 1944, whole], [1944, 1953, ruin], [1953, now, whole]],
+   built: "1843 to 1846; the first church of Vaise stood here from 1050",
+   text: "Allied bombs destroyed much of it in the Second World War, and it was built again afterwards.",
+   wiki: "fr:Église_Saint-Pierre-aux-Liens_de_Vaise"}
+- {id: immaculee, name: Church of the Immaculée-Conception, osm: w60807892, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 58, height: 19}, phases: [[1859, now, whole]],
+   built: "1856 to 1893, by Pierre Bossan",
+   text: "Bossan tried here the mix of Byzantine and Gothic forms that he used later at Fourvière.",
+   wiki: "fr:Église_de_l'Immaculée-Conception_de_Lyon"}
+- {id: redemption, name: Church of the Rédemption, osm: r969500, turn: 262, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 28, depth: 62, height: 32, transept: 36, towers: [0, 0]}, phases: [[1877, now, whole]],
+   built: "1868 to 1877, by Claude-Anthelme Benoît", text: "One of the largest churches of Lyon, with vaults 32 metres high. Its bell tower was never built.",
+   wiki: "fr:Église_de_la_Rédemption_de_Lyon"}
+- {id: saint-andre, name: Church of Saint-André, osm: w52067460, turn: 296, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 24, depth: 60, height: 22, transept: 28, towers: [40, 40]}, phases: [[1870, now, whole]],
+   built: "1860 to 1901", text: "The church of the workers' streets of La Guillotière.",
+   wiki: "fr:Église_Saint-André_de_Lyon"}
+- {id: croix-rousse-hospital, name: Hospital of the Croix-Rousse, at: [45.78080, 4.83077], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: palace, roof: tiles, width: 150, depth: 90, height: 15, courts: 3, wing: 12, colour: plaster}, phases: [[1861, now, whole]],
+   built: "1855 to 1861", text: "Built after the Croix-Rousse became a part of Lyon, for fevers and infections above all.",
+   wiki: "fr:Hôpital_de_la_Croix-Rousse"}
+- {id: tete-dor-greenhouses, name: Greenhouses of the Tête d'Or, osm: w62277105, turn: 200, rank: 1, evidence: standing,
+   shape: {kind: crystal, width: 40, depth: 60, height: 21}, phases: [[1865, now, whole]],
+   built: "1865, rebuilt from 1880",
+   text: "The park opened in 1857 on an old arm of the Rhône. Its name comes from a legend: a golden head of Christ would be buried here. The world exhibition of 1894 stood in it, with people from the colonies put on show.",
+   wiki: "fr:Parc_de_la_Tête-d'Or"}
+
+# The belle époque
+- {id: fourviere-chapel, name: Chapel of Saint-Thomas, osm: w60752859, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 26, height: 10, side: 6, top: 30, tip: lantern}, phases: [[1192, 1562, whole, {kind: church, width: 9, depth: 16, height: 8}], [1630, 1852, whole, {kind: church, width: 12, depth: 26, height: 10}], [1852, now, whole]],
+   built: "a chapel from the 12th century, rebuilt from 1630, its tower and gilded Virgin 1852",
+   text: "On 8 December 1852 people put candles in their windows when the statue of Mary was shown. The Festival of Lights grew from that evening.",
+   wiki: "fr:Basilique_Notre-Dame_de_Fourvière"}
+- {id: fourviere-basilica, name: Basilica of Fourvière, osm: w29179429, turn: 276, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 31, colour: white, storey: 10, roof: {kind: gable, pitch: 28, colour: slate}, spires: [{at: [45.76240, 4.82219], side: 9, height: 46, top: 48, skin: lead}, {at: [45.76225, 4.82216], side: 9, height: 46, top: 48, skin: lead}, {at: [45.76233, 4.82294], side: 9, height: 46, top: 48, skin: lead}, {at: [45.76221, 4.82294], side: 9, height: 46, top: 48, skin: lead}]}, phases: [[1884, now, whole]],
+   built: "1872 to 1884, by Pierre Bossan, then Louis Sainte-Marie Perrin; its decoration took decades more",
+   text: "Catholics had vowed a church if the Prussian army spared Lyon in 1870. It answered the republican town below, and people still argue over its looks. Some call it the elephant on its back, for its four towers.",
+   wiki: "fr:Basilique_Notre-Dame_de_Fourvière"}
+- {id: metal-tower, name: Metal Tower of Fourvière, osm: w45144233, turn: 80, rank: 1, evidence: standing,
+   shape: {kind: lattice, side: 16, height: 86}, phases: [[1894, now, whole]],
+   built: "1892 to 1894",
+   text: "It opened on 2 May 1894 and stands 86 metres high, or 101 with its mast. Its top is the highest point of the city. It is a radio and television mast now.",
+   wiki: "fr:Tour_métallique_de_Fourvière"}
+- {id: celestins, name: Théâtre des Célestins, osm: w82394457, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 23, colour: sand, storey: 8, roof: {kind: hipped, pitch: 32, colour: slate}}, phases: [[1420, 1779, whole, {kind: church, width: 18, depth: 44, height: 14}], [1792, 1880, whole, {kind: facade, height: 16, colour: ochre, storey: 8, roof: {kind: hipped, pitch: 22, colour: tiles}}], [1885, now, whole]],
+   built: "a theatre since 1792, rebuilt after two fires by Gaspard André",
+   text: "Celestine monks had their convent here from 1407 to 1779.",
+   wiki: "fr:Théâtre_des_Célestins"}
+- {id: bartholdi, name: Bartholdi Fountain, osm: w55071957, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1892, now, whole]],
+   built: "1892, by Frédéric Auguste Bartholdi",
+   text: "Horses pull the chariot of the Garonne. Bartholdi, who made the Statue of Liberty, had first drawn it for Bordeaux in 1857, but that city chose another design.",
+   wiki: "fr:Fontaine_Bartholdi"}
+- {id: prefecture, name: Préfecture, osm: r971501, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 21, colour: sand, storey: 7, roof: {kind: hipped, pitch: 32, colour: slate}}, phases: [[1890, now, whole]],
+   built: "1883 to 1890, by Antonin Louvier",
+   text: "The seat of the French state on the left bank. President Carnot was brought here after he was stabbed and died here on 25 June 1894.",
+   wiki: "fr:Hôtel_de_préfecture_du_Rhône"}
+- {id: grand-temple, name: Grand Temple, osm: w62265899, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 28, depth: 34, height: 15, dome: {diameter: 14, top: 33, surface: lead}}, phases: [[1884, now, whole]],
+   built: "1884, by Gaspard André",
+   text: "Protestants from Alsace and Lorraine came to Lyon after 1870, and the old church on the Saône grew too small.",
+   wiki: "fr:Grand_temple_de_Lyon"}
+- {id: university, name: University on the Rhône, osm: w23782203, turn: 297, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: sand, storey: 6.5, roof: {kind: hipped, pitch: 32, colour: slate}}, phases: [[1896, now, whole]],
+   built: "in the last years of the 19th century",
+   text: "The faculties of Lyon stood along the quay. Two universities, Lyon 2 and Lyon 3, share the buildings since the university was split in the 1970s.",
+   wiki: "fr:Université_Lumière-Lyon-II", also: ["fr:Université_Jean-Moulin-Lyon-III"]}
+- {id: guimet, name: Guimet Museum, osm: w62287917, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, storey: 6, roof: {kind: hipped, pitch: 25, colour: slate}}, phases: [[1879, now, whole]],
+   built: "opened in 1879",
+   text: "Émile Guimet, a manufacturer from Lyon, opened it for what he had collected in Asia, then took it to Paris. The building housed the museum of natural history until 2007. Its mammoth moved to the Confluence.",
+   wiki: "fr:Musée_d'histoire_naturelle_-_Guimet"}
+- {id: villa-lumiere, name: Villa Lumière, osm: w62345394, turn: 200, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 4.5, roof: {kind: hipped, pitch: 45, colour: tiles}, towers: [{at: [6, 6], side: 7, height: 25}]}, phases: [[1901, now, whole]],
+   built: "1899 to 1902, for Antoine Lumière",
+   text: "Beside their father's factory for photographic plates, Auguste and Louis Lumière shot a film in 1895 of its workers going home. It is among the first in history. A film museum fills the villa, and one hall of the factory still stands.",
+   wiki: "fr:Villa_Lumière", also: ["fr:Institut_Lumière"]}
+- {id: brotteaux-station, name: Brotteaux Station, osm: w62308677, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 14, colour: sand, storey: 9, roof: {kind: hipped, pitch: 32, colour: slate}, spires: [{at: [45.76760, 4.85980], side: 9, height: 20, top: 30, skin: lead}]}, phases: [[1908, now, whole]],
+   built: "1905 to 1908, in place of a station of 1859",
+   text: "Trains stopped here until the Part-Dieu station opened in 1983. Auctions and restaurants use the hall now.",
+   wiki: "fr:Gare_de_Lyon-Brotteaux"}
+- {id: villa-gillet, name: Villa Gillet, osm: w90109533, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, storey: 5, roof: flat}, phases: [[1913, now, whole]],
+   built: "1911 to 1913", text: "A family that owned dye works for silk had this house built in its park. Writers read in it now.",
+   wiki: "fr:Villa_Gillet"}
+- {id: saint-augustin, name: Church of Saint-Augustin, osm: w86972629, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 50, height: 14, dome: {diameter: 13, top: 28, surface: lead}}, phases: [[1912, now, whole]],
+   built: "1910 to 1912", text: "The church of a quarter of weavers on the plateau.",
+   wiki: "fr:Église_Saint-Augustin_de_Lyon"}
+- {id: cusset, name: Cusset Power Station, osm: w209543718, turn: 262, rank: 2, evidence: standing, base: low,
+   shape: {kind: outline, height: 19, wall: travertine, storey: 9, roof: flat}, phases: [[1899, now, whole]],
+   built: "1894 to 1899, with a canal of 19 kilometres",
+   text: "The Rhône's water drops here through turbines. It gave electricity to the factories and trams of Lyon and made Villeurbanne grow.",
+   wiki: "fr:Centrale_hydroélectrique_de_Cusset", also: ["fr:Canal_de_Jonage"]}
+
+# Garnier's city and the war
+- {id: halle-garnier, name: Halle Tony Garnier, osm: w439376756, turn: 92, rank: 1, evidence: standing,
+   shape: {kind: shed, width: 80, depth: 210, height: 22, spans: 1}, phases: [[1914, now, whole]],
+   built: "for the slaughterhouses of La Mouche; it stood for the exhibition of 1914",
+   text: "Tony Garnier roofed the cattle market with 22 steel trusses and no pillar in the middle. Its article gives 1928 as the year it was built, but the exhibition of 1914 already had a Grand Hall here, so it is drawn from then. Concerts have been held in it since 1988.",
+   wiki: "fr:Halle_Tony-Garnier", also: ["fr:Exposition_internationale_urbaine_de_Lyon_de_1914"]}
+- {id: gerland, name: Stade de Gerland, osm: w4585967, turn: 118, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 160, height: 24, field: [115, 75], roof: true}, phases: [[1920, 1998, whole, {kind: stadium, length: 230, width: 150, height: 9, field: [180, 95]}], [1998, now, whole]],
+   built: "1913 to 1920, by Tony Garnier, rebuilt for the World Cup of 1998",
+   text: "German prisoners of war worked on it in 1919. The football club left for a new stadium in 2016, and rugby is played here.",
+   wiki: "fr:Stade_de_Gerland"}
+- {id: herriot-hospital, name: Édouard-Herriot Hospital, at: [45.74369, 4.88264], turn: 290, rank: 2, evidence: standing,
+   shape: {kind: palace, roof: flat, width: 230, depth: 200, height: 13, courts: 4, wing: 14, colour: plaster}, phases: [[1933, now, whole]],
+   built: "1913 to 1933, by Tony Garnier",
+   text: "A hospital of many low houses among gardens, an idea that Garnier took from his plan for an industrial city. It has the name of the mayor who asked for it. It is drawn as wings around courts.",
+   wiki: "fr:Hôpital_Édouard-Herriot"}
+- {id: etats-unis, name: United States Quarter, at: [45.73254, 4.86601], turn: 110, rank: 2, evidence: standing,
+   shape: {kind: palace, roof: flat, width: 40, depth: 30, height: 19, courts: 1, wing: 10, colour: plaster}, phases: [[1934, now, whole]],
+   built: "1920 to 1934, by Tony Garnier",
+   text: "Flats for workers with running water and electric light, in rows of houses between trees. Large paintings on the blind walls have shown Garnier's plan for an industrial city since 1988.",
+   wiki: "fr:Cité_musée_Tony-Garnier", also: ["fr:Tony_Garnier"]}
+- {id: souvenir, name: Memorial of the Île du Souvenir, at: [45.78061, 4.85185], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 26, depth: 9, height: 9}, phases: [[1930, now, whole]],
+   built: "1920s, by Tony Garnier", text: "For the men of Lyon who fell in the First World War, on an island in the lake of the park.",
+   wiki: "fr:Monument_aux_morts_de_l'île_du_Souvenir"}
+- {id: bourse-travail, name: Bourse du Travail, osm: w62278804, turn: 350, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: sand, storey: 5, roof: flat}, phases: [[1934, now, whole]],
+   built: "1929 to 1934, by Charles Meysson", text: "The hall of the trade unions. A large mosaic on its front shows the mayor Édouard Herriot with his pipe.",
+   wiki: "fr:Bourse_du_travail_de_Lyon"}
+- {id: villeurbanne-hall, name: Town Hall of Villeurbanne, osm: w84817899, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, storey: 6, roof: flat, towers: [{at: [0, 9], side: 9, height: 65}]}, phases: [[1934, now, whole]],
+   built: "1931 to 1934, by Robert Giroud", text: "Its belfry is 65 metres high and closes the avenue of the Gratte-Ciel.",
+   wiki: "fr:Hôtel_de_ville_de_Villeurbanne", also: ["fr:Gratte-Ciel_(Villeurbanne)"]}
+- {id: gratte-ciel, name: Les Gratte-Ciel, at: [45.77249, 4.87842], turn: 178, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 70, depth: 16, height: 60, tiers: [[70, 16, 34], [46, 15, 46], [24, 14, 60]], crown: none, top: 60, face: limestone}, phases: [[1934, now, whole]],
+   built: "1931 to 1936, planned by Môrice Leroux from 1928",
+   text: "The socialist mayor Lazare Goujon had these homes for workers built around a new town hall. The blocks step back as they rise, 9 to 11 floors high, and two towers of 19 floors stand at the end of the avenue.",
+   wiki: "fr:Gratte-Ciel_(Villeurbanne)"}
+- {id: gratte-ciel-east, name: Second tower of the Gratte-Ciel, at: [45.77243, 4.87971], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 16, height: 60, tiers: [[60, 16, 34], [42, 15, 46], [24, 14, 60]], crown: none, top: 60, face: limestone}, phases: [[1934, now, whole]],
+   built: "1931 to 1936", text: "The tower on the other side of the avenue, with 19 floors.",
+   wiki: "fr:Gratte-Ciel_(Villeurbanne)"}
+- {id: tnp, name: Palais du Travail and TNP, osm: w184476349, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, storey: 5.5, roof: flat}, phases: [[1934, now, whole]],
+   built: "1928 to 1934", text: "A theatre, a swimming pool and meeting rooms for the workers. Roger Planchon's company came in 1957, and the national theatre of the people moved here from Paris in 1972.",
+   wiki: "fr:Théâtre_national_populaire", also: ["fr:Gratte-Ciel_(Villeurbanne)"]}
+- {id: tabacs, name: Tobacco Factory, at: [45.74864, 4.86055], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: palace, roof: tiles, width: 150, depth: 90, height: 19, courts: 2, wing: 16, colour: travertine}, phases: [[1932, now, whole]],
+   built: "from 1912 to 1932, on the ground of a fort",
+   text: "The work took so long because of the war and the difficult ground. The university Lyon 3 uses it now.",
+   wiki: "fr:Manufacture_des_tabacs_de_Lyon"}
+- {id: montluc, name: Montluc Prison, osm: w252758400, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: palace, roof: tiles, width: 72, depth: 46, height: 13, courts: 1, wing: 13, colour: plaster}, phases: [[1921, now, whole]],
+   built: "1921, for the army",
+   text: "The German army held more than 10,000 people here from 17 February 1943 to 24 August 1944, among them Jean Moulin, Marc Bloch and Jews who were sent to the camps. A hut in the yard was kept for Jews. During Algeria's war of independence eleven condemned members of the FLN were guillotined here, between 1959 and 1961. It is a memorial since 2010.",
+   wiki: "fr:Prison_Montluc"}
+- {id: chrd, name: Seat of the Gestapo, osm: w700244374, turn: 20, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 5, roof: {kind: hipped, pitch: 25, colour: tiles}}, phases: [[1894, 1944, whole], [1944, 1949, ruin], [1949, now, whole]],
+   built: "as a school for army doctors, from the 1890s", earlier: [School for army doctors, 1943],
+   text: "From 1943 Klaus Barbie and his men tortured prisoners in these buildings on Avenue Berthelot. American bombs meant for the railway hit them on 26 May 1944. The museum of the Resistance and the deportation opened here in 1992.",
+   wiki: "fr:Centre_d'histoire_de_la_résistance_et_de_la_déportation", also: ["fr:Klaus_Barbie"]}
+- {id: dugoujon, name: Doctor Dugoujon's House, at: [45.79937, 4.84624], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: block, width: 11, depth: 9, height: 9, style: plaster, roof: hip}, phases: [[1900, now, whole]],
+   built: "about 1900",
+   text: "On 21 June 1943 the Gestapo arrested Jean Moulin here, with others who had come to a meeting of the Resistance. Moulin died within weeks after torture. The house is a memorial.",
+   wiki: "fr:Jean_Moulin"}
+
+# The city of today
+- {id: palais-sports, name: Palais des Sports, osm: w5212505, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: tent, diameter: 96, height: 20}, phases: [[1962, now, whole]],
+   built: "1960 to 1962", text: "A hall for sport under a thin shell of concrete, ordered by the mayor Louis Pradel.",
+   wiki: "fr:Palais_des_sports_de_Lyon"}
+- {id: duchere, name: Panoramic Tower of La Duchère, osm: w68896684, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 91, wall: concrete, storey: 3, roof: flat}, phases: [[1972, now, whole]],
+   built: "1967 to 1972, by François-Régis Cottin and others",
+   text: "The landmark of a quarter of more than 5,000 flats that the mayor Louis Pradel had built on the plateau from 1958 on. A fort nearby took in people who had fled Algeria. A row of three long blocks with 1,000 flats was taken down between 2005 and 2015.",
+   wiki: "fr:Tour_panoramique_de_la_Duchère", also: ["fr:La_Duchère"]}
+- {id: perrache-exchange, name: Perrache Exchange Centre, osm: w69296938, turn: 31, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, storey: 5, roof: flat}, phases: [[1976, now, whole]],
+   built: "1976", text: "Buses, trams, the metro and cars cross in this concrete block, which stands on the axis of the peninsula. The road that was the motorway to the south runs under it.",
+   wiki: "fr:Gare_de_Lyon-Perrache"}
+- {id: part-dieu-tower, name: Tour Part-Dieu, osm: w62337459, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 142, wall: rose, storey: 3.4, roof: flat, towers: [{at: [0, 0], side: 27, height: 165}]}, phases: [[1977, now, whole]],
+   built: "1972 to 1977, by Araldo Cossutta",
+   text: "People call it the pencil. Its pyramid lets daylight into a hollow core, and a hotel fills the upper floors. Its architect wished its top to be about as high as the basilica on the hill.",
+   wiki: "fr:Tour_Part-Dieu"}
+- {id: part-dieu-shops, name: Part-Dieu Shopping Centre, osm: w62338376, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, storey: 6, roof: flat}, phases: [[1975, now, whole]],
+   built: "1975", text: "It was the largest shopping centre in the middle of a European city when it opened, on the ground of old barracks. The whole quarter was planned as a second centre of the city.",
+   wiki: "fr:La_Part-Dieu"}
+- {id: library, name: Part-Dieu Library, osm: w62338012, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 56, wall: concrete, storey: 9, roof: flat}, phases: [[1972, now, whole]],
+   built: "1972",
+   text: "Seventeen floors of closed stacks hold books that came from the Jesuits' college and the convents, among them 50 manuscripts of Merovingian and Carolingian times.",
+   wiki: "fr:Bibliothèque_municipale_de_Lyon"}
+- {id: auditorium, name: Auditorium Maurice-Ravel, osm: w62336964, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, storey: 11, roof: flat}, phases: [[1975, now, whole]],
+   built: "1972 to 1975", text: "A concert hall shaped like a scallop shell, the home of the national orchestra of Lyon.",
+   wiki: "fr:Auditorium_Maurice-Ravel"}
+- {id: halles, name: Halles Paul Bocuse, osm: r971529, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, storey: 5, roof: flat}, phases: [[1971, now, whole]],
+   built: "1971", text: "The covered market moved here from the Cordeliers. It took the name of the cook Paul Bocuse in 2006.",
+   wiki: "fr:Halles_de_Lyon-Paul_Bocuse"}
+- {id: museum-lugdunum, name: Lugdunum Museum, osm: w88526510, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 5, wall: concrete, storey: 5, roof: grass}, phases: [[1975, now, whole]],
+   built: "1971 to 1975, by Bernard Zehrfuss",
+   text: "The museum goes down into the hill beside the theatre, so that little of it shows. It keeps the bronze tablet with a speech of the emperor Claudius, who was born in Lyon and wanted to let Gauls into the Senate.",
+   wiki: "fr:Lugdunum_(musée)", also: ["fr:Table_Claudienne"]}
+- {id: part-dieu-station, name: Part-Dieu Station, at: [45.76035, 4.86042], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 170, depth: 46, height: 14}, phases: [[1983, now, whole]],
+   built: "opened on 13 June 1983, made larger since 2018",
+   text: "High-speed trains reached Lyon from Paris in 1981. More travellers change trains here than in any other station of Europe, says its article.",
+   wiki: "fr:Gare_de_Lyon-Part-Dieu"}
+- {id: hotel-metropole, name: Hôtel de la Métropole, osm: w24233725, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, storey: 4, roof: flat}, phases: [[1976, now, whole]],
+   built: "in the 1970s", text: "The seat of the Métropole de Lyon, which 58 towns have formed since 2015.",
+   wiki: "fr:La_Part-Dieu"}
+- {id: tour-swiss-life, name: Tour Swiss Life, osm: w62339403, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 82, wall: glass, storey: 4, roof: flat}, phases: [[1990, now, whole]],
+   built: "1990", text: "It was planned to be 120 metres high. The city council of the time did not like tall buildings.", wiki: "fr:Tour_Swiss_Life"}
+- {id: grand-mosque, name: Great Mosque of Lyon, osm: w62347595, turn: 40, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 32, depth: 40, height: 12, dome: {diameter: 14, top: 22}, tower: {at: [-13, 14], side: 4, top: 25}}, phases: [[1994, now, whole]],
+   built: "1992 to 1994", text: "Rabah Kheliff, Kamel Kabtane and Mohamed Tahar founded the club that collected the money in 1980. It took 14 years until the mosque could open.",
+   wiki: "fr:Grande_mosquée_de_Lyon"}
+- {id: cite-internationale, name: Cité Internationale, osm: w62277157, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: glass, storey: 5, roof: flat}, phases: [[2006, now, whole]],
+   built: "from 1995 to 2006, by Renzo Piano, on the ground of the old fair",
+   text: "A row of houses with fronts of brick and glass between the Rhône and the park, with a museum of modern art and a congress hall for 3,000 people.",
+   wiki: "fr:Cité_internationale_(Lyon)"}
+- {id: interpol, name: Interpol, osm: w62277169, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: glass, storey: 4, roof: flat}, phases: [[1989, now, whole]],
+   built: "1989", text: "The police organisation of nearly all countries moved here from Saint-Cloud.",
+   wiki: "fr:Interpol"}
+- {id: oxygene, name: Tour Oxygène, osm: w19716830, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 32, depth: 40, height: 115, form: spike}, phases: [[2010, now, whole]],
+   built: "2007 to 2010", text: "The first new tower of the Part-Dieu for twenty years.", wiki: "fr:Tour_Oxygène"}
+- {id: incity, name: Tour Incity, osm: w368018684, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 36, depth: 44, height: 200, form: spike}, phases: [[2015, now, whole]],
+   built: "2012 to 2015, by Valode and Pistre",
+   text: "The highest house of Lyon, 170 metres to its roof and 200 with its mast. The savings bank of the region works in it.",
+   wiki: "fr:Tour_Incity"}
+- {id: silex, name: Tour Silex 2, osm: w643312834, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 26, depth: 40, height: 129, form: blade}, phases: [[2021, now, whole]],
+   built: "2018 to 2021", text: "It leans on an older tower of the power company, which was made new with it.", wiki: "fr:Tour_Silex_2"}
+- {id: to-lyon, name: To-Lyon, osm: w1050637866, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 171, wall: glass, storey: 4, roof: flat}, phases: [[2023, now, whole]],
+   built: "2019 to 2023, by Dominique Perrault", text: "43 floors of offices and a hotel in front of the station.", wiki: "fr:Tour_To-Lyon"}
+- {id: hotel-region, name: Hôtel de Région, osm: w69284058, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: glass, storey: 4, roof: flat}, phases: [[2011, now, whole]],
+   built: "2011, by Christian de Portzamparc", text: "The council of the region Auvergne-Rhône-Alpes meets here, on the ground of the old wholesale market.",
+   wiki: "fr:La_Confluence"}
+- {id: orange-cube, name: Orange Cube, osm: w141056566, turn: 290, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 29, wall: brick, storey: 5, roof: flat}, phases: [[2010, now, whole]],
+   built: "2010, by Jakob and MacFarlane", text: "An office with round holes cut through its front, on the quay where ships once unloaded salt and sugar.",
+   wiki: "fr:La_Confluence"}
+- {id: sucriere, name: La Sucrière, osm: w141056561, turn: 290, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, storey: 5.5, roof: flat}, phases: [[1930, now, whole]],
+   built: "in the 1930s", text: "A store for sugar with three silos. The biennial of modern art uses it.",
+   wiki: "fr:La_Confluence"}
+- {id: confluences, name: Musée des Confluences, osm: w440270631, turn: 20, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 70, depth: 160, height: 40, form: wedge}, phases: [[2014, now, whole]],
+   built: "2001 to 2014, by Coop Himmelb(l)au",
+   text: "A museum of nature and peoples in a building of glass and steel, near the point where the Rhône and the Saône meet. It shows a mammoth that was found at Choulans in 1859.",
+   wiki: "fr:Musée_des_Confluences"}
+- {id: ol-stadium, name: Parc Olympique Lyonnais, osm: w353267337, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 290, width: 250, height: 38, field: [120, 82], roof: true}, phases: [[2016, now, whole]],
+   built: "2012 to 2015, opened on 9 January 2016", text: "The football club Olympique Lyonnais plays here for up to 59,186 people. It hosted matches of the European Championship in 2016 and the final of the women's World Cup in 2019.",
+   wiki: "fr:Parc_Olympique_lyonnais"}
+- {id: ldlc-arena, name: LDLC Arena, osm: w1056671639, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 27, wall: concrete, storey: 9, roof: flat}, phases: [[2023, now, whole]],
+   built: "2023", text: "A hall for basketball and concerts beside the stadium.", wiki: "fr:Parc_Olympique_lyonnais"}
+- {id: feyzin, name: Feyzin Refinery, at: [45.67166, 4.84358], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: power, width: 90, depth: 60, height: 24, top: 70, chimneys: [[-24, 0], [24, 6]]}, phases: [[1964, now, whole]],
+   built: "1964",
+   text: "On 4 January 1966 gas tanks caught fire and burst here, and 18 people died. The refinery lies in what people call the valley of chemistry, south of Lyon.",
+   wiki: "fr:Raffinerie_de_Feyzin"}
+
+# Footbridges, which the map would leave out
+- {id: passerelle-saint-vincent, name: Passerelle Saint-Vincent, at: [45.76751, 4.82789], turn: 29, rank: 3, evidence: standing, base: low,
+   shape: {kind: hanging, length: 78, side: 6, width: 3, deck: 9, height: 17}, phases: [[1832, now, whole]],
+   built: "1832", text: "A footbridge on iron cables over the narrowest part of the Saône. The German army left it whole in September 1944.",
+   wiki: "fr:Passerelle_Saint-Vincent"}
+- {id: passerelle-college, name: Passerelle du Collège, at: [45.76559, 4.83981], turn: 82, rank: 2, evidence: standing, base: low,
+   shape: {kind: hanging, length: 110, side: 44, width: 4, deck: 10, height: 20}, phases: [[1845, 1944, whole], [1945, now, whole]],
+   built: "1845, rebuilt in 1945 after the German army blew it up", text: "It let pupils from the left bank walk to the college. Eight workers died in 1844 when a cable broke.",
+   wiki: "fr:Liste_des_ponts_de_Lyon"}
+- {id: passerelle-saint-georges, name: Passerelle Paul-Couturier, at: [45.75710, 4.82628], turn: 120, rank: 3, evidence: standing, base: low,
+   shape: {kind: hanging, length: 87, side: 6, width: 4, deck: 9, height: 18}, phases: [[1853, 1944, whole], [1946, now, whole]],
+   built: "1853", text: "It links Saint-Georges with Ainay.", wiki: "fr:Liste_des_ponts_de_Lyon"}
+- {id: passerelle-palais, name: Passerelle du Palais-de-Justice, at: [45.76148, 4.83020], turn: 107, rank: 3, evidence: standing, base: low,
+   shape: {kind: hanging, length: 100, side: 32, width: 4, deck: 10, height: 30, stayed: true}, phases: [[1834, 1968, whole, {kind: hanging, length: 90, side: 20, width: 6, deck: 9, height: 18}], [1983, now, whole]],
+   built: "1983, in place of a bridge of 1834", text: "Many bridges have stood here since 1638, on piles and on boats.",
+   wiki: "fr:Passerelle_du_Palais-de-Justice"}
+- {id: passerelle-masaryk, name: Passerelle Masaryk, at: [45.77830, 4.80931], turn: 104, rank: 3, evidence: standing, base: low,
+   shape: {kind: hanging, length: 85, side: 45, width: 5, deck: 9, height: 17}, phases: [[1831, now, whole]],
+   built: "1831, by the Seguin brothers", text: "One of the oldest hanging bridges of France. A single pier stands in the middle of the river.",
+   wiki: "fr:Liste_des_ponts_de_Lyon"}
+- {id: ile-barbe-bridge, name: Bridge of the Île Barbe, at: [45.79698, 4.83115], turn: 155, rank: 3, evidence: standing, base: low,
+   shape: {kind: hanging, length: 100, side: 50, width: 6, deck: 8, height: 17}, phases: [[1827, now, whole]],
+   built: "1827", text: "It hangs over both arms of the Saône with a pier on the island.", wiki: "fr:Île_Barbe"}
+- {id: passerelle-paix, name: Passerelle de la Paix, at: [45.78702, 4.85453], turn: 171, rank: 3, evidence: standing, base: low,
+   shape: {kind: bowstring, length: 218, spans: 1, width: 8, deck: 11, height: 16}, phases: [[2014, now, whole]],
+   built: "2014", text: "For walkers and cyclists between the park and Caluire.", wiki: "fr:Liste_des_ponts_de_Lyon"}
+- {id: pont-raymond-barre, name: Pont Raymond-Barre, at: [45.73276, 4.82040], turn: 135, rank: 2, evidence: standing, base: low,
+   shape: {kind: bowstring, length: 260, spans: 1, width: 18, deck: 10, height: 20}, phases: [[2013, now, whole]],
+   built: "2013", text: "Trams, bicycles and people on foot share it. Cars may not cross. A barge carried the middle part of 150 metres over the Rhône to its piers.",
+   wiki: "fr:Pont_Raymond-Barre"}
