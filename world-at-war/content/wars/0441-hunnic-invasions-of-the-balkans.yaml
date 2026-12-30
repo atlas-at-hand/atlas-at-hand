@@ -2,20 +2,25 @@ id: hunnic-invasions-of-the-balkans
 name: Hunnic invasions of the Balkans
 start: "441"
 end: "447"
-tier: C
-summary: The invasions of the eastern Roman Empire’s Balkan provinces by the Huns under Attila and his brother Bleda. In 441, while eastern forces were away in Sicily for an expedition against the Vandals, the Huns crossed the Danube, claiming that the bishop of Margus had robbed royal graves, and took Viminacium, Margus, Singidunum and Sirmium. A truce in 442 was followed by further fighting, in which the Huns stormed Ratiara and Naissus; after Bleda’s death about 445, Attila ruled alone. In 447 he invaded again, defeated the eastern Roman armies on the river Utus (Vit) and in the Thracian Chersonese and raided as far as Thermopylae, while an earthquake had brought down part of the walls of Constantinople, which the city rebuilt in two months. The emperor Theodosius II agreed to pay Attila 6,000 pounds of gold at once and 2,100 a year, and to leave a strip of land five days’ journey wide south of the Danube empty.
-countries: [rs, bg, gr, tr, mk]
+tier: B
+summary: The invasions of the eastern Roman Empire’s Balkan provinces by the Huns under Attila and his brother Bleda. In 441, while eastern forces were away in Sicily for an expedition against the Vandals, the Huns crossed the Danube, claiming that the bishop of Margus had robbed royal graves, and took Viminacium, Margus, Singidunum and Sirmium. In the next two years they stormed Ratiaria and Naissus and raided Thrace. After Bleda’s death about 445, Attila ruled alone. In 447 he invaded again, defeated the eastern Roman army on the river Utus (Vit) and raided as far as Thermopylae, while an earthquake had brought down part of the walls of Constantinople, which the city rebuilt in two months. The emperor Theodosius II agreed to pay Attila 6,000 pounds of gold at once and 2,100 a year, and to leave a strip of land five days’ journey wide south of the Danube empty.
+countries: [rs, bg, gr, tr, mk, hu, ro]
 sides:
   - id: byz
     name: Eastern Roman Empire
     polities: [byzantium]
     ink: purple
+    moves: Eastern Roman moves
+    success: Eastern Roman success
   - id: hun
     name: Huns under Attila and Bleda
     polities: [hunnic-empire]
     ink: brown
+    moves: Moves of the Huns
+    success: Success of the Huns
 notes:
-  - The dates and order of the campaigns of 441–447 are uncertain; they are known mainly from fragments of the historian Priscus, who visited Attila’s court in 449 as a member of an eastern embassy.
+  - The dates and order of the campaigns of 441–447 are uncertain; they are known mainly from fragments of the historian Priscus, who visited Attila’s court in 449 as a member of an eastern embassy. The raid on Thrace, the battle in the Chersonese and the peace of Anatolius are put in 443 here, as by J. B. Bury. Otto Maenchen-Helfen and others put them in 447.
+  - The Huns left no writing, so every account comes from their enemies, or from much later. The sources name Attila as the leader, but seldom say in which town he was himself. The lines of march are estimates along Roman roads.
 sources:
   - title: Attila (Wikipedia)
     url: https://en.wikipedia.org/wiki/Attila
@@ -24,3 +29,171 @@ sources:
   - title: Attila (Britannica)
     url: https://www.britannica.com/biography/Attila-king-of-the-Huns
   - title: "E. A. Thompson, The Huns (revised by Peter Heather, Blackwell, 1996)"
+  - title: "J. B. Bury, History of the Later Roman Empire, chapter 9 (LacusCurtius)"
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/BURLAT/9*.html
+  - title: "Priscus at the court of Attila, tr. J. B. Bury (Georgetown University)"
+    url: https://faculty.georgetown.edu/jod/texts/priscus.html
+  - title: "Thomas Hodgkin, Italy and Her Invaders, book 2, chapter 2 (LacusCurtius)"
+    url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/_Texts/HODIHI/2d_edition/2/2*.html
+steps:
+  - title: The market and the bishop
+    date: "441"
+    when: "441"
+    borders: "441"
+    countries: [rs, hu, bg]
+    commanders: [attila]
+    body:
+      - "Under the treaty of 435 Huns and Romans met at markets on the Danube. In 441, when the emperor’s armies were away against the Vandals and the Persians, the Huns fell on the traders at one of these markets. They said that the bishop of Margus had robbed the graves of their kings, and that the Romans were sheltering people who had fled from them. They wanted both handed over."
+      - "Some Romans thought that one bishop might be given up to save the rest. He heard of it, went over to the Huns at night and offered them his city if they spared him. He opened the gates of Margus. Viminacium, Singidunum and Sirmium fell as well. The people were divided among the victors. A Greek merchant from Viminacium became the slave of a Hun nobleman, and a builder from Sirmium had to build a stone bath for the same man on the plain. The historian Priscus met both a few years later."
+    facts:
+      - [Kings of the Huns, "Attila and his brother Bleda"]
+      - [Cities taken, "Margus, Viminacium, Singidunum and Sirmium"]
+    markers:
+      - kind: taken
+        side: hun
+        name: Margus
+        date: "441"
+        text: The bishop opened the gates to the Huns to save himself.
+        lonlat: [21.05, 44.71]
+        lp: b
+      - kind: taken
+        side: hun
+        name: Viminacium
+        date: "441"
+        text: The city was destroyed and its people were shared out as captives.
+        lonlat: [21.23, 44.74]
+        lp: r
+      - kind: taken
+        side: hun
+        name: Singidunum
+        date: "441"
+        text: The Huns took the fortress where Belgrade is now.
+        lonlat: [20.45, 44.82]
+        lp: b
+      - kind: taken
+        side: hun
+        name: Sirmium
+        date: "441"
+        text: The bishop had handed over the church’s golden vessels to ransom captives. They were pawned instead.
+        lonlat: [19.61, 44.97]
+        lp: l
+    arrows:
+      - side: hun
+        label: Attila and Bleda
+        via: [[20.6, 46.5], [20.9, 45.8], [21.1, 45.2], [21.15, 44.85]]
+      - side: hun
+        via: [[21.0, 44.65], [20.75, 44.68], [20.5, 44.78], [20.05, 44.88], [19.65, 44.95]]
+  - title: Naissus, and on to Thrace
+    date: 442–443
+    when: "442"
+    borders: "443"
+    countries: [rs, bg, tr]
+    commanders: [attila]
+    body:
+      - "The Huns took Ratiaria on the Danube and went up the Morava to Naissus, the birthplace of Constantine. The city defended itself. The Huns, whom the Romans thought of as horsemen only, rolled siege machines up to the walls and took it. Six years later Priscus found a few sick people in the churches, and the river bank full of bones."
+      - "From there they rode down the great road into Thrace, took Philippopolis and Arcadiopolis and came within a day’s march of Constantinople. A Roman army was beaten in the Chersonese. The small fortress of Asemus held out. Its men even ambushed bands on their way home and freed the captives they were leading off."
+      - "The general Anatolius bought peace. The emperor paid 6,000 pounds of gold at once and promised 2,100 every year, three times as much as before. To raise it, Priscus says, senators had to sell their wives’ jewels and their furniture in the market, and some took their own lives. Escaped captives had to be sent back or paid for."
+    facts:
+      - [Peace of Anatolius, "443 (Bury) or 447"]
+      - [Paid by the emperor, "6,000 pounds of gold at once and 2,100 a year"]
+    markers:
+      - kind: taken
+        side: hun
+        name: Ratiaria
+        date: 441–443
+        text: The base of the Roman fleet on this part of the Danube was plundered.
+        lonlat: [22.9, 43.82]
+        lp: t
+      - kind: taken
+        side: hun
+        name: Naissus
+        date: 442 or 443
+        text: The Huns took the city with siege machines, and it lay empty for years.
+        lonlat: [21.9, 43.32]
+        lp: l
+      - kind: taken
+        side: hun
+        name: Philippopolis
+        date: 443 or 447
+        text: One of the cities on the road to Constantinople that the Huns took.
+        lonlat: [24.75, 42.15]
+        lp: b
+      - kind: held
+        side: byz
+        name: Asemus
+        date: 443 or 447
+        text: The men of this fortress beat off the Huns and freed captives.
+        lonlat: [24.87, 43.72]
+        lp: r
+      - kind: battle
+        side: hun
+        name: Battle in the Chersonese
+        date: 443 or 447
+        text: A Roman army was beaten on the peninsula. The place is approximate.
+        lonlat: [26.75, 40.5]
+        lp: l
+    arrows:
+      - side: hun
+        label: Attila
+        via: [[21.15, 44.6], [21.2, 44.1], [21.5, 43.6], [21.95, 43.3], [22.6, 43.05], [23.32, 42.7], [24.0, 42.35], [24.75, 42.15], [25.6, 42.0], [26.56, 41.68], [27.36, 41.4], [28.4, 41.08]]
+      - side: hun
+        via: [[27.3, 41.2], [27.1, 40.85], [26.85, 40.58]]
+  - title: The Utus and Thermopylae
+    date: "447"
+    when: "447"
+    borders: "447"
+    countries: [bg, rs, gr, mk, tr]
+    commanders: [attila]
+    body:
+      - "Bleda was dead. Roman writers accuse Attila of killing him. In January 447 an earthquake broke the walls of Constantinople and brought down 57 towers. The people of the city rebuilt them in two months. Meanwhile Attila crossed the Danube with the Huns and the peoples under him."
+      - "The general Arnegisclus met him on the river Utus. The Romans were beaten after a hard fight, and Arnegisclus went on fighting on foot after his horse had been killed, until he fell. Marcianopolis was destroyed and lay in ruins for about a hundred years. One army of Huns reached Thermopylae. A monk who lived near Constantinople, Callinicus, wrote that more than a hundred cities were taken, that monks and nuns were killed, and that the dead could not be counted. Many people fled from the capital, but it was not attacked."
+    facts:
+      - [Battle of the Utus, "447, Hun victory with heavy losses"]
+      - [Cities taken, "more than 100 (Callinicus), perhaps exaggerated"]
+    markers:
+      - kind: battle
+        side: hun
+        name: Battle of the Utus
+        date: "447"
+        text: Attila beat the army of Thrace, and its general Arnegisclus was killed.
+        lonlat: [24.68, 43.61]
+        lp: l
+      - kind: taken
+        side: hun
+        name: Marcianopolis
+        date: "447"
+        text: The capital of the province of Lower Moesia was destroyed.
+        lonlat: [27.57, 43.22]
+        lp: t
+      - kind: event
+        side: byz
+        name: Constantinople
+        date: January–March 447
+        text: The city rebuilt its walls in two months after the earthquake.
+        lonlat: [28.95, 41.02]
+      - kind: event
+        side: hun
+        name: Thermopylae
+        date: "447"
+        text: The farthest point that the Huns are said to have reached.
+        lonlat: [22.54, 38.8]
+        lp: r
+    arrows:
+      - side: hun
+        label: Attila
+        via: [[21.5, 45.2], [22.4, 44.4], [23.3, 43.9], [24.3, 43.65], [25.6, 43.45], [26.8, 43.3], [27.5, 43.22]]
+      - side: hun
+        label: Huns
+        via: [[23.4, 43.7], [23.0, 43.0], [22.0, 42.2], [21.8, 41.7], [22.5, 40.9], [22.4, 40.2], [22.4, 39.5], [22.45, 38.9]]
+outcome:
+  title: Gold every year, and an empty land
+  body:
+    - "The empire kept its provinces on the map and lost the use of them. By the peace of 447 or 448 a strip along the south bank of the Danube, from Singidunum to Novae and five days’ journey wide, had to be left empty. The market moved from the river to ruined Naissus, which was now the frontier. The emperor went on paying 2,100 pounds of gold a year."
+    - "The dead and the captives were never counted. Captives could go home if someone paid 12 pieces of gold for them, 10 by another reading of the text. Many stayed among the Huns. The Greek merchant whom Priscus met had fought his way to freedom, married there and said that he lived better than under Roman taxes and judges. He also wept when he thought of Roman law."
+    - "The peace held in the East for two years. In 450 the new emperor Marcian stopped the payments, and Attila turned against the West."
+  facts:
+    - [Result, "Victory of the Huns; the empire bought peace"]
+    - [Land, "An empty strip south of the Danube, five days’ journey wide"]
+    - [Paid, "6,000 pounds of gold at once and 2,100 a year"]
+    - [Killed and enslaved, "Not counted"]
+    - [Market between Huns and Romans, "Moved from the Danube to Naissus"]

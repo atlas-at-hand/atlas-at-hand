@@ -197,6 +197,11 @@ export const CITIES = [
     home: { lat: 44.4095, lon: 8.9275, height: 3_200, tilt: 62, heading: 15 },
   },
   {
+    // From over the fields in the south, across the old town and its churches to the dock, the pinewoods and the lagoon.
+    id: 'ravenna', lat: 44.417, lon: 12.21, reach: 13_000,
+    home: { lat: 44.4127, lon: 12.2017, height: 2_100, tilt: 60, heading: 5 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
@@ -352,6 +357,11 @@ export const CITIES = [
     // the hills of Lingyin behind.
     id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
     home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
+  },
+  {
+    // From over Hongkou up the Huangpu, with the Bund and the old city to the right of the river and Lujiazui to the left.
+    id: 'shanghai', lat: 31.233, lon: 121.485, reach: 13_000,
+    home: { lat: 31.2370, lon: 121.4920, height: 3_400, tilt: 60, heading: 200 },
   },
   {
     // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the

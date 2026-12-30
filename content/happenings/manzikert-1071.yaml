@@ -1,0 +1,559 @@
+id: manzikert-1071
+name: "Battle of Manzikert"
+kind: battle
+summary: >-
+  The Byzantine emperor Romanos marches to the far east of his empire to close the border against the Turks. He sends away half of his army, and then the Seljuk sultan himself stands before him. In one evening the emperor is left alone by some of his own men and taken prisoner.
+checked: true
+war: byzantine-seljuk-wars
+step: 3
+start: "1071-08-23T08:00"
+end: "1071-09-03T18:00"
+view: { center: [42.59, 39.105], size_km: [17, 14] }
+sides:
+  - { id: roman, name: "Byzantine Empire", ink: purple }
+  - { id: seljuk, name: "Seljuk sultanate", ink: green }
+  - { id: town, name: "People of Manzikert", ink: slate }
+units:
+  - id: centre
+    side: roman
+    name: "Centre, with the emperor"
+    short: "Romanos"
+    type: infantry
+    commander: romanos
+    track:
+      - { t: "1071-08-23T08:00", at: [42.55484, 39.13456], state: formed, facing: 330, frontage_m: 595, depth_m: 260 }
+      - { t: "1071-08-23T18:00", at: [42.556, 39.133], facing: 150, frontage_m: 595, depth_m: 260 }
+      - { t: "1071-08-24T16:30", at: [42.556, 39.133], facing: 150, frontage_m: 595, depth_m: 260 }
+      - { t: "1071-08-24T17:15", at: [42.56179, 39.12519], state: formed, facing: 150, frontage_m: 1360, depth_m: 260 }
+      - { t: "1071-08-24T18:40", at: [42.56179, 39.12519], state: moving, facing: 150, frontage_m: 1360, depth_m: 260, note: "The emperor leads them out to look for the enemy. They wait on some hills until evening and see nobody." }
+      - { t: "1071-08-24T19:30", at: [42.556, 39.133], state: formed, facing: 150, frontage_m: 595, depth_m: 260 }
+      - { t: "1071-08-26T12:15", at: [42.556, 39.133], state: moving, facing: 150, frontage_m: 595, depth_m: 260 }
+      - { t: "1071-08-26T13:00", at: [42.56295, 39.12363], state: formed, facing: 150, frontage_m: 1700, depth_m: 260 }
+      - { t: "1071-08-26T13:20", at: [42.56295, 39.12363], state: moving, facing: 150, frontage_m: 1700, depth_m: 260 }
+      - { t: "1071-08-26T17:30", at: [42.59306, 39.08302], state: formed, facing: 150, frontage_m: 1700, depth_m: 260 }
+      - { t: "1071-08-26T17:45", at: [42.59306, 39.08302], facing: 330, frontage_m: 1700, depth_m: 260, note: "The emperor has his standard turned round. He wants to be back in camp by dark (Attaleiates)." }
+      - { t: "1071-08-26T18:05", at: [42.59074, 39.08615], state: engaged, facing: 150, frontage_m: 1000, depth_m: 260 }
+      - { t: "1071-08-26T19:10", at: [42.59016, 39.08693], facing: 150, frontage_m: 350, depth_m: 260 }
+      - { t: "1071-08-26T19:20", at: [42.59016, 39.08693], state: destroyed, facing: 150, frontage_m: 350, depth_m: 260, note: "Those who stayed with the emperor are killed or taken." }
+  - id: right-wing
+    side: roman
+    name: "Right wing under Alyates"
+    short: "Alyates"
+    type: cavalry
+    commander: alyates
+    track:
+      - { t: "1071-08-23T08:00", at: [42.54825, 39.13264], state: formed, facing: 330, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-23T18:00", at: [42.5494, 39.13108], facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-24T16:30", at: [42.5494, 39.13108], facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-24T17:15", at: [42.54705, 39.11856], state: formed, facing: 150, frontage_m: 1200, depth_m: 220 }
+      - { t: "1071-08-24T18:40", at: [42.54705, 39.11856], state: moving, facing: 150, frontage_m: 1200, depth_m: 220, note: "The emperor leads them out to look for the enemy. They wait on some hills until evening and see nobody." }
+      - { t: "1071-08-24T19:30", at: [42.5494, 39.13108], state: formed, facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-26T12:15", at: [42.5494, 39.13108], state: moving, facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-26T13:00", at: [42.54189, 39.11416], state: formed, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T13:20", at: [42.54189, 39.11416], state: moving, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T17:30", at: [42.572, 39.07355], state: formed, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T17:55", at: [42.57142, 39.07433], state: engaged, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T18:10", at: [42.57026, 39.0759], state: routed, facing: 150, frontage_m: 1500, depth_m: 220, note: "The right wing is the first to run (Bryennios)." }
+      - { t: "1071-08-26T19:20", at: [42.525, 39.11], frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T20:20", at: [42.47, 39.15], frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T21:30", at: [42.4, 39.17], state: gone, facing: 150, frontage_m: 1500, depth_m: 220 }
+  - id: left-wing
+    side: roman
+    name: "Left wing under Bryennios"
+    short: "Bryennios"
+    type: cavalry
+    commander: bryennios
+    track:
+      - { t: "1071-08-23T08:00", at: [42.56028, 39.13805], state: formed, facing: 330, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-23T18:00", at: [42.56144, 39.13649], facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-24T16:30", at: [42.56144, 39.13649], facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-24T17:15", at: [42.57653, 39.13182], state: formed, facing: 150, frontage_m: 1200, depth_m: 220 }
+      - { t: "1071-08-24T18:40", at: [42.57653, 39.13182], state: moving, facing: 150, frontage_m: 1200, depth_m: 220, note: "The emperor leads them out to look for the enemy. They wait on some hills until evening and see nobody." }
+      - { t: "1071-08-24T19:30", at: [42.56144, 39.13649], state: formed, facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-26T12:15", at: [42.56144, 39.13649], state: moving, facing: 150, frontage_m: 525, depth_m: 220 }
+      - { t: "1071-08-26T13:00", at: [42.58401, 39.1331], state: formed, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T13:20", at: [42.58401, 39.1331], state: moving, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T17:30", at: [42.61412, 39.09249], state: formed, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T17:55", at: [42.61354, 39.09327], state: engaged, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T18:40", at: [42.6108, 39.09516], facing: 150, frontage_m: 1500, depth_m: 220, note: "The left wing tries to reach the emperor and is itself attacked from behind (Bryennios)." }
+      - { t: "1071-08-26T19:00", at: [42.61049, 39.09919], state: routed, facing: 150, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T20:10", at: [42.575, 39.15], frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T21:30", at: [42.5, 39.21], frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T22:30", at: [42.43, 39.23], state: gone, facing: 150, frontage_m: 1500, depth_m: 220 }
+  - id: rear
+    side: roman
+    name: "Rear under Andronikos Doukas"
+    short: "Doukas"
+    type: cavalry
+    commander: doukas
+    track:
+      - { t: "1071-08-23T08:00", at: [42.55253, 39.13769], state: formed, facing: 330, frontage_m: 630, depth_m: 200 }
+      - { t: "1071-08-23T18:00", at: [42.55368, 39.13612], facing: 150, frontage_m: 630, depth_m: 200 }
+      - { t: "1071-08-24T16:30", at: [42.55368, 39.13612], facing: 150, frontage_m: 630, depth_m: 200 }
+      - { t: "1071-08-24T17:15", at: [42.55426, 39.13534], state: formed, facing: 150, frontage_m: 1440, depth_m: 200 }
+      - { t: "1071-08-24T18:40", at: [42.55426, 39.13534], state: moving, facing: 150, frontage_m: 1440, depth_m: 200, note: "The emperor leads them out to look for the enemy. They wait on some hills until evening and see nobody." }
+      - { t: "1071-08-24T19:30", at: [42.55368, 39.13612], state: formed, facing: 150, frontage_m: 630, depth_m: 200 }
+      - { t: "1071-08-26T12:15", at: [42.55368, 39.13612], state: moving, facing: 150, frontage_m: 630, depth_m: 200 }
+      - { t: "1071-08-26T13:00", at: [42.55542, 39.13378], state: formed, facing: 150, frontage_m: 1800, depth_m: 200 }
+      - { t: "1071-08-26T13:20", at: [42.55542, 39.13378], state: moving, facing: 150, frontage_m: 1800, depth_m: 200 }
+      - { t: "1071-08-26T17:30", at: [42.58553, 39.09317], state: formed, facing: 150, frontage_m: 1800, depth_m: 200 }
+      - { t: "1071-08-26T17:55", at: [42.58553, 39.09317], state: moving, facing: 330, frontage_m: 700, depth_m: 300, note: "The rear rides for the camp instead of helping. Many follow it." }
+      - { t: "1071-08-26T19:00", at: [42.55716, 39.13144], facing: 330, frontage_m: 700, depth_m: 300 }
+      - { t: "1071-08-26T19:20", at: [42.55716, 39.13144], facing: 330, frontage_m: 700, depth_m: 300 }
+      - { t: "1071-08-26T20:30", at: [42.49, 39.175], facing: 330, frontage_m: 700, depth_m: 300 }
+      - { t: "1071-08-26T22:00", at: [42.4, 39.2], state: gone, facing: 330, frontage_m: 700, depth_m: 300 }
+  - id: uz
+    side: roman
+    name: "Uz, hired horsemen of the steppe"
+    short: "Uz"
+    type: cavalry
+    track:
+      - { t: "1071-08-23T08:00", at: [42.56661, 39.13673], state: formed, facing: 330, frontage_m: 210, depth_m: 140 }
+      - { t: "1071-08-23T18:00", at: [42.56777, 39.13517], facing: 150, frontage_m: 210, depth_m: 140 }
+      - { t: "1071-08-24T16:30", at: [42.56777, 39.13517], facing: 150, frontage_m: 210, depth_m: 140 }
+      - { t: "1071-08-24T17:15", at: [42.56951, 39.12866], state: formed, facing: 150, frontage_m: 480, depth_m: 140 }
+      - { t: "1071-08-24T18:40", at: [42.56951, 39.12866], state: moving, facing: 150, frontage_m: 480, depth_m: 140, note: "The emperor leads them out to look for the enemy. They wait on some hills until evening and see nobody." }
+      - { t: "1071-08-24T19:30", at: [42.56777, 39.13517], state: formed, facing: 150, frontage_m: 210, depth_m: 140 }
+      - { t: "1071-08-26T12:15", at: [42.56777, 39.13517], state: moving, facing: 150, frontage_m: 210, depth_m: 140 }
+      - { t: "1071-08-26T13:00", at: [42.57398, 39.12859], state: formed, facing: 150, frontage_m: 600, depth_m: 140 }
+      - { t: "1071-08-26T13:20", at: [42.57398, 39.12859], state: moving, facing: 150, frontage_m: 600, depth_m: 140 }
+      - { t: "1071-08-26T17:30", at: [42.60409, 39.08798], state: formed, facing: 150, frontage_m: 600, depth_m: 140 }
+      - { t: "1071-08-26T17:55", at: [42.60293, 39.08954], state: engaged, facing: 150, frontage_m: 600, depth_m: 140 }
+      - { t: "1071-08-26T18:50", at: [42.60077, 39.09065], state: routed, facing: 150, frontage_m: 600, depth_m: 140 }
+      - { t: "1071-08-26T20:00", at: [42.55, 39.155], frontage_m: 600, depth_m: 140 }
+      - { t: "1071-08-26T21:30", at: [42.47, 39.21], state: gone, facing: 150, frontage_m: 600, depth_m: 140 }
+  - id: armenian-foot
+    side: roman
+    name: "Foot soldiers, many of them Armenian"
+    short: "Foot"
+    type: infantry
+    track:
+      - { t: "1071-08-23T08:00", at: [42.547, 39.1405], state: formed, facing: 300, frontage_m: 500, depth_m: 120 }
+      - { t: "1071-08-23T14:00", at: [42.547, 39.1405], state: engaged, facing: 300, frontage_m: 500, depth_m: 120, note: "Armenian foot soldiers attack the outer wall again and again." }
+      - { t: "1071-08-23T18:20", at: [42.5445, 39.1425], facing: 300, frontage_m: 500, depth_m: 120, note: "Towards sunset they take it (Attaleiates)." }
+      - { t: "1071-08-23T19:30", at: [42.5445, 39.1425], state: moving, facing: 300, frontage_m: 500, depth_m: 120 }
+      - { t: "1071-08-23T20:15", at: [42.54755, 39.12816], state: formed, facing: 300, frontage_m: 400, depth_m: 150 }
+      - { t: "1071-08-25T09:00", at: [42.54755, 39.12816], state: moving, facing: 300, frontage_m: 400, depth_m: 150 }
+      - { t: "1071-08-25T09:30", at: [42.55303, 39.12438], state: engaged, facing: 150, frontage_m: 400, depth_m: 150, note: "Foot archers go out of the camp, shoot many of the Turks and drive them off." }
+      - { t: "1071-08-25T12:00", at: [42.55303, 39.12438], state: moving, facing: 150, frontage_m: 400, depth_m: 150 }
+      - { t: "1071-08-25T12:30", at: [42.54755, 39.12816], state: formed, facing: 150, frontage_m: 400, depth_m: 150 }
+      - { t: "1071-08-26T19:30", at: [42.54755, 39.12816], state: routed, facing: 150, frontage_m: 400, depth_m: 150 }
+      - { t: "1071-08-26T21:00", at: [42.49, 39.19], frontage_m: 400, depth_m: 150 }
+      - { t: "1071-08-26T23:00", at: [42.42, 39.23], state: gone, facing: 150, frontage_m: 400, depth_m: 150 }
+  - id: tarchaneiotes-force
+    side: roman
+    name: "Army sent to Khliat"
+    short: "To Khliat"
+    type: cavalry
+    commander: tarchaneiotes
+    track:
+      - { t: "1071-08-23T08:00", at: [42.53, 39.12], state: moving, frontage_m: 700, depth_m: 300, note: "The larger and better half of the army is on its way to Khliat, with the Frankish horsemen of Roussel (Attaleiates)." }
+      - { t: "1071-08-23T18:00", at: [42.49, 38.95], frontage_m: 700, depth_m: 300 }
+      - { t: "1071-08-24T12:00", at: [42.46, 38.79], state: formed, frontage_m: 700, depth_m: 300 }
+      - { t: "1071-08-25T08:00", at: [42.46, 38.79], state: routed, frontage_m: 700, depth_m: 300, note: "Their commander hears that the sultan himself has come. He flees west through Mesopotamia and sends the emperor no word." }
+      - { t: "1071-08-25T20:00", at: [42.15, 38.6], frontage_m: 700, depth_m: 300 }
+      - { t: "1071-08-26T08:00", at: [41.9, 38.65], state: gone, frontage_m: 700, depth_m: 300 }
+  - id: camp
+    side: roman
+    name: "Camp with servants and traders"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1071-08-23T08:00", at: [42.5531, 39.1369], state: formed, frontage_m: 700, depth_m: 450 }
+      - { t: "1071-08-24T20:30", at: [42.5531, 39.1369], state: engaged, frontage_m: 700, depth_m: 450, note: "Turks fall on the traders and the Uz outside the ditch. All push for the gate at once." }
+      - { t: "1071-08-25T05:00", at: [42.5531, 39.1369], state: formed, frontage_m: 700, depth_m: 450 }
+      - { t: "1071-08-26T19:50", at: [42.5531, 39.1369], state: captured, frontage_m: 700, depth_m: 450, note: "The Turks take the camp with everything in it." }
+      - { t: "1071-08-27T10:00", at: [42.5531, 39.1369], state: gone, frontage_m: 700, depth_m: 450 }
+  - id: foragers
+    side: roman
+    name: "Servants looking for food"
+    short: "Servants"
+    type: crowd
+    track:
+      - { t: "1071-08-24T06:00", at: [42.55299, 39.13165], state: moving, frontage_m: 200, depth_m: 120, note: "Servants of the soldiers go out to find food." }
+      - { t: "1071-08-24T08:30", at: [42.56967, 39.10374], state: engaged, frontage_m: 700, depth_m: 300, note: "Turks appear, scatter them and kill many." }
+      - { t: "1071-08-24T09:30", at: [42.56735, 39.10687], state: routed, frontage_m: 700, depth_m: 300 }
+      - { t: "1071-08-24T11:30", at: [42.55357, 39.13087], state: formed, frontage_m: 200, depth_m: 120 }
+      - { t: "1071-08-24T14:00", at: [42.55357, 39.13087], state: gone, frontage_m: 200, depth_m: 120 }
+  - id: bryennios-detachment
+    side: roman
+    name: "Men sent out under Bryennios"
+    short: "Bryennios"
+    type: cavalry
+    track:
+      - { t: "1071-08-24T09:30", at: [42.56017, 39.13279], state: moving, facing: 150, frontage_m: 500, depth_m: 100 }
+      - { t: "1071-08-24T10:30", at: [42.57106, 39.1127], state: engaged, facing: 150, frontage_m: 500, depth_m: 100, note: "Bryennios fights from a distance, sees many of his men wounded and asks for more. The emperor calls him a coward." }
+      - { t: "1071-08-24T13:00", at: [42.57511, 39.10723], facing: 150, frontage_m: 500, depth_m: 100 }
+      - { t: "1071-08-24T13:40", at: [42.578, 39.10333], state: formed, facing: 150, frontage_m: 500, depth_m: 100 }
+      - { t: "1071-08-24T14:30", at: [42.578, 39.10333], state: engaged, facing: 150, frontage_m: 500, depth_m: 100 }
+      - { t: "1071-08-24T16:00", at: [42.5648, 39.12654], state: formed, facing: 150, frontage_m: 500, depth_m: 100 }
+      - { t: "1071-08-24T16:30", at: [42.56302, 39.13616], state: gone, facing: 150, frontage_m: 500, depth_m: 100 }
+  - id: basilakes-men
+    side: roman
+    name: "Horsemen of Basilakes"
+    short: "Basilakes"
+    type: cavalry
+    commander: basilakes
+    track:
+      - { t: "1071-08-24T11:30", at: [42.55716, 39.13144], state: moving, facing: 150, frontage_m: 250, depth_m: 80 }
+      - { t: "1071-08-24T12:30", at: [42.57036, 39.10822], state: engaged, facing: 150, frontage_m: 250, depth_m: 80 }
+      - { t: "1071-08-24T13:00", at: [42.57268, 39.1051], state: moving, facing: 150, frontage_m: 250, depth_m: 80, note: "He rides after the fleeing Turks. The others stop, and nobody tells him." }
+      - { t: "1071-08-24T14:15", at: [42.60148, 39.06806], state: destroyed, facing: 150, frontage_m: 250, depth_m: 80, note: "His horse is hit before the Turkish camp, and he falls in his heavy armour." }
+  - id: tamis-band
+    side: roman
+    name: "Uz under Tamis"
+    short: "Tamis"
+    type: cavalry
+    track:
+      - { t: "1071-08-23T18:00", at: [42.54557, 39.12362], state: formed, frontage_m: 200, depth_m: 80 }
+      - { t: "1071-08-25T10:00", at: [42.54557, 39.12362], state: moving, frontage_m: 200, depth_m: 80, side: seljuk, note: "A band of Uz under Tamis rides over to the sultan. They are Turks themselves and speak nearly the same language." }
+      - { t: "1071-08-25T12:00", at: [42.58797, 39.06824], state: formed, frontage_m: 200, depth_m: 80 }
+      - { t: "1071-08-27T06:00", at: [42.58797, 39.06824], state: gone, frontage_m: 200, depth_m: 80 }
+  - id: town-garrison
+    side: seljuk
+    name: "Turkish garrison"
+    short: "Garrison"
+    type: infantry
+    track:
+      - { t: "1071-08-23T08:00", at: [42.5385, 39.1485], state: formed, facing: 150, frontage_m: 200, depth_m: 120 }
+      - { t: "1071-08-23T19:00", at: [42.5385, 39.1485], state: moving, facing: 150, frontage_m: 200, depth_m: 120, note: "The Turkish garrison gives up the town and walks out past the emperor, sword in hand (Attaleiates)." }
+      - { t: "1071-08-23T20:30", at: [42.56, 39.165], frontage_m: 200, depth_m: 120 }
+      - { t: "1071-08-23T22:00", at: [42.6, 39.15], state: gone, facing: 150, frontage_m: 200, depth_m: 120 }
+  - id: held-town
+    side: roman
+    name: "Fugitives in the town"
+    short: "Fugitives"
+    type: infantry
+    later: "They slipped out by night once they heard that the emperor had gone home by another road. Some ran into the Turks (Attaleiates)."
+    track:
+      - { t: "1071-08-26T19:45", at: [42.547, 39.143], state: moving, frontage_m: 250, depth_m: 120, note: "Part of the fleeing army reaches the town and holds it." }
+      - { t: "1071-08-26T20:15", at: [42.5405, 39.1455], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1071-09-03T09:00", at: [42.5405, 39.1455], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1071-09-03T18:00", at: [42.5405, 39.1455], frontage_m: 250, depth_m: 120 }
+  - id: sultan-guard
+    side: seljuk
+    name: "The sultan and his guard"
+    short: "Alp Arslan"
+    type: cavalry
+    commander: alp-arslan
+    track:
+      - { t: "1071-08-24T07:00", at: [42.61448, 39.05413], state: formed, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-08-26T12:30", at: [42.61448, 39.05413], state: moving, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-08-26T13:20", at: [42.61155, 39.0653], state: formed, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-08-26T17:40", at: [42.61155, 39.0653], state: moving, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-08-26T18:10", at: [42.59854, 39.07924], state: engaged, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-08-26T19:20", at: [42.59422, 39.08146], state: formed, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-08-26T19:50", at: [42.59422, 39.08146], state: moving, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-08-26T21:00", at: [42.61448, 39.05413], state: formed, facing: 330, frontage_m: 250, depth_m: 150 }
+      - { t: "1071-09-03T18:00", at: [42.61448, 39.05413], facing: 330, frontage_m: 250, depth_m: 150 }
+  - id: turks-centre
+    side: seljuk
+    name: "Turkish horse archers"
+    short: "Centre"
+    type: cavalry
+    track:
+      - { t: "1071-08-24T07:00", at: [42.60958, 39.05713], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1071-08-26T11:30", at: [42.60958, 39.05713], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1071-08-26T13:20", at: [42.57511, 39.10723], state: formed, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T14:10", at: [42.57511, 39.10723], state: engaged, facing: 330, frontage_m: 1500, depth_m: 220, note: "They shoot, fall back and shoot again." }
+      - { t: "1071-08-26T17:30", at: [42.60232, 39.07053], state: moving, facing: 330, frontage_m: 1500, depth_m: 220, note: "Men on the hills have seen the confusion and told the sultan. The Turks turn back." }
+      - { t: "1071-08-26T18:05", at: [42.59422, 39.08146], state: engaged, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T19:20", at: [42.59248, 39.0838], facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T19:40", at: [42.59074, 39.08615], state: moving, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1071-08-26T21:30", at: [42.55462, 39.13342], state: formed, facing: 330, frontage_m: 350, depth_m: 220 }
+      - { t: "1071-08-27T06:00", at: [42.55462, 39.13342], state: moving, facing: 330, frontage_m: 350, depth_m: 220 }
+      - { t: "1071-08-27T08:00", at: [42.60958, 39.05713], state: formed, facing: 330, frontage_m: 350, depth_m: 220 }
+      - { t: "1071-09-03T18:00", at: [42.60958, 39.05713], facing: 330, frontage_m: 350, depth_m: 220 }
+  - id: turks-west
+    side: seljuk
+    name: "Turkish horse archers, west"
+    short: "West"
+    type: cavalry
+    track:
+      - { t: "1071-08-24T07:00", at: [42.59782, 39.05497], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1071-08-26T11:30", at: [42.59782, 39.05497], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1071-08-26T13:20", at: [42.54487, 39.09572], state: formed, facing: 330, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T14:10", at: [42.54487, 39.09572], state: engaged, facing: 330, frontage_m: 1300, depth_m: 200, note: "They shoot, fall back and shoot again." }
+      - { t: "1071-08-26T17:40", at: [42.56386, 39.06469], state: engaged, facing: 330, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T18:15", at: [42.5632, 39.08001], facing: 60, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T18:50", at: [42.57793, 39.0908], facing: 150, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T19:25", at: [42.58152, 39.09137], state: moving, facing: 330, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T21:30", at: [42.55061, 39.13162], state: formed, facing: 330, frontage_m: 350, depth_m: 200 }
+      - { t: "1071-08-27T06:00", at: [42.55061, 39.13162], state: moving, facing: 330, frontage_m: 350, depth_m: 200 }
+      - { t: "1071-08-27T08:00", at: [42.59782, 39.05497], state: formed, facing: 330, frontage_m: 350, depth_m: 200 }
+      - { t: "1071-09-03T18:00", at: [42.59782, 39.05497], facing: 330, frontage_m: 350, depth_m: 200 }
+  - id: turks-east
+    side: seljuk
+    name: "Turkish horse archers, east"
+    short: "East"
+    type: cavalry
+    track:
+      - { t: "1071-08-24T07:00", at: [42.62189, 39.06579], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1071-08-26T11:30", at: [42.62189, 39.06579], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1071-08-26T13:20", at: [42.60304, 39.12187], state: formed, facing: 330, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T14:10", at: [42.60304, 39.12187], state: engaged, facing: 330, frontage_m: 1300, depth_m: 200, note: "They shoot, fall back and shoot again." }
+      - { t: "1071-08-26T17:40", at: [42.62805, 39.09354], state: engaged, facing: 330, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T18:20", at: [42.6162, 39.10592], facing: 240, frontage_m: 1300, depth_m: 200, note: "They come up behind the left wing." }
+      - { t: "1071-08-26T19:05", at: [42.59699, 39.09936], facing: 240, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T19:25", at: [42.59382, 39.10003], state: moving, facing: 330, frontage_m: 1300, depth_m: 200 }
+      - { t: "1071-08-26T21:30", at: [42.56024, 39.13595], state: formed, facing: 330, frontage_m: 350, depth_m: 200 }
+      - { t: "1071-08-27T06:00", at: [42.56024, 39.13595], state: moving, facing: 330, frontage_m: 350, depth_m: 200 }
+      - { t: "1071-08-27T08:00", at: [42.62189, 39.06579], state: formed, facing: 330, frontage_m: 350, depth_m: 200 }
+      - { t: "1071-09-03T18:00", at: [42.62189, 39.06579], facing: 330, frontage_m: 350, depth_m: 200 }
+  - id: raiders
+    side: seljuk
+    name: "First Turkish horsemen"
+    short: "First Turks"
+    type: cavalry
+    track:
+      - { t: "1071-08-24T07:30", at: [42.58071, 39.08164], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1071-08-24T08:30", at: [42.57141, 39.1014], state: engaged, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1071-08-24T12:40", at: [42.57341, 39.1023], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1071-08-24T14:15", at: [42.60263, 39.0665], state: formed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1071-08-24T18:30", at: [42.60263, 39.0665], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1071-08-24T20:30", at: [42.55689, 39.12819], state: engaged, facing: 330, frontage_m: 1200, depth_m: 120, note: "All night they ride round the camp, shooting and shouting. Nobody inside sleeps." }
+      - { t: "1071-08-25T05:00", at: [42.55978, 39.12429], state: engaged, facing: 330, frontage_m: 1200, depth_m: 120 }
+      - { t: "1071-08-25T11:30", at: [42.56789, 39.11336], state: moving, facing: 330, frontage_m: 1200, depth_m: 120 }
+      - { t: "1071-08-25T14:00", at: [42.6041, 39.06091], state: formed, facing: 330, frontage_m: 300, depth_m: 120 }
+      - { t: "1071-08-26T11:00", at: [42.6041, 39.06091], state: gone, facing: 330, frontage_m: 300, depth_m: 120 }
+  - id: escort
+    side: seljuk
+    name: "Escort of the emperor"
+    short: "Escort"
+    type: cavalry
+    track:
+      - { t: "1071-09-03T08:00", at: [42.6109, 39.05356], state: moving, frontage_m: 120, depth_m: 50, note: "The emperor rides home with envoys of the sultan and the prisoners he asked for." }
+      - { t: "1071-09-03T12:00", at: [42.535, 39.08], frontage_m: 120, depth_m: 50 }
+      - { t: "1071-09-03T18:00", at: [42.42, 39.19], frontage_m: 120, depth_m: 50 }
+  - id: townspeople
+    side: town
+    name: "People of Manzikert"
+    short: "People"
+    type: crowd
+    later: "No account tells what became of them."
+    track:
+      - { t: "1071-08-23T08:00", at: [42.5405, 39.1452], state: formed, frontage_m: 260, depth_m: 130 }
+      - { t: "1071-09-03T18:00", at: [42.5405, 39.1452], frontage_m: 260, depth_m: 130 }
+people:
+  - id: romanos
+    name: "Romanos IV Diogenes"
+    role: "Emperor since 1068, a general who married the widow of the emperor before him."
+    side: roman
+    mounted: true
+    track:
+      - { t: "1071-08-23T08:00", with: centre }
+      - { t: "1071-08-26T19:15", with: centre }
+      - { t: "1071-08-26T20:30", at: [42.59221, 39.08056] }
+      - { t: "1071-08-27T07:00", at: [42.59221, 39.08056] }
+      - { t: "1071-08-27T09:00", at: [42.61248, 39.05323] }
+      - { t: "1071-09-03T08:00", at: [42.61248, 39.05323] }
+      - { t: "1071-09-03T08:05", with: escort }
+      - { t: "1071-09-03T18:00", with: escort }
+    events:
+      - { t: "1071-08-23T12:00", kind: action, text: "He rides round the walls with his shield, under the shouts and arrows of the garrison (Attaleiates)." }
+      - { t: "1071-08-26T18:50", kind: wounded, text: "A sword wounds his hand, and arrows kill his horse. He fights on foot (Attaleiates)." }
+      - { t: "1071-08-26T19:15", kind: captured, text: "At dusk he gives himself up." }
+      - { t: "1071-08-26T21:00", kind: action, text: "He spends the night on the bare ground, like a common man (Attaleiates)." }
+    later: "In Constantinople his stepson's party had declared him deposed. He lost the civil war, was blinded although he had been promised his safety, and died of it in 1072."
+  - id: attaleiates
+    name: "Michael Attaleiates"
+    role: "Judge and adviser of the emperor. He is there, and he will write down what he sees."
+    side: roman
+    mounted: true
+    track:
+      - { t: "1071-08-23T08:00", with: centre }
+      - { t: "1071-08-26T12:00", at: [42.55268, 39.13567] }
+      - { t: "1071-08-26T19:20", at: [42.55673, 39.13021] }
+      - { t: "1071-08-26T20:30", at: [42.495, 39.18] }
+      - { t: "1071-08-26T22:00", at: [42.42, 39.21] }
+    events:
+      - { t: "1071-08-25T16:00", kind: action, text: "On his advice the Uz who are left swear loyalty, each in the way of their fathers. None of them goes over to the sultan in the battle." }
+      - { t: "1071-08-26T18:50", kind: action, text: "He stands in the way of the fleeing men and tries to turn them back." }
+      - { t: "1071-08-26T22:00", kind: leaves }
+    later: "He reached Trebizond, and heard there that the emperor was free."
+  - id: bryennios
+    name: "Nikephoros Bryennios"
+    role: "Commander of the left wing. His grandson, of the same name, wrote the family's account."
+    side: roman
+    mounted: true
+    track:
+      - { t: "1071-08-23T08:00", with: left-wing }
+      - { t: "1071-08-24T09:30", with: bryennios-detachment }
+      - { t: "1071-08-24T16:25", with: left-wing }
+      - { t: "1071-08-26T22:30", with: left-wing }
+    events:
+      - { t: "1071-08-24T15:00", kind: wounded, text: "A spear hits him in the breast and two arrows in the back (Bryennios the younger)." }
+  - id: alyates
+    name: "Theodore Alyates"
+    role: "A Cappadocian, commander of the right wing."
+    side: roman
+    mounted: true
+    track:
+      - { t: "1071-08-23T08:00", with: right-wing }
+      - { t: "1071-08-26T21:30", with: right-wing }
+  - id: doukas
+    name: "Andronikos Doukas"
+    role: "Commander of the rear, and cousin of the emperor's stepson Michael. His family wants the throne back."
+    side: roman
+    mounted: true
+    track:
+      - { t: "1071-08-23T08:00", with: rear }
+      - { t: "1071-08-26T22:00", with: rear }
+    later: "In the year after, he led the army that captured Romanos."
+  - id: tarchaneiotes
+    name: "Joseph Tarchaneiotes"
+    role: "General. He advised the emperor against this march (Bryennios)."
+    side: roman
+    mounted: true
+    track:
+      - { t: "1071-08-23T08:00", with: tarchaneiotes-force }
+      - { t: "1071-08-26T08:00", with: tarchaneiotes-force }
+  - id: basilakes
+    name: "Basilakes"
+    role: "Governor of Theodosiopolis, today Erzurum."
+    side: roman
+    mounted: true
+    track:
+      - { t: "1071-08-23T08:00", with: centre }
+      - { t: "1071-08-24T11:30", with: basilakes-men }
+      - { t: "1071-08-24T14:15", with: basilakes-men }
+      - { t: "1071-08-24T15:00", at: [42.61147, 39.05278] }
+      - { t: "1071-09-03T08:00", at: [42.61147, 39.05278] }
+    events:
+      - { t: "1071-08-24T14:15", kind: captured, text: "Taken alive and led to the sultan." }
+  - id: alp-arslan
+    name: "Alp Arslan"
+    role: "Sultan of the Seljuks, a Turkish dynasty that rules Iran and Iraq. He was fighting at Aleppo in Syria when he heard of the emperor's army."
+    side: seljuk
+    mounted: true
+    track:
+      - { t: "1071-08-24T07:00", with: sultan-guard }
+      - { t: "1071-09-03T18:00", with: sultan-guard }
+    events:
+      - { t: "1071-08-26T12:40", kind: action, text: "He dresses in white and rubs himself with the scent used for the dead. \"If I am killed, this is my shroud\" (Ibn al-Athir)." }
+      - { t: "1071-08-27T09:20", kind: action, text: "He gets up and embraces the emperor (Attaleiates)." }
+    later: "A captured castle commander stabbed him to death in Central Asia the year after."
+  - id: bukhari
+    name: "Abu Nasr Muhammad al-Bukhari"
+    role: "The sultan's imam and jurist (Ibn al-Athir)."
+    side: seljuk
+    track:
+      - { t: "1071-08-24T07:00", with: sultan-guard }
+      - { t: "1071-08-27T12:00", with: sultan-guard }
+    events:
+      - { t: "1071-08-25T18:00", kind: action, text: "He tells the sultan to fight on Friday after noon, at the hour when preachers everywhere pray for the fighters of the faith (Ibn al-Athir)." }
+places:
+  - { name: "Khliat", at: [42.46, 38.76], text: "Today Ahlat, on Lake Van. The emperor wants this town too." }
+moments:
+  - t: "1071-08-23T08:00"
+    title: "At the edge of the empire"
+    body:
+      - "For more than twenty years Turkish horsemen have been raiding the east of the Byzantine Empire. Its people call themselves Romans. Emperor Romanos IV has led a great army more than 1,000 km from Constantinople, to take back the border towns in Armenia. On the way his soldiers plundered Armenians too, his own subjects (Matthew of Edessa)."
+      - "He thinks that the sultan is far away. So he has sent the larger and better half of the army to the next town, Khliat, and with the rest he besieges Manzikert."
+    facts: [["Byzantines at the start", "about 40,000"], ["Turks", "35,000 to 50,000, or fewer"]]
+    doubt: "The numbers are modern estimates. Ibn al-Athir gives the emperor 200,000 men and the sultan 15,000."
+    view: { center: [42.545, 39.135], size_km: [7, 5.6] }
+  - t: "1071-08-23T18:20"
+    title: "The town gives up"
+    body:
+      - "Towards sunset Armenian foot soldiers take the outer wall, and the Turkish garrison gives up. They walk out with their swords in their hands, close by the emperor, who wears no armour. Michael Attaleiates, a judge on his staff, does not like it."
+      - "Something else troubles him more. A soldier is accused of stealing a donkey from a Turk. The emperor has his nose cut off, although the man begs for mercy before the army's holiest icon, of the Mother of God. \"I foresaw then that God would send us a great punishment\", Attaleiates writes."
+    doubt: "Matthew of Edessa, an Armenian who wrote decades later, says that Romanos killed those he caught in the town."
+    view: { center: [42.548, 39.144], size_km: [5, 4] }
+  - t: "1071-08-24T08:30"
+    title: "The servants come running"
+    body:
+      - "The next morning the soldiers' servants go out for food, and horsemen fall on them. The emperor takes it for one of the sultan's captains with a few men. He sends Nikephoros Bryennios. When Bryennios asks for more troops, the emperor calls him a coward."
+      - "In the camp a priest reads from the gospel, and it happens to be: \"If they persecuted me, they will persecute you too.\" The men start to tremble (Attaleiates)."
+    view: { center: [42.572, 39.129], size_km: [8.5, 6.8] }
+  - t: "1071-08-24T13:00"
+    title: "Basilakes rides too far"
+    body:
+      - "The governor Basilakes joins the fight and chases the Turks all the way to their camp. Bryennios has told his own men to stop, but nobody tells Basilakes. His horse is hit, and he is taken alive."
+      - "The wounded are carried into the camp and people hear them groan. The emperor marches out with all he has and waits on some hills until evening. There is nobody to be seen (Attaleiates)."
+    doubt: "Bryennios's grandson tells it to his family's credit: Basilakes was rash, and Bryennios came back with a spear wound in the breast and two arrows in the back."
+    view: { center: [42.583, 39.112], size_km: [20, 16] }
+  - t: "1071-08-24T20:30"
+    title: "A night without a moon"
+    body:
+      - "After dark the Turks attack the traders and the hired Uz horsemen outside the camp's ditch. All press in through the gate, and those inside think that the enemy is coming with them. The Uz are steppe people and look just like Turks. In the dark nobody can tell who flees and who hunts."
+      - "The Turks do not cross the ditch. They ride round it all night, shooting and shouting, and nobody shuts his eyes (Attaleiates)."
+    view: { center: [42.558, 39.139], size_km: [4.5, 3.6] }
+  - t: "1071-08-25T09:30"
+    title: "Thirst"
+    body:
+      - "On Thursday the Turks hold the river, to make the camp thirsty. A band of Uz goes over to them. Foot soldiers with bows then drive them off."
+      - "The emperor wants to fight, but first he waits for the troops from Khliat, who are his best. They will not come. When their general Joseph Tarchaneiotes heard that the sultan himself was here he fled, and he has not even sent word (Attaleiates)."
+    doubt: "According to Islamic sources the sultan had beaten this army on his way (Wikipedia). Ibn al-Athir tells of a fight near Khliat with a leader of the Rus and about 10,000 men."
+    view: { center: [42.562, 39.135], size_km: [6, 4.8] }
+  - t: "1071-08-26T10:00"
+    title: "The offer of peace"
+    body:
+      - "On Friday morning envoys of the sultan come with an offer of peace. The emperor says that the sultan must first leave his camp to him, and gives them a cross as a safe conduct. In Ibn al-Athir too the sultan asks for a truce, and the emperor answers that there will be none except in Rayy, the sultan's own city in Iran."
+      - "Men close to the emperor say that the sultan is afraid and is only waiting for more troops. While the Turks are still talking about peace, the trumpets sound (Attaleiates)."
+    view: { center: [42.583, 39.112], size_km: [20, 16] }
+  - t: "1071-08-26T12:40"
+    title: "\"This is my shroud\""
+    body:
+      - "The sultan, Alp Arslan, has only 15,000 horsemen, says Ibn al-Athir. At the hour of the Friday prayer he prays with his soldiers and weeps. \"Whoever wants to go may go,\" he tells them. \"Here there is no sultan who commands.\""
+      - "He puts away bow and arrows and takes sword and mace. He ties up his horse's tail with his own hand and dresses in white. If he is killed, this will be his shroud."
+    doubt: "Ibn al-Athir wrote a century and a half later. For him this is a holy war, told as an example. No Greek writer saw it."
+    view: { center: [42.598, 39.083], size_km: [13, 10.5] }
+  - t: "1071-08-26T14:10"
+    title: "An empty plain"
+    body:
+      - "The emperor advances with his line in good order: Bryennios on the left, the Cappadocian Alyates on the right, himself in the middle, and a second line under Andronikos Doukas behind. The sight frightens the Turks, says Attaleiates."
+      - "They do not stand and fight. They fall back all afternoon, and on the wings they shoot from the saddle and lay ambushes (Bryennios)."
+    view: { center: [42.583, 39.11], size_km: [18, 14.5] }
+  - t: "1071-08-26T17:30"
+    title: "The standard turns"
+    body:
+      - "Evening comes, and the emperor is hours from a camp that has almost no guards. He has his standard turned round, to lead everybody back. Those who are far off see it and think that he has fallen."
+      - "Most people believe, writes Attaleiates, that one man spread this rumour on purpose: a cousin of the emperor's stepson, who had been plotting against him. This is Andronikos Doukas. He takes the rear, which should cover the others, and rides to the camp. The next troops follow him."
+    doubt: "Bryennios's grandson, a relative of the Doukas family by marriage, only says that Doukas was \"not well disposed\" to the emperor. In his account the right wing ran first and then the rear drew back. Ibn al-Athir does not tell of a betrayal."
+    view: { center: [42.588, 39.099], size_km: [14, 11] }
+  - t: "1071-08-26T18:20"
+    title: "The emperor stands"
+    body:
+      - "The emperor stops and calls the others back. Nobody listens. From the hills the Turks have seen it all, and now they come. Behind him everybody shouts something else: the emperor is winning, the emperor is dead, the emperor is taken. Attaleiates stands in the way of the fleeing men. The dust rises to the sky."
+      - "Romanos fights until his hand is cut and his horse is shot, and then on foot. At dusk he gives himself up."
+    view: { center: [42.592, 39.096], size_km: [8, 6.4] }
+  - t: "1071-08-26T19:50"
+    title: "The camp is lost"
+    body:
+      - "The Turks take the camp, with the tents and treasure of the emperor. Whoever can, flees through the night. Some reach Manzikert and shut themselves in. Many are ridden down or taken prisoner (Attaleiates)."
+      - "The emperor lies on the ground among his captors like any other man. In the Muslim account a slave soldier has caught him, one so poor-looking that the vizier had not wanted him in the army. \"Perhaps he will bring us the Roman emperor as a prisoner,\" he had said for a joke (Ibn al-Athir)."
+    facts: [["Byzantine dead", "2,000 to 8,000"], ["Prisoners", "about 4,000"]]
+    doubt: "Modern estimates. Most of the army got away."
+    view: { center: [42.565, 39.139], size_km: [9, 7.2] }
+  - t: "1071-08-27T09:00"
+    title: "Before the sultan"
+    body:
+      - "In the morning a man in a common soldier's clothes is led to the sultan, who does not believe that this is the emperor. His envoys know him. Then Alp Arslan gets up, embraces him and tells him not to be afraid. They eat together every day."
+      - "\"What would you have done with me?\" the sultan asks. \"Had you beaten to death,\" says Romanos. \"I will not copy your harshness,\" says the sultan (Attaleiates). In Ibn al-Athir he first hits the emperor three times with a whip, because he refused the peace. \"Spare me the reproach,\" Romanos says, \"and do what you want.\""
+    view: { center: [42.612, 39.061], size_km: [6, 4.8] }
+  - t: "1071-09-03T08:00"
+    title: "The way home"
+    body:
+      - "After eight days the emperor is free. He has promised peace, and a marriage between their children (Attaleiates). Ibn al-Athir adds a ransom of a million and a half dinars, all Muslim captives, and a truce of fifty years. The sultan rides with him for the first hour."
+      - "In Constantinople he is emperor no longer. A civil war follows, and then revolts in which rivals for the throne hire Turkish soldiers. Turks settle in Anatolia, where Greeks and Armenians live. By 1080, writes Matthew of Edessa, farmers are killed or taken captive, there is no bread, and whole districts stand empty. Thomas Asbridge writes that historians no longer see the battle itself as an utter catastrophe. Markham blames the civil war more."
+    doubt: "The day of his release is counted from the eight days that Attaleiates gives."
+    view: { center: [42.55, 39.116], size_km: [25, 20] }
+notes:
+  - "Byzantine accounts: Michael Attaleiates, who was there and admired Romanos, and Nikephoros Bryennios the younger, whose grandfather led the left wing. We read both in the Latin translations printed beside the Greek in the 19th century. Michael Psellos, a courtier of the other party, was in Constantinople."
+  - "Matthew of Edessa, an Armenian monk, wrote in the 12th century, in anger at the Byzantines, and is wrong in places: he has Basilakes killed."
+  - "Muslim accounts: Ibn al-Athir (died 1233), whom we read in Arabic. No Muslim account from the time of the battle is known to us. Carole Hillenbrand's book Turkish Myth and Muslim Symbol (2007) collects and translates the later ones. We could not read it."
+  - "The battlefield has not been found for certain. A Turkish team led by Adnan Çevik places the main fight about 7 km from the town. They have found arrowheads and graves that they connect with it, and the map follows them roughly. The camps, the hours, the ways and the widths are our estimate, as is the place of the sultan's camp."
+  - "The day on which the town fell, 23 August, is counted back from the battle by the days in Attaleiates. Dates are in the Julian calendar. The battle was on Friday 26 August 1071."
+sources:
+  - { title: "Michael Attaleiates, Historia, Bonn edition with Latin translation (1853), pp. 147-167", url: "https://archive.org/details/MichaelAttaliotaHistoria" }
+  - { title: "Nikephoros Bryennios, Commentarii, Bonn edition with Latin translation (1836), pp. 35-44", url: "https://archive.org/details/commentarii00meingoog" }
+  - { title: "Matthew of Edessa, Chronicle, trans. R. Bedrosian, sections 70-71", url: "https://archive.org/details/ChronicleMatthewEdessa" }
+  - { title: "Ibn al-Athir, al-Kamil fi l-tarikh, on the year 463, in Arabic", url: "https://shamela.ws/book/21712/4747" }
+  - { title: "Michael Psellos, Chronographia, book VII", url: "https://sourcebooks.fordham.edu/basis/psellus-chrono07.asp" }
+  - { title: "Anadolu Agency on the search for the battlefield, July 2025, in Turkish", url: "https://www.aa.com.tr/tr/kultur/malazgirt-savas-alaninin-tespitine-yonelik-calismalarda-yaklasik-200-metal-obje-bulundu/3630245" }
+  - { title: "P. Markham, The Battle of Manzikert: Military Disaster or Political Failure? (2005), on De Re Militari", url: "https://deremilitari.org/2013/09/the-battle-of-manzikert-military-disaster-or-political-failure/" }
+  - { title: "Wikipedia, Battle of Manzikert", url: "https://en.wikipedia.org/wiki/Battle_of_Manzikert" }
+  - { title: "Wikipedia, Alp Arslan", url: "https://en.wikipedia.org/wiki/Alp_Arslan" }
+  - { title: "Wikipedia, Romanos IV Diogenes", url: "https://en.wikipedia.org/wiki/Romanos_IV_Diogenes" }
+  - { title: "Wikipedia, Malazgirt Meydan Muharebesi (in Turkish)", url: "https://tr.wikipedia.org/wiki/Malazgirt_Meydan_Muharebesi" }
