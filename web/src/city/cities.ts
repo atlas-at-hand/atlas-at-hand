@@ -611,6 +611,11 @@ export const CITIES = [
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
   {
+    // From over the south of Caral, with the sunken plaza of the amphitheatre temple below, the Great Pyramid ahead and the green valley behind it.
+    id: 'caral', lat: -10.893, lon: -77.52, reach: 13_000,
+    home: { lat: -10.8915, lon: -77.5212, height: 620, tilt: 58, heading: 12 },
+  },
+  {
     // From over the harbour, across the Barceloneta and the old town to the grid of the Eixample, with the Sagrada Família behind and Collserola at the back.
     id: 'barcelona', lat: 41.385, lon: 2.17, reach: 13_000,
     home: { lat: 41.3868, lon: 2.1745, height: 3_600, tilt: 60, heading: 330 },

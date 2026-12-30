@@ -2,9 +2,10 @@
 // that plays it lies over the map (PlayerBar).
 
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import type { Field } from '../happenings/field/field';
 import { around, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes, type Note, routeAt, routes } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
-import { dayAt, formatDay, formatHour, formatTime } from '../happenings/time';
+import { dayAt, formatDate, formatDay, formatHour, formatTime } from '../happenings/time';
 import { t } from '../i18n';
 import type { Story } from '../state/mapState';
 import { inkStyle } from '../wars/looks';
@@ -39,8 +40,8 @@ export function HappeningLinks({ entries, onOpen }: { entries: readonly Happenin
 interface Props {
   happening: Happening;
   player: Player;
-  /** What a battlefield's relief is made from. Null without one. */
-  relief: string | null;
+  /** The ground of a battle, where it has one. */
+  ground: Pick<Field, 'relief' | 'about' | 'sources'> | null;
   /** The person or the unit that is chosen on the map. */
   actor: string | null;
   onActor: (id: string | null) => void;
@@ -50,7 +51,7 @@ interface Props {
   onClose: () => void;
 }
 
-export function HappeningPanel({ happening, player, relief, actor, onActor, onMoment, onOpen, onClose }: Props) {
+export function HappeningPanel({ happening, player, ground, actor, onActor, onMoment, onOpen, onClose }: Props) {
   const at = useSyncExternalStore(player.subscribe, () => player.moment);
   // The notes change when the clock passes one, so that their number tells when to write them again.
   const { moments } = happening;
@@ -60,8 +61,8 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
   const last = moments.length - 1;
   // An hour is enough on the day that the moment above names. Any other day is named too.
   const when = (m: number) => {
+    if (!happening.clock) return formatDate(happening, m);
     const day = dayAt(happening.day, m);
-    if (!happening.clock) return formatDay(day);
     return formatDay(day) === formatDay(dayAt(happening.day, moment.m)) ? formatHour(m) : t('happeningTime', { date: formatDay(day, false), hour: formatHour(m) });
   };
 
@@ -114,7 +115,7 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
   const groups = useMemo((): PickerGroup[] => {
     const days = new Map<string, PickerOption[]>();
     moments.forEach(({ m, title }, i) => {
-      const day = formatDay(dayAt(happening.day, m));
+      const day = formatDate(happening, m);
       if (!days.has(day)) days.set(day, []);
       days.get(day)!.push({ key: String(i), text: `${i + 1}. ${title}`, detail: formatTime(happening, m) });
     });
@@ -170,6 +171,7 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
       )}
       {ways && ways.guessed.length > 0 && <p className="doubt"><strong>{t('routesGuessed')}</strong> {ways.guessed.join(', ')}. {t('routesGuessedWhy')}</p>}
       {ways && ways.told.length > 0 && <p className="doubt"><strong>{t('routesTold')}</strong> {ways.told.join(', ')}.</p>}
+      {happening.hypothetical && <p className="doubt"><strong>{t('waysGuessed')}</strong> {t('waysGuessedWhy')}</p>}
       {here.length > 0 && (
         <>
           <h4>{t('happeningPeople')}</h4>
@@ -192,11 +194,16 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
       <details>
         <summary>{t('happeningAbout')}</summary>
         {happening.notes.map((note, i) => <p key={i}>{note}</p>)}
-        {relief !== null && <p>{t('happeningRelief', { source: relief })}</p>}
+        {ground?.about ? (
+          <>
+            <h4>{t('happeningGround')}</h4>
+            {ground.about.map((text, i) => <p key={i}>{text}</p>)}
+          </>
+        ) : ground && <p>{t('happeningRelief', { source: ground.relief })}</p>}
         {!happening.checked && <p>{t('happeningDraft')}</p>}
         <h4>{t('warSources')}</h4>
         <ul>
-          {happening.sources.map(({ title, url }, i) => <li key={i}>{url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</li>)}
+          {[...happening.sources, ...(ground?.sources ?? [])].map(({ title, url }, i) => <li key={i}>{url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</li>)}
         </ul>
       </details>
     </section>

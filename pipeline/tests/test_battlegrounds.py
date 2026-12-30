@@ -1,0 +1,98 @@
+"""The ground of the battles in content/battlefields, on made-up hills and shapes."""
+
+import json
+
+import numpy as np
+import pytest
+import shapely
+from pydantic import ValidationError
+
+from atlas.derivations import battlegrounds
+from atlas.derivations.battlegrounds import Ground, Shape
+from atlas.importers import osm
+
+BOX = (10.0, 50.0, 10.1, 50.05)
+MIDDLE = [10.05, 50.025]
+
+
+def ground(**changes) -> Ground:
+    return Ground.model_validate({
+        "id": "made-up", "box": BOX, "cover": "ploughland", "cover_basis": "It is winter.", "openstreetmap": "openstreetmap-greece-2026",
+        "features": [{"kind": "hill", "name": "The hill", "at": MIDDLE, "basis": "A map"}], "notes": ["Nobody was there."], "sources": [{"title": "A book"}], **changes})
+
+
+def test_the_files_have_no_faults():
+    assert battlegrounds.everything()[1] == []
+
+
+def test_a_shape_says_once_where_it_lies_and_what_it_is():
+    with pytest.raises(ValidationError, match="exactly one"):
+        Shape(kind="road", basis="A map", line=[[10, 50], [10.1, 50]], osm=["A road"])
+    with pytest.raises(ValidationError, match="cannot have that shape"):
+        ground(features=[{"kind": "village", "basis": "A map", "line": [[10, 50], [10.1, 50]]}])
+    with pytest.raises(ValidationError, match="no cover"):
+        ground(cover="tarmac")
+    with pytest.raises(ValidationError, match="basis"):
+        ground(features=[{"kind": "hill", "at": MIDDLE}])
+
+
+def test_what_is_younger_comes_only_by_its_number():
+    line = shapely.LineString([[10, 50.02], [10.1, 50.02]])
+    features = [osm.Feature("w1", {"highway": "motorway", "name": "Old road"}, line), osm.Feature("w2", {"waterway": "stream", "name": "Brook"}, line)]
+    road = lambda osm: battlegrounds.placed(Shape(kind="road", basis="A map", osm=osm), BOX, features)
+    with pytest.raises(ValueError, match="no line 'Old road'"):
+        road(["Old road"])
+    assert road(["w1"]).length == pytest.approx(0.1)
+    assert battlegrounds.placed(Shape(kind="stream", basis="A map", osm=["Brook"]), BOX, features).length == pytest.approx(0.1)
+
+
+def test_a_shore_can_be_moved():
+    # The sea lies right of the coast's way: here in the south.
+    features = [osm.Feature("w1", {"natural": "coastline"}, shapely.LineString([[9.9, 50.01], [10.2, 50.01]]).reverse())]
+    square = lambda x, y: [[x, y], [x + 0.01, y], [x + 0.01, y + 0.005], [x, y + 0.005]]
+    sea = lambda **moved: battlegrounds.placed(Shape(kind="water", sea=True, basis="A map", **moved), BOX, features)
+    plain = sea()
+    south = plain.contains(shapely.Point(10.05, 50.001))
+    y = 50.03 if south else 50.001
+    assert plain.area in (pytest.approx(0.001), pytest.approx(0.004))
+    assert sea(plus=[square(10.05, y)]).area == pytest.approx(plain.area + 0.00005)
+    assert sea(minus=[square(10.05, 50.001 if south else 50.03)]).area == pytest.approx(plain.area - 0.00005)
+
+
+def test_contours_go_round_a_hill():
+    x, y = np.meshgrid(np.linspace(-1, 1, 81), np.linspace(-1, 1, 81))
+    lines = battlegrounds.contours(100 * (1 - np.hypot(x, y)), (0.0, 0.0, 1.0, 1.0), [50.0, 20.0, 500.0])
+    assert set(lines) == {50.0, 20.0}
+    ring = lines[50.0]
+    assert ring.geom_type == "LineString" and ring.is_closed
+    # Half the way from the top to the side of the box, which is half a unit wide.
+    assert shapely.Polygon(ring).area == pytest.approx(np.pi * 0.25**2, rel=0.03)
+
+
+def test_the_shade_falls_away_from_the_light_and_not_on_water():
+    slope = np.repeat(np.arange(40.0)[:, None] * -5, 40, axis=1)
+    water = np.zeros((40, 40), bool)
+    water[:, 30:] = True
+    south, north = battlegrounds.shaded(slope, 30, water), battlegrounds.shaded(-slope, 30, water)
+    assert south[20, 10, 0] == 0 and north[20, 10, 0] == 255 and south[20, 10, 3] > 0
+    assert (south[:, 30:, 3] == 0).all()
+
+
+def test_a_ground_comes_out_as_the_map_reads_it(monkeypatch, tmp_path):
+    hills = np.tile(np.sin(np.linspace(0, 9, 240)) * 40 + 200, (185, 1))
+    monkeypatch.setattr(battlegrounds, "heights", lambda box, data: hills)
+    monkeypatch.setattr(battlegrounds, "today", lambda one, data: [])
+    one = ground(features=[
+        {"kind": "water", "name": "The lake", "polygon": [[10.0, 50.0], [10.05, 50.0], [10.05, 50.05], [10.0, 50.05]], "minus": [[[10.01, 50.01], [10.02, 50.01], [10.02, 50.02]]], "basis": "A map", "estimate": True},
+        {"kind": "village", "name": "Upper", "at": [10.07, 50.02], "across_m": [600, 200], "basis": "A map"},
+        {"kind": "earthwork", "line": [[10.06, 50.03], [10.07, 50.03]], "from": "-216-08-02T10:00", "basis": "A book"},
+    ])
+    out, picture = battlegrounds.make(one, battlegrounds.happenings._minute("-216-08-02T06:00"), tmp_path)
+    json.dumps(out)
+    lake, village, works = out["features"]
+    assert len(lake["rings"]) == 2 and len(village["rings"]) == 1 and works["from"] == 600
+    assert out["ground"] == "ploughland" and out["interval"] == 5 and picture[:4] == b"RIFF"
+    # No contour runs through the lake, which is the western half, but over its island.
+    xs = [x for c in out["contours"] for line in c["lines"] for x in line[::2]]
+    assert out["contours"] and min(xs) > -3000
+    assert "Estimated: The lake." in out["about"] and out["about"][0] == "Nobody was there."

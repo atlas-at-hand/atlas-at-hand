@@ -1,0 +1,138 @@
+id: hanzhong-campaigns
+name: Hanzhong campaigns
+start: 215-04
+end: 219-06
+tier: B
+summary: Two wars over Hanzhong, the valley of the upper Han River between the Qinling mountains and Sichuan. For some thirty years Zhang Lu had ruled it as the head of a Daoist church, the Five Pecks of Rice. In 215 Cao Cao crossed the mountains, took the Yangping pass almost by accident and received Zhang Lu’s surrender. Liu Bei, who had just taken Sichuan, saw his northern gate in the hands of his enemy and attacked in the winter of 217–218. In early 219 his general Huang Zhong killed Cao Cao’s commander Xiahou Yuan at Mount Dingjun. Cao Cao came himself, could not force a battle and went home in June. Liu Bei took the title of King of Hanzhong.
+countries: [cn]
+sides:
+  - id: cao
+    name: Cao Cao
+    polities: [han-dynasty]
+    ink: navy
+    moves: Moves of Cao Cao
+    success: Success of Cao Cao
+  - id: liu
+    name: Zhang Lu (215); Liu Bei (217–219)
+    polities: [shu-han]
+    ink: red
+    moves: Moves of Liu Bei
+    success: Success of Zhang Lu or Liu Bei
+notes:
+  - Zhang Lu and Cao Cao both held their land in the name of the Han emperor, so the map shows them as one polity.
+  - Months are those of the Chinese lunar calendar, which begin some weeks later than the Western ones; Western dates are given where the sources convert them.
+  - The sources tell the fall of the Yangping pass in two ways. In one Cao Cao pretends to withdraw and attacks by night. In the other he has truly given up, and some of his men stray into the enemy camp in the dark.
+sources:
+  - title: "Rafe de Crespigny, To Establish Peace: Being the Chronicle of Later Han for the Years 189 to 220 AD, from Sima Guang’s Zizhi tongjian (Australian National University, 1996)"
+    url: http://hdl.handle.net/1885/212581
+  - title: Battle of Yangping (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Yangping
+  - title: Hanzhong Campaign (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Hanzhong_Campaign
+steps:
+  - title: Yangping pass
+    date: April 215 – early 216
+    when: 215-04
+    borders: 216-01
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - In the spring of 215 Cao Cao marched by Chencang and the San pass into the mountains. The Di people of the valleys barred the way under their king Doumao, and in the fifth month Cao Cao’s army slaughtered them. In late summer he reached the Yangping pass, where Zhang Lu’s brother Zhang Wei had built a wall across the hills more than ten li long. The attack failed, food was short, and Cao Cao ordered a retreat. In the confusion of the night the camps on the hill fell to him all the same.
+      - Zhang Lu fled south to Ba. His men wanted to burn the storehouses, but he had them sealed, for they belonged to the state, he said. He surrendered at the end of the year and was made a general and a marquis, and his five sons became marquises too. Advisers urged Cao Cao to go on into Sichuan while Liu Bei was new there. He would not, and left Xiahou Yuan to hold the valley.
+    facts:
+      - [Yangping pass taken, August–September 215]
+      - [Zhang Lu surrenders, winter 215–216]
+    markers:
+      - kind: battle
+        side: cao
+        name: Yangping pass
+        date: late summer 215
+        text: Zhang Wei’s camps fall in a confused night fight.
+        lonlat: [106.6, 33.17]
+        lp: l
+      - kind: taken
+        side: cao
+        name: Nanzheng
+        date: "215"
+        text: Capital of Hanzhong; Cao Cao finds the storehouses full and sealed.
+        lonlat: [107.02, 33.06]
+        lp: r
+      - kind: toll
+        side: cao
+        name: Hechi
+        date: fifth month of 215
+        text: The Di who bar the road are slaughtered.
+        lonlat: [106.05, 33.85]
+        lp: l
+      - kind: event
+        side: cao
+        name: Chencang
+        date: spring 215
+        text: Start of the road over the mountains.
+        lonlat: [107.3, 34.37]
+        lp: t
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[108.8, 34.32], [107.3, 34.37], [107.0, 34.2], [106.1, 33.88], [106.45, 33.35], [106.98, 33.08]]
+      - side: liu
+        label: Flight of Zhang Lu
+        via: [[107.02, 33.0], [106.95, 32.5], [106.75, 31.95]]
+  - title: Mount Dingjun and the chicken rib
+    date: winter 217 – June 219
+    when: 219-01
+    borders: 219-06
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Liu Bei’s adviser Fa Zheng argued that Xiahou Yuan was no match for their generals, and at the end of 217 Liu Bei marched north. For a year the armies faced each other at the Yangping pass, and in Sichuan, a counsellor said, the men had to fight and the women carry grain. In early 219 Liu Bei crossed the river and camped on the slopes of Mount Dingjun. He set fire to the fences of the enemy camp, Xiahou Yuan sent half his men to help on another side, and Huang Zhong charged down the hill and killed him.
+      - Cao Cao came from Chang’an through the Xie valley in the third month. Liu Bei held the heights and would not fight. When Cao Cao’s men chased Zhao Yun back to his camp they found the gates open and the drums silent, feared an ambush and turned, and his archers shot after them. Soldiers deserted every day. Asked for the password one night, Cao Cao is said to have answered “chicken rib”, which has too little meat to eat and too much to throw away. In June he took his army home.
+    facts:
+      - [Mount Dingjun, 'early 219, Xiahou Yuan killed']
+      - [Cao Cao withdraws, June 219]
+    markers:
+      - kind: battle
+        side: liu
+        name: Mount Dingjun
+        date: early 219
+        text: Huang Zhong kills Xiahou Yuan.
+        lonlat: [106.66, 33.1]
+        lp: l
+      - kind: taken
+        side: liu
+        name: Hanzhong
+        date: June 219
+        text: Liu Bei holds the valley and takes the title of king.
+        lonlat: [107.02, 33.06]
+        lp: r
+      - kind: event
+        side: cao
+        name: Xie valley
+        date: spring 219
+        text: Cao Cao’s road over the mountains, there and back.
+        lonlat: [107.55, 33.85]
+        lp: r
+      - kind: capital
+        side: cao
+        name: Chang’an
+        date: 218–219
+        text: Cao Cao directs the defence from here before he crosses the mountains.
+        lonlat: [108.88, 34.32]
+        lp: b
+    arrows:
+      - side: liu
+        label: Liu Bei
+        via: [[105.75, 32.3], [106.25, 32.85], [106.6, 33.05]]
+      - side: cao
+        label: Cao Cao
+        via: [[108.75, 34.28], [107.75, 34.2], [107.5, 33.75], [107.15, 33.3], [106.85, 33.15]]
+outcome:
+  title: King of Hanzhong
+  body:
+    - Cao Cao kept what lay north of the Qinling. More than 80,000 people of Hanzhong had moved to Luoyang and Ye while his men held the valley, and some 50,000 of the Di were now moved to the Wei valley, out of Liu Bei’s reach. In the autumn of 219 Liu Bei was proclaimed King of Hanzhong, the title the founder of the Han had once held.
+    - It was the height of his power. That summer his general Guan Yu attacked Cao Cao on the Han River farther east, and Sun Quan, his ally, took Jing province behind Guan Yu’s back. Cao Cao died in March 220. Hanzhong stayed with Shu Han until 263.
+  facts:
+    - [Result, Cao Cao took Hanzhong in 215; Liu Bei won it in 219]
+    - [Land, Hanzhong to Liu Bei]
+    - [Treaties, None]
+    - [Afterwards, Liu Bei became King of Hanzhong in the autumn of 219]

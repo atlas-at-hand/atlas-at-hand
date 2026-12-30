@@ -1,0 +1,462 @@
+id: thermopylae-480bce
+name: "Battle of Thermopylae"
+kind: battle
+summary: >-
+  For three days a small Greek army holds a strip of shore between the mountain and the sea against King Xerxes of Persia. Then a man from the district shows the Persians a path over the mountain.
+checked: true
+war: second-persian-invasion-of-greece
+step: 3
+start: "-480-08-15T09:00"
+end: "-480-08-20T14:00"
+view: { center: [22.505, 38.788], size_km: [19, 12] }
+sides:
+  - { id: greeks, name: "Greek alliance", ink: blue, polities: [sparta, greek-city-states] }
+  - { id: persians, name: "Persian army", ink: teal, polities: [achaemenid-empire] }
+units:
+  - id: spartans
+    side: greeks
+    name: "Spartans"
+    short: "Spartans"
+    type: infantry
+    echelon: battalion
+    strength: 300
+    commander: leonidas
+    track:
+      - { t: "-480-08-15T09:00", at: [22.5334, 38.7946], facing: 262, frontage_m: 40, depth_m: 25, state: formed, note: "Posted in front of the wall. Some exercise and some comb their long hair, as Xerxes’ scout sees (Herodotus 7.208)." }
+      - { t: "-480-08-18T08:30", at: [22.5334, 38.7946], facing: 262, frontage_m: 40, depth_m: 25, state: engaged, note: "They fight in the narrow part of the pass, with longer spears than their opponents. Again and again they turn as if to run, and face about when they are followed (Herodotus 7.211)." }
+      - { t: "-480-08-18T18:00", at: [22.5334, 38.7946], facing: 262, frontage_m: 40, depth_m: 25, state: formed }
+      - { t: "-480-08-19T08:30", at: [22.5338, 38.7947], facing: 262, frontage_m: 40, depth_m: 25, state: engaged, note: "The contingents take turns at the front, city by city (Herodotus 7.212)." }
+      - { t: "-480-08-19T17:30", at: [22.5338, 38.7947], facing: 262, frontage_m: 40, depth_m: 25, state: formed }
+      - { t: "-480-08-20T09:15", at: [22.5338, 38.7947], facing: 262, frontage_m: 40, depth_m: 25, state: moving, note: "This time they go out beyond the wall and the narrows, to where the pass is wider (Herodotus 7.223)." }
+      - { t: "-480-08-20T09:45", at: [22.5285, 38.7936], facing: 285, frontage_m: 70, depth_m: 25, state: engaged }
+      - { t: "-480-08-20T11:00", at: [22.5285, 38.7936], facing: 285, frontage_m: 60, depth_m: 25, state: engaged, note: "Most of their spears are broken by now, and they fight with swords. Leonidas falls. Four times they drive the enemy off his body (Herodotus 7.224-225)." }
+      - { t: "-480-08-20T12:00", at: [22.529, 38.7937], facing: 285, frontage_m: 45, depth_m: 25, state: moving, note: "They see the men who came over the mountain, go back through the narrows and past the wall, and take their stand on the hillock." }
+      - { t: "-480-08-20T12:20", at: [22.5371, 38.7958], facing: 270, frontage_m: 40, depth_m: 40, state: engaged }
+      - { t: "-480-08-20T13:00", at: [22.5371, 38.7958], facing: 270, frontage_m: 40, depth_m: 40, state: destroyed, note: "Killed on the hillock by arrows and spears from every side (Herodotus 7.225)." }
+  - id: peloponnesians
+    side: greeks
+    name: "Other Peloponnesians"
+    short: "Peloponnesians"
+    type: infantry
+    echelon: regiment
+    strength: 2800
+    track:
+      - { t: "-480-08-15T09:00", at: [22.5412, 38.7962], facing: 262, frontage_m: 140, depth_m: 110, state: formed, note: "Behind the wall: 500 from Tegea, 500 from Mantinea, 120 from Orchomenus, 1,000 from the rest of Arcadia, 400 from Corinth, 200 from Phlius and 80 from Mycenae (Herodotus 7.202)." }
+      - { t: "-480-08-18T08:30", at: [22.5412, 38.7962], facing: 262, frontage_m: 140, depth_m: 110, state: formed }
+      - { t: "-480-08-20T07:00", at: [22.5412, 38.7962], facing: 60, frontage_m: 80, depth_m: 200, state: moving, note: "They leave for their own cities. Herodotus knew two accounts, that they lost heart, and that Leonidas sent them away. He believed the second (7.219-222)." }
+      - { t: "-480-08-20T07:45", at: [22.552, 38.8005], facing: 80, frontage_m: 40, depth_m: 400, state: moving }
+      - { t: "-480-08-20T08:30", at: [22.566, 38.8025], facing: 90, frontage_m: 40, depth_m: 400, state: moving }
+      - { t: "-480-08-20T09:30", at: [22.59, 38.803], facing: 60, frontage_m: 40, depth_m: 400, state: moving }
+      - { t: "-480-08-20T10:15", at: [22.61, 38.8105], facing: 60, frontage_m: 40, depth_m: 400, state: gone }
+  - id: thespians
+    side: greeks
+    name: "Thespians"
+    short: "Thespians"
+    type: infantry
+    echelon: battalion
+    strength: 700
+    commander: demophilos
+    track:
+      - { t: "-480-08-15T09:00", at: [22.5366, 38.7944], facing: 280, frontage_m: 60, depth_m: 45, state: formed, note: "From Thespiae in Boeotia, a small city that would not join the Persians. 700 men (Herodotus 7.202)." }
+      - { t: "-480-08-19T08:30", at: [22.5366, 38.7944], facing: 280, frontage_m: 60, depth_m: 45, state: formed }
+      - { t: "-480-08-20T07:00", at: [22.5366, 38.7944], facing: 280, frontage_m: 60, depth_m: 45, state: formed, note: "They will not leave Leonidas, and stay of their own will (Herodotus 7.222)." }
+      - { t: "-480-08-20T09:15", at: [22.5366, 38.7944], facing: 280, frontage_m: 60, depth_m: 45, state: moving }
+      - { t: "-480-08-20T09:50", at: [22.5296, 38.7931], facing: 285, frontage_m: 80, depth_m: 40, state: engaged }
+      - { t: "-480-08-20T12:00", at: [22.5298, 38.7931], facing: 285, frontage_m: 60, depth_m: 40, state: moving }
+      - { t: "-480-08-20T12:22", at: [22.5375, 38.7955], facing: 270, frontage_m: 50, depth_m: 40, state: engaged }
+      - { t: "-480-08-20T13:00", at: [22.5375, 38.7955], facing: 270, frontage_m: 50, depth_m: 40, state: destroyed, note: "They die beside the Spartans." }
+  - id: thebans
+    side: greeks
+    name: "Thebans"
+    short: "Thebans"
+    type: infantry
+    echelon: battalion
+    strength: 400
+    commander: leontiades
+    track:
+      - { t: "-480-08-15T09:00", at: [22.5386, 38.7948], facing: 280, frontage_m: 50, depth_m: 35, state: formed, note: "400 men. Leonidas had asked Thebes for them because he suspected the city of siding with Persia (Herodotus 7.205)." }
+      - { t: "-480-08-20T09:15", at: [22.5386, 38.7948], facing: 280, frontage_m: 50, depth_m: 35, state: moving, note: "Kept as hostages, says Herodotus (7.222). Plutarch, a Boeotian himself, called that a slander." }
+      - { t: "-480-08-20T09:55", at: [22.5305, 38.7937], facing: 285, frontage_m: 60, depth_m: 30, state: engaged }
+      - { t: "-480-08-20T12:00", at: [22.5305, 38.7937], facing: 285, frontage_m: 60, depth_m: 30, state: captured, note: "As the others go back to the hillock, they hold out their hands and surrender. Some are killed as they come. Most are branded with the king’s mark (Herodotus 7.233)." }
+  - id: phocians
+    side: greeks
+    name: "Phocians"
+    short: "Phocians"
+    type: infantry
+    echelon: regiment
+    strength: 1000
+    track:
+      - { t: "-480-08-15T09:00", at: [22.5, 38.7705], facing: 300, frontage_m: 120, depth_m: 60, state: formed, note: "1,000 men from the country behind the mountain, who offered to guard the path (Herodotus 7.217). The place near Nevropolis is the one that most scholars choose." }
+      - { t: "-480-08-20T04:40", at: [22.5, 38.7705], facing: 300, frontage_m: 120, depth_m: 60, state: engaged, note: "The night is still. They hear feet in the fallen oak leaves, jump up and arm themselves, and arrows are already falling (Herodotus 7.218)." }
+      - { t: "-480-08-20T05:00", at: [22.5, 38.7705], facing: 300, frontage_m: 120, depth_m: 60, state: moving, note: "They think that the attack is meant for them, and climb to the top of the hill to die there. The Persians pass them by." }
+      - { t: "-480-08-20T05:35", at: [22.5035, 38.7625], facing: 330, frontage_m: 100, depth_m: 80, state: formed }
+      - { t: "-480-08-20T14:00", at: [22.5035, 38.7625], facing: 330, frontage_m: 100, depth_m: 80, state: formed }
+  - id: locrians
+    side: greeks
+    name: "Locrians of Opus"
+    short: "Locrians"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: "-480-08-15T09:00", at: [22.544, 38.7985], facing: 280, frontage_m: 130, depth_m: 60, state: formed, note: "Their whole army, from the coast behind the pass (Herodotus 7.203), who gives no number. Diodorus says 1,000 and Pausanias 6,000." }
+      - { t: "-480-08-20T07:00", at: [22.544, 38.7985], facing: 90, frontage_m: 60, depth_m: 150, state: moving, note: "They leave with the others." }
+      - { t: "-480-08-20T07:40", at: [22.552, 38.801], facing: 80, frontage_m: 40, depth_m: 300, state: moving }
+      - { t: "-480-08-20T08:15", at: [22.566, 38.8028], facing: 90, frontage_m: 40, depth_m: 300, state: moving }
+      - { t: "-480-08-20T09:10", at: [22.59, 38.8033], facing: 60, frontage_m: 40, depth_m: 300, state: moving }
+      - { t: "-480-08-20T09:50", at: [22.61, 38.8108], facing: 60, frontage_m: 40, depth_m: 300, state: gone }
+  - id: galley
+    side: greeks
+    name: "Abronichus’ galley of thirty oars"
+    short: "Galley"
+    type: galley
+    track:
+      - { t: "-480-08-15T09:00", at: [22.54, 38.8003], facing: 60, frontage_m: 6, depth_m: 25, state: formed, note: "It lies ready to take news to the fleet at Artemisium, 65 km away (Herodotus 8.21)." }
+      - { t: "-480-08-20T12:10", at: [22.54, 38.8003], facing: 60, frontage_m: 6, depth_m: 25, state: moving, note: "Abronichus rows for Artemisium with the news." }
+      - { t: "-480-08-20T12:50", at: [22.57, 38.815], facing: 60, frontage_m: 6, depth_m: 25, state: moving }
+      - { t: "-480-08-20T13:40", at: [22.615, 38.833], facing: 60, frontage_m: 6, depth_m: 25, state: gone }
+  - id: camp
+    side: persians
+    name: "Xerxes’ army in camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "-480-08-15T09:00", at: [22.448, 38.813], facing: 100, frontage_m: 2200, depth_m: 1500, state: formed, note: "In the land of Trachis (Herodotus 7.201). How many they are nobody knows. With the soldiers came servants, women who baked the bread, and more of whom Herodotus says that nobody could give the number (7.186-187)." }
+      - { t: "-480-08-20T14:00", at: [22.448, 38.813], facing: 100, frontage_m: 2200, depth_m: 1500, state: formed }
+  - id: medes
+    side: persians
+    name: "Medes and Cissians"
+    short: "Medes"
+    type: infantry
+    echelon: division
+    track:
+      - { t: "-480-08-15T09:00", at: [22.466, 38.809], facing: 100, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "-480-08-18T07:00", at: [22.466, 38.809], facing: 100, frontage_m: 60, depth_m: 900, state: moving, note: "The king sends them to take the Greeks alive and bring them to him (Herodotus 7.210)." }
+      - { t: "-480-08-18T07:35", at: [22.49, 38.802], facing: 100, frontage_m: 30, depth_m: 1200, state: moving }
+      - { t: "-480-08-18T08:15", at: [22.515, 38.796], facing: 105, frontage_m: 50, depth_m: 900, state: moving }
+      - { t: "-480-08-18T08:30", at: [22.5307, 38.7943], facing: 80, frontage_m: 40, depth_m: 500, state: engaged, note: "Many fall, and others keep coming (Herodotus 7.210)." }
+      - { t: "-480-08-18T14:00", at: [22.5305, 38.7943], facing: 80, frontage_m: 40, depth_m: 450, state: moving, note: "Badly mauled, they are taken out of the fight (Herodotus 7.211)." }
+      - { t: "-480-08-18T15:30", at: [22.49, 38.802], facing: 280, frontage_m: 40, depth_m: 1000, state: moving }
+      - { t: "-480-08-18T16:30", at: [22.466, 38.809], facing: 100, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "-480-08-20T14:00", at: [22.466, 38.809], facing: 100, frontage_m: 400, depth_m: 250, state: formed }
+  - id: immortals
+    side: persians
+    name: "The Immortals"
+    short: "Immortals"
+    type: infantry
+    echelon: division
+    strength: 10000
+    commander: hydarnes
+    track:
+      - { t: "-480-08-15T09:00", at: [22.456, 38.804], facing: 100, frontage_m: 400, depth_m: 250, state: formed, note: "The king’s guard of 10,000. As soon as one died or fell ill another took his place, and hence the name (Herodotus 7.83)." }
+      - { t: "-480-08-18T13:00", at: [22.456, 38.804], facing: 100, frontage_m: 60, depth_m: 900, state: moving }
+      - { t: "-480-08-18T14:15", at: [22.515, 38.7958], facing: 105, frontage_m: 50, depth_m: 900, state: moving }
+      - { t: "-480-08-18T14:45", at: [22.5305, 38.7943], facing: 80, frontage_m: 40, depth_m: 450, state: engaged, note: "They do no better than the Medes. Their spears are shorter, and in the narrows their numbers do not help them (Herodotus 7.211)." }
+      - { t: "-480-08-18T18:00", at: [22.5303, 38.7942], facing: 262, frontage_m: 40, depth_m: 500, state: moving }
+      - { t: "-480-08-18T19:30", at: [22.456, 38.804], facing: 100, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "-480-08-19T19:15", at: [22.456, 38.804], facing: 170, frontage_m: 40, depth_m: 900, state: moving, note: "They leave the camp ‘about the time when the lamps are lit’ (Herodotus 7.215). How many of them went is not said." }
+      - { t: "-480-08-19T20:15", at: [22.449, 38.792], facing: 170, frontage_m: 20, depth_m: 1200, state: moving, note: "Across the Asopos, where the path begins (Herodotus 7.216-217). Their way up from here is a guess." }
+      - { t: "-480-08-19T23:00", at: [22.4562, 38.7665], facing: 90, frontage_m: 20, depth_m: 1200, state: moving }
+      - { t: "-480-08-20T01:30", at: [22.47, 38.769], facing: 70, frontage_m: 20, depth_m: 1200, state: moving }
+      - { t: "-480-08-20T03:00", at: [22.483, 38.7745], facing: 95, frontage_m: 20, depth_m: 1200, state: moving, note: "All night through oak woods, under a full moon." }
+      - { t: "-480-08-20T04:40", at: [22.4955, 38.7728], facing: 110, frontage_m: 60, depth_m: 500, state: engaged, note: "They run into the Phocians. Hydarnes fears that these are Spartans, asks Ephialtes, and has his archers shoot (Herodotus 7.218)." }
+      - { t: "-480-08-20T05:05", at: [22.4965, 38.7726], facing: 110, frontage_m: 20, depth_m: 1200, state: moving, note: "They leave the Phocians alone and hurry on." }
+      - { t: "-480-08-20T06:15", at: [22.511, 38.765], facing: 100, frontage_m: 20, depth_m: 1200, state: moving }
+      - { t: "-480-08-20T07:15", at: [22.525, 38.7655], facing: 80, frontage_m: 20, depth_m: 1200, state: moving }
+      - { t: "-480-08-20T08:15", at: [22.541, 38.767], facing: 80, frontage_m: 20, depth_m: 1200, state: moving }
+      - { t: "-480-08-20T09:15", at: [22.556, 38.771], facing: 30, frontage_m: 20, depth_m: 1200, state: moving }
+      - { t: "-480-08-20T10:15", at: [22.569, 38.7835], facing: 20, frontage_m: 20, depth_m: 1200, state: moving, note: "Down past Alpenoi, where the path comes out (Herodotus 7.216)." }
+      - { t: "-480-08-20T11:10", at: [22.5655, 38.8015], facing: 280, frontage_m: 40, depth_m: 900, state: moving, note: "They are behind the Greeks." }
+      - { t: "-480-08-20T12:00", at: [22.544, 38.7985], facing: 260, frontage_m: 60, depth_m: 600, state: moving }
+      - { t: "-480-08-20T12:20", at: [22.5395, 38.7967], facing: 250, frontage_m: 70, depth_m: 300, state: engaged }
+      - { t: "-480-08-20T13:00", at: [22.5395, 38.7967], facing: 250, frontage_m: 70, depth_m: 300, state: formed }
+      - { t: "-480-08-20T14:00", at: [22.5395, 38.7967], facing: 250, frontage_m: 70, depth_m: 300, state: formed }
+  - id: infantry
+    side: persians
+    name: "Persian infantry"
+    short: "Persian infantry"
+    type: infantry
+    echelon: division
+    track:
+      - { t: "-480-08-19T07:00", at: [22.466, 38.8055], facing: 100, frontage_m: 60, depth_m: 900, state: moving, note: "The king thinks that the Greeks, being so few, must all be wounded by now (Herodotus 7.212). Which peoples fight this day he does not say." }
+      - { t: "-480-08-19T08:15", at: [22.515, 38.7958], facing: 105, frontage_m: 50, depth_m: 900, state: moving }
+      - { t: "-480-08-19T08:30", at: [22.5307, 38.7943], facing: 80, frontage_m: 40, depth_m: 500, state: engaged }
+      - { t: "-480-08-19T17:30", at: [22.5303, 38.7942], facing: 262, frontage_m: 40, depth_m: 500, state: moving, note: "They come back having gained nothing." }
+      - { t: "-480-08-19T19:00", at: [22.466, 38.8055], facing: 100, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "-480-08-20T08:15", at: [22.466, 38.8055], facing: 100, frontage_m: 60, depth_m: 1000, state: moving, note: "Ephialtes had told the king to wait, because the way down the mountain is shorter than the way up. So they start when the market fills, in the middle of the morning (Herodotus 7.223)." }
+      - { t: "-480-08-20T09:35", at: [22.518, 38.7955], facing: 105, frontage_m: 60, depth_m: 900, state: moving }
+      - { t: "-480-08-20T09:45", at: [22.5262, 38.7932], facing: 95, frontage_m: 90, depth_m: 500, state: engaged, note: "Officers drive the men on from behind with whips. Many are pushed into the sea and drown, and more are trampled by their own side (Herodotus 7.223)." }
+      - { t: "-480-08-20T12:05", at: [22.5268, 38.7933], facing: 95, frontage_m: 80, depth_m: 500, state: moving }
+      - { t: "-480-08-20T12:25", at: [22.5345, 38.7945], facing: 80, frontage_m: 60, depth_m: 300, state: engaged, note: "They follow through the narrows and tear down the wall (Herodotus 7.225)." }
+      - { t: "-480-08-20T13:00", at: [22.5348, 38.7946], facing: 80, frontage_m: 60, depth_m: 300, state: formed }
+      - { t: "-480-08-20T14:00", at: [22.5348, 38.7946], facing: 80, frontage_m: 60, depth_m: 300, state: formed }
+people:
+  - id: leonidas
+    name: "Leonidas"
+    role: "King of Sparta, commanding the whole Greek army. Sparta had two kings. He had come to the throne because his two elder brothers died without a son."
+    side: greeks
+    later: "His body was beheaded and put on a stake, against Persian custom, says Herodotus (7.238). A stone lion stood for him on the hillock in Herodotus’ time."
+    track:
+      - { t: "-480-08-15T09:00", with: spartans }
+    events:
+      - { t: "-480-08-15T10:00", kind: command, text: "Some of the Peloponnesians want to go home and hold the Isthmus of Corinth. The Phocians and Locrians are angry. He decides to stay, and sends messengers to ask for more men (Herodotus 7.207)." }
+      - { t: "-480-08-20T07:00", kind: command, text: "He sends the allies away, but holds that he and his Spartans may not leave the post they were given. So Herodotus believes (7.220)." }
+      - { t: "-480-08-20T11:00", kind: killed, text: "Killed in the fighting in front of the wall (Herodotus 7.224).", at: [22.5283, 38.7936] }
+  - id: megistias
+    name: "Megistias"
+    role: "Seer from Acarnania, who reads the signs in the sacrifices."
+    side: greeks
+    track:
+      - { t: "-480-08-15T09:00", with: spartans }
+    events:
+      - { t: "-480-08-20T03:30", kind: action, text: "He looks at the sacrifice and says that death will come with the dawn (Herodotus 7.219)." }
+      - { t: "-480-08-20T07:10", kind: action, text: "Leonidas tells him to leave. He sends away his only son, who is in the army, and stays himself (Herodotus 7.221)." }
+      - { t: "-480-08-20T12:50", kind: killed, text: "Killed with the last of them. His friend Simonides wrote the lines on his grave (Herodotus 7.228).", at: [22.5371, 38.7958] }
+  - id: dienekes
+    name: "Dienekes"
+    role: "Spartan. A man of Trachis told him that the Persians’ arrows would hide the sun. Good, he said, then we shall fight in the shade (Herodotus 7.226)."
+    side: greeks
+    track:
+      - { t: "-480-08-15T09:00", with: spartans }
+    events:
+      - { t: "-480-08-20T12:50", kind: killed, text: "Killed on the hillock. He was said to have been the bravest of all (Herodotus 7.226).", at: [22.5371, 38.7958] }
+  - id: demophilos
+    name: "Demophilus"
+    role: "Son of Diadromes, commander of the Thespians."
+    side: greeks
+    track:
+      - { t: "-480-08-15T09:00", with: thespians }
+    events:
+      - { t: "-480-08-20T12:55", kind: killed, text: "Killed with his men (Herodotus 7.222).", at: [22.5375, 38.7955] }
+  - id: leontiades
+    name: "Leontiades"
+    role: "Son of Eurymachus, commander of the Thebans."
+    side: greeks
+    track:
+      - { t: "-480-08-15T09:00", with: thebans }
+    events:
+      - { t: "-480-08-20T12:05", kind: captured, text: "The first to be branded with the king’s mark, says Herodotus (7.233). Plutarch says that another man, Anaxander, was in command.", at: [22.5305, 38.7937] }
+  - id: eurytus
+    name: "Eurytus"
+    role: "Spartan, lying at Alpenoi with a disease of the eyes. Leonidas had sent him out of the camp (Herodotus 7.229)."
+    side: greeks
+    track:
+      - { t: "-480-08-18T20:00", at: [22.5764, 38.783], indoors: true }
+      - { t: "-480-08-20T08:00", at: [22.5764, 38.783], note: "He hears that the Persians have come round. He asks for his armour and has himself led into the fight." }
+      - { t: "-480-08-20T08:50", at: [22.566, 38.802] }
+      - { t: "-480-08-20T09:20", at: [22.552, 38.8] }
+      - { t: "-480-08-20T09:45", at: [22.538, 38.7945] }
+      - { t: "-480-08-20T10:05", at: [22.529, 38.7934] }
+    events:
+      - { t: "-480-08-20T10:15", kind: killed, text: "Killed in the thick of the fight, nearly blind (Herodotus 7.229).", at: [22.5284, 38.7935] }
+  - id: helot
+    name: "Eurytus’ helot"
+    role: "One of the helots, the people whom Sparta held in bondage to work its land. Spartans took them along to war as servants. Nobody wrote down his name."
+    side: greeks
+    later: "Herodotus says no more of him. Among the dead whom the sailors of the fleet came to see were many helots (8.25)."
+    track:
+      - { t: "-480-08-18T20:00", at: [22.5766, 38.7828], indoors: true }
+      - { t: "-480-08-20T08:00", at: [22.5766, 38.7828], note: "He leads Eurytus by the hand down to the fight." }
+      - { t: "-480-08-20T08:50", at: [22.5662, 38.8019] }
+      - { t: "-480-08-20T09:20", at: [22.5522, 38.7999] }
+      - { t: "-480-08-20T09:45", at: [22.5382, 38.7944] }
+      - { t: "-480-08-20T10:05", at: [22.5292, 38.7933] }
+      - { t: "-480-08-20T10:25", at: [22.538, 38.7944] }
+      - { t: "-480-08-20T11:00", at: [22.55, 38.798] }
+    events:
+      - { t: "-480-08-20T10:08", kind: action, text: "He has brought his master to the line, and runs (Herodotus 7.229)." }
+      - { t: "-480-08-20T11:00", kind: leaves }
+  - id: aristodemus
+    name: "Aristodemus"
+    role: "Spartan, lying at Alpenoi with the same disease as Eurytus."
+    side: greeks
+    later: "In Sparta nobody would give him fire or speak to him. A year later he was killed at Plataea, fighting like a man who wants to die (Herodotus 7.231, 9.71)."
+    track:
+      - { t: "-480-08-18T20:00", at: [22.5762, 38.7827], indoors: true }
+      - { t: "-480-08-20T08:00", at: [22.5762, 38.7827], note: "He stays behind, too weak to go. Others said that he was away with a message and dawdled on the road (Herodotus 7.229-230)." }
+      - { t: "-480-08-20T09:00", at: [22.59, 38.802] }
+    events:
+      - { t: "-480-08-20T09:10", kind: leaves }
+  - id: xerxes
+    name: "Xerxes"
+    role: "King of Persia and of the largest empire until then, from the Indus to Egypt and Thrace."
+    side: persians
+    track:
+      - { t: "-480-08-15T09:00", with: camp }
+      - { t: "-480-08-18T07:00", with: camp }
+      - { t: "-480-08-18T08:15", at: [22.502, 38.797], note: "He watches from a throne. Three times he jumps up in fear for his army, so the story goes (Herodotus 7.212). The spur west of Anthela is the only place from which he could see the fight, say Kraft and his colleagues." }
+      - { t: "-480-08-18T18:10", at: [22.502, 38.797] }
+      - { t: "-480-08-18T19:20", with: camp }
+      - { t: "-480-08-19T07:15", with: camp }
+      - { t: "-480-08-19T08:15", at: [22.502, 38.797] }
+      - { t: "-480-08-19T17:40", at: [22.502, 38.797] }
+      - { t: "-480-08-19T18:50", with: camp }
+      - { t: "-480-08-20T08:20", with: camp }
+      - { t: "-480-08-20T09:20", at: [22.502, 38.797] }
+      - { t: "-480-08-20T13:10", at: [22.502, 38.797] }
+      - { t: "-480-08-20T13:40", at: [22.533, 38.7939] }
+    events:
+      - { t: "-480-08-20T05:10", kind: action, text: "At sunrise he pours a drink offering, and then waits (Herodotus 7.223)." }
+      - { t: "-480-08-20T13:40", kind: action, text: "He walks among the dead, and has the body of Leonidas beheaded (Herodotus 7.238)." }
+  - id: demaratus
+    name: "Demaratus"
+    role: "Once king of Sparta, driven out by his rivals, now an adviser at the Persian court."
+    side: persians
+    track:
+      - { t: "-480-08-15T09:00", with: camp }
+    events:
+      - { t: "-480-08-15T14:00", kind: action, text: "He tells the king that Spartans dress their hair when they are about to risk their lives, and that they mean to fight. Xerxes does not believe it (Herodotus 7.209)." }
+  - id: scout
+    name: "A Persian rider"
+    role: "Sent by Xerxes to see how many the Greeks are. His name is not known."
+    side: persians
+    mounted: true
+    track:
+      - { t: "-480-08-15T11:00", at: [22.47, 38.8055] }
+      - { t: "-480-08-15T11:20", at: [22.5, 38.801] }
+      - { t: "-480-08-15T11:35", at: [22.529, 38.7934], note: "He can see only those in front of the wall. Nobody chases him or takes notice of him (Herodotus 7.208)." }
+      - { t: "-480-08-15T11:50", at: [22.529, 38.7934] }
+      - { t: "-480-08-15T12:30", at: [22.47, 38.8055] }
+    events:
+      - { t: "-480-08-15T12:35", kind: leaves }
+  - id: ephialtes
+    name: "Ephialtes"
+    role: "Son of Eurydemus, a man of Malis, the land round Trachis."
+    side: persians
+    later: "The Greeks put a price on his head. He fled to Thessaly, and was killed some years later over another matter (Herodotus 7.213)."
+    track:
+      - { t: "-480-08-19T16:00", at: [22.45, 38.801] }
+      - { t: "-480-08-19T16:20", with: camp }
+      - { t: "-480-08-19T19:00", with: immortals }
+    events:
+      - { t: "-480-08-19T16:20", kind: action, text: "He tells the king of a path over the mountain, hoping for a large reward (Herodotus 7.213). Others named two other men as the guides. Herodotus thought them wrong (7.214)." }
+  - id: hydarnes
+    name: "Hydarnes"
+    role: "Son of Hydarnes, commander of the Immortals."
+    side: persians
+    track:
+      - { t: "-480-08-15T09:00", with: immortals }
+  - id: abrocomes
+    name: "Abrocomes and Hyperanthes"
+    role: "Two half-brothers of Xerxes, sons of Darius and Phratagune."
+    side: persians
+    track:
+      - { t: "-480-08-20T08:15", with: infantry }
+    events:
+      - { t: "-480-08-20T11:15", kind: killed, text: "Both killed in the fight round Leonidas’ body (Herodotus 7.224-225).", at: [22.5275, 38.7934] }
+places:
+  - { name: "Phocian wall", at: [22.5354, 38.794], text: "An old wall across the pass, half fallen down, which the Greeks had repaired." }
+  - { name: "Hot springs", at: [22.5259, 38.7922], text: "Warm sulphur springs, which gave the pass its name: Thermopylae means hot gates." }
+  - { name: "West gate", at: [22.4915, 38.803], text: "Here the road was only as wide as one cart (Herodotus 7.200)." }
+  - { name: "East gate", at: [22.566, 38.8045], text: "The other place where the road was as wide as one cart, near Alpenoi (Herodotus 7.176)." }
+  - { name: Anthela, at: [22.51, 38.7945], text: "A village with a temple of Demeter, where the delegates of the region’s peoples met." }
+  - { name: Alpenoi, at: [22.5764, 38.7823], text: "The first village behind the pass, from which the Greeks got their food." }
+  - { name: Trachis, at: [22.44, 38.801] }
+moments:
+  - t: "-480-08-15T09:00"
+    title: "The gates"
+    view: { center: [22.505, 38.788], size_km: [19, 12] }
+    body:
+      - "In the summer of 480 BCE King Xerxes of Persia leads the largest army that Greece has seen south along the coast. Most of the cities on his way have submitted. Some thirty have not, with Sparta and Athens at their head. They mean to stop him where the road is squeezed between Mount Kallidromo and the sea."
+      - "About 7,000 Greeks hold the pass, under Leonidas of Sparta. They have repaired an old wall across it. A Greek fleet guards the strait at Artemisium, so that no one can land behind them."
+      - "The sea came to the foot of the mountain then. Since that time the river Spercheios has filled the bay with mud. Today the coast lies up to 5 km from the pass, and the battlefield is under as much as 20 m of soil."
+    facts: [["Greeks", "5,200 and all the Locrians (Herodotus). About 7,000 is the usual count"], ["Persians", "1.7 million foot (Herodotus). Modern estimates mostly 120,000 to 300,000"], ["Width of the pass", "20 to 30 m at the wall (Kraft and others)"]]
+    doubt: "The month is not certain. The third day is put here on 20 August, a usual date. Others reckon with July or September."
+  - t: "-480-08-15T11:15"
+    title: "A rider counts"
+    view: { center: [22.529, 38.7955], size_km: [4.2, 2.8] }
+    body:
+      - "Xerxes sends a man on horseback to see how many they are. He cannot look over the wall. In front of it he sees some Spartans doing gymnastics and others combing their hair. They let him look, and he rides back."
+      - "The king thinks it absurd. Demaratus, an exiled king of Sparta who travels with him, explains that they do this before they risk their lives. Xerxes waits four days for them to run away."
+    facts: [["Spartans", "300, all fathers of living sons"], ["Why so few", "Sparta was keeping a festival, the Carneia, and meant to send the rest afterwards"]]
+  - t: "-480-08-18T07:00"
+    title: "The first day"
+    view: { center: [22.512, 38.7985], size_km: [7, 4.6] }
+    body:
+      - "On the fifth day the king loses patience. He sends Medes from western Iran and Cissians from the land round Susa, with orders to take the Greeks alive."
+      - "They come along the shore, between the slope and the water, where only a few can walk side by side."
+  - t: "-480-08-18T08:30"
+    title: "In the narrows"
+    view: { center: [22.5325, 38.795], size_km: [1.9, 1.3] }
+    body:
+      - "All day they attack. Many are killed, and others step into their places. The Greeks have longer spears and heavier shields, and nobody can get round them."
+      - "In the afternoon the king sends his guard, the Immortals. They get no further. The Spartans pretend to run, turn, and strike those who follow."
+    doubt: "Herodotus tells the fighting from the Greek side, about forty years later. Who stood exactly where, and at what hours, is not known."
+  - t: "-480-08-19T08:30"
+    title: "The second day"
+    view: { center: [22.5325, 38.795], size_km: [1.9, 1.3] }
+    body:
+      - "The king expects the few defenders to be too badly hurt to fight. But they take turns, one city after another, and the second day ends like the first."
+      - "Only the Phocians are not there. Leonidas has sent them up the mountain, because he has learned of a path that leads round the pass."
+  - t: "-480-08-19T16:00"
+    title: "The path"
+    view: { center: [22.505, 38.788], size_km: [19, 12] }
+    body:
+      - "Xerxes does not know what to do next. Then a man from the district, Ephialtes, asks to speak to him. For a reward he will show the way over the mountain."
+      - "When the lamps are lit, Hydarnes and the Immortals leave the camp. They cross the Asopos and climb through the oak woods all night."
+    doubt: "Scholars have argued for some 250 years over where the path ran. The way up is a guess. From there on the map follows the path that is signposted today as the Anopaia."
+  - t: "-480-08-20T04:40"
+    title: "Leaves underfoot"
+    view: { center: [22.502, 38.769], size_km: [4.5, 3] }
+    body:
+      - "Dawn, and no wind. The thousand Phocians on the mountain hear a great rustling of dry leaves. They are still putting on their armour when the Persians come out of the trees."
+      - "Hydarnes is afraid that these are Spartans. Ephialtes tells him who they are. Under a rain of arrows the Phocians climb to the hilltop, sure that they are the target. The Persians simply walk on."
+    doubt: "Jeffrey Rop argues that the Phocians let the Persians pass on purpose. Herodotus says nothing of the kind."
+  - t: "-480-08-20T06:30"
+    title: "Go or stay"
+    view: { center: [22.548, 38.797], size_km: [5.5, 3.7] }
+    body:
+      - "Deserters came in the night, and now lookouts run down from the heights. In a few hours the Persians will be behind the pass."
+      - "Most of the Greeks leave along the coast road. Leonidas and his Spartans stay, and so do 700 Thespians, who refuse to go, and 400 Thebans. Helots, whom the Spartans kept in bondage, die there too (Herodotus 8.25). Nobody wrote down how many, or whether they had a choice."
+    doubt: "Why Leonidas stayed is not known. To cover the retreat, because Spartans did not leave their post, or because an oracle had said that a king or the city must fall: all three have been proposed."
+  - t: "-480-08-20T09:15"
+    title: "Out into the open"
+    view: { center: [22.529, 38.7955], size_km: [4.2, 2.8] }
+    body:
+      - "In the middle of the morning the Persian army moves. This time the Greeks do not wait at the wall. They go out to where the pass is wider, and there are losses on both sides as on no day before."
+      - "The Persian officers whip their men forward. Many of these are pushed into the sea and drown, or are trodden down in the crowd."
+      - "Eurytus, a Spartan nearly blind with an eye disease, has had himself led to the front by his helot. The helot runs, and Eurytus is killed."
+  - t: "-480-08-20T11:00"
+    title: "The king’s body"
+    view: { center: [22.5325, 38.795], size_km: [1.9, 1.3] }
+    body:
+      - "Leonidas is killed. Two half-brothers of Xerxes die in the same struggle. Four times the Greeks push the enemy back, until they can drag the body away."
+      - "Then someone sees the men who came over the mountain."
+  - t: "-480-08-20T12:10"
+    title: "The hillock"
+    view: { center: [22.5325, 38.795], size_km: [1.9, 1.3] }
+    body:
+      - "The Spartans and Thespians go back past the wall and gather on a low hill. The Thebans leave them and surrender."
+      - "Those on the hill fight with the swords they have left, and with hands and teeth, says Herodotus. The Persians break down the wall, stand round them on all sides, and kill them with arrows and spears."
+    doubt: "In 1939 Spyridon Marinatos found many arrowheads on the hill called Kolonos, which made most scholars take it for the hillock."
+  - t: "-480-08-20T13:20"
+    title: "The road is open"
+    view: { center: [22.505, 38.788], size_km: [19, 12] }
+    body:
+      - "Xerxes walks over the battlefield and has Leonidas’ head cut off. He has most of his own dead buried in haste, so that the crews of his fleet, who are invited to look, will see only a thousand of them."
+      - "A galley takes the news to Artemisium, and the Greek fleet sails south at once. The Persians burn the towns of Phocis, and then Thespiae and Plataea. The people of Athens flee to Troezen and to the islands Aegina and Salamis, and in September the city burns."
+      - "On the hill stood a stone with two lines: “Stranger, report this word, we pray, to the Spartans, that lying here in this spot we remain, faithfully keeping their laws.”"
+    facts: [["Greek dead", "4,000 lay there (Herodotus 8.25), helots among them"], ["Persian dead", "20,000 (Herodotus 8.24), a number that nobody can check"]]
+notes:
+  - "Almost everything comes from Herodotus (Histories 7.175-239 and 8.21-25), who wrote some forty years later and spoke to people who remembered the war. He gives the order of events and few hours: lamps being lit, dawn, sunrise, the time when the market fills. All other hours are estimated."
+  - "Diodorus, four centuries later, tells of a night attack by Leonidas on the king’s tent (11.9-10). Hardly any historian believes it, and it is not shown."
+  - "Herodotus counts 1.7 million foot soldiers with Xerxes. No army of that time could have been fed at that size. His 5,200 Greeks leave out the Locrians and the helots, and the grave inscription speaks of 4,000 from the Peloponnese against his 3,100. So the round number of 7,000 is an estimate too."
+  - "The shore of 480 BCE and the width of the pass follow the boreholes of J. C. Kraft and others (1987). They found the ground of the battle up to 20 m under today’s. The battle is shown on that old shore. Outside it, and once the battle is closed, the atlas shows today’s coast, kilometres farther out."
+  - "The day is reckoned. Herodotus says that the Olympic games and the Carneia fell in these days, which gives late summer. The moon was full on 19 August and on 18 September (own calculation), and Herodotus tells of a march over the mountain by night. Dates from July to September have been proposed."
+  - "The Phocians are placed near Nevropolis, as Pritchett, MacKay and Wallace do. The path beyond is the one marked in OpenStreetMap. In the pass, the map draws the contingents one behind the other, which is a sketch."
+sources:
+  - title: "Herodotus, The History, translated by G. C. Macaulay, vol. 2 (Project Gutenberg): books 7 and 8"
+    url: https://www.gutenberg.org/ebooks/2456
+  - title: "J. C. Kraft, G. Rapp, G. J. Szemler, C. Tziavos and E. W. Kase, ‘The pass at Thermopylae, Greece’, Journal of Field Archaeology 14 (1987)"
+    url: https://faculty.uml.edu/Ethan_Spanier/Teaching/documents/Thermopylaegeology.pdf
+  - title: "Diodorus Siculus, Library of History 11.4-11 (ToposText)"
+    url: https://topostext.org/work/134
+  - title: "J. Rop, ‘The Phocian betrayal at Thermopylae’, Historia 68 (2019)"
+    url: https://conservancy.umn.edu/server/api/core/bitstreams/a31d77e4-dcd3-444c-9a11-1644f85c2442/content
+  - title: "J. P. Stronk, ‘Thermopylae 480 BC: ancient accounts of a battle’, Talanta"
+    url: https://www.talanta.nl/wp-content/uploads/2017/08/Stronk.pdf
+  - title: "J. Lendering, ‘Thermopylae (480 BCE)’, Livius.org"
+    url: https://www.livius.org/articles/battle/thermopylae-480-bce/
+  - title: "Battle of Thermopylae (Wikipedia), for the modern estimates"
+    url: https://en.wikipedia.org/wiki/Battle_of_Thermopylae
+  - title: "The path and the sites today: OpenStreetMap contributors (ODbL)"
+    url: https://www.openstreetmap.org/copyright
