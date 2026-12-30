@@ -34,6 +34,7 @@ import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, m
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { kushite, meroitic } from './meroe';
+import { cilindro, liburna, ravennate, refrigerante, sacello, teodorico, vitale } from './ravenna';
 import { bosco, broletto, caselli, castello, colonne, duomo, galleria, lombarda, lorenzo, pirellone, sansiro, velasca } from './milan';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
@@ -573,6 +574,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'pirellone': return pirellone(out, shape);
     case 'caselli': return caselli(out, shape);
     case 'colonne': return colonne(out, shape);
+    case 'ravennate': return ravennate(out, shape);
+    case 'vitale': return vitale(out, shape);
+    case 'teodorico': return teodorico(out, shape);
+    case 'sacello': return sacello(out, shape);
+    case 'cilindro': return cilindro(out, shape);
+    case 'liburna': return liburna(out, shape);
+    case 'refrigerante': return refrigerante(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
