@@ -1,0 +1,267 @@
+id: cao-caos-wars-for-the-central-plain
+name: Cao Cao’s wars for the central plain
+start: "191"
+end: 199-02
+tier: B
+summary: How Cao Cao, a commander without a province, became master of the land south of the Yellow River. In 192 he took over Yan province and enlisted the Yellow Turbans he had beaten there. In 193 and 194 he attacked Tao Qian of Xu province, where his father had been murdered, and his army killed great numbers of the people. While he was away Lü Bu took nearly all of Yan province, and it took Cao Cao until 195 to win it back. In 196 he brought Emperor Xian to his town of Xu and from then on gave his orders in the emperor’s name. After two campaigns against Zhang Xiu at Wan he besieged Lü Bu at Xiapi, flooded the town and had him executed in February 199.
+countries: [cn]
+sides:
+  - id: cao
+    name: Cao Cao
+    polities: [han-dynasty]
+    ink: navy
+    moves: Moves of Cao Cao
+    success: Success of Cao Cao
+  - id: riv
+    name: His rivals (Tao Qian, Lü Bu, Zhang Xiu and others)
+    polities: [han-dynasty]
+    ink: orange
+    moves: Moves of his rivals
+    success: Success of his rivals
+notes:
+  - The map shows the Han realm as one polity, for all the warlords claimed to serve the Han emperor.
+  - Months are those of the Chinese lunar calendar, which begin some weeks later than the Western ones; Western dates are given where the sources convert them.
+  - The sources disagree on the attacks on Xu province. Some put the killing of the refugees on the Si River in 193, others in 194, and figures such as several hundred thousand dead cannot be checked.
+sources:
+  - title: "Rafe de Crespigny, To Establish Peace: Being the Chronicle of Later Han for the Years 189 to 220 AD, from Sima Guang’s Zizhi tongjian (Australian National University, 1996)"
+    url: http://hdl.handle.net/1885/212581
+  - title: Cao Cao (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Cao_Cao
+  - title: Battle of Xiapi (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Xiapi
+steps:
+  - title: The Qingzhou troops
+    date: 191–193
+    when: "192"
+    borders: 193-06
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - In 191 Cao Cao drove bandits out of Dong commandery on the Yellow River, and Yuan Shao made him its administrator. The next year a host of Yellow Turbans from Qing province came into Yan province and killed its inspector, Liu Dai. The leading men of Yan asked Cao Cao to take over. His friend Bao Xin was killed in the fighting near Shouzhang, but Cao Cao wore the rebels down with ambushes and pursued them to Jibei.
+      - At the end of 192 they surrendered. The histories speak of 300,000 soldiers and more than a million men and women with them. Cao Cao chose the best fighters and formed them into the Qingzhou troops, who served him until his death. In the spring of 193 he beat Yuan Shu at Fengqiu and chased him south to the Huai.
+    facts:
+      - [Surrender of the Yellow Turbans, 'end of 192, at Jibei']
+      - [Their number, '300,000 soldiers by the histories']
+    markers:
+      - kind: battle
+        side: cao
+        name: Shouzhang
+        date: "192"
+        text: Cao Cao fights the Yellow Turbans of Qing province; Bao Xin is killed.
+        lonlat: [116.1, 35.9]
+        lp: b
+      - kind: event
+        side: cao
+        name: Jibei
+        date: end of 192
+        text: The Yellow Turbans surrender, and the best of them join Cao Cao’s army.
+        lonlat: [116.75, 36.5]
+        lp: r
+      - kind: battle
+        side: cao
+        name: Fengqiu
+        date: spring 193
+        text: Yuan Shu is beaten and flees south.
+        lonlat: [114.42, 35.04]
+        lp: l
+      - kind: held
+        side: cao
+        name: Dongwuyang
+        date: "191"
+        text: Cao Cao’s seat as administrator of Dong commandery.
+        lonlat: [115.6, 36.1]
+        lp: t
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[115.6, 36.1], [116.05, 35.95], [116.45, 36.15], [116.72, 36.45]]
+      - side: riv
+        label: Yellow Turbans
+        via: [[118.3, 36.7], [117.3, 36.2], [116.2, 35.88]]
+  - title: Revenge on Xu province
+    date: autumn 193 – summer 194
+    when: 193-09
+    borders: 194-06
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Cao Cao’s father, Cao Song, had fled the wars to Langye and was on his way to join his son when he was murdered for his baggage on the border of Xu province. Whether its governor Tao Qian ordered it or only failed to prevent it was disputed already then. In the autumn of 193 Cao Cao attacked him, took more than ten towns and beat him at Pengcheng, but could not take Tan and went home when his food ran out.
+      - Many people had fled from the wars around Luoyang to Xu province. Cao Cao’s army killed them by the Si River in such numbers, the histories say, that the bodies stopped its flow, and in the towns of Qulü, Suiling and Xiaqiu it left neither people nor animals alive. In 194 he came back and went as far as the sea, until news reached him that his own province had risen behind him.
+    facts:
+      - [Battle of Pengcheng, autumn 193]
+      - [Towns whose people were killed, 'Qulü, Suiling and Xiaqiu']
+    markers:
+      - kind: event
+        side: riv
+        name: Death of Cao Song
+        date: "193"
+        text: Cao Cao’s father is murdered on the road between Hua and Fei.
+        lonlat: [117.8, 35.35]
+        lp: t
+      - kind: battle
+        side: cao
+        name: Pengcheng
+        date: autumn 193
+        text: Tao Qian is beaten and flees to Tan.
+        lonlat: [117.19, 34.27]
+        lp: l
+      - kind: held
+        side: riv
+        name: Tan
+        date: "193"
+        text: Tao Qian holds out here until Cao Cao’s food is gone.
+        lonlat: [118.35, 34.62]
+        lp: r
+      - kind: toll
+        side: cao
+        name: Si River
+        date: 193–194
+        text: Refugees and townspeople are killed in great numbers.
+        lonlat: [117.95, 34.02]
+        lp: b
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[115.5, 35.6], [116.5, 34.9], [117.15, 34.32], [118.3, 34.6]]
+  - title: Lü Bu in Yan province
+    date: summer 194 – 195
+    when: 194-06
+    borders: 195-10
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - While Cao Cao was in the east, his old friend Zhang Miao and the officer Chen Gong opened Yan province to Lü Bu, the man who had killed Dong Zhuo. Only three towns, Juancheng, Fan and Dong’a, stayed loyal, held by Xun Yu and Cheng Yu. Cao Cao hurried back and attacked Lü Bu at Puyang. He got into the town and set fire to the gate behind him to show that he would not turn back, but he was beaten. Lü Bu’s horsemen caught him without knowing who he was. He pointed at a man on a bay horse, and while they chased that man he rushed out through the fire.
+      - The armies lay opposite each other for more than a hundred days. Then locusts ate the harvest, and both sides withdrew. Grain became so dear that people ate human flesh. In 195 Cao Cao won back the province town by town. Near Dingtao he hid half his men behind a dyke and beat Lü Bu, who fled to Liu Bei in Xu province.
+    facts:
+      - [Towns that stayed loyal, "three: Juancheng, Fan and Dong’a"]
+      - [Puyang, '194, more than 100 days, no victor']
+    markers:
+      - kind: siege
+        side: riv
+        name: Puyang
+        date: "194"
+        text: Cao Cao escapes from the town through a burning gate.
+        lonlat: [115.1, 35.7]
+        lp: l
+      - kind: held
+        side: cao
+        name: Juancheng
+        date: "194"
+        text: Xun Yu holds the town, and Cao Cao’s family in it.
+        lonlat: [115.5, 35.6]
+        lp: b
+      - kind: held
+        side: cao
+        name: Dong’a
+        date: "194"
+        text: One of the three loyal towns.
+        lonlat: [116.2, 36.15]
+        lp: r
+      - kind: battle
+        side: cao
+        name: Dingtao
+        date: "195"
+        text: An ambush behind a dyke beats Lü Bu.
+        lonlat: [115.75, 35.15]
+        lp: b
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[117.2, 34.5], [116.2, 35.2], [115.55, 35.55], [115.15, 35.68]]
+      - side: riv
+        label: Flight of Lü Bu
+        via: [[115.75, 35.15], [116.4, 34.85], [117.2, 34.4]]
+  - title: Wan
+    date: 197–198
+    when: "197"
+    borders: 198-06
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - With the emperor at Xu since 196, Cao Cao turned to his neighbours. Early in 197 Zhang Xiu, who held Wan in the south, surrendered to him without a fight. But Cao Cao took the widow of Zhang Ji, the kinsman whose army Zhang Xiu had inherited, as a concubine, and gave gold to one of his best fighters. Angry and suspicious, Zhang Xiu attacked the camp by surprise. Cao Cao’s eldest son Cao Ang and the guardsman Dian Wei were killed, and he himself was hit by an arrow.
+      - In the spring of 198 Cao Cao besieged Zhang Xiu in Rang. Liu Biao of Jing province sent troops to cut off his retreat at Anzhong. With enemies before and behind him, Cao Cao dug in at the pass by night, pretended to flee and beat both from an ambush when they came after him.
+    facts:
+      - [Killed at the Yu River, his son Cao Ang and the guardsman Dian Wei]
+      - [Anzhong, 'summer 198, Cao Cao wins']
+    markers:
+      - kind: battle
+        side: riv
+        name: Wan
+        date: "197"
+        text: Zhang Xiu surrenders, then attacks the camp on the Yu River.
+        lonlat: [112.53, 33.0]
+        lp: r
+      - kind: siege
+        side: riv
+        name: Rang
+        date: "198"
+        text: Cao Cao besieges Zhang Xiu and withdraws.
+        lonlat: [112.08, 32.68]
+        lp: l
+      - kind: battle
+        side: cao
+        name: Anzhong
+        date: summer 198
+        text: The pursuers are beaten.
+        lonlat: [112.2, 32.95]
+        lp: t
+      - kind: capital
+        side: cao
+        name: Xu
+        date: from 196
+        text: Seat of Emperor Xian under Cao Cao’s guard.
+        lonlat: [113.85, 34.03]
+        lp: r
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[113.85, 34.03], [113.1, 33.5], [112.58, 33.05]]
+  - title: The flooding of Xiapi
+    date: autumn 198 – February 199
+    when: 198-10
+    borders: 199-02
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Lü Bu had taken Xu province from Liu Bei in 196 and drove him out a second time in 198. Liu Bei fled to Cao Cao, who marched east in person. He took Pengcheng and shut Lü Bu up in Xiapi. When his tired army could not take the town, his advisers Xun You and Guo Jia had the Yi and Si rivers led against it.
+      - After more than a month in the water some of Lü Bu’s own officers seized Chen Gong and Gao Shun, who commanded under him, and went over with their men. Lü Bu came down from the White Gate Tower and gave himself up. He offered to lead Cao Cao’s cavalry, but Liu Bei reminded Cao Cao of the two masters Lü Bu had killed. On 7 February 199 he was strangled together with Chen Gong and Gao Shun. Cao Cao looked after Chen Gong’s mother for the rest of her life.
+    facts:
+      - [Siege of Xiapi, winter 198 – 7 February 199]
+      - [Rivers turned on the town, Yi and Si]
+    markers:
+      - kind: siege
+        side: cao
+        name: Xiapi
+        date: winter 198–199
+        text: Cao Cao floods the town, and Lü Bu surrenders.
+        lonlat: [118.01, 34.34]
+        lp: r
+      - kind: taken
+        side: cao
+        name: Pengcheng
+        date: autumn 198
+        text: Cao Cao takes the town on his way east.
+        lonlat: [117.19, 34.27]
+        lp: b
+      - kind: event
+        side: riv
+        name: Xiaopei
+        date: "198"
+        text: Liu Bei’s town, taken by Lü Bu’s officers.
+        lonlat: [116.93, 34.73]
+        lp: t
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[113.85, 34.03], [115.5, 34.3], [117.1, 34.28], [117.95, 34.33]]
+outcome:
+  title: Master of the south bank
+  body:
+    - With Lü Bu dead, Cao Cao held the land between the Yellow River and the Huai, and he held the emperor. Around Xu he had settled soldiers and landless farmers on abandoned fields from 196, and their grain fed his armies for years to come. The people of Xu province paid the highest price; towns there stood empty after 194.
+    - Zhang Xiu came over to him at the end of 199. The next year the greatest of his rivals, Yuan Shao, crossed the Yellow River against him, and the two met at Guandu.
+  facts:
+    - [Result, Victory of Cao Cao]
+    - [Land, 'Cao Cao gained Yan, Xu and most of Yu province']
+    - [Losses, unknown; the histories tell of massacres in Xu province]
+    - [Treaties, None]
+    - [Afterwards, Cao Cao met Yuan Shao at Guandu in 200]
