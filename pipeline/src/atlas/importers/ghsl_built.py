@@ -23,7 +23,7 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus, Corinth and Pergamon
          "R3_C20",  # St Petersburg, Berlin, Stockholm, Warsaw and Vilnius
          "R3_C19",  # Amsterdam, Copenhagen and Bruges
          "R5_C30",  # Seoul and Gyeongju
-         "R5_C18",  # Madrid, Lisbon, Fez, Córdoba, Toledo, Granada and Seville
+         "R5_C18",  # Madrid, Lisbon, Fez, Córdoba, Toledo, Granada, Seville and Volubilis
          "R7_C29",  # Hanoi and Hue
          "R5_C24",  # Samarkand, Bukhara and Herat
          "R8_C28",  # Bangkok and Ayutthaya

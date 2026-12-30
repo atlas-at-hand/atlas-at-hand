@@ -124,7 +124,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "fleet", "ladies", "transamerica", "sutro", "saddles",
          "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela",
          "akhet",
-         "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen"}
+         "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen",
+         "volubilitan"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -235,7 +236,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "pergamene": 3,
           "ravennate": 2, "vitale": 4, "teodorico": 6,
           "sagrada": 6, "catalana": 2,
-          "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3}
+          "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3,
+          "volubilitan": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).

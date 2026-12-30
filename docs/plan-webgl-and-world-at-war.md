@@ -1748,6 +1748,19 @@ The town on the Mosel from the farms of the Treveri to today in 36 stages: the b
 - **Speed** on the Linux workstation with many builds running beside it, while the map turns over the town: 60 frames a second in 350, 1700 and 2024, both in a window of 1,600 by 1,000 at double sharpness (6 to 7 ms and 4 to 4.5 million triangles) and in one the size of a phone (6 ms and about 3 million). It has not been measured on a real phone.
 - **Size:** 12 MB on disk for all dates. Deriving takes 4 to 6 minutes on the same busy machine.
 
+## The city of Volubilis (2026-12-30)
+
+Volubilis, or Walila, on its hill in the north of Morocco, with Moulay Idriss Zerhoun beside it, from a town of the Mauri in 290 BCE to today in 27 stages: judges with Punic titles, Juba II, the war of Aedemon, the Roman town with its water, wall and oil, Caracalla's arch, the governor's palace, Rome leaves, the earthquake, the Awraba, the Arabs at the west gate, Idris I, the move to Fez, the last village, Ksar Faraoun, the stones for Meknes, the earthquakes of 1755, Tissot, the digs, the arch put up again, Moroccan archaeologists, the World Heritage list and today.
+
+- **What is known:** 72 landmarks. The basilica, the Capitol, the arch, 25 houses or more of the north-east quarter and the old town, the baths, the gates and the line of the Roman wall stand where the published plans have them. The plans were read by eye, so a house can be a few metres off. Sizes and years are those of the texts of the Volubilis project and Wikipedia.
+- **What is debated, and said so in the texts:** whether the mound is a grave, whether Juba had a palace here, why the wall was built, when before about 425 the earthquake struck, whose court lay by the river, and whether Arab soldiers lived by the west gate.
+- **What is estimated:** every house without a name, the western quarter, most of the Mauretanian wall, all heights, how fast the ruins fell, the places of the wall's remains, Moulay Idriss before 1936 and each of its houses even today, the villages, the country roads, and the share of the olive groves in each age.
+- **Left out:** the forts of Aïn Schkor and Sidi Moussa, the third court by the river and the old wall of Moulay Idriss, for want of a place or a size.
+- **Known flaws:** the ground is today's at all dates. The Fertassa has too little water to show, so bushes mark its bed. In the oldest and youngest quarters houses stand in rows that are more regular than in a real town. Feet of walls in the dug blocks without a known plan are laid out by rule.
+- **Shared code:** `volubilitan` is a new kind of landmark with eight forms. There is no new style of house, and other cities stay as they were.
+- **Speed** on the build machine while the map turns over the town, with other builds running: 60 frames a second in 217 and 2024, both in a window of 1,600 by 1,000 at double sharpness (3.8 ms and 6.8 million triangles) and in one the size of a phone (4.1 to 4.5 ms, 5.5 million). It has not been measured on a real phone.
+- **Size:** 5 MB on disk for all dates. Deriving takes about a minute, and two on a busy machine.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

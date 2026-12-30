@@ -416,6 +416,22 @@ describe('shapes', () => {
     expect(highest({ ...hall, colour: 'white', flat: true }, 'ruin')).toBeLessThan(12);
   });
 
+  it('draws the basilica, the arch, the gates and the mound of Volubilis at their heights, and leaves less of them as ruins', () => {
+    const basilica: Shape = { kind: 'volubilitan', form: 'basilica', width: 42, depth: 22, height: 15 };
+    expect(highest(basilica)).toBeGreaterThan(14.5);
+    expect(highest(basilica)).toBeLessThan(18);
+    expect(highest(basilica, 'floor')).toBeLessThan(highest(basilica) - 1);
+    const arch: Shape = { kind: 'volubilitan', form: 'arch', width: 19, depth: 4.4, height: 9.5 };
+    expect(highest(arch)).toBeGreaterThan(highest(arch, 'ruin'));
+    for (const form of ['gate', 'yard', 'arcade'] as const) {
+      const shape: Shape = { kind: 'volubilitan', form, width: 20, depth: 12, height: 6 };
+      expect(highest(shape), form).toBeGreaterThan(5.5);
+      expect(highest(shape), form).toBeLessThan(9);
+      expect(highest(shape, 'floor'), form).toBeLessThan(highest(shape));
+    }
+    expect(highest({ kind: 'volubilitan', form: 'mound', width: 52, depth: 40, height: 6 })).toBeCloseTo(6, 0);
+  });
+
   it('draws the slabs, the great pagodas, the lions and the teak bridge at their heights', () => {
     expect(highest({ kind: 'stelae', width: 100, depth: 100, height: 4, pitch: 6, hole: 40 })).toBeCloseTo(4, 1);
     expect(highest({ kind: 'kaunghmu', diameter: 87, height: 46 })).toBeCloseTo(46, 0);

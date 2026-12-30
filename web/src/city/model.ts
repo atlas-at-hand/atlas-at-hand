@@ -1498,6 +1498,16 @@ export type Shape =
   | { kind: 'caldarium'; width: number; depth: number; height: number; ahead?: number; court?: [width: number, depth: number]; form?: 'barracks' | 'castle' | 'ruin' }
   /** A crane in a round stone tower, its roof up to `top`. */
   | { kind: 'krahnen'; diameter: number; height: number; top: number; arms: 1 | 2 }
+  /**
+   * Volubilis (volubilis.ts): the basilica with its long front of eight arches, the arch of Caracalla, the Capitol on its stair, the arcades along the
+   * main street, a town gate between round towers, an olive press built again, rooms around a `yard`, and the burial mound. In a ruin `standing` is the share of the
+   * columns or piers that stand. Above a half the front, the arch or the gate stands too, as restored.
+   */
+  | {
+      kind: 'volubilitan'; form: 'basilica' | 'arch' | 'capitol' | 'arcade' | 'gate' | 'press' | 'yard' | 'mound'; width: number; depth: number; height: number;
+      standing?: number; /** Of the Capitol's podium. */ base?: number; openings?: 1 | 2 | 3; /** How much the ground rises along an arcade, from left to right as one looks out of it. */ slope?: number;
+      /** Whether the pipeline levels the ground under it. */ level?: boolean;
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

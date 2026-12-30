@@ -902,6 +902,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Spain, Overture has the buildings of the Instituto Geográfico Nacional (CC BY 4.0) wherever OpenStreetMap has none: 181,223 of the 230,566 around Seville, 172,400 of them with a number of floors. It gives no years.
 - The Spanish cadastre has the years, but in December 2026 its Atom download could not be reached. Its web feature service (`ovc.catastro.meh.es/INSPIRE/wfsBU.aspx`) refuses boxes above 4 square kilometres and answers 403 once an address has used up its requests for the hour, which was still so an hour later.
 
+### overture-volubilis-2026
+
+- Around Volubilis 17,743 outlines come from Microsoft and 276 from OpenStreetMap, none with a year. Programs took ruined walls for houses, so `derivations/volubilis/modern.py` leaves out what lies inside `site`.
+- In Moulay Idriss Zerhoun the outlines hold a whole block as one or miss it, so its houses are laid out by rule between OpenStreetMap's lanes. In the villages a ragged outline of more than 380 square metres is a block too, and is cut into lots.
+
 ### ign-mdt05-seville
 
 - Read like Madrid's, as 16 squares of 7 km. The open pit of the mine Cobre Las Cruces, north-west of the city, has 6,489 cells without a height, so `filled` in `derivations/seville/__init__.py` fills the pit from its rim, as the land lay before the mine.

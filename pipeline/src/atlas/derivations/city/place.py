@@ -660,6 +660,12 @@ TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 
+# Between the ruins of Volubilis and Moulay Idriss Zerhoun on its two hills 3 km to the south-east, nearer to the ruins, so that both lie on
+# the finer ground, and the Zerhoun mountains with their villages in the north and east, and the plain with the sites of the Roman camps
+# towards Meknes in the south on the rest. The town lies some 370 to 420 m up, the plain below at 250 to 350 and the mountain reaches 1,100 m.
+# The story begins with the first town of the 3rd century BCE.
+VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.
