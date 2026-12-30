@@ -2,7 +2,7 @@ id: bacons-rebellion
 name: Bacon’s Rebellion
 start: "1676-04"
 end: "1677-01"
-tier: C
+tier: B
 summary: "An armed rising in the Colony of Virginia in 1676 against Governor William Berkeley, led by the young planter Nathaniel Bacon, which began as unauthorised war on Native peoples. In July 1675 a quarrel between colonists and the Doeg on the Potomac led Virginia militia to kill fourteen Susquehannock by mistake; in September 1675 Maryland and Virginia militia besieged the Susquehannock fort on Piscataway Creek and killed five of their chiefs who had come out to parley. The Susquehannock answered with raids that killed dozens of colonists in Maryland and Virginia in early 1676. Frontier planters, angered by low tobacco prices, high taxes and Berkeley’s defensive plan of forts and his trade with Native allies, followed Bacon without a commission. In May 1676 his men killed many of the Occaneechi on the Roanoke River, who had just fought the Susquehannock for them, and in August and September they hunted the Pamunkey, allies of the colony, through the swamps of their country and took 45 prisoners. Berkeley declared Bacon a rebel; Bacon forced a commission from the assembly at gunpoint, issued a “Declaration of the People” against the governor on 30 July, and on 19 September 1676 (Old Style) burned Jamestown. Bacon promised freedom to servants and enslaved people who joined him, and in the last months indentured servants and enslaved Africans were among the rebels’ last holdouts. Bacon died of dysentery on 26 October 1676, and his successor, John Ingram, surrendered to Royal Navy captains in November and January; Berkeley had at least thirteen and by most counts twenty-three rebels hanged; a royal commission and 1,000 soldiers arrived in early 1677, and he was recalled. The Treaty of Middle Plantation of May 1677 with the Pamunkey queen Cockacoeske and other nations confirmed their reserved lands as tributaries of the Crown. Historians long saw the rebellion as a forerunner of the Revolution; most now stress its war on Native peoples and the planters’ turn from indentured servants to enslaved Africans that followed."
 countries: [us]
 sides:
@@ -51,3 +51,152 @@ sources:
     url: https://www.nps.gov/jame/learn/historyculture/bacons-rebellion.htm
   - title: Cockacoeske (Encyclopedia Virginia)
     url: https://encyclopediavirginia.org/entries/cockacoeske/
+  - title: Occaneechi (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Occaneechi
+steps:
+  - title: From the Potomac to the Roanoke
+    date: "July 1675 – May 1676"
+    when: "1676-05"
+    borders: "1676-05-01"
+    countries: [us]
+    body:
+      - "In July 1675 Virginia militia chasing Doeg raiders killed fourteen Susquehannock by mistake. In September about 1,000 men from Maryland and Virginia besieged the Susquehannock fort on Piscataway Creek, and five chiefs who came out to talk were killed. The Susquehannock slipped away. In January 1676 their raids killed 36 people in Virginia, and more in Maryland."
+      - "Governor Berkeley and the assembly answered with a line of forts. Planters on the frontier wanted to attack instead, and they made Nathaniel Bacon their leader. In May he reached the island of the Occaneechi in the Roanoke. The Occaneechi attacked a Susquehannock camp for him, then quarrelled with his men over food and the spoils. Bacon’s men turned on them, killed their chief Posseclay and about a hundred men, and many women and children."
+    facts:
+      - [Siege of the Susquehannock fort, "From 26 September 1675"]
+      - [Occaneechi killed, "About 100 to 400; estimates differ"]
+    markers:
+      - kind: siege
+        name: Susquehannock fort (approximate)
+        date: "September 1675"
+        text: Militia killed five chiefs who had come out to parley. The people in the fort escaped by night.
+        lonlat: [-77.03, 38.69]
+        lp: t
+      - kind: capital
+        side: va
+        name: Jamestown
+        date: "1676"
+        text: Seat of Governor Berkeley and of Virginia’s assembly.
+        lonlat: [-76.7775, 37.209]
+        lp: b
+      - kind: battle
+        side: br
+        name: Occaneechi island
+        date: "May 1676"
+        text: Bacon’s men attacked the people who had just fought the Susquehannock for them.
+        lonlat: [-78.533, 36.615]
+        lp: b
+    arrows:
+      - side: sq
+        label: Susquehannock
+        phase: 1
+        via: [[-77.08, 38.65], [-77.5, 38.3], [-77.9, 37.7], [-78.4, 36.95]]
+      - side: br
+        label: Bacon
+        phase: 2
+        via: [[-77.43, 37.5], [-77.7, 37.1], [-78.1, 36.8], [-78.48, 36.63]]
+  - title: Jamestown burns
+    date: "June – September 1676"
+    when: "1676-09-19"
+    borders: "1676-09-19"
+    countries: [us]
+    view: {center: [-76.7, 37.36], size: [160, 110]}
+    body:
+      - "In June Bacon came to Jamestown with some 500 armed men and made the assembly give him a commission to fight the Native nations. Berkeley fled across Chesapeake Bay to the Eastern Shore. On 30 July Bacon issued a “Declaration of the People” against him, and in August leading planters swore an oath to Bacon at Middle Plantation."
+      - "Bacon then hunted the Pamunkey, who were at peace with the colony. His men found them in the swamps of the upper Pamunkey and Dragon Swamp, took 45 prisoners and plundered their goods, and the queen Cockacoeske hid in the woods. Meanwhile Berkeley’s men captured the rebels’ ships off the Eastern Shore. He came back to Jamestown on 8 September. Bacon besieged the town from 14 September, Berkeley left it on the 18th, and the rebels burned it the next day."
+    facts:
+      - [Pamunkey taken prisoner, "45"]
+      - [Jamestown burned, "19 September 1676"]
+    markers:
+      - kind: taken
+        side: br
+        name: Jamestown
+        date: "19 September 1676"
+        text: Bacon’s men burned the colony’s capital the day after Berkeley left it.
+        lonlat: [-76.7775, 37.209]
+        lp: b
+      - kind: event
+        side: br
+        name: Middle Plantation
+        date: "August 1676"
+        text: "Planters swore an oath to Bacon here, where Williamsburg stands today."
+        lonlat: [-76.707, 37.27]
+        lp: r
+      - kind: battle
+        side: br
+        name: Dragon Swamp
+        date: "September 1676"
+        text: Rebels hunted the Pamunkey through this swamp and took 45 of them prisoner.
+        lonlat: [-76.7, 37.65]
+        lp: t
+      - kind: naval
+        side: va
+        name: Eastern Shore
+        date: "About 1 September 1676"
+        text: Berkeley’s men took the ships the rebels had sent to seize him.
+        lonlat: [-75.99, 37.22]
+        lp: b
+    arrows:
+      - side: br
+        label: Bacon
+        phase: 1
+        via: [[-77.42, 37.5], [-77.1, 37.58], [-76.85, 37.62], [-76.73, 37.64]]
+      - side: va
+        label: Berkeley
+        phase: 2
+        via: [[-76.02, 37.18], [-76.18, 37.01], [-76.36, 36.955], [-76.52, 37.05], [-76.65, 37.16], [-76.75, 37.19]]
+      - side: br
+        label: Bacon turns on Jamestown
+        phase: 3
+        via: [[-76.76, 37.6], [-76.88, 37.42], [-76.8, 37.24]]
+  - title: The last garrisons
+    date: "October 1676 – January 1677"
+    when: "1677-01"
+    borders: "1677-01-15"
+    countries: [us]
+    view: {center: [-76.45, 37.36], size: [130, 70]}
+    body:
+      - "Bacon died of disease on 26 October at a planter’s house in Gloucester County, and John Ingram took over. The rebels held houses and small forts along the York River. From November loyalist ships raided them one by one from the water, and in December and January most of the garrisons gave up."
+      - "Captain Thomas Grantham, master of the ship Concord, talked the main garrison at West Point into surrender in January. Servants and enslaved Africans who did not want to return to servitude were among the last to hold out. At another house Grantham brought brandy and promises of pardon. Once the men were on board his ship he turned its guns on them and disarmed them."
+    facts:
+      - [Death of Bacon, "26 October 1676"]
+      - [Garrison at West Point, "About 300 men, surrendered January 1677"]
+    markers:
+      - kind: event
+        side: br
+        name: Gloucester County
+        date: "26 October 1676"
+        text: Bacon died here at the house of Thomas Pate. The place is approximate.
+        lonlat: [-76.56, 37.42]
+        lp: r
+      - kind: taken
+        side: va
+        name: West Point
+        date: "January 1677"
+        text: The main rebel garrison gave up its arms to Captain Grantham.
+        lonlat: [-76.8, 37.53]
+        lp: t
+      - kind: event
+        side: va
+        name: Green Spring
+        date: "22 January 1677"
+        text: "Berkeley came back to his own house, which the rebels had looted."
+        lonlat: [-76.8, 37.255]
+        lp: l
+    arrows:
+      - side: va
+        label: Loyalist ships
+        via: [[-76.05, 37.2], [-76.35, 37.23], [-76.52, 37.25], [-76.65, 37.38], [-76.77, 37.5]]
+outcome:
+  title: "The governor recalled, the frontier opened"
+  borders: "1677-05-29"
+  countries: [us]
+  land: false  # the Native nations own no land on the map, and Virginia kept its own
+  body:
+    - "The rebellion failed, but Berkeley fell with it. He had 23 men hanged and seized rebel estates against the king’s wishes. Royal commissioners reached Virginia at the end of January 1677 and about 1,000 soldiers followed. Berkeley sailed home and died in England on 9 July 1677 without seeing the king."
+    - "The Native nations lost most, though most of them had never fought Virginia. The Occaneechi left their island, and the Susquehannock were scattered. At Middle Plantation on 29 May 1677 Cockacoeske and other leaders signed a treaty that called them subjects of the Crown and promised them land around their towns. Settlers kept pushing past those lines."
+  facts:
+    - [Result, "Rebellion defeated; Governor Berkeley recalled"]
+    - [Land, "Native towns kept reserves by treaty; the Occaneechi lost their island"]
+    - [Executed, "23 rebels by most counts"]
+    - [Treaties, "Middle Plantation, 29 May 1677"]

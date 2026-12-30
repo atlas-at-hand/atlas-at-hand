@@ -1,0 +1,141 @@
+id: campaign-against-dong-zhuo
+name: Campaign against Dong Zhuo
+start: 190-02
+end: "191"
+tier: B
+summary: The war that broke the Han empire into the hands of warlords. In 189 the frontier general Dong Zhuo took control of the capital Luoyang, deposed the young emperor and set his brother, Emperor Xian, on the throne. Early in 190 governors of the east raised armies against him under Yuan Shao. Dong Zhuo burned Luoyang and drove its people west to Chang’an. The allies camped around the ruined capital but hardly fought. Cao Cao attacked alone and was beaten on the Bian River, and only Sun Jian, coming from the south, fought his way to Luoyang in 191. The allies then fell out and turned on each other. Dong Zhuo was killed by his own officer Lü Bu in 192, but the emperor had lost his power for good.
+countries: [cn]
+sides:
+  - id: ally
+    name: The eastern allies (Yuan Shao, Cao Cao, Sun Jian and others)
+    polities: [han-dynasty]
+    ink: navy
+    moves: Moves of the allies
+    success: Success of the allies
+  - id: dong
+    name: Dong Zhuo
+    polities: [han-dynasty]
+    ink: orange
+    moves: Moves of Dong Zhuo
+    success: Success of Dong Zhuo
+notes:
+  - The map shows the Han realm as one polity, for all the warlords claimed to serve the Han emperor.
+  - In the novel Romance of the Three Kingdoms, written more than a thousand years later, Guan Yu kills Hua Xiong and fights Lü Bu with his two sworn brothers. The histories know nothing of either; there Hua Xiong falls to Sun Jian’s army.
+sources:
+  - title: "Rafe de Crespigny, To Establish Peace: Being the Chronicle of Later Han for the Years 189 to 220 AD, from Sima Guang’s Zizhi tongjian (Australian National University, 1996)"
+    url: http://hdl.handle.net/1885/212581
+  - title: Campaign against Dong Zhuo (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Campaign_against_Dong_Zhuo
+steps:
+  - title: Luoyang burns
+    date: February – summer 190
+    when: 190-02
+    borders: 190-06
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - "Early in 190 the governors and administrators of the east took up arms against Dong Zhuo and chose Yuan Shao as their leader. They camped in a half circle around Luoyang: Yuan Shao in Henei to the north, Zhang Miao and others at Suanzao to the east, Yuan Shu at Luyang to the south. Dong Zhuo had the deposed emperor killed and moved the court to Chang’an. His soldiers robbed the rich, opened the tombs of the emperors and set the city on fire. The people of Luoyang were driven some 350 km west, and many died on the road of hunger or under the hooves of the cavalry."
+      - At Suanzao none of the commanders wished to be the first to attack. Cao Cao, who had only the few thousand men he had raised himself, told them that a single battle would settle the empire, and marched west with a detachment lent by Zhang Miao. On the Bian River near Xingyang he met Dong Zhuo’s officer Xu Rong and lost after a day’s fighting. An arrow hit him and his horse was wounded; his cousin Cao Hong gave him his own horse and followed on foot. Back at Suanzao he found the allies feasting every day. They would not hear of his new plan, and when their food ran out they went home.
+    facts:
+      - [Luoyang burned, spring 190]
+      - [Bian River, '190, Cao Cao beaten and wounded']
+    markers:
+      - kind: event
+        side: dong
+        name: Luoyang
+        date: spring 190
+        text: Dong Zhuo burns the capital and drives its people west.
+        lonlat: [112.62, 34.72]
+        lp: l
+      - kind: battle
+        side: dong
+        name: Bian River
+        date: "190"
+        text: Xu Rong beats Cao Cao, who escapes on his cousin’s horse.
+        lonlat: [113.42, 34.84]
+        lp: b
+      - kind: held
+        side: ally
+        name: Suanzao
+        date: "190"
+        text: Camp of the eastern armies.
+        lonlat: [114.2, 35.15]
+        lp: r
+      - kind: held
+        side: ally
+        name: Henei
+        date: "190"
+        text: Yuan Shao’s camp north of the Yellow River.
+        lonlat: [113.4, 35.1]
+        lp: t
+      - kind: held
+        side: ally
+        name: Luyang
+        date: "190"
+        text: Base of Yuan Shu’s general Sun Jian.
+        lonlat: [112.9, 33.74]
+        lp: r
+      - kind: capital
+        side: dong
+        name: Chang’an
+        date: from 190
+        text: The court is moved here with the captive emperor.
+        lonlat: [108.88, 34.32]
+        lp: b
+    arrows:
+      - side: ally
+        label: Cao Cao
+        via: [[114.2, 35.15], [113.8, 34.98], [113.45, 34.87]]
+      - side: dong
+        label: The court to Chang’an
+        via: [[112.62, 34.72], [111.2, 34.7], [110.3, 34.58], [108.95, 34.33]]
+  - title: Sun Jian reaches Luoyang
+    date: "191"
+    when: 191-02
+    borders: 191-07
+    countries: [cn]
+    body:
+      - In the south Sun Jian, who served Yuan Shu, moved against Luoyang. Xu Rong surrounded him at Liang, and he broke out with a few dozen riders. He gathered his men again and camped at Yangren, where Dong Zhuo’s commanders Hu Zhen and Lü Bu, who could not bear each other, attacked him and were beaten. Their officer Hua Xiong was killed. Dong Zhuo offered an alliance by marriage and was refused.
+      - Sun Jian beat Dong Zhuo himself among the imperial tombs south-east of Luoyang and entered the city, where hardly anyone still lived. He closed the tombs that had been robbed and went back to Luyang. Dong Zhuo withdrew to Chang’an. The allies did not follow. Yuan Shao wanted to make another prince emperor, which Cao Cao refused and the prince himself turned down, and by the end of the year Yuan Shao had taken Ji province from one of his own allies.
+    facts:
+      - [Battle of Yangren, '191, Hua Xiong killed']
+      - [Dong Zhuo killed, '22 May 192, at Chang’an']
+    markers:
+      - kind: battle
+        side: ally
+        name: Yangren
+        date: "191"
+        text: Sun Jian beats Hu Zhen and Lü Bu.
+        lonlat: [112.65, 34.2]
+        lp: l
+      - kind: taken
+        side: ally
+        name: Luoyang
+        date: "191"
+        text: Sun Jian enters the empty, burned city and closes the imperial tombs.
+        lonlat: [112.62, 34.72]
+        lp: t
+      - kind: held
+        side: ally
+        name: Luyang
+        date: "191"
+        text: Sun Jian’s base.
+        lonlat: [112.9, 33.74]
+        lp: r
+    arrows:
+      - side: ally
+        label: Sun Jian
+        via: [[112.9, 33.74], [112.68, 34.15], [112.62, 34.65]]
+      - side: dong
+        label: Dong Zhuo
+        via: [[112.5, 34.72], [111.2, 34.72], [110.3, 34.58], [108.95, 34.33]]
+outcome:
+  title: An empire of warlords
+  body:
+    - Nobody won. Dong Zhuo kept the emperor and the west, and Luoyang, the capital for 165 years, lay in ruins. The allies kept the armies they had raised and began to fight each other for the provinces of the east.
+    - In May 192 Lü Bu killed Dong Zhuo at Chang’an, and Dong Zhuo’s officers took the city back and fought over it. The emperor escaped from them in 195 and reached the ruins of Luoyang the next year, where Cao Cao came for him.
+  facts:
+    - [Result, No victor; the alliance broke up]
+    - [Land, Dong Zhuo gave up Luoyang and held the west]
+    - [Treaties, None]
+    - [Afterwards, Lü Bu killed Dong Zhuo on 22 May 192]

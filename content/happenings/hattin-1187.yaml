@@ -1,0 +1,505 @@
+id: hattin-1187
+name: Battle of Hattin
+kind: battle
+summary: >-
+  King Guy of Jerusalem leads his army away from water, across dry hills in July, to save a town on the Sea of Galilee. Saladin surrounds it. In two days the kingdom loses nearly all its fighting men, and then most of its towns.
+checked: true
+war: third-crusade
+step: 1
+start: "1187-07-02T06:00"
+end: "1187-07-06T12:00"
+view: { center: [35.40500, 32.77500], size_km: [30, 19] }
+sides:
+  - { id: franks, name: "Kingdom of Jerusalem and Tripoli", ink: red, polities: [kingdom-of-jerusalem, tripoli-county] }
+  - { id: ayyubids, name: "Saladin's army", ink: purple, polities: [ayyubid] }
+  - { id: townspeople, name: "People of Tiberias", ink: slate }
+units:
+  - id: raymond-knights
+    side: franks
+    name: "Vanguard under Raymond"
+    short: "Vanguard"
+    type: cavalry
+    commander: raymond
+    track:
+      - { t: "1187-07-02T06:00", at: [35.28220, 32.73630], facing: 70, frontage_m: 200, depth_m: 150, state: formed, note: "With the army at the springs of Sepphoris (Libellus)." }
+      - { t: "1187-07-03T05:00", at: [35.28220, 32.73630], facing: 70, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "1187-07-03T05:20", at: [35.28220, 32.73804], facing: 70, frontage_m: 60, depth_m: 500, state: moving, note: "Raymond rides in front, as befits his rank, since the fight will be on his land (Libellus)." }
+      - { t: "1187-07-03T08:00", at: [35.32000, 32.75000], facing: 70, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1187-07-03T11:00", at: [35.36200, 32.76400], facing: 65, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1187-07-03T13:30", at: [35.38800, 32.77200], facing: 70, frontage_m: 60, depth_m: 500, state: engaged }
+      - { t: "1187-07-03T15:30", at: [35.41835, 32.78435], facing: 70, frontage_m: 350, depth_m: 80, state: formed, note: "He sends word to the king to hurry on to the lake, and then looks back and sees the tents going up (Libellus)." }
+      - { t: "1187-07-03T18:00", at: [35.41034, 32.78408], facing: 70, frontage_m: 250, depth_m: 100, state: formed }
+      - { t: "1187-07-04T06:00", at: [35.41034, 32.78408], facing: 70, frontage_m: 250, depth_m: 100, state: moving }
+      - { t: "1187-07-04T09:00", at: [35.42263, 32.78931], facing: 65, frontage_m: 350, depth_m: 80, state: engaged }
+      - { t: "1187-07-04T11:15", at: [35.42370, 32.79111], facing: 20, frontage_m: 200, depth_m: 120, state: moving, note: "They charge. Taqi al-Din opens his ranks and lets them through, and the ranks close behind them (Ibn al-Athir)." }
+      - { t: "1187-07-04T11:35", at: [35.43100, 32.81100], facing: 20, frontage_m: 200, depth_m: 120, state: moving }
+      - { t: "1187-07-04T12:30", at: [35.43700, 32.83300], facing: 340, frontage_m: 100, depth_m: 150, state: routed, note: "Few get away (Old French continuation). The way they took is a guess." }
+      - { t: "1187-07-04T13:30", at: [35.43000, 32.86000], facing: 340, frontage_m: 100, depth_m: 150, state: gone }
+  - id: king-knights
+    side: franks
+    name: "King's division and the Cross"
+    short: "The king"
+    type: cavalry
+    commander: guy
+    track:
+      - { t: "1187-07-02T06:00", at: [35.27900, 32.73540], facing: 70, frontage_m: 200, depth_m: 150, state: formed, note: "With the army at the springs of Sepphoris (Libellus)." }
+      - { t: "1187-07-03T05:15", at: [35.27900, 32.73540], facing: 70, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "1187-07-03T05:35", at: [35.28220, 32.73804], facing: 70, frontage_m: 70, depth_m: 600, state: moving, note: "In the middle, with the bishops of Acre and Lydda and the relic of the Cross (Libellus)." }
+      - { t: "1187-07-03T08:15", at: [35.32000, 32.75000], facing: 70, frontage_m: 70, depth_m: 600, state: moving }
+      - { t: "1187-07-03T11:15", at: [35.36200, 32.76400], facing: 65, frontage_m: 70, depth_m: 600, state: moving }
+      - { t: "1187-07-03T13:45", at: [35.38800, 32.77200], facing: 70, frontage_m: 70, depth_m: 600, state: engaged }
+      - { t: "1187-07-03T15:45", at: [35.40767, 32.78336], facing: 70, frontage_m: 300, depth_m: 120, state: formed, note: "The king orders the tents to be pitched (Libellus)." }
+      - { t: "1187-07-04T06:15", at: [35.40767, 32.78336], facing: 70, frontage_m: 300, depth_m: 120, state: moving }
+      - { t: "1187-07-04T09:00", at: [35.41996, 32.78661], facing: 70, frontage_m: 350, depth_m: 100, state: engaged }
+      - { t: "1187-07-04T10:30", at: [35.42209, 32.78706], facing: 70, frontage_m: 350, depth_m: 100, state: engaged, note: "He has the tents put up here to hold off the charges, and the ranks fall into disorder (Libellus)." }
+      - { t: "1187-07-04T11:40", at: [35.42209, 32.78706], facing: 70, frontage_m: 350, depth_m: 100, state: moving }
+      - { t: "1187-07-04T12:30", at: [35.45850, 32.79740], facing: 250, frontage_m: 250, depth_m: 120, state: engaged, note: "On the hill. The king's tent is put up there (Ibn al-Athir)." }
+      - { t: "1187-07-04T13:15", at: [35.45850, 32.79740], facing: 250, frontage_m: 250, depth_m: 120, state: moving }
+      - { t: "1187-07-04T13:25", at: [35.45187, 32.79596], facing: 250, frontage_m: 250, depth_m: 60, state: engaged, note: "They charge at the place where Saladin is and drive his men back on him (Ibn al-Athir, from Saladin's son)." }
+      - { t: "1187-07-04T13:40", at: [35.45850, 32.79740], facing: 250, frontage_m: 250, depth_m: 60, state: engaged }
+      - { t: "1187-07-04T14:00", at: [35.45850, 32.79740], facing: 250, frontage_m: 250, depth_m: 60, state: moving }
+      - { t: "1187-07-04T14:08", at: [35.45273, 32.79614], facing: 250, frontage_m: 250, depth_m: 60, state: engaged, note: "The second charge (Ibn al-Athir)." }
+      - { t: "1187-07-04T14:25", at: [35.45850, 32.79740], facing: 250, frontage_m: 250, depth_m: 60, state: engaged }
+      - { t: "1187-07-04T14:50", at: [35.45850, 32.79740], facing: 250, frontage_m: 250, depth_m: 60, state: captured, note: "They get down and sit on the ground. The soldiers climb up, bring down the tent and take them all (Ibn al-Athir)." }
+      - { t: "1187-07-04T15:30", at: [35.45850, 32.79740], facing: 250, frontage_m: 250, depth_m: 60, state: gone }
+  - id: foot
+    side: franks
+    name: "Foot soldiers"
+    short: "Foot"
+    type: infantry
+    strength: 15000
+    track:
+      - { t: "1187-07-02T06:00", at: [35.28007, 32.73315], facing: 70, frontage_m: 200, depth_m: 150, state: formed, note: "With the army at the springs of Sepphoris (Libellus)." }
+      - { t: "1187-07-03T05:25", at: [35.28007, 32.73315], facing: 70, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "1187-07-03T05:45", at: [35.28220, 32.73804], facing: 70, frontage_m: 90, depth_m: 1100, state: moving, note: "They walk round the riders to keep off the archers. Many were hired with money that the King of England had sent (Libellus)." }
+      - { t: "1187-07-03T08:25", at: [35.32000, 32.75000], facing: 70, frontage_m: 90, depth_m: 1100, state: moving }
+      - { t: "1187-07-03T11:25", at: [35.36200, 32.76400], facing: 65, frontage_m: 90, depth_m: 1100, state: moving }
+      - { t: "1187-07-03T13:55", at: [35.38800, 32.77200], facing: 70, frontage_m: 90, depth_m: 1100, state: engaged }
+      - { t: "1187-07-03T16:00", at: [35.40553, 32.78192], facing: 70, frontage_m: 500, depth_m: 200, state: formed }
+      - { t: "1187-07-04T06:20", at: [35.40553, 32.78192], facing: 70, frontage_m: 500, depth_m: 200, state: moving }
+      - { t: "1187-07-04T09:00", at: [35.42049, 32.78525], facing: 70, frontage_m: 600, depth_m: 100, state: engaged }
+      - { t: "1187-07-04T10:00", at: [35.42102, 32.78570], facing: 70, frontage_m: 350, depth_m: 200, state: routed, note: "They push together and climb the hill (Libellus)." }
+      - { t: "1187-07-04T10:50", at: [35.46024, 32.79901], facing: 250, frontage_m: 250, depth_m: 160, state: formed, note: "'We are not coming because we are dying of thirst and we will not fight' (Libellus)." }
+      - { t: "1187-07-04T12:00", at: [35.46024, 32.79901], facing: 250, frontage_m: 250, depth_m: 160, state: engaged }
+      - { t: "1187-07-04T13:00", at: [35.46024, 32.79901], facing: 250, frontage_m: 250, depth_m: 160, state: destroyed, note: "Attacked on the hilltop, some killed and some taken (Libellus)." }
+      - { t: "1187-07-04T15:00", at: [35.46024, 32.79901], facing: 250, frontage_m: 250, depth_m: 160, state: gone }
+  - id: rearguard
+    side: franks
+    name: "Templars, Hospitallers and Turcopoles"
+    short: "The orders"
+    type: cavalry
+    commander: gerard
+    track:
+      - { t: "1187-07-02T06:00", at: [35.27580, 32.73585], facing: 70, frontage_m: 200, depth_m: 150, state: formed, note: "With the army at the springs of Sepphoris (Libellus)." }
+      - { t: "1187-07-03T05:45", at: [35.27580, 32.73585], facing: 70, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "1187-07-03T06:05", at: [35.28220, 32.73804], facing: 70, frontage_m: 60, depth_m: 500, state: moving, note: "In the rear (Libellus). The Turcopoles are light horsemen, many of them from Eastern Christian families." }
+      - { t: "1187-07-03T08:45", at: [35.32000, 32.75000], facing: 70, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1187-07-03T11:45", at: [35.36200, 32.76400], facing: 65, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1187-07-03T14:15", at: [35.38800, 32.77200], facing: 70, frontage_m: 60, depth_m: 500, state: engaged }
+      - { t: "1187-07-03T15:30", at: [35.39271, 32.77849], facing: 200, frontage_m: 350, depth_m: 80, state: engaged, note: "Attacked again and again, they can hardly keep up (Libellus)." }
+      - { t: "1187-07-03T18:00", at: [35.40179, 32.78210], facing: 250, frontage_m: 300, depth_m: 100, state: formed }
+      - { t: "1187-07-04T06:30", at: [35.40179, 32.78210], facing: 250, frontage_m: 300, depth_m: 100, state: moving }
+      - { t: "1187-07-04T09:00", at: [35.41568, 32.78462], facing: 250, frontage_m: 350, depth_m: 80, state: engaged }
+      - { t: "1187-07-04T10:15", at: [35.41675, 32.78498], facing: 250, frontage_m: 350, depth_m: 80, state: engaged, note: "They call to the king for help, and he has none to send (Libellus). A letter written soon after has them charge first and alone (letter to Archumbald)." }
+      - { t: "1187-07-04T11:45", at: [35.41728, 32.78525], facing: 250, frontage_m: 350, depth_m: 80, state: moving }
+      - { t: "1187-07-04T12:35", at: [35.45722, 32.79596], facing: 230, frontage_m: 350, depth_m: 80, state: engaged }
+      - { t: "1187-07-04T14:50", at: [35.45722, 32.79596], facing: 230, frontage_m: 350, depth_m: 80, state: captured }
+      - { t: "1187-07-04T15:30", at: [35.45722, 32.79596], facing: 230, frontage_m: 350, depth_m: 80, state: gone }
+  - id: balian-knights
+    side: franks
+    name: "Knights of Balian and Reginald"
+    short: "Balian"
+    type: cavalry
+    commander: balian
+    track:
+      - { t: "1187-07-02T06:00", at: [35.27686, 32.73684], facing: 70, frontage_m: 200, depth_m: 150, state: formed, note: "With the army at the springs of Sepphoris (Libellus)." }
+      - { t: "1187-07-03T05:55", at: [35.27686, 32.73684], facing: 70, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "1187-07-03T06:15", at: [35.28220, 32.73804], facing: 70, frontage_m: 50, depth_m: 200, state: moving, note: "Balian of Ibelin and Reginald of Sidon. That they rode with the rear is told in the Old French texts." }
+      - { t: "1187-07-03T08:55", at: [35.32000, 32.75000], facing: 70, frontage_m: 50, depth_m: 200, state: moving }
+      - { t: "1187-07-03T11:55", at: [35.36200, 32.76400], facing: 65, frontage_m: 50, depth_m: 200, state: moving }
+      - { t: "1187-07-03T14:25", at: [35.38800, 32.77200], facing: 70, frontage_m: 50, depth_m: 200, state: engaged }
+      - { t: "1187-07-03T15:40", at: [35.39485, 32.77958], facing: 200, frontage_m: 150, depth_m: 60, state: engaged }
+      - { t: "1187-07-03T18:10", at: [35.40393, 32.78435], facing: 250, frontage_m: 150, depth_m: 60, state: formed }
+      - { t: "1187-07-04T06:30", at: [35.40393, 32.78435], facing: 250, frontage_m: 150, depth_m: 60, state: moving }
+      - { t: "1187-07-04T09:00", at: [35.41515, 32.78679], facing: 300, frontage_m: 150, depth_m: 60, state: engaged }
+      - { t: "1187-07-04T11:50", at: [35.41568, 32.78733], facing: 320, frontage_m: 150, depth_m: 60, state: moving, note: "They break out, riding over their own men in the narrow place (Libellus)." }
+      - { t: "1187-07-04T12:40", at: [35.39500, 32.81200], facing: 320, frontage_m: 60, depth_m: 150, state: routed, note: "The way they took is a guess." }
+      - { t: "1187-07-04T14:00", at: [35.37500, 32.83500], facing: 320, frontage_m: 60, depth_m: 150, state: gone }
+  - id: saladin-centre
+    side: ayyubids
+    name: "Saladin's centre"
+    short: "Saladin"
+    type: cavalry
+    commander: saladin
+    track:
+      - { t: "1187-07-02T06:00", at: [35.52868, 32.78860], facing: 80, frontage_m: 500, depth_m: 100, state: engaged, note: "Outside Tiberias with part of the army. The rest is at Kafr Sabt." }
+      - { t: "1187-07-02T09:00", at: [35.52868, 32.78860], facing: 80, frontage_m: 500, depth_m: 100, state: formed }
+      - { t: "1187-07-03T08:30", at: [35.52868, 32.78860], facing: 250, frontage_m: 300, depth_m: 200, state: moving, note: "When he hears that the Franks are on the march he leaves the siege (Baha al-Din)." }
+      - { t: "1187-07-03T12:30", at: [35.41699, 32.76829], facing: 300, frontage_m: 700, depth_m: 100, state: formed }
+      - { t: "1187-07-03T14:00", at: [35.41699, 32.76829], facing: 300, frontage_m: 700, depth_m: 100, state: moving }
+      - { t: "1187-07-03T15:00", at: [35.39271, 32.77399], facing: 10, frontage_m: 800, depth_m: 100, state: engaged, note: "He attacks the rear of the Franks (al-Muqaddasi)." }
+      - { t: "1187-07-03T18:30", at: [35.42020, 32.77280], facing: 320, frontage_m: 800, depth_m: 150, state: formed, note: "The camp for the night, probably at Lubiya (Kedar). Camels bring water, and arrows are given out." }
+      - { t: "1187-07-04T05:30", at: [35.42020, 32.77280], facing: 320, frontage_m: 800, depth_m: 150, state: moving }
+      - { t: "1187-07-04T07:30", at: [35.43500, 32.78900], facing: 260, frontage_m: 1100, depth_m: 100, state: engaged, note: "Across the road to the lake." }
+      - { t: "1187-07-04T11:30", at: [35.43900, 32.79000], facing: 260, frontage_m: 1100, depth_m: 100, state: moving }
+      - { t: "1187-07-04T12:40", at: [35.44888, 32.79533], facing: 70, frontage_m: 900, depth_m: 100, state: engaged, note: "Below the hill, on the side where one can ride down from it." }
+      - { t: "1187-07-04T13:25", at: [35.44974, 32.79551], facing: 70, frontage_m: 900, depth_m: 100, state: engaged }
+      - { t: "1187-07-04T14:50", at: [35.45476, 32.79659], facing: 70, frontage_m: 900, depth_m: 100, state: formed }
+      - { t: "1187-07-04T18:00", at: [35.44888, 32.79533], facing: 70, frontage_m: 500, depth_m: 200, state: formed }
+      - { t: "1187-07-05T08:00", at: [35.44888, 32.79533], facing: 70, frontage_m: 500, depth_m: 200, state: moving }
+      - { t: "1187-07-05T12:00", at: [35.52868, 32.78860], facing: 80, frontage_m: 500, depth_m: 200, state: formed }
+      - { t: "1187-07-06T12:00", at: [35.52868, 32.78860], facing: 80, frontage_m: 500, depth_m: 200, state: formed }
+  - id: taqi-wing
+    side: ayyubids
+    name: "Right wing under Taqi al-Din"
+    short: "Taqi al-Din"
+    type: cavalry
+    commander: taqi
+    track:
+      - { t: "1187-07-02T06:00", at: [35.45000, 32.74700], facing: 300, frontage_m: 500, depth_m: 150, state: formed, note: "In the main camp at Kafr Sabt." }
+      - { t: "1187-07-03T11:30", at: [35.45000, 32.74700], facing: 300, frontage_m: 500, depth_m: 150, state: moving }
+      - { t: "1187-07-03T13:30", at: [35.41500, 32.79700], facing: 280, frontage_m: 400, depth_m: 150, state: moving }
+      - { t: "1187-07-03T15:00", at: [35.38300, 32.78500], facing: 200, frontage_m: 700, depth_m: 100, state: engaged, note: "The two wings go round the Franks and cut them off from the water behind (Saladin's letter, in Kedar)." }
+      - { t: "1187-07-03T19:00", at: [35.40339, 32.79472], facing: 180, frontage_m: 900, depth_m: 100, state: formed }
+      - { t: "1187-07-04T05:30", at: [35.40339, 32.79472], facing: 180, frontage_m: 900, depth_m: 100, state: moving }
+      - { t: "1187-07-04T07:30", at: [35.42900, 32.80100], facing: 220, frontage_m: 900, depth_m: 100, state: engaged }
+      - { t: "1187-07-04T11:15", at: [35.43000, 32.80300], facing: 220, frontage_m: 900, depth_m: 60, state: moving, note: "He sees that these men charge like men who have nothing to lose, and lets them through (Ibn al-Athir)." }
+      - { t: "1187-07-04T11:40", at: [35.43100, 32.80200], facing: 180, frontage_m: 900, depth_m: 100, state: formed }
+      - { t: "1187-07-04T12:40", at: [35.45693, 32.80379], facing: 170, frontage_m: 700, depth_m: 80, state: engaged }
+      - { t: "1187-07-04T14:50", at: [35.45832, 32.80090], facing: 170, frontage_m: 700, depth_m: 80, state: formed }
+      - { t: "1187-07-05T08:00", at: [35.45693, 32.80379], facing: 170, frontage_m: 700, depth_m: 80, state: formed }
+      - { t: "1187-07-06T12:00", at: [35.45693, 32.80379], facing: 170, frontage_m: 700, depth_m: 80, state: formed }
+  - id: gokbori-wing
+    side: ayyubids
+    name: "Left wing under Gökböri"
+    short: "Gökböri"
+    type: cavalry
+    commander: gokbori
+    track:
+      - { t: "1187-07-02T06:00", at: [35.44466, 32.74249], facing: 300, frontage_m: 500, depth_m: 150, state: formed, note: "In the main camp at Kafr Sabt." }
+      - { t: "1187-07-03T11:30", at: [35.44466, 32.74249], facing: 300, frontage_m: 500, depth_m: 150, state: moving }
+      - { t: "1187-07-03T14:45", at: [35.37000, 32.76000], facing: 30, frontage_m: 700, depth_m: 100, state: engaged, note: "The two wings go round the Franks and cut them off from the water behind (Saladin's letter, in Kedar)." }
+      - { t: "1187-07-03T19:00", at: [35.39057, 32.77849], facing: 70, frontage_m: 900, depth_m: 100, state: formed }
+      - { t: "1187-07-04T06:30", at: [35.39057, 32.77849], facing: 70, frontage_m: 900, depth_m: 100, state: moving }
+      - { t: "1187-07-04T09:00", at: [35.41194, 32.77714], facing: 20, frontage_m: 900, depth_m: 100, state: engaged }
+      - { t: "1187-07-04T11:50", at: [35.41408, 32.77894], facing: 20, frontage_m: 900, depth_m: 100, state: moving }
+      - { t: "1187-07-04T12:45", at: [35.46088, 32.79261], facing: 350, frontage_m: 700, depth_m: 80, state: engaged }
+      - { t: "1187-07-04T14:50", at: [35.46024, 32.79550], facing: 350, frontage_m: 700, depth_m: 80, state: formed }
+      - { t: "1187-07-05T08:00", at: [35.46088, 32.79261], facing: 350, frontage_m: 700, depth_m: 80, state: formed }
+      - { t: "1187-07-06T12:00", at: [35.46088, 32.79261], facing: 350, frontage_m: 700, depth_m: 80, state: formed }
+  - id: volunteers
+    side: ayyubids
+    name: "Volunteers"
+    short: "Volunteers"
+    type: infantry
+    track:
+      - { t: "1187-07-02T06:00", at: [35.45534, 32.74159], facing: 300, frontage_m: 300, depth_m: 150, state: formed, note: "Townsmen, scholars and holy men who came without pay for the war against the Franks. Ibn al-Athir does not count them." }
+      - { t: "1187-07-03T12:00", at: [35.45534, 32.74159], facing: 300, frontage_m: 300, depth_m: 150, state: moving }
+      - { t: "1187-07-03T18:00", at: [35.42661, 32.77550], facing: 300, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "1187-07-04T06:00", at: [35.42661, 32.77550], facing: 300, frontage_m: 300, depth_m: 150, state: moving }
+      - { t: "1187-07-04T08:30", at: [35.43118, 32.78390], facing: 280, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "1187-07-04T09:30", at: [35.43011, 32.78408], facing: 280, frontage_m: 500, depth_m: 60, state: engaged, note: "One of them drops fire in the dry grass. The wind carries it to the Franks (Ibn al-Athir, Imad al-Din)." }
+      - { t: "1187-07-04T12:00", at: [35.43011, 32.78408], facing: 280, frontage_m: 500, depth_m: 60, state: moving }
+      - { t: "1187-07-04T13:30", at: [35.44674, 32.79289], facing: 60, frontage_m: 500, depth_m: 60, state: formed }
+      - { t: "1187-07-06T08:00", at: [35.44674, 32.79289], facing: 60, frontage_m: 500, depth_m: 60, state: formed }
+      - { t: "1187-07-06T12:00", at: [35.44674, 32.79289], facing: 60, frontage_m: 500, depth_m: 60, state: formed }
+  - id: besiegers
+    side: ayyubids
+    name: "Men before the citadel of Tiberias"
+    short: "Besiegers"
+    type: engineers
+    track:
+      - { t: "1187-07-02T06:00", at: [35.53456, 32.79040], facing: 80, frontage_m: 300, depth_m: 60, state: engaged, note: "They bring down a tower or a stretch of wall and are in the town within an hour (Baha al-Din)." }
+      - { t: "1187-07-02T08:00", at: [35.53670, 32.78950], facing: 80, frontage_m: 300, depth_m: 60, state: engaged }
+      - { t: "1187-07-02T18:00", at: [35.53670, 32.78950], facing: 80, frontage_m: 300, depth_m: 60, state: formed }
+      - { t: "1187-07-05T15:00", at: [35.53670, 32.78950], facing: 80, frontage_m: 300, depth_m: 60, state: formed }
+      - { t: "1187-07-06T12:00", at: [35.53670, 32.78950], facing: 80, frontage_m: 300, depth_m: 60, state: formed }
+  - id: tiberias-citadel
+    side: townspeople
+    name: "People of Tiberias who reach the citadel"
+    short: "In the citadel"
+    type: crowd
+    track:
+      - { t: "1187-07-02T06:00", at: [35.53830, 32.78950], facing: 0, frontage_m: 80, depth_m: 60, state: formed }
+      - { t: "1187-07-02T07:00", at: [35.53830, 32.78950], facing: 0, frontage_m: 80, depth_m: 60, state: routed, note: "They flee from the ramparts into the castle (Libellus)." }
+      - { t: "1187-07-02T07:30", at: [35.53830, 32.79250], facing: 0, frontage_m: 60, depth_m: 50, state: formed }
+      - { t: "1187-07-05T15:30", at: [35.53830, 32.79250], facing: 0, frontage_m: 60, depth_m: 50, state: formed }
+      - { t: "1187-07-05T16:00", at: [35.53830, 32.79250], facing: 0, frontage_m: 60, depth_m: 50, state: moving, note: "They leave with the countess (Ibn al-Athir)." }
+      - { t: "1187-07-06T12:00", at: [35.51500, 32.85000], facing: 0, frontage_m: 60, depth_m: 50, state: gone }
+    later: "They left with the countess for Tripoli, under a promise of safety, with their goods (Ibn al-Athir; Imad al-Din)."
+  - id: tiberias-captives
+    side: townspeople
+    name: "People of Tiberias who are taken prisoner"
+    short: "Taken in the town"
+    type: crowd
+    track:
+      - { t: "1187-07-02T06:00", at: [35.53830, 32.78770], facing: 0, frontage_m: 80, depth_m: 60, state: formed }
+      - { t: "1187-07-02T08:00", at: [35.53702, 32.78725], facing: 0, frontage_m: 80, depth_m: 60, state: captured, note: "Those still in the burning town are taken prisoner (Baha al-Din)." }
+      - { t: "1187-07-03T08:00", at: [35.53296, 32.78499], facing: 0, frontage_m: 80, depth_m: 60, state: captured }
+      - { t: "1187-07-06T12:00", at: [35.53296, 32.78499], facing: 0, frontage_m: 80, depth_m: 60, state: captured }
+    later: "No source says what became of them. Captives of this war were sold as slaves, most of them in Damascus."
+  - id: prisoners
+    side: franks
+    name: "Prisoners"
+    short: "Prisoners"
+    type: crowd
+    track:
+      - { t: "1187-07-04T15:00", at: [35.45850, 32.79650], facing: 90, frontage_m: 300, depth_m: 100, state: captured, note: "Imad al-Din sees thirty or forty tied to one rope, and one man guarding a hundred or two hundred." }
+      - { t: "1187-07-05T08:00", at: [35.45850, 32.79650], facing: 90, frontage_m: 300, depth_m: 100, state: captured }
+      - { t: "1187-07-05T13:00", at: [35.52655, 32.78499], facing: 90, frontage_m: 300, depth_m: 100, state: captured }
+      - { t: "1187-07-06T12:00", at: [35.52655, 32.78499], facing: 90, frontage_m: 300, depth_m: 100, state: captured }
+    later: "So many came to the market of Damascus that the price fell to three dinars a head. One man, his wife and their five children were sold together for eighty (letter in Abu Shama). A holy man is said to have given one for a pair of sandals, so that people would tell of it (Abu Shama)."
+people:
+  - id: saladin
+    name: "Saladin"
+    role: "Sultan of Egypt and Syria. He has sworn to take revenge on Raynald, who attacked a caravan during a truce."
+    side: ayyubids
+    commander: saladin
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: saladin-centre }
+      - { t: "1187-07-04T15:30", with: saladin-centre }
+      - { t: "1187-07-04T16:30", at: [35.44835, 32.79506] }
+      - { t: "1187-07-05T08:00", at: [35.44835, 32.79506] }
+      - { t: "1187-07-05T12:00", with: saladin-centre }
+    events:
+      - { t: "1187-07-04T14:50", kind: action, text: "As the king's tent falls he gets off his horse, thanks God and weeps for joy (Ibn al-Athir, from Saladin's son)." }
+      - { t: "1187-07-04T17:15", kind: action, text: "He strikes Raynald with his sword, and others kill him. To the king he says: 'It is not the wont of kings to kill kings' (Baha al-Din)." }
+      - { t: "1187-07-06T09:00", kind: command, text: "He has the captured Templars and Hospitallers beheaded (Imad al-Din; Ibn al-Athir)." }
+    later: "Three months later he took Jerusalem."
+  - id: afdal
+    name: "Al-Afdal"
+    role: "Saladin's son, and in his first battle. He told Ibn al-Athir how it ended."
+    side: ayyubids
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: saladin-centre }
+      - { t: "1187-07-06T12:00", with: saladin-centre }
+    events:
+      - { t: "1187-07-04T14:25", kind: action, text: "'We have beaten them!' he shouts. 'Be quiet,' says his father. 'We have not beaten them until that tent falls' (Ibn al-Athir)." }
+  - id: taqi
+    name: "Taqi al-Din"
+    role: "Saladin's nephew, leader of the right wing (al-Muqaddasi)."
+    side: ayyubids
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: taqi-wing }
+      - { t: "1187-07-06T12:00", with: taqi-wing }
+  - id: gokbori
+    name: "Muzaffar al-Din Gökböri"
+    role: "Leader of the left wing (al-Muqaddasi)."
+    side: ayyubids
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: gokbori-wing }
+      - { t: "1187-07-06T12:00", with: gokbori-wing }
+  - id: imad
+    name: "Imad al-Din"
+    role: "Saladin's secretary, who was there and wrote about it in ornate prose."
+    side: ayyubids
+    track:
+      - { t: "1187-07-02T06:00", with: saladin-centre }
+      - { t: "1187-07-06T12:00", with: saladin-centre }
+    events:
+      - { t: "1187-07-06T09:00", kind: action, text: "He watches the killing of the knights and describes Saladin smiling at it." }
+  - id: guy
+    name: "Guy of Lusignan"
+    role: "King of Jerusalem for less than a year, through his wife Sibylla."
+    side: franks
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: king-knights }
+      - { t: "1187-07-04T14:50", with: king-knights }
+      - { t: "1187-07-04T16:30", at: [35.44856, 32.79524] }
+      - { t: "1187-07-05T08:00", at: [35.44856, 32.79524] }
+      - { t: "1187-07-05T13:00", with: prisoners }
+    events:
+      - { t: "1187-07-04T14:50", kind: captured, text: "Taken by a Kurd named Dirbas (al-Muqaddasi)." }
+    later: "He was held in Damascus and set free in 1188."
+  - id: raymond
+    name: "Raymond of Tripoli"
+    role: "Count of Tripoli, and through his wife lord of Tiberias. He was at odds with the king, and had made a truce of his own with Saladin until this spring."
+    side: franks
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: raymond-knights }
+      - { t: "1187-07-04T12:30", with: raymond-knights }
+    events:
+      - { t: "1187-07-02T19:30", kind: action, text: "'Tiberias is my city and my wife is there,' he says, and still he advises against marching (Libellus)." }
+      - { t: "1187-07-04T12:30", kind: leaves, text: "He rides for Tyre (Old French continuation)." }
+    later: "He died in Tripoli before the year was out, of pleurisy in Baha al-Din, of anger and grief in Ibn al-Athir. The Old French writers blamed the defeat on him, and the author of the Libellus on the king."
+  - id: raynald
+    name: "Raynald of Châtillon"
+    role: "Lord of Kerak and Montreal, beyond the Jordan. He attacked a Muslim caravan during the truce (Baha al-Din)."
+    side: franks
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: king-knights }
+      - { t: "1187-07-04T14:50", with: king-knights }
+      - { t: "1187-07-04T16:30", at: [35.44851, 32.79519] }
+    events:
+      - { t: "1187-07-02T19:45", kind: action, text: "He tells Raymond that he only wants to frighten them, and that much wood does the fire no harm (Ibn al-Athir)." }
+      - { t: "1187-07-04T14:50", kind: captured, text: "Taken by a squire of the emir Ibrahim al-Mihrani (al-Muqaddasi)." }
+      - { t: "1187-07-04T17:15", kind: killed, text: "Saladin offers him Islam and he refuses. Saladin strikes him, and others finish it (Baha al-Din). The Libellus has him killed on the following day." }
+  - id: gerard
+    name: "Gerard of Ridefort"
+    role: "Master of the Templars. In May he lost nearly all of a hundred and more knights in a hopeless charge."
+    side: franks
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: rearguard }
+      - { t: "1187-07-04T14:50", with: rearguard }
+      - { t: "1187-07-04T16:30", at: [35.44888, 32.79470] }
+      - { t: "1187-07-05T08:00", at: [35.44888, 32.79470] }
+      - { t: "1187-07-05T13:00", with: prisoners }
+    events:
+      - { t: "1187-07-04T09:45", kind: action, text: "The king asks him and Raynald what to do. They say that he must fight (Old French continuation)." }
+      - { t: "1187-07-04T14:50", kind: captured, text: "Taken alive (Libellus)." }
+    later: "Unlike the other Templars he was spared (Wikipedia)."
+  - id: balian
+    name: "Balian of Ibelin"
+    role: "Lord of Nablus."
+    side: franks
+    mounted: true
+    track:
+      - { t: "1187-07-02T06:00", with: balian-knights }
+      - { t: "1187-07-04T12:40", with: balian-knights }
+    events:
+      - { t: "1187-07-04T12:40", kind: leaves, text: "He gets away with Reginald of Sidon (Libellus)." }
+    later: "In September he led the defence of Jerusalem and bargained with Saladin for the lives of its people."
+  - id: bishop-acre
+    name: "Bishop of Acre"
+    role: "He carries the relic of the Cross. The patriarch of Jerusalem, who should have, stayed at home (Libellus)."
+    side: franks
+    track:
+      - { t: "1187-07-02T06:00", with: king-knights }
+      - { t: "1187-07-04T12:00", with: king-knights }
+    events:
+      - { t: "1187-07-04T11:50", kind: killed, text: "Mortally wounded, he hands the Cross to the bishop of Lydda (Libellus)." }
+  - id: eschiva
+    name: "Eschiva"
+    role: "Countess of Tripoli and lady of Tiberias in her own right. Her husband Raymond and her four sons are with the army."
+    side: townspeople
+    track:
+      - { t: "1187-07-02T06:00", at: [35.53830, 32.79250] }
+      - { t: "1187-07-05T15:30", at: [35.53830, 32.79250] }
+      - { t: "1187-07-05T16:00", with: tiberias-citadel }
+    events:
+      - { t: "1187-07-02T07:30", kind: action, text: "She sends word to the king and her husband: 'Send help at once or we shall be taken and made captive' (Libellus, where the men of Galilee write with her)." }
+      - { t: "1187-07-05T15:30", kind: action, text: "She gives up the citadel, and Saladin promises safety for her, her children, her servants and their goods (Ibn al-Athir)." }
+      - { t: "1187-07-06T12:00", kind: leaves, text: "She travels to Tripoli with her people." }
+places:
+  - { name: "Springs of Sepphoris", at: [35.27300, 32.73250], text: "They gave 86,000 to 108,000 litres an hour when they were measured in 1949 and 1950 (Kedar)." }
+  - { name: "Spring of Turan", at: [35.36110, 32.78750], text: "It gave 180 litres an hour in July 1989 (Kedar)." }
+  - { name: "Springs of Hattin", at: [35.45190, 32.80540], text: "They gave 17,000 to 34,000 litres an hour in 1949 and 1950 (Kedar)." }
+moments:
+  - t: "1187-07-02T06:00"
+    title: "Saladin takes Tiberias"
+    body:
+      - "For almost ninety years Christians from western Europe have ruled Jerusalem and the coast. The Muslims call them all Franks. Saladin, sultan of Egypt and Syria, has brought the Muslim lands round them under one rule. This spring the truce between them has ended, after a Frankish lord, Raynald of Châtillon, attacked a caravan."
+      - "On Thursday Saladin attacks Tiberias on the Sea of Galilee. The town is taken within an hour. There is 'slaughter, burning, and sacking', and those who are left are taken prisoner (Baha al-Din). Others flee into the citadel, where Countess Eschiva holds out. She sends to the king for help (Libellus)."
+    doubt: "Ibn al-Athir has the town fall in the night that follows. He says that Saladin wanted only to draw the Franks away from where they were, so that he could fight them."
+    view: { center: [35.53830, 32.78950], size_km: [5, 3.4] }
+  - t: "1187-07-02T19:30"
+    title: "The council at the springs"
+    body:
+      - "The Frankish army lies 25 km to the west, at the great springs of Sepphoris. In the evening King Guy asks his lords what to do, and most want to march. Raymond of Tripoli does not. The town is his, and the countess in it is his wife. Yet he says: stay here. In this heat an army cannot live half a day without plenty of water (Libellus)."
+      - "In the Muslim historian Ibn al-Athir Raymond advises the same, for other reasons: Saladin's soldiers will want to go home soon. Raynald answers that Raymond favours the Muslims, and that much wood does the fire no harm. In the Libellus the lords mock Raymond as a wolf in disguise, and the young king follows bad advice. At dawn the army is to march."
+    facts: [["Franks", "1,200 knights and 18,000 foot (Libellus)"], ["Muslims", "12,000 paid horsemen, and volunteers (Ibn al-Athir)"]]
+    doubt: "Other writers of the time have far higher numbers, up to 80,000 Muslim horsemen in a Frankish letter. Modern estimates are 18,000 to 20,000 Franks and 20,000 to 40,000 on Saladin's side. Nobody who wrote about the council had sat in it."
+    view: { center: [35.27900, 32.73450], size_km: [5, 3.4] }
+  - t: "1187-07-03T05:00"
+    title: "The march begins"
+    body:
+      - "On Friday the army sets out for Tiberias. Raymond leads, since the way goes through his land. The king follows with the relic that the Franks believe to be the cross on which Jesus died, and the Templars and Hospitallers are last (Libellus). The foot soldiers walk outside, to keep the Muslim archers away from the horses."
+      - "It is high summer. The grass is dry, and there is hardly any water on the way."
+    doubt: "The hour and the first part of the way are not told."
+    view: { center: [35.40500, 32.77500], size_km: [30, 19] }
+  - t: "1187-07-03T12:00"
+    title: "Past the water"
+    body:
+      - "At noon the Franks are near the spring of Turan. In a letter Saladin writes that they reached water and then left it, and that this was their mistake."
+      - "It may not have been much of a choice. When the spring was measured in July 1989 it gave 180 litres an hour, a trickle for an army of thousands with its horses (Kedar). The big springs were now behind them, and the next were at the village of Hattin."
+    view: { center: [35.38500, 32.77800], size_km: [12, 8] }
+  - t: "1187-07-03T14:45"
+    title: "Surrounded"
+    body:
+      - "Saladin's two wings, under his nephew Taqi al-Din and under Gökböri, ride round the Franks and take the water behind them. His own men attack the Templars in the rear (al-Muqaddasi; Saladin's letter)."
+      - "Raymond, in front, sends word that they must push through to the lake today. The king says yes. Then he has the tents pitched where they are. 'Alas, Lord God, the battle is over!' Raymond cries in the Libellus. The Old French writers tell the opposite: stopping was Raymond's advice, and bad advice."
+  - t: "1187-07-03T20:00"
+    title: "A night without water"
+    body:
+      - "The Franks camp at a village called Marescalcia, today's ruin of Maskana. Its pool and cisterns, if they held anything, are soon empty. All night arrows fall and men call for water. 'There flowed more blood than water', says the Libellus."
+      - "The Muslims have water, brought up on camels. They had feared the Franks until now, writes Ibn al-Athir, and in this night they begin to hope. They encourage one another, and until morning they call out 'God is great'. Saladin has arrows given out."
+    view: { center: [35.41200, 32.78000], size_km: [6, 4] }
+  - t: "1187-07-04T06:30"
+    title: "Towards the lake"
+    body:
+      - "On Saturday morning the Franks form up and go on. Muslim writers say that they made for the lake. Saladin lets the sun climb before he attacks in earnest, says one Old French text."
+    doubt: "From here on nobody can say for certain what came first. The historian Benjamin Kedar, who compared all the accounts, thinks that the order cannot be found. The map shows one that is possible."
+    view: { center: [35.43600, 32.79100], size_km: [9.5, 6.2] }
+  - t: "1187-07-04T09:30"
+    title: "Fire in the grass"
+    body:
+      - "One of the volunteers in Saladin's army sets the dry grass alight. The wind blows from there to the Franks, and drives heat and smoke into their faces, on top of the thirst and the summer sun (Ibn al-Athir; Imad al-Din)."
+      - "In the Libellus the fire burns in the night before. In one Old French text Saladin orders it in the morning, and has water poured out on the ground where the thirsty can see it."
+  - t: "1187-07-04T10:15"
+    title: "The foot soldiers climb the hill"
+    body:
+      - "The foot soldiers leave the ranks and crowd up a steep hill with two tops, the Horns of Hattin. The king and the bishops send to them to come back and protect the Cross. 'We are not coming because we are dying of thirst and we will not fight', they answer (Libellus)."
+      - "Without them the horses are open to every arrow."
+  - t: "1187-07-04T11:15"
+    title: "Raymond rides out"
+    body:
+      - "Raymond charges the Muslims in front of him. Taqi al-Din sees that these men are desperate, and has his own ranks open. They ride through, and cannot come back (Ibn al-Athir)."
+      - "Was it an order, an escape or a betrayal? Ibn al-Athir says that Raymond saw that all was lost. The Old French texts say that the king had told him to charge. In the Libellus he and Balian of Ibelin ride over their own men to save themselves."
+  - t: "1187-07-04T12:40"
+    title: "The Cross is taken"
+    body:
+      - "The king and the knights who are left fight their way up to the Horns. The bishop of Acre, who carried the relic, is dead, and it is with the bishop of Lydda. Then the Muslims take it."
+      - "Imad al-Din, a Muslim, writes that this hit the Franks harder than the capture of their king. The Libellus breaks off its story to mourn over it."
+    view: { center: [35.45476, 32.79740], size_km: [3.2, 2.2] }
+  - t: "1187-07-04T13:20"
+    title: "The king's tent"
+    body:
+      - "Saladin's son al-Afdal stood beside his father and later told Ibn al-Athir about it. The Franks charge down the hill and drive the Muslims back to where Saladin is. He grows pale and pulls at his beard. His men push them up again, and they charge once more."
+      - "'We have beaten them!' al-Afdal shouts. 'Be quiet,' says his father. 'We have not beaten them until that tent falls.' As he speaks, the king's tent falls. The knights are sitting on the ground, too tired to go on (Ibn al-Athir)."
+  - t: "1187-07-04T17:00"
+    title: "In Saladin's tent"
+    body:
+      - "Saladin has the king and Raynald brought to him. He gives the king a drink cooled with ice, and the king passes it to Raynald. Saladin says that it was not he who gave that man to drink. By custom, a prisoner who has had food or drink from his captor is safe."
+      - "He reminds Raynald of the caravan and offers him Islam. Raynald refuses. Saladin strikes him with his sword, and others kill him; in Ibn al-Athir Saladin cuts off his head himself. The king trembles, but Saladin tells him that kings do not kill kings (Baha al-Din; Ibn al-Athir). Frankish texts have the same scene, with prouder words from Raynald."
+    view: { center: [35.44888, 32.79533], size_km: [2.2, 1.5] }
+  - t: "1187-07-05T15:00"
+    title: "Tiberias opens its gate"
+    body:
+      - "On Sunday Countess Eschiva gives up the citadel. Saladin lets her go to Tripoli with her children, her servants, the people who were with her and their goods (Ibn al-Athir; Imad al-Din). Imad al-Din adds that the sultan was mild with the country people round the lake."
+      - "For those who were caught in the town on Thursday nobody asks for terms."
+    view: { center: [35.53830, 32.78950], size_km: [5, 3.4] }
+  - t: "1187-07-06T09:00"
+    title: "The knights of the orders"
+    body:
+      - "On Monday Saladin buys the captured Templars and Hospitallers from the soldiers who hold them, for 50 dinars each, about two hundred men. He sees them as the Franks' most dangerous fighters. Scholars and holy men who came with the army ask to do the killing. Some of them do it badly and have to be replaced. Imad al-Din, who watched and approved, writes that the sultan sat there smiling."
+      - "He also reports that some of the prisoners in Damascus were given a choice, and that only those who refused Islam were killed. The king and the great lords are taken to the citadel of Damascus, and treated well."
+    doubt: "Where it was done is not told."
+    view: { center: [35.48000, 32.79500], size_km: [12, 8] }
+  - t: "1187-07-06T11:00"
+    title: "What became of the others"
+    body:
+      - "Thousands of foot soldiers are led off with ropes round them, thirty or forty to one rope. In the Hauran, one man saw a single soldier leading more than thirty (Baha al-Din). In Damascus there are so many that a prisoner costs three dinars, and a family of seven is sold together for eighty (letter in Abu Shama)."
+      - "The kingdom has sent every man it could to this battle, and its towns now have few defenders. Acre opens its gates within days, and more than 4,000 Muslim captives there are set free (Baha al-Din). Its Frankish people may stay or go, and they go, with what they can carry (Ibn al-Athir). Jaffa is taken with a crowd of men and women who had no money for a ship, and many are killed there (Libellus). Jerusalem falls on 2 October. There Saladin lets the people buy their freedom, and thousands who cannot pay become slaves."
+      - "The news brings kings from the west on a new crusade. For the Muslims of the country it is the end of ninety years of foreign rule. Ibn al-Athir crosses the field a year later and finds it covered with bones."
+notes:
+  - "Arab accounts used here: Ibn al-Athir, who was in Mosul and had it from Saladin's son al-Afdal and others; Saladin's secretary Imad al-Din and the jurist al-Muqaddasi, who were both there, as Abu Shama copied them; and Baha al-Din, who entered Saladin's service in the following year. We read them in English and French translations of the 19th century."
+  - "Frankish accounts: the Libellus de expugnatione Terrae Sanctae, a Latin text whose author was in the country and writes with sympathy for Raymond; the Old French continuations of William of Tyre, written down later and hostile to him; and letters of 1187."
+  - "The places follow Benjamin Kedar's study of 1992: the way past Turan, the camp at Maskana, Saladin's at Lubiya, his line on the height between Nimrin and Lubiya, and the charges west out of the hollow between the Horns. The exact places of the troops, their widths and the hours are our guess. The sources give little more than morning, noon and prayer times."
+  - "Kedar warns that the foot soldiers and the king must have crossed Saladin's line to reach the Horns, and that no source says how. The map does not solve this either."
+  - "Dates are in the Julian calendar. The battle was on Saturday 4 July 1187, or 25 Rabi II 583."
+sources:
+  - { title: "The Capture of the Holy Land by Saladin (Libellus de expugnatione Terrae Sanctae), trans. G. A. Loud, University of Leeds" }
+  - { title: "B. Z. Kedar, The Battle of Hattin Revisited (1992), on De Re Militari", url: "https://deremilitari.org/2025/01/the-battle-of-hattin-revisited/" }
+  - { title: "Four accounts of the Battle of Hattin, trans. P. Edbury, on De Re Militari" }
+  - { title: "Ibn al-Athir, extracts of the Kamil, in Recueil des historiens des croisades, Historiens orientaux I, pp. 679-690", url: "https://archive.org/details/recueildeshistor01acad" }
+  - { title: "Abu Shama, The Two Gardens, with Imad al-Din and al-Muqaddasi, in Recueil des historiens des croisades, Historiens orientaux IV, pp. 264-289", url: "https://archive.org/details/recueildeshistor04acad_0" }
+  - { title: "Baha al-Din, The Life of Saladin, trans. C. W. Wilson and C. R. Conder (1897), pp. 110-116", url: "https://archive.org/details/lifesaladin00condgoog" }
+  - { title: "Wikipedia, Battle of Hattin", url: "https://en.wikipedia.org/wiki/Battle_of_Hattin" }

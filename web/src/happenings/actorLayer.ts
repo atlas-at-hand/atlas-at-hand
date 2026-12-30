@@ -5,7 +5,8 @@ import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { t } from '../i18n';
 import { INKS } from '../wars/looks';
-import { goesFar, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
+import { drawFire, drawFloats } from './fireAndFloats';
+import { goesFar, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 
 type Spot = { x: number; y: number };
@@ -32,7 +33,7 @@ interface PlacedPerson {
 }
 
 /** The least size of a block in pixels, across and along. */
-const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14] } as const;
+const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], fire: [12, 12], floats: [20, 4] } as const;
 const FIGURES = { most: 70, metres: 1.75, least: 9 };
 /** A person's own figure is a little larger, to stand out in a crowd. */
 const PERSON = 1.4;
@@ -162,10 +163,10 @@ export class ActorLayer {
     // Close up between houses, a way through the whole country would hide the one just walked.
     const near = happening.streets === true && metresPerPixel(view) < NEAR;
     const far = new Set(near ? [] : happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter(({ track }) => goesFar(track)) : []);
-    for (const block of this.blocks) if (!far.has(block.unit)) this.trail(block, spotOf);
+    for (const block of this.blocks) if (!far.has(block.unit) && !lies(block.unit)) this.trail(block, spotOf);
     this.voyage(far, spotOf, metresPerPixel(view));
-    // Those further back first.
-    for (const block of [...this.blocks].sort((a, b) => a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
+    // What lies on the ground first, and then those further back.
+    for (const block of [...this.blocks].sort((a, b) => Number(lies(b.unit)) - Number(lies(a.unit)) || a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
     this.placePeople(spotOf, inside, { width, height });
     this.steps(spotOf);
     // All pins lie over all figures, and whoever the story names first on top.
@@ -304,6 +305,12 @@ export class ActorLayer {
     if (unit.looks === 'crowd') return this.crowd(block, perPixel);
     const { context } = this;
     const [paper, dark] = this.dark ? ['#0f151c', '#e6eaee'] : ['#fdfdfb', '#1c232b'];
+    if (unit.looks === 'fire') drawFire(context, block, state !== 'destroyed', perPixel);
+    if (unit.looks === 'floats') drawFloats(context, block, state !== 'destroyed', perPixel, ink, paper);
+    if (lies(unit)) {
+      if (unit.id === this.chosen) this.ring(spot, Math.hypot(right.x, right.y) * half[0] + 7);
+      return;
+    }
     context.save();
     // From here on x runs to the unit's right and y to its back, in units of half its size.
     context.transform(right.x * half[0], right.y * half[0], -ahead.x * half[1], -ahead.y * half[1], spot.x, spot.y);
