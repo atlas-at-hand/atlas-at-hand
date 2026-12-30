@@ -1679,3 +1679,14 @@ follow the plan of Augusta Treverorum by Haselburg-müller on Wikimedia Commons
 `content/trier/dated.yaml` come from the lists of cultural monuments of the
 German Wikipedia (CC BY-SA 4.0), and that file is under the same licence. The
 other texts, landmarks and outlines in `content/trier/` are the atlas's own.
+
+The houses, streets, streams, fields and trees of Olympia (`olympia/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The places of the
+ancient buildings are those that OpenStreetMap's mappers drew. The years of many
+of today's houses come from GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/olympia/` are the atlas's own, under
+CC BY-SA 4.0.

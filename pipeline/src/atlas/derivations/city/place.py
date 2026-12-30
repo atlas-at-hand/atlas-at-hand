@@ -653,6 +653,10 @@ AMARNA = City("amarna", 27.6840, 30.8800, first=-1999, base=50.0, fine=(1900.0, 
 # corner of Luxembourg on the rest. The river lies some 125 m up and the hills beside it reach 400 m. The story begins with the farms of the Treveri.
 TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
 
+# The Altis, so that the sanctuary, the hippodrome, the hill of Kronos and today's village lie on the finer ground, and the valley of the
+# Alpheios with Pisa, Miraka, Krestena and Skillous on the rest. The valley floor lies 25 to 40 m up and the hills reach 800 m.
+OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
