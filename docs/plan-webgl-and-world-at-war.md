@@ -1601,7 +1601,7 @@ From the wide Wusong and its creeks in 950 to today in 31 stages: the pagoda of 
 - **Known flaws:** the ground is today's, and Copernicus's roofs leave it a few metres uneven. The banks of the Huangpu are today's from 1403 on. The narrow creeks are drawn up to twice as wide as they were, and hundreds of small ones are missing. Pagodas, halls and churches are plain solids, the roof of the opera house is flat, and the Concert Hall stands on its place of today from the start. The edges of some quarters show as straight lines from far above before 1990.
 - **Shared code:** a new house style, `shikumen`, and five new shapes of landmarks stand at the end of their lists. `outlines` in `beijing/modern.py` can be given the distances beyond which small houses are left out, and Seoul's waters know a `line` with one `width` for narrow creeks, since a `channel` is smoothed over 600 metres. No other city's files change.
 - **Speed** on a Linux computer with a graphics card while the map turns over the middle, with other work running: 60 frames a second at a phone's size (2.5 ms and 3.9 million triangles in 1930, 2.2 ms and 2.3 million today) and on a large sharp screen today (3.1 ms, 3.4 million). It has not been measured on an M1 or a real phone.
-- **Size:** 17 MB on disk for all dates. Deriving took between 5 and 9 minutes with many other cities and tests running beside it.
+- **Size:** 17 MB on disk for all dates. Deriving took between 4 and 9 minutes with many other cities and tests running beside it.
 
 ## Not decided here
 
