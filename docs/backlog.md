@@ -26,8 +26,6 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Borders and years that stories found wrong.** Serbia's border of 1914 lies too far north at Belgrade, so Semlin shows as Serbian. Cyprus in the 13th century is drawn as Nicaean and then Byzantine, but it was the Lusignan kingdom. Ireland shows as the United Kingdom until December 1922. Tokyo's fire of 1923 leaves out western Kanda, and the empty depot ground in Honjo has buildings in 1922. Ring roads of today show round Ahmedabad in 1930. The war gives 21 April 1526 for Panipat, but the battle's own story reckons 20 April from the weekday and the moon. Dengzhou and Xinyang show in Qi's colour when Yue Fei takes them in 1134, because the pieces of the map are coarse there. *Suggested place.*
 - [ ] **More commanders of battles that are told:** McClellan, de Grasse, and those of the sieges of Jerusalem. *Suggested place.*
 - [ ] **Two wars that commanders took part in and World at War lacks:** Tenshō-Jingo 1582 and Clive's attack on Gheria 1756. *Suggested place.*
-- [ ] **Estimated birth years of commanders lose their "c."** The content says "c. -230" for Han Xin, and the panel shows "230-196 BCE". *Suggested place.*
-- [ ] **Snow on the ground of a battle.** Stalingrad in January 1943 lies on green ground. *Suggested place.*
 - [ ] **A fire disappears when its middle is off the screen,** in every happening that has one. Look at `web/src/happenings/actorLayer.ts`. *Suggested place.*
 - [ ] **The yard and the lower rampart under the Ludwig wing in Prague.** The 3D palace closes them in, and the men of 1618 fell there. *Suggested place.*
 - [ ] **Johann Ewald's diary, page 335,** on the people driven out of Yorktown in 1781. The story quotes it from a reader's comment. *Suggested place.*
@@ -137,6 +135,9 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Soldier Spring, December 1868,** is missing from the war of the southern Plains, because no open source was found. *Suggested place.*
 - [ ] **Beijing in 1919 and 1989:** the canal and bridge at Muxidi, figures for the Goddess of Democracy and the tents that stand for part of a year, the troops from north, east and south on 3 and 4 June, and the walls and gates of the Legation Quarter. Check whether the Capital Museum of 2005 already stands in 1989. *Suggested place.*
 - [ ] **World at War in French and Swedish:** the notes on borders (`borderSources`, 1,722 strings) and 1,503 wars are still in English. Older French in the war files is from a machine and has errors, such as "Vers" for Worms and "Poissons" for Soissons. Use one French form for each place, such as Cordoue, Capoue, Édesse and Salerne. *Suggested place.*
+- [ ] **The Volga in January 1943** stays open in the story of Stalingrad, because no source that was read says when it froze. *Suggested place.*
+- [ ] **Smoke and larger crowds:** stories can use the unit type `smoke` and crowds of up to 600 figures, but none does yet. Selma, Tiananmen and Paris in 1968 could. *Suggested place.*
+- [ ] **Sagrajas, Valencia and Alarcos:** check the stories against Huici Miranda, the full Primera Crónica General, Ibn Idhari, Tibi's edition of Abd Allah's memoirs, Montaner and Fletcher. Valencia could be a 3D city. *Suggested place.*
 
 ## Priority 3: open to everyone
 
