@@ -1769,8 +1769,8 @@ The valley of the Eurotas from 2000 BCE to today in 36 stages: the tomb of Vaphe
 - **The ground:** the acropolis has no hollow before the theatre was built (`ground_before`). `crags` in a city's `grounds/` file is new: from which height mountains are bare limestone, with cliffs below. Other cities do not set it.
 - **What is estimated:** every house before about 1975 and how full each place was, the lines of the palisade, of the wall of Nabis and of most of the late wall, the ancient streets, the places of the agora, the Persian Stoa and the council house, the look of the throne, the older houses of Magoula, most groves and every tree of the past.
 - **Known flaws:** the wall of Nabis is 7.5 kilometres long here and was 48 stades, about 9. The Eurotas keeps today's bed. Houses on the slope of Mystras stand on level floors, so their downhill walls look tall.
-- **Speed:** SPEED
-- **Size:** SIZE
+- **Speed** on the build machine, with other work running beside it, in a large sharp window while the map turns over the town: 50 to 53 frames a second in 480 BCE, 1430 and today (5 to 8 ms and up to 2.6 million triangles), and 35 over Mystras in 1430. In a window of a phone's size it is 40 today. It has not been measured on a real phone.
+- **Size:** 8 MB on disk for all dates. Deriving takes about 100 seconds while other work runs beside it.
 
 ## The city of Thessaloniki (2026-12-30)
 
