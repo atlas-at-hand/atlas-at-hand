@@ -909,11 +909,19 @@ class DryGround:
     def __init__(self, data: Path) -> None:
         self.regions = [(shapely.box(*region.box), shores.grid, later_lands(shores, region.years)) for region in regions() for shores in [Shores(region, data)]]
 
+    @cached_property
+    def always_dry(self) -> list[np.ndarray]:
+        """For each region the ground above 0 that no time had under water."""
+        return [np.minimum.reduce(list(lands.values())) for _, _, lands in self.regions]
+
     def cut(self, line: shapely.LineString, first: int, last: int) -> list[tuple[int, int, shapely.LineString]]:
         """A way as the parts of it that people could walk, each with its first and its last year."""
-        for box, grid, lands in self.regions:
+        for i, (box, grid, lands) in enumerate(self.regions):
             if box.intersects(line):
                 whole_line = shapely.get_coordinates(line)
+                # Most ways lie far from any water, and a sea of many levels has a hundred times to look at.
+                if first >= min(lands)[0] and len(found := pieces(whole_line, self.always_dry[i], grid, FERRY)) == 1 and np.array_equal(found[0][[0, -1]], whole_line[[0, -1]]):
+                    return [(first, last, line)]
                 rows = on_land([whole_line], first, last, lands, grid, FERRY)
                 # A way that was dry all along keeps its own points.
                 return [(a, b, line if len(parts) == 1 and np.array_equal(parts[0][[0, -1]], whole_line[[0, -1]]) else shapely.LineString(part))

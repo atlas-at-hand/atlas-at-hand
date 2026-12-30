@@ -60,7 +60,7 @@ LEVEL_STEP = 2.5
 # How much greener than red the shallow water of the Aral Sea is, in bytes.
 GREEN = 8
 # The fewest pixels of the picture that such a lake has. One covers about 2.4 square kilometres there.
-LAKE_PIXELS = 200
+LAKE_PIXELS = 80
 # Red, green and blue together, below which a pixel at the shore is partly sea.
 DARK = 110
 BLACK = 42
