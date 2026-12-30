@@ -1,0 +1,484 @@
+# The landmarks of Pergamon, with the recipe each one is drawn from (web/src/city/landmarks.ts and pergamon.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. The ancient buildings stand where the Digital Map of Pergamon 2.0 of the
+# German Archaeological Institute has them (CC BY 4.0, doi:10.34780/fkop9jry), and those of Bergama where OpenStreetMap's mappers drew them.
+# Sizes are published ones where the README's sources give them, else those of the map; heights are mostly estimates. What is left of most
+# buildings is drawn as low walls or as a platform. When each fell is known for few: where no source says more, the city's end in
+# about 660 and its sack in 716 are taken. New here: the Great Altar and the Red Hall (pergamene).
+
+# The upper castle
+- {id: trajaneum, name: "Temple of Trajan (Trajaneum)", at: [39.132779, 27.183232], turn: 200, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 20.5, depth: 33, step: 2.9, column: 9.8, front: 6, side: 10, order: corinthian},
+   phases: [[114, 664, whole], [664, 1885, floor, {kind: platform, width: 21, depth: 33, height: 1.6, colour: stone}], [1885, 1994, floor, {kind: platform, width: 21, depth: 33, height: 1.2, colour: stone}], [1994, now, ruin, {kind: greek, width: 20.5, depth: 33, step: 2.9, column: 9.8, front: 6, side: 10, order: corinthian, standing: 7}]], built: "begun under Trajan, finished under Hadrian; partly set up again from 1976 to 1994",
+   text: "The temple for Trajan and Zeus Philios, in which Hadrian was worshipped too. It stands on a terrace of vaults whose wall goes down 22 metres. Its white columns at the edge of the rock are what one sees first from the town.", wiki: "de:Trajaneum", also: ["de:Pergamon"]}
+- {id: trajaneum-north, name: "Hall behind the Temple of Trajan", at: [39.133121, 27.183185], turn: 200, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 78, depth: 8, height: 8.5},
+   phases: [[118, 664, whole], [1994, now, ruin]], built: "under Trajan and Hadrian",
+   text: "A hall stood higher than the temple along the back of its court.", wiki: "de:Trajaneum"}
+- {id: trajaneum-east, name: "East hall of the Temple of Trajan", at: [39.132689, 27.183626], turn: 290, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 52, depth: 7, height: 7},
+   phases: [[128, 664, whole], [1994, now, ruin]], built: "under Hadrian",
+   text: "Walls closed the two sides of the court at first. Under Hadrian halls took their place.", wiki: "de:Trajaneum"}
+- {id: trajaneum-west, name: "West hall of the Temple of Trajan", at: [39.132950, 27.182652], turn: 110, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 46, depth: 7, height: 7},
+   phases: [[128, 664, whole], [1994, now, ruin]], built: "under Hadrian",
+   text: "The western of the two halls that Hadrian's builders added.", wiki: "de:Trajaneum"}
+- {id: arsenal-1, name: "Arsenal 1", at: [39.134128, 27.182559], turn: 185, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 8, depth: 40, height: 6.5, style: plaster, roof: hip},
+   phases: [[240 BCE, 300, whole], [1886, now, ruin]], built: "3rd and 2nd centuries BCE",
+   text: "One of the long storehouses at the northern end of the castle. Narrow walls carried their floors, so that air kept the stores dry. Balls of stone for catapults were found nearby.", wiki: "de:Pergamon"}
+- {id: arsenal-2, name: "Arsenal 2", at: [39.134128, 27.182733], turn: 185, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 12, depth: 50, height: 6.5, style: plaster, roof: hip},
+   phases: [[240 BCE, 300, whole], [1886, now, ruin]], built: "3rd and 2nd centuries BCE",
+   text: "One of the long storehouses at the northern end of the castle. Narrow walls carried their floors, so that air kept the stores dry. Balls of stone for catapults were found nearby.", wiki: "de:Pergamon"}
+- {id: arsenal-3, name: "Arsenal 3", at: [39.134290, 27.182977], turn: 185, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 12, depth: 38, height: 6.5, style: plaster, roof: hip},
+   phases: [[240 BCE, 300, whole], [1886, now, ruin]], built: "3rd and 2nd centuries BCE",
+   text: "One of the long storehouses at the northern end of the castle. Narrow walls carried their floors, so that air kept the stores dry. Balls of stone for catapults were found nearby.", wiki: "de:Pergamon"}
+- {id: arsenal-4, name: "Arsenal 4", at: [39.134371, 27.183128], turn: 185, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 8, depth: 34, height: 6.5, style: plaster, roof: hip},
+   phases: [[180 BCE, 300, whole], [1886, now, ruin]], built: "3rd and 2nd centuries BCE",
+   text: "One of the long storehouses at the northern end of the castle. Narrow walls carried their floors, so that air kept the stores dry. Balls of stone for catapults were found nearby.", wiki: "de:Pergamon"}
+- {id: palace-1, name: "Palace I, perhaps of Philetairos", at: [39.133498, 27.183464], turn: 205, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 46, depth: 36, height: 6.5, yards: [[0, 0, 18, 14]]},
+   phases: [[275 BCE, 300, whole], [1886, now, ruin]], built: "3rd century BCE",
+   text: "The kings lived in houses around courts along the eastern edge of the castle, not much larger than those of the rich. This is thought to be the oldest one.", wiki: "de:Pergamon"}
+- {id: palace-2, name: "Palace II", at: [39.133247, 27.183835], turn: 205, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 28, depth: 24, height: 6, yards: [[0, 0, 9, 8]]},
+   phases: [[240 BCE, 300, whole], [1886, now, ruin]], built: "3rd century BCE",
+   text: "The kings lived in houses around courts along the eastern edge of the castle, not much larger than those of the rich. ", wiki: "de:Pergamon"}
+- {id: palace-3, name: "Palace III", at: [39.133031, 27.184240], turn: 220, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 24, depth: 26, height: 6, yards: [[0, 0, 8, 9]]},
+   phases: [[235 BCE, 300, whole], [1886, now, ruin]], built: "3rd century BCE",
+   text: "The kings lived in houses around courts along the eastern edge of the castle, not much larger than those of the rich. ", wiki: "de:Pergamon"}
+- {id: palace-4, name: "Palace IV", at: [39.132716, 27.184461], turn: 220, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 26, depth: 34, height: 6.5, yards: [[0, 0, 11, 12]]},
+   phases: [[230 BCE, 300, whole], [1886, now, ruin]], built: "3rd century BCE, probably under Attalos I",
+   text: "The kings lived in houses around courts along the eastern edge of the castle, not much larger than those of the rich. It is often given to Attalos I.", wiki: "de:Pergamon"}
+- {id: palace-5, name: "Palace V, probably of Eumenes II", at: [39.132311, 27.184762], turn: 245, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 46, depth: 44, height: 7.5, yards: [[0, -3, 26, 25]]},
+   phases: [[185 BCE, 300, whole], [1886, now, ruin]], built: "about 185 to 160 BCE, probably under Eumenes II",
+   text: "The kings lived in houses around courts along the eastern edge of the castle, not much larger than those of the rich. The largest had a court about 27 metres wide and floors of fine mosaic.", wiki: "de:Pergamon"}
+- {id: palace-6, name: "Barracks and guard rooms", at: [39.132033, 27.185319], turn: 245, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 40, depth: 22, height: 6, yards: [[0, 0, 18, 7]]},
+   phases: [[185 BCE, 300, whole], [1886, now, ruin]], built: "2nd century BCE",
+   text: "Rooms by the gate of the castle, sometimes taken for a sixth palace and sometimes for the quarters of the guard.", wiki: "de:Pergamon"}
+- {id: castle-gate, name: "Gate of the upper castle", at: [39.131763, 27.184855], turn: 160, rank: 4, evidence: excavated,
+   shape: {kind: gate, width: 20, depth: 9, height: 9.5, tower: 6},
+   phases: [[281 BCE, 716, whole], [1170, 1345, whole], [1345, now, ruin]], built: "3rd century BCE, used again in the Middle Ages",
+   text: "The road up the hill ended here, between the sanctuary of Athena and the shrine of the kings.", wiki: "de:Pergamon"}
+
+# Athena, the library and the theatre
+- {id: athena, name: "Temple of Athena", at: [39.131628, 27.183869], turn: 172, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 12.7, depth: 21.8, step: 0.8, column: 5.25, front: 6, side: 10, order: doric, stone: poros},
+   phases: [[325 BCE, 660, whole], [1886, now, ruin, {kind: platform, width: 13, depth: 22, height: 0.8, colour: stone}]], built: "4th century BCE",
+   text: "The oldest temple of the city, for the goddess who guarded it, on the edge of the rock over the theatre. It was built of the hill's own stone. The kings gave its court two halls, and statues of beaten Gauls stood around it.", wiki: "de:Pergamon", also: ["Pergamon"]}
+- {id: athena-north, name: "North hall of Athena", at: [39.132140, 27.184032], turn: 154, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 68, depth: 11, height: 12, storeys: 2},
+   phases: [[180 BCE, 660, whole], [1886, now, ruin]], built: "under Eumenes II",
+   text: "A hall on two floors, with carved weapons of beaten enemies between the upper columns. Its upper floor led to the rooms that are taken for the library.", wiki: "Library_of_Pergamum", also: ["de:Pergamon"]}
+- {id: athena-east, name: "East hall of Athena", at: [39.132060, 27.184519], turn: 247, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 50, depth: 6.5, height: 11, storeys: 2},
+   phases: [[180 BCE, 660, whole], [1886, now, ruin]], built: "under Eumenes II",
+   text: "The eastern hall of the court, by its gate.", wiki: "de:Pergamon"}
+- {id: library, name: "Library, probably here", at: [39.132320, 27.183985], turn: 154, rank: 1, evidence: excavated,
+   shape: {kind: block, width: 46, depth: 14, height: 12.5, style: plaster, roof: hip},
+   phases: [[180 BCE, 300, whole], [1886, now, ruin]], built: "under Eumenes II",
+   text: "Four rooms behind the hall of Athena are usually taken for the second library of the Greek world, after Alexandria's. Plutarch says it held 200,000 scrolls. A story that Mark Antony gave them to Cleopatra was doubted even in antiquity, and some scholars look for the library elsewhere.", wiki: "Library_of_Pergamum", also: ["de:Pergamon"]}
+- {id: athena-gate, name: "Gate of the Sanctuary of Athena", at: [39.131880, 27.184658], turn: 67, rank: 4, evidence: excavated,
+   shape: {kind: greek, width: 9, depth: 7, step: 0.5, column: 4.6, front: 4, side: 3, order: ionic, around: false},
+   phases: [[180 BCE, 660, whole]], built: "under Eumenes II",
+   text: "A porch on two floors, on which one read that King Eumenes gave it to Athena who brings victory. Its front is rebuilt in the museum in Berlin.", wiki: "Pergamon_Museum", also: ["de:Pergamon"]}
+- {id: gauls, name: "Monument of the beaten Gauls", at: [39.131844, 27.184113], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: votive, height: 5, foot: [4, 4], shaft: pillar, gift: figure, crown: 2.6},
+   phases: [[225 BCE, 400, whole]], built: "after about 230 BCE",
+   text: "A round base in the court held a large bronze. Attalos I set up statues of the Gauls he had beaten; marble copies of such figures, the Dying Gaul and the Gaul who kills himself, are in Rome. Which of them stood on this base is a guess.", wiki: "Dying_Gaul", also: ["Pergamon"]}
+- {id: theatre, name: "Theatre", at: [39.131718, 27.182884], turn: 251, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 146, height: 35.5, orchestra: 24, angle: 112},
+   phases: [[280 BCE, 185 BCE, early], [185 BCE, 600, whole], [600, 1886, grass], [1886, now, ruin]], built: "3rd century BCE, in stone and with 78 rows under Eumenes II",
+   text: "The steepest theatre of the Greek world: 78 rows climb 36 metres and held about 10,000 people. Its stage was a building of wood, put up in holes in the terrace for the plays and taken away again, so that the view of the temple of Dionysos stayed open.", wiki: "de:Pergamon", also: ["Pergamon"]}
+- {id: theatre-stage, name: "Wooden stage of the theatre", at: [39.131664, 27.182698], turn: 251, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 34, depth: 6, height: 5.5, style: plaster, roof: hip},
+   phases: [[185 BCE, 30 BCE, whole]], built: "2nd and 1st centuries BCE, only for the plays",
+   text: "Three rows of holes for its posts are left in the terrace. It is shown as if there were always a play.", wiki: "de:Pergamon"}
+- {id: dionysus, name: "Temple of Dionysos", at: [39.132293, 27.182582], turn: 163, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 12, depth: 21, podium: 4.5, column: 8, front: 4},
+   phases: [[165 BCE, 620, whole], [1886, now, floor, {kind: platform, width: 12, depth: 21, height: 3.4, colour: stone}]], built: "2nd century BCE; given a front of marble in Roman times, probably under Caracalla, perhaps under Hadrian",
+   text: "A temple at the end of the long terrace, on a high podium with a broad stair. Most of what is left is from its rebuilding in Roman times.", wiki: "de:Pergamon"}
+- {id: theatre-terrace-hall, name: "Hall of the theatre terrace", at: [39.130702, 27.183139], turn: 251, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 104, depth: 6, height: 5.5},
+   phases: [[165 BCE, 600, whole], [1886, now, ruin]], built: "2nd century BCE",
+   text: "The terrace is 247 metres long and about 17 wide, a walk with a view over the plain. Halls stood along both sides; only one is drawn.", wiki: "de:Pergamon"}
+
+# The Great Altar and the Upper Agora
+- {id: great-altar, name: "Great Altar", at: [39.130819, 27.183904], turn: 276, rank: 1, evidence: excavated,
+   shape: {kind: pergamene, form: altar, width: 35.64, depth: 33.4, height: 9.7},
+   phases: [[166 BCE, 664, whole], [664, 1878, floor, {kind: platform, width: 35, depth: 33, height: 1.2, colour: stone}], [1886, now, floor]], built: "under Eumenes II, in the 160s BCE; taken apart, partly for a wall, in the 7th century; dug out from 1878",
+   text: "A stair about 20 metres wide led up between two wings to the altar. Around the podium gods fought giants on a frieze 113 metres long. Carl Humann found its slabs in a Byzantine wall. By an agreement with the Ottoman government they went to Berlin, where the front is rebuilt. Turkey has asked for the altar's return. Only the core of the podium is here.", wiki: "Pergamon_Altar", also: ["de:Pergamonaltar", "Pergamon_Museum"]}
+- {id: zeus-agora, name: "Small temple at the Upper Agora", at: [39.130243, 27.183649], turn: 120, rank: 4, evidence: excavated,
+   shape: {kind: greek, width: 6.7, depth: 12.3, step: 0.6, column: 4.6, front: 4, side: 5, order: doric, around: false},
+   phases: [[190 BCE, 600, whole], [1886, now, ruin, {kind: platform, width: 7, depth: 12, height: 0.7, colour: stone}]], built: "2nd century BCE",
+   text: "A small temple beside the square, perhaps of Zeus or of Hermes.", wiki: "de:Pergamon"}
+- {id: agora-south, name: "Halls of the Upper Agora", at: [39.129829, 27.183962], turn: 35, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 60, depth: 10, height: 6.5},
+   phases: [[188 BCE, 600, whole], [1886, now, ruin]], built: "3rd or early 2nd century BCE",
+   text: "The old market of the hill, through which the main road climbed to the castle.", wiki: "de:Pergamon"}
+- {id: agora-east, name: "East hall of the Upper Agora", at: [39.129991, 27.184553], turn: 304, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 54, depth: 9, height: 6.5},
+   phases: [[188 BCE, 600, whole], [1886, now, ruin]], built: "3rd or early 2nd century BCE",
+   text: "The eastern side of the Upper Agora.", wiki: "de:Pergamon"}
+- {id: market, name: "Long building on the slope, perhaps a market", at: [39.131493, 27.184403], turn: 160, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 104, depth: 9, height: 6.5},
+   phases: [[180 BCE, 600, whole], [1886, now, ruin]], built: "2nd century BCE",
+   text: "Two long walls run below the sanctuary of Athena. The map calls it a market building.", wiki: "de:Pergamon"}
+- {id: ruler-cult, name: "Shrine of the kings (Heroon)", at: [39.131358, 27.185377], turn: 225, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 44, depth: 38, height: 7, yards: [[2, 2, 20, 18]]},
+   phases: [[220 BCE, 400, whole], [1886, now, ruin]], built: "3rd and 2nd centuries BCE",
+   text: "A house with a court beside the road to the castle gate, where the dead kings were probably worshipped.", wiki: "de:Pergamon"}
+- {id: niche, name: "Building with niches", at: [39.131403, 27.183255], turn: 251, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 22, depth: 12, height: 6, style: plaster, roof: hip},
+   phases: [[100 BCE, 500, whole], [1890, now, ruin]], built: "date uncertain",
+   text: "A building at the southern edge of the theatre. What it was for is not known.", wiki: "de:Pergamon"}
+
+# The middle of the hill
+- {id: bath-agora, name: "Bath below the Upper Agora", at: [39.129191, 27.183185], turn: 245, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 22, depth: 40, height: 7, style: brick, roof: hip},
+   phases: [[130, 550, whole], [1975, now, ruin]], built: "Roman",
+   text: "A bath on the main road.", wiki: "de:Pergamon"}
+- {id: pasparos, name: "Heroon of Diodoros Pasparos", at: [39.128031, 27.184182], turn: 205, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 34, depth: 28, height: 6.5, colour: red, yards: [[0, 4, 11, 9]]},
+   phases: [[70 BCE, 600, whole], [1980, now, ruin]], built: "about 70 BCE",
+   text: "Diodoros Pasparos won back rights for the city from Rome after the war of Mithridates. His fellow citizens honoured him like a hero, probably in this building with a small theatre and a hall lined with marble.", wiki: "de:Pergamon"}
+- {id: podium-hall, name: "Hall with the podium", at: [39.127968, 27.184495], turn: 205, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 10, depth: 24, height: 6, face: columns},
+   phases: [[130, 300, whole], [1980, now, ruin]], built: "2nd century, in an older building",
+   text: "A hall for feasts, with a podium along the walls to lie on. It probably belonged to the cowherds, as a club that worshipped Dionysos called itself.", wiki: "de:Pergamon"}
+- {id: megalesion, name: "Megalesion, perhaps", at: [39.127716, 27.186628], turn: 245, rank: 4, evidence: inferred,
+   shape: {kind: domus, width: 26, depth: 34, height: 6, yards: [[0, 0, 14, 18]]},
+   phases: [[230 BCE, 300, whole], [1995, now, ruin]], built: "3rd century BCE",
+   text: "A house with a court by the old city gate. Some take it for the Megalesion, the temple by the wall from which, as Varro writes, the Mother of the Gods was brought to Rome. That happened in the days of Attalos I.", wiki: "Attalus_I", also: ["Pergamon"]}
+- {id: demeter, name: "Temple of Demeter", at: [39.127194, 27.183962], turn: 98, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 6.45, depth: 12.7, step: 0.6, column: 4.4, front: 4, side: 6, order: ionic, around: false},
+   phases: [[275 BCE, 450, whole], [1910, now, ruin, {kind: platform, width: 6.5, depth: 12.7, height: 0.8, colour: stone}]], built: "under Philetairos; its porch of marble in the 2nd century",
+   text: "Philetairos and his brother Eumenes built the temple for their mother Boa. Women kept the feasts of the goddess here. The whole sanctuary, 50 by 110 metres, lies on a terrace of its own on the steep slope.", wiki: "de:Pergamon", also: ["Philetaerus"]}
+- {id: demeter-altar, name: "Altar of Demeter", at: [39.127176, 27.184147], turn: 98, rank: 4, evidence: excavated,
+   shape: {kind: platform, width: 2.6, depth: 7, height: 1.6, colour: stone},
+   phases: [[275 BCE, 450, whole], [1910, now, whole]], built: "under Philetairos",
+   text: "The great altar in front of the temple.", wiki: "de:Pergamon"}
+- {id: demeter-hall, name: "South hall of Demeter", at: [39.127041, 27.184136], turn: 8, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 88, depth: 8, height: 6},
+   phases: [[200 BCE, 450, whole], [1910, now, ruin]], built: "under Attalos I and Queen Apollonis",
+   text: "Queen Apollonis, the mother of Eumenes II, had halls built along the terrace. North of the altar more than ten rows of steps held about 800 people who watched the rites.", wiki: "de:Pergamon"}
+- {id: demeter-steps, name: "Steps of the Sanctuary of Demeter", at: [39.127302, 27.184472], turn: 188, rank: 4, evidence: excavated,
+   shape: {kind: steps, width: 40, depth: 8, height: 4},
+   phases: [[200 BCE, 450, whole], [1910, now, whole]], built: "about 200 BCE",
+   text: "Rows of steps from which the people watched the rites.", wiki: "de:Pergamon"}
+- {id: demeter-gate, name: "Gate of Demeter", at: [39.127104, 27.184681], turn: 98, rank: 4, evidence: excavated,
+   shape: {kind: greek, width: 8, depth: 7, step: 0.5, column: 4.4, front: 3, side: 3, order: ionic, around: false},
+   phases: [[200 BCE, 450, whole], [1910, now, ruin, {kind: greek, width: 8, depth: 7, step: 0.5, column: 4.4, front: 3, side: 3, order: ionic, standing: 2}]], built: "about 200 BCE",
+   text: "The gate, whose inscription names Queen Apollonis, had columns with capitals of carved leaves. Two of them stand again.", wiki: "de:Pergamon"}
+- {id: building-z, name: "Building Z", at: [39.127293, 27.185109], turn: 160, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 36, depth: 36, height: 6, yards: [[0, 0, 15, 13]]},
+   phases: [[160 BCE, 300, whole], [1996, 2004, ruin], [2004, now, whole, {kind: block, width: 36, depth: 34, height: 6, style: glass}]], built: "2nd century BCE; under a roof since 2004",
+   text: "A large house with a court between columns. Its mosaics of masks and fighting cocks lie under a modern roof.", wiki: "de:Pergamon"}
+- {id: hera, name: "Temple of Hera", at: [39.127311, 27.185527], turn: 155, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 7, depth: 11.8, step: 1.4, column: 5, front: 4, side: 5, order: doric, around: false},
+   phases: [[155 BCE, 400, whole], [1911, now, ruin, {kind: platform, width: 7, depth: 12, height: 1.2, colour: stone}]], built: "under Attalos II",
+   text: "A small temple for Hera above the gymnasium, on two terraces of its own.", wiki: "de:Pergamon"}
+- {id: gymnasium, name: "Upper gymnasium", at: [39.126951, 27.186060], turn: 153, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 86, depth: 58, height: 8, porch: 9},
+   phases: [[180 BCE, 267, whole], [1908, now, ruin]], built: "2nd century BCE; rebuilt in marble in Roman times",
+   text: "The largest gymnasium known from the Greek world lies on three terraces, one the lowest of which is thought to have been for boys. On the upper one halls stood around a court of 36 by 74 metres.", wiki: "de:Pergamon"}
+- {id: gym-theatre, name: "Lecture hall of the gymnasium", at: [39.127068, 27.185411], turn: 153, rank: 4, evidence: excavated,
+   shape: {kind: cavea, diameter: 36, height: 8, orchestra: 10, angle: 190},
+   phases: [[150, 267, whole], [1908, now, ruin]], built: "Roman",
+   text: "A small theatre with a roof for about 1,000 people, in a corner of the upper terrace.", wiki: "de:Pergamon"}
+- {id: east-baths, name: "East baths of the gymnasium", at: [39.127356, 27.186837], turn: 153, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 56, depth: 38, height: 12},
+   phases: [[130, 300, whole], [1908, now, ruin]], built: "2nd century",
+   text: "Roman baths beside the court where people trained.", wiki: "de:Pergamon"}
+- {id: west-baths, name: "West baths of the gymnasium", at: [39.126619, 27.185156], turn: 153, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 34, depth: 36, height: 7, style: brick, roof: hip},
+   phases: [[160 BCE, 300, whole], [1908, now, ruin]], built: "2nd century BCE, rebuilt in Roman times",
+   text: "The older baths of the gymnasium.", wiki: "de:Pergamon"}
+- {id: gym-stadium, name: "Running track in the basement", at: [39.126673, 27.186095], turn: 153, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 206, depth: 8, height: 9},
+   phases: [[180 BCE, 267, whole], [1908, now, ruin, {kind: platform, width: 206, depth: 7, height: 1, colour: stone}]], built: "2nd century BCE",
+   text: "A track of about 200 metres ran under a hall along the foot of the upper terrace, so that one could train in rain and heat.", wiki: "de:Pergamon"}
+- {id: gym-temple, name: "Temple of Heracles and Hermes", at: [39.126735, 27.186976], turn: 243, rank: 4, evidence: excavated,
+   shape: {kind: greek, width: 7, depth: 12, step: 0.6, column: 4.6, front: 4, side: 5, order: corinthian, around: false},
+   phases: [[160 BCE, 300, whole], [1904, now, ruin, {kind: platform, width: 7, depth: 12, height: 0.7, colour: stone}]], built: "2nd century BCE",
+   text: "The temple of the gymnasium at the end of the middle terrace, for its gods Hermes and Heracles and the emperors.", wiki: "de:Pergamon"}
+- {id: gym-gate, name: "Stair gate of the gymnasium", at: [39.126511, 27.186744], turn: 153, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 8, height: 6, stone: true},
+   phases: [[180 BCE, 267, whole], [1904, now, ruin, {kind: platform, width: 8, depth: 8, height: 1.6, colour: stone}]], built: "2nd century BCE",
+   text: "A winding stair under vaults led from the road to the terraces.", wiki: "de:Pergamon"}
+- {id: city-fountain, name: "Fountain on the main road", at: [39.126286, 27.186535], turn: 153, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 21, depth: 3.2, height: 1},
+   phases: [[180 BCE, 500, whole], [1904, now, whole, {kind: basin, width: 21, depth: 3.2, height: 1, dry: true}]], built: "2nd century BCE",
+   text: "A long basin under a roof beside the road, from which the lower quarters drew water.", wiki: "de:Pergamon"}
+- {id: attalos-house, name: "House of Attalos", at: [39.125611, 27.185561], turn: 160, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 54, depth: 34, height: 6.5, yards: [[0, -2, 22, 12]]},
+   phases: [[150 BCE, 300, whole], [1905, now, ruin]], built: "2nd century BCE, rebuilt in Roman times",
+   text: "A rich house named after a later owner, the consul Claudius Attalos. Verses on a stone in its court invite his friends to share his wine.", wiki: "de:Pergamon"}
+- {id: peristyle-houses, name: "Houses west of the Lower Agora", at: [39.125378, 27.184356], turn: 160, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 62, depth: 36, height: 6, yards: [[-16, 0, 13, 11], [15, 0, 13, 12]]},
+   phases: [[160 BCE, 280, whole], [1905, now, ruin]], built: "2nd century BCE",
+   text: "Two large houses around courts between columns.", wiki: "de:Pergamon"}
+- {id: lower-agora, name: "Lower Agora", at: [39.124919, 27.185445], turn: 155, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 80, depth: 55, height: 9, porch: 10},
+   phases: [[180 BCE, 560, whole], [1902, now, ruin]], built: "under Eumenes II",
+   text: "A market of 80 by 55 metres with shops on two floors behind its halls. A stone with the city's laws on streets, wells and rubbish was found here.", wiki: "de:Pergamon"}
+- {id: south-gate, name: "Great southern gate (Gate of Eumenes)", at: [39.123687, 27.186210], turn: 155, rank: 2, evidence: excavated,
+   shape: {kind: gate, width: 30, depth: 24, height: 11, tower: 9},
+   phases: [[185 BCE, 90, whole], [90, 268, ruin], [1902, now, ruin]], built: "under Eumenes II",
+   text: "The main gate of the long wall, with a court between three towers. From here the main road climbs the hill.", wiki: "de:Pergamon"}
+- {id: ketios-gate, name: "Gate to the valley of the Ketios", at: [39.129658, 27.190153], turn: 20, rank: 4, evidence: excavated,
+   shape: {kind: gate, width: 16, depth: 10, height: 10, tower: 6},
+   phases: [[185 BCE, 90, whole], [90, now, ruin]], built: "under Eumenes II",
+   text: "A gate of the long wall above the eastern river.", wiki: "de:Pergamon"}
+- {id: banqueting-house, name: "House for feasts and grotto by the eastern gate", at: [39.130063, 27.188738], turn: 130, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 18, depth: 16, height: 5, yards: [[0, 0, 6, 6]]},
+   phases: [[180 BCE, 200, whole], [2009, now, ruin]], built: "2nd century BCE",
+   text: "A small sanctuary in the rocks of the eastern slope, one of several around the hill where people met for the Mother of the Gods and other gods of nature.", wiki: "de:Pergamon"}
+- {id: rock-sanctuary, name: "Sanctuary in the western rocks", at: [39.130693, 27.182223], turn: 251, rank: 4, evidence: excavated,
+   shape: {kind: rock, width: 34, depth: 36, height: 4},
+   phases: [[300 BCE, now, whole]], built: "from Hellenistic times",
+   text: "Steps and niches are cut into a crag below the theatre. Such places for the gods of nature lie all around the hill.", wiki: "de:Pergamon"}
+
+# The Roman city below
+- {id: red-hall, name: "Red Hall (Red Basilica, Kızıl Avlu)", at: [39.121906, 27.183301], turn: 288, rank: 1, evidence: standing,
+   shape: {kind: pergamene, form: redhall, width: 26, depth: 60, height: 19.5},
+   phases: [[130, 430, whole], [430, 716, early], [716, now, ruin]], built: "under Hadrian; a church since the 5th century",
+   text: "A temple of red brick once clad in marble, probably for the gods of Egypt. Its court, 100 by about 265 metres, was laid over the river, which still runs through two tunnels below. Christians built a church into the hall in the 5th century. The army of Maslama is thought to have destroyed it in 716.", wiki: "Red_Basilica", also: ["de:Rote_Halle"]}
+- {id: red-hall-north, name: "North rotunda (Kurtuluş Mosque)", at: [39.122176, 27.183718], turn: 288, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 16, height: 14, dome: 4.5},
+   phases: [[130, now, whole]], built: "under Hadrian; a mosque today",
+   text: "One of two round halls with domes beside the temple, 12 metres wide inside. It is a mosque.", wiki: "de:Rote_Halle", also: ["Red_Basilica"]}
+- {id: red-hall-south, name: "South rotunda", at: [39.121600, 27.183451], turn: 288, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 16, height: 14, dome: 4.5},
+   phases: [[130, now, whole]], built: "under Hadrian; restored from 2006 to 2009",
+   text: "The southern round hall. In 2013 a figure of the lion goddess Sekhmet, 8.5 metres high and put together from pieces, was set up beside it.", wiki: "de:Rote_Halle", also: ["Red_Basilica"]}
+- {id: red-hall-court, name: "Wall and gate of the Red Hall's court", at: [39.122356, 27.181759], turn: 288, rank: 4, evidence: standing,
+   shape: {kind: court, width: 98, depth: 196, height: 13, porch: 7},
+   phases: [[130, 660, whole]], built: "under Hadrian",
+   text: "A wall 13 metres high closed the court, with a porch of tall columns towards the town. Houses of Bergama stand in it today.", wiki: "de:Rote_Halle"}
+- {id: amphitheatre, name: "Amphitheatre", at: [39.125701, 27.174305], turn: 205, rank: 1, evidence: standing, base: low,
+   shape: {kind: amphitheatre, length: 136, width: 128, height: 25, arena: [51, 37], storeys: 3, gap: [20, 215]},
+   phases: [[120, 320, whole], [320, now, ruin]], built: "2nd century, used until the early 4th",
+   text: "It spans the bed of a stream between two hills, whose water could be held back. The excavators reckon with 15,000 people, others with 25,000. In 2021 they found private boxes with the names of their owners, in Greek and Latin letters.", wiki: "de:Pergamon"}
+- {id: roman-theatre, name: "Roman theatre", at: [39.122779, 27.174977], turn: 115, rank: 2, evidence: standing,
+   shape: {kind: cavea, diameter: 160, height: 27, orchestra: 44, angle: 190, stage: [66, 16, 16]},
+   phases: [[120, 400, whole], [400, now, grass]], built: "2nd century, an estimate",
+   text: "The theatre of the lower city, on the slope of the hill Musalla Mezarlığı. How many it held is not known.", wiki: "de:Pergamon"}
+- {id: viran-kapi, name: "Viran Kapı", at: [39.122086, 27.174780], turn: 205, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 14, depth: 7, height: 11, openings: 1},
+   phases: [[120, now, whole]], built: "2nd century, an estimate",
+   text: "An arch of the Roman theatre's southern side, over the way to the Asklepieion. Its name means ruined gate.", wiki: "de:Pergamon"}
+- {id: stadium, name: "Stadium", at: [39.125000, 27.177516], turn: 188, rank: 3, evidence: inferred,
+   shape: {kind: stade, length: 228, width: 56, height: 8, track: [28, 180]},
+   phases: [[110, 400, whole], [400, 1500, grass]], built: "Roman",
+   text: "Only its round northern end and some seats are known. Whether it was a stadium or a circus is open.", wiki: "de:Pergamon"}
+- {id: lower-bath, name: "Baths of the lower city", at: [39.121295, 27.176508], turn: 195, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 84, depth: 48, height: 14},
+   phases: [[140, 450, whole], [450, 660, ruin]], built: "2nd or 3rd century, an estimate",
+   text: "Remains of large baths lie under the houses of Bergama.", wiki: "de:Pergamon"}
+- {id: gurnellia, name: "Vaults called Gurnellia", at: [39.125612, 27.179951], turn: 200, rank: 4, evidence: excavated,
+   shape: {kind: colonnades, length: 130, width: 20, height: 6, spacing: 4},
+   phases: [[130, 300, whole], [300, now, floor, {kind: platform, width: 126, depth: 9, height: 2.2, colour: stone}]], built: "Roman",
+   text: "Long vaults at the foot of the hill carried a square. Their purpose is debated.", wiki: "de:Pergamon"}
+- {id: octagon, name: "Octagon by the road", at: [39.123633, 27.183254], turn: 200, rank: 4, evidence: excavated,
+   shape: {kind: octagon, diameter: 30, height: 11},
+   phases: [[150, 600, whole]], built: "Roman, an estimate",
+   text: "The foundations of a building with eight sides, known from old digs.", wiki: "de:Pergamon"}
+- {id: forum-hall, name: "Peristyle building", at: [39.120009, 27.186291], turn: 200, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 36, depth: 30, height: 7, yards: [[0, 0, 16, 13]]},
+   phases: [[130, 500, whole]], built: "Roman",
+   text: "A house or public building of the lower city.", wiki: "de:Pergamon"}
+
+# The Asklepieion
+- {id: askl-old, name: "Old temples of the Asklepieion", at: [39.118794, 27.165206], turn: 98, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 7, depth: 13, step: 0.6, column: 4.4, front: 4, side: 5, order: ionic, around: false},
+   phases: [[350 BCE, 450, whole], [1930, now, ruin, {kind: platform, width: 7, depth: 13, height: 0.7, colour: stone}]], built: "from the 4th century BCE",
+   text: "Archias is said to have brought the god Asklepios here, after he was healed at Epidauros. The sick slept in halls beside the holy spring and waited for a dream.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-first, name: "First court of the Asklepieion", at: [39.118704, 27.165264], turn: 98, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 52, depth: 70, height: 5.5, porch: 6},
+   phases: [[230 BCE, 120, whole]], built: "3rd and 2nd centuries BCE",
+   text: "Under the kings the sanctuary grew to a court with halls and rooms to sleep in. About 155 BCE King Prusias II of Bithynia carried off the statue of the god. The plan is simplified.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-north, name: "North hall of the Asklepieion", at: [39.119280, 27.165461], turn: 172, rank: 2, evidence: excavated,
+   shape: {kind: stoa, width: 120, depth: 11, height: 8, ionic: true},
+   phases: [[135, 450, whole], [1934, now, ruin, {kind: stoa, width: 120, depth: 11, height: 8, ionic: true}]], built: "under Hadrian; columns set up again in the 20th century",
+   text: "Under Hadrian the court became 110 by 130 metres large, with halls on three sides. Many of the northern hall's columns stand again.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-west, name: "West hall of the Asklepieion", at: [39.118884, 27.164673], turn: 98, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 104, depth: 10, height: 8, ionic: true},
+   phases: [[135, 450, whole], [1934, now, ruin]], built: "under Hadrian",
+   text: "The western of the three halls. A door led on to another long hall behind it.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-south, name: "South hall of the Asklepieion", at: [39.118362, 27.165392], turn: -8, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 122, depth: 10, height: 8, ionic: true},
+   phases: [[135, 450, whole], [1934, now, ruin]], built: "under Hadrian",
+   text: "The southern hall stood on vaults, because the ground falls away here.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-gate, name: "Gate of the Asklepieion", at: [39.118911, 27.166284], turn: 278, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 13, depth: 11, step: 1, column: 7.5, front: 4, side: 3, order: corinthian, around: false},
+   phases: [[142, 450, whole], [1930, now, ruin, {kind: platform, width: 13, depth: 11, height: 1, colour: stone}]], built: "about 142, a gift of Aulus Claudius Charax",
+   text: "The sacred way ended in a court with halls, and this gate led down into the sanctuary. The historian Claudius Charax gave it.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-temple, name: "Round temple of Asklepios", at: [39.118596, 27.166435], turn: 278, rank: 1, evidence: excavated,
+   shape: {kind: rotunda, diameter: 30, height: 14, dome: 12},
+   phases: [[142, 450, whole], [1930, now, ruin, {kind: rotunda, diameter: 30, height: 2.6}]], built: "about 142, a gift of Lucius Cuspius Pactumeius Rufinus",
+   text: "A dome 23.85 metres wide covered the new temple, which followed the Pantheon in Rome on a smaller scale. Rufinus, consul in 142, paid for it.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-round, name: "Lower round building", at: [39.118164, 27.166296], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 46, height: 12, aisle: 6},
+   phases: [[165, 450, whole], [450, now, ruin, {kind: rotunda, diameter: 52, height: 6}]], built: "2nd century",
+   text: "A round house on two floors, about 60 metres wide, perhaps for the cures. A vaulted passage 80 metres long joins it to the holy spring.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-library, name: "Library of the Asklepieion", at: [39.119163, 27.166365], turn: 188, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 18, depth: 17, height: 11, style: marble, roof: hip},
+   phases: [[135, 450, whole], [1930, now, ruin]], built: "under Hadrian, a gift of Flavia Melitine",
+   text: "A square hall with niches for books, in which a statue of Hadrian stood. A woman, Flavia Melitine, gave it to the sanctuary.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-theatre, name: "Theatre of the Asklepieion", at: [39.119441, 27.165090], turn: 174, rank: 2, evidence: standing,
+   shape: {kind: cavea, diameter: 70, height: 12, orchestra: 18, angle: 180, stage: [28, 6, 9]},
+   phases: [[140, 450, whole], [450, 1930, grass], [1960, now, whole, {kind: cavea, diameter: 70, height: 12, orchestra: 18, angle: 180}]], built: "2nd century; its seats repaired in the 20th",
+   text: "Its 29 rows held about 3,500 people. Plays are given here again.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-passage, name: "Vaulted passage to the round building", at: [39.118650, 27.165902], turn: 145, rank: 4, evidence: standing,
+   shape: {kind: platform, width: 5, depth: 80, height: 0.8, colour: stone},
+   phases: [[165, now, whole]], built: "2nd century",
+   text: "A tunnel 80 metres long, lit from holes in its roof, led from the spring to the lower round building.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+- {id: askl-tomb, name: "Round tomb on the sacred way", at: [39.119280, 27.167617], turn: 40, rank: 4, evidence: excavated,
+   shape: {kind: drum, diameter: 20, height: 7, top: trees},
+   phases: [[10 BCE, 500, whole], [1930, now, ruin, {kind: rotunda, diameter: 20, height: 2}]], built: "under Augustus, an estimate",
+   text: "A round tomb of marble under a mound of earth, beside which the later street makes a bend.", wiki: "de:Asklepieion_(Pergamon)", also: ["Asclepieion_of_Pergamon"]}
+
+# Tombs around the city
+- {id: yigma-tepe, name: "Yığma Tepe", at: [39.104388, 27.180924], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: earthwork, width: 158, depth: 158, height: 32, form: cone},
+   phases: [[160 BCE, 500, whole], [500, now, grass]], built: "probably 2nd century BCE",
+   text: "The largest burial mound of Pergamon, 158 metres wide and 32 high, with a ring of cut stone around its foot. It may hide a king of the house of Attalos, but no chamber has been found.", wiki: "de:Pergamon"}
+- {id: maltepe, name: "Maltepe", at: [39.108992, 27.172683], turn: 70, rank: 3, evidence: standing,
+   shape: {kind: earthwork, width: 168, depth: 168, height: 29, form: cone},
+   phases: [[140, 500, whole], [500, now, grass]], built: "Roman, perhaps 2nd century",
+   text: "A mound about 170 metres wide and 30 high. A long passage of Roman masonry leads to grave chambers beside its middle.", wiki: "de:Pergamon"}
+- {id: x-tepe, name: "X-Tepe", at: [39.103254, 27.169648], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: earthwork, width: 76, depth: 76, height: 9, form: cone},
+   phases: [[130 BCE, now, grass]], built: "date not known; shown from the time of the kings",
+   text: "A smaller mound in the plain, south of Maltepe.", wiki: "de:Pergamon"}
+- {id: tavsan-tepe, name: "Tavşan Tepe", at: [39.115097, 27.194741], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: earthwork, width: 104, depth: 104, height: 13, form: cone},
+   phases: [[190 BCE, now, grass]], built: "not dug; probably the time of the kings",
+   text: "The third largest mound, southeast of the hill.", wiki: "de:Pergamon"}
+- {id: ilyas-tepe, name: "Tumulus on İlyas Tepe", at: [39.130709, 27.198779], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: earthwork, width: 37, depth: 37, height: 9, form: cone},
+   phases: [[225 BCE, 300, whole], [300, now, grass, {kind: earthwork, width: 37, depth: 37, height: 5, form: cone}]], built: "later 3rd century BCE",
+   text: "A mound 37 metres wide on the hill across the Ketios, seen by those who came from the northeast. Its grave had been robbed long before the excavators reached it in 2010.", wiki: "de:Pergamon"}
+- {id: niyazi-tepe, name: "Temple tomb on Niyazi Tepe", at: [39.141906, 27.198156], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: temple, width: 9, depth: 14, podium: 2.4, column: 5.5, front: 4},
+   phases: [[150, 400, whole]], built: "Roman",
+   text: "A tomb like a small temple on a knoll, today an island in the reservoir.", wiki: "de:Pergamon"}
+
+# Byzantine Pergamon
+- {id: hill-church, name: "Church on the terrace of the theatre", at: [39.130756, 27.183081], turn: 71, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 11, depth: 20, height: 8, brick: true},
+   phases: [[1180, 1345, whole]], built: "12th or 13th century, an estimate",
+   text: "The town of the 13th century had several small churches. This one stands for them; its place is a guess.", wiki: "de:Pergamon"}
+- {id: hill-tower, name: "Byzantine towers of the castle", at: [39.133588, 27.184055], turn: 20, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 11, height: 14, stone: true},
+   phases: [[1170, 1345, whole], [1345, now, ruin]], built: "12th century, an estimate",
+   text: "Manuel I Komnenos had the walls of the hill repaired about 1170 against the raids of the Turks.", wiki: "Pergamon", also: ["de:Pergamon"]}
+
+# Bergama
+- {id: ulu-cami, name: "Ulu Cami", osm: w371130181, turn: 145, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 28, depth: 27, height: 9, dome: 9.5, top: 17, halves: 0, minarets: [{at: [-15, 8], height: 30}]},
+   phases: [[1399, now, whole]], built: "1398 to 1399",
+   text: "The great mosque of Bergama, given by Sultan Bayezid I. Blocks from ancient buildings are in its walls. Its first minaret was taken down in 1949.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: kursunlu, name: "Kurşunlu Mosque", osm: w378440573, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7.5, dome: 8.8, top: 12.1, halves: 0, minarets: [{at: [-7.0, -2], height: 20}]},
+   phases: [[1439, now, whole]], built: "1439",
+   text: "A mosque with a dome that was once covered with lead, which gave it its name. Its inscription has the year 1439.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: sadirvanli, name: "Şadırvanlı Mosque", osm: w378438038, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 13, depth: 13, height: 8, dome: 10.4, top: 13.5, halves: 0, minarets: [{at: [-8.0, -2], height: 24}]},
+   phases: [[1550, now, whole]], built: "1550",
+   text: "The mosque with the fountain, built by Hacı Hasan.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: haci-hekim, name: "Hacı Hekim Mosque", osm: w386192765, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 13, depth: 13, height: 8, dome: 10.4, top: 13.5, halves: 0, minarets: [{at: [-8.0, -2], height: 22}]},
+   phases: [[1509, now, whole]], built: "1508 to 1509",
+   text: "A mosque in the market, given with the bath beside it.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: kulaksiz, name: "Kulaksız Mosque", osm: w378438040, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.8, top: 11.6, halves: 0, minarets: [{at: [-7.0, -2], height: 18}]},
+   phases: [[1803, now, whole]], built: "1803",
+   text: "A mosque of the older town.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: emir-sultan, name: "Emir Sultan Mosque", osm: w386192833, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.8, top: 11.6, halves: 0, minarets: [{at: [-7.0, -2], height: 18}]},
+   phases: [[1831, now, whole]], built: "1831",
+   text: "Mustafa Ağa had it built. Only the minaret is said to be of that time.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: yeni-cami, name: "Yeni Cami", osm: w386192829, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 12, depth: 12, height: 7.5, dome: 9.6, top: 12.5, halves: 0, minarets: [{at: [-7.5, -2], height: 22}]},
+   phases: [[1814, now, whole]], built: "1814",
+   text: "The New Mosque, given by İbrahim Ağa of the Karaosmanoğlu, the family that ruled much of western Anatolia then.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: selimiye, name: "Selimiye Mosque", osm: w387226174, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.8, top: 11.6, halves: 0, minarets: [{at: [-7.0, -2], height: 18}]},
+   phases: [[1884, now, whole]], built: "1884",
+   text: "A mosque built by its neighbours in 1884.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: laleli, name: "Laleli Mosque", osm: w387226177, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.8, top: 11.6, halves: 0, minarets: [{at: [-7.0, -2], height: 18}]},
+   phases: [[1750, now, whole]], built: "18th century, an estimate",
+   text: "Its year is an estimate.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: incirli, name: "İncirli Mosque", osm: w387226180, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.8, top: 11.6, halves: 0, minarets: [{at: [-7.0, -2], height: 18}]},
+   phases: [[1427, now, whole]], built: "1427",
+   text: "A small mosque beside the Taş Han, from the time of Murad II.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: ansarli, name: "Ansarlı Mosque", osm: w386192807, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.8, top: 11.6, halves: 0, minarets: [{at: [-7.0, -2], height: 18}]},
+   phases: [[1500, now, whole]], built: "about 1500, an estimate",
+   text: "Its year is an estimate.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: parmakli, name: "Parmaklı Mosque", osm: w386192827, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.8, top: 11.6, halves: 0, minarets: [{at: [-7.0, -2], height: 18}]},
+   phases: [[1470, now, whole]], built: "second half of the 15th century",
+   text: "A mosque of the 15th century, repaired in 1745. Its dome fell in.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: tas-han, name: "Taş Han", osm: w386192824, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: tiles, storey: 4},
+   phases: [[1432, now, whole]], built: "1432",
+   text: "An inn of stone for merchants and their animals, built by Hibetullah, son of Hatip Mahmud. The best kept of more than a dozen inns.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: cukurhan, name: "Çukurhan", osm: w386192775, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: tiles, storey: 4},
+   phases: [[1450, now, whole]], built: "14th to 16th century",
+   text: "An inn around a sunken court in the middle of the market.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: bedesten, name: "Bedesten", osm: w386192821, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: lead, storey: 4, vaults: 9},
+   phases: [[1600, now, whole]], built: "16th or 17th century",
+   text: "The covered hall for costly goods, under six domes.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: kuplu-hamam, name: "Küplü Hamam", osm: w386192823, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: lead, storey: 4, vaults: 6},
+   phases: [[1427, now, whole]], built: "1427",
+   text: "The Bath of the Jar. A large marble jar with carved riders stood in it, which went to Paris in the 19th century.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: haci-hekim-bath, name: "Hacı Hekim Bath", osm: w378438042, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: lead, storey: 4, vaults: 7},
+   phases: [[1509, now, whole]], built: "1508 to 1509",
+   text: "A double bath, for men and for women.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: arasta, name: "Arasta", osm: w386192793, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 4.5, wall: plaster, roof: tiles, storey: 4},
+   phases: [[1855, now, whole]], built: "its shops rebuilt after a fire in 1853",
+   text: "A street of small shops in the old market.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: barracks, name: "Old barracks", osm: w1085996474, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles, storey: 4},
+   phases: [[1880, now, whole]], built: "19th century, an estimate",
+   text: "A large building of the Ottoman army. Its year is an estimate.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: gin-factory, name: "Old cotton gin", osm: w1367161234, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles, storey: 4},
+   phases: [[1900, now, whole]], built: "about 1900, an estimate",
+   text: "A factory for cotton from the plain. Its year is an estimate.", wiki: "de:Bergama", also: ["Bergama"]}
+- {id: museum, name: "Bergama Museum", osm: w377274260, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: tiles, storey: 4},
+   phases: [[1936, now, whole]], built: "opened on 30 October 1936",
+   text: "The museum for the finds that stayed. Its court follows the plan of the Great Altar's.", wiki: "Bergama_Museum", also: ["Bergama"]}
+- {id: station-low, name: "Lower station of the cable car", osm: w377274268, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: concrete, roof: flat},
+   phases: [[2010, now, whole]], built: "2010",
+   text: "Since 2010 a cable car climbs from the foot of the hill to the castle.", wiki: "Bergama_Acropolis_Gondola"}
+- {id: station-up, name: "Upper station of the cable car", osm: w377274267, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: concrete, roof: flat},
+   phases: [[2010, now, whole]], built: "2010",
+   text: "The upper station lies outside the old northeastern gate.", wiki: "Bergama_Acropolis_Gondola"}
+- {id: town-hall, name: "Town hall", osm: w1335896988, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat, storey: 3.4},
+   phases: [[1985, now, whole]], built: "late 20th century, an estimate",
+   text: "The seat of the municipality.", wiki: "Bergama"}
+- {id: hospital, name: "Bergama hospital", osm: w1357218741, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat, storey: 3.6},
+   phases: [[2012, now, whole]], built: "early 21st century, an estimate",
+   text: "The hospital of the district.", wiki: "Bergama"}

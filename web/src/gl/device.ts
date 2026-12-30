@@ -11,7 +11,7 @@ export const UNITS = {
   overview: 0, tiles: 1, pages: 2, grid: 3, ice: 4, ramp: 5, stored: 6, colours: 7, holders: 8, drawn: 9, marks: 10,
   marksBefore: 11, pictureOverview: 12, pictureTiles: 13, picturePages: 14, change: 15, present: 16, shares: 17, wild: 18,
   ground: 19, innerGround: 20, cover: 21, land: 22, shade: 23, picture: 24, shore: 25, pictureOpacity: 26, fields: 27,
-  shoreBefore: 28, shoreAfter: 29,
+  shores: 28,
 } as const;
 export type Sampler = keyof typeof UNITS;
 
@@ -187,12 +187,42 @@ export class Device {
     gl.deleteTexture(stored);
   }
 
+  /** An empty array of images of numbers, each decoded into a layer of its own by `sheet`. */
+  sheets(width: number, height: number, layers: number, levels: number): WebGLTexture {
+    const { gl } = this;
+    const texture = gl.createTexture();
+    this.bind('shores', texture, gl.TEXTURE_2D_ARRAY);
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, gl.RG16F, width, height, layers);
+    this.filter(gl.TEXTURE_2D_ARRAY, gl.CLAMP_TO_EDGE);
+    return texture;
+  }
+
+  /** Decode an image into the corner of a layer, `reduce` times smaller, with zeros beside it, and average that into the layer's mipmap levels. */
+  sheet(image: ImageBitmap, array: WebGLTexture, layer: number, reduce: number, width: number, height: number, levels: number): void {
+    const { gl } = this;
+    const stored = this.stored(image.width, image.height);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, image.width, image.height, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    this.decode(stored, false, reduce, Math.ceil(image.width / reduce), Math.ceil(image.height / reduce), () => {
+      gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, array, 0, layer);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]);
+    });
+    gl.deleteTexture(stored);
+    this.halve(array, layer, width, height, levels);
+  }
+
   /** Copy a tile of colours into a layer, and average it into that layer's mipmap levels. */
   pictureTile(image: ImageBitmap, array: WebGLTexture, layer: number, levels: number): void {
     const { gl } = this;
     const { width, height } = image;
     this.bind('tiles', array, gl.TEXTURE_2D_ARRAY);
     gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, width, height, 1, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    this.halve(array, layer, width, height, levels);
+  }
+
+  /** Average a layer into its mipmap levels. */
+  private halve(array: WebGLTexture, layer: number, width: number, height: number, levels: number): void {
+    const { gl } = this;
     const [from, to] = [gl.createFramebuffer(), gl.createFramebuffer()];
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, from);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to);
