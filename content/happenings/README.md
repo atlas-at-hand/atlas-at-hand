@@ -71,6 +71,7 @@ sources:
 - **Say who is `indoors: true`,** on the point from which they are inside a house. The map then draws no figures on its roof, and writes "(indoors)" behind the name. It ends when they move, or with the next point.
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets
@@ -104,7 +105,7 @@ In a story that rests on witnesses, each time is the one that they gave.
 
 ## The ground of a battle
 
-The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle is played on the landscape, from 60 km up, or in the 3D city it names.
+The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle gets its ground from a file in `content/battlefields/`, whose README says how to write one. Without it, a battle is played on the landscape, from 60 km up, or in the 3D city it names.
 
 ## Check
 

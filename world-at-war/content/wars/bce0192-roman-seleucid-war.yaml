@@ -2,10 +2,9 @@ id: roman-seleucid-war
 name: Roman–Seleucid War
 start: "-192"
 end: "-188"
-tier: C
+tier: B
 summary: "The war between the Roman Republic and the Seleucid king Antiochus III that ended Seleucid rule in western Asia Minor. Antiochus crossed to Greece in 192 BCE at the invitation of the Aetolian League and was beaten at Thermopylae in 191 BCE. Roman, Pergamene and Rhodian fleets then won at sea off Corycus, Side and Myonessus, and a Roman army under Lucius Cornelius Scipio, with his brother Scipio Africanus, crossed into Asia. At Magnesia near Mount Sipylus, in the winter of 190–189 BCE, the Romans and Eumenes II of Pergamon routed Antiochus’s much larger army. By the Treaty of Apamea in 188 BCE Antiochus gave up all his lands north and west of the Taurus, his elephants and most of his fleet, and agreed to pay 15,000 talents, most of it in twelve yearly instalments. Rome kept no land in Asia: most of it went to Pergamon and the south-west to Rhodes."
 countries: [tr, gr, sy]
-commanders: [hannibal]
 sides:
   - id: rom
     name: Roman Republic, Pergamon and Rhodes
@@ -29,3 +28,150 @@ sources:
   - title: Treaty of Apamea (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Apamea
   - title: John D. Grainger, The Roman War of Antiochos the Great (Brill, 2002)
+  - title: "Livy, History of Rome, book 35 (Wikisource)"
+    url: https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_35
+  - title: "Livy, History of Rome, book 37 (Wikisource)"
+    url: https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_37
+  - title: "Livy, History of Rome, book 38 (Wikisource)"
+    url: https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_38
+  - title: "Livy, History of Rome, book 39 (Wikisource)"
+    url: https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_39
+steps:
+  - title: Antiochus in Greece
+    date: 192–191 BCE
+    when: "-192"
+    borders: "-191"
+    countries: [gr, tr]
+    body:
+      - "Antiochus III ruled from the Aegean to Iran and wanted back the cities in Thrace and Asia Minor that his forefathers had held. The Aetolians of central Greece had helped Rome to beat Macedon and felt cheated of their reward. They seized Demetrias and called on the king to free Greece from the Romans. He landed there in the autumn of 192 BCE with a small army, and few Greeks joined him."
+      - "In the spring of 191 BCE Philip V of Macedon sided with Rome, and the consul Manius Acilius Glabrio marched into Thessaly, where town after town opened its gates. Antiochus tried to hold the pass of Thermopylae, as the Spartans had once done against the Persians. The Romans got round him by a path over the hills. He fled to Ephesus, and the Romans turned to besieging the Aetolians at Heraclea and Naupactus."
+    facts:
+      - [Antiochus lands at Demetrias, "autumn 192 BCE"]
+      - [Battle of Thermopylae, "spring 191 BCE, Roman victory"]
+    markers:
+      - kind: event
+        side: sel
+        name: Demetrias
+        date: autumn 192 BCE
+        text: Antiochus landed here at the invitation of the Aetolians.
+        lonlat: [22.95, 39.35]
+        lp: r
+      - kind: battle
+        side: rom
+        name: Battle of Thermopylae
+        date: spring 191 BCE
+        text: Glabrio drove Antiochus from the pass and out of Greece.
+        lonlat: [22.54, 38.8]
+        lp: l
+    arrows:
+      - side: sel
+        label: Antiochus
+        phase: 1
+        via: [[26.0, 39.9], [25.0, 39.75], [23.8, 39.3], [23.2, 39.0], [22.97, 39.3]]
+      - side: rom
+        label: Glabrio
+        phase: 2
+        via: [[19.5, 40.75], [20.7, 40.0], [21.6, 39.65], [22.4, 39.45], [22.45, 38.9]]
+      - side: sel
+        phase: 3
+        via: [[22.75, 38.8], [23.3, 38.65], [24.1, 38.3], [24.65, 38.0], [25.6, 37.9], [26.6, 37.85], [27.3, 37.94]]
+  - title: The war for the sea
+    date: 191–190 BCE
+    when: "-191"
+    borders: "-190"
+    countries: [tr, gr]
+    commanders: [hannibal]
+    body:
+      - "Rome could reach Asia only if its fleet and those of its allies, Rhodes and King Eumenes II of Pergamon, ruled the Aegean. In 191 BCE Gaius Livius beat the king’s admiral Polyxenidas off Corycus. Antiochus had a second fleet built in Phoenicia and gave it to Hannibal, who had come to him as an exile."
+      - "In the summer of 190 BCE the Rhodians under Eudamus met Hannibal off Side and drove him back with half his ships damaged. A little later the Romans and Rhodians, with 80 ships, fought the king’s main fleet of 89 at Myonessus. The Rhodians carried pots of fire on poles over their bows, and ships that turned away from the fire were rammed in the side. Antiochus lost 42 ships. He gave up Lysimachia on the European shore, and with it the crossing to Asia."
+    facts:
+      - [Off Side, "36 Rhodian ships against 47, summer 190 BCE (Livy)"]
+      - [Myonessus, "80 Roman and Rhodian ships against 89 (Livy)"]
+    markers:
+      - kind: naval
+        side: rom
+        name: Corycus
+        date: 191 BCE
+        text: Gaius Livius and Eumenes beat Polyxenidas off this cape.
+        lonlat: [26.45, 38.1]
+        lp: l
+      - kind: naval
+        side: rom
+        name: Side
+        date: summer 190 BCE
+        text: The Rhodians beat the fleet that Hannibal was bringing from Phoenicia.
+        lonlat: [31.2, 36.72]
+        lp: t
+      - kind: naval
+        side: rom
+        name: Myonessus
+        date: autumn 190 BCE
+        text: The Romans and Rhodians destroyed almost half of the king’s main fleet.
+        lonlat: [26.85, 37.98]
+        lp: r
+    arrows:
+      - side: sel
+        label: Hannibal
+        phase: 1
+        via: [[35.3, 34.3], [34.9, 35.6], [33.9, 35.95], [32.5, 35.95], [31.4, 36.55]]
+      - side: rom
+        label: Rhodians
+        phase: 1
+        via: [[28.3, 36.4], [28.8, 36.35], [29.6, 36.05], [30.3, 36.05], [30.9, 36.55]]
+  - title: The Scipios in Asia and Magnesia
+    date: 190–189 BCE
+    when: "-190"
+    borders: "-189"
+    countries: [gr, tr]
+    commanders: [scipio-africanus]
+    body:
+      - "Lucius Scipio was consul in 190 BCE, and his brother Africanus went with him as his adviser. They gave the Aetolians a truce of six months, took the long road through Macedon and Thrace, which Philip had made ready with bridges and supplies, and crossed the Hellespont without a fight. Antiochus offered to pay half the cost of the war. In secret his envoy offered Africanus his captured son back, and a fortune. Africanus thanked him for his son, refused the money and advised the king to accept whatever terms he was given."
+      - "Africanus fell ill and was brought to Elaea, where Antiochus sent him his son without ransom. So he was not at the battle near Magnesia, at the foot of Mount Sipylus, that winter. Antiochus broke through on his right and rode on to the Roman camp. On the other wing Eumenes scattered the king’s scythed chariots, which ran back into their own lines, and charged. The men who fled ran in among the phalanx, and it broke up. The king’s envoys came to Sardis, and it was Africanus who read out the terms."
+    facts:
+      - [Roman and allied army, "about 30,000 men (Livy)"]
+      - [Army of Antiochus, "60,000 foot and 12,000 horse (Livy); about 50,000 in a modern estimate"]
+      - [Killed, "53,000 of the king’s men and about 350 Romans (Livy); perhaps 10,000 and 5,000 by a modern estimate"]
+    markers:
+      - kind: event
+        side: rom
+        name: Hellespont
+        date: 190 BCE
+        text: The first Roman army to cross into Asia.
+        lonlat: [26.6, 40.25]
+        lp: t
+      - kind: event
+        side: rom
+        name: Elaea
+        date: 190 BCE
+        text: Scipio Africanus lay ill here and got his son back from Antiochus.
+        lonlat: [27.04, 38.94]
+        lp: l
+      - kind: battle
+        side: rom
+        name: Battle of Magnesia
+        date: winter 190–189 BCE
+        text: The Romans and Eumenes of Pergamon routed Antiochus’s army.
+        lonlat: [27.5, 38.65]
+      - kind: treaty
+        name: Sardis
+        date: early 189 BCE
+        text: The king’s envoys accepted the Roman terms.
+        lonlat: [28.04, 38.49]
+        lp: r
+    arrows:
+      - side: rom
+        label: The Scipios
+        via: [[22.4, 38.6], [22.4, 39.5], [22.7, 40.5], [24.2, 41.0], [25.9, 41.0], [26.75, 40.6], [26.6, 40.2], [26.3, 39.85], [26.95, 39.55], [27.15, 39.0], [27.45, 38.7]]
+outcome:
+  title: Antiochus driven back over the Taurus
+  body:
+    - "The peace was sworn at Apamea in 188 BCE. Antiochus gave up Europe and all of Asia Minor on the near side of the Taurus, his elephants and all but ten of his warships, and was to pay 15,000 talents, most of it over twelve years. He was also to hand over Hannibal, who escaped. At Patara the Romans burned fifty of his ships."
+    - "Rome kept none of the land. Eumenes of Pergamon got the larger part, on both sides of the Hellespont, and Rhodes got Lycia and most of Caria. Greek cities that had taken Rome’s side in time stayed free. The Aetolians had made their own peace in 189 BCE. They lost their independence in foreign affairs and paid 500 talents in all."
+    - "The Galatians of the uplands paid too. In 189 BCE the consul Manlius Vulso marched through the country, took money from towns on the way, stormed the Galatians’ camps in the hills and sold many thousands of them as slaves. The army came home with riches that later Romans blamed for the decline of their morals (Livy). In Rome the money of Antiochus became a weapon against the Scipios, who were asked to account for it."
+  facts:
+    - [Result, "Roman, Pergamene and Rhodian victory; Treaty of Apamea, 188 BCE"]
+    - [Seleucids lost, "All of Asia Minor north and west of the Taurus and their places in Thrace"]
+    - [Gains, "Most to Pergamon; Lycia and most of Caria to Rhodes; none to Rome"]
+    - [Money, "15,000 talents to Rome over twelve years; 400 talents to Eumenes; 500 talents from the Aetolians"]
+    - [Shown in the triumph of Lucius Scipio, "137,420 pounds of silver and 224,000 tetradrachms (Livy)"]
+    - [Fleet, "All but ten warships given up; fifty burned at Patara"]

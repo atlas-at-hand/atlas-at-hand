@@ -1,0 +1,405 @@
+id: zhang-qian-119bce
+name: Zhang Qian opens the way to the west
+kind: voyage
+summary: >-
+  Back in China, Zhang Qian has the emperor look for a road to India, loses his rank in the war and wins it back with a new plan. About
+  119 BCE he leads 300 men with gold, silk and herds to the Wusun near Issyk-Kul. They refuse an alliance, but his deputies ride on to
+  Ferghana, Bactria and Parthia. From then on envoys and goods go back and forth along the roads later called the Silk Road.
+checked: true
+city: xian
+war: han-xiongnu-war
+step: 3
+clock: false
+start: -123-03-01T08:00
+end: -112-06-20T08:00
+view: {center: [88, 38], size_km: [4900, 2800]}
+sides:
+  - {id: han, name: The Han, ink: red}
+  - {id: deputies, name: Deputy envoys, ink: orange}
+  - {id: wusun, name: The Wusun, ink: green}
+
+places:
+  - {name: Chang’an, at: [108.88, 34.31], text: "The Han capital, beside today’s Xi’an."}
+  - {name: Hanzhong, at: [107.33, 33.15], text: "The region he came from. His grave is shown near Chenggu."}
+  - {name: Dingxiang, at: [112.2, 40.4], text: "A commandery at the edge of the steppe, south of today’s Hohhot."}
+  - {name: Youbeiping, at: [118.9, 41.4], text: "A commandery in the north-east. The place of its seat is approximate."}
+  - {name: Shu, at: [104.07, 30.66], text: "Today’s Sichuan. The mark is at Chengdu."}
+  - {name: Dian, at: [102.592, 24.667], text: "A kingdom by the lake of Kunming."}
+  - {name: Dunhuang, at: [94.66, 40.14], text: "The last oasis before the desert."}
+  - {name: Loulan, at: [89.91, 40.52]}
+  - {name: Qiuci, at: [82.96, 41.72], text: "Now Kucha."}
+  - {name: Chigu, at: [78.25, 42.32], text: "The Wusun’s chief town, somewhere near Issyk-Kul. The place is an estimate."}
+  - {name: Dayuan, at: [69.62, 40.28], text: "The kingdom of Ferghana. The mark is at Khujand."}
+  - {name: Kangju, at: [69.28, 41.31], text: "A people of herders on the Syr Darya."}
+  - {name: Lanshi, at: [66.90, 36.76], text: "The chief town of Daxia, now Balkh."}
+  - {name: Anxi, at: [62.19, 37.66], text: "The Parthian kingdom. The mark is at Merv, near its eastern edge."}
+  - {name: Yutian, at: [79.92, 37.11], text: "Now Khotan, known for its jade."}
+
+units:
+  - id: guide-army
+    side: han
+    name: The army of Wei Qing
+    type: cavalry
+    track:
+      - {t: -123-03-01T08:00, at: [112.3000, 40.4500], note: "Zhang Qian shows the army where to find water and grass."}
+      - {t: -123-03-20T08:00, at: [112.0000, 42.6000]}
+      - {t: -123-04-01T08:00, at: [112.0000, 42.6000]}
+      - {t: -123-04-20T08:00, at: [112.3000, 40.4500]}
+      - {t: -123-05-20T08:00, at: [112.3000, 40.4500], state: gone}
+  - id: envoys-shu
+    side: han
+    name: Envoys to the west of Shu
+    type: crowd
+    track:
+      - {t: -122-03-20T08:00, at: [104.0700, 30.6600], note: "Envoys leave Shu for the west."}
+      - {t: -122-03-30T19:10, at: [103.0000, 29.9800]}
+      - {t: -122-04-05T08:00, at: [102.3000, 30.0000], note: "The Zuo let nobody through."}
+      - {t: -122-04-20T08:00, at: [102.3000, 30.0000]}
+      - {t: -122-04-25T12:32, at: [103.0000, 29.9800]}
+      - {t: -122-05-05T08:00, at: [104.0700, 30.6600]}
+      - {t: -122-06-20T08:00, at: [104.0700, 30.6600], state: gone}
+  - id: envoys-dian
+    side: han
+    name: Envoys to Dian
+    type: crowd
+    track:
+      - {t: -122-03-20T08:00, at: [104.6200, 28.7700], note: "Envoys leave Qianwei for the south-west."}
+      - {t: -122-04-08T07:22, at: [104.2000, 27.4000]}
+      - {t: -122-04-27T14:57, at: [103.8000, 26.0000]}
+      - {t: -122-05-20T08:00, at: [102.5900, 24.7000], note: "The king of Dian keeps them as guests and helps them look for a way."}
+      - {t: -122-08-20T08:00, at: [102.5900, 24.7000]}
+      - {t: -122-09-01T12:54, at: [101.5000, 25.0500]}
+      - {t: -122-09-12T08:00, at: [100.5500, 25.4000], note: "The Kunming close the way."}
+      - {t: -122-09-20T08:00, at: [100.5500, 25.4000]}
+      - {t: -122-10-02T01:38, at: [101.5000, 25.0500]}
+      - {t: -122-10-15T08:00, at: [102.5900, 24.7000]}
+      - {t: -121-05-20T08:00, at: [102.5900, 24.7000]}
+      - {t: -121-06-16T12:16, at: [103.8000, 26.0000]}
+      - {t: -121-07-09T15:04, at: [104.2000, 27.4000]}
+      - {t: -121-08-01T08:00, at: [104.6200, 28.7700]}
+      - {t: -121-09-10T08:00, at: [104.6200, 28.7700], state: gone}
+  - id: li-guang-riders
+    side: han
+    name: Li Guang’s riders
+    type: cavalry
+    strength: 4000
+    track:
+      - {t: -121-05-25T08:00, at: [118.9000, 41.5000], note: "Li Guang rides ahead with 4,000 men."}
+      - {t: -121-06-10T08:00, at: [118.3000, 44.0000], note: "The king of the east surrounds them with tens of thousands of riders."}
+      - {t: -121-06-13T08:00, at: [118.3000, 44.0000]}
+      - {t: -121-07-05T08:00, at: [118.9000, 41.5000]}
+      - {t: -121-07-20T08:00, at: [118.9000, 41.5000], state: gone}
+  - id: late-riders
+    side: han
+    name: Zhang Qian’s riders
+    type: cavalry
+    strength: 10000
+    track:
+      - {t: -121-05-28T08:00, at: [118.9000, 41.5000], note: "Zhang Qian leads 10,000 riders on another way."}
+      - {t: -121-06-04T20:43, at: [120.3000, 42.8000]}
+      - {t: -121-06-12T08:00, at: [118.5500, 43.8500], note: "He arrives late. The Xiongnu ride off."}
+      - {t: -121-06-14T08:00, at: [118.5500, 43.8500]}
+      - {t: -121-07-08T08:00, at: [118.9000, 41.5000]}
+      - {t: -121-07-22T08:00, at: [118.9000, 41.5000], state: gone}
+  - id: embassy
+    side: han
+    name: The great embassy
+    type: crowd
+    commander: zhang-qian
+    strength: 300
+    track:
+      - {t: -119-09-01T08:00, at: [108.9000, 34.3100], note: "They leave Chang'an with 600 horses and tens of thousands of cattle and sheep. The day is an estimate."}
+      - {t: -119-09-10T21:53, at: [107.1500, 34.3700]}
+      - {t: -119-09-18T20:14, at: [105.7200, 34.5800]}
+      - {t: -119-10-03T02:48, at: [103.8000, 36.0600]}
+      - {t: -119-10-16T22:32, at: [102.6400, 37.9300]}
+      - {t: -119-10-30T02:11, at: [100.4500, 38.9300]}
+      - {t: -119-11-10T09:14, at: [98.5100, 39.7400]}
+      - {t: -119-11-25T03:27, at: [95.7800, 40.5200]}
+      - {t: -119-12-01T08:00, at: [94.6600, 40.1400], note: "They pass the winter at the edge of the desert. This is an estimate."}
+      - {t: -118-02-20T08:00, at: [94.6600, 40.1400]}
+      - {t: -118-03-03T01:28, at: [92.5000, 40.3000]}
+      - {t: -118-03-15T21:47, at: [89.9100, 40.5200]}
+      - {t: -118-04-04T22:06, at: [86.1500, 41.7600]}
+      - {t: -118-04-20T08:00, at: [82.9600, 41.7200]}
+      - {t: -118-05-09T18:35, at: [80.2600, 41.1700]}
+      - {t: -118-05-16T23:14, at: [79.2300, 41.2100]}
+      - {t: -118-05-22T20:51, at: [78.4300, 41.4200]}
+      - {t: -118-05-27T20:16, at: [78.0000, 41.8500]}
+      - {t: -118-06-01T08:00, at: [78.3000, 42.2800], note: "Among the Wusun, near the lake Issyk-Kul."}
+      - {t: -116-05-01T08:00, at: [78.3000, 42.2800], note: "They start for home with guides and envoys of the Wusun."}
+      - {t: -116-05-06T03:26, at: [78.0000, 41.8500]}
+      - {t: -116-05-11T11:23, at: [78.4300, 41.4200]}
+      - {t: -116-05-17T19:06, at: [79.2300, 41.2100]}
+      - {t: -116-05-25T12:06, at: [80.2600, 41.1700]}
+      - {t: -116-06-15T08:00, at: [82.9600, 41.7200]}
+      - {t: -116-07-13T13:06, at: [86.1500, 41.7600]}
+      - {t: -116-08-19T04:19, at: [89.9100, 40.5200]}
+      - {t: -116-09-11T16:42, at: [92.5000, 40.3000]}
+      - {t: -116-10-01T08:00, at: [94.6600, 40.1400]}
+      - {t: -116-10-08T21:12, at: [95.7800, 40.5200]}
+      - {t: -116-10-26T21:15, at: [98.5100, 39.7400]}
+      - {t: -116-11-09T15:53, at: [100.4500, 38.9300]}
+      - {t: -116-11-25T16:54, at: [102.6400, 37.9300]}
+      - {t: -116-12-12T13:33, at: [103.8000, 36.0600]}
+      - {t: -116-12-29T23:25, at: [105.7200, 34.5800]}
+      - {t: -115-01-08T15:35, at: [107.1500, 34.3700]}
+      - {t: -115-01-20T08:00, at: [108.9000, 34.3100], note: "Back in Chang'an."}
+      - {t: -115-06-01T08:00, at: [108.9000, 34.3100], state: gone}
+  - id: wusun
+    side: wusun
+    name: The Wusun
+    type: cavalry
+    later: "Years later they ask for a Han princess after all, when the Xiongnu threaten them."
+    track:
+      - {t: -118-05-01T08:00, at: [78.0000, 42.3000], note: "The Wusun ride with their herds. The site of their chief town is unknown."}
+      - {t: -116-05-10T08:00, at: [78.0000, 42.3000], state: gone}
+  - id: to-dayuan
+    side: deputies
+    name: Deputies to Dayuan and Kangju
+    type: crowd
+    track:
+      - {t: -118-09-01T08:00, at: [78.3000, 42.2800], note: "Deputies leave for Dayuan and Kangju."}
+      - {t: -118-09-12T10:37, at: [76.9000, 41.5500]}
+      - {t: -118-09-22T12:06, at: [75.4000, 41.3000]}
+      - {t: -118-10-03T21:51, at: [73.8000, 40.8000]}
+      - {t: -118-10-10T22:36, at: [72.8000, 40.5300]}
+      - {t: -118-10-23T06:55, at: [70.9400, 40.5300]}
+      - {t: -118-11-01T08:00, at: [69.6200, 40.2800]}
+      - {t: -117-04-01T08:00, at: [69.6200, 40.2800]}
+      - {t: -117-04-15T08:00, at: [69.2800, 41.3100]}
+      - {t: -114-08-01T08:00, at: [69.2800, 41.3100]}
+      - {t: -114-08-20T03:53, at: [69.6200, 40.2800]}
+      - {t: -114-09-07T12:45, at: [70.9400, 40.5300]}
+      - {t: -114-10-02T14:29, at: [72.8000, 40.5300]}
+      - {t: -114-10-12T02:01, at: [73.4400, 40.3100]}
+      - {t: -114-10-22T16:32, at: [73.2500, 39.7300]}
+      - {t: -114-10-31T17:19, at: [73.9100, 39.6900]}
+      - {t: -114-11-19T00:18, at: [75.2500, 39.7200]}
+      - {t: -114-11-30T01:18, at: [75.9900, 39.4700]}
+      - {t: -113-03-11T01:06, at: [82.9600, 41.7200]}
+      - {t: -113-04-22T06:22, at: [86.1500, 41.7600]}
+      - {t: -113-06-16T02:07, at: [89.9100, 40.5200]}
+      - {t: -113-07-21T06:43, at: [92.5000, 40.3000]}
+      - {t: -113-08-19T16:01, at: [94.6600, 40.1400]}
+      - {t: -113-09-05T05:48, at: [95.7800, 40.5200]}
+      - {t: -113-10-14T18:14, at: [98.5100, 39.7400]}
+      - {t: -113-11-14T00:00, at: [100.4500, 38.9300]}
+      - {t: -113-12-19T05:13, at: [102.6400, 37.9300]}
+      - {t: -112-01-25T05:29, at: [103.8000, 36.0600]}
+      - {t: -112-03-04T10:47, at: [105.7200, 34.5800]}
+      - {t: -112-03-25T16:26, at: [107.1500, 34.3700]}
+      - {t: -112-04-20T08:00, at: [108.9000, 34.3100]}
+      - {t: -112-06-20T08:00, at: [108.9000, 34.3100], state: gone}
+  - id: to-daxia
+    side: deputies
+    name: Deputies to Daxia and Anxi
+    type: crowd
+    track:
+      - {t: -118-09-03T08:00, at: [78.3000, 42.2800], note: "Deputies leave for the Yuezhi, Daxia and Anxi."}
+      - {t: -118-09-19T06:20, at: [76.9000, 41.5500]}
+      - {t: -118-10-03T16:37, at: [75.4000, 41.3000]}
+      - {t: -118-10-20T01:10, at: [73.8000, 40.8000]}
+      - {t: -118-10-30T03:09, at: [72.8000, 40.5300]}
+      - {t: -118-11-16T20:03, at: [70.9400, 40.5300]}
+      - {t: -118-11-29T19:21, at: [69.6200, 40.2800]}
+      - {t: -118-12-26T10:29, at: [66.9700, 39.6500]}
+      - {t: -117-01-25T07:40, at: [67.1900, 37.2700]}
+      - {t: -117-02-01T08:00, at: [66.9000, 36.7600], note: "In Daxia."}
+      - {t: -117-06-01T08:00, at: [66.9000, 36.7600]}
+      - {t: -117-06-21T22:02, at: [64.8000, 36.6000]}
+      - {t: -117-07-20T08:00, at: [62.1900, 37.6600], note: "At the eastern edge of Anxi, the Parthian kingdom."}
+      - {t: -114-08-01T08:00, at: [62.1900, 37.6600]}
+      - {t: -114-09-30T09:39, at: [66.9000, 36.7600]}
+      - {t: -114-10-24T20:42, at: [68.8600, 36.7300]}
+      - {t: -114-11-16T02:50, at: [70.5800, 37.1200]}
+      - {t: -114-12-08T21:30, at: [72.4000, 36.9500]}
+      - {t: -113-01-03T20:20, at: [74.4800, 37.0900]}
+      - {t: -113-01-17T22:09, at: [75.2300, 37.7700]}
+      - {t: -113-01-28T08:29, at: [75.7500, 38.3000]}
+      - {t: -113-02-15T17:59, at: [77.2500, 38.4100]}
+      - {t: -113-03-25T08:27, at: [79.9200, 37.1100]}
+      - {t: -113-04-28T18:29, at: [82.6900, 37.0600]}
+      - {t: -113-06-06T15:14, at: [85.5300, 38.1400]}
+      - {t: -113-07-11T13:41, at: [88.1700, 39.0200]}
+      - {t: -113-09-29T09:20, at: [94.6600, 40.1400]}
+      - {t: -113-10-13T22:35, at: [95.7800, 40.5200]}
+      - {t: -113-11-17T15:20, at: [98.5100, 39.7400]}
+      - {t: -113-12-14T04:35, at: [100.4500, 38.9300]}
+      - {t: -112-01-14T02:42, at: [102.6400, 37.9300]}
+      - {t: -112-02-15T14:37, at: [103.8000, 36.0600]}
+      - {t: -112-03-21T04:02, at: [105.7200, 34.5800]}
+      - {t: -112-04-08T19:31, at: [107.1500, 34.3700]}
+      - {t: -112-05-01T08:00, at: [108.9000, 34.3100], note: "Back with people from the west."}
+      - {t: -112-06-20T08:00, at: [108.9000, 34.3100], state: gone}
+  - id: to-yutian
+    side: deputies
+    name: Deputies to Yutian and Yumi
+    type: crowd
+    track:
+      - {t: -118-09-05T08:00, at: [78.3000, 42.2800], note: "Deputies leave for Yutian and Yumi."}
+      - {t: -118-09-10T17:28, at: [78.0000, 41.8500]}
+      - {t: -118-09-16T16:59, at: [78.4300, 41.4200]}
+      - {t: -118-09-23T19:10, at: [79.2300, 41.2100]}
+      - {t: -118-10-02T10:40, at: [80.2600, 41.1700]}
+      - {t: -118-10-26T22:20, at: [78.0000, 39.8000]}
+      - {t: -118-11-12T17:13, at: [77.2500, 38.4100]}
+      - {t: -118-12-10T08:00, at: [79.9200, 37.1100], note: "In Yutian, now Khotan."}
+      - {t: -117-04-01T08:00, at: [79.9200, 37.1100]}
+      - {t: -117-04-15T08:00, at: [81.6600, 36.8600], note: "In Yumi, near today's Keriya."}
+      - {t: -114-08-01T08:00, at: [81.6600, 36.8600]}
+      - {t: -114-08-11T21:33, at: [82.6900, 37.0600]}
+      - {t: -114-09-12T00:44, at: [85.5300, 38.1400]}
+      - {t: -114-10-10T00:22, at: [88.1700, 39.0200]}
+      - {t: -114-12-12T22:54, at: [94.6600, 40.1400]}
+      - {t: -114-12-24T14:40, at: [95.7800, 40.5200]}
+      - {t: -113-01-21T09:44, at: [98.5100, 39.7400]}
+      - {t: -113-02-11T16:12, at: [100.4500, 38.9300]}
+      - {t: -113-03-07T10:40, at: [102.6400, 37.9300]}
+      - {t: -113-04-02T11:25, at: [103.8000, 36.0600]}
+      - {t: -113-04-29T08:35, at: [105.7200, 34.5800]}
+      - {t: -113-05-14T07:03, at: [107.1500, 34.3700]}
+      - {t: -113-06-01T08:00, at: [108.9000, 34.3100]}
+      - {t: -113-08-20T08:00, at: [108.9000, 34.3100], state: gone}
+
+people:
+  - id: zhang-qian
+    name: Zhang Qian
+    role: Envoy of Emperor Wu
+    side: han
+    track:
+      - {t: -123-03-01T08:00, with: guide-army}
+      - {t: -123-05-10T08:00, at: [108.92, 34.30]}
+      - {t: -121-04-20T08:00, at: [108.92, 34.30]}
+      - {t: -121-05-28T08:00, with: late-riders}
+      - {t: -121-08-20T08:00, at: [108.92, 34.30]}
+      - {t: -119-08-20T08:00, at: [108.92, 34.30]}
+      - {t: -119-09-01T08:00, with: embassy}
+      - {t: -115-05-01T08:00, at: [108.92, 34.30]}
+      - {t: -114-06-20T08:00, at: [108.92, 34.30]}
+    events:
+      - {t: -114-06-20T08:00, kind: leaves, text: "He dies. The day is an estimate."}
+  - id: li-guang
+    name: Li Guang
+    role: General, famous for his bow
+    side: han
+    later: "In 119 BCE he loses his way in the desert, comes late himself and takes his own life."
+    track:
+      - {t: -121-05-25T08:00, with: li-guang-riders}
+      - {t: -121-07-15T08:00, at: [118.9, 41.5]}
+    events:
+      - {t: -121-07-18T08:00, kind: leaves}
+  - id: kunmo
+    name: Liejiaomi
+    role: The kunmo, king of the Wusun
+    side: wusun
+    later: "Very old, he marries the Han princess Liu Xijun and a Xiongnu princess too, and gives Liu Xijun to his grandson."
+    track:
+      - {t: -118-05-01T08:00, with: wusun}
+
+moments:
+  - t: -123-03-20T08:00
+    title: The man who knows the grass
+    view: {center: [112, 41.4], size_km: [760, 520]}
+    body:
+      - "China is at war with the Xiongnu, the riders of the northern steppe. General Wei Qing leads a large army out against them. Zhang Qian goes along as an officer. He has lived among the Xiongnu for more than ten years and knows where there is water and grass, so men and horses do not go hungry or thirsty."
+      - "The emperor makes him Marquis of Bowang for this, and for his long journey to the west."
+    doubt: "The army marched twice that spring. The histories do not give its way in detail, and the line is an estimate."
+  - t: -122-03-20T08:00
+    title: Four ways to India
+    view: {center: [103, 28.6], size_km: [1000, 760]}
+    body:
+      - "In Bactria Zhang Qian once saw bamboo and cloth from Shu, in south-western China, that had come by way of India. So there must be a road from Shu to India, he tells the emperor, and it would keep clear of the Xiongnu."
+      - "The emperor sends envoys out in secret by four ways. Each party gets one or two thousand li, some 400 to 800 kilometres. Then the peoples of the mountains stop them."
+    facts: [["Ways tried", "4"]]
+    doubt: "Two of the four are drawn, and their lines are estimates. Zhang Qian himself stays behind."
+  - t: -122-08-20T08:00
+    title: Which is larger, Han or Dian?
+    view: {center: [102, 25.3], size_km: [560, 380]}
+    body:
+      - "The king of Dian keeps the envoys as his guests and helps them look for a way. He asks them whether Han is larger than his own land. Having no road to it, he cannot know."
+      - "To the west the Kunming block every way for more than a year. They have no chiefs, the Chinese write, and rob and kill envoys. No party reaches India."
+    doubt: "Only the Chinese side of this is written down. The peoples of these mountains had reasons to keep an empire’s envoys out. In 109 BCE Han armies took Dian."
+  - t: -121-06-10T08:00
+    title: Too late
+    view: {center: [118.9, 43], size_km: [620, 420]}
+    body:
+      - "Two armies leave Youbeiping by different ways. Li Guang rides ahead with 4,000 men, Zhang Qian follows with 10,000. A much larger Xiongnu army surrounds Li Guang, and over two days more than half of his men die."
+      - "When Zhang Qian arrives, the Xiongnu ride off. He has missed the appointed day, and the law punishes this with death. He pays a ransom and becomes a commoner."
+    facts: [["Li Guang’s riders", "4,000"], ["Zhang Qian’s riders", "10,000"]]
+    doubt: "The place of the battle is unknown, some hundred li from Youbeiping. The Shiji gives the year 121 BCE in one chapter and seems to mean 122 in another."
+  - t: -119-06-01T08:00
+    title: To cut off the right arm
+    view: {center: [94, 39], size_km: [3400, 1900]}
+    body:
+      - "Without rank, but still asked for advice, Zhang Qian tells the emperor of the Wusun. Their king, the kunmo, was left in the wild as a baby, people say. A crow brought him meat and a wolf fed him milk. The chanyu brought him up, but now he obeys the Xiongnu only in name."
+      - "Two years ago the Xiongnu lost the pastures on the road to the west. Offer them to the Wusun, he says, with rich gifts and a princess. That would cut off the right arm of the Xiongnu."
+    doubt: "The Shiji says that the Xiongnu killed the kunmo’s father. The Book of Han says that the Yuezhi did."
+  - t: -119-09-01T08:00
+    title: Three hundred men and a moving herd
+    view: {center: [101.5, 37.5], size_km: [1700, 1050]}
+    body:
+      - "The emperor gives him an officer’s rank and 300 men, each with two horses. They drive tens of thousands of cattle and sheep and carry gold and silk of enormous worth. Many deputies with staffs of office go along, to be sent to other countries."
+      - "The road that he once travelled as a prisoner is now free. After the Xiongnu lost it, their people were moved to other lands."
+    facts: [["Men", "300"], ["Horses", "600"]]
+    doubt: "The year is usually given as 119 BCE. The histories do not date the start, nor name the places on the way. The winter by the desert is an estimate."
+  - t: -118-06-01T08:00
+    title: The old king of the Wusun
+    view: {center: [79.5, 41.9], size_km: [760, 480]}
+    body:
+      - "The Wusun live with their horses in the high valleys by Issyk-Kul. The old king receives the envoy as he would a messenger of the chanyu, without a bow."
+      - "Zhang Qian says that he will take the gifts back if the king does not bow for them. The king bows, but only for the gifts."
+    doubt: "The Book of Han gives a distance from Aksu to their chief town Chigu that points to the shore of Issyk-Kul. Its site has not been found. The way over the Bedel Pass is an estimate."
+  - t: -118-07-15T08:00
+    title: A divided people
+    view: {center: [79.5, 41.9], size_km: [760, 480]}
+    body:
+      - "Move east, and the emperor will give you a princess, Zhang Qian offers. But the king is old and cannot decide alone. One of his sons and a grandson each have more than ten thousand riders of their own and are close to war with one another."
+      - "The great men of the Wusun do not know how large the Han realm is. The Xiongnu are near, and they fear them. Nobody wants to move. There will be no alliance."
+    facts: [["Riders of king, son and grandson", "over 10,000 each"]]
+  - t: -118-09-01T08:00
+    title: The deputies ride on
+    view: {center: [73, 39.6], size_km: [2200, 1300]}
+    body:
+      - "Zhang Qian sends his deputies to other countries, to Dayuan and Kangju, to the Yuezhi, Daxia and Anxi, to India, and to Yutian and Yumi at the edge of the desert."
+      - "The first Han envoys in Anxi, the Parthian kingdom, are met at its eastern border by 20,000 riders, writes Sima Qian. The king later sends envoys back with them, with eggs of a great bird and with conjurers."
+    facts: [["Countries named", "8"]]
+    doubt: "The histories name the countries and not the ways, the days or the deputies. Three of the parties are drawn. Whether the one for India got there is not told. It is likely, but not certain, that the first envoys in Anxi were Zhang Qian’s."
+  - t: -115-01-20T08:00
+    title: The Wusun see Chang’an
+    view: {center: [96, 38], size_km: [3000, 1700]}
+    body:
+      - "The Wusun give Zhang Qian guides for the way home. Several dozen of them come along with several dozen horses, to thank the emperor and to see for themselves how large his realm is."
+      - "They go home and tell what they saw, and their people think more highly of the Han. Zhang Qian becomes Grand Herald, one of the nine high ministers. He is in charge of guests from abroad."
+    doubt: "115 BCE is the year in the histories. How long he stayed with the Wusun is unknown."
+  - t: -114-06-01T08:00
+    title: The marquis dies
+    view: {center: [107.8, 33.8], size_km: [620, 400]}
+    body:
+      - "A little more than a year after his return Zhang Qian dies. He is buried in Hanzhong, the region he came from."
+      - "His name stays in use. Later envoys all call themselves Marquis of Bowang, because the foreign countries trust it."
+    doubt: "Neither the day nor the place of his death is told. Scholars name 114 or 113 BCE as the year."
+  - t: -112-05-10T08:00
+    title: The road is open
+    view: {center: [88, 38], size_km: [4900, 2800]}
+    body:
+      - "A year or more later the deputies come back from Daxia and other countries, many with people from there. Sima Qian writes that Zhang Qian “bored the hole”. He means the way through to the west."
+      - "Now five to ten or more missions leave every year, some with hundreds of people. Vines and lucerne from Dayuan are planted by the palaces. Many envoys are poor men who hope to sell the emperor’s goods for themselves. The oases must feed them all, and grow tired of it."
+      - "In 104 BCE the emperor starts a war against Dayuan over its horses. Of the first army only one or two men in ten come back."
+    doubt: "The deputies came back at different times, which nobody wrote down. Goods had passed from hand to hand on parts of these roads long before. The name Silk Road is modern."
+
+notes:
+  - "The story comes from Sima Qian’s Shiji, written at the same court within a few decades, and from Ban Gu’s Book of Han of the 1st century CE."
+  - "The histories give the years 123, 122, 121 and 115 BCE. The start of the great embassy, its way and all days are estimates."
+  - "The Chinese histories tell this as a success of the emperor. What the Wusun, the people of the oases or the drivers of the herds thought of it is known only from a few lines."
+
+sources:
+  - {title: "Friedrich Hirth, The Story of Chang K’ién, China’s Pioneer in Western Asia (1917), a translation of Shiji 123", url: "https://archive.org/details/jstor-592911"}
+  - {title: "Sima Qian, Shiji, chapter 123 (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷123"}
+  - {title: "Sima Qian, Shiji, chapter 111 on the generals (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷111"}
+  - {title: "Sima Qian, Shiji, chapter 109 on Li Guang (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷109"}
+  - {title: "Sima Qian, Shiji, chapter 116 on the south-west (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷116"}
+  - {title: "Ban Gu, Book of Han, chapter 61 (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷061"}
+  - {title: "Ban Gu, Book of Han, chapter 96 on the Wusun (Chinese text, Wikisource)", url: "https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷096下"}
+  - {title: "Zhang Qian (Wikipedia)", url: "https://en.wikipedia.org/wiki/Zhang_Qian"}
+  - {title: "Wusun (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wusun"}

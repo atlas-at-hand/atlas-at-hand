@@ -2,7 +2,7 @@ id: dummers-war
 name: Dummer’s War
 start: "1722-07-25"
 end: "1725-12-15"
-tier: C
+tier: B
 summary: "A war between the Wabanaki Confederacy and New England and Nova Scotia over the lands between the Kennebec River and Acadia. The Wabanaki had never accepted the British sovereignty written into the Treaty of Portsmouth of 1713, and as New England settlers and forts spread east of the Kennebec they resisted, encouraged and armed by New France and by the Jesuit missionary Sébastien Rale at Norridgewock. After New Englanders raided Norridgewock in January 1722 to seize Rale, the Wabanaki burned the settlement of Brunswick, and Governor Samuel Shute of Massachusetts declared war on 25 July 1722; Lieutenant Governor William Dummer, after whom the war is named, directed it once Shute left for England. In Nova Scotia the Mi’kmaq and Wolastoqiyik (Maliseet) blockaded Annapolis Royal, seized New England fishing boats and fought at Winnepang (Jeddore Harbour) in 1722, and attacked Annapolis Royal again in 1724, while in the west the Abenaki leader Gray Lock raided the towns of the Connecticut valley. On 12 August 1724 (23 August New Style) some 200 rangers under Jeremiah Moulton and Johnson Harmon surprised Norridgewock, killing Rale, the sachem Mog and, by most accounts, about 80 Abenaki, many of them women and children, and burning the village. On 9 May 1725 John Lovewell’s company of volunteer scalp hunters fought the Pequawket Abenaki under Paugus at Pequawket (Fryeburg, Maine); both leaders were killed, only about 20 of Lovewell’s men survived, and the Pequawket afterwards left their town for Canada. Penobscot leaders led by Loron (Sauguaaram) negotiated a peace, signed at Boston on 15 December 1725 and confirmed with the Mi’kmaq at Annapolis Royal in 1726 and at Falmouth in 1727. The English text declared the Wabanaki subjects of the Crown; Loron said publicly that they had agreed to peace, not to submission."
 countries: [us, ca]
 sides:
@@ -32,3 +32,173 @@ sources:
     url: http://www.biographi.ca/en/bio/rale_sebastien_2E.html
   - title: Sauguaaram (Loron) (Dictionary of Canadian Biography)
     url: http://www.biographi.ca/en/bio/sauguaaram_3E.html
+  - title: Mog (Dictionary of Canadian Biography)
+    url: http://www.biographi.ca/en/bio/mog_2E.html
+  - title: Gray Lock (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Gray_Lock
+  - title: Battle of Winnepang (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Winnepang
+  - title: Fort Dummer (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Fort_Dummer
+steps:
+  - title: Raids on the Kennebec and in Nova Scotia
+    date: "1722"
+    when: "1722-07-25"
+    borders: "1722-07-25"
+    countries: [us, ca]
+    body:
+      - "In January 1722 Thomas Westbrook led 300 New England men to Norridgewock to seize the missionary Sébastien Rale. He escaped, and they carried off his papers. In June Wabanaki fighters burned Brunswick and took some sixty prisoners, most of whom they soon let go. Governor Shute declared war in July. In September 400 to 500 fighters burned 26 houses at Arrowsic, near the mouth of the Kennebec."
+      - "In Nova Scotia the Mi’kmaq and Wolastoqiyik blockaded Annapolis Royal in July and took 18 New England fishing vessels. The British seized 22 Mi’kmaq there as hostages. Two armed sloops from Canso then attacked a Mi’kmaq camp at Winnepang, freed prisoners and killed 35 of the 39 men they found, by their own report."
+    facts:
+      - [Fishing vessels taken, "18, July 1722"]
+      - [War declared by Massachusetts, "25 July 1722"]
+    markers:
+      - kind: event
+        side: ne
+        name: Norridgewock
+        date: "January 1722"
+        text: Westbrook’s men searched the Abenaki town for Father Rale and took his papers.
+        lonlat: [-69.883, 44.767]
+        lp: t
+      - kind: taken
+        side: wab
+        name: Brunswick
+        date: "June 1722"
+        text: Wabanaki fighters burned the settlement.
+        lonlat: [-69.978, 43.894]
+        lp: l
+      - kind: battle
+        side: wab
+        name: Arrowsic
+        date: "10 September 1722"
+        text: "Houses were burned and cattle killed, but the garrison held its fort."
+        lonlat: [-69.77, 43.85]
+        lp: r
+      - kind: siege
+        side: wab
+        name: Annapolis Royal
+        date: "July 1722"
+        text: Mi’kmaq and Wolastoqiyik tried to cut off the capital of Nova Scotia from its supplies.
+        lonlat: [-65.515, 44.742]
+        lp: t
+      - kind: naval
+        side: ne
+        name: Winnepang
+        date: "July 1722"
+        text: New England sloops attacked Mi’kmaq who held captured fishing vessels in the harbour.
+        lonlat: [-63.055, 44.776]
+        lp: b
+    arrows:
+      - side: wab
+        label: Raids down the Kennebec
+        via: [[-69.85, 44.7], [-69.75, 44.35], [-69.85, 44.05], [-69.95, 43.93]]
+      - side: ne
+        label: Sloops from Canso
+        via: [[-61, 45.27], [-61.6, 44.95], [-62.4, 44.72], [-63, 44.73]]
+  - title: Gray Lock’s war and the fall of Norridgewock
+    date: "1723 – 1724"
+    when: "1724-08-12"
+    borders: "1724-08-12"
+    countries: [us, ca]
+    body:
+      - "In the west Gray Lock led raids from Missisquoi on Lake Champlain. He struck Northfield and Rutland in August 1723 and Northfield again in October. Massachusetts built Fort Dummer on the Connecticut River to stop him, and his men attacked it in October 1724. On the coast Wabanaki crews in captured boats took 22 more vessels in 1724."
+      - "On 12 August 1724 rangers under Johnson Harmon and Jeremiah Moulton surprised Norridgewock. They had come up the Kennebec in whaleboats from Fort Richmond with 208 men. They killed Mog with his wife and two children, and Father Rale, and burned the town. Many people were shot in the river as they fled. The rangers brought back 26 Abenaki scalps and Rale’s for the bounty, and most accounts put the dead at about 80."
+    facts:
+      - [Rangers at Norridgewock, "208 left Fort Richmond; the French wrote of 1,100"]
+      - [Abenaki killed there, "About 80 by most accounts; 26 scalps were brought to Boston"]
+    markers:
+      - kind: battle
+        side: ne
+        name: Norridgewock
+        date: "12 August 1724"
+        text: The Abenaki town was burned. Some 150 survivors went to the missions of St Francis and Bécancour in Canada.
+        lonlat: [-69.883, 44.767]
+        lp: t
+      - kind: event
+        side: wab
+        name: Missisquoi
+        date: "1723 – 1727"
+        text: Gray Lock’s town and the base of his raids.
+        lonlat: [-73.125, 44.92]
+        lp: t
+      - kind: battle
+        side: wab
+        name: Northfield
+        date: "August and October 1723"
+        text: Raided twice by Gray Lock’s men.
+        lonlat: [-72.453, 42.695]
+        lp: b
+      - kind: siege
+        name: Fort Dummer
+        date: "11 October 1724"
+        text: Seventy Abenaki attacked the new fort and killed three or four of its men.
+        lonlat: [-72.567, 42.825]
+        lp: l
+      - kind: battle
+        side: wab
+        name: Annapolis Royal
+        date: "4 July 1724"
+        text: Sixty Mi’kmaq and Wolastoqiyik raided the town.
+        lonlat: [-65.515, 44.742]
+        lp: b
+    arrows:
+      - side: wab
+        label: Gray Lock
+        via: [[-73.15, 44.85], [-73.3, 44.2], [-73, 43.5], [-72.5, 42.95]]
+      - side: ne
+        label: Harmon and Moulton
+        via: [[-69.8, 44.09], [-69.72, 44.4], [-69.66, 44.6], [-69.85, 44.73]]
+  - title: Pequawket and the peace
+    date: "1725"
+    when: "1725-12-15"
+    borders: "1725-12-15"
+    countries: [us, ca]
+    body:
+      - "Early in 1725 New England men burned a second Penobscot town. On 9 May John Lovewell’s company, out for scalp bounties, met Paugus and his men by a pond at Pequawket. Of the 34 rangers in the fight about 20 lived. Lovewell and Paugus were both killed, and the Pequawket people left for Canada."
+      - "The Penobscot, led by Loron, agreed to a ceasefire on 31 July and signed a treaty at Boston on 15 December. The Mi’kmaq and Wolastoqiyik made peace at Annapolis Royal in June 1726, and other Abenaki at Falmouth in 1727. Gray Lock never signed."
+    facts:
+      - [Battle of Pequawket, "9 May 1725"]
+      - [Treaty of Boston, "15 December 1725"]
+    markers:
+      - kind: battle
+        name: Pequawket
+        date: "9 May 1725"
+        text: "Both leaders died in a day-long fight, now called Lovewell’s Fight."
+        lonlat: [-70.936, 44.021]
+        lp: t
+      - kind: taken
+        side: ne
+        name: Penobscot town (approximate)
+        date: "Early 1725"
+        text: The second Penobscot town that New England troops burned in this war.
+        lonlat: [-68.65, 44.943]
+        lp: t
+      - kind: treaty
+        name: Boston
+        date: "15 December 1725"
+        text: Loron and other Penobscot leaders signed the peace.
+        lonlat: [-71.057, 42.36]
+        lp: b
+      - kind: treaty
+        name: Annapolis Royal
+        date: "June 1726"
+        text: Mi’kmaq and Wolastoqiyik leaders confirmed the treaty for Nova Scotia.
+        lonlat: [-65.515, 44.742]
+        lp: b
+    arrows:
+      - side: ne
+        label: Lovewell
+        via: [[-71.45, 42.8], [-71.35, 43.3], [-71.15, 43.68], [-70.97, 43.98]]
+outcome:
+  title: "Peace on paper, settlers on the Kennebec"
+  borders: "1727-07-31"
+  countries: [us, ca]
+  land: false  # the Wabanaki own no land on the map
+  body:
+    - "New England gained the most. Norridgewock and the Penobscot towns were burned, many Abenaki families moved to the missions in Canada, and settlers came into the lower Kennebec. In Nova Scotia neither side had beaten the other, and there the peace lasted for some 18 years."
+    - "The two sides did not agree on what they had signed. The English text made the Wabanaki subjects who admitted their guilt. In January 1726, once a missionary had read it to him, Loron rejected it: he had not meant to accept the British king or to force other nations to submit. Massachusetts gave no ground, and the Penobscot ratified the treaty in August. In Nova Scotia the Mi’kmaq and Wolastoqiyik refused to call themselves British subjects."
+  facts:
+    - [Result, "New England victory in Maine; no decision in Nova Scotia"]
+    - [Land, "No cession drawn on the map; settlers moved into the lower Kennebec"]
+    - [Killed, "No full count; about 80 at Norridgewock by most accounts"]
+    - [Treaties, "Boston 1725, Annapolis Royal 1726, Falmouth 1727"]
