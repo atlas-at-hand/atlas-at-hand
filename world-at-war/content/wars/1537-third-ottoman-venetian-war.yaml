@@ -36,22 +36,25 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Preveza
   - title: Siege of Castelnuovo (Wikipedia)
     url: https://en.wikipedia.org/wiki/Siege_of_Castelnuovo
+  - title: Andrea Doria (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Andrea_Doria
   - title: "Barbarossa in the Aegean (William Miller, Essays on the Latin Orient)"
     url: https://www.gutenberg.org/files/69026/old/69026-h/69026-h.htm
 steps:
   - title: Corfu
-    date: 1537
+    date: July–September 1537
     when: "1537-07"
     borders: "1537-09-15"
     countries: [gr, al, it, tr]
-    commanders: [suleiman-the-magnificent]
+    commanders: [suleiman-the-magnificent, hayreddin-barbarossa, andrea-doria]
     body:
-      - In 1537 Suleiman brought a great army to Valona in Albania, meaning to cross to Italy with Hayreddin Barbarossa’s fleet while his ally Francis I of France attacked Charles V in the north. At the end of July Ottoman troops landed near Otranto and ravaged the country, carrying thousands of people into slavery, but the French attack was slow to come and they were withdrawn. A series of clashes at sea with Venetian galleys gave the sultan a reason to turn on Venice, which had tried to stay neutral.
-      - In late August some 25,000 Ottoman troops landed on Corfu, Venice’s key to the Adriatic. They burned the countryside and carried off many islanders, but the guns of the citadel, rebuilt to withstand artillery, held them off. With rain, disease in the camp and the season ending, Suleiman lifted the siege in mid-September. Barbarossa then swept through the Aegean, sacking Aegina and taking or forcing tribute from the Venetian islands and the Duchy of Naxos.
+      - In 1537 Suleiman brought a great army to Valona in Albania, meaning to cross to Italy with Hayreddin Barbarossa’s fleet while his ally Francis I of France attacked Charles V in the north. At the end of July Ottoman troops landed near Otranto and ravaged the country, carrying thousands of people into slavery, but the French attack was slow to come and they were withdrawn.
+      - Charles’s admiral Andrea Doria cruised from Messina with 28 galleys. He took supply ships, and off Antipaxos he captured the 12 galleys of the commander of Gallipoli in a hard fight in July. Then he drew off before Barbarossa’s main fleet. Venice had tried to stay neutral, but a series of clashes between its galleys and Ottoman ships gave the sultan a reason to turn on it.
+      - In late August some 25,000 Ottoman troops landed on Corfu, Venice’s key to the Adriatic. They burned the countryside and carried off many islanders, but the guns of the citadel held them off. To save food, the garrison turned women, children and old men out of the fortress. The besiegers would not take them in either, and many died in the ditches between the two. With rain, disease in the camp and the season ending, Suleiman lifted the siege in mid-September.
     facts:
       - [Siege of Corfu, "late August – mid-September 1537"]
       - [Ottoman troops on Corfu, "about 25,000"]
-      - [Islands lost by Venice, "Aegina, Paros, Ios, Karpathos and others"]
+      - [Garrison, "about 4,000, half Italians and half Corfiots"]
     markers:
       - kind: event
         side: ot
@@ -65,62 +68,158 @@ steps:
         date: late July 1537
         text: Ottoman troops landed at Castro nearby and raided the Salento for two weeks.
         lonlat: [18.49, 40.15]
+      - kind: naval
+        side: hl
+        name: Antipaxos
+        date: July 1537
+        text: Andrea Doria took 12 Ottoman galleys here, then sailed back to Messina.
+        lonlat: [20.1, 39.1]
       - kind: held
         side: ve
         name: Corfu
         date: late August – mid-September 1537
         text: The Venetian citadel withstood the Ottoman bombardment, and the sultan withdrew.
         lonlat: [19.92, 39.62]
+    arrows:
+      - side: ot
+        label: Barbarossa
+        phase: 1
+        via: [[19.3, 40.4], [18.85, 40.3], [18.56, 40.17]]
+      - side: hl
+        label: Andrea Doria
+        phase: 2
+        via: [[15.75, 37.95], [16.8, 37.8], [18.8, 38.6], [20.02, 39.07]]
+      - side: ot
+        label: Suleiman I
+        phase: 3
+        via: [[19.49, 40.43], [19.85, 40.0], [19.9, 39.68]]
+      - side: ot
+        phase: 3
+        via: [[18.55, 40.1], [19.2, 39.85], [19.85, 39.64]]
+  - title: The Aegean islands
+    date: autumn 1537
+    when: "1537-09-20"
+    borders: "1537-12-31"
+    countries: [gr, tr]
+    commanders: [hayreddin-barbarossa]
+    body:
+      - From Corfu Barbarossa took the fleet round the Morea into the Aegean, where Venice and the families of its old crusading captains ruled islands of Greek farmers and fishermen. Aegina was stormed. By the Venetian and Greek accounts the men were killed and some 6,000 women and children carried off. A French admiral who called there soon afterwards found nobody.
+      - Naxos bought its safety. Duke Giovanni IV Crispo watched the furniture of his palace go aboard the flagship and promised 5,000 ducats a year. He then wrote to the pope and the princes of Europe, begging them to make common cause while there was time. On Mykonos many people escaped to Tinos, and the others were taken. Albanians later settled empty Aegina.
+    facts:
+      - [Islands lost by Venice, "Aegina, Paros, Ios, Karpathos and others"]
+      - [Carried off from Aegina, "about 6,000 women and children"]
+      - [Tribute of Naxos, "5,000 ducats a year"]
+    markers:
       - kind: taken
         side: ot
         name: Aegina
         date: autumn 1537
         text: Barbarossa sacked the island and carried off much of its population.
         lonlat: [23.43, 37.75]
+        lp: l
       - kind: event
         side: ot
         name: Naxos
         date: autumn 1537
         text: The Duke of Naxos, a Venetian vassal, had to pay the sultan tribute; the duchy was annexed in 1566.
         lonlat: [25.37, 37.1]
+      - kind: taken
+        side: ot
+        name: Mykonos
+        date: autumn 1537
+        text: Many islanders fled to Tinos, which stayed Venetian. The others were carried off.
+        lonlat: [25.33, 37.45]
+        lp: t
     arrows:
       - side: ot
-        label: Suleiman I
-        phase: 1
-        via: [[19.49, 40.43], [19.85, 40.0], [19.9, 39.68]]
-      - side: ot
         label: Barbarossa
-        phase: 1
-        via: [[18.55, 40.1], [19.2, 39.85], [19.85, 39.64]]
+        via: [[21.3, 36.9], [22.5, 36.1], [23.35, 36.9], [23.42, 37.68]]
       - side: ot
-        label: Barbarossa in the Aegean
-        phase: 2
-        via: [[22.6, 37.3], [23.43, 37.72], [24.6, 37.35], [25.35, 37.12]]
-  - title: Preveza and the peace
-    date: 1538–1540
+        via: [[23.5, 37.66], [24.3, 37.35], [25.3, 37.14]]
+  - title: Preveza
+    date: February – 28 September 1538
     when: "1538-02"
-    borders: "1540-10-02"
-    countries: [gr, it, es, me, mt, tr]
+    borders: "1538-09-28"
+    countries: [gr, it, es, mt, tr]
+    commanders: [hayreddin-barbarossa, andrea-doria]
     body:
-      - In February 1538 Pope Paul III, Venice and Charles V formed a Holy League. In September its fleet, under the Genoese admiral Andrea Doria with the Venetians under Vincenzo Capello and the papal galleys under Marco Grimani, found Barbarossa’s smaller fleet sheltering in the Gulf of Arta, near the old battlefield of Actium. Doria would not force the narrow entrance under the guns of Preveza. On 28 September, as the League ships moved off down the coast, Barbarossa came out and attacked. The League lost a number of ships, and Doria withdrew to Corfu with the rest.
-      - In October Spanish troops took Castelnuovo at the mouth of the Bay of Kotor, but in the summer of 1539 Barbarossa besieged it by land and sea and killed almost all of its garrison. Venice made a separate peace on 2 October 1540. It gave up Nauplia and Monemvasia, its last towns in the Morea, recognised the loss of the Aegean islands and paid 300,000 ducats. The Ottoman fleet was now the strongest in the eastern Mediterranean.
+      - In February 1538 Pope Paul III, Venice and Charles V formed a Holy League. In September its fleet, under Andrea Doria with the Venetians under Vincenzo Capello and the papal galleys under Marco Grimani, found Barbarossa’s smaller fleet in the Gulf of Arta, near the old battlefield of Actium. Doria would not force the narrow entrance under the guns of Preveza. Some days before, he had met a messenger from Barbarossa, who was offering to change sides if he got Tunis back. Nothing came of the talks, and nobody knows how seriously either man meant them.
+      - On 28 September, as the League ships moved off down the coast, Barbarossa came out. The wind dropped, and the League’s sailing ships lay still, far from the galleys. The great galleon of Venice under Alessandro Condalmiero fought off the Ottoman galleys alone until dark. Doria steered to and fro with his galleys and did not close. The League lost a number of ships, and he withdrew to Corfu with the rest.
+      - Why he held back has been argued ever since. The Venetians and the pope’s men said that he would not risk his ships, many of them his own property, to save Venice. The emperor’s men said that the Venetians ignored his signal to attack and that only nine galleys followed him. The chronicler of the Knights of Malta blamed the wind and the confusion.
     facts:
       - [Holy League, February 1538]
       - [Battle of Preveza, "28 September 1538, Ottoman victory"]
-      - [Peace, "2 October 1540; Venice cedes Nauplia and Monemvasia and pays 300,000 ducats"]
+      - [Holy League fleet, "133 to 146 galleys and 50 to 72 sailing ships, by different sources"]
+      - [Ottoman fleet, "122 to 150 galleys and smaller ships; one count gives 210"]
     markers:
       - kind: naval
         side: ot
         name: Battle of Preveza
         date: 28 September 1538
         text: Barbarossa sallied from the Gulf of Arta and attacked the larger League fleet as it moved off. Doria broke off the fight.
-        lonlat: [20.75, 38.96]
+        lonlat: [20.66, 38.9]
+        lp: l
+      - kind: event
+        side: hl
+        name: Parga
+        date: 20 September 1538
+        text: Doria and the viceroy of Sicily met a messenger of Barbarossa here in secret.
+        lonlat: [20.4, 39.28]
+        lp: t
+    arrows:
+      - side: hl
+        label: Andrea Doria
+        phase: 1
+        via: [[19.92, 39.55], [20.2, 39.2], [20.5, 38.95]]
+      - side: ot
+        label: Barbarossa
+        phase: 2
+        via: [[20.85, 38.98], [20.75, 38.95], [20.65, 38.8]]
+  - title: Castelnuovo
+    date: October 1538 – August 1539
+    when: "1538-10-27"
+    borders: "1539-08-07"
+    countries: [me, it, es, tr]
+    commanders: [hayreddin-barbarossa, andrea-doria]
+    body:
+      - In October 1538 the League’s fleet took Castelnuovo at the mouth of the Bay of Kotor. Venice thought that the town should be its own, but Charles V kept it and left about 4,000 men there, most of them Spanish veterans under Francisco Sarmiento. The League fell apart over it.
+      - In July 1539 Barbarossa came with some 200 ships, while Ulamen, the governor of Bosnia, brought an army by land. Doria lay at Otranto with 51 galleys, too few to help, and sent word that Sarmiento should give up the town. Barbarossa offered the garrison free passage to Italy with their flags and 20 ducats a man. They answered that they would rather die. The town fell on 7 August after a siege of three weeks. Almost all the defenders were dead, and the Ottomans had lost several times as many.
+    facts:
+      - [Castelnuovo taken by the League, "October 1538"]
+      - [Garrison, "about 4,000"]
+      - [Castelnuovo taken by Barbarossa, "7 August 1539"]
+    markers:
       - kind: taken
         side: ot
         name: Castelnuovo
-        date: August 1539
-        text: Taken by Spanish troops in 1538 and retaken by Barbarossa after a hard siege, in which most of the garrison died.
+        date: 7 August 1539
+        text: Taken by the League’s fleet in 1538 and retaken by Barbarossa after a hard siege, in which most of the garrison died.
         lonlat: [18.53, 42.45]
+      - kind: event
+        side: hl
+        name: Otranto
+        date: summer 1539
+        text: Andrea Doria waited here with 51 galleys and could not relieve the town.
+        lonlat: [18.49, 40.15]
+    arrows:
+      - side: hl
+        label: Andrea Doria
+        phase: 1
+        via: [[19.8, 39.8], [18.9, 40.9], [18.45, 42.35]]
+      - side: ot
+        label: Barbarossa
+        phase: 2
+        via: [[19.7, 39.6], [19.05, 40.6], [18.9, 41.6], [18.55, 42.37]]
+  - title: The peace of 1540
+    date: 2 October 1540
+    when: "1540-10-02"
+    borders: "1540-10-02"
+    countries: [gr, it, tr]
+    body:
+      - Venice lived by its trade with the Levant and could not go on alone. It made a separate peace on 2 October 1540. It gave up Nauplia and Monemvasia, its last towns in the Morea, recognised the loss of the Aegean islands and paid 300,000 ducats. The Ottoman fleet was now the strongest in the eastern Mediterranean.
+    facts:
+      - [Peace, "2 October 1540; Venice cedes Nauplia and Monemvasia and pays 300,000 ducats"]
+    markers:
       - kind: treaty
         side: ot
         name: Nauplia
@@ -133,10 +232,6 @@ steps:
         date: 1540
         text: The rock fortress, Venetian since 1464, was handed over to the Ottomans under the peace.
         lonlat: [23.06, 36.69]
-    arrows:
-      - side: hl
-        label: Andrea Doria
-        via: [[19.92, 39.6], [20.3, 39.25], [20.62, 38.98]]
 outcome:
   title: Venice pays for a lost war
   land: near  # Požega and western Slavonia passed from the Habsburgs in their own war of 1536–1537
