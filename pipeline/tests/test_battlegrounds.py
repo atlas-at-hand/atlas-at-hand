@@ -85,6 +85,17 @@ def test_the_shade_falls_away_from_the_light_and_not_on_water():
     assert (south[:, 30:, 3] == 0).all()
 
 
+def test_a_younger_heap_is_taken_out_and_the_slope_runs_on():
+    slope = np.tile(np.linspace(100, 120, 60), (60, 1))
+    heaped = slope.copy()
+    heaped[25:35, 25:35] += 50
+    ring = [(0.4, 0.4), (0.6, 0.4), (0.6, 0.6), (0.4, 0.6)]
+    level = battlegrounds.level(heaped, (0, 0, 1, 1), [ring])
+    assert np.abs(level - slope).max() < 2
+    assert heaped.max() > 150, "the heights read are left as they were"
+    assert (battlegrounds.level(slope, (0, 0, 1, 1), []) == slope).all()
+
+
 def test_a_ground_can_be_flat():
     # No tile of heights is read here: there is none for this box.
     lines, picture = battlegrounds.relief(ground(relief=False), shapely.Polygon(), Path("/nowhere"))

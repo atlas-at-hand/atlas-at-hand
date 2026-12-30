@@ -13,6 +13,8 @@ openstreetmap: openstreetmap-czech-republic-2026   # the source with today's sha
 interval: 10                             # optional: metres between contours
 smooth_m: 60                             # optional: over how many metres today's heights are smoothed
 relief: false                            # optional: draws no heights, where people have dug the hills away since
+levelled:                                # optional: younger heaps, pits and tall roofs, taken out of today's heights
+  - {name: the waste heap of Seehausen, polygon: [[12.39, 51.404], ...]}
 areas:                                   # other covers, in the order in which they are drawn
   - {kind: woods, name: Turas wood, across_m: [2500, 1200], at: [16.68, 49.14], estimate: true, basis: "..."}
 features:
