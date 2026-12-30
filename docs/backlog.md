@@ -137,6 +137,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Riga:** quays instead of green banks, the sand hills before the ramparts, ornaments on the art nouveau houses, and a derivation faster than its 7 minutes. *Suggested place.*
 - [ ] **Fei River, Talas and Panipat in 1761:** compare World at War's texts on these wars with the stories, since some numbers differ. Read Rogers, Bielenstein and Diefenbach. Fu Jian, Xie Xuan, Gao Xianzhi, Ahmad Shah Durrani and Sadashivrao Bhau could be commanders. *Suggested place.*
 - [ ] **1968:** Nanterre and the Renault works on Île Seguin are missing in Paris, and Ruzyně airport in Prague. Bratislava is not a 3D city. Dubček, Svoboda and de Gaulle could be followed. *Suggested place.*
+- [ ] **Caillié, Burton and Speke, Stanley:** compare Stanley's numbers and fights with Jeal's biography and the published diaries of Stanley and Frank Pocock, and look for oral histories of Bumbireh and the Congo towns. Cameron's crossing of 1873 to 1875 is missing. *Suggested place.*
+- [ ] **Lake Tanganyika** has a coarse outline: Ujiji and Kasenge island lie on land, 5 to 11 km from the water. *Suggested place.*
 
 ## Priority 3: open to everyone
 
