@@ -1570,3 +1570,18 @@ Centre, CC BY 4.0), changed, and the heights of the ground around the map from
 the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
 changed. The texts, landmarks and outlines in `content/pergamon/` are the
 atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, rivers and trees of Seville (`seville/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines and floors of buildings that OpenStreetMap lacks come from the
+Overture Maps Foundation (Open Database License), which has them from the
+Instituto Geográfico Nacional (España), CC BY 4.0, and Microsoft ML Buildings,
+changed. The heights of the ground come from IGN's terrain model MDT05: "MDT05
+CC BY 4.0 scne.es", changed. The river's courses until the 20th century were
+drawn from the first edition of its Mapa Topográfico Nacional 1:50.000 ("CC BY
+4.0 ign.es") and from its aerial photographs of 1956 and of 1973 to 1986 ("CC BY
+4.0 scne.es"), and those before 1100 after the maps in Borja Barrera and others
+(2018), Boletín Geológico y Minero 129, 371-420. The years of today's houses are
+estimated with GHS-BUILT-S and their heights in part with GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/seville/` are the atlas's own.

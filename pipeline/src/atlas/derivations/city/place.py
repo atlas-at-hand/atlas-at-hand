@@ -622,6 +622,11 @@ NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 # canal, Marina di Ravenna and the sea in the east, the pinewood of San Vitale and the lagoons of the north-east on the rest. The ground lies
 # a metre or two above the sea, and in the drained lagoons below it.
 RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
+# On the Avenida de la Constitución, north of the cathedral, so that the old town, Triana, La Cartuja and the park of María Luisa lie on the
+# finer ground in the middle, and Italica 8 km to the north-west, the Copper Age town of Valencina and El Carambolo on the edge of the
+# Aljarafe, the old bends of the Guadalquivir, the airport and Dos Hermanas on the rest. The plain lies 3 to 15 m above the sea and the
+# plateau of the Aljarafe rises to some 150 m. Its story begins with Valencina.
+SEVILLE = City("seville", 37.3860, -5.9920, first=-2699)
 
 # On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
 # lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the

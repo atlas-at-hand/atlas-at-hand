@@ -1317,6 +1317,15 @@ describe('shapes', () => {
     }
   });
 
+  it('builds Seville’s towers, cathedral, half-oval palace and parasols as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'giralda', side: 13.6, height: 82, crown: 'orbs' }, 82], [{ kind: 'giralda', side: 13.6, height: 70, crown: 'cross' }, 70], [{ kind: 'giralda', side: 13.6, height: 98, crown: 'belfry' }, 98],
+      [{ kind: 'torreoro', diameter: 15.2, height: 30 }, 30], [{ kind: 'torreoro', diameter: 15.2, height: 36.8, lantern: true }, 36.8],
+      [{ kind: 'hispalense', width: 82, depth: 118, height: 37 }, 46], [{ kind: 'hispalense', width: 82, depth: 118, height: 37, works: true }, 24],
+      [{ kind: 'hemiciclo', width: 262, reach: 158, depth: 17, height: 16, towers: 72 }, 72], [{ kind: 'setas', width: 72, depth: 150, height: 26 }, 26],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
+  });
+
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

@@ -1428,6 +1428,17 @@ export type Shape =
   | { kind: 'aperture'; width: number; depth: number; height: number }
   | { kind: 'helix'; diameter: number; height: number }
   | { kind: 'dougong'; width: number; depth: number; height: number }
+  /**
+   * Seville (seville.ts). The Giralda, a square minaret with `orbs` on top until 1356, then a `cross`, and since 1568 a `belfry`.
+   * The Golden Tower with its twelve sides, and with `lantern` its round top. The cathedral, half built with `works`. The Plaza de
+   * España, half an oval with a tower at each end up to `towers`, whose place is the middle of its open side. The timber parasols
+   * of the Plaza de la Encarnación.
+   */
+  | { kind: 'giralda'; side: number; height: number; crown: 'orbs' | 'cross' | 'belfry' }
+  | { kind: 'torreoro'; diameter: number; height: number; lantern?: boolean }
+  | { kind: 'hispalense'; width: number; depth: number; height: number; works?: boolean }
+  | { kind: 'hemiciclo'; width: number; reach: number; depth: number; height: number; towers: number }
+  | { kind: 'setas'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

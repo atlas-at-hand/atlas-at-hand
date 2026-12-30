@@ -460,6 +460,7 @@ const en = {
   'cityEnterText.caral': 'See Caral, one of the oldest cities of the Americas, rise on a desert terrace above a green valley, with its stepped pyramids and sunken round plazas, sink under sand and be dug out again, up close.',
   'cityEnterText.aksum': 'See Aksum through 2,700 years: farms on a hillside, the capital with its giant stelae and mansions, the first churches of Ethiopia, the ruins among which emperors were crowned, and the stela that came home from Rome, up close.',
   'cityEnterText.vijayanagara': 'See Vijayanagara fill the valleys between its granite hills with palaces, temples and canals, fall in 1565, and become the ruins and villages of Hampi, up close.',
+  'cityEnterText.seville': 'See Seville through 5,000 years, as the Guadalquivir changes its bed around it: Hispalis, the Almohads\' city of the Giralda, the harbour of the fleets to the Americas and the fairs of 1929 and 1992, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

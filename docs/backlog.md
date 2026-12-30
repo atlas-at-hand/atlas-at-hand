@@ -31,6 +31,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Commanders that the battles name and World at War lacks:** Charles Martel, Alp Arslan, Romanos IV, Alfonso VIII and Muhammad al-Nasir. *Suggested place.*
 - [ ] **Wars of Oceania without steps,** ten of them, such as Whanganui in 1847, the Dog Tax War, Castle Hill and New Britain in 1943. *Suggested place.*
 - [ ] **War areas under a 3D city.** The areas of a war's step do not show where a 3D city is drawn, as in Paris in 1871. *Suggested place.*
+- [ ] **Real years for Seville's houses.** Its houses of today have estimated years, because the Spanish cadastre's services gave no answers in December 2026. `importers/catastro.py` reads its files for Madrid, and `houses` in `derivations/seville/modern.py` could take the years from them. *Suggested place.*
+- [ ] **Palaces without a court have a hole in the roof.** `palace` in `web/src/city/landmarks.ts` divides by `courts`, so `courts: 0` leaves the middle open. Landmarks in Cahokia, Cologne, Granada, Milan and Tokyo have it. *Suggested place.*
 - [ ] **Better heights for Cologne.** North Rhine-Westphalia's and the city's models of buildings and ground are open under "Datenlizenz Deutschland – Zero – Version 2.0", the licence of Berlin's data. They would give real heights and roofs, and finer ground. *Suggested place.*
 
 ## Priority 3: open to everyone

@@ -1,0 +1,35 @@
+id: overture-seville-2026
+name: Overture Maps buildings, Seville
+version: Release 2026-12-16.0, theme buildings, type building, cut to the box -6.1505, 37.2601, -5.8335, 37.5119
+reviewed_on: 2026-12-30
+url: https://docs.overturemaps.org/guides/buildings/
+doi:
+  unknown: Overture gives none.
+citation: >-
+  Overture Maps Foundation (2026). Buildings, release 2026-12-16.0, https://overturemaps.org. With outlines from the
+  Instituto Geográfico Nacional (España), OpenStreetMap contributors and Microsoft ML Buildings.
+licence: Open Data Commons Open Database License (ODbL) 1.0
+licence_url: https://docs.overturemaps.org/attribution/
+# A database derived from it must be offered under the ODbL too. IGN's outlines are under CC BY 4.0, credited as
+# "Instituto Geográfico Nacional (España)".
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: The whole world. The atlas keeps a box of 28 km around Seville.
+temporal_coverage: Buildings as surveyed, found in pictures and mapped by December 2026
+time_slices: One. No building carries a year.
+bp_epoch: not_applicable
+grid_spacing:
+  unknown: Not applicable. The data are outlines.
+cell_registration: not_gridded
+horizontal_crs: EPSG:4326
+vertical_reference: Heights are metres above the ground beside the building. Few have one, but most have a number of floors.
+method: >-
+  Overture joins several datasets and keeps one outline where they overlap, OpenStreetMap's first. In this box 181,223
+  outlines are from Spain's Instituto Geográfico Nacional (CC BY 4.0), 48,764 from OpenStreetMap (ODbL) and 579 from
+  Microsoft ML Buildings (ODbL). 172,400 of IGN's have a number of floors. The atlas takes IGN's and Microsoft's from this
+  file, where its own extract of OpenStreetMap (openstreetmap-andalucia-2026) has no building.
+uncertainty: >-
+  Not stated. Nearly all floors lie between 1 and 5, and blocks of flats that OpenStreetMap has drawn come without IGN's
+  floors. Overture deletes a release from its bucket after about two months, so after that the stored file, which the
+  lock file names by its SHA-256, is the only copy.
