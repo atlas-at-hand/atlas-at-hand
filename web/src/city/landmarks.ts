@@ -30,6 +30,7 @@ import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './my
 import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, morandi, sanlorenzo, scafo, soprana } from './genoa';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
+import { kushite, meroitic } from './meroe';
 import { bosco, broletto, caselli, castello, colonne, duomo, galleria, lombarda, lorenzo, pirellone, sansiro, velasca } from './milan';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
@@ -351,6 +352,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'flyover': return flyover(out, shape);
     case 'gantries': return gantries(out, shape);
     case 'ferraris': return ferraris(out, shape);
+    case 'kushite': return kushite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'meroitic': return meroitic(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'halletoren': return halletoren(out, shape);
     case 'stadspoort': return stadspoort(out, shape);
     case 'raadhuis': return raadhuis(out, shape);

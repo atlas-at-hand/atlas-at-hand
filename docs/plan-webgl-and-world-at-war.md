@@ -1579,6 +1579,18 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of Meroë (2026-12-30)
+
+The royal city of Kush on the Nile in Sudan with the pyramids of its kings and ruling queens, from round huts about 950 BCE to the war of our time in 28 stages: the first cemetery on the hill, Aspelta's temple, Herodotus' tales, iron, the first king buried here, the walled Royal City and the Royal Baths, the first ruling queen, the temple of Amun, the war with Rome and the head of Augustus, Amanishakheto, Natakamani and Amanitore, Nero's soldiers, smaller pyramids, Teqorideamani, the end about 350 CE, graves on the plain, a church on a mound, Bruce, Cailliaud, Ferlini, the railway, Garstang, Reisner, Hinkel's rebuilt pyramids, World Heritage, and the flood of 2020.
+
+- **What is known:** 85 landmarks and 36 small pyramids without a name. The buildings of the city stand after published plans within about 26 metres, the pyramids of the North Cemetery within 3, with their published sides. Two new shapes draw the steep pyramids with their chapels, the Sun Temple on its platform, the basin of the Royal Baths, kiosks, furnaces and fields of grave mounds.
+- **What is estimated:** all houses, streets and villages before ours, the heights of pyramids and buildings, how much of each pyramid stood in each century, which outline in the South Cemetery is whose, the years of today's houses, and the old bed of the Nile.
+- **The river:** two beds before today's, after a plan of 1910 and an article of 2015. Some scholars think that an arm ran east of the city and made it an island until about the 3rd century BCE. A stage says so, and it is not drawn.
+- **Debated, and said so in the texts:** the reigns, which differ by decades, the owners of many pyramids, whether Aksum brought the kingdom down, how much iron was made, and how many people lived here: 9,000 or 20,000 to 25,000.
+- **Known flaws:** Google's outlines had fields on the west bank as roofs of up to 18,000 square metres, so outlines over 1,500 square metres that only a program drew are left out. GHSL's server was down, so no satellite says when today's houses were built. The excavation reports on the pyramids by Dows Dunham could not be read. The heaps of earth that the excavators left are not drawn.
+- **Speed:** 60 frames a second over the city today and 46 in 60 CE, in a window of 1,440 by 900 on the build machine with much other work running (4 and 11 ms, 0.6 million triangles). It has not been measured on a real phone.
+- **Size:** 3 MB, derived in 80 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

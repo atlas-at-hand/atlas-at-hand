@@ -588,6 +588,11 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# On the plain half way between the royal city by the Nile and the pyramids on the edge of the hills, so that both lie on the finer ground in the
+# middle, and Hamadab, Kabushiya and the mouth of the Wadi el-Hawad in the south and the villages on both banks on the rest. The plain lies some
+# 355 m up, the hills behind the pyramids 400 to 500 m. The story begins with the first round huts, in the 10th century BCE.
+MEROE = City("meroe", 16.9380, 33.7300, first=-949, low=200.0, base=355.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

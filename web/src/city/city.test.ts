@@ -784,6 +784,21 @@ describe('shapes', () => {
     }
   });
 
+  it('builds the shapes of Meroe: steep pyramids that break off in ruin, and a temple, a basin and mounds lower than them', () => {
+    const pyramid: Shape = { kind: 'kushite', side: 17.7, height: 23.4 };
+    expect(highest(pyramid)).toBeGreaterThan(23);
+    expect(highest(pyramid)).toBeLessThan(25);
+    // Its chapel does not reach half its height, and a ruin keeps the share it is given.
+    expect(highest({ ...pyramid, left: 0.16 }, 'ruin')).toBeLessThan(8);
+    expect(highest({ ...pyramid, left: 0.9 }, 'ruin')).toBeGreaterThan(19);
+    expect(highest({ ...pyramid, chapel: null, finish: 'brick' })).toBeGreaterThan(23);
+    const sun: Shape = { kind: 'meroitic', form: 'podium', width: 25, depth: 34.5, height: 9 };
+    expect(highest(sun)).toBeGreaterThan(8.5);
+    expect(highest(sun, 'ruin')).toBeLessThan(6);
+    expect(highest({ kind: 'meroitic', form: 'basin', width: 30, depth: 34, height: 5.5 })).toBeLessThan(7);
+    expect(highest({ kind: 'meroitic', form: 'tumuli', width: 190, depth: 330, height: 1.5, count: 60 })).toBeLessThan(2);
+  });
+
   it('buries a tomb of Mycenae under its mound, and opens the vault of a fallen one', () => {
     const tomb: Shape = { kind: 'beehive', diameter: 14.5, height: 13.2, dromos: [6, 36], door: [2.7, 5.4], columns: true };
     expect(highest(tomb)).toBeGreaterThan(5);

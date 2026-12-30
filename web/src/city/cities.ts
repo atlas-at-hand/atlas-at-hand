@@ -610,6 +610,11 @@ export const CITIES = [
     id: 'milan', lat: 45.47, lon: 9.185, reach: 13_000,
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
+  {
+    // From over the desert east of the pyramids of the North Cemetery, with the plain, the city and the Nile behind them.
+    id: 'meroe', lat: 16.938, lon: 33.73, reach: 13_000,
+    home: { lat: 16.9383, lon: 33.7489, height: 560, tilt: 64, heading: 285 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
