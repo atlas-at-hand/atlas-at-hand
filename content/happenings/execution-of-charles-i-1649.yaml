@@ -9,14 +9,15 @@ streets: true
 passages:   # the bridges over the Fleet, King’s Street, and the ways through the palaces and the park
   - [[-0.10540, 51.51408], [-0.10270, 51.51405]]
   - [[-0.10600, 51.51722], [-0.10330, 51.51712]]
-  - [[-0.12615, 51.50250], [-0.12625, 51.50210], [-0.12625, 51.50160], [-0.12622, 51.50110]]
-  - [[-0.12380, 51.49950], [-0.12430, 51.49940], [-0.12500, 51.49945], [-0.12548, 51.49962], [-0.12544, 51.49972]]
-  - [[-0.12500, 51.49910], [-0.12500, 51.49945]]
-  - [[-0.12475, 51.49975], [-0.12500, 51.49970], [-0.12490, 51.49940]]
-  - [[-0.12544, 51.49972], [-0.12530, 51.50020], [-0.12520, 51.50050], [-0.12580, 51.50041], [-0.12622, 51.50041], [-0.12622, 51.50110]]
-  - [[-0.13770, 51.50475], [-0.13700, 51.50430], [-0.13000, 51.50462], [-0.12720, 51.50460], [-0.12630, 51.50430], [-0.12540, 51.50420], [-0.12490, 51.50440]]
-  - [[-0.12490, 51.50440], [-0.12540, 51.50420], [-0.12575, 51.50452], [-0.12592, 51.50458], [-0.12625, 51.50458]]
-  - [[-0.12490, 51.50440], [-0.12360, 51.50480]]
+  - [[-0.12641, 51.50497], [-0.12654, 51.50430], [-0.12663, 51.50373], [-0.12660, 51.50316], [-0.12641, 51.50274], [-0.12632, 51.50202], [-0.12627, 51.50130], [-0.12619, 51.50036]]
+  - [[-0.12427, 51.49924], [-0.12450, 51.49921], [-0.12462, 51.49919], [-0.12482, 51.49911], [-0.12522, 51.49909], [-0.12548, 51.49918], [-0.12540, 51.49943], [-0.12546, 51.49959], [-0.12547, 51.49971]]
+  - [[-0.12528, 51.49948], [-0.12508, 51.49945], [-0.12511, 51.49936], [-0.12509, 51.49926]]
+  - [[-0.12509, 51.49926], [-0.12534, 51.49951], [-0.12546, 51.49959]]
+  - [[-0.12547, 51.49971], [-0.12540, 51.49986], [-0.12528, 51.50030], [-0.12582, 51.50048], [-0.12602, 51.50060], [-0.12624, 51.50062]]
+  - [[-0.12582, 51.50048], [-0.12582, 51.50018], [-0.12582, 51.49995], [-0.12598, 51.49989]]
+  - [[-0.12696, 51.50454], [-0.12702, 51.50432], [-0.12654, 51.50430], [-0.12602, 51.50429], [-0.12505, 51.50424], [-0.12476, 51.50436]]
+  - [[-0.12476, 51.50436], [-0.12505, 51.50425], [-0.12581, 51.50427], [-0.12591, 51.50443], [-0.12595, 51.50458], [-0.12628, 51.50458]]
+  - [[-0.12476, 51.50436], [-0.12443, 51.50463], [-0.12407, 51.50478]]
 summary: >-
   After two civil wars the army takes hold of Parliament, and what is left of it puts King Charles I on trial. He refuses to answer.
   On 30 January 1649 he is beheaded in the open street before his own palace. Many in England are against it, among them some of the army’s own radicals.
@@ -29,9 +30,9 @@ sides:
   - {id: others, name: Other people, ink: teal}
 
 places:
-  - {name: House of Commons, at: [-0.12475, 51.49975], text: "The elected house sits in St Stephen’s, a former chapel of the palace."}
-  - {name: Painted Chamber, at: [-0.12500, 51.49910], text: "An old hall of the palace, where the judges meet behind closed doors. The place is an estimate, for the map shows the palace as one block."}
-  - {name: Cotton House, at: [-0.12430, 51.49940], text: "A house between the palace and the river, with a famous library. The king is held here during the trial. The map does not show it."}
+  - {name: House of Commons, at: [-0.12508, 51.49945], text: "The elected house sits in St Stephen’s, a former chapel of the palace."}
+  - {name: Painted Chamber, at: [-0.12518, 51.49909], text: "An old hall of the palace, where the judges meet behind closed doors."}
+  - {name: Cotton House, at: [-0.12462, 51.49919], text: "A house between the palace and the river, with a famous library. The king is held here during the trial."}
   - {name: Hell, at: [-0.12595, 51.49990], text: "A tavern beside Westminster Hall. The exact place is an estimate."}
   - {name: The scaffold, at: [-0.12625, 51.50458], text: "It stood in the street, against the west wall of the Banqueting House."}
   - {name: Hurst Castle, at: [-1.55110, 50.70640], text: "A small fort on a spit of shingle in the sea."}
@@ -43,18 +44,18 @@ units:
     name: Colonel Pride’s soldiers
     type: musketeers
     track:
-      - {t: 1648-12-06T07:00, at: [-0.12520, 51.50050], facing: 0, frontage_m: 40, depth_m: 12, note: "Soldiers stand at every way into Parliament.", told: ["by seven (Gardiner)", "07:00"]}
-      - {t: 1648-12-06T18:30, at: [-0.12520, 51.50050], frontage_m: 40, depth_m: 12, state: gone}
+      - {t: 1648-12-06T07:00, at: [-0.12520, 51.50039], facing: 0, frontage_m: 40, depth_m: 12, note: "Soldiers stand at every way into Parliament.", told: ["by seven (Gardiner)", "07:00"]}
+      - {t: 1648-12-06T18:30, at: [-0.12520, 51.50039], frontage_m: 40, depth_m: 12, state: gone}
   - id: members
     side: others
     name: Members who are held
     type: crowd
     strength: 41
     track:
-      - {t: 1648-12-06T07:30, at: [-0.12500, 51.49970], frontage_m: 4, depth_m: 4, indoors: true, strength: 5}
-      - {t: 1648-12-06T10:00, at: [-0.12500, 51.49970], frontage_m: 5, depth_m: 5, indoors: true, strength: 41}
-      - {t: 1648-12-06T10:03, at: [-0.12490, 51.49940], frontage_m: 8, depth_m: 8, indoors: true, note: "They are kept in a room called the Queen’s Court."}
-      - {t: 1648-12-06T19:25, at: [-0.12490, 51.49940], frontage_m: 8, depth_m: 8, indoors: true}
+      - {t: 1648-12-06T07:30, at: [-0.12508, 51.49945], frontage_m: 4, depth_m: 4, indoors: true, strength: 5}
+      - {t: 1648-12-06T10:00, at: [-0.12508, 51.49945], frontage_m: 5, depth_m: 5, indoors: true, strength: 41}
+      - {t: 1648-12-06T10:03, at: [-0.12509, 51.49926], frontage_m: 8, depth_m: 8, indoors: true, note: "They are kept in a room called the Queen’s Court."}
+      - {t: 1648-12-06T19:25, at: [-0.12509, 51.49926], frontage_m: 8, depth_m: 8, indoors: true}
       - {t: 1648-12-06T19:29, at: [-0.12595, 51.49990], frontage_m: 5, depth_m: 8, indoors: true, note: "They are led to the tavern for the night. The hour is an estimate."}
       - {t: 1648-12-07T12:00, at: [-0.12595, 51.49990], state: gone, note: "They are moved to inns in the Strand. The hour is an estimate."}
   - id: king-journey
@@ -80,22 +81,22 @@ units:
     type: crowd
     strength: 68
     track:
-      - {t: 1649-01-08T09:30, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 52, note: "52 of the 135 who were named as judges come to the first meeting."}
-      - {t: 1649-01-08T13:00, at: [-0.12500, 51.49910], state: gone}
-      - {t: 1649-01-20T12:00, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 60}
-      - {t: 1649-01-20T13:55, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 60}
+      - {t: 1649-01-08T09:30, at: [-0.12518, 51.49909], facing: 10, frontage_m: 18, depth_m: 8, indoors: true, strength: 52, note: "52 of the 135 who were named as judges come to the first meeting."}
+      - {t: 1649-01-08T13:00, at: [-0.12518, 51.49909], state: gone}
+      - {t: 1649-01-20T12:00, at: [-0.12518, 51.49909], facing: 10, frontage_m: 18, depth_m: 8, indoors: true, strength: 60}
+      - {t: 1649-01-20T13:55, at: [-0.12518, 51.49909], facing: 10, frontage_m: 18, depth_m: 8, indoors: true, strength: 60}
       - {t: 1649-01-20T13:57, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true, strength: 68, note: "68 answer when their names are called."}
       - {t: 1649-01-20T15:30, at: [-0.12549, 51.49962], state: gone}
       - {t: 1649-01-22T14:00, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true}
       - {t: 1649-01-22T15:30, at: [-0.12549, 51.49962], state: gone}
       - {t: 1649-01-23T14:00, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true}
       - {t: 1649-01-23T15:00, at: [-0.12549, 51.49962], state: gone}
-      - {t: 1649-01-25T09:30, at: [-0.12503, 51.49902], frontage_m: 8, depth_m: 8, indoors: true, strength: 30}
-      - {t: 1649-01-25T13:00, at: [-0.12503, 51.49902], state: gone}
+      - {t: 1649-01-25T09:30, at: [-0.12525, 51.49908], frontage_m: 8, depth_m: 8, indoors: true, strength: 30}
+      - {t: 1649-01-25T13:00, at: [-0.12525, 51.49908], state: gone}
       - {t: 1649-01-27T13:00, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true, strength: 67}
       - {t: 1649-01-27T15:15, at: [-0.12549, 51.49962], state: gone}
-      - {t: 1649-01-29T13:30, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 48}
-      - {t: 1649-01-29T16:00, at: [-0.12500, 51.49910], state: gone}
+      - {t: 1649-01-29T13:30, at: [-0.12518, 51.49909], facing: 10, frontage_m: 18, depth_m: 8, indoors: true, strength: 48}
+      - {t: 1649-01-29T16:00, at: [-0.12518, 51.49909], state: gone}
   - id: hall-guard
     side: army
     name: Colonel Axtell’s soldiers
@@ -128,25 +129,25 @@ units:
     name: Boat with the king
     type: ship
     track:
-      - {t: 1649-01-20T12:20, at: [-0.12360, 51.50480], facing: 190, frontage_m: 4, depth_m: 12}
-      - {t: 1649-01-20T12:24, at: [-0.12360, 51.50480], facing: 190, frontage_m: 4, depth_m: 12, state: moving, note: "The king is rowed the short way to Westminster, so that no crowd can greet him in the street."}
-      - {t: 1649-01-20T12:36, at: [-0.12370, 51.49955], frontage_m: 4, depth_m: 12}
-      - {t: 1649-01-20T13:00, at: [-0.12370, 51.49955], frontage_m: 4, depth_m: 12, state: gone}
+      - {t: 1649-01-20T12:20, at: [-0.12390, 51.50480], facing: 190, frontage_m: 4, depth_m: 12}
+      - {t: 1649-01-20T12:24, at: [-0.12390, 51.50480], facing: 190, frontage_m: 4, depth_m: 12, state: moving, note: "The king is rowed the short way to Westminster, so that no crowd can greet him in the street."}
+      - {t: 1649-01-20T12:36, at: [-0.12414, 51.49924], frontage_m: 4, depth_m: 12}
+      - {t: 1649-01-20T13:00, at: [-0.12414, 51.49924], frontage_m: 4, depth_m: 12, state: gone}
   - id: witnesses
     side: others
     name: Witnesses
     type: crowd
     strength: 33
     track:
-      - {t: 1649-01-25T09:30, at: [-0.12497, 51.49918], frontage_m: 8, depth_m: 6, indoors: true, note: "Witnesses tell where they saw the king with his army."}
-      - {t: 1649-01-25T13:00, at: [-0.12497, 51.49918], state: gone}
+      - {t: 1649-01-25T09:30, at: [-0.12509, 51.49911], frontage_m: 8, depth_m: 6, indoors: true, note: "Witnesses tell where they saw the king with his army."}
+      - {t: 1649-01-25T13:00, at: [-0.12509, 51.49911], state: gone}
   - id: street-soldiers
     side: army
     name: Soldiers along King’s Street
     type: infantry
     track:
-      - {t: 1649-01-27T15:00, at: [-0.12605, 51.50170], facing: 270, frontage_m: 130, depth_m: 3}
-      - {t: 1649-01-27T16:15, at: [-0.12605, 51.50170], facing: 270, frontage_m: 130, depth_m: 3, state: gone}
+      - {t: 1649-01-27T15:00, at: [-0.12619, 51.50169], facing: 270, frontage_m: 130, depth_m: 3}
+      - {t: 1649-01-27T16:15, at: [-0.12619, 51.50169], facing: 270, frontage_m: 130, depth_m: 3, state: gone}
   - id: street-people
     side: others
     name: People at the stalls and windows
@@ -184,9 +185,9 @@ units:
     type: crowd
     strength: 400
     track:
-      - {t: 1649-01-30T10:00, at: [-0.12625, 51.50375], facing: 0, frontage_m: 26, depth_m: 60}
-      - {t: 1649-01-30T14:12, at: [-0.12625, 51.50375], facing: 0, frontage_m: 26, depth_m: 60, state: routed}
-      - {t: 1649-01-30T14:15, at: [-0.12615, 51.50270], frontage_m: 26, depth_m: 60, state: gone}
+      - {t: 1649-01-30T10:00, at: [-0.12653, 51.50369], facing: 0, frontage_m: 20, depth_m: 60}
+      - {t: 1649-01-30T14:12, at: [-0.12653, 51.50369], facing: 0, frontage_m: 20, depth_m: 60, state: routed}
+      - {t: 1649-01-30T14:15, at: [-0.12641, 51.50270], frontage_m: 12, depth_m: 60, state: gone}
   - id: horse-north
     side: army
     name: Cavalry from Charing Cross
@@ -201,8 +202,8 @@ units:
     type: cavalry
     track:
       - {t: 1649-01-30T14:10, at: [-0.12622, 51.50120], facing: 0, frontage_m: 14, depth_m: 18, state: moving}
-      - {t: 1649-01-30T14:18, at: [-0.12625, 51.50375], frontage_m: 14, depth_m: 18}
-      - {t: 1649-01-30T15:30, at: [-0.12625, 51.50375], frontage_m: 14, depth_m: 18, state: gone}
+      - {t: 1649-01-30T14:18, at: [-0.12653, 51.50369], frontage_m: 14, depth_m: 18}
+      - {t: 1649-01-30T15:30, at: [-0.12653, 51.50369], frontage_m: 14, depth_m: 18, state: gone}
   - id: headsmen
     side: army
     name: Two masked men
@@ -228,8 +229,8 @@ people:
     role: Colonel in the army
     side: army
     track:
-      - {t: 1648-12-06T07:00, at: [-0.12506, 51.49974], indoors: true, note: "Stands at the door of the Commons with a list of names in his hand."}
-      - {t: 1648-12-06T12:00, at: [-0.12506, 51.49974], indoors: true}
+      - {t: 1648-12-06T07:00, at: [-0.12530, 51.49948], indoors: true, note: "Stands at the door of the Commons with a list of names in his hand."}
+      - {t: 1648-12-06T12:00, at: [-0.12530, 51.49948], indoors: true}
     events:
       - {t: 1648-12-06T12:05, kind: leaves}
   - id: cromwell
@@ -241,14 +242,14 @@ people:
     track:
       - {t: 1648-12-06T19:45, at: [-0.12733, 51.50740], note: "Rides in from the north when all is done. The hour is an estimate."}
       - {t: 1648-12-06T19:50, at: [-0.12640, 51.50480]}
-      - {t: 1649-01-08T09:30, at: [-0.12496, 51.49912], indoors: true}
-      - {t: 1649-01-08T13:00, at: [-0.12496, 51.49912], indoors: true}
-      - {t: 1649-01-20T12:00, at: [-0.12472, 51.49913], indoors: true}
-      - {t: 1649-01-20T12:45, at: [-0.12472, 51.49913], indoors: true, note: "Sees from the window how the king comes up through the garden."}
+      - {t: 1649-01-08T09:30, at: [-0.12514, 51.49911], indoors: true}
+      - {t: 1649-01-08T13:00, at: [-0.12514, 51.49911], indoors: true}
+      - {t: 1649-01-20T12:00, at: [-0.12504, 51.49908], indoors: true}
+      - {t: 1649-01-20T12:45, at: [-0.12504, 51.49908], indoors: true, note: "Sees from the window how the king comes up through the garden."}
       - {t: 1649-01-20T13:57, with: commissioners}
       - {t: 1649-01-27T13:00, with: commissioners}
-      - {t: 1649-01-29T13:30, at: [-0.12496, 51.49916], indoors: true, note: "Signs the warrant, third in the first column."}
-      - {t: 1649-01-29T16:00, at: [-0.12496, 51.49916], indoors: true}
+      - {t: 1649-01-29T13:30, at: [-0.12514, 51.49912], indoors: true, note: "Signs the warrant, third in the first column."}
+      - {t: 1649-01-29T16:00, at: [-0.12514, 51.49912], indoors: true}
     events:
       - {t: 1648-12-06T19:52, kind: leaves}
       - {t: 1649-01-08T13:02, kind: leaves}
@@ -262,8 +263,8 @@ people:
     side: army
     commander: thomas-fairfax
     track:
-      - {t: 1649-01-08T09:30, at: [-0.12504, 51.49915], indoors: true}
-      - {t: 1649-01-08T13:00, at: [-0.12504, 51.49915], indoors: true, note: "Comes to this first meeting of the judges, and to no other."}
+      - {t: 1649-01-08T09:30, at: [-0.12522, 51.49912], indoors: true}
+      - {t: 1649-01-08T13:00, at: [-0.12522, 51.49912], indoors: true, note: "Comes to this first meeting of the judges, and to no other."}
       - {t: 1649-01-30T14:20, at: [-0.12545, 51.50425], indoors: true, note: "Meets the king’s servant in the gallery and asks how the king is. The servant thinks that he does not know."}
       - {t: 1649-01-30T14:40, at: [-0.12545, 51.50425], indoors: true}
     events:
@@ -274,42 +275,42 @@ people:
     role: King of England, Scotland and Ireland, 48
     side: king
     track:
-      - {t: 1649-01-20T11:00, at: [-0.12490, 51.50440], indoors: true}
-      - {t: 1649-01-20T12:15, at: [-0.12490, 51.50440], indoors: true}
-      - {t: 1649-01-20T12:18, at: [-0.12380, 51.50470]}
+      - {t: 1649-01-20T11:00, at: [-0.12476, 51.50436], indoors: true}
+      - {t: 1649-01-20T12:15, at: [-0.12476, 51.50436], indoors: true}
+      - {t: 1649-01-20T12:18, at: [-0.12407, 51.50478]}
       - {t: 1649-01-20T12:20, with: king-boat}
-      - {t: 1649-01-20T12:37, at: [-0.12390, 51.49950]}
-      - {t: 1649-01-20T12:38, at: [-0.12430, 51.49940], indoors: true}
-      - {t: 1649-01-20T14:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-20T12:37, at: [-0.12427, 51.49923]}
+      - {t: 1649-01-20T12:38, at: [-0.12462, 51.49919], indoors: true}
+      - {t: 1649-01-20T14:08, at: [-0.12462, 51.49919], indoors: true}
       - {t: 1649-01-20T14:10, at: [-0.12544, 51.49972], indoors: true, note: "Sits down on a chair of red velvet before the judges, and keeps his hat on."}
       - {t: 1649-01-20T15:25, at: [-0.12544, 51.49972], indoors: true}
-      - {t: 1649-01-20T15:27, at: [-0.12430, 51.49940], indoors: true}
-      - {t: 1649-01-22T14:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-20T15:27, at: [-0.12462, 51.49919], indoors: true}
+      - {t: 1649-01-22T14:08, at: [-0.12462, 51.49919], indoors: true}
       - {t: 1649-01-22T14:10, at: [-0.12544, 51.49972], indoors: true}
       - {t: 1649-01-22T15:20, at: [-0.12544, 51.49972], indoors: true}
-      - {t: 1649-01-22T15:22, at: [-0.12430, 51.49940], indoors: true}
-      - {t: 1649-01-23T14:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-22T15:22, at: [-0.12462, 51.49919], indoors: true}
+      - {t: 1649-01-23T14:08, at: [-0.12462, 51.49919], indoors: true}
       - {t: 1649-01-23T14:10, at: [-0.12544, 51.49972], indoors: true}
       - {t: 1649-01-23T14:50, at: [-0.12544, 51.49972], indoors: true}
-      - {t: 1649-01-23T14:52, at: [-0.12430, 51.49940], indoors: true}
-      - {t: 1649-01-24T10:00, at: [-0.12430, 51.49940], indoors: true}
-      - {t: 1649-01-27T12:30, at: [-0.12430, 51.49940], indoors: true}
-      - {t: 1649-01-27T13:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-23T14:52, at: [-0.12462, 51.49919], indoors: true}
+      - {t: 1649-01-24T10:00, at: [-0.12462, 51.49919], indoors: true}
+      - {t: 1649-01-27T12:30, at: [-0.12462, 51.49919], indoors: true}
+      - {t: 1649-01-27T13:08, at: [-0.12462, 51.49919], indoors: true}
       - {t: 1649-01-27T13:10, at: [-0.12544, 51.49972], indoors: true}
       - {t: 1649-01-27T15:10, at: [-0.12544, 51.49972], indoors: true}
-      - {t: 1649-01-27T15:12, at: [-0.12430, 51.49940], indoors: true}
-      - {t: 1649-01-27T15:33, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-27T15:12, at: [-0.12462, 51.49919], indoors: true}
+      - {t: 1649-01-27T15:33, at: [-0.12462, 51.49919], indoors: true}
       - {t: 1649-01-27T15:39, at: [-0.12580, 51.50041], note: "Is carried away in a closed chair between two rows of soldiers."}
-      - {t: 1649-01-27T15:47, at: [-0.12615, 51.50340]}
-      - {t: 1649-01-27T15:50, at: [-0.12490, 51.50440], indoors: true}
-      - {t: 1649-01-27T18:00, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1649-01-27T15:47, at: [-0.12661, 51.50340]}
+      - {t: 1649-01-27T15:50, at: [-0.12476, 51.50436], indoors: true}
+      - {t: 1649-01-27T18:00, at: [-0.12476, 51.50436], indoors: true}
       - {t: 1649-01-29T08:00, at: [-0.13770, 51.50475], indoors: true, note: "Burns his papers and keeps himself for his children."}
       - {t: 1649-01-29T18:00, at: [-0.13770, 51.50475], indoors: true}
       - {t: 1649-01-30T05:30, at: [-0.13770, 51.50475], indoors: true, note: "Gets up before dawn and asks for a second shirt, so that he will not shiver from the cold and seem afraid."}
       - {t: 1649-01-30T10:00, at: [-0.13770, 51.50475], indoors: true}
-      - {t: 1649-01-30T10:14, at: [-0.12720, 51.50460]}
-      - {t: 1649-01-30T10:17, at: [-0.12490, 51.50440], indoors: true, note: "Is brought over the gate into the palace, to the room where he used to sleep."}
-      - {t: 1649-01-30T13:56, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1649-01-30T10:14, at: [-0.12708, 51.50440]}
+      - {t: 1649-01-30T10:17, at: [-0.12476, 51.50436], indoors: true, note: "Is brought over the gate into the palace, to the room where he used to sleep."}
+      - {t: 1649-01-30T13:56, at: [-0.12476, 51.50436], indoors: true}
       - {t: 1649-01-30T13:59, at: [-0.12592, 51.50458], indoors: true}
       - {t: 1649-01-30T14:00, at: [-0.12624, 51.50457], note: "Steps out onto the scaffold."}
     events:
@@ -330,8 +331,8 @@ people:
       - {t: 1649-01-23T14:58, at: [-0.12546, 51.49964], indoors: true}
       - {t: 1649-01-27T13:00, at: [-0.12546, 51.49964], indoors: true, note: "Comes in a red gown. The king takes it as a sign that this is the last day."}
       - {t: 1649-01-27T15:14, at: [-0.12546, 51.49964], indoors: true}
-      - {t: 1649-01-29T13:30, at: [-0.12503, 51.49906], indoors: true}
-      - {t: 1649-01-29T16:00, at: [-0.12503, 51.49906], indoors: true}
+      - {t: 1649-01-29T13:30, at: [-0.12527, 51.49908], indoors: true}
+      - {t: 1649-01-29T16:00, at: [-0.12527, 51.49908], indoors: true}
     events:
       - {t: 1649-01-20T15:29, kind: leaves}
       - {t: 1649-01-22T15:29, kind: leaves}
@@ -358,9 +359,9 @@ people:
       - {t: 1649-01-29T18:00, at: [-0.13776, 51.50479], indoors: true}
       - {t: 1649-01-30T05:30, at: [-0.13776, 51.50479], indoors: true}
       - {t: 1649-01-30T10:00, at: [-0.13776, 51.50479], indoors: true}
-      - {t: 1649-01-30T10:14, at: [-0.12728, 51.50462], note: "The king gives him his silver clock on the way."}
-      - {t: 1649-01-30T10:17, at: [-0.12496, 51.50444], indoors: true}
-      - {t: 1649-01-30T13:56, at: [-0.12496, 51.50444], indoors: true}
+      - {t: 1649-01-30T10:14, at: [-0.12715, 51.50442], note: "The king gives him his silver clock on the way."}
+      - {t: 1649-01-30T10:17, at: [-0.12484, 51.50433], indoors: true}
+      - {t: 1649-01-30T13:56, at: [-0.12484, 51.50433], indoors: true}
       - {t: 1649-01-30T13:59, at: [-0.12586, 51.50461], indoors: true, note: "Waits inside at the door. He cannot bear to see it."}
       - {t: 1649-01-30T14:18, at: [-0.12586, 51.50461], indoors: true}
       - {t: 1649-01-30T14:20, at: [-0.12541, 51.50422], indoors: true}
@@ -394,10 +395,10 @@ people:
     role: Member of Parliament who wants a republic
     side: army
     track:
-      - {t: 1649-01-20T12:00, at: [-0.12498, 51.49906], indoors: true}
-      - {t: 1649-01-20T13:55, at: [-0.12498, 51.49906], indoors: true}
-      - {t: 1649-01-29T13:30, at: [-0.12490, 51.49910], indoors: true}
-      - {t: 1649-01-29T16:00, at: [-0.12490, 51.49910], indoors: true}
+      - {t: 1649-01-20T12:00, at: [-0.12517, 51.49906], indoors: true}
+      - {t: 1649-01-20T13:55, at: [-0.12517, 51.49906], indoors: true}
+      - {t: 1649-01-29T13:30, at: [-0.12509, 51.49907], indoors: true}
+      - {t: 1649-01-29T16:00, at: [-0.12509, 51.49907], indoors: true}
     events:
       - {t: 1649-01-20T13:57, kind: leaves}
       - {t: 1649-01-29T16:02, kind: leaves}
@@ -410,9 +411,9 @@ people:
       - {t: 1649-01-29T18:00, at: [-0.13780, 51.50472], indoors: true}
       - {t: 1649-01-30T06:30, at: [-0.13780, 51.50472], indoors: true, note: "Prays with the king and reads the chapter for the day, on the death of Jesus."}
       - {t: 1649-01-30T10:00, at: [-0.13780, 51.50472], indoors: true}
-      - {t: 1649-01-30T10:14, at: [-0.12718, 51.50457]}
-      - {t: 1649-01-30T10:17, at: [-0.12484, 51.50442], indoors: true}
-      - {t: 1649-01-30T13:56, at: [-0.12484, 51.50442], indoors: true}
+      - {t: 1649-01-30T10:14, at: [-0.12703, 51.50437]}
+      - {t: 1649-01-30T10:17, at: [-0.12469, 51.50439], indoors: true}
+      - {t: 1649-01-30T13:56, at: [-0.12469, 51.50439], indoors: true}
       - {t: 1649-01-30T13:59, at: [-0.12590, 51.50455], indoors: true}
       - {t: 1649-01-30T14:00, at: [-0.12621, 51.50454]}
       - {t: 1649-01-30T14:20, at: [-0.12621, 51.50454]}
@@ -535,7 +536,7 @@ moments:
     body:
       - "It is Tuesday 30 January, and bitterly cold. The king has put on two shirts. If he shivers, people will say that he is afraid. “I fear not Death!” he tells Herbert."
       - "At about ten Colonel Hacker knocks at the door. The king walks fast through St James’s Park between Bishop Juxon and an officer. The drums are so loud that nobody can hear another speak."
-    doubt: "In the 3D city the way through the park, and the gallery by which he crossed the street into the palace, are missing. His way is an estimate."
+    doubt: "His way through the park is an estimate. He crossed the street into the palace over the Holbein Gate."
   - t: 1649-01-30T12:00
     title: Four hours of waiting
     view: {center: [-0.12590, 51.50450], height: 330, tilt: 52, heading: 30}
@@ -572,7 +573,7 @@ moments:
 notes:
   - "**Dates** are those of the English calendar of the time, ten days behind most of Europe. The year is counted here from 1 January. In England it began on 25 March, so the warrant is dated January 1648."
   - "**How we know.** The court’s own record and newspapers of the time tell of the trial. Much of the rest was told after 1660, when the king’s judges were on trial, or by Herbert, who wrote some thirty years later in honour of his master."
-  - "**The city.** The map shows the old palace of Westminster as one block, without the Painted Chamber, Cotton House and the tavern. Houses stand on part of the palace yards and the park. The scaffold, the galleries of Whitehall and the gate house rooms are missing."
+  - "**The city.** The palaces of Westminster and Whitehall stand here as plans of 1670 to 1836 show them, with heights by estimate. The place of Cotton House beside the Painted Chamber is known only roughly. Houses stand on part of the park. The scaffold is missing."
   - "**Estimates.** Hours without a source, the numbers in crowds and the places inside the palaces are estimates. The ways through the streets are the shortest ones."
 
 sources:
@@ -584,6 +585,7 @@ sources:
   - {title: "The Trials of Charles the First, and of some of the Regicides (1832)", url: "https://archive.org/details/trialsofcharlesf00char"}
   - {title: "Constitutional Documents of the Puritan Revolution, edited by S. R. Gardiner", url: "https://archive.org/details/constitutionaldo00garduoft"}
   - {title: "Theodore Calvin Pease, The Leveller Movement (1916)", url: "https://archive.org/details/levellermovemen01peasgoog"}
+  - {title: "Survey of London, vol. 13 (1930), with the plan of Whitehall Palace of 1670", url: "https://www.british-history.ac.uk/survey-london/vol13/pt2"}
   - {title: "Wikipedia: Execution of Charles I", url: "https://en.wikipedia.org/wiki/Execution_of_Charles_I"}
   - {title: "Wikipedia: List of regicides of Charles I", url: "https://en.wikipedia.org/wiki/List_of_regicides_of_Charles_I"}
   - {title: "Wikipedia: Elizabeth Stuart", url: "https://en.wikipedia.org/wiki/Elizabeth_Stuart_(daughter_of_Charles_I)"}

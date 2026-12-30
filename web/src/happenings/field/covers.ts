@@ -23,6 +23,8 @@ export const COVERS: Record<GroundKind, readonly [fill: string, mark: string]> =
   bocage: ['#829656', '#4a6130'],
   paddy: ['#97965f', '#6d6c3f'],
   flooded: ['#5f7f85', '#87a3a3'],
+  snow: ['#d3d6d4', '#8f8c7c'],
+  ice: ['#b7c8d1', '#e6edf0'],
 };
 
 const SIZE = 48;
@@ -147,6 +149,29 @@ function tile(kind: GroundKind): HTMLCanvasElement {
       }
       g.globalAlpha = 0.3;
       for (let y = 4; y < SIZE; y += 4) if (y % 16) for (let x = 3; x < SIZE; x += 4) line(x, y, x + 0.5, y - 1.5);
+      break;
+    case 'snow':
+      // Stubble and grass that show through a thin cover.
+      g.globalAlpha = 0.4;
+      for (let k = 0; k < 40; k++) {
+        const [x, y] = [roll() * SIZE, roll() * SIZE];
+        line(x, y, x + 0.8, y - 2);
+      }
+      break;
+    case 'ice':
+      // Patches of blown snow, and a few cracks.
+      g.globalAlpha = 0.35;
+      for (let k = 0; k < 7; k++) {
+        g.beginPath();
+        g.ellipse(8 + roll() * (SIZE - 16), 6 + roll() * (SIZE - 12), 3 + roll() * 5, 2 + roll() * 3, -0.5, 0, 2 * Math.PI);
+        g.fill();
+      }
+      g.globalAlpha = 0.7;
+      g.strokeStyle = '#6f8794';
+      g.lineWidth = 0.7;
+      line(6, 30, 17, 24);
+      line(17, 24, 22, 13);
+      line(17, 24, 29, 27);
       break;
     case 'vineyard':
       g.globalAlpha = 0.65;

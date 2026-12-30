@@ -2,23 +2,31 @@
 // sites draw it (site/map.js), in the colours of the landscape around it.
 
 import { cover, trees } from './covers';
-import type { Feature, Field, GroundKind, Line } from './field';
+import { type Feature, type Field, type GroundKind, isThere, type Line } from './field';
 import { drawHouses } from './houses';
 import type { Pen } from './pen';
 
-const C = {
-  land: '#8f8f62', water: '#3f6377', shore: '#2f4d5e', stream: '#4d7488', reeds: '#54747a', shoal: 'rgb(214 200 160 / 55%)',
+const COLOURS = {
+  land: '#8f8f62', water: '#3f6377', shore: '#2f4d5e', stream: '#4d7488', ice: '#b7c8d1', reeds: '#54747a', shoal: 'rgb(214 200 160 / 55%)',
   roof: '#a8674a', roofEdge: '#6b3d2a', yard: '#a89f7d', stone: '#c9c1b0', stoneEdge: '#5b5346', square: '#b8ad8f', village: '#a08a69', burnt: '#5d5650',
   road: '#cdbf9c', roadEdge: '#7d6f50', hedge: '#3f5629', fence: '#6b5d43', earth: '#75623f', rail: '#3b3a38', contour: 'rgb(60 45 20 / 26%)',
 };
-const ITALIC = new Set(['hill', 'stream', 'river', 'depth', 'shoal', 'cape', 'woods', 'marsh', 'ditch', 'beach', 'sector']);
+const ITALIC = new Set(['hill', 'stream', 'river', 'frozen-river', 'ice', 'water', 'depth', 'shoal', 'cape', 'woods', 'marsh', 'ditch', 'beach', 'sector']);
 /** What the panel tells of rather than the map. */
 const NAMELESS = new Set(['burnt', 'block', 'street', 'square', 'gate', 'church', 'castle', 'moat', 'wall', 'building', 'fence']);
-const LARGE = new Set(['town', 'hill', 'river', 'beach', 'depth', 'shoal', 'cape', 'island']);
+const LARGE = new Set(['town', 'hill', 'river', 'frozen-river', 'ice', 'beach', 'depth', 'shoal', 'cape', 'island']);
 
-export const isThere = ({ from, until }: Pick<Feature, 'from' | 'until'>, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
+/** The colours that differ under snow: trodden roads, and roofs that show through a little. */
+const WINTER: Partial<typeof COLOURS> = { roof: '#d8cfc9', yard: '#e2e2e0', square: '#dedbd5', village: '#cfc6ba', road: '#b9ad98', stream: '#8ba2ae', contour: 'rgb(60 60 70 / 20%)' };
+/** How thickly snow covers the fields, through which their furrows still show, and what it does to woods and marshes. */
+const SNOW = { open: 0.86, woods: 'rgb(238 241 245 / 48%)' };
+/** Covers on which no snow stays. */
+const WET: ReadonlySet<GroundKind> = new Set(['pond', 'flooded', 'ice']);
 
-export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, minute: number, quick = false): void {
+/** `snow` says that it lies now, which the story tells. A ground whose own cover is snow has it all the while. */
+export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, minute: number, { quick = false, snow: fallen = false } = {}): void {
+  const snow = fallen || field.ground === 'snow';
+  const C = snow ? { ...COLOURS, ...WINTER } : COLOURS;
   const { context, scale } = pen;
   const features = field.features.filter((feature) => isThere(feature, minute));
   const grounds = field.areas.filter((area) => isThere(area, minute));
@@ -39,16 +47,29 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
 
   pen.fill([whole], field.ground ? cover(pen, field.ground) : C.land);
   const kinds = new Map<GroundKind, CanvasPattern>();
-  for (const { kind, rings } of grounds) {
-    if (!pen.sees(rings, 0.8)) continue;
-    if (!kinds.has(kind)) kinds.set(kind, cover(pen, kind));
-    pen.fill(rings, kinds.get(kind)!);
-  }
+  const covers = (wet: boolean) => {
+    for (const { kind, rings } of grounds) {
+      if (WET.has(kind) !== wet || !pen.sees(rings, 0.8)) continue;
+      if (!kinds.has(kind)) kinds.set(kind, cover(pen, kind));
+      pen.fill(rings, kinds.get(kind)!);
+    }
+  };
+  covers(false);
   areas('fields', 'rgb(160 150 100 / 50%)');
+  if (fallen) {
+    context.globalAlpha = SNOW.open;
+    pen.fill([whole], cover(pen, 'snow'));
+    context.globalAlpha = 1;
+  }
+  covers(true);
   areas('water', C.water, C.shore);
+  for (const one of features) if (one.kind === 'ice' && one.rings && pen.sees(one.rings, 0.8)) pen.fill(one.rings, cover(pen, 'ice'));
   lines('depth', (one) => pen.stroke(one.lines, 'rgb(200 220 230 / 40%)', 0.8, { dash: [5, 4] }));
   areas('shoal', C.shoal);
-  for (const one of features) if (one.kind === 'marsh' && one.rings && pen.sees(one.rings, 2)) pen.fill(one.rings, cover(pen, 'marsh'));
+  for (const one of features) if (one.kind === 'marsh' && one.rings && pen.sees(one.rings, 2)) {
+    pen.fill(one.rings, cover(pen, 'marsh'));
+    if (snow) pen.fill(one.rings, SNOW.woods);
+  }
 
   if (relief) {
     const [[x0, y1], [x1, y0]] = [pen.at(...low), pen.at(...high)];
@@ -62,8 +83,11 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     if (!main && scale < 0.06) continue;
     pen.stroke(rings.filter((ring) => pen.sees([ring], 1)), C.contour, main ? 1.1 : 0.6);
   }
-  for (const { kind, rings } of grounds) if (kind === 'woods' && pen.sees(rings, 4)) trees(pen, rings, quick);
-  for (const one of features) if (one.kind === 'woods' && one.rings && pen.sees(one.rings, 4)) trees(pen, one.rings, quick);
+  for (const { kind, rings } of [...grounds, ...features]) {
+    if (kind !== 'woods' || !rings || !pen.sees(rings, 4)) continue;
+    trees(pen, rings, quick);
+    if (snow) pen.fill(rings, SNOW.woods);
+  }
 
   areas('town', C.village, C.roofEdge, 1.2);
   areas('village', C.village, C.roofEdge, 0.8);
@@ -76,6 +100,7 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     const [wide, least] = { river: [25, 2.5], stream: [4, far ? 0.7 : 1.4], ditch: [3, 1.2] }[kind] as [number, number];
     lines(kind, (one) => pen.stroke(one.lines, kind === 'river' ? C.water : C.stream, pen.wide(one.width ?? wide, least)));
   }
+  lines('frozen-river', (one) => pen.stroke(one.lines, C.ice, pen.wide(one.width ?? 25, 2.5)));
   lines('hedge', (one) => pen.stroke(one.lines, C.hedge, pen.wide(one.width ?? 3, 1.6), { dash: [2.5, 2] }));
   if (scale > 0.2) lines('fence', (one) => pen.stroke(one.lines, C.fence, pen.wide(one.width ?? 1, 0.8), { dash: [3, 2] }));
   lines('earthwork', (one) => {
@@ -119,7 +144,7 @@ function mark({ context: g, scale }: Pen, kind: string, x: number, y: number): v
   g.setLineDash([]);
   g.lineWidth = 1.4;
   g.strokeStyle = '#2b2419';
-  g.fillStyle = C.stone;
+  g.fillStyle = COLOURS.stone;
   const box = (half: number) => {
     g.fillRect(x - half, y - half, half * 2, half * 2);
     g.strokeRect(x - half, y - half, half * 2, half * 2);
@@ -187,9 +212,9 @@ const point = (line: Line, part: number): [number, number] => {
   return [line[i]!, line[i + 1]!];
 };
 
-/** The names of a field, the most important first. */
-export function labelsOf({ areas, features }: Field, minute: number): Label[] {
-  const there = features.filter((feature) => isThere(feature, minute));
+/** The names of a field, the most important first, `without` those that the story itself writes. */
+export function labelsOf({ areas, features }: Field, minute: number, without: readonly string[] = []): Label[] {
+  const there = features.filter((feature) => isThere(feature, minute) && !without.includes(feature.name ?? ''));
   const settlements = new Map<string, Line[]>();
   for (const { kind, settlement, rings } of there) {
     if (kind === 'block' && settlement && rings) settlements.set(settlement, [...(settlements.get(settlement) ?? []), rings[0]!]);
@@ -230,7 +255,7 @@ export function drawLabels(pen: Pen, labels: readonly Label[]): void {
     g.strokeStyle = 'rgb(20 24 16 / 75%)';
     g.lineWidth = 3;
     g.strokeText(name, x, y);
-    g.fillStyle = kind === 'river' || kind === 'stream' || kind === 'depth' || kind === 'water' ? '#cfe3ec' : '#fff';
+    g.fillStyle = kind === 'river' || kind === 'frozen-river' || kind === 'ice' || kind === 'stream' || kind === 'depth' || kind === 'water' ? '#cfe3ec' : '#fff';
     g.fillText(name, x, y);
   }
 }

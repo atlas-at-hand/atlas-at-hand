@@ -158,12 +158,12 @@ export function projector({ camera, projection, viewport, lift = 0 }: View): (pl
 /** The farthest from the middle of a box, in radians, that fitting it on the globe brings into view. */
 const HORIZON = 80 * RAD;
 
-/** The camera that shows a box around a place, given in kilometres on the ground, above the lowest `covered` pixels. */
-export function fitBox(viewport: Viewport, projection: Projection, { lat, lon }: Place, width: number, height: number, covered = 0): Camera {
+/** The camera that shows a box around a place, given in kilometres on the ground, over the lowest `covered` pixels and under the highest `above`. */
+export function fitBox(viewport: Viewport, projection: Projection, { lat, lon }: Place, width: number, height: number, covered = 0, above = 0): Camera {
   // The flat map widens everything away from the equator.
   const across = projection === 'flat' ? width / Math.max(0.1, Math.cos(lat * RAD)) : width;
-  const perPixel = Math.max(across / viewport.width, height / Math.max(1, viewport.height - covered)) * 1000;
-  const south = ((covered / 2) * perPixel) / EARTH_RADIUS_M / RAD;
+  const perPixel = Math.max(across / viewport.width, height / Math.max(1, viewport.height - covered - above)) * 1000;
+  const south = (((covered - above) / 2) * perPixel) / EARTH_RADIUS_M / RAD;
   // From close by, the horizon of the globe hides the sides of a box nearly as wide as half the Earth, such as a war
   // fought on several continents: go up until the horizon takes in the whole box. Beyond 80 degrees from the middle the
   // globe's edge is too steep to read, and going higher would only make the globe smaller.

@@ -14,6 +14,7 @@ export default {
   Reichstag: 'Bundestag Reichstagsgebäude Parliament', 'Federal Chancellery': 'Bundeskanzleramt', 'Berlin Hauptbahnhof': 'Central Station Lehrter Bahnhof',
   'Victory Column': 'Siegessäule Goldelse', 'Bellevue Palace': 'Schloss Bellevue', 'Memorial to the Murdered Jews of Europe': 'Holocaust Memorial Holocaust-Mahnmal',
   'Red Town Hall': 'Rotes Rathaus', Fernsehturm: 'Television Tower TV tower Alex Alexanderplatz', 'New Synagogue': 'Neue Synagoge Oranienburger Straße',
+  'Synagogue in Fasanenstraße': 'Synagoge Fasanenstraße Fasanenstrasse Synagogue', 'Synagogue in Prinzregentenstraße': 'Synagoge Prinzregentenstraße Wilmersdorf',
   Tränenpalast: 'Palace of Tears Friedrichstraße station', 'Oberbaum Bridge': 'Oberbaumbrücke',
   'Kaiser Wilhelm Memorial Church': 'Kaiser-Wilhelm-Gedächtniskirche Gedächtniskirche hollow tooth', 'Europa-Center': 'Europa Center', KaDeWe: 'Kaufhaus des Westens',
   'Rathaus Schöneberg': 'Schöneberg Town Hall Ich bin ein Berliner', 'Tempelhof Airport': 'Flughafen Tempelhof airlift',

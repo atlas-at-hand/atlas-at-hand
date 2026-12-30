@@ -8,4 +8,5 @@ export default {
   'Mausoleum of Mao Zedong': 'Chairman Mao Memorial Hall', 'Great Fountain of the Old Summer Palace': 'Yuanmingyuan Dashuifa', 'Drum Tower': 'Gulou', 'Bell Tower': 'Zhonglou',
   'Church of the Saviour': 'Beitang Xishiku North Cathedral', 'Cathedral of the Immaculate Conception': 'Nantang', 'Saint Joseph\'s Church': 'Dongtang Wangfujing',
   'British Legation': 'Siege of the Legations', 'Mansion of Prince Su': 'Su Wang Fu', 'Hanlin Academy': 'Hanlin Yuan',
+  'Chang\'an Left Gate': 'Changan Zuomen', 'Chang\'an Right Gate': 'Changan Youmen', 'House of Cao Rulin': 'Zhaojialou May Fourth',
 } satisfies Record<string, string>;

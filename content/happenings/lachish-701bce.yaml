@@ -1,0 +1,298 @@
+id: lachish-701bce
+name: Siege of Lachish
+kind: siege
+summary: >-
+  Sennacherib of Assyria takes the second town of Judah over a ramp of stones that can still be seen. He has the siege carved on the walls of his palace, with the families that he takes away.
+checked: true
+war: sennacherib-campaign-in-the-levant
+step: 2
+clock: false
+days: false
+start: "-701-06-01T08:00"
+end: "-701-07-20T08:00"
+view: { center: [34.847, 31.5638], size_km: [1.7, 1.4] }
+sides:
+  - { id: assyria, name: "Assyria", ink: red, polities: ["assyria"] }
+  - { id: judah, name: "Judah", ink: blue, polities: ["judah"] }
+units:
+  - id: fire-gate
+    side: judah
+    name: "Fire by the gate"
+    short: "Fire"
+    type: fire
+    track:
+      - { t: "-701-07-03T12:00", at: [34.848, 31.5645], frontage_m: 40, depth_m: 30, state: engaged }
+      - { t: "-701-07-03T18:00", at: [34.8481, 31.5647], frontage_m: 90, depth_m: 80, state: engaged }
+      - { t: "-701-07-04T08:00", at: [34.8481, 31.5647], frontage_m: 90, depth_m: 80, state: destroyed, note: "A thick layer of ash and burnt brick was found here." }
+  - id: fire-town
+    side: judah
+    name: "Fire in the town"
+    short: "Fire"
+    type: fire
+    track:
+      - { t: "-701-07-03T16:00", at: [34.8489, 31.5662], frontage_m: 40, depth_m: 40, state: engaged }
+      - { t: "-701-07-04T08:00", at: [34.8489, 31.5662], frontage_m: 180, depth_m: 150, state: engaged }
+      - { t: "-701-07-05T08:00", at: [34.8489, 31.5662], frontage_m: 180, depth_m: 150, state: destroyed, note: "The whole town of this time was found burnt." }
+  - id: camp
+    side: assyria
+    name: "Assyrian camp"
+    short: "Camp"
+    type: headquarters
+    commander: sennacherib
+    track:
+      - { t: "-701-06-01T08:00", at: [34.842, 31.558], facing: 40, frontage_m: 80, depth_m: 60, state: moving }
+      - { t: "-701-06-02T08:00", at: [34.8447, 31.5613], facing: 60, frontage_m: 160, depth_m: 120, state: formed, note: "The carvings show a round camp with tents and priests at an altar. Its place is a guess." }
+      - { t: "-701-07-18T08:00", at: [34.8447, 31.5613], facing: 60, frontage_m: 160, depth_m: 120, state: moving }
+      - { t: "-701-07-20T08:00", at: [34.838, 31.5545], facing: 230, frontage_m: 60, depth_m: 120, state: gone }
+  - id: archers
+    side: assyria
+    name: "Archers and slingers"
+    short: "Archers"
+    type: infantry
+    track:
+      - { t: "-701-06-01T08:00", at: [34.844, 31.559], facing: 30, frontage_m: 30, depth_m: 120, state: moving }
+      - { t: "-701-06-02T08:00", at: [34.8462, 31.5626], facing: 50, frontage_m: 120, depth_m: 40, state: formed, note: "Their number is not known." }
+      - { t: "-701-06-08T08:00", at: [34.8466, 31.5631], facing: 45, frontage_m: 120, depth_m: 30, state: engaged, note: "They keep the men on the wall down while the ramp grows." }
+      - { t: "-701-07-02T08:00", at: [34.8471, 31.5632], facing: 35, frontage_m: 110, depth_m: 30, state: engaged }
+      - { t: "-701-07-03T10:00", at: [34.8472, 31.5636], facing: 35, frontage_m: 110, depth_m: 30, state: moving }
+      - { t: "-701-07-03T14:00", at: [34.8483, 31.5652], facing: 10, frontage_m: 100, depth_m: 40, state: engaged }
+      - { t: "-701-07-05T08:00", at: [34.8483, 31.5652], facing: 200, frontage_m: 100, depth_m: 40, state: moving }
+      - { t: "-701-07-06T08:00", at: [34.8452, 31.562], facing: 60, frontage_m: 120, depth_m: 40, state: formed }
+      - { t: "-701-07-18T08:00", at: [34.8452, 31.562], facing: 230, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-701-07-20T08:00", at: [34.839, 31.5555], facing: 230, frontage_m: 40, depth_m: 120, state: gone }
+  - id: spears
+    side: assyria
+    name: "Spearmen"
+    short: "Spearmen"
+    type: infantry
+    track:
+      - { t: "-701-06-01T08:00", at: [34.8432, 31.5583], facing: 30, frontage_m: 30, depth_m: 120, state: moving }
+      - { t: "-701-06-02T08:00", at: [34.8486, 31.562], facing: 0, frontage_m: 120, depth_m: 40, state: formed, note: "They close the roads." }
+      - { t: "-701-07-01T08:00", at: [34.8486, 31.562], facing: 0, frontage_m: 120, depth_m: 40, state: formed }
+      - { t: "-701-07-02T08:00", at: [34.8477, 31.5626], facing: 10, frontage_m: 40, depth_m: 80, state: engaged }
+      - { t: "-701-07-03T09:00", at: [34.848, 31.5634], facing: 8, frontage_m: 30, depth_m: 70, state: engaged, note: "Up the ramp, behind the rams." }
+      - { t: "-701-07-03T12:00", at: [34.8483, 31.5643], facing: 10, frontage_m: 60, depth_m: 50, state: engaged }
+      - { t: "-701-07-03T16:00", at: [34.849, 31.5655], facing: 20, frontage_m: 120, depth_m: 60, state: engaged }
+      - { t: "-701-07-05T08:00", at: [34.849, 31.5655], facing: 20, frontage_m: 120, depth_m: 60, state: moving }
+      - { t: "-701-07-06T08:00", at: [34.847, 31.5636], facing: 230, frontage_m: 20, depth_m: 100, state: formed, note: "They stand along the road by which the people come out." }
+      - { t: "-701-07-18T08:00", at: [34.847, 31.5636], facing: 230, frontage_m: 20, depth_m: 100, state: moving }
+      - { t: "-701-07-20T08:00", at: [34.8395, 31.556], facing: 230, frontage_m: 20, depth_m: 100, state: gone }
+  - id: rams
+    side: assyria
+    name: "Battering rams"
+    short: "Rams"
+    type: engineers
+    track:
+      - { t: "-701-06-20T08:00", at: [34.8467, 31.5618], facing: 60, frontage_m: 60, depth_m: 20, state: formed, note: "Wooden boxes on wheels with a beam inside. The carvings show them on the ramp." }
+      - { t: "-701-07-01T08:00", at: [34.8467, 31.5618], facing: 60, frontage_m: 60, depth_m: 20, state: moving }
+      - { t: "-701-07-01T20:00", at: [34.84795, 31.56285], facing: 5, frontage_m: 8, depth_m: 50, state: moving }
+      - { t: "-701-07-02T08:00", at: [34.84806, 31.56358], facing: 5, frontage_m: 28, depth_m: 10, state: engaged, note: "At the wall." }
+      - { t: "-701-07-03T10:00", at: [34.84806, 31.56358], facing: 5, frontage_m: 28, depth_m: 10, state: formed }
+      - { t: "-701-07-06T08:00", at: [34.84806, 31.56358], facing: 5, frontage_m: 28, depth_m: 10, state: gone }
+  - id: labour
+    side: assyria
+    name: "People who carry stones"
+    short: "Carriers"
+    type: crowd
+    track:
+      - { t: "-701-06-07T08:00", at: [34.8476, 31.5624], frontage_m: 60, depth_m: 20, state: formed }
+      - { t: "-701-06-08T08:00", at: [34.8479, 31.5628], facing: 0, frontage_m: 25, depth_m: 50, state: formed, note: "They pass stones from hand to hand. Who they were is not told. Scholars think of prisoners and of people from the villages around." }
+      - { t: "-701-06-20T08:00", at: [34.848, 31.5632], facing: 0, frontage_m: 20, depth_m: 80, state: formed }
+      - { t: "-701-07-01T08:00", at: [34.84803, 31.5634], facing: 0, frontage_m: 20, depth_m: 90, state: formed, note: "The ramp has reached the wall." }
+      - { t: "-701-07-01T18:00", at: [34.8477, 31.5622], frontage_m: 60, depth_m: 25, state: formed }
+      - { t: "-701-07-06T08:00", at: [34.8477, 31.5622], frontage_m: 60, depth_m: 25, state: gone }
+  - id: escort
+    side: assyria
+    name: "Troops for Jerusalem"
+    short: "To Jerusalem"
+    type: cavalry
+    track:
+      - { t: "-701-07-08T08:00", at: [34.8455, 31.5605], facing: 90, frontage_m: 80, depth_m: 60, state: formed, note: "The Bible calls it a great army. The number is not known." }
+      - { t: "-701-07-09T08:00", at: [34.8455, 31.5605], facing: 80, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-701-07-10T08:00", at: [34.856, 31.5595], facing: 80, frontage_m: 20, depth_m: 150, state: moving }
+      - { t: "-701-07-11T08:00", at: [34.864, 31.564], facing: 60, frontage_m: 20, depth_m: 150, state: gone }
+  - id: defenders
+    side: judah
+    name: "Defenders on the wall"
+    short: "Defenders"
+    type: infantry
+    track:
+      - { t: "-701-06-01T08:00", at: [34.8482, 31.56385], facing: 190, frontage_m: 110, depth_m: 14, state: formed, note: "Soldiers and townsmen. Their number is not known." }
+      - { t: "-701-06-08T08:00", at: [34.8482, 31.56385], facing: 190, frontage_m: 110, depth_m: 14, state: engaged, note: "They shoot and throw stones at those who build." }
+      - { t: "-701-07-02T08:00", at: [34.8482, 31.56385], facing: 190, frontage_m: 110, depth_m: 14, state: engaged, note: "Torches and stones rain on the rams. Some 850 arrow and spear heads lay at this spot." }
+      - { t: "-701-07-03T10:00", at: [34.8483, 31.5641], facing: 190, frontage_m: 90, depth_m: 20, state: routed }
+      - { t: "-701-07-03T15:00", at: [34.8486, 31.5655], frontage_m: 60, depth_m: 40, state: captured }
+      - { t: "-701-07-05T08:00", at: [34.8486, 31.5655], frontage_m: 60, depth_m: 40, state: gone }
+  - id: people
+    side: judah
+    name: "People of Lachish"
+    short: "People"
+    type: crowd
+    later: "Assyria settled deported people where it needed hands: on farms, on building sites, in crafts and in the army. Families were kept together. Hardly any Judean of 701 can be followed after this day."
+    track:
+      - { t: "-701-06-01T08:00", at: [34.8489, 31.566], frontage_m: 120, depth_m: 120, state: formed, note: "Townspeople, and surely many from the villages around. Nobody counted them." }
+      - { t: "-701-07-03T12:00", at: [34.8492, 31.5664], frontage_m: 90, depth_m: 80, state: formed }
+      - { t: "-701-07-05T08:00", at: [34.8492, 31.5664], frontage_m: 90, depth_m: 80, state: captured }
+      - { t: "-701-07-05T16:00", at: [34.8477, 31.5647], facing: 220, frontage_m: 12, depth_m: 90, state: moving, note: "Out by the gate and down the road." }
+      - { t: "-701-07-06T08:00", at: [34.8464, 31.5632], facing: 220, frontage_m: 12, depth_m: 140, state: captured, note: "Families on foot, women and children on ox carts, past the king." }
+      - { t: "-701-07-12T08:00", at: [34.8464, 31.5632], facing: 220, frontage_m: 12, depth_m: 140, state: moving }
+      - { t: "-701-07-13T08:00", at: [34.844, 31.56], facing: 230, frontage_m: 12, depth_m: 140, state: moving }
+      - { t: "-701-07-15T08:00", at: [34.8375, 31.5545], facing: 230, frontage_m: 12, depth_m: 140, state: gone }
+people:
+  - id: sennacherib
+    name: "Sennacherib"
+    role: "King of Assyria in his fourth year or so."
+    side: assyria
+    mounted: true
+    track:
+      - { t: "-701-06-01T08:00", with: camp }
+      - { t: "-701-07-05T08:00", at: [34.8452, 31.5616] }
+      - { t: "-701-07-06T08:00", at: [34.8459, 31.5624] }
+      - { t: "-701-07-12T08:00", at: [34.8459, 31.5624] }
+      - { t: "-701-07-13T08:00", with: camp }
+    events:
+      - { t: "-701-07-06T08:00", kind: action, text: "He sits on a throne on a hill and watches the loot and the people go by." }
+    later: "He was murdered in 681 BCE, by a son of his. In the picture of him at Lachish somebody later hacked out his face."
+  - id: captain
+    name: "The commander of Lachish"
+    role: "His name is not known. The texts do not mention him."
+    side: judah
+    track:
+      - { t: "-701-06-01T08:00", with: defenders }
+      - { t: "-701-07-03T15:00", at: [34.8484, 31.5649] }
+      - { t: "-701-07-05T08:00", at: [34.8484, 31.5649] }
+      - { t: "-701-07-05T16:00", at: [34.847, 31.5637] }
+    events:
+      - { t: "-701-07-05T17:00", kind: killed, text: "Three men are impaled by the road. David Ussishkin takes the one with a plumed helmet for the commander." }
+  - id: envoy
+    name: "A messenger from Hezekiah"
+    role: "Sent by the king of Judah from Jerusalem. The Bible does not name him."
+    side: judah
+    mounted: true
+    track:
+      - { t: "-701-06-17T08:00", at: [34.86, 31.561] }
+      - { t: "-701-06-18T08:00", at: [34.845, 31.5612] }
+      - { t: "-701-06-20T08:00", at: [34.845, 31.5612] }
+      - { t: "-701-06-21T08:00", at: [34.86, 31.561] }
+    events:
+      - { t: "-701-06-18T08:00", kind: action, text: "“I have offended; return from me: that which thou puttest on me will I bear.”" }
+      - { t: "-701-06-21T08:00", kind: leaves }
+  - id: rabshakeh
+    name: "The Rabshakeh"
+    role: "An Assyrian officer, by his title. He speaks the language of Judah."
+    side: assyria
+    mounted: true
+    track:
+      - { t: "-701-06-02T08:00", at: [34.8449, 31.5611] }
+      - { t: "-701-07-08T08:00", at: [34.8449, 31.5611] }
+      - { t: "-701-07-09T08:00", with: escort }
+    events:
+      - { t: "-701-07-11T08:00", kind: leaves }
+moments:
+  - t: "-701-06-02T08:00"
+    title: "The second town of Judah"
+    view: { center: [34.847, 31.5638], size_km: [1.7, 1.4] }
+    body:
+      - "King Hezekiah of Judah has stopped paying Assyria. In 701 BCE Sennacherib comes to make him pay. He takes one walled town after another, “46 of his strong cities” by his own count, and now he camps before Lachish. Only Jerusalem matters more."
+      - "The month is not known, and how long it took is not known either."
+    facts: [["When", "701 BCE"], ["Told by", "his annals, his palace walls, the Bible and the spade"]]
+    doubt: "A few scholars put the fall of Lachish in a second campaign, about 688 BCE. Sennacherib’s annals tell of 46 towns and never name Lachish. We know from the pictures in his palace that this one was his pride."
+  - t: "-701-06-05T08:00"
+    title: "Behind the wall"
+    view: { center: [34.8488, 31.5655], size_km: [0.8, 0.65] }
+    body:
+      - "The town stands on a steep mound, with a brick wall round the top and another on the slope. In the middle is a large fort. Store rooms hold big jars, many with the king’s stamp on the handle."
+      - "Inside are soldiers, townspeople, and probably families from the villages, with their animals."
+    facts: [["Stamped jar handles found", "more than 400"]]
+  - t: "-701-06-10T08:00"
+    title: "Stone by stone"
+    view: { center: [34.8478, 31.5632], size_km: [0.65, 0.55] }
+    body:
+      - "At the south-west corner the ground outside is highest. Here the Assyrians build a ramp of stones up to the wall. A man could lift each stone, about six and a half kilos, and there may have been three million of them."
+      - "Who carried them? No text says. Yosef Garfinkel and his colleagues think of prisoners and of people from the villages, in rows, day and night, with their own countrymen shooting at them from above."
+    facts: [["Weight", "13,000 to 19,000 tonnes"], ["Time", "some 25 days with three rows, by Garfinkel’s sums"]]
+    doubt: "The rows and the hours are a reckoning of 2021. They are not in any old text."
+  - t: "-701-06-18T08:00"
+    title: "“I have offended”"
+    view: { center: [34.847, 31.5633], size_km: [1.2, 1.0] }
+    body:
+      - "The Bible says that Hezekiah sends a message to Lachish: “I have offended; return from me: that which thou puttest on me will I bear.” Sennacherib asks for silver and gold. Hezekiah empties the temple and cuts the gold from its doors."
+      - "The siege goes on."
+    facts: [["In the Bible", "300 talents of silver, 30 of gold"], ["In the annals", "800 talents of silver, 30 of gold"]]
+    doubt: "The annals have the payment sent to Nineveh after the war. The Bible has it before the Assyrians stand at Jerusalem. The order on the map is the Bible’s."
+  - t: "-701-06-26T08:00"
+    title: "A ramp against a ramp"
+    view: { center: [34.8481, 31.5637], size_km: [0.45, 0.38] }
+    body:
+      - "From the wall they can see where it will be broken. So they heap up earth inside, over the houses, higher than the wall itself. If the wall falls, they will stand on the bank."
+      - "The diggers of the 1970s and 1980s, led by David Ussishkin, found both ramps, one on each side of the wall."
+    facts: [["Ussishkin’s ramp", "50 to 60 m long, 50 to 75 m wide at the foot"], ["Garfinkel’s ramp", "80 m long, 5 m wide on top, wider at the wall"]]
+    doubt: "The two disagree on how it was built. Ussishkin thinks of a broad fan with a hard crust of mortar. Garfinkel’s team thinks that the mortar is from later times, and that planks lay on top, as the pictures seem to show."
+  - t: "-701-07-02T08:00"
+    title: "The rams"
+    view: { center: [34.848, 31.5635], size_km: [0.4, 0.33] }
+    body:
+      - "The rams go up, boxes on wheels with a heavy beam. They seem to have carried water, because the people on the wall throw burning torches. Stones, javelins and arrows come down with them."
+      - "In the ground lay sling stones, scales of armour, and large stones with holes and bits of rope still in them, which may have been swung against the rams."
+    facts: [["Arrow and spear heads at this one place", "about 850"], ["Iron chain", "found on the ramp"]]
+    doubt: "Yadin and Ussishkin give the chain to the defenders, for catching the ram. Garfinkel’s team says that it hung in an Assyrian ram."
+  - t: "-701-07-03T12:00"
+    title: "Fire"
+    view: { center: [34.8486, 31.5651], size_km: [0.85, 0.7] }
+    body:
+      - "The wall breaks, and the Assyrians are in. Fire goes through the whole town. Nobody will live here for a long time."
+      - "How many died nobody wrote down."
+    doubt: "Neither side tells of the last hours. The ash was found by excavators, and the pictures show the attack and the people leaving at the same time."
+  - t: "-701-07-06T08:00"
+    title: "Past the throne"
+    view: { center: [34.8465, 31.5632], size_km: [0.75, 0.62] }
+    body:
+      - "Those who are left come down the road. Sennacherib sits on a throne on a hill. “Sennacherib, king of the universe, king of Assyria, sat upon a throne while the booty of Lachish passed before him”, says the stone."
+      - "Soldiers carry the governor’s chair and pull his chariot. Three men hang on stakes by the road. Two are flayed. Behind them walk families with sacks on their shoulders, and women and children ride on ox carts."
+    doubt: "The artists at Nineveh showed what the king wanted seen. The first translation, by Austen Henry Layard in 1853, had him order a slaughter here. The words were misread."
+  - t: "-701-07-09T08:00"
+    title: "On to Jerusalem"
+    view: { center: [34.85, 31.5632], size_km: [1.9, 1.5] }
+    body:
+      - "Officers and troops leave for Jerusalem. The Bible has one of them, the Rabshakeh, call up to the wall in the people’s own language, so that everybody understands: do not let Hezekiah deceive you."
+      - "Sennacherib writes that he shut Hezekiah up “like a caged bird”. He does not write that he took the city. The Bible says that an angel killed 185,000 of his men in one night, and that he went home."
+    doubt: "Why Jerusalem was spared is disputed: the payment, sickness, an army from Egypt, or trouble elsewhere. Hezekiah kept his throne and paid."
+  - t: "-701-07-13T08:00"
+    title: "The people on the road"
+    view: { center: [34.8445, 31.563], size_km: [1.7, 1.4] }
+    body:
+      - "The people of Lachish go to Assyria. The annals count 200,150 taken from all of Judah, which most scholars find far too many."
+      - "Assyria moved whole peoples about, year after year, so that they would not rise again and because it needed hands. Letters of its officials tell of food, shoes and donkeys for such marches. Families were left together, and most ended up in the heart of Assyria, as farmers, builders, craftsmen or soldiers."
+      - "They did not come back. What became of the people of Lachish no text tells."
+    facts: [["Moved by Assyria in 250 years", "4.4 million, by Bustenay Oded’s estimate"]]
+    doubt: "These letters are about other peoples and other years. Nothing like them is known for Lachish."
+  - t: "-701-07-16T08:00"
+    title: "The bones in the caves"
+    view: { center: [34.8475, 31.565], size_km: [1.3, 1.1] }
+    body:
+      - "In the 1930s James Leslie Starkey found old tombs on the western slope with the bones of more than 1,500 people, thrown in together. About half were women and children."
+      - "Many books say that these are the dead of 701 BCE, gathered up when the town was cleared. The tombs are centuries older, and almost nothing among the bones gives a date."
+    doubt: "It may have been the siege, or an older disaster. We do not know, and so the map shows no grave."
+  - t: "-701-07-19T08:00"
+    title: "A room in Nineveh"
+    view: { center: [34.8475, 31.565], size_km: [1.7, 1.4] }
+    body:
+      - "Sennacherib had the siege of Lachish carved round the walls of a room in his palace. Austen Henry Layard dug it out in the 1840s, and it is in London now. Jerusalem is not on it."
+      - "In time Lachish was built again, and the Babylonians burnt it again. The famous letters of Lachish, written in ink on potsherds, are from that second siege, more than a hundred years later."
+    facts: [["The first siege", "701 BCE, Assyria"], ["The second", "about 587 BCE, Babylon"]]
+notes:
+  - "Four kinds of witness tell of this siege: Sennacherib’s annals, the carvings from his palace, the Second Book of Kings, and the excavations. Nobody in Lachish left a word about it."
+  - "The month, the length of the siege, the days between the moments and all numbers of people are unknown. The order of events is a likely one. The map writes “c. 701 BCE” for all of it."
+  - "The Bible is quoted from the King James Version and the annals and the text on the carving from Daniel Luckenbill’s translation of 1924, with the brackets left out."
+  - "The Assyrian camp, the king’s hill, and the places of the troops are guesses. The ramp, the wall at the south-west corner and the fort are where they were found."
+  - "Where Ussishkin’s own books could not be read, his findings are given as Garfinkel’s article and Wikipedia report them."
+sources:
+  - { title: "D. D. Luckenbill, The Annals of Sennacherib (1924) (Internet Archive)", url: "https://archive.org/details/oip2_20220624" }
+  - { title: "Second Book of Kings, chapters 18 and 19, King James Version (Wikisource)", url: "https://en.wikisource.org/wiki/Bible_(King_James)/2_Kings" }
+  - { title: "Y. Garfinkel, J. W. Carroll, M. Pytlik and M. Mumcuoglu, Constructing the Assyrian Siege Ramp at Lachish (Oxford Journal of Archaeology, 2021)", url: "https://huji.org.ar/wp-content/uploads/2021/11/Garfinkel-et-al.-2021-Constructing-the-Assyrian-Siege-Ramp-at-Lachish.pdf" }
+  - { title: "A. H. Layard, Discoveries among the Ruins of Nineveh and Babylon (1853) (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/39897" }
+  - { title: "Lachish reliefs (Wikipedia), for D. Ussishkin’s reading of the carvings", url: "https://en.wikipedia.org/wiki/Lachish_reliefs" }
+  - { title: "Tel Lachish (Wikipedia), for the excavations and the mass burial", url: "https://en.wikipedia.org/wiki/Tel_Lachish" }
+  - { title: "Lachisch (German Wikipedia), for the finds at the breach", url: "https://de.wikipedia.org/wiki/Lachisch" }
+  - { title: "Resettlement policy of the Neo-Assyrian Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Resettlement_policy_of_the_Neo-Assyrian_Empire" }
+  - { title: "Sennacherib (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sennacherib" }

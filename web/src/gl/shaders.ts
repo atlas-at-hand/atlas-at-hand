@@ -334,6 +334,8 @@ uniform bool iced;
 // How far the picture of today's ice takes the place of the ice colour, from 0 in the ice age to 1 once the ice
 // sheets are about today's (TODAYS_ICE in data/catalogue.ts).
 uniform float todays;
+// Snow that a story tells of: the longitude and latitude of its middle in radians, and how far it reaches in Earth radii. Zero for none.
+uniform vec3 snowfall;
 out vec4 colour;
 
 const vec3 SHALLOW = vec3(0.16, 0.36, 0.46);
@@ -386,6 +388,14 @@ void main() {
   ground = mix(ground, LAKE, held);
   // The picture is dark, as the Earth is from space.
   ground = pow(ground, vec3(0.8)) * light;
+  if (snowfall.z > 0.0) {
+    vec2 at = vec2(p.uv.x * 2.0 * PI - PI, PI * 0.5 - p.uv.y * PI);
+    vec2 off = sin((at - snowfall.xy) * 0.5);
+    float away = 2.0 * asin(min(1.0, sqrt(off.y * off.y + cos(at.y) * cos(snowfall.y) * off.x * off.x)));
+    // Woods and rough ground show through it, and its edge is soft.
+    float lies = (1.0 - smoothstep(0.7, 1.0, away / snowfall.z)) * (1.0 - water) * (1.0 - held);
+    ground = mix(ground, ICE * mix(1.0, light, 0.7), lies * mix(0.62, 0.9, smoothstep(0.1, 0.35, dot(ground, vec3(1.0 / 3.0)))));
+  }
   vec3 sea = mix(SHALLOW, DEEP, sqrt(clamp(-z / 6000.0, 0.0, 1.0))) * mix(1.0, light, 0.3);
   vec3 surface = mix(sea, ground, max(land, now * still * white));
   surface = mix(surface, mix(SHALLOW, DEEP, sqrt(clamp((level - z) / 600.0, 0.0, 1.0))) * mix(1.0, light, 0.3), lake);

@@ -42,7 +42,7 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N35_00_E129",  # Gyeongju
          "N14_00_E100",  # Ayutthaya
          "N13_00_E103",  # Angkor
-         "N31_00_E035",  # Jerusalem and Hebron
+         "N31_00_E035",  # Jerusalem, Hebron and Jericho
          "N31_00_E029",  # Alexandria
          "N45_00_E012",  # Venice
          "N37_00_W005",  # Córdoba
@@ -184,6 +184,8 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N49_00_E005",  # Verdun
          "N51_00_E012",  # Breitenfeld
          "N49_00_E004",  # Rocroi
+         "N54_00_E009", "N54_00_E010", "N54_00_E011", "N54_00_E012", "N55_00_E009", "N55_00_E010", "N55_00_E011",  # The march across the Belts
+         "N55_00_E013",  # Lund
          "N52_00_W001", "N52_00_W002",  # Naseby
          "S29_00_E030",  # Isandlwana and Rorke's Drift
          "N14_00_E039",  # Adwa, east of 39 degrees
@@ -198,6 +200,14 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N32_00_E129",  # Nagasaki
          "N33_00_E130", "N33_00_E131", "N34_00_E130", "N34_00_E131",  # Dan-no-ura and Hakata Bay
          "N35_00_E136", "N35_00_E137",  # Okehazama
+         "N32_00_E034",  # Megiddo, the southern end of the Aruna pass
+         "N34_00_E036",  # Kadesh
+         "N31_00_E034",  # Lachish
+         "N32_00_E116", "N32_00_E117",  # Fei River
+         "N42_00_E071",  # Talas
+         "N38_00_W005",  # Alarcos
+         "N38_00_W007", "N38_00_W008",  # Sagrajas
+         "N39_00_W001",  # Valencia
          "N51_00_E000",  # Maldon
          "N63_00_E011")  # Stiklestad
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]

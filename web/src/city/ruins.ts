@@ -48,6 +48,7 @@ const BREAKS: Partial<Record<Look, ReadonlySet<Shape['kind']>>> = {
     'emarat', 'gonbad', 'khoda', 'saadieh', 'taq',
     'romanik', 'torburg', 'ratsturm', 'forum', 'kerk',
     'ravennate', 'sacello', 'cilindro',
+    'riga',
   ]),
   floor: new Set(['amphitheatre', 'baths', 'block', 'church', 'conecourt', 'karaindash', 'monument', 'stoa', 'temple', 'tripartite', 'ravennate', 'sacello', 'ottagono', 'lombarda']),
 };

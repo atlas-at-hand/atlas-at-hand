@@ -51,6 +51,8 @@ export interface CityScene {
   year: number;
   /** The landmark to light up. */
   landmark: string | null;
+  /** Whether snow and ice lie on it, as in a story of a hard winter. */
+  frozen?: boolean;
 }
 
 export interface MapEvents {
@@ -131,6 +133,7 @@ export class GlobeMap {
   private scene: RegionScene | null = null;
   private roads: readonly RoadScene[] = [];
   private shores: readonly ShoreScene[] = [];
+  private snow: (Place & { radius: number }) | null = null;
   private city: CityScene | null = null;
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
@@ -233,6 +236,13 @@ export class GlobeMap {
     this.redraw();
   }
 
+  /** Show snow on the land around a place, `radius` in kilometres, or none. */
+  setSnow(snow: (Place & { radius: number }) | null): void {
+    if (snow === null && this.snow === null) return;
+    this.snow = snow;
+    this.redraw();
+  }
+
   /** Say whether the page still waits for something to show, so `data-idle` does not come too early. */
   setWaiting(waiting: boolean): void {
     this.waiting = waiting;
@@ -277,7 +287,7 @@ export class GlobeMap {
       holdCity(this, false);
     }
     if (!city) holdCity(this, false);
-    if (city) this.gpu?.city?.show(city.year, city.landmark);
+    if (city) this.gpu?.city?.show(city);
     this.redraw();
   }
 
@@ -455,7 +465,7 @@ export class GlobeMap {
       const layer = await CityLayer.create(gpu.device, city, scene.url, this.url, () => this.redraw(), fail);
       if (this.gpu !== gpu || this.destroyed || this.city?.id !== city.id || this.cityMade !== made) return layer.destroy();
       gpu.city = layer;
-      if (this.city) layer.show(this.city.year, this.city.landmark);
+      if (this.city) layer.show(this.city);
     } catch (error) {
       fail(error);
     } finally {
@@ -647,6 +657,8 @@ export class GlobeMap {
         gl.uniform2fv(pass.at('dams'), layer.dams);
         gl.uniform1i(pass.at('iced'), layer.iced ? 1 : 0);
         gl.uniform1f(pass.at('todays'), layer.todays);
+        const { snow } = this;
+        gl.uniform3f(pass.at('snowfall'), ...(snow ? [(snow.lon * Math.PI) / 180, (snow.lat * Math.PI) / 180, (snow.radius * 1000) / EARTH_RADIUS_M] as const : [0, 0, 0] as const));
         break;
       }
       case 'coast':

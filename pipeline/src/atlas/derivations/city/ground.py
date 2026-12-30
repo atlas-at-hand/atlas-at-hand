@@ -144,6 +144,15 @@ def write_heights(path: Path, grid: np.ndarray) -> None:
     _save(path, np.dstack([code >> 8, code & 255, np.zeros_like(code)]).astype(np.uint8))
 
 
+def read_heights(folder: Path) -> Ground:
+    """The heights of a city as its files hold them, which write_heights rounded to the city's steps."""
+    def grid(name: str) -> np.ndarray:
+        high, low, _ = np.moveaxis(np.asarray(Image.open(folder / name).convert("RGB")).astype(int), 2, 0)
+        return (high * 256 + low) * here().step + here().low
+
+    return Ground(grid("ground.webp"), grid("inner.webp"), here().fine)
+
+
 def mask(shapes: list, cells: int = COVER_CELLS, touched: bool = False) -> np.ndarray:
     """Cells whose middle lies in one of the areas, from the north-west."""
     shapes = [s for s in shapes if not s.is_empty]
@@ -164,12 +173,13 @@ def into(water: shapely.Geometry) -> np.ndarray:
     return np.clip(np.rint(depth * 2 + 128), 0, 255)
 
 
-def write_land(path: Path, river: list, green: list, fields: list, valley: list | None = None, strips: np.ndarray | None = None,
+def write_land(path: Path, river: list, green: list, fields: list, valley: list | np.ndarray | None = None, strips: np.ndarray | None = None,
                silt: list | None = None) -> None:
     """Red: distance into the water in half metres, 128 at its bank. Green: parks and woods. Blue: fields.
 
     Around a city in the desert, `valley` is the land that the river waters. There blue is half for the valley and full
-    for its fields of today, and nothing for the desert.
+    for its fields of today, and nothing for the desert. Around an oasis (`oasis` in ages.ts) `valley` is instead how near
+    to its springs each cell of the picture lies, from 0 to 1, which is all that blue then says.
 
     `strips` is an alpha of its own, for land cut into strips by ditches (polders): 0 on a ditch, a shade of each strip
     from 100 to 250, and 255 where there are none. Without it the picture has no alpha, which the map reads as 255.
@@ -182,7 +192,9 @@ def write_land(path: Path, river: list, green: list, fields: list, valley: list 
     # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
     red = into(shapely.union_all(river).buffer(3).buffer(-3))
     soft = [ndimage.gaussian_filter(mask(s).astype(float), 0.7) * 255 for s in (green, fields)]
-    if valley is not None:
+    if isinstance(valley, np.ndarray):
+        soft[1] = valley * 255
+    elif valley is not None:
         soft[1] = (soft[1] + ndimage.gaussian_filter(mask(valley).astype(float), 0.7) * 255) / 2
     layers = [red, *(np.rint(s) for s in soft)]
     if strips is not None:

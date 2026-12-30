@@ -181,6 +181,15 @@ Guadalquivir follow the maps in R. L. D. Villarías-Robles, A. Rodríguez-Ramír
 others (2024), Frontiers in Marine Science 11, 1379920, CC BY 4.0, and the first
 edition of the Mapa Topográfico Nacional 1:50,000 of the Instituto Geográfico
 Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
+The shores of the Mekong delta of 300 BCE, 600 and 1400 follow points read off
+Figure 3 of T. Tamura, V. L. Nguyen, T. K. O. Ta and others (2020), Scientific
+Reports 10, 8085, doi:10.1038/s41598-020-64630-z, and those of 2000 and 1000 BCE
+points read off Figure 1 of C. Zoccarato, P. S. J. Minderhoud and P. Teatini
+(2018), Scientific Reports 8, 11437, doi:10.1038/s41598-018-29734-7, both CC BY
+4.0 (https://creativecommons.org/licenses/by/4.0/) and changed. The hills in its
+old bay are outlines made by a script from the GEBCO_2026 Grid. The shores of the
+Chao Phraya plain are the project's own lines, after points read by eye off maps
+of T. Hutangkura (2014), of which no line is traced.
 The shores of Ionia and the bay of Troy are the project's own lines. Single places
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the
@@ -1746,6 +1755,29 @@ Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks and outlines in `content/olympia/` are the atlas's own, under
 CC BY-SA 4.0.
 
+The houses, streets, streams, fields and trees of Sparta (`sparta/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The walls and
+lanes of Mystras are those that OpenStreetMap's mappers drew. The years of many
+of today's houses come from GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/sparta/` are the atlas's own, under
+CC BY-SA 4.0.
+
+The houses, streets, water, fields and trees of Jericho (`jericho/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The outline of
+Tell es-Sultan and the places of what stands today are those that OpenStreetMap's
+mappers drew. The years and heights of many of today's houses come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed. The texts,
+landmarks and outlines in `content/jericho/` are the atlas's own, under
+CC BY-SA 4.0.
+
 The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and so
 are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
@@ -1831,3 +1863,18 @@ Commission, Joint Research Centre, CC BY 4.0). The heights of the ground come fr
 the U.S. Geological Survey's 3D Elevation Program (public domain). All are
 changed. The texts, landmarks and outlines in `content/philadelphia/` are the
 atlas's own.
+
+The houses, streets, waters, walls, bridges and trees of Riga (`riga/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. The years, floors and walls of most of today's houses in the
+city come from the cadastre of the State Land Service of Latvia (Valsts zemes
+dienests, CC BY 4.0), and the heights of the ground from the digital terrain
+model of the Latvian Geospatial Information Agency (Latvijas Ģeotelpiskās
+informācijas aģentūra, CC BY 4.0), both changed, with the same Copernicus
+WorldDEM-30 as at Constantinople where that model has gaps, with the same terms.
+The heights and years of other houses come from GHS-BUILT-H and GHS-BUILT-S
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed. The
+Daugava of 1939 in `content/riga/water.json` is traced from the plan "Rīgas plāns
+par 1939. gadu" by Miksteips on Wikimedia Commons (CC BY-SA 4.0) and changed, and
+that file is under the same licence. The texts, landmarks and other outlines in
+`content/riga/` are the atlas's own.
