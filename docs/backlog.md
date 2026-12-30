@@ -114,6 +114,11 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Gaps in rivers beside the drawn shores.** `shores.py` drops pieces of river under 4 km, which leaves gaps where OpenStreetMap splits a river by name. *Suggested place.*
 - [ ] **Three stories of the Wash and the Marsh:** King John's lost baggage in 1216, the flood of Wisbech in 1236 and the storm of 1287 that took Old Winchelsea. *Suggested place.*
 - [ ] **Sparta and Mystras:** houses on steep ground need stepped foundations, because those of Mystras have tall walls downhill. The Eurotas needs its older bed, the wall of Nabis a better line, and Magoula a source for its age. Other mountain cities could use the new setting `crags` for bare limestone. *Suggested place.*
+- [ ] **The day of Megiddo.** World at War says 16 April 1457 BCE and the battle's own story about 9 May. Decide on one. *Suggested place.*
+- [ ] **Kadesh and Lachish against editions.** The Hittite tablets and Ussishkin's excavation report are still to be read. *Suggested place.*
+- [ ] **Commanders of the Bronze and Iron Ages:** Thutmose III, Ramesses II, Muwatalli II, Hattusili III and Sennacherib. *Suggested place.*
+- [ ] **The French of the Italian Wars,** steps 1 to 8 and 13, is raw machine translation with errors. *Suggested place.*
+- [ ] **Barbarossa and de Ruyter against their own writings,** the Gazavat and the journals. Preveza in 1538, the Four Days' Battle and the raid on the Medway could be told moment by moment. *Suggested place.*
 
 ## Priority 3: open to everyone
 
