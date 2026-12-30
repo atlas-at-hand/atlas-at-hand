@@ -593,6 +593,11 @@ GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 # the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
 CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
 
+# In the fields by the Nile north of the central city, so that the whole bay of Akhetaten with the king's tomb in its wadi, Mallawi and
+# Hermopolis, where the temples' stones went, all lie on the ground. The finer ground lies south-east of the middle, under the city itself from
+# the North Palace to Kom el-Nana. The bay lies 45 to 90 m up and the desert plateau behind its cliffs about 200 m.
+AMARNA = City("amarna", 27.6840, 30.8800, first=-1999, base=50.0, fine=(1900.0, -4000.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

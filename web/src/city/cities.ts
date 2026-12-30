@@ -615,6 +615,11 @@ export const CITIES = [
     id: 'caral', lat: -10.893, lon: -77.52, reach: 13_000,
     home: { lat: -10.8915, lon: -77.5212, height: 620, tilt: 58, heading: 12 },
   },
+  {
+    // From the southwest over the river front, along the Royal Road past the two temples, to the bay of cliffs behind them.
+    id: 'amarna', lat: 27.684, lon: 30.88, reach: 13_000,
+    home: { lat: 27.6475, lon: 30.8985, height: 1_900, tilt: 60, heading: 45 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

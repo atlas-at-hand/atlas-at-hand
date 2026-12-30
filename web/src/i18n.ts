@@ -453,6 +453,7 @@ const en = {
   'cityEnterText.delphi': 'See the oracle of Apollo at Delphi through 6,000 years: temples that burn and rise again, the gifts along the Sacred Way, the village on the ruins and the great dig, up close.',
   'cityEnterText.milan': 'See Milan grow from a village of the Insubres to a capital of Rome, fall to Barbarossa, raise its cathedral and castle, and lose and find its canals, up close.',
   'cityEnterText.caral': 'See Caral, one of the oldest cities of the Americas, rise on a desert terrace above a green valley, with its stepped pyramids and sunken round plazas, sink under sand and be dug out again, up close.',
+  'cityEnterText.amarna': 'See Akhetaten rise in an empty bay of the desert cliffs around 1346 BCE as the city of Akhenaten and Nefertiti, stand for some fifteen years, and be left, taken apart and dug out again, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
