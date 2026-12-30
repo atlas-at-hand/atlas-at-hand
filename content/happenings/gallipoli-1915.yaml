@@ -1,0 +1,654 @@
+id: gallipoli-1915
+name: Battle of Gallipoli
+kind: battle
+summary: >-
+  British and French warships fail to force the straits that lead to Constantinople. Then an army from five continents lands on the hills beside them and never gets more than a few kilometres inland. After eight months it slips away at night. Between 100,000 and 150,000 men are dead, most of them Ottoman soldiers.
+checked: true
+war: first-world-war
+step: 8
+start: 1915-03-18T09:00
+end: 1916-01-09T06:00
+view:
+  center: [26.2750, 40.1550]
+  size_km: [26, 40]
+sides:
+  - { id: ottoman, name: Ottoman army, ink: green, polities: [ottoman-empire] }
+  - { id: british, name: British Empire, ink: red, polities: [united-kingdom] }
+  - { id: anzac, name: Australians and New Zealanders, ink: orange, polities: [australia, new-zealand] }
+  - { id: french, name: French forces, ink: blue, polities: [france] }
+
+units:
+  # 18 March
+  - id: gb-line-a
+    side: british
+    name: "British battleships"
+    short: "British ships"
+    type: ship
+    echelon: squadron
+    track:
+      - { t: 1915-03-18T09:00, at: [26.1700, 40.0150], facing: 60, state: moving, frontage_m: 900, depth_m: 500 }
+      - { t: 1915-03-18T11:00, at: [26.2650, 40.0610], facing: 50, state: engaged, frontage_m: 1100, depth_m: 500, note: "The Queen Elizabeth and three more open fire on the forts at the narrows from far down the straits" }
+      - { t: 1915-03-18T16:00, at: [26.2650, 40.0610], facing: 50, state: engaged, frontage_m: 1100, depth_m: 500, note: "One of the four, the Inflexible, strikes a mine. Thirty of her crew are killed" }
+      - { t: 1915-03-18T17:50, at: [26.2500, 40.0450], facing: 240, state: moving, frontage_m: 1100, depth_m: 500 }
+      - { t: 1915-03-18T19:30, at: [26.1400, 40.0050], facing: 240, state: gone, frontage_m: 1100, depth_m: 500 }
+  - id: fr-line
+    side: french
+    name: "French battleships"
+    short: "French ships"
+    type: ship
+    echelon: squadron
+    track:
+      - { t: 1915-03-18T09:00, at: [26.1500, 40.0050], facing: 60, state: moving, frontage_m: 900, depth_m: 500 }
+      - { t: 1915-03-18T11:30, at: [26.2550, 40.0300], facing: 50, state: formed, frontage_m: 900, depth_m: 500 }
+      - { t: 1915-03-18T12:10, at: [26.3050, 40.0600], facing: 45, state: engaged, frontage_m: 900, depth_m: 500, note: "Gaulois, Charlemagne, Suffren and Bouvet. The line passes through the British line and goes closer" }
+      - { t: 1915-03-18T13:45, at: [26.2950, 40.0430], facing: 200, state: moving, frontage_m: 900, depth_m: 500 }
+      - { t: 1915-03-18T14:30, at: [26.2400, 40.0250], facing: 240, state: disabled, frontage_m: 900, depth_m: 500, note: "Gaulois and Suffren are badly hit" }
+      - { t: 1915-03-18T17:00, at: [26.1400, 40.0000], facing: 240, state: gone, frontage_m: 900, depth_m: 500 }
+  - id: fr-bouvet
+    side: french
+    name: "Bouvet"
+    short: "Bouvet"
+    type: ship
+    echelon: ship
+    track:
+      - { t: 1915-03-18T09:00, at: [26.1550, 40.0100], facing: 60, state: moving, frontage_m: 500, depth_m: 300 }
+      - { t: 1915-03-18T12:10, at: [26.3120, 40.0540], facing: 45, state: engaged, frontage_m: 500, depth_m: 300 }
+      - { t: 1915-03-18T13:45, at: [26.2850, 40.0340], facing: 200, state: moving, frontage_m: 500, depth_m: 300 }
+      - { t: 1915-03-18T13:54, at: [26.2750, 40.0208], facing: 200, state: disabled, frontage_m: 600, depth_m: 350, note: "Runs on a mine while she turns away, and is gone in two minutes" }
+      - { t: 1915-03-18T13:56, at: [26.2750, 40.0208], facing: 200, state: destroyed, frontage_m: 600, depth_m: 350 }
+      - { t: 1915-03-18T14:20, at: [26.2750, 40.0208], facing: 200, state: gone, frontage_m: 600, depth_m: 350 }
+  - id: gb-ocean
+    side: british
+    name: "Irresistible and Ocean"
+    short: "Irresistible, Ocean"
+    type: ship
+    echelon: squadron
+    track:
+      - { t: 1915-03-18T12:30, at: [26.2250, 40.0300], facing: 60, state: formed, frontage_m: 800, depth_m: 400 }
+      - { t: 1915-03-18T14:40, at: [26.2950, 40.0450], facing: 45, state: engaged, frontage_m: 800, depth_m: 400 }
+      - { t: 1915-03-18T16:30, at: [26.2960, 40.0400], facing: 45, state: disabled, frontage_m: 800, depth_m: 400, note: "Irresistible strikes a mine. Ocean comes to help her" }
+      - { t: 1915-03-18T18:05, at: [26.2960, 40.0400], facing: 45, state: disabled, frontage_m: 800, depth_m: 400, note: "Ocean strikes a mine too" }
+      - { t: 1915-03-18T22:00, at: [26.2960, 40.0400], facing: 45, state: gone, frontage_m: 800, depth_m: 400 }
+  - id: gb-sweepers
+    side: british
+    name: "Minesweepers"
+    short: "Minesweepers"
+    type: floats
+    echelon: squadron
+    track:
+      - { t: 1915-03-18T13:00, at: [26.2150, 40.0420], facing: 60, state: formed, frontage_m: 500, depth_m: 200, note: "Fishing trawlers with civilian crews" }
+      - { t: 1915-03-18T15:00, at: [26.3000, 40.0550], facing: 45, state: moving, frontage_m: 500, depth_m: 200 }
+      - { t: 1915-03-18T15:40, at: [26.2400, 40.0300], facing: 240, state: routed, frontage_m: 500, depth_m: 200, note: "Turn back under the fire of the howitzers" }
+      - { t: 1915-03-18T17:00, at: [26.1500, 40.0100], facing: 240, state: gone, frontage_m: 500, depth_m: 200 }
+  - id: tr-forts
+    side: ottoman
+    name: "Forts at the narrows"
+    short: "Forts"
+    type: artillery
+    echelon: corps
+    track:
+      - { t: 1915-03-18T09:00, at: [26.3920, 40.1420], facing: 215, state: formed, frontage_m: 2400, depth_m: 500, note: "Many of the guns are old, and shells are few" }
+      - { t: 1915-03-18T11:00, at: [26.3920, 40.1420], facing: 215, state: engaged, frontage_m: 2400, depth_m: 500 }
+      - { t: 1915-03-18T18:00, at: [26.3920, 40.1420], facing: 215, state: formed, frontage_m: 2400, depth_m: 500 }
+      - { t: 1916-01-09T06:00, at: [26.3920, 40.1420], facing: 215, state: formed, frontage_m: 2400, depth_m: 500 }
+  - id: tr-howitzers
+    side: ottoman
+    name: "Howitzers that move"
+    short: "Howitzers"
+    type: artillery
+    echelon: regiment
+    track:
+      - { t: 1915-03-18T09:00, at: [26.3300, 40.0350], facing: 290, state: formed, frontage_m: 900, depth_m: 300, note: "They change place as soon as the ships have found them" }
+      - { t: 1915-03-18T11:00, at: [26.3300, 40.0350], facing: 290, state: engaged, frontage_m: 900, depth_m: 300 }
+      - { t: 1915-03-18T18:00, at: [26.3300, 40.0350], facing: 290, state: formed, frontage_m: 900, depth_m: 300 }
+      - { t: 1915-05-01T12:00, at: [26.3300, 40.0350], facing: 290, state: gone, frontage_m: 900, depth_m: 300 }
+  # Anzac
+  - id: au-1
+    side: anzac
+    name: "Australian and New Zealand soldiers"
+    short: "Anzacs"
+    type: infantry
+    echelon: division
+    strength: 16000
+    track:
+      - { t: 1915-04-25T03:00, at: [26.2450, 40.2370], facing: 90, state: moving, frontage_m: 1500, depth_m: 500 }
+      - { t: 1915-04-25T04:30, at: [26.2760, 40.2370], facing: 90, state: engaged, frontage_m: 1500, depth_m: 300, note: "Land more than a kilometre north of the beach they had looked for, under steep cliffs" }
+      - { t: 1915-04-25T09:30, at: [26.2850, 40.2350], facing: 90, state: engaged, frontage_m: 1900, depth_m: 500, note: "Small groups climb as far as Chunuk Bair's shoulder. Nobody knows who is where" }
+      - { t: 1915-04-25T19:00, at: [26.2840, 40.2340], facing: 90, state: engaged, frontage_m: 1900, depth_m: 450, note: "Hold two ridges. Their generals ask to be taken off again. Hamilton tells them to dig" }
+      - { t: 1915-05-19T03:00, at: [26.2845, 40.2345], facing: 90, state: engaged, frontage_m: 1900, depth_m: 450 }
+      - { t: 1915-05-20T12:00, at: [26.2845, 40.2345], facing: 90, state: formed, frontage_m: 1900, depth_m: 450 }
+      - { t: 1915-08-06T17:30, at: [26.2845, 40.2345], facing: 90, state: engaged, frontage_m: 1900, depth_m: 450 }
+      - { t: 1915-08-13T12:00, at: [26.2845, 40.2345], facing: 90, state: formed, frontage_m: 1900, depth_m: 450 }
+      - { t: 1915-12-18T18:00, at: [26.2845, 40.2345], facing: 90, state: formed, frontage_m: 1900, depth_m: 450 }
+      - { t: 1915-12-20T02:00, at: [26.2830, 40.2340], facing: 90, state: formed, frontage_m: 1500, depth_m: 200 }
+      - { t: 1915-12-20T04:10, at: [26.2700, 40.2360], facing: 270, state: moving, frontage_m: 900, depth_m: 300, note: "The last colonel steps into the last boat at ten past four" }
+      - { t: 1915-12-20T07:00, at: [26.2000, 40.2300], facing: 270, state: gone, frontage_m: 900, depth_m: 300 }
+  - id: tr-27
+    side: ottoman
+    name: "Şefik's 27th Regiment"
+    short: "27th"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1915-04-25T03:00, at: [26.2890, 40.2330], facing: 270, state: formed, frontage_m: 1400, depth_m: 200, note: "One company of about 200 men watches this whole coast" }
+      - { t: 1915-04-25T05:45, at: [26.3500, 40.1900], facing: 320, state: moving, frontage_m: 300, depth_m: 700, note: "The rest come from their camp near Maidos" }
+      - { t: 1915-04-25T09:00, at: [26.3040, 40.2300], facing: 270, state: engaged, frontage_m: 1300, depth_m: 300 }
+      - { t: 1915-04-25T19:00, at: [26.2940, 40.2320], facing: 270, state: engaged, frontage_m: 1500, depth_m: 300 }
+      - { t: 1915-05-19T03:00, at: [26.2930, 40.2310], facing: 270, state: engaged, frontage_m: 1300, depth_m: 300 }
+      - { t: 1915-08-06T17:30, at: [26.2930, 40.2310], facing: 270, state: engaged, frontage_m: 1300, depth_m: 300 }
+      - { t: 1915-12-20T04:00, at: [26.2930, 40.2310], facing: 270, state: formed, frontage_m: 1300, depth_m: 300 }
+      - { t: 1915-12-22T12:00, at: [26.2930, 40.2310], facing: 270, state: gone, frontage_m: 1300, depth_m: 300 }
+  - id: tr-57
+    side: ottoman
+    name: "Kemal's 57th Regiment"
+    short: "57th"
+    type: infantry
+    echelon: regiment
+    strength: 3687
+    track:
+      - { t: 1915-04-25T07:30, at: [26.3500, 40.2750], facing: 220, state: formed, frontage_m: 300, depth_m: 500, note: "In camp at Bigali, a few kilometres off the map's hills" }
+      - { t: 1915-04-25T10:00, at: [26.3070, 40.2470], facing: 235, state: moving, frontage_m: 900, depth_m: 300 }
+      - { t: 1915-04-25T10:30, at: [26.3000, 40.2440], facing: 235, state: engaged, frontage_m: 1000, depth_m: 300, note: "Attacks downhill towards the hill called Baby 700" }
+      - { t: 1915-04-25T19:00, at: [26.2940, 40.2430], facing: 235, state: engaged, frontage_m: 1000, depth_m: 300 }
+      - { t: 1915-08-10T12:00, at: [26.2940, 40.2430], facing: 235, state: engaged, frontage_m: 1000, depth_m: 300 }
+      - { t: 1915-12-20T04:00, at: [26.2940, 40.2430], facing: 235, state: formed, frontage_m: 1000, depth_m: 300, note: "Has lost 25 of its 49 officers and 1,817 of its 3,638 men since April, by its own roll" }
+      - { t: 1915-12-22T12:00, at: [26.2940, 40.2430], facing: 235, state: gone, frontage_m: 1000, depth_m: 300 }
+  - id: tr-arab
+    side: ottoman
+    name: "77th and 72nd Regiments"
+    short: "Arab regiments"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1915-04-25T12:00, at: [26.3400, 40.2550], facing: 220, state: moving, frontage_m: 400, depth_m: 700 }
+      - { t: 1915-04-25T18:00, at: [26.3010, 40.2280], facing: 280, state: engaged, frontage_m: 1300, depth_m: 300, note: "Most of the men are Arabs. The 77th goes in at dusk, over ground it has never seen" }
+      - { t: 1915-04-25T22:00, at: [26.3070, 40.2270], facing: 280, state: routed, frontage_m: 1300, depth_m: 400, note: "In the dark it breaks and fires into the backs of the Turks in front" }
+      - { t: 1915-05-01T12:00, at: [26.2960, 40.2270], facing: 280, state: formed, frontage_m: 1300, depth_m: 300 }
+      - { t: 1915-12-20T04:00, at: [26.2960, 40.2270], facing: 280, state: formed, frontage_m: 1300, depth_m: 300 }
+      - { t: 1915-12-22T12:00, at: [26.2960, 40.2270], facing: 280, state: gone, frontage_m: 1300, depth_m: 300 }
+  - id: tr-may
+    side: ottoman
+    name: "Four Ottoman divisions"
+    short: "Four divisions"
+    type: infantry
+    echelon: corps
+    strength: 42000
+    track:
+      - { t: 1915-05-18T20:00, at: [26.3000, 40.2380], facing: 265, state: formed, frontage_m: 2400, depth_m: 500 }
+      - { t: 1915-05-19T03:00, at: [26.2950, 40.2370], facing: 265, state: engaged, frontage_m: 2400, depth_m: 300 }
+      - { t: 1915-05-19T12:00, at: [26.2990, 40.2370], facing: 265, state: formed, frontage_m: 2400, depth_m: 500, note: "About 13,000 lost in one morning, 3,000 of them dead" }
+      - { t: 1915-05-26T12:00, at: [26.2990, 40.2370], facing: 265, state: gone, frontage_m: 2400, depth_m: 500 }
+  # Helles
+  - id: gb-v
+    side: british
+    name: "River Clyde, V Beach"
+    short: "V Beach"
+    type: infantry
+    echelon: brigade
+    strength: 2800
+    track:
+      - { t: 1915-04-25T04:00, at: [26.1600, 40.0270], facing: 45, state: moving, frontage_m: 500, depth_m: 400 }
+      - { t: 1915-04-25T06:30, at: [26.1850, 40.0415], facing: 20, state: engaged, frontage_m: 500, depth_m: 250, note: "Of the first 200 men who leave the ship, 21 reach the beach" }
+      - { t: 1915-04-26T14:00, at: [26.1900, 40.0490], facing: 30, state: engaged, frontage_m: 700, depth_m: 300, note: "Take the fort, the village and the hill behind it" }
+      - { t: 1915-04-28T08:00, at: [26.1900, 40.0490], facing: 30, state: gone, frontage_m: 700, depth_m: 300 }
+  - id: gb-w
+    side: british
+    name: "Lancashire Fusiliers at W Beach"
+    short: "W Beach"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1915-04-25T04:00, at: [26.1550, 40.0460], facing: 80, state: moving, frontage_m: 400, depth_m: 300 }
+      - { t: 1915-04-25T06:00, at: [26.1740, 40.0470], facing: 70, state: engaged, frontage_m: 500, depth_m: 200, note: "Boats run onto wire under the water. About 600 of 1,000 are hit" }
+      - { t: 1915-04-25T12:00, at: [26.1800, 40.0490], facing: 60, state: engaged, frontage_m: 700, depth_m: 250 }
+      - { t: 1915-04-28T08:00, at: [26.1800, 40.0490], facing: 60, state: gone, frontage_m: 700, depth_m: 250 }
+  - id: gb-y
+    side: british
+    name: "Two battalions at Y Beach"
+    short: "Y Beach"
+    type: infantry
+    echelon: brigade
+    strength: 2000
+    track:
+      - { t: 1915-04-25T04:00, at: [26.1650, 40.0800], facing: 90, state: moving, frontage_m: 400, depth_m: 300 }
+      - { t: 1915-04-25T05:15, at: [26.1880, 40.0790], facing: 110, state: formed, frontage_m: 700, depth_m: 250, note: "Nobody shoots at them. They wait for orders that do not come" }
+      - { t: 1915-04-25T20:00, at: [26.1880, 40.0790], facing: 110, state: engaged, frontage_m: 700, depth_m: 250 }
+      - { t: 1915-04-26T11:30, at: [26.1700, 40.0800], facing: 270, state: gone, frontage_m: 400, depth_m: 300 }
+  - id: tr-26
+    side: ottoman
+    name: "Third battalion of the 26th Regiment"
+    short: "26th"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1915-04-25T03:00, at: [26.1860, 40.0510], facing: 220, state: formed, frontage_m: 1500, depth_m: 250, note: "One battalion for the whole tip of the peninsula" }
+      - { t: 1915-04-25T06:00, at: [26.1860, 40.0510], facing: 220, state: engaged, frontage_m: 1500, depth_m: 250 }
+      - { t: 1915-04-26T08:00, at: [26.1950, 40.0600], facing: 220, state: engaged, frontage_m: 1200, depth_m: 250 }
+      - { t: 1915-04-28T08:00, at: [26.2150, 40.0800], facing: 210, state: gone, frontage_m: 1200, depth_m: 250 }
+  - id: gb-29
+    side: british
+    name: "British corps at Helles"
+    short: "Helles"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1915-04-28T08:00, at: [26.1950, 40.0590], facing: 40, state: engaged, frontage_m: 1700, depth_m: 500 }
+      - { t: 1915-05-06T11:00, at: [26.2000, 40.0680], facing: 40, state: engaged, frontage_m: 1900, depth_m: 500 }
+      - { t: 1915-06-04T12:00, at: [26.2100, 40.0780], facing: 40, state: engaged, frontage_m: 2000, depth_m: 500, note: "Has gained a kilometre and a half since April" }
+      - { t: 1915-11-30T12:00, at: [26.2100, 40.0780], facing: 40, state: formed, frontage_m: 2000, depth_m: 500 }
+      - { t: 1916-01-08T20:00, at: [26.2100, 40.0780], facing: 40, state: formed, frontage_m: 2000, depth_m: 500 }
+      - { t: 1916-01-09T04:00, at: [26.1700, 40.0450], facing: 230, state: moving, frontage_m: 800, depth_m: 300 }
+      - { t: 1916-01-09T06:00, at: [26.1400, 40.0400], facing: 230, state: gone, frontage_m: 800, depth_m: 300 }
+  - id: gb-indians
+    side: british
+    name: "29th Indian Brigade"
+    short: "Indian Brigade"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1915-05-01T12:00, at: [26.1880, 40.0600], facing: 30, state: formed, frontage_m: 700, depth_m: 300, note: "Gurkhas, Sikhs and Punjabis" }
+      - { t: 1915-05-12T18:00, at: [26.1950, 40.0820], facing: 30, state: engaged, frontage_m: 700, depth_m: 300 }
+      - { t: 1915-07-10T12:00, at: [26.1950, 40.0820], facing: 30, state: gone, frontage_m: 700, depth_m: 300 }
+      - { t: 1915-08-06T21:00, at: [26.2790, 40.2600], facing: 80, state: moving, frontage_m: 300, depth_m: 700 }
+      - { t: 1915-08-08T18:00, at: [26.3060, 40.2560], facing: 100, state: engaged, frontage_m: 700, depth_m: 250 }
+      - { t: 1915-08-09T05:25, at: [26.3105, 40.2555], facing: 100, state: engaged, frontage_m: 500, depth_m: 200, note: "Allanson's Gurkhas stand on the crest for some minutes, and see the straits" }
+      - { t: 1915-08-09T06:00, at: [26.3040, 40.2570], facing: 100, state: routed, frontage_m: 700, depth_m: 250 }
+      - { t: 1915-08-14T12:00, at: [26.2980, 40.2640], facing: 90, state: formed, frontage_m: 900, depth_m: 250 }
+      - { t: 1915-12-20T01:30, at: [26.2750, 40.2560], facing: 270, state: moving, frontage_m: 300, depth_m: 500 }
+      - { t: 1915-12-20T06:00, at: [26.2000, 40.2550], facing: 270, state: gone, frontage_m: 300, depth_m: 500 }
+  - id: fr-corps
+    side: french
+    name: "French corps"
+    short: "French corps"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1915-04-28T08:00, at: [26.2120, 40.0580], facing: 40, state: engaged, frontage_m: 1000, depth_m: 500 }
+      - { t: 1915-06-04T12:00, at: [26.2310, 40.0680], facing: 45, state: engaged, frontage_m: 1300, depth_m: 500, note: "White soldiers from France and its colonies, and battalions from West Africa" }
+      - { t: 1915-12-15T12:00, at: [26.2310, 40.0680], facing: 45, state: formed, frontage_m: 1300, depth_m: 500 }
+      - { t: 1916-01-02T12:00, at: [26.1950, 40.0480], facing: 220, state: gone, frontage_m: 900, depth_m: 400 }
+  - id: tr-helles
+    side: ottoman
+    name: "Ottoman divisions before Krithia"
+    short: "Krithia"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1915-04-26T18:00, at: [26.2150, 40.0850], facing: 215, state: formed, frontage_m: 1700, depth_m: 400 }
+      - { t: 1915-04-28T08:00, at: [26.2160, 40.0780], facing: 215, state: engaged, frontage_m: 2300, depth_m: 500 }
+      - { t: 1915-06-04T12:00, at: [26.2250, 40.0880], facing: 215, state: engaged, frontage_m: 3200, depth_m: 500 }
+      - { t: 1915-11-30T12:00, at: [26.2250, 40.0880], facing: 215, state: formed, frontage_m: 3200, depth_m: 500 }
+      - { t: 1916-01-09T06:00, at: [26.2250, 40.0880], facing: 215, state: formed, frontage_m: 3200, depth_m: 500 }
+  # Kum Kale
+  - id: fr-kumkale
+    side: french
+    name: "French colonial regiment"
+    short: "Colonial regiment"
+    type: infantry
+    echelon: regiment
+    strength: 3000
+    track:
+      - { t: 1915-04-25T05:15, at: [26.1750, 40.0180], facing: 130, state: moving, frontage_m: 400, depth_m: 400 }
+      - { t: 1915-04-25T10:00, at: [26.1980, 40.0100], facing: 150, state: engaged, frontage_m: 400, depth_m: 250, note: "It took hours to row against the current" }
+      - { t: 1915-04-25T11:15, at: [26.2030, 40.0040], facing: 150, state: engaged, frontage_m: 600, depth_m: 250, note: "In the village. A company from West Africa was first ashore" }
+      - { t: 1915-04-25T20:30, at: [26.2030, 40.0040], facing: 150, state: engaged, frontage_m: 600, depth_m: 250, note: "Four attacks in the night" }
+      - { t: 1915-04-26T21:00, at: [26.2030, 40.0040], facing: 150, state: formed, frontage_m: 600, depth_m: 250 }
+      - { t: 1915-04-27T02:00, at: [26.1800, 40.0180], facing: 330, state: gone, frontage_m: 400, depth_m: 300, note: "Taken off as planned" }
+  - id: tr-3
+    side: ottoman
+    name: "Ottoman 3rd Division"
+    short: "3rd"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1915-04-25T06:00, at: [26.2250, 39.9850], facing: 330, state: formed, frontage_m: 900, depth_m: 400 }
+      - { t: 1915-04-25T20:30, at: [26.2080, 39.9980], facing: 330, state: engaged, frontage_m: 900, depth_m: 300 }
+      - { t: 1915-04-26T06:00, at: [26.2120, 39.9950], facing: 330, state: engaged, frontage_m: 900, depth_m: 300 }
+      - { t: 1915-04-26T18:00, at: [26.2180, 39.9900], facing: 330, state: formed, frontage_m: 900, depth_m: 400 }
+      - { t: 1915-05-04T12:00, at: [26.2180, 39.9900], facing: 330, state: gone, frontage_m: 900, depth_m: 400 }
+  # August
+  - id: nz-chunuk
+    side: anzac
+    name: "New Zealand Brigade"
+    short: "New Zealanders"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1915-08-06T21:00, at: [26.2800, 40.2500], facing: 90, state: moving, frontage_m: 300, depth_m: 700 }
+      - { t: 1915-08-07T04:30, at: [26.3010, 40.2503], facing: 80, state: formed, frontage_m: 400, depth_m: 300, note: "On a spur below the summit, and too few to go on" }
+      - { t: 1915-08-08T04:15, at: [26.3078, 40.2520], facing: 80, state: engaged, frontage_m: 500, depth_m: 200, note: "Malone's Wellington Battalion takes the top almost without a fight" }
+      - { t: 1915-08-08T22:30, at: [26.3078, 40.2520], facing: 80, state: engaged, frontage_m: 500, depth_m: 200, note: "711 of the 760 men from Wellington are dead or wounded" }
+      - { t: 1915-08-09T22:00, at: [26.3010, 40.2503], facing: 80, state: formed, frontage_m: 500, depth_m: 250, note: "Two British battalions take their place" }
+      - { t: 1915-12-20T02:15, at: [26.2900, 40.2480], facing: 270, state: moving, frontage_m: 300, depth_m: 400 }
+      - { t: 1915-12-20T05:00, at: [26.2600, 40.2450], facing: 270, state: gone, frontage_m: 300, depth_m: 400 }
+  - id: gb-tenth
+    side: british
+    name: "British battalions on Chunuk Bair and at the Farm"
+    short: "British"
+    type: infantry
+    echelon: battalion
+    track:
+      - { t: 1915-08-09T20:00, at: [26.3078, 40.2530], facing: 80, state: formed, frontage_m: 700, depth_m: 200 }
+      - { t: 1915-08-10T04:30, at: [26.3078, 40.2530], facing: 80, state: engaged, frontage_m: 700, depth_m: 200 }
+      - { t: 1915-08-10T06:00, at: [26.3020, 40.2550], facing: 80, state: engaged, frontage_m: 700, depth_m: 300, note: "Driven off the summit. At the Farm they hold out until half past ten" }
+      - { t: 1915-08-10T10:30, at: [26.2960, 40.2560], facing: 80, state: routed, frontage_m: 700, depth_m: 300 }
+      - { t: 1915-08-12T12:00, at: [26.2960, 40.2560], facing: 80, state: gone, frontage_m: 700, depth_m: 300 }
+  - id: au-lh
+    side: anzac
+    name: "Australian Light Horse, on foot"
+    short: "Light Horse"
+    type: infantry
+    echelon: brigade
+    strength: 600
+    track:
+      - { t: 1915-08-07T03:30, at: [26.2885, 40.2421], facing: 60, state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: 1915-08-07T04:30, at: [26.2897, 40.2424], facing: 60, state: engaged, frontage_m: 200, depth_m: 100, note: "Four lines, one after the other, over a narrow strip" }
+      - { t: 1915-08-07T05:15, at: [26.2885, 40.2421], facing: 60, state: formed, frontage_m: 250, depth_m: 100, strength: 228, note: "372 of 600 are dead or wounded" }
+      - { t: 1915-08-14T12:00, at: [26.2885, 40.2421], facing: 60, state: gone, frontage_m: 250, depth_m: 100 }
+  - id: tr-pine
+    side: ottoman
+    name: "Ottoman soldiers at Lone Pine"
+    short: "Lone Pine"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1915-08-01T12:00, at: [26.2885, 40.2300], facing: 270, state: formed, frontage_m: 400, depth_m: 150, note: "In trenches roofed with pine logs" }
+      - { t: 1915-08-06T17:30, at: [26.2885, 40.2300], facing: 270, state: engaged, frontage_m: 400, depth_m: 150 }
+      - { t: 1915-08-10T12:00, at: [26.2915, 40.2295], facing: 270, state: engaged, frontage_m: 600, depth_m: 150 }
+      - { t: 1915-12-20T04:00, at: [26.2915, 40.2295], facing: 270, state: formed, frontage_m: 600, depth_m: 150 }
+      - { t: 1915-12-22T12:00, at: [26.2915, 40.2295], facing: 270, state: gone, frontage_m: 600, depth_m: 150 }
+  - id: tr-ridge
+    side: ottoman
+    name: "Ottoman divisions on the ridge"
+    short: "Ridge"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1915-08-07T09:00, at: [26.3180, 40.2540], facing: 250, state: moving, frontage_m: 900, depth_m: 300 }
+      - { t: 1915-08-08T04:15, at: [26.3130, 40.2530], facing: 255, state: engaged, frontage_m: 1500, depth_m: 300 }
+      - { t: 1915-08-10T04:30, at: [26.3090, 40.2530], facing: 260, state: engaged, frontage_m: 1700, depth_m: 300, note: "Three regiments come over the crest, line behind line" }
+      - { t: 1915-08-10T09:00, at: [26.3060, 40.2540], facing: 260, state: engaged, frontage_m: 1700, depth_m: 300 }
+      - { t: 1915-12-20T04:00, at: [26.3060, 40.2540], facing: 260, state: formed, frontage_m: 1700, depth_m: 300 }
+      - { t: 1915-12-22T12:00, at: [26.3060, 40.2540], facing: 260, state: gone, frontage_m: 1700, depth_m: 300 }
+  - id: gb-suvla
+    side: british
+    name: "General Stopford's corps"
+    short: "IX Corps"
+    type: infantry
+    echelon: corps
+    strength: 20000
+    track:
+      - { t: 1915-08-06T22:00, at: [26.2150, 40.2950], facing: 90, state: moving, frontage_m: 2500, depth_m: 700 }
+      - { t: 1915-08-07T06:00, at: [26.2450, 40.3050], facing: 90, state: formed, frontage_m: 3000, depth_m: 600, note: "20,000 men face about 1,500" }
+      - { t: 1915-08-08T12:00, at: [26.2650, 40.3030], facing: 90, state: formed, frontage_m: 3500, depth_m: 600, note: "Rest on the beach. The hills in front are empty" }
+      - { t: 1915-08-09T06:00, at: [26.2780, 40.3050], facing: 90, state: engaged, frontage_m: 4000, depth_m: 500, note: "Set out at last, and meet the Ottomans who have just come" }
+      - { t: 1915-08-21T15:00, at: [26.2800, 40.3050], facing: 90, state: engaged, frontage_m: 5000, depth_m: 500 }
+      - { t: 1915-08-30T12:00, at: [26.2790, 40.3060], facing: 90, state: formed, frontage_m: 5000, depth_m: 500 }
+      - { t: 1915-11-27T06:00, at: [26.2790, 40.3060], facing: 90, state: formed, frontage_m: 5000, depth_m: 500, note: "204 die of the cold, and others drown" }
+      - { t: 1915-12-18T18:00, at: [26.2790, 40.3060], facing: 90, state: formed, frontage_m: 5000, depth_m: 500 }
+      - { t: 1915-12-20T05:10, at: [26.2250, 40.3060], facing: 270, state: moving, frontage_m: 900, depth_m: 500 }
+      - { t: 1915-12-20T08:00, at: [26.1700, 40.3060], facing: 270, state: gone, frontage_m: 900, depth_m: 500 }
+  - id: gb-nfld
+    side: british
+    name: "Newfoundland Regiment"
+    short: "Newfoundlanders"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1915-09-20T03:00, at: [26.2450, 40.3080], facing: 90, state: formed, frontage_m: 400, depth_m: 150 }
+      - { t: 1915-10-15T12:00, at: [26.2790, 40.3150], facing: 90, state: formed, frontage_m: 400, depth_m: 150 }
+      - { t: 1915-12-20T04:00, at: [26.2350, 40.3100], facing: 270, state: moving, frontage_m: 300, depth_m: 150, note: "Among the last to leave here, and again at Helles" }
+      - { t: 1915-12-20T08:00, at: [26.1800, 40.3100], facing: 270, state: gone, frontage_m: 300, depth_m: 150 }
+  - id: tr-suvla
+    side: ottoman
+    name: "Major Willmer's three battalions"
+    short: "Willmer"
+    type: infantry
+    echelon: battalion
+    strength: 1500
+    track:
+      - { t: 1915-08-06T22:00, at: [26.2880, 40.2990], facing: 270, state: formed, frontage_m: 2500, depth_m: 200, note: "A German officer with country policemen from Gallipoli and Bursa and part of a regiment" }
+      - { t: 1915-08-07T06:00, at: [26.2880, 40.2990], facing: 270, state: engaged, frontage_m: 2500, depth_m: 200 }
+      - { t: 1915-08-09T04:00, at: [26.2900, 40.2980], facing: 270, state: engaged, frontage_m: 2500, depth_m: 200 }
+      - { t: 1915-08-10T12:00, at: [26.2900, 40.2980], facing: 270, state: gone, frontage_m: 2500, depth_m: 200 }
+  - id: tr-anafarta
+    side: ottoman
+    name: "Ottoman Anafarta group"
+    short: "Anafarta group"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1915-08-08T21:00, at: [26.3450, 40.3200], facing: 250, state: moving, frontage_m: 1000, depth_m: 900 }
+      - { t: 1915-08-09T04:00, at: [26.3150, 40.3100], facing: 260, state: engaged, frontage_m: 3500, depth_m: 400, note: "Reaches the top of the ridge shortly before the British" }
+      - { t: 1915-08-21T15:00, at: [26.2950, 40.3000], facing: 265, state: engaged, frontage_m: 5000, depth_m: 400 }
+      - { t: 1915-11-27T06:00, at: [26.2960, 40.3000], facing: 265, state: formed, frontage_m: 5000, depth_m: 400 }
+      - { t: 1915-12-20T05:10, at: [26.2960, 40.3000], facing: 265, state: formed, frontage_m: 5000, depth_m: 400 }
+      - { t: 1915-12-26T12:00, at: [26.2960, 40.3000], facing: 265, state: gone, frontage_m: 5000, depth_m: 400 }
+
+people:
+  - id: kemal
+    name: "Mustafa Kemal"
+    role: "Lieutenant colonel, 34 years old. He leads the 19th Division"
+    side: ottoman
+    later: "He becomes the first president of the Turkish Republic and takes the name Atatürk."
+    track:
+      - { t: 1915-04-25T08:00, at: [26.3480, 40.2740] }
+      - { t: 1915-04-25T10:00, at: [26.3080, 40.2510] }
+      - { t: 1915-04-25T12:00, at: [26.3040, 40.2360] }
+      - { t: 1915-05-26T12:00, at: [26.3040, 40.2360] }
+      - { t: 1915-08-08T21:45, at: [26.3300, 40.2650] }
+      - { t: 1915-08-09T04:30, at: [26.3280, 40.2900] }
+      - { t: 1915-08-09T20:00, at: [26.3150, 40.2560] }
+      - { t: 1915-08-10T04:30, at: [26.3095, 40.2528] }
+      - { t: 1915-08-12T12:00, at: [26.3300, 40.2850] }
+      - { t: 1915-12-10T12:00, at: [26.3300, 40.2850] }
+    events:
+      - { t: 1915-04-25T08:00, kind: command, text: "Asked for one battalion, he takes a whole regiment and a battery, without waiting for leave" }
+      - { t: 1915-04-25T10:00, kind: action, text: "Meets men who run because they have no cartridges left. He makes them fix bayonets and lie down. So he tells it himself" }
+      - { t: 1915-08-08T21:45, kind: command, text: "Gets the whole front from here to Suvla" }
+      - { t: 1915-08-10T04:30, kind: action, text: "Is said to lead the attack himself, and to get a shot through his coat" }
+      - { t: 1915-12-10T12:00, kind: leaves }
+  - id: sefik
+    name: "Mehmed Şefik"
+    role: "Lieutenant colonel, from an Albanian family. He leads the 27th Regiment"
+    side: ottoman
+    later: "Later he takes the name Aker and writes down what his regiment did."
+    track:
+      - { t: 1915-04-25T05:45, at: [26.3500, 40.1900] }
+      - { t: 1915-04-25T09:00, at: [26.3055, 40.2290] }
+      - { t: 1915-04-27T12:00, at: [26.2990, 40.2310] }
+    events:
+      - { t: 1915-04-25T05:45, kind: command, text: "Gets his orders at last. He has asked for them since the first shots" }
+      - { t: 1915-04-27T12:00, kind: leaves }
+  - id: napier
+    name: "Henry Napier"
+    role: "Brigadier general, at V Beach"
+    side: british
+    track:
+      - { t: 1915-04-25T09:00, at: [26.1800, 40.0390] }
+      - { t: 1915-04-25T09:30, at: [26.1856, 40.0425] }
+    events:
+      - { t: 1915-04-25T09:30, kind: killed, text: "Jumps into the boats in front of the ship. The men in them are dead, and nobody had told him" }
+  - id: yahya
+    name: "Yahya"
+    role: "Sergeant, on the hill above V Beach"
+    side: ottoman
+    track:
+      - { t: 1915-04-25T06:00, at: [26.1826, 40.0452] }
+      - { t: 1915-04-25T20:00, at: [26.1826, 40.0452] }
+    events:
+      - { t: 1915-04-25T06:00, kind: action, text: "Holds the hill all day with five squads" }
+      - { t: 1915-04-25T20:00, kind: leaves, text: "Slips away in the dark with the men who are left" }
+  - id: malone
+    name: "William Malone"
+    role: "Lieutenant colonel, a farmer and lawyer of 56. He leads the Wellington Battalion"
+    side: anzac
+    track:
+      - { t: 1915-08-06T21:00, at: [26.2810, 40.2500] }
+      - { t: 1915-08-07T11:00, at: [26.3010, 40.2503] }
+      - { t: 1915-08-08T04:15, at: [26.3076, 40.2520] }
+      - { t: 1915-08-08T17:00, at: [26.3076, 40.2520] }
+    events:
+      - { t: 1915-08-07T11:00, kind: action, text: "Has said that he will not send his men up in broad daylight. Another battalion goes, and loses about 300" }
+      - { t: 1915-08-08T17:00, kind: killed, text: "Hit by a shell from his own side's guns or ships" }
+  - id: allanson
+    name: "Cecil Allanson"
+    role: "Major. He leads the 6th Gurkha Rifles"
+    side: british
+    track:
+      - { t: 1915-08-08T18:00, at: [26.3080, 40.2560] }
+      - { t: 1915-08-09T05:25, at: [26.3113, 40.2555] }
+      - { t: 1915-08-09T06:00, at: [26.3050, 40.2570] }
+    events:
+      - { t: 1915-08-09T05:25, kind: action, text: "On the crest. Then heavy shells fall among his men, from their own side" }
+      - { t: 1915-08-09T06:00, kind: leaves }
+
+places:
+  - { name: The Nusret's mines, at: [26.2900, 40.0290], text: "The small ship Nusret laid them here at night, along the shore and not across the water. The fleet had seen that ships turn in this bay. So had the Ottomans." }
+  - { name: Baby 700, at: [26.2955, 40.2455], text: "A round hill below Chunuk Bair. It changed hands several times on 25 April. After that no Anzac got back to it." }
+
+moments:
+  # Wikipedia: Naval operations in the Dardanelles campaign, French battleship Bouvet, Nusret
+  - t: 1915-03-18T13:54
+    title: Two minutes
+    view: { center: [26.3000, 40.0650], size_km: [18, 14.4] }
+    body:
+      - "Russia needs guns and bread has to come out of it. The way leads through these straits, past Constantinople. Winston Churchill, who heads the British navy, thinks that old battleships can force it. Eighteen go in this morning, British and French."
+      - "The forts are losing. Then the Bouvet runs on a mine as she turns away. In two minutes she is gone with more than 600 men. By evening two British battleships are lost too and three ships badly hurt."
+      - "Nobody has looked for mines in this bay. The fishermen who sweep for them turn back under fire. The fleet does not try again. From now on an army is to open the way."
+    facts: [["Allied dead and wounded", "about 700"], ["Ottoman dead and wounded", "between 40 and 118"]]
+    doubt: "Accounts give 20 or 26 mines and different nights on which they were laid. For the Bouvet they give 48 or 75 men saved."
+  # Wikipedia: Deportation of Armenian intellectuals on 24 April 1915
+  - t: 1915-04-24T20:00
+    title: The night before
+    view: { center: [26.2750, 40.1550], size_km: [30, 38] }
+    body:
+      - "The ships with Hamilton's army are at sea tonight. In Constantinople, which they mean to reach, the police go out at eight in the evening. By order of the interior minister, Talaat Pasha, they arrest 235 to 270 Armenian writers, doctors, priests, teachers and members of parliament."
+      - "In the next weeks 2,345 Armenians are taken from the capital. Most of them belong to no party. Many are murdered. The composer Komitas is one of more than 80 of the first group who live."
+      - "The government calls the Armenians traitors who wait for the enemy. In the months of this battle it drives nearly all of them from their homes in Anatolia. Between 600,000 and 1.5 million die. Most historians call it genocide. Turkey rejects the word. Armenians mourn on 24 April, and Australians and New Zealanders on the 25th."
+  # Bean I, Wikipedia: Landing at Anzac Cove
+  - t: 1915-04-25T04:30
+    title: The wrong beach
+    view: { center: [26.2850, 40.2350], size_km: [8, 6.4] }
+    body:
+      - "In the last dark, rowing boats with Australians touch the shore below steep cliffs. They had looked for a flatter beach farther south. Why they came here is argued over to this day."
+      - "About 200 Ottoman soldiers under Captain Faik watch this whole stretch. They shoot from the edge above until they have hardly any cartridges left. Most are men from the peninsula itself."
+      - "The Australians throw off their packs and climb. In the gullies the companies lose each other. New Zealanders follow from the middle of the morning."
+    facts: [["Landed by the late afternoon", "15,000 men"]]
+  # Wikipedia: Landing at Cape Helles, Gallipoli campaign; Aspinall-Oglander
+  - t: 1915-04-25T09:30
+    title: The River Clyde
+    view: { center: [26.1870, 40.0510], size_km: [6, 4.8] }
+    body:
+      - "Farther south the British land on five beaches. At V Beach an old coal ship, the River Clyde, has run ashore with 2,000 men inside. They come out through holes cut in her side, one behind the other, into the fire of a single company. Irishmen from Dublin came in open boats beside her, and most were hit before they touched land."
+      - "At W Beach the Lancashire Fusiliers get through the wire, and lose 600 of 1,000. At three other beaches hardly anyone shoots, and there the men sit and wait. Nobody tells them to go and help."
+      - "One Ottoman battalion holds this whole tip of the land. It holds until the next day."
+    facts: [["Of 1,012 Dublin Fusiliers", "11 went through the whole campaign unhurt"]]
+  # Bean I, Aspinall-Oglander, Wikipedia: Şefik Aker, 57th Infantry Regiment
+  - t: 1915-04-25T10:30
+    title: Two regiments
+    view: { center: [26.2970, 40.2380], size_km: [6, 4.8] }
+    body:
+      - "Şefik's 27th Regiment has marched since a quarter to six. It stops the Australians on the second ridge. An hour later the 57th comes over the high ground to the north, with Mustafa Kemal at its head. 'I do not order you to attack, I order you to die,' he tells its officers."
+      - "Behind them come two regiments from the Arab lands. At dusk the 77th is sent forward over ground it has never seen. It breaks in the dark, and its bullets hit the Turks in front. Officers blamed the Arabs for it. Bean writes that they understood the calls of neither side."
+      - "By night both sides have lost about 2,000 men. The Anzacs hold a strip two kilometres long and one deep. It will hardly grow until August."
+    doubt: "Most of what is told of Kemal this morning comes from Kemal. He moved fast and without leave, and it mattered. But Şefik was there before him. Kemal also said that the 57th was wiped out. Its own roll shows that half of its men were lost in the whole campaign."
+  # Aspinall-Oglander I 257-261, Wikipedia: Battle of Kumkale
+  - t: 1915-04-25T20:30
+    title: The other shore
+    view: { center: [26.2050, 40.0050], size_km: [6, 4.8] }
+    body:
+      - "Across the straits, near the ruins of Troy, a French regiment has landed, to keep the guns here from firing at the British. A company of West Africans under Captain Brison was first ashore and took the old fort. The French called all such men Senegalese, wherever they came from."
+      - "Tonight the Ottomans attack four times. In the morning hundreds of them come over with flags, most still with their rifles. A French captain goes among them to talk, and is never seen again. The French fire into the crowd. Later they shoot a captured officer and eight of his men. Their own colonel thought afterwards that it had been a misunderstanding, and that the men had wanted to give themselves up."
+    facts: [["French losses", "786"], ["Ottoman losses", "1,735"], ["Left again", "the next night, with 450 prisoners"]]
+  # Wikipedia: Third attack on Anzac Cove
+  - t: 1915-05-24T08:00
+    title: Nine hours
+    view: { center: [26.2890, 40.2360], size_km: [4.5, 3.6] }
+    body:
+      - "Five days ago 42,000 Ottoman soldiers ran at the Anzac trenches before dawn. About 13,000 were hit, and 3,000 lay dead between the lines. The Anzacs lost 628."
+      - "The dead have lain in the sun since then. So today, from half past seven until half past four, nobody shoots. Men with white armbands bury the dead side by side, joke in scraps of Arabic and exchange keepsakes. Bean writes that they part as friends. The next shot falls at a quarter to five."
+      - "In summer flies and bad water do more than bullets. Nearly 30,000 British soldiers go to hospital with dysentery. The Ottomans suffer too."
+  # Wikipedia: Battle of Lone Pine, Battle of the Nek; Bean II
+  - t: 1915-08-07T04:35
+    title: The Nek
+    view: { center: [26.2900, 40.2390], size_km: [3.6, 2.9] }
+    body:
+      - "The British want to end it with one great attack by night, over the hills to the north. To draw the Ottomans away, Australians went at Lone Pine last evening. They tore up the log roofs of the trenches and fought below in the dark. It goes on for four days."
+      - "Now the Light Horse, who have left their horses in Egypt, are to charge over a narrow strip called the Nek. The guns have stopped too early. The first line is shot down at once. The second goes, and then the third. An officer asks for it to be stopped. Before the order gets through, part of the fourth has gone too."
+    facts: [["Lost at the Nek", "372 of 600"], ["Lost at Lone Pine", "2,277 Australians"], ["Ottoman losses at Lone Pine", "5,000 to 7,164"]]
+  # Wikipedia: Landing at Suvla Bay
+  - t: 1915-08-08T12:00
+    title: Suvla
+    view: { center: [26.2800, 40.2990], size_km: [13, 10.4] }
+    body:
+      - "Since the night before last 20,000 British soldiers have landed at this bay. Before them lies a dry salt lake, and behind it hills with 1,500 Ottoman soldiers on them. General Stopford, who is 61 and has never led men in war, is content. His men are thirsty and tired, and he lets them rest."
+      - "Ottoman divisions are marching here from the north, a day and a half on the road. When the British at last climb the ridge before dawn on the 9th, the others have just reached the top."
+    facts: [["British losses in the first day", "1,700, more than there were Ottomans"]]
+  # Wikipedia: Battle of Chunuk Bair, Sari Bair; Bean II
+  - t: 1915-08-08T17:00
+    title: Chunuk Bair
+    view: { center: [26.3060, 40.2530], size_km: [4, 3.2] }
+    body:
+      - "Before sunrise New Zealanders from Wellington climbed this summit almost without a fight. From it one can see the straits, which is what all this is for. The rock is too hard to dig in, and the Ottomans shoot at them from both sides. All day they have held it, with a few Welshmen and men from Gloucester. Māori soldiers fight on the slopes below."
+      - "Colonel Malone is killed now by a shell from his own side. At night 49 of his 760 men are unhurt."
+      - "Tomorrow at dawn Gurkhas from Nepal and some Englishmen reach the next hilltop. They too are shelled, probably by their own ships, and fall back."
+  # Bean II 700-715, Wikipedia: Battle of Chunuk Bair
+  - t: 1915-08-10T04:45
+    title: Kemal's charge
+    view: { center: [26.3040, 40.2550], size_km: [4, 3.2] }
+    body:
+      - "Two new British battalions have taken over the summit in the dark. At first light Mustafa Kemal leads three regiments over the crest with bayonets, one line close behind the other. The British on top break. On the small field below, called the Farm, General Baldwin is killed, and at half past ten the men there have to give way."
+      - "The ships' guns and ten New Zealand machine guns tear the attackers apart on the open slope. The summit stays Ottoman. It was the last chance to win here, though a last great attack at Suvla follows on 21 August."
+    facts: [["British and Anzac losses at Anzac in August", "about 12,000"], ["Ottoman losses there", "about 18,000, by Bean's estimate"]]
+    doubt: "Bean has heard that Kemal himself led the attack to the crest and got a shot through his coat. He counts about 18,000 Ottoman losses for the month, and that is an estimate."
+  # Wikipedia: Gallipoli campaign; Bean II
+  - t: 1915-11-28T07:00
+    title: Flood and frost
+    view: { center: [26.2800, 40.2950], size_km: [15, 12] }
+    body:
+      - "A storm broke over the hills two days ago. At Suvla the water came down in a torrent, filled the trenches and drowned a number of men. The bodies of Ottoman soldiers and of mules came down a creek through the British lines. Then it snowed, and a freezing wind blew for two days."
+      - "At Suvla alone 204 men die of the cold, and more than 11,000 have to be taken away sick. For a time only patrols hold parts of the British front. The Ottomans suffer in the same way and do not attack. At Anzac many Australians see snow for the first time, and throw it at each other."
+      - "The British commander wants to give up. The government in London has not yet agreed, because it is told to expect that three in ten men or more will be lost on the beaches."
+  # Bean II 893-896, Wikipedia: Gallipoli campaign, William Scurry
+  - t: 1915-12-20T03:20
+    title: Nobody there
+    view: { center: [26.2830, 40.2400], size_km: [7, 5.6] }
+    body:
+      - "Since the middle of the month men, mules and guns have gone down to the boats by night. By day those who are left light the usual fires, and a few are told to stand about and smoke, so that all looks as before. Tonight the last ones wear socks or sandbags over their boots. Behind them rifles go off by themselves. Water drips into a tin until it is heavy enough to pull the trigger. Lance Corporal William Scurry, who is 20, thought of it."
+      - "At half past three a mine goes up at the Nek and kills about 70 Ottoman soldiers. At ten past four the last colonel leaves. Of all these thousands two were hit. It is the only part of the campaign that goes as planned."
+  # Wikipedia: Gallipoli campaign, with Erickson, Travers and Aspinall-Oglander
+  - t: 1916-01-09T04:00
+    title: What it cost
+    view: { center: [26.2750, 40.1550], size_km: [28, 38] }
+    body:
+      - "At four in the morning the last British soldiers leave the southern tip. Men of the Newfoundland Regiment are among them. The straits stay shut until the end of the war."
+      - "Mustafa Kemal comes out of it a known man. Australia and New Zealand find here a story of what they are. Most of the dead are Ottoman soldiers, Turks and Arabs among them."
+      - "A photograph of 1919 shows Greek children beside the bones of soldiers that they have gathered on Hill 60."
+    facts: [["Ottoman losses, from their archives (Erickson)", "56,643 dead, 97,007 wounded, 11,178 missing"], ["Ottoman losses, by the British official history", "251,000 with the sick"], ["British Empire, by the same", "205,000 with the sick"], ["French, by the same", "47,000 with the sick"], ["Dead from the smaller armies", "Australia 8,709, New Zealand about 2,700, India about 1,360, France about 9,800"]]
+    doubt: "For the Ottoman dead the figures go from 56,643 up to 87,000. The counts do not treat the missing and those who died of illness in the same way."
+
+notes:
+  - "Units stand where Bean, Aspinall-Oglander and others tell of them, placed by eye on the map. Many more fought here than are drawn."
+  - "The ships of 18 March are in their right order. Their exact places are estimates."
+  - "Times are those of the British and Australian official histories. Where Ottoman reports differ, the text says so only if it matters."
+  - "The Ottoman side is told from English-language books and from Turkish Wikipedia articles that quote the reports of its officers. The Ottoman archives themselves were not read."
+sources:
+  - { title: "C. E. W. Bean, The Story of Anzac, volumes 1 and 2 (Sydney 1921 and 1924)", url: "https://www.awm.gov.au/collection/C1416846" }
+  - { title: "C. F. Aspinall-Oglander, Military Operations Gallipoli, volume 1 (London 1929), on the landings and Kum Kale", url: "https://en.wikipedia.org/wiki/History_of_the_Great_War" }
+  - { title: "Ian Hamilton, Gallipoli Diary, volume 1 (London 1920)", url: "https://www.gutenberg.org/ebooks/19317" }
+  - { title: "Wikipedia, Gallipoli campaign, with the counts of the losses", url: "https://en.wikipedia.org/wiki/Gallipoli_campaign" }
+  - { title: "Wikipedia, Naval operations in the Dardanelles campaign", url: "https://en.wikipedia.org/wiki/Naval_operations_in_the_Dardanelles_campaign" }
+  - { title: "Wikipedia, Deportation of Armenian intellectuals on 24 April 1915", url: "https://en.wikipedia.org/wiki/Deportation_of_Armenian_intellectuals_on_24_April_1915" }
+  - { title: "Wikipedia, Landing at Cape Helles", url: "https://en.wikipedia.org/wiki/Landing_at_Cape_Helles" }
+  - { title: "Wikipedia, 57th Infantry Regiment (Ottoman Empire)", url: "https://en.wikipedia.org/wiki/57th_Infantry_Regiment_(Ottoman_Empire)" }
+  - { title: "Wikipedia, Şefik Aker", url: "https://en.wikipedia.org/wiki/%C5%9Eefik_Aker" }
+  - { title: "Wikipedia, Battle of Kumkale", url: "https://en.wikipedia.org/wiki/Battle_of_Kumkale" }
+  - { title: "Wikipedia, Third attack on Anzac Cove", url: "https://en.wikipedia.org/wiki/Third_attack_on_Anzac_Cove" }
+  - { title: "Wikipedia, Battle of the Nek", url: "https://en.wikipedia.org/wiki/Battle_of_the_Nek" }
+  - { title: "Wikipedia, Battle of Lone Pine", url: "https://en.wikipedia.org/wiki/Battle_of_Lone_Pine" }
+  - { title: "Wikipedia, Landing at Suvla Bay", url: "https://en.wikipedia.org/wiki/Landing_at_Suvla_Bay" }
+  - { title: "Wikipedia, Battle of Chunuk Bair", url: "https://en.wikipedia.org/wiki/Battle_of_Chunuk_Bair" }

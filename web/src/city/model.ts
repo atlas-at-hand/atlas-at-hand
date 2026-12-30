@@ -126,6 +126,8 @@ export type Shape =
       kind: 'greek'; width: number; depth: number; step: number; column: number; front: number; side: number;
       order?: 'doric' | 'ionic' | 'corinthian'; rows?: 1 | 2; around?: boolean; stone?: 'marble' | 'poros'; painted?: boolean; open?: boolean;
       gap?: [from: number, to: number]; standing?: number; minaret?: number; inside?: [width: number, depth: number, height: number];
+      /** Tiles of marble over walls of poros. */
+      tiles?: 'marble';
     }
   /** Their plans are like no other building's, so the sizes are in the drawing. */
   | { kind: 'erechtheion' }
@@ -142,8 +144,8 @@ export type Shape =
       wings?: [width: number, depth: number, height: number]; storey?: number; colour?: 'marble' | 'ochre' | 'rose' | 'white'; roof?: 'tiles' | 'flat'; court?: number;
     }
   | { kind: 'octagon'; diameter: number; height: number }
-  /** A small round house of columns on a tall foot, or a square one. */
-  | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean }
+  /** A small round house of columns on a tall foot, or a square one. `solid` is a pillar tomb without rooms, as at Igel. */
+  | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean; solid?: boolean }
   /** Roofs side by side, for ships drawn out of the water. */
   | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
   /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. A `saddle` tip is a saddle roof between stepped gables. */
@@ -1281,7 +1283,7 @@ export type Shape =
       step?: number; stone?: 'marble' | 'poros'; prostyle?: number; painted?: boolean; stands?: number;
     }
   /** A round building with columns around a round `room`, or around nothing. `standing` columns are left in a ruin, or were put up again. */
-  | { kind: 'peripteros'; diameter: number; height: number; columns: number; room: number; step?: number; stone?: 'marble' | 'poros'; standing?: number }
+  | { kind: 'peripteros'; diameter: number; height: number; columns: number; room: number; step?: number; stone?: 'marble' | 'poros'; standing?: number; ionic?: boolean }
   /** A `gift` that is `crown` high on a tall shaft with a `foot` so wide and so deep. A ruin keeps `stump` metres of the shaft. */
   | {
       kind: 'votive'; height: number; foot: [width: number, depth: number]; shaft: 'column' | 'pillar' | 'acanthus' | 'snakes';
@@ -1300,6 +1302,15 @@ export type Shape =
    * stone coffin on a high foot, a spring held in by eight walls, a burial ground of urns, and a hall with seats on four sides.
    */
   | { kind: 'tyrian'; form: 'temple' | 'engine' | 'dyeworks' | 'tomb' | 'cistern' | 'urnfield' | 'arena'; width: number; depth: number; height: number; pillars?: boolean }
+  /**
+   * Dubrovnik (dubrovnik.ts): a round tower with a corbelled crown, with a slim one on top where it has a `turret` (rondel), Fort Lovrijenac, a
+   * fountain with a dome, or the small one with a cup (`turret`), the Sponza, the Rector's Palace, a small church with a bell-cote for so many `bells`, a `dome` with its top so high
+   * or a `porch` so deep, a baroque church with a `transept` so wide, a `dome` or two `towers` with their tops so high, a large house, the halls of the Lazareti, the knight Orlando with a flagstaff (`turret`), a cross, a cruise ship, small boats in rows and a tram.
+   */
+  | {
+      kind: 'ragusan'; form: 'rondel' | 'lovrijenac' | 'fountain' | 'sponza' | 'rector' | 'chapel' | 'church' | 'house' | 'lazaret' | 'orlando' | 'cross' | 'liner' | 'tram' | 'boats';
+      width: number; depth: number; height: number; turret?: boolean; bells?: 1 | 3; dome?: number; porch?: number; transept?: number; towers?: number;
+    }
   /**
    * Milan (milan.ts). The cathedral with its front to the west: `width` over its transept, `depth` long, the nave's roof at `height` and the
    * Madonna's head at `top`. `built` is how far it had come: the choir, the tower over the crossing with half the nave, the nave with a rough
@@ -1447,6 +1458,18 @@ export type Shape =
    */
   | { kind: 'pergamene'; form: 'altar' | 'redhall'; width: number; depth: number; height: number }
   /**
+   * Olympia (olympia.ts), by `form`: the altar of ash; a track for runners or horses between banks of earth, `bank` metres deep, on the sides
+   * named in `banks` (r, l, b and f), with the judges' `seat`, the horses' `gates` and turning `posts`; the tunnel to the stadium; the council house
+   * with its `porch`; the guest house, later with a `pool` in its court; the fountain house; the temple of Zeus without the roof over its statue,
+   * of which `height` is the statue's; the Victory on her pillar; the pillar of Oenomaus; a house with a round end; and the crowd's tents, each
+   * with its place and height in metres from the landmark's, its size, its turn, and its kind (0 a tent, 1 a booth, 2 a shelter of boughs).
+   */
+  | {
+      kind: 'olympian'; form: 'ashaltar' | 'track' | 'tunnel' | 'council' | 'guesthouse' | 'nymphaeum' | 'zeus' | 'victory' | 'oenomaus' | 'apsidal' | 'camp' | 'fallen' | 'drums';
+      width: number; depth: number; height: number; bank?: number; banks?: string; seat?: boolean; gates?: boolean; posts?: boolean; porch?: boolean; pool?: boolean; side?: number; standing?: number;
+      tents?: [x: number, y: number, z: number, size: number, turn: number, kind: number][];
+    }
+  /**
    * Shanghai (shanghai.ts). The Oriental Pearl Tower, `diameter` across its largest ball; the Jin Mao Tower and the World Financial Center, `width` across the
    * side of their square foot; the Shanghai Tower, `diameter` across its rounded triangle; and the China Pavilion, `width` across its roof.
    */
@@ -1486,6 +1509,29 @@ export type Shape =
   | { kind: 'calatrava'; width: number; depth: number; height: number }
   | { kind: 'collserola'; width: number; depth: number; height: number }
   | { kind: 'vela'; width: number; depth: number; height: number }
+  /** The Porta Nigra (trier.ts): the bare gate, Saint Simeon's church in it, or the gate with the church's apse. `fresh` is its stone before it went dark. */
+  | { kind: 'nigra'; width: number; depth: number; height: number; form?: 'gate' | 'church' | 'apse'; fresh?: boolean }
+  /** Trier Cathedral, by how far it had come. */
+  | { kind: 'trierdom'; width: number; depth: number; height: number; built?: 'twin' | 'quadrat' | 'west' | 'choir' | 'gothic' | 'baroque' | 'today' }
+  /** The Church of Our Lady in Trier, its middle tower up to `tower`. */
+  | { kind: 'liebfrauen'; width: number; depth: number; height: number; tower: number }
+  /** Constantine's audience hall in Trier: the hall, the archbishop's castle in its walls, or a wing of the elector's palace. `plastered` as the Romans had it. */
+  | { kind: 'aula'; width: number; depth: number; height: number; form?: 'hall' | 'castle' | 'palace'; plastered?: boolean }
+  /** The hot room of Trier's Imperial Baths, its middle `ahead` metres before the landmark's place, with a `court` behind it. */
+  | { kind: 'caldarium'; width: number; depth: number; height: number; ahead?: number; court?: [width: number, depth: number]; form?: 'barracks' | 'castle' | 'ruin' }
+  /** A crane in a round stone tower, its roof up to `top`. */
+  | { kind: 'krahnen'; diameter: number; height: number; top: number; arms: 1 | 2 }
+  /**
+   * Hong Kong (hongkong.ts). The Bank of China Tower, `roof` metres high below its masts; the Hongkong Bank of 1985; a hill that was cut away later, with a
+   * boulder of `stone` metres on its top or none; a junk, whose sails are down when `furled`, or `count` of them over a circle `spread` metres wide; and
+   * `across` by `along` salt pans.
+   */
+  | { kind: 'prisms'; width: number; depth: number; roof: number; height: number }
+  | { kind: 'hangers'; width: number; depth: number; height: number }
+  | { kind: 'gull'; width: number; depth: number; height: number }
+  | { kind: 'knoll'; width: number; depth: number; height: number; stone?: number }
+  | { kind: 'junk'; length: number; height: number; masts?: 1 | 2 | 3; furled?: boolean; count?: number; spread?: number }
+  | { kind: 'pans'; width: number; depth: number; across: number; along: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1525,6 +1571,8 @@ export interface Phase {
   to: number;
   look: Look;
   shape?: Shape;
+  /** Where it shows only in every so many years from the first on, as a camp at games that were held every fourth year. */
+  every?: number;
 }
 
 export interface Landmark {
@@ -1627,6 +1675,14 @@ export interface TileEntry {
   high: number;
 }
 
+/** The ground until a year. A city that has several of them lists them in the order of their years. */
+export interface GroundBefore {
+  until: number;
+  path: string;
+  /** The finer middle, where the change reaches into it. */
+  inner?: string;
+}
+
 export interface CityIndex {
   id: string;
   name: string;
@@ -1643,7 +1699,7 @@ export interface CityIndex {
   ground: string;
   inner_ground: string;
   /** The heights of the whole ground before a year in which people changed the land itself, such as by cutting a canal through it. */
-  ground_before?: { until: number; path: string; /** The finer middle, where the change reaches into it. */ inner?: string };
+  ground_before?: GroundBefore | GroundBefore[];
   cover: string;
   land: string;
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */
@@ -1692,7 +1748,7 @@ export interface CityIndex {
   sources: { name: string; licence: string; url: string }[];
 }
 
-export const shownIn = (year: number, { from, to }: { from: number; to: number }): boolean => year >= from && year < to;
+export const shownIn = (year: number, { from, to, every = 1 }: { from: number; to: number; every?: number }): boolean => year >= from && year < to && (year - from) % every === 0;
 
 /** What the city is called in a year. */
 export const cityNameIn = ({ name, names }: Pick<CityIndex, 'name' | 'names'>, year: number): string => names?.find(({ until }) => year < until)?.name ?? name;

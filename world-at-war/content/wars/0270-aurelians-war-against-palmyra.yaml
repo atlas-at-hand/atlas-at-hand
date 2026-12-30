@@ -2,7 +2,7 @@ id: aurelians-war-against-palmyra
 name: Aurelian’s war against Palmyra
 start: "270"
 end: "273"
-tier: B
+tier: A
 summary: The war in which the emperor Aurelian brought the Roman East back under the central government after the Palmyrene state of Zenobia had taken it over. After Odaenathus of Palmyra was murdered in 267, his widow Zenobia ruled for their young son Vaballathus. In 270 her armies took Egypt and Arabia, and their rule reached into Asia Minor as far as Ancyra. In 272 Aurelian marched east, defeated the Palmyrene army under Zabdas at Immae near Antioch and at Emesa, and besieged Palmyra. Zenobia was captured trying to flee to Persia, and the city surrendered. When Palmyra rebelled again in 273, Aurelian returned and sacked it. Zenobia was shown in Aurelian’s triumph in Rome and, according to most accounts, ended her life in Italy.
 countries: [sy, eg, jo, lb, il, ps, tr]
 sides:
@@ -20,6 +20,8 @@ sides:
     success: Palmyrene success
 notes:
   - The main sources, Zosimus and the Historia Augusta, are late and partly unreliable; coins and papyri show that Vaballathus and Zenobia took the titles Augustus and Augusta only late in 271 or in 272.
+  - Zosimus wrote about 500, more than two centuries after the war. The Historia Augusta was written before him, about 400 by most historians, and makes things up. The letters that it quotes from Aurelian and Zenobia are inventions. What only one of the two tells is marked as theirs in the text.
+  - The months of 272 are estimates. Papyri show Egypt under Aurelian again by June of that year, and the two battles and the siege are fitted in around that.
 sources:
   - title: Palmyrene Empire (Wikipedia)
     url: https://en.wikipedia.org/wiki/Palmyrene_Empire
@@ -35,89 +37,321 @@ sources:
     url: https://www.livius.org/sources/content/zosimus/zosimus-new-history-1/zosimus-new-history-1.56/
   - title: "Eutropius, Abridgement of Roman History, book 9 (tr. J. S. Watson, 1853)"
     url: https://www.tertullian.org/fathers/eutropius_breviarium_2_text.htm
+  - title: Zosimus, New History, book 1 (tertullian.org)
+    url: https://www.tertullian.org/fathers/zosimus01_book1.htm
+  - title: Historia Augusta, Life of Aurelian, part 2 (tr. D. Magie, LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Historia_Augusta/Aurelian/2*.html
+  - title: Historia Augusta, The Thirty Pretenders (tr. D. Magie, LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Historia_Augusta/Tyranni_XXX*.html
+  - title: Ammianus Marcellinus, book 22 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/22*.html
+  - title: Jerome, Chronicle (tertullian.org)
+    url: https://www.tertullian.org/fathers/jerome_chronicle_03_part2.htm
+  - title: Septimius Haddudan (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Septimius_Haddudan
+  - title: Vaballathus (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Vaballathus
 steps:
   - title: Zenobia’s conquests
-    date: 270–271
+    date: "270"
     when: "270"
-    borders: "271"
-    countries: [sy, eg, jo, tr]
+    borders: "270-12"
+    countries: [sy, eg, jo, il, ps]
+    commanders: [zenobia]
     body:
-      - "Odaenathus, made commander of the East by Gallienus, was murdered with his eldest son in 267, and his widow Zenobia took power for her son Vaballathus. While the emperors were occupied with the Goths and the Alamanni, she extended Palmyrene rule. Her general Septimius Zabdas took the province of Arabia, where the Romans at Bostra resisted and a temple was destroyed, and in 270 invaded Egypt; the prefect Tenagino Probus was defeated and killed, and Alexandria was taken."
-      - "Palmyrene garrisons were also placed in Asia Minor as far as Ancyra in Galatia. Zenobia’s court still minted coins in the name of the emperor Aurelian alongside her son, describing Palmyra’s rule as Roman authority in the East, but the grain of Egypt, which fed Rome, was now in her hands."
+      - "Odaenathus of Palmyra had saved the East for Rome from the Persians. He was murdered with his eldest son in 267, and his widow Zenobia took power for her son Vaballathus, who was about ten. In 270, while the emperors were busy with the Goths, her general Septimius Zabdas marched into the province of Arabia. Its governor was beaten and killed. At Bostra his soldiers wrecked the temple of Zeus Hammon. The people who rebuilt it carved into the stone who had done it, “the Palmyrene enemies”."
+      - "Then Zabdas invaded Egypt. The prefect Tenagino Probus was at sea hunting pirates. Zosimus gives the Palmyrenes 70,000 men against 50,000, more than anyone can have counted. Probus came back, threw the garrison out of Alexandria and nearly won. At Babylon, near today’s Cairo, an Egyptian called Timagenes, who knew the ground, took the hill behind him with 2,000 men. Probus killed himself."
+      - "Egyptians fought on both sides. From November 270 the mint of Alexandria struck coins for Vaballathus. The grain that fed Rome now grew on Zenobia’s land."
     facts:
       - [Ruler, "Zenobia, for her son Vaballathus"]
-      - [Conquest of Egypt, "270"]
       - [Palmyrene general, "Septimius Zabdas"]
+      - [Conquest of Egypt, "autumn 270, dated by coins and papyri"]
     markers:
       - kind: taken
         side: pal
         name: Bostra
-        date: c. 270
-        text: The capital of the province of Arabia was taken by the Palmyrene army.
+        date: spring 270
+        text: The capital of the province of Arabia was taken, and its great temple wrecked.
         lonlat: [36.48, 32.52]
+        lp: r
       - kind: taken
         side: pal
         name: Alexandria
-        date: "270"
-        text: Zabdas took Egypt after defeating the prefect Tenagino Probus.
+        date: autumn 270
+        text: The city was taken, lost and taken again.
         lonlat: [29.92, 31.2]
         lp: l
+      - kind: battle
+        side: pal
+        name: Babylon in Egypt
+        date: c. November 270
+        text: Timagenes led 2,000 men up the hill behind the Roman prefect and won the war in Egypt.
+        lonlat: [31.23, 30.005]
+        lp: b
+    arrows:
+      - side: pal
+        label: Zabdas
+        phase: 1
+        via: [[38.2, 34.5], [37.3, 34.0], [36.5, 33.55], [36.3, 33.1], [36.48, 32.55]]
+      - side: pal
+        phase: 2
+        via: [[36.4, 32.5], [35.6, 32.3], [35.5, 31.9], [34.95, 31.6], [34.5, 31.45], [33.8, 31.1], [32.55, 30.95], [31.6, 30.8], [30.5, 30.95], [29.95, 31.15]]
+      - side: pal
+        label: Timagenes
+        phase: 3
+        via: [[30.0, 31.1], [30.5, 30.7], [31.0, 30.3], [31.2, 30.05]]
+  - title: As far as Ancyra
+    date: 271 – spring 272
+    when: "271"
+    borders: "271"
+    countries: [tr, sy, eg, jo, lb, il, ps]
+    commanders: [zenobia]
+    body:
+      - "In 271 Zenobia’s troops took Galatia, up to Ancyra. Bithynia was next, but its cities heard that Rome had a new emperor, Aurelian, and shook the Palmyrenes off. Zenobia did not call it a rebellion. Coins and papyri named Aurelian as emperor and her son as king. No writer says that she stopped the grain ships."
+      - "Late in 271 or in the spring of 272 Aurelian’s head disappeared from the coins. Vaballathus was now Augustus and his mother Augusta. By then Aurelian was on his way."
+      - "Little is left of what her subjects thought. A stone from Egypt says that “the queen and king”, probably Zenobia and her son, gave a synagogue its old immunity back. The Jerusalem Talmud tells of two rabbis who came to beg for a prisoner’s life, and of a queen who mocked them."
+    facts:
+      - [Titles until 271, "Vaballathus king and general of the Romans, under Aurelian"]
+      - [Titles from late 271 or 272, "Augustus and Augusta"]
+    markers:
       - kind: held
         side: pal
         name: Ancyra
         date: 271
         text: The furthest point of Palmyrene rule in Asia Minor.
         lonlat: [32.85, 39.93]
+      - kind: event
+        side: pal
+        name: Antioch
+        date: 271–272
+        text: The mint here first struck coins for Aurelian and Vaballathus together, then for the boy alone.
+        lonlat: [36.16, 36.2]
+        lp: l
+    arrows:
+      - side: pal
+        label: Palmyrene army
+        via: [[36.2, 36.25], [36.15, 36.6], [35.8, 36.95], [35.3, 37.0], [34.9, 36.95], [34.75, 37.35], [34.6, 37.8], [34.0, 38.5], [33.3, 39.3], [32.9, 39.85]]
     areas:
       - style: occupied
         side: pal
         label: Under Palmyrene control, c. 271 (approximate)
         atoms: [EG-ALX, EG-BH, EG-KFS, EG-GH, EG-MNF, EG-DK, EG-DT, EG-SHR, EG-KB, EG-C, EG-GZ, EG-FYM, EG-BNS, EG-MN, EG-AST, EG-SHG, EG-KN, EG-LX, EG-ASN, EG-PTS, EG-IS, EG-SUZ, SY-, LB-, IL-, PS-, JO-AJ, JO-IR, JO-JA, JO-BA, JO-AM, JO-MD, JO-KA, JO-AZ, JO-MA, TR-31, TR-27, TR-79, TR-63, TR-01, TR-80, TR-33, TR-46]
-  - title: Immae, Emesa and Palmyra
-    date: 272–273
-    when: "272"
-    borders: "272"
-    countries: [tr, sy]
+  - title: Aurelian comes east
+    date: spring 272
+    when: "272-04"
+    borders: "272-04"
+    countries: [tr, eg]
+    commanders: [aurelian]
     body:
-      - "In 272 Aurelian crossed Asia Minor, sparing Tyana after it opened its gates. Zabdas met him at Immae, east of Antioch; the Roman cavalry feigned flight until the heavily armoured Palmyrene horsemen were exhausted, then turned on them. The Palmyrenes fell back on Emesa, where Aurelian won a second, harder battle, and Zenobia retreated to Palmyra. Aurelian besieged the city in the desert; Zenobia rode east to seek Persian help but was caught at the Euphrates, and Palmyra surrendered."
-      - "Aurelian spared the city, but in 273, after he had left, its people rose again and killed the Roman garrison. He came back quickly, took Palmyra and sacked it, and it never regained its importance. A rising in Egypt was put down the same year. In 274 Zenobia walked in Aurelian’s triumph in Rome."
+      - "Aurelian crossed from Byzantium into Asia. Ancyra opened its gates. Tyana, below the Taurus mountains, shut them until the city was taken. The soldiers expected plunder, because he had sworn not to leave a dog alive in it. Now he told them to kill the dogs. The Historia Augusta has this story, and adds that the ghost of the philosopher Apollonius had asked him for mercy. The ghost is invented and the joke may be, but the city was spared. Men from Tyana fought in his army a few months later."
+      - "Another Roman army took Egypt back, and Egyptian papyri were dated by Aurelian again by June. One account names Probus, a later emperor, as its general. In Alexandria the walls came down and the palace quarter, where scholars had lived for five centuries, was left in ruins under Aurelian, Ammianus writes. That may have been in 272 or in the rising of 273."
     facts:
-      - [Battle of Immae, "272, Roman victory"]
-      - [Battle of Emesa, "272, Roman victory"]
-      - [Sack of Palmyra, "273"]
+      - [Tyana, "taken and spared"]
+      - [Egypt, "Roman again by June 272"]
     markers:
-      - kind: event
+      - kind: taken
+        side: rom
+        name: Ancyra
+        date: spring 272
+        text: The city went over to Aurelian without a fight.
+        lonlat: [32.85, 39.93]
+      - kind: taken
         side: rom
         name: Tyana
-        date: "272"
-        text: Aurelian spared the city that opened its gates to him, winning over others in the East.
+        date: spring 272
+        text: Aurelian spared the city, which won over others in the East.
         lonlat: [34.62, 37.83]
+        lp: r
+      - kind: taken
+        side: rom
+        name: Alexandria
+        date: by June 272
+        text: Retaken by a second army. The palace quarter was ruined now or in 273.
+        lonlat: [29.92, 31.2]
+        lp: r
+    arrows:
+      - side: rom
+        label: Aurelian
+        phase: 1
+        via: [[29.1, 41.0], [29.9, 40.76], [30.4, 40.3], [31.3, 40.1], [32.8, 39.95]]
+      - side: rom
+        phase: 2
+        via: [[32.9, 39.85], [33.4, 39.2], [34.0, 38.5], [34.6, 37.9]]
+  - title: Immae, and the man dressed as the emperor
+    date: c. May 272
+    when: "272-05"
+    borders: "272-05"
+    countries: [tr, sy]
+    commanders: [aurelian, zenobia]
+    body:
+      - "Zenobia waited at Antioch. Her best troops were horsemen in mail, on horses in mail. Aurelian told his own light cavalry to run from them, and at Immae they ran until the riders behind them were worn out by the heat and the weight. Then they turned round. Many of the Palmyrenes were trampled by their own horses."
+      - "Zabdas had to get his queen out of a city that might turn on her when it heard. He found a man who looked a little like Aurelian, dressed him up and led him through the streets as his prisoner. In the night he left with Zenobia and what remained of the army."
+      - "Many people of Antioch fled too, because they had served her. Aurelian put up notices that nobody would be punished, and they came home. A rearguard on the heights of Daphne was stormed by foot soldiers with their shields locked over their heads."
+    facts:
+      - [Battle of Immae, "272, Roman victory"]
+      - [The false Aurelian, "told by Zosimus"]
+    markers:
       - kind: battle
         side: rom
         name: Battle of Immae
         date: "272"
         text: Aurelian’s light cavalry wore out the Palmyrene cataphracts and then routed them.
         lonlat: [36.62, 36.25]
+        lp: r
+      - kind: taken
+        side: rom
+        name: Antioch
+        date: "272"
+        text: The city opened its gates and those who had fled were called back.
+        lonlat: [36.16, 36.2]
+        lp: l
+      - kind: battle
+        side: rom
+        name: Daphne
+        date: "272"
+        text: A Palmyrene rearguard held the hill above this suburb and was overrun.
+        lonlat: [36.12, 36.13]
+        lp: b
+    arrows:
+      - side: rom
+        label: Aurelian
+        phase: 1
+        via: [[34.6, 37.8], [34.75, 37.4], [34.9, 37.0], [35.35, 37.0], [35.85, 36.95], [36.15, 36.75], [36.2, 36.55], [36.4, 36.45], [36.6, 36.28]]
+      - side: pal
+        label: Zenobia and Zabdas
+        phase: 2
+        via: [[36.18, 36.17], [36.3, 35.9], [36.4, 35.45], [36.7, 35.1], [36.71, 34.78]]
+  - title: Clubs against armour
+    date: c. June 272
+    when: "272-06"
+    borders: "272-06"
+    countries: [sy, tr]
+    commanders: [aurelian, zenobia]
+    body:
+      - "Apamea, Larissa and Arethusa let Aurelian in on his way south. Before Emesa he met the main army of Palmyra, 70,000 strong if one believes Zosimus. This time his horsemen gave way in earnest and were ridden down. But the Palmyrenes chased them and lost their order, and the Roman infantry turned on them while they were scattered. Men from Palestine did the most harm. They carried clubs, and a club works on a man in mail."
+      - "The dead lay in heaps, Zosimus writes, and he gives no number. The people of Emesa did not like Zenobia and were glad to see her go. She left in such a hurry that her treasure stayed behind."
+      - "In the temple of the sun god Elagabalus Aurelian is said to have recognized the being that had helped him in the battle. Two years later he built the Sun a great temple in Rome."
+    facts:
+      - [Battle of Emesa, "272, Roman victory"]
+      - [Palmyrene army, "70,000 (Zosimus), surely too many"]
+    markers:
       - kind: battle
         side: rom
         name: Battle of Emesa
         date: "272"
         text: After a hard fight the Roman infantry broke the Palmyrene army, which retreated into the desert.
         lonlat: [36.71, 34.73]
-        lp: l
-      - kind: siege
+        lp: r
+      - kind: taken
         side: rom
-        name: Palmyra
-        date: 272–273
-        text: The city surrendered in 272 after Zenobia’s capture, and was sacked after its second revolt in 273.
-        lonlat: [38.27, 34.55]
+        name: Apamea
+        date: "272"
+        text: The city welcomed Aurelian.
+        lonlat: [36.4, 35.42]
+        lp: r
     arrows:
       - side: rom
         label: Aurelian
-        via: [[34.6, 37.85], [35.4, 37.2], [36.3, 36.4], [36.6, 36.25], [36.8, 35.3], [36.75, 34.8], [37.6, 34.6], [38.2, 34.56]]
+        via: [[36.18, 36.17], [36.3, 35.9], [36.4, 35.45], [36.7, 35.1], [36.71, 34.78]]
+  - title: Palmyra under siege
+    date: summer 272
+    when: "272-07"
+    borders: "272-07"
+    countries: [sy]
+    commanders: [aurelian, zenobia]
+    body:
+      - "Palmyra lies some 150 kilometres out in the steppe. Raiders harassed the Romans all the way. From the wall, Zosimus tells, a man shouted insults at the emperor, until a Persian archer in Roman service shot him down. The Historia Augusta quotes letters in which Aurelian offers Zenobia her life and she answers that Cleopatra preferred to die a queen. The letters are not real."
+      - "When food ran short, Zenobia left by night on a female dromedary, the fastest animal she had, to ask the Persians for help. Aurelian’s horsemen caught her at the Euphrates as she was stepping into a boat. Inside the city some wanted to fight on. Others called from the wall for peace, and the gates were opened. Aurelian sent the people home unharmed, took the city’s riches and left 600 archers."
+    facts:
+      - [Capture of Zenobia, "summer 272, at the Euphrates"]
+      - [Garrison, "600 archers under Sandarion (Historia Augusta)"]
+    markers:
+      - kind: siege
+        side: rom
+        name: Palmyra
+        date: "272"
+        text: The city surrendered after Zenobia’s capture and was spared.
+        lonlat: [38.27, 34.55]
+        lp: b
+      - kind: event
+        side: rom
+        name: Zenobia caught
+        date: "272"
+        text: She was taken at a crossing of the Euphrates. The place is not known.
+        lonlat: [40.1, 35.35]
+        lp: t
+    arrows:
+      - side: rom
+        label: Aurelian
+        phase: 1
+        via: [[36.75, 34.72], [37.3, 34.6], [37.8, 34.55], [38.2, 34.55]]
       - side: pal
-        label: Zabdas
-        via: [[36.55, 36.15], [36.85, 35.4], [36.75, 34.85]]
+        label: Zenobia
+        phase: 2
+        via: [[38.32, 34.58], [38.9, 34.8], [39.5, 35.1], [40.05, 35.33]]
+  - title: The trial at Emesa
+    date: late summer 272
+    when: "272-08"
+    borders: "272-08"
+    countries: [sy]
+    commanders: [aurelian, zenobia]
+    view:
+      center: [36.71, 34.73]
+      size: [420, 360]
+    body:
+      - "Aurelian tried the prisoners at Emesa. The soldiers shouted for Zenobia’s death. She said that she was a woman and that others had led her astray, Zosimus writes, and she named them. One was Cassius Longinus, a philosopher who had taught her Greek. He was put to death, and so were others. He died so calmly that he comforted those who wept for him."
+      - "We hear this only from writers long after, and it suited Aurelian well. It let him spare a woman without looking weak and kill men without looking cruel. Whether she said it, nobody can know."
+    facts:
+      - [Executed, "Longinus and other advisers"]
+      - [Spared, "Zenobia, to be shown in Rome"]
+    markers:
+      - kind: event
+        side: rom
+        name: Emesa
+        date: "272"
+        text: Zenobia and her advisers were tried here.
+        lonlat: [36.71, 34.73]
+        lp: r
+  - title: The second fall of Palmyra
+    date: "273"
+    when: "273"
+    borders: "273"
+    countries: [sy, tr, eg]
+    commanders: [aurelian]
+    body:
+      - "Aurelian was back in Europe when Palmyra rose again. A man called Apsaeus had asked the Roman governor Marcellinus to make himself emperor. Marcellinus played for time and wrote to Aurelian. The Palmyrenes then put a purple robe on one Antiochus, and killed Sandarion and his archers. Aurelian came so fast that he turned up during a horse race at Antioch, and he took Palmyra without a fight."
+      - "This time the city was plundered, and its temple of Bel too. The Historia Augusta prints a letter in which Aurelian writes that old men, women, children and peasants have been killed, and that it is enough. The letter is invented. That people died is likely, and nobody counted them. Zosimus says that the city was razed, which the ruins contradict. Antiochus was let go as too unimportant to punish."
+      - "Not all had been against Rome. An inscription praises Haddudan, a senator and priest of Bel, for helping Aurelian’s army. The last text in Palmyrene script that can be dated is from 279 or 280. The caravans stayed away, and those who lived on there did so in a smaller town. Alexandria rose in the same year and was put down as well."
+    facts:
+      - [Garrison killed, "Sandarion and 600 archers (Historia Augusta)"]
+      - [People killed in Palmyra, "not counted"]
+      - [Sack of Palmyra, "273"]
+    markers:
+      - kind: taken
+        side: rom
+        name: Palmyra
+        date: "273"
+        text: The city was sacked after its second revolt.
+        lonlat: [38.27, 34.55]
+        lp: b
+      - kind: event
+        side: rom
+        name: Antioch
+        date: "273"
+        text: Aurelian appeared here during a horse race, before anyone knew that he was coming.
+        lonlat: [36.16, 36.2]
+        lp: l
+      - kind: event
+        side: rom
+        name: Alexandria
+        date: "273"
+        text: A rising in the city was put down. The Historia Augusta names a rich merchant, Firmus, as its leader.
+        lonlat: [29.92, 31.2]
+        lp: r
+    arrows:
+      - side: rom
+        label: Aurelian
+        via: [[36.2, 36.17], [36.35, 35.9], [36.45, 35.45], [36.7, 35.0], [36.95, 34.7], [37.6, 34.6], [38.2, 34.56]]
 outcome:
   title: The East recovered
   body:

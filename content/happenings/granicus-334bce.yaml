@@ -1,0 +1,470 @@
+id: granicus-334bce
+name: "Battle of the Granicus"
+kind: battle
+summary: >-
+  Alexander's first battle in Asia. Late on a day in May he leads his horsemen through a river against the Persian governors of Asia Minor, and is nearly killed. The Greeks who fought for Persia are surrounded and cut down, and the survivors are sent to forced labour.
+checked: true
+war: alexanders-conquest-of-the-persian-empire
+step: 1
+start: "-334-05-22T15:00"
+end: "-334-05-23T12:00"
+view: { center: [27.2790, 40.3030], size_km: [8, 5.3] }
+sides:
+  - { id: macedon, name: "Macedonians and allies", ink: blue, polities: [macedon] }
+  - { id: persians, name: "Persian army", ink: red, polities: [achaemenid-empire] }
+  - { id: greeks, name: "Greeks in Persian pay", ink: orange, polities: [achaemenid-empire] }
+units:
+  - id: companions
+    side: macedon
+    name: "Companion cavalry"
+    short: "Companions"
+    type: cavalry
+    commander: philotas
+    track:
+      - { t: "-334-05-22T15:00", at: [27.23718, 40.29861], facing: 75, frontage_m: 147, depth_m: 198, state: moving, note: "Horsemen from the leading families of Macedonia, with long thrusting spears. Philotas, Parmenion's son, commands them, and Alexander rides with them (Arrian 1.14)." }
+      - { t: "-334-05-22T15:30", at: [27.25446, 40.30659], facing: 110, frontage_m: 191, depth_m: 165, state: moving }
+      - { t: "-334-05-22T15:55", at: [27.26943, 40.30152], facing: 137, frontage_m: 350, depth_m: 110, state: formed }
+      - { t: "-334-05-22T17:00", at: [27.26943, 40.30152], facing: 137, frontage_m: 350, depth_m: 110, state: formed }
+      - { t: "-334-05-22T17:08", at: [27.27150, 40.30015], facing: 125, frontage_m: 330, depth_m: 110, state: moving, note: "Into the river at a slant, with the line drawn out along the current, so that nobody can take them in the flank (Arrian 1.14)." }
+      - { t: "-334-05-22T17:16", at: [27.27244, 40.29990], facing: 137, frontage_m: 320, depth_m: 110, state: engaged, note: "Horses jammed against horses and men against men, more like a fight on foot (Arrian 1.15)." }
+      - { t: "-334-05-22T17:32", at: [27.27277, 40.29977], facing: 137, frontage_m: 320, depth_m: 110, state: engaged }
+      - { t: "-334-05-22T17:46", at: [27.27379, 40.29932], facing: 137, frontage_m: 330, depth_m: 120, state: engaged }
+      - { t: "-334-05-22T17:55", at: [27.27764, 40.29775], facing: 130, frontage_m: 330, depth_m: 150, state: moving }
+      - { t: "-334-05-22T18:10", at: [27.28873, 40.29645], facing: 354, frontage_m: 300, depth_m: 120, state: engaged, note: "They charge the mercenaries from the side." }
+      - { t: "-334-05-22T18:45", at: [27.29067, 40.29713], facing: 342, frontage_m: 300, depth_m: 110, state: engaged }
+      - { t: "-334-05-22T19:15", at: [27.28663, 40.29661], facing: 122, frontage_m: 300, depth_m: 110, state: formed }
+      - { t: "-334-05-23T12:00", at: [27.28663, 40.29661], facing: 122, frontage_m: 300, depth_m: 110, state: formed }
+  - id: light
+    side: macedon
+    name: "Archers and Agrianian javelin men"
+    short: "Light troops"
+    type: infantry
+    track:
+      - { t: "-334-05-22T15:00", at: [27.23755, 40.29756], facing: 75, frontage_m: 84, depth_m: 108, state: moving, note: "Men who shoot and throw from a distance. The Agrianians come from the upper Strymon, north of Macedonia. They stand on the far right with the Companions (Arrian 1.14)." }
+      - { t: "-334-05-22T15:30", at: [27.25399, 40.30523], facing: 110, frontage_m: 109, depth_m: 90, state: moving }
+      - { t: "-334-05-22T15:55", at: [27.26697, 40.29977], facing: 137, frontage_m: 200, depth_m: 60, state: formed }
+      - { t: "-334-05-22T17:00", at: [27.26697, 40.29977], facing: 137, frontage_m: 200, depth_m: 60, state: formed }
+      - { t: "-334-05-22T17:14", at: [27.26977, 40.29879], facing: 137, frontage_m: 200, depth_m: 60, state: moving }
+      - { t: "-334-05-22T17:22", at: [27.27072, 40.29867], facing: 137, frontage_m: 220, depth_m: 60, state: engaged, note: "They run in among the horsemen and hurt the Persian horses (Arrian 1.16)." }
+      - { t: "-334-05-22T17:46", at: [27.27207, 40.29809], facing: 137, frontage_m: 220, depth_m: 60, state: engaged }
+      - { t: "-334-05-22T18:10", at: [27.28671, 40.29807], facing: 29, frontage_m: 220, depth_m: 60, state: engaged }
+      - { t: "-334-05-22T18:45", at: [27.28826, 40.29775], facing: 29, frontage_m: 220, depth_m: 60, state: engaged }
+      - { t: "-334-05-22T19:15", at: [27.28359, 40.29508], facing: 122, frontage_m: 220, depth_m: 60, state: formed }
+      - { t: "-334-05-23T12:00", at: [27.28359, 40.29508], facing: 122, frontage_m: 220, depth_m: 60, state: formed }
+  - id: vanguard
+    side: macedon
+    name: "Advance guard under Amyntas"
+    short: "Advance guard"
+    type: cavalry
+    commander: amyntas
+    track:
+      - { t: "-334-05-22T15:00", at: [27.23677, 40.29980], facing: 75, frontage_m: 126, depth_m: 198, state: moving, note: "Lancers, Paeonians and the squadron of Socrates, all light horse. Ptolemy, son of Philip, leads that squadron, whose turn it is to ride first today (Arrian 1.14)." }
+      - { t: "-334-05-22T15:30", at: [27.25500, 40.30814], facing: 110, frontage_m: 164, depth_m: 165, state: moving }
+      - { t: "-334-05-22T15:55", at: [27.27224, 40.30352], facing: 137, frontage_m: 300, depth_m: 110, state: formed }
+      - { t: "-334-05-22T16:44", at: [27.27224, 40.30352], facing: 137, frontage_m: 300, depth_m: 110, state: formed }
+      - { t: "-334-05-22T16:52", at: [27.27424, 40.30187], facing: 137, frontage_m: 300, depth_m: 100, state: moving, note: "First into the water, with one regiment of foot behind them. Javelins come down on them from the bank (Arrian 1.15)." }
+      - { t: "-334-05-22T16:56", at: [27.27445, 40.30170], facing: 137, frontage_m: 280, depth_m: 90, state: engaged, note: "They stand in the river, below the enemy, on ground that gives way. Most of those who get across are cut down (Arrian 1.15)." }
+      - { t: "-334-05-22T17:08", at: [27.27430, 40.30169], facing: 137, frontage_m: 240, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T17:16", at: [27.27402, 40.30152], facing: 140, frontage_m: 220, depth_m: 80, state: engaged, note: "Those who are left fall back on Alexander, who is coming up on their right." }
+      - { t: "-334-05-22T17:46", at: [27.27579, 40.30112], facing: 137, frontage_m: 230, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T17:57", at: [27.28109, 40.30021], facing: 137, frontage_m: 230, depth_m: 100, state: moving }
+      - { t: "-334-05-22T18:08", at: [27.29247, 40.29626], facing: 60, frontage_m: 230, depth_m: 90, state: moving }
+      - { t: "-334-05-22T18:16", at: [27.29692, 40.29935], facing: 302, frontage_m: 260, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T18:45", at: [27.29602, 40.29978], facing: 302, frontage_m: 260, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T19:15", at: [27.29792, 40.29887], facing: 302, frontage_m: 230, depth_m: 80, state: formed }
+      - { t: "-334-05-23T12:00", at: [27.29792, 40.29887], facing: 302, frontage_m: 230, depth_m: 80, state: formed }
+  - id: hypaspists
+    side: macedon
+    name: "Hypaspists"
+    short: "Hypaspists"
+    type: infantry
+    track:
+      - { t: "-334-05-22T15:00", at: [27.23642, 40.30081], facing: 75, frontage_m: 101, depth_m: 144, state: moving, note: "The shield bearers, picked infantry of the guard, under Nicanor, another son of Parmenion (Arrian 1.14)." }
+      - { t: "-334-05-22T15:30", at: [27.25546, 40.30945], facing: 110, frontage_m: 131, depth_m: 120, state: moving }
+      - { t: "-334-05-22T15:55", at: [27.27461, 40.30522], facing: 137, frontage_m: 240, depth_m: 80, state: formed }
+      - { t: "-334-05-22T17:00", at: [27.27461, 40.30522], facing: 137, frontage_m: 240, depth_m: 80, state: formed }
+      - { t: "-334-05-22T17:16", at: [27.27662, 40.30356], facing: 137, frontage_m: 240, depth_m: 80, state: moving }
+      - { t: "-334-05-22T17:26", at: [27.27710, 40.30310], facing: 137, frontage_m: 240, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T17:46", at: [27.27802, 40.30234], facing: 137, frontage_m: 240, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T18:12", at: [27.29059, 40.29908], facing: 122, frontage_m: 240, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T18:45", at: [27.29184, 40.29891], facing: 122, frontage_m: 240, depth_m: 80, state: engaged }
+      - { t: "-334-05-22T19:15", at: [27.28725, 40.30026], facing: 122, frontage_m: 240, depth_m: 80, state: formed }
+      - { t: "-334-05-23T12:00", at: [27.28725, 40.30026], facing: 122, frontage_m: 240, depth_m: 80, state: formed }
+  - id: phalanx
+    side: macedon
+    name: "Phalanx, six brigades"
+    short: "Phalanx"
+    type: pike
+    track:
+      - { t: "-334-05-22T15:00", at: [27.23567, 40.30295], facing: 75, frontage_m: 370, depth_m: 126, state: moving, note: "Foot soldiers with long pikes held in both hands: the brigades of Perdiccas, Coenus, Craterus, Amyntas son of Andromenes, Philip and Meleager (Arrian 1.14)." }
+      - { t: "-334-05-22T15:30", at: [27.25643, 40.31224], facing: 110, frontage_m: 480, depth_m: 105, state: moving }
+      - { t: "-334-05-22T15:55", at: [27.27965, 40.30882], facing: 137, frontage_m: 880, depth_m: 70, state: formed }
+      - { t: "-334-05-22T17:00", at: [27.27965, 40.30882], facing: 137, frontage_m: 880, depth_m: 70, state: formed }
+      - { t: "-334-05-22T17:20", at: [27.28166, 40.30717], facing: 137, frontage_m: 880, depth_m: 70, state: moving, note: "The foot wade through while the horsemen fight (Plutarch 16)." }
+      - { t: "-334-05-22T17:32", at: [27.28218, 40.30674], facing: 137, frontage_m: 880, depth_m: 70, state: engaged }
+      - { t: "-334-05-22T17:46", at: [27.28311, 40.30598], facing: 137, frontage_m: 880, depth_m: 70, state: engaged }
+      - { t: "-334-05-22T18:12", at: [27.29303, 40.30122], facing: 122, frontage_m: 720, depth_m: 70, state: engaged, note: "They come at the mercenaries from the front." }
+      - { t: "-334-05-22T18:45", at: [27.29393, 40.30079], facing: 122, frontage_m: 650, depth_m: 70, state: engaged }
+      - { t: "-334-05-22T19:15", at: [27.29083, 40.30228], facing: 122, frontage_m: 700, depth_m: 70, state: formed }
+      - { t: "-334-05-23T12:00", at: [27.29083, 40.30228], facing: 122, frontage_m: 700, depth_m: 70, state: formed }
+  - id: left-horse
+    side: macedon
+    name: "Allied Greek and Thracian cavalry"
+    short: "Allied horse"
+    type: cavalry
+    track:
+      - { t: "-334-05-22T15:00", at: [27.23493, 40.30506], facing: 75, frontage_m: 101, depth_m: 198, state: moving, note: "Horsemen of the Greek league under Philip, son of Menelaus, and Thracians under Agatho (Arrian 1.14)." }
+      - { t: "-334-05-22T15:30", at: [27.25739, 40.31498], facing: 110, frontage_m: 131, depth_m: 165, state: moving }
+      - { t: "-334-05-22T15:55", at: [27.28461, 40.31236], facing: 137, frontage_m: 240, depth_m: 110, state: formed }
+      - { t: "-334-05-22T17:04", at: [27.28461, 40.31236], facing: 137, frontage_m: 240, depth_m: 110, state: formed }
+      - { t: "-334-05-22T17:20", at: [27.28666, 40.31068], facing: 137, frontage_m: 240, depth_m: 110, state: moving }
+      - { t: "-334-05-22T17:30", at: [27.28710, 40.31031], facing: 137, frontage_m: 240, depth_m: 110, state: engaged }
+      - { t: "-334-05-22T17:48", at: [27.28791, 40.30965], facing: 137, frontage_m: 240, depth_m: 110, state: engaged }
+      - { t: "-334-05-22T18:12", at: [27.29720, 40.30498], facing: 164, frontage_m: 260, depth_m: 100, state: engaged }
+      - { t: "-334-05-22T18:45", at: [27.29688, 40.30374], facing: 159, frontage_m: 260, depth_m: 100, state: engaged }
+      - { t: "-334-05-22T19:15", at: [27.29420, 40.30727], facing: 122, frontage_m: 240, depth_m: 110, state: formed }
+      - { t: "-334-05-23T12:00", at: [27.29420, 40.30727], facing: 122, frontage_m: 240, depth_m: 110, state: formed }
+  - id: thessalians
+    side: macedon
+    name: "Thessalian cavalry"
+    short: "Thessalians"
+    type: cavalry
+    commander: parmenion
+    track:
+      - { t: "-334-05-22T15:00", at: [27.23455, 40.30615], facing: 75, frontage_m: 139, depth_m: 198, state: moving, note: "The best horsemen of Greece, under Calas, on the outer left. Parmenion commands this wing (Arrian 1.14)." }
+      - { t: "-334-05-22T15:30", at: [27.25788, 40.31639], facing: 110, frontage_m: 180, depth_m: 165, state: moving }
+      - { t: "-334-05-22T15:55", at: [27.28716, 40.31418], facing: 137, frontage_m: 330, depth_m: 110, state: formed }
+      - { t: "-334-05-22T17:04", at: [27.28716, 40.31418], facing: 137, frontage_m: 330, depth_m: 110, state: formed }
+      - { t: "-334-05-22T17:20", at: [27.28921, 40.31250], facing: 137, frontage_m: 330, depth_m: 110, state: moving }
+      - { t: "-334-05-22T17:30", at: [27.28965, 40.31213], facing: 137, frontage_m: 330, depth_m: 110, state: engaged, note: "Diodorus says that they fought better than anyone after the king (17.21)." }
+      - { t: "-334-05-22T17:48", at: [27.29045, 40.31147], facing: 137, frontage_m: 330, depth_m: 110, state: engaged }
+      - { t: "-334-05-22T18:14", at: [27.29944, 40.30347], facing: 184, frontage_m: 300, depth_m: 110, state: engaged }
+      - { t: "-334-05-22T18:45", at: [27.29813, 40.30272], facing: 184, frontage_m: 300, depth_m: 110, state: engaged }
+      - { t: "-334-05-22T19:15", at: [27.29700, 40.30934], facing: 122, frontage_m: 330, depth_m: 110, state: formed }
+      - { t: "-334-05-23T12:00", at: [27.29700, 40.30934], facing: 122, frontage_m: 330, depth_m: 110, state: formed }
+  - id: p-memnon
+    side: persians
+    name: "Horsemen of Memnon and Arsames"
+    short: "Memnon, Arsames"
+    type: cavalry
+    commander: memnon
+    track:
+      - { t: "-334-05-22T15:00", at: [27.27155, 40.29865], facing: 317, frontage_m: 440, depth_m: 140, state: formed, note: "On the left wing, opposite Alexander. Memnon of Rhodes, a Greek in Persian service, rides here with his sons (Diodorus 17.19, Arrian 1.15)." }
+      - { t: "-334-05-22T16:52", at: [27.27155, 40.29865], facing: 317, frontage_m: 440, depth_m: 140, state: formed }
+      - { t: "-334-05-22T16:58", at: [27.27289, 40.29954], facing: 317, frontage_m: 440, depth_m: 140, state: engaged, note: "They throw javelins down into the river (Arrian 1.15)." }
+      - { t: "-334-05-22T17:26", at: [27.27159, 40.29862], facing: 317, frontage_m: 440, depth_m: 140, state: engaged }
+      - { t: "-334-05-22T17:46", at: [27.27280, 40.29762], facing: 317, frontage_m: 440, depth_m: 150, state: engaged }
+      - { t: "-334-05-22T17:56", at: [27.27736, 40.29532], facing: 137, frontage_m: 396, depth_m: 170, state: routed, note: "They ride away. Alexander does not follow them far, and about 1,000 are killed (Arrian 1.16)." }
+      - { t: "-334-05-22T18:12", at: [27.28356, 40.27719], facing: 110, frontage_m: 308, depth_m: 240, state: routed }
+      - { t: "-334-05-22T18:35", at: [27.30706, 40.27019], facing: 110, frontage_m: 308, depth_m: 240, state: routed }
+      - { t: "-334-05-22T19:05", at: [27.35106, 40.28219], facing: 110, frontage_m: 308, depth_m: 240, state: gone }
+  - id: p-arsites
+    side: persians
+    name: "Horsemen of Arsites, with Paphlagonians"
+    short: "Arsites"
+    type: cavalry
+    commander: arsites
+    track:
+      - { t: "-334-05-22T15:00", at: [27.27543, 40.30142], facing: 317, frontage_m: 350, depth_m: 140, state: formed, note: "Riders of Hellespontine Phrygia, whose governor Arsites is, and of Paphlagonia on the Black Sea (Diodorus 17.19)." }
+      - { t: "-334-05-22T16:52", at: [27.27543, 40.30142], facing: 317, frontage_m: 350, depth_m: 140, state: formed }
+      - { t: "-334-05-22T16:58", at: [27.27517, 40.30124], facing: 317, frontage_m: 350, depth_m: 140, state: engaged }
+      - { t: "-334-05-22T17:26", at: [27.27513, 40.30114], facing: 317, frontage_m: 350, depth_m: 140, state: engaged }
+      - { t: "-334-05-22T17:46", at: [27.27668, 40.30040], facing: 317, frontage_m: 350, depth_m: 150, state: engaged }
+      - { t: "-334-05-22T17:56", at: [27.28080, 40.29753], facing: 137, frontage_m: 315, depth_m: 170, state: routed }
+      - { t: "-334-05-22T18:12", at: [27.28650, 40.27900], facing: 110, frontage_m: 245, depth_m: 240, state: routed }
+      - { t: "-334-05-22T18:35", at: [27.31000, 40.27200], facing: 110, frontage_m: 245, depth_m: 240, state: routed }
+      - { t: "-334-05-22T19:05", at: [27.35400, 40.28400], facing: 110, frontage_m: 245, depth_m: 240, state: gone }
+  - id: p-spithridates
+    side: persians
+    name: "Horsemen of Spithridates, with Hyrcanians"
+    short: "Spithridates"
+    type: cavalry
+    commander: spithridates
+    track:
+      - { t: "-334-05-22T15:00", at: [27.27871, 40.30376], facing: 317, frontage_m: 350, depth_m: 140, state: formed, note: "Riders of Lydia and Ionia under their governor, and Hyrcanians from the Caspian Sea who had been settled in the west (Diodorus 17.19)." }
+      - { t: "-334-05-22T16:52", at: [27.27871, 40.30376], facing: 317, frontage_m: 350, depth_m: 140, state: formed }
+      - { t: "-334-05-22T17:10", at: [27.27772, 40.30299], facing: 317, frontage_m: 350, depth_m: 140, state: formed }
+      - { t: "-334-05-22T17:26", at: [27.27536, 40.30069], facing: 317, frontage_m: 350, depth_m: 140, state: engaged, note: "They crowd to where Alexander is." }
+      - { t: "-334-05-22T17:46", at: [27.27996, 40.30274], facing: 317, frontage_m: 350, depth_m: 150, state: engaged }
+      - { t: "-334-05-22T17:56", at: [27.28372, 40.29937], facing: 137, frontage_m: 315, depth_m: 170, state: routed }
+      - { t: "-334-05-22T18:12", at: [27.28944, 40.28081], facing: 110, frontage_m: 245, depth_m: 240, state: routed }
+      - { t: "-334-05-22T18:35", at: [27.31294, 40.27381], facing: 110, frontage_m: 245, depth_m: 240, state: routed }
+      - { t: "-334-05-22T19:05", at: [27.35694, 40.28581], facing: 110, frontage_m: 245, depth_m: 240, state: gone }
+  - id: p-centre
+    side: persians
+    name: "Horsemen of many peoples"
+    short: "Persian centre"
+    type: cavalry
+    track:
+      - { t: "-334-05-22T15:00", at: [27.28294, 40.30678], facing: 317, frontage_m: 540, depth_m: 140, state: formed, note: "Diodorus puts horsemen of other peoples here, many and picked for courage, and does not name them (17.19)." }
+      - { t: "-334-05-22T16:52", at: [27.28294, 40.30678], facing: 317, frontage_m: 540, depth_m: 140, state: formed }
+      - { t: "-334-05-22T17:26", at: [27.28294, 40.30678], facing: 317, frontage_m: 540, depth_m: 140, state: engaged }
+      - { t: "-334-05-22T17:46", at: [27.28418, 40.30576], facing: 317, frontage_m: 540, depth_m: 150, state: engaged }
+      - { t: "-334-05-22T17:56", at: [27.28685, 40.30383], facing: 137, frontage_m: 486, depth_m: 170, state: routed }
+      - { t: "-334-05-22T18:12", at: [27.29611, 40.31386], facing: 110, frontage_m: 378, depth_m: 240, state: routed }
+      - { t: "-334-05-22T18:35", at: [27.32029, 40.32774], facing: 110, frontage_m: 378, depth_m: 240, state: routed }
+      - { t: "-334-05-22T19:05", at: [27.35282, 40.33229], facing: 110, frontage_m: 378, depth_m: 240, state: gone }
+  - id: p-right
+    side: persians
+    name: "Medes and Bactrians"
+    short: "Medes, Bactrians"
+    type: cavalry
+    commander: rheomithres
+    track:
+      - { t: "-334-05-22T15:00", at: [27.28803, 40.31042], facing: 317, frontage_m: 560, depth_m: 140, state: formed, note: "The right wing: 1,000 Medes, 2,000 men under Rheomithres and 2,000 Bactrians from what is now Afghanistan (Diodorus 17.19)." }
+      - { t: "-334-05-22T16:52", at: [27.28803, 40.31042], facing: 317, frontage_m: 560, depth_m: 140, state: formed }
+      - { t: "-334-05-22T17:26", at: [27.28803, 40.31042], facing: 317, frontage_m: 560, depth_m: 140, state: engaged }
+      - { t: "-334-05-22T17:46", at: [27.28927, 40.30939], facing: 317, frontage_m: 560, depth_m: 150, state: engaged }
+      - { t: "-334-05-22T17:56", at: [27.29171, 40.30804], facing: 137, frontage_m: 504, depth_m: 170, state: routed }
+      - { t: "-334-05-22T18:12", at: [27.30200, 40.32200], facing: 110, frontage_m: 392, depth_m: 240, state: routed }
+      - { t: "-334-05-22T18:35", at: [27.32500, 40.33000], facing: 110, frontage_m: 392, depth_m: 240, state: routed }
+      - { t: "-334-05-22T19:05", at: [27.35400, 40.33500], facing: 110, frontage_m: 392, depth_m: 240, state: gone }
+  - id: mercenaries
+    side: greeks
+    name: "Greek mercenaries"
+    short: "Greek mercenaries"
+    type: infantry
+    commander: omares
+    track:
+      - { t: "-334-05-22T15:00", at: [27.29450, 40.30030], facing: 302, frontage_m: 720, depth_m: 130, state: formed, note: "Greeks who fight for pay in the Persian army. Arrian says nearly 20,000 (1.14). The Persian commanders have put them far behind the horsemen, where they cannot help." }
+      - { t: "-334-05-22T18:06", at: [27.29450, 40.30030], facing: 302, frontage_m: 720, depth_m: 130, state: formed, note: "Still where they were posted, \"from amazement\", says Arrian (1.16). They ask for quarter, says Plutarch (16)." }
+      - { t: "-334-05-22T18:14", at: [27.29450, 40.30030], facing: 302, frontage_m: 640, depth_m: 140, state: engaged }
+      - { t: "-334-05-22T18:32", at: [27.29460, 40.30025], facing: 302, frontage_m: 420, depth_m: 130, state: engaged }
+      - { t: "-334-05-22T18:48", at: [27.29470, 40.30020], facing: 302, frontage_m: 260, depth_m: 110, state: destroyed }
+      - { t: "-334-05-23T09:00", at: [27.29470, 40.30020], facing: 302, frontage_m: 260, depth_m: 110, state: gone }
+  - id: prisoners
+    side: greeks
+    name: "Greek prisoners"
+    short: "Prisoners"
+    type: crowd
+    strength: 2000
+    track:
+      - { t: "-334-05-22T18:50", at: [27.29447, 40.30095], facing: 302, frontage_m: 150, depth_m: 90, state: captured, note: "About 2,000 are taken alive (Arrian 1.16)." }
+      - { t: "-334-05-22T19:30", at: [27.29304, 40.30260], facing: 302, frontage_m: 150, depth_m: 90, state: captured }
+      - { t: "-334-05-23T11:20", at: [27.29304, 40.30260], facing: 302, frontage_m: 150, depth_m: 90, state: captured, note: "Bound in fetters, for the road to Macedonia (Arrian 1.16)." }
+      - { t: "-334-05-23T12:00", at: [27.27238, 40.30474], facing: 317, frontage_m: 60, depth_m: 260, state: captured }
+  - id: wounded
+    side: macedon
+    name: "Wounded Macedonians"
+    short: "The wounded"
+    type: crowd
+    track:
+      - { t: "-334-05-22T19:15", at: [27.27872, 40.30309], facing: 317, frontage_m: 170, depth_m: 90, state: formed, note: "No author says how many they are. Plutarch says that many were hurt on the mercenaries' hill (16)." }
+      - { t: "-334-05-23T12:00", at: [27.27872, 40.30309], facing: 317, frontage_m: 170, depth_m: 90, state: formed }
+people:
+  - id: alexander
+    name: "Alexander"
+    role: "King of Macedon and leader of the Greek league, 21 years old."
+    side: macedon
+    commander: alexander-the-great
+    mounted: true
+    track:
+      - { t: "-334-05-22T15:00", with: companions }
+    events:
+      - { t: "-334-05-22T15:32", kind: command, text: "Parmenion wants to camp and cross at dawn. After the Hellespont this brook shall not stop him, he answers (Arrian 1.13)." }
+      - { t: "-334-05-22T17:22", kind: action, text: "His spear breaks. Aretis, his groom, holds up the broken half of his own. Demaratus of Corinth hands him another (Arrian 1.15)." }
+      - { t: "-334-05-22T17:27", kind: action, text: "He knocks Mithridates, Darius' son-in-law, off his horse with a thrust in the face (Arrian 1.15)." }
+      - { t: "-334-05-22T17:29", kind: action, text: "Rhoesaces strikes a piece off his helmet. He kills him with his spear (Arrian 1.15). In Diodorus Rhoesaces is the one behind him (17.20)." }
+      - { t: "-334-05-22T18:14", kind: action, text: "He charges the mercenaries first of all, and his horse is killed under him. It is not Bucephalas (Plutarch 16)." }
+      - { t: "-334-05-23T09:30", kind: action, text: "He goes to each of the wounded, looks at the wound and lets the man boast of how he got it (Arrian 1.16)." }
+  - id: philotas
+    name: "Philotas"
+    role: "Parmenion's son, commander of the Companion cavalry."
+    side: macedon
+    mounted: true
+    later: "Four years later Alexander had him put to death for a plot that he had not reported."
+    track:
+      - { t: "-334-05-22T15:00", with: companions }
+  - id: clitus
+    name: "Clitus the Black"
+    role: "An officer of the Companions. His sister Lanice had nursed Alexander."
+    side: macedon
+    mounted: true
+    later: "Six years later Alexander killed him with his own hand, drunk, at a banquet in Samarkand (Arrian 4.8)."
+    track:
+      - { t: "-334-05-22T15:00", with: companions }
+    events:
+      - { t: "-334-05-22T17:31", kind: action, text: "Spithridates has raised his scimitar behind the king. Clitus cuts off the arm, sword and all (Arrian 1.15)." }
+  - id: parmenion
+    name: "Parmenion"
+    role: "The most senior general, commander of the left wing."
+    side: macedon
+    mounted: true
+    later: "In 330 Alexander had him killed, after his son Philotas."
+    track:
+      - { t: "-334-05-22T15:00", with: thessalians }
+    events:
+      - { t: "-334-05-22T15:31", kind: command, text: "He advises to camp here. The enemy has fewer foot soldiers and will not stay near for the night (Arrian 1.13)." }
+  - id: amyntas
+    name: "Amyntas, son of Arrhabaeus"
+    role: "Commander of the advance guard."
+    side: macedon
+    mounted: true
+    track:
+      - { t: "-334-05-22T15:00", with: vanguard }
+    events:
+      - { t: "-334-05-22T16:46", kind: command, text: "He gets the order to ride first into the river (Arrian 1.14)." }
+  - id: memnon
+    name: "Memnon of Rhodes"
+    role: "A Greek general in Persian service."
+    side: persians
+    mounted: true
+    later: "Darius gave him the whole coast and the fleet. He fell ill and died the next year, besieging Mytilene (Arrian 2.1)."
+    track:
+      - { t: "-334-05-22T15:00", with: p-memnon }
+    events:
+      - { t: "-334-05-22T17:00", kind: action, text: "He and his sons fight in the front, where the first Macedonians come up the bank (Arrian 1.15)." }
+      - { t: "-334-05-22T19:05", kind: leaves, text: "He gets away." }
+  - id: arsites
+    name: "Arsites"
+    role: "Governor of Hellespontine Phrygia. This is his land."
+    side: persians
+    mounted: true
+    later: "He is reported to have killed himself, because the Persians blamed him for the defeat (Arrian 1.16)."
+    track:
+      - { t: "-334-05-22T15:00", with: p-arsites }
+    events:
+      - { t: "-334-05-22T15:05", kind: command, text: "At Zeleia he refused Memnon's plan to burn the crops. He would not let one house of his people burn (Arrian 1.12)." }
+      - { t: "-334-05-22T19:05", kind: leaves, text: "He flees to Phrygia." }
+  - id: spithridates
+    name: "Spithridates"
+    role: "Governor of Lydia and Ionia."
+    side: persians
+    mounted: true
+    track:
+      - { t: "-334-05-22T15:00", with: p-spithridates }
+    events:
+      - { t: "-334-05-22T17:31", kind: killed, text: "Clitus cuts off his arm as he strikes at Alexander (Arrian 1.15)." }
+  - id: rheomithres
+    name: "Rheomithres"
+    role: "A Persian commander on the right wing."
+    side: persians
+    mounted: true
+    later: "He was killed the next year at Issus (Arrian 2.11)."
+    track:
+      - { t: "-334-05-22T15:00", with: p-right }
+    events:
+      - { t: "-334-05-22T19:05", kind: leaves, text: "He gets away." }
+  - id: omares
+    name: "Omares"
+    role: "Commander of the Greek mercenaries. Arrian names him among the Persian leaders. In Chinnock's translation he is Onares."
+    side: greeks
+    track:
+      - { t: "-334-05-22T15:00", with: mercenaries }
+    events:
+      - { t: "-334-05-22T18:40", kind: killed, text: "He falls with his men (Arrian 1.16)." }
+moments:
+  - t: "-334-05-22T15:00"
+    title: "Down to the river"
+    view: { center: [27.2720, 40.3030], size_km: [9.5, 6.3] }
+    body:
+      - "In the spring of 334 BCE Alexander of Macedon crossed the Hellespont into the Persian empire, with over 30,000 foot and 5,000 horse. He says that he comes to avenge what Persia did to Greece. Now scouts gallop back. The enemy stands behind the next river."
+      - "At Zeleia the Persian governors held a council. Memnon, a Greek in their service, advised them to retreat and burn the crops, so that the Macedonians would starve. Arsites, whose land it is, would not have one house burnt."
+    facts: [["When", "Late May 334 BCE. The day is not known"], ["Who fights", "Macedonians, allies, Persians, and Greeks on both sides"]]
+    doubt: "The Granicus is today's Biga Çayı, but where on it they fought is argued over. The map follows N. G. L. Hammond, with a river bed further east than today's. Reyhan Körpe holds that the river has hardly moved."
+  - t: "-334-05-22T15:31"
+    title: "Parmenion says tomorrow"
+    view: { center: [27.2720, 40.3030], size_km: [8, 5.3] }
+    body:
+      - "It is late in the day. Old Parmenion rides up to the king. The water is deep in places, he says, and the banks are steep. Let us camp here and cross at dawn, before they can form up."
+      - "Alexander will not be stopped by \"this brook\". The officers have another worry. Macedonian kings do not go to war in the month Daesius. Then call it a second Artemisius, he says."
+    doubt: "Parmenion often gives the careful advice in these stories, and Alexander always knows better. Ernst Badian thinks this scene may have been invented against Parmenion."
+  - t: "-334-05-22T16:00"
+    title: "Along the bank"
+    view: { center: [27.2835, 40.3030], size_km: [5.2, 3.5] }
+    body:
+      - "The Persian horsemen stand along the top of the far bank. They come from Lydia, Phrygia, Cappadocia, Media and Bactria. Facing Alexander, whose armour everyone can see, their squadrons are packed closest."
+      - "Far behind them on a slope wait the Greek mercenaries, good heavy infantry, who are given nothing to do."
+    facts: [["Persian horse", "20,000 (Arrian), more than 10,000 (Diodorus)"], ["Persian foot", "nearly 20,000 Greeks (Arrian), 100,000 (Diodorus), 600,000 in all (Justin)"], ["Modern estimates", "14,000 to 15,000 in all (A. M. Devine), or about as many as Alexander had (E. Badian)"]]
+  - t: "-334-05-22T16:40"
+    title: "Nobody moves"
+    view: { center: [27.2745, 40.3010], size_km: [3.4, 2.3] }
+    body:
+      - "Both armies stand at the water's edge for a long time, and it is quiet. The Persians wait for the first Macedonian to step into the river."
+      - "The sun is sinking behind the Macedonians and shines into Persian eyes."
+    doubt: "The silence is Arrian's. The sun is Badian's reading of the hour and the place."
+  - t: "-334-05-22T16:56"
+    title: "The first into the water"
+    view: { center: [27.2740, 40.3005], size_km: [2.2, 1.5] }
+    body:
+      - "Alexander sends the advance guard: light horsemen, Paeonians, one regiment of foot, and in front the squadron of Socrates, whose turn it is today."
+      - "Javelins rain on them from the bank. They stand in moving water, below their enemies, with no firm footing. Those who reach the other side are cut down, except for the few who can get back to the king."
+  - t: "-334-05-22T17:14"
+    title: "At a slant"
+    view: { center: [27.2730, 40.3000], size_km: [2.2, 1.5] }
+    body:
+      - "Trumpets sound, and Alexander leads the right wing into the river. He goes with the current, at a slant, so that his line does not come out of the water one man at a time."
+      - "The place he makes for is the one where the Persian leaders are. Horse jams against horse. The Macedonians stab with long spears of cornel wood, and the Persians have short javelins."
+  - t: "-334-05-22T17:31"
+    title: "Clitus' arm"
+    view: { center: [27.2725, 40.2990], size_km: [1.6, 1.1] }
+    body:
+      - "The Persian nobles go for the king himself. His spear breaks, and Demaratus of Corinth gives him his own. He strikes Mithridates down. Rhoesaces hits him on the head and shears off part of the helmet."
+      - "Behind him Spithridates has already raised his scimitar. Clitus is quicker, and cuts off the arm."
+    doubt: "Diodorus and Plutarch tell it with other names, weapons and blows. All agree that Clitus saved him."
+  - t: "-334-05-22T17:47"
+    title: "The bank is lost"
+    view: { center: [27.2835, 40.3030], size_km: [5.2, 3.5] }
+    body:
+      - "Troop after troop has crossed by now, and the foot with their pikes too. The Persians give way first where Alexander is, then all along the river. So many of their leaders are dead that hardly anyone is left to give orders."
+      - "Some 1,000 horsemen are killed. The rest gallop off, and he lets them go."
+  - t: "-334-05-22T18:14"
+    title: "The men on the hill"
+    view: { center: [27.2930, 40.3010], size_km: [2.6, 1.7] }
+    body:
+      - "The Greek mercenaries have not moved. They saw the horsemen in front of them lose and ride away. Plutarch says that they asked for quarter, and that Alexander refused, \"guided rather by passion than judgment\"."
+      - "The phalanx comes at them from the front, and the horsemen from every side."
+    facts: [["In Persian pay", "Many Greeks served abroad for wages. Darius had given Memnon 5,000 of them (Diodorus 17.7)"]]
+  - t: "-334-05-22T18:50"
+    title: "Two thousand left"
+    view: { center: [27.2930, 40.3010], size_km: [2.6, 1.7] }
+    body:
+      - "Nobody gets away except those who lie hidden among the dead, writes Arrian. About 2,000 are taken prisoner. Some of them are Athenians."
+      - "More Macedonians died here than in all the fighting before, says Plutarch."
+    doubt: "How many mercenaries there were nobody knows. If Arrian's 20,000 is right, some 18,000 were killed in one evening. A. M. Devine thinks that there were only 4,000 to 5,000 in all."
+  - t: "-334-05-22T20:00"
+    title: "Another battle"
+    view: { center: [27.2790, 40.3030], size_km: [6.5, 4.3] }
+    body:
+      - "Diodorus tells a different day. In his story Alexander camps after all, and crosses at dawn without a fight, as Parmenion advised. The Persians attack when he is already over."
+      - "Some historians believe him, because it makes more sense. Others call his account useless. The map follows Arrian, who had read Ptolemy and Aristobulus, two men who rode with Alexander."
+  - t: "-334-05-23T09:30"
+    title: "The morning after"
+    view: { center: [27.2830, 40.3015], size_km: [4.2, 2.8] }
+    body:
+      - "The Macedonian dead are buried with their weapons. Their parents and children will pay no taxes on their land. Alexander goes from one wounded man to the next and lets each tell how it happened."
+      - "He has the Persian commanders buried too, and the mercenaries. For the 25 Companions who fell in the first charge the sculptor Lysippus is to make statues of bronze."
+    facts: [["Macedonian dead", "about 115 (Arrian), 34 (Aristobulus, in Plutarch), 129 (Justin)"], ["Persian dead", "1,000 horse and nearly all the mercenaries (Arrian), 2,000 horse and 10,000 foot (Diodorus), 2,500 horse and 20,000 foot (Plutarch)"], ["Who counted", "Only the victors. No Persian account survives"]]
+  - t: "-334-05-23T11:20"
+    title: "In fetters"
+    view: { center: [27.2830, 40.3015], size_km: [4.2, 2.8] }
+    body:
+      - "The prisoners are chained and sent to Macedonia for forced labour, by most accounts in the mines. They are Greeks who fought against Greece, says Alexander, although the Greek league had forbidden it."
+      - "To Athens he sends 300 suits of Persian armour, from \"Alexander, son of Philip, and all the Greeks except the Lacedaemonians\". The next year Athens asks for its citizens back. He says no. Three years after the battle he lets them go."
+    facts: [["What came of it", "Sardis and most cities of Asia Minor surrendered. Miletus and Halicarnassus had to be taken by force (Plutarch 17)"], ["The people of Zeleia", "Not punished. They had been forced to help (Arrian 1.17)"]]
+    doubt: "Arrian's word is about work, and the translation used here says that they were to till the soil. Encyclopaedia Iranica says the mines."
+notes:
+  - "The main source is Arrian (1.12-16), who wrote some 450 years later and used Ptolemy and Aristobulus. Plutarch (16) agrees with him in most things. Diodorus (17.17-21) has another battle, at dawn. Behind much of it probably stands Callisthenes, who travelled with Alexander and wrote to glorify him."
+  - "Every number of the Persian army and its dead comes from the other side. The blocks on the map are therefore drawn without strengths."
+  - "The order of the Macedonian units is Arrian's. That of the Persian squadrons comes from Diodorus, because Arrian does not give it. How long the lines were is an estimate, and so is every hour. The sources say only that it was late in the day."
+  - "The day is a guess within the month Daesius, which Plutarch names. World at War, whose war this belongs to, has May."
+  - "Where the river ran and where the mercenaries stood follows N. G. L. Hammond, whose paper of 1980 was read only through later summaries. Reyhan Körpe's findings are known here only from news reports. In 2026 Turkey put the site near Gümüşçay under protection."
+sources:
+  - title: "Arrian, The Anabasis of Alexander, translated by E. J. Chinnock (Project Gutenberg): 1.12-17, 1.29, 2.1, 3.6, 4.8"
+    url: "https://www.gutenberg.org/ebooks/46976"
+  - title: "Diodorus Siculus, Library of History 17.7 and 17.17-21 (ToposText)"
+    url: "https://topostext.org/work/134"
+  - title: "Plutarch, Life of Alexander 16, the translation called Dryden's, revised by A. H. Clough (Project Gutenberg)"
+    url: "https://www.gutenberg.org/ebooks/674"
+  - title: "Justin, Epitome of Pompeius Trogus 11.6, translated by J. S. Watson (Attalus)"
+    url: "https://www.attalus.org/translate/justin11.html"
+  - title: "E. Badian, 'Granicus', Encyclopaedia Iranica"
+    url: "https://www.iranicaonline.org/articles/granicus"
+  - title: "J. Lendering, 'Granicus (334 BCE)', Livius.org"
+    url: "https://www.livius.org/articles/battle/granicus/"
+  - title: "Battle of the Granicus (Wikipedia), for Hammond's old bed and A. M. Devine's numbers"
+    url: "https://en.wikipedia.org/wiki/Battle_of_the_Granicus"
+  - title: "Site of the battle of the Granicus discovered in Turkey, on Reyhan Körpe's survey (Hispanatolia, 6 January 2025)"
+    url: "https://hispanatolia.com/en/site-of-the-battle-of-the-granicus-between-macedonians-and-persians-discovered-in-turkey/"
+  - title: "Alexander the Great's first victory site gets heritage protection (Türkiye Today, 9 June 2026)"
+    url: "https://www.turkiyetoday.com/culture/alexander-the-greats-first-victory-site-gets-heritage-protection-in-turkiye-3221548"

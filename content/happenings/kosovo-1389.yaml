@@ -1,0 +1,399 @@
+id: kosovo-1389
+name: "Battle of Kosovo"
+kind: battle
+summary: >-
+  On a plain near Pristina, Prince Lazar of Serbia and his allies meet the army of Sultan Murad. By evening both rulers are dead. Hardly anything else about the day is certain, not even who won. This story says who told what, and when.
+checked: false
+war: ottoman-conquest-of-serbia-and-bulgaria
+step: 4
+start: "1389-06-14T17:00"
+end: "1389-06-17T14:00"
+view: { center: [21.1080, 42.7120], size_km: [7.0, 5.0] }
+sides:
+  - { id: lazar, name: "Prince Lazar and his allies", ink: red, polities: [serbia] }
+  - { id: bosnia, name: "Men of the king of Bosnia", ink: navy, polities: [bosnia] }
+  - { id: ottoman, name: "Sultan Murad and his vassals", ink: teal, polities: [ottoman] }
+units:
+  - id: lazar-centre
+    side: lazar
+    name: "Lazar's own men"
+    short: "Lazar"
+    type: cavalry
+    commander: lazar
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1385, 42.7450], facing: 200, frontage_m: 500, depth_m: 350, state: formed }
+      - { t: "1389-06-15T04:30", at: [21.1385, 42.7450], facing: 200, frontage_m: 500, depth_m: 350, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1050, 42.7215], facing: 175, frontage_m: 1100, depth_m: 220, state: formed }
+      - { t: "1389-06-15T08:20", at: [21.1050, 42.7215], facing: 175, frontage_m: 1100, depth_m: 220, state: moving }
+      - { t: "1389-06-15T08:45", at: [21.1055, 42.7122], facing: 175, frontage_m: 1050, depth_m: 220, state: engaged }
+      - { t: "1389-06-15T11:20", at: [21.1050, 42.7105], facing: 175, frontage_m: 950, depth_m: 220, state: engaged }
+      - { t: "1389-06-15T12:10", at: [21.1035, 42.7145], facing: 160, frontage_m: 800, depth_m: 260, state: engaged }
+      - { t: "1389-06-15T12:50", at: [21.1015, 42.7175], facing: 160, frontage_m: 600, depth_m: 260, state: destroyed }
+    later: "Lazar's widow Milica ruled for their sons. Within about a year she had accepted Sultan Bayezid as overlord."
+  - id: brankovic-men
+    side: lazar
+    name: "Horsemen of Vuk Branković"
+    short: "Branković"
+    type: cavalry
+    commander: brankovic
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1190, 42.7440], facing: 200, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "1389-06-15T04:30", at: [21.1190, 42.7440], facing: 200, frontage_m: 400, depth_m: 250, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.0850, 42.7190], facing: 175, frontage_m: 900, depth_m: 180, state: formed }
+      - { t: "1389-06-15T08:20", at: [21.0850, 42.7190], facing: 175, frontage_m: 900, depth_m: 180, state: moving, note: "They ride against the sultan's left wing. The Ottoman chronicles say that this wing gave way." }
+      - { t: "1389-06-15T08:45", at: [21.0850, 42.7100], facing: 175, frontage_m: 800, depth_m: 200, state: engaged }
+      - { t: "1389-06-15T09:40", at: [21.0880, 42.7020], facing: 160, frontage_m: 750, depth_m: 220, state: engaged }
+      - { t: "1389-06-15T11:40", at: [21.0880, 42.7030], facing: 120, frontage_m: 700, depth_m: 220, state: engaged }
+      - { t: "1389-06-15T13:20", at: [21.0820, 42.7140], facing: 150, frontage_m: 600, depth_m: 220, state: moving }
+      - { t: "1389-06-15T15:30", at: [21.0600, 42.7330], facing: 320, frontage_m: 400, depth_m: 250, state: moving }
+      - { t: "1389-06-15T16:10", at: [21.0535, 42.7400], state: gone }
+  - id: bosnians
+    side: bosnia
+    name: "Bosnians under Vlatko Vuković"
+    short: "Bosnians"
+    type: cavalry
+    commander: vukovic
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1420, 42.7540], facing: 200, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1389-06-15T04:30", at: [21.1420, 42.7540], facing: 200, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1245, 42.7235], facing: 180, frontage_m: 800, depth_m: 180, state: formed }
+      - { t: "1389-06-15T08:25", at: [21.1245, 42.7235], facing: 180, frontage_m: 800, depth_m: 180, state: moving }
+      - { t: "1389-06-15T08:50", at: [21.1255, 42.7145], facing: 180, frontage_m: 800, depth_m: 180, state: engaged }
+      - { t: "1389-06-15T11:30", at: [21.1250, 42.7150], facing: 180, frontage_m: 700, depth_m: 180, state: engaged }
+      - { t: "1389-06-15T12:40", at: [21.1210, 42.7215], facing: 180, frontage_m: 650, depth_m: 200, state: engaged }
+      - { t: "1389-06-15T14:00", at: [21.1250, 42.7290], facing: 190, frontage_m: 550, depth_m: 220, state: moving, note: "They leave the field. Many of them are dead or prisoners." }
+      - { t: "1389-06-15T16:10", at: [21.1420, 42.7570], state: gone }
+  - id: allies
+    side: lazar
+    name: "Albanians and other allies"
+    short: "Allies"
+    type: infantry
+    commander: muzaka
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1490, 42.7530], facing: 200, frontage_m: 250, depth_m: 200, state: formed }
+      - { t: "1389-06-15T04:30", at: [21.1490, 42.7530], facing: 200, frontage_m: 250, depth_m: 200, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1350, 42.7250], facing: 190, frontage_m: 450, depth_m: 120, state: formed }
+      - { t: "1389-06-15T08:30", at: [21.1350, 42.7250], facing: 190, frontage_m: 450, depth_m: 120, state: moving }
+      - { t: "1389-06-15T09:00", at: [21.1345, 42.7155], facing: 190, frontage_m: 450, depth_m: 120, state: engaged }
+      - { t: "1389-06-15T12:40", at: [21.1310, 42.7215], facing: 190, frontage_m: 380, depth_m: 130, state: engaged }
+      - { t: "1389-06-15T14:00", at: [21.1370, 42.7310], state: routed }
+      - { t: "1389-06-15T15:40", at: [21.1430, 42.7570], state: gone }
+  - id: twelve
+    side: lazar
+    name: "Twelve lords"
+    short: "The twelve"
+    type: cavalry
+    strength: 12
+    track:
+      - { t: "1389-06-15T09:40", at: [21.1035, 42.7170], facing: 175, frontage_m: 60, depth_m: 30, state: formed }
+      - { t: "1389-06-15T09:45", at: [21.1035, 42.7170], facing: 175, frontage_m: 60, depth_m: 30, state: moving, note: "They cut their way with the sword through the enemy lines and a circle of chained camels, says a letter from Florence. It names none of them." }
+      - { t: "1389-06-15T10:08", at: [21.1047, 42.7030], facing: 175, frontage_m: 50, depth_m: 30, state: engaged }
+      - { t: "1389-06-15T10:25", at: [21.1047, 42.7030], facing: 175, frontage_m: 50, depth_m: 30, state: destroyed, note: "All die, as the letter from Florence seems to say." }
+  - id: archers
+    side: ottoman
+    name: "Archers"
+    type: infantry
+    track:
+      - { t: "1389-06-15T04:40", at: [21.1190, 42.6930], facing: 350, frontage_m: 500, depth_m: 100, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1055, 42.7098], facing: 355, frontage_m: 1000, depth_m: 60, state: formed }
+      - { t: "1389-06-15T08:00", at: [21.1055, 42.7098], facing: 355, frontage_m: 1000, depth_m: 60, state: engaged }
+      - { t: "1389-06-15T08:45", at: [21.1055, 42.7090], facing: 355, frontage_m: 1000, depth_m: 60, state: moving }
+      - { t: "1389-06-15T09:10", at: [21.1075, 42.7045], facing: 355, frontage_m: 900, depth_m: 60, state: formed }
+      - { t: "1389-06-16T09:00", at: [21.1190, 42.6970], facing: 355, frontage_m: 500, depth_m: 100, state: formed }
+      - { t: "1389-06-16T15:00", at: [21.1580, 42.6630], state: gone }
+  - id: janissaries
+    side: ottoman
+    name: "Janissaries"
+    type: infantry
+    strength: 2000
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1230, 42.6850], facing: 340, frontage_m: 250, depth_m: 200, state: formed }
+      - { t: "1389-06-15T04:40", at: [21.1230, 42.6850], facing: 340, frontage_m: 250, depth_m: 200, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1055, 42.7065], facing: 355, frontage_m: 800, depth_m: 100, state: formed }
+      - { t: "1389-06-15T08:45", at: [21.1055, 42.7065], facing: 355, frontage_m: 800, depth_m: 100, state: engaged }
+      - { t: "1389-06-15T11:20", at: [21.1055, 42.7065], facing: 355, frontage_m: 800, depth_m: 100, state: moving }
+      - { t: "1389-06-15T12:10", at: [21.1050, 42.7110], facing: 350, frontage_m: 800, depth_m: 100, state: engaged }
+      - { t: "1389-06-15T12:50", at: [21.1040, 42.7140], facing: 350, frontage_m: 750, depth_m: 100, state: formed }
+      - { t: "1389-06-15T17:00", at: [21.1040, 42.7140], facing: 350, frontage_m: 750, depth_m: 100, state: moving }
+      - { t: "1389-06-15T18:30", at: [21.1140, 42.6950], facing: 350, frontage_m: 350, depth_m: 200, state: formed }
+      - { t: "1389-06-16T09:00", at: [21.1140, 42.6950], facing: 350, frontage_m: 350, depth_m: 200, state: moving }
+      - { t: "1389-06-16T15:00", at: [21.1590, 42.6620], state: gone }
+  - id: guard
+    side: ottoman
+    name: "The sultan and his guard"
+    short: "Murad"
+    type: headquarters
+    commander: murad
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1270, 42.6820], facing: 340, frontage_m: 200, depth_m: 150, state: formed }
+      - { t: "1389-06-15T04:40", at: [21.1270, 42.6820], facing: 340, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1047, 42.7020], facing: 355, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "1389-06-15T10:08", at: [21.1047, 42.7020], facing: 355, frontage_m: 250, depth_m: 120, state: engaged }
+      - { t: "1389-06-15T10:30", at: [21.1047, 42.7020], facing: 355, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "1389-06-16T09:00", at: [21.1047, 42.7020], facing: 355, frontage_m: 250, depth_m: 120, state: moving, note: "The guard sets out with the sultan's body." }
+      - { t: "1389-06-16T15:00", at: [21.1600, 42.6610], state: gone }
+  - id: anatolians
+    side: ottoman
+    name: "Left wing, men of Anatolia"
+    short: "Yakub"
+    type: cavalry
+    commander: yakub
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1090, 42.6790], facing: 340, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1389-06-15T04:40", at: [21.1090, 42.6790], facing: 340, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.0850, 42.7068], facing: 355, frontage_m: 1000, depth_m: 200, state: formed }
+      - { t: "1389-06-15T08:45", at: [21.0850, 42.7068], facing: 355, frontage_m: 1000, depth_m: 200, state: engaged }
+      - { t: "1389-06-15T09:20", at: [21.0860, 42.7020], facing: 355, frontage_m: 900, depth_m: 220, state: routed, note: "This wing is thrown back. On that the Ottoman chronicles and the Serbian accounts agree." }
+      - { t: "1389-06-15T10:00", at: [21.0900, 42.6930], facing: 355, frontage_m: 700, depth_m: 250, state: formed }
+      - { t: "1389-06-15T11:30", at: [21.0900, 42.6930], facing: 355, frontage_m: 700, depth_m: 250, state: moving }
+      - { t: "1389-06-15T12:10", at: [21.0880, 42.6990], facing: 355, frontage_m: 700, depth_m: 220, state: engaged }
+      - { t: "1389-06-15T13:30", at: [21.0870, 42.7050], facing: 355, frontage_m: 700, depth_m: 220, state: formed }
+      - { t: "1389-06-15T17:00", at: [21.0870, 42.7050], facing: 355, frontage_m: 700, depth_m: 220, state: moving }
+      - { t: "1389-06-15T18:30", at: [21.1010, 42.6900], facing: 355, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1389-06-16T09:00", at: [21.1010, 42.6900], facing: 355, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1389-06-16T15:00", at: [21.1580, 42.6600], state: gone }
+  - id: rumelians
+    side: ottoman
+    name: "Right wing, men of Europe"
+    short: "Bayezid"
+    type: cavalry
+    commander: bayezid
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1380, 42.6900], facing: 340, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1389-06-15T04:40", at: [21.1380, 42.6900], facing: 340, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1270, 42.7100], facing: 355, frontage_m: 1000, depth_m: 200, state: formed }
+      - { t: "1389-06-15T08:50", at: [21.1270, 42.7110], facing: 355, frontage_m: 1000, depth_m: 200, state: engaged }
+      - { t: "1389-06-15T11:25", at: [21.1260, 42.7110], facing: 340, frontage_m: 900, depth_m: 220, state: moving, note: "Bayezid leads them against Lazar's men in the middle." }
+      - { t: "1389-06-15T12:10", at: [21.1145, 42.7130], facing: 300, frontage_m: 800, depth_m: 220, state: engaged }
+      - { t: "1389-06-15T12:50", at: [21.1090, 42.7185], facing: 300, frontage_m: 800, depth_m: 220, state: formed }
+      - { t: "1389-06-15T17:00", at: [21.1090, 42.7185], facing: 300, frontage_m: 800, depth_m: 220, state: moving }
+      - { t: "1389-06-15T18:30", at: [21.1240, 42.7010], facing: 355, frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "1389-06-16T09:00", at: [21.1240, 42.7010], facing: 355, frontage_m: 400, depth_m: 250, state: moving }
+      - { t: "1389-06-16T15:00", at: [21.1610, 42.6620], state: gone }
+  - id: vassals
+    side: ottoman
+    name: "Christian vassals of the sultan"
+    short: "Vassals"
+    type: cavalry
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1450, 42.6960], facing: 340, frontage_m: 200, depth_m: 150, state: formed }
+      - { t: "1389-06-15T04:40", at: [21.1450, 42.6960], facing: 340, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "1389-06-15T06:00", at: [21.1180, 42.7055], facing: 355, frontage_m: 400, depth_m: 120, state: formed }
+      - { t: "1389-06-15T17:00", at: [21.1180, 42.7055], facing: 355, frontage_m: 400, depth_m: 120, state: moving }
+      - { t: "1389-06-15T18:30", at: [21.1310, 42.6950], facing: 355, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "1389-06-16T09:00", at: [21.1310, 42.6950], facing: 355, frontage_m: 250, depth_m: 150, state: moving }
+      - { t: "1389-06-16T15:00", at: [21.1620, 42.6630], state: gone }
+  - id: camp
+    side: ottoman
+    name: "Ottoman camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1389-06-14T17:00", at: [21.1330, 42.6780], facing: 340, frontage_m: 500, depth_m: 300, state: formed }
+      - { t: "1389-06-16T09:00", at: [21.1330, 42.6780], facing: 340, frontage_m: 500, depth_m: 300, state: moving }
+      - { t: "1389-06-16T15:00", at: [21.1600, 42.6600], state: gone }
+  - id: prisoners
+    side: bosnia
+    name: "Prisoners"
+    type: crowd
+    strength: 300
+    track:
+      - { t: "1389-06-15T14:30", at: [21.1190, 42.6980], frontage_m: 150, depth_m: 80, state: captured }
+      - { t: "1389-06-16T09:10", at: [21.1190, 42.6980], frontage_m: 150, depth_m: 80, state: captured, note: "The Ottomans take them along. Among them are men of the king of Bosnia." }
+      - { t: "1389-06-16T15:00", at: [21.1610, 42.6610], state: gone }
+people:
+  - id: lazar
+    name: "Prince Lazar"
+    role: "Lord of the north of Serbia. Lazar Hrebeljanović is the strongest of the lords who share what was the Serbian Empire."
+    side: lazar
+    mounted: true
+    track:
+      - { t: "1389-06-14T17:00", with: lazar-centre }
+      - { t: "1389-06-15T12:45", with: lazar-centre }
+      - { t: "1389-06-15T13:10", at: [21.1050, 42.7085] }
+    events:
+      - { t: "1389-06-15T12:45", kind: captured, text: "Taken alive on the field. A marble column stood at this spot later, and is gone." }
+      - { t: "1389-06-15T13:20", kind: killed, text: "Beheaded, says Konstantin the Philosopher, and with him the companions who were taken." }
+    later: "His church made him a saint soon after, and the monastery of Ravanica kept his memory."
+  - id: murad
+    name: "Sultan Murad I"
+    role: "Ruler of the Ottomans for a generation. Under him they have become the strongest power in the Balkans."
+    side: ottoman
+    mounted: true
+    track:
+      - { t: "1389-06-14T17:00", with: guard }
+      - { t: "1389-06-15T10:15", with: guard }
+    events:
+      - { t: "1389-06-15T10:15", kind: killed, text: "Stabbed in the throat and belly by one of twelve lords, says the letter from Florence. The Ottoman chronicles put his death at the end of the battle." }
+    later: "He was buried in Bursa. His entrails were buried on the field, where a tomb stands to this day."
+  - id: brankovic
+    name: "Vuk Branković"
+    role: "Lazar's son-in-law. The battle is fought on his land."
+    side: lazar
+    mounted: true
+    track:
+      - { t: "1389-06-14T17:00", with: brankovic-men }
+      - { t: "1389-06-15T16:10", with: brankovic-men }
+    events:
+      - { t: "1389-06-15T16:10", kind: leaves }
+    later: "He held out against the Ottomans until 1392. Two hundred years after the battle a book made him its traitor. Historians find no ground for it."
+  - id: vukovic
+    name: "Vlatko Vuković"
+    role: "Leads the men whom King Tvrtko of Bosnia has sent. The year before he beat an Ottoman army at Bileća."
+    side: bosnia
+    mounted: true
+    track:
+      - { t: "1389-06-14T17:00", with: bosnians }
+      - { t: "1389-06-15T16:10", with: bosnians }
+    events:
+      - { t: "1389-06-15T16:10", kind: leaves }
+  - id: muzaka
+    name: "Teodor Muzaka"
+    role: "An Albanian lord, the second of his name in his family."
+    side: lazar
+    mounted: true
+    track:
+      - { t: "1389-06-14T17:00", with: allies }
+      - { t: "1389-06-15T12:00", with: allies }
+    events:
+      - { t: "1389-06-15T12:00", kind: killed, text: "Killed in the battle, with other Albanians. Where and when is not known." }
+  - id: bayezid
+    name: "Bayezid"
+    role: "A son of Murad. Later he is called Yıldırım, the Thunderbolt."
+    side: ottoman
+    mounted: true
+    track:
+      - { t: "1389-06-14T17:00", with: rumelians }
+      - { t: "1389-06-15T17:00", with: rumelians }
+      - { t: "1389-06-15T18:30", at: [21.1050, 42.7010] }
+      - { t: "1389-06-16T09:00", at: [21.1050, 42.7010] }
+      - { t: "1389-06-16T14:50", at: [21.1590, 42.6625] }
+    events:
+      - { t: "1389-06-15T10:40", kind: command, text: "He takes over the command, and rallies the army." }
+      - { t: "1389-06-15T19:00", kind: command, text: "He has his brother Yakub strangled." }
+      - { t: "1389-06-16T14:50", kind: leaves }
+    later: "He took Lazar's daughter Olivera into his household, and Lazar's son fought for him at Nicopolis in 1396. Timur took him prisoner in 1402."
+  - id: yakub
+    name: "Yakub"
+    role: "Another son of Murad. He leads the men of Anatolia."
+    side: ottoman
+    mounted: true
+    track:
+      - { t: "1389-06-14T17:00", with: anatolians }
+      - { t: "1389-06-15T17:00", with: anatolians }
+      - { t: "1389-06-15T18:30", at: [21.1055, 42.7008] }
+    events:
+      - { t: "1389-06-15T19:00", kind: killed, text: "Strangled on his brother's order, so that there is one heir." }
+places:
+  - { name: "Tomb of Murad", at: [21.1047, 42.7020], text: "Where the sultan's entrails were buried. The place has been marked ever since. The building is younger." }
+  - { name: "Gazimestan", at: [21.1235, 42.6906], text: "A low hill. Later tradition puts the worst fighting around it. A tower of 1953 recalls the battle. In 1989 about a million people came here." }
+moments:
+  - t: "1389-06-14T18:00"
+    title: "Two armies on the plain"
+    body:
+      - "Monday evening. Sultan Murad has reached Pristina with his army, after weeks on the road from Bulgaria. Prince Lazar of Serbia has come from the north, by way of Prokuplje. The land here belongs to his son-in-law, Vuk Branković."
+      - "The old Serbian Empire fell apart years ago, long before this battle. Lords like Lazar and Vuk each rule their own piece. South of here most have already bowed to the sultan. Whoever holds this plain holds the crossroads of the Balkans."
+    facts: [["Ottomans and vassals", "about 27,000 to 30,000 (modern estimates)"], ["Lazar and allies", "about 12,000 to 20,000 (modern estimates)"]]
+    doubt: "Only the day, the field and the death of both rulers are certain, writes the historian Sima Ćirković. No eyewitness has left an account. Where the troops stand on this map, and when they move, is a sketch after modern books."
+    view: { center: [21.1230, 42.7265], size_km: [11.9, 11.3] }
+  - t: "1389-06-14T21:30"
+    title: "The supper that came later"
+    body:
+      - "In the Serbian songs this is the night of the last supper. Lazar sits among his knights and drinks to one of them, Miloš, whom he believes a traitor. Miloš swears to prove him wrong in the morning. A grey falcon brings Lazar a choice between a kingdom on earth and one in heaven. He takes the one in heaven."
+      - "Nobody wrote of this supper before the 16th century. It is told here because so many people have lived by it. What Lazar said that night, nobody knows."
+    view: { center: [21.1370, 42.7486], size_km: [4.4, 3.0] }
+  - t: "1389-06-15T06:00"
+    title: "St Vitus' Day"
+    body:
+      - "Tuesday, 15 June, the day of St Vitus. The armies draw up. Lazar is in the middle, Vuk Branković on his right, and Vlatko Vuković with the Bosnians on his left."
+      - "Murad stands behind his foot guards, the janissaries. His son Bayezid leads the men of Europe on the right, and his son Yakub the men of Anatolia on the left. An Ottoman chronicler tells that they thought of putting camels in front to frighten the horses, and gave up the idea."
+    facts: [["Date", "15 June 1389, in the Julian calendar"], ["Kept today on", "28 June"]]
+    doubt: "This order of battle is from accounts written a century later and more. The chronicler Neşri, who is one of them, gives the Christians 500,000 men."
+    view: { center: [21.1070, 42.7169], size_km: [6.9, 4.8] }
+  - t: "1389-06-15T07:10"
+    title: "Who is fighting whom?"
+    body:
+      - "It is not simply Serbs against Turks. With Lazar stand Bosnians, and Albanians under lords like Teodor Muzaka. Croats and men from other lands are named too, with less certainty."
+      - "On the sultan's side ride Christians. Lords of Macedonia, Bulgaria and Greece owe him service, and Serbs are among them. Which of them were here is disputed. Marko, the hero of so many Serbian songs, was the sultan's vassal, and may have been one."
+    doubt: "Serbian historians have long played down the Albanians, and Albanian historians have made much of them. The Albanian lord Balšić, whom Ottoman sources name, was probably not there."
+    view: { center: [21.1250, 42.7176], size_km: [4.8, 3.4] }
+  - t: "1389-06-15T08:15"
+    title: "Arrows, then horses"
+    body:
+      - "The Ottoman archers shoot. Then the heavy horsemen of Lazar's side ride at the whole line, men and horses in iron."
+    doubt: "Neşri has both sides open with guns. He wrote more than a hundred years later, when armies had them, and he may have put in what he knew from his own time."
+    view: { center: [21.1020, 42.7149], size_km: [5.2, 3.6] }
+  - t: "1389-06-15T09:05"
+    title: "The left wing breaks"
+    body:
+      - "On the plain to the west the men of Anatolia give way. Lazar's side is winning. Here friend and enemy tell the same story: the Serbian monk Konstantin the Philosopher and the Ottoman chronicler Neşri both write that the Christians had the better of it at first."
+    view: { center: [21.0930, 42.7080], size_km: [4.6, 3.2] }
+  - t: "1389-06-15T09:50"
+    title: "The death of a sultan"
+    body:
+      - "Murad is killed. He is the only Ottoman sultan who ever died in a battle. The oldest description comes from a city far away. Florence writes to the king of Bosnia in October and praises 'the twelve loyal lords who, having opened their way with the sword and having penetrated the enemy lines and the circle of chained camels, heroically reached the tent of Amurat himself'. One of them stabbed him 'in the throat and belly'."
+      - "The Ottoman chronicles tell it differently. The battle is won, and the sultan is almost alone on the field. A wounded Christian gets up from among the dead, or comes to kiss his hand, and draws a dagger."
+    doubt: "The map shows the version from Florence, because it is the oldest. An Italian who wrote in 1416 has Lazar himself kill the sultan. An early Serbian chronicle does not speak of a murder at all."
+    view: { center: [21.1050, 42.7090], size_km: [3.2, 2.2] }
+  - t: "1389-06-15T10:30"
+    title: "A man without a name"
+    body:
+      - "Who did it? The letter from Florence does not say, nor whose man he was. Konstantin the Philosopher, some forty years later, tells of a nobleman slandered before his lord, who rode to the sultan as if to change sides. He gives no name either."
+      - "The full name Miloš Kobila is first written down about 1497. Later it becomes Obilić. Albanians sing of him as Millosh Kopiliq, from a village west of here. The man may have been a Serb, an Albanian or a Hungarian, or there may have been no such man."
+    view: { center: [21.1050, 42.7073], size_km: [2.6, 1.8] }
+  - t: "1389-06-15T11:30"
+    title: "Bayezid turns the battle"
+    body:
+      - "Bayezid now commands. From the right he rides into the middle of Lazar's army. 'The son of the Czar became strong and won that very battle, as God allowed', Konstantin writes of the sultan's son. The Ottoman chronicles say the same in other words."
+    doubt: "When Bayezid heard of his father's death, and how long the fight went on, no source says. The hours on the clock are guesses."
+    view: { center: [21.1100, 42.7130], size_km: [4.4, 3.0] }
+  - t: "1389-06-15T12:45"
+    title: "Lazar is taken"
+    body:
+      - "Prince Lazar is caught alive. He is put to death the same day, and with him the companions who were taken. In Konstantin's account they beg to die first, so as not to see his end."
+    doubt: "Of Lazar's death the oldest sources tell almost nothing. Ćirković thinks that he was probably killed after the battle, out of revenge for the sultan."
+    view: { center: [21.1040, 42.7134], size_km: [3.7, 2.6] }
+  - t: "1389-06-15T14:20"
+    title: "Who won?"
+    body:
+      - "Those who are left on Lazar's side leave the field. Both armies have lost a great many men. 'Both sides became exhausted and the battle ended', writes the Serbian patriarch, Danilo, a few years later."
+      - "Another early Serbian chronicler gives up: 'I do not know what to say in truth about this, whether he was betrayed by one of his own or whether God's judgment was fulfilled.' Out of that doubt a legend grew, and it needed a traitor. In 1601 a book named Vuk Branković. In truth he fought on against the Ottomans for three more years."
+    doubt: "A French knight wrote in the 1390s of 20,000 dead on each side. Ćirković warns that such figures are worth little."
+    view: { center: [21.1000, 42.7230], size_km: [7.4, 5.2] }
+  - t: "1389-06-15T18:50"
+    title: "One heir"
+    body:
+      - "In the evening Bayezid sends for his brother Yakub and has him strangled. There is to be no war between brothers over the throne."
+    doubt: "The oldest reports say only that one of Murad's sons died in the battle with him. The strangling is in the later chronicles."
+    view: { center: [21.1060, 42.7010], size_km: [2.2, 1.5] }
+  - t: "1389-06-16T09:00"
+    title: "The victors leave"
+    body:
+      - "Bayezid does not march on into Serbia. He turns back to Edirne at once to make sure of his throne. The sultan's entrails are buried where he died, and his body is taken home to Bursa."
+      - "Prisoners go with the army. Families in Bosnia spend the next years trying to buy theirs free, with merchants of Dubrovnik as go-betweens. Their letters are among the few sure traces of the men who fought here."
+    view: { center: [21.1300, 42.6949], size_km: [6.7, 5.7] }
+  - t: "1389-06-17T09:00"
+    title: "Two victories and a widow"
+    body:
+      - "The field is empty, and the news travels. On 1 August King Tvrtko of Bosnia writes that he has beaten the infidels. He does not mention Lazar. Florence congratulates him. Venice writes to Bayezid that it has heard things that 'cannot be easily believed'."
+      - "What counts is what happens next. The sultan has more soldiers in Asia, and Lazar's land has a widow and children. Milica soon accepts Bayezid as overlord. Her daughter Olivera is given to him, and her son must ride to his wars. But Serbia lives on for seventy years, and some of them are good ones."
+    view: { center: [21.1080, 42.7120], size_km: [8.0, 5.6] }
+  - t: "1389-06-17T12:00"
+    title: "What was made of it"
+    body:
+      - "The church honoured Lazar as a martyr, and singers kept the story alive under Ottoman rule. In the 19th century the songs were printed, and politicians used them for a new Serbian state and its claim to Kosovo. On St Vitus' Day in 1914 a young Bosnian Serb shot the heir to the Austrian throne in Sarajevo. In 1916, in the middle of a world war, Britain kept a Kossovo Day for its Serbian ally."
+      - "In 1989 Slobodan Milošević spoke on this field to about a million people, 600 years after the battle. The Serbs were in battles again, he said, not armed ones, 'although such things cannot be excluded yet'. Wars followed, in which the old story helped to paint Muslims and Albanians as enemies and traitors, although Albanians had died here on Lazar's side. On St Vitus' Day in 2001 he was sent to the court in The Hague."
+    view: { center: [21.1140, 42.6990], size_km: [3.6, 3.0] }
+notes:
+  - "The oldest sources are letters and praises of the dead: Venice in July 1389, King Tvrtko's letter of 1 August, the answer of Florence of 20 October, and the texts that made Lazar a saint. They are used here in the works of Sima Ćirković and Thomas Emmert, who quote them. Next come Konstantin the Philosopher in the 1430s and the Ottoman chronicles, of which Neşri's, from the early 16th century, is the fullest."
+  - "Places, fronts and ways of the troops are estimates. They follow the usual modern order of battle, turned so that Murad stands where his tomb is. All hours are guesses."
+  - "The circle of twelve lords is drawn as the letter from Florence has it. The number of prisoners only sets how many figures are drawn."
+  - "Dates are in the Julian calendar. World at War gives the same day."
+sources:
+  - { title: "S. Ćirković, The Kosovo Field, June 15, 1389", url: "https://kosovo.net/kosbitka2.html" }
+  - { title: "T. A. Emmert, The Battle of Kosovo: Early Reports of Victory and Defeat, on De Re Militari", url: "https://deremilitari.org/2014/03/the-battle-of-kosovo-early-reports-of-victory-and-defeat/" }
+  - { title: "Wikipedia, Battle of Kosovo", url: "https://en.wikipedia.org/wiki/Battle_of_Kosovo" }
+  - { title: "Wikipedia, Miloš Obilić", url: "https://en.wikipedia.org/wiki/Miloš_Obilić" }
+  - { title: "Wikipedia, Kosovo Myth", url: "https://en.wikipedia.org/wiki/Kosovo_Myth" }
+  - { title: "Wikipedia, Murad I", url: "https://en.wikipedia.org/wiki/Murad_I" }
+  - { title: "Wikipedia, Gazimestan speech", url: "https://en.wikipedia.org/wiki/Gazimestan_speech" }

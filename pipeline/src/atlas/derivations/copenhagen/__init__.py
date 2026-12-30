@@ -42,12 +42,14 @@ METHOD = (
     "floors, its use and its part of the town. Houses before today's stand along today's streets from the year that the town reached a place, "
     "which is drawn by hand for several dates with an edge made ragged by chance, with workshops, gardens and trees in the yards. They are "
     "half-timbered until brick was usual or required in each part of the town, then of brick with gables until about 1730, then plastered. "
-    "The fires of 1728 and 1795 and the bombardment of 1807 end some of them. The villages around the town are laid out by rule. "
+    "The fires of 1728 and 1795 and the bombardment of 1807 end some of them, that of 1728 in the area on Joachim "
+    "Hassing's map of that year. The villages around the town are laid out by rule. "
     "Today's water is OpenStreetMap's. The land won from the harbour, the moats, canals and lakes dug, and the waters filled in are drawn by hand "
     "with their years from published histories."
 )
 UNCERTAINTY = (
-    "A house that is gone is evidence of a built-up place, not of that house: its size, look and years are estimates, and so are the areas of the fires. "
+    "A house that is gone is evidence of a built-up place, not of that house: its size, look and years are estimates, and so are the areas of the fire "
+    "of 1795 and of the bombardment of 1807. "
     "Many of today's houses have no year in the map, so theirs come from rules and satellites and can be wrong by decades. "
     "Streets that are gone are missing, and the workshops and gardens behind the houses are made up. "
     "The villages before the city are placed where their churches and names put them, and their sizes are estimates. "

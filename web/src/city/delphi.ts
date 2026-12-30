@@ -139,7 +139,7 @@ export function treasury(out: Solids, { width, depth, height, order, step = 0.6,
  * A round building with columns around a round room `room` across, under a roof that comes to a point at `height`. `standing` columns with their
  * beam are what is left in a ruin, or were put up again.
  */
-export function peripteros(out: Solids, { diameter, height, columns, room, step = 0.9, stone: from, standing = 0 }: Of<'peripteros'>, look: Look): void {
+export function peripteros(out: Solids, { diameter, height, columns, room, step = 0.9, stone: from, standing = 0, ionic }: Of<'peripteros'>, look: Look): void {
   const stone = from === 'poros' ? POROS : MARBLE;
   const r = diameter / 2;
   const line = r - 0.6;
@@ -154,7 +154,7 @@ export function peripteros(out: Solids, { diameter, height, columns, room, step 
   const count = down ? (look === 'ruin' ? standing : 0) : columns;
   for (let i = 0; i < count; i++) {
     const a = ((i / columns) * 360 * Math.PI) / 180;
-    pillar(out, line * Math.cos(a), line * Math.sin(a), step, high, high / 13, stone, 'doric', 9);
+    pillar(out, line * Math.cos(a), line * Math.sin(a), step, high, high / (ionic ? 17 : 13), stone, ionic ? 'ionic' : 'doric', 9);
   }
   if (down) {
     if (room) ragged(out, circle(0, 0, room / 2, 16), step, step + (standing ? 1.6 : 0.6), stone, 0.6, Math.round(diameter * 17));

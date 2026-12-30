@@ -2,9 +2,10 @@ id: croatian-bulgarian-war
 name: Croatian–Bulgarian war
 start: "926"
 end: "927"
-tier: C
+tier: B
 summary: A short war between Simeon I of Bulgaria and King Tomislav of Croatia. After annexing Serbia in 924, Simeon regarded Croatia, which sheltered Serbian exiles and was allied to Byzantium, as a threat to his rear, and in 926 he sent an army under Alogobotur against it. The Croats destroyed it in the mountains of eastern Bosnia, in what is called the battle of the Bosnian Highlands. Papal envoys led by Bishop Madalbert arranged a peace after Simeon’s death in 927, with no change of borders.
 countries: [hr, ba, bg]
+commanders: [simeon-i]
 sides:
   - id: cro
     name: Croatia
@@ -28,3 +29,44 @@ sources:
     url: https://en.wikipedia.org/wiki/Tomislav,_King_of_Croatia
   - title: Simeon I of Bulgaria (Wikipedia)
     url: https://en.wikipedia.org/wiki/Simeon_I_of_Bulgaria
+  - title: "Steven Runciman, A History of the First Bulgarian Empire, book III (1930)"
+    url: http://www.promacedonia.org/en/sr/sr_3_1.htm
+steps:
+  - title: The battle in the Bosnian highlands
+    date: 926–927
+    when: "926"
+    borders: "927"
+    countries: [hr, ba, bg, rs]
+    body:
+      - "After Serbia had been emptied, Bulgaria and Croatia were neighbours. Croatia, under King Tomislav, had taken in Prince Zaharija and other Serbs who had fled. Why Simeon attacked is not known. Many historians think that he feared an enemy at his back, allied to Byzantium. Runciman finds no trace of such an alliance and puts it down to Simeon’s pride. In 926 he sent an army over the mountains under Alogobotur, whose name may be a title. He stayed at home himself, as the older chronicles have it; only the later Theophanes Continuatus has him lead the army and barely escape."
+      - "The Croats caught the Bulgarians in the mountains and killed nearly all of them. No source says where, how, or how many they were. Bishop Madalbert, the pope’s envoy, was on his way home from Simeon’s court. He helped to make a peace that left the border where it was. Simeon died the next spring."
+    facts:
+      - [Bulgarian commander, Alogobotur]
+      - [Battle, "926, Croatian victory; the site is unknown"]
+      - [Peace, "By the mediation of Madalbert, the pope’s envoy, 926 or 927"]
+    markers:
+      - kind: battle
+        side: cro
+        name: Battle of the Bosnian Highlands
+        date: "926"
+        text: Tomislav’s Croats destroyed the Bulgarian army somewhere in the mountains of eastern Bosnia, perhaps between the Bosna and the Drina.
+        lonlat: [18.4, 44.15]
+      - kind: treaty
+        name: Split
+        date: "927"
+        text: Madalbert held a church council here on his way back to Rome.
+        lonlat: [16.44, 43.508]
+    arrows:
+      - side: bg
+        label: Alogobotur
+        via: [[21.3, 43.4], [20.3, 43.6], [19.3, 43.95], [18.55, 44.13]]
+outcome:
+  title: Croatia unharmed
+  body:
+    - "Croatia won. The whole Bulgarian army was lost with its commander, but Simeon had sent only part of his forces, and the Croats did not follow it into Bulgaria. No land changed hands."
+    - "For Croats the battle belongs to the story of Tomislav, their first king, of whom very little is known. A Byzantine source gives him 100,000 foot soldiers and 60,000 horsemen, which nobody believes. In Bulgaria it is remembered as the one great defeat of Simeon’s later years. He died in May 927, and his son Peter made peace with Byzantium."
+  facts:
+    - [Result, "Croatian victory; the border stayed as it was"]
+    - [Bulgarian losses, "Nearly the whole army sent, with its commander; no number is known"]
+    - [Croatian losses, "Not recorded"]
+    - [Treaty, "Peace arranged by the papal envoy Madalbert, 926 or 927"]
