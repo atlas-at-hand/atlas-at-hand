@@ -3,8 +3,8 @@
 # [longitude, latitude].
 id: rhine-delta
 name: Delta of the Rhine and Meuse
-# The Dutch extract's coastline begins at 7.225 E and ends at 3.226 E. The box must cut it, or land and sea are one.
-box: [3.23, 51.15, 7.22, 53.65]
+# The Dutch extract's coastline begins at 7.225 E, and the box must cut it, or land and sea are one. In the west Belgium's goes on.
+box: [2.9, 51.15, 7.22, 53.65]
 sea: [west, north]
 
 note: >-
@@ -30,7 +30,7 @@ uncertainty: >-
   known only to a century or two, and its course in the ice age is a sketch.
 
 attribution: "Delta of the Rhine and Meuse by Atlas at hand (CC BY-SA 4.0), after Vos and others 2020, RCE, TNO and Deltares (CC BY 4.0), changed, with © OpenStreetMap contributors (ODbL)"
-openstreetmap: [openstreetmap-netherlands-2026]
+openstreetmap: [openstreetmap-netherlands-2026, openstreetmap-belgium-2026]
 cut_rivers: true
 
 sources:
@@ -53,9 +53,9 @@ sources:
   - {title: "North Sea flood of 1953 (Wikipedia)", url: "https://en.wikipedia.org/wiki/North_Sea_flood_of_1953"}
   - {title: "Delta Works (Wikipedia)", url: "https://en.wikipedia.org/wiki/Delta_Works"}
 
-# The ground of the maps, a little inside the Dutch border at the Scheldt and the Ems, where they have no water beyond it.
-known: [[3.2, 51.40], [3.36, 51.37], [3.42, 51.24], [3.80, 51.20], [4.00, 51.23], [4.20, 51.33], [4.26, 51.34], [4.45, 51.34], [4.75, 51.38], [5.10, 51.28], [5.50, 51.15], [6.00, 51.05], [6.35, 51.40], [6.30, 51.70], [6.80, 51.80], [7.00, 52.00], [7.20, 52.30], [7.20, 52.60],
-        [7.35, 53.00], [7.25, 53.17], [7.12, 53.30], [6.95, 53.40], [6.75, 53.47], [6.65, 53.70], [3.2, 53.70]]
+# The ground of the maps, a little inside the Dutch border at the Scheldt and the Ems, where they have no water beyond it, and the sea off Belgium.
+known: [[2.9, 51.236], [3.0, 51.275], [3.1, 51.31], [3.2, 51.34], [3.28, 51.355], [3.36, 51.37], [3.42, 51.24], [3.80, 51.20], [4.00, 51.23], [4.20, 51.33], [4.26, 51.34], [4.45, 51.34], [4.75, 51.38], [5.10, 51.28], [5.50, 51.15], [6.00, 51.05], [6.35, 51.40], [6.30, 51.70], [6.80, 51.80], [7.00, 52.00], [7.20, 52.30], [7.20, 52.60],
+        [7.35, 53.00], [7.25, 53.17], [7.12, 53.30], [6.95, 53.40], [6.75, 53.47], [6.65, 53.70], [2.9, 53.70]]
 
 # Until this year the sea of the terrain's own reconstruction shows, far out on the shelf.
 reconstruction_until: 7000 BCE
@@ -131,11 +131,11 @@ rivers:
   # A sketch. The valley runs under Rotterdam and on to the southwest. Until the ice age ends the rivers lie in many braided channels.
   - name: Rhine and Meuse of the ice age
     lines:
-      - [[6.13, 51.85], [5.8, 51.88], [5.5, 51.9], [5.1, 51.88], [4.6, 51.9], [4.2, 51.93], [3.8, 51.88], [3.4, 51.75], [3.2, 51.66]]
+      - [[6.13, 51.85], [5.8, 51.88], [5.5, 51.9], [5.1, 51.88], [4.6, 51.9], [4.2, 51.93], [3.8, 51.88], [3.4, 51.75], [3.2, 51.66], [2.9, 51.5]]
     periods: [[20000 BCE, 5501 BCE]]
   - name: Rhine and Meuse of the ice age
     lines:
-      - [[5.8, 51.88], [5.4, 51.83], [5, 51.8], [4.6, 51.82], [4.3, 51.84], [4, 51.8], [3.6, 51.7], [3.3, 51.55]]
+      - [[5.8, 51.88], [5.4, 51.83], [5, 51.8], [4.6, 51.82], [4.3, 51.84], [4, 51.8], [3.6, 51.7], [3.3, 51.55], [2.9, 51.35]]
     periods: [[20000 BCE, 8000 BCE]]
   - name: Meuse
     lines:

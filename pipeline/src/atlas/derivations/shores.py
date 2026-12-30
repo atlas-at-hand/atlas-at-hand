@@ -736,6 +736,8 @@ def on_land(lines: list[np.ndarray], first: int, last: int, lands: Lands, grid: 
 
 # Water this narrow, in metres, does not stop a way on land: people wade it, or take a ferry.
 FERRY = 2_000
+# A road so many metres out from the drawn shore may still lie on land, since the shores are no more exact than that.
+FORD = 400
 
 
 class DryGround:
@@ -772,7 +774,7 @@ class DryGround:
             column = ((points[:, 0] - west) * PARTS).astype(int).clip(0, grid.shape[1] - 1)
             still = np.ones(len(here), bool)
             for (begin, _), land in sorted(lands.items(), key=lambda item: item[0], reverse=True):
-                still &= np.add.reduceat(land[row, column] > 0, starts, dtype=int) * 2 > sizes
+                still &= np.add.reduceat(land[row, column] > -FORD, starts, dtype=int) * 2 > sizes
                 out[here[still]] = begin
         return out
 
