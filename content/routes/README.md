@@ -25,7 +25,7 @@ routes:
         stops: [chang-an, [103.8, 36.06], dunhuang]       # ids of places, or points the way passes
 ```
 
-A leg by `river` may take `arm: Canopic arm` in place of `stops`. It then follows that river of `content/shores/`, for deltas whose arms moved.
+A leg by `river` may take `arm: Canopic arm` in place of `stops`. It then follows that river of `content/shores/`, for deltas whose arms moved. A leg by `sea` with `straight: true` runs in straight lines from stop to stop, for bays of `content/shores/` that are land today.
 
 ## Rules
 

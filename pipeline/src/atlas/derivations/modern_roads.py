@@ -46,7 +46,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.derivations import old_ways, shores
-from atlas.derivations.road_files import BOX, FAR, NEAR, STILL, lengths, packed, write_json
+from atlas.derivations.road_files import BOX, FAR, FAR_SHORTEST_KM, NEAR, STILL, lengths, packed, whole_lengths, write_json
 from atlas.derivations.road_network import MEET, ends, grown, routes
 from atlas.derivations.road_use import FINE, WAYS, Line, Points, along, followed, joined, sphere
 from atlas.fetch import SourceLock, load_lock, raw_path
@@ -101,15 +101,6 @@ class Stretches:
     @property
     def middles(self) -> np.ndarray:
         return np.array([line[len(line) // 2] for line in self.lines])
-
-
-def whole_lengths(lines: Sequence[np.ndarray]) -> np.ndarray:
-    """The kilometres of each line, all at once."""
-    size = np.array([len(line) for line in lines])
-    far = lengths(np.concatenate(lines))
-    last = np.cumsum(size) - 1
-    # The steps from one line to the next count for neither.
-    return far[last] - far[last - size + 1]
 
 
 def spots(points: np.ndarray) -> np.ndarray:
@@ -476,8 +467,6 @@ def known_roads(data_dir: Path) -> dict[bool, tuple[list[Line], np.ndarray]]:
 LOOKS = {HIGHWAY: 0, PRIMARY: 2, SECONDARY: 1}
 # Shorter ends of roads are ramps and links that nobody would see.
 SHORTEST_KM = 0.3
-# Ends shorter than this are about a pixel where the far file still shows, and they are 40% of it.
-FAR_SHORTEST_KM = 1.0
 # Where a stretch has its year from.
 ESTIMATED, REPLACED, KNOWN, LINK = 0, 1, 2, 3
 
@@ -608,7 +597,7 @@ METHOD = (
     "Everywhere else the year is an estimate between the first and the last years in which the region built its roads "
     "(content/roads/built.yaml). The shortest ways between towns open first, those of the largest towns before others, and "
     "the other roads follow once a road leads to them, where land was settled densely (HYDE 3.3) before the rest. No "
-    "estimate is older than the farms and towns around the road. Where only a motorway joins two towns, the atlas takes it "
+    "estimate is older than the farms and towns around the road, or than its ground where people drained a lake or the sea. Where only a motorway joins two towns, the atlas takes it "
     "that an older road ran there, which shows as a main road until the motorways near by were built. Known dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
     "GRIP4 was made are missing. Where a piece of the network ends at most 3 km short of the next road, a straight line joins them, which is an estimate."
 )
@@ -793,12 +782,20 @@ def off(files: list[Path]) -> str:
     return "; ".join(out)
 
 
+def on_dry_ground(found: Dated, dry: shores.DryGround) -> Dated:
+    """The roads with none on the bed of a lake or a sea that people had not yet drained. A road with a known date keeps it."""
+    year = np.where(found.how == KNOWN, found.year, np.maximum(found.year, dry.since(found.lines)))
+    kept = np.flatnonzero(year <= found.last)
+    return Dated([found.lines[i] for i in kept], found.kind[kept], found.between[kept], year[kept], found.how[kept], found.last[kept])
+
+
 def roads(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[VectorSet]:
     root = data_dir / "web" / release
     files = [_kept(data_dir, file.name) for file in lock.files]
     boxes: dict[tuple[int, int], list[Row]] = {}
+    dry = shores.DryGround(data_dir)
     for path in files:
-        for box, inside in rows(load(path)).items():
+        for box, inside in rows(on_dry_ground(load(path), dry)).items():
             boxes.setdefault(box, []).extend(inside)
     count, first_year, _ = write(boxes, root / record.id)
     product = VectorSet(
@@ -807,7 +804,7 @@ def roads(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) 
         citation=str(record.citation), publishable=not publication_blockers(record), first_year=first_year, last_year=None,
         legend=(LegendEntry(label="Road of modern times", colour=ROAD_COLOUR),), index=f"{record.id}/index.json",
     )
-    ways, first, last = write_old(files, root / OLD_ID, shores.DryGround(data_dir))
+    ways, first, last = write_old(files, root / OLD_ID, dry)
     old = VectorSet(
         id=OLD_ID, layer="roads", title="Old ways, estimated", source_id=record.id, evidence_class="derived_estimate",
         method=OLD_METHOD, uncertainty=Uncertainty(state="qualitative", text=OLD_UNCERTAINTY), attribution=OLD_ATTRIBUTION,

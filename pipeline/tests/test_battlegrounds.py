@@ -60,6 +60,11 @@ def test_a_shore_can_be_moved():
     assert sea(minus=[square(10.05, 50.001 if south else 50.03)]).area == pytest.approx(plain.area - 0.00005)
 
 
+def test_an_area_is_an_area_even_where_an_outline_doubles_back():
+    houses = Shape(kind="building", basis="A plan", polygon=[(20.1, 40.1), (20.2, 40.1), (20.2, 40.2), (20.1, 40.2)], plus=[[(20.4, 40.4), (20.5, 40.4), (20.5, 40.5), (20.5, 40.4)]])
+    assert "polygons" in battlegrounds._coordinates(battlegrounds.placed(houses, (20, 40, 21, 41), []), 0)
+
+
 def test_contours_go_round_a_hill():
     x, y = np.meshgrid(np.linspace(-1, 1, 81), np.linspace(-1, 1, 81))
     lines = battlegrounds.contours(100 * (1 - np.hypot(x, y)), (0.0, 0.0, 1.0, 1.0), [50.0, 20.0, 500.0])

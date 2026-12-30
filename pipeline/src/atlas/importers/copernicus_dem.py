@@ -155,6 +155,17 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N32_00_E035",  # Hattin and Ain Jalut
          "N29_00_E113", "N29_00_E114", "N30_00_E113", "N30_00_E114",  # Red Cliffs
          "N34_00_E126",  # Myeongnyang
+         "N49_00_E001",  # Rouen
+         "N50_00_E003",  # Bouvines
+         "N50_00_E001",  # Crécy
+         "N53_00_E020",  # Grunwald
+         "N47_00_E004",  # Alesia
+         "N39_00_E022",  # Pharsalus
+         "N39_00_E020",  # Actium, north of the strait
+         "N43_00_E018",  # Sarajevo
+         "N29_00_E076", "N29_00_E077",  # Panipat
+         "N34_00_E137",  # Nagashino
+         "N23_00_E088",  # Plassey
          "N48_00_E010",  # Blenheim
          "N51_00_E016",  # Leuthen
          "N42_00_W074", "N43_00_W074")  # Saratoga
