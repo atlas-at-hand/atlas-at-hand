@@ -71,7 +71,7 @@ sources:
 - **Say who is `indoors: true`,** on the point from which they are inside a house. The map then draws no figures on its roof, and writes "(indoors)" behind the name. It ends when they move, or with the next point.
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
-- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. List them before the people, so that a click finds the people first.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets

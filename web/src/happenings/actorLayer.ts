@@ -8,6 +8,7 @@ import { INKS } from '../wars/looks';
 import { drawFire, drawFloats } from './fireAndFloats';
 import { goesFar, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
+import { drawWave } from './wave';
 
 type Spot = { x: number; y: number };
 
@@ -33,7 +34,7 @@ interface PlacedPerson {
 }
 
 /** The least size of a block in pixels, across and along. */
-const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], fire: [12, 12], floats: [20, 4] } as const;
+const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], fire: [12, 12], floats: [20, 4], wave: [24, 6] } as const;
 const FIGURES = { most: 70, metres: 1.75, least: 9 };
 /** A person's own figure is a little larger, to stand out in a crowd. */
 const PERSON = 1.4;
@@ -162,7 +163,7 @@ export class ActorLayer {
     // A battle has too many units for their whole ways.
     // Close up between houses, a way through the whole country would hide the one just walked.
     const near = happening.streets === true && metresPerPixel(view) < NEAR;
-    const far = new Set(near ? [] : happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter(({ track }) => goesFar(track)) : []);
+    const far = new Set(near ? [] : happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter((unit) => !lies(unit) && goesFar(unit.track)) : []);
     for (const block of this.blocks) if (!far.has(block.unit) && !lies(block.unit)) this.trail(block, spotOf);
     this.voyage(far, spotOf, metresPerPixel(view));
     // What lies on the ground first, and then those further back.
@@ -307,6 +308,7 @@ export class ActorLayer {
     const [paper, dark] = this.dark ? ['#0f151c', '#e6eaee'] : ['#fdfdfb', '#1c232b'];
     if (unit.looks === 'fire') drawFire(context, block, state !== 'destroyed', perPixel);
     if (unit.looks === 'floats') drawFloats(context, block, state !== 'destroyed', perPixel, ink, paper);
+    if (unit.looks === 'wave') drawWave(context, block, state === 'formed' || state === 'moving' ? 1 : 0.45);
     if (lies(unit)) {
       if (unit.id === this.chosen) this.ring(spot, Math.hypot(right.x, right.y) * half[0] + 7);
       return;

@@ -1,0 +1,522 @@
+id: krakatoa-1883
+name: The eruption of Krakatoa
+kind: event
+checked: true
+summary: >-
+  In August 1883 the volcano on Krakatoa, an island between Java and Sumatra, blows itself apart. Waves as high as thirty metres run over the coasts of the strait.
+  They take 165 villages and more than 36,000 people, most of them farmers, fishers and labourers. Most who saw it never wrote it down. This story
+  follows a mail steamer, a few towns, and what is known of the villagers.
+start: 1883-08-26T11:45
+end: 1883-09-01T18:00
+view: {center: [105.5800, -6.0000], size_km: [118, 100]}
+sides:
+  - {id: volcano, name: The volcano, ink: red}
+  - {id: sea, name: The sea, ink: blue}
+  - {id: coast, name: People of the coasts, ink: orange}
+  - {id: ships, name: Ships, ink: green}
+  - {id: officials, name: Officials and engineers, ink: purple}
+
+places:
+  - {name: Oemboel Balaq, at: [105.6050, -5.7950], text: "A hamlet on the slope of the mountain Radja Bassa. Its exact place is an estimate."}
+  - {name: Lighthouse of Java’s Fourth Point, at: [105.8840, -6.0710], text: "The lighthouse beside Anjer. Only the foot of it is left after the great wave."}
+  - {name: Tandjong Karang, at: [105.2620, -5.4200], text: "A village on higher ground behind Telok Betong."}
+
+units:
+  - id: crater
+    side: volcano
+    name: The craters
+    type: fire
+    track:
+      - {t: 1883-08-26T12:00, at: [105.4275, -6.1072], frontage_m: 1500, depth_m: 2600, facing: 340, note: "The volcano woke on 20 May, after two centuries of rest. By 11 August three great craters and at least eleven smaller ones were steaming, and the forest was dead."}
+      - {t: 1883-08-26T13:00, at: [105.4275, -6.1072], frontage_m: 1900, depth_m: 3200, facing: 340, note: "The explosions follow each other faster and faster. A black cloud climbs to some 27 km."}
+      - {t: 1883-08-27T05:30, at: [105.4275, -6.1072], frontage_m: 3400, depth_m: 5400, facing: 340, told: ["5.30, by Krakatau time (Verbeek)", "05:30"], note: "The first of four huge explosions."}
+      - {t: 1883-08-27T06:44, at: [105.4275, -6.1072], frontage_m: 3600, depth_m: 5800, facing: 340, told: ["6.44, by Krakatau time (Verbeek)", "06:44"], note: "The second huge explosion."}
+      - {t: 1883-08-27T10:02, at: [105.4275, -6.1072], frontage_m: 5000, depth_m: 7000, facing: 340, told: ["10.02, by Krakatau time (Verbeek)", "10:02"], note: "The greatest explosion of all. Two thirds of the island are gone."}
+      - {t: 1883-08-27T10:52, at: [105.4275, -6.1072], frontage_m: 3000, depth_m: 4000, facing: 340, told: ["10.52, by Krakatau time (Verbeek)", "10:52"], note: "The last of the four."}
+      - {t: 1883-08-27T23:00, at: [105.4275, -6.1072], frontage_m: 2000, depth_m: 2500, facing: 340, state: gone, note: "The noise dies away in the night."}
+  - id: early-java
+    side: sea
+    name: A wave in the evening
+    type: wave
+    track:
+      - {t: 1883-08-26T17:20, at: [105.5200, -6.1600], frontage_m: 14000, depth_m: 2500, state: moving}
+      - {t: 1883-08-26T18:00, at: [105.8000, -6.2400], frontage_m: 16000, depth_m: 1500, state: gone}
+  - id: early-sumatra
+    side: sea
+    name: A wave in the evening
+    type: wave
+    track:
+      - {t: 1883-08-26T17:05, at: [105.4300, -6.0200], frontage_m: 9000, depth_m: 2000, state: moving}
+      - {t: 1883-08-26T18:00, at: [105.2700, -5.4750], frontage_m: 8000, depth_m: 1200, state: gone}
+  - id: morning-java
+    side: sea
+    name: The morning wave
+    type: wave
+    track:
+      - {t: 1883-08-27T05:58, at: [105.5000, -6.1100], frontage_m: 16000, depth_m: 3500, state: moving}
+      - {t: 1883-08-27T06:30, at: [105.8650, -6.0600], frontage_m: 14000, depth_m: 1500, state: gone, told: ["At half past six (Van Sandick)", "06:30"], note: "It breaks over Anjer. A pilot puts it a few minutes after six."}
+  - id: morning-sumatra
+    side: sea
+    name: The morning wave
+    type: wave
+    track:
+      - {t: 1883-08-27T05:40, at: [105.4300, -6.0200], frontage_m: 12000, depth_m: 2500, state: moving}
+      - {t: 1883-08-27T06:20, at: [105.3800, -5.7700], frontage_m: 12000, depth_m: 2000, state: moving}
+      - {t: 1883-08-27T06:35, at: [105.2700, -5.4750], frontage_m: 9000, depth_m: 1200, state: gone, told: ["about 6.30 (reports collected by Verbeek)", "06:25", "06:40"], note: "It breaks over Telok Betong, and three more follow."}
+  - id: great-anjer
+    side: sea
+    name: The great wave
+    type: wave
+    track:
+      - {t: 1883-08-27T10:03, at: [105.5000, -6.1100], frontage_m: 16000, depth_m: 4000, state: moving}
+      - {t: 1883-08-27T10:33, at: [105.8650, -6.0600], frontage_m: 22000, depth_m: 1800, state: gone, note: "By Verbeek’s reckoning it reaches Anjer now. Here it runs up the hills to 36 metres."}
+  - id: great-tjaringin
+    side: sea
+    name: The great wave
+    short: Great wave
+    type: wave
+    track:
+      - {t: 1883-08-27T10:03, at: [105.4900, -6.1600], frontage_m: 14000, depth_m: 4000, state: moving}
+      - {t: 1883-08-27T10:29, at: [105.7900, -6.3500], frontage_m: 24000, depth_m: 2000, state: gone, note: "It reaches Tjaringin by Verbeek’s reckoning. A kilometre and a half inland it is still 15 metres high."}
+  - id: great-ketimbang
+    side: sea
+    name: The great wave
+    short: Great wave
+    type: wave
+    track:
+      - {t: 1883-08-27T10:03, at: [105.4700, -6.0400], frontage_m: 12000, depth_m: 3500, state: moving}
+      - {t: 1883-08-27T10:27, at: [105.5550, -5.8150], frontage_m: 18000, depth_m: 1800, state: gone, note: "It takes the villages below Radja Bassa. On this coast it reaches about 24 metres."}
+  - id: great-telok
+    side: sea
+    name: The great wave
+    short: Great wave
+    type: wave
+    track:
+      - {t: 1883-08-27T10:05, at: [105.4300, -6.0200], frontage_m: 12000, depth_m: 3000, state: moving}
+      - {t: 1883-08-27T10:32, at: [105.3800, -5.7700], frontage_m: 16000, depth_m: 2500, state: moving}
+      - {t: 1883-08-27T10:51, at: [105.2700, -5.4750], frontage_m: 10000, depth_m: 1500, state: gone, note: "It stops 30 metres from the house where the people of Telok Betong shelter. In the dark nobody sees it."}
+  - id: great-west
+    side: sea
+    name: The great wave
+    short: Great wave
+    type: wave
+    track:
+      - {t: 1883-08-27T10:03, at: [105.3800, -6.2100], frontage_m: 14000, depth_m: 4000, state: moving}
+      - {t: 1883-08-27T10:34, at: [105.2700, -6.5000], frontage_m: 20000, depth_m: 2500, state: gone}
+  - id: loudon
+    side: ships
+    name: Steamer Gouverneur-Generaal Loudon
+    short: Loudon
+    type: ship
+    commander: lindeman
+    track:
+      - {t: 1883-08-26T11:45, at: [106.1400, -5.8600], note: "A mail steamer from Batavia to the west coast of Sumatra. On board are soldiers, a few passengers and 300 convicts who are sent to forced labour in Padang."}
+      - {t: 1883-08-26T12:20, at: [106.0300, -5.8550]}
+      - {t: 1883-08-26T14:00, at: [105.8730, -6.0630], told: ["2 p.m. (the Royal Society’s report)", "14:00"], note: "She anchors off Anjer. About a hundred men of Bantam come aboard, some with wives and children. They have been hired to build a lighthouse."}
+      - {t: 1883-08-26T14:45, at: [105.8730, -6.0630], told: ["2.45 p.m. (the Royal Society’s report)", "14:45"], note: "She sails for Telok Betong."}
+      - {t: 1883-08-26T16:45, at: [105.5750, -5.8650], note: "She keeps far from Krakatoa. Passengers watch a tall black column with a cloud on top. Ash falls on deck."}
+      - {t: 1883-08-26T17:40, at: [105.5100, -5.7400]}
+      - {t: 1883-08-26T19:30, at: [105.2680, -5.4780], told: ["7.30 p.m. (the Royal Society’s report)", "19:00", "19:30"], note: "She reaches Telok Betong. No boat comes out. The ship’s own boat goes in and cannot land."}
+      - {t: 1883-08-27T00:00, at: [105.2680, -5.4780], note: "She steams a little way out into the bay and anchors again."}
+      - {t: 1883-08-27T00:20, at: [105.2830, -5.4950]}
+      - {t: 1883-08-27T06:22, at: [105.2830, -5.4950], facing: 165}
+      - {t: 1883-08-27T06:32, at: [105.2880, -5.5080], facing: 165, note: "Captain Lindeman steams straight at the wave. She dives and comes up again. From the deck they see the town go."}
+      - {t: 1883-08-27T07:30, at: [105.2880, -5.5080], facing: 165, told: ["At 7.30 a.m. (the Royal Society’s report)", "07:30"], note: "She leaves to report the disaster in Anjer. Nobody on board knows that it has gone as well."}
+      - {t: 1883-08-27T10:00, at: [105.3000, -5.5800], told: ["at 10 o’clock (the Royal Society’s report)", "10:00"], note: "It is too dark to go on. She anchors near the island of Tegal and keeps her engine running."}
+      - {t: 1883-08-27T14:00, at: [105.3000, -5.5800], note: "Mud, ash and stones rain on the deck, where the convicts and labourers sit without shelter. They chant together that there is no god but God, and that Muhammad is his prophet."}
+      - {t: 1883-08-28T06:00, at: [105.3000, -5.5800], note: "It is light again. Floating pumice closes the way out of the bay."}
+      - {t: 1883-08-28T07:00, at: [105.3200, -5.6800]}
+      - {t: 1883-08-28T08:15, at: [105.2150, -5.8000], note: "A field of floating pumice two metres thick closes the strait of Lagoendi. She steams straight through it."}
+      - {t: 1883-08-28T08:50, at: [105.2500, -5.9000]}
+      - {t: 1883-08-28T10:15, at: [105.2700, -6.1000]}
+      - {t: 1883-08-28T11:00, at: [105.3600, -6.2100], note: "She goes round Krakatoa. Most of the island is not there any more."}
+      - {t: 1883-08-28T12:00, at: [105.5000, -6.1700]}
+      - {t: 1883-08-28T14:30, at: [105.8730, -6.0630], note: "She anchors where she lay two days ago. Now the labourers see that their homes are gone."}
+      - {t: 1883-08-28T17:00, at: [105.8730, -6.0630]}
+      - {t: 1883-08-28T18:30, at: [105.9900, -5.8600], state: gone}
+    later: "She took the governor’s men on to Bantam and then went on to Padang with her soldiers and convicts."
+  - id: bal
+    side: ships
+    name: Sailing ship Charles Bal
+    short: Charles Bal
+    type: ship
+    commander: watson
+    track:
+      - {t: 1883-08-26T12:00, at: [105.0200, -6.4200], told: ["at noon (the Royal Society’s report)", "12:00"], note: "A British ship on her way to Hong Kong. She sails towards Krakatoa."}
+      - {t: 1883-08-26T16:15, at: [105.4200, -6.3200], told: ["at 4.15 p.m. (the Royal Society’s report)", "16:15"], note: "About 10 miles south of the volcano. Warm pumice begins to rain on her."}
+      - {t: 1883-08-26T19:00, at: [105.5000, -6.2700]}
+      - {t: 1883-08-26T21:00, at: [105.5250, -6.1700], note: "It is too dark to sail on. She beats to and fro all night within a dozen miles of the island. Small blue lights sit on her masts."}
+      - {t: 1883-08-26T23:00, at: [105.5450, -6.2700]}
+      - {t: 1883-08-27T01:00, at: [105.5850, -6.1300]}
+      - {t: 1883-08-27T03:00, at: [105.6000, -6.2400]}
+      - {t: 1883-08-27T06:00, at: [105.6650, -6.1900], told: ["At 6 a.m. (the Royal Society’s report)", "06:00"], note: "She sights Java and sails on past Anjer to the north-east."}
+      - {t: 1883-08-27T09:30, at: [105.8600, -6.0450]}
+      - {t: 1883-08-27T13:00, at: [106.0500, -5.8300], state: gone}
+  - id: marie
+    side: ships
+    name: Salt ship Marie
+    short: Marie
+    type: ship
+    commander: stokhuijzen
+    track:
+      - {t: 1883-08-26T12:00, at: [105.2750, -5.4680], facing: 200, note: "She carries the government’s salt. Her captain is ashore."}
+      - {t: 1883-08-26T22:00, at: [105.2750, -5.4680], facing: 200, note: "Boats tear loose and break against her. Her crew pull ten people out of the water."}
+      - {t: 1883-08-27T06:34, at: [105.2750, -5.4680], facing: 200, state: moving}
+      - {t: 1883-08-27T06:36, at: [105.2830, -5.4490], facing: 100, state: disabled, note: "The wave throws her on her side on the shore. Her mate can walk around her with dry feet. Part of the crew leave her."}
+      - {t: 1883-08-27T10:52, at: [105.2830, -5.4490], facing: 100, state: disabled}
+      - {t: 1883-08-27T10:58, at: [105.2750, -5.4680], facing: 200, state: formed, note: "The great wave sets her afloat again. Eight men and three women are on board."}
+      - {t: 1883-09-01T18:00, at: [105.2750, -5.4680], facing: 200}
+  - id: berouw
+    side: ships
+    name: Government steamer Berouw
+    short: Berouw
+    type: ship
+    track:
+      - {t: 1883-08-26T12:00, at: [105.2630, -5.4590], facing: 200, frontage_m: 12, depth_m: 45, note: "She lies beside the pier of Telok Betong."}
+      - {t: 1883-08-27T06:34, at: [105.2630, -5.4590], facing: 200, frontage_m: 12, depth_m: 45, state: moving}
+      - {t: 1883-08-27T06:37, at: [105.2620, -5.4520], facing: 20, frontage_m: 12, depth_m: 45, state: disabled, note: "The wave carries her over the pier into the Chinese quarter."}
+      - {t: 1883-08-27T10:51, at: [105.2620, -5.4520], facing: 20, frontage_m: 12, depth_m: 45, state: disabled}
+      - {t: 1883-08-27T10:57, at: [105.2450, -5.4300], facing: 330, frontage_m: 12, depth_m: 45, state: destroyed, note: "The great wave leaves her far up the valley, 3,300 metres from her anchorage."}
+      - {t: 1883-09-01T18:00, at: [105.2450, -5.4300], facing: 330, frontage_m: 12, depth_m: 45, state: destroyed}
+  - id: anjer
+    side: coast
+    name: People of Anjer
+    short: Anjer
+    type: crowd
+    track:
+      - {t: 1883-08-26T12:00, at: [105.8890, -6.0690], frontage_m: 900, depth_m: 500, note: "A port with white houses, bamboo villages and a Chinese quarter, all close to the beach. Explosions are heard from two in the afternoon."}
+      - {t: 1883-08-26T17:30, at: [105.8890, -6.0690], frontage_m: 900, depth_m: 500, note: "The water in the harbour rises and falls by a metre or two. Boats break loose. A schooner tears the telegraph wire."}
+      - {t: 1883-08-26T22:30, at: [105.8890, -6.0690], frontage_m: 900, depth_m: 500, note: "The noise fades and a little ash falls. The town goes to sleep."}
+      - {t: 1883-08-27T06:29, at: [105.8890, -6.0690], frontage_m: 900, depth_m: 500, state: destroyed, note: "The wave takes nearly the whole town. Only the fort, the prison and two houses of Javanese officials still stand."}
+      - {t: 1883-08-27T06:40, at: [105.8890, -6.0690], frontage_m: 900, depth_m: 500, state: gone}
+  - id: anjer-flight
+    side: coast
+    name: Survivors of Anjer
+    type: crowd
+    track:
+      - {t: 1883-08-27T06:36, at: [105.8970, -6.0700], frontage_m: 60, depth_m: 200, state: moving, note: "Those who are still alive flee inland to Kares and Tjilegon."}
+      - {t: 1883-08-27T08:30, at: [105.9210, -6.0620], frontage_m: 100, depth_m: 200, state: formed, note: "Some go back towards the town to save what they can."}
+      - {t: 1883-08-27T10:25, at: [105.9210, -6.0620], frontage_m: 100, depth_m: 200, note: "People come running and shout that the water is coming."}
+      - {t: 1883-08-27T18:00, at: [105.9210, -6.0620], frontage_m: 100, depth_m: 200, note: "They stayed all day where the darkness caught them. Now there is a little light, and they find each other."}
+      - {t: 1883-08-28T06:00, at: [105.9210, -6.0620], frontage_m: 100, depth_m: 200, state: moving}
+      - {t: 1883-08-28T12:00, at: [106.0300, -6.0150], frontage_m: 100, depth_m: 200, state: gone}
+  - id: tjaringin
+    side: coast
+    name: People of Tjaringin
+    short: Tjaringin
+    type: crowd
+    track:
+      - {t: 1883-08-26T12:00, at: [105.8280, -6.3520], frontage_m: 900, depth_m: 500, note: "A town of about two thousand people on a wide plain. The regent, the highest Javanese official, has his whole family here for a feast."}
+      - {t: 1883-08-26T18:30, at: [105.8280, -6.3520], frontage_m: 900, depth_m: 500, told: ["between six and seven in the evening (two reports)", "18:00", "19:00"], note: "A wave takes the fishers’ houses and the great mosque. Lamps set the wreckage on fire three times. People put it out until two in the night."}
+      - {t: 1883-08-27T09:55, at: [105.8280, -6.3520], frontage_m: 900, depth_m: 500}
+      - {t: 1883-08-27T10:28, at: [105.8280, -6.3520], frontage_m: 900, depth_m: 500, state: destroyed, note: "The sea covers the plain. About 1,880 people of the town die."}
+      - {t: 1883-08-27T10:50, at: [105.8280, -6.3520], frontage_m: 900, depth_m: 500, state: gone}
+  - id: tjaringin-hill
+    side: coast
+    name: 150 villagers on the hill
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1883-08-27T10:24, at: [105.8350, -6.3530], frontage_m: 60, depth_m: 60, state: moving, note: "They run for the hill on the road to Menes."}
+      - {t: 1883-08-27T10:31, at: [105.8450, -6.3520], frontage_m: 60, depth_m: 60, state: formed, note: "The water rises to fifteen metres on the slope below them. Then it is dark, and mud falls."}
+      - {t: 1883-08-27T14:00, at: [105.8450, -6.3520], frontage_m: 20, depth_m: 150, state: moving, note: "They feel their way inland in the dark."}
+      - {t: 1883-08-27T20:00, at: [105.9180, -6.3750], frontage_m: 60, depth_m: 60, state: gone}
+  - id: merak
+    side: coast
+    name: Quarry workers of Merak
+    short: Merak
+    type: crowd
+    strength: 169
+    track:
+      - {t: 1883-08-26T12:00, at: [105.9970, -5.9320], frontage_m: 400, depth_m: 200, note: "They break stone for the new harbour of Batavia. Most live here with their wives and children."}
+      - {t: 1883-08-26T19:30, at: [105.9970, -5.9320], frontage_m: 400, depth_m: 200, told: ["at 7 or 7.30 in the evening", "19:00", "19:30"], note: "A wave takes the camp of the Chinese workers. Most of the others stay."}
+      - {t: 1883-08-27T10:33, at: [105.9970, -5.9320], frontage_m: 400, depth_m: 200, state: destroyed, note: "The great wave takes the workshops and every house. Of the 169 workers all but two die, and most of their families."}
+      - {t: 1883-08-27T10:50, at: [105.9970, -5.9320], frontage_m: 400, depth_m: 200, state: gone}
+  - id: sebesi-people
+    side: coast
+    name: Villagers of Sebesi
+    short: Sebesi
+    type: crowd
+    strength: 3000
+    track:
+      - {t: 1883-08-26T12:00, at: [105.5030, -5.9450], frontage_m: 1500, depth_m: 800, note: "The island nearest to Krakatoa where people live. It has four villages. No report tells what they do."}
+      - {t: 1883-08-27T10:15, at: [105.5030, -5.9450], frontage_m: 1500, depth_m: 800, state: destroyed, note: "Nobody on the island lives through this day."}
+      - {t: 1883-08-27T10:50, at: [105.5030, -5.9450], frontage_m: 1500, depth_m: 800, state: gone}
+  - id: telok
+    side: coast
+    name: People of Telok Betong
+    short: Telok Betong
+    type: crowd
+    track:
+      - {t: 1883-08-26T12:00, at: [105.2620, -5.4510], frontage_m: 900, depth_m: 500, note: "The chief town of the Lampong districts. Most houses stand on the beach. The resident, the fort and the prison are on a hill."}
+      - {t: 1883-08-26T18:00, at: [105.2620, -5.4510], frontage_m: 900, depth_m: 500, told: ["At 6 o’clock (reports collected by Verbeek)", "18:00"], note: "A wave floods the pier and breaks houses in the village of Kankoeng. All night there is water in the streets by the sea."}
+      - {t: 1883-08-27T06:05, at: [105.2620, -5.4510], frontage_m: 900, depth_m: 500, state: moving, note: "Many leave for the high ground after six o’clock."}
+      - {t: 1883-08-27T06:45, at: [105.2580, -5.4440], frontage_m: 300, depth_m: 300, state: formed, note: "They crowd around the resident’s house. Some go back down for their things."}
+      - {t: 1883-08-27T10:51, at: [105.2580, -5.4440], frontage_m: 300, depth_m: 300, note: "In complete darkness they hear a storm that breaks trees. The water stops 30 metres away. Nobody sees it."}
+      - {t: 1883-08-28T06:00, at: [105.2580, -5.4440], frontage_m: 300, depth_m: 300, note: "Below them everything is swept away. Not one house or tree stands on the plain."}
+      - {t: 1883-09-01T18:00, at: [105.2580, -5.4440], frontage_m: 300, depth_m: 300}
+  - id: ketimbang
+    side: coast
+    name: Villagers on Radja Bassa
+    short: On Radja Bassa
+    type: crowd
+    track:
+      - {t: 1883-08-26T21:30, at: [105.5850, -5.7900], frontage_m: 60, depth_m: 300, state: moving, note: "People leave the shore as higher waves come in. The Dutch official, his family and his clerk Tokaya go too."}
+      - {t: 1883-08-27T00:30, at: [105.6050, -5.7950], frontage_m: 200, depth_m: 150, state: formed, note: "They shelter in a hamlet on the slope. Ash and small stones fall."}
+      - {t: 1883-08-27T12:00, at: [105.6050, -5.7950], frontage_m: 200, depth_m: 150, told: ["towards noon (Beyerinck)", "11:30", "12:30"], note: "Hot ash falls for about a quarter of an hour and burns everybody. Then cold mud comes, and it feels like relief."}
+      - {t: 1883-08-28T06:00, at: [105.6050, -5.7950], frontage_m: 200, depth_m: 150, note: "Hundreds lie burnt around one small shed. There is no doctor."}
+      - {t: 1883-09-01T18:00, at: [105.6050, -5.7950], frontage_m: 200, depth_m: 150}
+  - id: first-point
+    side: coast
+    name: People at the lighthouse of First Point
+    short: First Point
+    type: crowd
+    strength: 120
+    track:
+      - {t: 1883-08-26T12:00, at: [105.2120, -6.7520], frontage_m: 60, depth_m: 40, note: "Lighthouse keepers, and convicts in iron collars who work for them."}
+      - {t: 1883-08-27T10:36, at: [105.2120, -6.7520], frontage_m: 60, depth_m: 40, note: "Villagers have fled into the tower, and 120 people stand in it. Lightning runs down it and burns four of the convicts, who wear iron collars."}
+      - {t: 1883-08-28T12:00, at: [105.2120, -6.7520], frontage_m: 60, depth_m: 40, state: gone}
+    later: "All of them lived. Three small villages below the tower were gone, and twelve people there had died."
+
+people:
+  - id: lindeman
+    name: T.H. Lindeman
+    role: Captain of the Loudon
+    side: ships
+    track:
+      - {t: 1883-08-26T11:45, with: loudon}
+    events:
+      - {t: 1883-08-28T15:00, kind: action, text: "He goes ashore at Anjer in a boat. The resident of Bantam and an engineer come aboard and tell of the dead."}
+      - {t: 1883-08-28T18:30, kind: leaves}
+    later: "“I really thought that the world was ending,” he told his passenger Van Sandick."
+  - id: watson
+    name: Captain Watson
+    role: Captain of the Charles Bal
+    side: ships
+    track:
+      - {t: 1883-08-26T12:00, with: bal}
+    events:
+      - {t: 1883-08-27T02:00, kind: action, text: "He notes chains of fire between the island and the sky, and balls of white fire that roll down its side."}
+      - {t: 1883-08-27T13:00, kind: leaves}
+  - id: stokhuijzen
+    name: K.P. Stokhuijzen
+    role: First mate of the Marie, in command
+    side: ships
+    track:
+      - {t: 1883-08-26T12:00, with: marie}
+    events:
+      - {t: 1883-08-27T06:50, kind: action, text: "The crew want to leave. He lets them go and stays with the ship. Some do not reach the land and come back."}
+      - {t: 1883-08-27T10:20, kind: action, text: "He sees three more seas come and thinks that his life is over.", told: ["Towards 10 o’clock", "09:45", "10:30"]}
+      - {t: 1883-08-28T12:00, kind: leaves}
+  - id: tokaya
+    name: Tokaya
+    role: Clerk at Ketimbang
+    side: coast
+    track:
+      - {t: 1883-08-26T21:30, with: ketimbang}
+    events:
+      - {t: 1883-08-26T21:30, kind: action, text: "He flees with the family of the official he works for.", told: ["between 9 and 10 in the evening (Beyerinck)", "21:00", "22:00"]}
+      - {t: 1883-08-27T12:30, kind: leaves}
+    later: "The report names him once, on the way up the hill."
+  - id: beyerinck
+    name: Beyerinck
+    role: Controller at Ketimbang, with his wife and three children
+    side: officials
+    track:
+      - {t: 1883-08-26T21:30, with: ketimbang}
+    events:
+      - {t: 1883-08-27T06:00, kind: action, text: "He sends some of the villagers down to look. They come back and say that Ketimbang is gone.", told: ["towards 6 o’clock (Beyerinck)", "06:00"]}
+      - {t: 1883-08-30T12:00, kind: action, text: "They have been in the shed for days, all of them burnt. Their youngest child has died."}
+      - {t: 1883-09-01T11:00, kind: action, text: "Sailors of the Kedirie find them. They are carried down to the shore in bamboo chairs."}
+      - {t: 1883-09-01T18:00, kind: leaves}
+  - id: gaston
+    name: Gaston
+    role: Road foreman at Tjaringin
+    side: officials
+    track:
+      - {t: 1883-08-27T07:30, at: [105.8280, -6.3520]}
+      - {t: 1883-08-27T08:30, at: [105.8320, -6.3000]}
+      - {t: 1883-08-27T09:50, at: [105.8320, -6.3000]}
+      - {t: 1883-08-27T10:24, at: [105.8350, -6.3530]}
+      - {t: 1883-08-27T10:31, at: [105.8450, -6.3520]}
+    events:
+      - {t: 1883-08-27T08:30, kind: action, text: "He has ridden to Tjerita and finds that the iron bridge was washed away in the night."}
+      - {t: 1883-08-27T10:03, kind: action, text: "On the way back he hears a terrible explosion."}
+      - {t: 1883-08-27T10:20, kind: action, text: "Far out he sees an enormous wave. He rides at full gallop to warn a house at the edge of the town."}
+      - {t: 1883-08-27T14:00, kind: leaves}
+  - id: regent
+    name: Raden Toemenggoeng Djaja Negara
+    role: Regent of Tjaringin
+    side: officials
+    track:
+      - {t: 1883-08-26T12:00, at: [105.8300, -6.3510], indoors: true}
+      - {t: 1883-08-27T10:29, at: [105.8300, -6.3510], indoors: true}
+    events:
+      - {t: 1883-08-26T12:00, kind: action, text: "He gives a great family feast in his house. Fifty-five relatives are there."}
+      - {t: 1883-08-27T10:29, kind: killed, text: "He dies with his wives, his children and all his guests."}
+  - id: collector
+    name: The sub-collector of Tjaringin
+    role: Javanese official, whose name the reports leave out
+    side: officials
+    track:
+      - {t: 1883-08-27T09:55, at: [105.8300, -6.3540], indoors: true}
+      - {t: 1883-08-27T10:29, at: [105.8300, -6.3540], indoors: true}
+    events:
+      - {t: 1883-08-27T10:20, kind: action, text: "He has kept the money chest of the land tax for almost half a century. He sits down on it and will not leave."}
+      - {t: 1883-08-27T10:29, kind: killed, text: "The wave takes him and the chest."}
+  - id: vries
+    name: De Vries
+    role: Pilot at Anjer
+    side: ships
+    track:
+      - {t: 1883-08-27T06:15, at: [105.8890, -6.0690]}
+      - {t: 1883-08-27T07:00, at: [105.8890, -6.0690]}
+      - {t: 1883-08-27T10:00, at: [106.0300, -6.0150]}
+    events:
+      - {t: 1883-08-27T06:30, kind: action, text: "He climbs a tree, and the water passes under him.", told: ["some minutes after six (De Vries)", "06:01", "06:10"], moved: "Most others in Anjer put the wave at half past six."}
+      - {t: 1883-08-27T07:00, kind: action, text: "The water has gone back. He sets out for Serang on foot."}
+      - {t: 1883-08-27T10:00, kind: leaves}
+  - id: buijs
+    name: Mrs Buijs
+    role: Wife of the highest Dutch official at Anjer
+    side: coast
+    track:
+      - {t: 1883-08-27T06:20, at: [105.8890, -6.0690]}
+      - {t: 1883-08-27T06:36, at: [105.8970, -6.0700]}
+      - {t: 1883-08-27T07:30, at: [105.9100, -6.0660]}
+    events:
+      - {t: 1883-08-27T06:31, kind: action, text: "The water throws her and her small child out of the house. Again and again it takes the child from her, and she gets it back. She sees her husband disappear."}
+      - {t: 1883-08-27T07:30, kind: action, text: "The child dies in her arms on the way inland."}
+      - {t: 1883-08-27T09:30, kind: leaves}
+  - id: pechler
+    name: E. Pechler
+    role: Bookkeeper at the quarry of Merak
+    side: officials
+    track:
+      - {t: 1883-08-27T09:30, at: [105.9970, -5.9320]}
+      - {t: 1883-08-27T10:34, at: [106.0010, -5.9330]}
+      - {t: 1883-08-28T06:30, at: [106.0010, -5.9330]}
+    events:
+      - {t: 1883-08-27T10:34, kind: action, text: "He runs up the hill behind the village with the water at his knees, and faints."}
+      - {t: 1883-08-28T05:30, kind: action, text: "He wakes and finds two Javanese beside him, whose names nobody wrote down. The three are the only ones left of Merak.", told: ["very early the next morning (Pechler)", "04:00", "06:00"]}
+      - {t: 1883-08-28T06:30, kind: leaves}
+  - id: saleh
+    name: Muhammad Saleh
+    role: Malay poet
+    side: coast
+    track:
+      - {t: 1883-08-28T08:00, at: [105.2620, -5.4200]}
+      - {t: 1883-09-01T18:00, at: [105.2620, -5.4200]}
+    events:
+      - {t: 1883-08-28T08:00, kind: arrives, text: "His poem says that he was in Tandjong Karang and saw bodies lie along the shore."}
+    later: "In October he finished his poem on the fall of Lampong in Singapore, in 375 verses. It is the only known account in Malay by somebody who says that he was there. Nothing else is known of him."
+
+moments:
+  - t: 1883-08-26T12:00
+    title: The island in the strait
+    view: {center: [105.4300, -6.0900], size_km: [30, 26]}
+    body:
+      - "Krakatoa lies between Java and Sumatra, on one of the busiest sea routes in the world. The map shows it as it was. It is nine kilometres long and has three peaks in a row. Nobody lives on it. The people of the coast come here to fish and to cut wood."
+      - "In May one of the craters began to smoke. A steamer brought sightseers from Batavia for 25 guilders each. By August most of the forest has died, and nobody pays much attention any more. This Sunday the explosions suddenly grow stronger."
+    facts: [["Rakata, the southern peak", "about 800 metres"], ["Danan and Perboewatan", "about 450 and 120 metres"], ["Ruled by", "the Dutch East Indies"]]
+    doubt: "The old island was never measured well. Its outline is taken from a chart that the Royal Society printed in 1888, and may be off by some hundred metres in the south."
+  - t: 1883-08-26T14:00
+    title: Anjer in the sun
+    view: {center: [105.8000, -6.0300], size_km: [60, 48]}
+    body:
+      - "The mail steamer Loudon stops at Anjer, a port on Java where ships from Europe first touch land. White houses shine by the beach under palm trees. About a hundred men from the villages come on board, some with their families. They are to build a lighthouse on another island."
+      - "In the bow sit 300 convicts, whom the Dutch courts have sentenced to forced labour. European and Indonesian soldiers are on board as well. One of the passengers is Van Sandick, who will write it all down. Nobody would have believed, he says, that this was the last day of Anjer."
+    doubt: "The hours follow the Royal Society’s report. Van Sandick remembers three in the afternoon."
+  - t: 1883-08-26T17:20
+    title: The first waves
+    view: {center: [105.5800, -6.0000], size_km: [118, 100]}
+    body:
+      - "Towards sunset the sea begins to move. At Tjaringin a wave takes the houses of the fishers and the mosque. At Merak the camp of the Chinese quarry workers is gone by half past seven. In Telok Betong people have to run from the pier."
+      - "The British ship Charles Bal is caught just south of the volcano and gropes about in a rain of warm stones. On land, thunder and shaking are nothing new. The noise fades towards ten, and in Anjer people go to bed."
+    doubt: "What made these early waves is still argued about. Hot ash that rushed down into the sea is the likeliest cause. How they ran on the map is an estimate."
+  - t: 1883-08-26T21:30
+    title: Up the mountain
+    view: {center: [105.5800, -5.7900], size_km: [32, 26]}
+    body:
+      - "Ketimbang lies on the coast of Sumatra, 37 km from Krakatoa. The waves come higher now and reach the garden of the controller, the Dutch official Beyerinck. He leaves with his wife, three children and the clerk Tokaya. Many villagers climb the mountain as well."
+      - "One of the servants stays behind to look after the house. At about two in the night the water lifts it off its base, and he runs too. By morning the whole place is gone."
+    doubt: "Beyerinck told all this to Verbeek weeks later and warned that it had been like a bad dream, with the hours unsure."
+  - t: 1883-08-27T06:15
+    title: Anjer, half past six
+    view: {center: [105.9000, -6.0600], size_km: [16, 13]}
+    body:
+      - "On Monday morning men in Anjer mend the telegraph wire. Some people are still in bed, others are washing. Then a dark mass of water comes in from the sea. Few see it in time. When it goes back it takes people, boats and houses with it."
+      - "Those who live flee inland. A telegraph clerk runs four kilometres to Kares and writes a message there, that Anjer is destroyed. It is still only the prelude."
+    facts: [["Height of this wave", "more than 10 metres"], ["Still standing", "the fort, the prison and two houses"]]
+  - t: 1883-08-27T06:32
+    title: Telok Betong
+    view: {center: [105.2650, -5.4600], size_km: [18, 14]}
+    body:
+      - "Almost at the same time the sea rises at the head of Lampong Bay. The Loudon turns her bow into the wave and rides over it. Her passengers see the light on the pier fall and the houses vanish. Three more waves follow."
+      - "The steamer Berouw is carried over the pier and set down among the houses of the Chinese quarter. The salt ship Marie lies on her side on the beach. Many of the townspeople have already gone up the hill. The Loudon leaves to bring the news to Anjer."
+  - t: 1883-08-27T09:00
+    title: People go back
+    view: {center: [105.5800, -6.0000], size_km: [118, 100]}
+    body:
+      - "For a few hours the sea is calm. In Telok Betong people go down from the hill to look for their things. At Merak the quarry men are at their posts and send a telegram about lost wagons. In Tjaringin women who had spent the night on higher ground come home."
+      - "Nobody has a word for what may follow. In the west the sky is the colour of copper. The road foreman Gaston rides along the beach to look at a bridge."
+    facts: [["Distance from Krakatoa", "Tjaringin 47 km, Anjer 53 km, Telok Betong 74 km"]]
+  - t: 1883-08-27T10:02
+    title: Two minutes past ten
+    view: {center: [105.4300, -6.0900], size_km: [44, 38]}
+    body:
+      - "The volcano has emptied the space below itself. In the greatest explosion of all, two thirds of the island vanish. Where there was a mountain of 450 metres, the sea is now up to 300 metres deep. A wave runs out in all directions."
+      - "On the island of Rodrigues in the Indian Ocean, 4,800 km away, the chief of police notes sounds “like the distant roars of heavy guns”. The shock in the air runs round the whole earth and back. At many places barometers show it seven times."
+    facts: [["Lost", "about 23 square kilometres of land"], ["Heard", "up to 4,800 km away"]]
+    doubt: "The hour was reckoned from the pressure gauge of the gasworks in Batavia. Verbeek thought that the island caved in, and geologists agree today. How exactly the wave began is still debated."
+  - t: 1883-08-27T10:18
+    title: The great wave on Java
+    view: {center: [105.7200, -6.1800], size_km: [66, 54]}
+    body:
+      - "Gaston sees it from his horse, far out, and gallops to a house at the edge of Tjaringin. He and those inside reach a hill with about 150 villagers. Behind them the sea covers the whole plain. The regent, his family and most of the town are dead."
+      - "The villages between Tjaringin and Anjer are gone, and so is the lighthouse. At Merak only the bookkeeper Pechler and two Javanese workers live. Then ash hides the sun, and mud falls from a black sky."
+    facts: [["Wave at Anjer and Merak", "up to 36 metres on the hills"], ["Dead in the district of Tjaringin", "12,017"], ["Dead in Anjer and Merak", "7,583"]]
+    doubt: "The clocks of the coast did not agree. Verbeek reckoned the minutes from the time of the explosion and the depth of the sea, and the map follows him."
+  - t: 1883-08-27T10:40
+    title: A wave nobody saw
+    view: {center: [105.4200, -5.6800], size_km: [66, 56]}
+    body:
+      - "On Sumatra it is already darker than any night. The great wave takes Ketimbang and Kalianda. In Telok Betong it climbs the hill to within two metres of the resident’s house. The people inside hear only the storm. They learn of it the next morning."
+      - "On Sebesi, the inhabited island nearest to the volcano, about 3,000 people lived. Not one is left. On Radja Bassa, hot ash falls on the villagers at noon. Many are burnt, and most of them have nothing to dress the wounds with."
+    facts: [["Wave at Telok Betong and Kalianda", "24 metres"], ["Dead in the Lampong districts", "12,461"]]
+    doubt: "Verbeek heard that Sebesi had about 3,000 people. Others give less. Whether they died by the wave or by hot ash, nobody could tell."
+  - t: 1883-08-27T14:00
+    title: Eighteen hours of night
+    view: {center: [105.3000, -5.5600], size_km: [30, 25]}
+    body:
+      - "The Loudon lies at anchor in the bay. Mud covers her deck and blinds the crew. Lightning runs down her mast again and again, and blue flames sit on the ropes. The sailors, men from the islands, climb up to beat them out, since they take them for a sign that the ship will sink."
+      - "The convicts and the labourers sit in the bow under the open sky. In the pauses of the storm their prayer sounds over the water. Van Sandick, dry in the cabin, writes that it filled him with respect. The darkness lasts until four in the morning."
+  - t: 1883-08-28T11:00
+    title: What is left
+    view: {center: [105.4300, -6.0900], size_km: [44, 38]}
+    body:
+      - "The Loudon breaks through floating pumice and comes to Krakatoa. The mountain Rakata is split from top to bottom, and only its southern half stands. The two other peaks are sea. To the north are two low smoking islands that no chart has. They will be washed away within months."
+      - "At Anjer the labourers look for their homes from the deck. There is a grey plain with a few bare trunks. Van Sandick finds them strangely calm. Then he writes that a European may not be able to judge what a Javanese feels."
+    doubt: "The way follows the Royal Society’s chart. Its report gives the 28th on one page and the 29th on another, and Van Sandick’s account names the 28th."
+  - t: 1883-09-01T11:00
+    title: The count
+    view: {center: [105.5800, -6.0000], size_km: [118, 100]}
+    body:
+      - "On the first of September a ship finds the people on Radja Bassa. Telok Betong stays closed off by pumice until December. Officials count 36,417 dead. They write down the name of each of the 37 Europeans. The other 36,380 are listed as a number, as natives and others."
+      - "So little is known of what the villagers did and thought. One of them may speak in a Malay poem by Muhammad Saleh, printed in Singapore within a year. It tells what became of many towns and villages of Lampong, how people helped each other, and how others stole what was left."
+    facts: [["Dead by the official count", "36,417"], ["Villages destroyed", "165, and 132 damaged"], ["Dead in Bantam", "21,533"], ["Dead in the Lampongs", "12,461"]]
+    doubt: "Some later writers put the dead at up to three times as many, but nobody has counted them. That the poet was there rests on his own word."
+
+notes:
+  - "Times are those of the reports. Clocks on the coast ran differently, by half an hour and more. For the four explosions and the great wave the map follows Verbeek, who reckoned them in the local time of Krakatoa."
+  - "Almost everything that was written down comes from Europeans. Verbeek collected their reports and names most Europeans who died. Villagers, labourers, convicts and Chinese townspeople appear as groups and numbers. Where a report names one of them, the story does too."
+  - "The waves on the map are drawn as one crest each. How long the crests were, and the way they ran before they reached a coast, are estimates."
+  - "Place names are spelled as in 1883. Tjaringin is Caringin today, Anjer is Anyer, and Telok Betong is part of Bandar Lampung."
+  - "The verses of Muhammad Saleh were not read for this story, only the introduction to an edition of them."
+sources:
+  - {title: "R.D.M. Verbeek, Krakatau (Batavia, 1885), French edition", url: "https://archive.org/details/krakatau00verbgoog"}
+  - {title: "The eruption of Krakatoa and subsequent phenomena, report of the Krakatoa Committee of the Royal Society (London, 1888)", url: "https://archive.org/details/eruptionofkrakat00roya"}
+  - {title: "R.A. van Sandick, In het Rijk van Vulcaan (Zutphen, 1890)", url: "https://www.gutenberg.org/ebooks/18016"}
+  - {title: "Edmond Cotteau, Krakatau en de Straat Soenda (1886)", url: "https://www.gutenberg.org/ebooks/15038"}
+  - {title: "Introduction to Syair Lampung Karam, the poem of Muhammad Saleh (Kawah Buku)", url: "https://kawahbuku.com/zine/book-excerpts/pengenalan-ringkas-syair-lampung-karam/"}
+  - {title: "1883 eruption of Krakatoa (Wikipedia)", url: "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"}

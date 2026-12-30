@@ -71,7 +71,7 @@ export interface Unit {
   /** False for a unit that gets no name on the map. */
   named?: false;
   type: string;
-  looks: 'land' | 'crowd' | 'ship' | 'air' | 'fire' | 'floats';
+  looks: 'land' | 'crowd' | 'ship' | 'air' | 'fire' | 'floats' | 'wave';
   size: [width: number, depth: number];
   echelon?: string;
   strength?: number;
@@ -356,8 +356,8 @@ export function around(person: Person, units: ReadonlyMap<string, Unit>, from: n
   return [from, ...turns.filter((m) => m > from && m < until)].some((minute) => personAt(person, minute, units) !== null);
 }
 
-/** Whether it is a fire or a line of floats, which goes nowhere. */
-export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats';
+/** Whether it is a fire, a line of floats or a wave of the sea: nobody goes there, so it leaves no trail. */
+export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats' || looks === 'wave';
 
 /** The shortest way in metres that counts as a route, rather than a few steps. */
 const ROUTE = 20;
