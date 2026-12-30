@@ -1,0 +1,424 @@
+id: amundsen-south-pole-1910
+name: Amundsen’s journey to the South Pole
+kind: voyage
+checked: true
+summary: >-
+  Roald Amundsen sails from Norway in 1910, as everybody thinks for the Arctic. At Madeira he tells his crew that they are going to the South
+  Pole. On 14 December 1911 five men reach it with skis and dogs, the first people ever to stand there. Five weeks later Robert Scott and
+  four companions find their tent. That is told in Scott’s Terra Nova expedition.
+clock: false
+start: 1910-08-09T21:00
+end: 1912-03-07T18:00
+view: {center: [-170, -80], size_km: [3400, 2200]}
+sides:
+  - {id: norwegians, name: Amundsen’s expedition, ink: blue}
+
+places:
+  - {name: Kristiansand, at: [8.0, 58.146]}
+  - {name: Funchal, at: [-16.908, 32.649]}
+  - {name: Bay of Whales, at: [-164.3, -78.42], text: "A bay in the edge of the floating ice. It has since broken off and drifted away."}
+  - {name: Framheim, at: [-163.62, -78.63], text: "The hut on the ice. It is gone too."}
+  - {name: Depot in 80° South, at: [-163.7, -80.0]}
+  - {name: Depot in 81° South, at: [-163.7, -81.0]}
+  - {name: Depot in 82° South, at: [-163.7, -82.0]}
+  - {name: Axel Heiberg Glacier, at: [-167.6, -85.45]}
+  - {name: Butcher’s Shop, at: [-167.0, -85.6]}
+  - {name: Polheim, at: [-167.0, -89.97], text: "The last camp, about two kilometres from the pole."}
+  - {name: Hobart, at: [147.33, -42.88]}
+
+units:
+  - id: fram
+    side: norwegians
+    name: The Fram
+    type: ship
+    commander: nilsen
+    track:
+      - {t: 1910-08-09T21:00, at: [8.0000, 58.0700], note: "They leave Norway at night, with 97 dogs on deck."}
+      - {t: 1910-08-10T06:00, at: [7.0000, 57.6000]}
+      - {t: 1910-08-12T12:00, at: [3.0000, 54.5000]}
+      - {t: 1910-08-13T18:00, at: [2.3000, 52.2000]}
+      - {t: 1910-08-14T12:00, at: [1.4500, 51.0300], note: "A week against the wind down the Channel."}
+      - {t: 1910-08-15T23:00, at: [0.2000, 50.3500]}
+      - {t: 1910-08-18T11:00, at: [-2.5000, 49.9500]}
+      - {t: 1910-08-21T12:00, at: [-5.6000, 49.2000]}
+      - {t: 1910-08-25T08:00, at: [-9.5000, 45.5000]}
+      - {t: 1910-08-31T07:00, at: [-13.0000, 39.0000]}
+      - {t: 1910-09-06T09:00, at: [-16.9000, 32.6200], note: "Four days off Funchal in Madeira."}
+      - {t: 1910-09-09T21:00, at: [-16.9000, 32.6200]}
+      - {t: 1910-09-15T15:00, at: [-19.5000, 25.0000]}
+      - {t: 1910-09-22T22:00, at: [-20.5000, 15.0000]}
+      - {t: 1910-09-28T18:00, at: [-20.0000, 7.0000]}
+      - {t: 1910-10-04T15:00, at: [-24.0000, 0.0000], note: "They cross the equator."}
+      - {t: 1910-10-12T10:00, at: [-29.0000, -12.0000]}
+      - {t: 1910-10-21T15:00, at: [-26.0000, -27.0000]}
+      - {t: 1910-10-31T12:00, at: [-14.0000, -40.0000]}
+      - {t: 1910-11-04T00:00, at: [0.0000, -42.0000]}
+      - {t: 1910-11-08T12:00, at: [18.5000, -43.0000], note: "South of the Cape of Good Hope, in the west winds and in a gale."}
+      - {t: 1910-11-19T09:00, at: [45.0000, -46.5000]}
+      - {t: 1910-11-28T15:00, at: [68.8000, -48.3500], note: "Kerguelen. A gale keeps them from landing."}
+      - {t: 1910-11-29T10:00, at: [70.9000, -49.2000]}
+      - {t: 1910-12-04T17:00, at: [85.0000, -53.5000]}
+      - {t: 1910-12-15T12:00, at: [119.0000, -56.0000]}
+      - {t: 1910-12-24T12:00, at: [149.5000, -56.0000], note: "Christmas far south of Tasmania."}
+      - {t: 1910-12-31T12:00, at: [171.0000, -62.2500]}
+      - {t: 1911-01-02T22:00, at: [176.0000, -66.5000], note: "Into the pack ice. They get through it in four days."}
+      - {t: 1911-01-06T18:00, at: [180.0000, -70.0000], note: "Out in the open Ross Sea."}
+      - {t: 1911-01-11T11:00, at: [-177.0000, -75.5000]}
+      - {t: 1911-01-11T14:00, at: [-172.0000, -77.9000], note: "A white wall across the sea: the Barrier."}
+      - {t: 1911-01-14T12:00, at: [-164.3000, -78.4200], note: "In the Bay of Whales. The ship lies at the edge of the ice."}
+      - {t: 1911-02-15T09:00, at: [-164.3000, -78.4200], note: "The ship sails for Buenos Aires, and will be back next summer. Nine men stay."}
+      - {t: 1911-02-18T12:00, at: [-175.0000, -73.5000], state: gone}
+  - id: depot-party
+    side: norwegians
+    name: The depot parties
+    type: crowd
+    strength: 8
+    commander: amundsen
+    track:
+      - {t: 1911-02-10T09:30, at: [-163.6200, -78.6300], note: "Four men, three sledges and 18 dogs."}
+      - {t: 1911-02-14T12:00, at: [-163.7000, -80.0000], note: "The first depot."}
+      - {t: 1911-02-16T14:00, at: [-163.6200, -78.6300]}
+      - {t: 1911-02-22T08:30, at: [-163.6200, -78.6300], note: "Eight men and seven sledges, with too few dogs for the load."}
+      - {t: 1911-02-27T12:00, at: [-163.7000, -80.0000]}
+      - {t: 1911-03-03T12:00, at: [-163.7000, -81.0000]}
+      - {t: 1911-03-08T12:00, at: [-163.7000, -82.0000], note: "The dogs are worn out. They leave the food here and turn back."}
+      - {t: 1911-03-10T08:00, at: [-163.7000, -82.0000]}
+      - {t: 1911-03-14T00:00, at: [-163.7000, -81.0000]}
+      - {t: 1911-03-17T16:00, at: [-163.7000, -80.0000]}
+      - {t: 1911-03-22T18:00, at: [-163.6200, -78.6300]}
+      - {t: 1911-03-22T19:00, at: [-163.6200, -78.6300], state: gone}
+  - id: first-start
+    side: norwegians
+    name: The first start
+    type: crowd
+    strength: 8
+    commander: amundsen
+    track:
+      - {t: 1911-09-08T12:00, at: [-163.6200, -78.6300], note: "Eight men, seven sledges and 90 dogs. Only Lindstrøm stays behind."}
+      - {t: 1911-09-14T12:00, at: [-163.7000, -80.0000], note: "Below −50 °C. They leave the loads at the depot and turn back."}
+      - {t: 1911-09-15T08:00, at: [-163.7000, -80.0000]}
+      - {t: 1911-09-16T18:00, at: [-163.6200, -78.6300], note: "Everybody races home, each as fast as he can."}
+      - {t: 1911-09-17T12:00, at: [-163.6200, -78.6300], state: gone}
+  - id: polar-party
+    side: norwegians
+    name: The five men to the pole
+    short: To the pole
+    type: crowd
+    strength: 5
+    commander: amundsen
+    track:
+      - {t: 1911-10-19T11:00, at: [-163.6200, -78.6300], note: "Five men, four sledges and 52 dogs."}
+      - {t: 1911-10-22T18:00, at: [-163.7000, -80.0000], note: "The depot in 80° South."}
+      - {t: 1911-10-26T08:00, at: [-163.7000, -80.0000]}
+      - {t: 1911-10-30T14:00, at: [-163.7000, -81.0000]}
+      - {t: 1911-10-31T08:00, at: [-163.7000, -81.0000]}
+      - {t: 1911-11-04T14:00, at: [-163.7000, -82.0000], note: "The last depot of the autumn. From here on nobody has gone before."}
+      - {t: 1911-11-07T08:00, at: [-163.7000, -82.0000]}
+      - {t: 1911-11-09T16:00, at: [-163.8000, -83.0000]}
+      - {t: 1911-11-12T15:00, at: [-163.8000, -84.0000], note: "Mountains ahead, as far as they can see."}
+      - {t: 1911-11-15T17:00, at: [-163.9000, -85.0830], note: "The big depot, at the edge of the land."}
+      - {t: 1911-11-17T10:00, at: [-163.9000, -85.0830]}
+      - {t: 1911-11-18T08:00, at: [-163.9000, -85.3000]}
+      - {t: 1911-11-19T18:00, at: [-167.6000, -85.4500], note: "Up the Axel Heiberg Glacier."}
+      - {t: 1911-11-21T20:00, at: [-167.0000, -85.6000], note: "The Butcher’s Shop. They shoot 24 of the dogs, and wait out a storm for four days."}
+      - {t: 1911-11-25T10:00, at: [-167.0000, -85.6000]}
+      - {t: 1911-11-27T16:00, at: [-167.0000, -86.0000]}
+      - {t: 1911-11-29T12:00, at: [-167.0000, -86.3500], note: "The Devil’s Glacier."}
+      - {t: 1911-12-04T16:00, at: [-167.0000, -87.0000]}
+      - {t: 1911-12-08T17:00, at: [-167.0000, -88.4170], note: "Past Shackleton’s farthest south, and the last depot."}
+      - {t: 1911-12-10T08:00, at: [-167.0000, -88.4170]}
+      - {t: 1911-12-13T16:00, at: [-167.0000, -89.7500]}
+      - {t: 1911-12-14T15:00, at: [-167.0000, -89.9100], note: "The South Pole, by the meter on the sledge."}
+      - {t: 1911-12-16T07:00, at: [-167.0000, -89.9100]}
+      - {t: 1911-12-16T11:00, at: [-167.0000, -89.9700], note: "Polheim, the camp at the pole. For 24 hours they measure the height of the sun."}
+      - {t: 1911-12-17T19:30, at: [-167.0000, -89.9700], note: "Homeward, with 16 dogs and two sledges."}
+      - {t: 1911-12-24T08:00, at: [-167.0000, -88.4170]}
+      - {t: 1911-12-30T12:00, at: [-167.0000, -87.0000]}
+      - {t: 1912-01-02T16:00, at: [-167.0000, -86.3500], note: "Two men go back up to find the depot that they have passed."}
+      - {t: 1912-01-04T18:00, at: [-167.0000, -85.6000]}
+      - {t: 1912-01-05T05:00, at: [-167.6000, -85.4500]}
+      - {t: 1912-01-06T06:00, at: [-163.9000, -85.3000]}
+      - {t: 1912-01-06T23:00, at: [-163.9000, -85.0830], note: "Down on the Barrier again, with 12 dogs."}
+      - {t: 1912-01-07T21:00, at: [-163.9000, -85.0830]}
+      - {t: 1912-01-13T12:00, at: [-163.8000, -83.0000]}
+      - {t: 1912-01-16T12:00, at: [-163.7000, -82.0000]}
+      - {t: 1912-01-21T18:00, at: [-163.7000, -80.0000]}
+      - {t: 1912-01-25T04:00, at: [-163.6200, -78.6300], note: "Four in the morning. Everybody in the hut is asleep."}
+      - {t: 1912-01-30T20:00, at: [-163.6200, -78.6300], state: gone}
+  - id: eastern-party
+    side: norwegians
+    name: The eastern party
+    type: crowd
+    strength: 3
+    commander: prestrud
+    track:
+      - {t: 1911-11-08T12:00, at: [-163.6200, -78.6300], note: "Three men, two sledges and 16 dogs."}
+      - {t: 1911-11-12T12:00, at: [-163.6000, -79.9800], note: "By way of the depot in 80° South."}
+      - {t: 1911-11-23T12:00, at: [-158.0000, -77.7000]}
+      - {t: 1911-12-03T12:00, at: [-154.3000, -77.2500], note: "Bare rock and moss. They are the first people to stand on this land."}
+      - {t: 1911-12-08T12:00, at: [-154.3000, -77.2500]}
+      - {t: 1911-12-11T18:00, at: [-158.0000, -77.7500]}
+      - {t: 1911-12-16T18:00, at: [-163.6200, -78.6300]}
+      - {t: 1911-12-17T18:00, at: [-163.6200, -78.6300], state: gone}
+  - id: fram-home
+    side: norwegians
+    name: The Fram
+    type: ship
+    commander: nilsen
+    track:
+      - {t: 1912-01-09T01:00, at: [-166.0000, -77.9000], note: "The ship is back."}
+      - {t: 1912-01-09T08:00, at: [-164.3000, -78.4200]}
+      - {t: 1912-01-30T21:30, at: [-164.3000, -78.4200], note: "All on board, with 39 dogs."}
+      - {t: 1912-02-01T04:00, at: [-178.0000, -74.5000]}
+      - {t: 1912-02-28T17:00, at: [175.0000, -69.5000]}
+      - {t: 1912-03-01T19:00, at: [166.0000, -62.0000]}
+      - {t: 1912-03-04T18:00, at: [155.0000, -52.0000]}
+      - {t: 1912-03-06T21:00, at: [149.0000, -44.5000]}
+      - {t: 1912-03-07T07:00, at: [147.5500, -43.3500]}
+      - {t: 1912-03-07T10:00, at: [147.3600, -42.9000], note: "In Hobart, Tasmania. Five weeks of calms and storms."}
+
+people:
+  - id: amundsen
+    name: Roald Amundsen
+    role: Leader
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-02-10T08:00, at: [-163.62, -78.63]}
+      - {t: 1911-02-10T09:30, with: depot-party}
+      - {t: 1911-03-22T18:00, at: [-163.62, -78.63], note: "In the hut for the winter."}
+      - {t: 1911-09-08T12:00, with: first-start}
+      - {t: 1911-09-16T18:00, at: [-163.62, -78.63]}
+      - {t: 1911-10-19T11:00, with: polar-party}
+      - {t: 1912-01-30T20:00, at: [-163.62, -78.63]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+    events:
+      - {t: 1910-09-09T17:00, kind: command, text: "He shows the crew a chart of the southern ocean, and asks each of them whether he will come."}
+      - {t: 1911-09-14T12:00, kind: command, text: "He turns back at the first depot."}
+      - {t: 1911-12-14T15:00, kind: action, text: "All five hold the pole of the flag as they plant it."}
+    later: "In 1926 he flew over the North Pole in an airship. In 1928 he set out by aeroplane to look for a rival whose airship had crashed, and was never found."
+  - id: hanssen
+    name: Helmer Hanssen
+    role: Dog driver, always in front
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-02-10T08:00, at: [-163.625, -78.631]}
+      - {t: 1911-02-10T09:30, with: depot-party}
+      - {t: 1911-03-22T18:00, at: [-163.625, -78.631]}
+      - {t: 1911-09-08T12:00, with: first-start}
+      - {t: 1911-09-16T18:00, at: [-163.625, -78.631]}
+      - {t: 1911-10-19T11:00, with: polar-party}
+      - {t: 1912-01-30T20:00, at: [-163.625, -78.631]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+  - id: wisting
+    name: Oscar Wisting
+    role: Dog driver, who sews and cooks
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-02-20T08:00, at: [-163.63, -78.632]}
+      - {t: 1911-02-22T08:30, with: depot-party}
+      - {t: 1911-03-22T18:00, at: [-163.63, -78.632]}
+      - {t: 1911-09-08T12:00, with: first-start}
+      - {t: 1911-09-16T18:00, at: [-163.63, -78.632]}
+      - {t: 1911-10-19T11:00, with: polar-party}
+      - {t: 1912-01-30T20:00, at: [-163.63, -78.632]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+  - id: hassel
+    name: Sverre Hassel
+    role: Dog driver
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-02-20T08:00, at: [-163.615, -78.632]}
+      - {t: 1911-02-22T08:30, with: depot-party}
+      - {t: 1911-03-22T18:00, at: [-163.615, -78.632]}
+      - {t: 1911-09-08T12:00, with: first-start}
+      - {t: 1911-09-16T18:00, at: [-163.615, -78.632]}
+      - {t: 1911-10-19T11:00, with: polar-party}
+      - {t: 1912-01-30T20:00, at: [-163.615, -78.632]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+  - id: bjaaland
+    name: Olav Bjaaland
+    role: Carpenter and champion skier
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-02-20T08:00, at: [-163.61, -78.631]}
+      - {t: 1911-02-22T08:30, with: depot-party}
+      - {t: 1911-03-22T18:00, at: [-163.61, -78.631]}
+      - {t: 1911-09-08T12:00, with: first-start}
+      - {t: 1911-09-16T18:00, at: [-163.61, -78.631]}
+      - {t: 1911-10-19T11:00, with: polar-party}
+      - {t: 1912-01-30T20:00, at: [-163.61, -78.631]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+  - id: johansen
+    name: Hjalmar Johansen
+    role: Dog driver, who went with Nansen toward the North Pole in 1895
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-02-10T08:00, at: [-163.62, -78.634]}
+      - {t: 1911-02-10T09:30, with: depot-party}
+      - {t: 1911-03-22T18:00, at: [-163.62, -78.634]}
+      - {t: 1911-09-08T12:00, with: first-start}
+      - {t: 1911-09-16T23:00, at: [-163.62, -78.634]}
+      - {t: 1911-11-08T12:00, with: eastern-party}
+      - {t: 1911-12-16T18:00, at: [-163.62, -78.634]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+    events:
+      - {t: 1911-09-16T23:00, kind: action, text: "He brings Prestrud in through the dark and the cold, hours after the others."}
+      - {t: 1911-09-17T10:00, kind: action, text: "He tells Amundsen in front of everybody that a leader does not leave his men behind."}
+    later: "Amundsen sent him home by himself from Hobart. He took his own life in January 1913."
+  - id: prestrud
+    name: Kristian Prestrud
+    role: Naval officer, leader of the eastern party
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-02-10T08:00, at: [-163.625, -78.634]}
+      - {t: 1911-02-10T09:30, with: depot-party}
+      - {t: 1911-03-22T18:00, at: [-163.625, -78.634]}
+      - {t: 1911-09-08T12:00, with: first-start}
+      - {t: 1911-09-16T23:00, at: [-163.625, -78.634], note: "His heels are frozen."}
+      - {t: 1911-11-08T12:00, with: eastern-party}
+      - {t: 1911-12-16T18:00, at: [-163.625, -78.634]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+  - id: lindstrom
+    name: Adolf Lindstrøm
+    role: Cook
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1911-01-28T12:00, at: [-163.618, -78.6295], note: "He keeps the hut, bakes, and measures the weather."}
+      - {t: 1912-01-30T20:00, at: [-163.618, -78.6295]}
+      - {t: 1912-01-30T21:30, with: fram-home}
+  - id: nilsen
+    name: Thorvald Nilsen
+    role: Captain of the Fram
+    side: norwegians
+    track:
+      - {t: 1910-08-09T21:00, with: fram}
+      - {t: 1912-01-09T01:00, with: fram-home}
+    events:
+      - {t: 1911-02-18T12:00, kind: leaves, text: "He takes the ship to Buenos Aires for the winter, and measures the ocean on the way."}
+
+moments:
+  - t: 1910-08-09T21:00
+    title: A ship with a secret
+    view: {center: [6, 57.5], size_km: [900, 600]}
+    body:
+      - "The Fram leaves Kristiansand at night. She was built to be frozen into the ice of the Arctic, and the king, the parliament and the newspapers believe that she is going there again. The crew believe it too, and wonder why they need 97 dogs from Greenland and a house in pieces."
+      - "Amundsen changed his plan a year ago. When he heard that Americans claimed to have reached the North Pole, he chose the South Pole. He has told only his brother and a few others. He fears that the backers would stop him if they knew."
+  - t: 1910-09-09T18:00
+    title: The chart at Madeira
+    view: {center: [-16.5, 32.8], size_km: [400, 260]}
+    body:
+      - "On a hot afternoon off Funchal the crew is called on deck. Captain Nilsen unrolls a chart of the southern ocean. Amundsen explains, and then asks each man by name whether he will come. Every one of them says yes."
+      - "They get two hours to write home. Amundsen’s brother takes the letters ashore, and will send a telegram to Robert Scott, who is on his way to the same pole. “Am going South,” it says."
+    doubt: "The exact words of the telegram are quoted in more than one form."
+  - t: 1911-01-14T12:00
+    title: A house on the ice
+    view: {center: [-164, -78.5], size_km: [260, 170]}
+    body:
+      - "The Barrier is a sheet of floating ice as large as France, with cliffs all along the sea. At the Bay of Whales it can be climbed. It lies one degree nearer the pole than Scott’s base. Amundsen is sure that the ice here has rested on land for many years. In this he was wrong, but it held for as long as he needed it. This map has the ice of today, so his house stands in open water on it."
+      - "The dogs pull the hut and the stores inland. On 28 January the nine men who will stay move in. They call it Framheim, the home of the Fram. Hundreds of seals and penguins are shot for men and dogs to eat."
+      - "On 4 February Scott’s ship comes into the bay. The two crews visit each other for some hours, and are polite."
+    facts:
+      - ["Staying", "nine men and more than 100 dogs"]
+  - t: 1911-03-08T12:00
+    title: Food for the way
+    view: {center: [-165, -80.2], size_km: [680, 480]}
+    body:
+      - "Before the winter they bring three tons of food to three depots, in 80, 81 and 82 degrees South. They set a row of flags for miles to both sides of each, so that nobody can walk past it in fog."
+      - "The last trip is hard. It gets colder than −40 °C, and the sledges are too heavy. Dogs that can go no farther are shot or left. Eight die on this trip."
+  - t: 1911-06-21T12:00
+    title: Winter under the snow
+    view: {center: [-163.62, -78.63], size_km: [60, 40]}
+    body:
+      - "The sun is gone for four months. Snow has covered the hut, and the men dig rooms into it, a carpenter’s shop, a sewing room, stores and a steam bath. In them they rebuild all that they will take."
+      - "Bjaaland planes the sledges until they weigh a third of what they did. Wisting sews new, lighter tents. Lindstrøm makes buckwheat cakes every morning. The dogs run free by day."
+    facts:
+      - ["Coldest", "−59 °C"]
+  - t: 1911-09-16T20:00
+    title: Too early
+    view: {center: [-165, -78.95], size_km: [330, 280]}
+    body:
+      - "Amundsen worries that Scott, with his motor sledges, will be first. On 8 September, before spring has come, eight men set out. Within days it is colder than −50 °C. The dogs’ paws freeze, and some of the dogs lie down and die. At the first depot they unload and turn back."
+      - "On the last day everybody drives home as fast as his dogs can go. Amundsen gets in at four in the afternoon. Prestrud, with frozen heels and hardly any dogs, is left far behind without food or a stove. Johansen waits for him, and brings him in late that night."
+      - "The next morning Johansen tells Amundsen what he thinks of a leader who does that. Amundsen takes him off the journey to the pole. He, Prestrud and Stubberud are to explore the land in the east instead."
+    doubt: "Amundsen’s own book tells of the cold and the heels, and says nothing of the quarrel. It is known from the men’s diaries."
+  - t: 1911-10-19T11:00
+    title: Five men, 52 dogs
+    view: {center: [-166, -82], size_km: [1100, 740]}
+    body:
+      - "Amundsen, Hanssen, Wisting, Hassel and Bjaaland start south. The men go on skis, and often let the sledges pull them on a rope. On the way they build a snow beacon every few miles, with a note inside that says how far the next one is."
+      - "They do about 20 miles a day, and could do more. The rest of the day the dogs sleep."
+    facts:
+      - ["Sledges", "4"]
+      - ["Food", "for four months"]
+    doubt: "Amundsen’s book has 19 October as the day they left, and his telegram 20 October."
+  - t: 1911-11-21T20:00
+    title: The Butcher’s Shop
+    view: {center: [-166, -85.4], size_km: [240, 160]}
+    body:
+      - "They have found a way up through mountains that nobody had seen before, over a glacier full of crevasses. In four days the dogs pull a ton of stores to a height of more than 3,000 metres."
+      - "At the top each man shoots his own dogs, until 24 are dead. It was planned so from the beginning. The other dogs eat them, and so do the men. They call the place the Butcher’s Shop. Then a storm keeps them there for four days."
+    facts:
+      - ["Dogs that go on", "18"]
+  - t: 1911-12-08T17:00
+    title: Farther south than anybody
+    view: {center: [-167, -87.6], size_km: [460, 300]}
+    body:
+      - "They have been feeling their way through fog over the Devil’s Glacier, and over a hollow crust that they call the Devil’s Ballroom. Now the sun is out, and the flag goes up on the first sledge. They have passed 88 degrees 23 minutes, where Ernest Shackleton had to turn back in 1909."
+      - "“We did not pass that spot without according our highest tribute of admiration to the man,” Amundsen writes. Shackleton’s men had pulled their sledges themselves."
+  - t: 1911-12-14T15:00
+    title: The South Pole
+    view: {center: [-167, -89.6], size_km: [260, 170]}
+    body:
+      - "At three in the afternoon the drivers call out “Halt!” The meters on their sledges say that this is the pole. There is nothing to see but a flat white plain. Five “weather-beaten, frost-bitten fists” plant the flag together."
+      - "Amundsen has dreamed of the North Pole since he was a child, he writes. Never has a man stood so exactly opposite to the goal of his wishes."
+      - "That evening they kill a dog named Helge, who is worn out, and share him out among the others."
+    facts:
+      - ["From the hut", "about 1,400 km in 56 days"]
+  - t: 1911-12-17T19:30
+    title: A tent for Scott
+    view: {center: [-167, -89.9], size_km: [90, 60]}
+    body:
+      - "To be sure of the pole, three men ski out some 20 kilometres to three sides. Then the camp is moved the last few miles, and for a whole day and night they measure the height of the sun. Later sums put the camp about two and a half kilometres from the pole. Two of the men probably passed within a few hundred metres of it."
+      - "They leave a small tent with the Norwegian flag. In it are some spare things, a letter to the king of Norway, and a note that asks Scott to take it home, in case they do not get back."
+    doubt: "This close to the pole the map cannot show the short trips. It has the camp a little to one side of its true place."
+  - t: 1911-12-20T12:00
+    title: The land in the east
+    view: {center: [-159, -78.3], size_km: [420, 280]}
+    body:
+      - "Prestrud, Johansen and Stubberud have been home for four days. They went east with two sledges for five weeks and were caught in long snowstorms. They were the first people to set foot on King Edward VII Land, which Scott had seen from the sea in 1902. They brought back stones and moss."
+  - t: 1912-01-25T04:00
+    title: Good morning
+    view: {center: [-164.5, -79.1], size_km: [560, 420]}
+    body:
+      - "The way back was easy. They found their beacons and their depots, and they had more to eat than they needed. At four in the morning they step into the hut, where the others are asleep, and ask for coffee."
+      - "They have been away for 99 days. Of the 52 dogs 11 are left."
+    facts:
+      - ["There and back", "about 3,000 km"]
+  - t: 1912-03-07T12:00
+    title: The news from Hobart
+    view: {center: [160, -50], size_km: [5200, 3800]}
+    body:
+      - "Amundsen goes ashore in Tasmania, and wires the news to his brother and to the king. People soon ask him about Scott. He does not know. On this day Scott and three others are on the Barrier, two days’ march from their next depot. They are short of oil and food, and one of them can hardly walk."
+      - "Amundsen gave most of the reasons for his success himself: good dogs, skis, depots that could be found, and more food than was needed. “Victory awaits him who has everything in order,” he writes. Some in Britain blamed him for keeping his plan secret, and for eating his dogs."
+      - "Scott’s journey is a story of its own on this map, Scott’s Terra Nova expedition."
+
+notes:
+  - "This story follows Amundsen’s book The South Pole of 1912 in the English translation of A. G. Chater, with the chapters by Prestrud and Nilsen. Amundsen wrote it at once and to please. What it leaves out, above all the quarrel with Johansen, comes from later works."
+  - "The latitudes of the camps are Amundsen’s own. The line between them is drawn straight. The Fram’s way across the oceans is an estimate between the few positions that the book gives."
+  - "The expedition kept the date of Norway’s side of the date line. By the calendar of the land where they lived, everything happened a day earlier."
+  - "The coast of the ice on this map is that of today. In 1911 the Bay of Whales was a deep bay in it."
+
+sources:
+  - {title: "Roald Amundsen, The South Pole (1912), translated by A. G. Chater (Project Gutenberg 4229)", url: "https://www.gutenberg.org/ebooks/4229"}
+  - {title: "Apsley Cherry-Garrard, The Worst Journey in the World (1922) (Project Gutenberg 14363)", url: "https://www.gutenberg.org/ebooks/14363"}
+  - {title: "Amundsen’s South Pole expedition (Wikipedia)", url: "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition"}
+  - {title: "Hjalmar Johansen (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hjalmar_Johansen"}
+  - {title: "Roald Amundsen (Wikipedia)", url: "https://en.wikipedia.org/wiki/Roald_Amundsen"}
