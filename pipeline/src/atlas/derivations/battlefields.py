@@ -98,16 +98,16 @@ def field(battle: dict, relief: dict) -> dict:
     west, south, east, north = relief["bbox"]
     # A field of a hundred kilometres is never seen close enough for a decimetre to matter.
     digits = 0 if max(battle["view"]["size_km"]) > 50 else 1
+    times = lambda one: {key: happenings._minute(one[key]) - start for key in ("from", "until") if one.get(key)}
     features = []
     for one in terrain.get("features") or []:
-        times = {key: happenings._minute(one[key]) - start for key in ("from", "until") if one.get(key)}
         extra = {key: value for key, value in (("name", one.get("name")), ("settlement", one.get("settlement")), ("width", one.get("width_m"))) if value}
-        features.append({"kind": one["kind"], **extra, **({"named": False} if one.get("named") is False else {}), **times, **_shapes(one, center, digits)})
+        features.append({"kind": one["kind"], **extra, **({"named": False} if one.get("named") is False else {}), **times(one), **_shapes(one, center, digits)})
     ground = terrain.get("ground") or {}
     areas = []
     for one in ground.get("areas") or []:
         label = one.get("label", one.get("name") if one["kind"] in ("woods", "marsh") else None)
-        areas.append({"kind": one["kind"], **({"label": label} if label else {}), **_shapes(one, center, digits)})
+        areas.append({"kind": one["kind"], **({"label": label} if label else {}), **times(one), **_shapes(one, center, digits)})
     return {
         "center": center, "box": [_flat(_metres(corner, center), 0) for corner in ((west, south), (east, north))],
         "ground": (ground.get("default") or {}).get("kind"), "areas": areas, "features": features,

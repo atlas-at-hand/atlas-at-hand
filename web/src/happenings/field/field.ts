@@ -30,6 +30,9 @@ export interface Feature {
 export interface Area {
   kind: GroundKind;
   label?: string;
+  /** The minutes between which it looks like this. */
+  from?: number;
+  until?: number;
   rings: Line[];
 }
 
