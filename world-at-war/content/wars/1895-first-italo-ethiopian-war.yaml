@@ -19,6 +19,7 @@ sides:
     moves: Ethiopian moves
     success: Ethiopian success
 notes:
+  - "What Taytu did at Mekele and at Adwa is told mostly after the chronicle of Menelik’s minister Gebre Selassie, which honours her. Its French editor thought that parts of it were exaggerated. Italian and British writers confirm that she led troops, and that her men held the water at Mekele."
   - Most of Italy’s soldiers in Africa were Eritrean askari, recruited in the colony and led by Italian officers. Many Tigrayan lords changed sides during the war, and some fought for Italy.
   - Figures for the armies and the dead at Adwa differ widely between sources. The numbers here are the ranges given by Harold Marcus, David Levering Lewis, George Berkeley and Richard Caulk as cited in the sources.
   - The Italian occupation of Tigray in 1895 is drawn as an area; the base map follows the treaty borders of Wuchale and Addis Ababa.
@@ -47,21 +48,33 @@ sources:
     url: https://openlibrary.org/isbn/0821414402
   - title: "Bataille d’Adoua (French Wikipedia)"
     url: https://fr.wikipedia.org/wiki/Bataille_d%27Adoua
+  - title: "Gebre Selassie, Chronique du règne de Ménélik II, edited by Maurice de Coppet (1930–1932)"
+    url: https://archive.org/details/chronique-du-regne-de-menelik-ii-roi-des-rois-dethiopie
+  - title: "Carlo Giglio, Article 17 of the Treaty of Uccialli (Journal of African History, 1965; abstract)"
+    url: https://doi.org/10.1017/S0021853700005636
+  - title: "Sven Rubenson, The Protectorate Paragraph of the Wichale Treaty (Journal of African History, 1964; abstract)"
+    url: https://doi.org/10.1017/S0021853700004837
+  - title: "Minale Adugna, Women and Warfare in Ethiopia (OSSREA, 2001)"
+    url: https://www.ossrea.net/publications/images/stories/ossrea/girr-13.pdf
+  - title: "Gerald Portal, My Mission to Abyssinia (1892)"
+    url: https://archive.org/details/mymissiontoabys00portgoog
+  - title: Ras Alula (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Ras_Alula
 steps:
-  - title: Massawa, Dogali and the Treaty of Wuchale
-    date: 1885–1890
+  - title: Massawa and Dogali
+    date: February 1885 – April 1888
     when: "1887-01-26"
-    borders: "1890-01-01"
+    borders: "1887-01-26"
     countries: [er, et, it]
-    commanders: [menelik-ii]
+    commanders: [alula-engida]
     body:
-      - Italy had held the bay of Assab on the Red Sea since 1869, first through a shipping company and from 1882 as a colony. In February 1885, with British consent and as Egypt gave up its Red Sea ports, Italian troops occupied Massawa, and they soon pushed inland to Saati and other posts claimed by Ras Alula, governor of the frontier for Emperor Yohannes IV. On 25 January 1887 Alula attacked Saati and was beaten off; the next day his army caught a relief column of about 500 Italians under Lieutenant-Colonel Tommaso De Cristoforis at Dogali and destroyed it, killing about 430. In 1888 Italy sent a much larger army; Yohannes faced it at Saati but withdrew without a battle to meet the Mahdists in the west.
-      - Italy had meanwhile courted Menelik of Shewa, Yohannes’s rival. When Yohannes was killed at Gallabat in March 1889, Menelik claimed the throne, and on 2 May 1889 at Wuchale he signed a treaty of friendship with the Italian envoy Pietro Antonelli. It drew a border that left Italy the Bogos country and much of the Eritrean highlands, including Asmara, which Italian troops occupied in August. In Article 17 the Amharic text said that the emperor could use the Italian government for his dealings with other powers; the Italian text said that he must. In October 1889 Italy told the powers that Ethiopia was its protectorate, and on 1 January 1890 it proclaimed the colony of Eritrea.
+      - Italy had held the bay of Assab on the Red Sea since 1869, first through a shipping company and from 1882 as a colony. In February 1885, with British consent and as Egypt gave up its Red Sea ports, Italian troops occupied Massawa, and they soon pushed inland to Saati and other posts claimed by Ras Alula, governor of the frontier for Emperor Yohannes IV. Alula had helped Egypt’s garrisons get away, as Yohannes had promised Britain, and he felt cheated. “You English used us to do what you wanted and then left us”, he told Augustus Wylde.
+      - "On 25 January 1887 Alula attacked Saati and was beaten off; the next day his army caught a relief column of about 500 Italians under Lieutenant-Colonel Tommaso De Cristoforis at Dogali and destroyed it, killing about 430. His own losses are not known. In Italy the dead became heroes, and a square in Rome was named after them. In Ethiopia it was not certain whether Alula had acted on orders. Yohannes stood by him. The Italians had come into his governor’s land, he told a British envoy, and Alula had done what the English would do if the Abyssinians came to England."
+      - "The envoy, Gerald Portal, had been sent to make peace. He met Alula at Asmara in late 1887. The Italians could have Saati, said Alula, if he could go as governor to Rome. In 1888 Italy sent a much larger army; Yohannes faced it at Saati but withdrew without a battle to meet the Mahdists in the west. He took Alula with him, and Asmara was left to a deputy."
     facts:
       - [Italian occupation of Massawa, "February 1885"]
       - [Battle of Dogali, "26 January 1887, Ethiopian victory"]
-      - [Treaty of Wuchale, "2 May 1889"]
-      - [Colony of Eritrea proclaimed, "1 January 1890"]
+      - [Italian dead at Dogali, "about 430"]
     markers:
       - kind: taken
         side: it
@@ -75,7 +88,54 @@ steps:
         date: 26 January 1887
         text: Ras Alula’s army destroyed an Italian relief column on its way to Saati, about 20 km west of Massawa.
         lonlat: [39.27, 15.60]
+        lp: b
+      - kind: held
+        side: it
+        name: Saati
+        date: 25 January 1887
+        text: The Italian post held out against Alula’s attack the day before Dogali. In 1888 a whole Italian army stood here.
+        lonlat: [39.14, 15.57]
+        lp: t
+      - kind: capital
+        side: et
+        name: Asmara
+        date: 1884–1888
+        text: Ras Alula’s capital.
+        lonlat: [38.93, 15.33]
         lp: l
+    arrows:
+      - side: it
+        label: De Cristoforis
+        phase: 1
+        via: [[39.44, 15.61], [39.36, 15.615], [39.28, 15.60]]
+      - side: et
+        label: Ras Alula
+        phase: 1
+        via: [[38.93, 15.33], [39.02, 15.42], [39.08, 15.50], [39.13, 15.56]]
+      - side: et
+        phase: 2
+        via: [[39.15, 15.56], [39.20, 15.565], [39.26, 15.59]]
+  - title: The Treaty of Wuchale
+    date: May 1889 – January 1890
+    when: "1889-05-02"
+    borders: "1890-01-01"
+    countries: [er, et, it]
+    commanders: [menelik-ii, taytu-betul]
+    body:
+      - "Italy had meanwhile courted Menelik of Shewa, Yohannes’s rival. When Yohannes was killed at Gallabat in March 1889, Menelik claimed the throne, and on 2 May 1889 at Wuchale he signed a treaty of friendship with the Italian envoy Pietro Antonelli. Taytu was in the camp, near land of her own. The treaty drew a border that left Italy the Bogos country and much of the Eritrean highlands, including Asmara, which Italian troops occupied in August. Nobody asked the people who lived there, or Ras Alula, who had governed them."
+      - "The treaty was written in Amharic and in Italian. In Article 17 the Amharic text said that the emperor could use the Italian government for his dealings with other powers; the Italian text said that he must. On 11 October 1889 Italy told the powers that Ethiopia was its protectorate. In November Menelik and Taytu were crowned at Entoto, two days apart. On 1 January 1890 Italy proclaimed the colony of Eritrea."
+      - "How the two texts came to differ is still argued over. The historian Carlo Giglio wrote that Menelik had refused to be bound, and that Antonelli agreed and let the Amharic text say so, but left the Italian draft from Rome as it was and told nobody clearly. He blames the prime minister, Francesco Crispi, for making a protectorate of it. Sven Rubenson answered that Antonelli knew Amharic and had written the Italian words himself, and that the fault was his."
+    facts:
+      - [Treaty of Wuchale, "2 May 1889"]
+      - [Protectorate announced by Italy, "11 October 1889"]
+      - [Coronation of Menelik and Taytu, "3 and 5 November 1889"]
+      - [Colony of Eritrea proclaimed, "1 January 1890"]
+    markers:
+      - kind: treaty
+        name: Wuchale
+        date: 2 May 1889
+        text: Menelik and the Italian envoy Pietro Antonelli signed the treaty whose Article 17 led to the war.
+        lonlat: [39.60, 11.52]
       - kind: taken
         side: it
         name: Asmara
@@ -83,22 +143,45 @@ steps:
         text: Occupied by Italy after the death of Yohannes IV, under the border agreed at Wuchale.
         lonlat: [38.93, 15.33]
         lp: l
-      - kind: treaty
-        name: Wuchale
-        date: 2 May 1889
-        text: Menelik and the Italian envoy Pietro Antonelli signed the treaty whose Article 17 led to the war.
-        lonlat: [39.60, 11.52]
+      - kind: event
+        side: et
+        name: Entoto
+        date: 3 and 5 November 1889
+        text: Menelik was crowned king of kings here on a Sunday, and Taytu empress on the Tuesday.
+        lonlat: [38.765, 9.086]
+        lp: l
     arrows:
       - side: it
         phase: 1
         via: [[39.45, 15.61], [39.30, 15.55], [39.10, 15.45], [38.95, 15.34]]
+  - title: “I prefer war”
+    date: December 1890 – February 1893
+    when: "1891-02-11"
+    borders: "1893-02-27"
+    countries: [et, it]
+    commanders: [menelik-ii, taytu-betul]
+    body:
+      - "In December 1890 Antonelli came back to save his treaty. The talks were held at court, and Taytu sat in them. She had scolded the interpreter, Yosef, for not noticing the difference. She asked her husband how he could sell land that Yohannes had died for. Antonelli wrote to Rome that the empress was his chief opponent. “I am a woman and I do not love war,” she told him, “but rather than accepting this I prefer war.”"
+      - "He offered to drop the article if Menelik promised to take no other power as protector, since Italy could not lose face before the world. “We also have our honour to protect”, answered Taytu. On 11 February 1891 Antonelli left. Her words are known from his own reports, as the historian Harold Marcus quotes them."
+      - "Menelik waited. The great famine was not over, and he needed rifles. Italy sent him two million cartridges, which it had promised. When they had arrived, he wrote to the powers on 27 February 1893 that the treaty was at an end."
+    facts:
+      - [Antonelli leaves the court, "11 February 1891"]
+      - [Treaty denounced by Menelik, "27 February 1893"]
+    markers:
+      - kind: event
+        side: et
+        name: Addis Ababa and Entoto
+        date: December 1890 – February 1891
+        text: The talks about Article 17 broke down here.
+        lonlat: [38.76, 9.05]
+        lp: l
   - title: Coatit, Senafe and the occupation of Tigray
     date: December 1894 – October 1895
     when: "1895-01-13"
     borders: "1895-10-01"
     countries: [er, et, it]
     body:
-      - Menelik refused to accept the protectorate. He repaid an Italian loan, bought rifles and artillery from France and Russia through the French port of Djibouti, and in 1893 denounced the treaty. Ras Mengesha Yohannes of Tigray, Yohannes’s son, who had dealt with the Italians, submitted to Menelik in 1894. In December 1894 Bahta Hagos, an Eritrean chief who had served Italy, rose against Italian rule in Akele Guzai and was killed. In January 1895 Mengesha crossed into Eritrea with about 19,000 men.
+      - After he had denounced the treaty in 1893, Menelik repaid an Italian loan and bought rifles and artillery from France and Russia through the French port of Djibouti. Ras Mengesha Yohannes of Tigray, Yohannes’s son, who had dealt with the Italians, submitted to Menelik in 1894. In December 1894 Bahta Hagos, an Eritrean chief who had served Italy, rose against Italian rule in Akele Guzai and was killed. In January 1895 Mengesha crossed into Eritrea with about 19,000 men.
       - At Coatit on 13–14 January 1895 General Oreste Baratieri, governor of Eritrea, with about 3,900 men, most of them askari, beat off Mengesha’s attacks, and on 15–16 January he shelled the Tigrayan camp at Senafe, from which Mengesha escaped in the night. Baratieri then occupied Adigrat in March and Adwa in April and declared Tigray annexed to Eritrea. Italian columns advanced to Mekele, where they built a fort around the church of Enda Iyesus, and in October beat Mengesha again at Debra Aila and pushed their outposts south to Amba Alagi.
     facts:
       - [Battle of Coatit, "13–14 January 1895, Italian victory"]
@@ -153,10 +236,10 @@ steps:
     when: "1895-12-07"
     borders: "1895-12-07"
     countries: [et, it]
-    commanders: [menelik-ii]
+    commanders: [menelik-ii, taytu-betul, alula-engida]
     body:
-      - In September 1895 Menelik proclaimed a general mobilisation and called the lords of the empire to gather at Were Ilu in Wollo. Armies came from Shewa, Gojjam, Wollo, Begemder, Harar and the newly conquered south, led by Ras Makonnen, Ras Mikael of Wollo, Negus Tekle Haymanot of Gojjam, Ras Wolde Giyorgis and others, with Empress Taytu commanding her own troops. The army, well over 100,000 strong and much of it armed with modern rifles, marched north in the autumn.
-      - Its vanguard, under Ras Makonnen, Ras Welle Betul and Ras Mengesha, reached the Italian outpost at Amba Alagi, a mountain commanding the road north, held by Major Pietro Toselli with about 2,350 men, most of them askari. On 7 December 1895 about 30,000 Ethiopians overran the position. Toselli and almost all his Italian officers were killed, with some 1,500 or more askari and irregulars; the survivors fell back to Mekele with General Giuseppe Arimondi, who had come up too late to help.
+      - In September 1895 Menelik proclaimed a general mobilisation and called the lords of the empire to gather at Were Ilu in Wollo. Armies came from Shewa, Gojjam, Wollo, Begemder, Harar and the newly conquered south, led by Ras Makonnen, Ras Mikael of Wollo, Negus Tekle Haymanot of Gojjam, Ras Wolde Giyorgis and others, with Empress Taytu commanding her own troops. Some of the lords had wanted her to stay and keep the capital quiet. She had set her weavers and potters to work for the march and had food stored along the road. With the army went tens of thousands of women, who carried the pots and the grindstones, fetched the water and cooked. The army, well over 100,000 strong and much of it armed with modern rifles, marched north in the autumn.
+      - Its vanguard, under Ras Makonnen, Ras Mikael, Taytu’s brother Ras Welle, Ras Mengesha and Ras Alula, reached the Italian outpost at Amba Alagi, a mountain commanding the road north, held by Major Pietro Toselli with about 2,350 men, most of them askari. On 7 December 1895 about 30,000 Ethiopians overran the position. Mengesha and Alula went round it from the west, and Alula’s men followed the retreat until dark. Toselli and almost all his Italian officers were killed, with some 1,500 or more askari and irregulars; the survivors fell back to Mekele with General Giuseppe Arimondi, who had come up too late to help.
     facts:
       - [Mobilisation proclaimed, "September 1895"]
       - [Battle of Amba Alagi, "7 December 1895, Ethiopian victory"]
@@ -189,13 +272,16 @@ steps:
     when: "1896-01-07"
     borders: "1896-01-21"
     countries: [et, it]
-    commanders: [menelik-ii]
+    commanders: [menelik-ii, taytu-betul, alula-engida]
     body:
-      - About 1,300 soldiers, nearly 1,100 of them Eritrean askari, under Major Giuseppe Galliano held the unfinished fort the Italians had built around the church of Enda Iyesus at Mekele. Makonnen’s vanguard arrived in mid-December, and Menelik came up with the main army on 7 January 1896. Assaults on the walls were beaten back with heavy losses, but the Ethiopians took the springs below the fort, and Empress Taytu’s men guarded them.
-      - With his water gone, Galliano surrendered on 21 January 1896. Menelik, who hoped to negotiate, let the garrison march out with its arms and escorted it towards the Italian lines. The Ethiopian army then marched around the Italian positions at Adigrat and Edaga Hamus and in February camped near Adwa, threatening Eritrea and the Italian line of supply.
+      - About 1,300 soldiers, nearly 1,100 of them Eritrean askari, under Major Giuseppe Galliano held the unfinished fort the Italians had built around the church of Enda Iyesus at Mekele. Makonnen’s vanguard arrived in mid-December, and Menelik came up with the main army on 7 January 1896. Assaults on the walls were beaten back with heavy losses.
+      - "The garrison’s water came from springs below the walls. According to the chronicle it was Taytu who saw what that meant. She sent three of her officers with 300 riflemen each to the stream by night. “Go and stay beside the river, so that they cannot draw from it”, she told them, and promised to pay for the funeral feasts of those who died and to look after their children. They built a wall of stones, lay behind it for two weeks, and she sent them food. Lieutenant Partini, who was in the fort, wrote that the garrison was too small even to try to win the springs back."
+      - "The fort lived on what water it had stored. On 19 January Galliano raised the white flag, and on 21 January the garrison marched out. Menelik, who hoped to negotiate, let it go with its arms and escorted it towards the Italian lines. Taytu and Mengesha were against it. On the way some wanted to hold the men after all. Ras Alula, who hated the Italians, said that the promise had to be kept."
+      - The Ethiopian army then marched around the Italian positions at Adigrat and Edaga Hamus and in February camped near Adwa, threatening Eritrea and the Italian line of supply.
     facts:
       - [Siege of the Mekele fort, "January 1896"]
-      - [Garrison surrenders, "21 January 1896"]
+      - [Garrison marches out, "21 January 1896"]
+      - [At the springs, "900 of Taytu’s men, by the chronicle"]
     markers:
       - kind: siege
         side: et
@@ -222,13 +308,14 @@ steps:
     when: "1896-03-01"
     borders: "1896-03-01"
     countries: [et, it]
-    commanders: [menelik-ii]
+    commanders: [menelik-ii, taytu-betul, alula-engida]
     view:
       center: [39.00, 14.18]
       size: [70, 60]
     body:
       - The two armies faced each other for weeks in the mountains east of Adwa. Both were short of food, and Menelik’s army was beginning to disperse in search of it. Under pressure from the Italian prime minister Francesco Crispi, who wanted a victory, and after his brigade commanders voted against a retreat on 28 February, Baratieri ordered an advance by night. His army of about 17,700 men, some 10,600 Italians and 7,100 askari, with 56 guns, marched in four brigades under Generals Matteo Albertone, Giuseppe Arimondi, Vittorio Dabormida and Giuseppe Ellena, to take positions overlooking the Ethiopian camp.
       - In the dark and on poor maps the brigades lost touch. At dawn on 1 March Albertone’s askari brigade, far ahead of the others near Enda Kidane Mehret, was attacked by masses of Ethiopian troops and destroyed. Arimondi’s brigade was overwhelmed on the slopes of Mount Belah and Mount Rajo, and Dabormida’s, which had turned off into the Mariam Shewito valley, was cut off and wiped out. By noon the Italian army was in flight towards Eritrea, leaving its artillery behind. Arimondi and Dabormida were killed and Albertone was captured. Menelik’s army, from 73,000 to over 100,000 strong, under Ras Makonnen, Ras Mikael, Ras Alula, Ras Mengesha, Negus Tekle Haymanot, Ras Welle Betul and others, with Taytu’s troops and the emperor’s artillery, had fought as one force.
+      - "Ras Alula had not trusted the Italians, and his spies brought the first news that they were coming. His part in the fighting was probably small, as he had few men left. Taytu came forward on foot under a black umbrella. The chronicle has her call to soldiers who wavered: “Courage! Victory is ours! Strike!” Her gunners fired on the Italian centre, and the women of the camp carried water to the wounded of both sides. How many she led is uncertain. The figures run from 3,000 to 5,000."
       - Italian losses are given as about 5,900 to over 6,100 killed, among them some 2,000 askari, with about 3,900 taken prisoner; Ethiopian losses as about 3,900 to 7,000 killed and 6,000 to 10,000 wounded.
     facts:
       - [Battle of Adwa, "1 March 1896, Ethiopian victory"]
@@ -266,7 +353,7 @@ steps:
     when: "1896-05-22"
     borders: "1896-05-22"
     countries: [et, er, it]
-    commanders: [menelik-ii]
+    commanders: [menelik-ii, taytu-betul]
     body:
       - "The victors held between 3,000 and 4,000 prisoners, about half of them Italians and half askari. Most askari were Eritreans, Christians and Muslims, who had enlisted for pay. A council of chiefs tried those it regarded as subjects who had fought against their emperor, and sentenced them to lose the right hand and the left foot, the punishment for theft and treason. The British traveller Augustus Wylde, who came to Adwa some months later, was told that Menelik was against it and gave way to his lords. The usual figure is 800 men. Wylde thought that at least 1,500 had been maimed. He met men who had never been subjects of Ethiopia, and found others who had crawled to the streams and died there. In the hospital at Asmara a doctor sent by the queen of Italy made feet and hooks for the survivors."
       - "The army marched home hungry, for the famine was only four years past and the north had been eaten bare. Menelik and Taytu entered Addis Ababa on 22 May. Some prisoners had been killed in revenge for dead officers. One account speaks of 70 Italians, and Wylde heard of 300 men, 40 of them Italians. In the capital the Italians lived in a quarter that was named after them, and some built roads and bridges. Most were treated well. The Pope wrote to ask for their release. Menelik answered that they were his only guarantee of peace. They went home after the treaty, in late 1896 and 1897."
