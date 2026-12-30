@@ -22,7 +22,7 @@
   --ink-green: #2f6e3b; --ink-teal: #1d6f6c; --ink-brown: #7a4f2a; --ink-magenta: #9a2f6a;
   --ink-gold: #a87b05; --ink-slate: #4f5d6b; --ink-navy: #23346e; --ink-olive: #5f6b1f; --ink-none: #7a8693;
   --halo: rgba(255, 255, 255, 0.88);
-  --journey-land: #6b3f1d; --journey-water: #1b5e9e;
+  --journey-land: #6b3f1d; --journey-water: #1b5e9e; --journey-air: #6a3d9a;
   --marker-glyph: #fff;
   --map-control-shadow: 0 2px 6px rgb(0 0 0 / 12%);
   --display: 'Spectral', Georgia, 'Times New Roman', serif;
@@ -30,7 +30,7 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --journey-land: #e2b98a; --journey-water: #7fbcf2;
+  --journey-land: #e2b98a; --journey-water: #7fbcf2; --journey-air: #cbaef0;
   --bg: #11161c; --surface: #1a2129; --ink: #e6eaee; --muted: #9ba7b3; --line: #2c3640;
   --sea: #172633; --sea-ink: #7f9db3; --river: #3f6582; --land: #262c31; --space: #0b0f13; --bline: rgba(220, 228, 236, 0.38); --coast: rgba(127, 157, 179, 0.6);
   --river-major: #5f8fb3;
@@ -137,12 +137,13 @@ h1 a.home:hover { color: var(--accent); }
 .move { fill: none; stroke-opacity: 0.75; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 /* A commander's journey on a trip (site/app.js, buildJourney): smooth lines,
    not arrows, over a casing that keeps them clear of the map; by land solid,
-   by sea or river dashed in a sea blue. Both flow the way the commander went,
+   by sea or river dashed in a sea blue, by air dotted. All flow the way the commander went,
    still for those who ask for less motion. */
-.journey-casing, .journey-land, .journey-water { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; animation: ovin 0.5s ease; }
+.journey-casing, .journey-land, .journey-water, .journey-air { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; animation: ovin 0.5s ease; }
 .journey-casing { stroke: var(--halo); stroke-width: 5.4; }
 .journey-land { stroke: var(--journey-land); stroke-width: 2.4; }
 .journey-water { stroke: var(--journey-water); stroke-width: 2.4; stroke-dasharray: 6 5; animation: ovin 0.5s ease, journey-flow 0.8s linear infinite; }
+.journey-air { stroke: var(--journey-air); stroke-width: 2.8; stroke-dasharray: 0.1 5.4; animation: ovin 0.5s ease, journey-flow 0.8s linear infinite; }
 /* By land, light dots run along the solid line the way the commander went. */
 .journey-flow { fill: none; stroke: var(--halo); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 0.1 10.9; pointer-events: none; animation: ovin 0.5s ease, journey-flow 0.8s linear infinite; }
 /* A dash pattern of 11 px moves one pattern forward along the line. */
@@ -345,7 +346,7 @@ footer ul { margin: 4px 0 8px; padding-inline-start: 18px; columns: 2 260px; }
 footer li { margin: 0 0 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ov, .front, .progress button::before, .journey-water, .journey-flow { transition: none; animation: none; }
+  .ov, .front, .progress button::before, .journey-water, .journey-air, .journey-flow { transition: none; animation: none; }
 }
 
 .capital { cursor: pointer; }

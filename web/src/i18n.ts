@@ -207,6 +207,7 @@ const en = {
   trip: 'Journey between wars',
   journeyLand: 'The way by land',
   journeyWater: 'The way by sea or river',
+  journeyAir: 'The way by air',
   credits: 'Sources of the map',
   about: 'About the atlas',
   aboutText: 'The Earth and its peoples over 20,000 years on one map: coasts, ice and land, states, peoples, wars and cities. It is free, with no accounts, adverts or cookies, and anyone can correct it or add to it.',
