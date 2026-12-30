@@ -1218,7 +1218,16 @@ routes:
       - way: river
         periods: [[500 BCE, 1870]]
         certainty: conjectured
-        stops: [tamralipti, [88.35, 22.60], [88.38, 23.42], [88.27, 24.18], [87.95, 24.80], [87.84, 25.05], [87.00, 25.27], [86.00, 25.40], [85.14, 25.64], [84.00, 25.70], [83.04, 25.31], [81.90, 25.42], [79.80, 26.13], [78.05, 27.20]]
+        stops: [[86.58, 25.36], [86.00, 25.40], [85.14, 25.64], [84.00, 25.70], [83.04, 25.31], [81.90, 25.42], [79.80, 26.13], [78.05, 27.20]]
+      # The arms in the delta are those of content/shores/ganges-delta.yaml. When the traffic moved from one to the next is an estimate.
+      - {way: river, periods: [[500 BCE, 1870]], certainty: conjectured, arm: Ganges}
+      - {way: river, periods: [[500 BCE, 1870]], certainty: conjectured, arm: Bhagirathi}
+      - {way: river, periods: [[500 BCE, 1870]], certainty: conjectured, arm: Bhagirathi and Hooghly}
+      - {name: To Tamralipti, way: river, periods: [[500 BCE, 700]], certainty: conjectured, arm: "Saraswati, past Tamralipti"}
+      - {name: To Tamralipti, way: river, periods: [[500 BCE, 700]], certainty: conjectured, stops: [[87.89, 22.51], tamralipti]}
+      - {name: Past Satgaon, way: river, periods: [[700, 1600]], certainty: conjectured, arm: "Saraswati, past Satgaon"}
+      - {name: To the sea, way: river, periods: [[700, 1870]], certainty: conjectured, arm: "Hooghly, below Calcutta"}
+      - {name: To the sea, way: river, periods: [[700, 1870]], certainty: conjectured, arm: "Hooghly, at its mouth"}
 
   # China
   - id: qin-roads
