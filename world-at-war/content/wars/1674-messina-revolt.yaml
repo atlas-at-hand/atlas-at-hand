@@ -40,6 +40,8 @@ sources:
     url: https://www2.regione.sicilia.it/beniculturali/archeologiasottomarina/prod_editoriali/pubblicazioni_pdf/battaglia%20di%20Palermo_.pdf
   - title: Rivolta antispagnola di Messina (Italian Wikipedia)
     url: https://it.wikipedia.org/wiki/Rivolta_antispagnola_di_Messina
+  - title: Gerard Brandt, Het leven en bedryf van den heere Michiel de Ruiter (1687, in Dutch)
+    url: https://archive.org/details/ned-kbn-all-00001665-001
 steps:
   - title: Messina rises
     date: July 1674 – December 1675
@@ -91,30 +93,103 @@ steps:
         side: me
         label: Messina in revolt
         polygon: [[15.47, 38.15], [15.54, 38.29], [15.66, 38.27], [15.6, 38.14]]
-  - title: Stromboli, Augusta and Palermo
-    date: January 1676 – March 1678
+  - title: Stromboli
+    date: January 1676
     when: "1676-01-08"
-    borders: "1678-03-13"
+    borders: "1676-01-08"
     countries: [it, fr, es, nl]
+    commanders: [michiel-de-ruyter]
     body:
-      - De Ruyter, now nearly seventy, brought 18 Dutch warships, too lightly manned after years of war. On 8 January 1676 he fought Abraham Duquesne’s French fleet of 20 ships for eight hours off Stromboli and Alicudi, without result. On 22 April the Dutch and Spanish, under the Spanish admiral de la Cerda, met Duquesne again off Augusta. The Spanish centre hung back, the Dutch van bore the brunt, and de Ruyter was hit in the legs by a cannonball; he died at Syracuse a week later. On 2 June Vivonne caught the battered allied fleet at anchor in the bay of Palermo and sent fireships among it. Several Spanish and Dutch ships blew up, and both Spanish admirals and the Dutch commander, Jan den Haen, were killed.
-      - France now ruled the seas around Sicily, but Louis XIV had never meant to conquer the island. When England and the Dutch Republic allied in January 1678, he decided to pull out. The Duke of La Feuillade arrived in February, supposedly as the new viceroy, and on 13 March 1678 embarked the French troops on the pretext of an attack on Palermo, then told the city that the French were leaving for good. A few hundred leading families sailed with them. The Spanish viceroy returned unopposed, promising an amnesty that was not kept. Messina lost its privileges and its senate, and the Spanish built a citadel to hold it down. The Peace of Nijmegen that summer left Sicily Spanish.
+      - De Ruyter, now nearly seventy, brought 18 Dutch warships, too lightly manned after years of war. He had told the Admiralty in Amsterdam that it was too few, and he had waited for two months on the coast of Spain for a Spanish squadron that did not come. One Spanish ship sailed with him.
+      - Off the Lipari Islands he met Abraham Duquesne, who was bringing 20 French warships and a convoy of food for Messina. On 8 January the French came down on him with the wind. De Ruyter let his line fall back slowly and shot at them as they came. After eight hours both sides had had enough. One Dutch ship sank. The convoy reached Messina with its food.
     facts:
       - [Battle of Stromboli, "8 January 1676, inconclusive"]
-      - [Battle of Augusta, "22 April 1676; de Ruyter mortally wounded"]
-      - [Battle of Palermo, "2 June 1676, French victory"]
+      - [Losses, "240 Dutch and 400 French killed or wounded, by Blok’s count"]
     markers:
       - kind: naval
         name: Battle of Stromboli
         date: 8 January 1676
         text: Also called the Battle of Alicudi. Twenty French ships fought nineteen Dutch and Spanish ships, and the Dutch lost one.
         lonlat: [14.5, 38.62]
+      - kind: event
+        side: es
+        name: Milazzo
+        date: January 1676
+        text: Spanish galleys towed the three worst damaged Dutch ships in here.
+        lonlat: [15.24, 38.22]
+    arrows:
+      - side: es
+        label: De Ruyter
+        phase: 1
+        via: [[12.4, 38.4], [13.6, 38.6], [14.45, 38.62]]
+      - side: fr
+        label: Duquesne
+        phase: 1
+        via: [[12.9, 39.3], [13.8, 39.0], [14.42, 38.72]]
+      - side: es
+        phase: 2
+        via: [[14.55, 38.55], [14.9, 38.4], [15.21, 38.26]]
+    areas:
+      - style: outline
+        side: me
+        label: Messina in revolt
+        polygon: [[15.47, 38.15], [15.54, 38.29], [15.66, 38.27], [15.6, 38.14]]
+  - title: Augusta and the death of de Ruyter
+    date: 22 April – 1 May 1676
+    when: "1676-04-22"
+    borders: "1676-05-01"
+    countries: [it, fr, es, nl]
+    commanders: [michiel-de-ruyter]
+    body:
+      - In the spring the Dutch and Spanish fleets joined, under the Spanish admiral de la Cerda. They threatened Augusta to draw the French out of Messina, and on 22 April Duquesne came with 29 ships. De la Cerda would not mix the ships of the two nations as de Ruyter wished. He held his own back in the centre, and de Ruyter’s ships in front had to bear the attack of many more. A cannonball tore off the front of one of de Ruyter’s feet and broke his other leg, and he fell from the upper deck. From his bed he prayed aloud for the sailors, “who bear so much hardship and danger for little pay”.
+      - The ships took him to Syracuse. He died on board the Eendracht in the bay on the evening of 29 April, sixty-nine years old. The clergy of Syracuse would not have any part of a heretic in consecrated ground without leave from the pope, so his officers buried his entrails on a small hill by the water. The embalmed body went home on his ship. The French fired a salute as it passed. In March 1677 it was buried in the Nieuwe Kerk in Amsterdam.
+    facts:
+      - [Battle of Augusta, "22 April 1676; de Ruyter mortally wounded"]
+      - [De Ruyter died, 29 April 1676]
+      - [Ships, "29 French; 13 Dutch and 10 to 14 Spanish"]
+    markers:
       - kind: naval
         name: Battle of Augusta
         date: 22 April 1676
         text: Neither side lost a ship, but de Ruyter, the most famous admiral of his age, was mortally wounded.
         lonlat: [15.3, 37.36]
         lp: l
+      - kind: event
+        side: es
+        name: Syracuse
+        date: 29 April 1676
+        text: De Ruyter died on his ship in the bay.
+        lonlat: [15.29, 37.06]
+        lp: l
+    arrows:
+      - side: fr
+        label: Duquesne
+        phase: 1
+        via: [[15.6, 38.1], [15.5, 37.8], [15.38, 37.45]]
+      - side: es
+        label: De Ruyter and de la Cerda
+        phase: 1
+        via: [[15.45, 37.1], [15.45, 37.22], [15.36, 37.32]]
+      - side: es
+        phase: 2
+        via: [[15.42, 37.3], [15.42, 37.15], [15.32, 37.05]]
+    areas:
+      - style: outline
+        side: me
+        label: Messina in revolt
+        polygon: [[15.47, 38.15], [15.54, 38.29], [15.66, 38.27], [15.6, 38.14]]
+  - title: Palermo and the French withdrawal
+    date: June 1676 – March 1678
+    when: "1676-06-02"
+    borders: "1678-03-13"
+    countries: [it, fr, es, nl]
+    body:
+      - On 2 June Vivonne caught the battered allied fleet at anchor in the bay of Palermo and sent fireships among it. Several Spanish and Dutch ships blew up, and both Spanish admirals and the Dutch commander, Jan den Haen, were killed.
+      - France now ruled the seas around Sicily, but Louis XIV had never meant to conquer the island. When England and the Dutch Republic allied in January 1678, he decided to pull out. The Duke of La Feuillade arrived in February, supposedly as the new viceroy, and on 13 March 1678 embarked the French troops on the pretext of an attack on Palermo, then told the city that the French were leaving for good. A few hundred leading families sailed with them. The Spanish viceroy returned unopposed, promising an amnesty that was not kept. Messina lost its privileges and its senate, and the Spanish built a citadel to hold it down. The Peace of Nijmegen that summer left Sicily Spanish.
+    facts:
+      - [Battle of Palermo, "2 June 1676, French victory"]
+      - [French withdrawal, "13 March 1678"]
+    markers:
       - kind: naval
         side: fr
         name: Battle of Palermo
@@ -128,13 +203,8 @@ steps:
         text: The French left without warning, taking a few hundred leading families into exile, and the Spanish took back the city without a fight.
         lonlat: [15.554, 38.193]
     arrows:
-      - side: es
-        label: De Ruyter
-        phase: 1
-        via: [[12.4, 38.4], [13.6, 38.6], [14.45, 38.62]]
       - side: fr
         label: Vivonne
-        phase: 2
         via: [[15.56, 38.2], [15.0, 38.4], [14.0, 38.3], [13.42, 38.15]]
     areas:
       - style: outline

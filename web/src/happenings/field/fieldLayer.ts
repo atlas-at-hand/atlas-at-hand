@@ -3,9 +3,10 @@
 
 import type { GlobeMap } from '../../gl/map';
 import { pixelRatio, projector, type View } from '../../gl/view';
+import { snowAt } from '../happenings';
 import type { Player } from '../player';
-import { drawField, drawLabels, isThere, labelsOf } from './drawField';
-import { type Field, toLonLat, toMetres } from './field';
+import { drawField, drawLabels, labelsOf } from './drawField';
+import { type Field, isThere, toLonLat, toMetres } from './field';
 import { type Affine, Pen } from './pen';
 
 /** Pixels that the picture reaches beyond the map on each side. */
@@ -44,8 +45,16 @@ export class FieldLayer {
     this.picture.width = this.picture.height = 0;
   }
 
-  /** Which of the features that come or go are there now. */
+  /** Whether snow lies now, and which of the features that come or go are there. */
   private there(): string {
+    return `${this.snow ? 'snow ' : ''}${this.features()}`;
+  }
+
+  private get snow(): boolean {
+    return snowAt(this.player.happening, this.player.minute) !== null;
+  }
+
+  private features(): string {
     return this.field.features.filter(({ from, until }) => from !== undefined || until !== undefined).map((one) => Number(isThere(one, this.player.minute))).join('');
   }
 
@@ -124,9 +133,9 @@ export class FieldLayer {
     const { minute } = this.player;
     // On the way down the map passes through many scales, and single trees and houses can wait.
     const quick = this.map.flying;
-    drawField(pen, this.field, this.relief, minute, quick);
+    drawField(pen, this.field, this.relief, minute, { quick, snow: this.snow });
     this.fadeEdges(pen);
-    drawLabels(pen, labelsOf(this.field, minute));
+    drawLabels(pen, labelsOf(this.field, minute, (this.player.happening.lines ?? []).flatMap(({ ground = [] }) => ground)));
     this.drawn = { affine: own, there, width, height, quick };
   }
 

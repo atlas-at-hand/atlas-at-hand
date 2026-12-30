@@ -2,6 +2,7 @@
 
 import { formatSpan, formatWritten } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
+import type { CommanderEntry } from '../regions/timeline';
 import type { Route } from '../roads/roads';
 import type { WarEntry } from '../wars/wars';
 
@@ -15,6 +16,9 @@ export const warYears = ({ start, end, circa: about }: Pick<WarEntry, 'start' | 
     locale, eraLabels, today: t('warOngoing'),
     circa, approximate: [about?.includes('s') ?? false, about?.includes('e') ?? false],
   });
+
+/** The years in which a commander lived. */
+export const lifeYears = ({ born, died, circa: about }: Pick<CommanderEntry, 'born' | 'died' | 'circa'>) => warYears({ start: born, end: died, circa: about });
 
 /** The years of a battle, an event or a voyage. */
 export const happeningYears = ([first, last]: readonly [number, number]) => formatSpan(first, last, { locale, eraLabels, today: '', circa: String });

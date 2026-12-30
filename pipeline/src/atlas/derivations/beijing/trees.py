@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import shapely
 
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building
@@ -27,4 +28,14 @@ def plant(green: list, avenues: list, geography: dict, water, buildings: list[Bu
             kind = rng.choice(list(kinds), p=list(kinds.values()))
             trees.add(x, y, rng.uniform(10, 18) if kind == "pine" else rng.uniform(8, 15), kind, first + int(rng.integers(0, 30)), min(last + int(rng.integers(0, 40)), place.NOW))
     trees.country(2400, COUNTRY)
-    return trees.all()
+    planted = trees.all()
+    # Chang'an Avenue has a row on each side and none between its carriageways, which today's roads would give it.
+    avenue, square = (next(s for s in geography["squares"] if s["name"] == name) for name in ("Chang'an Avenue", "Tiananmen Square"))
+    road, since = place.area(avenue["area"]), place.year(avenue["from"])
+    planted[shapely.contains_xy(road, planted[:, 0], planted[:, 1]) & (planted[:, 5] > since), 5] = since
+    rows = Planting(water, buildings, seed=1958)
+    for at in np.arange(0, road.exterior.length, 13.0):
+        edge = road.exterior.interpolate(at)
+        if edge.distance(place.area(square["area"])) > 20:
+            rows.add(edge.x, edge.y, rows.rng.uniform(9, 15), "round", since, place.NOW)
+    return np.vstack([planted[planted[:, 5] > planted[:, 4]], rows.all()])

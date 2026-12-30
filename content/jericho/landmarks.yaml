@@ -1,0 +1,274 @@
+# The landmarks of Jericho and its oasis, with the recipe each one is drawn from (web/src/city/landmarks.ts and jericho.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. Places marked `standing` are those of OpenStreetMap. Of what was dug and covered again
+# the articles give sizes but no plan, so the places inside a site are read from its description, and all heights but the tower's are estimates.
+# New here: the shapes of the kind `ariha`. The dead of old Jericho lie in many tombs that are not drawn, and neither are the military bases of today.
+
+# The spring and the first towns
+- {id: spring, name: "Ein es-Sultan, the spring", at: [31.87047, 35.44483], turn: 100, rank: 1, evidence: standing, base: low,
+   shape: {kind: basin, width: 22, depth: 14, height: 0.8},
+   phases: [[10000 BCE, 3000 BCE, whole, {kind: basin, width: 16, depth: 12, height: 0.3}], [3000 BCE, 100 BCE, whole, {kind: basin, width: 18, depth: 12, height: 0.6}], [100 BCE, now, whole]],
+   built: "natural spring",
+   text: "The reason why there is a Jericho. The spring gives some 3.8 cubic metres of water a minute, in winter and summer, at the edge of a desert. Jews and Christians know it as the spring of Elisha: in the Second Book of Kings the prophet makes its bad water good with salt. The basins drawn here are estimates.",
+   wiki: "Ein es-Sultan camp", also: ["https://en.wikipedia.org/wiki/Jericho", "https://en.wikipedia.org/wiki/Tell_es-Sultan"]}
+- {id: tower, name: "Tower of Jericho", at: [31.87110, 35.44383], turn: 95, rank: 1, evidence: standing,
+   shape: {kind: ariha, form: tower, width: 9, depth: 7, height: 8.5},
+   phases: [[8300 BCE, 7800 BCE, whole], [1955, now, ruin]], built: "about 8300 BCE",
+   text: "A tower of rough stones, 8.5 metres high, with a stair of 22 steps inside. It was some 5,500 years old when the first pyramid rose in Egypt. Building it may have taken 11,000 days of work. What it was for is disputed: a lookout, a part of the wall, a place for rites, or a sign that turned people into a community. On the longest day of the year the shadow of the hills reaches it first. Kathleen Kenyon found it in the 1950s.",
+   wiki: "Tower of Jericho", also: ["https://en.wikipedia.org/wiki/Tell_es-Sultan"]}
+- {id: skulls, name: "House of the plastered skulls", at: [31.86995, 35.44404], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: ariha, form: rooms, width: 9, depth: 13, height: 1.3}, phases: [[6800 BCE, 5900 BCE, whole]], built: "about 7000 BCE",
+   text: "People of this age bury their dead under the floors of their houses, and take some of the heads up again. They shape faces on them with plaster and set shells for eyes. Ten such skulls were found here, seven of them together. They may be forebears whom the family kept near. The house is drawn without its roof, and its place and plan are guesses.",
+   wiki: "Plastered human skulls", also: ["https://en.wikipedia.org/wiki/Tell_es-Sultan"]}
+- {id: shrine, name: "Room with a niche", at: [31.87182, 35.44445], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: ariha, form: rooms, width: 7, depth: 9, height: 1.3}, phases: [[6700 BCE, 5900 BCE, whole]], built: "about 6700 BCE",
+   text: "In one house Kathleen Kenyon found a niche in the wall and near it a pillar of volcanic stone that fits it. She thought it was a shrine. The place and the plan drawn here are guesses, and the house is drawn without its roof.",
+   wiki: "Tell es-Sultan"}
+
+# Towns of the Bronze and Iron Ages
+- {id: palace-g, name: "Palace on the Spring Hill", at: [31.87051, 35.44431], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: samarran, width: 30, depth: 22, height: 6.5, brick: true, courts: [[0, 3, 10, 8]], blocks: [[0, -7, 24, 6, 9]]}, phases: [[2650 BCE, 2350 BCE, whole]], built: "Early Bronze Age, before 2350 BCE",
+   text: "The rulers of the walled town live on terraces over the spring, where they can watch the water that all others need. The palace burns with the town about 2350 BCE. Rulers of the Middle Bronze Age build theirs on the same spot. Its plan here is an estimate.",
+   wiki: "Tell es-Sultan"}
+- {id: palace-mb, name: "Palace of the Middle Bronze Age", at: [31.87048, 35.44421], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: samarran, width: 36, depth: 27, height: 7.5, brick: true, courts: [[-3, 3, 12, 10]], blocks: [[0, -9, 30, 7, 10.5]]}, phases: [[1800 BCE, 1550 BCE, whole]], built: "about 1800 BCE",
+   text: "The palace over the spring, which its diggers named after the Hyksos, the kings from Canaan who then ruled the north of Egypt. Its plan here is an estimate.",
+   wiki: "Tell es-Sultan"}
+- {id: gate-mb, name: "South-eastern gate", at: [31.86954, 35.44512], turn: 165, rank: 2, evidence: excavated,
+   shape: {kind: gate, width: 18, depth: 9, height: 9, tower: 6}, phases: [[1850 BCE, 1550 BCE, whole]], built: "about 1850 BCE",
+   text: "The way into the lower town. An Italian and Palestinian team dug here from 1997 on and called it the Jerusalem Gate. Its towers and its exact place are estimates.",
+   wiki: "Tell es-Sultan"}
+- {id: tower-mb, name: "Tower of the Middle Bronze Age", at: [31.86972, 35.44451], turn: 170, rank: 3, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 9}, phases: [[1900 BCE, 1550 BCE, whole]], built: "about 1900 BCE",
+   text: "The walls of this age had square towers of brick on footings of large stones. This one stands for them. Its place and height are estimates.",
+   wiki: "Tell es-Sultan"}
+- {id: middle-building, name: "Middle Building", at: [31.87063, 35.44429], turn: 110, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 14.5, depth: 12, height: 5, style: plaster}, phases: [[1400 BCE, 1275 BCE, whole]], built: "14th century BCE",
+   text: "One large house over the ruins of the palace, dug by John Garstang. It is among the few remains from the time to which readers of the Bible have dated the fall of the walls. Its size here is an estimate.",
+   wiki: "John Garstang", also: ["https://en.wikipedia.org/wiki/Tell_es-Sultan"]}
+- {id: four-rooms, name: "House with four rooms", at: [31.87090, 35.44548], turn: 100, rank: 3, evidence: excavated,
+   shape: {kind: casa, width: 11, depth: 12, height: 3.6, court: true, colour: stone}, phases: [[720 BCE, 586 BCE, whole]], built: "Iron Age",
+   text: "A house of the kind that people in Judah and Israel built for centuries: three long rooms and a cross room behind. It stood on the eastern slope, where the town of Judah spread down to the spring.",
+   wiki: "Tell es-Sultan"}
+
+# The palaces of the Hasmoneans and of Herod, at the mouth of Wadi Qelt
+- {id: hasmonean-palace, name: "Winter palace of the Hasmoneans", at: [31.85365, 35.43373], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: samarran, width: 50, depth: 50, height: 9, brick: true, courts: [[0, 0, 16, 16]], blocks: [[-18, -18, 12, 12, 13], [18, -18, 12, 12, 13]]}, phases: [[125 BCE, 31 BCE, whole]], built: "about 125 BCE, under John Hyrcanus I",
+   text: "Priests who had become kings of Judea came down here from Jerusalem in winter. Their palace, 50 metres square, had rooms painted like marble around an open court. The earthquake of 31 BCE broke it. Herod then buried it under a mound, so that some of its walls still stand seven metres high.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: pool-east, name: "Swimming pools of the Hasmoneans", at: [31.85428, 35.43472], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: basin, width: 13, depth: 18, height: 1}, phases: [[90 BCE, 31 BCE, whole]], built: "about 90 BCE, under Alexander Jannaeus",
+   text: "Two large pools for swimming, side by side, fed by aqueducts. In 36 or 35 BCE Aristobulus, high priest and still a boy, drowns in a pool of the palace while friends push him under in play. The historian Josephus says that Herod, his brother-in-law, ordered it. Herod later joined the two pools into one.",
+   wiki: "Hasmonean and Herodian royal winter palaces", also: ["https://en.wikipedia.org/wiki/Aristobulus_III_of_Judea"]}
+- {id: pool-west, name: "Second pool of the pair", at: [31.85428, 35.43452], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 13, depth: 18, height: 1}, phases: [[90 BCE, 31 BCE, whole]], built: "about 90 BCE",
+   text: "The western of the two large pools of the Hasmoneans.", wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: pavilion, name: "Pavilion by the pools", at: [31.85405, 35.43463], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 17, depth: 21, step: 1, column: 5, front: 6, side: 8, order: doric}, phases: [[90 BCE, 31 BCE, whole]], built: "about 90 BCE",
+   text: "A hall of 21 by 17 metres in the form of a Doric temple, from which the king's guests looked over the pools.", wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: twin-east, name: "Twin palaces", at: [31.85313, 35.43411], turn: 170, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 25, depth: 25, height: 6, atria: [[0, 0, 9, 9]]}, phases: [[74 BCE, 31 BCE, whole]], built: "about 74 BCE",
+   text: "Two palaces of 25 by 25 metres that look alike, each with a bath. The guess is that Queen Salome Alexandra had them built for her sons Hyrcanus and Aristobulus, so that neither would envy the other. After her death they fought for the crown, and Rome took the land.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: twin-west, name: "The other twin palace", at: [31.85311, 35.43379], turn: 170, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 25, depth: 25, height: 6, atria: [[0, 0, 9, 9]]}, phases: [[74 BCE, 31 BCE, whole]], built: "about 74 BCE",
+   text: "The second of the twin palaces.", wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: hall-benches, name: "Hall with benches", at: [31.85355, 35.43524], turn: 45, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 12, depth: 16, height: 5.5, face: columns}, phases: [[70 BCE, 31 BCE, whole]], built: "about 70 to 50 BCE",
+   text: "A hall of pillars with benches, a niche and a ritual bath. Its digger Ehud Netzer took it for a synagogue, which would make it one of the oldest known. Others think it was the office of the estate.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: winepress, name: "Press and workshops of the estate", at: [31.85440, 35.43572], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 34, depth: 24, height: 4, porch: 5, ground: paving}, phases: [[90 BCE, 68, whole]], built: "1st century BCE",
+   text: "A huge press for wine and for honey from dates, and workshops for balsam, the most precious plant of Judea. Its resin dripped from small cuts in the bark, and healers and rich people as far as Rome bought it.",
+   wiki: "Hasmonean and Herodian royal winter palaces", also: ["https://en.wikipedia.org/wiki/Balm_of_Gilead"]}
+- {id: balsam, name: "Balsam garden", at: [31.85436, 35.44038], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: platform, width: 4, depth: 4, height: 0.4, colour: stone}, phases: [[110 BCE, 135, whole]], built: "from the 4th century BCE or before",
+   text: "The Greek writer Theophrastus knew two gardens near Jericho as the only home of balsam, the larger of 20 acres. The bushes grew no higher than two cubits. Mark Antony gave the land to Cleopatra, and Herod paid her rent. In the war of 66 to 70 people fought over the groves, and Rome then set a guard on them. The place of the garden is a guess.",
+   wiki: "Balm of Gilead"}
+- {id: palace-1, name: "Herod's first palace", at: [31.84975, 35.43517], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 46, depth: 86, height: 8, porch: 7, ground: paving, stone: true}, phases: [[35 BCE, 68, whole]], built: "about 35 BCE",
+   text: "While the land still belonged to Cleopatra and the old royal family used the palace across the wadi, Herod built this house of 86 by 46 metres on rented ground. It had a court with columns and a bath. Diggers of 1951 took it for a gymnasium.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: palace-2, name: "Herod's second palace", at: [31.85365, 35.43374], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 43, depth: 35, height: 8, colour: red, atria: [[0, 2, 14, 11]], upper: [-12, -8, 16, 14, 4]}, phases: [[30 BCE, 68, whole]], built: "about 30 BCE",
+   text: "After the earthquake of 31 BCE Herod heaped a mound over the broken palace of the Hasmoneans and set a villa on top, some eight metres above the gardens.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: pool-joined, name: "Herod's swimming pool", at: [31.85428, 35.43463], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: basin, width: 32, depth: 18, height: 1}, phases: [[30 BCE, 68, whole]], built: "about 30 BCE",
+   text: "The two pools of the Hasmoneans made into one of 32 by 18 metres.", wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: palace-3, name: "Herod's third palace", at: [31.85192, 35.43652], turn: 198, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 100, depth: 35, height: 8.5, colour: red, atria: [[-24, 0, 16, 16], [20, 2, 14, 14]], upper: [42, 0, 14, 28, 2.5]},
+   phases: [[15 BCE, 4 BCE, whole], [4 BCE, 68, whole], [68, 330, ruin], [1975, now, floor]], built: "about 15 BCE",
+   text: "The largest of the palaces lay on both banks of Wadi Qelt, joined by a bridge, so that guests could watch the winter water run between its halls. Builders from Italy, as it seems, laid small stones in a net pattern and covered them with painted plaster. Herod died in Jericho in 4 BCE. Rebels burned a palace here, and his son Archelaus built it again.",
+   wiki: "Hasmonean and Herodian royal winter palaces", also: ["https://en.wikipedia.org/wiki/Herod_the_Great"]}
+- {id: sunken-garden, name: "Sunken garden", at: [31.85110, 35.43595], turn: 18, rank: 2, evidence: excavated,
+   shape: {kind: ariha, form: garden, width: 120, depth: 38, height: 5}, phases: [[15 BCE, 68, whole], [68, 330, ruin]], built: "about 15 BCE",
+   text: "A garden below the level of the bank, with a wall of niches behind it that looked over the wadi to the great halls. Its size and its planting are estimates.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: great-pool, name: "Great pool of the third palace", at: [31.85065, 35.43718], turn: 18, rank: 3, evidence: excavated,
+   shape: {kind: basin, width: 84, depth: 40, height: 1.2}, phases: [[15 BCE, 68, whole]], built: "about 15 BCE",
+   text: "The largest pool of the estate, for swimming and boats, and a store of water for the groves. Its size here is an estimate.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: southern-mound, name: "Round hall on the southern mound", at: [31.85040, 35.43602], turn: 18, rank: 3, evidence: excavated,
+   shape: {kind: rotunda, diameter: 18, height: 13}, phases: [[15 BCE, 68, whole]], built: "about 15 BCE",
+   text: "Herod's builders heaped up a second hill south of the wadi and set a hall on it, which probably held a bath and a view. All above its footings is a guess.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: abbasid-fort, name: "Fort on the southern mound", at: [31.85040, 35.43602], turn: 18, rank: 3, evidence: excavated,
+   shape: {kind: fort, wall: 5, brick: true, square: true, towers: [[31.85031, 35.43585, 5, 6], [31.85031, 35.43618, 5, 6], [31.85049, 35.43618, 5, 6], [31.85049, 35.43585, 5, 6]]}, phases: [[760, 880, whole], [880, 1200, ruin]], built: "8th century",
+   text: "An oval fort of the 8th and 9th centuries stood on Herod's hill. A marble slab with verses of the Quran was found in it. It is drawn with four corners.",
+   wiki: "Hasmonean and Herodian royal winter palaces"}
+- {id: hippodrome, name: "Race track of Tell es-Samarat", at: [31.86344, 35.44032], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: olympian, form: track, width: 80, depth: 310, height: 1.2, bank: 6, banks: rl, posts: true}, phases: [[15 BCE, 68, whole], [68, 330, ruin, {kind: olympian, form: track, width: 80, depth: 310, height: 0.8, bank: 3, banks: rl}]], built: "about 15 BCE",
+   text: "A track for horses and a theatre in one, which nobody has found anywhere else. Josephus writes that Herod, when he was dying, had leading men of Judea locked up in the hippodrome of Jericho, to be killed at his death so that the land would mourn. His sister let them go. The size of the track is an estimate.",
+   wiki: "Jericho", also: ["https://en.wikipedia.org/wiki/Herod_the_Great"]}
+- {id: samarat-theatre, name: "Theatre of Tell es-Samarat", at: [31.86517, 35.44032], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: cavea, diameter: 66, height: 10, orchestra: 20, angle: 180}, phases: [[15 BCE, 68, whole], [68, now, ruin]], built: "about 15 BCE",
+   text: "Seats at the northern end of the race track, on a mound that still stands out among the houses. How it looked is an estimate.",
+   wiki: "Jericho"}
+- {id: kypros, name: "Kypros", at: [31.84472, 35.42639], turn: 60, rank: 1, evidence: excavated,
+   shape: {kind: fort, wall: 7, square: true, towers: [[31.84458, 35.42612, 8, 11], [31.84456, 35.42667, 8, 11], [31.84485, 35.42671, 8, 11], [31.84488, 35.42616, 8, 11]]}, phases: [[160 BCE, 63 BCE, whole], [35 BCE, 66, whole], [66, now, ruin]], built: "2nd century BCE; again under Herod",
+   text: "A fort over the mouth of Wadi Qelt. The Seleucids or the Hasmoneans built the first, and Pompey destroyed it. Herod built it anew with two baths, more a villa with a view than a castle, and named it for his mother, a Nabataean. In 66 rebels against Rome killed its garrison and tore it down. Its outline here is an estimate.",
+   wiki: "de:Kypros (Festung)"}
+- {id: jewish-cemetery, name: "Jewish cemetery", at: [31.86704, 35.43550], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: hypogeum, width: 4, depth: 8, height: 1}, phases: [[100 BCE, 68, whole]], built: "about 100 BCE to 68 CE",
+   text: "Families of the garden city cut their tombs into the foot of the hills. One had two painted rooms with 22 chests of bones. Some of those in it bore the nickname Goliath, perhaps because they were tall, and one, Theodotus, had been freed from slavery by the Roman empress Agrippina. This one stands for them all, and its place is approximate.",
+   wiki: "Jericho"}
+- {id: dok, name: "Fortress of Dok", at: [31.87452, 35.43043], turn: 95, rank: 2, evidence: excavated,
+   shape: {kind: fort, wall: 6, square: true, towers: [[31.87441, 35.43005, 7, 9], [31.87441, 35.43081, 7, 9], [31.87463, 35.43081, 7, 9], [31.87463, 35.43005, 7, 9]]}, phases: [[160 BCE, 68, whole], [68, 1130, ruin], [1130, 1187, whole], [1187, now, ruin]], built: "about 160 BCE; again in the 12th century",
+   text: "In 134 BCE Simon, high priest and leader of Judea, was murdered at a banquet in this fort, together with two of his sons. His host was his son-in-law Ptolemy, who commanded Jericho. A third son, John Hyrcanus, escaped and became ruler. The Templars built a castle on the same peak in the 12th century, 76 by 30 metres, to guard pilgrims.",
+   wiki: "Mount of Temptation", also: ["https://en.wikipedia.org/wiki/Simon_Thassi"]}
+
+# Late antiquity
+- {id: quruntul, name: "Monastery of the Temptation", at: [31.87448, 35.43243], turn: 95, rank: 1, evidence: standing,
+   shape: {kind: ariha, form: cliff, width: 120, depth: 10, height: 13},
+   phases: [[340, 614, early, {kind: ariha, form: cliff, width: 45, depth: 7, height: 8}], [614, 1133, ruin, {kind: ariha, form: cliff, width: 45, depth: 7, height: 8}], [1133, 1187, early, {kind: ariha, form: cliff, width: 60, depth: 8, height: 9}], [1187, 1874, ruin, {kind: ariha, form: cliff, width: 60, depth: 8, height: 9}], [1895, now, whole]],
+   built: "340; today's of 1874 to 1904",
+   text: "Christians hold that Jesus fasted for forty days in a cave on this cliff and that the devil tempted him here. Hermits cut cells into the rock from the 4th century on, 35 of them by one count. The monks left after the Persian war of 614. Crusaders had a priory here, and the Greek Orthodox Church built today's monastery on land it bought in 1874.",
+   wiki: "Monastery of the Temptation", also: ["https://en.wikipedia.org/wiki/Mount_of_Temptation"]}
+- {id: choziba, name: "Monastery of Saint George of Choziba", at: [31.84319, 35.41472], turn: 160, rank: 1, evidence: standing,
+   shape: {kind: ariha, form: cliff, width: 75, depth: 12, height: 15},
+   phases: [[500, 614, early, {kind: ariha, form: cliff, width: 45, depth: 9, height: 9}], [614, 1179, ruin, {kind: ariha, form: cliff, width: 45, depth: 9, height: 9}], [1179, 1370, early, {kind: ariha, form: cliff, width: 55, depth: 10, height: 11}], [1370, 1878, ruin, {kind: ariha, form: cliff, width: 55, depth: 10, height: 11}], [1901, now, whole]],
+   built: "about 420; today's finished in 1901",
+   text: "Monks came to this gorge about 420, to the cave where they believed ravens had fed the prophet Elijah. Persian soldiers killed fourteen of them in 614. The house was built again under the crusaders, left, and restored by a Greek monk, Kalinikos, from 1878 to 1901. Monks live in it today.",
+   wiki: "Monastery of Saint George of Choziba"}
+- {id: eliseus, name: "Church of Saint Eliseus", at: [31.85696, 35.45562], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: domed, width: 18, depth: 26, height: 10, dome: {diameter: 10, top: 18, surface: lead}}, phases: [[500, 659, whole], [659, 1000, ruin]], built: "5th or 6th century",
+   text: "Byzantine Jericho had a church with a dome for the prophet Elisha, who made the spring good. Its place and size are guesses, and so is its end in the earthquake of 659.",
+   wiki: "Jericho"}
+- {id: church-ericha, name: "Church of Ericha", at: [31.85391, 35.45838], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 16, depth: 28, height: 11}, phases: [[450, 659, whole], [659, 900, ruin]], built: "5th century",
+   text: "Christians built many churches in and around the new town. This one stands for them. Its place and size are guesses.",
+   wiki: "Jericho"}
+- {id: shalom, name: "Synagogue Shalom al Yisrael", at: [31.87424, 35.44938], turn: 20, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 10, depth: 13, height: 7}, phases: [[600, 750, whole], [1936, now, whole, {kind: block, width: 14, depth: 16, height: 6, style: plaster}]], built: "late 6th or 7th century",
+   text: "Its mosaic floor has a menorah, a ram's horn and the Hebrew words Peace upon Israel. The synagogue was left in the 8th century. Dimitri Baramki dug it out in 1936, and the Shahwan family, who owned the land, built a house over the floor to protect it. Israel took the house in 1987. In October 2000 Palestinian attackers set it on fire. The city restored it, and since 2007 Jews pray here once a week.",
+   wiki: "Jericho synagogue"}
+- {id: naaran, name: "Synagogue of Na'aran", at: [31.90796, 35.41740], turn: 190, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 15, depth: 22, height: 8, atrium: 9}, phases: [[520, 740, whole], [1921, now, floor]], built: "6th century",
+   text: "A Jewish village lay by these springs, at odds with its Christian neighbours in Jericho. The floor of its synagogue shows the signs of the zodiac beside the lamps of the Temple and many animals. Someone later cut most of the figures out. A Turkish shell laid part of it bare in 1918.",
+   wiki: "Naaran"}
+- {id: st-john, name: "Monastery of Saint John the Baptist", osm: w286172932, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: flat, domes: [{at: [0, 0], diameter: 6, top: 16}]}, phases: [[500, 614, whole], [614, 1150, ruin, {kind: outline, height: 3, wall: travertine, roof: earth}], [1150, 1187, whole], [1187, 1882, ruin, {kind: outline, height: 3, wall: travertine, roof: earth}], [1904, now, whole]], built: "about 500; again in 1904",
+   text: "A monastery like a castle near the place on the Jordan where pilgrims remember the baptism of Jesus. Arabs call it Qasr el-Yahud, the castle of the Jews, since the people of Israel are said to have crossed the river here. How it looked before 1904 is a guess.",
+   wiki: "Qasr al-Yahud", also: ["https://en.wikipedia.org/wiki/Jericho"]}
+- {id: maghtas, name: "Al-Maghtas, churches of the baptism", at: [31.83767, 35.55651], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 18, depth: 28, height: 10}, phases: [[500, 650, whole], [650, now, floor]], built: "about 500",
+   text: "Across the river, in Jordan, lie the remains of churches that marked the baptism of Jesus. Floods broke them more than once. UNESCO listed the place in 2015. The one church drawn here stands for them, at an approximate place.",
+   wiki: "Al-Maghtas"}
+- {id: gerasimus, name: "Deir Hajla, monastery of Saint Gerasimus", osm: w924120623, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: flat, domes: [{at: [0, 0], diameter: 6, top: 15}]}, phases: [[480, 614, whole], [1150, 1290, whole], [1290, 1875, ruin, {kind: outline, height: 3, wall: travertine, roof: earth}], [1875, now, whole]], built: "5th century; today's of 1875",
+   text: "Gerasimus gathered hermits by a spring in the plain in the 5th century. Legend gives him a lion as a friend, from whose paw he drew a thorn. The first house probably lay nearer to the spring.",
+   wiki: "Deir Hajla"}
+- {id: samaritan, name: "Inn of the Good Samaritan", osm: w143224815, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: samarran, width: 56, depth: 44, height: 4.5, courts: [[0, 0, 40, 28]]}, phases: [[550, 1000, whole], [1170, 1480, whole], [1480, 1903, ruin], [1903, now, whole]], built: "6th century",
+   text: "Travellers between Jerusalem and Jericho rested here, halfway through the desert. Christians see in it the inn of the parable, in which a Samaritan helps a man whom robbers had beaten. Today it is a museum of mosaics from churches and synagogues, run by Israel in the occupied West Bank. How long each inn stood is an estimate.",
+   wiki: "Inn of the Good Samaritan"}
+- {id: maldoim, name: "Castle of Maldoim", at: [31.81760, 35.36143], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: fort, wall: 7, square: true, towers: [[31.81742, 35.36116, 8, 10], [31.81742, 35.36169, 8, 10], [31.81778, 35.36169, 8, 10], [31.81778, 35.36116, 8, 10]]}, phases: [[1165, 1200, whole], [1200, now, ruin]], built: "before 1172",
+   text: "The Templars guarded pilgrims from this castle over the red rocks that gave the pass its name. Its outline here is an estimate.",
+   wiki: "Inn of the Good Samaritan"}
+
+# Hisham's Palace
+- {id: qasr, name: "Hisham's Palace", at: [31.88217, 35.45995], turn: 92, rank: 1, evidence: excavated,
+   shape: {kind: samarran, width: 64, depth: 64, height: 11, towers: 16, wall: 1.6, doors: 1, courts: [[0, 0, 28, 28]]}, phases: [[743, 1033, whole], [1033, 1300, ruin], [1935, now, ruin]], built: "about 724 to 744",
+   text: "A palace of the Umayyads, the first dynasty of caliphs, at Khirbat al-Mafjar. It had two floors around a court, and round towers at its corners. A shard with the name Hisham gave it its name, but his nephew al-Walid may have built it. Long it was said that the earthquake of 749 ended it unfinished. The pots found here show that people lived on in it for centuries, and a study of 2013 blames the earthquake of 1033. The size drawn is an estimate.",
+   wiki: "Hisham's Palace"}
+- {id: mafjar-bath, name: "Bath hall of Hisham's Palace", at: [31.88315, 35.45984], turn: 92, rank: 1, evidence: excavated,
+   shape: {kind: ariha, form: bath, width: 29, depth: 29, height: 17}, phases: [[743, 1033, whole], [1033, 1300, ruin], [1935, now, ruin]], built: "about 743",
+   text: "A hall for bathing, music and feasts. Its floor is one mosaic of about 830 square metres, laid in 25 squares with more than five million stones. In a side room a lion catches a gazelle under a fruit tree. The vaults are a reconstruction, and the patterns drawn here only suggest the real ones.",
+   wiki: "Hisham's Palace"}
+- {id: mafjar-cover, name: "Shelter over the mosaic", at: [31.88315, 35.45984], turn: 92, rank: 3, evidence: standing,
+   shape: {kind: ariha, form: cover, width: 46, depth: 42, height: 14}, phases: [[2021, now, whole]], built: "2021",
+   text: "A light roof, paid for by Japan, protects the great mosaic since 2021. Visitors walk over the floor on hanging paths.", wiki: "Hisham's Palace"}
+- {id: mafjar-mosque, name: "Mosque of Hisham's Palace", at: [31.88270, 35.46020], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 24, depth: 18, height: 5, porch: 6, ground: paving, stone: true}, phases: [[743, 1033, whole], [1033, 1300, ruin], [1935, now, ruin]], built: "about 743",
+   text: "The larger of two mosques, north of the palace gate and mostly open to the sky.", wiki: "Hisham's Palace"}
+- {id: mafjar-fountain, name: "Fountain pavilion", at: [31.88234, 35.46062], turn: 92, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 14, depth: 14, height: 6, colour: tuff, atria: [[0, 0, 7, 7]]}, phases: [[743, 1033, whole], [1033, 1300, ruin], [1935, now, floor]], built: "about 743",
+   text: "Water played under a pavilion in the court before the palace.", wiki: "Hisham's Palace"}
+- {id: mafjar-north, name: "Northern building", at: [31.88387, 35.45988], turn: 92, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 46, depth: 40, height: 4.5, brick: true, courts: [[0, 0, 24, 20]]}, phases: [[743, 1200, whole], [1200, 1400, ruin], [2011, now, ruin]], built: "8th century",
+   text: "Stores and workshops of the farm that belonged to the palace. It was in use longer than the halls.", wiki: "Hisham's Palace"}
+- {id: mafjar-museum, name: "Museum of Hisham's Palace", osm: w1462061872, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: travertine, roof: flat}, phases: [[2000, now, whole]], built: "2000", text: "Pots and other finds from the palace.", wiki: "Hisham's Palace"}
+
+# Sugar, pilgrims and villagers
+- {id: sugar, name: "Tawahin es-Sukkar, the sugar mills", at: [31.87117, 35.43866], turn: 95, rank: 1, evidence: excavated, base: low,
+   shape: {kind: ariha, form: mill, width: 44, depth: 36, height: 16}, phases: [[1120, 1450, whole], [1450, now, ruin]], built: "12th century",
+   text: "Water from the springs of Duyuk and Nueima fell down a shaft and turned the stone that crushed the cane. The juice was boiled over a furnace and set in cones of clay. Growers here made sugar already before the crusaders, who turned it into an industry. In 1226 the geographer Yaqut calls Jericho's sugar the best of the valley. Palestinian archaeologists dug the mill out in 2000 and 2001. Its size here is an estimate.",
+   wiki: "Jericho", also: ["https://libapps.luc.edu/digitalexhibits/s/honr212/page/catalogue-tawahin-es-sukkar"]}
+- {id: nabi-musa, name: "Nabi Musa", osm: w280964821, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: flat, vaults: 7, domes: [{at: [-6, 4], diameter: 9, top: 14}], minarets: [{at: [14, 14], height: 22, galleries: 1}]}, phases: [[1270, 1475, whole, {kind: cairene, width: 14, depth: 14, height: 5.5, colour: stone, domes: [{at: [0, 0], diameter: 7, top: 10, style: plain}]}], [1475, now, whole]], built: "1269; hostel 1470 to 1480; rebuilt about 1820",
+   text: "Muslims honour a tomb of the prophet Moses here. The sultan Baybars had the shrine built in 1269. Each spring thousands walked down from Jerusalem for a feast of a week around Easter time. The feast became a stage for Palestinian politics, and shrank after the revolt of the 1930s.",
+   wiki: "Nabi Musa"}
+- {id: mosque-riha, name: "Mosque of er-Riha", osm: w1119325916, turn: 170, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: flat, domes: [{at: [0, 0], diameter: 7, top: 12}], minarets: [{at: [8, 8], height: 24, galleries: 1}]}, phases: [[1600, 1900, whole, {kind: cairene, width: 11, depth: 10, height: 4.5, colour: stone, domes: [{at: [0, 0], diameter: 5, top: 7.5, style: plain}]}], [1950, now, whole]], built: "today's 20th century",
+   text: "The mosque of the old centre bears the name of Usama ibn Zayd, a young commander of the Prophet's time. The small mosque of the Ottoman village drawn before it is a guess.",
+   wiki: "Jericho"}
+- {id: elisha-church, name: "Church of the Prophet Elisha", osm: w1119325908, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1885, now, whole]], built: "late 19th century",
+   text: "The Greek Orthodox church of the town. Orthodox and other pilgrims came again in the late 19th century, and churches bought land here. The year it was built is an estimate.",
+   wiki: "Jericho"}
+- {id: allenby, name: "Allenby Bridge", at: [31.87447, 35.54073], turn: 345, rank: 1, evidence: standing,
+   shape: {kind: trussed, length: 80, spans: 2, width: 8, deck: 4, height: 5}, phases: [[1885, 1918, whole], [1918, 1927, whole], [1928, 1946, whole], [1947, 1967, whole], [1968, now, whole]], built: "1885; today's 1994",
+   text: "The Ottomans built the first bridge here in 1885, and the British general Allenby the next in 1918. An earthquake broke it in 1927, the Jewish force Palmach in 1946 and the war of 1967 once more. It is the only way by which Palestinians of the West Bank may leave for abroad by land, and Israel controls it. Jordan calls it the King Hussein Bridge.",
+   wiki: "Allenby Bridge"}
+
+# Our time
+- {id: camp-aqabat, name: "Aqabat Jabr, refugee camp", at: [31.83862, 35.44207], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: platform, width: 2, depth: 2, height: 0.1, colour: stone}, phases: [[1948, now, whole]], built: "1948",
+   text: "People who had fled or were driven from their homes in 1948 got tents here, then huts of clay. About 30,000 lived in the camp before the war of 1967, when most fled again, over the Jordan. Israel tore down empty houses from 1985 on. The families who stayed are still refugees, and the camp is a town quarter of today.",
+   wiki: "Aqabat Jaber"}
+- {id: camp-sultan, name: "Ein es-Sultan, refugee camp", at: [31.87784, 35.44618], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: platform, width: 2, depth: 2, height: 0.1, colour: stone}, phases: [[1948, now, whole]], built: "1948",
+   text: "Some 20,000 refugees lived here before 1967. In 1985 there were 600. About 4,400 people lived in the camp in 2017.",
+   wiki: "Ein es-Sultan camp"}
+- {id: cable-car, name: "Cable car, lower station", at: [31.86981, 35.44523], turn: 295, rank: 3, evidence: standing,
+   shape: {kind: block, width: 22, depth: 16, height: 8, style: concrete}, phases: [[1998, now, whole]], built: "1998",
+   text: "It carries visitors over the tell and the fields to the monastery on the cliff. It was built for the pilgrims of the year 2000.",
+   wiki: "Monastery of the Temptation"}
+- {id: casino, name: "Oasis casino and hotel", at: [31.82998, 35.45149], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 40, height: 16, style: flats}, phases: [[1998, now, whole]], built: "1998",
+   text: "A casino and hotel for 150 million dollars, opened in the years of the peace talks with the backing of Yasser Arafat. The casino is closed now, and the hotel still takes guests. Its place here is approximate.",
+   wiki: "Jericho"}
+- {id: istiqlal, name: "Al-Istiqlal University", at: [31.87738, 35.45690], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 24, height: 13, style: concrete}, phases: [[2007, now, whole]], built: "2007",
+   text: "Independence University trains officers for the Palestinian police and security forces.", wiki: "Al-Istiqlal University"}
+- {id: hospital, name: "Jericho hospital", at: [31.83613, 35.45549], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 50, depth: 26, height: 10, style: concrete}, phases: [[1998, now, whole]], built: "about 1998",
+   text: "The state hospital of the district. The year it was built is an estimate.", wiki: "Jericho"}
+- {id: alami, name: "Farm of Musa Alami", at: [31.87368, 35.49777], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 46, height: 6, courts: 1, wing: 9, storey: 3.5, colour: plaster, roof: flat}, phases: [[1950, now, whole]], built: "about 1950",
+   text: "The lawyer Musa Alami lost most of his land in 1948. He found water under the desert here and built a farm, with a school and a home for children of the refugees. In 1955 a mob that opposed settling refugees burned it. The farm was built again and lost most of its wells in the war of 1967. The place here is approximate.",
+   wiki: "Musa Alami"}
+- {id: mitzpe, name: "Mitzpe Yeriho", at: [31.81566, 35.39420], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: platform, width: 2, depth: 2, height: 0.1, colour: stone}, phases: [[1978, now, whole]], built: "1978",
+   text: "An Israeli settlement on the hills above the plain, in the occupied West Bank. Most states hold such settlements to be illegal under international law. Israel disputes this.",
+   wiki: "Mitzpe Yeriho"}
+- {id: vered, name: "Vered Yeriho", at: [31.82639, 35.43167], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: platform, width: 2, depth: 2, height: 0.1, colour: stone}, phases: [[1980, now, whole]], built: "1980",
+   text: "An Israeli settlement south of Jericho, in the occupied West Bank. Most states hold such settlements to be illegal under international law. Israel disputes this.",
+   wiki: "Vered Yeriho"}
+- {id: tell, name: "Tell es-Sultan", at: [31.87167, 35.44440], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: platform, width: 2, depth: 2, height: 0.1, colour: stone}, phases: [[1200, now, whole]], built: "from about 10,000 BCE on",
+   text: "The mound of old Jericho: 23 layers of towns, each built on the ruins of the one before, 21 metres high in all. Charles Warren dug here first in 1868, then Ernst Sellin and Carl Watzinger, John Garstang, Kathleen Kenyon, and an Italian and Palestinian team until 2023. UNESCO made it a World Heritage Site in 2023.",
+   wiki: "Tell es-Sultan", also: ["https://de.wikipedia.org/wiki/Tell_es-Sultan"]}

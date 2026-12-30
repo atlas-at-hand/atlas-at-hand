@@ -1,7 +1,7 @@
 export default {
   siteTitle: 'Världen i krig',
-  description: 'En interaktiv karta över världens krig från omkring år 800 till i dag. Följ gränser, fälttåg, slag, belägringar och fredsavtal steg för steg.',
-  subtitle: 'Världens krig från omkring år 800 till i dag. Bläddra mellan åren för att se hur gränserna förändras, eller öppna ett krig och följ det steg för steg.',
+  description: 'En interaktiv karta över världens krig från 3000 f.Kr. till i dag: gränser, fälttåg, slag, belägringar och fredsavtal, steg för steg.',
+  subtitle: 'Världens krig från 3000 f.Kr. till i dag. Bläddra mellan åren för att se hur gränserna förändras, eller öppna ett krig och följ det steg för steg.',
   language: 'Språk',
   switchToDarkTheme: 'Byt till mörkt tema',
   switchToLightTheme: 'Byt till ljust tema',
@@ -33,7 +33,7 @@ export default {
   searchPlaceholder: 'Sök efter krig, slag och fredsavtal',
   country: 'Land',
   allCountries: 'Alla länder',
-  noCountries: 'No countries match.',   // not translated yet
+  noCountries: 'Inga länder matchar.',
   commander: 'Fältherre',
   allCommanders: 'Alla fältherrar',
   commanderOption: '{commander} ({years})',
@@ -84,8 +84,8 @@ export default {
   stepTooltip: '{number}. {title}',
   stepPosition: 'Steg {number} av {total}',
   onTheMap: 'På kartan',
-  watchBattle: 'Watch the battle',   // not translated yet
-  closeBattle: 'Close the battle',   // not translated yet
+  watchBattle: 'Se slaget',
+  closeBattle: 'Stäng slaget',
   keyboardTip: 'Tips: du kan också använda vänster- och högerpilen och flytta kartan genom att dra eller rulla.',
   sourcesFor: 'Källor för {war}',
   storyTitle: '{step} · {war} · {site}',
@@ -118,7 +118,7 @@ export default {
   footerSweden: 'Sverige i krig, ca 1150–1814',
   footerSource: 'Källkod och data',
   footerPrivacy: 'Integritet',
-  footerCredit: 'World at War by {author}. Found a wrong border, date or name? {correction} (a short form on GitHub, which asks for a free account the first time).',   // not translated yet
-  storyCorrection: 'Found a mistake in this step? {correction}',   // not translated yet
-  suggestCorrection: 'Suggest a correction',   // not translated yet
+  footerCredit: 'World at War av {author}. Har du hittat en gräns, ett datum eller ett namn som är fel? {correction} (ett kort formulär på GitHub, som kräver ett gratis konto första gången).',
+  storyCorrection: 'Har du hittat ett fel i det här steget? {correction}',
+  suggestCorrection: 'Föreslå en rättelse',
 };

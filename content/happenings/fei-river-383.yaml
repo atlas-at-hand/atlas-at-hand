@@ -1,0 +1,382 @@
+id: fei-river-383
+name: "Battle of the Fei River"
+kind: battle
+summary: "Fu Jian has united the north of China and marches south with the largest army that the histories know. At a small river the other side asks him to step back a little, so that it can cross and fight. His army begins to withdraw and does not stop. So the old books tell it. Some historians doubt that there was a great battle at all."
+checked: false
+war: battle-of-fei-river
+step: 2
+clock: false
+start: 0383-09-20T08:00
+end: 0384-01-15T18:00
+view: {center: [116.775, 32.598], size_km: [11, 8]}
+sides:
+  - {id: qin, name: "Qin, the empire of Fu Jian", ink: orange}
+  - {id: jin, name: "Jin, the empire in the south", ink: blue}
+units:
+  - id: qin-van
+    side: qin
+    name: "Fu Rong’s vanguard"
+    short: "Fu Rong’s army"
+    type: infantry
+    commander: furong
+    track:
+      - {t: 0383-09-20T08:00, at: [114.02000, 33.00000], frontage_m: 1800, depth_m: 1200, state: moving, note: "Fu Rong leads the vanguard, 250,000 men in the histories. With him go Xianbei, Di, Qiang and Chinese."}
+      - {t: 0383-10-25T08:00, at: [116.45000, 32.60000], frontage_m: 1800, depth_m: 1000, state: formed, note: "They have reached the mouth of the Ying, where it meets the Huai."}
+      - {t: 0383-11-10T08:00, at: [116.45000, 32.60000], frontage_m: 1800, depth_m: 1000, state: moving}
+      - {t: 0383-11-13T08:00, at: [116.74500, 32.57600], facing: 90, frontage_m: 1600, depth_m: 700, state: engaged, note: "They attack Shouyang."}
+      - {t: 0383-11-14T12:00, at: [116.74500, 32.57600], facing: 90, frontage_m: 1600, depth_m: 700, state: formed, note: "The city is taken. Its governor Xu Yuanxi is a prisoner."}
+      - {t: 0383-11-28T08:00, at: [116.74500, 32.57600], facing: 60, frontage_m: 1600, depth_m: 700, state: moving}
+      - {t: 0383-11-28T14:00, at: [116.75700, 32.59700], facing: 45, frontage_m: 2000, depth_m: 420, state: formed, note: "They stand close to the west bank of the Fei. Nobody can come across."}
+      - {t: 0383-11-30T10:00, at: [116.75700, 32.59700], facing: 45, frontage_m: 2000, depth_m: 420, state: moving, note: "The order comes to go back a little."}
+      - {t: 0383-11-30T11:00, at: [116.75000, 32.59150], facing: 45, frontage_m: 2000, depth_m: 600, state: routed, note: "The ranks do not stop again."}
+      - {t: 0383-11-30T11:30, at: [116.74600, 32.58950], facing: 225, frontage_m: 2000, depth_m: 800, state: routed}
+      - {t: 0383-11-30T15:00, at: [116.70500, 32.57700], facing: 245, frontage_m: 2200, depth_m: 1500, state: routed}
+      - {t: 0383-12-01T12:00, at: [116.56000, 32.56500], facing: 270, frontage_m: 2200, depth_m: 2400, state: routed, note: "They walk through the grass and sleep in the open. In the wind and the cries of cranes they hear the enemy."}
+      - {t: 0383-12-05T12:00, at: [115.60000, 32.75000], frontage_m: 1500, depth_m: 2400, state: gone}
+  - id: qin-luo
+    side: qin
+    name: "Liang Cheng’s corps"
+    short: "Liang Cheng"
+    type: infantry
+    strength: 50000
+    track:
+      - {t: 0383-11-14T12:00, at: [116.80000, 32.55500], facing: 80, frontage_m: 900, depth_m: 500, state: moving}
+      - {t: 0383-11-17T12:00, at: [117.11500, 32.72000], facing: 100, frontage_m: 1500, depth_m: 420, state: formed, note: "They camp by the Luo stream and drive stakes into the Huai."}
+      - {t: 0383-11-24T04:00, at: [117.11500, 32.72000], facing: 100, frontage_m: 1500, depth_m: 420, state: engaged}
+      - {t: 0383-11-24T08:00, at: [117.11300, 32.72300], facing: 0, frontage_m: 1300, depth_m: 500, state: routed, note: "Liang Cheng is dead. His men run for the Huai, and many drown."}
+      - {t: 0383-11-24T16:00, at: [117.08900, 32.73300], frontage_m: 900, depth_m: 600, state: destroyed, note: "15,000 are dead, says the Zizhi tongjian."}
+      - {t: 0383-11-27T12:00, at: [117.08900, 32.73300], frontage_m: 900, depth_m: 600, state: gone}
+  - id: qin-horse
+    side: qin
+    name: "Fu Jian’s 8,000 light horsemen"
+    short: "Fu Jian’s guard"
+    type: cavalry
+    strength: 8000
+    track:
+      - {t: 0383-11-18T08:00, at: [115.05000, 33.35000], frontage_m: 300, depth_m: 700, state: moving, note: "Fu Jian leaves his main army at Xiangcheng and hurries to his brother."}
+      - {t: 0383-11-20T18:00, at: [116.76000, 32.58200], facing: 60, frontage_m: 500, depth_m: 300, state: formed, note: "Whoever tells that the emperor is here will have his tongue pulled out."}
+      - {t: 0383-11-28T08:00, at: [116.76000, 32.58200], facing: 60, frontage_m: 500, depth_m: 300, state: moving}
+      - {t: 0383-11-28T12:00, at: [116.74700, 32.59300], facing: 45, frontage_m: 600, depth_m: 260, state: formed}
+      - {t: 0383-11-30T10:00, at: [116.74700, 32.59300], facing: 45, frontage_m: 600, depth_m: 260, state: moving}
+      - {t: 0383-11-30T11:30, at: [116.73500, 32.58600], facing: 235, frontage_m: 600, depth_m: 500, state: routed}
+      - {t: 0383-11-30T17:00, at: [116.62000, 32.55000], facing: 260, frontage_m: 500, depth_m: 900, state: gone}
+  - id: jin-main
+    side: jin
+    name: "The army of Jin"
+    short: "Army of Jin"
+    type: infantry
+    commander: xiexuan
+    strength: 70000
+    track:
+      - {t: 0383-11-14T08:00, at: [117.60000, 32.72000], facing: 270, frontage_m: 1200, depth_m: 700, state: moving, note: "Many of these men are sons of refugees from the north."}
+      - {t: 0383-11-18T12:00, at: [117.25500, 32.69000], facing: 280, frontage_m: 1200, depth_m: 500, state: formed, note: "They halt 25 li before the Luo stream, some ten kilometres, and do not dare to go on."}
+      - {t: 0383-11-24T09:00, at: [117.25500, 32.69000], facing: 280, frontage_m: 1200, depth_m: 500, state: moving, note: "By land and by water they go on to the west."}
+      - {t: 0383-11-26T08:00, at: [116.82300, 32.59600], facing: 265, frontage_m: 700, depth_m: 900, state: formed}
+      - {t: 0383-11-27T06:00, at: [116.82300, 32.59600], facing: 265, frontage_m: 700, depth_m: 900, state: moving}
+      - {t: 0383-11-27T12:00, at: [116.77700, 32.60000], facing: 205, frontage_m: 1900, depth_m: 280, state: formed, note: "They stand on the bank of the Fei, with Mount Bagong behind them."}
+      - {t: 0383-11-30T10:45, at: [116.77700, 32.60000], facing: 205, frontage_m: 1900, depth_m: 280, state: moving, note: "The rest of the army follows across the river."}
+      - {t: 0383-11-30T14:00, at: [116.75400, 32.59000], facing: 225, frontage_m: 1900, depth_m: 500, state: engaged}
+      - {t: 0383-11-30T18:00, at: [116.71000, 32.57800], facing: 250, frontage_m: 1700, depth_m: 600, state: moving, note: "They pursue as far as a place called Green Hill."}
+      - {t: 0383-12-02T12:00, at: [116.76000, 32.58400], facing: 180, frontage_m: 1400, depth_m: 600, state: formed, note: "Shouyang is theirs again."}
+      - {t: 0383-12-06T08:00, at: [116.76000, 32.58400], frontage_m: 1400, depth_m: 600, state: gone}
+  - id: jin-picked
+    side: jin
+    name: "8,000 picked men"
+    short: "8,000 picked men"
+    type: cavalry
+    commander: xieyan
+    strength: 8000
+    track:
+      - {t: 0383-11-27T12:00, at: [116.77150, 32.59950], facing: 215, frontage_m: 800, depth_m: 120, state: formed}
+      - {t: 0383-11-30T10:20, at: [116.77150, 32.59950], facing: 215, frontage_m: 800, depth_m: 120, state: moving, note: "As soon as the enemy moves back they go into the water."}
+      - {t: 0383-11-30T11:00, at: [116.75850, 32.59500], facing: 225, frontage_m: 1000, depth_m: 180, state: engaged}
+      - {t: 0383-11-30T15:00, at: [116.71800, 32.58000], facing: 245, frontage_m: 1200, depth_m: 300, state: moving}
+      - {t: 0383-11-30T20:00, at: [116.65000, 32.57000], facing: 260, frontage_m: 1200, depth_m: 300, state: gone}
+  - id: beifu
+    side: jin
+    name: "Liu Laozhi’s 5,000"
+    short: "Liu Laozhi"
+    type: infantry
+    commander: liulaozhi
+    strength: 5000
+    track:
+      - {t: 0383-11-18T12:00, at: [117.24500, 32.69800], facing: 280, frontage_m: 500, depth_m: 140, state: formed}
+      - {t: 0383-11-23T20:00, at: [117.24500, 32.69800], facing: 280, frontage_m: 500, depth_m: 140, state: moving, note: "They set out against ten times their number."}
+      - {t: 0383-11-24T04:00, at: [117.13300, 32.72100], facing: 270, frontage_m: 600, depth_m: 120, state: engaged, note: "They wade the Luo stream and attack at once."}
+      - {t: 0383-11-24T08:00, at: [117.11200, 32.72200], facing: 330, frontage_m: 600, depth_m: 130, state: engaged, note: "Part of them blocks the way to the ford."}
+      - {t: 0383-11-24T16:00, at: [117.10000, 32.72600], facing: 280, frontage_m: 500, depth_m: 140, state: moving}
+      - {t: 0383-11-27T12:00, at: [116.79100, 32.59600], facing: 200, frontage_m: 500, depth_m: 140, state: formed}
+      - {t: 0383-11-30T11:30, at: [116.79100, 32.59600], facing: 200, frontage_m: 500, depth_m: 140, state: moving}
+      - {t: 0383-11-30T15:00, at: [116.74400, 32.58900], facing: 235, frontage_m: 600, depth_m: 200, state: moving}
+      - {t: 0383-12-02T12:00, at: [116.74700, 32.58000], facing: 180, frontage_m: 500, depth_m: 140, state: formed}
+      - {t: 0383-12-06T08:00, at: [116.74700, 32.58000], state: gone}
+  - id: hubin-men
+    side: jin
+    name: "Hu Bin’s 5,000 on the river"
+    short: "Hu Bin"
+    type: infantry
+    strength: 5000
+    track:
+      - {t: 0383-11-10T08:00, at: [116.83000, 32.66900], facing: 270, frontage_m: 200, depth_m: 300, state: moving, note: "They come up the Huai to save Shouyang."}
+      - {t: 0383-11-14T18:00, at: [116.71800, 32.66600], facing: 180, frontage_m: 400, depth_m: 200, state: formed, note: "Too late. They withdraw to Xiashi and are cut off there. Soon there is nothing to eat."}
+      - {t: 0383-11-27T12:00, at: [116.71800, 32.66600], facing: 180, frontage_m: 400, depth_m: 200, state: formed}
+      - {t: 0383-12-06T08:00, at: [116.71800, 32.66600], state: gone}
+  - id: chui-men
+    side: qin
+    name: "Murong Chui’s 30,000"
+    short: "Murong Chui"
+    type: cavalry
+    commander: chui
+    strength: 30000
+    track:
+      - {t: 0383-11-15T08:00, at: [113.60000, 31.25000], frontage_m: 900, depth_m: 500, state: formed, note: "He stands far in the west, at Yuncheng, against the armies of Jin on the Yangtze."}
+      - {t: 0383-12-05T08:00, at: [113.60000, 31.25000], frontage_m: 900, depth_m: 500, state: moving}
+      - {t: 0383-12-10T08:00, at: [114.00000, 32.90000], frontage_m: 900, depth_m: 500, state: formed, note: "The only army of Qin that is still whole."}
+      - {t: 0383-12-12T08:00, at: [114.00000, 32.90000], frontage_m: 900, depth_m: 500, state: moving}
+      - {t: 0383-12-24T08:00, at: [112.60000, 34.70000], frontage_m: 900, depth_m: 500, state: gone}
+people:
+  - id: fujian
+    name: "Fu Jian"
+    role: "Heavenly King of Qin, of the Di people, 45"
+    side: qin
+    mounted: true
+    later: "One people after another left him in 384. In 385 Yao Chang, one of the few who had urged him to go to war, had him strangled."
+    track:
+      - {t: 0383-09-20T08:00, at: [108.90000, 34.32000]}
+      - {t: 0383-10-28T18:00, at: [115.05000, 33.35000]}
+      - {t: 0383-11-18T08:00, at: [115.05000, 33.35000]}
+      - {t: 0383-11-20T18:00, at: [116.77450, 32.58500]}
+      - {t: 0383-11-26T08:00, at: [116.77450, 32.58500]}
+      - {t: 0383-11-26T09:00, at: [116.77950, 32.58860]}
+      - {t: 0383-11-26T12:00, at: [116.77950, 32.58860]}
+      - {t: 0383-11-28T12:00, at: [116.74900, 32.59500]}
+      - {t: 0383-11-30T10:30, at: [116.74900, 32.59500]}
+      - {t: 0383-11-30T12:00, at: [116.73300, 32.58500]}
+      - {t: 0383-12-01T18:00, at: [116.42000, 32.75000]}
+      - {t: 0383-12-02T10:00, at: [116.42000, 32.75000]}
+      - {t: 0383-12-10T08:00, at: [114.01000, 32.91000]}
+      - {t: 0383-12-12T08:00, at: [114.01000, 32.91000]}
+      - {t: 0383-12-24T08:00, at: [112.60000, 34.71000]}
+      - {t: 0383-12-28T08:00, at: [112.60000, 34.71000]}
+      - {t: 0384-01-10T12:00, at: [108.90000, 34.32000]}
+    events:
+      - {t: 0383-11-30T12:00, kind: wounded, text: "A stray arrow hits him. He rides away alone."}
+      - {t: 0383-12-02T09:00, kind: action, text: "A man brings him a pot of rice and a pig’s leg."}
+      - {t: 0384-01-10T12:00, kind: action, text: "He weeps for his brother Fu Rong before he enters Chang’an. The families of the dead need pay no more taxes."}
+  - id: furong
+    name: "Fu Rong"
+    role: "Fu Jian’s younger brother"
+    side: qin
+    mounted: true
+    track:
+      - {t: 0383-09-20T08:00, at: [114.02000, 33.00000]}
+      - {t: 0383-10-25T08:00, at: [116.45000, 32.60000]}
+      - {t: 0383-11-10T08:00, at: [116.45000, 32.60000]}
+      - {t: 0383-11-13T08:00, at: [116.74700, 32.57700]}
+      - {t: 0383-11-14T18:00, at: [116.77600, 32.58300]}
+      - {t: 0383-11-26T08:00, at: [116.77600, 32.58300]}
+      - {t: 0383-11-26T09:00, at: [116.78000, 32.58855]}
+      - {t: 0383-11-26T12:00, at: [116.78000, 32.58855]}
+      - {t: 0383-11-28T12:00, at: [116.75750, 32.60000]}
+      - {t: 0383-11-30T10:20, at: [116.75750, 32.60000]}
+      - {t: 0383-11-30T11:01, at: [116.75150, 32.59400]}
+    events:
+      - {t: 0383-11-30T11:01, kind: killed, text: "He gallops along the lines to stop his men. His horse falls, and Jin soldiers kill him."}
+  - id: zhuxu
+    name: "Zhu Xu"
+    role: "Officer of Jin, a prisoner in Fu Jian’s service since 379"
+    side: jin
+    mounted: true
+    later: "He went back to Jin with other captured officers, received a post and served for many more years."
+    track:
+      - {t: 0383-11-20T18:00, at: [116.77300, 32.58300]}
+      - {t: 0383-11-21T08:00, at: [116.77300, 32.58300]}
+      - {t: 0383-11-22T10:00, at: [117.25400, 32.69100]}
+      - {t: 0383-11-22T18:00, at: [117.25400, 32.69100]}
+      - {t: 0383-11-23T18:00, at: [116.77300, 32.58300]}
+      - {t: 0383-11-28T12:00, at: [116.74750, 32.59050]}
+      - {t: 0383-11-30T10:45, at: [116.74750, 32.59050]}
+      - {t: 0383-11-30T14:00, at: [116.75600, 32.59500]}
+      - {t: 0383-12-06T08:00, at: [116.75600, 32.59500]}
+    events:
+      - {t: 0383-11-22T10:00, kind: action, text: "He is sent to talk the men of Jin into surrender. In secret he tells them to strike before all of Qin has come."}
+      - {t: 0383-11-30T10:45, kind: action, text: "From behind the lines he shouts that the army of Qin is beaten."}
+      - {t: 0383-12-06T08:00, kind: leaves}
+  - id: xiexuan
+    name: "Xie Xuan"
+    role: "General of Jin, 40"
+    side: jin
+    mounted: true
+    track:
+      - {t: 0383-11-14T08:00, at: [117.60000, 32.72100]}
+      - {t: 0383-11-18T12:00, at: [117.25450, 32.69100]}
+      - {t: 0383-11-24T09:00, at: [117.25450, 32.69100]}
+      - {t: 0383-11-26T08:00, at: [116.82200, 32.59700]}
+      - {t: 0383-11-27T06:00, at: [116.82200, 32.59700]}
+      - {t: 0383-11-27T12:00, at: [116.77500, 32.60050]}
+      - {t: 0383-11-30T10:20, at: [116.77500, 32.60050]}
+      - {t: 0383-11-30T11:00, at: [116.75750, 32.59850]}
+      - {t: 0383-11-30T15:00, at: [116.72000, 32.58100]}
+      - {t: 0383-12-02T12:00, at: [116.76200, 32.58500]}
+      - {t: 0383-12-06T08:00, at: [116.76200, 32.58500]}
+    events:
+      - {t: 0383-11-29T10:00, kind: action, text: "He sends a rider over the Fei to Fu Rong with a proposal."}
+      - {t: 0383-12-06T08:00, kind: leaves}
+    later: "He led the armies of Jin far to the north in the next year, fell ill and died in 388."
+  - id: xieyan
+    name: "Xie Yan"
+    role: "Son of the chief minister Xie An"
+    side: jin
+    mounted: true
+    track:
+      - {t: 0383-11-27T12:00, with: jin-picked}
+  - id: liulaozhi
+    name: "Liu Laozhi"
+    role: "Officer of Jin"
+    side: jin
+    mounted: true
+    track:
+      - {t: 0383-11-18T12:00, with: beifu}
+  - id: xiean
+    name: "Xie An"
+    role: "Chief minister of Jin, 63"
+    side: jin
+    track:
+      - {t: 0383-10-20T08:00, at: [118.79500, 32.06000]}
+      - {t: 0383-12-08T12:00, at: [118.79500, 32.06000]}
+    events:
+      - {t: 0383-10-20T08:00, kind: action, text: "The capital is afraid. He drives out to a country house and plays a board game."}
+      - {t: 0383-12-05T14:00, kind: action, text: "A letter comes while he is playing. “The youngsters have beaten the enemy,” he says, and plays on."}
+      - {t: 0383-12-08T12:00, kind: leaves}
+    later: "The guest saw nothing in his face. When Xie An went in over the threshold, the tooth of his wooden shoe broke off, and he did not notice, says the Book of Jin. He died in 385."
+  - id: ladyzhang
+    name: "Lady Zhang"
+    role: "Fu Jian’s wife"
+    side: qin
+    later: "She killed herself after Fu Jian’s death in 385."
+    track:
+      - {t: 0383-09-20T08:00, at: [108.90200, 34.32100]}
+      - {t: 0383-10-28T18:00, at: [115.05200, 33.35100]}
+      - {t: 0383-12-01T18:00, at: [116.41800, 32.74900]}
+      - {t: 0383-12-02T10:00, at: [116.41800, 32.74900]}
+    events:
+      - {t: 0383-12-02T10:00, kind: leaves, text: "“With what face shall I rule the empire now?” Fu Jian says to her."}
+  - id: chui
+    name: "Murong Chui"
+    role: "Prince of the Xianbei in Fu Jian’s service"
+    side: qin
+    mounted: true
+    later: "In 384 he founded an empire of his own in the north-east, the Later Yan."
+    track:
+      - {t: 0383-11-15T08:00, with: chui-men}
+places:
+  - {name: "Chang’an", at: [108.90000, 34.32000], text: "Fu Jian’s capital, near the Xi’an of today."}
+  - {name: "Xiangcheng", at: [115.05000, 33.35000], text: "Fu Jian’s main army stops here. The place is approximate."}
+  - {name: "Jiankang", at: [118.79500, 32.06000], text: "The capital of Jin, today Nanjing."}
+moments:
+  - t: 0383-09-20T10:00
+    title: "Whips to stop a river"
+    view: {center: [113.6, 33.2], size_km: [1050, 620]}
+    body:
+      - "For 80 years China has been divided. Rulers from the peoples of the steppe and the western hills fight over the north. Millions have fled to the south, where the Jin dynasty lives on. Now Fu Jian, king of the Di people, has all of the north. He wants the south too."
+      - "Fu Jian takes one man in ten from the population. If they all throw their whips into the Yangtze, he has said, they can stop its flow. He already has houses built in Chang’an for the ministers of Jin who will be his prisoners. His brother Fu Rong, his favourite wife Lady Zhang and his youngest son have all advised against it. “War is no business for women,” he told his wife."
+    facts:
+      - ["On foot, say the histories", "over 600,000"]
+      - ["On horseback", "270,000"]
+    doubt: "Few historians believe that such an army marched. The histories themselves say that most of it was still hundreds of kilometres away when the fight came."
+  - t: 0383-11-14T18:00
+    title: "Sand for rice"
+    view: {center: [116.765, 32.614], size_km: [16, 13]}
+    body:
+      - "Fu Rong has taken Shouyang, the city that guards the way south. Five thousand men under Hu Bin came up the Huai too late to help. Now they sit in the narrows of Xiashi, cut off."
+      - "Hu Bin has sand thrown up before the enemy’s eyes, as if it were grain. To his general he writes that the enemy is strong and the food is gone. He fears that he will not see the great army again. The men of Qin catch the messenger."
+    doubt: "The Zizhi tongjian dates the fall of the city to a day that is 28 November by our reckoning. That is only two days before the battle in the annals of Jin. So much cannot have happened in two days, and we put it two weeks earlier."
+  - t: 0383-11-22T10:00
+    title: "The envoy"
+    view: {center: [117.01, 32.64], size_km: [60, 38]}
+    body:
+      - "Qin has 50,000 men on the Luo stream and has closed the Huai with stakes. The army of Jin has halted 25 li away. Fu Jian comes to Shouyang in secret with 8,000 riders. The enemy is weak, his brother has written, and might get away."
+      - "Fu Jian sends Zhu Xu over, to tell the generals of Jin to surrender. Zhu Xu was one of them until he was captured four years ago. He tells them something else. If all of Qin’s men come together, nobody can stand against them. They must strike now."
+    facts:
+      - ["Army of Jin", "70,000 or 80,000 men"]
+    doubt: "What Zhu Xu said in secret is known only from the side that won."
+  - t: 0383-11-24T05:00
+    title: "The Luo stream"
+    view: {center: [117.135, 32.722], size_km: [13, 9]}
+    body:
+      - "Liu Laozhi goes ahead with 5,000 men. He wades through the stream straight at the enemy, kills the general Liang Cheng and sends men to block the ford behind him. The Qin soldiers run for the Huai, and many drown in the winter river."
+      - "After Michael Rogers, who studied the sources in the 1960s, this was the real fight. What follows would then be mostly literature."
+    facts:
+      - ["Dead of Qin", "15,000, or “over 10,000”"]
+      - ["Liang Cheng’s corps", "50,000, or 20,000"]
+    doubt: "The books do not agree. One has an attack by night, others a fight against an enemy drawn up in line. The day is our guess."
+  - t: 0383-11-26T10:00
+    title: "Grass and trees"
+    view: {center: [116.796, 32.601], size_km: [8.5, 6.2]}
+    body:
+      - "The army of Jin comes on by land and water. Fu Jian and Fu Rong look at it from the wall of Shouyang. Its ranks are in good order. On Mount Bagong beyond the river Fu Jian takes the grass and the trees for soldiers. “That is a strong enemy. How can you call them few?” he says. For the first time he looks afraid."
+      - "In China people still say of a frightened man that every bush and tree looks like a soldier to him."
+    doubt: "Li Daoyuan, who climbed the mountain some 140 years later, writes that it had no trees at all. The story may have been made up."
+  - t: 0383-11-29T12:00
+    title: "A polite request"
+    view: {center: [116.764, 32.601], size_km: [5.4, 4]}
+    body:
+      - "Qin stands so close to the bank of the Fei that nobody can cross. Xie Xuan sends a rider to Fu Rong. You have come far into our land, he lets him say, and stand by the water as if for a long stay. Go back a little, so that our men can come over and we can decide it. Would it not be fine to ride with loose reins and watch?"
+      - "Fu Jian’s generals are against it. He has a plan. Let them get halfway across, he says, and then we ride them into the river with our armoured horsemen."
+    doubt: "The place follows Li Daoyuan, who puts the battle on the lowest stretch of the Fei. Rogers thought the whole message was made up after older tales. Others, among them Hans Bielenstein and Thilo Diefenbach, hold that the battle was fought, though not on such a scale."
+  - t: 0383-11-30T11:02
+    title: "The army that cannot stop"
+    view: {center: [116.758, 32.597], size_km: [5.4, 4]}
+    body:
+      - "The army of Qin begins to go back. It is made up of many peoples who do not know each other’s signals, and those behind cannot see why the front is moving. Eight thousand men of Jin come through the water. Behind the lines Zhu Xu shouts that Qin is beaten. Then all of them run."
+      - "Fu Rong gallops along the ranks to stop them. His horse falls, and he is killed."
+    facts:
+      - ["Day", "yihai of the tenth month, 30 November 383"]
+    doubt: "The day is in the annals of the Book of Jin. The Zizhi tongjian puts the battle in the eleventh month. That the ranks could not understand each other is a modern explanation, and no old book says so."
+  - t: 0383-12-01T12:00
+    title: "Wind and the cries of cranes"
+    view: {center: [116.64, 32.60], size_km: [34, 24]}
+    body:
+      - "The fugitives trample each other. The dead cover the fields and block the river, the histories say. By day and night those who are left hear the enemy in the wind and in the cries of the cranes. They do not dare to use the roads. They sleep in the open without food, and it is winter."
+      - "Many are villagers who were called up in the summer. The histories say that seven or eight in ten died, more of hunger and cold than of weapons."
+    facts:
+      - ["Captured", "Fu Jian’s carriage, over 100,000 oxen, horses, mules and camels"]
+    doubt: "The numbers of the dead are those of the victors. Nobody counted."
+  - t: 0383-12-02T09:30
+    title: "A pot of rice"
+    view: {center: [116.48, 32.71], size_km: [44, 31]}
+    body:
+      - "Fu Jian, hit by an arrow, has got away over the Huai alone. He is hungry. A man of the people brings him rice in a pot and a pig’s leg. Fu Jian wants to give him silk. The man will not have it. I am Your Majesty’s child, he says. Does a child ask for payment when it feeds its father?"
+      - "To Lady Zhang, who had warned him, Fu Jian says in tears, “With what face shall I rule the empire now?”"
+    doubt: "Where the man lived and what he was called is not told, and the place is a guess. The books say that Fu Jian fled alone, and in the next line Lady Zhang is with him."
+  - t: 0383-12-05T14:00
+    title: "The news at the game board"
+    view: {center: [118.76, 32.08], size_km: [36, 25]}
+    body:
+      - "In Jiankang the chief minister Xie An is playing a board game with a guest when the letter arrives. He reads it, lays it on the couch and plays on. What is it, asks the guest. “The youngsters have beaten the enemy.”"
+      - "Among the prisoners are musicians. They still know the old temple music, which the court lost when it fled from the north. Victory has a price for the people as well. The next month each of them must pay five shi of rice in tax, more than before."
+  - t: 0383-12-11T08:00
+    title: "One army is left whole"
+    view: {center: [113.4, 33.4], size_km: [560, 380]}
+    body:
+      - "Fu Jian comes with about a thousand riders to Murong Chui, a prince of the Xianbei, whose country he once conquered. Chui’s 30,000 men are the only army that has not been beaten. Kill him, say his son and others. Chui answers that Fu Jian took him in when he had to flee, and gives him the troops."
+      - "At Luoyang more than 100,000 men have come together again."
+    doubt: "The dates of the way home are estimates between the few that the histories give."
+  - t: 0384-01-10T12:00
+    title: "What came after"
+    view: {center: [113.6, 34.3], size_km: [1100, 700]}
+    body:
+      - "Fu Jian weeps for his brother before the gates of Chang’an. He frees the families of the dead from taxes and labour. It does not save his empire. Within a year Murong Chui and Yao Chang have made themselves rulers of parts of it. The people of the plains go through another generation of war."
+      - "China stays divided for two hundred years more. The story of the Fei River was told as proof that a few can beat many, and it was written down by historians who served rulers of the south and later of a united empire."
+notes:
+  - "The story is in the Book of Jin, compiled in the 640s from older histories, and in the Zizhi tongjian of 1084. We read both in Chinese on Wikisource and translated the quotations ourselves. We know of no account by anyone from the army of Qin."
+  - "Michael Rogers’s doubts of 1968, Hans Bielenstein’s answer and Thilo Diefenbach’s article of 2012 are known to us only from Wikipedia and a summary. We have not read the works themselves."
+  - "The city was called Shouchun and at that time Shouyang. The lines of the armies, their ways and every place outside the city are estimates. Only the annals give a day for the battle."
+sources:
+  - {title: "Book of Jin, chapter 9, annals of Emperor Xiaowu (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/晉書/卷009"}
+  - {title: "Book of Jin, chapter 114, Fu Jian (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/晉書/卷114"}
+  - {title: "Book of Jin, chapter 79, Xie An, Xie Xuan and Xie Yan (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/晉書/卷079"}
+  - {title: "Zizhi tongjian, chapter 105 (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/資治通鑑_(維基文庫點校本)/卷105"}
+  - {title: "Zizhi tongjian, chapter 104 (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/資治通鑑_(維基文庫點校本)/卷104"}
+  - {title: "Li Daoyuan, Shuijing zhu, chapter 32 (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/水經注/32"}
+  - {title: "Battle of Fei River (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Fei_River"}

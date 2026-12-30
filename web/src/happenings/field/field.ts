@@ -5,7 +5,7 @@ export type Line = readonly number[];
 
 export const GROUNDS = [
   'ploughland', 'stubble', 'winter-grain', 'fallow', 'meadow', 'pasture', 'gardens', 'marsh', 'heath', 'woods', 'vineyard', 'pond', 'sand', 'bocage', 'paddy',
-  'flooded', 'camp',
+  'flooded', 'camp', 'snow', 'ice',
 ] as const;
 export type GroundKind = (typeof GROUNDS)[number];
 
@@ -52,6 +52,8 @@ export interface Field {
   about?: string[];
   sources?: { title: string; url?: string }[];
 }
+
+export const isThere = ({ from, until }: Pick<Feature, 'from' | 'until'>, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
 
 export type FieldIndex = Record<string, Pick<Field, 'center' | 'box'>>;
 

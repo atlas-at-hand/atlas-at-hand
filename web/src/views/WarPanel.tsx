@@ -1,9 +1,8 @@
 // The wars of a year, and one story told step by step: a war, or the steps of a country or a commander.
 
 import { type CSSProperties, type ReactNode, useEffect, useMemo } from 'react';
-import { formatSpan } from '../chronology';
 import { showsPage, type Told } from '../data/wars';
-import { countryName, eraLabels, locale, t } from '../i18n';
+import { countryName, t } from '../i18n';
 import type { HappeningEntry } from '../happenings/happenings';
 import type { CommanderEntry, Polity } from '../regions/timeline';
 import type { Story } from '../state/mapState';
@@ -13,7 +12,7 @@ import type { Chapter } from '../wars/stories';
 import { inkOf, type LegendLine, legendOf, type LegendWords, type Step, type StepLink, type War, type WarEntry } from '../wars/wars';
 import { HappeningLinks } from './HappeningPanel';
 import { Picker, type PickerGroup, type PickerOption } from './Picker';
-import { stepCount, warYears, written } from './words';
+import { lifeYears, stepCount, warYears, written } from './words';
 
 type OnOpen = (story: Story) => void;
 
@@ -144,7 +143,7 @@ function LensPage({ story, told: { lens }, commanders, happenings, onOpen, name 
   return (
     <>
       <h2>{name}</h2>
-      {commander && <p className="meta">{formatSpan(commander.born, commander.died, { locale, eraLabels, today: '', circa: String })}</p>}
+      {commander && <p className="meta">{lifeYears(commander)}</p>}
       {!lens && <p className="hint">{t('storyLoading')}</p>}
       {lens && (
         <>

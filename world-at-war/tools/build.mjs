@@ -476,6 +476,9 @@ function validSources(sources, where) {
   });
 }
 
+/** Which ends of a war or a life are approximate ("c. -2334"): 's', 'e', 'se' or neither. */
+const roughEnds = (start, end) => (isApproximate(start) ? 's' : '') + (end !== 'ongoing' && isApproximate(end) ? 'e' : '');
+
 // ---------------------------------------------------------------- commanders
 /**
  * The commanders whose campaigns a reader can follow (content/commanders/),
@@ -749,8 +752,7 @@ function buildWar(w, file, ctx) {
   else if (w.outcome !== undefined) { const o = buildOutcome(w, where, steps, { tier: w.tier, start: w.start, sideIds, ctx }); if (o) steps.push(o); }
   // A step tagged with a country puts the war in that country's view.
   for (const st of steps) for (const c of st.countries || []) countries.add(c);
-  // Which ends of the war are approximate ("c. -2334"): 's', 'e' or 'se'.
-  const approximate = (isApproximate(w.start) ? 's' : '') + (w.end !== 'ongoing' && isApproximate(w.end) ? 'e' : '');
+  const approximate = roughEnds(w.start, w.end);
   return {
     war: { id: w.id, name: w.name, start: String(w.start), end: w.end !== undefined ? String(w.end) : null, tier: w.tier, summary: w.summary || '', sides, notes: w.notes || [], sources: w.sources || [], steps },
     // What the site needs at once (the timeline, the lists, routing) …
@@ -932,8 +934,8 @@ export async function build({ check = false, dev = false, quiet = false } = {}) 
     // country has no atoms of its own), for the country filter.
     countries: await buildCountries(topo, new Set(wars.flatMap((w) => w.countries)), store),
     // The commander filter: born and died as keys; the rest comes with data/commanders/<id>.json.
-    // n: how many trips they have, for the length of their lens before their file loads.
-    commanders: commanders.map((c) => ({ id: c.id, name: c.name, b: dateKey(c.born), d: dateKey(c.died), ...(c.trips.length ? { n: c.trips.length } : {}) })),
+    // ca: which of the two are approximate, as with wars. n: how many trips they have, for the length of their lens before their file loads.
+    commanders: commanders.map((c) => ({ id: c.id, name: c.name, b: dateKey(c.born), d: dateKey(c.died), ...(roughEnds(c.born, c.died) ? { ca: roughEnds(c.born, c.died) } : {}), ...(c.trips.length ? { n: c.trips.length } : {}) })),
   };
   // Translations, checked against what the site shows. Translated border
   // notes and catalogue details are needed to size the buckets. A key for a

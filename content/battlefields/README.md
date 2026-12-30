@@ -32,10 +32,12 @@ sources: [{title: ..., url: ...}]
 - **The ground is that of the day.** Leave out motorways, railways, reservoirs, dykes, harbours and suburbs of later times. A village, road or wood is there only if a source or a named estimate puts it there.
 - **`basis` says how each thing is known,** and `estimate: true` marks what is a guess. The panel lists the estimates, and what is drawn as it lies today.
 - **One way of saying where:** `at` for a point, `at` with `across_m` for a rough area (`turn` in degrees clockwise), `line`, `polygon`, `osm` for OpenStreetMap's features by name or number, or `sea: true` for the sea beside today's coastline.
-- **Old shores:** `plus` adds areas to a water or a wood, as sea that is land today, and `minus` takes some off, as a harbour that was land. Contours and shading stop at the water.
+- **Old shores:** `plus` adds areas to a water or a wood, as sea that is land today, and `minus` takes some off, as a harbour that was land. Contours and shading stop at the water. Where the coast itself is missing, as beyond a border, `coast` adds lines to it with the land on their left.
 - **`from` and `until`** let a thing or a cover come or go during the battle, with times as in the happening.
+- **Whose a siege line is** stands in the happening (`lines` there), which takes its place from here by its name.
 - **`settlement`** names the town of a `block` of houses. A town of more than 12 blocks gets closed rows of houses along its streets.
 - **Kinds** are in `AREAS`, `LINES` and `POINTS` of `battlegrounds.py`. `hill`, `cape`, `sector` and `island` are names alone.
+- **A hard winter** has the cover `snow`, or `snow` with its times in the happening if it came or went during the battle. It has the kind `ice` for a frozen sea or lake, and `frozen-river` for a line. Ice is drawn over `water`, so give both `sea: true` and take the open water off the ice with `minus`. How far it reached is nearly always an estimate.
 - **Order counts.** `areas` lie below `features`.
 
 ## Commands

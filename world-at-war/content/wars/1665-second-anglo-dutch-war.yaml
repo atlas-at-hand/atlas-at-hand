@@ -20,7 +20,7 @@ sides:
     success: Dutch success
 notes:
   - Dates are New Style (Gregorian), as used in the Dutch Republic. English accounts usually give Old Style dates, ten days earlier; the Four Days’ Battle, for example, was 1–4 June 1666 Old Style.
-  - The war was also fought off West Africa, in North America and in the Caribbean, which are not shown on the map.
+  - The war was also fought off West Africa, in North America and in the Caribbean. The voyage of Michiel de Ruyter to those coasts in 1664 and 1665 is told with his life.
 sources:
   - title: Second Anglo-Dutch War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Second_Anglo-Dutch_War
@@ -36,19 +36,24 @@ sources:
     url: https://en.wikipedia.org/wiki/Raid_on_the_Medway
   - title: Treaty of Breda (1667) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Breda_(1667)
+  - title: St James’s Day Battle (Wikipedia)
+    url: https://en.wikipedia.org/wiki/St._James%27s_Day_Battle
+  - title: The Diary of Samuel Pepys, June 1667 (Project Gutenberg)
+    url: https://www.gutenberg.org/ebooks/4200
+  - title: Gerard Brandt, Het leven en bedryf van den heere Michiel de Ruiter (1687, in Dutch)
+    url: https://archive.org/details/ned-kbn-all-00001665-001
 steps:
-  - title: Lowestoft and the Four Days’ Battle
-    date: 1664–1666
+  - title: Lowestoft
+    date: 1664–1665
     when: "1665-03-04"
-    borders: "1666-08-20"
+    borders: "1665-06-13"
     countries: [gb, nl]
     body:
-      - Rivalry over trade in Africa, Asia and America brought the two Protestant sea powers back to war, eleven years after their first. English ships seized Dutch trading posts in West Africa in 1664 and New Amsterdam, which became New York, in September, and England declared war in March 1665. On 13 June 1665 the fleets met off Lowestoft. The English, under the King’s brother James, Duke of York, won. The Dutch flagship blew up with Lieutenant-Admiral van Wassenaer van Obdam, and the Dutch lost about 17 ships. The Grand Pensionary, Johan de Witt, rebuilt the fleet under Michiel de Ruyter, while England was struck by the Great Plague.
-      - France and Denmark–Norway joined the Dutch in 1666, though France did little. On 11–14 June 1666 de Ruyter beat the English fleet under George Monck and Prince Rupert in the Four Days’ Battle, one of the longest sea battles ever fought; the English lost about ten ships and thousands of men killed or captured. The English replied by winning the St James’s Day Battle on 4–5 August, and on 19–20 August Sir Robert Holmes burned about 150 merchant ships in the Vlie and the town of West-Terschelling, a raid remembered as Holmes’s Bonfire. Weeks later the Great Fire destroyed much of London.
+      - Rivalry over trade in Africa, Asia and America brought the two Protestant sea powers back to war, eleven years after their first. Both had companies that bought people on the coast of West Africa and sold them in America as slaves, and each wanted the other’s forts. English ships seized Dutch trading posts there in 1664, and in September New Amsterdam, which became New York. England declared war in March 1665.
+      - On 13 June 1665 the fleets met off Lowestoft. The English, under the King’s brother James, Duke of York, won. The Dutch flagship blew up with Lieutenant-Admiral van Wassenaer van Obdam, and the Dutch lost about 17 ships. The Grand Pensionary, Johan de Witt, rebuilt the fleet, and in August he gave it to Michiel de Ruyter, who had just come home from Africa and America. London was meanwhile struck by the Great Plague.
     facts:
       - [Battle of Lowestoft, "13 June 1665, English victory"]
-      - [Four Days’ Battle, "11–14 June 1666, Dutch victory"]
-      - [Holmes’s Bonfire, "19–20 August 1666"]
+      - [De Ruyter given the Dutch fleet, "11 August 1665"]
     markers:
       - kind: naval
         side: en
@@ -56,12 +61,59 @@ steps:
         date: 13 June 1665
         text: The worst Dutch naval defeat of the century. Obdam’s flagship Eendracht exploded, killing almost all on board.
         lonlat: [2.3, 52.35]
+      - kind: event
+        name: London
+        date: summer 1665
+        text: The plague killed about 70,000 people in the city that year by the official count, and probably more.
+        lonlat: [-0.09, 51.51]
+        lp: l
+  - title: The Four Days’ Battle
+    date: 11–14 June 1666
+    when: "1666-06-11"
+    borders: "1666-06-14"
+    countries: [gb, nl]
+    commanders: [michiel-de-ruyter]
+    body:
+      - France and Denmark–Norway joined the Dutch in 1666, though France did little. The fear of a French fleet still made the English send Prince Rupert down the Channel with part of their ships. On 11 June George Monck was left with 56 when he met de Ruyter’s 85 at anchor off the Flemish coast. He attacked.
+      - They fought for four days, one of the longest sea battles there has been. Rupert came back on the third evening, just as Monck was being chased home, and the great Prince Royal ran on the Galloper Sand and was burned with her admiral, Sir George Ayscue, made prisoner. On the last day de Ruyter broke through the English line. The English lost ten ships and the Dutch four.
+      - More than 1,000 English sailors were killed and about 1,800 taken to Holland. Some of them joined the Dutch fleet, which paid its men. Those who refused sat in Dutch prisons for two years. To man the ships again, the English navy took men by force in the ports.
+    facts:
+      - [Four Days’ Battle, "11–14 June 1666, Dutch victory"]
+      - [Ships on the first day, "85 Dutch, 56 English"]
+      - [Prisoners, "about 1,800 English sailors"]
+    markers:
       - kind: naval
         side: nl
         name: Four Days’ Battle
         date: 11–14 June 1666
         text: Fought from the Flemish coast to the Thames estuary. Rupert’s squadron arrived on the third day but could not turn the battle.
         lonlat: [2.0, 51.55]
+    arrows:
+      - side: nl
+        label: De Ruyter
+        phase: 1
+        via: [[3.35, 51.65], [2.9, 51.45], [2.35, 51.4]]
+      - side: en
+        label: Monck
+        phase: 1
+        via: [[1.35, 51.5], [1.75, 51.45], [2.15, 51.38]]
+      - side: en
+        label: Rupert
+        phase: 2
+        via: [[-0.2, 50.55], [1.1, 50.85], [1.6, 51.2], [1.72, 51.55]]
+  - title: St James’s Day and Holmes’s Bonfire
+    date: August 1666
+    when: "1666-08-04"
+    borders: "1666-08-20"
+    countries: [gb, nl]
+    commanders: [michiel-de-ruyter]
+    body:
+      - Seven weeks later the English were out again with 89 ships. On 4 August, St James’s Day in their old calendar, they broke the front of the Dutch line. Cornelis Tromp sailed off with the rear to fight a battle of his own. The next morning de Ruyter had about forty ships left around him, many of them wrecks. “Amongst so many thousands of cannonballs, is there not one that would take me?” he called out on deck. His son-in-law proposed to turn round and die fighting. That brought him to his senses, and he took the ships home over the Flemish shoals. He never forgave Tromp, who lost his command.
+      - On 19 and 20 August Sir Robert Holmes burned about 150 merchant ships in the Vlie and the town of West-Terschelling, where fishermen and pilots lived. In England the raid was called Holmes’s Bonfire. Weeks later the Great Fire destroyed much of London, and many Dutch people took it for a judgement.
+    facts:
+      - [St James’s Day Battle, "4–5 August 1666, English victory"]
+      - [Holmes’s Bonfire, "19–20 August 1666"]
+    markers:
       - kind: naval
         side: en
         name: St James’s Day Battle
@@ -76,21 +128,28 @@ steps:
         text: English boats burned a merchant fleet sheltering in the Vlie, then landed and set fire to West-Terschelling.
         lonlat: [5.216, 53.361]
     arrows:
+      - side: nl
+        label: De Ruyter’s retreat
+        phase: 1
+        via: [[1.75, 51.4], [2.4, 51.55], [3.3, 51.5]]
       - side: en
         label: Holmes
+        phase: 2
         via: [[4.3, 53.5], [4.85, 53.43], [5.18, 53.37]]
-  - title: The Medway and the Peace of Breda
-    date: 1667
-    when: "1667-06-19"
-    borders: "1667-07-31"
+  - title: The Medway
+    date: 14–24 June 1667
+    when: "1667-06-14"
+    borders: "1667-06-24"
     countries: [gb, nl]
+    commanders: [michiel-de-ruyter]
     body:
-      - Short of money after the plague and the fire, Charles II laid up his largest ships at Chatham while peace talks went on at Breda. Johan de Witt decided to force the issue. In June 1667 a Dutch fleet under de Ruyter, with de Witt’s brother Cornelis on board, entered the Thames estuary, took the unfinished fort at Sheerness on 20 June and pushed up the Medway. On 22–23 June Dutch sailors broke the chain across the river at Gillingham, burned several of the greatest English warships off Chatham and towed away the flagship Royal Charles.
-      - It was one of the worst defeats in the history of the Royal Navy, and the Dutch fleet blockaded the Thames for weeks, causing panic in London. The Treaty of Breda was signed on 31 July 1667. Each side kept what it held, so England kept New York and the Dutch kept Suriname, which they had taken that year, and the spice island of Run in the East Indies. The Navigation Acts were eased to let Dutch ships carry goods from Germany to England. The stern of the Royal Charles is still on show in the Rijksmuseum in Amsterdam.
+      - Short of money after the plague and the fire, Charles II laid up his largest ships at Chatham while peace talks went on at Breda. Johan de Witt decided to force the issue. In June 1667 the Dutch fleet under de Ruyter, with de Witt’s brother Cornelis on board to see that it was done, entered the Thames estuary and took the unfinished fort at Sheerness on 20 June. Willem van Ghent took the lighter ships up the Medway. On the 22nd they got past the chain across the river at Gillingham, and on the 23rd, when de Ruyter had joined them, they burned three of the greatest English warships. A boat’s crew found the flagship Royal Charles empty and took her.
+      - The English sailors had not been paid for months, some not for years. They were given tickets instead of money, and many would not fight. Samuel Pepys, one of the men who ran the navy from London, wrote on hearing that the chain was broken that he feared “the whole kingdom is undone”, and sent his gold out of London. He was told that Englishmen on the Dutch ships had shouted, “We did heretofore fight for tickets; now we fight for dollars!”
+      - Cornelis de Witt had forbidden plundering, to shame the English for Terschelling. Villages by the river were robbed all the same, by English soldiers.
     facts:
-      - [Raid on the Medway, "20–24 June 1667, Dutch victory"]
-      - [Treaty of Breda, "31 July 1667"]
-      - [Kept by England, "New York (New Netherland)"]
+      - [Sheerness taken, 20 June 1667]
+      - [Past the chain, 22 June 1667]
+      - [Dutch losses, "about 50 men"]
     markers:
       - kind: taken
         side: nl
@@ -105,15 +164,28 @@ steps:
         text: The Dutch broke the chain at Gillingham, burned the Royal Oak, Loyal London and Royal James and captured the Royal Charles.
         lonlat: [0.53, 51.4]
         lp: l
+    arrows:
+      - side: nl
+        label: De Ruyter
+        via: [[2.6, 51.75], [1.5, 51.55], [0.85, 51.46], [0.6, 51.41]]
+  - title: The Peace of Breda
+    date: July 1667
+    when: "1667-07-31"
+    borders: "1667-07-31"
+    countries: [gb, nl]
+    body:
+      - It was one of the worst defeats in the history of the Royal Navy. De Ruyter’s fleet lay off the Thames for weeks and kept the coal ships from London. The Treaty of Breda was signed on 31 July 1667. Each side kept what it held, so England kept New York and the Dutch kept Suriname, which they had taken that year, and the spice island of Run in the East Indies. Nobody asked the people of those places.
+      - The Navigation Acts were eased to let Dutch ships carry goods from Germany to England. The stern of the Royal Charles is still on show in the Rijksmuseum in Amsterdam.
+    facts:
+      - [Treaty of Breda, "31 July 1667"]
+      - [Kept by England, "New York (New Netherland)"]
+      - [Kept by the Dutch, "Suriname and Run"]
+    markers:
       - kind: treaty
         name: Treaty of Breda
         date: 31 July 1667
         text: England made peace with the Dutch, France and Denmark–Norway.
         lonlat: [4.776, 51.589]
-    arrows:
-      - side: nl
-        label: De Ruyter
-        via: [[2.6, 51.75], [1.5, 51.55], [0.85, 51.46], [0.6, 51.41]]
 outcome:
   title: A Dutch victory, on lenient terms
   body:

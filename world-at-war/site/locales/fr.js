@@ -1,7 +1,7 @@
 export default {
   siteTitle: 'Le monde en guerre',
-  description: 'Une carte interactive des guerres du monde, de l’an 800 environ à nos jours. Suivez les frontières, les campagnes, les batailles, les sièges et les traités, étape par étape.',
-  subtitle: 'Les guerres du monde, de l’an 800 environ à nos jours. Parcourez les années pour voir les frontières évoluer, ou choisissez une guerre pour la suivre étape par étape.',
+  description: 'Une carte interactive des guerres du monde, de 3000 av. J.-C. à nos jours : frontières, campagnes, batailles, sièges et traités, étape par étape.',
+  subtitle: 'Les guerres du monde, de 3000 av. J.-C. à nos jours. Parcourez les années pour voir les frontières évoluer, ou choisissez une guerre pour la suivre étape par étape.',
   language: 'Langue',
   switchToDarkTheme: 'Passer au thème sombre',
   switchToLightTheme: 'Passer au thème clair',
@@ -33,7 +33,7 @@ export default {
   searchPlaceholder: 'Guerres, batailles, traités',
   country: 'Pays',
   allCountries: 'Tous les pays',
-  noCountries: 'No countries match.',   // not translated yet
+  noCountries: 'Aucun pays ne correspond.',
   commander: 'Chef de guerre',
   allCommanders: 'Tous les chefs de guerre',
   commanderOption: '{commander} ({years})',
@@ -84,8 +84,8 @@ export default {
   stepTooltip: '{number}. {title}',
   stepPosition: 'Étape {number} sur {total}',
   onTheMap: 'Sur la carte',
-  watchBattle: 'Watch the battle',   // not translated yet
-  closeBattle: 'Close the battle',   // not translated yet
+  watchBattle: 'Voir la bataille',
+  closeBattle: 'Fermer la bataille',
   keyboardTip: 'Astuce : utilisez les flèches gauche et droite pour changer d’étape. Faites glisser la carte pour la déplacer et utilisez la molette pour zoomer.',
   sourcesFor: 'Sources · {war}',
   storyTitle: '{step} · {war} · {site}',
@@ -118,7 +118,7 @@ export default {
   footerSweden: 'Sweden at War, de 1150 environ à 1814',
   footerSource: 'Code source et données',
   footerPrivacy: 'Confidentialité',
-  footerCredit: 'World at War by {author}. Found a wrong border, date or name? {correction} (a short form on GitHub, which asks for a free account the first time).',   // not translated yet
-  storyCorrection: 'Found a mistake in this step? {correction}',   // not translated yet
-  suggestCorrection: 'Suggest a correction',   // not translated yet
+  footerCredit: 'World at War, par {author}. Une frontière, une date ou un nom vous semble faux ? {correction} (un court formulaire sur GitHub, qui demande un compte gratuit la première fois).',
+  storyCorrection: 'Une erreur dans cette étape ? {correction}',
+  suggestCorrection: 'Proposer une correction',
 };

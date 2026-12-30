@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { around, busy, goesFar, type Happening, laterOf, latestNotes, type Person, personAt, routeAt, routes, turnsOf, type Unit, unitAt, wayOf } from './happenings';
+import { around, busy, during, goesFar, type Happening, laterOf, latestNotes, type Person, personAt, routeAt, routes, snowAt, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import { courseOf, minuteAt, Player, secondAt } from './player';
 import { dateOf, formatDay, formatTime } from './time';
 
@@ -178,4 +178,12 @@ it('draws no way to where a unit comes back after it was gone', () => {
 it('tells a journey from a walk through a town', () => {
   expect(goesFar([{ at: [2.33, 48.86] }, { at: [5.03, 49.23] }, { at: [2.33, 48.86] }])).toBe(true);
   expect(goesFar([{ at: [-0.09, 51.5] }, { at: [-0.12, 51.52] }])).toBe(false);
+});
+
+it('lets snow lie for a span of time', () => {
+  const [first, second] = [{ at: [10, 50], radius: 20, basis: '', until: 100 }, { at: [10, 50], radius: 20, basis: '', from: 300, until: 400 }] as const;
+  const snow = [first, second].map((one) => ({ ...one, at: [10, 50] as [number, number] }));
+  expect([0, 200, 350, 500].map((minute) => snowAt({ snow }, minute))).toEqual([snow[0], null, snow[1], null]);
+  expect(snowAt({}, 0)).toBeNull();
+  expect([during(second, 0, 300), during(second, 0, 301), during(first, 100, 200)]).toEqual([false, true, false]);
 });
