@@ -3,8 +3,9 @@ name: Askia Muhammad’s wars
 start: "1493-02"
 end: "1528-08-26"
 tier: B
-summary: "The wars of Askia Muhammad (Muhammad Ture), who seized the Songhai throne from Sonni Ali’s son in 1493 and ruled until his own son deposed him in 1528. After defeating Sonni Baru at Anfao, near Gao, he made the pilgrimage to Mecca, returned with the title of caliph for the lands of Takrur, and led a campaign against the Mossi in 1497–1498 that the Timbuktu chronicle calls the only true holy war of the region. In the following years his armies marched against Aïr (1500), the Malian town of Zalen (1501), Borgu (1505, with heavy losses), Mali (1506–1507), the Fulani leader Tengella in Diara (1512), Katsina in Hausaland (1513) and the sultan of Agadez (1514–1515). On the way back from Agadez, Kanta Kotal of Kebbi rebelled over his share of the plunder and held off a Songhai expedition in 1516–1517, founding an independent Kebbi. Under Askia Muhammad the Songhai Empire reached its greatest extent, from the upper Senegal to Aïr; in 1528, old and nearly blind, he was deposed by his son Musa."
-countries: [ml, ne, bf, ng]
+summary: "Muhammad Ture, an officer of Sonni Ali, took the throne of Songhai from the king’s son in 1493 and ruled as Askia Muhammad until his own son deposed him in 1528. He made the pilgrimage to Mecca and came home as a caliph’s deputy. Then his armies marched almost every year: against the Mossi, the towns of Mali, Aïr, Borgu, the Fulani leader Tengella, Katsina and Agadez. Songhai grew to its greatest size. Kanta, an ally from Kebbi, broke away because he got no share of the plunder, and stayed free. The chronicles count victories. They mention the captives only when one of them became the mother of a king."
+countries: [ml, ne, bf, ng, bj, mr]
+commanders: [askia-muhammad]
 sides:
   - id: son
     name: Songhai Empire (Askia Muhammad)
@@ -39,122 +40,239 @@ sides:
     moves: Kebbi moves
     success: Kebbi success
 notes:
-  - "The main sources are the Tarikh al-Sudan and the Tarikh al-Fattash, written in Timbuktu more than a century later by scholars who admired Askia Muhammad; dates are their Hijri years as converted by their translators, and many are given only to the year. Leo Africanus, who travelled in the region about 1510–1513, says the askiya conquered Katsina, Kano, Zamfara, Zaria and Gobir; the chronicles mention only the Katsina expedition, and historians doubt that Songhai rule over the Hausa states was more than brief."
+  - "The main source is the Tarikh al-Sudan, written in Timbuktu in the 1650s by al-Sa’di, who honoured the Askias. He gives most campaigns only a line and a year of the Hijra. The Tarikh al-Fattash tells more, but parts of it were forged in the nineteenth century, above all the passages on zanj, people of bound castes whom the askia is said to have given away."
+  - "Leo Africanus passed through the region in about 1510 to 1513. He says that the askia conquered Gobir, Katsina, Zaria, Zamfara and Kano. The chronicles know only the march on Katsina, and the chronicles of Kano know nothing of it. Many historians doubt that Songhai ever ruled there."
+  - "Many places in these campaigns are only names today. Markers for Zalen, Zara and Borgu are approximate, and so are all the lines of march."
 sources:
+  - title: "al-Sa’di, Tarikh es-Soudan, French translation by O. Houdas, 1900, chapters 13 and 14 (Internet Archive)"
+    url: https://archive.org/details/tarikhessoudanpa00sadauoft
+  - title: "Leo Africanus, The History and Description of Africa, English translation by J. Pory, Hakluyt Society 1896, volume 3, book 7 (Internet Archive)"
+    url: https://archive.org/details/historyanddescr04porygoog
+  - title: "N. Levtzion, A seventeenth-century chronicle by Ibn al-Mukhtar: a critical study of Ta’rikh al-fattash (Bulletin of SOAS, 1971)"
+    url: https://doi.org/10.1017/S0041977X00128551
+  - title: "S. M. Cissoko, “The Songhay from the 12th to the 16th century”, in UNESCO General History of Africa, vol. IV (South African History Online)"
+    url: https://www.sahistory.org.za/archive/general-history-africa-volume-iv-africa-twelfth-sixteenth-century
   - title: Askia Muhammad I (Wikipedia)
     url: https://en.wikipedia.org/wiki/Askia_Muhammad_I
   - title: Battle of Anfao (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_Anfao
   - title: Songhai Empire (Wikipedia)
     url: https://en.wikipedia.org/wiki/Songhai_Empire
+  - title: Kingdom of Diarra (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Kingdom_of_Diarra
+  - title: Al-Maghili (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Al-Maghili
   - title: Kanta Kotal (Wikipedia)
     url: https://en.wikipedia.org/wiki/Kanta_Kotal
   - title: Muhammad I Askia (Britannica)
     url: https://www.britannica.com/biography/Muhammad-I-Askia
-  - title: "S. M. Cissoko, “The Songhay from the 12th to the 16th century”, in UNESCO General History of Africa, vol. IV (South African History Online)"
-    url: https://www.sahistory.org.za/archive/general-history-africa-volume-iv-africa-twelfth-sixteenth-century
-  - title: "al-Sa’di, Tarikh es-Soudan, French translation by O. Houdas, 1900, chapter 13 (Internet Archive)"
-    url: https://archive.org/details/tarikhessoudanpa00sadauoft
 steps:
-  - title: Anfao and the Mossi war
-    date: 1493–1498
-    when: "1493"
-    borders: "1498"
-    countries: [ml, bf]
+  - title: Anfao, the taking of the throne
+    date: February – April 1493
+    when: "1493-03-03"
+    borders: "1493-04-02"
+    countries: [ml]
+    commanders: [askia-muhammad]
     body:
-      - "When Sonni Ali drowned in November 1492, his son Abu Bakr Dao, known as Sonni Baru, was proclaimed king. One of Sonni Ali’s leading commanders, Muhammad Ture, attacked him on the night of 18 February 1493 and was driven off, but he gathered his men at Anfao, near Gao, and there won a hard-fought battle in early 1493; the Tarikh al-Sudan dates it to 3 March in one place, while it counts the new reign from 2 April. Sonni Baru fled and spent the rest of his life in exile. The victor took the title askiya and was welcomed by the scholars of Timbuktu, whom Sonni Ali had persecuted. He made his brother Umar Komdiagho kurmina-fari, governor of the western provinces, with his seat at Tendirma."
-      - "In late 1495 Askia Muhammad left for Mecca with a large escort and a great sum in gold, and in Cairo the Abbasid caliph made him his deputy for the lands of Takrur. Back in Gao in August 1497, he turned against the Mossi, Songhai’s old enemies in the Niger bend. He sent the scholar Mur Salih Jawara to summon their king, Na’asira, to accept Islam; when the king refused after consulting his ancestors, the Songhai army invaded, killed many men, laid waste the fields and took the women and children captive. The chronicle calls it the only true holy war ever fought in the region. The northern Mossi lost the initiative to Songhai, but their kingdom survived."
+      - "Muhammad had served Sonni Ali and had often disobeyed him. When he was told to kill or jail someone, he sometimes hid them instead. His mother Kassey feared for him. When the king was angry she went to Timbuktu and asked Nana Tinti, a judge’s granddaughter, to pray for her son."
+      - "Sonni Ali drowned in November 1492, and his son Abu Bakr Dao, called Sonni Baru, became king. Muhammad attacked him in the night of 18 February 1493 and was beaten off. He gathered his men again at Anfao near Gao. On 3 March they fought a battle so fierce, says al-Sa’di, that nearly everyone died in it. Baru fled and never came back. Muhammad took the title askia. By a story that the chronicle tells, Sonni Ali’s daughters had cried the word when they heard the news. It means: he is not."
     facts:
-      - [Battle of Anfao, "early 1493, victory of Muhammad Ture"]
-      - [Pilgrimage, "1495–1497"]
-      - [Expedition against the Mossi, "1497–1498"]
+      - [Battle of Anfao, "3 March 1493, victory of Muhammad Ture"]
+      - [Reign counted from, "2 April 1493"]
     markers:
       - kind: battle
         side: son
         name: Anfao, near Gao
-        date: early 1493
+        date: 3 March 1493
         text: Muhammad Ture defeated Sonni Baru here and took the throne as Askia Muhammad.
         lonlat: [-0.044, 16.272]
+        lp: r
+      - kind: event
+        side: son
+        name: Timbuktu
+        date: before 1493
+        text: Kassey came here to have Nana Tinti pray for her son. Later he favoured the town’s scholars.
+        lonlat: [-3.008, 16.773]
+        lp: t
       - kind: capital
         side: son
         name: Tendirma
         date: about 1497
-        text: Seat of the kurmina-fari, the governor of the western provinces, first held by the askiya’s brother Umar Komdiagho.
+        text: Seat of the kurmina-fari, the governor of the western provinces. The first was the askia’s brother Umar Komdiagho.
         lonlat: [-3.633, 16.133]
         lp: l
+  - title: The war on the Mossi
+    date: 1497–1498
+    when: "1498-02"
+    borders: "1498-04-01"
+    countries: [ml, bf]
+    commanders: [askia-muhammad]
+    body:
+      - "The askia came home from Mecca in August 1497 as the deputy of the caliph and turned on the Mossi. The holy man Mur Salih Jawara said that a lawful holy war must begin with an invitation. So he was sent to the Mossi king, Na’asira, to ask him to become a Muslim. The king went to his temple to ask his ancestors. He came back and said that it was to be war."
+      - "The Songhai army killed many men, laid waste the fields, plundered the houses and took the children away, with other men and women. The chronicle says that God blessed the captives, which seems to mean that they became Muslims. It calls this the only true holy war of the region. The Mossi kingdom was hurt, but it lived on, and its people kept to their ancestors."
+    facts:
+      - [Expedition against the Mossi, "1497–1498"]
+      - [Captives, "Men, women and children, not counted"]
+    markers:
+      - kind: event
+        side: son
+        name: Mossi country
+        date: 1497–1498
+        text: The northern Mossi kingdom, in today’s Yatenga (marker approximate).
+        lonlat: [-2.400, 13.650]
+        lp: b
     arrows:
       - side: son
         label: Against the Mossi, 1497–1498
-        via: [[-0.100, 16.150], [-0.900, 15.300], [-1.800, 14.300], [-2.400, 13.700]]
-  - title: From Aïr to Diara and Katsina
-    date: 1498–1513
+        via: [[-0.100, 16.150], [-0.900, 15.300], [-1.800, 14.300], [-2.350, 13.750]]
+  - title: Aïr and Zalen
+    date: 1498–1501
     when: "1500"
-    borders: "1513"
-    countries: [ml, ne, ng, mr, bj]
+    borders: "1501-06-01"
+    countries: [ml, ne, mr]
+    commanders: [askia-muhammad]
     body:
-      - "Year after year the askiya’s armies went out from Gao. In 1498–1499 he arrested the governor of Baghana and killed the Fulani chief Dinba-Donbi; in 1499–1500 he marched against Aïr. In 1500–1501 Umar Komdiagho failed to take Zalen, held for Mali by its governor Qama-Fiti-Qalli, until the askiya came in person, sacked the town, plundered the palace of the Malian king and carried off members of his family. Djenné had submitted of its own accord when he came to the throne. In 1504–1505 an expedition against Borgu cost the lives of many of the best Songhai commanders; Umar wept, and the askiya is said to have answered that those who had died would have made trouble for him at home."
-      - "In 1506–1507 he campaigned again against Mali. In 1511–1512 his army killed Tengella, a Fulani leader who had built up a following in Diara, at Zara; Tengella’s son Koli Tengella fled west with his men to Futa Toro, where he founded a dynasty. At the end of 1512 the askiya led an expedition to Katsina, in Hausaland, returning in May or June 1513."
+      - "Now the army went out every year. In 1498–1499 the askia seized the governor of Baghana, a province of Mali, and killed the Fulani chief Dinba-Donbi. The next year he marched on Aïr, far to the east."
+      - "In 1500–1501 his brother Umar failed to take Zalen, a town held for Mali by Qama-Fiti-Qalli. The askia came himself. He sacked the town, plundered the palace of the king of Mali and carried off the king’s household. One of the captives was Meryem Dabo. Her son with the askia, Ismail, would one day be king. The chronicle names her for that reason alone. The others have no names."
     facts:
       - [Aïr, "1499–1500"]
       - [Zalen sacked, "1500–1501"]
-      - [Borgu, "1504–1505, heavy Songhai losses"]
-      - [Tengella killed at Zara, "1511–1512"]
-      - [Katsina, "1512–1513"]
     markers:
-      - kind: taken
-        side: son
-        name: Katsina
-        date: 1512–1513
-        text: Target of the askiya’s expedition into Hausaland. Leo Africanus claims wider conquests among the Hausa states, which historians doubt.
-        lonlat: [7.600, 12.990]
       - kind: event
         side: son
-        name: Agadez
+        name: Aïr
         date: 1499–1500
-        text: Capital of the sultanate of Aïr, against which the askiya marched in 1499–1500.
+        text: The askia’s first march towards Agadez.
         lonlat: [7.990, 16.970]
+        lp: t
+      - kind: taken
+        side: son
+        name: Zalen
+        date: 1500–1501
+        text: A town of Mali with a royal palace, sacked by the askia. It is often placed in Diafunu (marker approximate).
+        lonlat: [-10.400, 14.950]
+        lp: t
     arrows:
       - side: son
         label: Aïr, 1500
         phase: 1
         via: [[0.050, 16.300], [2.500, 16.600], [5.500, 16.900], [7.850, 16.950]]
       - side: son
-        label: Borgu, 1505
+        label: Zalen, 1501
         phase: 2
-        via: [[0.000, 16.100], [1.500, 13.800], [3.000, 12.000], [3.600, 10.400]]
+        via: [[-3.700, 16.100], [-5.600, 15.600], [-8.000, 15.200], [-10.250, 14.980]]
+  - title: Borgu and Mali
+    date: 1504–1507
+    when: "1505"
+    borders: "1507"
+    countries: [ml, bj, ng]
+    commanders: [askia-muhammad]
+    body:
+      - "For three years there was no campaign. Then, in 1504–1505, the askia marched down the river against Borgu, which even Sonni Ali had failed to conquer. Many of his bravest men died there. Among them were the Za-Bir-Benda, perhaps the kin of an older line of kings. His brother Umar wept and asked whether he wanted to ruin Songhai. The askia answered that he wanted it to thrive. Those men would have made trouble at home, he said, and so he had brought them to a place where he knew they would die."
+      - "In 1506–1507 he marched against Mali again. Leo Africanus, who came through a few years later, says that the king of Mali had been made to pay so much that he could hardly feed his household. Songhai also took Walata. Its chief fled into the desert, and the askia, who feared that he would come back with the desert peoples, gave him peace in return for a tribute."
+    facts:
+      - [Borgu, "1504–1505, heavy Songhai losses"]
+      - [Mali, "1506–1507"]
+    markers:
+      - kind: event
+        side: none
+        name: Borgu
+        date: 1504–1505
+        text: The kingdoms of Borgu threw the Songhai back (marker approximate).
+        lonlat: [3.600, 10.400]
+        lp: b
+      - kind: taken
+        side: son
+        name: Walata
+        date: about 1504
+        text: Taken by Songhai, then left to its chief in return for tribute, by Leo Africanus.
+        lonlat: [-7.025, 17.288]
+        lp: t
+    arrows:
+      - side: son
+        label: Borgu, 1505
+        via: [[0.000, 16.100], [1.500, 13.800], [3.000, 12.000], [3.600, 10.550]]
+  - title: Tengella, the false prophet
+    date: 1511–1512
+    when: "1512"
+    borders: "1512-03-19"
+    countries: [ml, mr, sn]
+    commanders: [askia-muhammad]
+    body:
+      - "Tengella was a Fulani leader from the west who had moved into the lands of Diara with a large following. The chronicle calls him cursed and a false prophet, and says no more of what he taught. Diara asked Songhai for help. The army marched for two months through dry country and killed him in 1512. Al-Sa’di says that the askia himself led it. Others name his brother Umar."
+      - "Tengella’s son Koli was away with part of the men. He fled west to Futa, on the Senegal river, and made himself king there. His family still ruled when al-Sa’di wrote, some 140 years later."
+    facts:
+      - [Tengella killed at Zara, "1511–1512"]
+    markers:
+      - kind: battle
+        side: son
+        name: Zara (Diara)
+        date: 1511–1512
+        text: Tengella was killed here (marker approximate).
+        lonlat: [-9.350, 15.150]
+        lp: b
+    arrows:
       - side: son
         label: Diara, 1512
-        phase: 3
-        via: [[-3.700, 16.100], [-5.600, 15.600], [-7.600, 15.200], [-9.300, 15.100]]
+        via: [[-3.700, 16.100], [-5.600, 15.600], [-7.600, 15.200], [-9.200, 15.140]]
+  - title: Katsina and what Leo heard
+    date: 1512–1513
+    when: "1513"
+    borders: "1513-05-07"
+    countries: [ne, ng]
+    commanders: [askia-muhammad]
+    body:
+      - "At the end of 1512 the askia went to Katsina, one of the walled Hausa cities, and came back in May or June 1513. That one line is all the chronicle has."
+      - "Leo Africanus tells much more. He says that the askia killed the kings of Gobir, Katsina and Zaria, some of them by treachery, castrated the sons of the king of Gobir, and took a third of what Kano earned. Most of the people of Gobir, he writes, were carried off as slaves. No Hausa source confirms it. It may be a story of terror that traders told on the road, or it may hold a memory of real raids."
+    facts:
+      - [Katsina, "1512–1513"]
+      - [Wider conquest of the Hausa cities, "Told by Leo Africanus alone, and doubted"]
+    markers:
+      - kind: event
+        side: son
+        name: Katsina
+        date: 1512–1513
+        text: The one Hausa city that the chronicle says the askia marched against.
+        lonlat: [7.600, 12.990]
+        lp: r
+      - kind: event
+        side: hau
+        name: Gobir
+        date: about 1513
+        text: Leo Africanus says that its king was killed and its people enslaved. No other source says so (marker approximate).
+        lonlat: [6.700, 14.200]
+        lp: t
+    arrows:
       - side: son
         label: Katsina, 1513
-        phase: 4
-        via: [[0.500, 15.500], [3.500, 13.800], [6.000, 13.200], [7.500, 13.000]]
-  - title: Agadez and Kebbi
-    date: 1514–1528
+        via: [[0.500, 15.500], [3.500, 13.800], [6.000, 13.200], [7.450, 13.000]]
+  - title: Agadez, and Kanta’s revolt
+    date: 1514–1517
     when: "1515"
-    borders: "1528-08-26"
-    countries: [ne, ng, ml]
+    borders: "1517"
+    countries: [ne, ng]
+    commanders: [askia-muhammad]
     body:
-      - "At the end of 1514 the askiya marched against al-Adala, sultan of Agadez, and finished the campaign in 1515; Aïr became tributary to Songhai, though not for long. Among his allies on the expedition was Kanta Kotal, chief of Leka in Kebbi, who expected his share of the plunder when he got home. The Dendi-fari warned him that to claim it would be treated as rebellion. Kanta’s men insisted, so he rebelled, beat the troops sent against him and stopped recognising the askiya. An expedition against him in 1516–1517 achieved nothing, and Kebbi remained independent; under Kanta it became a power that contested Agadez with both Songhai and Bornu."
-      - "In his last years Askia Muhammad went blind, and his sons fought over the succession. His son Musa, the fari-mondzo, rebelled at Kukiya, where the askiya’s brother Yahya was killed trying to bring him to obedience, and on the feast of the sacrifice, 26 August 1528, Musa deposed his father at Gao. The old askiya was confined on an island in the Niger and died in 1538, after another of his sons, Askia Ismail, had brought him back to Gao."
+      - "In 1514–1515 the askia marched on al-Adala, sultan of Agadez. The caravans that passed there made the town rich, and it now had to pay Songhai a tribute. Leo puts it at 150,000 ducats."
+      - "Kanta Kotal, chief of Leka in Kebbi, had fought on the askia’s side and waited for his share of the plunder. The governor of Dendi warned him that if he asked for it he would be treated as a rebel. His men asked where their share was. So he rebelled. He beat the troops sent against him, and in 1516–1517 a full army got nowhere. Kebbi stayed free and became a power of its own."
     facts:
       - [Agadez campaign, "1514–1515"]
       - [Kebbi’s revolt, "1515; Songhai expedition 1516–1517 fails"]
-      - [Askia Muhammad deposed, "26 August 1528"]
     markers:
       - kind: taken
         side: son
         name: Agadez
         date: 1514–1515
-        text: The askiya’s campaign against al-Adala, sultan of Agadez, made Aïr tributary for a time.
+        text: The askia’s campaign against al-Adala, sultan of Agadez, made Aïr tributary for a time.
         lonlat: [7.990, 16.970]
+        lp: t
       - kind: event
-        side: none
-        name: Gao
-        date: 26 August 1528
-        text: Askia Muhammad was deposed here by his son Musa.
-        lonlat: [-0.044, 16.272]
+        side: keb
+        name: Kebbi
+        date: 1515–1517
+        text: Kanta Kotal broke with Songhai over the plunder and beat its armies (marker approximate).
+        lonlat: [4.400, 12.750]
+        lp: b
     arrows:
       - side: son
         label: Agadez, 1514–1515
@@ -163,20 +281,44 @@ steps:
       - side: son
         label: Against Kebbi, 1516–1517
         phase: 2
-        via: [[1.200, 14.000], [2.700, 13.200], [4.200, 12.700]]
-    areas:
-      - style: gained
-        side: keb
-        label: Kebbi, independent from 1515 (approximate)
-        polygon: [[3.300, 13.400], [4.700, 13.700], [5.700, 13.000], [5.200, 11.900], [3.900, 11.700], [3.400, 12.400]]
+        via: [[1.200, 14.000], [2.700, 13.200], [4.200, 12.800]]
+  - title: The blind king
+    date: 1519 – 26 August 1528
+    when: "1528-08-26"
+    borders: "1528-08-26"
+    countries: [ml, ne]
+    commanders: [askia-muhammad]
+    body:
+      - "Umar, the brother who had ruled the west for him, died in 1519. The askia was growing old, and his sons quarrelled over offices. He went blind. His servant Ali Folen stayed at his side and kept it secret, and the sons said that Ali Folen now ruled."
+      - "In 1527 Ali Folen had to flee. Musa, the eldest son, rose at Kukiya with some of his brothers. The askia sent his brother Yahya to talk to them, and they killed him. On 26 August 1528, the feast of the sacrifice, Musa stopped the prayer at Gao and declared himself askia. The old man was moved aside without a fight."
+    facts:
+      - [Askia Muhammad deposed, "26 August 1528"]
+      - [Length of his reign, "35 years"]
+    markers:
+      - kind: event
+        side: none
+        name: Gao
+        date: 26 August 1528
+        text: Askia Muhammad was deposed here by his son Musa.
+        lonlat: [-0.044, 16.272]
+        lp: l
+      - kind: event
+        side: none
+        name: Kukiya
+        date: 1527–1528
+        text: The old royal town down the river, where Musa and his brothers rebelled and Yahya was killed (marker approximate).
+        lonlat: [1.080, 15.350]
+        lp: r
 outcome:
   title: Songhai at its height
   body:
-    - "No treaty closed these wars, which were the campaigns of one reign. Askia Muhammad left Songhai at its greatest extent, from the salt mines of Taghaza in the north to the borders of Yatenga in the south, and from Aïr to Futa Djallon; Taagepera puts its area in 1528 at about 1,400,000 km². Mali lost Diafunu to it in 1501, and Diara came under Songhai rule after Tengella’s death in 1512. Walata, taken in 1504, could not be held against the Tuareg, and the askiya gave it up in return for tribute."
-    - "Not every war paid. The Mossi kingdom survived, the Borgu campaign cost the lives of many of the best Songhai commanders, and Kebbi’s revolt ended Songhai’s hold on Hausaland. The conquered lands were held through provinces under governors, many of them the askiya’s relatives, and by a professional army whose soldiers were legally his slaves and could serve far from the Niger. Musa, who deposed his father, reigned less than three years before his brothers killed him in 1531."
+    - "No treaty closed these wars. When the askia lost his throne, Songhai reached from the salt mines of Taghaza in the Sahara to the edge of the Mossi plateau, and from Aïr to the lands near the Senegal. Mali had lost Diafunu, and Diara obeyed Songhai. Aïr paid tribute for a time. Kebbi was lost for good, and the Mossi and Borgu had held out."
+    - "The empire ran on the work of people who were not free. Most soldiers were slaves of the askia, who inherited what they left. A horse cost about ten captives. The rulers owned villages of slaves who grew grain for them, and the Sorko boatmen of the Niger counted as royal property. In the nineteenth century a ruler of Masina had the old chronicle rewritten so that he could claim such people for himself."
+    - "Scholars had good years under the askia, who gave them gifts and offices. Al-Maghili, a preacher from Tlemcen, wrote him answers that condemned Sonni Ali and so made the new king’s rule lawful. The same man had led attacks on the Jews of the oasis of Tuat, and he talked the askia into arresting the traders from Tuat. Mahmud, the judge of Timbuktu, had them set free. He was the boy who had once been carried to Walata."
   facts:
     - [Result, "Songhai at its greatest extent; Kebbi independent from 1515"]
-    - [Songhai won, "Diafunu from Mali (1501), Diara (1512), Aïr as a tributary, and for a time Walata and Katsina"]
+    - [Songhai won, "Diafunu from Mali (1501), Diara (1512), Aïr as a tributary, and for a time Walata"]
     - [Songhai lost, "Kebbi, which broke away under Kanta Kotal"]
     - [Area, "About 1,400,000 km² in 1528 (Taagepera)"]
+    - [Killed, "Not counted in the chronicles"]
     - [Treaties, "None"]

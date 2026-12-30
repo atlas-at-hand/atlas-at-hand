@@ -1,0 +1,474 @@
+# The landmarks of Trier, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes, and trier.ts
+# those made for this city). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of
+# what stands come from OpenStreetMap and its heights from the state's 3D model. Roman buildings that are gone are placed
+# from the plan of Augusta Treverorum, and medieval ones from Büchel's plan of 1856. Heights and forms of what is gone are
+# estimates unless the text gives them.
+
+# Before the town
+- {id: petrisberg-camp, name: Camp on the Petrisberg, at: [49.7525, 6.6680], turn: 270, rank: 1, evidence: excavated,
+   shape: {kind: fort, wall: 3, town: true, square: true, towers: [[49.75420, 6.66550, 5, 6], [49.75440, 6.67050, 5, 6], [49.75080, 6.67080, 5, 6], [49.75060, 6.66580, 5, 6]]}, phases: [[30 BCE, 28 BCE, whole]],
+   built: "about 30 BCE, by a date from tree rings",
+   text: "Roman soldiers camped on this hill above the valley about twenty years after Caesar's war in Gaul, and left within months. Few finds and one dated piece of wood tell of it. Its outline and its place on the hill are a guess.",
+   wiki: "de:Petrisberg", also: ["de:Augusta_Treverorum"]}
+- {id: franzensknueppchen, name: Franzensknüppchen, at: [49.75447, 6.66143], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: earthwork, width: 51, depth: 51, height: 9, form: cone}, phases: [[100, 450, whole], [450, now, whole, {kind: earthwork, width: 51, depth: 51, height: 5, form: cone}]],
+   built: "in Roman times, for an owner nobody knows",
+   text: "A Roman burial mound 51 metres across on the slope above the town. A ring wall held its edge, and a pillar probably stood in the middle. Its name comes from Franz von Sickingen, who is said to have fired on Trier from here in 1522.",
+   wiki: "de:Franzensknüppchen"}
+
+# The Roman town
+- {id: forum-first, name: Forum, at: [49.75070, 6.63697], turn: 285, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 140, depth: 140, height: 9, porch: 9, ground: paving, stone: true}, phases: [[30, 75, whole]],
+   built: "in the first half of the 1st century",
+   text: "The market square of the new town, where its two main streets crossed. Little of it has been dug, so its size and look are estimates.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: forum, name: Forum, at: [49.75062, 6.63740], turn: 285, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 140, depth: 212, height: 11, porch: 12, ground: paving, stone: true}, phases: [[75, 430, whole], [430, 700, ruin]],
+   built: "enlarged under Emperor Vespasian, 69 to 79",
+   text: "The centre of the town, 140 by 278 metres with its basilica at the west end. Shops lined its sides over cellars. It is known only from pieces of wall under the streets of today, so what is drawn above the ground is an estimate.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: forum-basilica, name: Basilica of the Forum, at: [49.75103, 6.63530], turn: 105, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 100, depth: 26, height: 20, face: columns}, phases: [[75, 430, whole], [430, 700, ruin]],
+   built: "under Emperor Vespasian, 69 to 79",
+   text: "A hall 100 metres long and 25 wide for courts and business closed the forum on the side of the river. Its height is a guess.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: victorinus-house, name: House of Victorinus, at: [49.75160, 6.63445], turn: 195, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 50, depth: 44, height: 8}, phases: [[100, 420, whole]],
+   built: "changed in about 270 for Marcus Piavonius Victorinus",
+   text: "A rich house beside the forum. Its mosaic names Victorinus, an officer who became emperor of the breakaway Gallic empire in 269. The mosaic is in the Rheinisches Landesmuseum.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: viehmarkt-baths, name: Baths under the Viehmarkt, at: [49.75268, 6.63782], turn: 105, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 60, depth: 78, height: 17, face: arches}, phases: [[85, 420, whole], [420, 1615, ruin], [1998, now, whole, {kind: block, width: 46, depth: 60, height: 14, style: glass}]],
+   built: "about 80, perhaps at first for another use; under the glass hall since 1998",
+   text: "The oldest of the town's three great baths filled a whole block. Friars later built their garden on the ruins, and the cattle market covered them from 1811. Diggers of an underground car park found them in 1987, and a hall of glass now stands over them.",
+   wiki: "de:Viehmarktthermen"}
+- {id: barbara-baths, name: Barbara Baths, at: [49.75012, 6.63020], turn: 195, rank: 1, evidence: standing,
+   shape: {kind: baths, width: 172, depth: 96, height: 22, precinct: [172, 200]},
+   phases: [[150, 420, whole], [420, 1675, ruin], [1675, 1880, floor], [1880, now, floor]],
+   built: "in the middle of the 2nd century",
+   text: "When they were built, only the Baths of Trajan in Rome were larger. They were used until the end of Roman rule. A noble family, the lords of the Bridge, lived in the ruins in the Middle Ages. The French blew up what still stood in 1675, and only foundations and cellars are left.",
+   wiki: "de:Barbarathermen", also: [Barbara_Baths]}
+- {id: amphitheatre, name: Amphitheatre, at: [49.74812, 6.64888], turn: 340, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 128, width: 100, height: 11, arena: [70.5, 49], storeys: 1}, phases: [[100, 440, whole], [440, now, grass]],
+   built: "about 100, or in the second half of the 2nd century",
+   text: "About 18,000 people could watch fights here. The seats lay on the hillside on one side and on a bank of earth on the other. The town wall ran up to it, so its gates were also a gate of the town. People and animals were killed here for show. Later it was a quarry and a vineyard.",
+   wiki: "de:Amphitheater_(Trier)", also: [Trier_Amphitheater]}
+- {id: circus, name: Circus, at: [49.75126, 6.64796], turn: 47, rank: 1, evidence: inferred,
+   shape: {kind: circus, length: 450, width: 82, height: 11, obelisks: 1}, phases: [[310, 440, whole], [440, 650, grass]],
+   built: "perhaps under Constantine; a speech of 310 mentions it",
+   text: "The track for chariot races lay between the palace and the amphitheatre. It has never been dug. Only the lines of streets and plots and one speech tell of it, so its length, its bends and its seats are estimates.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: horrea, name: Storehouses, at: [49.75726, 6.63219], turn: 199, rank: 2, evidence: standing,
+   shape: {kind: sheds, width: 54, depth: 70, height: 13, count: 2}, phases: [[300, 640, whole], [640, 1000, ruin]],
+   built: "about 300",
+   text: "Two long halls by the river held grain and goods for the town and the emperor's court. In about 645 a convent moved into them, the later St Irminen. Walls with blind arches still stand inside its buildings.",
+   wiki: "de:St._Irminen", also: ["de:Augusta_Treverorum"]}
+- {id: porta-alba, name: Porta Alba, at: [49.74212, 6.64029], turn: 145, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 18, depth: 11, height: 13, tower: 5}, phases: [[370, 882, whole], [882, 1140, ruin]],
+   built: "in the 4th century",
+   text: "The south-east gate, towards Strasbourg, was cut into the older wall and had only one passage. Its name, white gate, is medieval. It was a castle in the Middle Ages and is gone. Its form above the ground is an estimate.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: porta-media, name: Porta Media, at: [49.74183, 6.63324], turn: 197, rank: 2, evidence: excavated,
+   shape: {kind: gate, width: 36, depth: 18, height: 20, tower: 10}, phases: [[176, 882, whole], [882, 1140, ruin]],
+   built: "with the town wall, after 170",
+   text: "The south gate, where the road to Metz left the town. Its foundations are known. What stood on them is drawn after the Porta Nigra, but lower.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: porta-inclyta, name: Porta Inclyta, at: [49.75160, 6.62840], turn: 278, rank: 2, evidence: inferred,
+   shape: {kind: gate, width: 30, depth: 14, height: 17, tower: 9}, phases: [[176, 882, whole], [882, 1140, ruin]],
+   built: "with the town wall, after 170",
+   text: "The gate at the bridge, whose medieval name means famous gate. Scholars do not agree on which bank it stood. Nothing of it is left, and its place and form are guesses.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: honorary-arch, name: Arch on the Main Street, at: [49.75823, 6.64239], turn: 25, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 22, depth: 7, height: 15, openings: 3}, phases: [[120, 700, whole]],
+   built: "2nd century, perhaps in honour of an emperor",
+   text: "An arch with three openings stood over the main street in Simeonstraße, where the oldest part of the town may have ended. Only its foundations were found.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: roman-palaces, name: Large Roman House in the Palace Quarter, at: [49.75112, 6.63438], turn: 195, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 96, depth: 60, height: 9}, phases: [[90, 420, whole]],
+   built: "late 1st century",
+   text: "A house larger than a block between the forum and the river, perhaps the seat of the procurator who managed the finances of Belgica and the two Germanias. That use is a guess.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: asclepius, name: Temple of Asclepius, at: [49.75345, 6.63113], turn: 285, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 28, depth: 44, podium: 4, column: 11, front: 6}, phases: [[80, 385, whole], [385, 700, ruin]],
+   built: "last third of the 1st century",
+   text: "A temple in a walled yard 170 metres long faced the river by the bridge. It is named after an inscription to the god of healing. In 1993 an excavator beside it hit a bronze pot with more than 2,500 Roman gold coins, 18.5 kilograms of them.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: lenus-mars, name: Temple of Lenus Mars, at: [49.74957, 6.61363], turn: 105, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 28, depth: 32, podium: 3.5, column: 9.5, front: 6, around: true}, phases: [[60, 383, whole], [383, 700, ruin]],
+   built: "on an older holy place, in stone from the 1st or 2nd century",
+   text: "The great temple of the Treveri at a spring under the Markusberg, across the river. Lenus was their god, whom the Romans matched with Mars. The coins found here run from before the Romans to Emperor Gratian, who died in 383.",
+   wiki: "de:Tempelbezirk_Irminenwingert"}
+- {id: herrenbruennchen-temple, name: Temple at the Herrenbrünnchen, at: [49.74548, 6.64600], turn: 30, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 23, depth: 65, podium: 4, column: 15, front: 6}, phases: [[90, 390, whole], [390, 700, ruin]],
+   built: "1st or early 2nd century",
+   text: "A temple on the hillside above the Altbach valley that looked towards the amphitheatre. It was 65 metres long, with six columns 15 metres high at its front. Which god it was for is not known. Large capitals in the cathedral may come from it.",
+   wiki: "de:Tempel_am_Herrenbrünnchen"}
+- {id: altbach-temple, name: Temples in the Altbach Valley, at: [49.74735, 6.64175], turn: 285, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 17, depth: 19, podium: 1, column: 5, front: 6, around: true}, phases: [[60, 337, whole], [337, 420, ruin]],
+   built: "1st to 4th century",
+   text: "More than 70 temples and chapels crowded a stretch of the valley five hectares large. People came here with gifts for Mercury, for the bull god, for the goddesses of the family and for many others, local and Roman side by side. It was given up in the 4th century, perhaps by force in 337. The places of the single temples drawn here are estimates.",
+   wiki: "de:Tempelbezirk_im_Altbachtal"}
+- {id: altbach-b, name: Chapel in the Altbach Valley, at: [49.74765, 6.64110], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 11, depth: 12, podium: 0.8, column: 4, front: 4, around: true}, phases: [[40, 337, whole], [337, 420, ruin]], built: "1st to 4th century",
+   text: "One of the many small square temples of the valley, with a walk around it under a roof, as was usual in Gaul.", wiki: "de:Tempelbezirk_im_Altbachtal"}
+- {id: altbach-c, name: Chapel in the Altbach Valley, at: [49.74690, 6.64245], turn: 15, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 12, depth: 13, podium: 0.8, column: 4, front: 4, around: true}, phases: [[50, 337, whole], [337, 420, ruin]], built: "1st to 4th century",
+   text: "One of the many small square temples of the valley, with a walk around it under a roof, as was usual in Gaul.", wiki: "de:Tempelbezirk_im_Altbachtal"}
+- {id: altbach-d, name: Chapel in the Altbach Valley, at: [49.74680, 6.64120], turn: 195, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 9, depth: 11, podium: 0.8, column: 3.6, front: 4}, phases: [[70, 337, whole], [337, 420, ruin]], built: "1st to 4th century",
+   text: "One of the many small temples of the valley.", wiki: "de:Tempelbezirk_im_Altbachtal"}
+- {id: altbach-e, name: Chapel in the Altbach Valley, at: [49.74655, 6.64190], turn: 105, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 10, depth: 11, podium: 0.8, column: 3.6, front: 4, around: true}, phases: [[90, 337, whole], [337, 420, ruin]], built: "1st to 4th century",
+   text: "One of the many small temples of the valley.", wiki: "de:Tempelbezirk_im_Altbachtal"}
+- {id: altbach-theatre, name: Theatre in the Altbach Valley, at: [49.74725, 6.64060], turn: 105, rank: 3, evidence: excavated,
+   shape: {kind: cavea, diameter: 40, height: 5, orchestra: 14}, phases: [[100, 260, whole]], built: "about 100",
+   text: "A small theatre for plays at the feasts of the gods. Its place in the valley is approximate.", wiki: "de:Tempelbezirk_im_Altbachtal"}
+- {id: porta-nigra, name: Porta Nigra, osm: r1739171, turn: 33, rank: 1, evidence: standing,
+   shape: {kind: nigra, width: 36, depth: 21.5, height: 29.3, form: apse},
+   phases: [[175, 600, whole, {kind: nigra, width: 36, depth: 21.5, height: 29.3, fresh: true}], [600, 1040, whole, {kind: nigra, width: 36, depth: 21.5, height: 29.3}], [1040, 1805, whole, {kind: nigra, width: 36, depth: 21.5, height: 29.3, form: church}], [1805, now, whole]],
+   built: "with the town wall, after 170; never quite finished",
+   text: "The north gate of the Roman town, built of sandstone blocks held by iron clamps, without mortar. Simeon, a Byzantine monk born in Sicily, lived here as a hermit from about 1030 and is said to have had himself walled in. After his death the gate became two churches, one above the other, and the lower storey was buried. Napoleon ordered them removed in 1804. The Prussians finished the work in 1817, and only a small apse was left. Its medieval name means black gate.",
+   wiki: "de:Porta_Nigra", also: [Porta_Nigra], earlier: [North Gate, 1040]}
+
+# The imperial capital
+- {id: audience-hall, name: Constantine's Audience Hall, at: [49.75351, 6.64343], turn: 197, rank: 1, evidence: standing,
+   shape: {kind: aula, width: 32, depth: 71, height: 33},
+   phases: [[311, 480, whole, {kind: aula, width: 32, depth: 71, height: 33, plastered: true}], [480, 950, ruin], [950, 1614, whole, {kind: aula, width: 32, depth: 71, height: 33, form: castle}], [1614, 1844, whole, {kind: aula, width: 32, depth: 71, height: 33, form: palace}], [1856, 1944, whole], [1944, 1954, ruin], [1956, now, whole]],
+   built: "about 305 to 311",
+   text: "The throne hall of Emperor Constantine, one brick room 67 metres long and 33 high. The floor and walls were heated. Franks lived in its shell after the fire of the 5th century, the archbishops made it a castle with towers, and the electors built two of its walls into their palace. The king of Prussia had it rebuilt as a church for Protestants, opened in 1856. It burned out on 14 August 1944 and was restored in bare brick.",
+   wiki: "de:Konstantinbasilika", also: [Aula_Palatina]}
+- {id: imperial-baths, name: Imperial Baths, at: [49.74970, 6.64215], turn: 106, rank: 1, evidence: standing,
+   shape: {kind: baths, width: 137, depth: 100, height: 24, precinct: [145, 250]},
+   phases: [[300, 316, ruin], [375, 440, whole, {kind: caldarium, width: 66, depth: 32, height: 22, ahead: 62, court: [115, 150], form: barracks}], [440, 1100, whole, {kind: caldarium, width: 66, depth: 32, height: 22, ahead: 62, form: ruin}],
+            [1100, 1817, whole, {kind: caldarium, width: 66, depth: 32, height: 22, ahead: 62, form: castle}], [1817, now, whole, {kind: caldarium, width: 66, depth: 32, height: 19, ahead: 62, form: ruin}]],
+   built: "begun shortly before 300, left unfinished when Constantine moved east, changed in the late 4th century",
+   text: "One of the largest baths of the empire was planned here, but nobody ever bathed in it. In the late 4th century the front part was cleared for a wide yard, probably with barracks for the emperor's guard. The hall for the hot bath still stands up to 19 metres high. It was a castle, a corner of the town wall and a town gate in the Middle Ages.",
+   wiki: "de:Kaiserthermen_(Trier)", also: [Trier_Imperial_Baths]}
+- {id: palace-wing, name: Imperial Palace, at: [49.75225, 6.64395], turn: 197, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 110, depth: 150, height: 14, courts: 2, wing: 16, colour: brick, roof: tiles}, phases: [[311, 440, whole], [440, 700, ruin]],
+   built: "under Constantine and his sons",
+   text: "The emperor's palace filled the ground from the cathedral to the baths. Walls and mosaics of it lie under the garden and the museum. How its rooms and courts looked is an estimate.",
+   wiki: "de:Augusta_Treverorum"}
+- {id: cathedral, name: Trier Cathedral, at: [49.75620, 6.64358], turn: 290, rank: 1, evidence: standing,
+   shape: {kind: trierdom, width: 41, depth: 112, height: 39, built: today},
+   phases: [[320, 340, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: twin}], [340, 450, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: quadrat}], [450, 550, ruin, {kind: trierdom, width: 41, depth: 112, height: 39, built: quadrat}], [550, 882, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: quadrat}],
+            [882, 960, ruin, {kind: trierdom, width: 41, depth: 112, height: 39, built: quadrat}], [960, 1070, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: quadrat}], [1070, 1196, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: west}],
+            [1196, 1515, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: choir}], [1515, 1717, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: gothic}], [1717, 1723, ruin, {kind: trierdom, width: 41, depth: 112, height: 39, built: gothic}],
+            [1723, 1883, whole, {kind: trierdom, width: 41, depth: 112, height: 39, built: baroque}], [1883, now, whole]],
+   built: "from about 310; the square Roman core about 340; the west front from 1037; the east choir 1196",
+   text: "The oldest cathedral in Germany. Its heart is a square Roman hall of about 340, whose walls still stand up to 30 metres high. Archbishop Poppo lengthened it to the west with the front of today, and later centuries added the choir, the towers and the vaults. Fire took the roof in 1717, and bombs broke it in 1944. It keeps the Holy Robe, which is held to be a garment of Jesus.",
+   wiki: "de:Trierer_Dom", also: [Cathedral_of_Trier]}
+- {id: south-church, name: Southern Church of the Double Church, at: [49.75582, 6.64318], turn: 283, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 34, depth: 62, height: 20}, phases: [[330, 450, whole], [450, 550, ruin], [550, 882, whole], [882, 1000, ruin], [1000, 1227, whole]],
+   built: "from about 310 to 340",
+   text: "Two great churches stood side by side for the bishop of the imperial capital, among the largest of their time. The northern one became the cathedral. The southern one was mended again and again until the Church of Our Lady took its place. Its form above the ground is an estimate.",
+   wiki: "de:Trierer_Dom", also: ["de:Liebfrauenkirche_(Trier)"]}
+- {id: liebfrauen, name: Church of Our Lady, osm: w50284368, turn: 290, rank: 1, evidence: standing,
+   shape: {kind: liebfrauen, width: 43, depth: 50, height: 34, tower: 50}, phases: [[1260, 1492, whole], [1492, 1631, whole, {kind: liebfrauen, width: 43, depth: 50, height: 34, tower: 85}], [1631, 1944, whole], [1944, 1951, ruin], [1951, now, whole]],
+   built: "about 1230 to 1260",
+   text: "One of the two oldest Gothic churches in Germany, with the plan of a rose of twelve petals, on the ground of the Roman southern church. A tall spire was set on its tower in 1492 and fell in a storm in 1631. Bombs burned the roof in 1944, and it was mended until 1951.",
+   wiki: "de:Liebfrauenkirche_(Trier)", also: ["Liebfrauenkirche,_Trier"]}
+- {id: palatiolum, name: Palatiolum, at: [49.78057, 6.69478], turn: 145, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 65, depth: 56, height: 13, courts: 1, wing: 14, colour: brick, roof: tiles}, phases: [[350, 1130, whole]],
+   built: "about 350",
+   text: "A small palace like a fort, 5 kilometres down the river, perhaps built after the raids of the Franks in 353. A convent used it from about 700. Pieces of its walls stand in the houses and the church of Pfalzel, whose name comes from palatiolum, little palace.",
+   wiki: "de:Palatiolum"}
+- {id: konz-villa, name: Imperial Villa at Konz, at: [49.69495, 6.57443], turn: 285, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 84, depth: 38, height: 11}, phases: [[340, 420, whole], [420, 800, ruin]],
+   built: "in the 4th century",
+   text: "A country house of the emperors, 84 metres long, above the mouth of the Saar. Laws of Valentinian I that name Contionacum as their place were probably signed here. A church built in 1959 stands on it, and some walls and the baths can be seen.",
+   wiki: "de:Kaiservilla_von_Konz"}
+- {id: igel-column, name: Igel Column, at: [49.70917, 6.54944], turn: 190, rank: 1, evidence: standing,
+   shape: {kind: shrine, side: 5.3, foot: 4.5, height: 23, square: true, solid: true}, phases: [[245, now, whole]],
+   built: "in the first half or the middle of the 3rd century, for the Secundinii, cloth merchants",
+   text: "A tomb of red sandstone 23 metres high by the road to Reims. Its carvings show the family's cloth trade, meals and rent day as well as gods. It was painted. It stood through the Middle Ages because people took its figures for Constantine and his mother Helena.",
+   wiki: "de:Igeler_Säule", also: [Igel_Column]}
+
+# Abbeys and churches
+- {id: st-maximin, name: St Maximin, osm: w130385489, turn: 219, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: gable, pitch: 50, colour: slate}},
+   phases: [[353, 882, whole, {kind: church, width: 26, depth: 58, height: 15}], [882, 945, ruin, {kind: church, width: 26, depth: 58, height: 15}], [952, 1240, whole, {kind: romanik, width: 27, depth: 85, height: 20, choir: apse, pair: [8, 28, 36], at: west, stone: tuff}],
+            [1240, 1674, whole, {kind: romanik, width: 30, depth: 88, height: 24, choir: apse, pair: [9, 34, 48], at: west, stone: tuff}], [1684, 1802, whole, {kind: facade, width: 33, depth: 79, height: 22, colour: sand, roof: {kind: gable, pitch: 50, colour: slate}, spires: [{at: [49.75934, 6.65150], side: 6, height: 30, top: 40, skin: lead}, {at: [49.75949, 6.65128], side: 6, height: 30, top: 40, skin: lead}]}],
+            [1802, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "church of 1680 to 1684, on graves of the 4th century",
+   text: "An abbey over the grave of Bishop Maximin, once the richest around Trier. Vikings destroyed it in 882, and the French blew it up in 1674. After 1802 it was a barracks, a prison and a school. The church is a sports hall and a concert hall today, and more than 1,000 stone coffins lie beneath it.",
+   wiki: "de:Reichsabtei_St._Maximin"}
+- {id: st-maximin-abbey, name: Abbey of St Maximin, at: [49.75905, 6.65185], turn: 219, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 74, depth: 66, height: 13, courts: 1, wing: 12, colour: plaster, roof: lead}, phases: [[952, 1674, whole], [1684, 1900, whole]],
+   built: "after the Vikings, and again from 1680",
+   text: "The monks' house around its cloister beside the church. After 1802 it was a barracks. Its place, size and the year it went are estimates.", wiki: "de:Reichsabtei_St._Maximin"}
+- {id: st-paulin, name: St Paulin, osm: w453482585, turn: 224, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, roof: {kind: gable, pitch: 50, colour: slate}, towers: [{at: [0, 28], side: 9, height: 53}]},
+   phases: [[390, 882, whole, {kind: church, width: 30, depth: 100, height: 17}], [882, 1039, whole, {kind: church, width: 26, depth: 80, height: 15}], [1148, 1674, whole, {kind: romanik, width: 27, depth: 80, height: 20, choir: apse, pair: [8, 30, 42], at: west, stone: tuff}], [1757, now, whole]],
+   built: "1734 to 1757, inside to plans of Balthasar Neumann",
+   text: "The third church over the grave of Bishop Paulinus, who died in exile for his faith. Fire destroyed the Roman one in 1039, and French troops blew up the second in 1674. The Baroque hall of today is plain outside and rich inside.",
+   wiki: "de:St._Paulin_(Trier)"}
+- {id: st-matthias, name: St Matthias, osm: w136513654, turn: 285, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 25, depth: 78, height: 24, choir: apse, transept: 34, pair: [6, 28, 36], at: choir, west: [17, 33, 40], stone: tuff},
+   phases: [[480, 882, whole, {kind: church, width: 14, depth: 30, height: 11}], [977, 1127, whole, {kind: romanik, width: 18, depth: 46, height: 15, choir: apse, stone: tuff}], [1148, now, whole]],
+   built: "consecrated by Pope Eugene III in 1148",
+   text: "The church of the southern graves, where the first bishops of Trier lie. In 1127 workers found bones that were taken for those of the apostle Matthias, and pilgrims have come ever since. It is the only grave of an apostle claimed north of the Alps. Monks came back in 1922.",
+   wiki: "de:Benediktinerabtei_St._Matthias"}
+- {id: st-matthias-abbey, name: Abbey of St Matthias, at: [49.73770, 6.63290], turn: 195, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 60, height: 14, courts: 1, wing: 12, colour: plaster, roof: lead}, phases: [[1200, now, whole]],
+   built: "early 13th century, with later wings",
+   text: "The monks' house around its cloister. It was private after 1802 and became an abbey again in the 20th century.", wiki: "de:Benediktinerabtei_St._Matthias"}
+- {id: st-martin-abbey, name: Abbey of St Martin, osm: w152361577, turn: 106, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: {kind: hipped, pitch: 42, colour: slate}},
+   phases: [[587, 882, whole, {kind: church, width: 14, depth: 34, height: 11}], [975, 1673, whole, {kind: romanik, width: 18, depth: 50, height: 17, choir: apse, west: [8, 26, 38], stone: tuff}], [1720, now, whole]],
+   built: "founded by the 6th century; the wing that stands is of the 17th and 18th",
+   text: "An abbey on the river bank at Zurlauben. Its church was pulled down after 1802. Students live in the wing that is left. The dates of its first and second church are estimates.",
+   wiki: "de:Zurlauben_(Trier)"}
+- {id: st-maria-ad-martyres, name: St Maria ad Martyres, osm: w199800439, turn: 147, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: hipped, pitch: 45, colour: slate}},
+   phases: [[700, 882, whole, {kind: church, width: 13, depth: 30, height: 11}], [990, 1675, whole, {kind: romanik, width: 18, depth: 48, height: 17, choir: apse, west: [8, 24, 36], stone: tuff}], [1730, now, whole]],
+   built: "about 1730",
+   text: "The abbey of Mary by the river, first built among graves of the late Roman town. French troops pulled it down in 1675. Of the Baroque abbey one wing stands. It was a barracks and later, until 2019, a youth centre called Exhaus.",
+   wiki: "de:St._Maria_ad_martyres", also: ["de:Exzellenzhaus"]}
+- {id: st-irminen, name: St Irminen, osm: w127245248, turn: 19, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: hipped, pitch: 50, colour: slate}, towers: [{at: [0, 14], side: 7, height: 40}]},
+   phases: [[645, 882, whole, {kind: church, width: 13, depth: 30, height: 12}], [950, 1768, whole, {kind: romanik, width: 16, depth: 38, height: 16, choir: apse, west: [7, 26, 38], stone: tuff}], [1771, 1944, whole], [1944, 1963, ruin], [1964, now, whole]],
+   built: "1768 to 1771, rebuilt after the war",
+   text: "The church of a convent that nuns founded in the Roman storehouses in about 645. It has been part of the city's joined hospitals since the time of Napoleon. Bombs destroyed nearly all of it in December 1944.",
+   wiki: "de:St._Irminen"}
+- {id: st-irminen-house, name: Convent of St Irminen, osm: w127053047, turn: 289, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 42, colour: slate}}, phases: [[1740, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "18th century, rebuilt after 1945", text: "The long house of the nuns on the side of the river, a home for old people today. The cellars below hold wine of the joined hospitals.", wiki: "de:St._Irminen"}
+- {id: st-gangolf, name: St Gangolf, osm: w106551592, turn: 100, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: gable, pitch: 52, colour: slate}, towers: [{at: [0, 20], side: 8, height: 62}]},
+   phases: [[958, 1284, whole, {kind: romanik, width: 16, depth: 30, height: 12, choir: apse}], [1344, 1507, whole, {kind: kerk, width: 20, depth: 42, height: 20, naves: 1, tower: {at: [0, 18], side: 8, height: 34, top: 46, tip: spire}}], [1507, now, whole]],
+   built: "begun again in about 1500; tower finished soon after",
+   text: "The church of the market and the citizens. Its tower stood higher than the cathedral's, and it is said that the archbishop then raised one of his. A bell called the lump bell rings the evening in.",
+   wiki: "de:St._Gangolf_(Trier)"}
+- {id: st-antonius, name: St Antonius, osm: w97202966, turn: 283, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: gable, pitch: 52, colour: slate}, towers: [{at: [0, 15], side: 6, height: 32}]}, phases: [[1514, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "1458 to 1514", text: "A late Gothic parish church by the cattle market. Its pulpit comes from the Dominicans' church, which was pulled down in 1812.", wiki: "de:St._Antonius_(Trier)"}
+- {id: jesuit-church, name: Jesuit Church, osm: w126529541, turn: 284, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}, towers: [{at: [-6, 0], side: 2.5, height: 34}]}, phases: [[1240, now, whole]],
+   built: "13th century, for the Franciscans",
+   text: "The Franciscans built it, and the Jesuits had it from 1570 to 1773. Friedrich Spee lies in its crypt. He heard the last confessions of people condemned as witches and wrote against the trials. He died in 1635 after nursing sick soldiers. Karl Marx was confirmed here in 1834, when it was a Protestant church.",
+   wiki: "de:Jesuitenkirche_(Trier)"}
+- {id: jesuit-college, name: Jesuit College and Old University, at: [49.75312, 6.64035], turn: 194, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 66, depth: 50, height: 15, courts: 1, wing: 11, colour: plaster, roof: lead}, phases: [[1614, now, whole]],
+   built: "1610 to 1614, with later wings",
+   text: "The college of the Jesuits, which was also part of the old university. Priests are trained here today. The year of its wings is approximate.", wiki: "de:Jesuitenkirche_(Trier)"}
+- {id: dominicans, name: Dominican Church, at: [49.75639, 6.64619], turn: 283, rank: 3, evidence: inferred,
+   shape: {kind: kerk, width: 20, depth: 56, height: 19, naves: 1, tower: {at: [0, 0], side: 2.5, height: 24, top: 32, tip: spire}}, phases: [[1240, 1812, whole]],
+   built: "13th century",
+   text: "The church of the preaching friars behind the cathedral, pulled down in 1812. Its place comes from the plan of 1856, and its size is an estimate.", wiki: "de:St._Antonius_(Trier)"}
+- {id: augustinians, name: Augustinian Friary, at: [49.75228, 6.63325], turn: 105, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 18, depth: 52, height: 19, naves: 1, tower: {at: [0, 0], side: 2.5, height: 24, top: 31, tip: spire}}, phases: [[1300, 1811, whole]],
+   built: "about 1280 to 1325",
+   text: "The friars' church by the later town hall. Only its choir stands, inside the town hall. The year when the nave went is approximate.", wiki: "de:Trier"}
+- {id: capuchins, name: Capuchin Friary and Theatre, at: [49.75319, 6.63823], turn: 15, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 24, depth: 44, height: 13, colour: sand, roof: {kind: gable, pitch: 45, colour: slate}}, phases: [[1617, 1944, whole], [1944, 1950, ruin]],
+   built: "17th century; a theatre from 1802",
+   text: "The church of the Capuchin friars, which a decree of 1802 turned into the town's theatre. Bombs destroyed it in December 1944.", wiki: "de:Theater_Trier"}
+- {id: welschnonnen, name: Welschnonnenkirche, osm: w160600720, turn: 201, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 48, colour: slate}, towers: [{at: [0, 11], side: 3, height: 26}]}, phases: [[1716, now, whole]],
+   built: "1714 to 1716", text: "The church of nuns from Lorraine who kept the first school for girls in Trier, from 1652. Prussia expelled them in 1874.", wiki: "de:Welschnonnenkirche_(Trier)"}
+- {id: st-magdalena, name: St Magdalena, osm: w127567078, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}}, phases: [[1495, now, whole]], built: "1495, changed in 1737",
+   text: "A small old church inside a school. Its years are those of OpenStreetMap.", wiki: "de:Trier"}
+- {id: heiligkreuz-chapel, name: Holy Cross Chapel, osm: w160093131, turn: 282, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: {kind: gable, pitch: 35, colour: slate}, towers: [{at: [0, 0], side: 5, height: 15}]}, phases: [[1060, 1944, whole], [1944, 1958, ruin], [1958, now, whole]],
+   built: "about 1050 to 1060", text: "A small church in the form of a cross with an eight-sided tower, on the hill south of the town. Processions climbed to it from the Imperial Baths, 1,100 steps. Bombs destroyed most of it in 1944.", wiki: "de:Heiligkreuz-Kapelle_(Trier)"}
+- {id: heiligkreuz-church, name: Holy Cross Church, osm: w160092987, turn: 283, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat}, phases: [[1962, now, whole]], built: "1960 to 1962, by Gottfried Böhm",
+   text: "A parish church of plain concrete beside the medieval chapel.", wiki: "de:Heiligkreuz-Kapelle_(Trier)"}
+- {id: st-jost, name: St Jost, osm: w149550250, turn: 244, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}}, phases: [[1283, 1706, whole, {kind: longhall, width: 7, depth: 13, height: 8}], [1706, now, whole]],
+   built: "chapel of 1706; the house is first named in 1283", text: "Sick people with leprosy lived here outside the town, by the road where travellers gave alms. The house took other people nobody could cure when leprosy faded, and closed in 1804.", wiki: "de:St._Jost_(Trier)"}
+- {id: karthaus, name: Charterhouse of Konz, osm: w383990199, turn: 334, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: gable, pitch: 48, colour: slate}, towers: [{at: [0, 24], side: 6, height: 33}]}, phases: [[1720, now, whole]],
+   built: "17th and 18th century", text: "Carthusian monks moved here after French troops tore down their house near St Matthias in the 1670s. The year of the church drawn here is approximate.", wiki: "de:Konz"}
+- {id: st-martin-church, name: St Martin, osm: w149429333, turn: 239, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: {kind: gable, pitch: 40, colour: slate}, towers: [{at: [-9, 18], side: 6.5, height: 44}]}, phases: [[1915, now, whole]], built: "1912 to 1915",
+   text: "The parish church of Zurlauben and the Maar quarter, built in the style of the 12th century.", wiki: "de:St._Martin_(Trier)"}
+- {id: herz-jesu, name: Sacred Heart Church, osm: w30038183, turn: 286, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 45, colour: slate}, towers: [{at: [8, 20], side: 8, height: 60}]}, phases: [[1895, 1944, whole], [1944, 1950, ruin], [1950, now, whole]], built: "1893 to 1895",
+   text: "The parish church of the southern city that grew after the wall fell. Bombs hit it in the war, and it was mended in a plainer form in 1950.", wiki: "de:Liste_der_Kulturdenkmäler_in_Trier-Süd"}
+- {id: st-paulus, name: St Paul's Church, osm: w125532345, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 42, colour: slate}, towers: [{at: [8, 22], side: 8, height: 46}]}, phases: [[1907, 1944, whole], [1944, 1952, ruin], [1952, now, whole]], built: "1907",
+   text: "A church on the place of the old parish church of St Paul. It is used by the university of applied sciences beside it. When it was mended after the war is an estimate.", wiki: "de:Hochschule_Trier"}
+- {id: st-helena, name: St Helena in Euren, osm: w147200334, turn: 302, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 42, colour: slate}, towers: [{at: [0, 22], side: 7, height: 42}]}, phases: [[1000, 1874, whole, {kind: kerk, width: 11, depth: 26, height: 11, naves: 1, tower: {at: [0, 11], side: 6, height: 16, top: 24, tip: spire}}], [1875, now, whole]], built: "1874",
+   text: "The church of Euren, a village that belongs to Trier since 1930. The older church is drawn as an estimate.", wiki: "de:Trier-Euren"}
+- {id: st-peter-ehrang, name: St Peter in Ehrang, osm: w130793773, turn: 321, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: {kind: gable, pitch: 45, colour: slate}, towers: [{at: [0, 22], side: 7, height: 49}]}, phases: [[1000, 1875, whole, {kind: kerk, width: 11, depth: 26, height: 11, naves: 1, tower: {at: [0, 11], side: 6, height: 16, top: 24, tip: spire}}], [1876, now, whole]], built: "1875",
+   text: "The church of Ehrang, a small town at the mouth of the Kyll. The Kyll flooded it on 15 July 2021. The older church is drawn as an estimate.", wiki: "de:Trier-Ehrang"}
+- {id: pfalzel-church, name: Abbey Church of Pfalzel, osm: w209818254, turn: 329, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 40, colour: slate}, towers: [{at: [0, 0], side: 4, height: 26}]}, phases: [[1130, 1945, whole], [1945, 1962, ruin], [1962, now, whole]], built: "from Roman walls of about 350, changed since the 11th century",
+   text: "Parts of its walls are those of the Roman palace and stand up to the roof. Bombs wrecked it in 1945.", wiki: "de:Pfalzel", also: ["de:Palatiolum"]}
+- {id: pfalzel-castle, name: Archbishop's Castle in Pfalzel, at: [49.78035, 6.69405], turn: 235, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 44, depth: 36, height: 13, courts: 1, wing: 10, colour: plaster, roof: lead}, phases: [[1140, 1673, whole], [1673, 1750, ruin]], built: "from 1131 to 1152 on",
+   text: "The archbishops often fled here when they quarrelled with the town. A gate of the castle still stands. French troops razed its ramparts in the 1670s and 1680s.", wiki: "de:Pfalzel"}
+
+# The medieval town
+- {id: market-cross, name: Market Cross, at: [49.75660, 6.64130], turn: 15, rank: 2, evidence: standing,
+   shape: {kind: column, height: 5, diameter: 0.7}, phases: [[958, now, whole]], built: "about 958",
+   text: "Archbishop Henry set up this cross in about 958 for the market he had founded. One on the square is a copy, and the first one is in the city's museum.", wiki: "de:Marktkreuz_(Trier)"}
+- {id: petrusbrunnen, name: St Peter's Fountain, at: [49.75632, 6.64138], turn: 15, rank: 3, evidence: standing,
+   shape: {kind: column, height: 8, diameter: 1.6}, phases: [[1595, now, whole]], built: "1595, by Hans Ruprecht Hoffmann",
+   text: "The fountain on the market with Saint Peter on top and four women who stand for good government.", wiki: "de:Petrusbrunnen_(Trier)"}
+- {id: steipe, name: Steipe, at: [49.75670, 6.64092], turn: 107, rank: 1, evidence: standing,
+   shape: {kind: facade, width: 11, depth: 14, height: 16, colour: white, roof: {kind: hipped, pitch: 62, colour: slate}}, phases: [[1430, 1944, whole], [1944, 1946, ruin], [1970, now, whole]], built: "about 1430, rebuilt 1968 to 1970",
+   text: "The house where the citizens received guests and feasted, on open arches at the market. Its toy battlements showed the town's pride. A raid destroyed it in December 1944, and it was built again as it had been.", wiki: "de:Steipe"}
+- {id: rotes-haus, name: Red House, osm: w392989205, turn: 109, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: gable, pitch: 55, colour: slate}}, phases: [[1684, 1944, whole], [1944, 1946, ruin], [1970, now, whole]], built: "1684, rebuilt 1968 to 1970",
+   text: "Gold letters on its front say that Trier stood 1,300 years before Rome. That is a medieval legend about an Assyrian prince named Trebeta.", wiki: "de:Rotes_Haus_(Trier)"}
+- {id: dreikoenigenhaus, name: House of the Three Kings, osm: w128555126, turn: 301, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate, gables: stepped}}, phases: [[1231, 1696, whole], [1696, 1938, whole, {kind: outline, height: 17, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}}], [1938, now, whole]], built: "about 1200 to 1231",
+   text: "A rich family's house like a tower. The door was once upstairs and reached by a ladder. Its stepped top was built again in 1938, and its colours follow traces found then.", wiki: "de:Dreikönigenhaus_(Trier)"}
+- {id: frankenturm, name: Franco's Tower, osm: w106559287, turn: 118, rank: 2, evidence: standing,
+   shape: {kind: keep, width: 16, depth: 9, height: 21, turret: 0}, phases: [[1100, 1308, whole], [1308, 1939, whole, {kind: keep, width: 16, depth: 9, height: 13, turret: 0}], [1939, now, whole]], built: "about 1100",
+   text: "A tower to live in, built with Roman stones. The town had more than ten of them. It lost its upper storeys in 1308 and got them back in 1938 and 1939.", wiki: "de:Frankenturm_(Trier)"}
+- {id: turm-jerusalem, name: Jerusalem Tower, osm: w128650811, turn: 113, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: flat}, phases: [[1070, 1147, whole, {kind: keep, width: 16, depth: 10, height: 20, turret: 0}], [1147, 1840, whole, {kind: keep, width: 16, depth: 10, height: 20, turret: 0}], [1840, now, whole]], built: "11th century",
+   text: "A tower house beside the cathedral square. In the attacks of 1096 the Jews of Trier are said to have hidden their valuables in it. It lost its upper two storeys in the 19th century, in a year that is estimated here.", wiki: "de:Turm_Jerusalem"}
+- {id: synagogue-medieval, name: Medieval Synagogue, at: [49.75748, 6.64120], turn: 285, rank: 1, evidence: inferred,
+   shape: {kind: longhall, width: 9, depth: 16, height: 11}, phases: [[1066, 1096, whole], [1105, 1349, whole], [1360, 1418, whole]], built: "by 1066, when the community is first named",
+   text: "The heart of the Jewish quarter between the market and Judengasse, which had about 60 houses, a synagogue and a hall. In 1096 crusaders forced the community to be baptised, and a few people died. Most of those baptised returned to their faith after a year. In 1349 they were robbed and killed or driven out, and in 1418 the archbishop expelled those who had come back. The synagogue's place and size are estimates.",
+   wiki: "de:Judengasse_(Trier)"}
+- {id: judengasse-gate, name: Gate of the Jewish Quarter, at: [49.75720, 6.64125], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 7, depth: 6, height: 8, openings: 1}, phases: [[1219, now, whole]], built: "1219, changed in 1607 and 1608",
+   text: "A low gate leads from the market into Judengasse. The house at Judengasse 2 has a cellar of 1235 and a front of 1311.", wiki: "de:Judengasse_(Trier)"}
+- {id: simeonstor, name: Simeonstor, at: [49.75972, 6.64352], turn: 33, rank: 2, evidence: excavated,
+   shape: {kind: stadspoort, width: 13, depth: 11, height: 20, tower: 5, square: true}, phases: [[1130, 1746, whole], [1746, 1876, whole, {kind: facade, width: 14, depth: 10, height: 13, colour: sand, roof: {kind: hipped, pitch: 45, colour: slate}}]], built: "by the middle of the 13th century; built again in 1746",
+   text: "The medieval north gate, right beside the Porta Nigra, which was a church then. It was pulled down in April 1876. Its first form is an estimate.", wiki: "de:Mittelalterliche_und_neuzeitliche_Stadtbefestigung_Trier"}
+- {id: neutor, name: Neutor, at: [49.75011, 6.63723], turn: 193, rank: 2, evidence: excavated,
+   shape: {kind: stadspoort, width: 14, depth: 12, height: 18, tower: 5, square: true}, phases: [[1147, 1877, whole]], built: "in the 12th century, by 1201",
+   text: "The south gate. Prussian officials saved it in 1843, but the town pulled it down in 1877. Its carving of about 1147 shows Christ between Saint Peter and Saint Eucharius and is in the city's museum.", wiki: "de:Mittelalterliche_und_neuzeitliche_Stadtbefestigung_Trier"}
+- {id: martinstor, name: Martinstor, at: [49.76099, 6.63546], turn: 340, rank: 3, evidence: excavated,
+   shape: {kind: stadspoort, width: 12, depth: 10, height: 16, tower: 4.5, square: true}, phases: [[1200, 1894, whole]], built: "in the Middle Ages",
+   text: "The gate to Zurlauben and St Martin, the last of the old gates to go, in 1894. Its year and form are estimates.", wiki: "de:Mittelalterliche_und_neuzeitliche_Stadtbefestigung_Trier"}
+- {id: mustor, name: Mustor, at: [49.75378, 6.64623], turn: 105, rank: 3, evidence: excavated,
+   shape: {kind: stadspoort, width: 11, depth: 10, height: 15, tower: 4, square: true}, phases: [[1130, 1875, whole]], built: "named before 1085",
+   text: "The east gate, towards the vineyards. It was gone by 1876. Its form is an estimate.", wiki: "de:Mittelalterliche_und_neuzeitliche_Stadtbefestigung_Trier"}
+- {id: brueckentor, name: Bridge Gate, at: [49.75166, 6.62822], turn: 278, rank: 2, evidence: inferred,
+   shape: {kind: steeple, width: 10, depth: 10, height: 18, side: 10, top: 28, tip: spire}, phases: [[1343, 1689, whole], [1718, 1869, whole, {kind: facade, width: 12, depth: 9, height: 13, colour: sand, roof: {kind: hipped, pitch: 45, colour: slate}}]], built: "before 1375; built again 1716 to 1718",
+   text: "Gates closed the bridge at both ends. The French blew up the bridge and its gates in 1689. The western one went in 1806 and the eastern one, drawn here, in 1869, because it was in the way of people coming from the railway station across the river.", wiki: "de:Römerbrücke_(Trier)", also: ["de:Mittelalterliche_und_neuzeitliche_Stadtbefestigung_Trier"]}
+- {id: roter-turm-south, name: Red Tower on Kaiserstraße, osm: w40746183, turn: 195, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 9, cap: none, stone: red}, phases: [[1543, now, whole]], built: "1543",
+   text: "A round tower of the town wall. It was kept when the wall went after 1875.", wiki: "de:Roter_Turm_(Trier,_Kaiserstraße)"}
+- {id: schellenturm, name: Schellenturm, at: [49.75742, 6.64955], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: spire, diameter: 11, height: 15, cap: cone, stone: stone}, phases: [[1250, 1684, whole], [1722, 1876, whole, {kind: spire, diameter: 11, height: 9, cap: none, stone: stone}]], built: "in the Middle Ages",
+   text: "The tower at the eastern corner of the wall, drawn from the plan of 1856. Its height and dates are estimates.", wiki: "de:Mittelalterliche_und_neuzeitliche_Stadtbefestigung_Trier"}
+- {id: alter-krahnen, name: Old Crane, osm: w128045670, turn: 285, rank: 1, evidence: standing,
+   shape: {kind: krahnen, diameter: 9, height: 7, top: 12, arms: 2}, phases: [[1413, 1778, whole, {kind: krahnen, diameter: 9, height: 7, top: 12, arms: 1}], [1778, now, whole]], built: "1413, with new works in 1778",
+   text: "A crane in a round tower of stone. Men walked inside two wheels more than four metres tall to lift loads out of ships. Its roof turns with the beams. The second beam came in 1778.", wiki: "de:Alter_Krahnen_(Trier)"}
+- {id: zollkran, name: Customs Crane, osm: w128045671, turn: 275, rank: 2, evidence: standing,
+   shape: {kind: krahnen, diameter: 9, height: 5, top: 11, arms: 2}, phases: [[1774, now, whole]], built: "1774, by Johannes Seiz",
+   text: "The second crane on the bank, built when the old one needed repair. It was damaged in 1944 and mended.", wiki: "de:Zollkran_Trier"}
+- {id: st-barbara, name: Convent of St Barbara, at: [49.75085, 6.63105], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: romanik, width: 13, depth: 34, height: 14, choir: apse, stone: tuff}, phases: [[1250, 1674, whole]], built: "in the Middle Ages",
+   text: "A convent and its suburb beside the ruins of the Roman baths, which got their name from it. The French cleared the suburb in the 1670s. Its form and dates are estimates.", wiki: "de:Barbarathermen"}
+- {id: zewener-turm, name: Tower of Zewen, osm: w151751692, turn: 128, rank: 3, evidence: standing,
+   shape: {kind: keep, width: 6, depth: 6, height: 12, turret: 0}, phases: [[1100, now, whole]], built: "between the 11th and the 14th century",
+   text: "A tower 6 metres square that watched the road at the border of Luxembourg. Three different archbishops are named as its builder.", wiki: "de:Zewener_Turm"}
+
+# The electors
+- {id: palace, name: Electors' Palace, osm: w50284090, turn: 197, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 21, storey: 6, colour: pink, roof: {kind: hipped, pitch: 32, colour: slate}},
+   phases: [[1627, 1756, whole, {kind: palace, width: 72, depth: 76, height: 19, courts: 1, wing: 13, colour: plaster, roof: lead}], [1761, 1944, whole], [1944, 1952, ruin], [1956, now, whole]],
+   built: "from 1615; south wing after 1756, by Johannes Seiz",
+   text: "The palace of the archbishops, who were also princes with a vote in the election of the emperor. It leans on Constantine's hall and swallowed two of its walls. The rose and gold south wing is a chief work of the Rococo in Germany. The French and the Prussians used it as a barracks and a hospital. Bombs wrecked it in 1944, and offices are in it today.",
+   wiki: "Electoral_Palace,_Trier"}
+- {id: roter-turm, name: Red Tower, osm: w69920500, turn: 24, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 14, height: 30, side: 14, top: 36, tip: lantern}, phases: [[1647, 1944, whole], [1944, 1968, whole, {kind: steeple, width: 14, depth: 14, height: 22, side: 14, top: 22, tip: none}], [1968, now, whole]], built: "1647",
+   text: "The tower of the low palace, which held the electors' offices and archive. It burned in 1944, and got its top back in 1968, when it became the bell tower of the church in Constantine's hall.", wiki: "Electoral_Palace,_Trier", also: ["de:Konstantinbasilika"]}
+- {id: niederschloss, name: Low Palace, at: [49.75385, 6.64470], turn: 14, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 74, depth: 60, height: 12, courts: 1, wing: 11, colour: plaster, roof: lead}, phases: [[1647, 1944, whole], [1944, 1950, ruin]], built: "17th century",
+   text: "Stables and offices around a yard north of the palace. One gate, the St Petersburg Portal, still stands.", wiki: "de:Konstantinbasilika"}
+- {id: kesselstatt, name: Kesselstatt Palace, osm: w129372184, turn: 104, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 45, colour: slate}}, phases: [[1746, 1944, whole], [1944, 1955, ruin], [1955, now, whole]], built: "1740 to 1746",
+   text: "The house of the counts of Kesselstatt opposite the Church of Our Lady, with a front that swings out over the street. It burned in the war; the year when it was mended is an estimate.", wiki: "de:Palais_Kesselstatt"}
+- {id: walderdorff, name: Walderdorff Palace, osm: w452422207, turn: 203, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 42, colour: slate}}, phases: [[1766, now, whole]], built: "1766, by Johannes Seiz",
+   text: "A house of the cathedral canons on the great square. The French and then the Prussian government of the region sat here after 1798.", wiki: "de:Palais_Walderdorff"}
+- {id: georgsbrunnen, name: St George's Fountain, at: [49.75500, 6.63833], turn: 15, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 11}, phases: [[1751, now, whole]], built: "1750 and 1751, by Johannes Seiz",
+   text: "A Rococo fountain on the corn market with the four seasons, in honour of the elector Franz Georg von Schönborn.", wiki: "de:Georgsbrunnen_(Trier)"}
+- {id: monaise, name: Monaise, osm: w150892523, turn: 154, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat}, phases: [[1783, now, whole]], built: "1779 to 1783, by François Ignace Mangin",
+   text: "A small summer house by the river for the dean of the cathedral. Its name is French for my ease. It is a restaurant today.", wiki: "de:Schloss_Monaise"}
+- {id: quint, name: Schloss Quint, osm: w306942080, turn: 159, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 40, colour: slate}}, phases: [[1760, now, whole]], built: "about 1760",
+   text: "The house of the Pidoll family, who owned the ironworks at the Quint brook from 1683. The name comes from the fifth Roman milestone.", wiki: "de:Quinter_Schloss"}
+- {id: marx-house, name: Karl Marx House, osm: w125189788, turn: 32, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}}, phases: [[1727, now, whole]], built: "1727",
+   text: "Karl Marx was born here on 5 May 1818, the son of a lawyer. The Social Democrats bought the house in 1928. The Nazis took it from them in 1933 and printed a paper in it. The room where he was born opened to visitors in 1947.", wiki: "de:Karl-Marx-Haus"}
+
+# Prussia and the Empire
+- {id: casino, name: Casino on the Corn Market, at: [49.75473, 6.63892], turn: 195, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 34, depth: 26, height: 12, colour: sand, roof: {kind: hipped, pitch: 28, colour: slate}}, phases: [[1825, 1944, whole], [1944, 1953, ruin], [1953, now, whole]], built: "1824 and 1825, by Johann Georg Wolff",
+   text: "The house of the club of officials, officers and merchants. After the Second World War the French garrison used it, so it is called the French Casino. The years of its ruin are estimates.", wiki: "de:Liste_der_Kulturdenkmäler_in_Trier-Mitte/Gartenfeld"}
+- {id: weisshaus, name: Weißhaus, osm: w149620728, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: {kind: hipped, pitch: 25, colour: slate}}, phases: [[1823, now, whole]], built: "1823",
+   text: "A villa on the red cliff above Pallien, built for the mayor Wilhelm von Haw. The citizens bought it with its woods in 1879 for everyone to walk in.", wiki: "de:Weißhaus_(Trier)"}
+- {id: museum-am-dom, name: Cathedral Museum, osm: w129540188, turn: 9, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}}, phases: [[1833, now, whole]], built: "1832 and 1833, as a prison",
+   text: "A Prussian prison that is now the museum of the diocese. It shows painted ceilings of Constantine's time, found in pieces under the cathedral.", wiki: "de:Museum_am_Dom_Trier", also: ["de:Liste_der_Kulturdenkmäler_in_Trier-Mitte/Gartenfeld"]}
+- {id: mariensaeule, name: Column of Mary, at: [49.76026, 6.61991], turn: 105, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 8, depth: 8, height: 26, side: 6, top: 41, tip: spire}, phases: [[1866, now, whole]], built: "1859 to 1866",
+   text: "A tower of 34 metres with a statue of Mary on top, on the hill across the river. The Catholic town paid for it with gifts, in answer to the Protestant king who had made Constantine's hall a church.", wiki: "de:Mariensäule_(Trier)"}
+- {id: synagogue-1859, name: Synagogue on Zuckerbergstraße, at: [49.75582, 6.63700], turn: 200, rank: 1, evidence: inferred,
+   shape: {kind: domed, width: 16, depth: 24, height: 13, dome: {diameter: 8, top: 21, surface: lead}, colour: ochre}, phases: [[1859, 1944, whole], [1944, 1957, ruin]], built: "1859",
+   text: "Nazis wrecked it on the night of 9 November 1938. Some of the Jews of Trier could flee. The others were taken to concentration camps in the years that followed, and about 300 of them were murdered. The bombs of 1944 left a ruin that was cleared in 1957. Its place on the street and its form are estimates.", wiki: "de:Synagoge_(Trier)"}
+- {id: landesmuseum, name: Rheinisches Landesmuseum, osm: r1719359, turn: 115, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 14, storey: 5.5, colour: pink, roof: {kind: hipped, pitch: 28, colour: slate}}, phases: [[1889, 1944, whole], [1944, 1956, ruin], [1956, now, whole]], built: "1885 to 1889",
+   text: "The museum of the Romans and their time in this land. It holds the hoard of gold coins, the stone wine ship of Neumagen and floors of mosaic. The year when it was mended is approximate.", wiki: "de:Rheinisches_Landesmuseum_Trier"}
+- {id: hauptbahnhof, name: Main Station, osm: w26543353, turn: 303, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat}, phases: [[1878, 1885, whole, {kind: facade, width: 60, depth: 14, height: 7, colour: ochre, roof: {kind: gable, pitch: 30, colour: slate}}], [1886, 1944, whole, {kind: facade, width: 92, depth: 20, height: 14, colour: sand, roof: {kind: hipped, pitch: 35, colour: slate}}], [1944, 1950, ruin], [1953, now, whole]], built: "1950 to 1953",
+   text: "The railway came to the right bank in 1878 with the line from Berlin to Metz, built for the army. The first station was a stopgap with a timber frame. The second, of 1883 to 1886, was destroyed by bombs on 20 September 1944.", wiki: "de:Trier_Hauptbahnhof"}
+- {id: westbahnhof, name: West Station, at: [49.75155, 6.62130], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 34, depth: 12, height: 9, colour: sand, roof: {kind: gable, pitch: 25, colour: slate}}, phases: [[1860, now, whole]], built: "1860",
+   text: "The town's first station, on the line from Saarbrücken, lay across the river. Its place here is approximate.", wiki: "de:Trierer_Weststrecke"}
+- {id: eurener-bunker, name: Bunker on Eurener Straße, at: [49.74870, 6.61823], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 10, height: 20, cap: cone, stone: concrete}, phases: [[1940, now, whole]], built: "1940, by Heinrich Otto Vogel",
+   text: "A shelter against air raids for railway workers, shaped like a sugar loaf of concrete.", wiki: "de:Liste_der_Kulturdenkmäler_in_Trier-West/Pallien"}
+- {id: villa-reverchon, name: Villa Reverchon, osm: w146876739, turn: 137, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: {kind: hipped, pitch: 30, colour: slate}}, phases: [[1912, now, whole]], built: "1909 to 1912",
+   text: "A large villa in a terraced garden above the west bank.", wiki: "de:Liste_der_Kulturdenkmäler_in_Trier-West/Pallien"}
+- {id: brothers-hospital, name: Hospital of the Brothers of Mercy, osm: w149428354, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: {kind: hipped, pitch: 40, colour: slate}, towers: [{at: [0, 0], side: 4, height: 34}]}, phases: [[1890, now, whole]], built: "1888 to 1890",
+   text: "The hospital's church and old wing north of the old town.", wiki: "de:Liste_der_Kulturdenkmäler_in_Trier-Nord"}
+- {id: stalag, name: Stalag XII D, at: [49.75160, 6.67050], turn: 250, rank: 1, evidence: standing,
+   shape: {kind: sheds, width: 150, depth: 60, height: 6, count: 8}, phases: [[1940, 1945, whole]], built: "from 1940, beside a barracks of 1936 to 1938",
+   text: "A camp for prisoners of war on the Petrisberg. It held Frenchmen, Belgians and Dutchmen first, then Soviet soldiers behind an electric fence, and later Italians. Hundreds of Spaniards were sent from here to the concentration camp of Mauthausen in 1941. Jean-Paul Sartre was a prisoner here. The huts are drawn as an estimate.", wiki: "de:Stalag_XII_D"}
+
+# After the war
+- {id: synagogue, name: Synagogue, osm: w88496985, turn: 192, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: flat}, phases: [[1957, now, whole]], built: "1956 and 1957",
+   text: "The new synagogue on Kaiserstraße. Fourteen survivors began the community again after the war.", wiki: "de:Synagoge_(Trier)"}
+- {id: theatre, name: Theatre, osm: w312394684, turn: 53, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: flat, towers: [{at: [0, -8], side: 24, height: 21, flat: true}]}, phases: [[1964, now, whole]], built: "1962 to 1964",
+   text: "A theatre with 622 seats for plays, operas and dance, in place of the one the bombs destroyed.", wiki: "de:Theater_Trier"}
+- {id: town-hall, name: Town Hall, osm: r1309668, turn: 52, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: hipped, pitch: 35, colour: slate}}, phases: [[1730, 1944, whole], [1944, 1950, ruin], [1950, now, whole]], built: "around the friary of the Augustinians",
+   text: "The town's offices are in the house of the Augustinian friars, which was a workhouse in the 19th century. The choir of their church is the council's hall. The years of its wings are approximate.", wiki: "de:Trier"}
+- {id: library, name: City Library, at: [49.75170, 6.64190], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: block, width: 30, depth: 44, height: 12, style: concrete}, phases: [[1960, now, whole]], built: "1955 to 1960, by Alfons Leitl",
+   text: "It keeps books from the abbeys that Napoleon's men closed, among them the Codex Egberti and the Ada Gospels.", wiki: "de:Stadtbibliothek_Trier"}
+- {id: water-tower, name: Water Tower on the Petrisberg, osm: w158487737, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 9, height: 39, cap: none, stone: concrete}, phases: [[1958, now, whole]], built: "1958, by Herbert Montebaur",
+   text: "A slim tower of concrete 39 metres high that people call the rocket. It held water until 1988.", wiki: "de:Wasserturm_auf_dem_Petrisberg"}
+- {id: radio-tower, name: Petrisberg Radio Tower, at: [49.75440, 6.66491], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: tvtower, diameter: 8, height: 132, pod: [44, 60, 16]}, phases: [[1967, now, whole]], built: "1965 to 1967", text: "A tower of 132 metres for telephone and radio, of a type that the post built in many towns.", wiki: "de:Fernmeldeturm_Trier-Petrisberg"}
+- {id: mariahof-church, name: St Michael in Mariahof, osm: w339740540, turn: 274, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: concrete, roof: flat}, phases: [[1970, now, whole]], built: "1970", text: "The church of a new quarter built on the southern heights in the 1960s and 1970s.", wiki: "de:Mariahof"}
+- {id: university, name: University, osm: w88343458, turn: 322, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1976, now, whole]], built: "from the middle of the 1970s",
+   text: "The old university of 1473 closed under the French in 1798. A new one began in 1970 and moved to this hill above the city. About 10,000 people study here. The year of this building is approximate.", wiki: "de:Universität_Trier"}
+- {id: university-library, name: University Library, osm: w77113647, turn: 177, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 14, height: 32, flat: true}]}, phases: [[1980, now, whole]], built: "about 1980", text: "The library in the middle of the campus. Its year is approximate.", wiki: "de:Universität_Trier"}
+- {id: trier-galerie, name: Trier Galerie, osm: r4549345, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: flat}, phases: [[2008, now, whole]], built: "2008", text: "A shopping centre behind the old post office. Its year is approximate.", wiki: "de:Trier"}
+- {id: arena, name: SWT-Arena, osm: w97075634, turn: 57, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: glass, roof: flat}, phases: [[2003, now, whole]], built: "2003", text: "A hall for sport and concerts in the north. Its year is approximate.", wiki: "de:Trier"}
+- {id: tower-luxembourg, name: Luxembourg Tower, osm: w158482838, turn: 65, rank: 3, evidence: standing,
+   shape: {kind: tilted, width: 11, depth: 47, height: 18, low: 2}, phases: [[2004, now, whole]], built: "2004, for the garden show", text: "A lookout like a ramp, 18 metres high. Luxembourg gave it to the garden show on the Petrisberg, where French soldiers had left their barracks in 1999.", wiki: "de:Turm_Luxemburg"}
+- {id: marx-statue, name: Karl Marx Statue, at: [49.75958, 6.64281], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 5.5}, phases: [[2018, now, whole]], built: "2018, by Wu Weishan", text: "A gift of the People's Republic of China for the 200th birthday of Karl Marx, 5.5 metres high with its base. People in Trier argued about taking it.", wiki: "de:Karl-Marx-Statue_(Trier)"}
+- {id: konz-church, name: St Nikolaus in Konz, osm: w330543699, turn: 284, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: {kind: hipped, pitch: 25, colour: slate}}, phases: [[1961, now, whole]], built: "1959 to 1961", text: "The church that was built over the emperors' villa, whose walls came to light when its cellar was dug.", wiki: "de:Kaiservilla_von_Konz"}

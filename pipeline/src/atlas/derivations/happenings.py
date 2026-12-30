@@ -104,6 +104,8 @@ TYPES: dict[str, tuple[str, float, float]] = {
     "fire": ("fire", 100, 100), "floats": ("floats", 400, 4),
     # A wave of the sea: as wide as its crest, and as deep as the middle of the crest runs ahead of its ends.
     "wave": ("wave", 5000, 1000),
+    # Ground under water, roughly: a flood in the streets. While it is `routed` the water is running off, and it is drawn fainter.
+    "flood": ("flood", 1000, 1000),
 }
 State = Literal["formed", "moving", "engaged", "routed", "disabled", "destroyed", "captured", "gone"]
 Metres = Annotated[float, Field(gt=0, le=200_000)]

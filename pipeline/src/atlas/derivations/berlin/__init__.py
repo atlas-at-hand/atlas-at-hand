@@ -13,13 +13,10 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-import rasterio
 import shapely
 import shapely.prepared
-from affine import Affine
 from rasterio.enums import Resampling
 from rasterio.features import rasterize
-from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
@@ -30,7 +27,6 @@ from atlas.derivations.city import ground, landmarks, place, shores, terrain, to
 from atlas.derivations.city.buildings import Building, write
 from atlas.derivations.city.trees import Planting, scatter
 from atlas.derivations.paris.fabric import until
-from atlas.fetch import raw_path
 from atlas.importers import berlin_gdi, copernicus_dem, dgm_berlin, ghsl_built, osm_brandenburg
 from atlas.importers.osm import Feature
 from atlas.sources import SourceRecord, get_source
@@ -56,8 +52,6 @@ RAIL = 1880
 SPREAD, OLD_BLOCK = modern.LARGE_COURTS | modern.ROWS_1920S | modern.ESTATES | modern.ROWS_1950S | modern.NEW_FLATS, 1880
 # The death strip: rings of bare sand this far apart across its width.
 STRIP = 8.0
-# How far either side of a railway and of a motorway its embankment or cutting reaches, in metres.
-EMBANKMENT = (16.0, 22.0)
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, "
@@ -96,69 +90,9 @@ def berlin(record: SourceRecord, _files, data_dir: Path, release: str) -> list[V
         return [_berlin(record, data_dir, data_dir / "web" / release)]
 
 
-def _dgm(data_dir: Path, step: int = 5) -> ground.Raster:
-    """The state's tiles of 1 metre, averaged to `step` metres, in one raster with NaN where it has none."""
-    lock = city.lock(dgm_berlin.SOURCE_ID)
-    east = [e for e, _ in dgm_berlin.TILES]
-    north = [n for _, n in dgm_berlin.TILES]
-    west, top = min(east) * 1000, (max(north) + 2) * 1000
-    size = 2000 // step
-    grid = np.full(((top - min(north) * 1000) // step, ((max(east) + 2) * 1000 - west) // step), np.nan, np.float32)
-    for e, n in dgm_berlin.TILES:
-        with rasterio.open(raw_path(data_dir, lock.get(dgm_berlin.name(e, n)).sha256)) as tile:
-            data = tile.read(1, out_shape=(size, size), resampling=Resampling.average, masked=True).filled(np.nan)
-        row, column = (top - (n + 2) * 1000) // step, (e * 1000 - west) // step
-        grid[row:row + size, column:column + size] = data
-    return ground.Raster(grid.astype(float), Affine(step, 0, west, 0, -step, top), dgm_berlin.CRS, step)
-
-
 def _heights(data_dir: Path) -> ground.Ground:
-    """The state's bare ground, and where the corners of the square lie in Brandenburg, the bare ground estimated from
-    Copernicus, moved to meet it."""
-    measured = ground.heights([_dgm(data_dir)], gaps=True)
-    estimated = terrain.bare(ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID)), shapely.Polygon())
-    grids = []
-    for have, fill in ((measured.all, estimated.all), (measured.inner, estimated.inner)):
-        missing = np.isnan(have)
-        if not missing.any():
-            grids.append(have)
-            continue
-        # Copernicus lies a little apart from the state's ground: move it by the middle difference near the edge, and
-        # blend the two over ten cells.
-        near = ndimage.binary_dilation(missing, iterations=8) & ~missing
-        shift = float(np.median(have[near] - fill[near])) if near.any() else 0.0
-        part = np.clip(ndimage.distance_transform_edt(~missing) / 10, 0, 1)
-        grids.append(np.where(missing, fill + shift, np.nan_to_num(have) * part + (fill + shift) * (1 - part)))
-    return ground.Ground(*grids)
-
-
-def _without_embankments(heights: ground.Ground, features: list[Feature], water: shapely.Geometry) -> ground.Ground:
-    """The state's model has the embankments and cuttings of today's railways and motorways, which would cross the
-    fields of earlier ages as straight ridges and trenches. The ground along them is filled in from both sides."""
-    lines = [place.plane(f.shape).buffer(EMBANKMENT[1] if f.tags.get("highway") else EMBANKMENT[0]) for f in features
-             if f.shape.geom_type == "LineString" and not f.tags.get("bridge") and not f.tags.get("tunnel")
-             and (f.tags.get("railway") in ("rail", "light_rail", "subway", "disused", "abandoned") or f.tags.get("highway") in ("motorway", "motorway_link", "trunk"))]
-    corridor = shapely.union_all(lines).difference(water.buffer(4))
-    grids = []
-    for grid, half in ((heights.all, place.HALF), (heights.inner, place.INNER)):
-        cells = grid.shape[0]
-        step = 2 * half / cells
-        window = shapely.box(-half, -half, half, half)
-        shapes = [p for p in place.polygons(corridor.intersection(window)) if not p.is_empty]
-        if not shapes:
-            grids.append(grid)
-            continue
-        inside = rasterize(shapes, (cells, cells), transform=Affine(step, 0, -half, 0, -step, half), all_touched=True).astype(bool)
-        filled = np.where(inside, 0.0, grid)
-        weight = (~inside).astype(float)
-        # Spread the ground beside the corridor into it, more widely where it is far from either side.
-        for sigma in (1, 2, 4, 8, 16):
-            spread = ndimage.gaussian_filter(filled * weight, sigma) / np.maximum(ndimage.gaussian_filter(weight, sigma), 1e-9)
-            todo = inside & (weight == 0) & (ndimage.gaussian_filter(weight, sigma) > 0.05)
-            filled = np.where(todo, spread, filled)
-            weight = np.where(todo, 1.0, weight)
-        grids.append(np.where(inside & (weight > 0), filled, grid))
-    return ground.Ground(*grids)
+    """The state's bare ground, and Copernicus where the corners of the square lie in Brandenburg."""
+    return terrain.with_copernicus(ground.heights([terrain.averaged(data_dir, dgm_berlin, 2000)], gaps=True), data_dir)
 
 
 def _polygon(features: list[Feature], names: set[str], level: str) -> shapely.Geometry:
@@ -346,7 +280,7 @@ def _berlin(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     drawing = ThreadPoolExecutor(1)
     earlier = drawing.submit(shores.write, folder, water)
 
-    heights = _without_embankments(_heights(data_dir), features, shapely.union_all([first, river]))
+    heights = terrain.without_embankments(_heights(data_dir), features, shapely.union_all([first, river]))
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights = ground.levelled(heights, floors)
     marks, taken, _ = landmarks.landmarks(entries, features, heights)

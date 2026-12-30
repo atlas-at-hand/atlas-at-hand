@@ -1,6 +1,7 @@
 // Solids for the new Greek capital's houses of columns, and for a few small or plain buildings of ancient Athens. landmarks.ts calls them.
 
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
+import { frustum } from './mexico';
 import type { Shape } from './model';
 import { circle, rectangle, type Solids } from './solids';
 
@@ -63,7 +64,8 @@ export function octagon(out: Solids, { diameter, height }: Of<'octagon'>): void 
 }
 
 /** A prize for a chorus, or a small sanctuary: columns around a drum or a square room, on a foot. */
-export function shrine(out: Solids, { side, foot, height, square }: Of<'shrine'>): void {
+export function shrine(out: Solids, { side, foot, height, square, solid }: Of<'shrine'>): void {
+  if (solid) return pillarTomb(out, side, foot, height);
   const stone: Surface = { ...S.marble, colour: [228, 218, 196] };
   out.box(0, 0, side, side, -2, foot, patterned(stone, MATERIAL.blocks, 0, 0));
   const r = side * 0.4;
@@ -72,6 +74,26 @@ export function shrine(out: Solids, { side, foot, height, square }: Of<'shrine'>
   for (const [x, y] of spots) out.column(x, y, foot, high, stone, side * 0.05);
   if (square) out.box(0, 0, side * 0.66, side * 0.66, foot, foot + high, stone).hip(0, 0, side, side, foot + high, height - foot - high, S.tiles, 0.1);
   else out.round(0, 0, foot, foot + high, r * 0.94, r * 0.94, stone, 16).round(0, 0, foot + high, foot + high * 1.12, r * 1.12, r * 1.12, stone, 18).dome(0, 0, foot + high * 1.12, r * 1.12, height - foot - high * 1.3, stone, { sides: 18, rings: 3 });
+}
+
+/** A tomb like a tower of carved sandstone: steps and a foot, a main storey between pilasters, a low storey under gables, and a tall scaled roof with a capital on it. */
+function pillarTomb(out: Solids, side: number, foot: number, height: number): void {
+  const stone: Surface = { ...S.tuff, colour: [186, 142, 116] };
+  const carved = patterned(stone, MATERIAL.blocks, 0, 0);
+  const wide = side * 0.8;
+  const [main, attic, peak] = [0.55, 0.67, 0.92].map((share) => height * share) as [number, number, number];
+  for (let i = 0; i < 3; i++) out.box(0, 0, side * (1.24 - i * 0.08), side * (1.24 - i * 0.08), i ? 0 : -2, (i + 1) * 0.45, stone);
+  out.box(0, 0, side, side, 0, foot, carved, stone).box(0, 0, side * 1.08, side * 1.08, foot - 0.5, foot, stone);
+  out.box(0, 0, wide, wide, foot, main, carved, stone);
+  for (const x of [-1, 1]) for (const y of [-1, 1]) out.box((x * wide) / 2, (y * wide) / 2, side * 0.14, side * 0.14, foot, main, stone);
+  out.box(0, 0, side * 1.08, side * 1.08, main, main + 0.7, stone).box(0, 0, wide * 0.92, wide * 0.92, main + 0.7, attic, carved, stone);
+  out.box(0, 0, side * 0.98, side * 0.98, attic - 0.5, attic, stone);
+  out.gable(0, 0, wide, wide, attic, side * 0.3, stone, stone, 0.1).gableAcross(0, 0, wide, wide, attic, side * 0.3, stone, stone, 0.1);
+  // The roof curves inwards on its way up.
+  const bend = attic + (peak - attic) * 0.45;
+  frustum(out, 0, 0, [wide * 0.96, wide * 0.96], attic, [wide * 0.46, wide * 0.46], bend, stone);
+  frustum(out, 0, 0, [wide * 0.46, wide * 0.46], bend, [wide * 0.2, wide * 0.2], peak, stone);
+  out.box(0, 0, side * 0.3, side * 0.3, peak, peak + 0.7, stone).round(0, 0, peak + 0.7, height, side * 0.13, 0.05, stone, 8);
 }
 
 /** Long roofs side by side that slope down to the water in front. */

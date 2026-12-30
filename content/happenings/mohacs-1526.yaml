@@ -1,0 +1,505 @@
+id: mohacs-1526
+name: "Battle of Mohács"
+kind: battle
+summary: >-
+  King Louis II of Hungary, twenty years old, waits on a plain by the Danube for the army of Sultan Suleiman, more than twice as large as his own. The fight lasts an hour and a half. The king drowns on the flight, and the old kingdom does not outlive him for long.
+checked: false
+war: ottoman-conquest-of-hungary
+step: 2
+start: "1526-08-27T16:00"
+end: "1526-09-02T18:00"
+view: { center: [18.6560, 45.9480], size_km: [9.0, 7.5] }
+sides:
+  - { id: hungary, name: "Hungary and its allies", ink: red, polities: [hungary, croatia] }
+  - { id: ottoman, name: "Ottoman Empire", ink: teal, polities: [ottoman] }
+  - { id: people, name: "Prisoners", ink: slate }
+units:
+  - id: right-wing
+    side: hungary
+    name: "Right wing, horsemen of the ban of Croatia"
+    short: "Right wing"
+    type: cavalry
+    strength: 2000
+    commander: batthyany
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6640, 45.9800], facing: 200, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1526-08-29T04:40", at: [18.6640, 45.9800], facing: 200, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1526-08-29T06:00", at: [18.6330, 45.9640], facing: 210, frontage_m: 800, depth_m: 100, state: formed }
+      - { t: "1526-08-29T15:55", at: [18.6330, 45.9640], facing: 210, frontage_m: 800, depth_m: 100, state: moving }
+      - { t: "1526-08-29T16:10", at: [18.6250, 45.9540], facing: 210, frontage_m: 800, depth_m: 120, state: engaged }
+      - { t: "1526-08-29T16:25", at: [18.6225, 45.9470], facing: 210, frontage_m: 750, depth_m: 150, state: engaged }
+      - { t: "1526-08-29T16:50", at: [18.6240, 45.9490], facing: 210, frontage_m: 700, depth_m: 200, state: routed, note: "They begin to run, frightened by the guns, thinks Brodarics." }
+      - { t: "1526-08-29T17:30", at: [18.6400, 45.9790], facing: 20, frontage_m: 500, depth_m: 400, state: routed }
+      - { t: "1526-08-29T18:40", at: [18.6350, 46.0050], facing: 340, frontage_m: 500, depth_m: 400, state: routed }
+      - { t: "1526-08-29T20:00", at: [18.6300, 46.0350], state: gone }
+  - id: foot
+    side: hungary
+    name: "Foot soldiers in the middle"
+    short: "Foot"
+    type: infantry
+    strength: 10000
+    commander: tomori
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6700, 45.9760], facing: 200, frontage_m: 450, depth_m: 300, state: formed }
+      - { t: "1526-08-29T04:40", at: [18.6700, 45.9760], facing: 200, frontage_m: 450, depth_m: 300, state: moving }
+      - { t: "1526-08-29T06:00", at: [18.6480, 45.9570], facing: 210, frontage_m: 1500, depth_m: 80, state: formed }
+      - { t: "1526-08-29T15:55", at: [18.6480, 45.9570], facing: 210, frontage_m: 1500, depth_m: 80, state: moving }
+      - { t: "1526-08-29T16:20", at: [18.6420, 45.9480], facing: 210, frontage_m: 1400, depth_m: 100, state: engaged }
+      - { t: "1526-08-29T16:45", at: [18.6410, 45.9440], facing: 210, frontage_m: 1200, depth_m: 150, state: engaged, note: "They fight ten paces from the guns (Brodarics)." }
+      - { t: "1526-08-29T17:20", at: [18.6430, 45.9435], facing: 210, frontage_m: 700, depth_m: 300, state: engaged, note: "They are surrounded." }
+      - { t: "1526-08-29T18:10", at: [18.6460, 45.9425], facing: 210, frontage_m: 450, depth_m: 300, state: destroyed, note: "Of 12,000 or 13,000 foot soldiers three or four thousand live (Brodarics)." }
+  - id: left-wing
+    side: hungary
+    name: "Left wing, horsemen under Péter Perényi"
+    short: "Left wing"
+    type: cavalry
+    strength: 2000
+    commander: perenyi
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6760, 45.9720], facing: 200, frontage_m: 350, depth_m: 250, state: formed }
+      - { t: "1526-08-29T04:40", at: [18.6760, 45.9720], facing: 200, frontage_m: 350, depth_m: 250, state: moving }
+      - { t: "1526-08-29T06:00", at: [18.6625, 45.9500], facing: 210, frontage_m: 800, depth_m: 100, state: formed }
+      - { t: "1526-08-29T15:55", at: [18.6625, 45.9500], facing: 210, frontage_m: 800, depth_m: 100, state: moving }
+      - { t: "1526-08-29T16:15", at: [18.6570, 45.9400], facing: 210, frontage_m: 800, depth_m: 120, state: engaged }
+      - { t: "1526-08-29T16:40", at: [18.6560, 45.9370], facing: 210, frontage_m: 700, depth_m: 150, state: engaged }
+      - { t: "1526-08-29T17:10", at: [18.6600, 45.9430], facing: 20, frontage_m: 600, depth_m: 300, state: routed }
+      - { t: "1526-08-29T17:50", at: [18.6700, 45.9500], facing: 40, frontage_m: 500, depth_m: 400, state: routed, note: "Many are driven to the marsh, and it swallows them." }
+      - { t: "1526-08-29T18:50", at: [18.6700, 45.9850], facing: 350, frontage_m: 500, depth_m: 400, state: routed }
+      - { t: "1526-08-29T20:10", at: [18.6720, 46.0200], state: gone }
+  - id: guns
+    side: hungary
+    name: "The king's guns"
+    short: "Guns"
+    type: artillery
+    strength: 80
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6790, 45.9830], facing: 200, frontage_m: 300, depth_m: 80, state: formed }
+      - { t: "1526-08-29T04:30", at: [18.6790, 45.9830], facing: 200, frontage_m: 300, depth_m: 80, state: moving }
+      - { t: "1526-08-29T06:30", at: [18.6495, 45.9585], facing: 210, frontage_m: 1100, depth_m: 30, state: formed }
+      - { t: "1526-08-29T15:52", at: [18.6495, 45.9585], facing: 210, frontage_m: 1100, depth_m: 30, state: engaged, note: "All of them fire at once, and do little harm (Brodarics)." }
+      - { t: "1526-08-29T16:20", at: [18.6495, 45.9585], facing: 210, frontage_m: 1100, depth_m: 30, state: formed }
+      - { t: "1526-08-29T18:00", at: [18.6495, 45.9585], facing: 210, frontage_m: 1100, depth_m: 30, state: captured }
+      - { t: "1526-09-02T18:00", at: [18.6495, 45.9585], facing: 210, frontage_m: 1100, depth_m: 30, state: captured }
+  - id: king-line
+    side: hungary
+    name: "The king's line, horsemen in armour"
+    short: "The king's line"
+    type: cavalry
+    strength: 10000
+    commander: tarczay
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6740, 45.9840], facing: 200, frontage_m: 450, depth_m: 300, state: formed }
+      - { t: "1526-08-29T04:50", at: [18.6740, 45.9840], facing: 200, frontage_m: 450, depth_m: 300, state: moving }
+      - { t: "1526-08-29T06:20", at: [18.6515, 45.9612], facing: 210, frontage_m: 800, depth_m: 300, state: formed }
+      - { t: "1526-08-29T16:28", at: [18.6515, 45.9612], facing: 210, frontage_m: 800, depth_m: 300, state: moving, note: "They hurry forward, as far as men in full armour can (Brodarics)." }
+      - { t: "1526-08-29T16:45", at: [18.6460, 45.9500], facing: 210, frontage_m: 800, depth_m: 300, state: engaged }
+      - { t: "1526-08-29T17:10", at: [18.6430, 45.9465], facing: 210, frontage_m: 700, depth_m: 300, state: engaged }
+      - { t: "1526-08-29T17:30", at: [18.6470, 45.9500], facing: 30, frontage_m: 600, depth_m: 400, state: routed }
+      - { t: "1526-08-29T18:20", at: [18.6650, 45.9720], facing: 30, frontage_m: 500, depth_m: 500, state: routed, note: "They flee through the place where their camp was. Only traces of it are left (Brodarics)." }
+      - { t: "1526-08-29T20:00", at: [18.6600, 46.0150], state: gone }
+  - id: guards
+    side: hungary
+    name: "Riders who were to save the king"
+    short: "Ráskay"
+    type: cavalry
+    commander: raskay
+    track:
+      - { t: "1526-08-29T06:20", at: [18.6475, 45.9640], facing: 210, frontage_m: 200, depth_m: 80, state: formed }
+      - { t: "1526-08-29T15:15", at: [18.6475, 45.9640], facing: 210, frontage_m: 200, depth_m: 80, state: moving, note: "They are sent off to see what the enemy is doing in the valley on the right." }
+      - { t: "1526-08-29T15:40", at: [18.6180, 45.9620], facing: 260, frontage_m: 200, depth_m: 80, state: engaged }
+      - { t: "1526-08-29T17:20", at: [18.6200, 45.9680], facing: 260, frontage_m: 200, depth_m: 80, state: moving, note: "They come back when the whole army is already running (Brodarics)." }
+      - { t: "1526-08-29T18:10", at: [18.6400, 45.9850], facing: 20, frontage_m: 200, depth_m: 150, state: routed }
+      - { t: "1526-08-29T19:30", at: [18.6350, 46.0300], state: gone }
+  - id: camp
+    side: hungary
+    name: "The king's camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6720, 45.9790], facing: 200, frontage_m: 900, depth_m: 500, state: formed }
+      - { t: "1526-08-29T17:15", at: [18.6720, 45.9790], facing: 200, frontage_m: 900, depth_m: 500, state: destroyed, note: "Ottoman horsemen plunder it and kill those who stayed behind." }
+      - { t: "1526-09-02T18:00", at: [18.6720, 45.9790], facing: 200, frontage_m: 900, depth_m: 500, state: destroyed }
+  - id: akinji
+    side: ottoman
+    name: "Light horsemen of Bali Bey and Hüsrev Bey"
+    short: "Bali Bey"
+    type: cavalry
+    commander: bali
+    track:
+      - { t: "1526-08-29T12:00", at: [18.6350, 45.8850], facing: 330, frontage_m: 400, depth_m: 300, state: formed }
+      - { t: "1526-08-29T13:00", at: [18.6350, 45.8850], facing: 330, frontage_m: 400, depth_m: 300, state: moving, note: "They are to wait at the edge of the plain until the enemy runs." }
+      - { t: "1526-08-29T14:00", at: [18.6150, 45.9120], facing: 340, frontage_m: 300, depth_m: 400, state: moving }
+      - { t: "1526-08-29T15:10", at: [18.6030, 45.9420], facing: 350, frontage_m: 300, depth_m: 400, state: moving }
+      - { t: "1526-08-29T15:40", at: [18.6050, 45.9600], facing: 60, frontage_m: 700, depth_m: 250, state: engaged, note: "Hungarian horsemen come at them and break through their line, says Suleiman's diary." }
+      - { t: "1526-08-29T16:40", at: [18.6080, 45.9680], facing: 80, frontage_m: 800, depth_m: 250, state: moving }
+      - { t: "1526-08-29T17:15", at: [18.6600, 45.9810], facing: 100, frontage_m: 800, depth_m: 250, state: engaged }
+      - { t: "1526-08-29T18:15", at: [18.6580, 45.9700], facing: 180, frontage_m: 900, depth_m: 250, state: engaged }
+      - { t: "1526-08-29T21:00", at: [18.6550, 45.9650], facing: 180, frontage_m: 700, depth_m: 300, state: formed }
+      - { t: "1526-08-30T06:00", at: [18.6550, 45.9650], facing: 340, frontage_m: 700, depth_m: 300, state: moving, note: "They ride out over the country, burn villages and kill (Brodarics)." }
+      - { t: "1526-08-30T10:00", at: [18.6200, 46.0400], state: gone }
+  - id: rumelians
+    side: ottoman
+    name: "Horsemen of Rumelia"
+    short: "Rumelia"
+    type: cavalry
+    commander: ibrahim
+    track:
+      - { t: "1526-08-29T12:00", at: [18.6500, 45.8760], facing: 10, frontage_m: 400, depth_m: 500, state: formed }
+      - { t: "1526-08-29T13:10", at: [18.6500, 45.8760], facing: 10, frontage_m: 400, depth_m: 500, state: moving }
+      - { t: "1526-08-29T14:20", at: [18.6330, 45.9360], facing: 30, frontage_m: 1500, depth_m: 150, state: formed }
+      - { t: "1526-08-29T16:10", at: [18.6330, 45.9360], facing: 30, frontage_m: 1500, depth_m: 150, state: engaged }
+      - { t: "1526-08-29T16:25", at: [18.6250, 45.9280], facing: 30, frontage_m: 1300, depth_m: 250, state: routed, note: "They give way. Later writers call it a trap. The sultan's diary says that they could not hold." }
+      - { t: "1526-08-29T16:50", at: [18.6210, 45.9290], facing: 30, frontage_m: 1200, depth_m: 250, state: formed }
+      - { t: "1526-08-29T17:10", at: [18.6250, 45.9400], facing: 40, frontage_m: 1000, depth_m: 200, state: engaged }
+      - { t: "1526-08-29T18:15", at: [18.6350, 45.9500], facing: 60, frontage_m: 1000, depth_m: 200, state: formed }
+      - { t: "1526-08-29T23:00", at: [18.6350, 45.9500], facing: 60, frontage_m: 1000, depth_m: 200, state: moving }
+      - { t: "1526-08-30T08:00", at: [18.6330, 45.9250], facing: 30, frontage_m: 900, depth_m: 400, state: formed }
+      - { t: "1526-09-02T18:00", at: [18.6330, 45.9250], facing: 30, frontage_m: 900, depth_m: 400, state: formed }
+  - id: ottoman-guns
+    side: ottoman
+    name: "Guns chained together"
+    short: "Guns"
+    type: artillery
+    strength: 150
+    track:
+      - { t: "1526-08-29T12:30", at: [18.6530, 45.8800], facing: 10, frontage_m: 200, depth_m: 400, state: moving }
+      - { t: "1526-08-29T14:40", at: [18.6400, 45.9390], facing: 30, frontage_m: 1500, depth_m: 40, state: formed, note: "They stand low, as if in a valley, beside the village of Földvár (Brodarics). Chains join them (Lutfi Pasha)." }
+      - { t: "1526-08-29T16:05", at: [18.6400, 45.9390], facing: 30, frontage_m: 1500, depth_m: 40, state: engaged }
+      - { t: "1526-08-29T18:00", at: [18.6400, 45.9390], facing: 30, frontage_m: 1500, depth_m: 40, state: formed }
+      - { t: "1526-09-02T18:00", at: [18.6400, 45.9390], facing: 30, frontage_m: 1500, depth_m: 40, state: formed }
+  - id: janissaries
+    side: ottoman
+    name: "Janissaries with guns"
+    short: "Janissaries"
+    type: musketeers
+    strength: 4000
+    track:
+      - { t: "1526-08-29T12:30", at: [18.6545, 45.8780], facing: 10, frontage_m: 200, depth_m: 400, state: moving }
+      - { t: "1526-08-29T14:40", at: [18.6392, 45.9372], facing: 30, frontage_m: 1300, depth_m: 60, state: formed, note: "They stand in nine rows (an Ottoman chronicler, in Bánlaky)." }
+      - { t: "1526-08-29T16:30", at: [18.6392, 45.9372], facing: 30, frontage_m: 1300, depth_m: 60, state: engaged, note: "Row after row fires." }
+      - { t: "1526-08-29T18:10", at: [18.6392, 45.9372], facing: 30, frontage_m: 1300, depth_m: 60, state: formed }
+      - { t: "1526-08-30T08:00", at: [18.6480, 45.9270], facing: 30, frontage_m: 500, depth_m: 250, state: formed }
+      - { t: "1526-09-02T18:00", at: [18.6480, 45.9270], facing: 30, frontage_m: 500, depth_m: 250, state: formed }
+  - id: anatolians
+    side: ottoman
+    name: "Horsemen of Anatolia"
+    short: "Anatolia"
+    type: cavalry
+    track:
+      - { t: "1526-08-29T13:30", at: [18.6580, 45.8720], facing: 0, frontage_m: 400, depth_m: 500, state: moving }
+      - { t: "1526-08-29T15:50", at: [18.6590, 45.9180], facing: 10, frontage_m: 900, depth_m: 200, state: formed }
+      - { t: "1526-08-29T16:12", at: [18.6590, 45.9180], facing: 10, frontage_m: 900, depth_m: 200, state: moving }
+      - { t: "1526-08-29T16:30", at: [18.6580, 45.9300], facing: 10, frontage_m: 900, depth_m: 200, state: engaged }
+      - { t: "1526-08-29T17:10", at: [18.6590, 45.9360], facing: 0, frontage_m: 900, depth_m: 200, state: engaged }
+      - { t: "1526-08-29T18:00", at: [18.6570, 45.9460], facing: 320, frontage_m: 900, depth_m: 200, state: formed }
+      - { t: "1526-08-30T08:00", at: [18.6590, 45.9160], facing: 0, frontage_m: 700, depth_m: 400, state: formed }
+      - { t: "1526-09-02T18:00", at: [18.6590, 45.9160], facing: 0, frontage_m: 700, depth_m: 400, state: formed }
+  - id: sultan-guard
+    side: ottoman
+    name: "The sultan's household troops"
+    short: "Suleiman"
+    type: headquarters
+    track:
+      - { t: "1526-08-29T13:40", at: [18.6530, 45.8730], facing: 0, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: "1526-08-29T14:20", at: [18.6530, 45.8730], facing: 0, frontage_m: 300, depth_m: 200, state: moving }
+      - { t: "1526-08-29T15:50", at: [18.6540, 45.9190], facing: 20, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "1526-08-29T16:35", at: [18.6500, 45.9290], facing: 20, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "1526-08-29T23:00", at: [18.6500, 45.9290], facing: 20, frontage_m: 400, depth_m: 150, state: moving }
+      - { t: "1526-08-30T08:00", at: [18.6530, 45.9220], facing: 20, frontage_m: 300, depth_m: 150, state: formed }
+      - { t: "1526-09-02T18:00", at: [18.6530, 45.9220], facing: 20, frontage_m: 300, depth_m: 150, state: formed }
+  - id: ottoman-camp
+    side: ottoman
+    name: "Ottoman baggage and camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1526-08-29T13:00", at: [18.6530, 45.8740], facing: 0, frontage_m: 500, depth_m: 600, state: moving }
+      - { t: "1526-08-29T15:00", at: [18.6400, 45.9170], facing: 0, frontage_m: 1200, depth_m: 500, state: formed }
+      - { t: "1526-09-02T18:00", at: [18.6400, 45.9170], facing: 0, frontage_m: 1200, depth_m: 500, state: formed }
+  - id: prisoners
+    side: people
+    name: "Prisoners"
+    type: crowd
+    strength: 2000
+    track:
+      - { t: "1526-08-29T18:30", at: [18.6450, 45.9340], frontage_m: 250, depth_m: 120, state: captured }
+      - { t: "1526-08-30T10:00", at: [18.6450, 45.9340], frontage_m: 250, depth_m: 120, state: captured, note: "They are led before the sultan and his army." }
+      - { t: "1526-08-30T11:00", at: [18.6500, 45.9245], frontage_m: 250, depth_m: 120, state: destroyed, note: "Fifteen hundred are beheaded, says Brodarics. A few are kept to be questioned." }
+      - { t: "1526-09-01T08:00", at: [18.6500, 45.9245], state: gone }
+people:
+  - id: louis
+    name: "Louis II"
+    role: "King of Hungary and Bohemia, twenty years old."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6845, 45.9945] }
+      - { t: "1526-08-29T04:30", at: [18.6845, 45.9945] }
+      - { t: "1526-08-29T06:20", with: king-line }
+      - { t: "1526-08-29T16:50", with: king-line }
+      - { t: "1526-08-29T17:25", at: [18.6560, 45.9660] }
+      - { t: "1526-08-29T18:20", at: [18.6680, 45.9930] }
+      - { t: "1526-08-29T19:10", at: [18.6740, 46.0180] }
+      - { t: "1526-08-29T19:30", at: [18.6850, 46.0283] }
+      - { t: "1526-08-29T19:35", at: [18.6872, 46.0290] }
+    events:
+      - { t: "1526-08-29T06:45", kind: action, text: "The palatine leads him along the whole army, so that everybody sees that he is there." }
+      - { t: "1526-08-29T15:50", kind: action, text: "They put the helmet on his head, and he turns deathly pale (Brodarics)." }
+      - { t: "1526-08-29T16:50", kind: action, text: "From here on he is missing from his place in the line. Nobody near him sees how he goes." }
+      - { t: "1526-08-29T19:35", kind: killed, text: "He drowns in the flood, under his horse, in full armour." }
+    later: "His body was found in October and buried at Székesfehérvár on 10 November. He left no child."
+  - id: tomori
+    name: "Pál Tomori"
+    role: "Archbishop of Kalocsa and commander of the army. He was a soldier, then a friar, and people still call him the Friar."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-27T16:00", with: foot }
+      - { t: "1526-08-29T15:00", with: foot }
+      - { t: "1526-08-29T15:10", at: [18.6510, 45.9600] }
+      - { t: "1526-08-29T15:20", at: [18.6510, 45.9600] }
+      - { t: "1526-08-29T15:40", at: [18.6512, 45.9602] }
+      - { t: "1526-08-29T15:50", with: foot }
+      - { t: "1526-08-29T16:55", with: foot }
+    events:
+      - { t: "1526-08-29T15:15", kind: command, text: "He sends Ráskay and the king's own rescuers to look at the enemy on the right." }
+      - { t: "1526-08-29T15:42", kind: command, text: "He urges the king to attack at once. Tomorrow the whole enemy army will be here." }
+      - { t: "1526-08-29T16:55", kind: killed, text: "He falls fighting in the first ranks, it is said (Brodarics)." }
+    later: "His head was carried through the Ottoman camp on a lance, and set up before the sultan's tent."
+  - id: zapolya
+    name: "György Zápolya"
+    role: "Count of Szepes, second commander. His brother János is the voivode of Transylvania."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-27T16:00", with: foot }
+      - { t: "1526-08-29T17:15", with: foot }
+    events:
+      - { t: "1526-08-29T17:15", kind: killed, text: "He dies in the battle or on the flight. One writer has him jump with his horse for a boat on the Danube." }
+  - id: batthyany
+    name: "Ferenc Batthyány"
+    role: "Ban of Croatia. He came on Sunday with 3,000 horsemen."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-27T16:00", with: right-wing }
+      - { t: "1526-08-29T20:00", with: right-wing }
+    events:
+      - { t: "1526-08-29T20:00", kind: leaves }
+  - id: perenyi
+    name: "Péter Perényi"
+    role: "Leads the left wing. The place was meant for János Zápolya, who has not come."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-27T16:00", with: left-wing }
+      - { t: "1526-08-29T20:10", with: left-wing }
+    events:
+      - { t: "1526-08-29T20:10", kind: leaves }
+  - id: tarczay
+    name: "Miklós Tarczay"
+    role: "Leads the ranks in front of the king."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-27T16:00", with: king-line }
+      - { t: "1526-08-29T17:20", with: king-line }
+    events:
+      - { t: "1526-08-29T17:20", kind: killed, text: "Killed. Brodarics has him on his list of the dead." }
+  - id: raskay
+    name: "Gáspár Ráskay"
+    role: "One of three men who are to bring the king away if the battle is lost."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-29T06:20", with: guards }
+      - { t: "1526-08-29T19:30", with: guards }
+    events:
+      - { t: "1526-08-29T15:15", kind: action, text: "He refuses, as politely as he can. Then he goes, so that nobody can call him a coward." }
+      - { t: "1526-08-29T19:30", kind: leaves }
+  - id: brodarics
+    name: "István Brodarics"
+    role: "The king's chancellor and a bishop. The best account of the battle is his."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-27T16:00", at: [18.6843, 45.9942] }
+      - { t: "1526-08-29T04:30", at: [18.6843, 45.9942] }
+      - { t: "1526-08-29T06:20", with: king-line }
+      - { t: "1526-08-29T20:00", with: king-line }
+    events:
+      - { t: "1526-08-29T20:00", kind: leaves }
+    later: "He reached Pressburg on 4 September, and wrote his book the next year, against a writer who had blamed the Hungarians."
+  - id: czettritz
+    name: "Ulrich Czettritz"
+    role: "A Silesian nobleman of the king's chamber."
+    side: hungary
+    mounted: true
+    track:
+      - { t: "1526-08-29T06:20", with: king-line }
+      - { t: "1526-08-29T16:50", with: king-line }
+      - { t: "1526-08-29T17:25", at: [18.6562, 45.9663] }
+      - { t: "1526-08-29T18:20", at: [18.6682, 45.9933] }
+      - { t: "1526-08-29T19:10", at: [18.6742, 46.0183] }
+      - { t: "1526-08-29T19:30", at: [18.6852, 46.0286] }
+      - { t: "1526-08-29T19:50", at: [18.6900, 46.0290] }
+    events:
+      - { t: "1526-08-29T19:36", kind: action, text: "He sees the king go under. Another man, István Aczél, jumps in to save him, and drowns as well." }
+      - { t: "1526-08-29T19:50", kind: leaves }
+    later: "Two days later he met the queen on her flight up the Danube, and told her. In October he showed a search party the place."
+  - id: suleiman
+    name: "Suleiman"
+    role: "Ottoman sultan, 31 years old. In Europe he is called the Magnificent."
+    side: ottoman
+    commander: suleiman-the-magnificent
+    mounted: true
+    track:
+      - { t: "1526-08-29T13:40", with: sultan-guard }
+      - { t: "1526-09-02T18:00", with: sultan-guard }
+    events:
+      - { t: "1526-08-29T14:10", kind: command, text: "On the hill of Buziglica he agrees to his vizier's plan." }
+      - { t: "1526-08-31T09:00", kind: action, text: "'The Emperor, seated on a golden throne, receives the homage of the vizirs and the beys', says his diary. The rain falls in torrents." }
+  - id: ibrahim
+    name: "Ibrahim Pasha"
+    role: "Grand vizier and the sultan's closest friend. He was brought up a Christian and came to the palace as a slave."
+    side: ottoman
+    mounted: true
+    track:
+      - { t: "1526-08-29T12:00", with: rumelians }
+      - { t: "1526-08-29T13:20", with: rumelians }
+      - { t: "1526-08-29T13:45", with: rumelians }
+      - { t: "1526-09-02T18:00", with: rumelians }
+    events:
+      - { t: "1526-08-29T12:15", kind: command, text: "From a hill he looks over the king's army, and asks old Bali Bey how to fight it." }
+  - id: bali
+    name: "Bali Bey"
+    role: "Governor of Smederevo. He has fought Hungarians all his life."
+    side: ottoman
+    mounted: true
+    track:
+      - { t: "1526-08-29T12:00", with: akinji }
+      - { t: "1526-08-30T10:00", with: akinji }
+    events:
+      - { t: "1526-08-29T12:20", kind: action, text: "Nothing stops their charge, he says. Open the ranks, let them through, and take them from the side and from behind (Kemalpaşazade)." }
+      - { t: "1526-08-30T10:00", kind: leaves }
+places:
+  - { name: "Mass graves of Sátorhely", at: [18.6473, 45.9412], text: "Five graves of the battle, found in 1960 and in 1975 and 1976, with a memorial since 1976." }
+  - { name: "Finds near Majs", at: [18.6110, 45.9170], text: "Others put the battle here. Detectors found hundreds of pieces north-east of its church." }
+  - { name: "Udvar and Buziglica", at: [18.6600, 45.9000], text: "A third group of scholars looks for the battle further south, from here to the hill across the border." }
+moments:
+  - t: "1526-08-27T17:00"
+    title: "Twenty thousand martyrs"
+    body:
+      - "Monday, two days before the battle. By the small town of Mohács on the Danube the king of Hungary has gathered his army. Louis is twenty. He has written to everyone for help, and not enough have come. Troops still ride in: 700 horsemen this morning, 300 more, and towards evening 2,000 archers from the river Drava. The big army of Transylvania is days away."
+      - "Should they wait for it, or draw back? The king wanted that. The soldiers did not, and their envoys threatened the council with death. One young bishop said that they might as well set aside a feast day for 20,000 Hungarian martyrs. His name is Ferenc Perényi. He is among the dead on Wednesday."
+    facts: [["The king's army", "24,000 to 28,000 men, 80 guns"], ["The sultan's army", "50,000 to 80,000 men, about 300 guns (modern estimates)"]]
+    view: { center: [18.6760, 45.9874], size_km: [4.8, 3.5] }
+  - t: "1526-08-28T16:00"
+    title: "The wagons that came too late"
+    body:
+      - "Hungary has fought these wars for more than a century, and some here have an old remedy. Put a ring of wagons round the army, chain them together, and fight from behind them. Then nobody can come round the back. The council votes for it. But the order goes out on the evening before the battle, and nothing comes of it."
+      - "Two miles south lies the sultan. Suleiman has marched from Istanbul since April. In July he took the castle of Petrovaradin and had most of its men killed or enslaved. He crossed the Drava on a bridge of boats, and nobody stood on the other side to stop him."
+    doubt: "Tomori told the king that the enemy were 300,000, and 70,000 of them real soldiers. Modern estimates come close to the second number."
+    view: { center: [18.6650, 45.9687], size_km: [8.4, 7.4] }
+  - t: "1526-08-29T06:30"
+    title: "He is really here"
+    body:
+      - "Wednesday, soon after sunrise, a clear day. The army stands on the plain in two lines. In front are foot soldiers, with horsemen on both wings. Behind waits the king with his lords, his bishops and a thousand riders in full armour. Hungarians, Croats, Serbs, Poles, Czechs and Germans are here, and foot soldiers paid by the pope."
+      - "Some have doubted that the king would come. So the old palatine, who can hardly ride with his bad feet, leads him past every troop. 'He is ready to suffer everything, even death', he tells them."
+    view: { center: [18.6510, 45.9605], size_km: [4.8, 3.4] }
+  - t: "1526-08-29T12:15"
+    title: "Nobody comes"
+    body:
+      - "They stand in armour in the August sun and wait. Across the plain is a long hill, 'like a theatre', and now and then a few riders come down from it and go back."
+      - "Behind the hills the sultan's army is moving, slowly. The grand vizier Ibrahim looks across at the king's army and asks an old frontier fighter what to do. You cannot stop their charge, says Bali Bey. Make way for it, and then take them from both sides. But get the baggage out of the way first."
+    doubt: "The talk with Bali Bey is told by Ottoman court historians, who wrote with much ornament. It is quoted here after József Bánlaky."
+    view: { center: [18.6500, 45.9215], size_km: [10.0, 10.0] }
+  - t: "1526-08-29T14:40"
+    title: "Tents on the other side"
+    body:
+      - "The first Ottoman corps, the men of Rumelia, comes down onto the plain. They set up their guns by a village called Földvár and join them with chains. Behind the guns the janissaries line up with their muskets."
+      - "Then they begin to pitch camp. Men and animals are tired, and the sultan is not here yet. They mean to fight tomorrow."
+    view: { center: [18.6420, 45.9380], size_km: [5.0, 3.6] }
+  - t: "1526-08-29T15:08"
+    title: "The points of lances"
+    body:
+      - "In a valley on the right something glints: the points of lances, moving quietly. Pál Tomori, the archbishop who commands the army, understands that they are being passed. He gallops to the king and orders Gáspár Ráskay to go and look."
+      - "Ráskay has another duty. He and two others have the fast horses and the riders who are to save the king if all goes wrong. He says so. The king says nothing. Ráskay thinks that he will soon be back, and rides."
+    view: { center: [18.6270, 45.9575], size_km: [4.8, 3.5] }
+  - t: "1526-08-29T15:45"
+    title: "The helmet"
+    body:
+      - "It is getting late, and some lords want to go back to the tents. Tomori hurries over once more. Attack now, he says. Today only a part of them is here. The king has the trumpets blown, and the army sings the name of Jesus, as was the custom."
+      - "At that moment they see the enemy come down the hill in a mass without end. Someone sets the helmet on the king's head. 'A deathly pallor spread over his face', writes his chancellor, who stands beside him."
+    view: { center: [18.6500, 45.9565], size_km: [4.4, 3.1] }
+  - t: "1526-08-29T16:12"
+    title: "Victory, for a quarter of an hour"
+    body:
+      - "The guns fire, and the first line charges. It works. The men of Rumelia are still scattered and break up. Some run as far as the sultan. András Báthory gallops back to the king: the enemy is fleeing, the day is ours, come and help!"
+      - "An Ottoman pasha tells that the Hungarians now began to plunder what they found before them."
+    doubt: "Did the men of Rumelia give way on purpose? Bali Bey had advised it. Suleiman's diary says that they simply could not hold out. Brodarics, who saw it, leaves it open."
+    view: { center: [18.6380, 45.9457], size_km: [4.6, 3.3] }
+  - t: "1526-08-29T16:42"
+    title: "Ten steps from the guns"
+    body:
+      - "The king's line comes up over fields full of dead and dying men. Then the guns begin in earnest. The Hungarian foot reach them and fight, ten steps from the muzzles, and cannot get through the chains. The janissaries fire row after row. Smoke covers everything."
+      - "The shots mostly fly too high, because the guns stand in low ground. Even so the chancellor hears a humming in his head for more than three months."
+    view: { center: [18.6420, 45.9439], size_km: [3.4, 2.4] }
+  - t: "1526-08-29T16:52"
+    title: "An empty place"
+    body:
+      - "The right wing turns and runs. And the king is not there any more. His chancellor looks to his place in the line and sees that it is empty. So is that of the archbishop of Esztergom beside him. Did friends lead him away, or did he ride ahead into the fight? 'I would dare neither to confirm it nor to deny it', writes Brodarics."
+      - "Those who should have brought him out in good order are still far off on the right."
+    view: { center: [18.6470, 45.9510], size_km: [3.6, 2.5] }
+  - t: "1526-08-29T17:20"
+    title: "The foot soldiers"
+    body:
+      - "Horsemen can flee. The foot soldiers cannot. They are surrounded, and go on fighting until about sunset. Of 12,000 or 13,000 only three or four thousand live. The light horsemen of Bali Bey are already in the king's camp and kill the servants and drivers there."
+      - "Their names are in no list. Brodarics gives the names of seven bishops and some thirty lords who died, and adds 'about 500 other nobles'."
+    view: { center: [18.6550, 45.9600], size_km: [5.6, 4.0] }
+  - t: "1526-08-29T17:50"
+    title: "Marsh and rain"
+    body:
+      - "Between the plain and the Danube lies a marsh full of reeds. Many are pushed into it, and its deep holes do not let them go. The others run back the way they came, across their own plundered camp."
+      - "The Ottomans stay in their ranks for a long time and do not follow. They fear a trick, or they are tired. Then night falls, with heavy rain. That saves many. From the first charge it has been an hour and a half."
+    view: { center: [18.6680, 45.9639], size_km: [6.3, 4.5] }
+  - t: "1526-08-29T19:20"
+    title: "The king drowns"
+    body:
+      - "Louis has come as far as the brook Csele, north of the town, with a handful of men. The Danube is in flood and has filled it. He rides into the water. The horse cannot get up the bank, rears and falls, and he is under it, in his armour. One man jumps in after him and drowns. Another, Ulrich Czettritz, gets across, and lives to tell it."
+    doubt: "Brodarics has him found in a cleft of a steep bank below the village of Csele. A group around Norbert Pap thinks that he drowned while crossing a narrow arm of the Danube beside the brook. People soon whispered of murder. Historians do not believe it."
+    view: { center: [18.6800, 46.0230], size_km: [3.0, 2.1] }
+  - t: "1526-08-30T10:00"
+    title: "In a circle"
+    body:
+      - "The next day the prisoners are brought before the army. Fifteen hundred, many of them noblemen, are set in a circle and beheaded, writes Brodarics. The sultan's diary says 2,000, and puts it on the 31st. A few are kept, because the sultan has questions."
+      - "All that night and day horsemen have been burning the villages. Mothers dig holes and hide their babies in the ground, Brodarics heard, so that the crying will not give them away."
+    doubt: "That the diary and Brodarics mean the same killing is likely, though the days differ. In their books both sides made the enemy's dead more than they were. How many Ottomans died, nobody counted who can be believed: their own diary says 50 or 60."
+    view: { center: [18.6500, 45.9300], size_km: [3.4, 2.4] }
+  - t: "1526-09-02T09:00"
+    title: "A country without a king"
+    body:
+      - "The diary for this day: '20,000 Hungarian infantry and 4000 of their cavalry are buried.' The sultan rests here for a few days and calls his riders back. Then he marches to Buda, finds it without defenders, and burns it. Then he goes home before winter. At Marót in the hills thousands of country people had shut themselves in behind wagons with their families. He sent guns against them, and few got out."
+      - "Louis had no children. Two men have themselves crowned in his place: János Zápolya, whose army came too late, and Ferdinand of Habsburg, his sister's husband. They fight each other for years. In 1541 the sultan takes Buda for good, and the kingdom is in three parts. 'More was lost at Mohács', Hungarians still say when something goes wrong."
+    view: { center: [18.6530, 45.9450], size_km: [6.5, 4.7] }
+  - t: "1526-09-02T14:00"
+    title: "Where was it?"
+    body:
+      - "After five hundred years people still argue about where these men stood. Brodarics describes a plain, a marsh, a long hill and a village called Földvár, and the village is gone. This map follows a group from the university of Pécs, who look near Sátorhely. Five mass graves lie there, with 1,000 to 2,000 dead."
+      - "Others have searched with metal detectors near Majs, 4 km to the south-west, and found hundreds of pieces that they take to be from this battle. A third group points to the slopes further south, on the border with Croatia. New digs may well move this whole battle."
+    view: { center: [18.6350, 45.9304], size_km: [8.0, 6.0] }
+notes:
+  - "István Brodarics rode beside the king, and wrote his account in 1527. It is used here in a Hungarian translation. Words in quotation marks are put into English from that. For the other side there are Suleiman's campaign diary, in R. B. Merriman's and József Bánlaky's quotations, and the court historians Celalzade and Kemalpaşazade and the pasha Lutfi, also in Bánlaky."
+  - "The start of the attack is at about four, after the diary and a German news sheet. Brodarics has the talk of turning back at about three. The other hours are estimates."
+  - "The strengths of the parts of the king's army are estimates of the historian Kupelwieser, in Bánlaky. Fronts, ways and places are estimates on a field that is itself disputed."
+  - "World at War tells the battle in the step of the whole campaign of 1526, which begins in April. The day, 29 August, is the same. World at War has Suleiman enter Buda on 11 September, and Merriman on the 10th."
+  - "Dates are in the Julian calendar. The number of prisoners is the diary's, and Brodarics has 1,500."
+sources:
+  - { title: "I. Brodarics, Igaz leírás, his account of the battle, in Hungarian", url: "https://mek.oszk.hu/05800/05872/html/gmbrodarics0002.html" }
+  - { title: "J. Bánlaky, A magyar nemzet hadtörténelme, on the battle of Mohács", url: "https://mek.oszk.hu/09400/09477/html/0012/940.html" }
+  - { title: "R. B. Merriman, Suleiman the Magnificent (1944)", url: "https://www.cristoraul.org/ENGLISH/readinghall/THIRDMILLENNIUMLIBRARY/SULEIMAN-THE-MAGNIFICENT/1520-1566-SuleimanThe%20Magnificent.pdf" }
+  - { title: "N. Pap and others, A csatatér, mohacsvita.hu", url: "https://www.mohacsvita.hu/eredmenyek/csatater" }
+  - { title: "N. Pap and others, II. Lajos halálának helye, mohacsvita.hu", url: "https://www.mohacsvita.hu/eredmenyek/ii-lajos" }
+  - { title: "L. Négyesi, A mohácsi csatatér kutatásának legfrissebb eredményei, Hadtudomány 2019/4", url: "https://ojs.mtak.hu/index.php/hadtudomany/article/download/5866/4594/" }
+  - { title: "Wikipedia, Battle of Mohács", url: "https://en.wikipedia.org/wiki/Battle_of_Mohács" }
+  - { title: "Wikipedia, Mohácsi csata", url: "https://hu.wikipedia.org/wiki/Mohácsi_csata" }

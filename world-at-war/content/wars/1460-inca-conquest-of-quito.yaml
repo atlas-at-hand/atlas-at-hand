@@ -3,7 +3,7 @@ name: Inca conquest of Quito and the Caranqui war
 start: "1460"
 end: "1525"
 tier: B
-summary: "The Inca conquest of the highlands of what is now Ecuador, the northern end of Tawantinsuyu. From about the 1460s Topa Inca Yupanqui, first as his father Pachacuti’s general and then as Sapa Inca, led armies north from Cajamarca against the Palta and the Cañari chiefdoms of the southern basins, who resisted hard before submitting, and on to Quito. The Inca built Tomebamba, near today’s Cuenca, as a royal city and moved many Cañari as mitmaq colonists to other provinces. The chiefdoms of the northern highlands, led by Caranqui and Cayambe, held out longer. Huayna Capac, Topa Inca’s son, fought them for many years around the turn of the 16th century from a chain of hilltop forts at Pambamarca; the war ended, by the chroniclers’ account, with the slaughter of thousands of Caranqui men at the lake that has since been called Yahuarcocha, the “lake of blood”. Huayna Capac pushed the frontier to the edge of today’s Colombia and ruled the empire from Tomebamba and Quito until he died of an epidemic, probably smallpox, around 1525. The north became the base of his son Atahualpa in the civil war that followed, and the Cañari later sided with the Spanish against the Inca."
+summary: "The Inca conquest of the highlands of what is now Ecuador, the northern end of Tawantinsuyu. From about the 1460s Topa Inca Yupanqui, first as his father Pachacuti’s general and then as Sapa Inca, led armies north from Cajamarca against the Palta and the Cañari chiefdoms of the southern basins, who resisted hard before submitting, and on to Quito. The Inca built Tomebamba, near today’s Cuenca, as a royal city and moved many Cañari as mitmaq colonists to other provinces. The chiefdoms of the northern highlands, led by Caranqui and Cayambe, held out longer. Huayna Capac, Topa Inca’s son, fought them for many years around the turn of the 16th century from a chain of hilltop forts at Pambamarca; the war ended, by the chroniclers’ account, with the slaughter of thousands of Caranqui men at the lake that has since been called Yahuarcocha, the “lake of blood”. Huayna Capac pushed the frontier to the edge of today’s Colombia and ruled the empire from Tomebamba and Quito until he died there of an illness between 1524 and 1528. It is often called smallpox, but its nature is disputed. The north became the base of his son Atahualpa in the civil war that followed, and the Cañari later sided with the Spanish against the Inca."
 countries: [ec, pe, co]
 sides:
   - id: in
@@ -25,9 +25,15 @@ sides:
     moves: Caranqui and Cayambe moves
     success: Caranqui and Cayambe success
 notes:
-  - "The war is known almost only from Spanish chroniclers writing two to four generations later from Inca and local informants, among them Pedro Cieza de León, Juan de Betanzos, Pedro Sarmiento de Gamboa and Miguel Cabello Valboa. They differ on the order of the campaigns, on how long the northern war lasted (from a few years to well over a decade) and on numbers; the dates here follow the conventional chronology, which is uncertain by a decade or more."
+  - "The war is known almost only from Spanish chroniclers writing two to four generations later from Inca and local informants, among them Pedro Cieza de León, Juan de Betanzos, Pedro Sarmiento de Gamboa and Miguel Cabello Valboa. They differ on the order of the campaigns, on how long the northern war lasted (from a few years to well over a decade) and on numbers; the dates here follow the conventional chronology, which is uncertain by a decade or more. Cieza and Sarmiento let Huayna Capac leave Cusco for the north about twelve years before he died, which would put the war after 1515. Archaeologists often place the fighting at Pambamarca about 1500 to 1505."
   - "The Inca Empire is shown as one polity. The Cañari and the Caranqui–Cayambe chiefdoms were confederations of local lords rather than states, and are drawn only as areas in the steps."
 sources:
+  - title: "Pedro Cieza de León, Segunda parte de la crónica del Perú (about 1553), 1880 edition"
+    url: https://www.gutenberg.org/ebooks/25255
+  - title: "Miguel Cabello Valboa, Miscelánea antártica (1586)"
+    url: https://archive.org/details/miscelanea-antartica
+  - title: "Pedro Sarmiento de Gamboa, History of the Incas (1572), translated by Clements Markham (1907)"
+    url: https://www.gutenberg.org/ebooks/20218
   - title: Inca Empire (Wikipedia)
     url: https://en.wikipedia.org/wiki/Inca_Empire
   - title: Topa Inca Yupanqui (Wikipedia)
@@ -99,53 +105,56 @@ steps:
         side: in
         label: Taken in the later campaigns, to Quito (approximate)
         atoms: [EC-H, EC-B, EC-T, EC-X, EC-P]
-  - title: Huayna Capac and the Caranqui war
-    date: about 1495–1525
-    when: "1495"
-    borders: "1525"
+  - title: Huayna Capac and the northern league
+    date: about 1500–1520
+    when: "1516"
+    borders: "1516"
     countries: [ec, co]
+    commanders: [huayna-capac]
     body:
-      - "Huayna Capac, who became Sapa Inca in the 1490s, spent much of his reign in the north. From Tomebamba and Quito he marched against the chiefdoms beyond, led by Caranqui and Cayambe, whose lords, among them Nazacota Puento of Cayambe as the chroniclers name him, had allied to resist. The Inca built a chain of hilltop forts (pucaras) on the Pambamarca ridge facing Cayambe, where archaeologists have mapped more than a dozen, and the war there lasted several years; the chroniclers tell of Inca defeats, of Huayna Capac himself being thrown from his litter, and of reinforcements brought from all over the empire. Inca victory at Pambamarca came perhaps around 1505, though the dates are uncertain."
-      - "The Inca then besieged Caranqui and the remaining chiefdoms. According to Cabello Valboa and other chroniclers, after the last stand Huayna Capac had the captured men killed at a lake near Caranqui, which has been called Yahuarcocha, “lake of blood”, ever since; their accounts speak of many thousands of dead, figures that cannot be checked. Inca rule was carried as far as the Pasto country on today’s Colombian border, where the chroniclers placed the frontier on the Ancasmayo river. Huayna Capac built Inca Caranqui as a royal centre and ruled the empire from the north until he died, probably of smallpox that had spread ahead of the Spanish, around 1525. His son Atahualpa, based at Quito with the veteran northern army, fought and won the Inca civil war against his brother Huáscar just as Francisco Pizarro arrived."
+      - "Huayna Capac, who became Sapa Inca in the 1490s, spent much of his reign in the north. From Tomebamba and Quito he marched against the chiefdoms beyond, led by Caranqui and Cayambe, whose lords, among them Nazacota Puento of Cayambe as the chroniclers name him, had allied to resist. Cieza writes that the peoples of Otavalo, Cayambe, Cochasquí and Pifo swore to die sooner than lose their freedom. The Inca built a chain of hilltop forts (pucaras) on the Pambamarca ridge facing Cayambe, where archaeologists have mapped more than a dozen."
+      - "The Incas lost many of the battles. The Pasto fell on them by night while they feasted. Before Caranqui the defenders broke the Inca line, and Huayna Capac himself was thrown to the ground. His guards dragged him away. He blamed the nobles of Cusco who had fled and stopped their rations, and they took the image of the Sun and set out for home. He won them back with cloth and food. In the next attack on the fortress his brother Auqui Toma was killed, and hundreds drowned in a river in flood."
+      - "All this was told in Cusco by the families of the Inca officers, and Miguel Cabello Valboa wrote it down about 1586. The Cañari, whom Huayna Capac’s father had conquered, fought in the Inca army here. So did men from every province. How the northerners told the war is not known."
     facts:
       - [Inca leader, Huayna Capac]
       - [Pambamarca forts, "a chain of hilltop forts facing Cayambe"]
-      - [Yahuarcocha, "massacre of the Caranqui men, by the chroniclers’ account"]
-      - [Death of Huayna Capac, "about 1525 (sources say 1524–1528)"]
+      - [Dates, "about 1500–1520; uncertain"]
     markers:
       - kind: battle
         side: in
         name: Pambamarca
-        date: about 1500–1505
+        date: about 1500–1505 or later
         text: The Inca hilltop forts facing Cayambe, held for years in a war of sieges and sorties.
         lonlat: [-78.21, 0.05]
-        lp: l
-      - kind: battle
-        side: in
-        name: Yahuarcocha
-        date: about 1505–1520s
-        text: The “lake of blood”, where, the chroniclers say, Huayna Capac had the Caranqui men killed after the last battle.
-        lonlat: [-78.10, 0.37]
+        lp: r
       - kind: taken
         side: in
-        name: Caranqui
-        date: about 1505–1520s
-        text: The chief town of the northern alliance, where Huayna Capac then built a royal centre.
-        lonlat: [-78.125, 0.33]
+        name: Cochasquí
+        date: about 1500–1520
+        text: The Incas took the fort here after a hard fight.
+        lonlat: [-78.305, 0.055]
         lp: l
+      - kind: battle
+        side: cq
+        name: Caranqui
+        date: about 1500–1520
+        text: The defenders beat off the first attacks. Huayna Capac was thrown down, and his brother Auqui Toma was killed.
+        lonlat: [-78.125, 0.33]
+        lp: r
+      - kind: battle
+        side: cq
+        name: Pasto country
+        date: about 1500–1520
+        text: The Pasto attacked the feasting Inca army by night. The Incas came back and took revenge.
+        lonlat: [-77.65, 0.82]
+        lp: r
       - kind: capital
         side: in
         name: Quito
-        date: about 1500–1525
+        date: about 1500–1527
         text: Huayna Capac’s northern capital, later Atahualpa’s base.
         lonlat: [-78.51, -0.22]
         lp: l
-      - kind: event
-        side: in
-        name: Rumichaca
-        date: about 1520
-        text: Inca remains reach the Carchi river on today’s border; the chroniclers place the frontier on the Ancasmayo, further north in the Pasto country.
-        lonlat: [-77.66, 0.81]
     arrows:
       - side: in
         label: Huayna Capac
@@ -154,9 +163,10 @@ steps:
       - side: in
         phase: 2
         via: [[-78.20, 0.08], [-78.18, 0.20], [-78.13, 0.32]]
-      - side: in
+      - side: cq
+        label: Counter-attack
         phase: 3
-        via: [[-78.10, 0.38], [-77.90, 0.58], [-77.68, 0.80]]
+        via: [[-78.09, 0.30], [-78.12, 0.19], [-78.17, 0.10]]
     areas:
       - style: contested
         side: cq
@@ -166,6 +176,61 @@ steps:
         side: in
         label: Inca line at Pambamarca
         line: [[-78.30, 0.00], [-78.22, 0.04], [-78.15, 0.09]]
+  - title: The lake of blood
+    date: about 1505–1520
+    when: "1520"
+    borders: "1525"
+    countries: [ec, co]
+    commanders: [huayna-capac]
+    body:
+      - "In the last battle, as Cabello Valboa tells it, the Incas pretended to run. The defenders came out after them, and an Inca captain, Michi, entered the empty fortress behind their backs and set it on fire. The northerners fled to a lake near Caranqui and hid among the reeds. The Incas closed the shore."
+      - "Cieza writes that Huayna Capac had the men brought to the water and watched while their throats were cut, and that the lake lost its colour. Then he said to the sons of the dead: “You will not make war on me, for you are all boys now.” People there were still called Huambracuna, the boys, in Cieza’s time. Cabello Valboa tells it otherwise. Captives had been picked out for the triumph in Cusco, believed that they were to die and attacked their guards, and then all but the boys were killed. The lake is still called Yahuarcocha, the lake of blood. The accounts speak of many thousands of dead, figures that cannot be checked. Cieza calls it a great cruelty, done to people who had wanted to defend their land."
+      - "One of the lords, Pinto, escaped with a thousand men and fought on from the forest until hunger drove them out. He never looked the Inca in the face, and died in captivity. Huayna Capac had a drum made of his skin and sent it to Cusco. Settlers from other provinces took over fields of the dead. Inca rule was carried as far as the Pasto country on today’s Colombian border, where the chroniclers placed the frontier on the Ancasmayo river. Huayna Capac ruled from the north until he died in Quito, between 1524 and 1528."
+    facts:
+      - [Inca leader, Huayna Capac]
+      - [Yahuarcocha, "massacre of the Caranqui men, by the chroniclers’ account"]
+      - [Date, "from about 1505 to 1520 in different books"]
+    markers:
+      - kind: battle
+        side: in
+        name: Yahuarcocha
+        date: about 1505–1520
+        text: The “lake of blood”, where, the chroniclers say, Huayna Capac had the Caranqui men killed after the last battle.
+        lonlat: [-78.10, 0.37]
+        lp: r
+      - kind: taken
+        side: in
+        name: Caranqui
+        date: about 1505–1520
+        text: The chief town of the northern alliance, where Huayna Capac then built a royal centre.
+        lonlat: [-78.125, 0.33]
+        lp: l
+      - kind: event
+        side: in
+        name: Rumichaca
+        date: about 1520
+        text: Inca remains reach the Carchi river on today’s border; the chroniclers place the frontier on the Ancasmayo, further north in the Pasto country.
+        lonlat: [-77.66, 0.81]
+      - kind: capital
+        side: in
+        name: Quito
+        date: about 1500–1527
+        text: Huayna Capac’s northern capital, later Atahualpa’s base.
+        lonlat: [-78.51, -0.22]
+        lp: l
+    arrows:
+      - side: in
+        label: Huayna Capac
+        phase: 1
+        via: [[-78.22, 0.08], [-78.18, 0.20], [-78.13, 0.32]]
+      - side: in
+        phase: 2
+        via: [[-78.10, 0.38], [-77.90, 0.58], [-77.68, 0.80]]
+    areas:
+      - style: gained
+        side: in
+        label: Caranqui and Cayambe lands (approximate)
+        atoms: [EC-I, EC-C]
 outcome:
   title: The Ecuadorian highlands made Inca
   body:

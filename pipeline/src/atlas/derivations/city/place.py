@@ -634,6 +634,10 @@ RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
 # plateau of the Aljarafe rises to some 150 m. Its story begins with Valencina.
 SEVILLE = City("seville", 37.3860, -5.9920, first=-2699)
 
+# On the harbour's north shore in Kowloon, so that both sides of the harbour from the Peak to the Walled City and Shek Kip Mei lie on the finer ground,
+# and Aberdeen, Stanley, Lei Yue Mun, Kwun Tong, Sai Kung's first hills, Sha Tin with the head of Tolo Harbour, Tsuen Wan, Kwai Chung's port and
+# Tsing Yi on the rest. Chek Lap Kok, Tai Po and Tuen Mun are outside. The story begins under the Tang.
+HONG_KONG = City("hong_kong", 22.3050, 114.1720, first=700)
 # On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
 # lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the
 # Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
@@ -654,12 +658,30 @@ BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
 # the North Palace to Kom el-Nana. The bay lies 45 to 90 m up and the desert plateau behind its cliffs about 200 m.
 AMARNA = City("amarna", 27.6840, 30.8800, first=-1999, base=50.0, fine=(1900.0, -4000.0))
 
+# On the market of Trier's old town, so that the whole Roman town inside its wall, Saint Matthias, the Petrisberg and the west bank lie on the
+# finer ground in the middle, and Pfalzel, Ehrang and the harbour down the Mosel, Igel with its column, Konz on the mouth of the Saar, and the
+# corner of Luxembourg on the rest. The river lies some 125 m up and the hills beside it reach 400 m. The story begins with the farms of the Treveri.
+TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
+
+# The Altis, so that the sanctuary, the hippodrome, the hill of Kronos and today's village lie on the finer ground, and the valley of the
+# Alpheios with Pisa, Miraka, Krestena and Skillous on the rest. The valley floor lies 25 to 40 m up and the hills reach 800 m.
+OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
+
+# Between the walled city and Kalamaria, so that the port, the old town up to the Heptapyrgion, Toumba and the cape of Karabournaki lie on the finer
+# ground in the middle, and Oraiokastro, the hill forts, Pylaia, Panorama, the fields toward the Axios in the west and the airport at Mikra, 11 km to the
+# south, on the rest. The story begins with the village on the mound of Toumba.
+THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
 # the Thirteen Factories lie on the finer ground, and the Pearl River with Honam, Huangpu's pagoda at Pazhou, Tianhe's
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
+
+# North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
+# and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
+DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 

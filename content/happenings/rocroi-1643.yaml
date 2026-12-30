@@ -1,0 +1,790 @@
+id: rocroi-1643
+name: Battle of Rocroi
+kind: battle
+summary: >-
+  A Spanish army of Spaniards, Italians, Walloons, Burgundians and Germans besieges a small French fortress on the heath of the Ardennes. The Duke of Enghien, 21 years old, attacks it before dawn, five days after the king of France has died. Both armies win on one side and lose on the other. The last to stand are the old Spanish tercios, and the two countries tell their end in different ways.
+checked: true
+war: franco-spanish-war-1635
+step: 1
+start: 1643-05-18T12:00
+end: 1643-05-20T08:00
+view:
+  center: [4.5090, 49.9170]
+  size_km: [6.4, 4.8]
+sides:
+  - { id: french, name: French army, ink: blue, polities: [france] }
+  - { id: spaniards, name: "Army of Flanders: Spaniards", ink: red, polities: [spain, habsburg-netherlands] }
+  - { id: italians, name: "Army of Flanders: Italians", ink: green }
+  - { id: walloons, name: "Army of Flanders: Walloons and Burgundians", ink: orange }
+  - { id: germans, name: "Army of Flanders: Germans", ink: purple }
+  - { id: countrypeople, name: Country people, ink: brown }
+units:
+  # The French. Numbers after Aumale
+  - id: fr-gassion
+    side: french
+    name: "Gassion's horse of the right wing"
+    short: "Gassion's horse"
+    type: cavalry
+    strength: 1500
+    commander: gassion
+    track:
+      - { t: 1643-05-18T12:30, at: [4.4880, 49.8829], facing: 45, state: moving, frontage_m: 200, depth_m: 500 }
+      - { t: 1643-05-18T14:00, at: [4.5028, 49.9052], facing: 45, state: formed, frontage_m: 900, depth_m: 100, note: "They hold the rise before the whole army is through the woods" }
+      - { t: 1643-05-18T16:00, at: [4.5082, 49.9036], facing: 45, state: formed, frontage_m: 450, depth_m: 110 }
+      - { t: 1643-05-19T02:45, at: [4.5082, 49.9036], facing: 45, frontage_m: 450, depth_m: 110 }
+      - { t: 1643-05-19T03:20, at: [4.5166, 49.9007], facing: 20, state: moving, frontage_m: 400, depth_m: 110, note: "They ride round the clump of trees in the dark" }
+      - { t: 1643-05-19T03:45, at: [4.5215, 49.9052], facing: 320, state: engaged, frontage_m: 450, depth_m: 110 }
+      - { t: 1643-05-19T04:10, at: [4.5205, 49.9090], facing: 315, state: engaged, frontage_m: 450, depth_m: 110 }
+      - { t: 1643-05-19T04:45, at: [4.5230, 49.9138], facing: 300, state: engaged, frontage_m: 450, depth_m: 110 }
+      - { t: 1643-05-19T05:30, at: [4.5255, 49.9173], facing: 300, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T06:15, at: [4.5200, 49.9201], facing: 300, state: engaged, frontage_m: 500, depth_m: 110, note: "They catch those who run for the woods" }
+      - { t: 1643-05-19T07:15, at: [4.5146, 49.9217], facing: 190, state: formed, frontage_m: 500, depth_m: 110, note: "They stand between the last Spaniards and the road by which Beck must come" }
+      - { t: 1643-05-19T08:35, at: [4.5126, 49.9192], facing: 200, state: moving, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T08:55, at: [4.5107, 49.9173], facing: 220, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T09:30, at: [4.5146, 49.9192], facing: 45, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T17:00, at: [4.5146, 49.9192], facing: 45, frontage_m: 500, depth_m: 110 }
+  - id: fr-enghien
+    side: french
+    name: "Enghien's horse of the right wing"
+    short: "Enghien's horse"
+    type: cavalry
+    strength: 1700
+    track:
+      - { t: 1643-05-18T13:00, at: [4.4860, 49.8842], facing: 45, state: moving, frontage_m: 200, depth_m: 500 }
+      - { t: 1643-05-18T14:15, at: [4.4988, 49.9065], facing: 45, state: formed, frontage_m: 600, depth_m: 100 }
+      - { t: 1643-05-18T16:00, at: [4.5028, 49.9046], facing: 45, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T02:45, at: [4.5028, 49.9046], facing: 45, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T03:30, at: [4.5072, 49.9061], facing: 45, state: moving, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T03:50, at: [4.5121, 49.9081], facing: 40, state: engaged, frontage_m: 500, depth_m: 110, note: "They hit the Flemish horse from the side, while it is turning to face Gassion" }
+      - { t: 1643-05-19T04:20, at: [4.5161, 49.9112], facing: 20, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T04:50, at: [4.5186, 49.9154], facing: 350, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T05:20, at: [4.5195, 49.9160], facing: 330, state: formed, frontage_m: 500, depth_m: 110, note: "A few minutes' rest for the horses, behind the enemy's back" }
+      - { t: 1643-05-19T05:40, at: [4.5195, 49.9160], facing: 320, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T05:55, at: [4.5131, 49.9170], facing: 315, state: engaged, frontage_m: 400, depth_m: 110, note: "They ride into the last line of the foot, whose backs are turned" }
+      - { t: 1643-05-19T06:20, at: [4.5067, 49.9198], facing: 290, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T06:45, at: [4.4998, 49.9205], facing: 260, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T07:10, at: [4.4959, 49.9173], facing: 60, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T08:40, at: [4.4998, 49.9166], facing: 90, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T08:55, at: [4.5042, 49.9163], facing: 90, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T09:30, at: [4.5077, 49.9224], facing: 45, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T17:00, at: [4.5077, 49.9224], facing: 45, frontage_m: 500, depth_m: 110 }
+  - id: fr-croats
+    side: french
+    name: "Croats and Hungarians in French pay"
+    short: "Croats"
+    type: cavalry
+    track:
+      - { t: 1643-05-18T12:00, at: [4.4939, 49.8880], facing: 45, state: moving, frontage_m: 200, depth_m: 120 }
+      - { t: 1643-05-18T14:00, at: [4.5102, 49.9017], facing: 45, state: formed, frontage_m: 250, depth_m: 100 }
+      - { t: 1643-05-18T16:30, at: [4.5176, 49.9020], facing: 45, state: formed, frontage_m: 250, depth_m: 100 }
+      - { t: 1643-05-19T02:45, at: [4.5176, 49.9020], facing: 45, frontage_m: 250, depth_m: 100 }
+      - { t: 1643-05-19T03:45, at: [4.5245, 49.9039], facing: 10, state: moving, frontage_m: 250, depth_m: 100 }
+      - { t: 1643-05-19T04:30, at: [4.5294, 49.9122], facing: 350, state: engaged, frontage_m: 250, depth_m: 120 }
+      - { t: 1643-05-19T06:15, at: [4.5284, 49.9217], facing: 300, state: engaged, frontage_m: 300, depth_m: 120 }
+      - { t: 1643-05-19T08:00, at: [4.5225, 49.9306], facing: 320, state: formed, frontage_m: 300, depth_m: 120 }
+      - { t: 1643-05-19T10:30, at: [4.5215, 49.9363], facing: 320, state: moving, frontage_m: 300, depth_m: 120, note: "They plunder, and bring in prisoners stripped to their shirts" }
+      - { t: 1643-05-19T12:00, at: [4.5116, 49.9262], facing: 45, state: formed, frontage_m: 300, depth_m: 120 }
+      - { t: 1643-05-19T17:00, at: [4.5116, 49.9262], facing: 45, frontage_m: 300, depth_m: 120 }
+  - id: fr-picardie
+    side: french
+    name: "Regiment of Picardie"
+    short: "Picardie"
+    type: infantry
+    strength: 850
+    track:
+      - { t: 1643-05-18T14:30, at: [4.4909, 49.8937], facing: 45, state: moving, frontage_m: 40, depth_m: 250 }
+      - { t: 1643-05-18T16:00, at: [4.5025, 49.9073], facing: 45, state: formed, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T02:30, at: [4.5025, 49.9073], facing: 45, frontage_m: 120, depth_m: 80, note: "They get up without a sound. A few men stay and walk about by the fires" }
+      - { t: 1643-05-19T03:00, at: [4.5107, 49.9058], facing: 60, state: moving, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T03:10, at: [4.5141, 49.9055], facing: 60, state: engaged, frontage_m: 160, depth_m: 90, note: "They kill the musketeers who lie hidden among the trees" }
+      - { t: 1643-05-19T03:40, at: [4.5141, 49.9074], facing: 45, state: engaged, frontage_m: 90, depth_m: 90 }
+      - { t: 1643-05-19T04:30, at: [4.5141, 49.9081], facing: 45, state: engaged, frontage_m: 90, depth_m: 90, note: "Stray horsemen ride round them. They form a figure with eight sides" }
+      - { t: 1643-05-19T05:30, at: [4.5121, 49.9087], facing: 340, state: formed, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T07:00, at: [4.5092, 49.9093], facing: 340, state: formed, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T07:45, at: [4.5097, 49.9115], facing: 300, state: engaged, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T08:35, at: [4.5097, 49.9109], facing: 300, state: formed, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T08:55, at: [4.5103, 49.9128], facing: 290, state: engaged, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T09:30, at: [4.5141, 49.9144], facing: 45, state: formed, frontage_m: 120, depth_m: 80 }
+      - { t: 1643-05-19T17:00, at: [4.5141, 49.9144], facing: 45, frontage_m: 120, depth_m: 80 }
+  - id: fr-foot-right
+    side: french
+    name: "La Marine, the Swiss, the Scots and others"
+    short: "Foot of the centre"
+    type: infantry
+    strength: 6000
+    track:
+      - { t: 1643-05-18T14:45, at: [4.4870, 49.8950], facing: 45, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1643-05-18T16:00, at: [4.4988, 49.9096], facing: 45, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-18T17:00, at: [4.4988, 49.9096], facing: 45, frontage_m: 600, depth_m: 90, note: "Spanish guns fire into them for an hour before their own can answer" }
+      - { t: 1643-05-19T04:20, at: [4.4988, 49.9096], facing: 45, state: engaged, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T05:20, at: [4.4968, 49.9084], facing: 45, state: engaged, frontage_m: 600, depth_m: 90, note: "'The day is lost, fall back,' goes from mouth to mouth" }
+      - { t: 1643-05-19T05:45, at: [4.4954, 49.9074], facing: 45, state: moving, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T06:15, at: [4.4964, 49.9081], facing: 45, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T06:40, at: [4.4998, 49.9103], facing: 45, state: moving, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T07:20, at: [4.5018, 49.9115], facing: 45, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T07:45, at: [4.5054, 49.9133], facing: 45, state: engaged, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T08:00, at: [4.5028, 49.9115], facing: 45, state: moving, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T08:15, at: [4.5054, 49.9133], facing: 45, state: engaged, frontage_m: 600, depth_m: 90, note: "Three times they go up, and three times they come back" }
+      - { t: 1643-05-19T08:30, at: [4.5028, 49.9115], facing: 45, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T08:55, at: [4.5065, 49.9137], facing: 45, state: engaged, frontage_m: 500, depth_m: 90 }
+      - { t: 1643-05-19T09:30, at: [4.5097, 49.9173], facing: 45, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-19T17:00, at: [4.5097, 49.9173], facing: 45, frontage_m: 600, depth_m: 90 }
+  - id: fr-foot-left
+    side: french
+    name: "Piémont, Rambure and the foot of the left"
+    short: "Foot of the left"
+    type: infantry
+    strength: 4000
+    track:
+      - { t: 1643-05-18T14:45, at: [4.4830, 49.8976], facing: 45, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1643-05-18T16:00, at: [4.4939, 49.9128], facing: 45, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T04:30, at: [4.4939, 49.9128], facing: 45, state: engaged, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T05:00, at: [4.4924, 49.9125], facing: 340, state: engaged, frontage_m: 350, depth_m: 90, note: "The horse beside them has gone" }
+      - { t: 1643-05-19T05:20, at: [4.4914, 49.9100], facing: 0, state: routed, frontage_m: 350, depth_m: 130 }
+      - { t: 1643-05-19T05:45, at: [4.4909, 49.9077], facing: 30, state: moving, frontage_m: 350, depth_m: 120 }
+      - { t: 1643-05-19T06:20, at: [4.4919, 49.9103], facing: 30, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T06:45, at: [4.4959, 49.9141], facing: 40, state: engaged, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T07:20, at: [4.4983, 49.9157], facing: 60, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T07:45, at: [4.5025, 49.9158], facing: 65, state: engaged, frontage_m: 300, depth_m: 90 }
+      - { t: 1643-05-19T08:30, at: [4.4988, 49.9154], facing: 60, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T08:55, at: [4.5038, 49.9160], facing: 65, state: engaged, frontage_m: 300, depth_m: 90 }
+      - { t: 1643-05-19T09:30, at: [4.5042, 49.9201], facing: 45, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T17:00, at: [4.5042, 49.9201], facing: 45, frontage_m: 350, depth_m: 90 }
+  - id: fr-second
+    side: french
+    name: "Second line of foot"
+    short: "Second line"
+    type: infantry
+    strength: 2800
+    track:
+      - { t: 1643-05-18T15:00, at: [4.4811, 49.8937], facing: 45, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1643-05-18T16:15, at: [4.4949, 49.9090], facing: 45, state: formed, frontage_m: 750, depth_m: 90 }
+      - { t: 1643-05-18T18:15, at: [4.4934, 49.9119], facing: 20, state: moving, frontage_m: 600, depth_m: 90 }
+      - { t: 1643-05-18T19:30, at: [4.4949, 49.9090], facing: 45, state: formed, frontage_m: 750, depth_m: 90 }
+      - { t: 1643-05-19T05:20, at: [4.4934, 49.9081], facing: 45, state: formed, frontage_m: 750, depth_m: 90 }
+      - { t: 1643-05-19T05:45, at: [4.4919, 49.9071], facing: 45, state: moving, frontage_m: 750, depth_m: 90 }
+      - { t: 1643-05-19T06:20, at: [4.4929, 49.9077], facing: 45, state: formed, frontage_m: 750, depth_m: 90 }
+      - { t: 1643-05-19T07:00, at: [4.4978, 49.9103], facing: 45, state: formed, frontage_m: 750, depth_m: 90 }
+      - { t: 1643-05-19T09:30, at: [4.5047, 49.9141], facing: 45, state: formed, frontage_m: 750, depth_m: 90 }
+      - { t: 1643-05-19T17:00, at: [4.5047, 49.9141], facing: 45, frontage_m: 750, depth_m: 90 }
+  - id: fr-ferte
+    side: french
+    name: "La Ferté's horse of the left wing"
+    short: "La Ferté's horse"
+    type: cavalry
+    strength: 2200
+    track:
+      - { t: 1643-05-18T13:30, at: [4.4771, 49.8899], facing: 45, state: moving, frontage_m: 200, depth_m: 500 }
+      - { t: 1643-05-18T15:00, at: [4.4899, 49.9147], facing: 45, state: formed, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-18T17:55, at: [4.4899, 49.9147], facing: 45, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-18T18:10, at: [4.4924, 49.9189], facing: 60, state: moving, frontage_m: 500, depth_m: 110, note: "They set out for the town without an order, round the pond and through the marsh" }
+      - { t: 1643-05-18T18:25, at: [4.4934, 49.9189], facing: 45, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-18T18:40, at: [4.4899, 49.9147], facing: 230, state: moving, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-18T19:00, at: [4.4899, 49.9147], facing: 45, state: formed, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-19T04:00, at: [4.4899, 49.9147], facing: 45, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-19T04:20, at: [4.4924, 49.9182], facing: 60, state: moving, frontage_m: 700, depth_m: 110, note: "The same mistake as last evening" }
+      - { t: 1643-05-19T04:35, at: [4.4914, 49.9176], facing: 60, state: engaged, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-19T04:50, at: [4.4840, 49.9135], facing: 220, state: routed, frontage_m: 700, depth_m: 200 }
+      - { t: 1643-05-19T05:30, at: [4.4771, 49.9077], facing: 210, state: routed, frontage_m: 700, depth_m: 250 }
+      - { t: 1643-05-19T06:30, at: [4.4840, 49.9096], facing: 40, state: formed, frontage_m: 500, depth_m: 110, note: "Some come back by and by" }
+      - { t: 1643-05-19T07:15, at: [4.4919, 49.9173], facing: 60, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T08:55, at: [4.5028, 49.9192], facing: 95, state: engaged, frontage_m: 350, depth_m: 110 }
+      - { t: 1643-05-19T09:30, at: [4.5008, 49.9230], facing: 45, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T17:00, at: [4.5008, 49.9230], facing: 45, frontage_m: 500, depth_m: 110 }
+  - id: fr-reserve
+    side: french
+    name: "Sirot's reserve"
+    short: "Sirot's reserve"
+    type: cavalry
+    strength: 2800
+    commander: sirot
+    track:
+      - { t: 1643-05-18T15:30, at: [4.4781, 49.8944], facing: 45, state: moving, frontage_m: 100, depth_m: 400 }
+      - { t: 1643-05-18T16:45, at: [4.4929, 49.9065], facing: 45, state: formed, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-19T05:00, at: [4.4914, 49.9055], facing: 45, state: formed, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-19T05:35, at: [4.4914, 49.9055], facing: 45, frontage_m: 700, depth_m: 110, note: "'Sirot and his companions have not fought yet,' he calls out" }
+      - { t: 1643-05-19T06:00, at: [4.4904, 49.9093], facing: 20, state: engaged, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-19T06:30, at: [4.4929, 49.9109], facing: 40, state: moving, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-19T06:45, at: [4.4949, 49.9128], facing: 40, state: engaged, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-19T07:20, at: [4.4964, 49.9125], facing: 45, state: formed, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-19T09:30, at: [4.5018, 49.9122], facing: 45, state: formed, frontage_m: 700, depth_m: 110 }
+      - { t: 1643-05-19T17:00, at: [4.5018, 49.9122], facing: 45, frontage_m: 700, depth_m: 110 }
+  - id: fr-guns
+    side: french
+    name: "Twelve French guns"
+    short: "French guns"
+    type: artillery
+    track:
+      - { t: 1643-05-18T15:30, at: [4.4830, 49.8963], facing: 45, state: moving, frontage_m: 40, depth_m: 300 }
+      - { t: 1643-05-18T17:30, at: [4.4998, 49.9109], facing: 45, state: engaged, frontage_m: 500, depth_m: 40 }
+      - { t: 1643-05-18T20:00, at: [4.4998, 49.9109], facing: 45, state: formed, frontage_m: 500, depth_m: 40 }
+      - { t: 1643-05-19T04:15, at: [4.4998, 49.9109], facing: 45, state: engaged, frontage_m: 500, depth_m: 40 }
+      - { t: 1643-05-19T05:00, at: [4.4998, 49.9109], facing: 45, state: captured, frontage_m: 500, depth_m: 40, note: "Isenburg takes them. La Barre, who commands them, is killed beside them" }
+      - { t: 1643-05-19T06:50, at: [4.4998, 49.9109], facing: 45, state: disabled, frontage_m: 500, depth_m: 40 }
+      - { t: 1643-05-19T08:30, at: [4.5042, 49.9119], facing: 45, state: moving, frontage_m: 200, depth_m: 40, note: "Three or four are set up again and brought close" }
+      - { t: 1643-05-19T08:45, at: [4.5050, 49.9124], facing: 45, state: engaged, frontage_m: 200, depth_m: 40 }
+      - { t: 1643-05-19T09:30, at: [4.5050, 49.9124], facing: 45, state: formed, frontage_m: 200, depth_m: 40 }
+      - { t: 1643-05-19T17:00, at: [4.5050, 49.9124], facing: 45, frontage_m: 200, depth_m: 40 }
+  - id: fr-garrison
+    side: french
+    name: "Garrison of Rocroi, with armed townspeople"
+    short: "Garrison"
+    type: infantry
+    strength: 650
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5215, 49.9253], facing: 225, state: formed, frontage_m: 250, depth_m: 200, note: "About 400 soldiers and 150 people of the town, says Vincart. A hundred or more slipped in at night" }
+      - { t: 1643-05-19T17:00, at: [4.5215, 49.9253], facing: 225, frontage_m: 250, depth_m: 200 }
+  # The army of Flanders, by nations
+  - id: sp-velandia
+    side: spaniards
+    name: "Tercio of Velandia"
+    short: "Velandia's tercio"
+    type: pike
+    strength: 1200
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5151, 49.9220], facing: 45, state: formed, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-18T14:00, at: [4.5082, 49.9170], facing: 225, state: moving, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-18T16:00, at: [4.5065, 49.9168], facing: 225, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-18T18:10, at: [4.5065, 49.9168], facing: 225, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-18T18:30, at: [4.5055, 49.9161], facing: 225, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-19T05:30, at: [4.5055, 49.9161], facing: 225, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-19T06:10, at: [4.5025, 49.9149], facing: 225, state: moving, frontage_m: 130, depth_m: 90, note: "They have started to follow the Italians forward" }
+      - { t: 1643-05-19T06:40, at: [4.5025, 49.9149], facing: 225, state: engaged, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-19T07:05, at: [4.5054, 49.9162], facing: 225, state: engaged, frontage_m: 120, depth_m: 90, note: "They go back a step at a time, facing the enemy. Velandia is dead or dying" }
+      - { t: 1643-05-19T07:45, at: [4.5061, 49.9163], facing: 250, state: engaged, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-19T08:55, at: [4.5061, 49.9163], facing: 250, state: engaged, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-19T09:10, at: [4.5061, 49.9163], facing: 250, state: captured, frontage_m: 110, depth_m: 90 }
+  - id: sp-old
+    side: spaniards
+    name: "Tercios of Villalba, Garcíes and Castelví"
+    short: "Old tercios"
+    type: pike
+    strength: 3600
+    commander: garcies
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5181, 49.9201], facing: 45, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-18T14:00, at: [4.5097, 49.9160], facing: 225, state: moving, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-18T16:00, at: [4.5086, 49.9154], facing: 225, state: formed, frontage_m: 330, depth_m: 90 }
+      - { t: 1643-05-18T18:10, at: [4.5086, 49.9154], facing: 225, frontage_m: 330, depth_m: 90 }
+      - { t: 1643-05-18T18:30, at: [4.5076, 49.9148], facing: 225, state: formed, frontage_m: 330, depth_m: 90 }
+      - { t: 1643-05-19T06:10, at: [4.5076, 49.9148], facing: 225, frontage_m: 330, depth_m: 90 }
+      - { t: 1643-05-19T06:45, at: [4.5076, 49.9148], facing: 225, state: engaged, frontage_m: 330, depth_m: 90 }
+      - { t: 1643-05-19T07:45, at: [4.5081, 49.9151], facing: 225, state: engaged, frontage_m: 300, depth_m: 90, note: "They let the enemy come close and then fire all at once" }
+      - { t: 1643-05-19T08:30, at: [4.5081, 49.9151], facing: 225, state: engaged, frontage_m: 280, depth_m: 90, note: "They have hardly any powder left" }
+      - { t: 1643-05-19T08:55, at: [4.5081, 49.9151], facing: 225, state: engaged, frontage_m: 260, depth_m: 90 }
+      - { t: 1643-05-19T09:10, at: [4.5081, 49.9151], facing: 225, state: captured, frontage_m: 260, depth_m: 90 }
+  - id: sp-alburquerque
+    side: spaniards
+    name: "Tercio of Alburquerque, under Juan Pérez de Peralta"
+    short: "Tercio of Alburquerque"
+    type: pike
+    strength: 1200
+    commander: peralta
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5210, 49.9182], facing: 45, state: formed, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-18T14:00, at: [4.5116, 49.9147], facing: 225, state: moving, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-18T16:00, at: [4.5109, 49.9140], facing: 225, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-18T18:10, at: [4.5109, 49.9140], facing: 225, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-18T18:30, at: [4.5099, 49.9133], facing: 225, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-19T06:10, at: [4.5099, 49.9133], facing: 225, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-19T07:00, at: [4.5102, 49.9138], facing: 225, state: engaged, frontage_m: 130, depth_m: 90 }
+      - { t: 1643-05-19T07:45, at: [4.5101, 49.9138], facing: 180, state: engaged, frontage_m: 120, depth_m: 90, note: "Melo is inside their ranks, among the colours" }
+      - { t: 1643-05-19T08:55, at: [4.5101, 49.9138], facing: 180, state: engaged, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-19T09:10, at: [4.5101, 49.9138], facing: 180, state: captured, frontage_m: 110, depth_m: 90 }
+  - id: it-foot
+    side: italians
+    name: "Italian tercios of Visconti, Strozzi and Delli Ponti"
+    short: "Italians"
+    type: pike
+    commander: visconti
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5097, 49.9300], facing: 45, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1643-05-18T14:00, at: [4.5038, 49.9198], facing: 225, state: moving, frontage_m: 300, depth_m: 90 }
+      - { t: 1643-05-18T16:00, at: [4.5040, 49.9184], facing: 225, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-18T18:10, at: [4.5040, 49.9184], facing: 225, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-18T18:30, at: [4.5030, 49.9178], facing: 225, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T05:10, at: [4.5030, 49.9178], facing: 225, frontage_m: 350, depth_m: 90 }
+      - { t: 1643-05-19T05:40, at: [4.4988, 49.9154], facing: 225, state: engaged, frontage_m: 350, depth_m: 90, note: "They go forward to help the horse" }
+      - { t: 1643-05-19T06:25, at: [4.4988, 49.9154], facing: 225, state: engaged, frontage_m: 330, depth_m: 90 }
+      - { t: 1643-05-19T06:50, at: [4.5001, 49.9164], facing: 200, state: engaged, frontage_m: 300, depth_m: 90, note: "French foot in front, French horse from the side" }
+      - { t: 1643-05-19T07:10, at: [4.5038, 49.9236], facing: 315, state: moving, frontage_m: 250, depth_m: 110, note: "They leave in their ranks with their colours flying, and make for the woods" }
+      - { t: 1643-05-19T07:50, at: [4.5028, 49.9370], facing: 330, state: moving, frontage_m: 200, depth_m: 120 }
+      - { t: 1643-05-19T09:00, at: [4.5067, 49.9561], facing: 330, state: gone, frontage_m: 200, depth_m: 140 }
+  - id: wa-burgundy
+    side: walloons
+    name: "Burgundians, from the Franche-Comté"
+    short: "Burgundians"
+    type: pike
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5245, 49.9179], facing: 45, state: formed, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-18T14:00, at: [4.5141, 49.9138], facing: 225, state: moving, frontage_m: 110, depth_m: 90 }
+      - { t: 1643-05-18T16:00, at: [4.5123, 49.9130], facing: 225, state: formed, frontage_m: 120, depth_m: 90 }
+      - { t: 1643-05-18T18:10, at: [4.5123, 49.9130], facing: 225, frontage_m: 120, depth_m: 90 }
+      - { t: 1643-05-18T18:30, at: [4.5113, 49.9124], facing: 225, state: formed, frontage_m: 120, depth_m: 90 }
+      - { t: 1643-05-19T05:55, at: [4.5113, 49.9124], facing: 225, frontage_m: 120, depth_m: 90 }
+      - { t: 1643-05-19T06:15, at: [4.5116, 49.9128], facing: 160, state: engaged, frontage_m: 120, depth_m: 90 }
+      - { t: 1643-05-19T06:45, at: [4.5116, 49.9135], facing: 200, state: routed, frontage_m: 110, depth_m: 100 }
+      - { t: 1643-05-19T07:30, at: [4.5100, 49.9149], facing: 225, state: engaged, frontage_m: 180, depth_m: 60, note: "Those who are left push in among the Spaniards" }
+      - { t: 1643-05-19T09:10, at: [4.5100, 49.9149], facing: 225, state: captured, frontage_m: 180, depth_m: 60 }
+  - id: wa-foot
+    side: walloons
+    name: "Five Walloon tercios"
+    short: "Walloons"
+    type: pike
+    later: "Of the captains of one tercio, that of Granges, six were killed and all others wounded."
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5324, 49.9217], facing: 225, state: formed, frontage_m: 500, depth_m: 90 }
+      - { t: 1643-05-18T14:00, at: [4.5136, 49.9173], facing: 225, state: moving, frontage_m: 500, depth_m: 90 }
+      - { t: 1643-05-18T16:00, at: [4.5094, 49.9171], facing: 225, state: formed, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-18T18:10, at: [4.5094, 49.9171], facing: 225, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-18T18:30, at: [4.5084, 49.9164], facing: 225, state: formed, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-19T05:55, at: [4.5084, 49.9164], facing: 225, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-19T06:10, at: [4.5080, 49.9168], facing: 80, state: engaged, frontage_m: 600, depth_m: 100, note: "Horse and foot hit them from the side, and one block after the other breaks" }
+      - { t: 1643-05-19T06:35, at: [4.5067, 49.9205], facing: 300, state: routed, frontage_m: 600, depth_m: 200 }
+      - { t: 1643-05-19T07:10, at: [4.5057, 49.9300], facing: 320, state: routed, frontage_m: 600, depth_m: 350 }
+      - { t: 1643-05-19T08:00, at: [4.5097, 49.9453], facing: 330, state: gone, frontage_m: 500, depth_m: 400 }
+  - id: ge-foot
+    side: germans
+    name: "German regiments of Rietberg and others"
+    short: "Germans"
+    type: pike
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5038, 49.9300], facing: 90, state: formed, frontage_m: 400, depth_m: 90 }
+      - { t: 1643-05-18T14:00, at: [4.5116, 49.9211], facing: 225, state: moving, frontage_m: 500, depth_m: 90 }
+      - { t: 1643-05-18T16:00, at: [4.5110, 49.9181], facing: 225, state: formed, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-18T18:10, at: [4.5110, 49.9181], facing: 225, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-18T18:30, at: [4.5100, 49.9175], facing: 225, state: formed, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-19T05:50, at: [4.5100, 49.9175], facing: 225, frontage_m: 650, depth_m: 90 }
+      - { t: 1643-05-19T06:05, at: [4.5097, 49.9179], facing: 70, state: engaged, frontage_m: 600, depth_m: 100, note: "'We will all die for our oath,' they tell Melo. They have fired at the front, and now the French come from behind" }
+      - { t: 1643-05-19T06:35, at: [4.5077, 49.9224], facing: 300, state: routed, frontage_m: 600, depth_m: 200, note: "Captain Andrés de Altuna has five wounds. He is the last of his regiment on his feet" }
+      - { t: 1643-05-19T07:10, at: [4.5107, 49.9319], facing: 330, state: routed, frontage_m: 600, depth_m: 350 }
+      - { t: 1643-05-19T08:00, at: [4.5166, 49.9459], facing: 340, state: gone, frontage_m: 500, depth_m: 400 }
+  - id: sp-ambush
+    side: spaniards
+    name: "Musketeers hidden among the trees"
+    short: "Men in the wood"
+    type: musketeers
+    strength: 1000
+    track:
+      - { t: 1643-05-18T19:30, at: [4.5141, 49.9106], facing: 225, state: moving, frontage_m: 60, depth_m: 60 }
+      - { t: 1643-05-18T20:15, at: [4.5156, 49.9052], facing: 225, state: formed, frontage_m: 250, depth_m: 80, note: "They lie on their bellies, to shoot the French horse from the side when it comes" }
+      - { t: 1643-05-19T03:05, at: [4.5156, 49.9052], facing: 225, state: engaged, frontage_m: 250, depth_m: 80 }
+      - { t: 1643-05-19T03:20, at: [4.5156, 49.9052], facing: 225, state: destroyed, frontage_m: 250, depth_m: 80, note: "Most of them were asleep. Aumale says that none got away" }
+  - id: wa-horse
+    side: walloons
+    name: "Horse of Flanders and Hainaut, under Alburquerque"
+    short: "Horse of Flanders"
+    type: cavalry
+    commander: alburquerque
+    track:
+      - { t: 1643-05-18T12:30, at: [4.5324, 49.9205], facing: 225, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1643-05-18T14:00, at: [4.5176, 49.9109], facing: 225, state: moving, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-18T16:00, at: [4.5166, 49.9103], facing: 225, state: formed, frontage_m: 650, depth_m: 110 }
+      - { t: 1643-05-18T18:30, at: [4.5158, 49.9098], facing: 225, state: formed, frontage_m: 650, depth_m: 110 }
+      - { t: 1643-05-19T03:15, at: [4.5158, 49.9098], facing: 225, frontage_m: 650, depth_m: 110 }
+      - { t: 1643-05-19T03:35, at: [4.5166, 49.9090], facing: 180, state: moving, frontage_m: 650, depth_m: 110 }
+      - { t: 1643-05-19T03:50, at: [4.5169, 49.9086], facing: 170, state: engaged, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-19T04:15, at: [4.5195, 49.9109], facing: 60, state: routed, frontage_m: 600, depth_m: 200 }
+      - { t: 1643-05-19T04:35, at: [4.5181, 49.9144], facing: 170, state: formed, frontage_m: 450, depth_m: 110, note: "Their officers form them again behind the foot" }
+      - { t: 1643-05-19T04:50, at: [4.5178, 49.9149], facing: 160, state: engaged, frontage_m: 450, depth_m: 110 }
+      - { t: 1643-05-19T05:20, at: [4.5245, 49.9179], facing: 40, state: routed, frontage_m: 500, depth_m: 200 }
+      - { t: 1643-05-19T06:10, at: [4.5294, 49.9224], facing: 0, state: routed, frontage_m: 500, depth_m: 300 }
+      - { t: 1643-05-19T07:00, at: [4.5373, 49.9325], facing: 340, state: gone, frontage_m: 500, depth_m: 300 }
+  - id: ge-horse
+    side: germans
+    name: "Horse of Alsace, under Isenburg"
+    short: "Horse of Alsace"
+    type: cavalry
+    commander: isenburg
+    track:
+      - { t: 1643-05-18T12:30, at: [4.5038, 49.9300], facing: 90, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1643-05-18T16:30, at: [4.5018, 49.9274], facing: 200, state: moving, frontage_m: 300, depth_m: 250 }
+      - { t: 1643-05-18T18:15, at: [4.4998, 49.9211], facing: 225, state: formed, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-18T18:30, at: [4.4968, 49.9198], facing: 225, state: moving, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-18T18:45, at: [4.4993, 49.9208], facing: 225, state: formed, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-18T20:30, at: [4.5028, 49.9255], facing: 225, state: moving, frontage_m: 300, depth_m: 200 }
+      - { t: 1643-05-18T21:00, at: [4.5033, 49.9278], facing: 225, state: formed, frontage_m: 500, depth_m: 110, note: "They spend the night at their old camp, to keep help out of the town" }
+      - { t: 1643-05-19T04:10, at: [4.5033, 49.9278], facing: 225, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T04:25, at: [4.4988, 49.9224], facing: 225, state: moving, frontage_m: 600, depth_m: 110 }
+      - { t: 1643-05-19T04:35, at: [4.4924, 49.9182], facing: 225, state: engaged, frontage_m: 600, depth_m: 110, note: "They have the slope behind them and come at a gallop" }
+      - { t: 1643-05-19T04:50, at: [4.4890, 49.9141], facing: 180, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T05:00, at: [4.4978, 49.9115], facing: 120, state: engaged, frontage_m: 500, depth_m: 110, note: "They ride over the French guns and throw their hats in the air" }
+      - { t: 1643-05-19T05:40, at: [4.4924, 49.9100], facing: 150, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1643-05-19T06:10, at: [4.4909, 49.9128], facing: 150, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T06:45, at: [4.4929, 49.9160], facing: 170, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T07:05, at: [4.4944, 49.9195], facing: 330, state: routed, frontage_m: 400, depth_m: 200 }
+      - { t: 1643-05-19T07:40, at: [4.4988, 49.9332], facing: 340, state: routed, frontage_m: 400, depth_m: 300 }
+      - { t: 1643-05-19T08:20, at: [4.5038, 49.9465], facing: 340, state: gone, frontage_m: 400, depth_m: 300 }
+  - id: sp-guns
+    side: spaniards
+    name: "Eighteen Spanish guns"
+    short: "Spanish guns"
+    type: artillery
+    track:
+      - { t: 1643-05-18T14:30, at: [4.5097, 49.9173], facing: 225, state: moving, frontage_m: 40, depth_m: 300 }
+      - { t: 1643-05-18T16:30, at: [4.5060, 49.9149], facing: 225, state: engaged, frontage_m: 700, depth_m: 40 }
+      - { t: 1643-05-18T20:00, at: [4.5060, 49.9149], facing: 225, state: formed, frontage_m: 700, depth_m: 40 }
+      - { t: 1643-05-19T04:15, at: [4.5060, 49.9149], facing: 225, state: engaged, frontage_m: 700, depth_m: 40 }
+      - { t: 1643-05-19T07:30, at: [4.5069, 49.9149], facing: 225, state: engaged, frontage_m: 450, depth_m: 40 }
+      - { t: 1643-05-19T08:25, at: [4.5069, 49.9149], facing: 225, state: formed, frontage_m: 450, depth_m: 40, note: "They have nothing left to fire" }
+      - { t: 1643-05-19T09:10, at: [4.5069, 49.9149], facing: 225, state: captured, frontage_m: 450, depth_m: 40 }
+      - { t: 1643-05-19T17:00, at: [4.5069, 49.9149], facing: 225, state: captured, frontage_m: 450, depth_m: 40 }
+  - id: sp-siege
+    side: spaniards
+    name: "Colonel Suárez's horse, and foot in the trenches"
+    short: "Guard of the siege"
+    type: infantry
+    track:
+      - { t: 1643-05-18T16:00, at: [4.5121, 49.9259], facing: 60, state: formed, frontage_m: 250, depth_m: 60 }
+      - { t: 1643-05-19T07:00, at: [4.5121, 49.9259], facing: 60, frontage_m: 250, depth_m: 60 }
+      - { t: 1643-05-19T07:40, at: [4.5116, 49.9351], facing: 330, state: routed, frontage_m: 250, depth_m: 150 }
+      - { t: 1643-05-19T08:30, at: [4.5136, 49.9478], facing: 330, state: gone, frontage_m: 250, depth_m: 200 }
+  - id: sp-camp
+    side: spaniards
+    name: "Camp of the captain general, with servants, sutlers and wagons"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5215, 49.9363], facing: 0, state: formed, frontage_m: 500, depth_m: 250, note: "They are about to eat, and after that comes the siesta" }
+      - { t: 1643-05-19T07:00, at: [4.5215, 49.9363], facing: 0, frontage_m: 500, depth_m: 250 }
+      - { t: 1643-05-19T09:00, at: [4.5215, 49.9363], facing: 0, state: disabled, frontage_m: 500, depth_m: 250, note: "What became of the people of the camp is not told in the works read here" }
+      - { t: 1643-05-19T17:00, at: [4.5215, 49.9363], facing: 0, frontage_m: 500, depth_m: 250 }
+  - id: sp-beck
+    side: germans
+    name: "Beck's troops from Luxembourg"
+    short: "Beck"
+    type: infantry
+    track:
+      - { t: 1643-05-19T06:45, at: [4.5432, 49.9643], facing: 225, state: moving, frontage_m: 60, depth_m: 500, note: "They have marched all night" }
+      - { t: 1643-05-19T07:30, at: [4.5363, 49.9561], facing: 225, state: formed, frontage_m: 400, depth_m: 110, note: "Hundreds of beaten men run towards them out of the woods" }
+      - { t: 1643-05-19T10:00, at: [4.5363, 49.9561], facing: 225, frontage_m: 400, depth_m: 110 }
+      - { t: 1643-05-19T11:00, at: [4.5373, 49.9681], facing: 20, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1643-05-19T12:00, at: [4.5432, 49.9770], facing: 20, state: gone, frontage_m: 60, depth_m: 500 }
+  - id: countrypeople
+    side: countrypeople
+    name: "Country people"
+    short: "Country people"
+    type: crowd
+    track:
+      - { t: 1643-05-19T07:45, at: [4.5067, 49.9573], facing: 180, state: formed, frontage_m: 60, depth_m: 60, note: "Six days ago riders of the Spanish army burned villages along this border" }
+      - { t: 1643-05-19T08:30, at: [4.5082, 49.9570], facing: 180, state: engaged, frontage_m: 80, depth_m: 60, note: "They beat fugitives to death with what they have" }
+      - { t: 1643-05-19T11:00, at: [4.5082, 49.9570], facing: 180, state: formed, frontage_m: 80, depth_m: 60 }
+      - { t: 1643-05-19T13:00, at: [4.5067, 49.9599], facing: 0, frontage_m: 60, depth_m: 60 }
+people:
+  - id: enghien
+    name: "Louis of Bourbon, Duke of Enghien"
+    role: "commander of the French army, 21 years old. Later he is called the Great Condé"
+    side: french
+    track:
+      - { t: 1643-05-18T12:30, at: [4.4880, 49.8906] }
+      - { t: 1643-05-18T14:10, at: [4.5023, 49.9061] }
+      - { t: 1643-05-18T17:50, at: [4.5028, 49.9052] }
+      - { t: 1643-05-18T18:15, at: [4.4939, 49.9122], note: "He gallops to the left to stop La Ferté" }
+      - { t: 1643-05-18T19:30, at: [4.4934, 49.9119] }
+      - { t: 1643-05-18T21:30, at: [4.5013, 49.9068], note: "He sleeps on the ground by a fire of the regiment of Picardie" }
+      - { t: 1643-05-19T02:20, at: [4.5013, 49.9068] }
+      - { t: 1643-05-19T02:50, at: [4.5042, 49.9055], note: "A white feather on his hat, no helmet" }
+      - { t: 1643-05-19T03:30, with: fr-enghien }
+      - { t: 1643-05-19T05:20, at: [4.5186, 49.9160], note: "From a rise behind the Spanish army he sees that his own left is beaten" }
+      - { t: 1643-05-19T05:40, with: fr-enghien }
+      - { t: 1643-05-19T07:10, with: fr-enghien }
+      - { t: 1643-05-19T07:40, at: [4.5018, 49.9122] }
+      - { t: 1643-05-19T08:50, at: [4.5047, 49.9135], note: "He rides forward to take the Spaniards' word. Some of them fire" }
+      - { t: 1643-05-19T09:10, at: [4.5067, 49.9143] }
+      - { t: 1643-05-19T11:00, at: [4.5202, 49.9245], note: "He rides into Rocroi to the sound of bells" }
+      - { t: 1643-05-19T17:00, at: [4.5207, 49.9248] }
+    events:
+      - { t: 1643-05-19T08:10, kind: wounded, text: "His horse is hit, and two balls strike his armour" }
+  - id: gassion
+    name: "Jean de Gassion"
+    role: "commander of the right wing, a Protestant from Béarn"
+    side: french
+    track:
+      - { t: 1643-05-18T12:30, with: fr-gassion }
+      - { t: 1643-05-19T17:00, with: fr-gassion }
+  - id: ferte
+    name: "Henri de La Ferté-Senneterre"
+    role: "commander of the horse of the left wing"
+    side: french
+    track:
+      - { t: 1643-05-18T13:30, with: fr-ferte }
+      - { t: 1643-05-19T04:50, with: fr-ferte }
+      - { t: 1643-05-19T05:15, at: [4.4968, 49.9192], note: "He is a prisoner" }
+      - { t: 1643-05-19T07:00, at: [4.4959, 49.9185] }
+      - { t: 1643-05-19T07:30, at: [4.4929, 49.9141] }
+      - { t: 1643-05-19T17:00, at: [4.5212, 49.9251] }
+    events:
+      - { t: 1643-05-19T04:45, kind: captured, text: "He has two sword cuts and two pistol wounds" }
+      - { t: 1643-05-19T07:00, kind: action, text: "His own people get him back" }
+  - id: hospital
+    name: "François de L'Hôpital"
+    role: "Marshal of France, about 60 years old, sent along to advise the young duke"
+    side: french
+    track:
+      - { t: 1643-05-18T15:00, at: [4.4919, 49.9122] }
+      - { t: 1643-05-19T05:05, at: [4.4929, 49.9115] }
+      - { t: 1643-05-19T05:20, at: [4.4964, 49.9112], note: "He wins the guns back for a moment" }
+      - { t: 1643-05-19T05:35, at: [4.4890, 49.9077] }
+      - { t: 1643-05-19T07:00, at: [4.4860, 49.9020] }
+      - { t: 1643-05-19T17:00, at: [4.4860, 49.9020] }
+    events:
+      - { t: 1643-05-19T05:25, kind: wounded, text: "A shot breaks his arm" }
+  - id: sirot
+    name: "Claude de Létouf, Baron of Sirot"
+    role: "commander of the reserve"
+    side: french
+    track:
+      - { t: 1643-05-18T15:30, with: fr-reserve }
+      - { t: 1643-05-19T17:00, with: fr-reserve }
+  - id: noel
+    name: "Pierre Noël"
+    role: "town major of Rocroi. The governor is ill in bed"
+    side: french
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5202, 49.9251] }
+      - { t: 1643-05-19T10:50, at: [4.5195, 49.9243] }
+      - { t: 1643-05-19T11:00, at: [4.5195, 49.9243], note: "He hands the keys of the town to the duke" }
+      - { t: 1643-05-19T17:00, at: [4.5205, 49.9249] }
+  - id: melo
+    name: "Francisco de Melo"
+    role: "captain general of the Spanish Netherlands, a Portuguese"
+    side: spaniards
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5210, 49.9354] }
+      - { t: 1643-05-18T13:00, at: [4.5087, 49.9166] }
+      - { t: 1643-05-18T20:00, at: [4.5047, 49.9198] }
+      - { t: 1643-05-19T05:40, at: [4.5047, 49.9198] }
+      - { t: 1643-05-19T06:05, at: [4.5126, 49.9166], note: "He rides from one troop to the next to stop them" }
+      - { t: 1643-05-19T06:20, at: [4.5097, 49.9185], note: "He is about to gallop after a squadron, when a captain tells him that it is French" }
+      - { t: 1643-05-19T06:40, at: [4.5008, 49.9166], note: "'Here I want to die with the Italian gentlemen!'" }
+      - { t: 1643-05-19T07:05, at: [4.5102, 49.9150] }
+      - { t: 1643-05-19T07:20, at: [4.5102, 49.9140], note: "Peralta opens the ranks of his tercio and takes him in among the colours" }
+      - { t: 1643-05-19T08:40, at: [4.5102, 49.9140] }
+      - { t: 1643-05-19T09:05, at: [4.5126, 49.9243] }
+      - { t: 1643-05-19T09:50, at: [4.5343, 49.9548], note: "He reaches Beck with one squire" }
+      - { t: 1643-05-19T11:30, at: [4.5422, 49.9751] }
+    events:
+      - { t: 1643-05-19T11:35, kind: leaves, text: "He goes to the fortress of Mariembourg" }
+  - id: fontaine
+    name: "Paul-Bernard de Fontaine"
+    role: "master of the camp of the foot, from the Franche-Comté. Fifty years in Spanish service, too ill to ride"
+    side: spaniards
+    track:
+      - { t: 1643-05-18T14:00, at: [4.5087, 49.9166], note: "He is carried in a chair" }
+      - { t: 1643-05-18T18:30, at: [4.5071, 49.9154] }
+      - { t: 1643-05-19T07:55, at: [4.5071, 49.9154] }
+      - { t: 1643-05-19T17:00, at: [4.5071, 49.9154] }
+    events:
+      - { t: 1643-05-19T08:00, kind: killed, text: "He is shot in his chair. Vincart puts his death at the first attack, Aumale at the last" }
+  - id: alburquerque
+    name: "Francisco Fernández de la Cueva, Duke of Alburquerque"
+    role: "general of the horse"
+    side: walloons
+    track:
+      - { t: 1643-05-18T12:30, at: [4.5195, 49.9160] }
+      - { t: 1643-05-18T14:00, with: wa-horse }
+      - { t: 1643-05-19T04:15, with: wa-horse }
+      - { t: 1643-05-19T04:35, at: [4.5181, 49.9144] }
+      - { t: 1643-05-19T05:15, at: [4.5190, 49.9150] }
+      - { t: 1643-05-19T06:30, at: [4.5225, 49.9179], note: "The French say he has fled long ago. Vincart has him still gathering riders here" }
+      - { t: 1643-05-19T07:10, at: [4.5136, 49.9147] }
+      - { t: 1643-05-19T07:40, at: [4.5116, 49.9147] }
+      - { t: 1643-05-19T09:00, at: [4.5176, 49.9300] }
+      - { t: 1643-05-19T10:00, at: [4.5333, 49.9542] }
+    events:
+      - { t: 1643-05-19T06:30, kind: wounded, text: "A musket ball hits his leg, says Vincart" }
+      - { t: 1643-05-19T10:30, kind: leaves, text: "He gets away" }
+  - id: isenburg
+    name: "Ernst, Count of Isenburg"
+    role: "commander of the horse of Alsace"
+    side: germans
+    track:
+      - { t: 1643-05-18T12:30, with: ge-horse }
+      - { t: 1643-05-19T06:40, with: ge-horse }
+      - { t: 1643-05-19T07:00, at: [4.4934, 49.9170], note: "He lies on the ground with his horse and his servants" }
+      - { t: 1643-05-19T07:20, at: [4.4968, 49.9192] }
+      - { t: 1643-05-19T07:35, at: [4.4988, 49.9255], note: "The soldier who leads him away runs into Spanish horse. The count is free, and does not let them kill the man" }
+      - { t: 1643-05-19T09:30, at: [4.5333, 49.9554] }
+    events:
+      - { t: 1643-05-19T06:55, kind: wounded, text: "Two sword cuts open his head, one splits his nose, and the butt of a carbine breaks his arm" }
+      - { t: 1643-05-19T06:57, kind: captured, text: "A soldier of Gassion's takes him" }
+      - { t: 1643-05-19T09:40, kind: leaves, text: "He rides seven leagues to Charlemont before anybody dresses his wounds" }
+  - id: visconti
+    name: "The Chevalier Visconti"
+    role: "colonel of an Italian tercio"
+    side: italians
+    track:
+      - { t: 1643-05-18T12:00, with: it-foot }
+      - { t: 1643-05-19T06:55, with: it-foot }
+    events:
+      - { t: 1643-05-19T06:55, kind: killed, text: "He falls soon after Melo has taken shelter with his men, says Aumale" }
+  - id: garcies
+    name: "The Count of Garcíes"
+    role: "colonel of a tercio"
+    side: spaniards
+    track:
+      - { t: 1643-05-18T12:00, with: sp-old }
+      - { t: 1643-05-19T09:10, with: sp-old }
+      - { t: 1643-05-19T11:00, at: [4.5156, 49.9236] }
+      - { t: 1643-05-19T17:00, at: [4.5186, 49.9243] }
+    events:
+      - { t: 1643-05-19T09:05, kind: captured, text: "He gives himself up, and his men with him, for good quarter" }
+  - id: peralta
+    name: "Juan Pérez de Peralta"
+    role: "major, who leads the tercio of the absent Alburquerque"
+    side: spaniards
+    track:
+      - { t: 1643-05-18T12:00, with: sp-alburquerque }
+      - { t: 1643-05-19T09:10, with: sp-alburquerque }
+      - { t: 1643-05-19T11:00, at: [4.5161, 49.9233] }
+      - { t: 1643-05-19T17:00, at: [4.5190, 49.9239] }
+    events:
+      - { t: 1643-05-19T09:10, kind: captured, text: "He gives himself up with the last of his men" }
+  - id: laudriano
+    name: "Carlo Laudriano"
+    role: "Melo's chaplain"
+    side: spaniards
+    track:
+      - { t: 1643-05-18T12:00, at: [4.5215, 49.9351] }
+      - { t: 1643-05-19T06:30, at: [4.5107, 49.9217] }
+      - { t: 1643-05-19T06:50, at: [4.5087, 49.9160], note: "He has come to hear the confession of the dying Count of Villalba" }
+      - { t: 1643-05-19T07:30, at: [4.5166, 49.9179] }
+      - { t: 1643-05-19T08:30, at: [4.5205, 49.9319] }
+      - { t: 1643-05-19T17:00, at: [4.5205, 49.9319] }
+    later: "Enghien heard of him, had him brought to his house and ate with him."
+    events:
+      - { t: 1643-05-19T07:10, kind: wounded, text: "Croats charge and Spaniards fire while he is between them. Five balls hit him" }
+      - { t: 1643-05-19T07:25, kind: captured, text: "The Croats take him to their camp" }
+  - id: beck
+    name: "Jean de Beck"
+    role: "governor of Luxembourg, who has been a shepherd and a postilion"
+    side: germans
+    track:
+      - { t: 1643-05-19T06:45, with: sp-beck }
+      - { t: 1643-05-19T11:55, with: sp-beck }
+places:
+  - { name: "Clump of trees", at: [4.5156, 49.9052], text: "A thousand Spanish musketeers hide here in the night" }
+moments:
+  # Vincart; Aumale
+  - t: 1643-05-18T12:30
+    title: "Before the siesta"
+    view: { center: [4.5097, 49.9198], size_km: [6.5, 4.9] }
+    body:
+      - "France and Spain have been at war for eight years. Five days ago Louis XIII of France died, and his son is four. Francisco de Melo, who governs the Spanish Netherlands, has crossed the border and besieged the small fortress of Rocroi. It is held by a few hundred soldiers and 150 people of the town."
+      - "In the camp dinner is nearly ready when horsemen gallop in. French troops are coming out of the woods. Melo sends one rider after another to General Beck, who is a day's march away, to come at once. The road through the woods is not guarded."
+    facts: [["Soldiers in Rocroi", "about 400"], ["Townspeople under arms", "about 150"], ["Distance to Beck", "about 32 km"]]
+  # Aumale; Vincart
+  - t: 1643-05-18T18:15
+    title: "A mistake in the marsh"
+    view: { center: [4.4988, 49.9154], size_km: [3.6, 2.7] }
+    body:
+      - "The French have come up on to the plateau and stand on a rise south-west of the town. The land is heath, with woods all round and a pond and a marsh on one side. Their commander is the Duke of Enghien. He is 21 and has never led an army before."
+      - "Spanish guns fire at them for hours. Then La Ferté, on the French left, tries to slip some men past the pond into the town, without asking. For a moment that whole side lies open, and the Spanish drums beat the charge. The duke gallops across. But the Spanish line goes a hundred metres and stops. It was only putting itself in order."
+    facts: [["French", "about 23,000"], ["Army of Flanders", "23,000 to 28,000"], ["French hit by guns", "300 to 500"]]
+    doubt: "The size of the Spanish army is disputed. Aumale says 26,000 to 28,000, and newer works say less."
+  # Aumale; Vincart
+  - t: 1643-05-19T02:20
+    title: "A man who changed sides"
+    view: { center: [4.5077, 49.9096], size_km: [3.4, 2.5] }
+    body:
+      - "Both armies sleep in line, 900 metres apart, each man by his weapons. The night is clear with fires. A horseman comes to the French posts, a Frenchman who has served the Spaniards, and asks for pardon."
+      - "He says that Beck will be there at seven. He says too that a thousand musketeers are lying among the trees on the French right, on their bellies, waiting for the horse to ride past. Enghien is woken. He does not wait for daylight, and changes his plan."
+    facts: [["From line to line", "about 900 metres"], ["Men in the wood", "500 to 1,000"]]
+    doubt: "The story of the deserter is in the French accounts. Vincart also tells of musketeers in ambush."
+  # Aumale
+  - t: 1643-05-19T03:10
+    title: "Among the trees"
+    view: { center: [4.5146, 49.9071], size_km: [2.6, 2.0] }
+    body:
+      - "The soldiers of Picardie get up in silence. A few stay behind and walk past the fires, so that nobody sees that the regiment has gone."
+      - "They walk into the trees and fall on the sleeping men. It is over in minutes. Aumale, a prince who wrote about his ancestor's battle, says that nobody escaped. In the grey light the French horse rides round the wood on both sides."
+  # Vincart; Aumale; Rodríguez Villa
+  - t: 1643-05-19T04:35
+    title: "Both left wings lose"
+    view: { center: [4.5038, 49.9135], size_km: [4.4, 3.3] }
+    body:
+      - "'Now is the time to show who we are,' says the Duke of Alburquerque, and rides at the French with the horse of Flanders. In Spanish accounts he breaks their first line and reaches their guns. In French ones he is hit from the side while he is still turning, and is gone."
+      - "At the other end of the field La Ferté does again what he was told not to do. Isenburg's German horse comes down the slope at a gallop and scatters his whole wing. La Ferté is cut down and taken. Some of the riders do not stop until they are plundering miles away."
+    facts: [["Alburquerque's horse", "about 15 squadrons"], ["Isenburg's horse", "about 14 squadrons"]]
+    doubt: "Vincart wrote for the king of Spain and praises Alburquerque. Aumale says he was in Philippeville by eight in the morning. A Spanish historian, Rodríguez Villa, wrote a whole study against that."
+  # Aumale with Sirot; Vincart
+  - t: 1643-05-19T05:20
+    title: "Hats in the air"
+    view: { center: [4.5008, 49.9128], size_km: [3.6, 2.7] }
+    body:
+      - "Isenburg's men take the French guns and turn on the foot beside them. The Italians walk forward to help. Soldiers throw their hats in the air. From one French battalion to the next goes the word that the day is lost, and the line begins to walk back."
+      - "Behind it stands old Sirot with the reserve. 'Lost? Come now! Sirot and his companions have not fought yet. Face about!' But the Spanish foot in the middle stays where it is. Its commander Fontaine gives no order to go on. The secretary Vincart thinks that this lost the battle."
+    facts: [["Guns in Spanish hands", "30"]]
+    doubt: "Sirot told of his own words in his memoirs. Fontaine was dead by now, Vincart says. Aumale has him alive until the end."
+  # Aumale; Vincart
+  - t: 1643-05-19T05:55
+    title: "Behind their backs"
+    view: { center: [4.5097, 49.9160], size_km: [3, 2.2] }
+    body:
+      - "Enghien has beaten the horse in front of him. From a low rise he looks back and sees his own left in flight. He could ride home to save it. He does something else. He turns his squadrons round behind the Spanish army and leads them along its whole length."
+      - "The last lines are Germans and Walloons. They are looking the other way, and many of their musketeers have been sent forward or died among the trees. Then horsemen are among them."
+    facts: [["Enghien's squadrons", "about 8"]]
+    doubt: "Vincart does not tell of a ride behind the line. He has the French come from the side."
+  # Vincart; Aumale
+  - t: 1643-05-19T06:35
+    title: "Walloons and Germans"
+    view: { center: [4.5067, 49.9179], size_km: [3, 2.2] }
+    body:
+      - "One block after another breaks. These are people of the Netherlands and of Germany, eight or ten regiments of them. In the tercio of Granges six captains are dead and all the others wounded. Count Rietberg gets five sword cuts. Captain Altuna is the last man of his regiment who stands."
+      - "Melo rides about in the crowd and shouts. He nearly joins a French squadron by mistake. Then he takes shelter with the Italians. 'Here I want to die with the Italian gentlemen!' Their colonel Visconti answers that they all want to. Their pikes stop the French horse in front of him."
+    facts: [["Walloon tercios", "5"], ["German regiments", "5"]]
+    doubt: "Aumale writes that the Walloons may not have wanted to die for Melo. Vincart, who was his secretary, tells the opposite."
+  # Vincart; Aumale
+  - t: 1643-05-19T07:10
+    title: "The Italians go"
+    view: { center: [4.5018, 49.9211], size_km: [3.6, 2.7] }
+    body:
+      - "Sirot's reserve and the French foot come back over the heath and take their guns again. Isenburg is on the ground with his skull cut open. The horse of the Spanish army is gone."
+      - "The Italians have the enemy in front and beside them. They turn and walk to the woods in their ranks, with their colours, and French horsemen behind them all the way. Two of their three colonels stay on the field. In the woods country people wait for men who come alone. Six days ago riders of the Spanish army set villages on fire along this border."
+    doubt: "Later Spaniards blamed the Italians for leaving. Aumale notes that they got away because Velandia's Spaniards held on."
+  # Aumale; Vincart
+  - t: 1643-05-19T08:10
+    title: "Like a wall"
+    view: { center: [4.5067, 49.9141], size_km: [2, 1.5] }
+    body:
+      - "Only the Spanish tercios are left, with those of other nations who have pushed in between them. Some have served for decades. They stand in a long rectangle and wait. The French can see their faces. Then old Fontaine lifts his cane in his chair, eighteen guns and all the muskets fire, and the heath is covered with men."
+      - "Three times the French go up, and three times they come back. Vincart writes that the pikes stood 'firm as a wall', and that they had to turn to three sides at once. But nobody brings them powder."
+    facts: [["Spaniards at dawn", "about 6,000"], ["Attacks thrown back", "3"]]
+    doubt: "Fontaine and his cane are from the French accounts. In Spanish ones he was killed much earlier."
+  # Aumale with the Gazette; Vincart; Spanish Wikipedia
+  - t: 1643-05-19T09:00
+    title: "Two ways to end"
+    view: { center: [4.5072, 49.9144], size_km: [1.8, 1.4] }
+    body:
+      - "This is how France tells it. Spanish officers step out and wave their hats for quarter. As the duke rides up, some of their soldiers think he is attacking, and fire. The French fall on them in a rage, most of all the Swiss, until he can stop the killing. The prisoners crowd round him for safety."
+      - "And this is how Spain tells it. The duke sees how many men these blocks cost him. He sends word that he will give good quarter, or else fetch guns loaded with musket balls, and be sorry to kill such brave soldiers. They accept. The last tercio, says Vincart, gave itself up 'on terms', as a fortress does."
+    facts: [["Spanish foot, by Aumale", "6,000. Killed or taken 4,500"]]
+    doubt: "Both may be true of different tercios. Newer Spanish historians think that Garcíes accepted first and Alburquerque's tercio last. We read this on Spanish Wikipedia, not in their books."
+  # Aumale; Vincart
+  - t: 1643-05-19T10:00
+    title: "Too late"
+    view: { center: [4.5245, 49.9383], size_km: [8, 6.0] }
+    body:
+      - "Beck has marched all night through the hills on the Meuse. At six or seven his men came out of the woods north of the town and met the first runaways. He has stopped there. He lets the beaten men pass behind him, shows his troops to the French, and goes back."
+      - "Melo arrives with one squire. Peasants in the woods have beaten many to death, Aumale writes, and those whom the Croats caught are lucky if they keep a shirt. A young nobleman sits among them half naked for four days, because they do not understand him."
+    doubt: "Some blamed Beck for going slowly because he disliked Melo. Aumale found no proof."
+  # Aumale; Wikipedia with González de León, Ribas and Tucker; Vincart
+  - t: 1643-05-20T08:00
+    title: "Counting the dead"
+    view: { center: [4.5107, 49.9192], size_km: [4, 3.0] }
+    body:
+      - "The bells of Rocroi have rung, and the town major has given the duke the keys. 'How many were you in your regiment?' a French officer asks a wounded Spanish captain. 'Count the dead.'"
+      - "There are more prisoners than anyone has ever had to feed. The list of the war office knows only two army surgeons among them. They are sent off to towns all over France, which must pay for them. In Madrid Melo reports 6,000 dead and wounded and 4,000 prisoners. Spain fights on for sixteen years. But in France this morning becomes the beginning of a new age."
+    facts: [["French dead and wounded", "about 4,000"], ["Spanish army, by Melo", "6,000 dead and wounded, 4,000 taken"], ["By Aumale", "7,000 to 8,000 dead, 6,000 to 7,000 taken"], ["By a study of 2023", "7,300 in all"]]
+    doubt: "Vincart claims that the French lost more men than the Spaniards. Nobody else does."
+notes:
+  - "The French side follows the Duke of Aumale, a descendant of Condé's family who had its papers, in the Revue des Deux Mondes of 1883. The Spanish side follows the report that Melo's secretary Juan Antonio Vincart wrote for King Philip IV in the same year. Each praises his own."
+  - "The two disagree on Alburquerque, on Fontaine's death, on the Walloons and on the end. The clock is Aumale's. Vincart gives few hours."
+  - "The lines are drawn where Aumale puts them, about 1,100 metres before the ramparts and 900 metres from each other. His pond has dried up. No survey of musket balls from this field was found, so every place is an estimate. The strength of single French regiments is an estimate too, shared out from Aumale's totals."
+  - "The Franco-Spanish war went on until 1659. Condé himself fought on the Spanish side in its last years."
+sources:
+  - { title: "Henri d'Orléans, Duke of Aumale, La première campagne de Condé, part II, Revue des Deux Mondes, 1883", url: "https://fr.wikisource.org/wiki/La_Première_campagne_de_Condé/02" }
+  - { title: "Juan Antonio Vincart, Relación of the campaign of 1643, in Colección de documentos inéditos, volume 75", url: "https://archive.org/details/coleccindedocu75madruoft" }
+  - { title: "Antonio Rodríguez Villa, El Duque de Alburquerque en la Batalla de Rocroy", url: "https://es.wikisource.org/wiki/El_Duque_de_Alburquerque_en_la_Batalla_de_Rocroy" }
+  - { title: "Battle of Rocroi, on Wikipedia, with the losses after González de León, Ribas and Tucker", url: "https://en.wikipedia.org/wiki/Battle_of_Rocroi" }
+  - { title: "Batalla de Rocroi, on Spanish Wikipedia", url: "https://es.wikipedia.org/wiki/Batalla_de_Rocroi" }

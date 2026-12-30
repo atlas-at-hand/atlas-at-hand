@@ -1,0 +1,995 @@
+id: san-francisco-earthquake-1906
+name: The San Francisco earthquake and fire
+kind: event
+checked: true
+city: san_francisco
+streets: true
+summary: >-
+  At 5.12 in the morning of 18 April 1906 the ground shakes under San Francisco for about 42 seconds. The water mains break, more than fifty fires start, and
+  what men blow up to stop them often spreads them. After three days 28,000 buildings are gone and about 200,000 people have no home. Officials count 478 dead.
+  Later research finds more than 3,000.
+start: 1906-04-17T23:00
+end: 1907-03-19T18:00
+view: {center: [-122.4080, 37.7850], height: 6500, tilt: 45, heading: 0}
+sides:
+  - {id: fire, name: The fire, ink: orange}
+  - {id: people, name: People of San Francisco, ink: blue}
+  - {id: chinese, name: People of Chinatown, ink: teal}
+  - {id: crews, name: Fire department, ink: red}
+  - {id: state, name: "Mayor, army and guards", ink: olive}
+  - {id: navy, name: Navy and ferries, ink: navy}
+
+places:
+  - {name: Grand Opera House, at: [-122.40250, 37.78580], text: "On Mission Street near Third. The Metropolitan Opera of New York is visiting. The place in the block is an estimate, and the 3D city does not show the house."}
+  - {name: Valencia Street Hotel, at: [-122.42165, 37.76090], text: "A lodging house of four floors between 18th and 19th Streets. It stands on a creek and a marsh that were filled in. The 3D city does not show it, and the place in the block is an estimate."}
+  - {name: Chief Sullivan’s quarters, at: [-122.40480, 37.79085], text: "A fire station at 410 Bush Street, beside the higher California Hotel."}
+  - {name: Hall of Justice, at: [-122.40470, 37.79520], text: "The police headquarters, across the street from Portsmouth Square."}
+  - {name: Mechanics’ Pavilion, at: [-122.41720, 37.77850], text: "A great wooden hall across from the city hall. From about half past five it is a hospital, where some 300 people are treated."}
+  - {name: Mission Home, at: [-122.40790, 37.79330], text: "920 Sacramento Street. Donaldina Cameron runs it for a Presbyterian mission. Girls and women who were sold or held as servants find shelter here."}
+  - {name: Van Ness Avenue, at: [-122.42200, 37.78900], text: "The widest street of the city. Its large houses are blown up or set on fire to stop the flames."}
+  - {name: Hydrant at Church and 20th Streets, at: [-122.42790, 37.75830], text: "One of the few in the Mission that still gives water. Since the 1960s people have painted it gold every 18 April."}
+  - {name: Viavi building, at: [-122.42370, 37.79740], text: "Van Ness Avenue and Green Street."}
+  - {name: Fort Mason, at: [-122.42950, 37.80600], text: "An army post with a wharf. General Funston moves his headquarters here."}
+  - {name: Hunters Point, at: [-122.37800, 37.72800], text: "A headland by the bay, about nine kilometres from Chinatown. A committee wants the Chinese to live here."}
+  - {name: Fort Winfield Scott, at: [-122.47350, 37.80300], text: "The army’s ground above Fort Point. The third camp of the people of Chinatown is here."}
+  - {name: Hamilton Square, at: [-122.43540, 37.78480], text: "Builders break ground for the first cottages here on 10 September 1906."}
+  - {name: Santa Rosa, at: [-122.71440, 38.44050], text: "A town to the north. Its centre falls and burns. The army counts 64 dead."}
+  - {name: Agnews, at: [-121.95200, 37.39500], text: "A state hospital for people with mental illness, near San Jose. The army counts 81 dead."}
+  - {name: Stanford University, at: [-122.17000, 37.42750], text: "The philosopher William James is a guest here this spring."}
+
+units:
+  - id: fire-steuart
+    side: fire
+    name: Fire on Steuart Street
+    type: fire
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.39321, 37.79325], facing: 45, frontage_m: 20, depth_m: 20, state: engaged, note: "It begins in a lodging house of wood."}
+      - {t: 1906-04-18T10:00, at: [-122.39286, 37.79227], facing: 45, frontage_m: 200, depth_m: 110, state: engaged, note: "The timber yard at Spear and Mission Streets is burning.", told: ["at ten o’clock (Kennedy)", "10:00"]}
+      - {t: 1906-04-18T12:50, at: [-122.39331, 37.79193], facing: 45, frontage_m: 200, depth_m: 220, state: engaged, note: "It reaches Howard Street. Tugs pump water from the bay, and it does not cross.", told: ["about 12:50 P.M. (Kennedy)", "12:50"]}
+      - {t: 1906-04-18T17:00, at: [-122.39331, 37.79193], facing: 45, frontage_m: 200, depth_m: 220, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.39331, 37.79193], facing: 45, frontage_m: 200, depth_m: 220, state: gone}
+  - id: fire-fremont
+    side: fire
+    name: Fires on Fremont Street
+    type: fire
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.39670, 37.79047], facing: 45, frontage_m: 25, depth_m: 25, state: engaged, note: "One begins in a wholesale drug store, another in a power plant."}
+      - {t: 1906-04-18T09:30, at: [-122.39631, 37.79082], facing: 45, frontage_m: 390, depth_m: 110, state: engaged, note: "The fire crosses Beale Street.", told: ["about 9:30 (Kennedy)", "09:30"]}
+      - {t: 1906-04-18T16:00, at: [-122.39551, 37.79015], facing: 45, frontage_m: 590, depth_m: 320, state: engaged, note: "It reaches Main Street.", told: ["by 4 o’clock (Kennedy)", "16:00"]}
+      - {t: 1906-04-18T22:00, at: [-122.39551, 37.79015], facing: 45, frontage_m: 590, depth_m: 320, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.39551, 37.79015], facing: 45, frontage_m: 590, depth_m: 320, state: gone}
+  - id: fire-howard
+    side: fire
+    name: Fire from a laundry on Howard Street
+    type: fire
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.40048, 37.78502], facing: 45, frontage_m: 20, depth_m: 20, state: engaged, note: "The stove of a Chinese laundry has burned all night."}
+      - {t: 1906-04-18T12:00, at: [-122.39862, 37.78530], facing: 45, frontage_m: 190, depth_m: 280, state: engaged, note: "It reaches Second Street. Firemen pump water out of the cisterns at First and at Second Street.", told: ["at 12 o’clock (Kennedy)", "12:00"]}
+      - {t: 1906-04-18T13:30, at: [-122.39827, 37.78679], facing: 45, frontage_m: 380, depth_m: 550, state: engaged, note: "It reaches the Shot Tower.", told: ["at half past 1 o’clock (Kennedy)", "13:30"]}
+      - {t: 1906-04-18T15:30, at: [-122.39897, 37.78750], facing: 45, frontage_m: 580, depth_m: 530, state: engaged, note: "The Palace Hotel is ablaze. Its own tanks and hoses kept the fire off for hours.", told: ["at half past 3 (Kennedy)", "15:30"]}
+      - {t: 1906-04-19T02:00, at: [-122.39897, 37.78750], facing: 45, frontage_m: 580, depth_m: 530, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.39897, 37.78750], facing: 45, frontage_m: 580, depth_m: 530, state: gone}
+  - id: fire-natoma
+    side: fire
+    name: Fire from 282 Natoma Street
+    type: fire
+    named: false
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.40271, 37.78325], facing: 45, frontage_m: 20, depth_m: 20, state: engaged}
+      - {t: 1906-04-18T09:30, at: [-122.40237, 37.78475], facing: 45, frontage_m: 190, depth_m: 280, state: engaged, note: "It crosses Mission Street to the Grand Opera House.", told: ["at 9:30 (Kennedy)", "09:30"]}
+      - {t: 1906-04-18T12:00, at: [-122.40320, 37.78536], facing: 45, frontage_m: 390, depth_m: 290, state: engaged, note: "The whole south side of Market Street from Third to Fourth has burned. The tower of the Call newspaper caught fire at eleven.", told: ["by noon (Kennedy)", "12:00"]}
+      - {t: 1906-04-18T20:00, at: [-122.40244, 37.78476], facing: 45, frontage_m: 580, depth_m: 290, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.40244, 37.78476], facing: 45, frontage_m: 580, depth_m: 290, state: gone}
+  - id: fire-sixth
+    side: fire
+    name: Fires on Sixth Street
+    type: fire
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.40716, 37.77974], facing: 45, frontage_m: 30, depth_m: 30, state: engaged, note: "Lodging houses have come down on the soft ground here, with people inside."}
+      - {t: 1906-04-18T12:00, at: [-122.40718, 37.77975], facing: 45, frontage_m: 380, depth_m: 550, state: engaged, note: "Folsom Street is the southern limit. Firemen pump water out of the sewers.", told: ["at noon (Kennedy)", "12:00"]}
+      - {t: 1906-04-18T18:00, at: [-122.40796, 37.78037], facing: 45, frontage_m: 570, depth_m: 1110, state: engaged}
+      - {t: 1906-04-19T00:00, at: [-122.40878, 37.77980], facing: 45, frontage_m: 580, depth_m: 1300, state: engaged}
+      - {t: 1906-04-19T06:00, at: [-122.40878, 37.77980], facing: 45, frontage_m: 580, depth_m: 1300, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.40878, 37.77980], facing: 45, frontage_m: 580, depth_m: 1300, state: gone}
+  - id: fire-folsom
+    side: fire
+    name: Fire south of Folsom Street
+    type: fire
+    track:
+      - {t: 1906-04-18T13:15, at: [-122.41011, 37.77501], facing: 45, frontage_m: 40, depth_m: 40, state: engaged, note: "The fire gets past the blown-up houses on Eighth Street."}
+      - {t: 1906-04-18T16:00, at: [-122.40265, 37.77966], facing: 45, frontage_m: 190, depth_m: 1660, state: engaged, note: "It reaches Second and Harrison Streets.", told: ["at four o’clock P.M. (Kennedy)", "16:00"]}
+      - {t: 1906-04-18T22:00, at: [-122.40033, 37.77782], facing: 45, frontage_m: 770, depth_m: 1660, state: engaged, note: "The freight sheds along Townsend Street are in danger.", told: ["at ten o’clock (Kennedy)", "22:00"]}
+      - {t: 1906-04-19T02:30, at: [-122.40033, 37.77782], facing: 45, frontage_m: 770, depth_m: 1660, state: destroyed, note: "It is under control. Townsend Street and the railway station stand.", told: ["about 2:30 a.m. (Freeman)", "02:30"]}
+      - {t: 1906-04-21T09:30, at: [-122.40033, 37.77782], facing: 45, frontage_m: 770, depth_m: 1660, state: gone}
+  - id: fire-rincon
+    side: fire
+    name: Fire on Rincon Hill
+    type: fire
+    track:
+      - {t: 1906-04-18T15:30, at: [-122.39675, 37.78557], facing: 45, frontage_m: 60, depth_m: 60, state: engaged, note: "A poor quarter of small houses. Freeman says that the fire sweeps it in about an hour."}
+      - {t: 1906-04-18T17:00, at: [-122.39320, 37.78590], facing: 45, frontage_m: 390, depth_m: 500, state: engaged}
+      - {t: 1906-04-18T22:30, at: [-122.39320, 37.78590], facing: 45, frontage_m: 390, depth_m: 500, state: destroyed, note: "Hoses from four tugs stop it before the docks of the Pacific Mail.", told: ["about 10:30 p.m. (Freeman)", "22:30"]}
+      - {t: 1906-04-21T09:30, at: [-122.39320, 37.78590], facing: 45, frontage_m: 390, depth_m: 500, state: gone}
+  - id: fire-ferry
+    side: fire
+    name: Fires by the wharves
+    type: fire
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.39763, 37.79351], facing: 350, frontage_m: 25, depth_m: 25, state: engaged}
+      - {t: 1906-04-18T10:00, at: [-122.39740, 37.79384], facing: 350, frontage_m: 470, depth_m: 60, state: engaged, note: "It reaches the hotel across from the Ferry Building.", told: ["about ten o’clock (Kennedy)", "10:00"]}
+      - {t: 1906-04-18T14:00, at: [-122.39766, 37.79469], facing: 350, frontage_m: 450, depth_m: 340, state: engaged, note: "The buildings across from the Ferry Building have burned. The Ferry Building stands."}
+      - {t: 1906-04-18T18:00, at: [-122.39803, 37.79604], facing: 350, frontage_m: 430, depth_m: 650, state: engaged}
+      - {t: 1906-04-19T05:00, at: [-122.39803, 37.79604], facing: 350, frontage_m: 430, depth_m: 650, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.39803, 37.79604], facing: 350, frontage_m: 430, depth_m: 650, state: gone}
+  - id: fire-sansome
+    side: fire
+    name: Fire in the banks’ quarter
+    type: fire
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.40096, 37.79212], facing: 350, frontage_m: 20, depth_m: 20, state: engaged}
+      - {t: 1906-04-18T08:30, at: [-122.40046, 37.79266], facing: 350, frontage_m: 100, depth_m: 110, state: engaged, note: "The Anglo-California Bank is on fire.", told: ["at 8:30 (Kennedy)", "08:30"]}
+      - {t: 1906-04-18T14:00, at: [-122.40048, 37.79266], facing: 350, frontage_m: 100, depth_m: 320, state: engaged, note: "Until now water from cisterns has held it at Sansome Street. It crosses.", told: ["about 2 P. M. (Kennedy)", "14:00"]}
+      - {t: 1906-04-18T20:00, at: [-122.40220, 37.79290], facing: 350, frontage_m: 390, depth_m: 420, state: engaged, note: "Everything from Clay Street to Bush Street is burning or burnt.", told: ["at 8 P. M. (Kennedy)", "20:00"]}
+      - {t: 1906-04-19T00:00, at: [-122.40265, 37.79231], facing: 350, frontage_m: 290, depth_m: 530, state: engaged}
+      - {t: 1906-04-19T06:00, at: [-122.40265, 37.79231], facing: 350, frontage_m: 290, depth_m: 530, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.40265, 37.79231], facing: 350, frontage_m: 290, depth_m: 530, state: gone}
+  - id: fire-shops
+    side: fire
+    name: Fire among the shops
+    type: fire
+    named: false
+    track:
+      - {t: 1906-04-18T21:00, at: [-122.40406, 37.79077], facing: 350, frontage_m: 40, depth_m: 40, state: engaged, note: "It has crossed Kearny Street.", told: ["at 9 o’clock (Kennedy)", "21:00"]}
+      - {t: 1906-04-19T00:00, at: [-122.40460, 37.78959], facing: 350, frontage_m: 130, depth_m: 450, state: engaged, note: "Almost all the great shops are gone.", told: ["by midnight (Kennedy)", "00:00"]}
+      - {t: 1906-04-19T06:00, at: [-122.40460, 37.78959], facing: 350, frontage_m: 130, depth_m: 450, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.40460, 37.78959], facing: 350, frontage_m: 130, depth_m: 450, state: gone}
+  - id: fire-delmonico
+    side: fire
+    name: Fire at Delmonico’s
+    type: fire
+    track:
+      - {t: 1906-04-18T21:00, at: [-122.40641, 37.78664], facing: 350, frontage_m: 25, depth_m: 25, state: engaged, note: "This one has nothing to do with the earthquake. The story is that soldiers lit a fire to make coffee.", told: ["About 9 o’clock P. M. (Kennedy)", "21:00"]}
+      - {t: 1906-04-19T00:30, at: [-122.40655, 37.78710], facing: 350, frontage_m: 280, depth_m: 110, state: engaged, note: "It burns to Grant Avenue and to Powell Street.", told: ["Between 12 and 1 o’clock (Kennedy)", "00:00", "01:00"]}
+      - {t: 1906-04-19T02:00, at: [-122.40757, 37.78793], facing: 350, frontage_m: 430, depth_m: 320, state: engaged, note: "The St. Francis Hotel is on fire.", told: ["at two o’clock A.M. (Kennedy)", "02:00"]}
+      - {t: 1906-04-19T10:00, at: [-122.40766, 37.78839], facing: 350, frontage_m: 430, depth_m: 420, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.40766, 37.78839], facing: 350, frontage_m: 430, depth_m: 420, state: gone}
+  - id: fire-tenderloin
+    side: fire
+    name: Fire west of the shops
+    type: fire
+    named: false
+    track:
+      - {t: 1906-04-19T02:30, at: [-122.40970, 37.78622], facing: 350, frontage_m: 50, depth_m: 50, state: engaged}
+      - {t: 1906-04-19T11:30, at: [-122.41235, 37.78684], facing: 350, frontage_m: 440, depth_m: 420, state: engaged, told: ["At 11:30 o’clock (Kennedy)", "11:30"]}
+      - {t: 1906-04-19T16:30, at: [-122.41464, 37.78560], facing: 350, frontage_m: 870, depth_m: 640, state: engaged, told: ["At 4:30 P.M. (Kennedy)", "16:30"]}
+      - {t: 1906-04-19T18:00, at: [-122.41540, 37.78550], facing: 350, frontage_m: 1010, depth_m: 640, state: engaged}
+      - {t: 1906-04-20T03:00, at: [-122.41540, 37.78550], facing: 350, frontage_m: 1010, depth_m: 640, state: destroyed, note: "The wide avenue has held it.", told: ["about 3 A.M. (Kennedy)", "03:00"]}
+      - {t: 1906-04-21T09:30, at: [-122.41540, 37.78550], facing: 350, frontage_m: 1010, depth_m: 640, state: gone}
+  - id: fire-chinatown
+    side: fire
+    name: Fire in Chinatown
+    type: fire
+    track:
+      - {t: 1906-04-18T20:05, at: [-122.40479, 37.79446], facing: 350, frontage_m: 30, depth_m: 30, state: engaged, note: "Burning bedding from a house blown up with powder flies over Kearny Street.", told: ["About this time, 8 P. M. (Kennedy)", "20:00", "20:15"]}
+      - {t: 1906-04-19T00:00, at: [-122.40555, 37.79434], facing: 350, frontage_m: 130, depth_m: 400, state: engaged, note: "It has reached Dupont Street, the main street of Chinatown.", told: ["at midnight (Kennedy)", "00:00"]}
+      - {t: 1906-04-19T04:00, at: [-122.40616, 37.79332], facing: 350, frontage_m: 270, depth_m: 410, state: engaged, note: "It is close below Powell Street.", told: ["around three or four o’clock (Kennedy)", "03:00", "04:00"]}
+      - {t: 1906-04-19T05:30, at: [-122.40698, 37.79322], facing: 350, frontage_m: 420, depth_m: 410, state: engaged, note: "At dawn it takes the Mission Home.", told: ["By dawn (Donaldina Cameron)", "05:00", "05:45"]}
+      - {t: 1906-04-19T08:00, at: [-122.40707, 37.79366], facing: 350, frontage_m: 420, depth_m: 510, state: engaged}
+      - {t: 1906-04-19T12:00, at: [-122.40707, 37.79366], facing: 350, frontage_m: 420, depth_m: 510, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.40707, 37.79366], facing: 350, frontage_m: 420, depth_m: 510, state: gone}
+  - id: fire-nob
+    side: fire
+    name: Fire on Nob Hill
+    type: fire
+    track:
+      - {t: 1906-04-19T04:00, at: [-122.40923, 37.79204], facing: 350, frontage_m: 50, depth_m: 50, state: engaged, note: "The mansion of the railway owner Leland Stanford catches fire.", told: ["About 4 a.m. (Freeman)", "04:00"]}
+      - {t: 1906-04-19T08:00, at: [-122.41080, 37.79180], facing: 350, frontage_m: 290, depth_m: 420, state: engaged, note: "It gets into the new Fairmont Hotel from the west.", told: ["about eight o’clock (Kennedy)", "08:00"]}
+      - {t: 1906-04-19T11:30, at: [-122.41172, 37.79215], facing: 350, frontage_m: 440, depth_m: 520, state: engaged, note: "It reaches Jones Street.", told: ["At 11:30 o’clock (Kennedy)", "11:30"]}
+      - {t: 1906-04-19T20:00, at: [-122.41172, 37.79215], facing: 350, frontage_m: 440, depth_m: 520, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.41172, 37.79215], facing: 350, frontage_m: 440, depth_m: 520, state: gone}
+  - id: fire-polk
+    side: fire
+    name: Fire before Van Ness Avenue
+    type: fire
+    track:
+      - {t: 1906-04-19T11:45, at: [-122.41412, 37.79142], facing: 350, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1906-04-19T13:30, at: [-122.41566, 37.79071], facing: 350, frontage_m: 290, depth_m: 520, state: engaged, note: "It reaches Hyde and Clay Streets.", told: ["At 1:30 P.M (Kennedy)", "13:30"]}
+      - {t: 1906-04-19T16:30, at: [-122.41740, 37.79094], facing: 350, frontage_m: 580, depth_m: 620, state: engaged, note: "It is at Polk Street. Soldiers have set the houses along Van Ness Avenue on fire to meet it.", told: ["At 4:30 P.M. (Kennedy)", "16:30"]}
+      - {t: 1906-04-19T18:00, at: [-122.41826, 37.79082], facing: 350, frontage_m: 730, depth_m: 630, state: engaged, told: ["As early as 6 P.M. (Kennedy)", "18:00"]}
+      - {t: 1906-04-20T03:00, at: [-122.41826, 37.79082], facing: 350, frontage_m: 730, depth_m: 630, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.41826, 37.79082], facing: 350, frontage_m: 730, depth_m: 630, state: gone}
+  - id: fire-franklin
+    side: fire
+    name: Fire west of Van Ness Avenue
+    type: fire
+    track:
+      - {t: 1906-04-19T18:00, at: [-122.42244, 37.79131], facing: 350, frontage_m: 30, depth_m: 30, state: engaged, note: "It has crossed. A stable of the sugar maker Spreckels is burning.", told: ["As early as 6 P.M. (Kennedy)", "18:00"]}
+      - {t: 1906-04-20T00:00, at: [-122.42293, 37.78934], facing: 350, frontage_m: 150, depth_m: 420, state: engaged}
+      - {t: 1906-04-20T03:00, at: [-122.42293, 37.78934], facing: 350, frontage_m: 150, depth_m: 420, state: destroyed, note: "Water brought by hoses from Laguna Street stops it. The western quarters are saved.", told: ["about 3 A.M. (Kennedy)", "03:00"]}
+      - {t: 1906-04-21T09:30, at: [-122.42293, 37.78934], facing: 350, frontage_m: 150, depth_m: 420, state: gone}
+  - id: fire-hayes
+    side: fire
+    name: The ham and eggs fire
+    type: fire
+    track:
+      - {t: 1906-04-18T09:00, at: [-122.42300, 37.77689], facing: 350, frontage_m: 15, depth_m: 15, state: engaged, note: "A woman lights her stove for breakfast. The earthquake has cracked her chimney.", told: ["about 9 o’clock (Kennedy)", "09:00"]}
+      - {t: 1906-04-18T13:00, at: [-122.42130, 37.77662], facing: 350, frontage_m: 280, depth_m: 320, state: engaged, note: "The church and college of St. Ignatius are burning.", told: ["At about 1 P.M. (Kennedy)", "13:00"]}
+      - {t: 1906-04-18T20:00, at: [-122.42158, 37.77802], facing: 350, frontage_m: 280, depth_m: 630, state: engaged}
+      - {t: 1906-04-19T00:30, at: [-122.42206, 37.77797], facing: 350, frontage_m: 360, depth_m: 630, state: engaged, note: "It reaches Octavia Street.", told: ["at 12:30 o’clock A.M. (Kennedy)", "00:30"]}
+      - {t: 1906-04-19T05:00, at: [-122.42206, 37.77797], facing: 350, frontage_m: 360, depth_m: 630, state: destroyed, note: "Firemen stop it along Octavia Street.", told: ["at five o’clock in the morning (Kennedy)", "05:00"]}
+      - {t: 1906-04-21T09:30, at: [-122.42206, 37.77797], facing: 350, frontage_m: 360, depth_m: 630, state: gone}
+  - id: fire-cityhall
+    side: fire
+    name: Fire by the city hall
+    type: fire
+    track:
+      - {t: 1906-04-18T13:00, at: [-122.41662, 37.77869], facing: 350, frontage_m: 50, depth_m: 50, state: engaged, note: "Embers light the roof of the Mechanics’ Pavilion.", told: ["At about 1 P.M. (Kennedy)", "13:00"]}
+      - {t: 1906-04-18T20:00, at: [-122.41767, 37.77948], facing: 350, frontage_m: 450, depth_m: 210, state: engaged, note: "The Larkin Street wing of the city hall is burning.", told: ["at 8 P.M. (Kennedy)", "20:00"]}
+      - {t: 1906-04-19T02:00, at: [-122.41721, 37.78144], facing: 350, frontage_m: 590, depth_m: 220, state: engaged}
+      - {t: 1906-04-19T08:00, at: [-122.41727, 37.78086], facing: 350, frontage_m: 530, depth_m: 550, state: engaged}
+      - {t: 1906-04-19T18:00, at: [-122.41727, 37.78086], facing: 350, frontage_m: 530, depth_m: 550, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.41727, 37.78086], facing: 350, frontage_m: 530, depth_m: 550, state: gone}
+  - id: fire-market
+    side: fire
+    name: Fire south of upper Market Street
+    type: fire
+    named: false
+    track:
+      - {t: 1906-04-18T20:00, at: [-122.41636, 37.77755], facing: 45, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1906-04-19T00:00, at: [-122.41438, 37.77405], facing: 45, frontage_m: 770, depth_m: 300, state: engaged, note: "The fire is in the Mission now. It runs from Tenth and Bryant Streets to Twelfth and Market.", told: ["at midnight (Kennedy)", "00:00"]}
+      - {t: 1906-04-19T06:00, at: [-122.41283, 37.77403], facing: 45, frontage_m: 960, depth_m: 490, state: engaged}
+      - {t: 1906-04-19T11:00, at: [-122.41283, 37.77403], facing: 45, frontage_m: 960, depth_m: 490, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.41283, 37.77403], facing: 45, frontage_m: 960, depth_m: 490, state: gone}
+  - id: fire-valencia
+    side: fire
+    name: Fire at the head of Valencia Street
+    type: fire
+    named: false
+    track:
+      - {t: 1906-04-19T01:00, at: [-122.42024, 37.77434], facing: 45, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1906-04-19T08:00, at: [-122.41933, 37.77165], facing: 45, frontage_m: 560, depth_m: 270, state: engaged}
+      - {t: 1906-04-19T14:00, at: [-122.41933, 37.77165], facing: 45, frontage_m: 560, depth_m: 270, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.41933, 37.77165], facing: 45, frontage_m: 560, depth_m: 270, state: gone}
+  - id: fire-mission
+    side: fire
+    name: Fire in the Mission
+    type: fire
+    track:
+      - {t: 1906-04-19T04:00, at: [-122.42001, 37.76829], facing: 356, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1906-04-19T11:00, at: [-122.41885, 37.76754], facing: 356, frontage_m: 580, depth_m: 180, state: engaged, note: "It crosses Fifteenth Street.", told: ["about 11 o’clock A.M. (Kennedy)", "11:00"]}
+      - {t: 1906-04-19T19:00, at: [-122.42087, 37.76579], facing: 356, frontage_m: 580, depth_m: 540, state: engaged, note: "It is between Sixteenth and Seventeenth Streets. A field of water from the broken main keeps it west of Howard Street.", told: ["At seven o’clock P.M. (Kennedy)", "19:00"]}
+      - {t: 1906-04-20T00:00, at: [-122.42207, 37.76572], facing: 356, frontage_m: 790, depth_m: 540, state: engaged}
+      - {t: 1906-04-20T05:00, at: [-122.42207, 37.76572], facing: 356, frontage_m: 790, depth_m: 540, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.42207, 37.76572], facing: 356, frontage_m: 790, depth_m: 540, state: gone}
+  - id: fire-twentieth
+    side: fire
+    name: Fire before Twentieth Street
+    type: fire
+    track:
+      - {t: 1906-04-19T22:15, at: [-122.42160, 37.76170], facing: 356, frontage_m: 80, depth_m: 80, state: engaged, note: "It crosses Eighteenth Street.", told: ["At about 10 or 10:30 o’clock (Kennedy)", "22:00", "22:30"]}
+      - {t: 1906-04-20T02:00, at: [-122.42218, 37.76167], facing: 356, frontage_m: 680, depth_m: 360, state: engaged}
+      - {t: 1906-04-20T05:00, at: [-122.42218, 37.76086], facing: 356, frontage_m: 690, depth_m: 530, state: engaged, note: "The fire is checked.", told: ["At five o’clock on the morning (Kennedy)", "05:00"]}
+      - {t: 1906-04-20T07:00, at: [-122.42218, 37.76086], facing: 356, frontage_m: 690, depth_m: 530, state: destroyed, note: "The last flames at Twentieth and Valencia Streets are out.", told: ["at seven o’clock April 20th (Kennedy)", "07:00"]}
+      - {t: 1906-04-21T09:30, at: [-122.42218, 37.76086], facing: 356, frontage_m: 690, depth_m: 530, state: gone}
+  - id: fire-northbeach
+    side: fire
+    name: Fire in North Beach
+    type: fire
+    track:
+      - {t: 1906-04-19T10:00, at: [-122.41009, 37.79650], facing: 350, frontage_m: 60, depth_m: 60, state: engaged, note: "It turns east again, along Pacific Street and Broadway."}
+      - {t: 1906-04-19T19:00, at: [-122.40781, 37.79729], facing: 350, frontage_m: 720, depth_m: 120, state: engaged, note: "Sailors stop it at Montgomery and Jackson Streets with one hose from the bay.", told: ["about 7 p.m. (Freeman)", "19:00"]}
+      - {t: 1906-04-20T05:00, at: [-122.40808, 37.79867], facing: 350, frontage_m: 710, depth_m: 430, state: engaged, note: "It is at the foot of Telegraph Hill, in the quarter of the Italians."}
+      - {t: 1906-04-20T15:00, at: [-122.40994, 37.79986], facing: 350, frontage_m: 430, depth_m: 530, state: engaged, note: "The fire from Van Ness Avenue meets this one.", told: ["about 3 P.M. (Kennedy)", "15:00"]}
+      - {t: 1906-04-21T04:00, at: [-122.40994, 37.79986], facing: 350, frontage_m: 430, depth_m: 530, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.40994, 37.79986], facing: 350, frontage_m: 430, depth_m: 530, state: gone}
+  - id: fire-broadway
+    side: fire
+    name: Fire south of Russian Hill
+    type: fire
+    named: false
+    track:
+      - {t: 1906-04-19T12:00, at: [-122.41502, 37.79588], facing: 350, frontage_m: 60, depth_m: 60, state: engaged, told: ["by noon (Kennedy)", "12:00"]}
+      - {t: 1906-04-19T18:00, at: [-122.41484, 37.79500], facing: 350, frontage_m: 580, depth_m: 210, state: engaged, told: ["at this time 6 P.M. (Kennedy)", "18:00"]}
+      - {t: 1906-04-19T23:00, at: [-122.41734, 37.79514], facing: 350, frontage_m: 1010, depth_m: 310, state: engaged}
+      - {t: 1906-04-20T06:00, at: [-122.41734, 37.79514], facing: 350, frontage_m: 1010, depth_m: 310, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.41734, 37.79514], facing: 350, frontage_m: 1010, depth_m: 310, state: gone}
+  - id: fire-viavi
+    side: fire
+    name: Fire from the Viavi building
+    type: fire
+    track:
+      - {t: 1906-04-20T09:00, at: [-122.42391, 37.79761], facing: 350, frontage_m: 25, depth_m: 25, state: engaged, note: "The dynamite throws burning wood to the north. The hour is an estimate."}
+      - {t: 1906-04-20T11:30, at: [-122.42222, 37.79783], facing: 350, frontage_m: 300, depth_m: 210, state: engaged}
+      - {t: 1906-04-20T16:00, at: [-122.42140, 37.79794], facing: 350, frontage_m: 450, depth_m: 210, state: engaged}
+      - {t: 1906-04-20T22:00, at: [-122.42140, 37.79794], facing: 350, frontage_m: 450, depth_m: 210, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.42140, 37.79794], facing: 350, frontage_m: 450, depth_m: 210, state: gone}
+  - id: fire-lombard
+    side: fire
+    name: Fire over Russian Hill
+    type: fire
+    named: false
+    track:
+      - {t: 1906-04-20T11:30, at: [-122.41907, 37.79921], facing: 350, frontage_m: 50, depth_m: 50, state: engaged}
+      - {t: 1906-04-20T15:00, at: [-122.41587, 37.80009], facing: 350, frontage_m: 580, depth_m: 320, state: engaged}
+      - {t: 1906-04-20T20:00, at: [-122.41606, 37.80102], facing: 350, frontage_m: 580, depth_m: 320, state: engaged}
+      - {t: 1906-04-21T04:00, at: [-122.41606, 37.80102], facing: 350, frontage_m: 580, depth_m: 320, state: destroyed}
+      - {t: 1906-04-21T09:30, at: [-122.41606, 37.80102], facing: 350, frontage_m: 580, depth_m: 320, state: gone}
+  - id: fire-seawall
+    side: fire
+    name: Fire at the north shore
+    type: fire
+    track:
+      - {t: 1906-04-20T18:00, at: [-122.41304, 37.80284], facing: 350, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1906-04-21T00:00, at: [-122.41112, 37.80547], facing: 350, frontage_m: 720, depth_m: 530, state: engaged, note: "It burns to the sea wall."}
+      - {t: 1906-04-21T06:00, at: [-122.41112, 37.80547], facing: 350, frontage_m: 720, depth_m: 530, state: destroyed, note: "The fire is out."}
+      - {t: 1906-04-21T09:30, at: [-122.41112, 37.80547], facing: 350, frontage_m: 720, depth_m: 530, state: gone}
+  - id: fire-lippman
+    side: fire
+    name: Fire on 22nd Street
+    type: fire
+    track:
+      - {t: 1906-04-18T05:30, at: [-122.41877, 37.75544], facing: 356, frontage_m: 40, depth_m: 40, state: engaged, note: "A dry goods store burns. Six engines find water two streets away."}
+      - {t: 1906-04-18T09:30, at: [-122.41877, 37.75544], facing: 356, frontage_m: 40, depth_m: 40, state: gone, note: "After four or five hours it is out. The houses south of it are saved."}
+  - id: opera
+    side: people
+    name: Opera-goers
+    type: crowd
+    track:
+      - {t: 1906-04-17T23:00, at: [-122.40230, 37.78605], frontage_m: 14, depth_m: 40, note: "They come out of “Carmen”, sung by Enrico Caruso and Olive Fremstad. The hour is an estimate."}
+      - {t: 1906-04-17T23:50, at: [-122.40230, 37.78605], frontage_m: 14, depth_m: 40}
+      - {t: 1906-04-18T00:10, at: [-122.40344, 37.78768], frontage_m: 12, depth_m: 20, state: gone}
+  - id: valencia
+    side: people
+    name: Rescuers on Valencia Street
+    type: crowd
+    track:
+      - {t: 1906-04-18T05:20, at: [-122.42150, 37.76090], frontage_m: 14, depth_m: 45, note: "Neighbours climb onto what is left of the hotel. People from the top floor step out into the street."}
+      - {t: 1906-04-18T11:00, at: [-122.42150, 37.76090], frontage_m: 14, depth_m: 45, note: "The men of Engine 7 have come back to help. They take out eight bodies. The hour is an estimate."}
+      - {t: 1906-04-19T18:00, at: [-122.42150, 37.76090], frontage_m: 14, depth_m: 30, state: gone, note: "The fire is close. Nobody can search here any more."}
+  - id: union-square
+    side: people
+    name: People in Union Square
+    type: crowd
+    track:
+      - {t: 1906-04-18T06:00, at: [-122.40750, 37.78790], frontage_m: 60, depth_m: 40}
+      - {t: 1906-04-18T20:00, at: [-122.40750, 37.78790], frontage_m: 100, depth_m: 65, note: "Thousands have lain down on the grass. Soldiers have put up tents, and there is supper.", told: ["At eight o’clock Wednesday evening (Jack London)", "20:00"]}
+      - {t: 1906-04-19T00:30, at: [-122.40750, 37.78790], frontage_m: 80, depth_m: 60, state: moving, note: "The fire is coming. They leave, and their trunks stay behind."}
+      - {t: 1906-04-19T01:20, at: [-122.42167, 37.78757], frontage_m: 25, depth_m: 60, state: gone}
+  - id: ferry-crowd
+    side: people
+    name: People waiting for the ferry
+    type: crowd
+    track:
+      - {t: 1906-04-18T06:20, at: [-122.39420, 37.79490], frontage_m: 25, depth_m: 40}
+      - {t: 1906-04-18T07:00, at: [-122.39420, 37.79490], frontage_m: 60, depth_m: 45, note: "The crowds are coming in. They drop their bundles on the pavement until the pile looks like a haystack.", told: ["By 7:00 a.m. (Thomas Chase)", "07:00"]}
+      - {t: 1906-04-18T18:00, at: [-122.39420, 37.79490], frontage_m: 90, depth_m: 45}
+      - {t: 1906-04-21T09:00, at: [-122.39420, 37.79490], frontage_m: 90, depth_m: 45, note: "The way down Market Street is open again, through the ruins."}
+      - {t: 1906-04-22T18:00, at: [-122.39420, 37.79490], frontage_m: 50, depth_m: 30, state: gone, note: "The Southern Pacific railway says that it has carried 225,000 people out of the city free of charge."}
+  - id: park
+    side: people
+    name: People in Golden Gate Park
+    type: crowd
+    track:
+      - {t: 1906-04-18T14:00, at: [-122.45700, 37.77180], frontage_m: 90, depth_m: 60, note: "Families stream in with what they could carry. The hour is an estimate."}
+      - {t: 1906-04-18T21:00, at: [-122.45700, 37.77180], frontage_m: 160, depth_m: 110, note: "Arnold Genthe is one of thousands who sleep here. He finds the mood more like camping out than flight."}
+      - {t: 1906-04-23T08:00, at: [-122.45700, 37.77180], frontage_m: 180, depth_m: 120, note: "It begins to rain. The police open empty buildings and put families into them."}
+      - {t: 1906-05-19T12:00, at: [-122.45700, 37.77180], frontage_m: 160, depth_m: 100, note: "The army runs the park’s camps now, with tents in rows."}
+      - {t: 1906-08-25T12:00, at: [-122.45700, 37.77180], frontage_m: 160, depth_m: 100, note: "The camp by the children’s playground holds 3,000 people, as many as it ever will."}
+      - {t: 1906-11-19T12:00, at: [-122.45700, 37.77180], frontage_m: 60, depth_m: 40, state: gone, note: "The camp by the playground closes. Wooden cottages are ready elsewhere."}
+  - id: rincon
+    side: people
+    name: Families from Rincon Hill
+    type: crowd
+    track:
+      - {t: 1906-04-18T14:40, at: [-122.39518, 37.78431], frontage_m: 12, depth_m: 40}
+      - {t: 1906-04-18T15:20, at: [-122.39518, 37.78431], frontage_m: 12, depth_m: 40, state: moving, note: "They run from the fire towards the bay. The old and the sick cannot run, and Freeman has too few men to fetch them all."}
+      - {t: 1906-04-18T16:00, at: [-122.39054, 37.78062], frontage_m: 14, depth_m: 40}
+      - {t: 1906-04-18T22:00, at: [-122.39054, 37.78062], frontage_m: 14, depth_m: 40, note: "They beg for water. Sailors fill a cask for them."}
+      - {t: 1906-04-19T06:00, at: [-122.39054, 37.78062], frontage_m: 14, depth_m: 40, state: gone}
+  - id: portsmouth
+    side: chinese
+    name: People from Portsmouth Square
+    type: crowd
+    track:
+      - {t: 1906-04-18T05:30, at: [-122.40525, 37.79475], frontage_m: 40, depth_m: 35, note: "People from the streets around wait in the open, away from the walls. Who they are and which way they go is an estimate."}
+      - {t: 1906-04-18T16:30, at: [-122.40525, 37.79475], frontage_m: 40, depth_m: 35, state: moving, note: "The fire is two streets away. They go north. The hour is an estimate."}
+      - {t: 1906-04-18T17:30, at: [-122.41178, 37.80489], frontage_m: 14, depth_m: 60}
+      - {t: 1906-04-19T18:00, at: [-122.41178, 37.80489], frontage_m: 14, depth_m: 60, state: moving}
+      - {t: 1906-04-19T19:10, at: [-122.42560, 37.80500], frontage_m: 40, depth_m: 40}
+      - {t: 1906-04-21T12:00, at: [-122.42560, 37.80500], frontage_m: 40, depth_m: 40, state: gone, note: "Most cross the bay to Oakland."}
+  - id: camp
+    side: chinese
+    name: The camp of Chinatown
+    type: crowd
+    track:
+      - {t: 1906-04-25T08:00, at: [-122.42560, 37.80500], frontage_m: 40, depth_m: 30, note: "A camp for the Chinese at the foot of Van Ness Avenue. It is meant to be for all of them."}
+      - {t: 1906-04-26T10:00, at: [-122.42560, 37.80500], frontage_m: 40, depth_m: 30, state: moving, note: "Soldiers move them to the golf links of the Presidio. The hour is an estimate."}
+      - {t: 1906-04-26T11:30, at: [-122.45900, 37.78960], frontage_m: 30, depth_m: 25}
+      - {t: 1906-04-27T09:00, at: [-122.45900, 37.78960], frontage_m: 30, depth_m: 25, state: moving, note: "House owners say that the wind would carry the smell of Chinatown into their front doors. The army moves the camp on."}
+      - {t: 1906-04-27T11:00, at: [-122.47350, 37.80300], frontage_m: 30, depth_m: 25, note: "The third camp, above Fort Point. One newspaper counts exactly sixty people in it, and another 500.", told: ["before the noon hour (San Francisco Chronicle)", "09:00", "12:00"]}
+      - {t: 1906-05-09T12:00, at: [-122.47350, 37.80300], frontage_m: 35, depth_m: 30, strength: 186, note: "The army counts 186 people."}
+      - {t: 1906-06-12T12:00, at: [-122.47350, 37.80300], frontage_m: 35, depth_m: 30, state: gone, note: "The camp closes."}
+  - id: girls
+    side: chinese
+    name: Girls of the Mission Home
+    type: crowd
+    strength: 60
+    track:
+      - {t: 1906-04-18T05:12, at: [-122.40790, 37.79330], frontage_m: 14, depth_m: 12, indoors: true, note: "About fifty Chinese and Japanese girls and children. The older ones calm the little ones. Nobody runs."}
+      - {t: 1906-04-18T06:30, at: [-122.40790, 37.79330], frontage_m: 14, depth_m: 12, indoors: true, note: "Breakfast is bread from a bakery, apples and a kettle of tea from their neighbour, Mrs. Ng Poon Chew."}
+      - {t: 1906-04-18T16:00, at: [-122.40790, 37.79330], frontage_m: 5, depth_m: 30, state: moving, note: "They carry bedding and food to a church on Van Ness Avenue. Three of them are babies. The hour is an estimate."}
+      - {t: 1906-04-18T16:40, at: [-122.42244, 37.79131], frontage_m: 14, depth_m: 12}
+      - {t: 1906-04-18T16:50, at: [-122.42275, 37.79110], frontage_m: 14, depth_m: 12, indoors: true}
+      - {t: 1906-04-19T09:00, at: [-122.42244, 37.79131], frontage_m: 5, depth_m: 34, state: moving, note: "Fire comes from three sides. They hang their bundles on broom handles, as sellers of vegetables do. The hour is an estimate."}
+      - {t: 1906-04-19T09:50, at: [-122.41960, 37.77732], frontage_m: 5, depth_m: 34}
+      - {t: 1906-04-19T11:30, at: [-122.39470, 37.79480], frontage_m: 8, depth_m: 22, note: "Hung Mooie, who is five, has carried two dozen eggs."}
+      - {t: 1906-04-19T11:50, at: [-122.39470, 37.79480], frontage_m: 8, depth_m: 22, state: gone, note: "They go on board and sink down on the lower deck among their bundles."}
+    later: "They slept in an empty barn at San Anselmo, more than sixty people with one dipper and a dozen plates. On 21 April one of them, Yuen Kum, married Henry Lai of Cleveland there, on the day that they had set long before."
+  - id: builders
+    side: chinese
+    name: Builders in Chinatown
+    type: crowd
+    track:
+      - {t: 1906-06-10T08:00, at: [-122.40614, 37.79339], frontage_m: 10, depth_m: 25, note: "Twelve Chinese shops are open again among the ruins."}
+      - {t: 1906-10-01T08:00, at: [-122.40614, 37.79339], frontage_m: 10, depth_m: 40, note: "The city has given 43 permits to build in Chinatown."}
+      - {t: 1907-03-19T18:00, at: [-122.40614, 37.79339], frontage_m: 10, depth_m: 40}
+  - id: wharf
+    side: people
+    name: People at Fort Mason
+    type: crowd
+    track:
+      - {t: 1906-04-20T07:00, at: [-122.43060, 37.80640], frontage_m: 40, depth_m: 40}
+      - {t: 1906-04-20T14:00, at: [-122.43060, 37.80640], frontage_m: 70, depth_m: 60, note: "Lieutenant Schoenfeld and 16 sailors put them on any ship that stops, to Oakland or Sausalito. In two days they send off at least 20,000."}
+      - {t: 1906-04-21T18:00, at: [-122.43060, 37.80640], frontage_m: 60, depth_m: 40}
+      - {t: 1906-04-22T08:00, at: [-122.43060, 37.80640], frontage_m: 30, depth_m: 20, state: gone}
+  - id: cottages
+    side: people
+    name: Families in the park’s cottages
+    type: crowd
+    track:
+      - {t: 1906-11-19T10:00, at: [-122.42700, 37.75900], frontage_m: 14, depth_m: 30, note: "The camp of cottages in Mission Park opens. It is Dolores Park today."}
+      - {t: 1907-03-19T18:00, at: [-122.42700, 37.75900], frontage_m: 14, depth_m: 30}
+    later: "1,600 people lived here in April 1907, the most at one time. The camp closed on 22 October 1907."
+  - id: engineers
+    side: state
+    name: Soldiers from Fort Mason
+    type: infantry
+    strength: 150
+    track:
+      - {t: 1906-04-18T06:40, at: [-122.42560, 37.80500], frontage_m: 6, depth_m: 50, state: moving, note: "General Funston’s message has come at half past six."}
+      - {t: 1906-04-18T07:15, at: [-122.40510, 37.79440], frontage_m: 25, depth_m: 8, note: "They report to the mayor at the Hall of Justice. The accounts say about seven, or a quarter to eight."}
+      - {t: 1906-04-18T08:00, at: [-122.40510, 37.79440], frontage_m: 25, depth_m: 8, state: moving, note: "75 men go to the banks, and 75 to Market Street.", told: ["at 8 a.m. (Hansen’s timeline)", "08:00"]}
+      - {t: 1906-04-18T08:20, at: [-122.40344, 37.78768], frontage_m: 20, depth_m: 6}
+      - {t: 1906-04-18T14:00, at: [-122.40344, 37.78768], frontage_m: 20, depth_m: 6, state: gone}
+  - id: blasters
+    side: state
+    name: Men with dynamite
+    type: engineers
+    track:
+      - {t: 1906-04-18T14:00, at: [-122.40315, 37.79460], frontage_m: 12, depth_m: 8, note: "Lieutenant Briggs of the army blows up houses along Montgomery Street. He may only take houses beside those that burn already."}
+      - {t: 1906-04-18T19:30, at: [-122.40315, 37.79460], frontage_m: 12, depth_m: 8, state: moving, note: "The stick dynamite has run out. Wagons bring giant powder, which burns as it explodes."}
+      - {t: 1906-04-18T19:45, at: [-122.40479, 37.79446], frontage_m: 12, depth_m: 8}
+      - {t: 1906-04-18T20:30, at: [-122.40479, 37.79446], frontage_m: 12, depth_m: 8, state: gone}
+  - id: van-ness
+    side: state
+    name: Soldiers on Van Ness Avenue
+    type: infantry
+    track:
+      - {t: 1906-04-19T14:00, at: [-122.42215, 37.79000], frontage_m: 10, depth_m: 40}
+      - {t: 1906-04-19T15:00, at: [-122.42215, 37.79000], frontage_m: 10, depth_m: 60, state: engaged, note: "They blow up and set on fire the houses on the east side, from Washington Street to Sutter Street.", told: ["At three o’clock (Kennedy)", "15:00"]}
+      - {t: 1906-04-19T17:50, at: [-122.42215, 37.79000], frontage_m: 10, depth_m: 60}
+      - {t: 1906-04-19T18:10, at: [-122.42380, 37.78960], frontage_m: 10, depth_m: 40}
+      - {t: 1906-04-20T03:00, at: [-122.42380, 37.78960], frontage_m: 10, depth_m: 40, state: gone}
+  - id: mission-men
+    side: crews
+    name: Firemen and volunteers
+    type: crowd
+    track:
+      - {t: 1906-04-19T22:20, at: [-122.42128, 37.75850], frontage_m: 12, depth_m: 40, note: "The fire is at Eighteenth Street. The horses are too tired to pull the engines uphill."}
+      - {t: 1906-04-19T22:35, at: [-122.42128, 37.75850], frontage_m: 8, depth_m: 40, state: moving, note: "Volunteers take the ropes and drag the engines up the hill themselves."}
+      - {t: 1906-04-19T23:00, at: [-122.42790, 37.75810], frontage_m: 12, depth_m: 16, note: "There is water in the hydrant.", told: ["At eleven o’clock (Kennedy)", "23:00"]}
+      - {t: 1906-04-19T23:30, at: [-122.42790, 37.75810], frontage_m: 12, depth_m: 16, state: moving}
+      - {t: 1906-04-19T23:50, at: [-122.42500, 37.75828], frontage_m: 10, depth_m: 70, state: engaged, note: "Hoses run down Twentieth Street. People without hoses beat out sparks with brooms and wet sacks."}
+      - {t: 1906-04-20T05:30, at: [-122.42500, 37.75828], frontage_m: 10, depth_m: 70}
+      - {t: 1906-04-20T05:45, at: [-122.42250, 37.75843], frontage_m: 10, depth_m: 90}
+      - {t: 1906-04-20T09:00, at: [-122.42250, 37.75843], frontage_m: 10, depth_m: 40, state: gone}
+  - id: ferry
+    side: navy
+    name: The ferry
+    type: ship
+    track:
+      - {t: 1906-04-18T06:00, at: [-122.39080, 37.79640], note: "The ferry boats backed away from the shaking quay. They come in again."}
+      - {t: 1906-04-18T06:20, at: [-122.39080, 37.79640], state: moving, note: "The first boat leaves, only twenty minutes late.", told: ["around 6:20 (Thomas Chase)", "06:20"]}
+      - {t: 1906-04-18T06:45, at: [-122.33000, 37.80600]}
+      - {t: 1906-04-18T07:00, at: [-122.33000, 37.80600], state: moving}
+      - {t: 1906-04-18T07:25, at: [-122.39080, 37.79640]}
+      - {t: 1906-04-18T07:40, at: [-122.39080, 37.79640], state: moving}
+      - {t: 1906-04-18T08:05, at: [-122.33000, 37.80600]}
+      - {t: 1906-04-18T11:30, at: [-122.33000, 37.80600], state: moving, note: "The boats go to and fro as on any day. The fare is free."}
+      - {t: 1906-04-18T11:55, at: [-122.39080, 37.79640]}
+      - {t: 1906-04-18T12:20, at: [-122.39080, 37.79640], state: moving}
+      - {t: 1906-04-18T12:45, at: [-122.33000, 37.80600]}
+      - {t: 1906-04-19T11:00, at: [-122.33000, 37.80600], state: moving}
+      - {t: 1906-04-19T11:25, at: [-122.39080, 37.79640]}
+      - {t: 1906-04-19T12:00, at: [-122.39080, 37.79640], state: moving, note: "This one goes to Sausalito. The girls of the Mission Home are on board."}
+      - {t: 1906-04-19T12:12, at: [-122.40300, 37.81500]}
+      - {t: 1906-04-19T12:35, at: [-122.47700, 37.85700]}
+      - {t: 1906-04-19T13:00, at: [-122.47700, 37.85700], state: gone}
+  - id: preble
+    side: navy
+    name: The destroyer Preble
+    type: ship
+    commander: freeman
+    track:
+      - {t: 1906-04-18T10:05, at: [-122.41500, 37.86000], state: moving, note: "She left the navy yard at Mare Island about nine o’clock, with surgeons and nurses."}
+      - {t: 1906-04-18T10:20, at: [-122.39500, 37.81500]}
+      - {t: 1906-04-18T10:30, at: [-122.38750, 37.79430], told: ["at about 10:30 a.m. (Freeman)", "10:30"]}
+      - {t: 1906-04-18T17:00, at: [-122.38750, 37.79430], state: gone}
+  - id: tugs
+    side: navy
+    name: Fire tugs Active and Leslie
+    type: ship
+    track:
+      - {t: 1906-04-18T10:50, at: [-122.38800, 37.79220], note: "They tie up at the foot of Howard Street and pump."}
+      - {t: 1906-04-18T16:50, at: [-122.38800, 37.79220], state: moving}
+      - {t: 1906-04-18T17:10, at: [-122.38450, 37.78620], note: "They save the docks of the Pacific Mail, from which the steamers to China and Japan leave."}
+      - {t: 1906-04-18T22:30, at: [-122.38450, 37.78620], state: moving}
+      - {t: 1906-04-18T23:00, at: [-122.38700, 37.77650], note: "The Leslie goes up Mission Creek and saves the freight sheds of the railway."}
+      - {t: 1906-04-19T03:00, at: [-122.38700, 37.77650], state: moving}
+      - {t: 1906-04-19T03:30, at: [-122.38450, 37.78620]}
+      - {t: 1906-04-19T14:30, at: [-122.38450, 37.78620], state: moving}
+      - {t: 1906-04-19T15:10, at: [-122.39950, 37.80500], note: "The Leslie pumps for the hose over Telegraph Hill."}
+      - {t: 1906-04-21T06:00, at: [-122.39950, 37.80500]}
+      - {t: 1906-04-21T09:00, at: [-122.39950, 37.80500], state: gone}
+  - id: sailors
+    side: navy
+    name: Sailors
+    type: infantry
+    commander: freeman
+    track:
+      - {t: 1906-04-18T10:50, at: [-122.39165, 37.79200], frontage_m: 12, depth_m: 20, state: engaged, note: "With the firemen they keep the fire from crossing Howard Street. A power station and a home for sailors are saved."}
+      - {t: 1906-04-18T16:50, at: [-122.39165, 37.79200], frontage_m: 12, depth_m: 20, state: gone}
+      - {t: 1906-04-18T23:00, at: [-122.39496, 37.77715], frontage_m: 12, depth_m: 20, state: engaged}
+      - {t: 1906-04-19T02:30, at: [-122.39496, 37.77715], frontage_m: 12, depth_m: 20, state: gone}
+      - {t: 1906-04-19T15:30, at: [-122.40223, 37.80406], frontage_m: 10, depth_m: 20, state: moving, note: "They lay a hose from the bay over Telegraph Hill, eleven blocks long."}
+      - {t: 1906-04-19T17:00, at: [-122.40388, 37.79823], frontage_m: 10, depth_m: 20}
+      - {t: 1906-04-19T18:35, at: [-122.40388, 37.79823], frontage_m: 10, depth_m: 20}
+      - {t: 1906-04-19T18:45, at: [-122.40351, 37.79643], frontage_m: 10, depth_m: 20, state: engaged}
+      - {t: 1906-04-19T19:00, at: [-122.40351, 37.79643], frontage_m: 10, depth_m: 20, state: engaged, note: "Water comes. From the roofs of houses of four floors they keep it on the fire, and two blocks are saved.", told: ["about 7 p.m. (Freeman)", "19:00"]}
+      - {t: 1906-04-19T22:00, at: [-122.40351, 37.79643], frontage_m: 10, depth_m: 20, state: moving, told: ["About 10 p.m. (Freeman)", "22:00"]}
+      - {t: 1906-04-19T22:15, at: [-122.40663, 37.79788], frontage_m: 10, depth_m: 20, state: engaged, note: "They try to hold the fire on Broadway, and cannot. The hose is worn out and leaks."}
+      - {t: 1906-04-20T04:00, at: [-122.40663, 37.79788], frontage_m: 10, depth_m: 20, state: moving, note: "They fall back towards the water. The hour is an estimate."}
+      - {t: 1906-04-20T04:30, at: [-122.40223, 37.80406], frontage_m: 12, depth_m: 20}
+      - {t: 1906-04-20T17:50, at: [-122.40223, 37.80406], frontage_m: 12, depth_m: 20}
+      - {t: 1906-04-20T18:00, at: [-122.40336, 37.80403], frontage_m: 12, depth_m: 20, state: engaged, note: "The wind has risen to a gale. They stand at the dock at the end of Lombard Street."}
+      - {t: 1906-04-21T02:15, at: [-122.40336, 37.80403], frontage_m: 12, depth_m: 20, note: "Fresh men from the cruiser Chicago take over.", told: ["about 2 to 2:30 a.m. (Freeman)", "02:00", "02:30"]}
+      - {t: 1906-04-21T06:00, at: [-122.40336, 37.80403], frontage_m: 12, depth_m: 20}
+      - {t: 1906-04-21T09:00, at: [-122.40336, 37.80403], frontage_m: 12, depth_m: 20, state: gone}
+  - id: steamer
+    side: navy
+    name: Steamer with refugees
+    type: ship
+    track:
+      - {t: 1906-04-20T13:30, at: [-122.43100, 37.80930]}
+      - {t: 1906-04-20T14:10, at: [-122.43100, 37.80930], state: moving}
+      - {t: 1906-04-20T14:40, at: [-122.47700, 37.85700]}
+      - {t: 1906-04-20T15:00, at: [-122.47700, 37.85700], state: moving}
+      - {t: 1906-04-20T15:30, at: [-122.43100, 37.80930]}
+      - {t: 1906-04-20T16:10, at: [-122.43100, 37.80930], state: moving}
+      - {t: 1906-04-20T16:50, at: [-122.33000, 37.80600]}
+      - {t: 1906-04-20T17:20, at: [-122.33000, 37.80600], state: gone}
+
+
+people:
+  - id: sullivan
+    name: Dennis Sullivan
+    role: Chief of the fire department
+    side: crews
+    mounted: true
+    track:
+      - {t: 1906-04-18T05:12, at: [-122.40480, 37.79085], indoors: true}
+      - {t: 1906-04-18T05:30, at: [-122.40480, 37.79077]}
+      - {t: 1906-04-18T05:34, at: [-122.40480, 37.79077]}
+      - {t: 1906-04-18T05:55, at: [-122.42001, 37.76829]}
+      - {t: 1906-04-18T06:00, at: [-122.41985, 37.76845], indoors: true}
+      - {t: 1906-04-18T13:00, at: [-122.41985, 37.76845], indoors: true}
+      - {t: 1906-04-18T13:05, at: [-122.42001, 37.76829]}
+      - {t: 1906-04-18T14:00, at: [-122.45020, 37.79965], indoors: true}
+      - {t: 1906-04-22T01:00, at: [-122.45020, 37.79965], indoors: true}
+    events:
+      - {t: 1906-04-18T05:13, kind: wounded, text: "Chimneys and a dome of the hotel next door fall 60 feet through the roof and the floors. He falls to the cellar. His skull and ribs are broken."}
+      - {t: 1906-04-18T05:32, kind: action, text: "He walks out of the rubble himself. A man of his crew drives him to a hospital."}
+      - {t: 1906-04-18T13:05, kind: action, text: "He is moved to the army’s hospital in the Presidio. The hour is an estimate."}
+      - {t: 1906-04-22T01:00, kind: killed, text: "He dies in the Presidio.", told: ["at 1 a.m. (Hansen’s timeline)", "01:00"]}
+  - id: schmitz
+    name: Eugene Schmitz
+    role: Mayor
+    side: state
+    track:
+      - {t: 1906-04-18T07:00, at: [-122.40470, 37.79520], indoors: true}
+      - {t: 1906-04-18T16:00, at: [-122.40470, 37.79520], indoors: true}
+      - {t: 1906-04-18T16:05, at: [-122.40510, 37.79490]}
+      - {t: 1906-04-18T18:00, at: [-122.40510, 37.79490]}
+      - {t: 1906-04-18T18:20, at: [-122.41030, 37.79240], indoors: true}
+      - {t: 1906-04-19T03:55, at: [-122.41030, 37.79240], indoors: true}
+      - {t: 1906-04-19T04:05, at: [-122.41060, 37.79190]}
+      - {t: 1906-04-19T05:00, at: [-122.41060, 37.79190]}
+      - {t: 1906-04-19T05:25, at: [-122.42140, 37.79320], indoors: true}
+      - {t: 1906-04-19T11:30, at: [-122.42140, 37.79320], indoors: true}
+      - {t: 1906-04-19T12:00, at: [-122.43360, 37.78690], indoors: true}
+      - {t: 1906-04-20T12:00, at: [-122.43360, 37.78690], indoors: true}
+    events:
+      - {t: 1906-04-18T07:00, kind: arrives, text: "The city hall is in ruins, so he governs from the Hall of Justice. The hour is an estimate."}
+      - {t: 1906-04-18T15:00, kind: command, text: "He meets a committee of leading men and tells them of his order to kill looters.", told: ["at 3 p.m. (Hansen’s timeline)", "15:00"]}
+      - {t: 1906-04-18T16:05, kind: action, text: "The fire is close. The committee goes on in the square, among boxes of dynamite."}
+      - {t: 1906-04-19T04:05, kind: action, text: "Captain Magner of Engine 3 has found a cistern by the Hopkins house. The mayor comes to cheer the men on.", told: ["at 4 a.m. (Hansen’s timeline)", "04:00", "04:10"]}
+      - {t: 1906-04-19T12:00, kind: action, text: "His fifth office in two days is a hall on Fillmore Street.", told: ["by noon (San Francisco Relief Survey)", "12:00"]}
+      - {t: 1906-04-20T12:00, kind: leaves}
+    later: "In June 1907 a jury found him guilty of extortion, and he lost his office. In January 1908 a higher court overturned the verdict."
+  - id: funston
+    name: Frederick Funston
+    role: General in command while his superior is away
+    side: state
+    track:
+      - {t: 1906-04-18T05:12, at: [-122.41440, 37.79425], indoors: true}
+      - {t: 1906-04-18T05:20, at: [-122.41467, 37.79413]}
+      - {t: 1906-04-18T05:42, at: [-122.40115, 37.79307]}
+      - {t: 1906-04-18T05:46, at: [-122.40115, 37.79307]}
+      - {t: 1906-04-18T06:04, at: [-122.41700, 37.79008]}
+      - {t: 1906-04-18T07:35, at: [-122.41700, 37.79008]}
+      - {t: 1906-04-18T07:55, at: [-122.40500, 37.79528]}
+      - {t: 1906-04-18T08:30, at: [-122.40500, 37.79528]}
+    events:
+      - {t: 1906-04-18T05:45, kind: action, text: "He sees that the firemen have no water, and decides to call out the troops. No car will stop for him."}
+      - {t: 1906-04-18T06:06, kind: command, text: "He has run more than a mile to the army stable and can hardly stand. He sends a rider with orders for all troops to report at the Hall of Justice."}
+      - {t: 1906-04-18T08:00, kind: action, text: "He puts his troops at the mayor’s disposal.", told: ["About 8 a. m. (Captain Duke of the police)", "08:00"]}
+      - {t: 1906-04-18T08:30, kind: leaves}
+  - id: freeman
+    name: Frederick Freeman
+    role: Navy lieutenant
+    side: navy
+    track:
+      - {t: 1906-04-18T10:05, with: preble}
+      - {t: 1906-04-18T10:32, with: preble}
+      - {t: 1906-04-18T10:50, at: [-122.39165, 37.79185]}
+      - {t: 1906-04-18T16:50, at: [-122.39165, 37.79185]}
+      - {t: 1906-04-18T23:00, at: [-122.39485, 37.77725]}
+      - {t: 1906-04-19T02:30, at: [-122.39485, 37.77725]}
+      - {t: 1906-04-19T15:30, with: sailors}
+      - {t: 1906-04-21T09:00, with: sailors}
+    events:
+      - {t: 1906-04-18T15:20, kind: action, text: "“If I had had two hundred men at this time to aid in leading out hose and rescuing invalids and the aged, much more property and a great many more lives would have been saved.”"}
+      - {t: 1906-04-18T16:50, kind: leaves, text: "He moves his tugs on to the next fire along the shore."}
+      - {t: 1906-04-19T02:30, kind: leaves}
+      - {t: 1906-04-21T09:00, kind: leaves, text: "His crews have worked for three days."}
+    later: "The navy filed his report as secret. Gladys Hansen writes that it was opened in the 1980s."
+  - id: genthe
+    name: Arnold Genthe
+    role: Photographer
+    side: people
+    track:
+      - {t: 1906-04-17T23:00, at: [-122.40240, 37.78600]}
+      - {t: 1906-04-17T23:20, at: [-122.40240, 37.78600]}
+      - {t: 1906-04-17T23:50, at: [-122.41330, 37.78864]}
+      - {t: 1906-04-17T23:52, at: [-122.41330, 37.78880], indoors: true}
+      - {t: 1906-04-18T06:00, at: [-122.41330, 37.78880], indoors: true}
+      - {t: 1906-04-18T06:02, at: [-122.41330, 37.78864]}
+      - {t: 1906-04-18T06:20, at: [-122.40850, 37.78760], indoors: true}
+      - {t: 1906-04-18T07:30, at: [-122.40850, 37.78760], indoors: true}
+      - {t: 1906-04-18T08:30, at: [-122.40260, 37.78960]}
+      - {t: 1906-04-18T08:40, at: [-122.40260, 37.78960]}
+      - {t: 1906-04-18T09:15, at: [-122.40936, 37.79298]}
+      - {t: 1906-04-18T09:45, at: [-122.40936, 37.79298]}
+      - {t: 1906-04-18T15:30, at: [-122.42167, 37.78757]}
+      - {t: 1906-04-18T15:50, at: [-122.41330, 37.78864]}
+      - {t: 1906-04-18T16:30, at: [-122.41330, 37.78864]}
+      - {t: 1906-04-18T18:30, at: [-122.45500, 37.77200]}
+      - {t: 1906-04-19T07:00, at: [-122.45500, 37.77200]}
+    events:
+      - {t: 1906-04-18T05:15, kind: action, text: "His Chinese porcelain lies broken on the floor. His Japanese servant Hamada says “very bad earthquake” and goes to buy food.", told: ["a quarter past five", "05:15"]}
+      - {t: 1906-04-18T06:30, kind: action, text: "The St. Francis Hotel gives breakfast to anyone who comes in. Caruso stands by the door in pyjamas and a fur coat. “’Ell of a place!” he says."}
+      - {t: 1906-04-18T08:35, kind: action, text: "Falling plaster has broken his cameras. A dealer lends him one. “Take anything you want. This place is going to burn up anyway.”"}
+      - {t: 1906-04-18T09:20, kind: action, text: "He looks down Sacramento Street. People sit on chairs in the road and watch the smoke. This becomes the best known picture of the day. The hour is an estimate."}
+      - {t: 1906-04-18T09:45, kind: leaves, text: "He wanders through the city with his camera until the afternoon."}
+      - {t: 1906-04-18T15:55, kind: action, text: "A guard with a rifle will not let him into his own house. Genthe gives him whisky, drinks his best wine himself, and is put out again. Later the block is blown up."}
+      - {t: 1906-04-19T07:00, kind: leaves}
+    later: "His negatives of old Chinatown were in a friend’s vault and came through. They are the best record of the quarter that burned."
+  - id: cameron
+    name: Donaldina Cameron
+    role: Head of the Mission Home
+    side: chinese
+    track:
+      - {t: 1906-04-18T05:12, with: girls}
+      - {t: 1906-04-18T16:50, with: girls}
+      - {t: 1906-04-19T03:20, at: [-122.42250, 37.79125]}
+      - {t: 1906-04-19T03:45, at: [-122.40790, 37.79318]}
+      - {t: 1906-04-19T03:48, at: [-122.40790, 37.79330], indoors: true}
+      - {t: 1906-04-19T04:05, at: [-122.40790, 37.79330], indoors: true}
+      - {t: 1906-04-19T04:07, at: [-122.40790, 37.79318]}
+      - {t: 1906-04-19T04:40, at: [-122.42250, 37.79125]}
+      - {t: 1906-04-19T09:00, with: girls}
+      - {t: 1906-04-19T11:50, with: girls}
+    events:
+      - {t: 1906-04-18T08:14, kind: action, text: "Another shock comes during breakfast. From a window upstairs she sees that the smoke has grown into a wall."}
+      - {t: 1906-04-19T03:50, kind: action, text: "A soldier has let her through the lines, with warnings to hurry. She gathers papers by the light of the fire.", told: ["dawn, two hours later", "02:45", "04:00"]}
+      - {t: 1906-04-19T11:50, kind: leaves}
+    later: "The Mission Home was built again on the same ground in 1907 and bears her name today. She led it until 1934."
+  - id: london
+    name: Jack London
+    role: Writer
+    side: people
+    track:
+      - {t: 1906-04-18T20:00, at: [-122.40720, 37.78770]}
+      - {t: 1906-04-18T20:45, at: [-122.40720, 37.78770]}
+      - {t: 1906-04-18T21:00, at: [-122.40344, 37.78768]}
+      - {t: 1906-04-18T21:20, at: [-122.40344, 37.78768]}
+      - {t: 1906-04-19T00:55, at: [-122.40344, 37.78768]}
+      - {t: 1906-04-19T01:10, at: [-122.40344, 37.78768]}
+      - {t: 1906-04-19T01:25, at: [-122.40835, 37.78800]}
+      - {t: 1906-04-19T01:50, at: [-122.40835, 37.78800]}
+      - {t: 1906-04-19T05:10, at: [-122.41230, 37.79168]}
+      - {t: 1906-04-19T05:45, at: [-122.41230, 37.79168]}
+    events:
+      - {t: 1906-04-18T21:05, kind: action, text: "He walks through the business quarter. Watchmen stand at every door. All of it is whole, and he knows that it is doomed.", told: ["At nine o’clock Wednesday evening", "21:00", "21:10"]}
+      - {t: 1906-04-18T21:20, kind: leaves}
+      - {t: 1906-04-19T01:00, kind: action, text: "Kearny and Market Streets are empty. Two cavalrymen sit on their horses and watch a wall of flame.", told: ["At one o’clock in the morning", "01:00"]}
+      - {t: 1906-04-19T01:30, kind: action, text: "An old man on crutches tells him that it is his birthday. London gets him to leave.", told: ["At half past one in the morning", "01:30"]}
+      - {t: 1906-04-19T01:50, kind: leaves}
+      - {t: 1906-04-19T05:15, kind: action, text: "A house owner asks him in and has him try the piano. “The flames will be here in fifteen minutes.”", told: ["at a quarter past five", "05:15"]}
+      - {t: 1906-04-19T05:45, kind: leaves}
+    later: "He told his wife that he would never write a word about it. He was in debt, and Collier’s paid him 25 cents a word."
+  - id: meyers
+    name: Joseph Meyers
+    role: Head of the children’s playgrounds
+    side: people
+    track:
+      - {t: 1906-04-19T20:00, at: [-122.40610, 37.77690]}
+      - {t: 1906-04-19T21:00, at: [-122.40610, 37.77690]}
+    events:
+      - {t: 1906-04-19T21:00, kind: killed, text: "A corporal of the National Guard shoots him in Columbia Square after a quarrel. The square is full of refugees.", told: ["About 9 p.m. (Captain Duke of the police)", "21:00"]}
+    later: "The judge called the mayor’s order void. The jury found the corporal, Jacob Steinman, not guilty."
+  - id: tilden
+    name: Heber Tilden
+    role: Merchant who drives for the Red Cross
+    side: people
+    mounted: true
+    track:
+      - {t: 1906-04-22T23:45, at: [-122.42283, 37.75198]}
+      - {t: 1906-04-22T23:58, at: [-122.42283, 37.75198]}
+      - {t: 1906-04-23T00:00, at: [-122.42322, 37.75517]}
+    events:
+      - {t: 1906-04-23T00:00, kind: killed, text: "Three men of a volunteer patrol call to him to stop. He thinks that they will see the Red Cross flag on his car, and drives on. Shots come from the corner, and his passenger shoots back. Tilden is hit.", told: ["about midnight (Captain Duke of the police)", "00:00"]}
+    later: "Three men were charged with murder. The judge told the jury that there had been no martial law, but that the men might honestly have believed in it. They went free."
+
+moments:
+  - t: 1906-04-17T23:00
+    title: After the opera
+    city_year: 1905
+    view: {center: [-122.4035, 37.7868], height: 420, tilt: 58, heading: 340}
+    body:
+      - "It is a warm, still evening. San Francisco has more than 400,000 people and is the largest city on the west coast. At the Grand Opera House on Mission Street, Enrico Caruso has sung in “Carmen”. The photographer Arnold Genthe walks home with the music in his ears."
+      - "Most houses are built of wood. Many streets south of here lie on creeks and marshes that were filled with sand and rubbish. In Chinatown fifty girls have hung curtains and practised songs for the mission’s yearly meeting, which begins tomorrow."
+    doubt: "The hour at which the opera ended is an estimate."
+  - t: 1906-04-18T05:12
+    title: The ground moves
+    view: {center: [-122.4070, 37.7850], height: 2600, tilt: 56, heading: 20}
+    body:
+      - "First comes one hard shock. Some twenty seconds later the great one follows and lasts about 42 seconds. The San Andreas Fault has slipped along some 480 kilometres. In most places its two sides have moved two and a half to four and a half metres past each other."
+      - "Chimneys fall all over the city, and the walls of the city hall crash into the street. On firm ground most wooden houses stand. On filled ground they tilt, sink and fold up. Gas pipes, water pipes and the fire alarm are broken."
+    facts: [["Magnitude", "about 7.9"], ["Main shock", "about 42 seconds"]]
+    doubt: "The 3D city shows the city hall whole until the fire is over. In truth it was a ruin from this minute on."
+  - t: 1906-04-18T05:14
+    title: The chief of the fire department
+    view: {center: [-122.4048, 37.7908], height: 300, tilt: 58, heading: 350}
+    body:
+      - "In 1903 Dennis Sullivan asked for a second system of water pipes, for fires alone. The city has not built it. He sleeps at his fire station on Bush Street. Chimneys and a dome of the hotel next door come down through the roof and both floors, and he falls into the cellar."
+      - "His men begin to dig. He walks out on his own, with a broken skull and broken ribs. The man who planned for such a day cannot lead. John Dougherty, his deputy, takes over a department without alarms or telephones."
+    doubt: "Accounts differ on whether a dome or chimneys fell. One of his officers wrote dome, and a police captain wrote chimney."
+  - t: 1906-04-18T05:25
+    title: The Valencia Street Hotel
+    view: {center: [-122.4216, 37.7609], height: 330, tilt: 57, heading: 20}
+    body:
+      - "On Valencia Street the ground has sunk about two metres. A hotel of four floors has sunk with it. The lower three are crushed, and people from the top floor step out into the street."
+      - "The same slide has broken two of the great pipes that bring water downtown. Neighbours and firemen dig all day."
+    doubt: "Nobody knows how many died here. One letter says more than a hundred, from hearsay. Engine 7 took out eight bodies. The state’s report says that the dead of this quarter can never be counted, because the fire came so soon."
+  - t: 1906-04-18T06:00
+    title: Fifty fires and no water
+    view: {center: [-122.4010, 37.7865], height: 1900, tilt: 56, heading: 30}
+    body:
+      - "More than fifty fires have started, from stoves, lamps, wires and spilled chemicals. Engines race to them, the firemen open the hydrants, and nothing comes."
+      - "The reservoirs in the city are full. The pipes between them and the hydrants are broken. Firemen look for old cisterns under the streets, pump out sewers and take what runs from a broken main. North of Market Street a few cisterns hold one fire back until the afternoon. By noon the fires have begun to join."
+    facts: [["Fires reported", "52"], ["Water in the reservoirs", "about 300 million litres"]]
+  - t: 1906-04-18T06:40
+    title: The general calls the troops
+    view: {center: [-122.4185, 37.8000], height: 2300, tilt: 55, heading: 160}
+    body:
+      - "General Frederick Funston has walked down from Nob Hill and seen fires that nobody can put out. His superior is away. Without asking Washington or the mayor he orders every soldier around the bay into the city. By law he may not do that alone."
+      - "Mayor Eugene Schmitz takes the soldiers’ help. Most people come to believe that the city is under martial law. It never is."
+  - t: 1906-04-18T09:00
+    title: Ham and eggs
+    view: {center: [-122.4215, 37.7772], height: 520, tilt: 58, heading: 60}
+    body:
+      - "On Hayes Street a woman lights her stove for breakfast. She does not know that the earthquake has cracked her chimney. The wall catches fire, and every engine is busy somewhere else."
+      - "This fire burns more ground than any other. By one o’clock its embers light the roof of the Mechanics’ Pavilion, where doctors have treated about 300 people since dawn. They have just been carried out to cars and wagons."
+    doubt: "Kennedy, who studied the fires two years later, gives nine o’clock. Another timeline has half past ten. Nobody recorded the woman’s name in the works read here."
+  - t: 1906-04-18T10:30
+    title: Sailors at Howard Street
+    view: {center: [-122.3900, 37.7932], height: 1000, tilt: 57, heading: 290}
+    body:
+      - "The destroyer Preble comes in from the navy yard with surgeons, nurses and two fire tugs. Lieutenant Frederick Freeman takes hoses up Howard Street. Here there is water enough, because the bay is at the door."
+      - "The firemen and his sailors stop the fire at the street’s edge. He has few men. Some people drink in the open saloons, and some are too worn out to walk. He believes that many of them die when the fire comes over Rincon Hill, a poor quarter that burns in about an hour."
+  - t: 1906-04-18T12:00
+    title: A city on foot
+    view: {center: [-122.4000, 37.7910], height: 1500, tilt: 57, heading: 65}
+    body:
+      - "People stream to the ferries and to the parks. They drag trunks, sewing machines and mattresses, and push prams full of pots. The boats to Oakland run almost on time and cost nothing. Yet a rumour says that they have stopped, and many never try."
+      - "The philosopher William James has come by train from Stanford to look. He finds people “busy as ants in an uncovered ant-hill”. In four hours he sees only three who have broken down."
+    facts: [["Carried away free by 22 April", "225,000 people, by the railway’s count"]]
+  - t: 1906-04-18T15:00
+    title: Orders to kill
+    view: {center: [-122.4048, 37.7949], height: 330, tilt: 58, heading: 10}
+    body:
+      - "Some 25 leading men meet the mayor in the Hall of Justice while dynamite shakes the walls. They are the first of a Committee of Fifty. He tells them that soldiers and policemen have orders to kill anyone caught looting. Three men, he says, “have already been shot down without mercy”."
+      - "He has no right to give such an order. In the square outside, policemen bury 28 bodies, since the morgue is full. They stay all night with the police records and pour beer on the canvas over them to keep it from burning."
+    doubt: "Nobody has shown who the three men were. A police captain writes that a soldier shot a man at Shreve’s jewellery shop. The army denied that soldiers shot anyone. Another account counts more than fifty bodies in the square."
+  - t: 1906-04-18T19:30
+    title: Powder at Clay Street
+    view: {center: [-122.4046, 37.7945], height: 420, tilt: 58, heading: 110}
+    body:
+      - "Lieutenant Briggs of the army has blown up houses all afternoon. He may only take those next to the fire, so it always catches up. Now the stick dynamite has run out. Wagons bring giant powder, and he knows that it sets fire to what it breaks. He is urged to use it all the same."
+      - "The blast at Clay and Kearny Streets throws burning bedding across the road. Chinatown is on the other side."
+    doubt: "The fire was already close on two sides, so Chinatown might have burned in any case."
+  - t: 1906-04-19T00:30
+    title: Union Square empties
+    view: {center: [-122.4068, 37.7880], height: 620, tilt: 57, heading: 30}
+    body:
+      - "At eight in the evening thousands had lain down here on the grass. Then a new fire started at Delmonico’s restaurant, where soldiers are said to have made coffee. By half past one three sides of the square are burning."
+      - "The writer Jack London walks through it. Hills of trunks stand about with nobody near them. A man offers a thousand dollars for a team of horses. At two the St. Francis Hotel is on fire."
+  - t: 1906-04-19T03:45
+    title: Nob Hill before dawn
+    view: {center: [-122.4095, 37.7925], height: 520, tilt: 57, heading: 300}
+    body:
+      - "Donaldina Cameron comes back alone to the Mission Home. She has brought its girls to a church further west, because the gangs that trade in women are out in the crowds. A soldier gives her a few minutes to save her papers."
+      - "On the hill, firemen empty a cistern to save the Hopkins house, now an art school. When the water ends they run. Jack London sits on a doorstep “with Japanese, Italians, Chinese, and negroes”. The mansions of the railway kings burn like all the rest."
+    doubt: "Kennedy has the fire at Powell Street by three or four, and Cameron writes that it reached the Mission Home only at dawn. The map follows her."
+  - t: 1906-04-19T09:00
+    title: The long walk to the ferry
+    view: {center: [-122.4110, 37.7860], height: 3000, tilt: 52, heading: 20}
+    body:
+      - "The church is no longer safe. The girls tear sheets into ropes and hang their bundles on broom handles. Two young mothers tie their babies on their backs. They laugh, Cameron writes, because crying would not help."
+      - "They walk through crowded streets and then through the quarter that burned yesterday, where the ground still smoulders. At the foot of Market Street a boat is about to leave for Sausalito."
+    doubt: "Cameron does not name the streets or the hours. The way on the map goes round the fire and is an estimate."
+  - t: 1906-04-19T14:30
+    title: Van Ness Avenue
+    view: {center: [-122.4215, 37.7895], height: 850, tilt: 57, heading: 20}
+    body:
+      - "The fire has burned its way west all day. Van Ness Avenue is the widest street in its path. Soldiers blow up the great houses on its east side and set fire to others, to burn the ground bare before the flames arrive."
+      - "At six the fire jumps across at Sacramento Street. In the houses beyond, firemen fight it with water that engines pass on from Laguna Street, four streets away. At three in the morning they have it. The western half of the city will stand."
+    doubt: "Nobody can say how much the dynamite helped. The insurers’ report also names a change of wind and the water in the western mains."
+  - t: 1906-04-19T18:45
+    title: One hose over Telegraph Hill
+    view: {center: [-122.4046, 37.7974], height: 620, tilt: 57, heading: 290}
+    body:
+      - "Freeman’s men have laid a hose from the bay over the shoulder of Telegraph Hill. It is eleven blocks long. The stream only reaches the third floor, so they drag it up to the roofs."
+      - "They save two blocks around Montgomery and Jackson Streets, with a bank, a government building and a great store of whisky. They are among the oldest business streets that the city still has."
+  - t: 1906-04-19T22:20
+    title: The hydrant on the hill
+    view: {center: [-122.4245, 37.7592], height: 800, tilt: 57, heading: 10}
+    body:
+      - "In the Mission the fire has come south for a day and a night. Now somebody finds a hydrant with water, high up at Church and Twentieth Streets. The horses cannot pull the engines up the hill any more. Volunteers take the ropes."
+      - "Hoses run down Twentieth Street. Those without one use brooms, wet sacks and buckets. By seven in the morning the fire is out, and the houses south of the street are saved."
+    doubt: "Reports of other engines name a cistern at Nineteenth and Shotwell or Folsom Streets, and a hole in the street full of water from a broken main. They helped as much as the hydrant."
+  - t: 1906-04-20T09:00
+    title: The blast at Green Street
+    view: {center: [-122.4228, 37.7982], height: 700, tilt: 57, heading: 60}
+    body:
+      - "On Friday morning people have stopped the fire at Green Street, and North Beach seems safe. Then the men on Van Ness Avenue blow up the Viavi building. Witnesses say that there was no need for it."
+      - "Burning wood flies north. The west wind that the city had wanted for two days rises at last, and it carries the new fire over Russian Hill to the houses that had been saved."
+    doubt: "The hour is an estimate. Kennedy only says that it was after the early morning."
+  - t: 1906-04-20T14:00
+    title: Everybody to the water
+    view: {center: [-122.4275, 37.8062], height: 1400, tilt: 56, heading: 190}
+    body:
+      - "Fire is behind them, and the bay is before them. Thousands crowd onto the wharf of Fort Mason. Lieutenant Schoenfeld of the navy and 16 sailors stop every boat that comes by and fill it."
+      - "In two days they send away at least 20,000 people. From here nobody can reach the ferries downtown, since everything between lies in ruins or burns."
+  - t: 1906-04-20T18:00
+    title: The last night
+    view: {center: [-122.4080, 37.8030], height: 1100, tilt: 57, heading: 20}
+    body:
+      - "The fires from both sides have met in North Beach. A gale drives them to the sea wall. Firemen cut their engines free and leave their hoses to burn."
+      - "At Lombard Street the sailors keep the flames off the wharves, over which food reaches the city. Up on Telegraph Hill soldiers and 300 men pull down sheds and fences, and the top of the hill survives. In the early morning of 21 April the fire is out. It has burned for three days."
+  - t: 1906-04-21T09:30
+    title: What is left
+    city_year: 1906
+    view: {center: [-122.4080, 37.7880], height: 3400, tilt: 55, heading: 0}
+    body:
+      - "Nothing stands on 508 blocks but walls, chimneys and a few towers with steel frames. The Mint is whole, because its workers stayed inside and fought. So are some houses on Russian Hill and the top of Telegraph Hill."
+      - "About half of the city has no home. Rich and poor stand in line for bread. Dennis Sullivan dies on Sunday, at one in the morning."
+    facts: [["Burned", "508 blocks"], ["Buildings lost", "28,188"], ["Without a home", "about 200,000"]]
+    doubt: "The city’s committee gave 4.7 square miles as the burned area, or 12 square kilometres. The insurers gave 3.7 square miles."
+  - t: 1906-04-22T23:45
+    title: Who was shot
+    view: {center: [-122.4230, 37.7534], height: 560, tilt: 56, heading: 10}
+    body:
+      - "Heber Tilden has driven sick people to safety for five days. Tonight he comes back from seeing his family. A volunteer patrol takes his car for a stolen one and kills him."
+      - "He is no looter, and few of those shot whose stories are known were. Joseph Meyers, who ran the children’s playgrounds, was shot after a quarrel. Frank Riordan, an old soldier, had called a guard a “tin soldier”. A man at the harbour carried some chickens, which may have been given to him. An officer had his body sunk in the bay, and his name is unknown. Nobody was punished."
+    facts: [["Killed by violence", "9, by the army’s count"]]
+    doubt: "Stories of dozens or hundreds of people shot were told at the time and later. No list proves them, and no list proves the low count either. Soldiers and guards looted too, and some guardsmen were arrested for it in Chinatown."
+  - t: 1906-04-26T09:30
+    title: Three camps in three days
+    view: {center: [-122.4490, 37.7985], height: 4000, tilt: 48, heading: 0}
+    body:
+      - "Most people of Chinatown have fled to Oakland. For those who are left, soldiers put up a camp at the foot of Van Ness Avenue. James Phelan, a former mayor, warns that they would be hard to move from there. So they go to the golf links of the Presidio. The house owners next door complain about the smell, and the next morning they must go on to Fort Point."
+      - "The pastor Thomas Filben, who leads the committee for them, says that they “have been hustled from one temporary camp to another without ceremony”. The committee has a larger plan. Chinatown shall not come back. It shall move to Hunters Point, far to the south."
+    facts: [["In the third camp", "60 by one paper, 500 by another"], ["On 9 May", "186"]]
+  - t: 1906-04-28T12:00
+    title: A free country
+    view: {center: [-122.4068, 37.7940], height: 620, tilt: 57, heading: 330}
+    body:
+      - "Chow Tszchi of the Chinese embassy and Consul General Chung Pao Hsi call on the governor. “America is a free country,” they say, “and every man has a right to occupy land which he owns.” China owns the ground of its consulate in the old quarter, and will build there again."
+      - "Merchants in Seattle would be glad to have the Chinese and their trade. That worries the city’s business men more than justice does. By June twelve shops are open among the ruins, and on 8 July the committee gives up. The merchant Look Tin Eli has his house rebuilt with curved roofs that are meant to please visitors. The Chinatown of today begins with it."
+    doubt: "The dates of June and July come from Wikipedia, which cites a book of 1995 that was not read here."
+  - t: 1906-10-01T10:00
+    title: The papers that burned
+    view: {center: [-122.4165, 37.7790], height: 560, tilt: 57, heading: 330}
+    body:
+      - "The city’s records of births burned by the city hall. Since 1882 a law has kept most Chinese out of the country. But whoever was born here is a citizen, and so are his children. Now a man can say that he was born in San Francisco, and no paper proves him wrong."
+      - "Many do. Then they bring sons from China, their own or somebody else’s. They are called paper sons. A boy learns by heart the family and the village of a stranger, since officials will question him for days. Many families keep the name on the paper, and the secret, for generations."
+    doubt: "How many came this way is not known."
+  - t: 1906-11-19T10:00
+    title: Cottages in the park
+    view: {center: [-122.4262, 37.7592], height: 420, tilt: 56, heading: 340}
+    body:
+      - "Rain is coming, and tents are no home. Since September carpenters have put up small wooden cottages in the squares and parks. Today the camp in Mission Park opens. A family pays a few dollars a month. Whoever finds a piece of ground may take the cottage along."
+      - "By March 1907 there are 5,610 of them, for more than 16,000 people. Most are then moved to lots all over the city and become somebody’s home. The relief does not reach everybody alike. Of more than 10,000 Chinese, only twenty families draw rations."
+    facts: [["Cottages", "5,610"], ["Most people in them", "16,448"], ["Moved to lots and lived in", "5,343"]]
+    doubt: "The Relief Survey of 1913 explains the low number of Chinese by their own societies. Many were also in Oakland by then."
+  - t: 1907-03-19T10:00
+    title: How many died?
+    city_year: 1907
+    view: {center: [-122.4080, 37.7880], height: 3400, tilt: 55, heading: 20}
+    body:
+      - "The last cottage is finished, and new walls rise downtown. The city wants people and money to come. So its leaders speak of “the great fire”, which can happen anywhere. The Southern Pacific railway wrote to the chamber of commerce in Stockton: “We do not believe in advertising the earthquake. The real calamity was undoubtedly the fire.” Engineers know better. The earthquake killed people in their beds, and it broke the pipes."
+      - "The city counts 478 dead. In the 1960s the city’s librarian Gladys Hansen began to look for their names. She found the poor of the boarding houses, those who died of their wounds later, and Chinese whom nobody had written down. She came to more than 3,000. In 2005 the city’s supervisors set the old number aside."
+    facts: [["Dead, counted by the city", "478"], ["Dead, counted by the army", "498"], ["Dead, after Hansen", "more than 3,000"]]
+    doubt: "Hansen’s number is an estimate for all causes. The museum’s list held 992 names in 2010. Nobody will know the true number."
+
+notes:
+  - "The hours of the fires follow Kennedy’s study of 1908, which he drew from the reports of firemen, policemen and soldiers. The outline of each fire on the map is a rough rectangle, and the ground between them burned too. How fast each one grew between the hours that he gives is an estimate."
+  - "The ways of people through the streets are estimates, and so is the size of every crowd. The hours without a source are guesses that fit what came before and after."
+  - "The 3D city shows the year 1905 until the fire is over. So it does not show fallen chimneys, cracked walls or the ruined city hall on the first day."
+  - "Genthe wrote his book thirty years later, and London wrote for a magazine within days. Both tell what they saw as a good story. Cameron, Freeman, Briggs and Chase wrote or spoke for themselves too."
+  - "Most who left accounts were white and could write English. Of the Chinese, Japanese, Italians and poor people who lost most, others mostly tell. Newspapers of the time wrote about the Chinese with contempt."
+sources:
+  - {title: "L. J. Kennedy, The Progress of the Fire in San Francisco (1908), Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/kennedy.html"}
+  - {title: "F. N. Freeman, report to the navy, 30 April 1906, Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/usn.html"}
+  - {title: "The navy in the earthquake and fire, Museum of the City of San Francisco", url: "https://sfmuseum.org/quake/navy.html"}
+  - {title: "Raymond Briggs, report on the use of dynamite, 10 May 1906, Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/dynamite2.html"}
+  - {title: "Le Vert Coleman, report on the use of dynamite, 2 May 1906, Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/coleman.html"}
+  - {title: "Reports of the fire companies, 1906, Museum of the City of San Francisco", url: "https://sfmuseum.org/conflag/06index.html"}
+  - {title: "Death of Fire Chief Engineer Dennis T. Sullivan, Museum of the City of San Francisco", url: "https://sfmuseum.org/hist10/dtsullivan.html"}
+  - {title: "Thomas Duke, the police in the earthquake and fire (1910), Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/06pd1.html"}
+  - {title: "Frederick Funston, How the Army Worked to Save San Francisco (1906), Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/cosmo.html"}
+  - {title: "Gladys Hansen, Timeline of the San Francisco Earthquake, Museum of the City of San Francisco", url: "https://sfmuseum.org/hist10/06timeline.html"}
+  - {title: "Jack London, The Story of an Eyewitness, Collier’s, 5 May 1906, Museum of the City of San Francisco", url: "https://sfmuseum.org/hist5/jlondon.html"}
+  - {title: "Arnold Genthe, As I Remember (1936), chapter on the earthquake, Museum of the City of San Francisco", url: "https://sfmuseum.org/1906.2/genthe.html"}
+  - {title: "Donaldina Cameron, account of the Mission Home, Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/ew15.html"}
+  - {title: "Thomas Chase, account of the ferries, Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/ew1.html"}
+  - {title: "H. C. Perry, account of the water company’s men, Museum of the City of San Francisco", url: "https://sfmuseum.org/hist3/perry.html"}
+  - {title: "James Horsburgh, letter to the Stockton Chamber of Commerce (1906), Museum of the City of San Francisco", url: "https://sfmuseum.org/1906/spin.html"}
+  - {title: "Newspapers on the moves of Chinatown, April and May 1906, Museum of the City of San Francisco", url: "https://sfmuseum.org/chin/relocate.html"}
+  - {title: "San Francisco Chronicle, 27 April 1906, on the Chinese camps, Museum of the City of San Francisco", url: "https://sfmuseum.org/chin/4.27.html"}
+  - {title: "San Francisco Chronicle, 30 April 1906, the Chinese officials’ protest, Museum of the City of San Francisco", url: "https://sfmuseum.org/chin/4.29.html"}
+  - {title: "Gladys Hansen’s list of the dead, Museum of the City of San Francisco", url: "https://sfmuseum.org/perished/index.html"}
+  - {title: "A. C. Lawson and others, The California Earthquake of April 18, 1906 (Carnegie Institution, 1908), volume 1", url: "https://archive.org/details/californiaearth01fairgoog"}
+  - {title: "A. W. Greely, Earthquake in California, April 18, 1906 (War Department, 1906)", url: "https://archive.org/details/earthquakeincal00divigoog"}
+  - {title: "William James, On Some Mental Effects of the Earthquake, in Memories and Studies (1911)", url: "https://www.gutenberg.org/ebooks/20768"}
+  - {title: "San Francisco Relief Survey (Russell Sage Foundation, 1913)", url: "https://www.gutenberg.org/ebooks/56217"}
+  - {title: "R. L. Humphrey, map of the burned district, U.S. Geological Survey Bulletin 324 (1907)", url: "https://commons.wikimedia.org/wiki/File:1907_Geological_Survey_Map_of_San_Francisco_after_1906_Earthquake_-_Geographicus_-_SanFrancisco-humphrey-1907.jpg"}
+  - {title: "Wikipedia, 1906 San Francisco earthquake", url: "https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake"}
+  - {title: "Wikipedia, Chinatown, San Francisco", url: "https://en.wikipedia.org/wiki/Chinatown,_San_Francisco"}
+  - {title: "Wikipedia, Paper sons", url: "https://en.wikipedia.org/wiki/Paper_sons"}
+  - {title: "Wikipedia, Dennis T. Sullivan", url: "https://en.wikipedia.org/wiki/Dennis_T._Sullivan"}
+  - {title: "Wikipedia, Donaldina Cameron", url: "https://en.wikipedia.org/wiki/Donaldina_Cameron"}
+  - {title: "Wikipedia, Eugene Schmitz", url: "https://en.wikipedia.org/wiki/Eugene_Schmitz"}
+  - {title: "Wikipedia, Golden Fire Hydrant", url: "https://en.wikipedia.org/wiki/Golden_Fire_Hydrant"}

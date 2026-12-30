@@ -13,6 +13,8 @@ openstreetmap: openstreetmap-czech-republic-2026   # the source with today's sha
 interval: 10                             # optional: metres between contours
 smooth_m: 60                             # optional: over how many metres today's heights are smoothed
 relief: false                            # optional: draws no heights, where people have dug the hills away since
+levelled:                                # optional: younger heaps, pits and tall roofs, taken out of today's heights
+  - {name: the waste heap of Seehausen, polygon: [[12.39, 51.404], ...]}
 areas:                                   # other covers, in the order in which they are drawn
   - {kind: woods, name: Turas wood, across_m: [2500, 1200], at: [16.68, 49.14], estimate: true, basis: "..."}
 features:
@@ -31,7 +33,7 @@ sources: [{title: ..., url: ...}]
 - **`basis` says how each thing is known,** and `estimate: true` marks what is a guess. The panel lists the estimates, and what is drawn as it lies today.
 - **One way of saying where:** `at` for a point, `at` with `across_m` for a rough area (`turn` in degrees clockwise), `line`, `polygon`, `osm` for OpenStreetMap's features by name or number, or `sea: true` for the sea beside today's coastline.
 - **Old shores:** `plus` adds areas to a water or a wood, as sea that is land today, and `minus` takes some off, as a harbour that was land. Contours and shading stop at the water.
-- **`from` and `until`** let a thing come or go during the battle, with times as in the happening.
+- **`from` and `until`** let a thing or a cover come or go during the battle, with times as in the happening.
 - **`settlement`** names the town of a `block` of houses. A town of more than 12 blocks gets closed rows of houses along its streets.
 - **Kinds** are in `AREAS`, `LINES` and `POINTS` of `battlegrounds.py`. `hill`, `cape`, `sector` and `island` are names alone.
 - **Order counts.** `areas` lie below `features`.

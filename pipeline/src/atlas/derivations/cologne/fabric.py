@@ -11,6 +11,7 @@ the war end houses (warsaw/war.py), and so do today's houses that take their gro
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -156,9 +157,10 @@ def blocks(features: list[Feature], geography: dict, grown: BaseGeometry, closed
 
 
 def lined(features: list[Feature], geography: dict, found: list[District], closed: BaseGeometry, green: BaseGeometry, dry: Dry, inner: BaseGeometry, war: War,
-          seed: int = 1180) -> tuple[list[Building], list[tuple[shapely.Polygon, int]], list[tuple[Building, Event]]]:
+          seed: int = 1180, house: Callable[..., Building] | None = None) -> tuple[list[Building], list[tuple[shapely.Polygon, int]], list[tuple[Building, Event]]]:
     """The houses along today's streets in the years their district had them, the gardens inside the blocks with the year they
-    began, and the houses that a fire, a sack or the war ended."""
+    began, and the houses that a fire, a sack or the war ended. Another town gives its own `house`."""
+    house = house or _house
     rng = np.random.default_rng(seed)
     grown = shapely.union_all([d.quarter.area for d in found])
     reached = Reached(found)
@@ -184,7 +186,7 @@ def lined(features: list[Feature], geography: dict, found: list[District], close
                 while last - first >= 8:
                     until = last if last - first < LASTS[1] or first > TENEMENTS else first + int(rng.integers(*LASTS))
                     until = last if until > 1939 else until
-                    newest = _house(shape, first, until, district.old, rng)
+                    newest = house(shape, first, until, district.old, rng)
                     if back:
                         newest.height *= 0.7
                     out.append(newest)
@@ -244,7 +246,7 @@ def _house(shape: shapely.Polygon, start: int, end: int, old: bool, rng: np.rand
     return roofed(Building(shape, "gemeindebau", rng.uniform(11, 16), start, end, seed=seed), 0.45)
 
 
-def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 795) -> list[Building]:
+def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 795, house: Callable[..., Building] | None = None) -> list[Building]:
     """The villages around the town, until the city swallowed them."""
     rng = np.random.default_rng(seed)
     found = []
@@ -256,7 +258,7 @@ def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 79
         middle, whole = (_patch(x, y, r * share, rng) for share in (0.6, 1.05))
         for share, shape in ((1.0, middle), (0.5, whole.difference(middle))):
             found.append(Quarter(entry["name"], shape, years, shares * share, 520))
-    return on_land(laid_out(found, closed, [], _village, turns=(1794,), rng=rng, lot=520, lasts=(90, 200)), dry)
+    return on_land(laid_out(found, closed, [], house or _village, turns=(1794,), rng=rng, lot=520, lasts=(90, 200)), dry)
 
 
 def _village(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
