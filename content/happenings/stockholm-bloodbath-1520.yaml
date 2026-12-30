@@ -1,0 +1,514 @@
+id: stockholm-bloodbath-1520
+name: The Stockholm Bloodbath
+kind: event
+city: stockholm
+streets: true
+war: kalmar-union-wars
+step: 4
+summary: >-
+  In 1520 King Christian II of Denmark besieges Stockholm, which Christina Gyllenstierna holds against him. She opens the gates for a
+  written promise that everything is forgiven. Two months later he is crowned, and invites his old enemies to the feast. On the third
+  day the gates of the castle are locked. On 8 and 9 November about 82 people or more are put to death on the great square.
+start: 1520-05-15T09:00
+end: 1523-06-23T15:00
+view: {center: [18.0710, 59.3250], height: 1300, tilt: 48, heading: 0}
+sides:
+  - {id: town, name: "Stockholm and the Sture party", ink: blue}
+  - {id: king, name: "The king, his council and soldiers", ink: red}
+  - {id: church, name: "The archbishop and the clergy", ink: purple}
+  - {id: rising, name: "Gustav Vasa and the rising", ink: gold}
+passages:   # inside the castle, whose rooms and gate the 3D city lacks
+  - [[18.07115, 59.32642], [18.07140, 59.32662], [18.07150, 59.32664], [18.07170, 59.32670], [18.07195, 59.32662]]
+  - [[18.07150, 59.32664], [18.07158, 59.32676], [18.07162, 59.32680], [18.07178, 59.32676], [18.07185, 59.32688]]
+  - [[18.07170, 59.32670], [18.07178, 59.32676]]
+places:
+  - {name: Beckholmen, at: [18.10050, 59.32090], text: "An islet east of the town, where the two sides probably met to talk."}
+  - {name: The pyre, at: [18.07800, 59.31780], text: "On the heights of Södermalm, near today’s Katarina Church."}
+
+units:
+  - id: fleet
+    side: king
+    name: Søren Norby’s fleet
+    type: ship
+    track:
+      - {t: 1520-05-15T09:00, at: [18.08000, 59.32220], note: "The Danish fleet closes the way to the sea."}
+      - {t: 1520-09-07T08:00, at: [18.08000, 59.32220]}
+      - {t: 1520-09-08T08:00, at: [18.08000, 59.32220], state: gone}
+  - id: north-camp
+    side: king
+    name: The king’s camp in the north
+    type: infantry
+    track:
+      - {t: 1520-05-15T09:00, at: [18.06300, 59.33350], frontage_m: 220, depth_m: 60, facing: 160, note: "Hired soldiers from Germany, France and Scotland dig in north of the town. The spot shown is estimated."}
+      - {t: 1520-09-07T18:00, at: [18.06300, 59.33350], frontage_m: 220, depth_m: 60, facing: 160, state: gone}
+  - id: south-camp
+    side: king
+    name: The king’s camp in the south
+    type: infantry
+    track:
+      - {t: 1520-05-15T09:00, at: [18.07250, 59.31700], frontage_m: 200, depth_m: 60, facing: 0, note: "The second camp lies on Södermalm. The spot shown is estimated."}
+      - {t: 1520-09-07T07:00, at: [18.07250, 59.31700], frontage_m: 200, depth_m: 60, facing: 0, state: gone}
+  - id: defenders
+    side: town
+    name: The defenders on the wall
+    type: infantry
+    track:
+      - {t: 1520-05-15T09:00, at: [18.07140, 59.32310], frontage_m: 60, depth_m: 10, facing: 180, note: "Burghers and soldiers man the south wall. The town has good cannon."}
+      - {t: 1520-09-07T07:30, at: [18.07140, 59.32310], frontage_m: 60, depth_m: 10, facing: 180, state: gone}
+  - id: entry-foot
+    side: king
+    name: The king’s foot soldiers
+    type: infantry
+    strength: 2000
+    track:
+      - {t: 1520-09-07T07:40, at: [18.07200, 59.31930], frontage_m: 14, depth_m: 120, facing: 0, note: "They follow the king into the town."}
+      - {t: 1520-09-07T08:10, at: [18.07200, 59.31930], frontage_m: 14, depth_m: 120, facing: 0, state: moving}
+      - {t: 1520-09-07T08:40, at: [18.07090, 59.32490], frontage_m: 14, depth_m: 40, facing: 0, state: formed}
+      - {t: 1520-09-07T12:00, at: [18.07090, 59.32490], frontage_m: 14, depth_m: 40, state: gone}
+  - id: entry-horse
+    side: king
+    name: The king’s horsemen
+    type: cavalry
+    strength: 1000
+    track:
+      - {t: 1520-09-07T07:40, at: [18.07170, 59.32050], frontage_m: 10, depth_m: 90, facing: 0}
+      - {t: 1520-09-07T08:00, at: [18.07170, 59.32050], frontage_m: 10, depth_m: 90, facing: 0, state: moving, note: "They ride in with the king.", told: ["at eight o’clock, as agreed (the anniversary site stockholmsblodbad.se)", "08:00"]}
+      - {t: 1520-09-07T08:28, at: [18.07120, 59.32610], frontage_m: 12, depth_m: 30, facing: 20, state: formed}
+      - {t: 1520-09-07T12:00, at: [18.07120, 59.32610], frontage_m: 12, depth_m: 30, state: gone}
+  - id: homage
+    side: town
+    name: People at Brunkeberg
+    type: crowd
+    track:
+      - {t: 1520-11-01T11:00, at: [18.06450, 59.33290], frontage_m: 60, depth_m: 30, facing: 0, note: "They hail Christian as king. The hour is an estimate."}
+      - {t: 1520-11-01T14:00, at: [18.06450, 59.33290], frontage_m: 60, depth_m: 30, state: gone}
+  - id: guests
+    side: town
+    name: The guests at the feast
+    type: crowd
+    track:
+      - {t: 1520-11-04T10:30, at: [18.07040, 59.32576], frontage_m: 24, depth_m: 16, facing: 90, indoors: true, note: "Lords and ladies, bishops, mayors and burghers watch the coronation."}
+      - {t: 1520-11-04T13:00, at: [18.07040, 59.32576], frontage_m: 24, depth_m: 16, facing: 90, indoors: true}
+      - {t: 1520-11-04T13:12, at: [18.07170, 59.32672], frontage_m: 24, depth_m: 16, facing: 90, indoors: true, note: "The feast at the castle lasts three days."}
+      - {t: 1520-11-07T13:05, at: [18.07170, 59.32672], frontage_m: 24, depth_m: 16, facing: 90, indoors: true, note: "The gates are shut. Whoever comes may enter, but nobody may leave.", told: ["until the clock struck one after noon (the three canons)", "13:00", "13:30"]}
+      - {t: 1520-11-07T22:30, at: [18.07170, 59.32672], frontage_m: 24, depth_m: 16, indoors: true, state: gone}
+  - id: clergy
+    side: church
+    name: The clergy in the small room
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1520-11-07T22:00, at: [18.07140, 59.32662], frontage_m: 8, depth_m: 6, facing: 90, indoors: true, note: "All the clergy but the bishops of Skara and Strängnäs are called out and driven into a cramped room.", told: ["the clock was about ten (the three canons)", "21:45", "22:15"]}
+      - {t: 1520-11-08T09:00, at: [18.07140, 59.32662], frontage_m: 8, depth_m: 6, facing: 90, indoors: true, note: "They are called back to the great hall, to answer one question.", told: ["the clock was about nine (the three canons)", "08:45", "09:15"]}
+      - {t: 1520-11-09T13:00, at: [18.07140, 59.32662], frontage_m: 8, depth_m: 6, facing: 90, indoors: true, note: "They may leave the castle.", told: ["when the clock was about one (the three canons)", "12:45", "13:15"]}
+      - {t: 1520-11-09T13:20, at: [18.07140, 59.32662], frontage_m: 8, depth_m: 6, indoors: true, state: gone}
+  - id: guards
+    side: king
+    name: Soldiers around the square
+    type: infantry
+    track:
+      - {t: 1520-11-08T10:30, at: [18.07060, 59.32490], frontage_m: 34, depth_m: 4, facing: 0, note: "Trumpets sound, and a crier orders everybody to stay indoors. Soldiers form a ring on the square. The hour is an estimate."}
+      - {t: 1520-11-10T12:00, at: [18.07060, 59.32490], frontage_m: 34, depth_m: 4, facing: 0, state: gone}
+  - id: condemned
+    side: town
+    name: The prisoners
+    type: crowd
+    track:
+      - {t: 1520-11-07T17:15, at: [18.07185, 59.32685], frontage_m: 10, depth_m: 8, facing: 180, indoors: true, note: "Men and women, noble and not, are led to the tower “in great groups”."}
+      - {t: 1520-11-08T11:50, at: [18.07185, 59.32685], frontage_m: 10, depth_m: 8, facing: 180, indoors: true}
+      - {t: 1520-11-08T11:55, at: [18.07130, 59.32645], frontage_m: 5, depth_m: 16, facing: 200, note: "Bishops, knights and burghers are led out of the castle.", told: ["at midday (Olaus Petri)", "11:30", "12:30"]}
+      - {t: 1520-11-08T11:58, at: [18.07130, 59.32645], frontage_m: 5, depth_m: 16, state: moving}
+      - {t: 1520-11-08T12:04, at: [18.07062, 59.32501], frontage_m: 14, depth_m: 8, facing: 0, state: formed, note: "They stand in the ring of soldiers before the town hall."}
+      - {t: 1520-11-08T16:00, at: [18.07062, 59.32501], frontage_m: 14, depth_m: 8, facing: 0, state: gone}
+  - id: servants
+    side: town
+    name: Servants of the dead lords
+    type: crowd
+    strength: 8
+    track:
+      - {t: 1520-11-09T10:00, at: [18.07062, 59.32501], frontage_m: 8, depth_m: 4, facing: 0, note: "The killing goes on. Grooms and squires who ride into town are pulled from their horses and hanged in their boots and spurs. The hour is an estimate."}
+      - {t: 1520-11-09T15:00, at: [18.07062, 59.32501], frontage_m: 8, depth_m: 4, facing: 0, state: gone}
+  - id: pyre
+    side: king
+    name: The fire on Södermalm
+    type: fire
+    track:
+      - {t: 1520-11-10T15:30, at: [18.07800, 59.31780], frontage_m: 12, depth_m: 10, note: "The dead are dragged through the streets to a great fire on the heights. The hour is an estimate."}
+      - {t: 1520-11-10T22:00, at: [18.07800, 59.31780], frontage_m: 18, depth_m: 14}
+      - {t: 1520-11-11T06:00, at: [18.07800, 59.31780], frontage_m: 18, depth_m: 14, state: destroyed}
+  - id: peasants-south
+    side: rising
+    name: The besiegers in the south
+    type: infantry
+    track:
+      - {t: 1522-10-01T09:00, at: [18.07250, 59.31700], frontage_m: 180, depth_m: 50, facing: 0, note: "Peder Fredag, who hated the surrender two years ago, throws back a sally with 500 men. The day and the spot are estimates."}
+      - {t: 1523-06-20T12:00, at: [18.07250, 59.31700], frontage_m: 180, depth_m: 50, facing: 0, state: gone}
+  - id: peasants-north
+    side: rising
+    name: The besiegers in the north
+    type: infantry
+    track:
+      - {t: 1522-10-01T09:00, at: [18.06300, 59.33350], frontage_m: 200, depth_m: 50, facing: 160}
+      - {t: 1523-06-20T12:00, at: [18.06300, 59.33350], frontage_m: 200, depth_m: 50, facing: 160, state: gone}
+  - id: luebeck
+    side: rising
+    name: Ships of Lübeck
+    type: ship
+    track:
+      - {t: 1522-10-01T09:00, at: [18.08000, 59.32220], note: "The merchants of Lübeck lend ships, soldiers and guns, and want free trade in return."}
+      - {t: 1523-06-20T12:00, at: [18.08000, 59.32220], state: gone}
+  - id: gustav-train
+    side: rising
+    name: Gustav Vasa’s followers
+    type: cavalry
+    track:
+      - {t: 1523-06-23T11:30, at: [18.07200, 59.31930], frontage_m: 10, depth_m: 80, facing: 0}
+      - {t: 1523-06-23T12:00, at: [18.07200, 59.31930], frontage_m: 10, depth_m: 80, facing: 0, state: moving, note: "The hour is an estimate."}
+      - {t: 1523-06-23T12:28, at: [18.07065, 59.32495], frontage_m: 12, depth_m: 28, facing: 0, state: formed}
+      - {t: 1523-06-23T15:00, at: [18.07065, 59.32495], frontage_m: 12, depth_m: 28, state: gone}
+
+people:
+  - id: christina
+    name: Christina Gyllenstierna
+    role: Widow of the regent, commander of Stockholm
+    side: town
+    track:
+      - {t: 1520-05-15T09:00, at: [18.07115, 59.32642]}
+      - {t: 1520-09-06T18:00, at: [18.07115, 59.32642]}
+      - {t: 1520-11-07T13:20, at: [18.07178, 59.32676], indoors: true}
+      - {t: 1520-11-07T17:30, at: [18.07178, 59.32676], indoors: true}
+      - {t: 1520-11-07T17:35, at: [18.07185, 59.32688], indoors: true}
+      - {t: 1520-12-05T12:00, at: [18.07185, 59.32688], indoors: true}
+    events:
+      - {t: 1520-05-15T10:00, kind: command, text: "She is about 26 and has buried her husband in the winter. She commands the castle and the town, and writes to the peasants to stand firm. The burghers call her “our dear princess”."}
+      - {t: 1520-09-06T18:00, kind: leaves, text: "She hands the castle to the council of the realm."}
+      - {t: 1520-11-07T14:30, kind: action, text: "She steps forward and says that no one person did this. The whole realm decided it. She has the letter of 1517 fetched to prove it. All their seals hang on it."}
+      - {t: 1520-11-07T17:35, kind: captured, text: "She is locked in with her mother and other women."}
+      - {t: 1520-12-05T12:00, kind: leaves, text: "She stays a prisoner in the castle. Two of her brothers are dead."}
+    later: "In 1521 she was taken to Denmark and held in the Blue Tower in Copenhagen. She came home in 1524 and died in 1559."
+  - id: christian
+    name: Christian II
+    role: King of Denmark and Norway
+    side: king
+    mounted: true
+    track:
+      - {t: 1520-09-07T07:40, at: [18.07165, 59.32105]}
+      - {t: 1520-09-07T08:00, at: [18.07165, 59.32105]}
+      - {t: 1520-09-07T08:24, at: [18.07085, 59.32555]}
+      - {t: 1520-09-07T09:30, at: [18.07085, 59.32555]}
+      - {t: 1520-09-07T09:36, at: [18.07170, 59.32668], indoors: true}
+      - {t: 1520-09-07T20:00, at: [18.07170, 59.32668], indoors: true}
+      - {t: 1520-11-04T10:30, at: [18.07060, 59.32576], indoors: true}
+      - {t: 1520-11-04T13:00, at: [18.07060, 59.32576], indoors: true}
+      - {t: 1520-11-04T13:12, at: [18.07165, 59.32670], indoors: true}
+      - {t: 1520-11-07T15:00, at: [18.07165, 59.32670], indoors: true}
+      - {t: 1520-11-07T15:05, at: [18.07195, 59.32662], indoors: true}
+      - {t: 1520-12-05T12:00, at: [18.07195, 59.32662], indoors: true}
+    events:
+      - {t: 1520-09-07T08:05, kind: arrives, text: "The keys of the town are given to him. He rides to Storkyrkan and then to the castle."}
+      - {t: 1520-09-07T20:00, kind: leaves}
+      - {t: 1520-11-04T11:30, kind: action, text: "Archbishop Trolle crowns him. He swears to keep the law of Sweden."}
+      - {t: 1520-11-07T13:15, kind: action, text: "He sits on the throne in the great hall and hears the archbishop. He asks him: “Would you settle this in friendship, or by the law?”"}
+      - {t: 1520-11-07T15:05, kind: action, text: "He goes out. His council stays and questions the guests until dark."}
+      - {t: 1520-11-09T10:00, kind: action, text: "He has a letter written to the provinces. The wisest men of the realm judged the dead to be heretics, it says, and he only carried out the law."}
+      - {t: 1520-12-05T12:00, kind: leaves, text: "He leaves for Denmark. Gallows stand in the towns on his way."}
+    later: "The Danish nobles drove him out in April 1523. He tried to come back, was a prisoner from 1532 on, and died in 1559."
+  - id: trolle
+    name: Gustav Trolle
+    role: Archbishop of Uppsala
+    side: church
+    track:
+      - {t: 1520-11-04T10:30, at: [18.07056, 59.32582], indoors: true}
+      - {t: 1520-11-04T13:00, at: [18.07056, 59.32582], indoors: true}
+      - {t: 1520-11-04T13:12, at: [18.07158, 59.32676], indoors: true}
+      - {t: 1520-11-08T09:30, at: [18.07158, 59.32676], indoors: true}
+    events:
+      - {t: 1520-11-07T13:10, kind: action, text: "He accuses Sten Sture, who is dead, and seventeen living people by name, with the mayors, the council and the town. They burned his castle, wounded him and held him in prison for two years, he says. He calls them open heretics and wants huge sums in silver."}
+      - {t: 1520-11-08T09:20, kind: action, text: "He is one of the fourteen clerics who sign the answer."}
+      - {t: 1520-11-08T09:30, kind: leaves}
+    later: "He fled to Denmark in 1521 and died in 1535 of wounds from a battle on the side of Christian’s party."
+  - id: slagheck
+    name: Didrik Slagheck
+    role: Priest and adviser of the king
+    side: king
+    track:
+      - {t: 1520-11-08T12:10, at: [18.07148, 59.32668], indoors: true}
+      - {t: 1520-11-08T13:00, at: [18.07148, 59.32668], indoors: true}
+    events:
+      - {t: 1520-11-08T12:20, kind: action, text: "He stops the clergy, who are on their way to beg the king for mercy: “Take care that you do not perish with the other traitors.”"}
+      - {t: 1520-11-08T13:00, kind: leaves}
+    later: "He got the dead bishop’s see of Skara and then the see of Lund. The king laid the blame on him, and he was burned in Copenhagen on 24 January 1522."
+  - id: beldenak
+    name: Jens Beldenak
+    role: Bishop of Odense
+    side: king
+    track:
+      - {t: 1520-11-08T09:00, at: [18.07150, 59.32664], indoors: true}
+      - {t: 1520-11-08T12:20, at: [18.07150, 59.32664], indoors: true}
+    events:
+      - {t: 1520-11-08T09:10, kind: action, text: "He asks the clergy whether people who swear together against the pope are heretics."}
+      - {t: 1520-11-08T12:08, kind: action, text: "Word comes that the two bishops are being led out. He tells the others: “It is not possible that His Majesty would dare to do harm to such men.”"}
+      - {t: 1520-11-08T12:20, kind: leaves}
+    later: "He got the see of Strängnäs, whose bishop had been killed."
+  - id: brask
+    name: Hans Brask
+    role: Bishop of Linköping
+    side: church
+    track:
+      - {t: 1520-11-07T13:20, at: [18.07162, 59.32680], indoors: true}
+      - {t: 1520-11-07T16:00, at: [18.07162, 59.32680], indoors: true}
+    events:
+      - {t: 1520-11-07T14:50, kind: action, text: "His seal hangs on the letter too. He says that he protested at the time, and his protest is fetched and read out."}
+      - {t: 1520-11-07T16:00, kind: leaves}
+    later: "The story that he had hidden a note under his seal, “To this I am forced and compelled”, was told later."
+  - id: mattias
+    name: Bishop Mattias
+    role: Bishop of Strängnäs
+    side: church
+    track:
+      - {t: 1520-11-08T11:55, at: [18.07127, 59.32640]}
+      - {t: 1520-11-08T11:58, at: [18.07127, 59.32640]}
+      - {t: 1520-11-08T12:04, at: [18.07066, 59.32510]}
+      - {t: 1520-11-08T12:20, at: [18.07066, 59.32510]}
+    events:
+      - {t: 1520-11-08T12:06, kind: action, text: "He asks for a priest to confess to, and is refused."}
+      - {t: 1520-11-08T12:20, kind: killed, text: "He is the first to die, “right outside the town hall”. No Swede had done more to bring the town to terms with the king."}
+      - {t: 1520-11-10T15:00, kind: leaves}
+  - id: vincent
+    name: Bishop Vincent
+    role: Bishop of Skara
+    side: church
+    track:
+      - {t: 1520-11-08T11:52, at: [18.07124, 59.32640]}
+      - {t: 1520-11-08T11:58, at: [18.07124, 59.32640]}
+      - {t: 1520-11-08T12:04, at: [18.07074, 59.32510]}
+      - {t: 1520-11-08T12:25, at: [18.07074, 59.32510]}
+    events:
+      - {t: 1520-11-08T11:54, kind: action, text: "At the castle he asks the executioner what the news is. “My lord, not good. Forgive me. I am ordered to strike off your head.” He answers that only God and the pope may judge him."}
+      - {t: 1520-11-08T12:12, kind: action, text: "He shouts up at the balcony that this is a lie. The king deals with the Swedes by lies and treason, he calls, and God will avenge it."}
+      - {t: 1520-11-08T12:25, kind: killed, text: "He is the second to be beheaded."}
+      - {t: 1520-11-10T15:00, kind: leaves}
+  - id: homuth
+    name: Jörgen Homuth
+    role: Chief of the executioners, a German
+    side: king
+    track:
+      - {t: 1520-11-08T11:52, at: [18.07121, 59.32641]}
+      - {t: 1520-11-08T11:58, at: [18.07121, 59.32641]}
+      - {t: 1520-11-08T12:04, at: [18.07070, 59.32514]}
+      - {t: 1520-11-08T16:00, at: [18.07070, 59.32514]}
+    events:
+      - {t: 1520-11-08T16:00, kind: leaves}
+    later: "He said afterwards that 82 people had been put to death, and that Slagheck, drunk, had forbidden them to confess."
+  - id: erik-johansson
+    name: Erik Johansson Vasa
+    role: Councillor of the realm
+    side: town
+    track:
+      - {t: 1520-11-08T12:04, at: [18.07056, 59.32506]}
+      - {t: 1520-11-08T12:40, at: [18.07056, 59.32506]}
+    events:
+      - {t: 1520-11-08T12:40, kind: killed, text: "Beheaded with other councillors and nobles. His wife Cecilia and their daughters are taken prisoner. His son Gustav is in hiding west of the town."}
+      - {t: 1520-11-10T15:00, kind: leaves}
+  - id: lasse-hass
+    name: Lasse Hass
+    role: Burgher
+    side: town
+    track:
+      - {t: 1520-11-08T13:40, at: [18.07044, 59.32492]}
+      - {t: 1520-11-08T14:00, at: [18.07044, 59.32492]}
+    events:
+      - {t: 1520-11-08T13:50, kind: action, text: "He stands watching and weeps for the dead."}
+      - {t: 1520-11-08T14:00, kind: killed, text: "He is pulled into the ring and beheaded. No court had named him."}
+      - {t: 1520-11-10T15:00, kind: leaves}
+  - id: lambrekt
+    name: Lambrekt
+    role: Barber
+    side: town
+    track:
+      - {t: 1520-11-08T14:10, at: [18.07092, 59.32470], indoors: true}
+      - {t: 1520-11-08T14:15, at: [18.07092, 59.32470], indoors: true}
+      - {t: 1520-11-08T14:17, at: [18.07060, 59.32496]}
+      - {t: 1520-11-08T14:25, at: [18.07060, 59.32496]}
+    events:
+      - {t: 1520-11-08T14:15, kind: captured, text: "He is shaving a customer when they take him from his shop. Where the shop stood is not known."}
+      - {t: 1520-11-08T14:25, kind: killed, text: "Beheaded with other burghers."}
+      - {t: 1520-11-10T15:00, kind: leaves}
+  - id: olaus
+    name: Olaus Petri
+    role: Cleric from Strängnäs, about 27 years old
+    side: church
+    track:
+      - {t: 1520-11-08T12:10, at: [18.07032, 59.32488]}
+      - {t: 1520-11-08T15:00, at: [18.07032, 59.32488]}
+    events:
+      - {t: 1520-11-08T12:15, kind: action, text: "He sees his own bishop die. Where he stood is an estimate."}
+      - {t: 1520-11-08T15:00, kind: leaves}
+    later: "He became the reformer of the Swedish church. His chronicle, written about twenty years later, is the fullest report of the killings."
+  - id: gadh
+    name: Hemming Gadh
+    role: Old politician, now on the king’s side
+    side: king
+    track:
+      - {t: 1520-09-05T10:00, at: [18.10050, 59.32095]}
+      - {t: 1520-09-05T15:00, at: [18.10050, 59.32095]}
+    events:
+      - {t: 1520-09-05T11:00, kind: action, text: "He is about seventy and has fought the Danes for most of his life. As their prisoner he changed sides. Now he talks the town into giving up. Its captain Peder Fredag nearly beat him to death for it."}
+      - {t: 1520-09-05T15:00, kind: leaves}
+    later: "The king had him beheaded in Finland that winter."
+  - id: gustav
+    name: Gustav Eriksson Vasa
+    role: King of Sweden
+    side: rising
+    mounted: true
+    track:
+      - {t: 1523-06-23T11:30, at: [18.07170, 59.32060]}
+      - {t: 1523-06-23T12:00, at: [18.07170, 59.32060]}
+      - {t: 1523-06-23T12:24, at: [18.07080, 59.32555]}
+      - {t: 1523-06-23T15:00, at: [18.07080, 59.32555]}
+    events:
+      - {t: 1523-06-23T12:02, kind: arrives, text: "The burghers who are left meet him at the south gate with the keys."}
+      - {t: 1523-06-23T15:00, kind: leaves}
+
+moments:
+  - t: 1520-05-15T09:00
+    title: A town that does not give up
+    view: {center: [18.0725, 59.3232], height: 2300, tilt: 42, heading: 0}
+    body:
+      - "Denmark, Norway and Sweden have shared a crown, on and off, for more than a hundred years. The Swedish regent Sten Sture wanted no Danish king. In January 1520 Christian II came with a hired army. Sture was hit by a cannonball and died on a sledge, on the ice of Lake Mälaren."
+      - "Most lords make their peace with the king. Sture’s widow Christina Gyllenstierna does not. She holds Stockholm. In May the Danish fleet arrives, and camps are set up north and south of the town. The king offers salt to peasants who go home, because salt is what they lack most."
+    facts: [["Christina’s age", "about 26"], ["The king’s army in January", "6,000 to 7,000, mostly hired"]]
+    doubt: "The fleet came in early May. The day shown is an estimate, and so are the places of the camps. All dates here are of the Julian calendar. Our calendar was then ten days ahead."
+  - t: 1520-09-05T11:00
+    title: Everything is forgiven
+    view: {center: [18.0850, 59.3235], height: 2600, tilt: 44, heading: 20}
+    body:
+      - "Four months have passed. The town still has food, but no help is coming. The king wants to finish before winter. Bishop Mattias of Strängnäs and old Hemming Gadh carry the offers back and forth."
+      - "On 5 September the king seals a letter. He forgives Christina, her dead husband and all who helped them, whatever they did to him, to his father and to the Church. Christina keeps her estates. The town gets a letter of its own."
+    facts: [["The siege", "four months"], ["Named in the pardon", "the taking of the archbishop’s castle"]]
+    doubt: "The talks were probably held on the islet of Beckholmen. No source from the time read for this story says so."
+  - t: 1520-09-07T07:58
+    title: The king rides in
+    view: {center: [18.0714, 59.3232], height: 950, tilt: 50, heading: 0}
+    body:
+      - "It is Friday, two days later. Yesterday Christina gave up the castle. Christian rides over the bridge from Södermalm and in at the south gate, takes the keys, and goes to Storkyrkan and on to the castle. Trumpeters call out peace in the streets."
+      - "Soon there are gallows on two of the squares. Måns Jonsson, who held the castle of Västerås against the king, is hanged on one of them."
+    facts: [["With the king", "1,000 horse and 2,000 foot"]]
+    doubt: "One book has Måns Jonsson die in July, before the town gave up, and another list counts him among the dead of November."
+  - t: 1520-11-01T11:00
+    title: King by birth
+    view: {center: [18.0655, 59.3290], height: 1900, tilt: 45, heading: 0}
+    body:
+      - "Eight weeks have gone by. Lords, bishops and burghers from the whole country have come for the coronation. First the king wants something else. In the Greyfriars convent the council has to accept that he inherits Sweden. By Swedish law kings are chosen."
+      - "Then the people hail him on Brunkeberg, where a Swedish army beat his grandfather in 1471. Against a king by birth, their long resistance can be called treason."
+    doubt: "The meeting and the homage are known. Their hour is an estimate."
+  - t: 1520-11-04T11:00
+    title: Three days of dancing
+    view: {center: [18.0711, 59.3261], height: 560, tilt: 52, heading: 0}
+    body:
+      - "On Sunday Archbishop Gustav Trolle crowns Christian in Storkyrkan. The king makes knights of Danes and Germans. No Swede is among them."
+      - "The feast at the castle lasts three days. The Swedish council wrote later how the king kissed some and embraced others, clapped his hands and laughed. The guests “danced, played and did all sorts of merry things”."
+    facts: [["New knights", "Søren Norby, Otte Krumpen and others"]]
+    doubt: "The report of the feast is from the king’s enemies, who wanted to show how false he was."
+  - t: 1520-11-07T13:00
+    title: The gates are locked
+    view: {center: [18.0716, 59.3263], height: 420, tilt: 52, heading: 0}
+    body:
+      - "On Wednesday at noon the guests are called to the castle once more. When the clock strikes one, the gates are shut. The king sits on his throne, and the archbishop steps forward. Three years ago Sten Sture’s men tore down his castle Stäket and put him in prison. He demands payment, and calls them heretics."
+      - "Christina answers that the whole realm decided it, and has the letter brought. She means to protect everybody by it. But now the king holds a list of all who sealed it. A king can forgive what was done to him. Heresy, his advisers say, is not his to forgive."
+    facts: [["Accused by name", "18, one of them dead"], ["Two are women", "Christina and her mother Sigrid Eskilsdotter"]]
+    doubt: "Olaus Petri says that Trolle wanted money and the king wanted lives. Trolle’s written complaint asks for damages, but also for punishment, and it refuses any friendly settlement."
+  - t: 1520-11-07T17:10
+    title: Lanterns in the hall
+    view: {center: [18.0717, 59.3265], height: 330, tilt: 52, heading: 0}
+    body:
+      - "The king has gone out. His council questions the guests until it is dark, and candles are brought. Then Claus Bille and Søren Norby come in with lanterns, torches and armed men. They walk about the hall and look for faces."
+      - "First they take the bishops and some nobles, then “very many, noble and not noble, women and men”. Those who are left sit “like a flock of sheep made ready for death”. About ten the clergy are locked into a small room. Nobody tells them why."
+    facts: [["Who tells it", "three canons of Uppsala, who were there"]]
+    doubt: "The canons wrote in 1523 for Gustav Vasa, the king’s enemy, and had reason to clear themselves. The hour of the arrests is an estimate. They say only “dark evening”."
+  - t: 1520-11-08T09:00
+    title: One question
+    view: {center: [18.0716, 59.3264], height: 330, tilt: 54, heading: 20}
+    body:
+      - "It is Thursday morning. The clergy have hardly slept. Bishop Jens Beldenak asks them if people who swear together against the pope are to be held for heretics. They look into the Bible and the law of the Church, and say yes."
+      - "Fourteen of them stand behind the answer. It names Sten Sture and his followers, and no punishment. Three of the fourteen wrote later that nobody told them what it was for, and that no judgment was given. To the king it is judgment enough."
+    facts: [["The sentence", "“open heresy”"], ["The law’s punishment for heresy", "burning"]]
+    doubt: "Historians still argue whether this was a court of the Church or only an opinion."
+  - t: 1520-11-08T11:55
+    title: Before the town hall
+    view: {center: [18.0708, 59.3253], height: 300, tilt: 50, heading: 0}
+    body:
+      - "Three hours later trumpets sound in the streets. Everybody must stay indoors. At midday the prisoners are led down to the great square. From the balcony of the town hall a councillor tells the people not to be afraid, since only criminals are punished. Bishop Vincent shouts back that it is a lie."
+      - "Two town councillors call from the ring that people should never trust such letters and promises again. Nobody is allowed a priest. The bishops of Strängnäs and Skara die first. Neither was accused by the archbishop."
+    facts: [["The bishops", "Mattias and Vincent"], ["The nobles", "about 15"], ["The mayors", "Jöns Gudmundsson, Anders Olofsson, Anders Henriksson"]]
+    doubt: "Olaus Petri writes that everybody was ordered to stay at home, and also that people stood on the square."
+  - t: 1520-11-08T13:40
+    title: Burghers and bystanders
+    view: {center: [18.0707, 59.3249], height: 240, tilt: 48, heading: 0}
+    body:
+      - "The nobles are dead. Now it is the turn of the town: three mayors, most of the council, and burghers who are fetched from their work. The lists name tradesmen by their trade: Simon the tailor, Påvel and Gudmund the furriers, Erik the smelter, Anders the butcher, Mats the cooper."
+      - "Lambrekt the barber is taken while he shaves a customer. Lasse Hass weeps as he watches, and is pulled into the ring. The clergy in the castle run to beg for them. Didrik Slagheck meets them on the way and sends them back."
+    facts: [["Burghers named by Olaus Petri", "31"], ["Town councillors on the lists", "14"]]
+    doubt: "The order of the deaths and the hours after noon are estimates. One account has the mayors and councillors hanged, not beheaded."
+  - t: 1520-11-09T10:00
+    title: The second day
+    view: {center: [18.0708, 59.3252], height: 360, tilt: 50, heading: 0}
+    body:
+      - "On Friday the gallows is “often full, seldom empty”. Most who hang there served the dead lords and rode into town knowing nothing. Kettil the scribe is beheaded with six or eight others. Of most of the servants nobody wrote down the names."
+      - "The king sends out his account. The wisest men of Sweden found these people to be heretics, he says, and had he not punished them, the whole country would have fallen under the ban of the Church. To the pope he writes something else: a plot with gunpowder was found, and his angry soldiers killed the bishops."
+    facts: [["The chief executioner", "82 dead"], ["Two Danish writers, by hearsay", "over 70"], ["Reimar Kock of Lübeck", "99"], ["Olaus Magnus", "94, and in another note over 120"]]
+    doubt: "Most historians use 82. The number comes from the man who led the killing. How many hanged servants he counted is not known."
+  - t: 1520-11-10T15:30
+    title: Fire on Södermalm
+    view: {center: [18.0765, 59.3192], height: 850, tilt: 50, heading: 180}
+    body:
+      - "The dead have lain in the square since Thursday. Rain has fallen, and the gutters down from the square are red. On Saturday, the eve of Saint Martin, they are taken to a fire on the heights of Södermalm. Heretics may not have a grave. So Sten Sture is dug up and burned too, with a child of his who had lived about a week."
+      - "In the town the king’s servants take the keys from the widows. They carry off money, silver and goods, although no court has ordered it. The burghers must bring their weapons to the castle, and nobody may leave without a permit."
+    doubt: "Later writers added that the king bit into Sture’s body. That tale is from the 17th century."
+  - t: 1520-12-05T10:00
+    title: The widows
+    view: {center: [18.0717, 59.3262], height: 460, tilt: 50, heading: 0}
+    body:
+      - "Nearly four weeks later Christina Gyllenstierna is still locked in the castle, with her mother Sigrid Eskilsdotter, her half-sister Cecilia Månsdotter and Cecilia’s daughters, and other women. The king travels home. In Jönköping two small boys of the Ribbing family die with their father, and at the convent of Nydala he has the abbot and monks drowned."
+      - "In 1521 the women are shipped to Copenhagen. They have to work for their food in the Blue Tower. Many die there. Cecilia dies in 1522 with two of her daughters, probably of the plague. Christina comes home in 1524."
+    facts: [["The king’s new bishops", "Slagheck and Beldenak"]]
+    doubt: "The day of the king’s departure is an estimate. The tale of the Ribbing boys was embroidered later."
+  - t: 1522-10-01T09:00
+    title: The other side of the wall
+    view: {center: [18.0725, 59.3232], height: 2300, tilt: 42, heading: 0}
+    body:
+      - "Almost two years have gone by. Cecilia’s son Gustav Eriksson Vasa did not trust the king and stayed away from the feast. In the winter of 1521 he raised the miners and farmers of Dalarna. Now his men lie where the king’s men lay, and it is the Danish garrison that is shut in."
+      - "They cannot storm the walls. Only when Lübeck sends ships and guns does the ring close. For the people inside it is the second long siege in three years. Many of them have lost a father or a husband on the square."
+    doubt: "The day and the places of the camps are estimates."
+  - t: 1523-06-23T12:00
+    title: Another king at the south gate
+    view: {center: [18.0714, 59.3232], height: 950, tilt: 50, heading: 0}
+    body:
+      - "In April Christian fled from his own nobles in Denmark. On 6 June the Swedes chose Gustav Vasa as king, and on 17 June the garrison gave up for free passage. At Midsummer he rides in over the same bridge as Christian did."
+      - "The union of the three kingdoms is over. Gustav lets the canons write down what they saw, and has the story told for the rest of his life. It serves him well, since it makes him the man who freed Sweden from a tyrant."
+    doubt: "Some books say Midsummer Eve, 23 June, and some Midsummer Day, 24 June. Who bore the guilt is still disputed. The king blamed the clergy, and in the end Slagheck. Lauritz and Curt Weibull blamed Trolle. Most historians today name the king himself, and are unsure who pushed him."
+
+notes:
+  - "All dates are of the Julian calendar, which Sweden used until 1753. The Thursday of the killings was 18 November by our calendar."
+  - "The sources take sides. The canons Jöran Turesson, Peder Galle and Erik Geting had signed the answer of the clergy, and wrote their report for Gustav Vasa in 1523. Olaus Petri saw the killings but wrote about twenty years later. The complaint of Archbishop Trolle and the king’s letter of 9 November speak for the other side. We read the first, the complaint, the sentence and the king’s letter as Wikisource prints them, and Olaus Petri partly in Carl Grimberg’s quotations."
+  - "The number of the dead. The executioner Jörgen Homuth said about 82. Paulus Helie and Hans Svaning heard of more than 70, Olaus Magnus wrote 94 and in another place more than 120, and Reimar Kock wrote 99. Between 50 and 60 could be covered by the sentence of the clergy. Twenty to thirty more had been accused by nobody. Those who were hanged as they rode in may not be in every count."
+  - "The guilt. Lauritz Weibull (1928) and his brother Curt held that the Church judged and that Trolle drove it on. Gottfrid Carlsson, Nils Ahnlund, Lars-Olof Larsson, Lars Ericson Wolke and Dick Harrison put it on the king, with Slagheck and Beldenak as advisers. The biography of the king in Svenskt biografiskt lexikon says that Trolle was not the driving force."
+  - "Quotations are our own English, after the Swedish of the sources or of Lauritz Weibull."
+  - "The town hall, the castle and the houses of 1520 in the 3D city are estimates. So are the routes, the places where people stand and all hours without a source. The gallows is not drawn."
+sources:
+  - {title: "Report of three canons of Uppsala, 1523 (Swedish Wikisource)", url: "https://sv.wikisource.org/wiki/Relation_om_Stockholms_blodbad"}
+  - {title: "Gustav Trolle’s complaint to Christian II, 1520 (Swedish Wikisource)", url: "https://sv.wikisource.org/wiki/Gustav_Trolles_klagoskrift_till_Kristian_II"}
+  - {title: "The sentence on Sten Sture and his followers, 8 November 1520 (Swedish Wikisource)", url: "https://sv.wikisource.org/wiki/Sententian_mot_Sten_Sture_1520"}
+  - {title: "Christian II’s proclamation of 9 November 1520 (Swedish Wikisource)", url: "https://sv.wikisource.org/wiki/Kristian_II:s_proklamation_efter_Stockholms_blodbad"}
+  - {title: "Olaus Petri, En swensk cröneka, edited by Jöran Sahlgren (Project Runeberg, in part)", url: "https://runeberg.org/opetri/croneka.html"}
+  - {title: "Carl Grimberg, Svenska folkets underbara öden, volume 1 (Project Runeberg)", url: "https://runeberg.org/sfubon/1/0537.html"}
+  - {title: "Lauritz Weibull, Stockholms blodbad, Scandia 1 (1928)", url: "https://journals.lub.lu.se/scandia/article/view/1552"}
+  - {title: "Curt Weibull, Christina Gyllenstierna och Stockholms blodbad, Scandia 35 (1969)", url: "https://journals.lub.lu.se/scandia/article/download/326/183/0"}
+  - {title: "Kristian II, Svenskt biografiskt lexikon (Riksarkivet)", url: "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=11768"}
+  - {title: "Stockholms blodbad, ett femhundraårsminne (Signum, 2020)", url: "https://signum.se/artikelarkiv/stockholms-blodbad-ett-femhundraarsminne/"}
+  - {title: "Stockholms blodbad 500 år, a site for the anniversary", url: "https://stockholmsblodbad.se/"}
+  - {title: "Stockholms blodbad (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Stockholms_blodbad"}
+  - {title: "Kristina Gyllenstierna (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Kristina_Gyllenstierna"}
+  - {title: "Stockholm Bloodbath (Wikipedia)", url: "https://en.wikipedia.org/wiki/Stockholm_Bloodbath"}
+  - {title: "Cecilia Månsdotter (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Cecilia_M%C3%A5nsdotter_(Eka)"}
+  - {title: "Peder Fredag (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Peder_Fredag"}

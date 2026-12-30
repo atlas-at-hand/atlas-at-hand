@@ -1,0 +1,589 @@
+# The landmarks of Seville and the country around it, with the shape each is drawn from. Sizes are in metres. `osm` takes
+# the place, and for the kind `outline` the ground plan, from OpenStreetMap. Where a year or a size is a guess, the text or
+# `built` says so. The parts of the great mosque lie in the ground plan of the cathedral, which took its place.
+
+# The Copper Age, Tartessos and Italica.
+- {id: pastora, name: Dolmen de La Pastora, at: [37.41380, -6.05990], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: kofun, length: 85, diameter: 85, height: 4, dome: true}, phases: [[2700 BCE, now, whole]], built: "in the 3rd millennium BCE",
+   text: "A mound 85 metres wide over a passage of 44 metres that ends in a round chamber, one of the graves of the large Copper Age settlement at Valencina. Its place here is to about 100 metres.", wiki: "es:Dolmen_de_la_Pastora"}
+- {id: montelirio, name: Mound of Montelirio, osm: w116530928, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: kofun, length: 75, diameter: 75, height: 3, dome: true}, phases: [[2800 BCE, now, whole]], built: "about 2800 BCE, an estimate",
+   text: "Another great grave mound of the Copper Age settlement at Valencina and Castilleja de Guzmán. Its height here is a guess.", wiki: "es:Valencina_de_la_Concepción"}
+- {id: carambolo, name: Sanctuary of El Carambolo, at: [37.39450, -6.03460], turn: 110, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 46, depth: 40, height: 4.5, porch: 6, ground: paving}, phases: [[800 BCE, 580 BCE, whole]], built: "about the 8th century BCE",
+   text: "A sanctuary on the edge of the plateau across the river. On 30 September 1958 workmen found a treasure of gold here, buried in the 6th century BCE. Its plan is simplified, and its years are rounded.", wiki: "es:Tesoro_de_El_Carambolo"}
+- {id: italica-amphitheatre, name: Amphitheatre of Italica, osm: r2095074, turn: 269, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 156, width: 132, height: 22, arena: [70, 48], storeys: 2}, phases: [[128, 420, whole], [420, now, ruin]], built: "between 117 and 138, under Hadrian",
+   text: "An amphitheatre for about 25,000 people, far more than lived in Italica. A pit for cages and scenery lies under the arena.", wiki: "es:Anfiteatro_de_Itálica"}
+- {id: italica-theatre, name: Theatre of Italica, osm: r6410335, turn: 70, rank: 3, evidence: standing,
+   shape: {kind: theatre, diameter: 74, height: 14, storeys: 2}, phases: [[10, 450, whole], [450, now, ruin]], built: "between the 1st century BCE and the 1st century CE",
+   text: "The theatre of the old town, on the slope towards the river. Mud covered it until the 20th century.", wiki: "es:Teatro_romano_de_Itálica"}
+- {id: traianeum, name: Temple of Trajan, at: [37.44022, -6.04480], turn: 58, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 28, depth: 46, podium: 4, column: 14, front: 8}, phases: [[130, 420, whole], [420, now, floor]], built: "under Hadrian, 117 to 138",
+   text: "The largest temple of Italica, for the deified emperor Trajan, who was born here. A square with a hundred columns, 108 by 80 metres with its halls, surrounded it. Only foundations are left, and its front here is a reconstruction.", wiki: "es:Templo_de_Trajano_de_Itálica"}
+- {id: traianeum-court, name: Square of the temple of Trajan, at: [37.44022, -6.04480], turn: 58, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 80, depth: 108, height: 10, porch: 11, ground: marble}, phases: [[130, 420, whole], [420, now, ruin, {kind: court, width: 80, depth: 108, height: 1.8, porch: 11, ground: marble}]], built: "under Hadrian, 117 to 138",
+   text: "The square around the temple of Trajan, with halls and niches for statues on its four sides.", wiki: "es:Templo_de_Trajano_de_Itálica"}
+- {id: italica-baths, name: Great Baths of Italica, at: [37.44090, -6.04780], turn: 58, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 80, depth: 110, height: 14}, phases: [[130, 380, whole], [380, now, ruin]], built: "under Hadrian",
+   text: "The baths of the new town of Italica, with an exercise yard that is known only in part.", wiki: "es:Itálica"}
+- {id: italica-small-baths, name: Small Baths of Italica, osm: w356963692, turn: 250, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 36, depth: 48, height: 9}, phases: [[110, 400, whole], [400, now, ruin]], built: "probably under Trajan",
+   text: "The baths of the old town, among the houses of today's Santiponce.", wiki: "es:Itálica"}
+- {id: casa-pajaros, name: House of the Birds, osm: w221697207, turn: 238, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 33, depth: 52, height: 7, porch: 9, ground: grass}, phases: [[130, 300, whole], [300, now, ruin, {kind: court, width: 33, depth: 52, height: 1.8, porch: 9, ground: grass}]], built: "in the 2nd century",
+   text: "One of the large houses of Italica's new town, named after a mosaic floor with 33 kinds of birds.", wiki: "es:Itálica"}
+- {id: casa-planetario, name: House of the Planetarium, osm: w221697208, turn: 148, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 48, depth: 46, height: 7, porch: 10, ground: grass}, phases: [[130, 300, whole], [300, now, ruin, {kind: court, width: 48, depth: 46, height: 1.8, porch: 10, ground: grass}]], built: "in the 2nd century",
+   text: "A large house whose mosaic shows the gods of the days of the week.", wiki: "es:Itálica"}
+- {id: casa-exedra, name: Building of the Exedra, osm: w428812831, turn: 238, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 42, depth: 86, height: 8, porch: 10, ground: grass}, phases: [[130, 300, whole], [300, now, ruin, {kind: court, width: 42, depth: 86, height: 1.8, porch: 10, ground: grass}]], built: "in the 2nd century",
+   text: "The largest building of the excavated streets of Italica, perhaps the seat of an association.", wiki: "es:Itálica"}
+
+# Hispalis and the Visigoths.
+- {id: forum-temple, name: Temple of Calle Mármoles, at: [37.38765, -5.99060], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 18, depth: 34, podium: 3, column: 10, front: 6}, phases: [[125, 450, whole], [450, now, ruin]], built: "2nd century",
+   text: "Three Roman columns still stand here, and two more were taken to the Alameda de Hércules in 1574. What kind of building they belonged to is debated. It is drawn as a temple.", wiki: "es:Alameda_de_Hércules"}
+- {id: hispalis-forum, name: Forum of Hispalis, at: [37.38940, -5.99075], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 80, depth: 96, height: 9, porch: 9, ground: marble}, phases: [[10 BCE, 480, whole]], built: "about the time of Augustus, an estimate",
+   text: "The main square of the colony probably lay around today's Plaza de la Alfalfa. Neither its size nor its look is known.", wiki: "es:Historia_de_Sevilla"}
+- {id: hispalis-port, name: Oil warehouses of the port, at: [37.38570, -5.99440], turn: 265, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 90, depth: 24, height: 7, count: 5}, phases: [[40, 330, whole]], built: "1st century, an estimate",
+   text: "Olive oil of the Guadalquivir valley left for Rome from this river in clay jars. The broken jars make up much of Monte Testaccio in Rome. The place and shape of these stores are guesses.", wiki: "es:Puerto_de_Sevilla"}
+- {id: visigoth-church, name: Cathedral of Isidore, at: [37.38690, -5.99080], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 22, depth: 42, height: 12, apse: true, face: brick}, phases: [[450, 760, whole]], built: "5th or 6th century, an estimate",
+   text: "Isidore was bishop here from about 600 to 636 and wrote an encyclopedia that Europe copied for centuries. Where his church stood is not known. Older books placed it at the Alcázar or by the later mosque.", wiki: "es:Historia_de_Sevilla"}
+
+# The mosques.
+- {id: ibn-adabbas, name: Mosque of Ibn Adabbas, at: [37.38990, -5.99266], turn: 355, rank: 2, evidence: excavated,
+   shape: {kind: mezquita, width: 48, depth: 32, height: 7, naves: 11}, phases: [[830, 1671, whole]], built: "829 to 830",
+   earlier: [Friday mosque of Ishbiliya, 1182],
+   text: "The first Friday mosque of the city, founded by the judge Umar ibn Adabbas. After 1248 it was the church of San Salvador, until it was pulled down in 1671 for the church of today.", wiki: "es:Iglesia_del_Salvador_(Sevilla)"}
+- {id: ibn-adabbas-court, name: Court of the mosque of Ibn Adabbas, at: [37.39038, -5.99270], turn: 175, rank: 4, evidence: standing,
+   shape: {kind: court, width: 46, depth: 24, height: 5, porch: 4, ground: paving}, phases: [[830, now, whole]], built: "829 to 830, changed since",
+   text: "The mosque's court is still the court of the church of El Salvador. Its Roman columns stand deep in the ground, which has risen around them.", wiki: "es:Iglesia_del_Salvador_(Sevilla)"}
+- {id: great-mosque, name: Great Mosque of the Almohads, at: [37.38575, -5.99317], turn: 355, rank: 1, evidence: excavated,
+   shape: {kind: mezquita, width: 113, depth: 88, height: 12, naves: 17, buttresses: 8, domes: [{at: [0, -38], diameter: 9, top: 20}]},
+   phases: [[1176, 1434, whole]], built: "1172 to 1176, first Friday prayer in 1182", earlier: [Great Mosque of Ishbiliya, 1248],
+   text: "The Almohad caliph Abu Yaqub Yusuf had it built from 1172 under the master builder Ahmad ibn Baso. With its court it measured 113 by 135 metres and had 17 naves. From 1248 it was the cathedral, until it gave way to the Gothic one after 1433.", wiki: "es:Catedral_de_Sevilla"}
+- {id: naranjos, name: Court of the Orange Trees, at: [37.38637, -5.99325], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: court, width: 113, depth: 50, height: 8, porch: 7, ground: paving}, phases: [[1176, now, whole]], built: "1172 to 1186",
+   text: "The court of the Almohad mosque, where people washed before prayer. The Gate of Forgiveness on its north side still has its Almohad doors of cedar covered with bronze.", wiki: "es:Catedral_de_Sevilla"}
+- {id: giralda, name: Giralda, osm: w310065910, turn: 355, rank: 1, evidence: standing,
+   shape: {kind: giralda, side: 13.6, height: 98, crown: belfry},
+   phases: [[1198, 1356, whole, {kind: giralda, side: 13.6, height: 82, crown: orbs}], [1356, 1568, whole, {kind: giralda, side: 13.6, height: 70, crown: cross}], [1568, now, whole]],
+   built: "minaret 1184 to 1198, belfry 1558 to 1568", earlier: [Minaret of the Great Mosque, 1248],
+   text: "The minaret of the Almohad mosque, begun by Ahmad ibn Baso. Ramps wide enough for a horse lead up inside. An earthquake in 1356 threw down the four gilded balls on its top. Hernán Ruiz put the belfry on it from 1558 to 1568, with a turning bronze figure of Faith, the Giraldillo.", wiki: "es:Giralda"}
+
+# The cathedral and the buildings around it.
+- {id: cathedral, name: Seville Cathedral, at: [37.38574, -5.99317], turn: 265, rank: 1, evidence: standing,
+   shape: {kind: hispalense, width: 82, depth: 118, height: 37}, phases: [[1434, 1506, early, {kind: hispalense, width: 82, depth: 118, height: 37, works: true}], [1506, now, whole]],
+   built: "1434 to 1506, vaults of the crossing again in 1519",
+   text: "The chapter decided on it in 1401. It covers the ground of the mosque, a rectangle of 116 by 76 metres, and is among the largest churches in the world. The lantern over the crossing fell in 1511 and the vaults in 1888. The main front was finished only in the 20th century.", wiki: "es:Catedral_de_Sevilla"}
+- {id: sagrario, name: Church of El Sagrario, osm: w928784394, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: paving}, phases: [[1662, now, whole]], built: "1618 to 1662",
+   text: "The cathedral's parish church, on the west side of the Court of the Orange Trees.", wiki: "es:Iglesia_del_Sagrario_(Sevilla)"}
+- {id: archivo-indias, name: Archive of the Indies, osm: w18536017, turn: 332, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 56, depth: 56, height: 16, courts: 1, wing: 17, colour: brick, roof: flat}, phases: [[1598, now, whole]], built: "1583 to 1646, in use from 1598",
+   earlier: [Merchants' Exchange, 1785],
+   text: "The merchants who traded with the Indies had done their business on the cathedral's steps, so the king had an exchange built, on the design of Juan de Herrera. Since 1785 it holds the archive of Spain's rule over its colonies.", wiki: "es:Archivo_General_de_Indias"}
+- {id: arzobispal, name: Archbishop's Palace, osm: w119569195, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 6, wall: plaster, roof: tiles}, phases: [[1560, now, whole]], built: "16th to 18th century, on houses given in 1251",
+   text: "The archbishops live here since King Ferdinand III gave the first of them houses in this place in 1251.", wiki: "es:Palacio_arzobispal_de_Sevilla"}
+
+# The Alcázar.
+- {id: alcazar-mubarak, name: Al-Mubarak Palace, at: [37.38390, -5.99180], turn: 330, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 52, depth: 46, height: 8, porch: 7, ground: grass}, phases: [[1060, 1250, whole]], built: "11th century, rebuilt by the Almohads",
+   text: "The palace of the poet king al-Mu'tamid, called the Blessed. Its remains lie under the later Alcázar, and its plan here is a guess.", wiki: "es:Real_Alcázar_de_Sevilla"}
+- {id: patio-yeso, name: Courtyard of the Plaster, at: [37.38432, -5.99205], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: court, width: 24, depth: 22, height: 7, porch: 4, ground: water}, phases: [[1172, now, whole]], built: "12th century",
+   text: "What still stands of the Almohad palace: a court with a pool and a wall of plaster tracery.", wiki: "es:Real_Alcázar_de_Sevilla"}
+- {id: gothic-palace, name: Gothic Palace of the Alcázar, osm: w444473284, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: paving, towers: [{at: [-26, 0], side: 5, height: 17, flat: true}, {at: [26, 0], side: 5, height: 17, flat: true}]}, phases: [[1260, now, whole]], built: "1252 to 1260",
+   text: "Alfonso X had it built on the site of the Almohad palace. The Emperor Charles V and Isabella of Portugal married in the Alcázar in 1526.", wiki: "es:Real_Alcázar_de_Sevilla"}
+- {id: alcazar, name: Palace of Peter I in the Alcázar, osm: r6708034, turn: 330, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 46, depth: 50, height: 13, courts: 1, wing: 13, colour: plaster, roof: tiles}, phases: [[1364, now, whole]], built: "1356 to 1364",
+   text: "King Peter I of Castile had this palace built by Muslim craftsmen of Seville, Toledo and Granada. Verses in Arabic run along walls made for a Christian king.", wiki: "es:Real_Alcázar_de_Sevilla"}
+- {id: puerta-leon, name: Lion Gate, osm: w444102193, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: rose, roof: paving}, phases: [[1090, now, whole]], built: "11th or 12th century, the opening later",
+   text: "The way into the Alcázar, named after a lion on 19th-century tiles over the door.", wiki: "es:Real_Alcázar_de_Sevilla"}
+- {id: contratacion, name: House of Trade, at: [37.38440, -5.99275], turn: 330, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 44, depth: 40, height: 10, porch: 8, ground: paving}, phases: [[1503, 1717, whole], [1717, 1964, whole]], built: "1503, in rooms of the Alcázar",
+   text: "The Casa de Contratación licensed every ship, sailor and cargo to the Indies, trained pilots and kept the master map. It moved to Cádiz in 1717. It lay to the right of the Alcázar's Court of the Hunt. Its outline here is an estimate.", wiki: "es:Casa_de_contratación"}
+- {id: pabellon-carlos, name: Pavilion of Charles V, osm: w138582685, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 14, depth: 13, height: 8, courts: 1, wing: 6.5, colour: plaster, roof: tiles}, phases: [[1546, now, whole]], built: "about 1543 to 1546",
+   text: "A garden pavilion covered with tiles, in what were the Alcázar's orchards.", wiki: "es:Real_Alcázar_de_Sevilla"}
+
+# Walls, gates and towers.
+- {id: torre-oro, name: Golden Tower, osm: w28112279, turn: 230, rank: 1, evidence: standing,
+   shape: {kind: torreoro, diameter: 15.2, height: 36.8, lantern: true}, phases: [[1221, 1760, whole, {kind: torreoro, diameter: 15.2, height: 30}], [1760, now, whole]], built: "1220 to 1221, its top in 1760",
+   text: "The Almohad governor had this tower with twelve sides built at the end of the wall that ran from the Alcázar to the river. Later tales have a chain across the river here. The round top is of 1760.", wiki: "es:Torre_del_Oro"}
+- {id: torre-plata, name: Silver Tower, osm: w654738108, turn: 230, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 11, height: 16}, phases: [[1200, now, whole]], built: "12th or 13th century",
+   text: "An eight-sided tower on the wall between the Alcázar and the Golden Tower.", wiki: "es:Torre_de_la_Plata"}
+- {id: torre-abdelaziz, name: Tower of Abd al-Aziz, at: [37.38402, -5.99356], turn: 260, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 7, height: 14}, phases: [[1200, now, whole]], built: "12th or 13th century",
+   text: "A six-sided tower of the wall from the Alcázar to the river, now between the houses of the Avenida de la Constitución.", wiki: "es:Murallas_de_Sevilla"}
+- {id: macarena-gate, name: Macarena Gate, osm: w190811258, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: portone, width: 13, depth: 9, height: 13, way: 4}, phases: [[1100, now, whole]], built: "about 1100, its present look 18th century",
+   text: "The gate through which kings entered on their first visit, after swearing to keep the city's rights.", wiki: "es:Puerta_de_la_Macarena"}
+- {id: cordoba-gate, name: Gate of Córdoba, at: [37.40022, -5.98524], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 10, height: 13, stone: true}, phases: [[1100, now, whole]], built: "about 1100",
+   text: "The only gate that keeps its first plan, with a bend inside to slow attackers. The church of San Hermenegildo leans on it.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-sun, name: Gate of the Sun, at: [37.39690, -5.98225], turn: 60, rank: 4, evidence: excavated,
+   shape: {kind: portone, width: 14, depth: 9, height: 12, way: 4}, phases: [[1100, 1873, whole]], built: "about 1100, rebuilt in the 16th century",
+   text: "A gate in the north-east, named after a sun carved over it. The last year is an estimate.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-osario, name: Osario Gate, at: [37.39190, -5.98440], turn: 85, rank: 4, evidence: excavated,
+   shape: {kind: portone, width: 14, depth: 9, height: 12, way: 4}, phases: [[1100, 1868, whole]], built: "about 1100",
+   text: "A gate in the east wall, on the way to a burial ground.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-carmona, name: Gate of Carmona, at: [37.38945, -5.98495], turn: 75, rank: 3, evidence: excavated,
+   shape: {kind: portone, width: 16, depth: 10, height: 13, way: 4}, phases: [[1100, 1868, whole]], built: "about 1100, rebuilt in the 16th century",
+   text: "The road to Carmona and Córdoba left here, and the aqueduct called the Caños de Carmona came in.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-carne, name: Gate of the Meat, at: [37.38590, -5.98665], turn: 120, rank: 4, evidence: excavated,
+   shape: {kind: portone, width: 15, depth: 9, height: 12, way: 4}, phases: [[1100, 1864, whole]], built: "about 1100, rebuilt in the 16th century",
+   text: "The gate beside the city's slaughterhouse, towards San Bernardo.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-jerez, name: Jerez Gate, at: [37.38215, -5.99365], turn: 190, rank: 3, evidence: excavated,
+   shape: {kind: portone, width: 15, depth: 9, height: 13, way: 4}, phases: [[1100, 1864, whole]], built: "about 1100, new in 1846",
+   text: "The southern gate. An inscription on it told how Hercules built the city, Julius Caesar walled it and a holy king took it.", wiki: "es:Puerta_de_Jerez"}
+- {id: gate-arenal, name: Arenal Gate, at: [37.38645, -5.99668], turn: 230, rank: 3, evidence: excavated,
+   shape: {kind: portone, width: 15, depth: 9, height: 13, way: 4}, phases: [[1100, 1864, whole]], built: "about 1100, rebuilt in the 16th and 18th centuries",
+   text: "The gate to the sandy bank where the ships for the Indies loaded and unloaded.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-triana, name: Triana Gate, at: [37.38935, -5.99965], turn: 235, rank: 2, evidence: excavated,
+   shape: {kind: arch, width: 22, depth: 10, height: 18, openings: 1}, phases: [[1100, 1588, whole, {kind: portone, width: 14, depth: 9, height: 12, way: 4}], [1588, 1868, whole]], built: "about 1100, a larger one from 1585",
+   text: "The gate towards the bridge of boats. The large Renaissance arch of 1585 was torn down in 1868.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-real, name: Royal Gate, at: [37.39330, -6.00158], turn: 265, rank: 3, evidence: excavated,
+   shape: {kind: portone, width: 16, depth: 10, height: 14, way: 4}, phases: [[1100, 1862, whole]], built: "about 1100, rebuilt in the 16th century", earlier: [Goles Gate, 1570],
+   text: "Philip II entered the city here in 1570, and the Goles Gate became the Royal Gate.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-sanjuan, name: Gate of San Juan, at: [37.40005, -5.99795], turn: 285, rank: 4, evidence: excavated,
+   shape: {kind: portone, width: 13, depth: 9, height: 12, way: 4}, phases: [[1170, 1864, whole]], built: "under the Almohads",
+   text: "A small gate to the river's northern landing.", wiki: "es:Murallas_de_Sevilla"}
+- {id: gate-barqueta, name: Gate of La Barqueta, at: [37.40405, -5.99605], turn: 330, rank: 4, evidence: excavated,
+   shape: {kind: portone, width: 14, depth: 10, height: 13, way: 4}, phases: [[1170, 1858, whole]], built: "under the Almohads",
+   text: "The corner where the river struck the wall in every flood. A ferry crossed here.", wiki: "es:Murallas_de_Sevilla"}
+- {id: postigo-aceite, name: Oil Postern, osm: w225686967, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: portone, width: 12, depth: 7, height: 11, way: 4}, phases: [[1107, now, whole]], built: "12th century, changed in 1572",
+   text: "One of three gates that still stand. Olive oil from the Aljarafe came in here.", wiki: "es:Postigo_del_Aceite_(Sevilla)"}
+
+# Royal and merchant Seville.
+- {id: atarazanas, name: Royal Shipyards, at: [37.38472, -5.99541], turn: 247, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 76, depth: 100, height: 11, spans: 7, face: brick}, phases: [[1252, 1641, whole, {kind: shed, width: 150, depth: 100, height: 11, spans: 17, face: brick}], [1641, now, whole]], built: "1252",
+   text: "Alfonso X had seventeen brick halls built outside the wall for the galleys of Castile's fleet. Seven of them still stand. The others gave way to the Hospital of Charity, the customs house and other buildings.", wiki: "es:Atarazanas_de_Sevilla"}
+- {id: caridad, name: Hospital of Charity, osm: r2884360, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, storey: 5.5, wall: plaster, roof: tiles}, phases: [[1682, now, whole]], built: "from 1664 on",
+   text: "Miguel Mañara and his brotherhood nursed the sick poor here and buried the drowned and the hanged. The house still cares for old people.", wiki: "es:Iglesia_y_Hospital_de_la_Caridad_(Sevilla)"}
+- {id: caridad-church, name: Church of the Charity, osm: w119581552, turn: 250, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 13, depth: 40, height: 17, towers: 24, single: true, tower: 4, colour: plaster}, phases: [[1674, now, whole]], built: "1645 to 1674",
+   text: "Murillo and Valdés Leal painted for this church. Two of its pictures show how death takes bishops and beggars alike.", wiki: "es:Iglesia_y_Hospital_de_la_Caridad_(Sevilla)"}
+- {id: moneda, name: Royal Mint, osm: w271459043, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, storey: 5, wall: plaster, roof: tiles}, phases: [[1587, now, whole]], built: "1585 to 1587",
+   text: "Here gold and silver from the Americas became coins. Flats fill it today.", wiki: "es:Real_Casa_de_la_Moneda_de_Sevilla"}
+- {id: ayuntamiento, name: City Hall, at: [37.38868, -5.99494], turn: 85, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 92, depth: 24, height: 17, courts: 1, wing: 12, colour: travertine, roof: flat}, phases: [[1534, 1867, whole, {kind: palace, width: 45, depth: 18, height: 14, courts: 1, wing: 9, colour: travertine, roof: flat}], [1867, now, whole]], built: "1526 to 1540, enlarged by 1867",
+   text: "Diego de Riaño began it with stone carving as fine as silversmiths' work. The side towards the Plaza Nueva is of the 19th century, and part of the carving on the square was never finished.", wiki: "es:Casa_consistorial_de_Sevilla"}
+- {id: san-francisco, name: Friary of San Francisco, at: [37.38868, -5.99600], turn: 85, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 105, depth: 150, height: 12, courts: 4, wing: 9, colour: plaster, roof: tiles}, phases: [[1268, 1811, whole], [1811, 1840, ruin]], built: "1268 on",
+   text: "The largest religious house of the city, of the Franciscans. It burned in 1810 during the French occupation and was pulled down in 1840 for the Plaza Nueva. Its plan here is simplified.", wiki: "es:Casa_Grande_de_San_Francisco_(Sevilla)"}
+- {id: carcel, name: Royal Prison, at: [37.38955, -5.99440], turn: 175, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 34, depth: 44, height: 13, courts: 1, wing: 9, colour: plaster, roof: tiles}, phases: [[1418, 1837, whole]], built: "from the Middle Ages, rebuilt in 1569",
+   text: "Hundreds of people sat here at a time, many for debt. Miguel de Cervantes was one of them in 1597. The outline is an estimate.", wiki: "es:Cárcel_Real_de_Sevilla"}
+- {id: audiencia, name: Royal Court, osm: r4128768, turn: 260, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 6, wall: plaster, roof: tiles}, phases: [[1597, now, whole]], built: "1595 to 1597",
+   text: "The high court on the Plaza de San Francisco. A bank's foundation uses it now.", wiki: "es:Real_Audiencia_de_los_Grados_de_Sevilla"}
+- {id: san-jorge, name: Castle of San Jorge, at: [37.38570, -6.00375], turn: 35, rank: 1, evidence: excavated,
+   shape: {kind: fort, wall: 9, square: true, town: true, cones: false, towers: [[37.38535, -6.00310, 9, 14], [37.38562, -6.00338, 8, 13], [37.38592, -6.00372, 8, 13], [37.38625, -6.00412, 9, 14], [37.38600, -6.00448, 9, 14], [37.38568, -6.00420, 8, 13], [37.38538, -6.00392, 8, 13], [37.38510, -6.00355, 9, 14]]},
+   phases: [[1171, 1803, whole]], built: "1171",
+   text: "The castle guarded the bridge of boats. From 1481 the Spanish Inquisition had its seat and prison here, with a break from 1626 to 1639, until 1785. It was pulled down after 1800 and a market took its place. Its walls can be visited under the market.", wiki: "es:Castillo_de_San_Jorge_(Sevilla)"}
+- {id: mercado-triana, name: Triana Market, osm: w696646033, turn: 35, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: tiles}, phases: [[1823, now, whole]], built: "a first one in 1823, the present one in 2001",
+   text: "The market on the ground of the castle of San Jorge.", wiki: "es:Mercado_de_Triana"}
+- {id: cartuja, name: Charterhouse of Santa María de las Cuevas, osm: r1650454, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 90, depth: 80, height: 11, courts: 2, wing: 9, colour: plaster, roof: tiles}, phases: [[1412, now, whole]], built: "founded in 1400",
+   text: "A monastery of silent monks on the flood plain. Columbus prepared his later voyages here, and his body lay here for some years. Today it holds a museum of contemporary art.", wiki: "es:Monasterio_de_la_Cartuja_(Sevilla)"}
+- {id: cartuja-church, name: Church of the Charterhouse, at: [37.39880, -6.00770], turn: 260, rank: 4, evidence: standing,
+   shape: {kind: church, width: 13, depth: 42, height: 16, brick: true}, phases: [[1419, now, whole]], built: "early 15th century",
+   text: "The monks' church, between the cloister and the later kilns.", wiki: "es:Monasterio_de_la_Cartuja_(Sevilla)"}
+- {id: pickman, name: Kilns of the Pickman pottery, at: [37.39905, -6.00690], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: urns, count: 5, spacing: 9, height: 19}, phases: [[1841, now, whole]], built: "from 1841",
+   text: "Charles Pickman from Liverpool set up a pottery in the empty monastery. Its bottle-shaped kilns still stand, but work ended here in 1982.", wiki: "es:Monasterio_de_la_Cartuja_(Sevilla)"}
+- {id: cinco-llagas, name: Hospital of the Five Wounds, osm: r51071, turn: 175, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 6, wall: plaster, roof: tiles, towers: [{at: [-82, -74], side: 12, height: 20, flat: true}, {at: [82, -74], side: 12, height: 20, flat: true}, {at: [-82, 74], side: 12, height: 20, flat: true}, {at: [82, 74], side: 12, height: 20, flat: true}]},
+   phases: [[1558, now, whole]], built: "from 1546",
+   text: "A hospital for poor women outside the walls, founded by Catalina de Ribera in 1500 and built from 1546. It took in patients from 1559 to 1972. In the plague of 1649 its administrator and most of its priests died too. Andalusia's parliament has met here since 1992.", wiki: "es:Hospital_de_las_Cinco_Llagas"}
+- {id: cinco-llagas-church, name: Church of the Five Wounds, at: [37.40500, -5.98858], turn: 175, rank: 4, evidence: standing,
+   shape: {kind: church, width: 22, depth: 44, height: 22}, phases: [[1591, now, whole]], built: "from 1560, by Hernán Ruiz",
+   text: "The hospital's church in the middle of its court, now the parliament's hall.", wiki: "es:Hospital_de_las_Cinco_Llagas"}
+- {id: hercules-columns, name: Columns of the Alameda, at: [37.39705, -5.99412], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: column, height: 13, diameter: 1.1}, phases: [[1574, now, whole]], built: "Roman, put up here in 1574",
+   text: "Two Roman columns with statues of Hercules and Julius Caesar on top, at the end of a promenade laid out in 1574 on a drained pond. One of the two is drawn.", wiki: "es:Alameda_de_Hércules"}
+- {id: pilatos, name: Casa de Pilatos, osm: r2912100, turn: 216, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, storey: 6, wall: plaster, roof: tiles}, phases: [[1530, now, whole]], built: "1483 to about 1540",
+   text: "A palace of the Enríquez de Ribera family, in which Gothic, Mudéjar and Renaissance work stand side by side.", wiki: "Casa_de_Pilatos"}
+- {id: duenas, name: Palacio de las Dueñas, osm: w37532394, turn: 265, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, storey: 5, wall: plaster, roof: tiles}, phases: [[1496, now, whole]], built: "15th and 16th century",
+   text: "A palace of the house of Alba. The poet Antonio Machado was born here in 1875, when part of it was let to families.", wiki: "es:Palacio_de_las_Dueñas_(Sevilla)"}
+- {id: lebrija, name: Palace of the Countess of Lebrija, osm: r6378993, turn: 85, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, storey: 6, wall: plaster, roof: tiles}, phases: [[1580, now, whole]], built: "16th century, rebuilt from 1901",
+   text: "Its floors are Roman mosaics that the countess bought from Itálica.", wiki: "es:Palacio_de_la_condesa_de_Lebrija"}
+- {id: pinelo, name: House of the Pinelos, osm: w119568946, turn: 285, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, storey: 5.5, wall: plaster, roof: tiles}, phases: [[1510, now, whole]], built: "about 1500",
+   text: "The house of a merchant family from Genoa. Many Genoese lived in Seville and lent money for the voyages.", wiki: "es:Casa_de_los_Pinelo_(Sevilla)"}
+- {id: algaba, name: Palace of the Marquesses of La Algaba, osm: w68697026, turn: 265, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, storey: 5.5, wall: brick, roof: tiles}, phases: [[1474, now, whole]], built: "15th century",
+   text: "A Mudéjar palace beside the market of Calle Feria.", wiki: "es:Palacio_de_los_Marqueses_de_La_Algaba"}
+- {id: fadrique, name: Tower of Don Fadrique, osm: w119860764, turn: 175, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8.6, height: 25}, phases: [[1252, now, whole]], built: "1252",
+   text: "The tower of the palace of Prince Fadrique, brother of Alfonso X, who had him put to death in 1277. Its floors go from Romanesque to Gothic.", wiki: "es:Convento_de_Santa_Clara_(Sevilla)"}
+- {id: venerables, name: Hospital de los Venerables, osm: r1642954, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1697, now, whole]], built: "1675 to 1697",
+   text: "A home for old and poor priests, with a sunken court and a church painted from floor to vault.", wiki: "es:Hospital_de_los_Venerables_(Sevilla)"}
+- {id: bellas-artes, name: Museum of Fine Arts, osm: r6252947, turn: 125, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 6.5, wall: plaster, roof: tiles}, phases: [[1612, now, whole]], built: "church finished in 1612, the rest until 1729", earlier: [Convent of La Merced, 1839],
+   text: "A convent of the Mercedarians, who raised money to free captives. After the convents were closed in 1835 it became the museum for the paintings taken from them.", wiki: "es:Museo_de_Bellas_Artes_de_Sevilla"}
+- {id: san-agustin, name: Friary of San Agustín, osm: w178000552, turn: 260, rank: 4, evidence: excavated,
+   shape: {kind: palace, width: 80, depth: 74, height: 11, courts: 2, wing: 9, colour: plaster, roof: tiles}, phases: [[1292, 1810, whole], [1810, now, ruin, {kind: palace, width: 56, depth: 14, height: 6, courts: 1, wing: 5, colour: plaster, roof: tiles}]], built: "13th century",
+   text: "The Augustinian house outside the Gate of Carmona. French troops wrecked it in 1810.", wiki: "es:Monasterio_de_San_Agustín_(Sevilla)"}
+
+# Parish churches and convents.
+- {id: salvador, name: Church of El Salvador, at: [37.38985, -5.99266], turn: 265, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 34, depth: 50, height: 26, dome: {diameter: 14, top: 43}, colour: ochre}, phases: [[1712, now, whole]], built: "1674 to 1712",
+   text: "The city's second church, on the ground of its first Friday mosque. A first new church fell down in 1679, before it was opened.", wiki: "es:Iglesia_del_Salvador_(Sevilla)"}
+- {id: santa-ana, name: Church of Santa Ana, osm: w182735290, turn: 237, rank: 2, evidence: standing,
+   shape: {kind: church, width: 26, depth: 56, height: 20, brick: true, tower: {x: -9.8, y: 24.8, side: 5.5, height: 40}}, phases: [[1300, now, whole]], built: "from about 1280",
+   text: "The first church the Castilian kings built anew in Seville, called the cathedral of Triana.", wiki: "es:Iglesia_de_Santa_Ana_(Sevilla)"}
+- {id: san-luis, name: San Luis de los Franceses, osm: w68695391, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 27, depth: 34, height: 24, towers: 32, tower: 5, dome: {diameter: 14, top: 41}, colour: ochre}, phases: [[1731, now, whole]], built: "1699 to 1731",
+   text: "The church of the Jesuits' novices, round inside, by Leonardo de Figueroa.", wiki: "es:Iglesia_de_San_Luis_de_los_Franceses_(Sevilla)"}
+- {id: magdalena, name: Church of La Magdalena, osm: w116689837, turn: 303, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 34, depth: 66, height: 24, dome: {diameter: 15, top: 42}, towers: 30, single: true, tower: 6.5, colour: ochre}, phases: [[1280, 1691, whole, {kind: church, width: 26, depth: 60, height: 18, brick: true}], [1709, now, whole]], built: "1691 to 1709",
+   earlier: [Church of San Pablo, 1835], text: "The church of the Dominicans, whose first house here dated from soon after 1248. Bartolomé de las Casas, who wrote against the treatment of the peoples of the Americas, was made a bishop in the old church in 1544.", wiki: "es:Iglesia_de_Santa_María_Magdalena_(Sevilla)"}
+- {id: anunciacion, name: Church of La Anunciación, osm: w119556950, turn: 175, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 48, height: 22, dome: {diameter: 12, top: 37}, colour: ochre}, phases: [[1579, now, whole]], built: "1565 to 1579",
+   text: "The church of the Jesuits. After they were expelled in 1767 their house became the university.", wiki: "es:Iglesia_de_la_Anunciación_(Sevilla)"}
+- {id: gran-poder, name: Basilica of El Gran Poder, osm: w119859349, turn: 80, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 38, height: 14, towers: 22, single: true, tower: 6.2, colour: plaster}, phases: [[1965, now, whole]], built: "1959 to 1965",
+   text: "It holds a figure of Christ carved by Juan de Mesa in 1620, which is carried through the city in the night before Good Friday.", wiki: "es:Basílica_de_Jesús_del_Gran_Poder"}
+- {id: macarena-basilica, name: Basilica of La Macarena, osm: w40660624, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 56, height: 18, towers: 24, single: true, tower: 4.8, colour: ochre}, phases: [[1949, now, whole]], built: "1941 to 1949",
+   text: "It holds the Virgin of Hope, the best known figure of Seville's Holy Week. General Queipo de Llano, who led the rising of 1936 and the killings after it, was buried here until 2022.", wiki: "es:Basílica_de_la_Macarena"}
+- {id: san-gil, name: Church of San Gil, osm: w190811256, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: church, width: 23, depth: 36, height: 13, brick: true, tower: {x: -8.3, y: 14.8, side: 5.5, height: 20}}, phases: [[1290, now, whole]], built: "late 13th century, changed since",
+   text: "One of the parish churches founded after 1248. It was burned in 1936 and restored.", wiki: "es:Iglesia_de_San_Gil_(Sevilla)"}
+- {id: santa-marina, name: Church of Santa Marina, osm: w68695384, turn: 258, rank: 4, evidence: standing,
+   shape: {kind: church, width: 26, depth: 54, height: 15, brick: true, tower: {x: -9.8, y: 23.8, side: 5.5, height: 24}}, phases: [[1300, now, whole]], built: "from about 1262",
+   text: "A Gothic and Mudéjar parish church of brick with a stone doorway.", wiki: "es:Iglesia_de_Santa_Marina_(Sevilla)"}
+- {id: san-marcos, name: Church of San Marcos, osm: w68695386, turn: 271, rank: 3, evidence: standing,
+   shape: {kind: church, width: 22, depth: 35, height: 13, brick: true, tower: {x: -7.8, y: 14.3, side: 5.5, height: 22}}, phases: [[1370, now, whole]], built: "14th century",
+   text: "Its tower of 22 metres copies the brick patterns of the Giralda.", wiki: "es:Iglesia_de_San_Marcos_(Sevilla)"}
+- {id: santa-catalina, name: Church of Santa Catalina, osm: w119440321, turn: 242, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 39, height: 13, brick: true, tower: {x: -8.8, y: 16.3, side: 5.5, height: 23}}, phases: [[1370, now, whole]], built: "after the earthquake of 1356",
+   text: "A Mudéjar parish church of brick, on Roman and Andalusi remains.", wiki: "es:Iglesia_de_Santa_Catalina_(Sevilla)"}
+- {id: san-pedro, name: Church of San Pedro, osm: w119432044, turn: 266, rank: 4, evidence: standing,
+   shape: {kind: church, width: 28, depth: 34, height: 14, brick: true, tower: {x: -10.8, y: 13.8, side: 5.5, height: 28}}, phases: [[1379, now, whole]], built: "14th century",
+   text: "The painter Diego Velázquez was baptised here on 6 June 1599.", wiki: "es:Iglesia_de_San_Pedro_(Sevilla)"}
+- {id: omnium, name: Church of Omnium Sanctorum, osm: w303650356, turn: 262, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 46, height: 14, brick: true, tower: {x: -8.8, y: 19.8, side: 5.5, height: 25}}, phases: [[1370, now, whole]], built: "13th century, rebuilt after 1356",
+   text: "The parish church of Calle Feria, whose market is the oldest of the city. Its tower has brick panels like those of the Giralda.", wiki: "es:Iglesia_de_Omnium_Sanctorum_(Sevilla)"}
+- {id: san-lorenzo, name: Church of San Lorenzo, osm: w119859348, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: church, width: 28, depth: 48, height: 13, brick: true, tower: {x: -10.8, y: 20.8, side: 5.5, height: 24}}, phases: [[1350, now, whole]], built: "14th century",
+   text: "A parish church with a Mudéjar tower in the middle of its front.", wiki: "es:Iglesia_de_San_Lorenzo_(Sevilla)"}
+- {id: san-vicente, name: Church of San Vicente, osm: w118894826, turn: 273, rank: 4, evidence: standing,
+   shape: {kind: church, width: 28, depth: 44, height: 13, brick: true, tower: {x: -10.8, y: 18.8, side: 5.5, height: 22}}, phases: [[1350, now, whole]], built: "14th century, an estimate",
+   text: "A parish church of the quarter behind the Royal Gate.", wiki: "es:Iglesia_de_San_Vicente_(Sevilla)"}
+- {id: san-andres, name: Church of San Andrés, osm: w62021028, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: church, width: 26, depth: 36, height: 13, brick: true, tower: {x: -9.8, y: 14.8, side: 5.5, height: 22}}, phases: [[1370, now, whole]], built: "14th century, an estimate",
+   text: "A Mudéjar parish church in the middle of the old town.", wiki: "es:Iglesia_de_San_Andrés_(Sevilla)"}
+- {id: san-martin, name: Church of San Martín, osm: w40509107, turn: 264, rank: 4, evidence: standing,
+   shape: {kind: church, width: 18, depth: 42, height: 14, brick: true, tower: {x: -5.8, y: 17.8, side: 5.5, height: 20}}, phases: [[1410, now, whole]], built: "15th century",
+   text: "A small Gothic parish church.", wiki: "es:Iglesia_de_San_Martín_(Sevilla)"}
+- {id: palma, name: Church of San Juan de la Palma, osm: w177876080, turn: 273, rank: 4, evidence: standing,
+   shape: {kind: church, width: 24, depth: 44, height: 13, brick: true, tower: {x: -8.8, y: 18.8, side: 5.5, height: 22}}, phases: [[1420, now, whole]], built: "15th century and later",
+   text: "A parish church of brick and stone where a mosque had stood.", wiki: "es:Iglesia_de_San_Juan_de_la_Palma"}
+- {id: san-isidoro, name: Church of San Isidoro, osm: w119418869, turn: 283, rank: 4, evidence: standing,
+   shape: {kind: church, width: 26, depth: 38, height: 14, brick: true, tower: {x: -9.8, y: 15.8, side: 5.5, height: 22}}, phases: [[1360, now, whole]], built: "14th century",
+   text: "A parish church on the highest ground of the old town.", wiki: "es:Iglesia_de_San_Isidoro_(Sevilla)"}
+- {id: san-ildefonso, name: Church of San Ildefonso, osm: w119418842, turn: 97, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 19, depth: 42, height: 17, towers: 28, tower: 5, colour: ochre}, phases: [[1841, now, whole]], built: "1794 to 1841",
+   text: "A church with two towers in the classical style, in place of a medieval one.", wiki: "es:Iglesia_de_San_Ildefonso_(Sevilla)"}
+- {id: san-bartolome, name: Church of San Bartolomé, osm: w119550326, turn: 219, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 40, height: 16, dome: {diameter: 9, top: 28}, towers: 28, single: true, tower: 6.2, colour: plaster}, phases: [[1796, now, whole]], built: "1780 to 1796",
+   text: "A synagogue here became the church about 1500. It was pulled down in 1779 for the present one.", wiki: "es:Iglesia_de_San_Bartolomé_(Sevilla)"}
+- {id: santa-maria-blanca, name: Church of Santa María la Blanca, osm: w119429323, turn: 141, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 32, height: 12, brick: true}, phases: [[1252, now, whole]], built: "a synagogue from the 13th century, rebuilt from 1662 to 1665",
+   text: "Ferdinand III gave the mosque here to the Jews, and it was a synagogue until June 1391, when a mob attacked the Jewish quarter and killed or forced to baptism most of the people there. The church was rebuilt from 1662 to 1665.", wiki: "es:Iglesia_de_Santa_María_la_Blanca_(Sevilla)"}
+- {id: santa-cruz, name: Church of Santa Cruz, osm: w119429974, turn: 234, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 50, height: 17, dome: {diameter: 9, top: 29}, colour: ochre}, phases: [[1728, now, whole]], built: "1665 to 1728",
+   text: "The parish church of the old Jewish quarter, in what was a house of minor clerks.", wiki: "es:Iglesia_de_Santa_Cruz_(Sevilla)"}
+- {id: san-nicolas, name: Church of San Nicolás, osm: w119429326, turn: 266, rank: 4, evidence: standing,
+   shape: {kind: church, width: 26, depth: 32, height: 14, brick: true, tower: {x: -9.8, y: 12.8, side: 5.5, height: 22}}, phases: [[1758, now, whole]], built: "finished in 1758",
+   text: "A church of five aisles on pink marble columns.", wiki: "es:Iglesia_de_San_Nicolás_de_Bari_(Sevilla)"}
+- {id: san-esteban, name: Church of San Esteban, osm: w119564803, turn: 281, rank: 4, evidence: standing,
+   shape: {kind: church, width: 20, depth: 32, height: 12, brick: true, tower: {x: -6.8, y: 12.8, side: 5.5, height: 20}}, phases: [[1400, now, whole]], built: "about 1400",
+   text: "A Mudéjar parish church near the Gate of Carmona, repaired after the earthquake of 1755.", wiki: "es:Iglesia_de_San_Esteban_(Sevilla)"}
+- {id: santiago, name: Church of Santiago, osm: w119565968, turn: 241, rank: 4, evidence: standing,
+   shape: {kind: church, width: 20, depth: 30, height: 12, brick: true, tower: {x: -6.8, y: 11.8, side: 5.5, height: 20}}, phases: [[1400, now, whole]], built: "14th century, changed in 1789",
+   text: "A parish church in the east of the old town.", wiki: "es:Iglesia_de_Santiago_(Sevilla)"}
+- {id: san-julian, name: Church of San Julián, osm: w238755108, turn: 280, rank: 4, evidence: standing,
+   shape: {kind: church, width: 26, depth: 48, height: 13, brick: true, tower: {x: -9.8, y: 20.8, side: 5.5, height: 20}}, phases: [[1340, now, whole]], built: "first half of the 14th century",
+   text: "A Gothic and Mudéjar church in the north-east of the old town. It was burned on 8 April 1932 and rebuilt.", wiki: "es:Iglesia_de_San_Julián_(Sevilla)"}
+- {id: san-roque, name: Church of San Roque, osm: w66427322, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 40, height: 15, towers: 24, single: true, tower: 4.8, colour: ochre}, phases: [[1585, 1759, whole], [1764, now, whole]], built: "1585, again by 1764",
+   text: "The church of the suburb outside the Gate of Carmona. A fire on 9 December 1759 destroyed the first one.", wiki: "es:Sevilla"}
+- {id: san-bernardo, name: Church of San Bernardo, osm: w265935404, turn: 6, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 23, depth: 46, height: 17, towers: 28, single: true, tower: 5.5, dome: {diameter: 9, top: 29}, colour: ochre}, phases: [[1785, now, whole]], built: "1780 to 1785",
+   text: "The church of a quarter of foundry workers, butchers and bullfighters.", wiki: "es:Iglesia_de_San_Bernardo_(Sevilla)"}
+- {id: silencio, name: Church of San Antonio Abad, osm: w120216507, turn: 188, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 44, height: 13, towers: 20, single: true, tower: 6.5, colour: plaster}, phases: [[1730, now, whole]], built: "1720s to 1740s",
+   text: "The home of the brotherhood of El Silencio, in what was a hospital's church. It has two naves, which is rare.", wiki: "es:Iglesia_de_San_Antonio_Abad_(Sevilla)"}
+- {id: san-jose, name: Chapel of San José, osm: w119575882, turn: 196, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 26, height: 14, towers: 22, single: true, tower: 4, colour: plaster}, phases: [[1766, now, whole]], built: "1699 to 1766",
+   text: "The chapel of the guild of carpenters, with an altar that fills its walls with carved and gilded wood.", wiki: "es:Capilla_de_San_José_(Sevilla)"}
+- {id: jacinto, name: Church of San Jacinto, osm: w590601460, turn: 51, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 58, height: 17, dome: {diameter: 11, top: 31}, colour: ochre}, phases: [[1774, now, whole]], built: "1730 to 1774",
+   text: "The church of the Dominicans in Triana, rebuilt after it fell down in 1730.", wiki: "es:Iglesia_de_San_Jacinto_(Sevilla)"}
+- {id: la-o, name: Church of La O, osm: w479671632, turn: 230, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 30, height: 14, towers: 26, single: true, tower: 5.8, colour: plaster}, phases: [[1702, now, whole]], built: "1697 to 1702",
+   text: "The church of Calle Castilla in Triana, with a tower covered in tiles.", wiki: "es:Iglesia_de_Nuestra_Señora_de_la_O_(Sevilla)"}
+- {id: cachorro, name: Basilica of El Cachorro, osm: w163362242, turn: 175, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 36, depth: 48, height: 15, towers: 22, single: true, tower: 6.5, colour: ochre}, phases: [[1965, now, whole]], built: "1955 to 1965, an estimate",
+   text: "It holds a figure of the dying Christ of 1682.", wiki: "es:Triana_(Sevilla)"}
+- {id: carmen-chapel, name: Chapel of El Carmen, at: [37.38573, -6.00304], turn: 125, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 6, depth: 9, height: 8, dome: {diameter: 4, top: 15}, towers: 14, single: true, tower: 4, colour: ochre}, phases: [[1928, now, whole]], built: "1928",
+   text: "A small chapel of brick and tiles by Aníbal González at the end of the bridge of Triana.", wiki: "es:Capilla_del_Carmen_(Sevilla)"}
+- {id: santa-clara, name: Convent of Santa Clara, osm: r1645685, turn: 99, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1500, now, whole]], built: "founded in 1289, buildings of the 15th to 17th century",
+   text: "Nuns lived here until 1998 in what had been the palace of Prince Fadrique. The city uses it for exhibitions.", wiki: "es:Convento_de_Santa_Clara_(Sevilla)"}
+- {id: santa-paula, name: Convent of Santa Paula, osm: w119548822, turn: 218, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 80, depth: 96, height: 9, courts: 2, wing: 8, colour: plaster, roof: tiles}, phases: [[1489, now, whole]], built: "founded in 1473, church from 1483",
+   text: "A convent of nuns who still live and work here. Its doorway of 1504 joins brick, marble and glazed clay.", wiki: "es:Convento_de_Santa_Paula_(Sevilla)"}
+- {id: santa-ines, name: Convent of Santa Inés, osm: w430168247, turn: 178, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 66, depth: 90, height: 9, courts: 2, wing: 8, colour: plaster, roof: tiles}, phases: [[1376, now, whole]], built: "founded in 1374",
+   text: "María Coronel founded it in the houses of her family.", wiki: "es:Convento_de_Santa_Inés_(Sevilla)"}
+- {id: san-leandro, name: Convent of San Leandro, osm: r1641609, turn: 212, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1369, now, whole]], built: "here since 1369, rebuilt about 1600",
+   text: "A convent of Augustinian nuns.", wiki: "es:Convento_de_San_Leandro_(Sevilla)"}
+- {id: san-jeronimo, name: Monastery of San Jerónimo de Buenavista, osm: w406637638, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: court, width: 58, depth: 58, height: 13, porch: 8, ground: grass, stone: true}, phases: [[1450, 1835, whole], [1835, 1984, ruin, {kind: court, width: 58, depth: 58, height: 7, porch: 3, ground: grass, stone: true}], [1984, now, whole]], built: "1414 to 1450, its cloister later",
+   text: "Kings slept here on the night before they entered the city, Charles V in 1526 among them.", wiki: "es:Monasterio_de_San_Jerónimo_de_Buenavista"}
+- {id: isidoro-campo, name: Monastery of San Isidoro del Campo, osm: w93493442, turn: 265, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 11, square: true, town: true, cones: false, towers: [[37.43408, -6.03690, 8, 16], [37.43408, -6.03635, 8, 14], [37.43358, -6.03635, 8, 14], [37.43358, -6.03690, 8, 16]]}, phases: [[1310, now, whole]], built: "founded in 1301",
+   text: "Guzmán el Bueno and María Alonso Coronel founded it as their burial place. In the 16th century monks here read forbidden Protestant books. Some were burned, and Casiodoro de Reina, who fled, made the first printed Bible in Spanish.", wiki: "es:Monasterio_de_San_Isidoro_del_Campo"}
+- {id: san-lazaro, name: Hospital of San Lázaro, osm: w71002004, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 110, depth: 90, height: 9, courts: 3, wing: 9, colour: plaster, roof: tiles}, phases: [[1350, now, whole]], built: "from the 13th or 14th century, most of it later",
+   text: "A hospital for lepers a kilometre from the walls, and still a hospital.", wiki: "es:Hospital_de_San_Lázaro_(Sevilla)"}
+- {id: cruz-campo, name: Shrine of the Cruz del Campo, at: [37.38800, -5.96610], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 7, height: 8, dome: 4}, phases: [[1482, now, whole]], built: "1380 or 1482, disputed",
+   text: "A cross under a small dome on the road to Carmona, where the arches of the aqueduct began.", wiki: "es:Cruz_del_Campo"}
+- {id: buhaira, name: Buhaira Palace, at: [37.38300, -5.97985], turn: 175, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 48, depth: 46, height: 7, porch: 6, ground: water}, phases: [[1172, 1300, whole], [1300, 1895, ruin, {kind: court, width: 48, depth: 46, height: 2.5, porch: 1.5, ground: grass}], [1895, now, whole, {kind: palace, width: 26, depth: 16, height: 11, courts: 1, wing: 8, colour: brick, roof: tiles}]], built: "1171 to 1172, a new house about 1895",
+   text: "A summer palace of the Almohad caliph beside a large pool, which the aqueduct filled. The first of its orchards had thousands of olive and fruit trees. Its plan here is a guess.", wiki: "es:Historia_de_Sevilla"}
+
+# The harbour of the Indies. Each ship stands for the many that lay there.
+- {id: fleet-1, name: Ship of the Indies fleet, at: [37.38420, -5.99925], turn: 135, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 9, depth: 33, height: 27, masts: 3}, phases: [[1503, 1717, whole]], built: "stands for the many of the 16th and 17th century",
+   text: "Ships for the Indies loaded wine, oil, flour, cloth and tools at the Arenal, and brought back silver, hides and dyes. Enslaved Africans were also sold in the city. Large galleons stayed at Sanlúcar or Bonanza, since the river was too shallow for them.", wiki: "es:Puerto_de_Sevilla"}
+- {id: fleet-2, name: Ship of the Indies fleet, at: [37.38350, -5.99840], turn: 138, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 8, depth: 28, height: 24, masts: 3}, phases: [[1503, 1717, whole]], built: "stands for the many of the 16th and 17th century",
+   text: "A ship at the bank of the Arenal.", wiki: "es:Puerto_de_Sevilla"}
+- {id: fleet-3, name: Ship of the Indies fleet, at: [37.38485, -6.00005], turn: 132, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 8, depth: 30, height: 25, masts: 3}, phases: [[1520, 1660, whole]], built: "stands for the many of the 16th and 17th century",
+   text: "A ship at the bank of the Arenal.", wiki: "es:Puerto_de_Sevilla"}
+- {id: fleet-4, name: Ship of the Indies fleet, at: [37.38150, -5.99655], turn: 150, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 9, depth: 34, height: 28, masts: 3}, phases: [[1540, 1717, whole]], built: "stands for the many of the 16th and 17th century",
+   text: "A ship off the Golden Tower.", wiki: "es:Puerto_de_Sevilla"}
+- {id: fleet-5, name: Ship of the Indies fleet, at: [37.38280, -5.99850], turn: 140, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 25, height: 21, masts: 3}, phases: [[1503, 1717, whole]], built: "stands for the many of the 16th and 17th century",
+   text: "A ship on the side of Triana, whose sailors, shipwrights and potters lived from the fleets.", wiki: "es:Puerto_de_Sevilla"}
+- {id: magellan, name: Trinidad, at: [37.37900, -5.99520], turn: 165, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 7.5, depth: 26, height: 23, masts: 3}, phases: [[1518, 1520, whole]], built: "here from 1518 to 10 August 1519",
+   text: "Ferdinand Magellan's ship. His five ships left the Muelle de las Mulas on 10 August 1519. One of them, the Victoria, came back in 1522 with 18 men, the first to sail around the world.", wiki: "es:Puerto_de_Sevilla"}
+
+# The 18th and 19th centuries.
+- {id: tabacos, name: Royal Tobacco Factory, osm: r1020882, turn: 18, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, storey: 7, wall: travertine, roof: paving}, phases: [[1758, now, whole]], built: "1728 to 1770, at work from 1758",
+   text: "One of the largest buildings of its time in Spain, with a moat, stables and its own prison. From the 19th century thousands of women rolled cigars and cigarettes here, and Mérimée and Bizet made Carmen one of them. The university moved in from 1954.", wiki: "es:Real_Fábrica_de_Tabacos_de_Sevilla"}
+- {id: tabacos-san-pedro, name: First tobacco factory, at: [37.39320, -5.99060], turn: 175, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 60, depth: 50, height: 10, courts: 2, wing: 8, colour: plaster, roof: tiles}, phases: [[1620, 1762, whole]], built: "1620",
+   text: "The first tobacco factory of Europe worked beside the church of San Pedro. Its outline is a guess.", wiki: "es:Real_Fábrica_de_Tabacos_de_Sevilla"}
+- {id: san-telmo, name: Palace of San Telmo, osm: w441795089, turn: 287, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 122, depth: 70, height: 16, courts: 2, wing: 12, colour: plaster, roof: tiles}, phases: [[1734, now, whole]], built: "1682 to 1796",
+   text: "A school in which orphan boys learned to be pilots for the ships to the Indies. From 1849 the Duke of Montpensier lived here, and since 1992 it is the seat of Andalusia's president.", wiki: "es:Palacio_de_San_Telmo"}
+- {id: artilleria, name: Royal Artillery Factory, osm: r5678839, turn: 275, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, vaults: 14}, phases: [[1565, 1725, whole, {kind: shed, width: 70, depth: 60, height: 10, spans: 3, face: brick}], [1740, now, whole]], built: "founded in 1565, the present halls 1725 to 1796",
+   text: "Cannons for Spain and its colonies were cast here until 1991. In the 18th century it was the largest cannon foundry in Spain.", wiki: "es:Real_Fábrica_de_Artillería_de_Sevilla"}
+- {id: maestranza, name: Maestranza bullring, osm: r8688482, turn: 195, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 104, width: 98, height: 13, arena: [64, 58], storeys: 1}, phases: [[1766, now, whole]], built: "1754 to 1881",
+   text: "One of the oldest large bullrings of Spain. It went up in pieces for over a century, so the ring is not a true circle.", wiki: "es:Plaza_de_toros_de_Sevilla"}
+- {id: triana-bridge, name: Bridge of Isabella II, at: [37.38633, -6.00239], turn: 35, rank: 1, evidence: standing,
+   shape: {kind: deckarch, length: 154, spans: 3, width: 16, deck: 11, rise: 7}, phases: [[1852, now, whole]], built: "1845 to 1852", 
+   text: "The first fixed bridge over the river at Seville, of iron arches, which took the place of the bridge of boats after 681 years. Everyone calls it the bridge of Triana.", wiki: "es:Puente_de_Isabel_II"}
+- {id: lonja-barranco, name: Barranco market hall, osm: w120418445, turn: 317, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 21, depth: 37, height: 9, spans: 3}, phases: [[1883, now, whole]], built: "finished in 1883",
+   text: "An iron hall made by a foundry of the city. It was the fish market until 1970 and is a food hall now.", wiki: "es:Puente_de_Isabel_II"}
+- {id: plaza-armas, name: Plaza de Armas Station, osm: w27756958, turn: 165, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 72, depth: 108, height: 24, spans: 1, face: brick}, phases: [[1859, 1901, whole, {kind: shed, width: 40, depth: 80, height: 12, spans: 1, face: brick}], [1901, now, whole]], built: "a first one 1859, this one 1901",
+   text: "The station of the line to Córdoba and Madrid, in brick with Moorish arches. Trains left it in 1990. It was a pavilion of the Expo in 1992 and is a shopping centre now.", wiki: "es:Estación_de_Sevilla-Plaza_de_Armas"}
+- {id: san-bernardo-station, name: San Bernardo Station, osm: w32525369, turn: 262, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 100, depth: 40, height: 14, spans: 1, face: brick}, phases: [[1902, now, whole]], built: "1902", earlier: [Cádiz Station, 1991],
+   text: "The station of the trains to Cádiz. It is a market hall today.", wiki: "es:Antigua_estación_de_San_Bernardo_(Sevilla)"}
+- {id: perdigones, name: Shot tower, osm: w49398691, turn: 188, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8, height: 45}, phases: [[1890, now, whole]], built: "about 1890",
+   text: "Molten lead was dropped down this tower to make shot. A camera obscura at its top shows the city.", wiki: "es:Torre_de_los_Perdigones_(Sevilla)"}
+- {id: costurero, name: Queen's Sewing Box, osm: w66825181, turn: 254, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 10, depth: 9, height: 9, courts: 1, wing: 4.5, colour: plaster, roof: flat}, phases: [[1893, now, whole]], built: "1893",
+   text: "A guard's house in the garden of San Telmo, in the Moorish style. Its name comes from a tale.", wiki: "es:Costurero_de_la_Reina_(Sevilla)"}
+- {id: montpensier, name: Palace of the Dukes of Montpensier, osm: r2398479, turn: 350, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 5, wall: brick, roof: tiles}, phases: [[1855, now, whole]], built: "about 1855, on an older palace",
+   text: "Hernán Cortés, who had conquered the Aztec empire, died in the older house here in 1547. A school uses it now.", wiki: "es:Castilleja_de_la_Cuesta"}
+- {id: guzmanes, name: Palace of the Guzmanes, osm: w421494211, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1700, now, whole]], built: "from the 16th century, an estimate",
+   text: "A country palace on the edge of the Aljarafe with gardens down the slope. It is a hall of residence of the university.", wiki: "es:Valencina_de_la_Concepción"}
+
+# The exhibition of 1929 and the city of its time.
+- {id: plaza-espana, name: Plaza de España, osm: r4468922, at: [37.37686, -5.98750], turn: 244, rank: 1, evidence: standing,
+   shape: {kind: hemiciclo, width: 318, reach: 189, depth: 19, height: 16, towers: 72}, phases: [[1928, now, whole]], built: "1914 to 1929",
+   text: "The largest building of the Ibero-American Exposition of 1929, by Aníbal González. Its arms open towards the river and the Americas, and 48 benches of painted tiles stand for the provinces of Spain. About a thousand people worked on it at once.", wiki: "es:Plaza_de_España_(Sevilla)"}
+- {id: capitania, name: Army headquarters, osm: w70085389, turn: 106, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 5, wall: brick, roof: tiles}, phases: [[1928, now, whole]], built: "about 1928, an estimate",
+   text: "The long wing behind the Plaza de España.", wiki: "es:Plaza_de_España_(Sevilla)"}
+- {id: arqueologico, name: Archaeological Museum, osm: w35781524, turn: 336, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 116, depth: 38, height: 15, courts: 1, wing: 19, colour: travertine, roof: flat}, phases: [[1919, now, whole]], built: "1912 to 1919", earlier: [Fine Arts Pavilion, 1946],
+   text: "The Fine Arts Pavilion of the exposition, by Aníbal González. The museum holds the finds from Itálica and the treasure of El Carambolo.", wiki: "es:Museo_Arqueológico_de_Sevilla"}
+- {id: mudejar, name: Mudéjar Pavilion, osm: w35781525, turn: 153, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 94, depth: 44, height: 17, courts: 1, wing: 13, colour: brick, roof: tiles}, phases: [[1914, now, whole]], built: "1914",
+   text: "A pavilion of the exposition in the style of medieval Seville, now a museum of crafts and customs.", wiki: "es:Museo_de_Artes_y_Costumbres_Populares_(Sevilla)"}
+- {id: pabellon-real, name: Royal Pavilion, osm: r6594022, turn: 288, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 32, depth: 30, height: 12, courts: 1, wing: 15, colour: brick, roof: tiles}, phases: [[1917, now, whole]], built: "1916",
+   text: "The third building on the Plaza de América, in a late Gothic style.", wiki: "es:Pabellón_Real_(Sevilla)"}
+- {id: lope-vega, name: Lope de Vega Theatre and Casino, osm: w37522264, turn: 321, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, domes: [{at: [-12, -10], diameter: 24, top: 25}]}, phases: [[1929, now, whole]], built: "1927 to 1929, by Vicente Traver", earlier: [Theatre of the Exposition, 1936],
+   text: "The pavilion of the city of Seville at the exposition, with a theatre and a round ballroom.", wiki: "es:Teatro_Lope_de_Vega_(Sevilla)"}
+- {id: peru, name: Pavilion of Peru, osm: w60740327, turn: 211, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 44, depth: 37, height: 13, courts: 1, wing: 9, colour: plaster, roof: tiles}, phases: [[1929, now, whole]], built: "1927 to 1929, by Manuel Piqueras Cotolí",
+   text: "Peru's pavilion at the exposition, with Inca and Spanish forms on one front. It holds the House of Science.", wiki: "es:Pabellón_de_Perú"}
+- {id: argentina, name: Pavilion of Argentina, osm: r6054646, turn: 244, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, towers: [{at: [0, 0], side: 9, height: 28}]}, phases: [[1929, now, whole]], built: "1926 to 1929, by Martín Noel",
+   text: "Argentina's pavilion at the exposition. It is a school of dance.", wiki: "es:Pabellón_de_Argentina_(Exposición_Iberoamericana)"}
+- {id: mexico-1929, name: Pavilion of Mexico, osm: w119746417, turn: 243, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: rose, roof: flat}, phases: [[1929, now, whole]], built: "1927 to 1928, by Manuel María Amábilis",
+   text: "Mexico's pavilion took its forms from the Maya cities of Yucatán.", wiki: "es:Pabellón_de_México_en_la_Exposición_de_1929"}
+- {id: brasil, name: Pavilion of Brazil, osm: r3331981, turn: 245, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1929, now, whole]], built: "1928 to 1929",
+   text: "Brazil's pavilion at the exposition, now of the university.", wiki: "es:Exposición_Iberoamericana_de_Sevilla_(1929)"}
+- {id: marruecos-1929, name: Pavilion of Morocco, osm: w35781517, turn: 178, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 34, depth: 26, height: 8, court: [12, 9], minaret: {at: [12, 8], height: 18}}, phases: [[1929, now, whole]], built: "1929",
+   text: "The pavilion of the Spanish protectorate in Morocco, by José Gutiérrez Lescura and the painter Mariano Bertuchi.", wiki: "es:Exposición_Iberoamericana_de_Sevilla_(1929)"}
+- {id: hotel-alfonso, name: Hotel Alfonso XIII, at: [37.38185, -5.99290], turn: 290, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 74, depth: 66, height: 18, courts: 1, wing: 17, colour: brick, roof: tiles}, phases: [[1928, now, whole]], built: "1916 to 1928",
+   text: "The hotel for the guests of the exposition, by José Espiau, around a court with arcades.", wiki: "es:Hotel_Alfonso_XIII_(Sevilla)"}
+- {id: coliseo, name: Coliseo España, osm: w217797960, turn: 253, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, storey: 5, wall: brick, roof: flat, towers: [{at: [-12, -18], side: 6, height: 28}]}, phases: [[1931, now, whole]], built: "1925 to 1931, by José and Aurelio Gómez Millán",
+   text: "A theatre and cinema in brick and tiles, now offices.", wiki: "es:Edificio_Coliseo_(Sevilla)"}
+- {id: adriatica, name: La Adriática, osm: w259077677, turn: 310, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, storey: 4, wall: plaster, roof: flat, towers: [{at: [-2, 6], side: 6, height: 30}]}, phases: [[1922, now, whole]], built: "1914 to 1922, by José Espiau",
+   text: "An insurance company's house on the new avenue, for which older streets were cut through.", wiki: "es:José_Espiau_y_Muñoz"}
+- {id: telefonica, name: Telephone building, osm: w377129024, turn: 265, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 4.5, wall: brick, roof: flat, towers: [{at: [-7, 9], side: 6, height: 31}]}, phases: [[1928, now, whole]], built: "1926 to 1928, by Juan Talavera",
+   text: "The telephone exchange on the Plaza Nueva, in brick with a tower like those of the city's Baroque churches.", wiki: "es:Plaza_Nueva_(Sevilla)"}
+
+# Between the exhibitions.
+- {id: tablada, name: Tablada air base, at: [37.36250, -6.01000], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: sheds, width: 260, depth: 60, height: 11, count: 5}, phases: [[1920, now, whole]], built: "founded in 1915, halls from 1920",
+   text: "The military airfield of the plain south of Triana. The plane Jesús del Gran Poder left for South America here in March 1929. From 20 July 1936 planes brought troops of the Army of Africa here for the rising against the Republic. The halls are simplified.", wiki: "es:Acuartelamiento_Aéreo_de_Tablada"}
+- {id: villamarin, name: Benito Villamarín Stadium, osm: w28355046, turn: 153, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 195, width: 160, height: 36, field: [105, 68]}, phases: [[1929, 1959, whole, {kind: stadium, length: 150, width: 105, height: 9, field: [105, 68]}], [1959, now, whole]], built: "1929, rebuilt since",
+   text: "The ground of Real Betis, built for the exposition of 1929.", wiki: "es:Estadio_Benito_Villamarín"}
+- {id: pizjuan, name: Ramón Sánchez-Pizjuán Stadium, osm: w22742138, turn: 6, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 180, width: 150, height: 30, field: [105, 68]}, phases: [[1958, now, whole]], built: "1956 to 1958",
+   text: "The ground of Sevilla FC, opened on 7 September 1958.", wiki: "es:Estadio_Ramón_Sánchez-Pizjuán"}
+- {id: remedios-tobacco, name: Tobacco factory of Los Remedios, osm: w221858755, turn: 68, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, storey: 4.5, wall: concrete, roof: flat}, phases: [[1950, now, whole]], built: "about 1950",
+   text: "The work of the old tobacco factory moved here, until it ended in 2007.", wiki: "es:Los_Remedios_(Sevilla)"}
+- {id: remedios-tower, name: Torre de los Remedios, osm: w356748712, turn: 57, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 66, storey: 3.2, wall: brick, roof: flat}, phases: [[1981, now, whole]], built: "1954 to 1981, with a stop from 1956 to 1976",
+   text: "An office tower of 17 floors. It was begun in 1954, stood as a skeleton for twenty years and opened in 1981.", wiki: "es:Torre_de_Los_Remedios"}
+- {id: laboral, name: Labour University, at: [37.35550, -5.93800], turn: 59, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: flat}, osm: w1373541639, phases: [[1956, now, whole]], built: "1949 to 1956", earlier: [Universidad Laboral, 1997],
+   text: "A boarding school in which the Franco regime taught trades to workers' sons. Since 1997 it is the Pablo de Olavide University.", wiki: "es:Universidad_Laboral_de_Sevilla"}
+- {id: virgen-rocio, name: Virgen del Rocío Hospital, osm: w36740314, turn: 247, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 34, storey: 3.6, wall: concrete, roof: flat}, phases: [[1955, now, whole]], built: "1955",
+   text: "A large public hospital, opened in 1955 under the name of García Morato, a pilot of Franco's side in the civil war.", wiki: "es:Hospital_Universitario_Virgen_del_Rocío_(Sevilla)"}
+- {id: carmelite-ruin, name: Basilica of the Inmaculada Milagrosa, osm: w35783389, turn: 55, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: flat}, phases: [[1935, now, ruin]], built: "begun in 1928, never finished",
+   text: "The start of a giant church by Aníbal González, whose towers were to be 100 metres high. He died in 1929 and only the lower walls were built. A restaurant uses them.", wiki: "es:La_Buhaira"}
+
+# Seville of the Expo '92 and since.
+- {id: santa-justa, name: Santa Justa Station, osm: w18548712, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 120, depth: 300, height: 16, spans: 6}, phases: [[1991, now, whole]], built: "1987 to 1991, by Antonio Cruz and Antonio Ortiz",
+   text: "It opened on 2 May 1991. In April 1992 Spain's first fast train line linked it with Madrid.", wiki: "es:Estación_de_Sevilla-Santa_Justa"}
+- {id: maestranza-theatre, name: Maestranza Theatre, osm: w28111649, turn: 237, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: paving, domes: [{at: [8, 6], diameter: 44, top: 27}]}, phases: [[1991, now, whole]], built: "1987 to 1991",
+   text: "Seville's opera house, behind the old front of an artillery store.", wiki: "es:Teatro_de_la_Maestranza"}
+- {id: alamillo, name: Alamillo Bridge, at: [37.41335, -5.99060], turn: 92, rank: 1, evidence: standing,
+   shape: {kind: hanging, length: 250, side: 25, width: 32, deck: 13, height: 142, leaning: true}, phases: [[1992, now, whole]], built: "1989 to 1992, by Santiago Calatrava",
+   text: "A bridge of 200 metres held by one leaning mast and 26 cables. The mast's own weight balances the deck, so it needs no cables behind it.", wiki: "es:Puente_del_Alamillo_(Sevilla)"}
+- {id: barqueta-bridge, name: Barqueta Bridge, at: [37.40437, -5.99730], turn: 126, rank: 2, evidence: standing,
+   shape: {kind: bowstring, length: 168, spans: 1, width: 21, deck: 10, height: 30}, phases: [[1992, now, whole]], built: "1989 to 1992, by Juan José Arenas and Marcos Pantaleón",
+   text: "The main way into the Expo of 1992, hung from a single arch.", wiki: "es:Puente_de_la_Barqueta"}
+- {id: expiracion, name: Bridge of Cristo de la Expiración, at: [37.39043, -6.00585], turn: 83, rank: 3, evidence: standing,
+   shape: {kind: bowstring, length: 130, spans: 1, width: 30, deck: 10, height: 24}, phases: [[1991, now, whole]], built: "1991, by José Luis Manzanares",
+   text: "A flat arch with white awnings along its sides, on the ground where the river was dammed from 1951 to the 1990s.", wiki: "es:Puente_del_Cristo_de_la_Expiración_(Sevilla)"}
+- {id: cartuja-footbridge, name: Cartuja Footbridge, at: [37.39625, -6.00446], turn: 127, rank: 4, evidence: standing,
+   shape: {kind: deckarch, length: 235, spans: 1, width: 11, deck: 10, rise: 5}, phases: [[1991, now, whole]], built: "1991, by Fritz Leonhardt and Luis Viñuela",
+   text: "One of the slimmest bridges of its kind, for people on foot on their way to the Expo.", wiki: "es:Pasarela_de_la_Cartuja_(Sevilla)"}
+- {id: centenario, name: Fifth Centenary Bridge, at: [37.35050, -5.99493], turn: 137, rank: 2, evidence: standing,
+   shape: {kind: hanging, length: 564, side: 150, width: 22, deck: 47, height: 102, stayed: true}, phases: [[1991, now, whole]], built: "1991, by José Antonio Fernández Ordóñez and Julio Martínez Calzón",
+   text: "The motorway bridge over the dock, high enough for the ships to pass beneath.", wiki: "es:Puente_Centenario"}
+- {id: pabellon-espana, name: Pavilion of Spain, osm: r1652630, turn: 192, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: marble, roof: flat, domes: [{at: [18, 52], diameter: 34, top: 28}]}, phases: [[1992, now, whole]], built: "1992, by Julio Cano Lasso",
+   text: "A white cube and a dome beside the lake of the Expo. It is part of the theme park Isla Mágica.", wiki: "es:Exposición_Universal_de_Sevilla_de_1992"}
+- {id: navegacion, name: Pavilion of Navigation, osm: w120294260, turn: 102, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 160, depth: 60, height: 19, spans: 1}, phases: [[1992, now, whole]], built: "1992, by Guillermo Vázquez Consuegra",
+   text: "A hall with a vaulted roof like a ship's hull upside down, now a museum of seafaring.", wiki: "es:Pabellón_de_la_Navegación_(Sevilla)"}
+- {id: schindler, name: Schindler Tower, osm: w102882421, turn: 131, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 11, height: 65}, phases: [[1992, now, whole]], built: "1992, by Guillermo Vázquez Consuegra",
+   text: "The lookout tower of the Expo, on the bank of the river.", wiki: "es:Torre_Schindler_(Sevilla)"}
+- {id: futuro, name: Pavilion of the Future, osm: w120263931, turn: 103, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, roof: flat}, phases: [[1992, now, whole]], built: "1992, by Martorell, Bohigas and Mackay with Peter Rice",
+   text: "Its front of thin granite arches is held up by cables. The archive of Andalusia has it now.", wiki: "es:Archivo_General_de_Andalucía"}
+- {id: hungria, name: Pavilion of Hungary, osm: w72144798, turn: 192, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: gable, pitch: 58, colour: slate}, towers: [{at: [-3, -14], side: 5, height: 21}, {at: [0, 0], side: 5, height: 23}, {at: [3, 14], side: 5, height: 21}]}, phases: [[1992, now, whole]], built: "1992, by Imre Makovecz",
+   text: "A timber hall under a slate roof with a row of towers, like the churches of a Hungarian village.", wiki: "es:Exposición_Universal_de_Sevilla_de_1992"}
+- {id: marruecos-1992, name: Pavilion of Morocco of 1992, osm: w70971081, turn: 82, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 48, depth: 46, height: 16, courts: 1, wing: 14, colour: plaster, roof: flat}, phases: [[1992, now, whole]], built: "1992, by Michel Pinseau",
+   text: "Morocco's pavilion at the Expo. Since 1999 a foundation for the cultures of the Mediterranean has its seat here.", wiki: "es:Fundación_Tres_Culturas"}
+- {id: finlandia, name: Pavilion of Finland, osm: w203369236, turn: 192, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, roof: flat}, phases: [[1992, now, whole]], built: "1992",
+   text: "One building of steel and one of wood, with a narrow gap between.", wiki: "es:Exposición_Universal_de_Sevilla_de_1992"}
+- {id: francia, name: Pavilion of France, osm: w120503117, turn: 191, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, roof: flat}, phases: [[1992, now, whole]], built: "1992",
+   text: "France's pavilion at the Expo.", wiki: "es:Exposición_Universal_de_Sevilla_de_1992"}
+- {id: esfera, name: Bioclimatic Sphere, osm: w146860779, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: egg, width: 22, depth: 22, height: 22}, phases: [[1992, now, whole]], built: "1992",
+   text: "A sphere of pipes 22 metres wide. It sprayed a fine mist on the visitors of the Expo in the summer heat.", wiki: "es:Exposición_Universal_de_Sevilla_de_1992"}
+- {id: teatro-central, name: Teatro Central, osm: w59298969, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat}, phases: [[1992, now, whole]], built: "1992",
+   text: "A theatre of the Expo for modern plays, dance and flamenco.", wiki: "es:Teatro_Central_(Sevilla)"}
+- {id: columbus-egg, name: Birth of a New Man, at: [37.42750, -5.99279], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: egg, width: 24, depth: 24, height: 45}, phases: [[1995, now, whole]], built: "1995, by Zurab Tsereteli",
+   text: "A gift of the city of Moscow for the fifth centenary of 1492: a bronze Columbus of 32 metres inside an egg of 45 metres, made of the sails of his ships.", wiki: "es:Huevo_de_Colón_(Sevilla)"}
+- {id: torretriana, name: Torretriana, osm: w358239737, turn: 290, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 34, storey: 4, wall: brick, roof: flat}, phases: [[1993, now, whole]], built: "1993, by Francisco Javier Sáenz de Oiza",
+   text: "A round office building of Andalusia's government. Its architect thought of Castel Sant'Angelo in Rome.", wiki: "es:Torre_Triana_(Sevilla)"}
+- {id: airport, name: Seville Airport, osm: w19827032, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: paving, domes: [{at: [-60, -60], diameter: 22, top: 20}, {at: [-20, -20], diameter: 22, top: 20}, {at: [20, 20], diameter: 22, top: 20}, {at: [60, 60], diameter: 22, top: 20}]}, phases: [[1991, now, whole]], built: "1987 to 1991, by Rafael Moneo",
+   text: "The terminal of 1991, whose arches recall the mosque of Córdoba. The first terminal was built in 1957.", wiki: "es:Aeropuerto_de_Sevilla"}
+- {id: fibes, name: Conference centre, at: [37.40500, -5.93350], turn: 160, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 220, depth: 110, height: 22, courts: 1, wing: 55, colour: plaster, roof: flat}, phases: [[1989, now, whole]], built: "1989, by Álvaro Navarro, enlarged in 2012",
+   text: "Fairs and congresses are held here. Its main hall has a gilded dome, which is left out here.", wiki: "es:Fibes"}
+- {id: estadio-cartuja, name: La Cartuja Stadium, osm: r6138566, turn: 2, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 255, width: 210, height: 38, field: [105, 68]}, phases: [[1999, now, whole]], built: "1997 to 1999, by Antonio Cruz and Antonio Ortiz",
+   text: "It was built for a world championship of athletics and for two bids for the Olympic Games that failed.", wiki: "es:Estadio_La_Cartuja"}
+- {id: setas, name: Metropol Parasol, osm: w138602581, turn: 173, rank: 1, evidence: standing,
+   shape: {kind: setas, width: 72, depth: 150, height: 26}, phases: [[2011, now, whole]], built: "2005 to 2011, by Jürgen Mayer",
+   text: "Six parasols of timber, called the mushrooms, over a square where a market hall stood until 1973. Roman streets and mosaics found in the digging can be seen below, and a path runs over the top.", wiki: "es:Setas_de_Sevilla"}
+- {id: torre-sevilla, name: Torre Sevilla, osm: w358239739, turn: 114, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 180.5, storey: 4.6, wall: rose, roof: flat}, phases: [[2015, now, whole]], built: "2007 to 2015, by César Pelli",
+   text: "The first skyscraper of the city, 180.5 metres high, with 37 floors. UNESCO asked for it to be lower, for the sake of the view of the Giralda.", wiki: "es:Torre_Sevilla"}
+- {id: acuario, name: Aquarium, osm: w200571618, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: concrete, roof: flat}, phases: [[2014, now, whole]], built: "2014",
+   text: "It follows Magellan's voyage from the Guadalquivir around the world, near the quay he left from.", wiki: "es:Acuario_de_Sevilla"}

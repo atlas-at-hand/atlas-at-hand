@@ -1,0 +1,470 @@
+# The landmarks of Guangzhou, with the recipe each one is drawn from (web/src/city/landmarks.ts, beijing.ts and
+# guangzhou.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml, and those of the Chinese
+# halls, gates and pagodas at the top of content/beijing/landmarks.yaml. Places of what stands come from OpenStreetMap.
+# Sizes are published ones where the article gives them, else those of today's outline, or estimates from photographs and
+# plans. What is known of the palaces of Nanyue and the Southern Han is their floors, so their walls and roofs are
+# reconstructions.
+
+# Nanyue
+- {id: nanyue-palace-1, name: Palace of the Nanyue kings, at: [23.12990, 113.26420], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: dian, width: 30, depth: 15, height: 12, roof: hip, tiles: grey, walls: earth, terrace: [2, 1, 3]}, phases: [[203 BCE, 111 BCE, whole]],
+   built: "After 204 BCE, burned with the city in 111 BCE", text: "Zhao Tuo, a general of the Qin, makes himself king of Nanyue here. Archaeologists have found the floors of two of his palace's halls. The walls and roof are a reconstruction, and the size is an estimate.", wiki: "zh:南越国宫署遗址"}
+- {id: nanyue-palace-2, name: Second hall of the Nanyue palace, at: [23.12985, 113.26360], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 26, depth: 14, height: 11, roof: hip, tiles: grey, walls: earth, terrace: [1.5, 1, 2]}, phases: [[203 BCE, 111 BCE, whole]],
+   built: "After 204 BCE", text: "A piece of pottery found by its wall names a Huayin Palace, which may be this one.", wiki: "zh:南越国宫署遗址"}
+- {id: nanyue-pond, name: Garden pool of the Nanyue palace, at: [23.12985, 113.26530], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: basin, width: 62, depth: 62, height: 1}, phases: [[203 BCE, 111 BCE, whole]],
+   built: "2nd century BCE", text: "A pool of about 4,000 square metres with sloping sides of stone slabs. A stone channel about 150 metres long, with a bed of black pebbles, winds from it through the garden. Its bones say that turtles lived in it.", wiki: "zh:南越国宫署遗址"}
+- {id: yuewang-tai, name: Terrace of the King of Yue, at: [23.13900, 113.25920], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: tai, width: 34, depth: 34, height: 12, tiers: 2, hall: [14, 10, 7], top: 20}, phases: [[196 BCE, 111 BCE, whole]],
+   built: "By tradition under Zhao Tuo", text: "Texts say that Zhao Tuo had a terrace on Yuexiu Hill, which was named after him. Its place and look are guesses.", wiki: "zh:越秀山"}
+- {id: nanyue-tomb, name: Tomb of the king of Nanyue, osm: w298795705, turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: outline, height: 14, wall: rose, roof: flat}, phases: [[1988, now, whole]],
+   built: "The tomb about 122 BCE, found in 1983, the museum 1988", text: "Zhao Mo, the second king, lies 20 metres under Xianggang Hill in seven rooms of red sandstone, in a suit of 2,291 pieces of jade. Fifteen people were killed and buried with him.", wiki: Museum_of_the_Mausoleum_of_the_Nanyue_King}
+
+# The temples of the Six Dynasties and the Tang
+- {id: guangxiao-hall, name: Main hall of the Guangxiao Temple, osm: w146677759, turn: 183, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 25, height: 14, roof: gable, eaves: 2, tiles: grey, walls: red, terrace: [1.4, 1, 3]},
+   phases: [[401, 1654, early, {kind: dian, width: 26, depth: 18, height: 12, roof: gable, eaves: 2, tiles: grey, walls: red, terrace: [1, 1, 2]}], [1654, now, whole]], earlier: [Wangyuan Temple, 1151],
+   built: "The temple in 401 by the monk Dharmayasas, the hall rebuilt in 1654", text: "The oldest temple of the city. A saying of Guangzhou has it that the Guangxiao was there before the city. Huineng, the sixth patriarch of Chan Buddhism, is said to have had his head shaved here in 676.", wiki: "zh:光孝寺_(广州)"}
+- {id: guangxiao-patriarch, name: Hall of the Sixth Patriarch, osm: w146680131, turn: 186, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 19, depth: 18, height: 11, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1010, now, whole]],
+   built: "In the Song, rebuilt in 1692", text: "A hall for Huineng in the Guangxiao Temple.", wiki: "zh:光孝寺_(广州)"}
+- {id: guangxiao-kings, name: Hall of the Heavenly Kings of the Guangxiao Temple, osm: w394846921, turn: 184, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 13, height: 9, roof: gable, tiles: grey, walls: red, terrace: [0.6, 1, 1]}, phases: [[1800, now, whole]],
+   built: "About 1800", text: "The first hall of the temple, with the four kings who guard it.", wiki: "zh:光孝寺_(广州)"}
+- {id: hair-pagoda, name: Pagoda of the Buried Hair, at: [23.13255, 113.25098], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: pagoda, diameter: 4.5, height: 7.8, eaves: 7, style: dense, surface: brick, tiles: grey}, phases: [[676, now, whole]],
+   built: "By tradition 676", text: "A small pagoda of brick over the hair of Huineng. Its height is an estimate.", wiki: "zh:光孝寺_(广州)"}
+- {id: east-iron-pagoda, name: East Iron Pagoda, at: [23.13195, 113.25150], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 2.2, height: 7.69, eaves: 7, sides: 4, style: dense, surface: grey, tiles: black}, phases: [[967, now, whole]],
+   built: "967", text: "Cast in iron for the last king of the Southern Han, 7.69 metres high, with rows of small Buddhas on every side. It came to this temple in the Song.", wiki: "zh:光孝寺_(广州)"}
+- {id: west-iron-pagoda, name: West Iron Pagoda, at: [23.13215, 113.25055], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 2.2, height: 3.1, eaves: 3, sides: 4, style: dense, surface: grey, tiles: black}, phases: [[963, now, whole]],
+   built: "963", text: "The oldest dated iron pagoda of the city. Its upper storeys were lost when the roof of its house fell in.", wiki: "zh:光孝寺_(广州)"}
+- {id: flower-pagoda, name: Flower Pagoda, osm: w146674383, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 15, height: 57.6, eaves: 9, style: storeys, surface: white, tiles: green},
+   phases: [[537, 975, early, {kind: pagoda, diameter: 13, height: 40, eaves: 6, sides: 4, style: storeys, tiles: grey}], [1097, now, whole]], earlier: [Pagoda of the Baozhuangyan Temple, 1097],
+   built: "537, burned in the 10th century, rebuilt in 1097, restored in 1373, 1549, 1875 and 1931", text: "Built for relics of the Buddha that a monk brought from today's Cambodia. Nine storeys show outside and seventeen lie inside. The poet Su Shi wrote the words six banyans for the temple in 1100, after the trees he saw here.", wiki: Temple_of_the_Six_Banyan_Trees}
+- {id: liurong-hall, name: Main hall of the Six Banyan Temple, osm: w1287346187, turn: 99, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 16, height: 14, roof: gable, eaves: 2, tiles: green, walls: red, terrace: [1, 1, 2]}, phases: [[1375, 1972, whole], [1984, now, whole]],
+   built: "1375, pulled down in the Cultural Revolution, built again in the 1980s", text: "The hall faces the pagoda, as the temple lost its southern half to a granary in 1373.", wiki: "zh:六榕寺"}
+- {id: hualin, name: Arhat hall of the Hualin Temple, osm: w146686406, turn: 162, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 40, depth: 28, height: 11, roof: gable, tiles: grey, walls: grey}, phases: [[1851, 1966, whole], [1995, now, whole]],
+   built: "The temple in 526 or 527, the hall 1849 to 1851, its statues new", text: "By tradition the Indian monk Bodhidharma landed near here in the 520s and lived in a hut on this spot. The hall held 500 statues of Buddhist saints until the Cultural Revolution, and holds new ones since.", wiki: "zh:华林寺_(广州)"}
+- {id: hualin-landing, name: Hut of Bodhidharma, at: [23.11980, 113.24090], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 16, depth: 11, height: 8, roof: gable, tiles: grey, walls: earth}, phases: [[527, 1655, whole]], earlier: [Xilai Hut, 1655],
+   built: "By tradition 526 or 527", text: "The hut Coming from the West, by the landing place on the river of the time. It became the Hualin Temple in 1655.", wiki: "zh:华林寺_(广州)"}
+- {id: huaisheng-tower, name: Guangta minaret, osm: w582730183, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 8.5, height: 36.3, cap: cone, stone: white}, phases: [[1000, now, whole]],
+   built: "In the Tang or the Song", text: "A smooth round minaret of brick under white plaster, with two stairs that wind up inside. A light on its top guided ships while the river ran close by, and a golden cock showed the wind until a storm threw it down in the early Ming. Scholars date it to the Tang or to the Song.", wiki: Huaisheng_Mosque}
+- {id: huaisheng-hall, name: Huaisheng Mosque, at: [23.12605, 113.25372], turn: 102, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 20, height: 12, roof: gable, eaves: 2, tiles: green, walls: grey, terrace: [1.5, 1, 2]},
+   phases: [[700, 1343, early, {kind: dian, width: 22, depth: 18, height: 10, roof: gable, tiles: grey, walls: earth, terrace: [1, 1, 2]}], [1350, now, whole]],
+   built: "By tradition 627, burned in 1343, rebuilt in 1350 and 1695, the hall of today 1935", text: "The mosque of the foreign quarter, one of the oldest of China. Its name means remembering the sage. Tradition says that Sa'd ibn Abi Waqqas, a companion of Muhammad, founded it in 627, which historians doubt.", wiki: Huaisheng_Mosque}
+- {id: waqqas-tomb, name: Tomb of the Sages, osm: r16991253, turn: 196, rank: 2, evidence: standing,
+   shape: {kind: qubba, width: 9, depth: 9, height: 5, drum: [7.5, 5.6], dome: {diameter: 7, top: 8.5}}, phases: [[700, now, whole]],
+   built: "By tradition 629", text: "A domed grave that tradition gives to Sa'd ibn Abi Waqqas, who most historians think died in Medina. The graves of foreign Muslims lay around it outside the north gate.", wiki: "zh:清真先贤古墓"}
+- {id: waqqas-mosque, name: Mosque of the Sages, osm: w1237789274, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles, domes: [{at: [0.5, 0.3], diameter: 9, top: 19}]}, phases: [[2010, now, whole]],
+   built: "2010", text: "A prayer hall by the tomb, for 3,000 people.", wiki: "zh:清真先贤古墓"}
+- {id: qinghai-tower, name: Gongbei Tower, at: [23.12620, 113.26440], turn: 180, rank: 1, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 16, base: 8, height: 21, hall: [30, 12], tiles: grey, walls: red, arches: 2}, phases: [[906, 1857, whole], [1864, 1919, whole]], earlier: [Qinghai Army Tower, 971],
+   built: "906 by Liu Yin on the south gate of the town, rebuilt in 1244 and 1374, burned in 1857", text: "The double gate over the main street, today's Beijing Road. From 1316 it held a water clock of four copper vessels, which now belongs to the National Museum. The tower made way for the new road about 1919.", wiki: "zh:北京路_(越秀区)"}
+- {id: yaozhou, name: Garden of the Nine Stones, at: [23.12770, 113.26190], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: rock, width: 14, depth: 10, height: 5}, phases: [[917, now, whole]],
+   built: "919", text: "What is left of Yaozhou, the island of herbs in the West Lake that the king of the Southern Han had dug, where men made pills for long life. Eight of the old stones still stand by a small pond. The painter Mi Fu wrote the two characters of its name on one of them in the Song.", wiki: "zh:药洲遗址"}
+
+# The Southern Han
+- {id: southern-han-hall, name: Palace of the Southern Han, at: [23.12990, 113.26400], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: dian, width: 42, depth: 24, height: 19, roof: hip, eaves: 2, tiles: yellow, walls: red, terrace: [2, 1, 4]}, phases: [[917, 971, whole]],
+   built: "After 917, burned in 971", text: "The hall of the kings Liu, on the ground of the Nanyue palace. Archaeologists found its floors, with column bases carved as lions, and tiles with yellow glaze. Its height is a guess.", wiki: "zh:南越国宫署遗址"}
+- {id: southern-han-gallery, name: North hall of the Southern Han palace, at: [23.13060, 113.26395], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 34, depth: 16, height: 14, roof: hip, tiles: yellow, walls: red, terrace: [1.5, 1, 3]}, phases: [[917, 971, whole]],
+   built: "After 917", text: "A second hall of the palace. Its place and size are guesses.", wiki: "zh:南越国宫署遗址"}
+- {id: kangling, name: Tomb of Liu Yan, osm: w1375055483, turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: outline, height: 8, wall: concrete, roof: grass}, phases: [[942, 1700, early, {kind: tai, width: 57, depth: 60, height: 6, tiers: 1}], [2019, now, whole]],
+   built: "942, found in 2003, its shelter opened in 2023", text: "The first king of the Southern Han lies here in a round mound of brick, inside a wall 57 by 97 metres.", wiki: "zh:南汉二陵"}
+- {id: deling, name: Tomb of Liu Yin, osm: w1376771200, turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: tai, width: 24, depth: 30, height: 5, tiers: 1}, phases: [[917, 1700, whole]],
+   built: "Before 917", text: "The tomb of the elder brother of the first king, who made the family rulers of the south. Jars of green pottery stood in its passage. The chamber itself had been robbed, and was an air-raid shelter in the Cultural Revolution.", wiki: "zh:南汉二陵"}
+
+# The Ming
+- {id: zhenhai, name: Zhenhai Tower, osm: w146688561, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 31, depth: 16, height: 28, roof: gable, storeys: 5, tiles: green, walls: red}, phases: [[1380, 1480, whole], [1547, 1675, whole], [1687, now, whole]],
+   built: "1380, rebuilt in 1547 and 1687, with floors of concrete in 1928", text: "The tower that guards the sea, on the highest point of the city wall. People call it the five-storey tower. It has been the city's museum since 1929.", wiki: "zh:镇海楼_(广州)"}
+- {id: five-immortals-tower, name: Bell tower of the Five Immortals, at: [23.12385, 113.25445], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 16, depth: 14, base: 7, height: 17, hall: [14, 12], tiles: green, walls: red, arches: 1}, phases: [[1374, now, whole]],
+   built: "1374, its wooden top of 1788", text: "The first tower of the south hangs its bell of five tonnes, cast in 1378, without a clapper. To ring it was thought to bring bad luck.", wiki: "zh:五仙观"}
+- {id: five-immortals, name: Temple of the Five Immortals, osm: w146672296, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 11, height: 9, roof: gable, eaves: 2, tiles: green, walls: red, terrace: [0.8, 1, 1]}, phases: [[1377, now, whole]],
+   built: "On this spot since 1377, the hall 1537", text: "In the legend of the city's birth five immortals come on five rams with ears of rice, and the rams turn to stone. A hollow in the red rock beside the temple is shown as a footprint of one of them.", wiki: "zh:五仙观"}
+- {id: panyu-school, name: School of Panyu county, osm: w300733021, turn: 174, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 18, height: 12, roof: gable, tiles: yellow, walls: red, terrace: [1.2, 1, 3]}, phases: [[1370, now, whole]],
+   built: "1370, in its form of today since 1747", text: "The Confucian temple and school of the county. In 1926 Mao Zedong led the Peasant Movement Institute in its halls.", wiki: "zh:番禺学宫"}
+- {id: panyu-school-back, name: Chongsheng Hall, osm: w300733025, turn: 174, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 14, height: 10, roof: gable, tiles: yellow, walls: red, terrace: [0.8, 1, 1]}, phases: [[1370, now, whole]],
+   built: "Rebuilt under the Qing", text: "The back hall of the school, for the ancestors of Confucius. It was the dining room of the Peasant Institute.", wiki: "zh:番禺学宫"}
+- {id: city-god, name: Temple of the City God, osm: w288492189, turn: 182, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 24, height: 12, roof: gable, tiles: grey, walls: grey, terrace: [0.8, 1, 1]}, phases: [[1370, now, whole]],
+   built: "1370, moved here under the Qing, restored in 2010", text: "It was the largest temple of a city god in the south. The road works of 1920 left only its main hall and a pavilion.", wiki: "zh:广州都城隍庙"}
+- {id: haopan, name: Haopan Street Mosque, osm: w1343723924, turn: 70, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 20, height: 11, roof: gable, tiles: green, walls: grey, terrace: [0.8, 1, 1]}, phases: [[1475, now, whole]],
+   built: "About 1465 to 1487, rebuilt in 1706", text: "One of the four old mosques of the city, near the gate to the merchants' streets.", wiki: "zh:濠畔街清真寺"}
+- {id: pazhou-pagoda, name: Pazhou Pagoda, osm: w487011306, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 12.7, height: 59, eaves: 9, style: storeys, surface: brick, tiles: grey}, phases: [[1600, now, whole]],
+   built: "1597 to 1600", text: "Nine storeys on a knoll by the river, built for the city's good luck. For ships that came up from the sea it was the sign that the anchorage of Whampoa was near.", wiki: Pazhou_Pagoda}
+- {id: chigang-pagoda, name: Chigang Pagoda, at: [23.10434, 113.31734], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: pagoda, diameter: 12, height: 48.9, eaves: 9, style: storeys, surface: brick, tiles: grey}, phases: [[1625, now, whole]],
+   built: "1619 to the 1620s", text: "The sister of Pazhou's pagoda, on a hill of red sandstone. The strong men carved at the corners of its base look like foreigners.", wiki: "zh:赤岗塔"}
+- {id: renwei, name: Renwei Temple, osm: w514993032, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 50, height: 10, roof: gable, tiles: grey, walls: grey}, phases: [[1052, now, whole]],
+   built: "By tradition 1052, rebuilt in 1622 and about 1785", text: "The temple of the Northern God for the villages of Pantang, where people grew water chestnuts and lotus.", wiki: "zh:仁威庙"}
+- {id: huangpu-market, name: Whampoa old port, at: [23.09280, 113.39050], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 14, height: 9, roof: gable, tiles: grey, walls: grey}, phases: [[1757, now, whole]],
+   built: "Under the Qing, the hall drawn rebuilt in 2006", text: "The post where ships from Europe and America were measured and paid their dues while they lay at anchor, because they could not go up to the city.", wiki: Whampoa_anchorage}
+
+# The gates of the walls, which stood until 1919 to 1922
+- {id: gate-north-large, name: Large North Gate, at: [23.13879, 113.25639], turn: 338, rank: 3, evidence: inferred,
+   shape: &gate {kind: gatehouse, width: 34, depth: 20, base: 9, height: 20, hall: [24, 12], tiles: grey, walls: red, arches: 1, barbican: 26}, phases: &gone [[1380, 1919, whole]],
+   built: "1380, pulled down about 1919", text: "The way to the north and to Beijing.", wiki: "zh:广州历史"}
+- {id: gate-north-small, name: Small North Gate, at: [23.13780, 113.26900], turn: 45, rank: 4, evidence: inferred,
+   shape: &small {kind: gatehouse, width: 26, depth: 16, base: 8, height: 17, hall: [18, 10], tiles: grey, walls: red, arches: 1}, phases: *gone,
+   built: "1380, pulled down about 1919", text: "Water from the springs of Baiyun Hill came in through this gate.", wiki: "zh:广州历史"}
+- {id: gate-east, name: Large East Gate, at: [23.12950, 113.27380], turn: 85, rank: 3, evidence: inferred, shape: *gate, phases: *gone,
+   built: "1380, pulled down about 1919", text: "The gate at the east end of the long street that crossed the city. The Eastern Parade Ground lay outside it.", wiki: "zh:广州历史"}
+- {id: gate-west, name: West Gate, at: [23.12830, 113.24900], turn: 270, rank: 3, evidence: inferred, shape: *gate, phases: *gone,
+   built: "1380, pulled down about 1919", text: "The gate to Xiguan.", wiki: "zh:广州历史"}
+- {id: gate-south-large, name: Large South Gate, at: [23.12402, 113.26430], turn: 152, rank: 3, evidence: inferred, shape: *gate, phases: *gone,
+   built: "1380, pulled down about 1919", text: "The southern gate of the old city on its main street. From 1565 it led into the new city.", wiki: "zh:广州历史"}
+- {id: gate-dinghai, name: Small South Gate, at: [23.12540, 113.26850], turn: 180, rank: 4, evidence: inferred, shape: *small, phases: *gone,
+   built: "1380, pulled down about 1919", text: "One of the southern gates, by today's Dezheng Road.", wiki: "zh:广州历史"}
+- {id: gate-wenming, name: Wenming Gate, at: [23.12540, 113.27150], turn: 180, rank: 4, evidence: inferred, shape: *small, phases: [[1465, 1919, whole]],
+   built: "In the Ming, pulled down about 1919", text: "The gate of bright learning, in front of the schools and the examination hall.", wiki: "zh:广州历史"}
+- {id: gate-guide, name: Guide Gate, at: [23.12093, 113.25730], turn: 155, rank: 4, evidence: inferred, shape: *small, phases: *gone,
+   built: "1380, pulled down about 1919", text: "The gate of turning to virtue, where Jiefang Road crosses Dade Road.", wiki: "zh:广州历史"}
+- {id: gate-taiping, name: Taiping Gate, at: [23.11680, 113.24922], turn: 270, rank: 3, evidence: inferred, shape: *small, phases: &new [[1565, 1919, whole]],
+   built: "1565, pulled down about 1919", text: "The western gate of the new city, to the shops of Xiguan.", wiki: "zh:广州历史"}
+- {id: gate-wuxian, name: Gate of the Five Immortals, at: [23.11760, 113.25780], turn: 160, rank: 4, evidence: inferred, shape: *small, phases: *new,
+   built: "1565, pulled down about 1919", text: "A river gate of the new city.", wiki: "zh:广州历史"}
+- {id: gate-jinghai, name: Jinghai Gate, at: [23.11630, 113.25450], turn: 160, rank: 4, evidence: inferred, shape: *small, phases: *new,
+   built: "1565, pulled down about 1919", text: "The gate of the quiet sea, to the river bank.", wiki: "zh:广州历史"}
+- {id: gate-youlan, name: Youlan Gate, at: [23.11585, 113.25300], turn: 162, rank: 4, evidence: inferred, shape: *small, phases: *new,
+   built: "1565, pulled down about 1919", text: "Its name means the oil barrier.", wiki: "zh:广州历史"}
+- {id: gate-yongqing, name: Yongqing Gate, at: [23.12060, 113.26420], turn: 150, rank: 4, evidence: inferred, shape: *small, phases: *new,
+   built: "1565, pulled down about 1919", text: "The southern end of the main street, near the quay where officials from Beijing landed.", wiki: "zh:广州历史"}
+- {id: gate-yongan, name: Small East Gate, at: [23.12420, 113.27400], turn: 90, rank: 4, evidence: inferred, shape: *small, phases: *new,
+   built: "1565, pulled down about 1919", text: "The eastern gate of the new city.", wiki: "zh:广州历史"}
+
+# The Qing
+- {id: big-buddha, name: Big Buddha Temple, osm: w554512805, turn: 174, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 28, height: 18, roof: gable, eaves: 2, tiles: green, walls: red, terrace: [1.5, 1, 2]}, phases: [[1664, now, whole]],
+   built: "A temple of the Southern Han, burned in 1650, rebuilt 1663 to 1664, restored in 1984", text: "Shang Kexi, the general who had taken the city for the Qing in 1650, had it rebuilt. Its three bronze Buddhas are 6 metres high.", wiki: "zh:大佛寺_(广州)"}
+- {id: big-buddha-new, name: New hall of the Big Buddha Temple, osm: w682115155, turn: 174, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 82, depth: 36, height: 40, roof: hip, eaves: 2, storeys: 4, tiles: yellow, walls: red}, phases: [[2016, now, whole]],
+   built: "About 2016", text: "A tall new hall with a library, lit in gold at night.", wiki: "zh:大佛寺_(广州)"}
+- {id: haichuang, name: Haichuang Temple, osm: w835505846, turn: 314, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 28, height: 16, roof: gable, eaves: 2, tiles: green, walls: red, terrace: [1.5, 1, 3]}, phases: [[1666, now, whole]],
+   built: "1666 to about 1679, on the ground of an older temple", text: "Before the opium war it was one of the few places that foreigners were let into. Lord Amherst's embassy slept in its hall in January 1817. About a hundred monks lived here among large banyans. Its grounds became a park in 1933.", wiki: Hoi_Tong_Monastery}
+- {id: sanyuan, name: Sanyuan Palace, osm: w1226869821, turn: 174, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 17, height: 12, roof: gable, eaves: 2, tiles: green, walls: red, terrace: [1, 1, 2]}, phases: [[319, now, whole]], earlier: [Yuegang Garden, 1600],
+   built: "319, enlarged in 1700", text: "A Daoist temple on the slope of Yuexiu Hill. By tradition the governor Bao Jing built it for his daughter Bao Gu, who treated the sick with moxa.", wiki: Sanyuan_Palace}
+- {id: exam-tower, name: Mingyuan Tower, osm: w1200618279, turn: 189, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 17, depth: 17, height: 13, roof: gable, storeys: 2, tiles: green, walls: red}, phases: [[1684, now, whole]],
+   built: "1684, restored after 1857", text: "From this tower guards watched the men who sat the provincial examination. It is all that is left of the examination hall, and people call it the Red Tower.", wiki: Imperial_examination}
+- {id: exam-cells-west, name: Cells of the examination hall, at: [23.12690, 113.27128], turn: 90, rank: 3, evidence: inferred,
+   shape: &cells {kind: sheds, width: 210, depth: 58, height: 3, count: 30}, phases: &exams [[1684, 1857, whole], [1862, 1906, whole]],
+   built: "1684, burned in 1857, rebuilt from 1862", text: "Rows of brick cells where men wrote for days on end. In 1867 there were 11,708 of them. The examinations ended in 1905.", wiki: Imperial_examination}
+- {id: exam-cells-east, name: Cells of the examination hall, at: [23.12690, 113.27288], turn: 270, rank: 4, evidence: inferred, shape: *cells, phases: *exams,
+   built: "1684, burned in 1857, rebuilt from 1862", text: "The eastern rows of cells.", wiki: Imperial_examination}
+- {id: governor-yamen, name: Governor's yamen, at: [23.12930, 113.25900], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 34, depth: 18, height: 12, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1660, 1918, whole]],
+   built: "Under the early Qing", text: "The seat of the governor of Guangdong. Its ground is today's People's Park.", wiki: "zh:广州历史"}
+- {id: viceroy-yamen, name: Viceroy's yamen, at: [23.11740, 113.25475], turn: 173, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 36, depth: 20, height: 13, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1746, 1857, whole]],
+   built: "1746, destroyed in 1857", text: "The seat of the governor-general of Guangdong and Guangxi, who held the talks with the foreigners. Shells destroyed it in the Second Opium War, and France had the cathedral built on its ground.", wiki: "Sacred_Heart_Cathedral_(Guangzhou)"}
+- {id: treasury, name: Provincial treasury, at: [23.12930, 113.26430], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 32, depth: 16, height: 11, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 2]}, phases: [[1376, 1912, whole]],
+   built: "In the Ming", text: "The office of the provincial treasurer stood over the palaces of Nanyue and the Southern Han, as an office of each age had.", wiki: "zh:南越国宫署遗址"}
+- {id: haizhu-temple, name: Cidu Temple on Haizhu Rock, at: [23.11360, 113.25350], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 20, depth: 12, height: 10, roof: gable, tiles: grey, walls: red}, phases: [[930, 1646, whole]],
+   built: "In the Southern Han", text: "A temple on a rock in the middle of the river.", wiki: "zh:海珠石"}
+- {id: haizhu-fort, name: Haizhu Fort, at: [23.11360, 113.25350], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: fort, wall: 5, towers: [[23.11345, 113.25305, 6, 6], [23.11380, 113.25365, 6, 6], [23.11370, 113.25405, 6, 6], [23.11338, 113.25350, 6, 6]]}, phases: [[1647, 1857, whole], [1888, 1925, whole]],
+   built: "1647, destroyed in the Second Opium War, restored in 1888", text: "The fort on Haizhu Rock, with 20 guns. Foreigners called it the Dutch Folly. In 1926 the rock became a park, and in 1931 new land joined it to the bank.", wiki: "zh:海珠石"}
+- {id: sifang-fort, name: Sifang Fort, at: [23.14480, 113.26280], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, square: true, wall: 6, towers: [[23.14459, 113.26257, 6, 7], [23.14501, 113.26257, 6, 7], [23.14501, 113.26303, 6, 7], [23.14459, 113.26303, 6, 7]]}, phases: [[1653, 1841, whole], [1843, 1911, whole]],
+   built: "1653", text: "A square fort on a hill north of the wall. British troops took it on 25 May 1841 and turned its guns on the city. Villagers of Sanyuanli and other places surrounded them here five days later.", wiki: "Battle_of_Canton_(May_1841)"}
+- {id: jinlun, name: Guild hall of the silk weavers, osm: w395681212, turn: 162, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 19, depth: 30, height: 9, roof: gable, tiles: grey, walls: grey}, phases: [[1723, now, whole]],
+   built: "1723, repaired in 1844, moved 80 metres in 2001", text: "The Jinlun hall of the masters of the silk trade, whose looms filled the lanes of Xiguan. The whole house was rolled 80 metres north-west and 22 metres aside for a new road in 2001.", wiki: "zh:锦纶会馆"}
+- {id: chen-front, name: Chen Clan Ancestral Hall, at: [23.12950, 113.24008], turn: 189, rank: 1, evidence: standing,
+   shape: &chen {kind: dian, width: 76, depth: 15, height: 11, roof: gable, tiles: grey, walls: grey, terrace: [0.8, 1, 0]}, phases: &chenyears [[1894, now, whole]],
+   built: "1888 to 1894", text: "People named Chen from 72 counties, and emigrants in America and elsewhere, paid for a place where their sons could stay for the examinations. It has 19 buildings under carved wood and stone and ridges full of pottery figures. It is a museum of folk art since 1959.", wiki: Chen_Clan_Ancestral_Hall}
+- {id: chen-middle, name: Gathering Hall of the Chen, at: [23.12981, 113.24014], turn: 189, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 76, depth: 17, height: 14.5, roof: gable, tiles: grey, walls: grey, terrace: [1, 1, 0]}, phases: *chenyears,
+   built: "1894", text: "The clan met in this hall. Its ridge is 27 metres long, with 224 figures of pottery on it.", wiki: Chen_Clan_Ancestral_Hall}
+- {id: chen-back, name: Back hall of the Chen, at: [23.13007, 113.24019], turn: 189, rank: 4, evidence: standing, shape: *chen, phases: *chenyears,
+   built: "1894", text: "The tablets of the ancestors stood here.", wiki: Chen_Clan_Ancestral_Hall}
+- {id: wanmu, name: Kang Youwei's school, osm: w494589365, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 40, height: 9, roof: gable, tiles: grey, walls: grey}, phases: [[1806, now, whole]],
+   built: "1804 to 1806 as the hall of the Qiu family", text: "Kang Youwei began to teach here in 1891. His pupils, Liang Qichao among them, led the reform movement of 1898.", wiki: "zh:万木草堂"}
+- {id: chunyang, name: Chunyang Temple, at: [23.08800, 113.28940], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 13, height: 10, roof: gable, tiles: grey, walls: grey, terrace: [1, 1, 2]}, phases: [[1829, now, whole]],
+   built: "1824 to 1829", text: "A Daoist temple of the monk and astronomer Li Mingche. The size of the hall is an estimate.", wiki: "zh:纯阳观_(广州)"}
+- {id: sacred-heart, name: Sacred Heart Cathedral, osm: w542890833, turn: 173, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 33, depth: 77, height: 28.2, transept: 35, towers: [52.76, 52.76]}, phases: [[1888, now, whole]],
+   built: "1863 to 1888", text: "A Gothic church of granite by French architects and the Chinese master Cai Xiao, on the ground of the viceroy's yamen. People call it the Stone House.", wiki: "Sacred_Heart_Cathedral_(Guangzhou)"}
+- {id: factory-danish, name: Danish factory, at: [23.11270, 113.24405], turn: 180, rank: 4, evidence: inferred,
+   shape: &factory {kind: facade, width: 20, depth: 118, height: 12, colour: white, storey: 4, roof: {kind: gable, pitch: 25, colour: tiles}}, phases: &row [[1750, 1822, whole], [1823, 1856, whole]],
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The westernmost house of the row that Hong merchants let to foreign traders. Goods lay below and the men lived above. The rules kept foreign women out of the city.", wiki: Thirteen_Factories}
+- {id: factory-spanish, name: Spanish factory, at: [23.11270, 113.24428], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The house of the traders from Spain and Manila, who rented it from 1788.", wiki: Thirteen_Factories}
+- {id: factory-french, name: French factory, at: [23.11270, 113.24449], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The house of the French traders.", wiki: Thirteen_Factories}
+- {id: factory-mingqua, name: Mingqua's factory, at: [23.11270, 113.24480], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "A house of the Hong merchant whom foreigners called Mingqua.", wiki: Thirteen_Factories}
+- {id: factory-american, name: American factory, at: [23.11270, 113.24508], turn: 180, rank: 3, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The traders of the United States came from 1784 on, for tea and silk. Some of them sold opium too.", wiki: Thirteen_Factories}
+- {id: factory-paoushun, name: Paoushun factory, at: [23.11270, 113.24529], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "One of the houses in the middle of the row.", wiki: Thirteen_Factories}
+- {id: factory-imperial, name: Imperial factory, at: [23.11270, 113.24550], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The house of the Austrian emperor's company, with the double eagle.", wiki: Thirteen_Factories}
+- {id: factory-swedish, name: Swedish factory, at: [23.11270, 113.24571], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The house of the Swedish East India Company, whose ships sailed here from Gothenburg.", wiki: Thirteen_Factories}
+- {id: factory-old-english, name: Old English factory, at: [23.11270, 113.24592], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The older house of the English East India Company.", wiki: Thirteen_Factories}
+- {id: factory-chowchow, name: Chow-Chow factory, at: [23.11270, 113.24613], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The mixed house, where Parsis and Muslims from India lodged.", wiki: Thirteen_Factories}
+- {id: factory-new-english, name: New English factory, at: [23.11270, 113.24645], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: facade, width: 28, depth: 130, height: 14, colour: white, storey: 4.5, roof: {kind: hipped, pitch: 25, colour: tiles}}, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The largest house of the row, with a terrace towards the river. In March 1839 Commissioner Lin Zexu had the factories closed off until the British gave up about 20,000 chests of opium.", wiki: Thirteen_Factories}
+- {id: factory-dutch, name: Dutch factory, at: [23.11270, 113.24672], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The house of the Dutch East India Company, which came for tea and porcelain.", wiki: Thirteen_Factories}
+- {id: factory-creek, name: Creek factory, at: [23.11270, 113.24693], turn: 180, rank: 4, evidence: inferred, shape: *factory, phases: *row,
+   built: "In the 18th century, burned in 1822, in the First Opium War and in 1856", text: "The last house of the row, by the creek of the western moat.", wiki: Thirteen_Factories}
+
+# Shamian and the late Qing
+- {id: christ-church, name: Christ Church, osm: w509641361, turn: 181, rank: 3, evidence: standing,
+   shape: {kind: church, width: 13, depth: 23, height: 10, facade: true}, phases: [[1865, now, whole]],
+   built: "1865", text: "The Anglican church of the British concession.", wiki: Shamian_Island}
+- {id: lourdes, name: Our Lady of Lourdes Chapel, osm: w392765468, turn: 183, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 9, depth: 24, height: 11, towers: [20, 0]}, phases: [[1892, now, whole]],
+   built: "1892", text: "The Catholic chapel of the French concession, at the eastern end of the island.", wiki: Shamian_Island}
+- {id: french-consulate, name: French consulate, osm: w352610325, turn: 182, rank: 4, evidence: standing,
+   shape: &shamian {kind: outline, height: 13, wall: plaster, storey: 4.2, roof: {kind: hipped, pitch: 25, colour: tiles}}, phases: [[1890, now, whole]],
+   built: "In the late Qing. The year drawn is an estimate", text: "A house with deep galleries against the heat. It is a museum of the province's foreign relations today.", wiki: Shamian_Island}
+- {id: shamian-hospital, name: British hospital, osm: w352610320, turn: 2, rank: 4, evidence: standing, shape: *shamian, phases: [[1900, now, whole]],
+   built: "About 1900, an estimate", text: "One of 54 houses of the island that are protected as monuments.", wiki: Shamian_Island}
+- {id: bank-of-taiwan, name: Bank of Taiwan, osm: w352610322, turn: 182, rank: 4, evidence: standing, shape: *shamian, phases: [[1912, now, whole]],
+   built: "About 1912, an estimate", text: "A Japanese bank, one of the banks and trading firms that filled the island.", wiki: Shamian_Island}
+- {id: victoria-hotel, name: Victoria Hotel, osm: w352610331, turn: 182, rank: 3, evidence: standing, shape: *shamian, phases: [[1895, now, whole]],
+   built: "In the late Qing. The year drawn is an estimate", text: "The hotel of the concession. In 1924 the Vietnamese Phạm Hồng Thái set off a bomb at a party on Shamian for Martial Merlin, the governor-general of French Indochina, who lived. He drowned himself in the river when he was hunted down.", wiki: "Phạm_Hồng_Thái"}
+- {id: assembly, name: Provincial assembly, osm: w294832093, turn: 192, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 48, depth: 36, height: 13, porticos: 1, dome: {diameter: 22, top: 24, surface: lead, columns: false}, colour: ochre}, phases: [[1909, now, whole]],
+   built: "1909", text: "The assembly of Guangdong. On 9 November 1911 the province declared itself free of the Qing here, and in May 1921 Sun Yat-sen took office as president of a southern government.", wiki: "zh:广东咨议局旧址"}
+- {id: dashatou, name: Dashatou Station, at: [23.12010, 113.27780], turn: 315, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 18, height: 12, style: brick, roof: hip}, phases: [[1911, 1985, whole]],
+   built: "1911, pulled down in 1985", text: "The end of the railway from Kowloon. Until 1974 it was the main station of the city.", wiki: "zh:大沙头火车站"}
+- {id: huangsha, name: Huangsha Station, osm: w395267803, turn: 264, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 49, depth: 120, height: 12, spans: 2, face: brick}, phases: [[1907, now, whole]],
+   built: "The station about 1907. The goods shed drawn may be younger", text: "The southern end of the railway to Hankou, which was joined up in 1936. Japanese bombs ruined the station in 1938. The old goods sheds are a museum of railways since 2022.", wiki: "zh:粤汉铁路"}
+- {id: swasey, name: Swasey Hall, osm: w301319540, turn: 189, rank: 3, evidence: standing,
+   shape: &lingnan {kind: outline, height: 13, wall: brick, storey: 4, roof: {kind: hipped, pitch: 35, colour: green}}, phases: [[1916, now, whole]],
+   built: "About 1916", text: "A hall of Lingnan University, which American missionaries founded. Sun Yat-sen spoke here on 21 December 1923 and told the students to do great things rather than become high officials.", wiki: Lingnan_University_(Guangzhou)}
+- {id: martin, name: Martin Hall, osm: w300957332, turn: 192, rank: 4, evidence: standing, shape: *lingnan, phases: [[1906, now, whole]],
+   built: "1906", text: "The first lasting house of the campus, of red brick under a Chinese roof.", wiki: Lingnan_University_(Guangzhou)}
+- {id: grant, name: Grant Hall, osm: w300957327, turn: 194, rank: 4, evidence: standing, shape: *lingnan, phases: [[1916, now, whole]],
+   built: "About 1916", text: "The offices of Lingnan University, today of Sun Yat-sen University.", wiki: Lingnan_University_(Guangzhou)}
+- {id: butterfield, name: Swire wharves, osm: w431490053, turn: 256, rank: 3, evidence: standing,
+   shape: &godown {kind: outline, height: 9, wall: brick, roof: {kind: gable, pitch: 25, colour: tiles}}, phases: &swire [[1908, now, whole]],
+   built: "1904 to 1908", text: "Warehouses and piers of Butterfield and Swire for the steamers to Hong Kong and Shanghai. They hold shops and cinemas today.", wiki: "zh:太古仓"}
+- {id: butterfield-5, name: Swire warehouse, osm: w431490052, turn: 256, rank: 4, evidence: standing, shape: *godown, phases: *swire, built: "1904 to 1908", text: "One of the seven warehouses.", wiki: "zh:太古仓"}
+- {id: butterfield-3, name: Swire warehouse, osm: w431490054, turn: 256, rank: 4, evidence: standing, shape: *godown, phases: *swire, built: "1904 to 1908", text: "One of the seven warehouses.", wiki: "zh:太古仓"}
+- {id: huanghuagang, name: Mausoleum of the 72 Martyrs, at: [23.14320, 113.28930], turn: 156, rank: 1, evidence: standing,
+   shape: {kind: monument, width: 20, depth: 14, height: 15}, phases: [[1918, now, whole]],
+   built: "1918 to 1921", text: "On 27 April 1911 Huang Xing led about 120 men against the viceroy's yamen, and the rising failed. Pan Dawei collected 72 of the dead and buried them on this hill. Six months later the Qing lost the south.", wiki: Second_Guangzhou_Uprising}
+- {id: generalissimo, name: Mansion of the Generalissimo, at: [23.11230, 113.27365], turn: 18, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 32, depth: 18, height: 13, colour: yellow, storey: 4.2, roof: {kind: hipped, pitch: 25, colour: tiles}}, phases: [[1907, now, whole]],
+   built: "1907 to 1909, as offices of a cement works", text: "Sun Yat-sen had his headquarters here in 1917 to 1918 and from 1923 to 1925. Two long yellow houses with galleries stand one behind the other, by the Australian architect Purnell and his partner Paget.", wiki: "zh:孙中山大元帅府纪念馆"}
+- {id: generalissimo-north, name: North house of the Generalissimo, at: [23.11268, 113.27378], turn: 18, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 32, depth: 18, height: 13, colour: yellow, storey: 4.2, roof: {kind: hipped, pitch: 25, colour: tiles}}, phases: [[1907, now, whole]],
+   built: "1907", text: "The offices of Sun Yat-sen's staff.", wiki: "zh:孙中山大元帅府纪念馆"}
+- {id: custom-house, name: Custom House, osm: w331715161, turn: 155, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 5, roof: flat, towers: [{at: [4.5, -10.8], side: 8, height: 31.85}]}, phases: [[1916, now, whole]],
+   built: "1914 to 1916, by David Dick", text: "The customs of the port, which foreigners ran for China. Its English clock of 1915 still goes.", wiki: "zh:粤海关旧址"}
+- {id: post-office, name: Post Office, osm: w506489610, turn: 177, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, storey: 5, roof: flat}, phases: [[1916, now, whole]],
+   built: "1913 to 1916, repaired after a fire in 1938", text: "The main post office of Guangdong, beside the Custom House.", wiki: "zh:粤海关旧址"}
+- {id: nanfang, name: Sun Company department store, osm: w506489608, turn: 172, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 36, wall: plaster, storey: 4, roof: flat, towers: [{at: [0.3, -33.4], side: 14, height: 50, flat: true}]}, phases: [[1922, now, whole]], earlier: [Sun Company, 1954],
+   built: "1918 to 1922, burned in 1938, reopened in 1954 as the Nanfang store", text: "Twelve storeys of concrete with a roof garden, one of the first tall buildings of China. The brothers Cai Xing and Cai Chang, who had made their money in Australia, founded the company.", wiki: "zh:南方大厦"}
+- {id: xinhua, name: Xinhua Hotel, osm: w533487712, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, storey: 4, roof: flat, arcades: 4.5}, phases: [[1927, now, whole]],
+   built: "In the 1920s. The year drawn is an estimate", text: "A hotel over arcades on Taiping Road, today's Renmin South Road, the city's street of banks and department stores.", wiki: Tong_lau}
+- {id: haizhu-bridge, name: Haizhu Bridge, at: [23.11545, 113.26163], turn: 335, rank: 1, evidence: standing,
+   shape: {kind: bowstring, length: 183, spans: 3, width: 18.3, deck: 8, height: 19},
+   phases: [[1933, 1949, whole], [1949, 1950, whole, {kind: bowstring, length: 183, spans: 3, width: 18.3, deck: 8, height: 19, down: [2]}], [1950, 1974, whole], [1974, now, whole, {kind: bowstring, length: 183, spans: 3, width: 33, deck: 8, height: 19}]],
+   built: "1929 to 1933, blown up in 1949, reopened in 1950, widened in 1974", text: "The first bridge over the Pearl River in the city. Its middle opened for ships until the war. On 14 October 1949 retreating Nationalist troops blew it up. Over 400 people were killed or hurt, many of them on boats below it.", wiki: "zh:海珠桥"}
+- {id: sun-hall, name: Sun Yat-sen Memorial Hall, osm: w613715001, turn: 184, rank: 1, evidence: standing,
+   shape: {kind: zhongshan, width: 71, height: 52}, phases: [[1931, now, whole]],
+   built: "1929 to 1931, by Lu Yanzhi", text: "An eight-sided hall for 3,240 people without a single column in the way, under a roof of blue tiles. Chinese at home and abroad paid for it. Sun's palace as president of the south had stood here until Chen Jiongming's men drove him out in June 1922.", wiki: "Sun_Yat-sen_Memorial_Hall_(Guangzhou)"}
+- {id: sun-monument, name: Sun Yat-sen Monument, osm: w146688563, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 37, base: true}, phases: [[1930, now, whole]],
+   built: "1929 to 1930, by Lu Yanzhi", text: "A pillar of granite on the top of Yuexiu Hill, in line with the hall below.", wiki: "zh:越秀山"}
+- {id: city-hall, name: City Hall, osm: w299673688, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 91, depth: 40, height: 33, roof: hip, eaves: 2, storeys: 4, tiles: yellow, walls: red, terrace: [3, 1, 3]}, phases: [[1934, now, whole]],
+   built: "1931 to 1934", text: "The offices of the city in one great house with a Chinese roof of yellow tiles over modern floors.", wiki: "zh:廣州市_(中華民國)"}
+- {id: provincial-stadium, name: Provincial Stadium, osm: r9104650, turn: 95, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 215, width: 142, height: 11, field: [165, 95]}, phases: [[1932, now, whole]], earlier: [Eastern Parade Ground, 1932],
+   built: "1932", text: "Soldiers drilled on this ground, and the province held its first athletic games here in 1906. Sun Yat-sen ordered the stadium in 1922.", wiki: "Guangdong_Provincial_People's_Stadium"}
+- {id: oi-kwan, name: Oi Kwan Hotel, osm: w506489605, turn: 155, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 46, wall: plaster, storey: 4, roof: flat, arcades: 5, towers: [{at: [3.7, -7.1], side: 18, height: 64, flat: true}]}, phases: [[1937, now, whole]],
+   built: "1934 to 1937", text: "Fifteen storeys on a steel frame, in white with long vertical lines. It was the tallest house of the city until 1967. In November 1949 a portrait of Mao over 30 metres high hung on it.", wiki: Oi_Kwan_Hotel}
+- {id: oi-kwan-new, name: New wing of the Oi Kwan, osm: w928113165, turn: 155, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 67, wall: plaster, storey: 3.6, roof: flat}, phases: [[1967, now, whole]],
+   built: "From 1965", text: "Eighteen storeys beside the old hotel, a little higher. A restaurant on top turns slowly since 1984.", wiki: "zh:爱群大厦"}
+- {id: yongantang, name: Tiger Balm building, osm: w506489602, turn: 155, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, storey: 4, roof: flat, towers: [{at: [3.9, -9.6], side: 7, height: 32}]}, phases: [[1937, now, whole]],
+   built: "In the 1930s. The year drawn is an estimate", text: "The house of Aw Boon Haw, who made Tiger Balm.", wiki: Aw_Boon_Haw}
+- {id: route-army, name: Monument of the 19th Route Army, osm: w649222310, turn: 158, rank: 3, evidence: standing,
+   shape: {kind: column, height: 19, diameter: 3}, phases: [[1933, now, whole]],
+   built: "About 1933", text: "The soldiers of Guangdong's 19th Route Army who fell in the defence of Shanghai in early 1932 are buried here.", wiki: 19th_Route_Army}
+- {id: dongshan-church, name: Dongshan Church, osm: w494584458, turn: 164, rank: 4, evidence: standing,
+   shape: {kind: church, width: 24, depth: 30, height: 13, facade: true}, phases: [[1926, now, whole]],
+   built: "Rebuilt in the 1920s", text: "The church of the Baptist mission in Dongshan, a quarter of villas.", wiki: Yuexiu_District}
+
+# After 1949
+- {id: yuexiu-stadium, name: Yuexiushan Stadium, osm: w146672293, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 145, height: 12, field: [170, 95]}, phases: [[1950, now, whole]],
+   built: "1950, on a ground of the 1920s", text: "A stadium for 35,000 people in a hollow of Yuexiu Hill. China met Soviet, Swedish and Algerian teams here in the 1950s and 1960s.", wiki: Yuexiushan_Stadium}
+- {id: martyrs-tomb, name: Tomb of the Guangzhou Commune, osm: w296041504, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: drum, diameter: 40, height: 10.5, top: trees}, phases: [[1957, now, whole]],
+   built: "1954 to 1957", text: "The communists held the city for three days in December 1927. Over 5,700 of them died and as many were missing, most of them put to death after the rising had failed. This round mound of earth is their common grave.", wiki: Guangzhou_Uprising}
+- {id: martyrs-monument, name: Monument of the Guangzhou Uprising, osm: w296041505, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 45, base: true}, phases: [[1987, now, whole]],
+   built: "1987", text: "A tall monument in the park of the martyrs.", wiki: Guangzhou_Uprising}
+- {id: korean-pavilion, name: Pavilion of Chinese and Korean friendship, osm: r17741178, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 16, height: 12, roof: hip, eaves: 2, tiles: green, walls: red, terrace: [1.5, 1, 4]}, phases: [[1964, now, whole]],
+   built: "1964", text: "For the Koreans who took part in the rising of 1927 and died in it.", wiki: Guangzhou_Uprising}
+- {id: soviet-pavilion, name: Pavilion of Chinese and Soviet friendship, osm: r17741177, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 14, height: 12, roof: hip, eaves: 2, tiles: green, walls: red, terrace: [1.5, 1, 4]}, phases: [[1957, now, whole]],
+   built: "1957", text: "For the staff of the Soviet consulate who were shot after the rising of 1927.", wiki: Guangzhou_Uprising}
+- {id: five-rams, name: Five Rams, osm: w146688674, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1959, now, whole]],
+   built: "1959 or 1960", text: "Five rams of 130 blocks of granite, after the legend that gave the city its name of City of Rams. The largest carries an ear of rice in its mouth. The figure drawn is only a stand-in for them.", wiki: "zh:五羊石像"}
+- {id: friendship-theatre, name: Friendship Theatre, osm: w439451845, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat}, phases: [[1965, now, whole]],
+   built: "1965", text: "A plain modern theatre.", wiki: Yuexiu_District}
+- {id: gd-tv-tower, name: Guangdong TV tower, osm: w146688566, turn: 7, rank: 3, evidence: standing,
+   shape: {kind: lattice, side: 30, height: 200, colour: aviation}, phases: [[1966, now, whole]],
+   built: "1966", text: "A mast of steel on Yuexiu Hill, 200 metres high, the first in China to stand without stays.", wiki: "zh:广东电视塔"}
+- {id: gz-tv-tower, name: Guangzhou TV tower, osm: w153258775, turn: 132, rank: 4, evidence: standing,
+   shape: {kind: lattice, side: 24, height: 250, colour: aviation}, phases: [[1990, now, whole]],
+   built: "1990", text: "The second television mast on the hills north of the old city.", wiki: "zh:广东电视塔"}
+- {id: guangzhou-hotel, name: Guangzhou Hotel, osm: w928120252, turn: 147, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 16, height: 86.5, style: concrete}, phases: [[1968, now, whole]],
+   built: "1968", text: "Twenty-seven floors by Haizhu Square, the tallest house of China until 1976. It lodged guests of the Canton Fair.", wiki: Haizhu_Square}
+- {id: liberation-statue, name: Liberation statue, osm: w860295746, turn: 153, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 11.5}, phases: [[1959, 1968, whole], [1979, now, whole]],
+   built: "1959, taken down in the Cultural Revolution, a new one in 1979", text: "A soldier with flowers, for the army that came into the city on 14 October 1949.", wiki: "zh:广州解放纪念像"}
+- {id: canton-fair-liuhua, name: Canton Fair at Liuhua, osm: r6522340, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat}, phases: [[1974, now, whole]],
+   built: "1974", text: "The fair opened in 1957. For years it was the one regular place where China traded with the capitalist world. It was held here from 1974 to 2008.", wiki: Canton_Fair}
+- {id: main-station, name: Guangzhou railway station, osm: r12728408, turn: 208, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, storey: 6, roof: flat}, phases: [[1974, now, whole]],
+   built: "1960 to 1974", text: "Work on it stopped twice. From the 1980s millions of people from the inland provinces came out of its doors to look for work in the factories of the delta.", wiki: Guangzhou_railway_station}
+- {id: baiyun-hotel, name: Baiyun Hotel, osm: w331619304, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 80, depth: 18, height: 93.5, style: concrete}, phases: [[1976, now, whole]],
+   built: "1976", text: "Thirty-four floors. It was the tallest house of China until 1981.", wiki: Baiyun_Hotel}
+- {id: white-swan, name: White Swan Hotel, osm: w352610333, turn: 195, rank: 2, evidence: standing,
+   shape: {kind: block, width: 78, depth: 22, height: 90, style: flats}, phases: [[1983, now, whole]],
+   built: "1983", text: "Henry Fok, a businessman of Hong Kong, built it on new land in the river off Shamian.", wiki: White_Swan_Hotel}
+- {id: garden-hotel, name: Garden Hotel, osm: w926973900, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 80, depth: 40, height: 107, form: blade}, phases: [[1985, now, whole]],
+   built: "1985", text: "A hotel of 30 floors in the shape of a Y, across the road from the Baiyun.", wiki: List_of_tallest_buildings_in_Guangzhou}
+- {id: tianhe-stadium, name: Tianhe Stadium, osm: r4447355, turn: 81, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 247, width: 212, height: 34, field: [175, 105], roof: true}, phases: [[1987, now, whole]],
+   built: "1984 to 1987, on the old Tianhe airfield", text: "Built for the National Games of 1987. The first world cup of women's football ended here in 1991, with the United States beating Norway.", wiki: Tianhe_Stadium}
+- {id: gitic, name: Guangdong International Building, osm: w732148299, turn: 204, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 38, depth: 36, height: 200, form: stepped}, phases: [[1990, now, whole]],
+   built: "1987 to 1990", text: "Sixty-three floors of concrete, the tallest house of China when it was new. Its owner, a trust company of the province, went bankrupt in the late 1990s.", wiki: "zh:广东国际大厦"}
+
+# The towers of the new axis
+- {id: citic, name: CITIC Plaza, osm: w926228208, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 46, depth: 46, height: 391, form: spike}, phases: [[1997, now, whole]],
+   built: "1997", text: "Eighty floors and two masts, 391 metres high. When it was new it was the tallest house of China and the tallest of concrete in the world.", wiki: CITIC_Plaza}
+- {id: citic-west, name: Flats of CITIC Plaza, osm: w157418082, turn: 211, rank: 4, evidence: standing,
+   shape: &citicflats {kind: outline, height: 128, wall: concrete, storey: 3.3, roof: flat}, phases: [[1997, now, whole]], built: "1997", text: "One of two houses of flats with 38 floors beside the tower.", wiki: CITIC_Plaza}
+- {id: citic-east, name: Flats of CITIC Plaza, osm: w157418084, turn: 152, rank: 4, evidence: standing, shape: *citicflats, phases: [[1997, now, whole]],
+   built: "1997", text: "The eastern house of flats.", wiki: CITIC_Plaza}
+- {id: east-station, name: Guangzhou East Station, osm: w194402131, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: glass, roof: flat}, phases: [[1996, now, whole]], earlier: [Tianhe Station, 1988],
+   built: "1996", text: "Trains to Hong Kong left from here until the pandemic of 2020.", wiki: Guangzhou_East_railway_station}
+- {id: telecom, name: Telecom Plaza, osm: w568669301, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 39, depth: 39, height: 260, form: spike}, phases: [[2002, now, whole]],
+   built: "About 2002", text: "Offices of the telephone company of Guangdong, 66 floors.", wiki: List_of_tallest_buildings_in_Guangzhou}
+- {id: gz-gym, name: Guangzhou Gymnasium, osm: r10224102, turn: 95, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: glass, roof: {kind: hipped, pitch: 12, colour: lead}}, phases: [[2001, now, whole]],
+   built: "2001, by Paul Andreu", text: "Three halls like shells at the foot of Baiyun Hill, for the National Games of 2001.", wiki: "zh:广州体育馆"}
+- {id: ersha-concert, name: Xinghai Concert Hall, osm: w29487639, turn: 129, rank: 3, evidence: standing,
+   shape: {kind: crystal, width: 70, depth: 50, height: 28}, phases: [[1998, now, whole]],
+   built: "1998", text: "A concert hall like the lid of a grand piano, named after the composer Xian Xinghai.", wiki: "zh:星海音乐厅"}
+- {id: pazhou-halls-a, name: Canton Fair halls, osm: r6267393, turn: 0, rank: 2, evidence: standing,
+   shape: &fair {kind: outline, height: 32, wall: glass, roof: lead}, phases: [[2003, now, whole]],
+   built: "2003", text: "The first of the halls on Pazhou that hold the Canton Fair. The whole fair moved here in 2008.", wiki: Canton_Fair}
+- {id: pazhou-halls-b, name: Canton Fair halls, area B, osm: w875754755, turn: 0, rank: 4, evidence: standing, shape: *fair, phases: [[2008, now, whole]],
+   built: "2008", text: "The second part of the halls.", wiki: Canton_Fair}
+- {id: pazhou-halls-d, name: Canton Fair halls, area D, osm: w1089772332, turn: 0, rank: 4, evidence: standing, shape: *fair, phases: [[2022, now, whole]],
+   built: "2022", text: "The latest part of the halls.", wiki: Canton_Fair}
+- {id: opera, name: Guangzhou Opera House, osm: r10061850, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: crystal, width: 125, depth: 105, height: 43}, phases: [[2010, now, whole]],
+   built: "2005 to 2010, by Zaha Hadid", text: "Hadid called it a double pebble, two stones of granite and glass that the river has washed smooth. It opened with Puccini's Turandot.", wiki: Guangzhou_Opera_House}
+- {id: museum, name: Guangdong Museum, osm: w240896442, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: block, width: 113, depth: 113, height: 44, style: concrete}, phases: [[2010, now, whole]],
+   built: "2010", text: "A dark cube with cuts of red light, for the art, nature and history of the province.", wiki: Guangdong_Museum}
+- {id: library, name: Guangzhou Library, osm: w240896441, turn: 195, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 50, wall: concrete, storey: 5, roof: flat}, phases: [[2012, now, whole]],
+   built: "December 2012", text: "The city's library since 1982 had stood by Zhongshan Road. This one takes about 27,000 visitors a day.", wiki: "zh:广州图书馆"}
+- {id: childrens-palace, name: Second Children's Palace, osm: w312876745, turn: 178, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: glass, roof: flat}, phases: [[2006, now, whole]],
+   built: "2006", text: "Classes and a theatre for children, one of four public buildings at the end of the new axis.", wiki: Zhujiang_New_Town}
+- {id: rf-center, name: R&F Center, osm: w312876742, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 52, depth: 52, height: 243, form: peaked}, phases: [[2007, now, whole]],
+   built: "2007", text: "Offices of a builder of flats, 243 metres high.", wiki: List_of_tallest_buildings_in_Guangzhou}
+- {id: canton-tower, name: Canton Tower, osm: w584204634, turn: 41, rank: 1, evidence: standing,
+   shape: {kind: canton, width: 77, depth: 59, height: 454, top: 604}, phases: [[2010, now, whole]],
+   built: "2005 to 2010, by Mark Hemel and Barbara Kuit", text: "A net of steel tubes that twists and narrows at the waist, so people call it the slim waist. At 604 metres it was the tallest tower of the world for some months.", wiki: Canton_Tower}
+- {id: ifc, name: Guangzhou International Finance Center, osm: w184738716, turn: 158, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 62, depth: 58, height: 438.6, form: bullet}, phases: [[2010, now, whole]],
+   built: "2005 to 2010, by WilkinsonEyre", text: "The West Tower, a smooth shaft of glass on a rounded triangle, held by a frame of crossing tubes.", wiki: Guangzhou_International_Finance_Center}
+- {id: ctf, name: CTF Finance Centre, osm: w511404889, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 60, depth: 60, height: 530, form: stepped}, phases: [[2016, now, whole]],
+   built: "2016", text: "The East Tower, 111 floors in four steps, with walls of white terracotta.", wiki: Guangzhou_CTF_Finance_Centre}
+- {id: pearl-river-tower, name: Pearl River Tower, osm: w295928085, turn: 167, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 74, depth: 44, height: 309.6, form: blade}, phases: [[2011, now, whole]],
+   built: "2006 to 2011, by Skidmore, Owings and Merrill", text: "Its curved front leads the wind into openings with turbines, which feed the house.", wiki: Pearl_River_Tower}
+- {id: leatop, name: Leatop Plaza, osm: w243319595, turn: 184, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 47, depth: 47, height: 302.7, form: wedge}, phases: [[2012, now, whole]],
+   built: "2012, by Francisco Gonzalez-Pulido", text: "Sixty-six floors of glass.", wiki: Leatop_Plaza}
+- {id: yuexiu-financial, name: Yuexiu Financial Tower, osm: w490469707, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 70, depth: 38, height: 309, form: blade}, phases: [[2015, now, whole]],
+   built: "2015", text: "Offices of 309 metres at the north end of the new town.", wiki: List_of_tallest_buildings_in_Guangzhou}
+- {id: metropolitan-plaza, name: Global Metropolitan Plaza, osm: w511404891, turn: 136, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 46, depth: 46, height: 318, form: wedge}, phases: [[2016, now, whole]],
+   built: "2016", text: "A tower beside the CTF Finance Centre, 318 metres high.", wiki: List_of_tallest_buildings_in_Guangzhou}
+- {id: gf, name: GF Securities, osm: w809962212, turn: 194, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 42, depth: 42, height: 308, form: twisted}, phases: [[2018, now, whole]],
+   built: "2018", text: "The seat of a stockbroker, 308 metres high.", wiki: List_of_tallest_buildings_in_Guangzhou}
+- {id: poly-skyline, name: Poly Skyline Plaza, osm: w539801770, turn: 15, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 52, depth: 44, height: 311, form: flared}, phases: [[2017, now, whole]],
+   built: "About 2017", text: "The tallest tower on Pazhou, 311 metres.", wiki: List_of_tallest_buildings_in_Guangzhou}
+- {id: science-center, name: Guangdong Science Center, osm: w1333507426, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: lead}, phases: [[2008, now, whole]],
+   built: "2008", text: "A science museum at the west end of the university island. Guinness lists it as the largest science museum of the world.", wiki: "zh:广东科学中心"}
+- {id: cantonese-opera, name: Cantonese Opera Art Museum, at: [23.11815, 113.23290], turn: 177, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 34, depth: 18, height: 14, roof: gable, eaves: 2, tiles: grey, walls: grey, terrace: [1, 1, 2]}, phases: [[2016, now, whole]],
+   built: "2016", text: "Halls and galleries around a pond by Enning Road.", wiki: Cantonese_opera}
+- {id: art-museum, name: Guangzhou Museum of Art, osm: w847909993, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 36, wall: concrete, roof: flat}, phases: [[2023, now, whole]],
+   built: "2023", text: "The new house of the city's art museum, south of the Canton Tower.", wiki: "zh:广州艺术博物院"}

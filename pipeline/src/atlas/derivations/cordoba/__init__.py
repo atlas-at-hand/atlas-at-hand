@@ -64,8 +64,12 @@ def cordoba(record: SourceRecord, _files, data_dir: Path, release: str) -> list[
 
 
 def _heights(data_dir: Path, mdt=ign_mdt_cordoba) -> ground.Ground:
-    """IGN's squares stitched into one grid, since squares that only touch leave a seam half a cell wide between them.
-    `mdt` is the importer of a city's squares (Granada's reads its own)."""
+    """The ground from IGN's squares. `mdt` is the importer of a city's squares (Granada's reads its own)."""
+    return ground.heights([ground.Raster(*stitched(data_dir, mdt), mdt.CRS, mdt.STEP)])
+
+
+def stitched(data_dir: Path, mdt) -> tuple[np.ndarray, Affine]:
+    """IGN's squares in one grid, since squares that only touch leave a seam half a cell wide between them."""
     lock = city.lock(mdt.SOURCE_ID)
     cells = round(mdt.SIDE / mdt.STEP)
     whole = np.full((cells * mdt.COUNT, cells * mdt.COUNT), np.nan)
@@ -74,8 +78,7 @@ def _heights(data_dir: Path, mdt=ign_mdt_cordoba) -> ground.Ground:
         grid, transform = mdt.read(raw_path(data_dir, lock.get(download.name).sha256))
         row, column = round((north - transform.f) / mdt.STEP), round((transform.c - mdt.WEST) / mdt.STEP)
         whole[row:row + grid.shape[0], column:column + grid.shape[1]] = grid
-    corner = Affine(mdt.STEP, 0, mdt.WEST, 0, -mdt.STEP, north)
-    return ground.heights([ground.Raster(whole, corner, mdt.CRS, mdt.STEP)])
+    return whole, Affine(mdt.STEP, 0, mdt.WEST, 0, -mdt.STEP, north)
 
 
 def _squares(geography: dict, features: list[Feature]) -> list[tuple]:

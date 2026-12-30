@@ -1,0 +1,564 @@
+# The landmarks of Amarna, ancient Akhetaten, with the recipe each one is drawn from (web/src/city/landmarks.ts, thebes.ts and amarna.ts know the shapes). The
+# keys are explained at the top of content/rome/landmarks.yaml.
+# Places come from OpenStreetMap, whose mappers drew the enclosures of the temples, the King's House, the North Palace and the doors of the southern
+# tombs. Where the map has nothing, a place is read from the texts of the Amarna Project and from the squares of the German survey: a house number such as
+# P47.1 names a square of 200 metres. No plan was copied: those of the Amarna Project are not under an open licence. Sizes are those the texts give, and
+# what no text gives is an estimate.
+# Years are astronomical: -1345 is 1346 BCE. The city's years follow a founding in 1346 BCE; other scholars set it up to a few years earlier or later. When
+# each building was begun inside those fifteen years is mostly a guess from the order the excavators found. -1331 is when the court had left, and -1318 stands
+# for the years in which the stones were carried away.
+
+# The Great Aten Temple. Its enclosure follows the outline on OpenStreetMap.
+- {id: great-temple, name: "Great Aten Temple, the Long Temple", at: [27.65087, 30.89897], turn: 283, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: sunlit, width: 32, depth: 205, height: 6.5, courts: 7, porch: true, masts: 5, gap: 2.5, level: true},
+   phases: [[-1339, -1318, whole], [-1318, 2012, ruin], [2012, now, floor]],
+   built: "about 1340 to 1336 BCE",
+   text: "The main temple of the sun disc, the Aten. It has no roof and no statue of the god: six courts full of altars lie open to the sky behind a hall with columns. Food was laid on the altars, and it fed priests, servants and probably many people of the city. Only marks in the gypsum under its stones are left. The length and the heights here are estimates.", wiki: "Great_Temple_of_the_Aten", also: ["https://www.amarnaproject.com/amarna-the-place/central-city/"]}
+- {id: great-temple-tables-south, name: "Offering tables of the Great Aten Temple", at: [27.65029, 30.89903], turn: 283, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: altars, width: 76, depth: 150, height: 0.95, gap: 3.75, level: true},
+   phases: [[-1339, -1318, whole], [-1318, 1500, ruin]],
+   built: "about 1340 BCE",
+   text: "Forty rows of twenty tables of mud brick stood on each side of the Long Temple, about 800 in this field. Why the god needed so many is not known. One idea is that every household brought its share.", wiki: "Great_Temple_of_the_Aten", also: ["https://www.amarnaproject.com/amarna-the-place/central-city/"]}
+- {id: great-temple-tables-north, name: "Offering tables north of the Long Temple", at: [27.65138, 30.89931], turn: 283, rank: 4, evidence: inferred,
+   shape: {kind: akhet, form: altars, width: 76, depth: 150, height: 0.95, gap: 3.75, level: true},
+   phases: [[-1338, -1318, whole], [-1318, 1500, ruin]],
+   built: "about 1340 BCE",
+   text: "The field on the south side is better known. That this one was as full is told in descriptions of the temple and is less certain.", wiki: "Great_Temple_of_the_Aten"}
+- {id: great-temple-sanctuary, name: "Sanctuary of the Great Aten Temple", at: [27.64997, 30.9034], turn: 283, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: sunlit, width: 32, depth: 48, height: 6, courts: 2, gap: 2.6, level: true},
+   phases: [[-1343, -1318, whole], [-1318, 2013, ruin], [2013, now, floor]],
+   built: "about 1343 BCE, before the Long Temple",
+   text: "The oldest part in stone, 48 by 32 metres, with two courts full of tables. It took the place of a first layout with trees and a square base of mud brick.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/", also: ["Great_Temple_of_the_Aten"]}
+- {id: great-temple-stela, name: "Platform of the great stela", at: [27.65031, 30.90289], turn: 283, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: dais, width: 11, depth: 11, height: 1.6, ramps: 2, level: true},
+   phases: [[-1342, -1318, whole], [-1318, 1500, ruin]],
+   built: "about 1342 BCE",
+   text: "Tomb pictures show a round-topped stela of purple stone here, on a platform beside a seated statue of the king. Pieces of the stela were found.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: great-temple-gate, name: "Gate of the Great Aten Temple", at: [27.65119, 30.89743], turn: 283, rank: 3, evidence: excavated,
+   shape: {kind: bekhen, width: 46, depth: 7, height: 11, gate: [8, 0], masts: 2, stone: mudbrick},
+   phases: [[-1343, -1331, whole], [-1331, 600, ruin, {kind: bekhen, width: 46, depth: 7, height: 11, gate: [8, 0], left: 0.3, right: 0.22, stone: mudbrick}], [600, now, ruin, {kind: bekhen, width: 46, depth: 7, height: 11, gate: [8, 0], left: 0.1, right: 0.07, stone: mudbrick}]],
+   built: "about 1344 BCE",
+   text: "Two towers of mud brick on the Royal Road. The way between them is open to the sky, as in all temples of the Aten, so that the light meets no door. Their size is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: foreign-tribute, name: "House of Foreign Tribute", at: [27.65136, 30.90327], turn: 13, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 34, depth: 34, height: 3.6, rows: 2},
+   phases: [[-1341, -1331, whole], [-1331, 700, ruin]],
+   built: "about 1341 BCE",
+   text: "A square building across the north wall of the temple. The excavators named it after pictures of foreigners bringing gifts, but the name does not fit well. Perhaps people washed and dressed here before they went in.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: butchers-yard, name: "Slaughter yard of the temple", at: [27.64962, 30.90276], turn: 283, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 34, depth: 30, height: 3, rows: 1},
+   phases: [[-1342, -1331, whole], [-1331, 700, ruin]],
+   built: "about 1342 BCE",
+   text: "Cattle for the altars were killed in this walled square before the sanctuary. Its size is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: s40, name: "Building S40.1", at: [27.64827, 30.90134], turn: 284, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 58, depth: 84, height: 4.2, rows: 4, level: true},
+   phases: [[-1341, -1331, whole], [-1331, 1935, ruin], [1935, now, floor]],
+   built: "about 1341 BCE",
+   text: "Halls with columns, stone troughs, ovens and the bones of cattle point to a place where meat was prepared for the temple.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: temple-bakeries, name: "Bakeries of the Great Aten Temple", at: [27.64775, 30.8987], turn: 14, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 74, depth: 62, height: 3.6, rows: 3, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1935, ruin], [1935, now, floor]],
+   built: "about 1342 BCE",
+   text: "Three long rows of rooms with ovens at the back. Heaps of broken moulds show that bread for the altars was baked here day after day. Who did this hot work is not written anywhere.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: panehesy, name: "House of the priest Panehesy", at: [27.6472, 30.9044], turn: 284, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 52, depth: 46, height: 6, house: [23, 22], silos: 5, shrine: true, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1926, ruin], [1926, now, floor]],
+   built: "about 1342 BCE",
+   text: "Panehesy was first servant of the Aten and in charge of the god's cattle. Many bones and horns of cattle lay around this house by the temple. A carved shrine from it is in the museum in Cairo. He had a second house in the Main City. Its place here follows the grid of the excavators and can be a hundred metres off.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/", also: ["Tombs_of_the_Nobles_(Amarna)"]}
+
+# The Great Palace on the west side of the Royal Road, the bridge and the King's House. The part by the river lies under fields.
+- {id: great-palace, name: "Great Palace, the great court", at: [27.64817, 30.8944], turn: 14, rank: 1, evidence: excavated,
+   shape: {kind: papyrus, width: 160, depth: 160, height: 8.5, columns: [24, 24], court: 1, sides: [left, right, back], open: [], stone: limestone, level: true},
+   phases: [[-1343, -1318, whole], [-1318, now, ruin, {kind: papyrus, width: 160, depth: 160, height: 8.5, columns: [24, 24], court: 1, sides: [left, right, back], standing: 0, walls: 0.05, stone: limestone}]],
+   built: "about 1343 BCE",
+   text: "The palace of state runs along the road for at least 580 metres. Its court of about 160 metres square was lined with statues of the royal family, many of them giants of granite. Here the king received officials and envoys. Its western part and its northern gate lie under fields and are drawn after the excavators' ideas.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/", also: [Amarna]}
+- {id: palace-colossi-1, name: "Colossi of the Great Palace", at: [27.64831, 30.89379], turn: 104, rank: 4, evidence: excavated,
+   shape: {kind: colossi, count: 9, spacing: 15, height: 4.6, standing: true, stone: granite},
+   phases: [[-1342, -1318, whole]],
+   built: "about 1342 BCE",
+   text: "Statues of Akhenaten, Nefertiti and their family stood along the east and the west side of the court. All were smashed, and only pieces were found. Their number and height here are estimates.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: palace-colossi-2, name: "Colossi of the Great Palace", at: [27.64804, 30.89501], turn: 284, rank: 4, evidence: excavated,
+   shape: {kind: colossi, count: 9, spacing: 15, height: 4.6, standing: true, stone: granite},
+   phases: [[-1342, -1318, whole]],
+   built: "about 1342 BCE",
+   text: "Statues of Akhenaten, Nefertiti and their family stood along the east and the west side of the court. All were smashed, and only pieces were found. Their number and height here are estimates.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: palace-terrace, name: "Great Palace, the terrace of columns", at: [27.64736, 30.89417], turn: 14, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 110, depth: 24, height: 10, columns: [18, 4], open: [front], stone: limestone, level: true},
+   phases: [[-1343, -1318, whole], [-1318, now, ruin, {kind: papyrus, width: 110, depth: 24, height: 10, columns: [18, 4], open: [front], standing: 0, walls: 0.05, stone: limestone}]],
+   built: "about 1343 BCE",
+   text: "A deep porch closed the court in the south, with a terrace in its middle. It may have held the main Window of Appearance, where the king handed gold to men who had served him well.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: palace-halls, name: "Great Palace, the stone halls", at: [27.64682, 30.89402], turn: 14, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 110, depth: 88, height: 8, columns: [14, 11], court: 3, sides: [left, right, back], stone: limestone, level: true},
+   phases: [[-1343, -1318, whole], [-1318, now, ruin, {kind: papyrus, width: 110, depth: 88, height: 8, columns: [14, 11], court: 3, sides: [left, right, back], standing: 0, walls: 0.05, stone: limestone}]],
+   built: "about 1343 BCE",
+   text: "Courts and halls behind the terrace, perhaps with a throne at their end. How they were divided is simplified here.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: palace-gate, name: "Northern gate of the Great Palace", at: [27.64893, 30.89461], turn: 14, rank: 4, evidence: inferred,
+   shape: {kind: bekhen, width: 88, depth: 10, height: 17, gate: [7, 11], masts: 4, stone: limestone},
+   phases: [[-1342, -1318, whole]],
+   built: "about 1342 BCE",
+   text: "The palace faces north, so its great entrance must have stood here. The place is under fields and nobody has dug there. The gate is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: palace-riverside, name: "River front of the Great Palace", at: [27.6483, 30.89338], turn: 284, rank: 3, evidence: inferred,
+   shape: {kind: papyrus, width: 170, depth: 14, height: 7, columns: [26, 2], open: [front], stone: limestone},
+   phases: [[-1341, -1318, whole]],
+   built: "about 1341 BCE",
+   text: "A picture in the tomb of May shows a long colonnade above a bank with plants, where boats lie moored. Nothing of it has been found, so place and size are estimates.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: north-harem, name: "The palace's garden court", at: [27.64745, 30.89537], turn: 14, rank: 2, evidence: excavated,
+   shape: {kind: papyrus, width: 34, depth: 62, height: 5.5, columns: [7, 12], court: 1, sides: [left, right, back], stone: mudbrick, level: true},
+   phases: [[-1343, -1331, whole], [-1331, 1891, ruin], [1891, now, ruin, {kind: papyrus, width: 34, depth: 62, height: 5.5, columns: [7, 12], court: 1, sides: [left, right, back], standing: 0.04, walls: 0.14, stone: mudbrick}]],
+   built: "about 1343 BCE",
+   text: "The excavators called it the harem, but it was probably a palace in itself for the family, with a sunken garden and small rooms. Its floors were painted with a pool, birds, reeds and bound prisoners. Petrie found them in 1891.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: palace-magazines, name: "Magazines of the Great Palace", at: [27.64648, 30.89509], turn: 14, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 30, depth: 74, height: 3.8, rows: 4, level: true},
+   phases: [[-1343, -1331, whole], [-1331, 1934, ruin], [1934, now, floor]],
+   built: "about 1343 BCE",
+   text: "Four sets of narrow storerooms, some with brick supports for shelves.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: coronation-hall, name: "Hall of Smenkhkare", at: [27.64577, 30.8943], turn: 14, rank: 2, evidence: excavated,
+   shape: {kind: papyrus, width: 134, depth: 112, height: 5, columns: [32, 17], square: true, stone: mudbrick, level: true},
+   phases: [[-1335, -1331, whole], [-1331, now, ruin, {kind: papyrus, width: 134, depth: 112, height: 5, columns: [32, 17], square: true, standing: 0.05, walls: 0.16, stone: mudbrick}]],
+   built: "about 1335 BCE, in the last years of the city",
+   text: "A roof on 544 square pillars of mud brick, its ceiling painted with vines and grapes. Bricks with the name Ankhkheperure tie it to the short reign after Akhenaten. It may have been a hall for feasts. Some have thought of a vineyard.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: royal-bridge, name: "Bridge over the Royal Road", at: [27.64694, 30.8956], turn: 17, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: bridge, width: 62, depth: 9, height: 11},
+   phases: [[-1342, -1331, whole], [-1331, now, ruin]],
+   built: "about 1342 BCE",
+   text: "A covered way nine metres wide on two great piers of brick joins the palace to the King's House. The king could cross the road without stepping down among the people. The stump of the eastern pier still stands. The shape of the upper part is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: kings-house, name: "King's House", at: [27.64654, 30.89656], turn: 14, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 140, depth: 138, height: 7.5, house: [44, 40], silos: 0, level: true},
+   phases: [[-1343, -1331, whole], [-1331, 1891, ruin], [1891, now, floor, {kind: akhet, form: sunlit, width: 140, depth: 138, height: 1, courts: 1, level: true}]],
+   built: "about 1343 BCE",
+   text: "A smaller house for the king's days in the city, 138 by 120 metres with its court and stores. A wall painting from it shows Akhenaten and Nefertiti at ease with their daughters. The low walls of today are those that OpenStreetMap's mappers drew.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: kings-magazines, name: "Magazines of the King's House", at: [27.64633, 30.89688], turn: 284, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 84, depth: 36, height: 3.6, rows: 2},
+   phases: [[-1341, -1331, whole], [-1331, 1931, ruin]],
+   built: "about 1341 BCE",
+   text: "Two blocks of storerooms, perhaps for grain. Much later, in the last centuries BCE, people buried dogs among their walls.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+
+# The Small Aten Temple and what lies around it.
+- {id: small-temple-gate-1, name: "Gate of the Small Aten Temple", at: [27.64548, 30.89538], turn: 284, rank: 2, evidence: excavated,
+   shape: {kind: bekhen, width: 52, depth: 7, height: 11, gate: [7, 0], masts: 1, stone: mudbrick},
+   phases: [[-1344, -1331, whole], [-1331, 700, ruin, {kind: bekhen, width: 52, depth: 7, height: 11, gate: [7, 0], left: 0.45, right: 0.35, stone: mudbrick}], [700, 1931, ruin, {kind: bekhen, width: 52, depth: 7, height: 11, gate: [7, 0], left: 0.14, right: 0.12, stone: mudbrick}], [1931, now, ruin, {kind: bekhen, width: 52, depth: 7, height: 11, gate: [7, 0], left: 0.16, right: 0.18, stone: mudbrick}]],
+   built: "about 1344 BCE",
+   text: "Two towers of mud brick, each with a niche for a flagpole on either side. The temple's name was the Mansion of the Aten. Its towers still stand a little above the sand and have been mended with new bricks.", wiki: "Small_Temple_of_the_Aten", also: ["https://www.amarnaproject.com/amarna-the-place/central-city/"]}
+- {id: small-temple-gate-2, name: "Second gate of the Small Aten Temple", at: [27.64532, 30.89607], turn: 284, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], masts: 1, stone: mudbrick},
+   phases: [[-1344, -1331, whole], [-1331, 700, ruin, {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], left: 0.45, right: 0.35, stone: mudbrick}], [700, 1931, ruin, {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], left: 0.14, right: 0.12, stone: mudbrick}], [1931, now, ruin, {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], left: 0.16, right: 0.18, stone: mudbrick}]],
+   built: "about 1344 BCE",
+   text: "The towers of the second court. A small house stood behind them, with a low platform like a throne.", wiki: "Small_Temple_of_the_Aten", also: ["https://www.amarnaproject.com/amarna-the-place/central-city/"]}
+- {id: small-temple-gate-3, name: "Third gate of the Small Aten Temple", at: [27.64523, 30.89649], turn: 284, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], masts: 1, stone: mudbrick},
+   phases: [[-1344, -1331, whole], [-1331, 700, ruin, {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], left: 0.45, right: 0.35, stone: mudbrick}], [700, 1931, ruin, {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], left: 0.14, right: 0.12, stone: mudbrick}], [1931, now, ruin, {kind: bekhen, width: 50, depth: 7, height: 11, gate: [7, 0], left: 0.16, right: 0.18, stone: mudbrick}]],
+   built: "about 1344 BCE",
+   text: "The last gate before the sanctuary.", wiki: "Small_Temple_of_the_Aten", also: ["https://www.amarnaproject.com/amarna-the-place/central-city/"]}
+- {id: small-temple-tables, name: "First court of the Small Aten Temple", at: [27.6454, 30.89573], turn: 284, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: altars, width: 80, depth: 52, height: 1, gap: 5, stair: true, level: true},
+   phases: [[-1344, -1331, whole], [-1331, 1931, ruin]],
+   built: "about 1345 BCE, among the first things built here",
+   text: "A large altar with steps stood between 106 tables of mud brick. It was taken down again while the temple was in use.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/", also: ["Small_Temple_of_the_Aten"]}
+- {id: small-temple, name: "Small Aten Temple", at: [27.64518, 30.89674], turn: 284, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: sunlit, width: 30, depth: 42, height: 6, courts: 2, gap: 2.6, level: true},
+   phases: [[-1344, -1318, whole], [-1318, 1931, ruin], [1931, 1994, floor, {kind: akhet, form: sunlit, width: 30, depth: 42, height: 4, courts: 2, level: true}], [1994, now, floor, {kind: akhet, form: sunlit, width: 30, depth: 42, height: 8.5, courts: 2, columns: 2, level: true}]],
+   built: "about 1344 BCE",
+   text: "The sanctuary of stone at the end of three courts, close to the king's palace. Trees stood around it in pits of river mud. In 1994 the present excavators set up copies of its papyrus columns, which are now the landmark of the site, and laid new blocks on the lines of its walls.", wiki: "Small_Temple_of_the_Aten", also: ["https://www.amarnaproject.com/amarna-the-place/central-city/"]}
+- {id: small-temple-bakeries, name: "Bakeries and workshops of the Small Temple", at: [27.64462, 30.89566], turn: 104, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 56, depth: 74, height: 3.4, rows: 4, level: true},
+   phases: [[-1343, -1331, whole], [-1331, 1931, ruin], [1931, now, floor]],
+   built: "about 1343 BCE",
+   text: "A street of narrow rooms with ovens. Bread for the feasts was baked here, and people made glazed ware and glass.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: records-office, name: "Records Office, the house of the letters", at: [27.64605, 30.89955], turn: 14, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 52, depth: 48, height: 3.8, rows: 3, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1892, ruin], [1892, now, floor]],
+   built: "about 1342 BCE",
+   text: "Stamps on its bricks call it the place of the letters of Pharaoh. In 1887 a village woman who was digging for earth found more than 300 clay tablets, written mostly in Akkadian by kings and vassals from Babylon to Canaan. They are the Amarna letters. Its place here is taken from walls drawn on OpenStreetMap and may be one house off.", wiki: "Amarna_letters", also: ["https://www.amarnaproject.com/amarna-the-place/central-city/"]}
+- {id: house-of-life, name: "House of Life", at: [27.64545, 30.8998], turn: 14, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 40, depth: 34, height: 3.8, rows: 2, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1933, ruin], [1933, now, floor]],
+   built: "about 1342 BCE",
+   text: "Stamped bricks give it the name of a place where scribes studied and copied books. Its place here is approximate.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+- {id: police-quarters, name: "Military and police quarters", at: [27.64515, 30.90125], turn: 116, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 62, depth: 148, height: 4, rows: 4, level: true},
+   phases: [[-1341, -1331, whole], [-1331, 1934, ruin], [1934, now, floor]],
+   built: "about 1341 BCE",
+   text: "A large block with a well and long rooms that had cobbled floors, mangers and stones for tethering. The excavators saw stables for the chariots of the police and noted streets thick with manure.", wiki: "https://www.amarnaproject.com/amarna-the-place/central-city/"}
+
+# The north: the North Suburb, the North Palace and the North City under the cliffs.
+- {id: north-palace, name: "North Palace", at: [27.66993, 30.90359], turn: 283, rank: 1, evidence: excavated,
+   shape: {kind: papyrus, width: 112, depth: 136, height: 5.6, columns: [14, 17], court: 2, sides: [left, right, back], square: true, stone: mudbrick, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1923, ruin], [1923, now, floor, {kind: akhet, form: sunlit, width: 112, depth: 142, height: 1, courts: 1, level: true}]],
+   built: "about 1342 BCE",
+   text: "A palace of its own around a large court with a well, first for a queen and then for Meritaten, the eldest daughter. One small room was painted all around with a papyrus marsh and its kingfishers and doves. Cattle, ibexes and antelopes stood at carved mangers in its northern court. The walls of today follow OpenStreetMap.", wiki: "Northern_Palace_(Amarna)", also: ["https://www.amarnaproject.com/amarna-the-place/north-palace/"]}
+- {id: north-palace-gate, name: "Second gate of the North Palace", at: [27.66998, 30.90334], turn: 283, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 40, depth: 5, height: 8, gate: [5, 0], stone: mudbrick},
+   phases: [[-1342, -1331, whole], [-1331, now, ruin, {kind: bekhen, width: 40, depth: 5, height: 8, gate: [5, 0], left: 0.12, right: 0.12, stone: mudbrick}]],
+   built: "about 1342 BCE",
+   text: "It divides the outer court from the one with the well.", wiki: "Northern_Palace_(Amarna)"}
+- {id: north-palace-throne, name: "Throne room of the North Palace", at: [27.66983, 30.90408], turn: 283, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 30, depth: 30, height: 7.4, columns: [6, 5], stone: mudbrick},
+   phases: [[-1342, -1331, whole], [-1331, 1923, ruin]],
+   built: "about 1342 BCE",
+   text: "Halls with columns lead to a small room with a throne. The height is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-palace/"}
+- {id: riverside-gate, name: "Gate of the North Riverside Palace", at: [27.6758, 30.9042], turn: 100, rank: 1, evidence: excavated,
+   shape: {kind: bekhen, width: 26, depth: 9, height: 11, gate: [4.5, 6.5], stone: mudbrick},
+   phases: [[-1342, -1331, whole], [-1331, now, ruin, {kind: bekhen, width: 26, depth: 9, height: 11, gate: [4.5, 0], left: 0.25, right: 0.2, stone: mudbrick}]],
+   built: "about 1342 BCE",
+   text: "The gate in the heavy double wall of the royal family's main home in the city. Pieces of a painting of a royal chariot ride fell from it. The place of the gate along the wall is approximate, and the window above it that older drawings show is only an idea.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-city/"}
+- {id: riverside-palace, name: "North Riverside Palace", at: [27.6768, 30.9022], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: papyrus, width: 120, depth: 92, height: 7.5, columns: [14, 11], court: 2, sides: [left, right, back], stone: mudbrick, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 700, ruin]],
+   built: "about 1342 BCE",
+   text: "The king and his family probably lived here and rode down the Royal Road to the temples and offices in the city. Fields and the river have taken nearly all of it. Only its wall, some stores and one corner were found, so the building is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-city/"}
+- {id: u25-11, name: "The great house U25.11", at: [27.6759, 30.906], turn: 280, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 72, depth: 62, height: 6.4, house: [30, 28], silos: 7, shrine: true, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1924, ruin], [1924, now, floor]],
+   built: "about 1342 BCE",
+   text: "The largest house of the North City, opposite the palace gate, with a chapel of stone. Its owner must have been close to the king. British excavators built their own house on its ruins in 1924, and that is a ruin now too.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-city/"}
+- {id: north-administration, name: "North Administrative Building", at: [27.6801, 30.9022], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 90, depth: 56, height: 4, rows: 4, level: true},
+   phases: [[-1341, -1331, whole], [-1331, 1924, ruin], [1924, now, floor]],
+   built: "about 1341 BCE",
+   text: "It stepped down the slope where the cliff meets the river and closed the way into the city from the north. Its rooms look like stores and offices. What it was for is not known.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-city/"}
+- {id: hatiay, name: "House of the builder Hatiay", at: [27.6597, 30.9046], turn: 284, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 40, depth: 38, height: 5.6, house: [17, 16], silos: 3, level: true},
+   phases: [[-1341, -1331, whole], [-1331, 2000, ruin]],
+   built: "about 1341 BCE",
+   text: "Hatiay was a chief builder in the North Suburb. A lintel from his door, still brightly painted, is in the museum in Cairo. His house's place here follows the grid of the excavators. The village has since spread over it.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-suburb/"}
+
+# The Main City with the houses whose owners are known. Their places follow the squares of the German survey, 200 metres wide, and can be a hundred metres off.
+- {id: thutmose, name: "House and workshop of Thutmose", at: [27.636, 30.8967], turn: 284, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 58, depth: 52, height: 5.8, house: [19, 18], silos: 4, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1912, ruin], [1912, now, floor]],
+   built: "about 1342 BCE",
+   text: "The sculptor Thutmose worked here with a team of craftsmen, whose small houses stood by his. When the court left, plaster faces and models stayed behind. A German team found them in December 1912, among them the painted bust of Nefertiti on the floor of a storeroom. It is in Berlin, and Egypt asks for its return.", wiki: "Thutmose_(sculptor)", also: ["Nefertiti_Bust", "https://www.amarnaproject.com/amarna-the-place/main-city/"]}
+- {id: ranefer, name: "House of Ranefer", at: [27.63235, 30.89343], turn: 219, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 26, depth: 24, height: 5.4, house: [13, 13], silos: 2, level: true},
+   phases: [[-1340, -1331, whole], [-1331, 1921, ruin], [1921, now, floor]],
+   built: "about 1340 BCE",
+   text: "Ranefer was an officer of the chariots. His house is of middle size, among much smaller ones. It was dug in 1921 and again after 2000, together with the small houses beside it.", wiki: "https://www.amarnaproject.com/amarna-the-place/main-city/"}
+- {id: q44-1, name: "The large house Q44.1", at: [27.6416, 30.8986], turn: 284, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 70, depth: 64, height: 6.4, house: [27, 25], silos: 7, shrine: true, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1924, ruin], [1924, now, floor]],
+   built: "about 1342 BCE",
+   text: "One of the largest houses. Nobody knows whose it was: few names on door frames have survived.", wiki: "https://www.amarnaproject.com/amarna-the-place/main-city/"}
+- {id: panehesy-city, name: "City house of Panehesy", at: [27.6417, 30.9008], turn: 284, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 64, depth: 56, height: 6.2, house: [25, 23], silos: 6, shrine: true, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1923, ruin], [1923, now, floor]],
+   built: "about 1342 BCE",
+   text: "The other house of the priest Panehesy, larger than the one by the temple.", wiki: "https://www.amarnaproject.com/amarna-the-place/main-city/"}
+- {id: nakht, name: "House of the vizier Nakht", at: [27.6308, 30.8868], turn: 300, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: estate, width: 70, depth: 62, height: 6.8, house: [29, 27], silos: 6, level: true},
+   phases: [[-1339, -1331, whole], [-1331, 1922, ruin], [1922, 1990, floor], [1990, now, ruin]],
+   built: "about 1339 BCE",
+   text: "Nakht was the king's vizier, the highest official. His house, one of the largest in the city, was dug in 1922. Tomb 12 was probably meant for him.", wiki: "https://www.amarnaproject.com/amarna-the-place/main-city/"}
+- {id: dig-house, name: "House of the excavators", at: [27.63003, 30.88753], turn: 222, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: estate, width: 34, depth: 32, height: 5, house: [17, 16], silos: 2, level: true},
+   phases: [[-1340, -1331, whole], [-1331, 1907, ruin], [1907, now, whole, {kind: block, width: 19, depth: 18, height: 5, style: plaster}]],
+   built: "about 1340 BCE, rebuilt in 1907",
+   text: "Ludwig Borchardt rebuilt the ancient house L50.9A in 1907 for his team. British excavators took it over in 1921, and it has been the home of the Amarna Project since it was mended in 1977.", wiki: "https://www.amarnaproject.com/amarna-the-place/main-city/"}
+- {id: o45-1, name: "Glass kilns O45.1", at: [27.6397, 30.8942], turn: 14, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 48, depth: 52, height: 3.4, rows: 3, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1993, ruin], [1993, now, floor]],
+   built: "about 1342 BCE",
+   text: "People made glass, glazed ware and pots here in kilns. Later in the city's few years stores took their place.", wiki: "https://www.amarnaproject.com/amarna-the-place/main-city/"}
+- {id: o43-1, name: "Storehouses by the river", at: [27.6432, 30.8936], turn: 14, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 78, depth: 130, height: 4.2, rows: 5, level: true},
+   phases: [[-1342, -1331, whole], [-1331, now, ruin]],
+   built: "about 1342 BCE",
+   text: "Huge blocks of stores lay between the city's western road and the bank, handy for what came by boat. Most of them are under the fields or worn down.", wiki: "https://www.amarnaproject.com/amarna-the-place/main-city/"}
+- {id: river-temple, name: "Buildings on the waterfront", at: [27.6296, 30.8812], turn: 300, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 50, depth: 40, height: 3.6, rows: 3},
+   phases: [[-1340, -1000, whole], [-1000, 1700, ruin]],
+   built: "about 1340 BCE",
+   text: "When the rest of the city emptied, some people stayed by the river at its southern end. How long they did is not known well, and the building drawn here only marks the place.", wiki: "https://www.amarnaproject.com/about-amarna/"}
+
+# The sun temples in the south, and the monastery on one of them.
+- {id: kom-el-nana, name: "Kom el-Nana, a queen's sun temple", at: [27.61884, 30.88833], turn: 19, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: dais, width: 34, depth: 34, height: 1.8, ramps: 2, kiosk: true, level: true},
+   phases: [[-1342, -1331, whole], [-1331, 1988, ruin], [1988, now, ruin, {kind: akhet, form: dais, width: 34, depth: 34, height: 1.2, ramps: 2}]],
+   built: "about 1342 BCE",
+   text: "Walls of 228 by 213 metres held gardens, shrines, a bakery and a brewery. It may be the sun temple that the boundary stelae promise to Nefertiti. The building on the platform in its middle is an estimate.", wiki: "Kom_el-Nana", also: ["https://www.amarnaproject.com/amarna-the-place/kom-el-nana/"]}
+- {id: kom-el-nana-shrine, name: "South shrine of Kom el-Nana", at: [27.61867, 30.88896], turn: 289, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: sunlit, width: 22, depth: 30, height: 5, courts: 2, gap: 2.6, level: true},
+   phases: [[-1342, -1318, whole], [-1318, now, ruin]],
+   built: "about 1342 BCE",
+   text: "A shrine of stone with a porch of columns on the west. Only its foundation of gypsum is left.", wiki: "https://www.amarnaproject.com/amarna-the-place/kom-el-nana/"}
+- {id: kom-el-nana-bakery, name: "Bakery and brewery of Kom el-Nana", at: [27.62003, 30.88825], turn: 289, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 52, depth: 28, height: 3.4, rows: 2},
+   phases: [[-1342, -1331, whole], [-1331, 460, ruin]],
+   built: "about 1342 BCE",
+   text: "Rows of rooms with ovens, and bread moulds in heaps.", wiki: "https://www.amarnaproject.com/amarna-the-place/kom-el-nana/"}
+- {id: monastery, name: "Monastery of Kom el-Nana", at: [27.61972, 30.88878], turn: 289, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 52, depth: 46, height: 6.5, courts: 1, wing: 10, storey: 3.2, colour: plaster, roof: flat},
+   phases: [[460, 640, whole], [640, 1988, ruin], [1988, now, ruin, {kind: akhet, form: stores, width: 46, depth: 40, height: 3, rows: 3}]],
+   built: "5th and 6th century",
+   text: "Monks built a small monastery in the old sun temple and used its walls again. The end of its church was painted, and a mass of the plaster was found. It seems to have been left about the time of the Arab conquest. Its form here is an estimate.", wiki: "https://www.amarnaproject.com/late-antique-amarna/", also: ["https://www.amarnaproject.com/amarna-the-place/kom-el-nana/"]}
+- {id: maru-aten, name: "Maru-Aten, the island shrine", at: [27.61161, 30.87607], turn: 12, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: dais, width: 22, depth: 16, height: 1.4, ramps: 2, kiosk: true},
+   phases: [[-1341, -1331, whole], [-1331, 1965, ruin]],
+   built: "about 1341 BCE",
+   text: "A garden with a lake, kiosks and pavements painted with plants, first for Kiya, a wife of the king. Her name was cut away and that of Meritaten, his daughter, written over it. It was dug in 1896 and 1921 and 1922 and was lost to farming in the 1960s and 1970s. The place drawn here can be some hundreds of metres off.", wiki: "Maru-Aten", also: ["https://www.amarnaproject.com/amarna-the-place/maru-aten/"]}
+- {id: maru-aten-kiosk, name: "Pier and kiosk of Maru-Aten", at: [27.61078, 30.8752], turn: 192, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 9, depth: 9, height: 5, columns: [3, 3], open: [front, back, left, right], stone: limestone},
+   phases: [[-1341, -1331, whole], [-1331, 1965, ruin]],
+   built: "about 1341 BCE",
+   text: "A stone pier ran out into the lake, with a decorated kiosk at its end.", wiki: "Maru-Aten"}
+- {id: maru-aten-basins, name: "Water garden of Maru-Aten", at: [27.6118, 30.87603], turn: 192, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 56, depth: 9, height: 4.4, columns: [12, 2], open: [front], stone: limestone},
+   phases: [[-1341, -1331, whole], [-1331, 1965, ruin]],
+   built: "about 1341 BCE",
+   text: "Pillars shaded a row of T-shaped basins. The pavement around them was painted with plants, in panels.", wiki: "Maru-Aten"}
+
+# On the low desert: altars, the villages of workers and the cemeteries.
+- {id: desert-altar-1, name: "Desert altar, the northern one", at: [27.66484, 30.917], turn: 12, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: dais, width: 16, depth: 16, height: 2.4, ramps: 4, kiosk: false, level: true},
+   phases: [[-1341, -1331, whole], [-1331, now, ruin]],
+   built: "about 1341 BCE",
+   text: "A square platform with a ramp on each side. A deep hole in its middle may have held a standing stone. Its place here is read from descriptions.", wiki: "https://www.amarnaproject.com/amarna-the-place/desert-altars/"}
+- {id: desert-altar-2, name: "Desert Altars", at: [27.66418, 30.91684], turn: 12, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: dais, width: 26, depth: 22, height: 2.6, ramps: 2, kiosk: false, level: true},
+   phases: [[-1341, -1331, whole], [-1331, now, ruin]],
+   built: "about 1341 BCE",
+   text: "The largest of three platforms side by side. It was rebuilt in stone while the city lived. The altars lie on the way to the tombs of the priests Meryra and Panehesy and may belong to the cult of the dead there. Their place here is read from descriptions.", wiki: "https://www.amarnaproject.com/amarna-the-place/desert-altars/", also: ["Tombs_of_the_Nobles_(Amarna)"]}
+- {id: desert-altar-3, name: "Desert altar, the southern one", at: [27.66338, 30.91665], turn: 12, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: dais, width: 44, depth: 30, height: 2, ramps: 4, kiosk: true, level: true},
+   phases: [[-1341, -1331, whole], [-1331, now, ruin]],
+   built: "about 1341 BCE",
+   text: "A wide platform. Rooms with columns seem to have stood on it, with an open colonnade around them. Its place here is read from descriptions.", wiki: "https://www.amarnaproject.com/amarna-the-place/desert-altars/"}
+- {id: workmens-village, name: "Workmen's Village", at: [27.63155, 30.9153], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: village, width: 69, depth: 69, height: 4.4, rows: 6, level: true},
+   phases: [[-1343, -1322, whole], [-1322, 1921, ruin], [1921, now, floor]],
+   built: "about 1343 BCE, made larger later",
+   text: "Seventy-two equal houses and one larger one in a square wall of 69 metres, with a single gate, hidden in a valley away from the city. Those who cut the tombs probably lived here with their families. Their water was carried from a well in the city. They kept pigs, wove, and prayed in small chapels to the old gods, although the king had turned to the Aten alone. How long they stayed after the court left is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/workmens-village/"}
+- {id: village-chapels, name: "Chapels of the Workmen's Village", at: [27.6325, 30.916], turn: 210, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 44, depth: 22, height: 3.2, rows: 2},
+   phases: [[-1341, -1322, whole], [-1322, 1921, ruin], [1921, now, floor]],
+   built: "about 1341 BCE",
+   text: "About 23 small chapels with benches, where families ate together near their dead. The paintings show the old gods, and the Aten is not named. One block is drawn for all of them.", wiki: "https://www.amarnaproject.com/amarna-the-place/workmens-village/"}
+- {id: village-pens, name: "Animal pens of the Workmen's Village", at: [27.6309, 30.9162], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 34, depth: 20, height: 1.6, rows: 2},
+   phases: [[-1340, -1322, whole], [-1322, 1979, ruin]],
+   built: "about 1340 BCE",
+   text: "Low pens of brick and stone with troughs. Bristles in the dust show that the villagers kept pigs here.", wiki: "https://www.amarnaproject.com/amarna-the-place/workmens-village/"}
+- {id: stone-village, name: "Stone Village", at: [27.6334, 30.9189], turn: 20, rank: 2, evidence: excavated,
+   shape: {kind: akhet, form: village, width: 80, depth: 67, height: 2.6, rows: 7},
+   phases: [[-1342, -1331, whole], [-1331, now, ruin]],
+   built: "about 1342 BCE",
+   text: "A poorer camp of rough stones on the other side of the same hill, 80 by 67 metres. It was surveyed from 2005 to 2009. Labourers who supplied or cut the tombs may have lived here. Few of its walls can be read, so its rows of huts are an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/stone-village/"}
+- {id: south-cemetery, name: "South Tombs Cemetery", at: [27.6096, 30.917], turn: 317, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: graves, width: 80, depth: 330, height: 0.6, count: 620},
+   phases: [[-1343, -1300, whole], [-1300, now, ruin]],
+   built: "used from about 1343 BCE",
+   text: "About 6,000 people of the city lie here in pits in the sand, most of them wrapped in a mat. Their bones show short bodies, poor food in childhood, broken backs and worn joints. Between 2005 and 2013 the remains of 494 people were studied. One heap drawn here stands for ten graves, and its place is read from descriptions.", wiki: "https://www.amarnaproject.com/south-tombs-cemetery/", also: ["Tombs_of_the_Nobles_(Amarna)"]}
+- {id: north-cemetery, name: "North Tombs Cemetery", at: [27.6693, 30.9236], turn: 40, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: graves, width: 70, depth: 230, height: 0.6, count: 360},
+   phases: [[-1343, -1310, whole], [-1310, now, ruin]],
+   built: "used from about 1343 BCE",
+   text: "Of the people found here whose age could be told, 96 of 100 were between 5 and 25 years old when they died, most often at about 12 or 17. Of the grown people, three of four were women, which nobody can explain yet. Half the graves held several bodies, and hardly any gift was laid with them. The bones tell of heavy work. They were probably young labourers, perhaps brought here without their families. Some 4,000 to 5,000 may lie here.", wiki: "https://www.amarnaproject.com/south-tombs-cemetery/"}
+- {id: north-cliffs-cemetery, name: "North Cliffs Cemetery", at: [27.6599, 30.9287], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: graves, width: 150, depth: 70, height: 0.6, count: 110},
+   phases: [[-1343, -1310, whole], [-1310, now, ruin]],
+   built: "used from about 1343 BCE",
+   text: "Between 900 and 1,400 people were buried below the tomb of Panehesy, men, women and children of all ages. Most of them were laid singly. Robbers had disturbed the ground badly.", wiki: "https://www.amarnaproject.com/south-tombs-cemetery/"}
+- {id: north-desert-cemetery, name: "North Desert Cemetery", at: [27.6573, 30.9262], turn: 240, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: graves, width: 110, depth: 70, height: 0.6, count: 50},
+   phases: [[-1343, -1310, whole], [-1310, now, ruin]],
+   built: "used from about 1343 BCE",
+   text: "The smallest of the four, with 450 to 550 people. Besides pits it has a few shafts with chambers, for families with more means.", wiki: "https://www.amarnaproject.com/south-tombs-cemetery/"}
+
+# Tombs in the rock. The doors of the southern ones stand on OpenStreetMap; which is whose follows their numbers from north to south.
+- {id: tomb-1, name: "Tomb of Huya (1)", at: [27.6702, 30.9209], turn: 231, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "Huya ran the household of Queen Tiye, the king's mother. It holds many pictures of the royal family.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-tombs/", base: low}
+- {id: tomb-2, name: "Tomb of Meryra II (2)", at: [27.6695, 30.9216], turn: 231, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "Steward of Nefertiti. One wall shows foreigners bringing tribute in Akhenaten's twelfth year, before the king, the queen and their six daughters.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-tombs/", base: low, also: ["Meryre_II"]}
+- {id: tomb-3, name: "Tomb of Ahmes (3)", at: [27.66405, 30.9269], turn: 237, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "Ahmes was a royal scribe who carried the fan at the king's right hand.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-tombs/", base: low}
+- {id: tomb-4, name: "Tomb of the high priest Meryra (4)", at: [27.66385, 30.92735], turn: 237, rank: 1, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "The best-known tomb of the northern group. Its pictures show the royal family in chariots on the Royal Road and the Great Aten Temple, and are much of the evidence for how that looked. It was never finished.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-tombs/", base: low, also: ["Tombs_of_the_Nobles_(Amarna)"]}
+- {id: tomb-5, name: "Tomb of Penthu (5)", at: [27.66345, 30.9277], turn: 237, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "Penthu was the king's chief physician.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-tombs/", base: low}
+- {id: tomb-6, name: "Tomb of Panehesy (6)", at: [27.6613, 30.93], turn: 237, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 BCE",
+   text: "The priest's tomb became a church about eighteen centuries later. Monks who lived in huts of stone on this slope widened it and cut an apse into the rock.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-tombs/", base: low, also: ["https://www.amarnaproject.com/late-antique-amarna/"]}
+- {id: tomb-7, name: "Tomb of Parennefer (7)", at: [27.6163, 30.9199], turn: 330, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "A royal craftsman, who also washed the hands of the king.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-8, name: "Tomb of Tutu (8)", at: [27.6148, 30.91935], turn: 310, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "The king's chamberlain. Some of the Amarna letters name him, because he dealt with the affairs of a prince in Syria.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low, also: ["Tombs_of_the_Nobles_(Amarna)"]}
+- {id: tomb-9, name: "Tomb of Mahu, chief of police (9)", at: [27.61423, 30.91915], turn: 330, rank: 1, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "One of the best preserved of these tombs. An artist's sketch of Mahu in outline is still on a wall.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low, also: ["Tombs_of_the_Nobles_(Amarna)"]}
+- {id: tomb-10, name: "Tomb of Ipy (10)", at: [27.61425, 30.91832], turn: 330, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "A royal scribe and steward.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-11, name: "Tomb of Ramose (11)", at: [27.6142, 30.91818], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "A general who had also run the estate of Amenhotep III.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-12, name: "Tomb of Nakhtpaaten (12)", at: [27.61385, 30.9181], turn: 290, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "The vizier. His large house in the Main City was found in 1922.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-13, name: "Tomb of the mayor Neferkheperuhersekheper (13)", at: [27.61366, 30.9182], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "The mayor of the city.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-14, name: "Tomb of May (14)", at: [27.61344, 30.91828], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "A general and overseer of the king's works. A picture in it shows the palace from the river, with boats at the bank.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-15, name: "Tomb of Suti (15)", at: [27.61315, 30.91833], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "A bearer of standards in a guild of the king.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-16, name: "Unknown owner's tomb (16)", at: [27.6125, 30.9179], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "It has a fine hall of columns, almost finished, and no name.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-19, name: "Tomb of Sutau (19)", at: [27.6124, 30.91732], turn: 290, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "He kept the treasury.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-23, name: "Tomb of Any (23)", at: [27.61225, 30.91665], turn: 340, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "Any was scribe of the offering table of the Aten.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-24, name: "Tomb of Paatenemheb (24)", at: [27.612, 30.9164], turn: 280, rank: 4, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "A general and steward. Some have asked if he was the later king Horemheb, but the historian Nicolas Grimal does not think so.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low}
+- {id: tomb-25, name: "Tomb of Ay (25)", at: [27.61045, 30.91488], turn: 320, rank: 1, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 2.2, depth: 8, height: 3.4},
+   phases: [[-1341, now, whole]],
+   built: "about 1341 to 1335 BCE",
+   text: "Ay became king for a few years after Tutankhamun. The longest hymn to the Aten is written on a wall here.", wiki: "https://www.amarnaproject.com/amarna-the-place/south-tombs/", base: low, also: ["Tombs_of_the_Nobles_(Amarna)"]}
+- {id: royal-tomb, name: "Royal Tomb of Akhenaten", at: [27.62628, 30.98503], turn: 127, rank: 1, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 3.4, depth: 8, height: 4},
+   phases: [[-1341, now, whole]],
+   built: "begun about 1344 BCE",
+   text: "Six kilometres up a dry valley a stair leads down to the grave of Akhenaten and, in side rooms, of his daughter Meketaten and probably his mother Tiye. The walls show the parents weeping. After the city was left the tomb was wrecked. Some of the dead were probably taken to the Valley of the Kings, but what became of the king's body is not certain. A roof has kept floods out since about 2005.", wiki: "Royal_Tomb_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/royal-tomb/"]}
+- {id: royal-tomb-27, name: "Unfinished royal tombs", at: [27.6238, 30.9838], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 3, depth: 8, height: 3.6, count: 3, gap: 26},
+   phases: [[-1337, now, whole]],
+   built: "about 1337 BCE",
+   text: "Four more tombs were begun near the king's, by their size for his family. None was finished. Three doors are drawn, and their places are approximate.", wiki: "https://www.amarnaproject.com/amarna-the-place/royal-tomb/", base: low}
+- {id: tiye-quarry, name: "Quarry of Queen Tiye", at: [27.6795, 30.9145], turn: 80, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: tomb, width: 7, depth: 8, height: 4.4, count: 2, gap: 16},
+   phases: [[-1342, now, whole]],
+   built: "worked about 1342 to 1335 BCE",
+   text: "Many hundreds of blocks were cut from two caverns here, all about 52 centimetres long, so that one man could just lift one. The queen's name was once carved inside. Its place here is read from a description.", wiki: "https://www.amarnaproject.com/amarna-the-place/ancient-quarries/", base: low, also: [Talatat]}
+
+# The boundary stelae in the cliffs. U stands on OpenStreetMap. The places of the others are read from descriptions and can be hundreds of metres off.
+- {id: stela-u, name: "Boundary stela U", at: [27.6457, 30.9391], turn: 268, rank: 1, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 4.6, depth: 6, height: 7.6, statues: 2},
+   phases: [[-1344, 400, whole], [400, 1995, ruin], [1995, now, ruin, {kind: akhet, form: stela, width: 4.6, depth: 6, height: 7.6, statues: 2, stair: true}]],
+   built: "year 6 of Akhenaten, about 1345 BCE",
+   text: "At 7.6 metres the tallest one that visitors can reach, in a bay of the cliff north of the Royal Wadi. The king swears that he will not move the borders of the city. Statues of the royal family stood at its foot.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-x, name: "Boundary stela X", at: [27.6903, 30.8918], turn: 262, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 3.4, depth: 6, height: 5, statues: 2},
+   phases: [[-1345, 400, whole], [400, now, ruin]],
+   built: "year 5 of Akhenaten, about 1346 BCE",
+   text: "The northernmost stela on the east bank, where the cliffs reach the river. It has the first text, of year 5: Akhenaten founds the city on ground that belonged to no god and to nobody.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-v, name: "Boundary stela V", at: [27.6672, 30.9243], turn: 262, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 3, depth: 6, height: 4.4, statues: 1},
+   phases: [[-1344, 400, whole], [400, now, ruin]],
+   built: "year 6 of Akhenaten, about 1345 BCE",
+   text: "It stands near the northern tombs and has the text of year 6.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-k, name: "Boundary stela K", at: [27.5938, 30.8625], turn: 278, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 3.6, depth: 6, height: 5.4, statues: 2},
+   phases: [[-1345, 400, whole], [400, now, ruin]],
+   built: "year 5 of Akhenaten, about 1346 BCE",
+   text: "The best preserved copy of the first text. It is cut into the southern cliffs by the river and took the place of stela M, which had crumbled early.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-m, name: "Boundary stela M", at: [27.5953, 30.8655], turn: 8, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 3.2, depth: 6, height: 4.6, statues: 1},
+   phases: [[-1345, 400, whole], [400, now, ruin]],
+   built: "year 5 of Akhenaten, about 1346 BCE",
+   text: "One of the first three stelae. Bad rock spoiled it soon, so stela K was cut. Small stela L stands beside it.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-n, name: "Boundary stela N", at: [27.5875, 30.8965], turn: 5, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 3, depth: 6, height: 4.6, statues: 2},
+   phases: [[-1344, 400, whole], [400, now, ruin]],
+   built: "year 6 of Akhenaten, about 1345 BCE",
+   text: "On the southern edge of the plain, with statues of the king, the queen and two daughters.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-p, name: "Boundary stela P", at: [27.5795, 30.91], turn: 5, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 3, depth: 6, height: 4.4, statues: 1},
+   phases: [[-1344, 400, whole], [400, 1905, ruin], [1905, now, whole, {kind: akhet, form: stela, width: 3, depth: 6, height: 4.4, statues: 1, lost: true}]],
+   built: "year 6 of Akhenaten, about 1345 BCE",
+   text: "People blew it up with gunpowder in the years before 1908, because they hoped for treasure behind it.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-r, name: "Boundary stela R", at: [27.605, 30.9318], turn: 250, rank: 3, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 2.8, depth: 6, height: 4.2, statues: 1},
+   phases: [[-1344, 400, whole], [400, now, ruin]],
+   built: "year 6 of Akhenaten, about 1345 BCE",
+   text: "Thieves cut slabs from it, and pieces came to the Louvre in the 1940s.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+- {id: stela-s, name: "Boundary stela S", at: [27.5985, 30.9362], turn: 245, rank: 2, evidence: standing,
+   shape: {kind: akhet, form: stela, width: 2.6, depth: 6, height: 4, statues: 2},
+   phases: [[-1344, 400, whole], [400, 2004, ruin], [2004, now, whole, {kind: akhet, form: stela, width: 2.6, depth: 6, height: 4, statues: 2, lost: true}]],
+   built: "year 6 of Akhenaten, about 1345 BCE",
+   text: "It was the finest of all, in stone as hard as alabaster. In 2004 thieves blew it out of the rock with explosives. Many pieces were picked up again.", wiki: "Boundary_Stelae_of_Akhenaten", base: low, also: ["https://www.amarnaproject.com/amarna-the-place/boundary-stelae/"]}
+
+# Later buildings here, and the old city of Thoth across the river, where the stones of the temples went.
+- {id: roman-tower, name: "Late Roman tower", at: [27.6592, 30.9049], turn: 14, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 11, depth: 11, height: 11, style: plaster},
+   phases: [[450, 640, whole], [640, 1930, ruin, {kind: block, width: 11, depth: 11, height: 5, style: plaster}]],
+   built: "5th or 6th century",
+   text: "A strong tower of brick on the ruins of the North Suburb, perhaps the watchtower of a monastery. People were buried around it. Its height is an estimate.", wiki: "https://www.amarnaproject.com/amarna-the-place/north-suburb/"}
+- {id: visitor-centre, name: "Visitor centre", at: [27.6547, 30.8964], turn: 284, rank: 3, evidence: standing,
+   shape: {kind: block, width: 34, depth: 20, height: 6, style: plaster},
+   phases: [[2008, now, whole]],
+   built: "about 2008, the year an estimate",
+   text: "A house of one of Akhenaten's officials is rebuilt here at full size, beside models of famous finds. The place on the bank of the Nile is approximate.", wiki: "https://www.amarnaproject.com/visiting-amarna/"}
+- {id: thoth, name: "Temple of Thoth at Hermopolis", at: [27.7842, 30.8012], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: papyrus, width: 56, depth: 100, height: 15, columns: [8, 12], court: 2, sides: [left, right, back], stone: limestone, level: true},
+   phases: [[-1899, -370, whole], [-370, 500, whole, {kind: papyrus, width: 58, depth: 110, height: 18, columns: [6, 12], nave: [2, 21], open: [front], stone: limestone}], [500, 1826, ruin, {kind: papyrus, width: 58, depth: 16, height: 17, columns: [6, 2], standing: 1, walls: 0, open: [front, left, right, back], stone: limestone}], [1826, now, ruin, {kind: papyrus, width: 58, depth: 110, height: 17, columns: [6, 12], standing: 0, walls: 0.05, stone: limestone}]],
+   built: "rebuilt many times; the last one from about 370 BCE",
+   text: "Thoth, god of writing and the moon, had his main temple here long before Amarna and long after. Its great porch of twelve columns stood until the 1820s. The older temples are hardly known, and the first one drawn here is an estimate.", wiki: "Hermopolis", also: ["https://de.wikipedia.org/wiki/Hermopolis_Magna"]}
+- {id: ramesses-pylon, name: "Pylon of Ramesses II at Hermopolis", at: [27.7819, 30.801], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: bekhen, width: 62, depth: 9, height: 17, gate: [5, 11], masts: 2, stone: limestone},
+   phases: [[-1269, 600, whole], [600, now, ruin, {kind: bekhen, width: 62, depth: 9, height: 17, gate: [5, 0], left: 0.12, right: 0.1, stone: limestone}]],
+   built: "about 1270 BCE",
+   text: "Ramesses II gave the temple of Thoth a new wall with this gate. Small carved blocks of Akhenaten's time were found in his buildings here, reused as filling, and they most likely come from Amarna. A German expedition dug here from 1929 to 1939.", wiki: "https://de.wikipedia.org/wiki/Hermopolis_Magna", also: [Talatat]}
+- {id: amun-hermopolis, name: "Temple of Amun at Hermopolis", at: [27.78281, 30.80154], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 30, depth: 46, height: 10, columns: [6, 6], nave: [2, 12], stone: limestone, level: true},
+   phases: [[-1212, 500, whole], [500, now, ruin, {kind: papyrus, width: 30, depth: 46, height: 10, columns: [6, 6], standing: 0.1, walls: 0.35, stone: limestone}]],
+   built: "begun under Ramesses II, finished under Seti II about 1200 BCE",
+   text: "A small temple of the god whose name Akhenaten had had cut out of the walls of Egypt. Its size here follows OpenStreetMap roughly.", wiki: "https://de.wikipedia.org/wiki/Hermopolis_Magna"}
+- {id: baboons, name: "Baboons of Thoth", at: [27.7801, 30.8046], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: colossi, count: 2, spacing: 8, height: 4.5, stone: quartzite},
+   phases: [[-1370, 500, whole], [1950, now, whole]],
+   built: "about 1370 BCE, under Amenhotep III",
+   text: "Two giant baboons, the animal of Thoth, given by Akhenaten's father. They were set up again in modern times. They are drawn here as seated figures, and where they first stood is not known.", wiki: "Hermopolis"}
+- {id: ashmunein-basilica, name: "Basilica of el-Ashmunein", at: [27.7809, 30.8036], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 30, depth: 55, height: 11, columns: [4, 12], court: 1, sides: [left, right], stone: granite, level: true},
+   phases: [[430, 750, whole], [750, 1942, ruin, {kind: papyrus, width: 30, depth: 55, height: 11, columns: [4, 12], court: 1, sides: [left, right], standing: 0.2, walls: 0.06, stone: granite}], [1942, now, ruin, {kind: papyrus, width: 30, depth: 55, height: 11, columns: [4, 12], court: 1, sides: [left, right], open: [front, back, left, right], standing: 0.75, walls: 0, stone: granite}]],
+   built: "5th century",
+   text: "One of the great churches of Christian Egypt, 55 metres long, with rows of granite columns. It was dug out in 1942 and its columns were set up again. When it fell is not known here.", wiki: "Hermopolis"}

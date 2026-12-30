@@ -83,7 +83,7 @@ export type Shape =
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
-  | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete'; roof?: 'lead' }
+  | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete' | 'glass'; roof?: 'lead' }
   | { kind: 'colonnade'; length: number; width: number; height: number; deep: number }
   | { kind: 'monument'; width: number; depth: number; height: number }
   | { kind: 'basilica'; width: number; depth: number; height: number; dome?: number }
@@ -594,8 +594,8 @@ export type Shape =
     }
   /** A bridge of three flat arches, `depth` long and its `deck` above the water, with shops on both sides up to `height` and a covered `corridor` over those on its left. */
   | { kind: 'shopbridge'; width: number; depth: number; height: number; deck: number; corridor?: boolean }
-  /** Giotto's bell tower of marble, with a flat top. */
-  | { kind: 'giotto'; side: number; height: number }
+  /** Giotto's bell tower of marble, with a flat top. `built` is how many of its four storeys stand, all without it. */
+  | { kind: 'giotto'; side: number; height: number; built?: number }
   /** An eight-sided chapel `width` across, its walls up to `height`, under a pointed dome of tiles with a lantern up to `top`. `foot` is where it begins, over a church. */
   | { kind: 'ottagono'; width: number; depth: number; height: number; top: number; foot?: number; stone?: 'plaster' | 'stone' | 'marble' | 'brick' }
   /**
@@ -931,6 +931,21 @@ export type Shape =
       kind: 'supe'; width: number; depth: number; height: number; parts?: [x: number, y: number, width: number, depth: number, top: number, terraces?: number][];
       stairs?: [x: number, y: number, width: number, top: number, run?: number][]; rooms?: number[]; walls?: [x: number, y: number, width: number, depth: number, height: number][];
       plaza?: [x: number, y: number, outer: number, inner: number, deep: number, rise: number]; stones?: number; seats?: number; paint?: 'white' | 'yellow' | 'red' | 'grey';
+    }
+  /**
+   * Amarna (amarna.ts). By its `form`: a temple without a roof (`sunlit`) with so many `courts` of offering tables, the first with columns if it has a `porch`, `masts`
+   * before each tower of its front, and as it is laid out today some `columns` put up again; a field of offering tables `gap` metres apart (`altars`), around a platform with a
+   * `stair`; the covered `bridge` over the road; an `estate` with the size of its `house`, `silos` and a `shrine` in the garden; the `village` of workmen in `rows`; a platform (`dais`)
+   * with `ramps` and a `kiosk`; a `stela` in the cliff with `statues` on each side, a modern `stair`, or `lost`; `graves`, so many as `count`; `rows` of vaulted `stores`, and of flat-roofed `offices`.
+   */
+  | {
+      kind: 'akhet'; form: 'sunlit' | 'altars' | 'bridge' | 'estate' | 'village' | 'dais' | 'stela' | 'graves' | 'stores' | 'offices' | 'tomb'; width: number; depth: number; height: number;
+      courts?: number; porch?: boolean; masts?: number; columns?: number; gap?: number; stair?: boolean; house?: [width: number, depth: number]; silos?: number; shrine?: boolean;
+      rows?: number; ramps?: number; kiosk?: boolean; statues?: number; lost?: boolean; count?: number;
+      /** Heights of the ground under a cemetery, in rows from its back to its front. The pipeline adds them. */
+      relief?: number[][];
+      /** The pipeline makes the ground under it level. */
+      level?: boolean;
     }
   /** Boats of reeds stood up to dry in a row `width` long. */
   | { kind: 'caballitos'; width: number; depth: number; height: number; count: number }
@@ -1374,6 +1389,18 @@ export type Shape =
   /** The stadium of 1989: straight red stands and a square tower at each corner up to `tower`. */
   | { kind: 'ferraris'; width: number; depth: number; height: number; tower: number }
   /**
+   * Sailing ships at anchor or laid up, about `depth` metres long, one at each point of the path, which is in metres east and north of the
+   * place. They head `heading` degrees from north, each up to `spread` more or less. `bare` ships have lost their upper masts.
+   */
+  | { kind: 'fleet'; path: [x: number, y: number][]; depth: number; heading?: number; spread?: number; bare?: boolean }
+  /** A row of `count` painted houses of wood with bays, porches and steep gables, each `step` metres higher than the one before it. */
+  | { kind: 'ladies'; count: number; width: number; depth: number; height: number; step?: number }
+  /** The Transamerica Pyramid, `side` metres wide at its foot. The Sutro Tower, its three legs `side` metres apart. */
+  | { kind: 'transamerica'; side: number; height: number }
+  | { kind: 'sutro'; side: number; height: number }
+  /** The Cathedral of Saint Mary: curved walls of concrete from a square on a low hall up to a cross. */
+  | { kind: 'saddles'; side: number; base: number; height: number }
+  /**
    * Aksum (aksum.ts): a stela, carved as a house of so many `storeys` or plain, one `fallen` and broken (`depth` is its length on the ground and
    * `height` how thick it is), a field of `count` rough ones, a mansion around a pavilion `side` metres square, the church of five aisles on
    * its platform, the later churches on the same platform (`zion`, one of them under `thatch`), two tombs under one terrace, a slab over a tomb,
@@ -1428,6 +1455,37 @@ export type Shape =
   | { kind: 'aperture'; width: number; depth: number; height: number }
   | { kind: 'helix'; diameter: number; height: number }
   | { kind: 'dougong'; width: number; depth: number; height: number }
+  /**
+   * Seville (seville.ts). The Giralda, a square minaret with `orbs` on top until 1356, then a `cross`, and since 1568 a `belfry`.
+   * The Golden Tower with its twelve sides, and with `lantern` its round top. The cathedral, half built with `works`. The Plaza de
+   * España, half an oval with a tower at each end up to `towers`, whose place is the middle of its open side. The timber parasols
+   * of the Plaza de la Encarnación.
+   */
+  | { kind: 'giralda'; side: number; height: number; crown: 'orbs' | 'cross' | 'belfry' }
+  | { kind: 'torreoro'; diameter: number; height: number; lantern?: boolean }
+  | { kind: 'hispalense'; width: number; depth: number; height: number; works?: boolean }
+  | { kind: 'hemiciclo'; width: number; reach: number; depth: number; height: number; towers: number }
+  | { kind: 'setas'; width: number; depth: number; height: number }
+  /** The Canton Tower: straight tubes between two ovals turned against each other, `width` by `depth` at the foot, up to `height`, and a mast up to `top`. */
+  | { kind: 'canton'; width: number; depth: number; height: number; top: number }
+  /** The Sun Yat-sen Memorial Hall of Guangzhou, a hall of eight sides under blue tiles with four porches. */
+  | { kind: 'zhongshan'; width: number; height: number }
+  /** Barcelona (barcelona.ts). The Sagrada Família in the steps in which it grew, each with what came before it, up to `height`. */
+  | { kind: 'sagrada'; width: number; depth: number; height: number; built: 'crypt' | 'apse' | 'nativity' | 'passion' | 'nave' | 'evangelists' | 'mary' | 'whole' }
+  /**
+   * A church of Catalan Gothic with `bays` between its buttresses. Its aisles reach the share `aisles` of the height of the nave, and with 1 it is one broad room.
+   * `bells` are towers with eight sides, at metres right and ahead of its middle. `spire` is the top of the openwork spire behind the front of the cathedral.
+   */
+  | {
+      kind: 'catalana'; width: number; depth: number; height: number; aisles?: number; bays?: number; bells?: { x: number; y: number; side: number; height: number }[];
+      spire?: number; front?: 'plain' | 'rose' | 'gothic';
+    }
+  /** Gaudí's Casa Milà, drawn from its outline, Casa Batlló, and the hall of columns and the gatehouses of the Park Güell. */
+  | { kind: 'gaudi'; form: 'mila' | 'batllo' | 'hall' | 'lodge'; width: number; depth: number; height: number }
+  /** Calatrava's white tower on Montjuïc, Foster's guyed tower on Collserola, and the hotel like a sail. */
+  | { kind: 'calatrava'; width: number; depth: number; height: number }
+  | { kind: 'collserola'; width: number; depth: number; height: number }
+  | { kind: 'vela'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1622,6 +1680,8 @@ export interface CityIndex {
   tide_below?: number;
   /** Where the water is the sea: ground higher than this lies at its own height while it is water, as a loch does. */
   sea_below?: number;
+  /** True where the atlas's landscape has sea on low ground that is land, so the city's own ground shows there from high up too. */
+  lowland?: boolean;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2; half?: string }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
