@@ -470,12 +470,12 @@ routes:
         way: sea
         periods: [[800 BCE, 206 BCE]]
         certainty: conjectured
-        stops: [carthage, [9.02, 38.97], [1.43, 38.88], [-0.9, 37.55], [-4.1, 36.7], gibraltar, cadiz]
+        stops: [carthage, [9.02, 38.97], [1.43, 38.88], [-0.9, 37.55], [-4.1, 36.7], gibraltar, [-6.36, 36.48], cadiz]
       - name: Home along Africa
         way: sea
         periods: [[800 BCE, 146 BCE]]
         certainty: conjectured
-        stops: [cadiz, gibraltar, [-2.9, 35.35], [1.8, 36.65], carthage, djerba, [14.3, 32.68]]
+        stops: [cadiz, [-6.36, 36.48], gibraltar, [-2.9, 35.35], [1.8, 36.65], carthage, djerba, [14.3, 32.68]]
       - name: From Libya to Egypt and Tyre
         way: sea
         periods: [[800 BCE, 330 BCE]]
@@ -485,7 +485,7 @@ routes:
         way: sea
         periods: [[700 BCE, 146 BCE]]
         certainty: conjectured
-        stops: [cadiz, lixus, [-9.8, 31.5]]
+        stops: [cadiz, [-6.36, 36.48], lixus, [-9.8, 31.5]]
 
   - id: greek-lanes
     name: Greek sea lanes
@@ -584,7 +584,8 @@ routes:
     name: Oil and wine of the Roman West
     goods: [olive oil, wine, fish sauce, pottery]
     note: >-
-      Ships carry olive oil and fish sauce from southern Spain to Rome, and wine from Italy to Gaul. In Rome the broken oil jars,
+      Ships carry olive oil and fish sauce from southern Spain to Rome, and wine from Italy to Gaul. Strabo says that large ships
+      sail up the Guadalquivir to Hispalis, today's Seville, and smaller ones to Ilipa. In Rome the broken oil jars,
       most of them from the valley of the Guadalquivir, make a hill of their own, Monte Testaccio. A Roman fleet keeps the way
       over the Channel open and brings supplies to the army in Britain. Rome's oil imports are at their height in the late second
       century, and the hill stops growing after about 260. The years of the legs are estimates.
@@ -593,12 +594,33 @@ routes:
       - {title: "Garum (Wikipedia)", url: "https://en.wikipedia.org/wiki/Garum"}
       - {title: "Ancient Rome and wine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ancient_Rome_and_wine"}
       - {title: "Classis Britannica (Wikipedia)", url: "https://en.wikipedia.org/wiki/Classis_Britannica"}
+      - {title: "Strabo, Geography, book 3, chapter 2", url: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0198:book=3:chapter=2"}
     legs:
+      - name: From Ilipa past Hispalis
+        way: river
+        periods: [[100 BCE, 1 BCE]]
+        certainty: conjectured
+        arm: Guadalquivir past Hispalis
+      - name: From Ilipa past Hispalis
+        way: river
+        periods: [[1, 450]]
+        certainty: conjectured
+        arm: Guadalquivir past Hispalis and Ishbiliya
+      - name: Through the marsh and the Lacus Ligustinus
+        way: river
+        periods: [[100 BCE, 450]]
+        certainty: conjectured
+        arm: Guadalquivir through the old marsh
+      - name: From the mouth of the Guadalquivir to Cádiz
+        way: sea
+        periods: [[100 BCE, 450]]
+        certainty: conjectured
+        stops: [[-6.42, 36.785], [-6.55, 36.74], [-6.4, 36.56], cadiz]
       - name: From Spain to Rome
         way: sea
         periods: [[100 BCE, 450]]
         certainty: conjectured
-        stops: [cadiz, gibraltar, [-0.9, 37.55], [2.9, 39.15], [9.2, 41.3], ostia]
+        stops: [cadiz, [-6.36, 36.48], gibraltar, [-0.9, 37.55], [2.9, 39.15], [9.2, 41.3], ostia]
       - name: From Italy to Narbonne
         way: sea
         periods: [[150 BCE, 450]]
@@ -1235,7 +1257,7 @@ routes:
         way: sea
         periods: [[1315, 1533]]
         certainty: conjectured
-        stops: [corfu, syracuse, messina, palma, gibraltar, cadiz, lisbon, finisterre, ushant, southampton, dover, bruges]
+        stops: [corfu, syracuse, messina, palma, gibraltar, [-6.36, 36.48], cadiz, lisbon, finisterre, ushant, southampton, dover, bruges]
 
   - id: genoese-lanes
     name: Genoese sea lanes
@@ -1265,7 +1287,7 @@ routes:
         way: sea
         periods: [[1277, 1530]]
         certainty: conjectured
-        stops: [genoa, palma, malaga, gibraltar, cadiz, lisbon, finisterre, ushant, southampton, dover, bruges]
+        stops: [genoa, palma, malaga, gibraltar, [-6.36, 36.48], cadiz, lisbon, finisterre, ushant, southampton, dover, bruges]
 
   - id: black-sea-slave-trade
     name: Black Sea slave trade
@@ -1381,7 +1403,8 @@ routes:
     name: Spanish treasure fleets
     goods: [silver, gold, cochineal, sugar, tobacco, mercury, wine, cloth]
     note: >-
-      From 1566 to 1790 Spain sends its ships to America in armed convoys. They stop at the Canary Islands and cross to the
+      From 1566 to 1790 Spain sends its ships to America in armed convoys. The House of Trade runs them from Seville, up the
+      Guadalquivir, until it moves to Cádiz in 1717. They stop at the Canary Islands and cross to the
       Caribbean, where one fleet goes to Veracruz and one to Cartagena and Portobelo. Silver from Potosí comes up the Pacific
       coast to Panama and over the isthmus by mule. The fleets meet at Havana and sail home together. Much of the silver is dug by
       people forced to work. After a British squadron takes Portobelo in 1739, ships begin to go straight to Peru round Cape Horn.
@@ -1389,7 +1412,23 @@ routes:
       - {title: "Spanish treasure fleet (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spanish_treasure_fleet"}
       - {title: "Portobelo, Colón (Wikipedia)", url: "https://en.wikipedia.org/wiki/Portobelo,_Col%C3%B3n"}
       - {title: "Potosí (Wikipedia)", url: "https://en.wikipedia.org/wiki/Potos%C3%AD"}
+      - {title: "Casa de Contratación (Wikipedia)", url: "https://en.wikipedia.org/wiki/Casa_de_Contrataci%C3%B3n"}
     legs:
+      - name: Down the Guadalquivir from Seville
+        way: river
+        periods: [[1566, 1717]]
+        certainty: conjectured
+        arm: Guadalquivir from Seville, with the loop of Merlina
+      - name: Through the marsh to Sanlúcar
+        way: river
+        periods: [[1566, 1717]]
+        certainty: conjectured
+        arm: Guadalquivir through the marsh, with its loops
+      - name: From Sanlúcar to Cádiz
+        way: sea
+        periods: [[1566, 1717]]
+        certainty: conjectured
+        stops: [[-6.42, 36.785], [-6.55, 36.74], [-6.4, 36.56], cadiz]
       - name: Out with the trade wind
         way: sea
         periods: [[1566, 1790]]

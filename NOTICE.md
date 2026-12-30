@@ -177,6 +177,12 @@ shores of 1758, 1896, 1953 and 2000 were traced by a script from the zero line
 of the GEBCO_2026 Grid (GEBCO Compilation Group 2026), which is in the public
 domain, and changed. Today's coast, lakes and rivers in them are from ©
 OpenStreetMap contributors and stay under the ODbL 1.0
+(https://creativecommons.org/licenses/by/4.0/), changed. Those at the mouth of the
+Guadalquivir follow the maps in R. L. D. Villarías-Robles, A. Rodríguez-Ramírez and
+others (2024), Frontiers in Marine Science 11, 1379920, CC BY 4.0, and the first
+edition of the Mapa Topográfico Nacional 1:50,000 of the Instituto Geográfico
+Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
+Today's coast, lakes and rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
