@@ -178,16 +178,20 @@ def _dublin(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     growth = Growth(geography["growth"], np.random.default_rng(1), before=40)
     found, built = _standing(features, {e["osm"] for e in entries if "osm" in e}, growth, data_dir, geography["building_years"], shore)
     standing = landmarks.cleared(built, [*taken, *squares])
-    london_fabric.after_fire(standing, geography)
+    # Lower Sackville Street was built up again between 1918 and 1923.
+    modern.burned_out(standing, [], geography["burned"], seed=1916, rebuilt=(2, 8))
     cut = new_streets(geography["opened"], features)
     # Parks of today were mostly open land before, but for the small ones that took the place of houses.
     open_ = shapely.union_all([s for s, _ in green if s.area > 12_000])
-    old = fabric.lined(features, geography, water.buffer(3), open_, shore)
-    old = until(old, standing, [(year, line.buffer(width / 2 + 1)) for year, width, line in cut])
+    fronts = fabric.fronts(features, geography, water.buffer(3))
+    old = landmarks.replaced(fabric.lined(features, geography, water.buffer(3), open_, shore), fronts)
+    old = until(old, standing, [(year, line.buffer(width / 2 + 1)) for year, width, line in cut]) + until(fronts, standing, [])
     old = london_fabric.bombed(old, standing, geography)
-    modern.civil_war(standing, old, geography["civil_war"])
+    modern.burned_out(standing, old, geography["civil_war"])
     ditches = [(shape.buffer(4), since, place.NOW) for since, shape in shore.dug]
     old = landmarks.cleared([b for b in old if b.end - b.start >= 4], [*taken, *squares, *strips, *ditches])
+
+    shells = fabric.shells(old, standing, geography["burned"])
 
     first = shore.before(shore.years[0])
     spots = np.array([[h.x, h.y] for h in found if h.start < 1860 and np.hypot(h.x, h.y) > 2500])
@@ -198,7 +202,7 @@ def _dublin(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     countryside = quarters.farms(first, near, FARMS)
     made = fabric.dry(landmarks.cleared([*settled, *around, *countryside], [*taken, *squares, *strips, *ditches]), shore)
     before = landmarks.replaced(made, [*old, *standing])
-    houses = [*standing, *old, *before]
+    houses = [*standing, *old, *shells, *before]
     ground.write_cover(folder / "cover.webp", houses, [*squares, *quay_land], later=LATER)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing])
