@@ -57,7 +57,9 @@ export class FieldLayer {
     // On the field, or at its nearest edge.
     const [x, y] = [0, 1].map((i) => Math.min(box[1][i]!, Math.max(box[0][i]!, here[i]!))) as [number, number];
     const step = Math.max(10, view.camera.height / 20);
-    const [spot, east, north] = [[x, y], [x + step, y], [x, y + step]].map(([px, py]) => at(toLonLat(center, px!, py!)));
+    // Beside a 3D city the camera and the people stand at the height of its ground, as at Otumba near Teotihuacan.
+    const altitude = this.map.groundAt(view.camera);
+    const [spot, east, north] = [[x, y], [x + step, y], [x, y + step]].map(([px, py]) => at({ ...toLonLat(center, px!, py!), altitude }));
     if (!spot || !east || !north) return null;
     const [a, b, c, d] = [(east.x - spot.x) / step, (east.y - spot.y) / step, (north.x - spot.x) / step, (north.y - spot.y) / step];
     return [a, b, c, d, spot.x - a * x - c * y, spot.y - b * x - d * y];

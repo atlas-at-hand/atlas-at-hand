@@ -33,6 +33,8 @@ sources:
     url: https://en.wikipedia.org/wiki/Great_Siege_of_Montevideo
   - title: Manuel Oribe (Wikipedia)
     url: https://en.wikipedia.org/wiki/Manuel_Oribe
+  - title: "Autobiography of Giuseppe Garibaldi, volume 1, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi04garigoog
 steps:
   - title: Rivera against Oribe and Rosas
     date: 1838 – December 1842
@@ -81,11 +83,67 @@ steps:
         label: Rivera
         phase: 2
         via: [[-57.10, -32.40], [-57.80, -31.90], [-58.40, -31.60]]
+  - title: Garibaldi on the Paraná
+    date: June – December 1842
+    when: "1842-08-15"
+    borders: "1842-08-15"
+    countries: [uy, ar]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "Rivera’s government wanted to help the province of Corrientes, which had risen against Rosas far up the Paraná. In June 1842 it sent Garibaldi there with three ships. He got past the guns of the island of Martín García and ran aground just beyond it. The enemy’s flagship ran aground too, and then fog hid him. At Costa Brava the river was too low to go further, and Admiral William Brown, an Irishman in the service of Buenos Aires, caught up with him."
+      - "They fought on 15 and 16 August. When the powder was nearly gone, Garibaldi set fire to his ships and led the men who were left ashore. Brown did not hunt them down, and is said to have called him a brave man. But he also reported to Rosas that these men had behaved like pirates and plundered people along the river. Garibaldi’s own book passes quickly over that."
+      - "The survivors marched for three days through swamps to Esquina, on one biscuit a day. Months later Garibaldi was called south to join Rivera. He had reached Paysandú on the Uruguay when the whole Colorado army was destroyed at Arroyo Grande in December. He went back to Montevideo, which had to be defended now."
+    facts:
+      - [Left Montevideo, "23 June 1842, with three ships"]
+      - [Costa Brava, "15–16 August 1842, victory of Buenos Aires"]
+    markers:
+      - kind: event
+        side: col
+        name: Martín García
+        date: late June 1842
+        text: Garibaldi passed under the island’s guns and lost several men.
+        lonlat: [-58.25, -34.18]
+        lp: r
+      - kind: event
+        side: col
+        name: Bajada
+        date: 18 July 1842
+        text: The guns of the town, today Paraná, fired on the ships as they passed.
+        lonlat: [-60.53, -31.72]
+        lp: r
+      - kind: battle
+        side: bl
+        name: Costa Brava (approximate)
+        date: 15–16 August 1842
+        text: Admiral Brown destroyed the squadron. Garibaldi burned what was left of it.
+        lonlat: [-59.6, -30.4]
+        lp: l
+      - kind: event
+        side: col
+        name: Paysandú
+        date: December 1842
+        text: Garibaldi was here when the news of Arroyo Grande came.
+        lonlat: [-58.08, -32.32]
+        lp: r
+    arrows:
+      - side: col
+        label: Garibaldi
+        phase: 1
+        via: [[-56.25, -34.95], [-57.3, -34.65], [-58.2, -34.25], [-58.6, -33.95], [-59.7, -33.55], [-60.6, -32.9], [-60.75, -32.0], [-60.4, -31.6], [-59.8, -30.9], [-59.6, -30.45]]
+      - side: bl
+        label: Brown
+        phase: 1
+        via: [[-58.35, -34.55], [-58.9, -34.05], [-59.9, -33.4], [-60.75, -32.7], [-60.85, -31.95], [-60.55, -31.5], [-60.0, -30.95]]
+      - side: col
+        label: Back over land
+        phase: 2
+        via: [[-59.6, -30.4], [-59.53, -30.01], [-58.9, -29.3], [-58.0, -29.8], [-57.9, -31.0], [-57.97, -31.39], [-58.08, -32.28]]
   - title: The Great Siege and the Anglo-French intervention
     date: February 1843 – 1850
     when: "1843-02-16"
     borders: "1846-02-08"
     countries: [uy, ar, fr, gb]
+    commanders: [giuseppe-garibaldi]
     body:
       - "Oribe crossed the Uruguay and on 16 February 1843 laid siege to Montevideo, where the Government of Defence under Joaquín Suárez held out behind its walls and the sea. The city, swollen with immigrants and refugees, was defended by Colorados and Argentine Unitarians, by slaves freed by the government in December 1842 and enlisted as soldiers, and by legions of French and Italian residents; the Italian Legion was led by Giuseppe Garibaldi. From his camp at the Cerrito, a hill outside the city, Oribe ruled the rest of the country as the Government of the Cerrito, with its port at Buceo. Rivera kept up the fight in the countryside until Urquiza beat him at India Muerta on 27 March 1845 and he fled to Brazil."
       - "Britain and France, whose merchants traded with Montevideo and wanted the rivers open, intervened in 1845: their fleets seized Rosas’s squadron, blockaded Buenos Aires from September, and on 20 November forced a convoy up the Paraná past Lucio Mansilla’s batteries at Vuelta de Obligado, at heavy cost to both sides. Garibaldi’s legion and flotilla took Colonia and raided up the Uruguay, winning at San Antonio del Salto on 8 February 1846. But the blockade could not break Rosas, and the powers made peace with him, Britain in 1849 and France in 1850, leaving Montevideo dependent on a French subsidy."
@@ -139,6 +197,53 @@ steps:
         side: bl
         label: Held by Oribe’s Government of the Cerrito
         atoms: [UY-AR, UY-CA, UY-CL, UY-DU, UY-FD, UY-FS, UY-LA, UY-MA, UY-PA, UY-RN, UY-RO, UY-RV, UY-SA, UY-SJ, UY-SO, UY-TA, UY-TT]
+  - title: Garibaldi on the Uruguay
+    date: August 1845 – 1847
+    when: "1846-02-08"
+    borders: "1846-02-08"
+    countries: [uy, ar, gb, fr]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "With the British and French ships behind him, Garibaldi took a small fleet and the Italian Legion up the Uruguay in the autumn of 1845. The legion were men who had come to Montevideo to work. They wore red shirts, bought cheaply from a merchant, and that is where the red shirt began. They were fed but not paid, and in March 1845 he had refused an offer of land for them."
+      - "At Colonia soldiers plundered the town. Garibaldi blamed the French and the English and admitted that his own men had joined in. At Gualeguaychú he surprised a garrison and took horses, clothes and money. For people on that shore he was a raider, and in Argentina and among the Blancos he is remembered as one."
+      - "On 3 November he took Salto. On 8 February 1846 he was caught in the open at San Antonio with about 190 legionaries and a hundred horsemen by a force many times as large. They held out all day behind a ruined house and got back to the town in the night with their wounded. About 30 were dead. Anita was in Montevideo with the children, and they were poor. Their daughter Rosita died there at the end of 1845."
+    facts:
+      - [Colonia taken, "31 August 1845"]
+      - [Salto taken, "3 November 1845"]
+      - [San Antonio, "8 February 1846; about 30 legionaries dead"]
+    markers:
+      - kind: taken
+        side: col
+        name: Colonia
+        date: 31 August 1845
+        text: Taken with the Anglo-French squadron and plundered.
+        lonlat: [-57.84, -34.47]
+        lp: b
+      - kind: event
+        side: col
+        name: Gualeguaychú
+        date: September 1845
+        text: Garibaldi surprised the garrison and took horses and money.
+        lonlat: [-58.52, -33.01]
+        lp: l
+      - kind: taken
+        side: col
+        name: Salto
+        date: 3 November 1845
+        text: Garibaldi’s base for the next ten months.
+        lonlat: [-57.96, -31.39]
+        lp: l
+      - kind: battle
+        side: col
+        name: San Antonio del Salto
+        date: 8 February 1846
+        text: The legion held out all day against Servando Gómez.
+        lonlat: [-57.86, -31.33]
+        lp: r
+    arrows:
+      - side: col
+        label: Garibaldi
+        via: [[-56.25, -34.95], [-57.3, -34.65], [-57.9, -34.45], [-58.3, -34.0], [-58.35, -33.3], [-58.15, -32.7], [-58.1, -32.2], [-57.97, -31.45]]
   - title: Urquiza changes sides
     date: May – October 1851
     when: "1851-05-01"
