@@ -15,7 +15,7 @@ attribution: ...                        # the credit on the map
 openstreetmap: [openstreetmap-egypt-2026]   # the extracts with today's water, as ids of sources/
 cells: 64                               # optional: cells of the images to a degree, 250 if left out
 cut_rivers: true                        # Natural Earth's rivers that go on outside end at the box, and `rivers` below has them inside it
-natural_earth: {rivers: [Syr Darya], lakes: [...]}   # only these rivers, and the lakes that lie in this area, make way for the file
+natural_earth: {rivers: [Syr Darya], lakes: [...]}   # only these rivers, and the lakes that lie in this area, make way for the file. `reeds: true` where the green around the lakes is marsh, not shallow water
 wide_rivers: true                       # today's water also holds the rivers that OpenStreetMap draws as areas, for rivers some kilometres wide
 reconstruction_until: 8000 BCE          # until then the sea of the terrain's own reconstruction shows
 

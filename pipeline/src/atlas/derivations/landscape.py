@@ -381,8 +381,10 @@ def lake_beds(picture: np.ndarray, heights: np.ndarray, regions: list[shores.Reg
             highest = max((level for _, level in lake.levels if not isinstance(level, str)), default=None)
             if highest is not None:
                 bed |= inside(lake.area) & (height <= highest)
-        # Shallow water is green in the picture, more so than any plants that grow there.
-        water = is_water(picture[rows, columns]) | (here[..., 1] > here[..., 0] + GREEN)
+        water = is_water(picture[rows, columns])
+        if not region.natural_earth.reeds:
+            # Shallow water is green in the picture, more so than any plants that grow there.
+            water |= here[..., 1] > here[..., 0] + GREEN
         parts, _ = label(water & bed & inside(region.natural_earth.lakes))
         # The small lakes of a delta stay.
         large = np.bincount(parts.ravel()) >= LAKE_PIXELS
