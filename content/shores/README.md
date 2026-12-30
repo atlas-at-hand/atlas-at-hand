@@ -5,7 +5,7 @@ The map adds a coarse change in height to the ground of today, so at every date 
 ```yaml
 id: nile-delta
 name: Nile delta
-box: [28.9, 29.1, 33.6, 32.6]           # west, south, east, north. The changes fade out towards its edge. No two regions may overlap
+box: [28.9, 29.1, 33.6, 32.6]           # west, south, east, north. The changes fade out towards its edge. No two regions may overlap, but they may touch
 sea: [north]                            # every side of the box that the open sea touches. North if left out
 note: ...                               # short, plain sentences in the present tense
 method: ...
@@ -50,6 +50,7 @@ rivers:                                 # from the parting to the sea, cut where
 
 ## Rules
 
+- **A region without a shore**, for a river inland, has `coasts: [{year: 2000, today: true}]` and an extract without a coastline there. `indus-valley.yaml` is one.
 - **Between two years** a shore moves evenly. A change within one year, such as a cut dyke, takes two entries a year apart. The distances in the files stop at 30 km, so where a shore moves further than about 50 km, write one or two years in between. Otherwise pale ground that is neither land nor sea shows halfway.
 - **From `none` or to `none`** a lake grows from its middle or shrinks to it.
 - **A beach** stays between the sea and a lagoon drawn by hand. Today's water comes as it is.

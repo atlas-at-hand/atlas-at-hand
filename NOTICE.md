@@ -170,6 +170,13 @@ by eye. The shores of 4000 and 2500 BCE there follow points read off a map of
 Wang and others (2020), doi:10.5194/esurf-2020-21, CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
+(https://creativecommons.org/licenses/by/4.0/), changed. For the Indus delta the
+points of the old arms and of the shore of 325 BCE were read by eye off the maps
+in M. R. Haig, The Indus Delta Country (1894), whose copyright has expired. Its
+shores of 1758, 1896, 1953 and 2000 were traced by a script from the zero line
+of the GEBCO_2026 Grid (GEBCO Compilation Group 2026), which is in the public
+domain, and changed. Today's coast, lakes and rivers in them are from ©
+OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
