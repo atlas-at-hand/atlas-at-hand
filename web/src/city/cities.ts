@@ -736,6 +736,11 @@ export const CITIES = [
     id: 'lyon', lat: 45.758, lon: 4.832, reach: 13_000,
     home: { lat: 45.7605, lon: 4.8265, height: 1_700, tilt: 62, heading: 290 },
   },
+  {
+    // From over the southern blocks, along the main avenue to the theatre and the acropolis, with Taygetos to the left.
+    id: 'sparta', lat: 37.066, lon: 22.43, reach: 13_000,
+    home: { lat: 37.0785, lon: 22.4265, height: 1_900, tilt: 61, heading: 330 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

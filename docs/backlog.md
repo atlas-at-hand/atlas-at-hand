@@ -113,6 +113,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **The Fens and Romney Marsh:** the barrier islands off Lincolnshire that the sea took in the 13th century, and a check of the shores against Waller (1994) and the volumes of the Fenland Survey. *Suggested place.*
 - [ ] **Gaps in rivers beside the drawn shores.** `shores.py` drops pieces of river under 4 km, which leaves gaps where OpenStreetMap splits a river by name. *Suggested place.*
 - [ ] **Three stories of the Wash and the Marsh:** King John's lost baggage in 1216, the flood of Wisbech in 1236 and the storm of 1287 that took Old Winchelsea. *Suggested place.*
+- [ ] **Sparta and Mystras:** houses on steep ground need stepped foundations, because those of Mystras have tall walls downhill. The Eurotas needs its older bed, the wall of Nabis a better line, and Magoula a source for its age. Other mountain cities could use the new setting `crags` for bare limestone. *Suggested place.*
 
 ## Priority 3: open to everyone
 

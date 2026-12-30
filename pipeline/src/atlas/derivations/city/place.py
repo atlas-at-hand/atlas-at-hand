@@ -715,6 +715,11 @@ VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
 # Poza Rica 12 km to the north-west on the rest. The low hills between the rivers reach about 300 m.
 EL_TAJIN = City("el_tajin", 20.4540, -97.3860, first=-99, base=120.0)
 
+# In the fields south of the town, so that the acropolis, the sanctuaries by the Eurotas, the Menelaion, today's town and Amyclae's hill lie on the
+# finer ground, and Mystras 5 kilometres to the west, the gorges and forests of Taygetos up to its summit of 2,405 m, the palace of Ayios Vasileios in
+# the south and Sellasia in the north on the rest. The mountains need a step of 4 cm. The story begins with the lords of the Menelaion.
+SPARTA = City("sparta", 37.0660, 22.4300, first=-1999, low=50.0, base=200.0, step=0.04, fine=(400.0, -400.0))
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

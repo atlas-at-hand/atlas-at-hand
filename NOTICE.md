@@ -1746,6 +1746,17 @@ Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks and outlines in `content/olympia/` are the atlas's own, under
 CC BY-SA 4.0.
 
+The houses, streets, streams, fields and trees of Sparta (`sparta/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The walls and
+lanes of Mystras are those that OpenStreetMap's mappers drew. The years of many
+of today's houses come from GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/sparta/` are the atlas's own, under
+CC BY-SA 4.0.
+
 The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and so
 are these. The heights of the ground come from the same Copernicus WorldDEM-30 as

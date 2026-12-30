@@ -441,6 +441,7 @@ const en = {
   'cityEnterText.pergamon': 'See Pergamon rise on its steep rock under the Attalid kings, spread into the plain under Rome, shrink behind Byzantine walls and become Bergama, up close.',
   'cityEnterText.olympia': 'See Olympia grow from a mound and an altar of ash to temples, stadiums and a camp of tens of thousands every fourth summer, vanish under river mud and come out again, up close.',
   'cityEnterText.york': 'See York as a fortress of the legions, as Viking Jórvík, as a walled city round its minster and as a town of railways and chocolate, up close.',
+  'cityEnterText.sparta': 'See Sparta as five villages without a wall, then a Roman town, move uphill to Mystras and back to a new grid of streets, up close.',
   'cityEnterText.ephesus': 'See Ephesus move after its shore, from the temple of Artemis by the sea to the harbour city of Rome and the hill of Saint John, up close.',
   'cityEnterText.hattusa': 'See Hattusa, the Hittite capital, rise, burn and come out of the ground again, up close.',
   'cityEnterText.kaifeng': 'See the Song capital and the cities that the Yellow River buried one on top of another, up close.',

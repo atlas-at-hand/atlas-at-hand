@@ -1293,6 +1293,21 @@ describe('shapes', () => {
     expect(highest({ kind: 'olympian', form: 'camp', width: 3, depth: 3, height: 3, tents: [[10, 5, 2, 4, 30, 0]] })).toBeCloseTo(4.2, 1);
   });
 
+  it('builds the forms of Sparta, and Apollo stands before his throne was built around him', () => {
+    const seat: Shape = { kind: 'lakonian', form: 'throne', width: 22, depth: 20, height: 8, statue: 15 };
+    expect(highest(seat)).toBeCloseTo(15, 0);
+    expect(highest(seat, 'early')).toBeCloseTo(15, 0);
+    expect(highest(seat, 'ruin')).toBeLessThan(5);
+    expect(highest(seat, 'floor')).toBeLessThan(2);
+    const shrine: Shape = { kind: 'lakonian', form: 'heroon', width: 23, depth: 16, height: 5, shrine: 4.5 };
+    expect(highest(shrine)).toBeGreaterThan(8);
+    expect(highest(shrine, 'ruin')).toBeLessThan(6);
+    expect(highest({ kind: 'lakonian', form: 'altar', width: 8, depth: 8, height: 4 })).toBeCloseTo(4, 0);
+    const round: Shape = { kind: 'lakonian', form: 'round', width: 43, depth: 43, height: 4 };
+    expect(highest(round)).toBeLessThan(5.5);
+    expect(highest(round, 'ruin')).toBeLessThan(highest(round));
+  });
+
   it('builds the Great Altar and the Red Hall of Pergamon, and leaves the walls of the hall without a roof', () => {
     const altar: Shape = { kind: 'pergamene', form: 'altar', width: 35.6, depth: 33.4, height: 9.7 };
     expect(highest(altar)).toBeGreaterThan(9);

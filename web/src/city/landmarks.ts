@@ -8,6 +8,7 @@ import { aula, caldarium, krahnen, liebfrauen, nigra, trierdom } from './trier';
 import { tyrian } from './tyre';
 import { olympian } from './olympia';
 import { ragusan } from './dubrovnik';
+import { lakonian } from './sparta';
 import { pergamene } from './pergamon';
 import { eboracan } from './york';
 import { volubilitan } from './volubilis';
@@ -601,6 +602,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'pergamene': return pergamene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'olympian': return olympian(out, shape, look, seedOf(landmark));
     case 'eboracan': return eboracan(out, shape, look, seedOf(landmark));
+    case 'lakonian': return lakonian(out, shape, look, seedOf(landmark));
     case 'tyrian': return tyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ragusan': return ragusan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'aksumite': return aksumite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
