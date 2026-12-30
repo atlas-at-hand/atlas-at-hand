@@ -23,10 +23,10 @@ SOURCE_ID = "overture-chan-chan-2026"
 MOUND = 1500
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], ruins: list[list]) -> list[today.Outline]:
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], ruins: list[list], source: str = SOURCE_ID, detail: tuple = lima.DETAIL) -> list[today.Outline]:
     """Every building of today but the landmarks', on the city's plane, without the walls of the ruins and without the great
-    mounds there, which OpenStreetMap has as buildings too."""
-    rows = lima.outlines(data_dir, features, taken, SOURCE_ID)
+    mounds there, which OpenStreetMap has as buildings too. Another city gives its own `source` and `detail`."""
+    rows = lima.outlines(data_dir, features, taken, source, detail)
     known = {f.id for f in features if "building" in f.tags}
     inside = prep(shapely.union_all([place.area(points) for points in ruins]))
     return [row for row in rows if not inside.contains(row.middle) or (_osm(row.name) in known and row.shape.area < MOUND)]

@@ -25,6 +25,7 @@ import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched
 import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
 import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
+import { supe } from './caral';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
 import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, morandi, sanlorenzo, scafo, soprana } from './genoa';
@@ -456,6 +457,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'vaults': return vaults(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ciudadela': return ciudadela(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'huaca': return huaca(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'supe': return supe(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'caballitos': return caballitos(out, shape, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'kukulkan': return kukulkan(out, shape, look);
     case 'guerreros': return guerreros(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
