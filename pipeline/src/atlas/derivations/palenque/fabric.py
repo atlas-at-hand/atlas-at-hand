@@ -102,8 +102,7 @@ def town(geography: dict, closed: BaseGeometry, seed: int = 1567) -> list[Buildi
     rng = np.random.default_rng(seed)
 
     def build(_quarter, lot: shapely.Polygon, start: int, end: int, own: np.random.Generator) -> Building:
-        corners = quarters.shapely.minimum_rotated_rectangle(lot)
-        shape = shapely.affinity.scale(corners, WALLS, WALLS)
+        shape = shapely.geometry.polygon.orient(shapely.affinity.scale(shapely.minimum_rotated_rectangle(lot), WALLS, WALLS))
         seed_ = int(own.integers(1, 32000))
         if start < 1925:
             return roofed(Building(shape, "kayabuki", float(own.uniform(2.3, 2.9)), start, end, seed=seed_), 1.0)

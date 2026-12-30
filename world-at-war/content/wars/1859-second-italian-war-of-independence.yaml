@@ -51,6 +51,8 @@ sources:
     url: https://it.wikisource.org/wiki/Pace_di_Zurigo_-_10_novembre_1859
   - title: Seconda guerra d’indipendenza italiana (Italian Wikipedia)
     url: https://it.wikipedia.org/wiki/Seconda_guerra_d%27indipendenza_italiana
+  - title: Cacciatori delle Alpi (Italian Wikipedia)
+    url: https://it.wikipedia.org/wiki/Cacciatori_delle_Alpi
 steps:
   - title: Magenta
     date: April – June 1859
@@ -78,19 +80,6 @@ steps:
         text: Sardinian troops and French Zouaves beat off Austrian counter-attacks; Victor Emmanuel fought among the Zouaves.
         lonlat: [8.546, 45.312]
       - kind: battle
-        side: sa
-        name: Varese
-        date: 26 May 1859
-        text: Garibaldi’s Hunters of the Alps repulsed an Austrian attack on the town.
-        lonlat: [8.848, 45.809]
-        lp: l
-      - kind: battle
-        side: sa
-        name: San Fermo
-        date: 27 May 1859
-        text: Garibaldi drove the Austrians from the heights above Como and entered the city.
-        lonlat: [9.046, 45.81]
-      - kind: battle
         side: fr
         name: Battle of Magenta
         date: 4 June 1859
@@ -107,19 +96,76 @@ steps:
         phase: 1
         via: [[9.05, 45.18], [8.75, 45.24], [8.45, 45.3]]
       - side: fr
-        label: Napoleon III
-        phase: 3
-        via: [[8.62, 44.92], [8.42, 45.28], [8.62, 45.44], [8.78, 45.46]]
-      - side: fr
         phase: 1
         via: [[8.93, 44.42], [8.75, 44.7], [8.63, 44.88]]
+      - side: fr
+        label: Napoleon III
+        phase: 2
+        via: [[8.62, 44.92], [8.42, 45.28], [8.62, 45.44], [8.78, 45.46]]
+      - side: at
+        phase: 3
+        via: [[8.85, 45.45], [9.5, 45.35], [10.3, 45.38]]
+  - title: The Hunters of the Alps
+    date: 23 May – June 1859
+    when: "1859-05-26"
+    borders: "1859-05-26"
+    countries: [it, at]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "Cavour used Garibaldi and kept him at a distance. He made him a general of the king, gave him about 3,200 volunteers, called the Hunters of the Alps, and left him with old muskets, no cannon and hardly any horses. The young men who wanted to serve under him were mostly sent to the regular army. Garibaldi had given up the republic for the time being. He thought that only the king’s army could throw Austria out."
+      - "On 23 May he crossed the Ticino at Sesto Calende, ahead of everybody else. He beat off an attack at Varese on the 26th, took the heights of San Fermo above Como the next day and drove a larger Austrian force from the town. A night attack on the lake fort of Laveno failed. Then he went on along the foot of the mountains, into Bergamo and Brescia, always a little ahead of the army."
+      - "At Treponti on 15 June part of his force ran into the Austrian rearguard and lost about 150 men. He was then sent up into the Valtellina, out of the way. The peace of Villafranca stopped him there. The next year the king gave Nice, his home town, to France as the price of the war. He never forgave it."
+    facts:
+      - [Hunters of the Alps, "about 3,200 volunteers"]
+      - [Varese and San Fermo, "26 and 27 May 1859"]
+      - [Treponti, "15 June 1859, about 150 men lost"]
+    markers:
+      - kind: event
+        side: sa
+        name: Sesto Calende
+        date: 23 May 1859
+        text: Garibaldi crossed the Ticino into Lombardy, the first of the allies.
+        lonlat: [8.63, 45.73]
+        lp: l
+      - kind: battle
+        side: sa
+        name: Varese
+        date: 26 May 1859
+        text: Garibaldi’s Hunters of the Alps repulsed an Austrian attack on the town.
+        lonlat: [8.848, 45.809]
+        lp: l
+      - kind: battle
+        side: sa
+        name: San Fermo
+        date: 27 May 1859
+        text: Garibaldi drove the Austrians from the heights above Como and entered the city.
+        lonlat: [9.046, 45.81]
+      - kind: battle
+        side: at
+        name: Laveno
+        date: 30–31 May 1859
+        text: A night attack on the Austrian fort by the lake failed.
+        lonlat: [8.62, 45.91]
+        lp: t
+      - kind: battle
+        side: at
+        name: Treponti
+        date: 15 June 1859
+        text: Part of the volunteers were caught by a stronger rearguard.
+        lonlat: [10.31, 45.50]
+        lp: b
+    arrows:
       - side: sa
         label: Garibaldi
+        phase: 1
+        via: [[8.35, 45.58], [8.63, 45.73], [8.83, 45.81], [9.07, 45.81]]
+      - side: sa
         phase: 2
-        via: [[8.63, 45.72], [8.82, 45.8], [9.07, 45.81]]
-      - side: at
-        phase: 4
-        via: [[8.85, 45.45], [9.5, 45.35], [10.3, 45.38]]
+        via: [[9.10, 45.80], [9.40, 45.82], [9.67, 45.70], [9.90, 45.58], [10.21, 45.54], [10.40, 45.57]]
+      - side: sa
+        label: To the Valtellina
+        phase: 3
+        via: [[10.21, 45.60], [9.75, 45.72], [9.40, 45.86], [9.40, 46.10], [9.87, 46.17], [10.25, 46.21]]
   - title: Solferino
     date: 24 June 1859
     when: "1859-06-24"

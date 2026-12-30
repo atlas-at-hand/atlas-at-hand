@@ -50,6 +50,12 @@ sources:
     url: https://www.cheminsdememoire.gouv.fr/sites/default/files/2020-07/DPMA_1870_DP_v16_web.pdf
   - title: Traité de Francfort (French Wikipedia)
     url: https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Francfort
+  - title: Army of the Vosges (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Army_of_the_Vosges
+  - title: Battles of Dijon (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battles_of_Dijon
+  - title: "Autobiography of Giuseppe Garibaldi, volume 2, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi00garigoog
 steps:
   - title: The Ems dispatch and the frontier battles
     date: July – 6 August 1870
@@ -300,6 +306,60 @@ steps:
         side: de
         label: Occupied by German forces, late January 1871 (approximate)
         atoms: [FR-08, FR-02, FR-60, FR-80, FR-76, FR-27, FR-28, FR-78, FR-91, FR-92, FR-93, FR-94, FR-95, FR-77, FR-51, FR-55, FR-54, FR-57, FR-67, FR-68, FR-88, FR-52, FR-10, FR-89, FR-45, FR-41, FR-72]
+  - title: Garibaldi and the Army of the Vosges
+    date: 7 October 1870 – February 1871
+    when: "1870-11-14"
+    borders: "1870-11-14"
+    countries: [fr, it]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "When France became a republic, Garibaldi wrote that he would come, although French soldiers had shot at him in Rome and at Mentana. He was 63, and on bad days he had to be carried to his carriage. He landed at Marseille on 7 October. The government did not know what to do with him. Catholics saw the pope’s worst enemy, and French generals remembered that they had fought him. In the end it gave him volunteers in Burgundy, French, Italian, Polish, Spanish and Greek, and called them the Army of the Vosges."
+      - "They harried the German supply lines from Autun. On 19 November his son Ricciotti surprised a garrison at Châtillon-sur-Seine. A night attack on Dijon on the 26th broke down in the rain, and on 1 December the Germans nearly took Autun."
+      - "In January 1871 he held Dijon for three days against a Prussian brigade, and his men picked up the flag of a Prussian regiment under a heap of dead, the only one that the Germans lost in the war. But the brigade was there to keep him busy, while a whole army marched past against Bourbaki. French generals never forgave him for not seeing it. In February voters sent him to the National Assembly at Bordeaux, which would not let him speak. Victor Hugo stood up for him, and he went home."
+    facts:
+      - [Landed in France, "7 October 1870"]
+      - [Fighting at Dijon, "26 November 1870 and 21–23 January 1871"]
+      - [Left France, "February 1871"]
+    markers:
+      - kind: event
+        side: fr
+        name: Dole
+        date: October 1870
+        text: Garibaldi gathered his first volunteers here.
+        lonlat: [5.49, 47.09]
+        lp: r
+      - kind: held
+        side: fr
+        name: Autun
+        date: 11 November 1870 – January 1871
+        text: His headquarters. A German attack on 1 December was beaten off.
+        lonlat: [4.30, 46.95]
+        lp: l
+      - kind: battle
+        side: fr
+        name: Châtillon-sur-Seine
+        date: 19 November 1870
+        text: Ricciotti Garibaldi took the garrison by surprise.
+        lonlat: [4.57, 47.86]
+        lp: l
+      - kind: battle
+        side: fr
+        name: Dijon
+        date: 21–23 January 1871
+        text: Three days of fighting on the edge of the city. The flag of the 61st Prussian regiment was lost here.
+        lonlat: [5.04, 47.32]
+        lp: r
+    arrows:
+      - side: fr
+        label: Garibaldi
+        phase: 1
+        via: [[5.37, 43.30], [4.80, 44.0], [4.85, 45.75], [4.85, 46.78], [5.45, 47.07]]
+      - side: fr
+        phase: 2
+        via: [[5.40, 47.05], [4.85, 46.80], [4.34, 46.94]]
+      - side: fr
+        phase: 3
+        via: [[4.34, 47.0], [4.6, 47.2], [4.99, 47.32]]
   - title: An empire proclaimed at Versailles
     date: November 1870 – March 1871
     when: "1870-11-15"
