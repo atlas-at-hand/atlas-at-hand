@@ -1579,6 +1579,19 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of Caral (2026-12-30)
+
+The city of pyramids in the Supe valley of Peru, one of the oldest of the Americas, from the green strip in the desert of 3100 BCE to today in 23 stages: the first houses on the terrace, low platforms, the great rebuilding with sunken round plazas, cotton for fish, eight towns in ten kilometres, priests, craftspeople and farmers, the city at its largest, the flutes of pelican bone, the drought, the buried buildings, the city left, Peñico, the sand, the neighbours of the ruins, the estates and their forced work, Kosok and Schaedel, the canal through Chupacigarro, Ruth Shady, the dates of 2001, the World Heritage and the quarrel over the land.
+
+- **What is known:** 37 landmarks. The buildings of Caral have the outlines of OpenStreetMap and the sizes of the nomination for the World Heritage List. Those of Chupacigarro, Miraya, Lurihuasi, Cerro Colorado, Allpacoto, Era de Pando and Peñico have outlines from OpenStreetMap only.
+- **What is debated:** when it began and ended. The excavators say about 3000 to 1800 BCE. The radiocarbon dates published in 2001 run from 2627 to 1977 BCE. Drought, earthquake, floods and sand are named as reasons for its end. The stages tell the views side by side.
+- **What is estimated:** how high each building stood in each period, the colour of its paint, the rooms on top, every house, the fields and trees of each age, the heights and fronts of all buildings outside Caral, the year in which each building was dug out, and which small roads have asphalt.
+- **The ground:** the model of heights holds the mounds as hills, so `derivations/caral/mounds.py` takes them out and draws the slope between the ground around them. It digs a hole for each round plaza of Caral. The valley's floor is the level ground little higher than the river (`water.py`).
+- **Known flaws:** the ground is the same in every age, so a shallow dip shows where a plaza will be built later. The plazas of the settlements beyond the finer ground have no hole. The river is drawn as in its rainy months. Áspero lies outside the square and is only in the texts.
+- **Shared code:** `supe` is a new kind of landmark. `outlines` in `lima/modern.py` and `chan_chan/modern.py` takes how small a house may be. Lima and Chan Chan stay as they were.
+- **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 2300 BCE (5.2 ms and 1.1 million triangles) and today (4.9 ms, 1.0 million). It has not been measured on a real phone.
+- **Size:** 5 MB on disk for all dates. Deriving takes about two minutes.
+
 ## The city of Guangzhou (2026-12-30)
 
 The port on the Pearl River from the shore of 235 BCE to today in 31 stages: Panyu of the Qin, the kingdom of Nanyue, the fire of 111 BCE, Bu Zhi's wall, the monk Dharmayasas, the landing of Bodhidharma, the foreign quarter of the Tang, the raid of 758, Huang Chao, the capital of the Southern Han, the three walled cities of the Song, the one wall of the Ming, the new city, the siege of 1650, the only port open to Europe, opium and two wars, Shamian, the cathedral and the Chen hall, 1911, the fall of the walls, the strike of 1925, the Haizhu Bridge, 1949, the Canton Fair, the reforms, Tianhe, the Asian Games and today.

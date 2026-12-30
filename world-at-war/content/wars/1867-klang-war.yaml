@@ -2,7 +2,7 @@ id: klang-war
 name: Klang War
 start: "1867-03"
 end: "1874"
-tier: C
+tier: B
 summary: "A civil war in Selangor, also called the Selangor Civil War, between rival Malay princes, each allied with Chinese tin-mining groups, over the revenues of the Klang valley and its tin mines. In 1866–1867 Raja Mahdi, a grandson of an earlier sultan who felt he had been passed over, quarrelled with Raja Abdullah, the governor of Klang, over the right to tax the opium and tin trade, and took Klang in March 1867. Sultan Abdul Samad stayed largely aloof at Langat. On 26 June 1868 he made his new son-in-law Tengku Kudin, a prince of Kedah, viceroy (Wakil Yamtuan) to end the war; Kudin backed Raja Abdullah’s son Raja Ismail, and with his help Ismail retook Klang in March 1870, while Mahdi fell back on Kuala Selangor. In Kuala Lumpur the Hakka leader Yap Ah Loy, the Kapitan China, sided with Kudin, while rival Chinese miners under Chong Chong joined Mahdi. In July 1871, after the crew of a Penang junk were killed off Selangor in an attack the British traced to Kuala Selangor, British warships bombarded the town and it was handed to Kudin; Raja Musa, who had claimed it, went over to Mahdi. In 1872 Mahdi’s side, with the Mandailing leaders Raja Asal and Sutan Puasa and the commander Syed Mashhor, besieged Kudin’s men at Bukit Nanas and took Kuala Lumpur, which was burned; Yap Ah Loy escaped to Klang. With about 1,000 men raised by Yap and about 1,000 Pahang fighters under Tok Gajah, sent by the Bendahara Wan Ahmad, Kudin retook Kuala Lumpur in March 1873, and the Pahang forces captured Kuala Selangor on 8 November 1873, which largely ended the war. Mahdi went into exile in Johor and Singapore. The war, with the Larut Wars in Perak, led the British government to give up its policy of non-intervention in the Malay states in September 1873; Selangor accepted a British Resident in 1875, and Yap Ah Loy rebuilt Kuala Lumpur."
 countries: [my]
 sides:
@@ -29,3 +29,168 @@ sources:
     url: https://en.wikipedia.org/wiki/Yap_Ah_Loy
   - title: Abdul Samad of Selangor (Wikipedia)
     url: https://en.wikipedia.org/wiki/Abdul_Samad_of_Selangor
+  - title: Raja Mahadi (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Raja_Mahadi
+  - title: Syed Mashhor (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Syed_Mashhor
+  - title: Sultanate of Selangor, with quotations from Gullick, Swettenham and Wilkinson (The World Through Time)
+    url: https://theworldthroughtime.com/glossary/southeast-asia/sultanate-of-selangor
+  - title: Selangor (Sejarah Melayu, by Sabri Zain)
+    url: https://www.sabrizain.org/malaya/sgor.htm
+steps:
+  - title: The fort at Klang
+    date: 1867 – March 1870
+    when: "1867-03"
+    borders: "1868-06-26"
+    countries: [my]
+    view:
+      center: [101.5, 3.1]
+      size: [110, 95]
+    body:
+      - Whoever held Klang taxed every boat of tin that came down the river from the mines at Kuala Lumpur, and the opium that went up. The sultan had given the district to Raja Abdullah, passing over Raja Mahdi, whose father had held it before. In 1866 Abdullah leased the taxes to two Singapore merchants, and their men asked Mahdi for 100 dollars on two chests of opium. He refused. The Batu Bara traders from Sumatra, whose own dead Abdullah had refused to avenge, offered to fight for him.
+      - In March 1867 Mahdi took the fort. Abdullah fled to Malacca and died there. Mahdi then stopped the 500 dollars a month that the sultan had been paid from Klang, and lost the sultan’s daughter, to whom he was engaged. She was married to Tengku Kudin, a prince of Kedah, and in June 1868 the sultan made this son-in-law his viceroy. Kudin offered to settle the quarrel. When Mahdi turned him down, he joined Abdullah’s son Raja Ismail, who began a siege in August 1869. With 500 men from Kedah they closed the river, and in March 1870 Mahdi slipped away to Kuala Selangor.
+    facts:
+      - [Klang taken by Mahdi, "March 1867"]
+      - [Kudin made viceroy, "26 June 1868"]
+      - [Siege of Klang, "August 1869 – March 1870"]
+    markers:
+      - kind: siege
+        side: kudin
+        name: Klang
+        date: August 1869 – March 1870
+        text: The river fort changed hands twice, to Mahdi in 1867 and to Kudin in 1870. Its gate still stands.
+        lonlat: [101.447, 3.043]
+        lp: l
+      - kind: event
+        side: kudin
+        name: Jugra, in Langat
+        date: 26 June 1868
+        text: The sultan’s seat. He gave Kudin the revenue of Langat to live on, and let every party believe that he was on its side.
+        lonlat: [101.424, 2.842]
+        lp: b
+      - kind: event
+        name: Kuala Lumpur
+        date: from 1868
+        text: A mining town of thatched houses under the Hakka captain Yap Ah Loy, who paid whoever held Klang and tried to keep out of the war.
+        lonlat: [101.695, 3.148]
+        lp: t
+    arrows:
+      - side: kudin
+        label: Raja Ismail and Kudin
+        phase: 1
+        via: [[101.4, 2.87], [101.3, 2.92], [101.31, 3.0], [101.42, 3.03]]
+      - side: mahdi
+        label: Mahdi
+        phase: 2
+        via: [[101.45, 3.07], [101.4, 3.2], [101.28, 3.32]]
+  - title: HMS Rinaldo and the burning of Kuala Lumpur
+    date: 1870–1872
+    when: "1870-06"
+    borders: "1871-07-04"
+    countries: [my]
+    view:
+      center: [101.55, 3.2]
+      size: [110, 95]
+    body:
+      - Mahdi gained the best soldier of the war when Syed Mashhor, sent by Kudin to hold Kuala Selangor, learned that a son of the sultan had killed his brother, and changed sides. With the Hakka headman Chong Chong, an enemy of Yap Ah Loy, Mashhor attacked Kuala Lumpur twice in 1870 and 1871 and failed.
+      - In June 1871 pirates took a Penang junk and killed the 34 people on board. The British followed them to Kuala Selangor. A landing party was shot at on 3 July, with one dead and five wounded, and the next day the warship Rinaldo shelled the fort and the town. The British handed the place to Kudin. He would not give it back to its old chief, Raja Musa, who then joined Mahdi.
+      - In 1872 the war swung round. The Mandailing leaders Raja Asal and Sutan Puasa went over to Mahdi and shut Kudin’s garrison in on the hill of Bukit Nanas, above Kuala Lumpur. Its European officers tried to break out in the autumn. They were caught at Petaling, and most were killed. Kuala Lumpur was burned. Yap Ah Loy got away to Klang, and Mashhor retook Kuala Selangor.
+    facts:
+      - [Shelling of Kuala Selangor, "4 July 1871"]
+      - [Garrison of Bukit Nanas, "about 500 men"]
+      - [Kudin’s losses in 1872, "119 men at Kuala Lumpur and Kuala Selangor by one count"]
+    markers:
+      - kind: taken
+        side: kudin
+        name: Kuala Selangor
+        date: 4 July 1871
+        text: Shelled by HMS Rinaldo and given to Kudin; Syed Mashhor surprised it and took it back in 1872.
+        lonlat: [101.245, 3.341]
+        lp: t
+      - kind: siege
+        side: mahdi
+        name: Bukit Nanas
+        date: "1872"
+        text: Raja Asal’s siege of the hill fort above Kuala Lumpur. The town below was burned to the ground.
+        lonlat: [101.7, 3.152]
+        lp: r
+      - kind: battle
+        side: mahdi
+        name: Petaling
+        date: "1872"
+        text: Kudin’s men who broke out of Bukit Nanas, under the officer Van Hagen, were captured here and killed.
+        lonlat: [101.667, 3.083]
+        lp: b
+    arrows:
+      - side: kudin
+        label: HMS Rinaldo
+        phase: 1
+        via: [[101.0, 3.4], [101.12, 3.36], [101.22, 3.34]]
+      - side: mahdi
+        label: Syed Mashhor
+        phase: 2
+        via: [[101.6, 3.52], [101.59, 3.35], [101.66, 3.21]]
+      - side: kudin
+        label: Break-out
+        phase: 3
+        via: [[101.71, 3.14], [101.7, 3.11], [101.675, 3.09]]
+  - title: The men from Pahang
+    date: "1873"
+    when: "1873"
+    borders: "1873-11-08"
+    countries: [my]
+    view:
+      center: [101.65, 3.3]
+      size: [150, 125]
+    body:
+      - Yap Ah Loy raised about 1,000 miners at Klang to win his town back. Kudin turned to the Bendahara of Pahang, Wan Ahmad, across the mountains, whom the governor in Singapore encouraged to help. Counts of the army he sent run from 1,000 to 3,000 men.
+      - In March 1873 they drove Mashhor out of what was left of Kuala Lumpur, and he withdrew to Perak. The fighting dragged on along the rivers until 8 November, when the Pahang men took Kuala Selangor. That ended open warfare. Frank Swettenham, then a young British official, remembered being shown a table in Kuala Lumpur’s market where the Chinese captain paid 100 dollars for every enemy head.
+    facts:
+      - [Kuala Lumpur retaken, "March 1873"]
+      - [Kuala Selangor taken, "8 November 1873"]
+      - [Army from Pahang, "1,000 to 3,000 men in different accounts"]
+    markers:
+      - kind: taken
+        side: kudin
+        name: Kuala Lumpur
+        date: March 1873
+        text: Won back by Yap Ah Loy’s miners and the Pahang army. The town had to be built again from nothing.
+        lonlat: [101.695, 3.148]
+        lp: l
+      - kind: taken
+        side: kudin
+        name: Kuala Selangor
+        date: 8 November 1873
+        text: The last stronghold of Mahdi’s side.
+        lonlat: [101.245, 3.341]
+        lp: t
+    arrows:
+      - side: kudin
+        label: Pahang army
+        phase: 1
+        via: [[102.3, 3.5], [102.02, 3.48], [101.82, 3.3], [101.72, 3.17]]
+      - side: kudin
+        label: Yap Ah Loy
+        phase: 1
+        via: [[101.46, 3.03], [101.56, 3.06], [101.67, 3.12]]
+      - side: kudin
+        phase: 2
+        via: [[101.67, 3.18], [101.55, 3.32], [101.38, 3.38], [101.27, 3.35]]
+      - side: mahdi
+        label: Mashhor to Perak
+        phase: 2
+        via: [[101.68, 3.2], [101.64, 3.5], [101.52, 3.72]]
+outcome:
+  title: Kudin wins the war, Britain the state
+  land: false  # Selangor stayed one state; which chief held which river does not show
+  view:
+    center: [101.65, 3.2]
+    size: [170, 140]
+  body:
+    - Tengku Kudin won, and lost his place. The Pahang chiefs stayed and collected the revenue of Klang and Kuala Selangor as their pay. The princes of Selangor did not want a man from Kedah over them, and his lawyer friend J. G. Davidson had a ten-year mining concession. Kudin gave up the office in 1878 for a pension of 500 dollars a month. Mahdi was offered 350 and refused, was locked up in Singapore for a time and died there in 1882.
+    - Traders in Malacca and other British subjects asked London for compensation for what the war had cost them. In September 1873, with this war and one in Perak before him, the colonial secretary Lord Kimberley ended the policy of leaving the Malay states alone. In October 1875 the sultan asked for British protection, and Davidson became the first Resident. The mines had been wrecked, and Yap Ah Loy was near bankruptcy for years while he rebuilt Kuala Lumpur. In 1880 it became the capital of the state. Nobody counted the miners, villagers and soldiers who died.
+  facts:
+    - [Result, "Victory of Tengku Kudin and his allies; British Resident from 1875"]
+    - [Land, "No border moved; Klang and Kuala Selangor were under Pahang chiefs for a time"]
+    - [Pensions, "500 dollars a month for Kudin; 350 offered to Mahdi and refused"]
+    - [Dead, "no count exists"]

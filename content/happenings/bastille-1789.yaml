@@ -1,0 +1,621 @@
+id: bastille-1789
+name: The storming of the Bastille
+kind: event
+checked: true
+city: paris
+streets: true
+passages:   # the gate of the Bastille with its bridge, the way round the towers, and the gates of the Invalides, which the 3D city lacks
+  - [[2.36823, 48.85310], [2.36825, 48.85262]]
+  - [[2.36750, 48.85330], [2.36772, 48.85300], [2.36800, 48.85262]]
+  - [[2.31280, 48.85760], [2.31262, 48.85650]]
+summary: >-
+  On 14 July 1789 Parisians look for weapons against the king’s troops around their city. In the morning they take cannon and muskets from the
+  Invalides. The gunpowder lies in the Bastille, an old fortress and prison. After an afternoon of shooting it opens its gate. About a hundred of
+  the attackers are dead, and prisoners are killed in the streets.
+start: 1789-07-14T07:00
+end: 1789-07-15T14:00
+view: {center: [2.3400, 48.8560], height: 5200, tilt: 50, heading: 0}
+sides:
+  - {id: people, name: People of Paris, ink: orange}
+  - {id: city, name: The committee in the city hall, ink: blue}
+  - {id: guards, name: Soldiers who changed sides, ink: teal}
+  - {id: crown, name: The king’s soldiers, ink: red}
+  - {id: others, name: Others, ink: slate}
+
+places:
+  - {name: Hôtel des Invalides, at: [2.31260, 48.85630], text: "A home for old and disabled soldiers. In its vaults lie about 32,000 muskets."}
+  - {name: Champ-de-Mars, at: [2.30150, 48.85500], text: "The parade ground of the military school. The king’s troops camp here."}
+  - {name: Hôtel de Ville, at: [2.35262, 48.85646], text: "The city hall. A committee of Parisians has met here day and night since the day before."}
+  - {name: Place de Grève, at: [2.35140, 48.85650], text: "The square before the city hall."}
+  - {name: Bastille, at: [2.36820, 48.85317], text: "A fortress of the fourteenth century with eight towers, used as a prison. The powder of the Arsenal was brought here in the night of 12 July."}
+  - {name: Governor’s court, at: [2.36830, 48.85245], text: "The second outer court, with the governor’s house. A stone bridge leads from it to the gate."}
+  - {name: Cour de l’Orme, at: [2.36725, 48.85275], text: "The Elm Court of the Arsenal, on the south side of the fortress."}
+  - {name: Palais-Royal, at: [2.33710, 48.86400], text: "A garden with arcades and cafés, where people meet to hear the news."}
+
+units:
+  - id: invalides-crowd
+    side: people
+    name: People at the Invalides
+    type: crowd
+    strength: 7000
+    track:
+      - {t: 1789-07-14T07:00, at: [2.31280, 48.85800], frontage_m: 130, depth_m: 40, facing: 180, note: "They want the weapons that lie in the vaults."}
+      - {t: 1789-07-14T09:00, at: [2.31280, 48.85800], frontage_m: 130, depth_m: 40, facing: 180, state: engaged, note: "They jump into the ditch, climb out on each other’s shoulders and overrun the forecourt."}
+      - {t: 1789-07-14T09:06, at: [2.31265, 48.85665], frontage_m: 55, depth_m: 70, facing: 180, note: "They go down into the vaults and carry the muskets up."}
+      - {t: 1789-07-14T15:00, at: [2.31265, 48.85665], frontage_m: 40, depth_m: 40, facing: 180, note: "People have come for muskets most of the day."}
+      - {t: 1789-07-14T17:00, at: [2.31265, 48.85665], frontage_m: 30, depth_m: 30, state: gone}
+  - id: old-soldiers
+    side: crown
+    name: Gunners of the Invalides
+    type: artillery
+    track:
+      - {t: 1789-07-14T07:00, at: [2.31290, 48.85745], frontage_m: 60, depth_m: 8, facing: 0, note: "Old soldiers stand at the cannon by the gate with burning matches."}
+      - {t: 1789-07-14T09:00, at: [2.31290, 48.85745], frontage_m: 60, depth_m: 8, facing: 0, state: disabled, note: "They do not fire. The crowd takes their cannon."}
+      - {t: 1789-07-14T09:20, at: [2.31290, 48.85745], frontage_m: 60, depth_m: 8, facing: 0, state: gone}
+  - id: camp
+    side: crown
+    name: The king’s troops
+    type: infantry
+    track:
+      - {t: 1789-07-14T07:00, at: [2.30150, 48.85500], frontage_m: 260, depth_m: 120, facing: 40, note: "Swiss and other foreign regiments, with horsemen and cannon, camp a few minutes’ walk from the Invalides."}
+      - {t: 1789-07-14T10:00, at: [2.30150, 48.85500], frontage_m: 260, depth_m: 120, facing: 40, note: "Their generals agree that they cannot be used. A colonel says in tears that his regiment will not march."}
+      - {t: 1789-07-15T00:30, at: [2.30150, 48.85500], frontage_m: 40, depth_m: 400, state: moving, note: "They leave for Sèvres, away from the city. The hour is an estimate."}
+      - {t: 1789-07-15T01:20, at: [2.27800, 48.84200], frontage_m: 40, depth_m: 400, state: gone}
+  - id: guns
+    side: people
+    name: Cannon from the Invalides
+    type: artillery
+    track:
+      - {t: 1789-07-14T09:30, at: [2.31300, 48.85790], frontage_m: 14, depth_m: 40, note: "People drag cannon away from the Invalides."}
+      - {t: 1789-07-14T09:40, at: [2.31300, 48.85790], frontage_m: 6, depth_m: 60, state: moving}
+      - {t: 1789-07-14T11:00, at: [2.35125, 48.85630], frontage_m: 24, depth_m: 12, facing: 90}
+      - {t: 1789-07-14T14:30, at: [2.35125, 48.85630], frontage_m: 6, depth_m: 50, state: moving, route: told, note: "Five gunners set off for the Bastille with them, along the river by the corn port.", told: ["between two and three in the afternoon (the historian Flammermont)", "14:00", "15:00"]}
+      - {t: 1789-07-14T14:36, at: [2.35330, 48.85528], frontage_m: 6, depth_m: 50, state: moving, route: told}
+      - {t: 1789-07-14T14:52, at: [2.36060, 48.85225], frontage_m: 6, depth_m: 50, state: moving}
+      - {t: 1789-07-14T15:08, at: [2.36725, 48.85275], frontage_m: 14, depth_m: 14, facing: 60, state: engaged, note: "They fire at the fortress from the courts of the Arsenal."}
+      - {t: 1789-07-14T15:35, at: [2.36725, 48.85275], frontage_m: 6, depth_m: 30, state: moving, note: "The first drawbridge is down, but a grating blocks the way. The guns are taken apart and carried through by hand.", told: ["it was about half past three (Humbert, a watchmaker)", "15:30", "15:40"]}
+      - {t: 1789-07-14T15:50, at: [2.36826, 48.85258], frontage_m: 14, depth_m: 8, facing: 0, state: engaged, note: "Two cannon stand about 30 metres from the gate."}
+      - {t: 1789-07-14T17:05, at: [2.36826, 48.85258], frontage_m: 14, depth_m: 8, facing: 0}
+      - {t: 1789-07-14T20:00, at: [2.36826, 48.85258], frontage_m: 14, depth_m: 8, facing: 0, state: gone}
+  - id: saint-antoine
+    side: people
+    name: Crowd at the Bastille
+    type: crowd
+    track:
+      - {t: 1789-07-14T08:00, at: [2.36735, 48.85355], frontage_m: 30, depth_m: 20, facing: 110, note: "People of the quarter complain that the cannon on the towers point at their street.", told: ["about eight in the morning (minutes of the electors)", "08:00"]}
+      - {t: 1789-07-14T10:00, at: [2.36740, 48.85345], frontage_m: 45, depth_m: 35, facing: 110, note: "They follow the three deputies into the first court and wait for them there."}
+      - {t: 1789-07-14T12:00, at: [2.36745, 48.85340], frontage_m: 55, depth_m: 50, facing: 110, note: "The street is black with people as far as one can see from the towers."}
+      - {t: 1789-07-14T12:36, at: [2.36745, 48.85340], frontage_m: 20, depth_m: 50, facing: 150, state: moving, note: "The bridge is down. More than three hundred push into the governor’s court."}
+      - {t: 1789-07-14T12:39, at: [2.36830, 48.85250], frontage_m: 40, depth_m: 28, facing: 0, state: engaged, note: "The soldiers fire down from the towers and the gate."}
+      - {t: 1789-07-14T12:50, at: [2.36830, 48.85250], frontage_m: 40, depth_m: 28, facing: 0, state: routed}
+      - {t: 1789-07-14T12:54, at: [2.36745, 48.85340], frontage_m: 50, depth_m: 40, facing: 110, state: engaged, note: "Those with muskets shoot back from under the archways."}
+      - {t: 1789-07-14T15:45, at: [2.36745, 48.85340], frontage_m: 30, depth_m: 50, facing: 150, state: engaged}
+      - {t: 1789-07-14T15:52, at: [2.36815, 48.85240], frontage_m: 45, depth_m: 22, facing: 0, state: engaged}
+      - {t: 1789-07-14T16:50, at: [2.36815, 48.85240], frontage_m: 45, depth_m: 22, facing: 0, state: engaged, note: "They shout: “No capitulation! Down with the bridges!”"}
+      - {t: 1789-07-14T17:02, at: [2.36822, 48.85250], frontage_m: 20, depth_m: 30, facing: 0, state: moving, note: "They run in over the small drawbridge.", told: ["about five, rather a little before than after (the historian Flammermont)", "16:45", "17:05"]}
+      - {t: 1789-07-14T17:06, at: [2.36822, 48.85318], frontage_m: 20, depth_m: 45, note: "They take what weapons they find, break furniture and throw the archives out of the windows."}
+      - {t: 1789-07-14T21:00, at: [2.36822, 48.85318], frontage_m: 20, depth_m: 45, state: gone}
+  - id: pensioners
+    side: crown
+    name: Old soldiers of the Bastille
+    type: infantry
+    strength: 82
+    track:
+      - {t: 1789-07-14T07:00, at: [2.36800, 48.85330], frontage_m: 8, depth_m: 30, indoors: true, note: "The garrison are pensioners of the army, like those at the Invalides. Nobody has laid in food for them."}
+      - {t: 1789-07-14T12:20, at: [2.36800, 48.85330], frontage_m: 8, depth_m: 30, indoors: true, note: "They swear not to shoot unless they are attacked."}
+      - {t: 1789-07-14T12:39, at: [2.36800, 48.85330], frontage_m: 8, depth_m: 30, state: engaged, indoors: true}
+      - {t: 1789-07-14T16:20, at: [2.36800, 48.85330], frontage_m: 8, depth_m: 30, state: formed, indoors: true, note: "Two of them walk round the towers with a white handkerchief and a drummer. Those below go on shooting."}
+      - {t: 1789-07-14T17:01, at: [2.36800, 48.85330], frontage_m: 8, depth_m: 30, state: captured, note: "Four of them open the gate."}
+      - {t: 1789-07-14T17:25, at: [2.36822, 48.85300], frontage_m: 6, depth_m: 25, state: captured, note: "The crowd takes them to the city hall and shouts that they should be hanged."}
+      - {t: 1789-07-14T17:52, at: [2.35140, 48.85655], frontage_m: 14, depth_m: 8, state: captured, note: "The Gardes-françaises ask for their lives. The crowd calls out: “Mercy for the prisoners!”"}
+      - {t: 1789-07-14T19:00, at: [2.35140, 48.85655], frontage_m: 6, depth_m: 20, state: moving, note: "The Gardes-françaises take them to their own barracks for the night."}
+      - {t: 1789-07-14T19:40, at: [2.34840, 48.87640], frontage_m: 14, depth_m: 8}
+      - {t: 1789-07-14T21:00, at: [2.34840, 48.87640], frontage_m: 14, depth_m: 8, state: gone}
+  - id: swiss
+    side: crown
+    name: Swiss of Salis-Samade
+    type: infantry
+    commander: de-flue
+    strength: 32
+    track:
+      - {t: 1789-07-14T07:00, at: [2.36826, 48.85322], frontage_m: 10, depth_m: 8, facing: 180, note: "They came a week ago to strengthen the garrison. They have meat for one day and bread for two."}
+      - {t: 1789-07-14T12:39, at: [2.36826, 48.85322], frontage_m: 10, depth_m: 8, facing: 180, state: engaged, note: "They stand in the great court behind the gate."}
+      - {t: 1789-07-14T16:40, at: [2.36826, 48.85322], frontage_m: 10, depth_m: 8, facing: 180, state: formed, note: "Their officer moves them away from the gate, out of the line of the cannon."}
+      - {t: 1789-07-14T17:06, at: [2.36826, 48.85322], frontage_m: 10, depth_m: 8, state: captured, note: "They are disarmed. The crowd kills two of them on the way to the city hall."}
+      - {t: 1789-07-14T17:40, at: [2.36826, 48.85322], frontage_m: 10, depth_m: 8, state: gone}
+  - id: greve
+    side: people
+    name: Crowd at the city hall
+    type: crowd
+    track:
+      - {t: 1789-07-14T07:00, at: [2.35145, 48.85680], frontage_m: 50, depth_m: 35, facing: 90, note: "They come for weapons and powder. Carts stopped at the city gates fill the square, and hardly anything is stolen."}
+      - {t: 1789-07-14T13:00, at: [2.35145, 48.85680], frontage_m: 60, depth_m: 45, facing: 90, note: "They hear a cannon shot from the Bastille. Then wounded people are carried into the square.", told: ["towards one o’clock (the historian Flammermont)", "12:45", "13:15"]}
+      - {t: 1789-07-14T17:40, at: [2.35145, 48.85680], frontage_m: 65, depth_m: 45, facing: 180}
+      - {t: 1789-07-14T23:00, at: [2.35145, 48.85680], frontage_m: 40, depth_m: 30, facing: 90, note: "They expect an attack in the night."}
+      - {t: 1789-07-15T14:00, at: [2.35145, 48.85680], frontage_m: 40, depth_m: 30, facing: 90}
+  - id: first-deputies
+    side: city
+    name: Three deputies
+    type: crowd
+    strength: 3
+    track:
+      - {t: 1789-07-14T09:20, at: [2.35170, 48.85640], frontage_m: 3, depth_m: 2, state: moving, note: "An officer of a shooting club named Bellon and two old sergeants. The committee sends them to ask the governor to draw back his cannon."}
+      - {t: 1789-07-14T09:52, at: [2.36745, 48.85345], frontage_m: 3, depth_m: 2, state: moving}
+      - {t: 1789-07-14T09:55, at: [2.36845, 48.85238], frontage_m: 3, depth_m: 2, note: "The governor receives them politely and gives them breakfast.", told: ["about ten in the morning (the historian Flammermont)", "09:50", "10:10"]}
+      - {t: 1789-07-14T12:08, at: [2.36845, 48.85238], frontage_m: 3, depth_m: 2, state: moving, note: "They leave at last, to calm the people."}
+      - {t: 1789-07-14T12:16, at: [2.36560, 48.85480], frontage_m: 3, depth_m: 2, state: gone}
+  - id: white-flag
+    side: city
+    name: Deputation with a white flag
+    type: crowd
+    strength: 10
+    commander: corny
+    track:
+      - {t: 1789-07-14T13:20, at: [2.35175, 48.85635], frontage_m: 6, depth_m: 6, state: moving, note: "A drummer of the Gardes-françaises walks ahead and one deputy carries a white flag, so that nobody can mistake them. Their number is an estimate."}
+      - {t: 1789-07-14T13:42, at: [2.36725, 48.85275], frontage_m: 8, depth_m: 6, facing: 60, note: "They stop in the Elm Court in full view of the towers. Up there the soldiers show a white flag and turn their muskets upside down."}
+      - {t: 1789-07-14T13:55, at: [2.36725, 48.85275], frontage_m: 8, depth_m: 6, facing: 60, state: routed, note: "Shots from the towers kill three people at their feet. A ball goes through one man’s hat."}
+      - {t: 1789-07-14T14:15, at: [2.35300, 48.85540], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1789-07-14T14:18, at: [2.35175, 48.85635], frontage_m: 6, depth_m: 6, state: gone, note: "They report to the committee.", told: ["a little after two (minutes of the electors)", "14:05", "14:30"]}
+  - id: gardes
+    side: guards
+    name: Gardes-françaises
+    type: infantry
+    track:
+      - {t: 1789-07-14T11:00, at: [2.35120, 48.85605], frontage_m: 24, depth_m: 10, facing: 90, note: "Soldiers of the king’s own guard in Paris, led by their sergeants. They offer their help to the city.", told: ["towards eleven in the morning (the historian Flammermont)", "11:00"]}
+      - {t: 1789-07-14T14:30, at: [2.35120, 48.85605], frontage_m: 8, depth_m: 40, state: moving, route: told, note: "About 300 of them march in good order with the citizens. Another count has 61.", told: ["between two and three in the afternoon (the historian Flammermont)", "14:00", "15:00"]}
+      - {t: 1789-07-14T14:36, at: [2.35350, 48.85520], frontage_m: 8, depth_m: 40, state: moving, route: told}
+      - {t: 1789-07-14T14:51, at: [2.36080, 48.85215], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1789-07-14T15:05, at: [2.36735, 48.85285], frontage_m: 16, depth_m: 14, facing: 60, state: engaged, note: "They shoot at the loopholes of the towers."}
+      - {t: 1789-07-14T15:44, at: [2.36735, 48.85285], frontage_m: 8, depth_m: 30, state: moving}
+      - {t: 1789-07-14T15:51, at: [2.36843, 48.85252], frontage_m: 14, depth_m: 12, facing: 350, state: engaged}
+      - {t: 1789-07-14T17:00, at: [2.36843, 48.85252], frontage_m: 14, depth_m: 12, facing: 350, state: formed, note: "They make a barrier at the bridge, so that nobody is pushed into the ditch."}
+      - {t: 1789-07-14T17:26, at: [2.36843, 48.85252], frontage_m: 6, depth_m: 40, state: moving}
+      - {t: 1789-07-14T17:52, at: [2.35120, 48.85612], frontage_m: 24, depth_m: 10, facing: 0}
+      - {t: 1789-07-14T23:00, at: [2.35120, 48.85612], frontage_m: 24, depth_m: 10, facing: 180, state: gone}
+  - id: keys
+    side: people
+    name: People with the keys
+    type: crowd
+    track:
+      - {t: 1789-07-14T17:55, at: [2.35090, 48.85670], frontage_m: 12, depth_m: 40, state: moving, note: "They carry a flag, some large keys and a paper on a pole. It says: “The Bastille is taken and the gates are open.”"}
+      - {t: 1789-07-14T18:25, at: [2.33720, 48.86285], frontage_m: 14, depth_m: 40, note: "In the rue Saint-Honoré strangers fall into each other’s arms."}
+      - {t: 1789-07-14T18:40, at: [2.33720, 48.86285], frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 1789-07-14T18:44, at: [2.33710, 48.86420], frontage_m: 40, depth_m: 50}
+      - {t: 1789-07-14T22:00, at: [2.33710, 48.86420], frontage_m: 40, depth_m: 50, state: gone}
+  - id: watch
+    side: people
+    name: People on guard at night
+    type: crowd
+    track:
+      - {t: 1789-07-14T21:30, at: [2.36286, 48.85460], frontage_m: 9, depth_m: 70, facing: 116, note: "They dig up the paving stones and carry them upstairs. Women and girls wait at the windows to throw them."}
+      - {t: 1789-07-15T05:00, at: [2.36286, 48.85460], frontage_m: 9, depth_m: 70, facing: 116}
+      - {t: 1789-07-15T09:00, at: [2.36286, 48.85460], frontage_m: 9, depth_m: 70, facing: 116, state: gone}
+
+people:
+  - id: corny
+    name: Éthis de Corny
+    role: The city’s prosecutor
+    side: city
+    track:
+      - {t: 1789-07-14T07:00, at: [2.35170, 48.85640], told: ["towards seven in the morning (the historian Flammermont)", "07:00"]}
+      - {t: 1789-07-14T08:00, at: [2.31290, 48.85770]}
+      - {t: 1789-07-14T09:15, at: [2.31290, 48.85770]}
+      - {t: 1789-07-14T10:17, at: [2.35172, 48.85642]}
+      - {t: 1789-07-14T10:20, at: [2.35240, 48.85680], indoors: true}
+      - {t: 1789-07-14T12:58, at: [2.35240, 48.85680], indoors: true}
+      - {t: 1789-07-14T13:00, at: [2.35172, 48.85642]}
+      - {t: 1789-07-14T13:20, with: white-flag}
+    events:
+      - {t: 1789-07-14T07:00, kind: action, text: "He takes a carriage to the Invalides to ask for weapons in the name of the city.", told: ["towards seven in the morning (the historian Flammermont)", "07:00"]}
+      - {t: 1789-07-14T10:20, kind: action, text: "He reports to the committee what happened at the Invalides.", told: ["between ten and eleven in the morning (minutes of the electors)", "10:00", "11:00"]}
+      - {t: 1789-07-14T14:00, kind: action, text: "The crowd takes him for a traitor. He offers himself as a hostage and walks back with them."}
+      - {t: 1789-07-14T14:18, kind: leaves, text: "He goes up to the committee."}
+  - id: sombreuil
+    name: Sombreuil
+    role: Governor of the Invalides
+    side: crown
+    track:
+      - {t: 1789-07-14T07:00, at: [2.31300, 48.85738]}
+      - {t: 1789-07-14T09:20, at: [2.31300, 48.85738]}
+    events:
+      - {t: 1789-07-14T08:10, kind: action, text: "He says that he has sent to Versailles for orders, and asks everybody to wait for the answer."}
+      - {t: 1789-07-14T08:50, kind: action, text: "He opens the gate to repeat it himself. A man whom nobody knows answers that every delay is a danger."}
+      - {t: 1789-07-14T09:20, kind: leaves}
+  - id: launay
+    name: Bernard-René de Launay
+    role: Governor of the Bastille
+    side: crown
+    track:
+      - {t: 1789-07-14T07:00, at: [2.36850, 48.85236], indoors: true}
+      - {t: 1789-07-14T12:07, at: [2.36850, 48.85236], indoors: true}
+      - {t: 1789-07-14T12:10, at: [2.36820, 48.85318]}
+      - {t: 1789-07-14T12:28, at: [2.36820, 48.85318]}
+      - {t: 1789-07-14T12:36, at: [2.36808, 48.85345], indoors: true}
+      - {t: 1789-07-14T16:05, at: [2.36808, 48.85345], indoors: true}
+      - {t: 1789-07-14T16:09, at: [2.36815, 48.85320]}
+      - {t: 1789-07-14T17:10, at: [2.36815, 48.85320]}
+      - {t: 1789-07-14T17:32, at: [2.35160, 48.85618]}
+    events:
+      - {t: 1789-07-14T07:30, kind: action, text: "He has carts of paving stones taken up to the towers, to throw at attackers. Food he has forgotten."}
+      - {t: 1789-07-14T10:10, kind: action, text: "He has the cannon on the towers drawn back and boards put before them, so that nobody sees them from the street."}
+      - {t: 1789-07-14T12:20, kind: command, text: "He is the first to swear that they will not shoot unless they are attacked."}
+      - {t: 1789-07-14T16:10, kind: action, text: "He takes a burning match and wants to blow up the powder. Two of his own men stop him.", told: ["towards four in the afternoon (the old soldiers of the Bastille)", "16:00", "16:15"]}
+      - {t: 1789-07-14T16:35, kind: action, text: "He writes a note with his last offer."}
+      - {t: 1789-07-14T17:10, kind: captured, text: "Maillard, the soldier Arné and the wine seller Cholat are each said to have seized him first."}
+      - {t: 1789-07-14T17:33, kind: killed, text: "Killed by the crowd a few steps from the city hall.", told: ["about half past five (the historian Bournon)", "17:30", "17:45"]}
+      - {t: 1789-07-15T00:15, kind: leaves}
+  - id: thuriot
+    name: Thuriot de la Rozière
+    role: Lawyer, sent by his district
+    side: city
+    track:
+      - {t: 1789-07-14T11:55, at: [2.36180, 48.85510]}
+      - {t: 1789-07-14T12:03, at: [2.36840, 48.85245]}
+      - {t: 1789-07-14T12:08, at: [2.36840, 48.85245]}
+      - {t: 1789-07-14T12:10, at: [2.36824, 48.85314]}
+      - {t: 1789-07-14T12:28, at: [2.36824, 48.85314]}
+      - {t: 1789-07-14T12:38, at: [2.36180, 48.85510]}
+      - {t: 1789-07-14T12:42, at: [2.36180, 48.85510]}
+      - {t: 1789-07-14T12:55, at: [2.35172, 48.85645]}
+      - {t: 1789-07-14T13:10, at: [2.35172, 48.85645]}
+    events:
+      - {t: 1789-07-14T11:55, kind: action, text: "His district sends him to the governor with two armed citizens.", told: ["towards noon (the historian Flammermont)", "11:45", "12:15"]}
+      - {t: 1789-07-14T12:16, kind: action, text: "He goes up the towers, looks at the cannon and shows himself to the crowd to calm it."}
+      - {t: 1789-07-14T12:28, kind: action, text: "He leaves with the governor’s word that he will not shoot first.", told: ["at about half past twelve (citizens of the faubourg Saint-Antoine)", "12:25", "12:35"]}
+      - {t: 1789-07-14T13:10, kind: leaves, text: "The trumpeter is about to announce the governor’s promise when they hear a cannon shot from the Bastille."}
+  - id: tournay
+    name: Louis Tournay
+    role: Cartwright’s journeyman and former soldier
+    side: people
+    track:
+      - {t: 1789-07-14T12:20, at: [2.36755, 48.85320]}
+      - {t: 1789-07-14T12:32, at: [2.36755, 48.85320]}
+      - {t: 1789-07-14T12:34, at: [2.36800, 48.85262]}
+      - {t: 1789-07-14T12:45, at: [2.36800, 48.85262]}
+    events:
+      - {t: 1789-07-14T12:32, kind: action, text: "He climbs over the roof of a perfume shop into the empty court and breaks the locks of the drawbridge with an axe."}
+      - {t: 1789-07-14T12:45, kind: leaves}
+    later: "He was chosen in 1790 to help draw up the list of those who took the Bastille. Another report of the same summer names two other men, Davanne and Denain, for his deed."
+  - id: dumont
+    name: Pierre-Joseph Dumont
+    role: Clog maker
+    side: people
+    track:
+      - {t: 1789-07-14T11:30, at: [2.35290, 48.84240]}
+      - {t: 1789-07-14T12:30, at: [2.36725, 48.85350]}
+      - {t: 1789-07-14T12:56, at: [2.36725, 48.85350]}
+      - {t: 1789-07-14T13:00, at: [2.36460, 48.85425]}
+    events:
+      - {t: 1789-07-14T11:30, kind: action, text: "He sets out from the rue de la Clef, across the river, with his friend Rousseau to see what is going on.", told: ["at half past eleven (Dumont himself)", "11:30"]}
+      - {t: 1789-07-14T12:48, kind: action, text: "When the shooting begins he turns back. He looks for his friend and cannot find him."}
+      - {t: 1789-07-14T13:00, kind: leaves}
+    later: "In April 1790 he told a police officer about that day, because Rousseau had never come home."
+  - id: rousseau
+    name: Rousseau
+    role: Lamplighter
+    side: people
+    track:
+      - {t: 1789-07-14T11:30, at: [2.35290, 48.84240]}
+      - {t: 1789-07-14T12:30, at: [2.36730, 48.85346]}
+      - {t: 1789-07-14T12:36, at: [2.36730, 48.85346]}
+      - {t: 1789-07-14T12:39, at: [2.36836, 48.85256]}
+    events:
+      - {t: 1789-07-14T12:37, kind: action, text: "He goes in with the crowd over the fallen bridge."}
+      - {t: 1789-07-14T12:42, kind: killed, text: "He is not seen again. That he was shot here is what his friend feared."}
+      - {t: 1789-07-14T21:00, kind: leaves}
+  - id: falaise
+    name: Jean Falaise
+    role: Shoemaker’s journeyman
+    side: people
+    track:
+      - {t: 1789-07-14T12:30, at: [2.36738, 48.85338]}
+      - {t: 1789-07-14T12:36, at: [2.36738, 48.85338]}
+      - {t: 1789-07-14T12:39, at: [2.36822, 48.85256]}
+    events:
+      - {t: 1789-07-14T12:41, kind: killed, text: "Killed by a musket ball in the court. Two hatters and a printer whom he did not know carry him away."}
+      - {t: 1789-07-14T21:00, kind: leaves, text: "The three men bring him to the Châtelet, where someone recognises him.", told: ["in the evening of this day, at nine o’clock (the historian Bournon)", "21:00"]}
+  - id: monsigny
+    name: Mademoiselle de Monsigny
+    role: Daughter of an officer of the garrison
+    side: others
+    track:
+      - {t: 1789-07-14T13:00, at: [2.36770, 48.85335]}
+      - {t: 1789-07-14T13:23, at: [2.36770, 48.85335]}
+      - {t: 1789-07-14T13:25, at: [2.36690, 48.85370]}
+    events:
+      - {t: 1789-07-14T13:05, kind: action, text: "Some take her for the governor’s daughter. They drag her to the ditch and threaten to burn her if he does not give up."}
+      - {t: 1789-07-14T13:20, kind: action, text: "The former soldier Aubin Bonnemère pulls her out of their hands."}
+      - {t: 1789-07-14T13:25, kind: leaves}
+    later: "In February 1790 the city thanked Bonnemère in public for saving her."
+  - id: hulin
+    name: Pierre-Augustin Hulin
+    role: Manager of the queen’s laundry
+    side: people
+    track:
+      - {t: 1789-07-14T14:10, at: [2.35135, 48.85612]}
+      - {t: 1789-07-14T14:30, at: [2.35135, 48.85612]}
+      - {t: 1789-07-14T14:31, with: gardes}
+      - {t: 1789-07-14T17:01, at: [2.36836, 48.85256]}
+      - {t: 1789-07-14T17:03, at: [2.36818, 48.85312]}
+      - {t: 1789-07-14T17:10, at: [2.36818, 48.85312]}
+      - {t: 1789-07-14T17:32, at: [2.35152, 48.85612]}
+      - {t: 1789-07-14T18:30, at: [2.35152, 48.85612]}
+    events:
+      - {t: 1789-07-14T14:20, kind: command, text: "He calls to the soldiers in the square: “Are you citizens? Then let us march on the Bastille!” They choose him as their leader."}
+      - {t: 1789-07-14T17:15, kind: action, text: "He and Élie try to bring the governor to the city hall alive, and are beaten with him."}
+      - {t: 1789-07-14T18:30, kind: leaves}
+    later: "He became a general under Napoleon and died blind in Paris, an old man."
+  - id: elie
+    name: Jacob Élie
+    role: Officer risen from the ranks
+    side: guards
+    track:
+      - {t: 1789-07-14T12:55, at: [2.36720, 48.85350]}
+      - {t: 1789-07-14T15:30, at: [2.36720, 48.85350]}
+      - {t: 1789-07-14T15:34, at: [2.36810, 48.85262]}
+      - {t: 1789-07-14T17:01, at: [2.36824, 48.85264]}
+      - {t: 1789-07-14T17:03, at: [2.36822, 48.85308]}
+      - {t: 1789-07-14T17:10, at: [2.36822, 48.85308]}
+      - {t: 1789-07-14T17:32, at: [2.35158, 48.85628]}
+      - {t: 1789-07-14T18:30, at: [2.35170, 48.85640]}
+    events:
+      - {t: 1789-07-14T13:00, kind: action, text: "After the first shots he has run home and put on his uniform. He comes back to lead."}
+      - {t: 1789-07-14T15:36, kind: action, text: "He walks through the fire and helps to pull the burning carts away."}
+      - {t: 1789-07-14T16:46, kind: action, text: "He reads the governor’s note aloud and calls: “On my word as an officer, we accept!”"}
+      - {t: 1789-07-14T18:30, kind: leaves}
+    later: "He fought in the wars of the Revolution and became a general."
+  - id: reole
+    name: Réole
+    role: Haberdasher near Saint-Paul
+    side: people
+    track:
+      - {t: 1789-07-14T15:28, at: [2.36726, 48.85344]}
+      - {t: 1789-07-14T15:32, at: [2.36726, 48.85344]}
+      - {t: 1789-07-14T15:36, at: [2.36816, 48.85264]}
+      - {t: 1789-07-14T17:10, at: [2.36816, 48.85264]}
+    events:
+      - {t: 1789-07-14T15:40, kind: action, text: "He drags the second burning cart away from the bridge. Two of his comrades are shot dead beside him."}
+      - {t: 1789-07-14T17:10, kind: leaves}
+  - id: humbert
+    name: Jean-Baptiste Humbert
+    role: Watchmaker
+    side: people
+    track:
+      - {t: 1789-07-14T13:45, at: [2.31270, 48.85660]}
+      - {t: 1789-07-14T14:05, at: [2.31270, 48.85660]}
+      - {t: 1789-07-14T14:50, at: [2.35155, 48.85640]}
+      - {t: 1789-07-14T15:05, at: [2.35155, 48.85640]}
+      - {t: 1789-07-14T15:30, at: [2.36725, 48.85280]}
+      - {t: 1789-07-14T15:38, at: [2.36725, 48.85280]}
+      - {t: 1789-07-14T15:48, at: [2.36832, 48.85254]}
+      - {t: 1789-07-14T17:01, at: [2.36832, 48.85254]}
+      - {t: 1789-07-14T17:03, at: [2.36828, 48.85306]}
+      - {t: 1789-07-14T18:00, at: [2.36828, 48.85306]}
+    events:
+      - {t: 1789-07-14T14:00, kind: action, text: "He fetches a musket from the vaults of the Invalides and is nearly crushed in the crowd.", told: ["about two o’clock (the historian Flammermont)", "14:00"]}
+      - {t: 1789-07-14T15:40, kind: action, text: "He helps to carry the two cannon in.", told: ["it was about half past three (he himself)", "15:30", "15:40"]}
+      - {t: 1789-07-14T17:03, kind: action, text: "He is about the tenth man through the gate."}
+      - {t: 1789-07-14T18:00, kind: leaves}
+    later: "He wrote down his day soon afterwards. It is one of the best reports by an attacker."
+  - id: becquard
+    name: Béquard
+    role: Soldier of the garrison
+    side: crown
+    track:
+      - {t: 1789-07-14T16:00, at: [2.36808, 48.85312], indoors: true}
+      - {t: 1789-07-14T17:26, at: [2.36808, 48.85312]}
+      - {t: 1789-07-14T17:50, at: [2.35128, 48.85662]}
+    events:
+      - {t: 1789-07-14T16:12, kind: action, text: "He and his comrade Ferrand keep the governor from the powder with their bayonets."}
+      - {t: 1789-07-14T17:52, kind: killed, text: "Killed by the crowd, which does not know what he did an hour and a half ago."}
+      - {t: 1789-07-15T00:15, kind: leaves}
+  - id: maillard
+    name: Stanislas Maillard
+    role: Son of a court usher
+    side: people
+    track:
+      - {t: 1789-07-14T16:35, at: [2.36820, 48.85266]}
+      - {t: 1789-07-14T17:01, at: [2.36820, 48.85266]}
+      - {t: 1789-07-14T17:03, at: [2.36817, 48.85316]}
+      - {t: 1789-07-14T17:30, at: [2.36817, 48.85316]}
+    events:
+      - {t: 1789-07-14T16:44, kind: action, text: "He walks out on a plank over the ditch and takes the governor’s note. The man before him has fallen in."}
+      - {t: 1789-07-14T17:30, kind: leaves}
+  - id: de-flue
+    name: Louis de Flue
+    role: Lieutenant of the Swiss
+    side: crown
+    track:
+      - {t: 1789-07-14T07:00, with: swiss}
+      - {t: 1789-07-14T16:38, at: [2.36824, 48.85300]}
+      - {t: 1789-07-14T16:52, at: [2.36824, 48.85300]}
+      - {t: 1789-07-14T16:55, at: [2.36828, 48.85322]}
+      - {t: 1789-07-14T17:14, at: [2.36828, 48.85322]}
+      - {t: 1789-07-14T17:40, at: [2.35150, 48.85625]}
+      - {t: 1789-07-14T17:50, at: [2.35172, 48.85642]}
+      - {t: 1789-07-14T17:52, at: [2.35240, 48.85680], indoors: true}
+      - {t: 1789-07-14T19:30, at: [2.35240, 48.85680], indoors: true}
+    events:
+      - {t: 1789-07-14T16:42, kind: action, text: "He tells the governor that the walls are whole and only one man is dead. Then he obeys and passes the note through a hole in the drawbridge."}
+      - {t: 1789-07-14T17:14, kind: captured, text: "He is led off between swords and pistols. Women shake their fists at him, and stones fly."}
+      - {t: 1789-07-14T18:00, kind: action, text: "He says that he only followed orders and that he will serve the city and the nation. People clap and shout: “Bravo, brave Swiss!” He has to drink to the nation."}
+      - {t: 1789-07-14T19:30, kind: leaves}
+    later: "His friends hid him in Paris until 30 July, when he left to join his regiment. His letters are the best report from inside the Bastille."
+  - id: losme
+    name: Major de Losme
+    role: Officer of the Bastille
+    side: crown
+    track:
+      - {t: 1789-07-14T17:00, at: [2.36830, 48.85334]}
+      - {t: 1789-07-14T17:15, at: [2.36830, 48.85334]}
+      - {t: 1789-07-14T17:37, at: [2.35122, 48.85640]}
+    events:
+      - {t: 1789-07-14T17:38, kind: killed, text: "Killed in the square. The Marquis de Pelleport, once a prisoner whom he had treated kindly, tries in vain to shield him."}
+      - {t: 1789-07-15T00:15, kind: leaves}
+  - id: flesselles
+    name: Jacques de Flesselles
+    role: Provost of the merchants, head of the old council
+    side: others
+    track:
+      - {t: 1789-07-14T07:00, at: [2.35250, 48.85690], indoors: true}
+      - {t: 1789-07-14T17:56, at: [2.35250, 48.85690], indoors: true}
+      - {t: 1789-07-14T17:59, at: [2.35160, 48.85656]}
+    events:
+      - {t: 1789-07-14T13:15, kind: action, text: "An elector asks why he gives no powder to people who need it so badly, and he tries to silence him."}
+      - {t: 1789-07-14T18:00, kind: killed, text: "Shot by an unknown man as he leaves the city hall to answer the charge of treason."}
+      - {t: 1789-07-15T00:15, kind: leaves}
+  - id: rigby
+    name: Edward Rigby
+    role: English doctor on a journey
+    side: others
+    track:
+      - {t: 1789-07-14T17:00, at: [2.33460, 48.86320], told: ["about five o’clock (Rigby himself)", "17:00"]}
+      - {t: 1789-07-14T18:20, at: [2.33460, 48.86320]}
+      - {t: 1789-07-14T18:22, at: [2.33670, 48.86275]}
+      - {t: 1789-07-14T18:55, at: [2.33670, 48.86275]}
+    events:
+      - {t: 1789-07-14T17:00, kind: action, text: "He comes back from a walk in a garden and first hears of the attack. Like thousands of others he had noticed nothing."}
+      - {t: 1789-07-14T18:27, kind: action, text: "People embrace him: “We are brothers, and war shall nevermore divide us.”"}
+      - {t: 1789-07-14T18:55, kind: leaves, text: "He sees two heads carried past on pikes and goes back to his hotel."}
+
+moments:
+  - t: 1789-07-14T08:05
+    title: Muskets behind the ditch
+    view: {center: [2.3128, 48.8572], height: 520, tilt: 57, heading: 180}
+    body:
+      - "It is Tuesday morning. Three days ago the king sent away Necker, the minister whom people trusted, and foreign regiments stand around Paris. The city is afraid and is forming its own guard, but it has hardly any weapons."
+      - "Thousands have gathered at the Invalides, the home for old soldiers. Éthis de Corny, the city’s prosecutor, has driven here to ask for the muskets in its vaults. Governor Sombreuil asks everybody to wait for an answer from Versailles."
+    facts: [["Muskets in the vaults", "32,000, says the king’s general"], ["In the crowd", "7,000 to 8,000, says a witness"]]
+  - t: 1789-07-14T09:00
+    title: Through the ditch
+    view: {center: [2.3128, 48.8571], height: 420, tilt: 55, heading: 200}
+    body:
+      - "Many are ready to wait. Then a man whom nobody knows cries that every delay puts the city in danger. The crowd jumps into the ditch, climbs out on the other side and overruns the forecourt."
+      - "Old gunners stand there with burning matches. They do not fire. The king’s troops camp ten minutes away on the Champ-de-Mars, but their generals no longer trust their own men. People carry off the muskets and a number of cannon. What they still lack is powder."
+    facts: [["The ditch", "about 4 metres wide and 2.5 deep"], ["Taken", "between 30,000 and 40,000 muskets"]]
+    doubt: "Corny left the city hall about seven and was back between ten and eleven. The hour of the storming is an estimate between the two."
+  - t: 1789-07-14T09:55
+    title: Breakfast with the governor
+    view: {center: [2.3680, 48.8530], height: 420, tilt: 56, heading: 40}
+    body:
+      - "The powder is at the other end of Paris. Two nights ago Swiss soldiers brought it from the Arsenal into the Bastille, an old fortress that is now a prison. The people of the quarter see its cannon point at their street."
+      - "Three men from the city hall ask Governor de Launay to draw them back. He agrees and invites them to breakfast. Outside a crowd waits for them, for an hour and then for another. It sees the cannon vanish and thinks that they are being loaded."
+    facts: [["The garrison", "82 old soldiers on the list and about 30 Swiss"], ["The prisoners", "seven"], ["The walls", "about 25 metres high"]]
+  - t: 1789-07-14T12:05
+    title: A lawyer climbs the towers
+    view: {center: [2.3682, 48.8531], height: 330, tilt: 48, heading: 20}
+    body:
+      - "The breakfast is not over when the lawyer Thuriot arrives from the district next door. He demands that the fortress give itself up. De Launay will not, but he and his men swear not to shoot unless they are attacked."
+      - "From the towers Thuriot sees the streets black with people. The governor beside him loses his nerve and accuses him of treason. Thuriot shows himself to the crowd to calm it, and hurries to the city hall with the promise."
+    doubt: "Thuriot found some of the soldiers ready to give up. The Swiss officer wrote that the governor would have done so too, if his officers had not called it a disgrace."
+  - t: 1789-07-14T12:31
+    title: The bridge falls
+    view: {center: [2.3680, 48.8529], height: 330, tilt: 52, heading: 20}
+    body:
+      - "Thuriot has just left. Louis Tournay, a cartwright’s man and former soldier, climbs over the roof of a perfume shop into the empty court behind the first drawbridge. He breaks the locks with an axe. The bridge crashes down and kills a man who stands below."
+      - "Over three hundred people run in. The soldiers wave their hats from the towers. Probably they mean “go back”, but below it looks like “come”. Then they shoot. Jean Falaise, a shoemaker’s man, falls. The lamplighter Rousseau, who came with a friend, is not seen again."
+    facts: [["Between the crowd and the gate", "a second drawbridge, still up"]]
+    doubt: "Each side said that the other shot first. That the governor let people in to kill them was soon believed all over Paris. It was not true."
+  - t: 1789-07-14T13:00
+    title: Treason!
+    view: {center: [2.3516, 48.8565], height: 330, tilt: 55, heading: 60}
+    body:
+      - "At the city hall a trumpeter is about to announce the governor’s promise. Then a cannon shot sounds from the Bastille. A dying soldier and a man with a shot arm are carried into the square, and people shout that they have been betrayed."
+      - "The committee sends men to stop the fighting. They wave their handkerchiefs under the towers, and nobody up there understands. In front of the fortress some take an officer’s daughter for the governor’s and want to burn her. The old soldier Aubin Bonnemère saves her."
+  - t: 1789-07-14T13:42
+    title: The white flag
+    view: {center: [2.3677, 48.8529], height: 330, tilt: 52, heading: 60}
+    body:
+      - "The city sends Corny with a drummer and a white flag. He stops in the Elm Court, where the towers can see him. The soldiers up there show a white flag too and turn their muskets upside down. Corny asks the people to step back, and they begin to go."
+      - "Then shots come from the towers and three people fall at his feet. The crowd holds bayonets to his chest and calls him a traitor. He offers himself as a hostage. After this hardly anybody wants to talk any more."
+    facts: [["Back at the city hall", "a little after two"]]
+    doubt: "The old soldiers swore that they never shot at the flag, and that the deputies left without speaking to them. The deputies all said the opposite. Perhaps those on one side of the fortress did not know what the other side was doing."
+  - t: 1789-07-14T14:22
+    title: The guard marches
+    view: {center: [2.3530, 48.8558], height: 520, tilt: 55, heading: 110}
+    body:
+      - "In front of the city hall stand soldiers of the Gardes-françaises, the king’s guard in Paris. They have joined the people. Pierre-Augustin Hulin, who runs the queen’s laundry, calls to them that their brothers are being killed."
+      - "They choose him as their leader and march off along the river with cannon from the Invalides. On the way they meet Corny coming back. For the first time the attackers have trained soldiers and guns."
+    facts: [["Gardes-françaises", "about 300, says Corny. A list has 61"], ["Cannon", "three, and two more found at the Arsenal"]]
+  - t: 1789-07-14T15:30
+    title: Burning straw
+    view: {center: [2.3681, 48.8528], height: 300, tilt: 52, heading: 20}
+    body:
+      - "Smoke fills the governor’s court. The attackers have set carts of straw on fire so that the soldiers cannot aim, and the governor’s house burns as well. Now the carts block the way for the guns."
+      - "Élie, an officer who rose from the ranks, and Réole, who sells ribbons and thread nearby, drag them away. Two men die at Réole’s side. The watchmaker Humbert and others take two cannon apart, carry them in and set them up in front of the gate."
+    facts: [["From the cannon to the gate", "about 30 metres"], ["Cannon shots from the Bastille", "one in the whole fight, say its soldiers"]]
+    doubt: "The fire and the smoke are only told of here."
+  - t: 1789-07-14T16:08
+    title: The governor and the powder
+    view: {center: [2.3682, 48.8528], height: 280, tilt: 45, heading: 10}
+    body:
+      - "De Launay has seen the cannon from the towers. He takes a burning match and goes down to the powder, enough to destroy the fortress and the streets around it. Two of his old soldiers, Ferrand and Béquard, stop him with their bayonets."
+      - "His men have eaten nothing all day and do not want to fight on. He has no white flag, so he gives them his handkerchief. A drummer walks round the towers with it for a quarter of an hour, and those below keep shooting."
+    facts: [["Powder in the Bastille", "about 10 tonnes, by the governor’s note"], ["Dead in the garrison", "one, and two or three wounded"]]
+    doubt: "A report of the same year says that a turnkey had the key to the powder, so that the governor could not have reached it."
+  - t: 1789-07-14T16:40
+    title: A note through the door
+    view: {center: [2.3682, 48.8527], height: 260, tilt: 50, heading: 0}
+    body:
+      - "The Swiss officer de Flue puts a piece of paper through a hole in the drawbridge. A man goes out on a plank to fetch it and falls into the ditch. Maillard, a court usher’s son, goes after him and gets it."
+      - "“We have twenty thousandweight of powder. We will blow up the quarter and the garrison if you do not accept the capitulation.” Élie calls that he accepts, on his word as an officer. The crowd behind him shouts: “No capitulation! Down with the bridges!”"
+    facts: [["The note", "“five in the evening, 14 July 1789, de Launay”"]]
+    doubt: "Élie, Réole and Maillard are each said to have taken the note. Whether the crowd had promised to spare the garrison was argued about for years."
+  - t: 1789-07-14T17:00
+    title: The gate opens
+    view: {center: [2.3682, 48.8529], height: 280, tilt: 48, heading: 10}
+    body:
+      - "De Flue expects the fortress to blow up. Instead he sees four old soldiers walk to the gate and open it. The crowd runs in, disarms the garrison and seizes the governor. Papers of the archive fly out of the windows."
+      - "In the cells there are seven prisoners. Four are forgers, two are mentally ill, and the Comte de Solages was locked up at his family’s wish. The forgers slip away. Nobody had come for the prisoners’ sake, but now people lead them through the streets in triumph."
+    facts: [["Attackers dead", "83 on the spot, and 15 of their wounds"], ["Attackers wounded", "73, of whom 13 for life"]]
+    doubt: "The hour is given as twenty to five, five and half past five. The numbers are those of a commission that asked for names later. It counted the dead of the whole fight."
+  - t: 1789-07-14T17:31
+    title: The way to the city hall
+    view: {center: [2.3516, 48.8564], height: 330, tilt: 52, heading: 20}
+    body:
+      - "Hulin and Élie want to bring the governor to the city hall alive. All along the street people strike at him, and at them. A few steps from the door the crowd tears him away and kills him. His head is cut off and carried on a pike."
+      - "Three of his officers and three old soldiers die as well. One is Béquard, who had kept him from the powder. Flesselles, the head of the old council, is shot as he comes out of the city hall. People believe that he promised them weapons and lied."
+    facts: [["Prisoners killed", "seven bodies lie in the square that night"]]
+    doubt: "The governor’s killer said that he had been kicked and that others struck first. Reports differ on where each of the others died."
+  - t: 1789-07-14T17:51
+    title: Mercy
+    view: {center: [2.3517, 48.8565], height: 300, tilt: 52, heading: 60}
+    body:
+      - "The Swiss officer de Flue has seen the governor’s head go by. In the city hall he is accused of shedding the people’s blood. He says that he obeyed orders and will now serve the city and the nation. The room claps, and somebody brings wine."
+      - "Outside the crowd still wants to hang the old soldiers of the garrison. The Gardes-françaises ask for their lives, and the people shout: “Mercy!” The guards take them to their own barracks for the night."
+  - t: 1789-07-14T18:22
+    title: The keys in the rue Saint-Honoré
+    view: {center: [2.3374, 48.8629], height: 420, tilt: 55, heading: 330}
+    body:
+      - "Edward Rigby, an English doctor, has spent the afternoon in a garden across the city. Now a crowd comes down his street with a flag and large keys. People laugh and weep. They embrace the Englishmen, because the French are now free as well."
+      - "A few minutes later a second crowd comes, and the street grows quiet. It carries two heads on pikes. Rigby calls it a chilling and horrid sight, and goes indoors."
+    facts: [["Told by", "Edward Rigby, in letters to his family"]]
+  - t: 1789-07-14T23:00
+    title: A night without sleep
+    view: {center: [2.3630, 48.8547], height: 420, tilt: 55, heading: 300}
+    body:
+      - "Everybody expects the king’s regiments to attack. The alarm bells ring. Lamps burn in the windows, paving stones are carried up the stairs, and women and girls stand ready to throw them."
+      - "Nobody comes. In the dark the troops leave the Champ-de-Mars and march away from the city. A little after midnight a patrol of citizens finds the seven dead men in front of the city hall and takes them to the morgue."
+    doubt: "Where the barricades stood that night is not written down house by house. The map shows one street of many."
+  - t: 1789-07-15T12:00
+    title: What is left of the Bastille
+    city_year: 1791
+    view: {center: [2.3684, 48.8532], height: 900, tilt: 55, heading: 30}
+    body:
+      - "On 15 July the king goes to the National Assembly and says that he will send the troops away. Two days later he comes to Paris himself. The citizens have a militia of their own, and the nobles begin to leave the country."
+      - "Workers start at once to pull the Bastille down. The map shows the place two years later, when it was gone. In 1790 France celebrated 14 July as a feast of all its citizens, and since 1880 it has been the national holiday."
+    facts: [["On the list of those who took it", "954 people"]]
+
+notes:
+  - "The main source is Jules Flammermont’s study of 1892. It prints the reports side by side: the minutes of the electors in the city hall, the old soldiers of the garrison, the Swiss officer de Flue, the watchmaker Humbert, the Gardes-françaises and others. The English of all quotations but Rigby’s is ours."
+  - "The witnesses do not agree on the hours. De Flue, who stood behind the gate, puts the first attack at three. The minutes of the electors put it before one. Times without a source are estimates between those that are told."
+  - "The outer courts, the shops and the first drawbridge are missing in the 3D city, and the ways through them are drawn roughly. The people’s routes through the streets are estimates, except where a source names them."
+  - "The names of most of the dead are not known to this story. The police records name the shoemaker’s man Jean Falaise. The lamplighter Rousseau is in them because his friend asked after him."
+  - "The size of the crowds on the map is an estimate. One witness gave the number at the Invalides."
+sources:
+  - {title: "Jules Flammermont, La journée du 14 juillet 1789 (Paris, 1892), with the memoir of the elector Pitra", url: "https://archive.org/details/lajournedu14ju00pitruoft"}
+  - {title: "Fernand Bournon, La Bastille (Paris, 1893), with the police records of the dead", url: "https://archive.org/details/labastillehistoi00bour"}
+  - {title: "Dr Rigby’s Letters from France in 1789 (London, 1880)", url: "https://archive.org/details/drrigbyslettersf00rigbuoft"}
+  - {title: "Frantz Funck-Brentano, Legends of the Bastille (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/43231"}
+  - {title: "Bastille Day (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bastille_Day"}
+  - {title: "Storming of the Bastille (Wikipedia)", url: "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"}

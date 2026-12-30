@@ -2,7 +2,7 @@ id: achaemenid-conquest-of-the-indus-valley
 name: Achaemenid conquest of the Indus valley
 start: "c. -535"
 end: "c. -518"
-tier: C
+tier: B
 summary: "The campaigns in which the Persian kings Cyrus the Great and Darius I brought the lands of the north-west of the Indian subcontinent into the Achaemenid Empire. Cyrus, who conquered eastern Iran and the lands of the Hindu Kush about 545–535 BCE, probably reached the Indus and organised Gandara, the land of the Kabul river around Peshawar, as a province; Greek writers say he took tribute from Indian peoples. After the troubles at his accession Darius I went further: the Behistun inscription of about 518 BCE lists Gandara and Sattagydia among his lands, and later inscriptions add Hindush, the land of the Indus, probably the Punjab west of the Jhelum around Taxila or, as others think, the lower Indus. Herodotus says that Darius sent Scylax of Caryanda down the Indus to the sea and then conquered the Indians, who paid the largest tribute of any province, in gold dust. Nothing is known of the fighting. Indian soldiers served in Xerxes’ army against Greece in 480 BCE, and the Indian provinces appear on the tombs of the Persian kings until the middle of the 4th century BCE; when Alexander arrived in 327 BCE he found local kings, not Persian satraps."
 countries: [pk, af]
 sides:
@@ -31,3 +31,97 @@ sources:
     url: https://www.livius.org/articles/person/scylax-of-caryanda
   - title: "Pierre Briant, From Cyrus to Alexander: A History of the Persian Empire (Eisenbrauns, 2002)"
   - title: "Herodotus, Histories, book 3, chapters 94–106, and book 4, chapter 44"
+  - title: Herodotus, History, books 1–4, translated by G. C. Macaulay (Project Gutenberg)
+    url: https://www.gutenberg.org/ebooks/2707
+steps:
+  - title: Cyrus and the land of Gandara
+    date: c. 535 BCE
+    when: "-535"
+    borders: "-530"
+    countries: [pk, af]
+    body:
+      - Gandara was the valley of the Kabul river, between the Hindu Kush and the Indus. Mountains close it on three sides, but the passes lead west to Arachosia and north to Bactria, so whoever held it held the road from the Indus to eastern Iran. Its people belonged to the Indian world, not the Persian one.
+      - "No source describes how Cyrus took it. Historians infer it from the inscription that Darius had carved at Behistun: Gandara and Sattagydia are among the countries that were already his when he became king in 522 BCE, so Cyrus, or his son Cambyses, must have won them before. The arrows show the likely roads, not a recorded march, and nobody knows whether the Gandarians fought or submitted. The map colours Gandara Persian only from about 518 BCE, when the list that names it was carved."
+    facts:
+      - [Evidence, "the list of countries at Behistun; no account of the campaign"]
+      - [Death of Cyrus, "c. 530 BCE"]
+    markers:
+      - kind: taken
+        side: per
+        name: Kapisa (Begram)
+        date: c. 535 BCE
+        text: A city at the foot of the passes to Bactria, later called the capital of Gandara. That Cyrus took it is likely, not recorded.
+        lonlat: [69.31, 34.99]
+        lp: t
+      - kind: event
+        name: Pushkalavati (Charsadda)
+        date: 6th century BCE
+        text: An early town of Gandhara near Peshawar, and one of the places where the seat of the Persian province may have been.
+        lonlat: [71.74, 34.15]
+        lp: b
+    arrows:
+      - side: per
+        label: From Arachosia
+        phase: 1
+        via: [[65.9, 31.7], [67.6, 32.9], [69.0, 34.4]]
+      - side: per
+        label: Towards the Indus
+        phase: 2
+        via: [[69.3, 34.7], [70.5, 34.45], [71.6, 34.1], [72.1, 33.95]]
+  - title: Darius takes the land of the Indus
+    date: c. 519–515 BCE
+    when: "-518"
+    borders: "-515"
+    countries: [pk]
+    body:
+      - Once his throne was safe, Darius looked further east. Herodotus says he wanted to know where the Indus ran into the sea and sent ships with men he trusted, among them Scylax, a Greek from Caryanda in Caria. They set out from Caspatyrus in Pactyike, a town that must have lain on the Kabul river, went down the Indus and sailed west, and came to Egypt in the thirtieth month. “After these had made their voyage round the coast, Darius both subdued the Indians and made use of this sea.”
+      - The new province, Hindush, is missing from the list at Behistun but stands in the later inscriptions of Darius. Where it lay is disputed. Many place it on the middle and lower Indus, in today’s Sindh, but no Persian remains have been found there. Others point to Taxila in the Punjab, where pottery like that of other Persian provinces has come to light. The map draws the wider view, from Taxila to the sea.
+    facts:
+      - [Voyage of Scylax, "between 519 and 512 BCE; about two and a half years"]
+      - [New province, "Hindush, not in the Behistun list, named in later inscriptions"]
+    markers:
+      - kind: event
+        side: per
+        name: Caspatyrus
+        date: c. 519–512 BCE
+        text: Where Scylax began his voyage. The place is unknown; it is set here on the lower Kabul river as an estimate.
+        lonlat: [71.95, 34.0]
+        lp: l
+      - kind: taken
+        side: per
+        name: Taxila (Bhir Mound)
+        date: c. 518 BCE
+        text: The oldest of Taxila’s cities. Archaeologists who place Hindush in the Punjab see it as the likeliest capital of the province.
+        lonlat: [72.82, 33.74]
+        lp: r
+      - kind: event
+        side: per
+        name: Mouth of the Indus
+        date: c. 519–512 BCE
+        text: Scylax reached the sea here and turned west along the coast. The delta has moved since; the point is approximate.
+        lonlat: [67.6, 24.2]
+        lp: r
+    arrows:
+      - side: per
+        label: Scylax
+        phase: 1
+        via: [[72.2, 33.9], [71.9, 32.6], [70.9, 30.6], [69.9, 28.6], [68.2, 27.2], [68.3, 25.4], [67.6, 24.2], [66.0, 24.9]]
+      - side: per
+        label: Persian army
+        phase: 2
+        via: [[70.4, 34.45], [71.6, 34.0], [72.7, 33.75]]
+    areas:
+      - style: gained
+        side: per
+        label: Won by Darius, about 518 BCE; the extent is estimated
+        atoms: [PK-SD, PK-IS, PK-PB~bahawalpur, PK-PB~multan]
+outcome:
+  title: The eastern edge of the Persian Empire
+  body:
+    - The Persian kings won, and the Indus became the empire’s eastern border for well over a century. Herodotus puts the Gandarians and Sattagydians, with two smaller peoples, in one tax district, which paid 100 talents. The Indians formed the twentieth and last and paid 360 talents of gold dust, more than any other people. He explains the gold with a tale of ants, larger than foxes, that threw it up with the sand.
+    - "What the conquest cost the people of the valley, no source says. They paid tribute, sent timber for the palace at Susa and soldiers for the war against Greece in 480 BCE. The province seems to have slipped away before the empire fell: Alexander met local kings on the Indus and no satrap. A century and a half of contact left the words from which “India” and “Hindu” come, both from Sindhu, the river’s Indian name."
+  facts:
+    - [Result, "Persian conquest"]
+    - [Persia won, "Gandara, Sattagydia and Hindush; the limits of all three are uncertain"]
+    - [Tribute, "360 talents of gold dust a year from the Indians, 100 talents from Gandara and its neighbours (Herodotus)"]
+    - [Dead, "unknown"]
