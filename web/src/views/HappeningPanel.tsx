@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import type { Field } from '../happenings/field/field';
-import { around, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes, type Note, routeAt, routes } from '../happenings/happenings';
+import { around, during, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes, type Note, routeAt, routes } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
 import { dayAt, formatDate, formatDay, formatHour, formatTime } from '../happenings/time';
 import { t } from '../i18n';
@@ -90,6 +90,9 @@ export function HappeningPanel({ happening, player, ground, actor, onActor, onMo
     const now = new Set(happening.people.filter((one) => around(one, units, moment.m, moments[at + 1]?.m ?? happening.until)));
     return [[...now], happening.people.filter((one) => !now.has(one))];
   }, [happening, moments, moment, at]);
+  const until = moments[at + 1]?.m ?? happening.until;
+  const works = (happening.lines ?? []).filter((one) => during(one, moment.m, until));
+  const snow = (happening.snow ?? []).find((one) => during(one, moment.m, until));
   const chips = (people: Happening['people']) => (
     <ul className="chips people">
       {people.map(({ id, name, side: of }) => (
@@ -172,6 +175,17 @@ export function HappeningPanel({ happening, player, ground, actor, onActor, onMo
       {ways && ways.guessed.length > 0 && <p className="doubt"><strong>{t('routesGuessed')}</strong> {ways.guessed.join(', ')}. {t('routesGuessedWhy')}</p>}
       {ways && ways.told.length > 0 && <p className="doubt"><strong>{t('routesTold')}</strong> {ways.told.join(', ')}.</p>}
       {happening.hypothetical && <p className="doubt"><strong>{t('waysGuessed')}</strong> {t('waysGuessedWhy')}</p>}
+      {works.length > 0 && (
+        <>
+          <h4>{t('worksNow')}</h4>
+          <ul className="notes">
+            {works.map(({ id, name, side: of, measured, basis }) => (
+              <li key={id}><span className="dot" aria-hidden="true" style={inkStyle(happening.sides.find((one) => one.id === of)!.ink)} /><strong>{name}</strong>. {t(measured ? 'worksMeasured' : 'worksEstimated')} {basis}.</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {snow && <p className="doubt"><strong>{t('happeningSnow')}</strong> {snow.basis}.</p>}
       {here.length > 0 && (
         <>
           <h4>{t('happeningPeople')}</h4>

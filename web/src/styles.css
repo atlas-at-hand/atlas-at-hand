@@ -1491,6 +1491,35 @@ canvas.ground,
   cursor: pointer;
 }
 
+/* A phone's map is small, so the bar leaves it more room. */
+@media (max-width: 700px) {
+  .player {
+    top: 8px;
+    left: 8px;
+    gap: 8px;
+    padding: 2px 6px;
+  }
+
+  .player > button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .player .time {
+    overflow: hidden;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .player .legend {
+    margin: 4px 8px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+}
+
 .happening .known {
   display: block;
   color: var(--muted);

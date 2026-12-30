@@ -2,6 +2,7 @@
 // minute, and the moments that tell the story. Minutes count from midnight at the start of the first day.
 
 import type { Ink } from '../wars/looks';
+import { isThere } from './field/field';
 
 export type HappeningKind = 'battle' | 'siege' | 'sea-battle' | 'event' | 'voyage';
 export const KINDS: readonly HappeningKind[] = ['event', 'battle', 'siege', 'sea-battle', 'voyage'];
@@ -71,10 +72,12 @@ export interface Unit {
   /** False for a unit that gets no name on the map. */
   named?: false;
   type: string;
-  looks: 'land' | 'crowd' | 'ship' | 'air' | 'rail' | 'fire' | 'floats' | 'wave' | 'flood';
+  looks: 'land' | 'crowd' | 'ship' | 'air' | 'rail' | 'fire' | 'floats' | 'wave' | 'flood' | 'smoke';
   size: [width: number, depth: number];
   echelon?: string;
   strength?: number;
+  /** Of a crowd: how many figures it has, if not the usual number. */
+  figures?: number;
   track: UnitPoint[];
   /** What became of it after the story. */
   later?: string;
@@ -124,6 +127,33 @@ export interface Moment {
   doubt?: string;
 }
 
+/** Something that is there from one minute to another, or all the while. `basis` says how that is known. */
+interface Span {
+  from?: number;
+  until?: number;
+  basis: string;
+}
+
+/** A wall or a trench that people built. */
+export interface Work extends Span {
+  id: string;
+  side: string;
+  name: string;
+  kind: 'wall' | 'trench';
+  /** Its corners, or the names of lines in the battle's own ground (field/field.ts). */
+  at?: LonLat[];
+  ground?: string[];
+  /** Whether its place was measured. Any other is an estimate. */
+  measured?: true;
+}
+
+/** Snow on the ground around a place, with a soft edge. */
+export interface Snow extends Span {
+  at: LonLat;
+  /** Kilometres. */
+  radius: number;
+}
+
 export interface Happening extends HappeningEntryWithoutCount {
   /** The Julian day number of the first day. */
   day: number;
@@ -148,6 +178,9 @@ export interface Happening extends HappeningEntryWithoutCount {
   units: Unit[];
   people: Person[];
   places: { name: string; at: LonLat; text?: string }[];
+  /** Releases before January 2027 have neither of these. */
+  lines?: Work[];
+  snow?: Snow[];
   moments: Moment[];
   notes: string[];
   sources: { title: string; url?: string }[];
@@ -367,8 +400,14 @@ export function around(person: Person, units: ReadonlyMap<string, Unit>, from: n
   return [from, ...turns.filter((m) => m > from && m < until)].some((minute) => personAt(person, minute, units) !== null);
 }
 
-/** Whether it is a fire, a line of floats, a wave of the sea or a flood: nobody goes there, so it leaves no trail. */
-export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats' || looks === 'wave' || looks === 'flood';
+/** Whether something is there at any time between two minutes. */
+export const during = ({ from = -Infinity, until = Infinity }: Pick<Span, 'from' | 'until'>, start: number, end: number): boolean => from < end && until > start;
+
+/** The snow that lies at a minute, or null. */
+export const snowAt = ({ snow = [] }: Pick<Happening, 'snow'>, minute: number): Snow | null => snow.find((one) => isThere(one, minute)) ?? null;
+
+/** Whether it is a fire, a line of floats, a wave of the sea, a flood or smoke: nobody goes there, so it leaves no trail. */
+export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats' || looks === 'wave' || looks === 'flood' || looks === 'smoke';
 
 /** The shortest way in metres that counts as a route, rather than a few steps. */
 const ROUTE = 20;

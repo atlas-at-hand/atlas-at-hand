@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { COVERS } from './covers';
-import { isThere, labelsOf } from './drawField';
-import { type Field, GROUNDS, toLonLat, toMetres } from './field';
+import { labelsOf } from './drawField';
+import { type Field, GROUNDS, isThere, toLonLat, toMetres } from './field';
 import { housesFor } from './houses';
 
 const square = (x: number, y: number, size: number) => [x, y, x + size, y, x + size, y + size, x, y + size];
@@ -24,6 +24,7 @@ it('goes from metres to degrees and back, also across the date line', () => {
 it('names what is there at the time, settlements first', () => {
   expect(labelsOf(field, 0).map(({ name }) => name)).toEqual(['Hof', 'Plancenoit', 'The wood', 'The road']);
   expect(labelsOf(field, 650).map(({ name }) => name)).toContain('New works');
+  expect(labelsOf(field, 650, ['New works']).map(({ name }) => name)).not.toContain('New works');
   expect(isThere(field.features[3]!, 700)).toBe(false);
   expect(labelsOf(field, 800).map(({ name }) => name)).not.toContain('The wood');
 });
