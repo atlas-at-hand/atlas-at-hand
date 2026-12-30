@@ -523,6 +523,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - No building of the wards has a year of construction, a roof type or a structure in `building_detail`. `class` tells concrete and steel (`堅ろう建物`) from wood (`普通建物`), and `無壁舎` are roofs without walls. `measured_height` is to the highest point, a ridge included, and about one building in fifteen has none.
 - The licence is CC BY 4.0, and PLATEAU's own terms (the Public Data License 1.0) ask that edited data say so and not look like the ministry's own. PLATEAU's FAQ says nobody needs to apply to use the models. The Geospatial Information Authority's elevation tiles were left out: they are basic survey results, and whether publishing a model made from them needs the Survey Act's approval was not clear.
 
+### plateau-osaka-sakai-2022
+
+- Two Parquet files from Flateau, one for the city of Osaka (616,364 buildings) and one for Sakai (307,278), with the same columns, licence and quirks as Tokyo's. Osaka's other neighbours, such as Higashiosaka, Yao and Suita, are not in them, so OpenStreetMap gives their houses.
+- Nearly all of Osaka was surveyed in 2017, so what was built since is missing or shows what stood before.
+- No building has a year. In Osaka 56,121 have no measured height, 115,132 no use and 117,415 no floors. Flats with shops below (`店舗等併用共同住宅`) are a use of their own that Tokyo does not have.
+
 ### openstreetmap-netherlands-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 1.4 GB. Noord-Holland's extract alone misses the south-east corner of Amsterdam's square, around Abcoude and part of the IJmeer. Reading Amsterdam's square takes about 10 minutes, so the city keeps a cache.
@@ -606,6 +612,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The northern row of charts is LiDAR of 2011; the others come from satellite pictures of 2017 to 2021. Both are of the ground without houses or trees, and both show today's city, which has sunk by up to about 9 m since 1900, so `derivations/mexico_city/lake.py` draws it level.
 - INEGI's terms of free use ask for the credit "Fuente: INEGI" with the product's name, a note that the data were changed, and no hint that INEGI endorses the atlas (`NOTICE.md`).
 
+### inegi-mdt-5m-el-tajin
+
+- Ten charts of the same product, eight of 2011 and two of 2016, for the ruins, Papantla, the land south of them and Poza Rica. INEGI has none of the land to the east, the north-east and the west, so `derivations/el_tajin/relief.py` fills it from Copernicus.
+- To find which charts exist, choose resolution 5 m and "terreno" in the app at https://www.inegi.org.mx/app/geo2/elevacionesmex/. Its answer names each chart's product number.
+- INEGI's program took the pyramids for buildings and left them out. Only the plazas, the terraces and the platform of Building 5 are in the ground, so their heights can be read from it, but no pyramid's.
+
 ### openstreetmap-mali-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Timbuktu the canal from Kabara is relation 15764188 with its banks as `waterway=canal` lines, and the floodplain of the Niger is areas of `natural=wetland` and `landuse=farmland`. The three great mosques are relation 6859531 (Djinguereber), relation 7500203 (Sankore) and way 308864956 (Sidi Yahya). Few buildings have a name, a use or a year.
@@ -618,6 +630,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Palenque it has the ruins in the centre as `historic=ruins` areas with their names, turned as the buildings are, and few houses of the town. The town's streets are complete. Of the streams of the ruins only the Otulum has a full line, and the river Michol begins as a line two kilometres north of the ruins. Two landmarks to name: way 160083180 is called "Templo XII", but is the temple that INAH calls XII-A. The Tren Maya and the older railway are both `railway=rail`, told apart by their names ("Tren Maya", "Línea FA").
 - Around Uxmal it maps the ruins of Uxmal and Kabah as `building` or `historic` areas turned as they are, 109 outlines in all, and nothing of Nohpat, Xcoch, the cisterns, the ponds or the city wall. The village of Santa Elena has its streets and its church, and its houses come from `overture-uxmal-2026`.
 - Around Monte Albán and Oaxaca it has only 3,434 buildings, but every street, 240 kilometres of rivers and streams and the plazas. The houses come from `overture-monte-alban-2026`, half from Microsoft and half from Google. The railways are `disused` or `abandoned`, not `rail`, the Atoyac has no name above the city, and the Jalatlaco is the part of the `Río San Felipe` with a `tunnel`.
+- Around El Tajín it has the numbered buildings of the park as areas turned as they are, many of them twice, once as a line and once as an area. The mounds outside the park, most ball courts' names and the streams between the buildings are missing. The wood around the ruins is way 333655062. The houses come from `overture-el-tajin-2026`: 106,487 outlines from Microsoft, 49,042 from Google and 13,089 from OpenStreetMap.
 
 ### openstreetmap-peru-2026
 
@@ -913,6 +926,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Spain, Overture has the buildings of the Instituto Geográfico Nacional (CC BY 4.0) wherever OpenStreetMap has none: 181,223 of the 230,566 around Seville, 172,400 of them with a number of floors. It gives no years.
 - The Spanish cadastre has the years, but in December 2026 its Atom download could not be reached. Its web feature service (`ovc.catastro.meh.es/INSPIRE/wfsBU.aspx`) refuses boxes above 4 square kilometres and answers 403 once an address has used up its requests for the hour, which was still so an hour later.
 
+### overture-volubilis-2026
+
+- Around Volubilis 17,743 outlines come from Microsoft and 276 from OpenStreetMap, none with a year. Programs took ruined walls for houses, so `derivations/volubilis/modern.py` leaves out what lies inside `site`.
+- In Moulay Idriss Zerhoun the outlines hold a whole block as one or miss it, so its houses are laid out by rule between OpenStreetMap's lanes. In the villages a ragged outline of more than 380 square metres is a block too, and is cut into lots.
+
 ### ign-mdt05-seville
 
 - Read like Madrid's, as 16 squares of 7 km. The open pit of the mine Cobre Las Cruces, north-west of the city, has 6,489 cells without a height, so `filled` in `derivations/seville/__init__.py` fills the pit from its rim, as the land lay before the mine.
@@ -953,6 +971,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - North Yorkshire with York from Geofabrik. In York's square it has about 141,000 buildings, few with `start_date`. The city's walls are `barrier=city_wall` lines in many short pieces, and the bars, posterns and towers have outlines of their own. Every closed way comes as a line and an area with the same id.
 - Wormald's Cut, the arm of the Foss by Leetham's mill, is only a line (`waterway=canal`), so `dug` draws it with a width of its own.
+
+### ign-bd-topo-lyon-2026
+
+- IGN's vector service answers at most 5,000 buildings at a time, so ask in pages sorted by `cleabs`. A building on the edge of two pages can come twice.
+- `date_d_apparition` is what an owner told the tax office. Before 1900 most years are round, 1 January 1800 or 1850 above all, and a third of the buildings around Lyon have none. The old quarters stand too late by them.
+- Leave out greenhouses (`Serre`) and outbuildings (`Annexe`) by `nature` and `usage_1`. The heights are of the eaves.
+
+### ign-rge-alti-lyon
+
+- As `ign-rge-alti-paris`, every 10 metres. Water has the height of its surface on the day of the flight.
+
+### openstreetmap-rhone-alpes-2026
+
+- Geofabrik's extract of the old region Rhône-Alpes as it was on 1 January 2026. The buildings around Lyon come from the cadastre and few have a year, so the houses are taken from BD TOPO.
 
 ### openstreetmap-pennsylvania-new-jersey-2026
 
