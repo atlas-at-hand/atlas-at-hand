@@ -1,0 +1,541 @@
+id: rorkes-drift-1879
+name: "Battle of Rorke's Drift"
+kind: battle
+summary: "Some 150 soldiers and sick men hold a mission house against 3,000 to 4,000 Zulu for a whole night. The Zulu have come from the victory of Isandlwana, against their king's order. In the morning the relief kills those Zulu who are too badly hurt to flee."
+checked: false
+war: anglo-zulu-war
+step: 2
+start: 1879-01-22T15:00
+end: 1879-01-23T16:00
+view: {center: [30.54200, -28.35700], size_km: [3, 2.3]}
+sides:
+  - {id: zulu, name: "Zulu kingdom", ink: brown}
+  - {id: british, name: "British soldiers and settlers", ink: red}
+  - {id: natal, name: "Natal Native Contingent and Horse", ink: orange}
+units:
+  - id: hospital-fire
+    side: british
+    name: "Hospital on fire"
+    short: "Fire"
+    type: fire
+    track:
+      - {t: 1879-01-22T18:15, at: [30.53643, -28.35824], state: engaged, facing: 330, frontage_m: 6, depth_m: 6, note: "The Zulu throw burning grass on the thatch."}
+      - {t: 1879-01-22T19:15, at: [30.53643, -28.35824], state: engaged, facing: 330, frontage_m: 20, depth_m: 9}
+      - {t: 1879-01-22T22:30, at: [30.53643, -28.35824], state: destroyed, facing: 330, frontage_m: 18, depth_m: 8}
+  - id: ndluyengwe
+    side: zulu
+    name: "iNdluyengwe regiment"
+    short: "iNdluyengwe"
+    type: infantry
+    strength: 600
+    track:
+      - {t: 1879-01-22T15:00, at: [30.56400, -28.38000], state: formed, facing: 300, frontage_m: 180, depth_m: 60, note: "Young unmarried men. They have crossed the river lower down."}
+      - {t: 1879-01-22T15:44, at: [30.56400, -28.38000], state: formed, facing: 300, frontage_m: 180, depth_m: 60}
+      - {t: 1879-01-22T15:45, at: [30.56400, -28.38000], state: moving, facing: 310, frontage_m: 180, depth_m: 60}
+      - {t: 1879-01-22T16:20, at: [30.54700, -28.36400], state: moving, facing: 330, frontage_m: 180, depth_m: 60, note: "They come round the hill Shiyane at a run."}
+      - {t: 1879-01-22T16:32, at: [30.53707, -28.35848], state: engaged, facing: 330, frontage_m: 120, depth_m: 60, note: "Rifle fire from the wall and the storehouse stops them some 50 yards away."}
+      - {t: 1879-01-22T16:41, at: [30.53707, -28.35848], state: engaged, facing: 330, frontage_m: 120, depth_m: 60}
+      - {t: 1879-01-22T16:42, at: [30.53707, -28.35848], state: moving, facing: 250, frontage_m: 180, depth_m: 60}
+      - {t: 1879-01-22T16:52, at: [30.53593, -28.35837], state: engaged, facing: 75, frontage_m: 70, depth_m: 40, note: "They run on round the hospital and rush the wall of sacks."}
+      - {t: 1879-01-22T18:10, at: [30.53611, -28.35832], state: engaged, facing: 75, frontage_m: 50, depth_m: 30}
+      - {t: 1879-01-22T19:30, at: [30.53613, -28.35813], state: engaged, facing: 120, frontage_m: 70, depth_m: 30}
+      - {t: 1879-01-23T00:30, at: [30.53597, -28.35806], state: engaged, facing: 130, frontage_m: 90, depth_m: 40}
+      - {t: 1879-01-23T03:59, at: [30.53597, -28.35806], state: engaged, facing: 130, frontage_m: 90, depth_m: 40}
+      - {t: 1879-01-23T04:00, at: [30.53597, -28.35806], state: moving, facing: 220, frontage_m: 180, depth_m: 60}
+      - {t: 1879-01-23T04:40, at: [30.52700, -28.36900], state: formed, facing: 30, frontage_m: 150, depth_m: 60}
+      - {t: 1879-01-23T07:39, at: [30.52700, -28.36900], state: formed, facing: 30, frontage_m: 150, depth_m: 60}
+      - {t: 1879-01-23T07:40, at: [30.52700, -28.36900], state: moving, facing: 150, frontage_m: 180, depth_m: 60}
+      - {t: 1879-01-23T08:20, at: [30.54000, -28.38500], state: gone, frontage_m: 180, depth_m: 60}
+  - id: thulwana
+    side: zulu
+    name: "uThulwana and iNdlondlo regiments"
+    short: "uThulwana"
+    type: infantry
+    strength: 2000
+    track:
+      - {t: 1879-01-22T15:00, at: [30.56000, -28.36800], state: formed, facing: 290, frontage_m: 250, depth_m: 120, note: "Married men in their thirties and forties, with the ring on their heads that only they may wear."}
+      - {t: 1879-01-22T16:10, at: [30.56000, -28.36800], state: moving, facing: 290, frontage_m: 250, depth_m: 120}
+      - {t: 1879-01-22T16:45, at: [30.54200, -28.36250], state: moving, facing: 310, frontage_m: 250, depth_m: 120}
+      - {t: 1879-01-22T17:05, at: [30.53631, -28.35768], state: engaged, facing: 150, frontage_m: 110, depth_m: 50, note: "They fill the garden and the bush and come on again and again."}
+      - {t: 1879-01-22T19:30, at: [30.53651, -28.35773], state: engaged, facing: 150, frontage_m: 110, depth_m: 50}
+      - {t: 1879-01-23T00:30, at: [30.53641, -28.35757], state: engaged, facing: 150, frontage_m: 120, depth_m: 60, note: "The rushes stop. Shots go on."}
+      - {t: 1879-01-23T03:59, at: [30.53641, -28.35757], state: engaged, facing: 150, frontage_m: 120, depth_m: 60}
+      - {t: 1879-01-23T04:00, at: [30.53641, -28.35757], state: moving, facing: 220, frontage_m: 250, depth_m: 120}
+      - {t: 1879-01-23T04:45, at: [30.52500, -28.36800], state: formed, facing: 30, frontage_m: 250, depth_m: 120}
+      - {t: 1879-01-23T07:39, at: [30.52500, -28.36800], state: formed, facing: 30, frontage_m: 250, depth_m: 120}
+      - {t: 1879-01-23T07:40, at: [30.52500, -28.36800], state: moving, facing: 150, frontage_m: 250, depth_m: 120}
+      - {t: 1879-01-23T08:20, at: [30.53850, -28.38600], state: gone, frontage_m: 250, depth_m: 120}
+  - id: dloko
+    side: zulu
+    name: "uDloko regiment"
+    short: "uDloko"
+    type: infantry
+    strength: 1000
+    track:
+      - {t: 1879-01-22T15:00, at: [30.56300, -28.36500], state: formed, facing: 290, frontage_m: 200, depth_m: 100}
+      - {t: 1879-01-22T16:10, at: [30.56300, -28.36500], state: moving, facing: 290, frontage_m: 200, depth_m: 100}
+      - {t: 1879-01-22T16:50, at: [30.54350, -28.36200], state: moving, facing: 320, frontage_m: 200, depth_m: 100}
+      - {t: 1879-01-22T17:10, at: [30.53713, -28.35741], state: engaged, facing: 220, frontage_m: 90, depth_m: 50}
+      - {t: 1879-01-22T19:30, at: [30.53730, -28.35761], state: engaged, facing: 240, frontage_m: 50, depth_m: 35, note: "They fight for the cattle kraal, stone wall by stone wall."}
+      - {t: 1879-01-22T22:00, at: [30.53718, -28.35771], state: engaged, facing: 240, frontage_m: 30, depth_m: 25}
+      - {t: 1879-01-23T00:30, at: [30.53727, -28.35744], state: engaged, facing: 235, frontage_m: 60, depth_m: 40}
+      - {t: 1879-01-23T03:59, at: [30.53727, -28.35744], state: engaged, facing: 235, frontage_m: 60, depth_m: 40}
+      - {t: 1879-01-23T04:00, at: [30.53727, -28.35744], state: moving, facing: 220, frontage_m: 200, depth_m: 100}
+      - {t: 1879-01-23T04:50, at: [30.52350, -28.36650], state: formed, facing: 30, frontage_m: 200, depth_m: 100}
+      - {t: 1879-01-23T07:39, at: [30.52350, -28.36650], state: formed, facing: 30, frontage_m: 200, depth_m: 100}
+      - {t: 1879-01-23T07:40, at: [30.52350, -28.36650], state: moving, facing: 150, frontage_m: 200, depth_m: 100}
+      - {t: 1879-01-23T08:20, at: [30.53700, -28.38700], state: gone, frontage_m: 200, depth_m: 100}
+  - id: marksmen
+    side: zulu
+    name: "Zulu marksmen on the terraces"
+    short: "Marksmen"
+    type: infantry
+    strength: 200
+    track:
+      - {t: 1879-01-22T16:50, at: [30.54400, -28.36100], state: moving, facing: 300, frontage_m: 160, depth_m: 25}
+      - {t: 1879-01-22T17:05, at: [30.54020, -28.35900], state: engaged, facing: 300, frontage_m: 160, depth_m: 25, note: "They shoot into the backs of the men at the front wall. Their guns are old and the powder is bad."}
+      - {t: 1879-01-23T03:59, at: [30.54020, -28.35900], state: engaged, facing: 300, frontage_m: 160, depth_m: 25}
+      - {t: 1879-01-23T04:00, at: [30.54020, -28.35900], state: moving, facing: 200, frontage_m: 160, depth_m: 25}
+      - {t: 1879-01-23T04:30, at: [30.53300, -28.36500], state: gone, frontage_m: 160, depth_m: 25}
+  - id: bcompany-front
+    side: british
+    name: "B Company, 24th Regiment, front wall"
+    short: "B Company"
+    type: infantry
+    strength: 60
+    commander: bromhead
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53647, -28.35775], state: formed, facing: 330, frontage_m: 75, depth_m: 3, note: "Their tents stand in front of the post."}
+      - {t: 1879-01-22T15:25, at: [30.53647, -28.35775], state: moving, facing: 330, frontage_m: 75, depth_m: 3, note: "They drag heavy sacks of maize from the store and build walls."}
+      - {t: 1879-01-22T16:20, at: [30.53663, -28.35800], state: formed, facing: 330, frontage_m: 75, depth_m: 3}
+      - {t: 1879-01-22T16:50, at: [30.53663, -28.35800], state: engaged, facing: 330, frontage_m: 75, depth_m: 3}
+      - {t: 1879-01-22T18:06, at: [30.53663, -28.35800], state: moving, facing: 330, frontage_m: 75, depth_m: 3}
+      - {t: 1879-01-22T18:12, at: [30.53683, -28.35787], state: engaged, facing: 330, frontage_m: 30, depth_m: 3, note: "They give up the yard and stand behind the biscuit boxes."}
+      - {t: 1879-01-23T04:00, at: [30.53683, -28.35787], state: formed, facing: 330, frontage_m: 30, depth_m: 3, note: "The last shots. Each man has a few cartridges left."}
+      - {t: 1879-01-23T06:30, at: [30.53672, -28.35795], state: formed, facing: 330, frontage_m: 60, depth_m: 3}
+      - {t: 1879-01-23T16:00, at: [30.53672, -28.35795], state: formed, facing: 330, frontage_m: 60, depth_m: 3}
+  - id: bcompany-back
+    side: british
+    name: "B Company, 24th Regiment, back wall"
+    short: "B Company"
+    type: infantry
+    strength: 40
+    track:
+      - {t: 1879-01-22T15:25, at: [30.53679, -28.35814], state: moving, facing: 330, frontage_m: 35, depth_m: 3}
+      - {t: 1879-01-22T16:20, at: [30.53668, -28.35814], state: formed, facing: 150, frontage_m: 35, depth_m: 3}
+      - {t: 1879-01-22T16:30, at: [30.53668, -28.35814], state: engaged, facing: 150, frontage_m: 35, depth_m: 3, note: "They open fire when the Zulu are 450 metres off."}
+      - {t: 1879-01-22T18:06, at: [30.53668, -28.35814], state: moving, facing: 150, frontage_m: 35, depth_m: 3}
+      - {t: 1879-01-22T18:12, at: [30.53674, -28.35798], state: engaged, facing: 240, frontage_m: 14, depth_m: 3, note: "They hold the wall of biscuit boxes."}
+      - {t: 1879-01-23T04:00, at: [30.53674, -28.35798], state: formed, facing: 240, frontage_m: 14, depth_m: 3}
+      - {t: 1879-01-23T16:00, at: [30.53674, -28.35798], state: formed, facing: 240, frontage_m: 14, depth_m: 3}
+  - id: patients
+    side: british
+    name: "Patients and six soldiers in the hospital"
+    short: "Hospital"
+    type: crowd
+    strength: 41
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53643, -28.35824], state: formed, facing: 330, frontage_m: 16, depth_m: 6, indoors: true, note: "Some 35 sick and hurt men lie here."}
+      - {t: 1879-01-22T18:15, at: [30.53643, -28.35824], state: engaged, facing: 330, frontage_m: 16, depth_m: 6, indoors: true, note: "The soldiers cut holes from room to room and pull the patients through, while the roof burns."}
+      - {t: 1879-01-22T19:10, at: [30.53653, -28.35820], state: moving, facing: 60, frontage_m: 16, depth_m: 6, note: "They climb out of a window and cross the open yard under fire."}
+      - {t: 1879-01-22T19:15, at: [30.53682, -28.35796], state: formed, facing: 330, frontage_m: 10, depth_m: 5}
+      - {t: 1879-01-23T16:00, at: [30.53682, -28.35796], state: formed, facing: 330, frontage_m: 10, depth_m: 5}
+  - id: stevenson
+    side: natal
+    name: "Stevenson's company of the Natal Native Contingent"
+    short: "NNC"
+    type: infantry
+    strength: 200
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53721, -28.35753], state: formed, facing: 330, frontage_m: 16, depth_m: 14, note: "Between 100 and 350 men. They help to build the walls."}
+      - {t: 1879-01-22T15:24, at: [30.53721, -28.35753], state: formed, facing: 330, frontage_m: 16, depth_m: 14}
+      - {t: 1879-01-22T15:25, at: [30.53721, -28.35753], state: moving, facing: 240, frontage_m: 16, depth_m: 14}
+      - {t: 1879-01-22T15:35, at: [30.53708, -28.35778], state: formed, facing: 330, frontage_m: 16, depth_m: 14, note: "Those without guns are put into the cattle kraal, outside the walls."}
+      - {t: 1879-01-22T16:23, at: [30.53708, -28.35778], state: formed, facing: 330, frontage_m: 16, depth_m: 14}
+      - {t: 1879-01-22T16:24, at: [30.53708, -28.35778], state: routed, facing: 240, frontage_m: 40, depth_m: 30, note: "They have seen the horsemen ride off. They jump the wall and run, and their white captain with them."}
+      - {t: 1879-01-22T16:45, at: [30.52900, -28.36300], state: routed, facing: 270, frontage_m: 60, depth_m: 60}
+      - {t: 1879-01-22T17:05, at: [30.51200, -28.36150], state: gone, frontage_m: 16, depth_m: 14}
+  - id: henderson
+    side: natal
+    name: "Native Horse from Isandlwana"
+    short: "Native Horse"
+    type: cavalry
+    strength: 100
+    track:
+      - {t: 1879-01-22T15:25, at: [30.53920, -28.34590], state: moving, facing: 200, frontage_m: 70, depth_m: 25, note: "About 100 riders who have fought since the morning. Durnford, whom they loved, is dead."}
+      - {t: 1879-01-22T15:35, at: [30.53629, -28.35784], state: formed, facing: 150, frontage_m: 70, depth_m: 25}
+      - {t: 1879-01-22T15:39, at: [30.53629, -28.35784], state: formed, facing: 150, frontage_m: 70, depth_m: 25}
+      - {t: 1879-01-22T15:40, at: [30.53629, -28.35784], state: moving, facing: 110, frontage_m: 70, depth_m: 25}
+      - {t: 1879-01-22T15:55, at: [30.55300, -28.36100], state: formed, facing: 110, frontage_m: 70, depth_m: 25, note: "They keep watch behind the hill."}
+      - {t: 1879-01-22T16:12, at: [30.55300, -28.36100], state: engaged, facing: 110, frontage_m: 70, depth_m: 25, note: "They fire their last cartridges at the first Zulu."}
+      - {t: 1879-01-22T16:16, at: [30.55300, -28.36100], state: engaged, facing: 110, frontage_m: 70, depth_m: 25}
+      - {t: 1879-01-22T16:17, at: [30.55300, -28.36100], state: moving, facing: 270, frontage_m: 70, depth_m: 25}
+      - {t: 1879-01-22T16:26, at: [30.53550, -28.35750], state: moving, facing: 220, frontage_m: 70, depth_m: 25, note: "They ride away to Helpmekaar."}
+      - {t: 1879-01-22T16:40, at: [30.51200, -28.36150], state: gone, frontage_m: 70, depth_m: 25}
+  - id: column
+    side: british
+    name: "Chelmsford's column"
+    short: "Column"
+    type: infantry
+    strength: 1000
+    track:
+      - {t: 1879-01-23T07:35, at: [30.55500, -28.33850], state: moving, facing: 240, frontage_m: 60, depth_m: 500}
+      - {t: 1879-01-23T08:10, at: [30.54000, -28.34520], state: moving, facing: 200, frontage_m: 60, depth_m: 500, note: "The first to ride up are mounted infantry. The men on the wall wave and cheer."}
+      - {t: 1879-01-23T09:00, at: [30.53604, -28.35745], state: formed, facing: 330, frontage_m: 90, depth_m: 45}
+      - {t: 1879-01-23T16:00, at: [30.53604, -28.35745], state: formed, facing: 330, frontage_m: 90, depth_m: 45}
+  - id: nnc-column
+    side: natal
+    name: "Two companies of Zulu exiles in the NNC"
+    short: "NNC"
+    type: infantry
+    strength: 200
+    track:
+      - {t: 1879-01-23T08:20, at: [30.54000, -28.34520], state: moving, facing: 200, frontage_m: 120, depth_m: 40, note: "Men who have left Zululand and serve under Hamilton-Browne."}
+      - {t: 1879-01-23T09:10, at: [30.53400, -28.35650], state: formed, facing: 200, frontage_m: 120, depth_m: 40}
+      - {t: 1879-01-23T13:30, at: [30.53400, -28.35650], state: moving, facing: 200, frontage_m: 120, depth_m: 40}
+      - {t: 1879-01-23T13:45, at: [30.53300, -28.35920], state: engaged, facing: 200, frontage_m: 120, depth_m: 40}
+      - {t: 1879-01-23T15:30, at: [30.53300, -28.35920], state: formed, facing: 200, frontage_m: 120, depth_m: 40}
+      - {t: 1879-01-23T16:00, at: [30.53300, -28.35920], state: formed, facing: 200, frontage_m: 120, depth_m: 40}
+  - id: wounded
+    side: zulu
+    name: "Wounded and exhausted Zulu"
+    short: "Wounded"
+    type: crowd
+    track:
+      - {t: 1879-01-23T04:30, at: [30.53300, -28.35950], state: formed, frontage_m: 120, depth_m: 60, note: "Those who cannot walk hide in the fields of maize."}
+      - {t: 1879-01-23T13:45, at: [30.53300, -28.35950], state: destroyed, frontage_m: 120, depth_m: 60, note: "Men of the contingent and of the 24th search the field and kill them."}
+  - id: prisoners
+    side: zulu
+    name: "Zulu prisoners"
+    short: "Prisoners"
+    type: crowd
+    track:
+      - {t: 1879-01-23T09:00, at: [30.53694, -28.35720], state: formed, frontage_m: 10, depth_m: 6, note: "Some were taken the day before, others earlier."}
+      - {t: 1879-01-23T11:00, at: [30.53694, -28.35720], state: moving, frontage_m: 10, depth_m: 6, note: "They are told to run for their lives."}
+      - {t: 1879-01-23T11:02, at: [30.53715, -28.35698], state: destroyed, frontage_m: 10, depth_m: 6, note: "They are shot and stabbed as they run."}
+people:
+  - id: dabulamanzi
+    name: "Dabulamanzi kaMpande"
+    role: "Prince, half-brother of King Cetshwayo"
+    side: zulu
+    mounted: true
+    later: "The missionary Schreuder heard from him that his men were so tired after the night that they were glad when nobody attacked them on the way home. In 1886 he was shot in a quarrel with Boers."
+    track:
+      - {t: 1879-01-22T15:00, at: [30.56050, -28.36750]}
+      - {t: 1879-01-22T16:10, at: [30.56050, -28.36750]}
+      - {t: 1879-01-22T16:45, at: [30.54250, -28.36220]}
+      - {t: 1879-01-22T17:05, at: [30.54100, -28.35950]}
+      - {t: 1879-01-23T04:00, at: [30.54100, -28.35950]}
+      - {t: 1879-01-23T04:45, at: [30.52550, -28.36820]}
+      - {t: 1879-01-23T07:40, at: [30.52550, -28.36820]}
+      - {t: 1879-01-23T08:20, at: [30.53850, -28.38620]}
+    events:
+      - {t: 1879-01-22T15:00, kind: command, text: "He leads the reserve now, because Zibhebhu has been wounded."}
+      - {t: 1879-01-23T08:20, kind: leaves}
+  - id: chard
+    name: "John Chard"
+    role: "Lieutenant, Royal Engineers, in command"
+    side: british
+    mounted: true
+    later: "He got the Victoria Cross and wrote a long letter about the night for Queen Victoria."
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53880, -28.34620]}
+      - {t: 1879-01-22T15:18, at: [30.53880, -28.34620]}
+      - {t: 1879-01-22T15:24, at: [30.53655, -28.35797]}
+      - {t: 1879-01-22T15:30, at: [30.53880, -28.34650]}
+      - {t: 1879-01-22T15:36, at: [30.53663, -28.35808]}
+      - {t: 1879-01-22T18:05, at: [30.53663, -28.35808]}
+      - {t: 1879-01-22T18:12, at: [30.53679, -28.35794]}
+      - {t: 1879-01-23T04:00, at: [30.53679, -28.35794]}
+      - {t: 1879-01-23T16:00, at: [30.53679, -28.35794]}
+    events:
+      - {t: 1879-01-22T15:15, kind: action, text: "Two riders shout from the far bank that the camp at Isandlwana is lost."}
+      - {t: 1879-01-22T16:22, kind: action, text: "He has a wall of biscuit boxes built across the yard, since there are too few men now for the whole post."}
+  - id: bromhead
+    name: "Gonville Bromhead"
+    role: "Lieutenant, B Company"
+    side: british
+    later: "He got the Victoria Cross."
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53650, -28.35779]}
+      - {t: 1879-01-22T15:20, at: [30.53650, -28.35779]}
+      - {t: 1879-01-22T15:30, at: [30.53657, -28.35808]}
+      - {t: 1879-01-22T18:05, at: [30.53656, -28.35807]}
+      - {t: 1879-01-22T18:12, at: [30.53675, -28.35793]}
+      - {t: 1879-01-23T16:00, at: [30.53675, -28.35793]}
+  - id: dalton
+    name: "James Dalton"
+    role: "Acting assistant commissary, once a sergeant"
+    side: british
+    later: "He was left out at first. He got the Victoria Cross in January 1880."
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53684, -28.35795]}
+      - {t: 1879-01-22T16:50, at: [30.53651, -28.35807]}
+      - {t: 1879-01-22T18:05, at: [30.53651, -28.35807]}
+      - {t: 1879-01-22T18:12, at: [30.53683, -28.35794]}
+      - {t: 1879-01-23T16:00, at: [30.53683, -28.35794]}
+    events:
+      - {t: 1879-01-22T15:25, kind: action, text: "He says that wagons full of sick men would be caught on the open road. It is better to stay and fight."}
+      - {t: 1879-01-22T17:45, kind: wounded, text: "He is shot at the front wall."}
+  - id: schiess
+    name: "Christian Ferdinand Schiess"
+    role: "Corporal of the NNC, a Swiss"
+    side: natal
+    later: "He got the Victoria Cross, the first in a unit raised in Africa. After the war he found no work. In 1884 he was picked up starving in the streets of Cape Town, and died on the ship that was to take him to England. He was 28."
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53644, -28.35821], indoors: true}
+      - {t: 1879-01-22T16:30, at: [30.53653, -28.35806]}
+      - {t: 1879-01-22T18:05, at: [30.53653, -28.35806]}
+      - {t: 1879-01-22T18:12, at: [30.53688, -28.35783]}
+      - {t: 1879-01-23T16:00, at: [30.53688, -28.35783]}
+    events:
+      - {t: 1879-01-22T18:40, kind: action, text: "His foot is sore with blisters. He creeps along the wall that has been given up and kills three men who shoot from behind it."}
+  - id: hook
+    name: "Henry Hook"
+    role: "Private, B Company"
+    side: british
+    later: "He got the Victoria Cross. A spear had struck his helmet and torn his scalp."
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53642, -28.35835]}
+      - {t: 1879-01-22T16:20, at: [30.53638, -28.35826], indoors: true}
+      - {t: 1879-01-22T18:20, at: [30.53642, -28.35824], indoors: true}
+      - {t: 1879-01-22T19:05, at: [30.53652, -28.35820]}
+      - {t: 1879-01-22T19:12, at: [30.53682, -28.35794]}
+      - {t: 1879-01-23T16:00, at: [30.53682, -28.35794]}
+    events:
+      - {t: 1879-01-22T18:30, kind: action, text: "He holds a door alone while John Williams breaks through the wall behind him."}
+  - id: john-williams
+    name: "John Williams"
+    role: "Private, B Company"
+    side: british
+    later: "He got the Victoria Cross."
+    track:
+      - {t: 1879-01-22T16:20, at: [30.53647, -28.35822], indoors: true}
+      - {t: 1879-01-22T19:05, at: [30.53652, -28.35821]}
+      - {t: 1879-01-22T19:12, at: [30.53684, -28.35796]}
+      - {t: 1879-01-23T16:00, at: [30.53684, -28.35796]}
+    events:
+      - {t: 1879-01-22T18:20, kind: action, text: "He breaks one wall after another with his bayonet and pulls the patients through the holes."}
+  - id: joseph-williams
+    name: "Joseph Williams"
+    role: "Private, B Company"
+    side: british
+    track:
+      - {t: 1879-01-22T16:20, at: [30.53644, -28.35821], indoors: true}
+      - {t: 1879-01-22T18:20, at: [30.53644, -28.35820], indoors: true}
+    events:
+      - {t: 1879-01-22T18:25, kind: killed, text: "He has held a small window until his cartridges were gone. He is killed there."}
+  - id: reynolds
+    name: "James Reynolds"
+    role: "Surgeon"
+    side: british
+    later: "He got the Victoria Cross for his work among the wounded under fire."
+    track:
+      - {t: 1879-01-22T15:00, at: [30.54650, -28.35720]}
+      - {t: 1879-01-22T16:00, at: [30.54650, -28.35720]}
+      - {t: 1879-01-22T16:10, at: [30.53686, -28.35795]}
+      - {t: 1879-01-23T16:00, at: [30.53686, -28.35795]}
+    events:
+      - {t: 1879-01-22T16:00, kind: action, text: "From the top of Shiyane he sees that the men who are coming are Zulu."}
+  - id: witt
+    name: "Otto Witt"
+    role: "Swedish missionary, whose house this is"
+    side: british
+    mounted: true
+    track:
+      - {t: 1879-01-22T15:00, at: [30.54670, -28.35750]}
+      - {t: 1879-01-22T16:00, at: [30.54670, -28.35750]}
+      - {t: 1879-01-22T16:10, at: [30.53661, -28.35815]}
+      - {t: 1879-01-22T16:15, at: [30.53661, -28.35815]}
+      - {t: 1879-01-22T16:35, at: [30.51200, -28.36150]}
+    events:
+      - {t: 1879-01-22T16:35, kind: leaves, text: "He goes to his wife and children, who are on a farm 30 kilometres away."}
+  - id: umkwelnantaba
+    name: "Umkwelnantaba"
+    role: "Servant of Otto Witt"
+    side: natal
+    track:
+      - {t: 1879-01-22T15:00, at: [30.53664, -28.35815]}
+      - {t: 1879-01-22T16:15, at: [30.53663, -28.35815]}
+      - {t: 1879-01-22T16:35, at: [30.51210, -28.36140]}
+    events:
+      - {t: 1879-01-22T16:35, kind: leaves, text: "He goes with Witt."}
+  - id: adendorff
+    name: "Gert Adendorff"
+    role: "Lieutenant of the NNC"
+    side: british
+    mounted: true
+    track:
+      - {t: 1879-01-22T15:00, at: [30.54800, -28.33900]}
+      - {t: 1879-01-22T15:15, at: [30.53940, -28.34540], note: "He has ridden from Isandlwana with a volunteer."}
+      - {t: 1879-01-22T15:24, at: [30.53660, -28.35794]}
+      - {t: 1879-01-22T16:00, at: [30.53686, -28.35799], indoors: true}
+      - {t: 1879-01-23T16:00, at: [30.53686, -28.35799], indoors: true}
+  - id: stevenson-captain
+    name: "William Stevenson"
+    role: "Captain of the NNC company"
+    side: natal
+    mounted: true
+    track:
+      - {t: 1879-01-22T15:35, at: [30.53705, -28.35780]}
+      - {t: 1879-01-22T16:24, with: stevenson}
+      - {t: 1879-01-22T17:05, at: [30.51200, -28.36150]}
+    events:
+      - {t: 1879-01-22T17:05, kind: leaves}
+  - id: anderson
+    name: "William Anderson"
+    role: "Corporal of the NNC"
+    side: natal
+    track:
+      - {t: 1879-01-22T15:35, at: [30.53706, -28.35781]}
+      - {t: 1879-01-22T16:24, at: [30.53706, -28.35781]}
+      - {t: 1879-01-22T16:26, at: [30.53684, -28.35850]}
+    events:
+      - {t: 1879-01-22T16:26, kind: killed, text: "He runs with the company. The soldiers on the wall are angry and shoot after them."}
+  - id: henderson-lt
+    name: "Alfred Henderson"
+    role: "Lieutenant of the Native Horse"
+    side: natal
+    mounted: true
+    track:
+      - {t: 1879-01-22T15:25, with: henderson}
+      - {t: 1879-01-22T16:17, with: henderson}
+      - {t: 1879-01-22T16:22, at: [30.53645, -28.35797]}
+      - {t: 1879-01-22T16:25, at: [30.53645, -28.35797]}
+      - {t: 1879-01-22T16:40, at: [30.51200, -28.36150]}
+    events:
+      - {t: 1879-01-22T16:22, kind: action, text: "He tells Chard that the Zulu are near and that his men will not obey any more."}
+      - {t: 1879-01-22T16:40, kind: leaves}
+  - id: hamilton-browne
+    name: "George Hamilton-Browne"
+    role: "Commandant of an NNC battalion"
+    side: natal
+    mounted: true
+    track:
+      - {t: 1879-01-23T08:20, with: nnc-column}
+      - {t: 1879-01-23T16:00, with: nnc-column}
+    events:
+      - {t: 1879-01-23T09:30, kind: action, text: "He walks along the front wall and sees how many have died there. He says that both sides deserve the greatest credit."}
+  - id: chelmsford
+    name: "Lord Chelmsford"
+    role: "Commander of the British forces"
+    side: british
+    mounted: true
+    later: "He went on to Pietermaritzburg to tell the colony and London of his defeat."
+    track:
+      - {t: 1879-01-23T07:35, at: [30.55500, -28.33850]}
+      - {t: 1879-01-23T08:15, at: [30.53659, -28.35784]}
+      - {t: 1879-01-23T16:00, at: [30.53659, -28.35784]}
+moments:
+  - t: 1879-01-22T15:00
+    title: "Jim's place"
+    view: {center: [30.54700, -28.35600], size_km: [4.4, 3.4]}
+    body:
+      - "It is three in the afternoon of 22 January 1879. Fifteen kilometres away a Zulu army has just destroyed a British camp at Isandlwana. Here, on the bank of Natal, nobody knows it yet. The trader Jim Rorke once lived in this place, and the Zulu call it kwaJimu, at Jim's. Now it is a Swedish mission. The army has made one building a hospital and the other a store."
+      - "About 140 white soldiers are here, some 35 of them sick, and a company of Africans of the Natal Native Contingent. At a quarter past three two riders shout across the river to Lieutenant John Chard: the camp is taken, and the Zulu are coming."
+    facts:
+      - ["White garrison", "139 by Chard's count"]
+      - ["Sick", "35"]
+    doubt: "Other counts come to 154 or 156. The Africans of the contingent were not counted. Numbers from 100 to 350 are given."
+  - t: 1879-01-22T15:25
+    title: "Sacks and boxes"
+    view: {center: [30.53667, -28.35796], height: 260, tilt: 48, heading: 320}
+    body:
+      - "They talk for a moment. James Dalton, an old sergeant in charge of the stores, says that wagons with sick men would be caught on the road. So they stay. White soldiers and Africans drag sacks of maize and heavy boxes of biscuits between the two houses. In an hour a wall stands all round."
+      - "About 100 African riders come over the river: men from Edendale and Basotho, who fought beside Durnford all morning and got away. They offer to keep watch behind the hill Shiyane."
+    facts:
+      - ["Length of the post", "about 100 metres"]
+    doubt: "We found no measured plan that we could use. Houses and walls are drawn after descriptions and may be some metres off."
+  - t: 1879-01-22T16:12
+    title: "The Africans leave"
+    view: {center: [30.53693, -28.35809], height: 700, tilt: 45, heading: 330}
+    body:
+      - "An hour later there are shots behind the hill. The riders come back. They have hardly a cartridge left, their horses are worn out and their leader is dead. Lieutenant Henderson says that they will not obey him any more. They ride away."
+      - "The company of the contingent stands in the cattle kraal, outside the walls. Few of the men have a gun. When they see the horsemen go, they run too, with their white captain in front of them. The soldiers shoot after them and kill a white corporal, William Anderson. Chard has a second wall of biscuit boxes built, because a third of his defenders are gone, or more."
+    doubt: "Books on the battle often call the Africans cowards. The riders had fought for hours. The men in the kraal had been left outside the wall with spears against thousands."
+  - t: 1879-01-22T16:28
+    title: "The first charge"
+    view: {center: [30.53671, -28.35820], height: 420, tilt: 50, heading: 330}
+    body:
+      - "A few minutes later some 600 young men of the iNdluyengwe come round the hill at a run. The soldiers begin to shoot when they are still 450 metres off. \"Although the bullets ploughed through their midst,\" wrote the surgeon James Reynolds, there was no check in their approach."
+      - "Fifty metres from the back wall the fire from the storehouse catches them from the side. Some throw themselves down behind the ovens and the cookhouse. The rest swerve to the left, round the hospital, and rush the wall on the far side."
+    facts:
+      - ["White defenders now", "139 to 156, with the sick"]
+      - ["First attackers", "500 to 600"]
+    doubt: "Reynolds has the first Zulu come at half past three. Chard has them at half past four, and most writers follow him."
+  - t: 1879-01-22T17:05
+    title: "The front wall"
+    view: {center: [30.53650, -28.35789], height: 320, tilt: 50, heading: 150}
+    body:
+      - "Half an hour later the main body is there: the uThulwana, the iNdlondlo and the uDloko, married men in their thirties and forties. Dabulamanzi leads them, a brother of the king. The king has forbidden them to enter Natal. They have been kept in reserve all day and have hardly fought."
+      - "They fill the garden and the bush, which nobody had time to cut, and charge the wall. It stands on a ledge of rock, so that a man in front of it has to reach up. They catch hold of the rifles and stab over the sacks. From the terraces of Shiyane others shoot into the soldiers' backs."
+    facts:
+      - ["Zulu at Rorke's Drift", "3,000 to 4,000"]
+    doubt: "Which regiment stood where at which hour is an estimate. The numbers are British estimates."
+  - t: 1879-01-22T18:05
+    title: "The hospital burns"
+    view: {center: [30.53648, -28.35813], height: 230, tilt: 50, heading: 330}
+    body:
+      - "After an hour Chard sees that the front cannot be held. The soldiers run back behind the biscuit boxes. The hospital now stands alone outside, full of patients, with six soldiers in it. There is no door from room to room."
+      - "John Williams breaks through one mud wall after another, while Henry Hook holds the door with his bayonet. Joseph Williams is killed at his window. The thatch burns above them. In 50 minutes they pull nine men through to the last window. From there they have to cross the open yard."
+    facts:
+      - ["Patients brought out", "9 of 11 in these rooms"]
+    doubt: "The accounts name different hours for the fire, from six to a quarter to seven. One of the dead was an African patient with a broken leg. Hook told later that the man called to him for help and that he had to leave him. Nobody wrote down his name."
+  - t: 1879-01-22T20:00
+    title: "Stone wall by stone wall"
+    view: {center: [30.53693, -28.35782], height: 230, tilt: 50, heading: 300}
+    body:
+      - "It is dark. The burning roof lights the ground, and the soldiers can see whom they shoot at. The Zulu turn to the other end of the post and take the cattle kraal, wall by wall. By ten the British have lost it."
+      - "Now they hold only the storehouse and the few metres in front of it. Out of two heaps of sacks they have built a last little fort, with the wounded inside. At some time in the night Chard leads a few men over the wall with bayonets to fetch the water cart, which has been left outside."
+    doubt: "No hour is given for the dash for the water cart."
+  - t: 1879-01-23T00:30
+    title: "The last shots"
+    view: {center: [30.53669, -28.35790], height: 420, tilt: 50, heading: 330}
+    body:
+      - "After midnight the charges stop. The Zulu have marched since morning, waded a river and eaten almost nothing for two days. Until four o'clock they still shoot out of the dark."
+      - "When it grows light, they have gone. Around the post lie the dead. The garrison counts 351 Zulu. Of its own men 15 are dead and two are dying. Of 20,000 cartridges 900 are left."
+    facts:
+      - ["Dead of the garrison", "17"]
+      - ["Zulu dead counted at the post", "351"]
+  - t: 1879-01-23T07:00
+    title: "On the hill"
+    view: {center: [30.53300, -28.35800], size_km: [3.4, 2.6]}
+    body:
+      - "At seven the Zulu appear once more, on the hills to the south-west. They sit down and look. Then they go away, round Shiyane towards the river."
+      - "From up there they can see what the soldiers at the post cannot see yet. Chelmsford is coming with the other half of his column. On their way the two armies have passed each other close by, and neither attacked. \"They were so tired,\" the missionary Schreuder heard from Dabulamanzi, that they were glad of it. At eight the column is at the river."
+  - t: 1879-01-23T11:00
+    title: "The prisoners and the wounded"
+    view: {center: [30.53654, -28.35803], height: 900, tilt: 45, heading: 330}
+    body:
+      - "The relief has slept among the dead of Isandlwana, and it is out for revenge. Some Zulu prisoners are told to run for their lives and are killed as they do. An officer saw between five and seven die. Others spoke of about 20."
+      - "In the afternoon many wounded and exhausted Zulu are found in the maize. Hamilton-Browne sends in two companies of the contingent, and some men of the 24th join them. They kill them all. \"It was beastly but there was nothing else to do,\" he wrote. William Clarke of the mounted police wrote in his diary that some wounded were thrown into the grave with the dead."
+    facts:
+      - ["Zulu buried, after Clarke", "375"]
+      - ["Zulu dead in all", "at least 500"]
+    doubt: "Nobody counted the wounded who were killed. Lock and Quantrill think that it may have been all of them. Theophilus Shepstone heard from Zulu that 600 had died."
+  - t: 1879-01-23T15:00
+    title: "Eleven crosses"
+    view: {center: [30.53667, -28.35796], height: 300, tilt: 48, heading: 330}
+    body:
+      - "Britain needs good news. Eleven of the defenders get the Victoria Cross. Seven of them are from one regiment, more than ever before or since for a single action. The defence of the mission fills the newspapers, and the defeat of the day before moves into the background. In 1964 the film \"Zulu\" makes the night famous all over the world."
+      - "General Wolseley found it \"monstrous\" to make heroes of men who were shut up in buildings and could not get away. The Africans of the contingent, whose friends had died at Isandlwana, were sent home. The Zulu went back over the river with their wounded. Families there had more than 500 men to mourn, from an attack that their king had never wanted."
+    facts:
+      - ["Victoria Crosses", "11"]
+    doubt: "In the film the Zulu sing to salute the defenders before they leave. That did not happen."
+notes:
+  - "This battle follows on from that of Isandlwana, which is a story of its own on this map."
+  - "The hours come from Lieutenant Chard's report, as Frances Colenso tells it, from the timeline of the Anglo Zulu War Historical Society, and from Wikipedia. They differ by up to half an hour."
+  - "Nearly everything that is known of the night was told by the men inside the walls. No long account by a Zulu who fought here was found in the books we read. So the places and hours of the regiments are estimates."
+  - "Hamilton-Browne wrote about Africans with contempt. We use what he saw, above all the killing of the wounded, which he admits to have ordered himself."
+sources:
+  - {title: "James Henry Reynolds, with his account of the battle (Wikipedia)", url: "https://en.wikipedia.org/wiki/James_Henry_Reynolds"}
+  - {title: "Ferdinand Schiess (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ferdinand_Schiess"}
+  - {title: "James Langley Dalton (Wikipedia)", url: "https://en.wikipedia.org/wiki/James_Langley_Dalton"}
+  - {title: "Forum page with extracts from Henry Hook's accounts (1879zuluwar.com)", url: "https://www.1879zuluwar.com/t1014-cpl-christian-ferdinand-schiess"}
+  - {title: "Frances E. Colenso and Edward Durnford, History of the Zulu War and Its Origin (1880)", url: "https://archive.org/details/historyofzuluwar00colerich"}
+  - {title: "G. Hamilton-Browne, A Lost Legionary in South Africa", url: "https://archive.org/details/lostlegionaryins00hamirich"}
+  - {title: "Rorke's Drift Timeline (Anglo Zulu War Historical Society)", url: "https://www.anglozuluwar.com/about-the-anglo-zulu-war-of-1879/rorkes-drift/rorkes-drift-timeline/"}
+  - {title: "H. Rider Haggard, The Tale of Isandhlwana and Rorke's Drift", url: "https://en.wikisource.org/wiki/The_true_story_book/The_Tale_of_Isandhlwana_and_Rorke%27s_Drift"}
+  - {title: "Battle of Rorke's Drift (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Rorke%27s_Drift"}
+  - {title: "Dabulamanzi kaMpande (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dabulamanzi_kaMpande"}
+  - {title: "Natal Native Contingent (Wikipedia)", url: "https://en.wikipedia.org/wiki/Natal_Native_Contingent"}

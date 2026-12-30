@@ -1,0 +1,784 @@
+id: adwa-1896
+name: "Battle of Adwa"
+kind: battle
+summary: "An Italian army marches at night to surprise Emperor Menelik's camps at Adwa. A name in the wrong place on a sketch map pulls it apart. By evening some 100,000 Ethiopians have beaten three brigades one after another, and Ethiopia stays independent. Eritreans who fought for Italy pay a terrible price."
+checked: false
+war: first-italo-ethiopian-war
+step: 5
+start: 1896-03-01T03:30
+end: 1896-03-02T09:00
+view: {center: [38.96500, 14.19500], size_km: [20, 13]}
+sides:
+  - {id: ethiopia, name: "Ethiopian Empire", ink: gold}
+  - {id: italy, name: "Italian army", ink: green}
+  - {id: askari, name: "Eritrean and other African soldiers of Italy", ink: teal}
+units:
+  - id: turitto
+    side: askari
+    name: "1st Native Battalion"
+    short: "1st Native Bn"
+    type: infantry
+    strength: 950
+    track:
+      - {t: 1896-03-01T03:30, at: [39.02300, 14.20500], state: formed, facing: 255, frontage_m: 500, depth_m: 150, note: "Eritrean soldiers under Major Turitto lead the left column."}
+      - {t: 1896-03-01T04:30, at: [39.02300, 14.20500], state: moving, facing: 255, frontage_m: 500, depth_m: 150}
+      - {t: 1896-03-01T05:30, at: [38.95400, 14.18700], state: formed, facing: 245, frontage_m: 500, depth_m: 150, note: "They are at the pass that really bears the name. They go on another kilometre or two."}
+      - {t: 1896-03-01T06:00, at: [38.94000, 14.18000], state: formed, facing: 245, frontage_m: 500, depth_m: 150}
+      - {t: 1896-03-01T06:30, at: [38.94000, 14.18000], state: engaged, facing: 245, frontage_m: 500, depth_m: 150, note: "Five or six thousand men come at them."}
+      - {t: 1896-03-01T07:30, at: [38.94800, 14.18400], state: engaged, facing: 245, frontage_m: 500, depth_m: 150, note: "They fall back step by step for an hour."}
+      - {t: 1896-03-01T08:25, at: [38.95600, 14.18900], state: routed, facing: 60, frontage_m: 350, depth_m: 250, note: "The battalion breaks and runs back on the guns."}
+      - {t: 1896-03-01T08:55, at: [38.97400, 14.19700], state: routed, facing: 60, frontage_m: 350, depth_m: 300}
+      - {t: 1896-03-01T09:30, at: [38.99200, 14.21000], state: gone, frontage_m: 500, depth_m: 150}
+  - id: albertone-line
+    side: askari
+    name: "6th and 8th Native Battalions"
+    short: "6th, 8th Native Bns"
+    type: infantry
+    strength: 1800
+    track:
+      - {t: 1896-03-01T03:30, at: [39.03300, 14.20800], state: formed, facing: 255, frontage_m: 900, depth_m: 150, note: "The battalions rest for an hour on the pass that the sketch map calls Chidane Meret."}
+      - {t: 1896-03-01T04:30, at: [39.03300, 14.20800], state: moving, facing: 255, frontage_m: 900, depth_m: 150}
+      - {t: 1896-03-01T06:15, at: [38.96800, 14.19600], state: formed, facing: 250, frontage_m: 900, depth_m: 150, note: "They take up a line on the lower slopes of Semayata."}
+      - {t: 1896-03-01T08:30, at: [38.96600, 14.19600], state: engaged, facing: 250, frontage_m: 900, depth_m: 150}
+      - {t: 1896-03-01T10:00, at: [38.96600, 14.19600], state: engaged, facing: 250, frontage_m: 900, depth_m: 150, note: "They charge with the bayonet again and again to win time."}
+      - {t: 1896-03-01T11:00, at: [38.96800, 14.19700], state: routed, facing: 70, frontage_m: 700, depth_m: 400}
+      - {t: 1896-03-01T11:45, at: [38.98600, 14.20500], state: gone, frontage_m: 900, depth_m: 150}
+  - id: seventh
+    side: askari
+    name: "7th Native Battalion"
+    short: "7th Native Bn"
+    type: infantry
+    strength: 950
+    track:
+      - {t: 1896-03-01T03:30, at: [39.04000, 14.21000], state: formed, facing: 255, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T04:30, at: [39.04000, 14.21000], state: moving, facing: 255, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T06:20, at: [38.96900, 14.18900], state: formed, facing: 210, frontage_m: 500, depth_m: 120, note: "It guards the left, towards Abba Garima."}
+      - {t: 1896-03-01T08:40, at: [38.96900, 14.18900], state: engaged, facing: 210, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T10:30, at: [38.97000, 14.19000], state: engaged, facing: 210, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T11:00, at: [38.97050, 14.19100], state: routed, facing: 70, frontage_m: 400, depth_m: 300}
+      - {t: 1896-03-01T11:45, at: [38.98700, 14.20300], state: gone, frontage_m: 500, depth_m: 120}
+  - id: albertone-guns
+    side: italy
+    name: "Albertone's 14 mountain guns"
+    short: "14 guns"
+    type: artillery
+    track:
+      - {t: 1896-03-01T03:30, at: [39.03600, 14.20920], state: formed, facing: 255, frontage_m: 350, depth_m: 60}
+      - {t: 1896-03-01T04:30, at: [39.03600, 14.20920], state: moving, facing: 255, frontage_m: 350, depth_m: 60}
+      - {t: 1896-03-01T06:25, at: [38.96400, 14.19250], state: formed, facing: 250, frontage_m: 350, depth_m: 60}
+      - {t: 1896-03-01T08:30, at: [38.96400, 14.19250], state: engaged, facing: 250, frontage_m: 350, depth_m: 60, note: "The guns open fire. Four times they stop the warriors who come down from the pass."}
+      - {t: 1896-03-01T11:15, at: [38.96400, 14.19250], state: formed, facing: 250, frontage_m: 350, depth_m: 60, note: "The last shells are gone. Each gun had 90."}
+      - {t: 1896-03-01T11:45, at: [38.96400, 14.19250], state: captured, facing: 250, frontage_m: 350, depth_m: 60, note: "Nearly all the officers and mules are dead."}
+  - id: dabormida
+    side: italy
+    name: "Dabormida's six Italian battalions"
+    short: "Dabormida"
+    type: infantry
+    strength: 2640
+    track:
+      - {t: 1896-03-01T03:30, at: [39.08600, 14.22300], state: moving, facing: 265, frontage_m: 900, depth_m: 200, note: "They march along the northern road."}
+      - {t: 1896-03-01T05:15, at: [39.02900, 14.22200], state: formed, facing: 265, frontage_m: 900, depth_m: 200, note: "They are at the pass of Rebbi Arienne on time. Nobody is on their left."}
+      - {t: 1896-03-01T08:19, at: [39.02900, 14.22200], state: formed, facing: 265, frontage_m: 900, depth_m: 200}
+      - {t: 1896-03-01T08:20, at: [39.02900, 14.22200], state: moving, facing: 290, frontage_m: 900, depth_m: 200, note: "The order is to go to Albertone's help."}
+      - {t: 1896-03-01T08:50, at: [39.00500, 14.23250], state: moving, facing: 265, frontage_m: 900, depth_m: 200}
+      - {t: 1896-03-01T09:15, at: [38.98500, 14.23050], state: moving, facing: 245, frontage_m: 900, depth_m: 200, note: "They follow the valley, which leads away from Albertone."}
+      - {t: 1896-03-01T09:45, at: [38.96900, 14.22550], state: formed, facing: 245, frontage_m: 900, depth_m: 200}
+      - {t: 1896-03-01T10:30, at: [38.96600, 14.22400], state: engaged, facing: 245, frontage_m: 900, depth_m: 200}
+      - {t: 1896-03-01T12:30, at: [38.96400, 14.22300], state: engaged, facing: 245, frontage_m: 900, depth_m: 200, note: "They have stopped the warriors in front of them and believe that they are winning."}
+      - {t: 1896-03-01T15:30, at: [38.96600, 14.22400], state: engaged, facing: 240, frontage_m: 900, depth_m: 200}
+      - {t: 1896-03-01T16:00, at: [38.96400, 14.22300], state: engaged, facing: 240, frontage_m: 900, depth_m: 200, note: "Dabormida leads a last charge to open the way back."}
+      - {t: 1896-03-01T16:20, at: [38.96800, 14.22500], state: moving, facing: 65, frontage_m: 900, depth_m: 200}
+      - {t: 1896-03-01T17:30, at: [39.00000, 14.23500], state: moving, facing: 50, frontage_m: 600, depth_m: 500}
+      - {t: 1896-03-01T18:45, at: [39.02500, 14.25600], state: moving, facing: 40, frontage_m: 400, depth_m: 700, note: "It is getting dark. Peasants shoot at them from the hills."}
+      - {t: 1896-03-01T19:15, at: [39.03300, 14.26100], state: gone, frontage_m: 900, depth_m: 200}
+  - id: dabormida-guns
+    side: italy
+    name: "Dabormida's 18 mountain guns"
+    short: "18 guns"
+    type: artillery
+    track:
+      - {t: 1896-03-01T05:20, at: [39.03400, 14.22100], state: formed, facing: 265, frontage_m: 400, depth_m: 60}
+      - {t: 1896-03-01T08:24, at: [39.03400, 14.22100], state: formed, facing: 265, frontage_m: 400, depth_m: 60}
+      - {t: 1896-03-01T08:25, at: [39.03400, 14.22100], state: moving, facing: 280, frontage_m: 400, depth_m: 60}
+      - {t: 1896-03-01T09:50, at: [38.97200, 14.22750], state: formed, facing: 240, frontage_m: 400, depth_m: 60}
+      - {t: 1896-03-01T10:30, at: [38.97200, 14.22750], state: engaged, facing: 240, frontage_m: 400, depth_m: 60}
+      - {t: 1896-03-01T16:04, at: [38.97200, 14.22750], state: engaged, facing: 240, frontage_m: 400, depth_m: 60}
+      - {t: 1896-03-01T16:05, at: [38.97200, 14.22750], state: moving, facing: 65, frontage_m: 400, depth_m: 60}
+      - {t: 1896-03-01T17:15, at: [38.99500, 14.23400], state: engaged, facing: 240, frontage_m: 400, depth_m: 60, note: "Some guns stop once more to hold back the pursuit."}
+      - {t: 1896-03-01T18:00, at: [39.00800, 14.23800], state: captured, facing: 240, frontage_m: 400, depth_m: 60}
+  - id: devito
+    side: askari
+    name: "De Vito's native militia"
+    short: "Militia"
+    type: infantry
+    strength: 950
+    track:
+      - {t: 1896-03-01T05:20, at: [39.02500, 14.22350], state: formed, facing: 265, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T08:19, at: [39.02500, 14.22350], state: formed, facing: 265, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T08:20, at: [39.02500, 14.22350], state: moving, facing: 285, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T08:55, at: [38.98000, 14.22550], state: formed, facing: 240, frontage_m: 500, depth_m: 120, note: "The battalion goes ahead of the brigade."}
+      - {t: 1896-03-01T09:00, at: [38.97800, 14.22400], state: engaged, facing: 240, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T09:20, at: [38.98000, 14.22550], state: routed, facing: 60, frontage_m: 400, depth_m: 250, note: "It stands for 20 minutes and is broken."}
+      - {t: 1896-03-01T09:50, at: [38.99000, 14.23300], state: gone, frontage_m: 500, depth_m: 120}
+  - id: arimondi
+    side: italy
+    name: "Arimondi's brigade"
+    short: "Arimondi"
+    type: infantry
+    strength: 2493
+    track:
+      - {t: 1896-03-01T03:30, at: [39.08000, 14.22150], state: formed, facing: 260, frontage_m: 800, depth_m: 180, note: "Albertone's column has crossed their way. They stand and wait."}
+      - {t: 1896-03-01T04:30, at: [39.08000, 14.22150], state: moving, facing: 260, frontage_m: 800, depth_m: 180}
+      - {t: 1896-03-01T06:00, at: [39.04200, 14.22050], state: formed, facing: 260, frontage_m: 800, depth_m: 180}
+      - {t: 1896-03-01T08:20, at: [39.04200, 14.22050], state: moving, facing: 260, frontage_m: 800, depth_m: 180}
+      - {t: 1896-03-01T09:00, at: [39.00900, 14.21850], state: formed, facing: 245, frontage_m: 800, depth_m: 180, note: "They stand on the saddle west of Raio."}
+      - {t: 1896-03-01T09:30, at: [39.00300, 14.21700], state: engaged, facing: 235, frontage_m: 800, depth_m: 180, note: "They can hardly shoot, for the fleeing askari are mixed with those who chase them."}
+      - {t: 1896-03-01T10:45, at: [39.00300, 14.21700], state: engaged, facing: 235, frontage_m: 800, depth_m: 180, note: "The Bersaglieri on the right begin to give way."}
+      - {t: 1896-03-01T12:15, at: [39.00700, 14.21800], state: routed, facing: 75, frontage_m: 700, depth_m: 500}
+      - {t: 1896-03-01T13:00, at: [39.03300, 14.22100], state: routed, facing: 85, frontage_m: 600, depth_m: 900}
+      - {t: 1896-03-01T14:30, at: [39.08400, 14.22400], state: gone, frontage_m: 800, depth_m: 180}
+  - id: bersaglieri
+    side: italy
+    name: "Bersaglieri on the spur"
+    short: "Bersaglieri"
+    type: infantry
+    track:
+      - {t: 1896-03-01T09:30, at: [38.99600, 14.21600], state: moving, facing: 260, frontage_m: 150, depth_m: 50, note: "Light infantry with feathers on their hats. A few companies run for the end of the ridge."}
+      - {t: 1896-03-01T09:50, at: [38.99050, 14.21400], state: engaged, facing: 250, frontage_m: 150, depth_m: 50}
+      - {t: 1896-03-01T10:15, at: [38.99050, 14.21400], state: destroyed, facing: 250, frontage_m: 150, depth_m: 50, note: "The spur is lost. About 40 of them are killed there."}
+  - id: ellena
+    side: italy
+    name: "Ellena's reserve"
+    short: "Ellena"
+    type: infantry
+    strength: 2930
+    track:
+      - {t: 1896-03-01T03:30, at: [39.08900, 14.22400], state: moving, facing: 265, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T07:00, at: [39.05600, 14.21950], state: formed, facing: 265, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T08:45, at: [39.05600, 14.21950], state: moving, facing: 265, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T09:30, at: [39.03000, 14.22150], state: formed, facing: 260, frontage_m: 800, depth_m: 250, note: "Two of its batteries and the Eritrean battalion are sent forward."}
+      - {t: 1896-03-01T11:45, at: [39.02700, 14.22200], state: engaged, facing: 255, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T12:30, at: [39.02900, 14.22200], state: routed, facing: 85, frontage_m: 600, depth_m: 600, note: "The last regiment gives way at the pass."}
+      - {t: 1896-03-01T14:30, at: [39.08500, 14.22350], state: gone, frontage_m: 800, depth_m: 250}
+  - id: galliano-battalion
+    side: askari
+    name: "3rd Native Battalion"
+    short: "3rd Native Bn"
+    type: infantry
+    strength: 1150
+    track:
+      - {t: 1896-03-01T07:00, at: [39.06200, 14.21950], state: formed, facing: 265, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T08:45, at: [39.06200, 14.21950], state: moving, facing: 265, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T10:00, at: [39.01300, 14.21650], state: moving, facing: 240, frontage_m: 500, depth_m: 120}
+      - {t: 1896-03-01T10:20, at: [39.00600, 14.21300], state: engaged, facing: 230, frontage_m: 500, depth_m: 120, note: "The battalion is put on the left of the line."}
+      - {t: 1896-03-01T10:40, at: [39.00800, 14.21400], state: routed, facing: 75, frontage_m: 400, depth_m: 250, note: "After 20 minutes it breaks."}
+      - {t: 1896-03-01T11:20, at: [39.03000, 14.21300], state: gone, frontage_m: 500, depth_m: 120}
+  - id: quick-guns
+    side: italy
+    name: "Two quick-firing batteries"
+    short: "12 guns"
+    type: artillery
+    track:
+      - {t: 1896-03-01T07:00, at: [39.05900, 14.21950], state: formed, facing: 265, frontage_m: 250, depth_m: 50}
+      - {t: 1896-03-01T08:45, at: [39.05900, 14.21950], state: moving, facing: 265, frontage_m: 250, depth_m: 50}
+      - {t: 1896-03-01T10:05, at: [39.01100, 14.21700], state: formed, facing: 240, frontage_m: 250, depth_m: 50}
+      - {t: 1896-03-01T10:20, at: [39.01000, 14.21650], state: engaged, facing: 240, frontage_m: 250, depth_m: 50}
+      - {t: 1896-03-01T12:10, at: [39.01000, 14.21650], state: captured, facing: 240, frontage_m: 250, depth_m: 50}
+  - id: guard
+    side: ethiopia
+    name: "Vanguard and outposts"
+    short: "Vanguard"
+    type: infantry
+    track:
+      - {t: 1896-03-01T03:30, at: [38.92700, 14.18500], state: formed, facing: 70, frontage_m: 900, depth_m: 300, note: "A few hundred men keep watch in front of the camps."}
+      - {t: 1896-03-01T05:45, at: [38.92700, 14.18500], state: moving, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T06:30, at: [38.93500, 14.17900], state: engaged, facing: 65, frontage_m: 900, depth_m: 300, strength: 6000, note: "Fitawrari Gebeyehu's men, and more behind them, run at the first battalion."}
+      - {t: 1896-03-01T07:30, at: [38.94300, 14.18200], state: engaged, facing: 65, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T08:30, at: [38.95300, 14.18650], state: engaged, facing: 70, frontage_m: 900, depth_m: 300, note: "They chase the askari through the pass and come under the fire of 14 guns."}
+      - {t: 1896-03-01T09:05, at: [38.95000, 14.18500], state: formed, facing: 70, frontage_m: 900, depth_m: 300, note: "Their leader has fallen. They go back behind the pass."}
+      - {t: 1896-03-01T09:30, at: [38.95350, 14.18700], state: engaged, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T11:00, at: [38.96300, 14.19300], state: engaged, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T12:00, at: [38.96400, 14.19350], state: formed, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T18:29, at: [38.96400, 14.19350], state: formed, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T18:30, at: [38.96400, 14.19350], state: moving, facing: 250, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T20:00, at: [38.91000, 14.17700], state: formed, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-02T08:00, at: [38.91000, 14.17700], state: formed, facing: 70, frontage_m: 900, depth_m: 300}
+  - id: shewa
+    side: ethiopia
+    name: "Men of Shewa, the emperor's army"
+    short: "Menelik's army"
+    type: infantry
+    strength: 25000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.88000, 14.18400], state: formed, facing: 90, frontage_m: 1300, depth_m: 500, note: "The camps sleep. Many of the men are away to look for food."}
+      - {t: 1896-03-01T06:14, at: [38.88000, 14.18400], state: formed, facing: 90, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T06:15, at: [38.88000, 14.18400], state: moving, facing: 100, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T08:00, at: [38.93300, 14.17700], state: formed, facing: 75, frontage_m: 1300, depth_m: 500, note: "They are kept back at first."}
+      - {t: 1896-03-01T09:15, at: [38.93300, 14.17700], state: moving, facing: 75, frontage_m: 1300, depth_m: 500, note: "Menelik sends in his guard."}
+      - {t: 1896-03-01T09:45, at: [38.95600, 14.18900], state: engaged, facing: 75, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T11:00, at: [38.96200, 14.19200], state: engaged, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T11:20, at: [38.96600, 14.19500], state: moving, facing: 65, frontage_m: 1300, depth_m: 500, note: "They turn against the Italian centre."}
+      - {t: 1896-03-01T12:00, at: [38.99600, 14.21200], state: engaged, facing: 65, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T12:45, at: [39.01500, 14.21700], state: moving, facing: 80, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T14:30, at: [39.04000, 14.22000], state: formed, facing: 80, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T16:59, at: [39.04000, 14.22000], state: formed, facing: 80, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T17:00, at: [39.04000, 14.22000], state: moving, facing: 260, frontage_m: 1300, depth_m: 500}
+      - {t: 1896-03-01T20:00, at: [38.87800, 14.18200], state: formed, facing: 90, frontage_m: 1100, depth_m: 400}
+      - {t: 1896-03-02T08:00, at: [38.87800, 14.18200], state: formed, facing: 90, frontage_m: 1100, depth_m: 400}
+  - id: shewa-north
+    side: ethiopia
+    name: "Northern column of Shewa"
+    short: "Northern column"
+    type: infantry
+    track:
+      - {t: 1896-03-01T03:30, at: [38.88000, 14.19800], state: formed, facing: 90, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T06:15, at: [38.88000, 14.19800], state: moving, facing: 90, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T08:40, at: [38.96000, 14.21100], state: moving, facing: 90, frontage_m: 800, depth_m: 300, note: "They go round Albertone's right and on to the east."}
+      - {t: 1896-03-01T09:45, at: [38.98000, 14.21300], state: moving, facing: 80, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T10:00, at: [38.98750, 14.21450], state: engaged, facing: 90, frontage_m: 800, depth_m: 300, note: "They are on the rocky spur before the Italians see them."}
+      - {t: 1896-03-01T10:45, at: [38.99400, 14.21900], state: engaged, facing: 110, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T11:30, at: [39.00400, 14.22350], state: engaged, facing: 110, frontage_m: 800, depth_m: 300, note: "They come up the valley towards the pass, behind the Italian line."}
+      - {t: 1896-03-01T12:30, at: [39.01800, 14.22450], state: engaged, facing: 100, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T14:30, at: [39.05000, 14.22000], state: formed, facing: 90, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T16:59, at: [39.05000, 14.22000], state: formed, facing: 90, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T17:00, at: [39.05000, 14.22000], state: moving, facing: 260, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-01T21:00, at: [38.88000, 14.19800], state: formed, facing: 90, frontage_m: 800, depth_m: 300}
+      - {t: 1896-03-02T08:00, at: [38.88000, 14.19800], state: formed, facing: 90, frontage_m: 800, depth_m: 300}
+  - id: wale
+    side: ethiopia
+    name: "Men of Ras Wale and Wagshum Guangul"
+    short: "Wale, Guangul"
+    type: infantry
+    strength: 8000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.88500, 14.17200], state: formed, facing: 90, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T06:15, at: [38.88500, 14.17200], state: moving, facing: 90, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T08:50, at: [38.96000, 14.18300], state: engaged, facing: 40, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T09:20, at: [38.96400, 14.20000], state: moving, facing: 70, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T10:10, at: [38.99900, 14.20900], state: engaged, facing: 35, frontage_m: 800, depth_m: 250, note: "They climb the steep slope below Raio, where thick bushes hide them."}
+      - {t: 1896-03-01T11:30, at: [39.00400, 14.21200], state: engaged, facing: 35, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T12:15, at: [39.00600, 14.21500], state: moving, facing: 70, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T13:15, at: [39.02300, 14.21900], state: formed, facing: 80, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T16:59, at: [39.02300, 14.21900], state: formed, facing: 80, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T17:00, at: [39.02300, 14.21900], state: moving, facing: 260, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-01T21:00, at: [38.88500, 14.17200], state: formed, facing: 90, frontage_m: 800, depth_m: 250}
+      - {t: 1896-03-02T08:00, at: [38.88500, 14.17200], state: formed, facing: 90, frontage_m: 800, depth_m: 250}
+  - id: gojjam
+    side: ethiopia
+    name: "Men of Gojjam"
+    short: "Gojjam"
+    type: infantry
+    strength: 5000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.89500, 14.15000], state: formed, facing: 60, frontage_m: 900, depth_m: 300, note: "King Tekle Haymanot's camp lies south of the town."}
+      - {t: 1896-03-01T06:14, at: [38.89500, 14.15000], state: formed, facing: 60, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T06:15, at: [38.89500, 14.15000], state: moving, facing: 70, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T08:45, at: [38.95600, 14.17600], state: engaged, facing: 45, frontage_m: 900, depth_m: 300, note: "They come round the shoulder of Abba Garima against the Italian left."}
+      - {t: 1896-03-01T10:00, at: [38.96600, 14.18400], state: engaged, facing: 20, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T11:00, at: [38.97000, 14.18900], state: engaged, facing: 20, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T11:59, at: [38.97000, 14.18900], state: engaged, facing: 20, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T12:00, at: [38.97000, 14.18900], state: formed, facing: 60, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T17:59, at: [38.97000, 14.18900], state: formed, facing: 60, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T18:00, at: [38.97000, 14.18900], state: moving, facing: 250, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-01T20:30, at: [38.89500, 14.15000], state: formed, facing: 60, frontage_m: 900, depth_m: 300}
+      - {t: 1896-03-02T08:00, at: [38.89500, 14.15000], state: formed, facing: 60, frontage_m: 900, depth_m: 300}
+  - id: makonnen-men
+    side: ethiopia
+    name: "Men of Harar under Ras Makonnen"
+    short: "Makonnen"
+    type: infantry
+    strength: 15000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.90000, 14.16900], state: formed, facing: 70, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T06:15, at: [38.90000, 14.16900], state: moving, facing: 70, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T08:30, at: [38.95600, 14.20200], state: moving, facing: 85, frontage_m: 1100, depth_m: 300, note: "They come over the heights north of the pass."}
+      - {t: 1896-03-01T09:00, at: [38.96200, 14.20400], state: engaged, facing: 130, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T10:00, at: [38.97000, 14.20400], state: engaged, facing: 170, frontage_m: 1100, depth_m: 300, note: "They stand between Albertone and the rest of the Italian army."}
+      - {t: 1896-03-01T11:00, at: [38.97500, 14.20600], state: moving, facing: 60, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T11:45, at: [38.98000, 14.21600], state: moving, facing: 330, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T12:30, at: [38.97300, 14.21800], state: engaged, facing: 330, frontage_m: 1100, depth_m: 300, note: "They attack Dabormida from the hills on his left."}
+      - {t: 1896-03-01T16:20, at: [38.97300, 14.22000], state: engaged, facing: 340, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T17:30, at: [38.99000, 14.22900], state: engaged, facing: 50, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T19:00, at: [38.99500, 14.23000], state: moving, facing: 240, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-01T22:00, at: [38.90000, 14.16900], state: formed, facing: 70, frontage_m: 1100, depth_m: 300}
+      - {t: 1896-03-02T08:00, at: [38.90000, 14.16900], state: formed, facing: 70, frontage_m: 1100, depth_m: 300}
+  - id: mikael-men
+    side: ethiopia
+    name: "Men of Wollo under Ras Mikael"
+    short: "Mikael"
+    type: infantry
+    strength: 6000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.90000, 14.18100], state: formed, facing: 90, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T06:14, at: [38.90000, 14.18100], state: formed, facing: 90, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T06:15, at: [38.90000, 14.18100], state: moving, facing: 80, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T08:40, at: [38.95600, 14.19600], state: engaged, facing: 110, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T10:00, at: [38.96000, 14.19800], state: engaged, facing: 120, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T11:00, at: [38.96300, 14.19800], state: moving, facing: 350, frontage_m: 900, depth_m: 250, note: "They go north to help Alula."}
+      - {t: 1896-03-01T12:30, at: [38.95800, 14.21700], state: engaged, facing: 50, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T16:20, at: [38.96200, 14.22000], state: engaged, facing: 55, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T17:30, at: [38.98800, 14.23100], state: engaged, facing: 60, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T19:00, at: [38.99500, 14.23300], state: moving, facing: 240, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T22:00, at: [38.90000, 14.18100], state: formed, facing: 90, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-02T08:00, at: [38.90000, 14.18100], state: formed, facing: 90, frontage_m: 900, depth_m: 250}
+  - id: mangasha-men
+    side: ethiopia
+    name: "Men of Tigray under Ras Mangasha"
+    short: "Mangasha"
+    type: infantry
+    strength: 9000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.89700, 14.19600], state: formed, facing: 90, frontage_m: 900, depth_m: 250, note: "This is their own land. Their scouts and spies serve the whole army."}
+      - {t: 1896-03-01T06:14, at: [38.89700, 14.19600], state: formed, facing: 90, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T06:15, at: [38.89700, 14.19600], state: moving, facing: 95, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T08:40, at: [38.96000, 14.20700], state: engaged, facing: 150, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T10:00, at: [38.96600, 14.20700], state: engaged, facing: 170, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T11:00, at: [38.97600, 14.20700], state: moving, facing: 60, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T11:40, at: [38.99000, 14.21400], state: engaged, facing: 70, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T12:20, at: [38.99500, 14.21700], state: moving, facing: 300, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T13:30, at: [38.97800, 14.22150], state: engaged, facing: 300, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T16:20, at: [38.97600, 14.22200], state: engaged, facing: 340, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T17:30, at: [38.99600, 14.23100], state: engaged, facing: 50, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T19:00, at: [39.00100, 14.23200], state: moving, facing: 240, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T22:30, at: [38.89700, 14.19600], state: formed, facing: 90, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-02T08:00, at: [38.89700, 14.19600], state: formed, facing: 90, frontage_m: 900, depth_m: 250}
+  - id: alula-men
+    side: ethiopia
+    name: "Ras Alula's men"
+    short: "Alula"
+    type: infantry
+    strength: 3000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.89000, 14.21500], state: formed, facing: 80, frontage_m: 700, depth_m: 200, note: "They camp on the far left, near Adi Abun."}
+      - {t: 1896-03-01T06:59, at: [38.89000, 14.21500], state: formed, facing: 80, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T07:00, at: [38.89000, 14.21500], state: moving, facing: 85, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T08:50, at: [38.95000, 14.22000], state: formed, facing: 70, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T09:00, at: [38.96400, 14.22100], state: engaged, facing: 60, frontage_m: 700, depth_m: 200, note: "They break the native militia."}
+      - {t: 1896-03-01T10:30, at: [38.95700, 14.22100], state: engaged, facing: 65, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T15:30, at: [38.95800, 14.22150], state: engaged, facing: 65, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T16:30, at: [38.96400, 14.22450], state: engaged, facing: 65, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T17:30, at: [38.98600, 14.23300], state: engaged, facing: 65, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T19:00, at: [38.99500, 14.23600], state: moving, facing: 250, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-01T22:30, at: [38.89000, 14.21500], state: formed, facing: 80, frontage_m: 700, depth_m: 200}
+      - {t: 1896-03-02T08:00, at: [38.89000, 14.21500], state: formed, facing: 80, frontage_m: 700, depth_m: 200}
+  - id: taytu-men
+    side: ethiopia
+    name: "Empress Taytu's own soldiers"
+    short: "Taytu's men"
+    type: infantry
+    strength: 3000
+    track:
+      - {t: 1896-03-01T03:30, at: [38.87600, 14.18900], state: formed, facing: 90, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T06:29, at: [38.87600, 14.18900], state: formed, facing: 90, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T06:30, at: [38.87600, 14.18900], state: moving, facing: 100, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T08:30, at: [38.94200, 14.17400], state: formed, facing: 60, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T09:19, at: [38.94200, 14.17400], state: formed, facing: 60, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T09:20, at: [38.94200, 14.17400], state: moving, facing: 55, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T09:45, at: [38.95600, 14.18300], state: engaged, facing: 50, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T11:00, at: [38.96200, 14.18800], state: engaged, facing: 50, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T12:00, at: [38.96200, 14.18900], state: formed, facing: 50, frontage_m: 500, depth_m: 200, note: "They bring in wounded men and prisoners."}
+      - {t: 1896-03-01T16:59, at: [38.96200, 14.18900], state: formed, facing: 50, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T17:00, at: [38.96200, 14.18900], state: moving, facing: 250, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-01T19:30, at: [38.87600, 14.18900], state: formed, facing: 90, frontage_m: 500, depth_m: 200}
+      - {t: 1896-03-02T08:00, at: [38.87600, 14.18900], state: formed, facing: 90, frontage_m: 500, depth_m: 200}
+  - id: hotchkiss
+    side: ethiopia
+    name: "Ethiopian quick-firing guns"
+    short: "Quick-firing guns"
+    type: artillery
+    track:
+      - {t: 1896-03-01T07:00, at: [38.91000, 14.17600], state: moving, facing: 90, frontage_m: 250, depth_m: 60}
+      - {t: 1896-03-01T08:50, at: [38.95100, 14.18300], state: formed, facing: 65, frontage_m: 250, depth_m: 60}
+      - {t: 1896-03-01T09:00, at: [38.95100, 14.18300], state: engaged, facing: 65, frontage_m: 250, depth_m: 60, note: "They fire down on the Italian batteries from the slopes by the pass."}
+      - {t: 1896-03-01T11:15, at: [38.95100, 14.18300], state: formed, facing: 65, frontage_m: 250, depth_m: 60}
+      - {t: 1896-03-01T16:59, at: [38.95100, 14.18300], state: formed, facing: 65, frontage_m: 250, depth_m: 60}
+      - {t: 1896-03-01T17:00, at: [38.95100, 14.18300], state: moving, facing: 250, frontage_m: 250, depth_m: 60}
+      - {t: 1896-03-01T19:30, at: [38.87200, 14.18300], state: formed, facing: 90, frontage_m: 250, depth_m: 60}
+      - {t: 1896-03-02T08:00, at: [38.87200, 14.18300], state: formed, facing: 90, frontage_m: 250, depth_m: 60}
+  - id: oromo
+    side: ethiopia
+    name: "Oromo horsemen"
+    short: "Oromo horse"
+    type: cavalry
+    track:
+      - {t: 1896-03-01T09:30, at: [38.89000, 14.20600], state: moving, facing: 90, frontage_m: 900, depth_m: 250, note: "Their camp is in the water meadows some 13 kilometres away, where there is grass for the horses."}
+      - {t: 1896-03-01T10:30, at: [38.95200, 14.21500], state: formed, facing: 65, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T10:45, at: [38.96000, 14.21900], state: engaged, facing: 60, frontage_m: 900, depth_m: 250, note: "They charge Dabormida's squares and lose many men."}
+      - {t: 1896-03-01T11:45, at: [38.95600, 14.21400], state: moving, facing: 100, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T12:35, at: [39.01000, 14.21500], state: engaged, facing: 80, frontage_m: 900, depth_m: 250, note: "They ride among the men who flee."}
+      - {t: 1896-03-01T14:30, at: [39.07000, 14.22000], state: engaged, facing: 90, frontage_m: 900, depth_m: 250}
+      - {t: 1896-03-01T16:00, at: [39.08800, 14.22300], state: gone, frontage_m: 900, depth_m: 250}
+  - id: women
+    side: ethiopia
+    name: "Women with water for the wounded"
+    short: "Women with water"
+    type: crowd
+    track:
+      - {t: 1896-03-01T07:00, at: [38.88500, 14.18000], state: moving, facing: 100, frontage_m: 500, depth_m: 300, note: "Women of the camp, some of them servants of the empress."}
+      - {t: 1896-03-01T10:00, at: [38.94200, 14.17700], state: formed, facing: 60, frontage_m: 500, depth_m: 300}
+      - {t: 1896-03-01T11:50, at: [38.94200, 14.17700], state: moving, facing: 60, frontage_m: 500, depth_m: 300}
+      - {t: 1896-03-01T12:45, at: [38.96000, 14.19100], state: formed, facing: 60, frontage_m: 500, depth_m: 300, note: "They give water to the wounded of both sides."}
+      - {t: 1896-03-01T16:59, at: [38.96000, 14.19100], state: formed, facing: 60, frontage_m: 500, depth_m: 300}
+      - {t: 1896-03-01T17:00, at: [38.96000, 14.19100], state: moving, facing: 250, frontage_m: 500, depth_m: 300}
+      - {t: 1896-03-01T20:00, at: [38.87500, 14.17700], state: formed, facing: 90, frontage_m: 500, depth_m: 300}
+      - {t: 1896-03-02T08:00, at: [38.87500, 14.17700], state: formed, facing: 90, frontage_m: 500, depth_m: 300}
+  - id: italian-prisoners
+    side: italy
+    name: "Italian prisoners"
+    short: "Prisoners"
+    type: crowd
+    strength: 1865
+    track:
+      - {t: 1896-03-01T11:45, at: [38.96500, 14.19450], state: formed, facing: 250, frontage_m: 250, depth_m: 150, note: "General Albertone is among them."}
+      - {t: 1896-03-01T15:00, at: [38.96500, 14.19450], state: moving, facing: 250, frontage_m: 250, depth_m: 150}
+      - {t: 1896-03-01T19:00, at: [38.88450, 14.18680], state: formed, facing: 90, frontage_m: 250, depth_m: 150}
+      - {t: 1896-03-02T08:00, at: [38.88450, 14.18680], state: formed, facing: 90, frontage_m: 250, depth_m: 150, note: "The leaders share them out and must answer for them to the emperor."}
+  - id: askari-prisoners
+    side: askari
+    name: "Eritrean and Muslim prisoners"
+    short: "Askari prisoners"
+    type: crowd
+    strength: 2000
+    track:
+      - {t: 1896-03-01T11:45, at: [38.96800, 14.19650], state: formed, facing: 250, frontage_m: 250, depth_m: 150}
+      - {t: 1896-03-01T15:00, at: [38.96800, 14.19650], state: moving, facing: 250, frontage_m: 250, depth_m: 150}
+      - {t: 1896-03-01T19:30, at: [38.88500, 14.17850], state: formed, facing: 90, frontage_m: 250, depth_m: 150}
+      - {t: 1896-03-02T08:00, at: [38.88500, 14.17850], state: formed, facing: 90, frontage_m: 250, depth_m: 150, note: "They wait to hear what will be done with them."}
+people:
+  - id: menelik
+    name: "Menelik II"
+    role: "Emperor of Ethiopia"
+    side: ethiopia
+    commander: menelik-ii
+    mounted: true
+    later: "In October 1896 Italy signed the treaty that he wanted: Ethiopia was independent. He died in 1913."
+    track:
+      - {t: 1896-03-01T03:30, at: [38.87600, 14.18600], note: "He is awake before dawn, to hear mass."}
+      - {t: 1896-03-01T06:15, at: [38.87600, 14.18600]}
+      - {t: 1896-03-01T08:00, at: [38.93500, 14.17400]}
+      - {t: 1896-03-01T11:00, at: [38.94000, 14.17700]}
+      - {t: 1896-03-01T12:30, at: [38.96300, 14.19200]}
+      - {t: 1896-03-01T17:00, at: [38.96300, 14.19200]}
+      - {t: 1896-03-01T19:30, at: [38.87600, 14.18600]}
+      - {t: 1896-03-02T08:00, at: [38.87600, 14.18600]}
+    events:
+      - {t: 1896-03-01T09:10, kind: action, text: "He is shaken by the losses, and some say he thinks of going back. Then he sends in his reserve."}
+  - id: taytu
+    name: "Taytu Betul"
+    role: "Empress"
+    side: ethiopia
+    later: "She had never trusted the treaty with Italy. In Italy her name became a byword for a proud woman: \"Who does she think she is? Queen Taitu?\" She died in 1918."
+    track:
+      - {t: 1896-03-01T03:30, at: [38.87650, 14.18700]}
+      - {t: 1896-03-01T06:30, at: [38.87650, 14.18700]}
+      - {t: 1896-03-01T08:30, at: [38.94100, 14.17350], note: "She has come up with the priests of Aksum, their ark of Saint Mary and Abune Matewos."}
+      - {t: 1896-03-01T09:20, at: [38.94100, 14.17350]}
+      - {t: 1896-03-01T09:45, at: [38.95400, 14.18150]}
+      - {t: 1896-03-01T11:50, at: [38.95400, 14.18150]}
+      - {t: 1896-03-01T12:45, at: [38.96000, 14.19000]}
+      - {t: 1896-03-01T17:00, at: [38.96000, 14.19000]}
+      - {t: 1896-03-01T19:30, at: [38.87650, 14.18700]}
+      - {t: 1896-03-02T08:00, at: [38.87650, 14.18700]}
+    events:
+      - {t: 1896-03-01T09:10, kind: action, text: "She sees the rear waver. She calls to the soldiers to go on, and goes forward with her own troops."}
+      - {t: 1896-03-01T15:00, kind: action, text: "Men come back with wounded and prisoners. She and her sister Azaletch send them out again."}
+  - id: makonnen
+    name: "Ras Makonnen"
+    role: "Governor of Harar, cousin of Menelik"
+    side: ethiopia
+    mounted: true
+    later: "He helped to draw up treaties with Britain. His son became the emperor Haile Selassie. Makonnen died in 1906."
+    track:
+      - {t: 1896-03-01T03:30, with: makonnen-men}
+      - {t: 1896-03-02T08:00, with: makonnen-men}
+    events:
+      - {t: 1896-03-01T12:40, kind: wounded, text: "He is wounded twice today. The hours are not known."}
+  - id: mangasha
+    name: "Ras Mangasha Yohannes"
+    role: "Lord of Tigray, son of the emperor before Menelik"
+    side: ethiopia
+    mounted: true
+    later: "He had made peace with Menelik only in 1894. He rebelled in 1899 and died as Menelik's prisoner in 1906."
+    track:
+      - {t: 1896-03-01T03:30, with: mangasha-men}
+      - {t: 1896-03-02T08:00, with: mangasha-men}
+    events:
+      - {t: 1896-03-01T06:00, kind: command, text: "He has the watch and calls the first defenders together."}
+  - id: alula
+    name: "Ras Alula Engida"
+    role: "General of Tigray, who beat the Italians at Dogali in 1887"
+    side: ethiopia
+    mounted: true
+    later: "He wanted to go on and drive the Italians out of Eritrea. He died in February 1897."
+    track:
+      - {t: 1896-03-01T03:30, with: alula-men}
+      - {t: 1896-03-02T08:00, with: alula-men}
+    events:
+      - {t: 1896-03-01T05:30, kind: action, text: "He hears that the Italians are coming and sends word to the camps."}
+      - {t: 1896-03-01T10:00, kind: action, text: "He asks Menelik for the horsemen, to cut off the way back to Eritrea. He does not get them."}
+  - id: mikael
+    name: "Ras Mikael"
+    role: "Lord of Wollo"
+    side: ethiopia
+    mounted: true
+    track:
+      - {t: 1896-03-01T03:30, with: mikael-men}
+      - {t: 1896-03-02T08:00, with: mikael-men}
+  - id: tekle
+    name: "Tekle Haymanot"
+    role: "King of Gojjam"
+    side: ethiopia
+    mounted: true
+    track:
+      - {t: 1896-03-01T03:30, with: gojjam}
+      - {t: 1896-03-02T08:00, with: gojjam}
+  - id: gebeyehu
+    name: "Fitawrari Gebeyehu"
+    role: "Commander of the vanguard"
+    side: ethiopia
+    mounted: true
+    track:
+      - {t: 1896-03-01T03:30, with: guard}
+      - {t: 1896-03-01T08:45, with: guard}
+      - {t: 1896-03-01T09:00, at: [38.95600, 14.18850]}
+    events:
+      - {t: 1896-03-01T09:00, kind: killed, text: "He charges in front of his men and is shot at the foot of the pass."}
+  - id: awalom
+    name: "Awalom"
+    role: "Interpreter for the Italians, from Enticho"
+    side: ethiopia
+    track:
+      - {t: 1896-03-01T04:30, at: [38.89600, 14.21200]}
+      - {t: 1896-03-01T05:30, at: [38.89600, 14.21200]}
+      - {t: 1896-03-01T06:15, at: [38.89600, 14.21200]}
+    events:
+      - {t: 1896-03-01T05:30, kind: action, text: "He tells the lords of Tigray that Baratieri's army is on the march."}
+      - {t: 1896-03-01T06:15, kind: leaves}
+  - id: baratieri
+    name: "Oreste Baratieri"
+    role: "General, governor of Eritrea"
+    side: italy
+    mounted: true
+    later: "He was tried in Asmara. The court set him free, but called him unfit for his command. He died in 1901."
+    track:
+      - {t: 1896-03-01T03:30, at: [39.08800, 14.22300]}
+      - {t: 1896-03-01T06:30, at: [39.02950, 14.22300]}
+      - {t: 1896-03-01T08:45, at: [39.02950, 14.22300]}
+      - {t: 1896-03-01T09:00, at: [39.01200, 14.22150]}
+      - {t: 1896-03-01T11:30, at: [39.01200, 14.22150]}
+      - {t: 1896-03-01T11:50, at: [39.03100, 14.22250]}
+      - {t: 1896-03-01T12:30, at: [39.03100, 14.22250]}
+      - {t: 1896-03-01T13:45, at: [39.08800, 14.22400]}
+    events:
+      - {t: 1896-03-01T08:20, kind: action, text: "He orders Dabormida to help Albertone."}
+      - {t: 1896-03-01T13:45, kind: leaves}
+  - id: albertone
+    name: "Matteo Albertone"
+    role: "General, left column"
+    side: italy
+    mounted: true
+    later: "In captivity he had a tent, a horse and servants. He went home after the peace."
+    track:
+      - {t: 1896-03-01T03:30, with: albertone-line}
+      - {t: 1896-03-01T10:55, with: albertone-line}
+      - {t: 1896-03-01T11:00, at: [38.96550, 14.19500]}
+      - {t: 1896-03-01T11:45, with: italian-prisoners}
+      - {t: 1896-03-02T08:00, with: italian-prisoners}
+    events:
+      - {t: 1896-03-01T08:15, kind: action, text: "He writes to Baratieri: \"Reinforcements would be welcome.\""}
+      - {t: 1896-03-01T11:00, kind: captured, text: "His mule is shot under him."}
+  - id: dabormida-general
+    name: "Vittorio Dabormida"
+    role: "General, right column"
+    side: italy
+    mounted: true
+    track:
+      - {t: 1896-03-01T03:30, with: dabormida}
+      - {t: 1896-03-01T16:20, with: dabormida}
+      - {t: 1896-03-01T16:30, at: [38.97100, 14.22620]}
+    events:
+      - {t: 1896-03-01T16:30, kind: killed, text: "He falls soon after the retreat begins."}
+  - id: arimondi-general
+    name: "Giuseppe Arimondi"
+    role: "General, centre column"
+    side: italy
+    mounted: true
+    track:
+      - {t: 1896-03-01T03:30, with: arimondi}
+      - {t: 1896-03-01T12:15, with: arimondi}
+      - {t: 1896-03-01T12:20, at: [39.01000, 14.21900]}
+    events:
+      - {t: 1896-03-01T12:20, kind: killed, text: "He falls among his men on the ridge."}
+  - id: ellena-general
+    name: "Giuseppe Ellena"
+    role: "General, reserve"
+    side: italy
+    mounted: true
+    track:
+      - {t: 1896-03-01T03:30, with: ellena}
+      - {t: 1896-03-01T14:30, with: ellena}
+    events:
+      - {t: 1896-03-01T14:30, kind: leaves}
+  - id: galliano
+    name: "Giuseppe Galliano"
+    role: "Lieutenant colonel, 3rd Native Battalion"
+    side: italy
+    mounted: true
+    track:
+      - {t: 1896-03-01T07:00, with: galliano-battalion}
+      - {t: 1896-03-01T10:35, with: galliano-battalion}
+      - {t: 1896-03-01T10:50, at: [39.00650, 14.21350]}
+      - {t: 1896-03-01T11:30, at: [39.00400, 14.21250]}
+    events:
+      - {t: 1896-03-01T10:50, kind: captured, text: "He tries in vain to stop his men and is taken."}
+      - {t: 1896-03-01T11:30, kind: killed, text: "He is killed as a prisoner, as eyewitnesses told. At Mekelle he had been let go with his men."}
+  - id: turitto-major
+    name: "Domenico Turitto"
+    role: "Major, 1st Native Battalion"
+    side: italy
+    mounted: true
+    track:
+      - {t: 1896-03-01T03:30, with: turitto}
+      - {t: 1896-03-01T09:25, with: turitto}
+    events:
+      - {t: 1896-03-01T05:30, kind: action, text: "He goes on beyond the pass with his battalion, towards the Ethiopian camps."}
+moments:
+  - t: 1896-03-01T03:30
+    title: "One name, two passes"
+    view: {center: [39.01000, 14.20800], size_km: [17, 8]}
+    body:
+      - "It is half past three in the morning, the first of March 1896. By the light of the moon 14,500 men march through the mountains of Tigray. General Baratieri commands an Italian army, but more than four in ten of the men with rifles are Africans, most of them from Eritrea. Italy has held Eritrea for six years. Now it claims all Ethiopia as its protectorate, because of a treaty that says so in Italian and not in Amharic."
+      - "The army is to stand on three hills by daybreak. General Albertone, on the left, is to take the pass of Kidane Mehret, and the sketch map shows it here. He halts. But his guides know another Kidane Mehret, seven kilometres farther on. After an hour he marches on, alone."
+    facts:
+      - ["Italian army", "14,519 rifles, 56 guns"]
+      - ["Other count", "17,770 men"]
+    doubt: "Who made the mistake is argued to this day. Baratieri blamed Albertone for going too far. Others blame the sketch map, on which the name stood at the wrong hill."
+  - t: 1896-03-01T05:30
+    title: "The camps wake"
+    view: {center: [38.91200, 14.18300], size_km: [11, 8]}
+    body:
+      - "Some 100,000 Ethiopians camp around the town of Adwa. They have come from almost every part of the empire, many of them on foot for months. There is hardly any food left. A court chronicler who was there says that a great part of the men were away to look for some."
+      - "This is a feast day. Emperor Menelik is at prayer. Then word comes to the lords of Tigray, Ras Alula and Ras Mangasha: the Italians are coming. The man who brings it is Awalom of Enticho, who is paid by the Italians as an interpreter."
+    facts:
+      - ["Ethiopian army", "73,000 to 120,000"]
+      - ["Of these with rifles", "about 70,000"]
+    doubt: "Nobody counted this army, and every writer gives other numbers. The stories also differ on whether Awalom went to Alula or to Mangasha, and on the church where Menelik prayed."
+  - t: 1896-03-01T06:30
+    title: "The first battalion"
+    view: {center: [38.94500, 14.18200], size_km: [5, 3.6]}
+    body:
+      - "Major Turitto's battalion, 950 Eritreans, leads Albertone's column. It has gone through the real pass and beyond it, almost into the Ethiopian camps. Five or six thousand warriors run at it. For an hour it falls back, firing."
+      - "Behind the pass Albertone puts his other three battalions and his guns in line on the slopes of Semayata. He expects the rest of the army on his right. There is nobody. The next Italians are more than six kilometres away."
+    facts:
+      - ["Albertone's brigade", "4,076 rifles, 14 guns"]
+    doubt: "Other accounts have the first fight at six."
+  - t: 1896-03-01T08:30
+    title: "Four times through the pass"
+    view: {center: [38.96000, 14.19100], size_km: [4.6, 3.4]}
+    body:
+      - "At half past eight the first battalion breaks. Its men run through the line with the warriors at their heels. Then the 14 guns can fire. Four times the Ethiopians come down from the pass, and four times the shells drive them back. \"Reinforcements would be welcome,\" Albertone has written to Baratieri a quarter of an hour ago."
+      - "Around nine Fitawrari Gebeyehu, who leads the emperor's vanguard, charges in front of his men to pull them with him. \"Let those who return alive to Shewa tell how the hero of Amba Alagi fell,\" he is said to have called. He is killed at the foot of the pass."
+    facts:
+      - ["Ethiopians against Albertone", "about 30,000"]
+  - t: 1896-03-01T09:15
+    title: "Taytu and Menelik"
+    view: {center: [38.94800, 14.18000], size_km: [5, 3.6]}
+    body:
+      - "For a moment it looks as if the Italians could hold. Menelik is shaken and has not yet sent in his reserve. Several accounts say that he thought of retreat, and that Empress Taytu and Ras Mangasha would not hear of it."
+      - "Taytu has come up with her own soldiers and guns and with the priests of Aksum, who carry their ark. The chronicler writes that she prayed, saw the rear waver, and called to the men to go on. Then she went forward with her troops. Now the emperor's guard attacks in front, while others climb round both sides."
+    facts:
+      - ["Taytu's soldiers", "3,000 to 5,000"]
+    doubt: "The chronicler Gebre Selassie served the court. We know his text through a French article that quotes it. Wylde, a British reporter who came months later, places the emperor and empress at the church of Abba Garima, out of danger."
+  - t: 1896-03-01T09:45
+    title: "The wrong valley"
+    view: {center: [38.98500, 14.21700], size_km: [11, 6.5]}
+    body:
+      - "Baratieri stands on Mount Raio. At last he sees how far away Albertone is. He has sent General Dabormida to help him, with 3,800 men. But Dabormida takes the valley of Mariam Shewito, behind the mountain Belah. It leads him away from Albertone. \"Great camps in view,\" he reports."
+      - "Ras Alula's men meet his vanguard, a battalion of Eritrean militia, and break it in 20 minutes. Between Dabormida and the rest of the army there is now a gap of three kilometres. Ras Makonnen's men are moving into it."
+    facts:
+      - ["Dabormida's brigade", "3,800 rifles, 18 guns"]
+    doubt: "Why Dabormida turned into this valley nobody knows. He could not be asked. Later orders to him never arrived."
+  - t: 1896-03-01T10:20
+    title: "The spur"
+    view: {center: [39.00000, 14.21500], size_km: [4.6, 3.4]}
+    body:
+      - "Askari in flight come up to the ridge of Raio, and warriors come with them. General Arimondi's Italians cannot shoot without hitting their own men. On their right a large column of Menelik's men climbs a rocky spur before anybody has seen them. Some 40 Bersaglieri get up there after them, and are all killed."
+      - "On the left Baratieri puts his last Eritrean battalion, under Lieutenant Colonel Galliano. In January Galliano held the fort of Mekelle against the whole Ethiopian army, until Menelik let him go. Now his battalion breaks after 20 minutes. It has lost half of its officers."
+    facts:
+      - ["Arimondi's brigade", "2,493 rifles, 12 guns"]
+    doubt: "The askari were blamed afterwards for the defeat. The Italian battalions beside them broke within the next two hours."
+  - t: 1896-03-01T11:00
+    title: "Albertone's guns fall silent"
+    view: {center: [38.96500, 14.19300], size_km: [4.2, 3.1]}
+    body:
+      - "Albertone's Eritreans have fought for more than four hours. Warriors stand on both sides of them and shoot from the heights behind. The askari attack with the bayonet to win a little time. At eleven Albertone's mule is shot and he is taken."
+      - "The gunners stay. When the last shells are gone, they are killed beside their guns, with two captains, Bianchini and Masotto. By a quarter to twelve all 14 guns are in Ethiopian hands. The winners do not stop. Most of them turn north and east, against the other Italian brigades."
+    facts:
+      - ["Shells per gun", "90"]
+  - t: 1896-03-01T12:15
+    title: "The centre breaks"
+    view: {center: [39.01500, 14.21900], size_km: [6.5, 4.4]}
+    body:
+      - "A little after noon the line on the ridge gives way. Arimondi is killed. At half past twelve the last regiment of the reserve is thrown back at the pass of Rebbi Arienne. Baratieri tries to gather men around him and cannot."
+      - "All flee towards Eritrea, on roads and beside them, with Oromo horsemen among them. Officers turn round here and there with a few men and are overrun. One band holds out on top of Raio until night."
+    doubt: "Pellenc, who wrote in 1897, has Baratieri leave Raio at half past eleven to prepare the retreat. Wylde has him gone by eleven. In Italy many called it flight."
+  - t: 1896-03-01T12:45
+    title: "Water"
+    view: {center: [38.96100, 14.19050], size_km: [3.4, 2.5]}
+    body:
+      - "Where Albertone's guns stood, the ground is covered with dead and wounded. Taytu comes here with her women. The chronicler writes that her servants offered water to the wounded, Ethiopians and Italians alike."
+      - "Thousands of women have marched with this army. They grind the grain, cook, carry and nurse. When men come back at three with prisoners and wounded friends, the empress and her sister Azaletch send them out to fight again. \"We could not describe all their deeds,\" says the chronicle, \"for what they did that day went beyond what was expected of them.\""
+    doubt: "How many women carried water was not written down in anything that we read."
+  - t: 1896-03-01T16:00
+    title: "Dabormida is alone"
+    view: {center: [38.97200, 14.22400], size_km: [5.5, 4]}
+    body:
+      - "In the valley of Mariam Shewito Dabormida has fought since the morning. At noon he still thought that he was winning. He does not know that the rest of the army has gone. One warrior band after another arrives here from the other fields: Mikael's, Makonnen's, Mangasha's."
+      - "At four he leads a last charge, the sixth or so of the day, over marshy ground. It opens the way back, and the brigade begins to retreat. Soon after that he is killed. Until dark the rest fight their way up the valley, and peasants shoot at them from the hills."
+    doubt: "His death is told in different ways. Wylde met a man who said that he had shot him from behind a tree. Others say that he died of his wounds, after a woman of the place had given him water."
+  - t: 1896-03-01T20:00
+    title: "Evening"
+    view: {center: [38.92000, 14.18500], size_km: [12, 8]}
+    body:
+      - "Menelik and Taytu ride back to the camp. The last bands come in around eleven at night. About 6,000 men of the Italian army are dead or dying, some 4,300 Italians and 2,000 askari. All 56 guns are lost, and 11,000 rifles."
+      - "The Ethiopians have won, and have paid for it with at least 3,900 dead. Wylde saw their wounded months later in every village around, with arms and legs shattered. The families who live here have lost their stores to one army and then to the other."
+    facts:
+      - ["Italian army, dead (Berkeley)", "6,133"]
+      - ["Prisoners", "1,865 Italians, up to 2,000 askari"]
+      - ["Ethiopian dead", "3,886 (Caulk) to 7,000 (Berkeley)"]
+      - ["Ethiopian wounded", "6,000 to 10,000"]
+    doubt: "The Italian army could count from its lists. Berkeley's total includes 954 missing. Pellenc has 4,568 Italians dead. The Ethiopian figures are estimates. Wylde has 5,000 to 6,000 killed."
+  - t: 1896-03-02T08:00
+    title: "The prisoners"
+    view: {center: [38.88400, 14.18200], size_km: [5, 3.6]}
+    body:
+      - "The leaders share out the Italian prisoners. Most are treated well on the long march south, and peasants give them milk and eggs. For the askari it is different. To many Ethiopians they are traitors. A council of the great lords judges them like thieves and traitors: each is to lose his right hand and his left foot. Wylde heard that Menelik agreed only under great pressure."
+      - "About 800 men are maimed on the slope below Fremona. Many crawl to the streams to drink, and die there. For most, Wylde writes, it was the first offence, and many were Muslims who had never been the emperor's subjects. When Menelik's cousin Besheer dies of his wounds, his soldiers kill some 300 prisoners, 40 of them Italians."
+    facts:
+      - ["Maimed at one place", "about 800"]
+      - ["Maimed, officials in Asmara", "at least 1,500"]
+    doubt: "This was in the days after the battle. The exact day is not known. Italian papers also told of prisoners who had been castrated. How far that is true is doubted."
+  - t: 1896-03-02T09:00
+    title: "What Adwa meant"
+    view: {center: [38.95000, 14.19000], size_km: [22, 14]}
+    body:
+      - "Baratieri reaches a telegraph and reports the defeat. In Italy crowds fill the streets, and within ten days the government of Francesco Crispi has fallen. In October Italy signs a peace: the old treaty is void, and Ethiopia is independent. Eritrea stays Italian. Ras Alula had wanted to go on and take it back. Menelik did not follow, for want of food, or of trust in his luck."
+      - "For Africans under European rule, and for Black thinkers in America, Adwa became a sign that Europe could be beaten. In 1935 Mussolini attacked Ethiopia again and called it revenge. The Ethiopians still celebrate the day every year. In the oldest paintings of the battle the Italians are shown from the side, as enemies are. The Eritreans are shown full face, like the Ethiopians."
+    doubt: "Why Menelik did not follow is disputed. Pellenc has Baratieri reach the telegraph a day later, on 3 March."
+notes:
+  - "The hours of the Italian brigades come from Captain Pellenc, a French officer who wrote a year after the battle. The Ethiopian lords had no clocks in their reports. Where their men stood at which hour is an estimate, made from Pellenc, from Wylde's list of the camps and from Wikipedia."
+  - "The places come from a plan drawn after Pellenc's book and laid on today's relief. The atlas's map of the war sets its mark for Adwa some 15 kilometres too far south."
+  - "Askari is the word for African soldiers in European service. Most of those at Adwa were from Eritrea, which was part of the same lands until the Italians came. Their own words about the battle were not found in what we read."
+  - "Chris Prouty's life of Taytu and the full chronicle of Gebre Selassie could not be read. What they say comes from the French and English Wikipedia articles."
+  - "Names are written in many ways: Taytu or Taitu, Mangasha or Mengesha, Makonnen or Mekonnen."
+sources:
+  - {title: "A. Pellenc, Les Italiens en Afrique, 1880-1896 (1897)", url: "https://archive.org/details/lesitaliensenaf00pellgoog"}
+  - {title: "Augustus B. Wylde, Modern Abyssinia (1901)", url: "https://archive.org/details/modernabyssinia00wyld"}
+  - {title: "Bataille d'Adoua, with the chronicle of Gebre Selassie (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Bataille_d%27Adoua"}
+  - {title: "Battle of Adwa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Adwa"}
+  - {title: "Battaglia di Adua (Italian Wikipedia)", url: "https://it.wikipedia.org/wiki/Battaglia_di_Adua"}
+  - {title: "Taytu Betul (Wikipedia)", url: "https://en.wikipedia.org/wiki/Taytu_Betul"}
+  - {title: "Ras Alula (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ras_Alula"}
+  - {title: "Makonnen Wolde Mikael (Wikipedia)", url: "https://en.wikipedia.org/wiki/Makonnen_Wolde_Mikael"}
+  - {title: "Mengesha Yohannes (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mengesha_Yohannes"}
+  - {title: "Main movements during the battle of Adwa, plan by Zheim (Wikimedia Commons)", url: "https://commons.wikimedia.org/wiki/File:Adua_movements.jpg"}

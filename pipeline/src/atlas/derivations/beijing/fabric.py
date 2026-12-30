@@ -121,7 +121,9 @@ def _village(at: shapely.Point, reach: float, way: shapely.LineString, stream: b
         a, b = np.array(street.coords[0]), np.array(street.coords[-1])
         (ux, uy), (vx, vy) = b - a, np.array([at.x, at.y]) - a
         side = 1.0 if ux * vy - uy * vx > 0 else -1.0
-        street = street.offset_curve(side * (width / 2 + 15))
+        beside = street.offset_curve(side * (width / 2 + 15))
+        # A short bend of a stream has no line beside it.
+        street = street if beside.is_empty else beside
     middle = street.interpolate(street.project(at))
     return shapely.union_all([street.buffer(width / 2), shapely.Polygon(blob + (middle.x, middle.y))]).buffer(20).buffer(-20)
 

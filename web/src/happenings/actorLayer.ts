@@ -5,7 +5,7 @@ import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { t } from '../i18n';
 import { INKS } from '../wars/looks';
-import { drawFire, drawFloats } from './fireAndFloats';
+import { drawFire, drawFlood, drawFloats } from './fireAndFloats';
 import { goesFar, guesses, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 import { drawWave } from './wave';
@@ -34,7 +34,7 @@ interface PlacedPerson {
 }
 
 /** The least size of a block in pixels, across and along. */
-const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], fire: [12, 12], floats: [20, 4], wave: [24, 6] } as const;
+const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], fire: [12, 12], floats: [20, 4], wave: [24, 6], flood: [12, 12] } as const;
 const FIGURES = { most: 70, metres: 1.75, least: 9 };
 /** A person's own figure is a little larger, to stand out in a crowd. */
 const PERSON = 1.4;
@@ -314,6 +314,7 @@ export class ActorLayer {
     const { context } = this;
     const [paper, dark] = this.dark ? ['#0f151c', '#e6eaee'] : ['#fdfdfb', '#1c232b'];
     if (unit.looks === 'fire') drawFire(context, block, state !== 'destroyed', perPixel);
+    if (unit.looks === 'flood') drawFlood(context, block, state !== 'routed');
     if (unit.looks === 'floats') drawFloats(context, block, state !== 'destroyed', perPixel, ink, paper);
     if (unit.looks === 'wave') drawWave(context, block, state === 'formed' || state === 'moving' ? 1 : 0.45);
     if (lies(unit)) {
