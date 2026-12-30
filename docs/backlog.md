@@ -36,6 +36,15 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Sea ice by season and year.** The map draws the ice that lasts through a summer of our time in every month and year, so Shackleton's and Franklin's ships lie in open water in winter. *Suggested place.*
 - [ ] **Links from one story to the next,** as from Franklin to those who looked for the ships, or from the Tea Party to the war that followed. *Suggested place.*
 - [ ] **Commanders that the battles name and World at War lacks:** Romanos IV and Muhammad al-Nasir. *Suggested place.*
+- [ ] **Sugar cane as a cover for battle grounds.** The plain of Le Cap in 1791 is drawn as gardens. *Suggested place.*
+- [ ] **Blackened ground after a fire.** The hills around Olympia lose their trees in 2007, but the ground stays green. *Suggested place.*
+- [ ] **Olympia's village in the wars of the 20th century.** No source was found yet. *Suggested place.*
+- [ ] **The border of Sind around 1000 crosses the flooded Rann of Kutch** in straight lines, now that `content/shores/indus-delta.yaml` shows the water there. *Suggested place.*
+- [ ] **The Thermaic Gulf through time** in `content/shores/`. Beyond Thessaloniki's square the map draws today's delta as land in antiquity. *Suggested place.*
+- [ ] **Check Torres's way through the strait against Hilder's book of 1980.** *Suggested place.*
+- [ ] **A war for the southern Plains, 1867 to 1869** (Hancock's War, the Washita). *Suggested place.*
+- [ ] **Move the grounds of Mohács and the Granicus** if the new digs and Körpe's survey settle where they were fought. *Suggested place.*
+- [ ] **Draw floods and fires whose middle lies behind the camera.** They vanish when a reader moves close to the ground inside one. *Suggested place.*
 - [ ] **States before 800 have no French or Swedish names** on World at War's own site. *Suggested place.*
 - [ ] **The Mughal road from Lahore to Thatta** runs in a straight line over the hills south of Sehwan, and Keenjhar Lake is not drawn (`content/shores/indus-delta.yaml`). *Suggested place.*
 - [ ] **More commanders of the Andes:** Huayna Capac, Manco Inca and Diego de Almagro. *Suggested place.*

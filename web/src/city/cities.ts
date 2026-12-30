@@ -545,6 +545,12 @@ export const CITIES = [
     id: 'corinth', lat: 37.913, lon: 22.898, reach: 13_000,
     home: { lat: 37.9035, lon: 22.8785, height: 2_300, tilt: 62, heading: 200 },
   },
+  // By the White Tower, so that the port, the old city up to the Heptapyrgion, Kalamaria, the plain in the west and the airport lie on its ground. It opens
+  // over the gulf, with the harbour on the left, the old city in front and the fortress above it.
+  {
+    id: 'thessaloniki', lat: 40.62, lon: 22.948, reach: 13_000,
+    home: { lat: 40.6355, lon: 22.9475, height: 2_300, tilt: 60, heading: 32 },
+  },
   // In the plain between Mycenae and Nafplio, so that both lie on its ground with Argos and Tiryns. It opens over the citadel of Mycenae.
   {
     id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
@@ -678,6 +684,11 @@ export const CITIES = [
     // From over the station, with the Porta Nigra to the right, the cathedral and the Roman hall ahead and the Mosel behind.
     id: 'trier', lat: 49.755, lon: 6.642, reach: 13_000,
     home: { lat: 49.7556, lon: 6.6425, height: 900, tilt: 62, heading: 255 },
+  },
+  {
+    // From over the Alpheios, across the temples to the hill of Kronos.
+    id: 'olympia', lat: 37.64, lon: 21.628, reach: 13_000,
+    home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
   },
 ] as const satisfies readonly CityPlace[];
 

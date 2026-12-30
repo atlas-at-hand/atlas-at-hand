@@ -2,8 +2,8 @@ id: sosso-and-the-fall-of-ghana
 name: Sosso and the fall of Ghana
 start: "1076"
 end: "1235"
-tier: C
-summary: "The end of the old kingdom of Ghana (Wagadu) and the rise of the Sosso kingdom, which ruled much of the western Sahel from about 1200 until its defeat by Sunjata Keita of Mali in about 1235. After the Almoravid wars of the 1050s–1070s (told in “The Almoravids and Ghana”), Ghana survived as a smaller kingdom; al-Idrisi, writing in 1154, still described it as rich, with a Muslim king. Soninke traditions tell of civil wars among the rulers of Wagadu and of rivalry between the provinces of Kaniaga and Diara. Out of this came the Sosso kingdom of Kaniaga, led by a Kante dynasty of smiths. Its best-known king, Sumaoro (Sumanguru) Kante, is said to have conquered the Soninke lands of Ghana, Diara, the gold country of Bure and the Mande chiefdoms to the south, which tradition says he “broke” nine times; a date of about 1203 is often given for his conquest of Ghana, but it is a modern reconstruction. Traditions remember him as a powerful sorcerer king, hostile to Islam and harsh to his subjects, and say that Muslim merchants left Ghana’s capital for Walata and Djenné; Kante smith lineages tell a kinder story. Ibn Khaldun, writing in the 1390s from informants, says only that the Susu overpowered the people of Ghana and were later subdued by Mari Jata (Sunjata) of Mali. The war that ended Sosso is told in “Battle of Kirina”."
+tier: B
+summary: "The end of the old kingdom of Ghana, which its own people called Wagadu, and the rise of Sosso. The Almoravid wars of the eleventh century weakened Ghana (see “The Almoravids and Ghana”). It lived on as a smaller kingdom, and al-Idrisi still called it rich in 1154. Then the Sosso, ruled by a family of smiths, took its lands, by a modern reckoning in about 1203. Ibn Khaldun says that they made its people slaves. Their king Sumaoro Kante went on to master the Mande chiefdoms in the south, until Sundiata Keita beat him in about 1235 (see “Battle of Kirina”)."
 countries: [ml, mr]
 sides:
   - id: gh
@@ -14,6 +14,8 @@ sides:
     name: Sosso kingdom (Kaniaga)
     polities: [sosso]
     ink: brown
+    moves: Sosso moves
+    success: Sosso success
   - id: man
     name: Mande chiefdoms (Manden)
     polities: [mali-empire]
@@ -28,7 +30,93 @@ sources:
     url: https://en.wikipedia.org/wiki/Soumaoro_Kant%C3%A9
   - title: Ghana Empire (Wikipedia)
     url: https://en.wikipedia.org/wiki/Ghana_Empire
+  - title: "Ibn Khaldun, Histoire des Berbères, French translation by M. de Slane, volume 2, the chapter on the kings of the Black peoples (Internet Archive)"
+    url: https://archive.org/details/bub_gb_TXVBAAAAIAAJ
   - title: "D. T. Niane, “Mali and the second Mandingo expansion”, in UNESCO General History of Africa, vol. IV (South African History Online)"
     url: https://www.sahistory.org.za/archive/general-history-africa-volume-iv-africa-twelfth-sixteenth-century
   - title: Ghana, ancient empire (Britannica)
     url: https://www.britannica.com/place/Ghana-historical-West-African-empire
+steps:
+  - title: Ghana after the Almoravids
+    date: 1076 – about 1200
+    when: "1154"
+    borders: "1154"
+    countries: [ml, mr]
+    body:
+      - "Ghana lived from the trade between the Sahara and the south. Salt came down through its towns, and gold went up. After the wars with the Almoravids it was smaller, and its kings were Muslims. In 1154 the geographer al-Idrisi, who worked in Sicily and had never been there, still described a rich king."
+      - "Soninke traditions remember the same years as a time of quarrels, in which the provinces of Kaniaga and Diara went their own ways. No writer of the time describes these wars, so this map draws none of them."
+    facts:
+      - [Written sources, "al-Idrisi, 1154, and nothing after him for two centuries"]
+    markers:
+      - kind: capital
+        side: gh
+        name: Koumbi Saleh
+        date: "1154"
+        text: The ruins here are usually taken for the capital of Ghana.
+        lonlat: [-7.968, 15.766]
+        lp: t
+      - kind: event
+        side: gh
+        name: Diara
+        date: twelfth century
+        text: A Soninke kingdom that went its own way (marker approximate).
+        lonlat: [-9.350, 15.150]
+        lp: b
+  - title: Sosso takes Ghana
+    date: about 1203
+    when: "1203"
+    borders: "1203"
+    countries: [ml, mr]
+    body:
+      - "The Kante of Sosso were smiths. In the Sahel, smiths made the weapons and the hoes, and were feared for their power over fire and iron. Their king Sumaoro took Koumbi Saleh and the lands of Ghana. The year 1203 is often given. It is a modern reckoning."
+      - "Ibn Khaldun has one sentence on what it meant for the people. The Sosso, he writes, subdued the country and reduced its inhabitants to slavery. Tradition adds that Muslim merchants left for Walata, a small place at the edge of the desert that grew into a great caravan town."
+    facts:
+      - [Koumbi Saleh taken, "about 1203, by a modern reckoning"]
+      - [The people of Ghana, "Enslaved, by Ibn Khaldun"]
+    markers:
+      - kind: taken
+        side: sos
+        name: Koumbi Saleh
+        date: about 1203
+        text: Taken by Sumaoro Kante of Sosso, by tradition.
+        lonlat: [-7.968, 15.766]
+        lp: r
+      - kind: event
+        side: gh
+        name: Walata
+        date: after about 1203
+        text: Merchants from Ghana are said to have settled here.
+        lonlat: [-7.025, 17.288]
+        lp: t
+  - title: Sumaoro turns south
+    date: about 1203–1235
+    when: "1225"
+    borders: "1225"
+    countries: [ml]
+    body:
+      - "South of Sosso lay the Mande chiefdoms of the upper Niger, near the gold of Bure. Tradition says that Sumaoro broke them nine times, and that each time they rose again. In the end their king made peace and paid."
+      - "In the Mande epic Sumaoro is a sorcerer king whom people feared to speak of even in the wind. Other griots, and the Kante smiths themselves, remember him more kindly. By their account he was an enemy of the slave traders. Both stories were written down some seven hundred years later."
+    facts:
+      - [Mande chiefdoms, "Broken nine times, by tradition"]
+    markers:
+      - kind: event
+        side: man
+        name: Kangaba
+        date: about 1203–1235
+        text: The heart of the Mande chiefdoms on the upper Niger, home of the Keita clan’s traditions.
+        lonlat: [-8.410, 11.933]
+        lp: b
+    arrows:
+      - side: sos
+        label: Sosso against the Mande (approximate)
+        via: [[-7.700, 13.700], [-7.900, 13.000], [-8.250, 12.300]]
+outcome:
+  title: Ghana gone, Sosso next
+  body:
+    - "Ghana ended as a power of its own. Sosso held its lands for about thirty years, if the usual dates are right, and then lost everything to Mali at Kirina. Under Mali the kings of Wagadu kept their title as vassals."
+    - "The people of the old towns moved with the trade, to Walata and to the towns of the Niger. Nobody recorded how many people were killed or enslaved."
+  facts:
+    - [Result, "Ghana conquered by Sosso, about 1203; Sosso conquered by Mali, about 1235"]
+    - [Ghana lost, "Its independence, and Koumbi Saleh with its trade"]
+    - [Sosso won, "Ghana, Diara and tribute from the Mande chiefdoms, until about 1235"]
+    - [Killed, "Not recorded"]

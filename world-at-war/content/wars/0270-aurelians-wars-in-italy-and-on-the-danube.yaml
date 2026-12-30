@@ -1,0 +1,272 @@
+id: aurelians-wars-in-italy-and-on-the-danube
+name: Aurelian’s wars in Italy and on the Danube
+start: "270"
+end: "271"
+tier: A
+summary: The fighting of the emperor Aurelian’s first eighteen months, against peoples who came over the Danube while the empire was split in three. The Juthungi, neighbours of the Alamanni, raided Italy in 270 and were caught on their way home. Vandals crossed into Pannonia that winter and made peace after a battle without a winner. Meanwhile Juthungi and Alamanni crossed the Alps again. They beat Aurelian in an ambush near Placentia, and Rome, which had outgrown its old wall, expected them any day. He beat them at Fanum on the Metaurus and near Ticinum, and then began the wall that still stands around Rome. In the autumn of 271 he drove the Goths back over the Danube. He gave up Dacia, the province north of the river, in that year or a few years later.
+countries: [it, de, at, hu, rs, bg, ro]
+sides:
+  - id: rom
+    name: Roman Empire
+    polities: [roman-empire]
+    ink: red
+    moves: Moves of Aurelian
+    success: Roman success
+  - id: bar
+    name: Juthungi, Alamanni, Vandals and Goths
+    polities: [germanic-peoples, goths]
+    ink: navy
+    moves: Moves of the raiders
+    success: Success of the raiders
+notes:
+  - The four peoples did not fight as allies. They stand on one side here because Aurelian fought them one after the other.
+  - The writers use different names for the same enemies. For the raiders in Italy, Dexippus, who lived at the time, says Juthungi, Zosimus Alamanni and the Historia Augusta Marcomanni. Only fragments of Dexippus are left.
+  - The order of the fighting is disputed. Some historians know only one war with the Juthungi and put the talks on the Danube after the battle of Ticinum. The months are estimates.
+sources:
+  - title: Aurelian (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Aurelian
+  - title: Juthungi (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Juthungi
+  - title: Battle of Placentia (271) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Placentia_(271)
+  - title: Battle of Fano (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Fano
+  - title: Battle of Pavia (271) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Pavia_(271)
+  - title: Zosimus, New History, book 1 (tertullian.org)
+    url: https://www.tertullian.org/fathers/zosimus01_book1.htm
+  - title: Historia Augusta, Life of Aurelian, part 2 (tr. D. Magie, LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Historia_Augusta/Aurelian/2*.html
+  - title: Epitome de Caesaribus 35 (tr. T. Banchich, ToposText)
+    url: https://topostext.org/work/745
+  - title: "Eutropius, Abridgement of Roman History, book 9 (tr. J. S. Watson, 1853)"
+    url: https://www.tertullian.org/fathers/eutropius_breviarium_2_text.htm
+  - title: Cannabaudes (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Cannabaudes
+  - title: Roman Dacia (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Roman_Dacia
+steps:
+  - title: The Juthungi leave with nothing
+    date: autumn 270
+    when: "270-10"
+    borders: "270-10"
+    countries: [de, at, it]
+    commanders: [aurelian]
+    body:
+      - "In 270 the army on the Danube made Aurelian, its commander of cavalry, emperor. The Juthungi, who lived north of the upper Danube, had raided Raetia and, it seems, the north of Italy. They were on their way home with the plunder when Aurelian caught them near the river and killed many."
+      - "Their envoys came to talk, and Aurelian drew up his whole army for them to see. The Athenian Dexippus, who lived at the time, tells how they stood there without fear. They had nearly taken Italy with a small part of their strength, they said, 40,000 horsemen and twice as many on foot. Now they wanted peace, and the payments that Rome had made to them before. Aurelian refused. They went home without a treaty and without money. The speeches are the historian’s own work, and the numbers in them are a boast."
+    facts:
+      - [Aurelian proclaimed emperor, "270, at Sirmium, between May and September"]
+      - [The Juthungi asked for, "the yearly payments of earlier days, and did not get them"]
+    markers:
+      - kind: event
+        side: rom
+        name: Sirmium
+        date: "270"
+        text: The army proclaimed Aurelian here after Claudius II had died of the plague.
+        lonlat: [19.61, 44.97]
+        lp: b
+      - kind: battle
+        side: rom
+        name: On the upper Danube
+        date: autumn 270
+        text: Aurelian caught the Juthungi before they were over the river. The place is not known.
+        lonlat: [11.2, 48.73]
+        lp: t
+    arrows:
+      - side: bar
+        label: Juthungi
+        phase: 1
+        via: [[10.9, 45.5], [11.1, 46.2], [11.4, 47.2], [10.95, 48.2], [11.15, 48.65]]
+      - side: rom
+        label: Aurelian
+        phase: 1
+        via: [[19.5, 45.05], [18.9, 46.4], [18.1, 47.6], [16.5, 48.15], [14.3, 48.2], [12.6, 48.75], [11.4, 48.7]]
+  - title: The grain behind the walls
+    date: winter 270–271
+    when: "270-12"
+    borders: "270-12"
+    countries: [hu, at, it]
+    commanders: [aurelian]
+    body:
+      - "Aurelian had only just been to Rome when he had to go back to the Danube. New raiders were about to cross into Pannonia. Zosimus calls them Scythians, his word for all northerners. Historians think that they were Vandals. The emperor ordered the people of the country to bring their grain, their cattle and everything else of use into the towns. The raiders were hungry already, and he wanted them to find empty barns."
+      - "They came over the river and fought a battle that nobody won. In the night they went back, and in the morning their envoys asked for peace. Aurelian agreed quickly. He had heard that the Alamanni and their neighbours were on their way to Italy, and he was on the wrong side of the Alps. He left a part of the army behind and marched."
+    facts:
+      - [Battle in Pannonia, "winter 270–271, without a winner"]
+      - [Peace, "the Vandals stayed east of the Danube"]
+    markers:
+      - kind: event
+        side: rom
+        name: Aquileia
+        date: winter 270–271
+        text: Aurelian came through here from Rome on his way to Pannonia.
+        lonlat: [13.37, 45.77]
+        lp: l
+      - kind: battle
+        side: none
+        name: Battle in Pannonia
+        date: winter 270–271
+        text: Neither side won. The place is not known, and the marker is an estimate.
+        lonlat: [18.75, 47.1]
+        lp: r
+    arrows:
+      - side: rom
+        label: Aurelian
+        phase: 1
+        via: [[13.45, 45.8], [14.5, 46.05], [15.6, 46.4], [16.8, 46.9], [18.5, 47.05]]
+      - side: bar
+        label: Vandals
+        phase: 1
+        via: [[20.6, 47.6], [19.8, 47.35], [19.0, 47.15]]
+  - title: The ambush at Placentia
+    date: early 271
+    when: "271-01"
+    borders: "271-01"
+    countries: [it, de]
+    commanders: [aurelian]
+    body:
+      - "Juthungi and Alamanni had come over the Alps while the army was away. They plundered the country around Milan and then Placentia. Aurelian hurried after them with tired men. A later writer says that he told them to give themselves up, and that they answered that he would see how a free people fights."
+      - "They drew back into the woods near Placentia, and towards evening they fell upon the Romans. The army broke. The Historia Augusta says that the empire was almost lost that day. The raiders went on down the road to the south-east, and between them and Rome there was no army."
+      - "In Rome people rioted. The city had long outgrown its old wall. The Senate had the Sibylline Books opened, which were kept for the worst dangers, and priests led a procession around the city and sang. The speeches and the letter that the Historia Augusta gives for those days are its own inventions."
+    facts:
+      - [Battle of Placentia, "early 271, Aurelian beaten"]
+      - [In Rome, "riots, and prayers from the Sibylline Books"]
+    markers:
+      - kind: event
+        side: bar
+        name: Mediolanum
+        date: winter 270–271
+        text: The country around the city was plundered.
+        lonlat: [9.19, 45.46]
+        lp: t
+      - kind: battle
+        side: bar
+        name: Battle of Placentia
+        date: early 271
+        text: The raiders attacked out of the woods in the evening and routed Aurelian’s army.
+        lonlat: [9.69, 45.05]
+        lp: l
+      - kind: event
+        side: none
+        name: Rome
+        date: early 271
+        text: Riots broke out at the news, and the Senate turned to the Sibylline Books.
+        lonlat: [12.48, 41.89]
+        lp: l
+    arrows:
+      - side: bar
+        label: Juthungi and Alamanni
+        phase: 1
+        via: [[10.3, 47.7], [9.6, 46.9], [9.35, 46.3], [9.3, 45.65], [9.6, 45.15]]
+      - side: rom
+        label: Aurelian
+        phase: 2
+        via: [[13.3, 45.75], [12.2, 45.6], [11.0, 45.42], [10.2, 45.25], [9.8, 45.1]]
+      - side: bar
+        phase: 3
+        via: [[9.8, 45.0], [10.6, 44.72], [11.35, 44.48], [12.0, 44.2], [12.5, 44.03]]
+  - title: Drowned in the Metaurus
+    date: spring 271
+    when: "271-03"
+    borders: "271-03"
+    countries: [it]
+    commanders: [aurelian]
+    body:
+      - "The raiders went on in small bands to find more to take, and that was their mistake. Aurelian collected his men and came after them. On the Metaurus, just inland from Fanum, he drove the largest band against the river. When their line gave way, many fell into the water and drowned."
+      - "The others asked to be let through to the Alps. He said no, for they had the plunder of Italy on their wagons. He followed them back up the same road and waited until they came out on the open plain near Ticinum, today Pavia. There he destroyed them, except for one column. It got into the mountains and was caught later in Raetia. What became of the Italians whom they had carried off, no writer says."
+    facts:
+      - [Battle of Fanum, "spring 271, Roman victory"]
+      - [Battle of Ticinum, "spring 271, Roman victory"]
+      - [Aurelian’s new title, "Germanicus Maximus"]
+    markers:
+      - kind: battle
+        side: rom
+        name: Battle of Fanum
+        date: spring 271
+        text: Aurelian pressed the raiders against the Metaurus, and many drowned.
+        lonlat: [12.95, 43.8]
+        lp: r
+      - kind: battle
+        side: rom
+        name: Battle of Ticinum
+        date: spring 271
+        text: The raiders were caught on the open plain on their way home.
+        lonlat: [9.16, 45.18]
+        lp: l
+    arrows:
+      - side: rom
+        label: Aurelian
+        phase: 1
+        via: [[9.9, 44.95], [11.35, 44.45], [12.5, 44.0], [12.88, 43.85]]
+      - side: bar
+        label: Juthungi and Alamanni
+        phase: 2
+        via: [[12.7, 44.05], [12.0, 44.35], [11.3, 44.62], [10.2, 45.02], [9.3, 45.17]]
+      - side: bar
+        phase: 3
+        via: [[9.15, 45.25], [9.1, 45.8], [9.35, 46.5], [9.6, 47.1]]
+  - title: Cannabaudes, and the end of Dacia
+    date: autumn 271, and after
+    when: "271-10"
+    borders: "271-11"
+    countries: [rs, bg, ro]
+    commanders: [aurelian]
+    body:
+      - "Aurelian set out for the East against Zenobia. On the way he drove Goths out of Illyricum and Thrace and followed them over the Danube. The Historia Augusta says that their leader Cannabas, or Cannabaudes, died there with 5,000 men. No other writer names him."
+      - "All the same, the emperor gave up the land north of the river. Trajan had taken Dacia 165 years before. Eutropius writes that Moesia and Illyricum had been emptied by war, and that Aurelian led the Romans out of the towns and fields of Dacia and settled them south of the Danube. The new province there was called Dacia too, with its capital at Serdica, so that the name at least was not lost."
+      - "The year is not certain. It may have been 271, or as late as 275. How many people went is disputed as well. Many who worked the land seem to have stayed. Whether the Romanians descend from them has been argued over since the 18th century, and politics has always had a part in it."
+    facts:
+      - [Goths killed, "5,000 (Historia Augusta)"]
+      - [Dacia given up, "between 271 and 275"]
+      - [Held north of the river, "a few forts, such as Drobeta"]
+    markers:
+      - kind: battle
+        side: rom
+        name: Beyond the Danube
+        date: autumn 271
+        text: Aurelian beat the Goths of Cannabaudes north of the river. The place is not known.
+        lonlat: [26.3, 44.3]
+        lp: r
+      - kind: event
+        side: none
+        name: Sarmizegetusa
+        date: 271–275
+        text: The capital of Trajan’s Dacia was given up with the province.
+        lonlat: [22.79, 45.52]
+        lp: t
+      - kind: held
+        side: rom
+        name: Drobeta
+        date: after 271
+        text: The Romans kept this fort on the northern bank.
+        lonlat: [22.66, 44.62]
+        lp: l
+      - kind: capital
+        side: rom
+        name: Serdica
+        date: after 271
+        text: The seat of the new Dacia south of the Danube (Sofia).
+        lonlat: [23.32, 42.7]
+        lp: b
+    arrows:
+      - side: rom
+        label: Aurelian
+        phase: 1
+        via: [[19.7, 44.9], [21.0, 44.4], [21.9, 43.35], [23.2, 42.8], [24.7, 42.25], [25.6, 43.0], [26.0, 43.8], [26.2, 44.2]]
+      - side: bar
+        label: Goths
+        phase: 1
+        via: [[25.5, 42.9], [26.6, 43.5], [27.0, 44.3], [27.6, 45.2]]
+outcome:
+  title: Italy safe, Dacia given up
+  # Dacia passes to no owner, so nothing is shaded: the raiders took no land from Rome as a side.
+  body:
+    - "Rome won all three wars, though it had been close. The Juthungi and Alamanni lost most of those who had come to Italy, the Vandals went home with a peace, and the Goths were driven over the Danube. None of them won land by fighting. The Juthungi lost the payments that Rome had made to them."
+    - "Rome lost a province by its own choice. It had held Dacia, with its gold mines and its towns, since 106. In the years that followed Goths, Carpi and others moved in. South of the river the frontier was shorter and easier to guard."
+    - "In Italy the fear stayed. For centuries no enemy had come near Rome. Now the city got a wall some 19 kilometres long, which the people of the city had to build themselves, because he could not spare the soldiers. Aurelian had senators put to death whom he blamed for the riots, some of them on the word of a single witness, the Historia Augusta says."
+  facts:
+    - [Result, "Roman victory"]
+    - [Rome lost, "Dacia north of the Danube, given up between 271 and 275"]
+    - [The raiders won, "No land; their plunder was mostly taken back"]
+    - [Killed, "Not counted; 5,000 Goths by the Historia Augusta"]
+    - [Peace, "With the Vandals in the winter of 270–271; none with the Juthungi"]
