@@ -1,0 +1,569 @@
+id: alesia-52bce
+name: "Siege of Alesia"
+kind: siege
+summary: >-
+  Caesar shuts Vercingetorix and his army up in a hill town in Gaul, behind miles of ditches and ramparts. The food runs out, and the people of the town are sent out to starve between the lines. Then a second Gallic army comes to break the ring.
+checked: true
+war: gallic-wars
+step: 5
+start: "-52-07-17T17:00"
+end: "-52-09-03T18:00"
+view: { center: [4.48500, 47.54000], size_km: [11.5, 8] }
+sides:
+  - { id: gauls, name: "Gauls", ink: blue, polities: [gallic-peoples] }
+  - { id: townspeople, name: "People of Alesia", ink: gold }
+  - { id: romans, name: "Roman army", ink: red, polities: [roman-empire] }
+units:
+  - id: garrison-east
+    side: gauls
+    name: "Men of Vercingetorix"
+    short: "Besieged army"
+    type: infantry
+    strength: 40000
+    commander: vercingetorix
+    track:
+      - { t: "-52-07-17T17:00", at: [4.51850, 47.53650], facing: 95, frontage_m: 900, depth_m: 250, state: formed, note: "In a camp below the east wall, behind a ditch and a rough wall six feet high (Caesar 7.69)." }
+      - { t: "-52-07-20T12:00", at: [4.51850, 47.53650], facing: 95, frontage_m: 900, depth_m: 250, state: formed, note: "They shout the call to arms when the German horsemen reach their ditch, and some run into the town (Caesar 7.70)." }
+      - { t: "-52-07-22T22:00", at: [4.51850, 47.53650], facing: 95, frontage_m: 900, depth_m: 250, state: moving, note: "Vercingetorix takes them all into the town (Caesar 7.71)." }
+      - { t: "-52-07-23T04:00", at: [4.50750, 47.53720], facing: 270, frontage_m: 700, depth_m: 250, state: formed }
+      - { t: "-52-08-30T09:30", at: [4.50750, 47.53720], facing: 270, frontage_m: 700, depth_m: 250, state: moving }
+      - { t: "-52-08-30T11:00", at: [4.48650, 47.53680], facing: 270, frontage_m: 900, depth_m: 150, state: formed, note: "In front of the town. They cover the nearest ditch with hurdles and earth (Caesar 7.79)." }
+      - { t: "-52-08-30T19:30", at: [4.48650, 47.53680], facing: 270, frontage_m: 900, depth_m: 150, state: moving, note: "They go back, 'almost despairing of victory' (Caesar 7.80)." }
+      - { t: "-52-08-30T21:00", at: [4.50750, 47.53720], facing: 270, frontage_m: 900, depth_m: 150, state: formed }
+      - { t: "-52-09-01T00:20", at: [4.50750, 47.53720], facing: 270, frontage_m: 900, depth_m: 150, state: moving, note: "At the sound of the trumpet they come out of the town (Caesar 7.81)." }
+      - { t: "-52-09-01T02:00", at: [4.48000, 47.53650], facing: 270, frontage_m: 900, depth_m: 150, state: formed, note: "They fill in the nearer ditches, and this takes them too long (Caesar 7.82)." }
+      - { t: "-52-09-01T05:30", at: [4.48000, 47.53650], facing: 270, frontage_m: 900, depth_m: 150, state: moving }
+      - { t: "-52-09-01T07:00", at: [4.50750, 47.53720], facing: 270, frontage_m: 900, depth_m: 150, state: formed }
+      - { t: "-52-09-02T12:30", at: [4.50750, 47.53720], facing: 270, frontage_m: 900, depth_m: 150, state: moving }
+      - { t: "-52-09-02T13:15", at: [4.47000, 47.53650], facing: 270, frontage_m: 900, depth_m: 150, state: engaged, note: "Against the works in the plain, which are too strong for them (Caesar 7.86)." }
+      - { t: "-52-09-02T14:15", at: [4.47000, 47.53650], facing: 270, frontage_m: 900, depth_m: 150, state: moving, note: "They turn to the steep places instead (Caesar 7.86)." }
+      - { t: "-52-09-02T14:50", at: [4.49250, 47.53120], facing: 190, frontage_m: 900, depth_m: 130, state: engaged }
+      - { t: "-52-09-02T16:45", at: [4.49250, 47.53120], facing: 190, frontage_m: 900, depth_m: 130, state: moving, note: "Called back into the town (Caesar 7.88)." }
+      - { t: "-52-09-02T18:00", at: [4.50750, 47.53720], facing: 190, frontage_m: 900, depth_m: 130, state: formed }
+      - { t: "-52-09-03T10:00", at: [4.50750, 47.53720], facing: 190, frontage_m: 900, depth_m: 130, state: moving }
+      - { t: "-52-09-03T11:30", at: [4.48000, 47.53500], facing: 240, frontage_m: 800, depth_m: 200, state: captured, note: "They give up their weapons (Caesar 7.89)." }
+      - { t: "-52-09-03T18:00", at: [4.48000, 47.53500], facing: 240, frontage_m: 800, depth_m: 200, state: captured }
+    later: "Caesar gave most prisoners to his soldiers as plunder, one to each man, and sent some 20,000 Aedui and Arverni home (7.89-90)."
+  - id: garrison-west
+    side: gauls
+    name: "Men of Vercingetorix"
+    short: "Besieged army"
+    type: infantry
+    strength: 40000
+    named: false
+    track:
+      - { t: "-52-07-17T17:00", at: [4.50100, 47.53780], facing: 270, frontage_m: 800, depth_m: 250, state: formed, note: "Caesar counts 80,000 chosen men in all (7.71). Modern estimates for the besieged begin at 20,000." }
+      - { t: "-52-09-01T00:20", at: [4.50100, 47.53780], facing: 270, frontage_m: 800, depth_m: 250, state: moving }
+      - { t: "-52-09-01T02:00", at: [4.47900, 47.54000], facing: 290, frontage_m: 700, depth_m: 150, state: formed }
+      - { t: "-52-09-01T05:30", at: [4.47900, 47.54000], facing: 290, frontage_m: 700, depth_m: 150, state: moving }
+      - { t: "-52-09-01T07:00", at: [4.50100, 47.53780], facing: 290, frontage_m: 700, depth_m: 150, state: formed }
+      - { t: "-52-09-02T12:30", at: [4.50100, 47.53780], facing: 290, frontage_m: 700, depth_m: 150, state: moving }
+      - { t: "-52-09-02T13:30", at: [4.50100, 47.53160], facing: 185, frontage_m: 900, depth_m: 130, state: engaged, note: "They drive the men from the towers with missiles, fill the ditches and tear at the rampart with hooks (Caesar 7.86)." }
+      - { t: "-52-09-02T16:45", at: [4.50100, 47.53160], facing: 185, frontage_m: 900, depth_m: 130, state: moving }
+      - { t: "-52-09-02T18:00", at: [4.50100, 47.53780], facing: 185, frontage_m: 900, depth_m: 130, state: formed }
+      - { t: "-52-09-03T10:00", at: [4.50100, 47.53780], facing: 185, frontage_m: 900, depth_m: 130, state: moving }
+      - { t: "-52-09-03T11:30", at: [4.48000, 47.53850], facing: 240, frontage_m: 800, depth_m: 200, state: captured }
+      - { t: "-52-09-03T18:00", at: [4.48000, 47.53850], facing: 240, frontage_m: 800, depth_m: 200, state: captured }
+  - id: riders
+    side: gauls
+    name: "Gallic horsemen"
+    short: "Gallic horse"
+    type: cavalry
+    track:
+      - { t: "-52-07-17T17:00", at: [4.50800, 47.53500], facing: 270, frontage_m: 500, depth_m: 120, state: formed, note: "Caesar does not say how many there are now. Weeks before, Vercingetorix had called up 15,000 (7.64)." }
+      - { t: "-52-07-20T09:00", at: [4.50800, 47.53500], facing: 270, frontage_m: 500, depth_m: 120, state: moving }
+      - { t: "-52-07-20T10:30", at: [4.47200, 47.53720], facing: 270, frontage_m: 900, depth_m: 150, state: engaged, note: "In the plain below the town (Caesar 7.70)." }
+      - { t: "-52-07-20T12:00", at: [4.47300, 47.53720], facing: 270, frontage_m: 900, depth_m: 150, state: routed, note: "They crowd together at gates that were left too narrow (Caesar 7.70)." }
+      - { t: "-52-07-20T12:40", at: [4.51500, 47.53250], facing: 60, frontage_m: 400, depth_m: 150, state: routed }
+      - { t: "-52-07-20T14:00", at: [4.51500, 47.53450], facing: 60, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: "-52-07-22T21:30", at: [4.51500, 47.53450], facing: 60, frontage_m: 400, depth_m: 150, state: moving, note: "In the second watch of the night, through a gap in the Roman works, each to his own people (Caesar 7.71). The way is a guess." }
+      - { t: "-52-07-23T02:00", at: [4.57000, 47.53000], facing: 90, frontage_m: 150, depth_m: 400, state: moving }
+      - { t: "-52-07-23T04:00", at: [4.60000, 47.52000], facing: 90, frontage_m: 150, depth_m: 400, state: gone }
+  - id: mandubii
+    side: townspeople
+    name: "People of Alesia"
+    short: "People of the town"
+    type: crowd
+    track:
+      - { t: "-52-07-17T17:00", at: [4.50050, 47.53950], facing: 180, frontage_m: 350, depth_m: 120, state: formed, note: "The town belongs to the Mandubii. They have driven great herds together inside it (Caesar 7.71)." }
+      - { t: "-52-08-25T09:00", at: [4.50050, 47.53950], facing: 180, frontage_m: 350, depth_m: 120, state: moving, note: "Those too old, too young or too weak to fight have to leave, the Mandubii with their wives and children (Caesar 7.78)." }
+      - { t: "-52-08-25T11:00", at: [4.47450, 47.53380], facing: 240, frontage_m: 260, depth_m: 60, state: formed, note: "They beg the Romans in tears to take them as slaves and give them food (Caesar 7.78)." }
+      - { t: "-52-08-25T18:00", at: [4.47450, 47.53380], facing: 240, frontage_m: 260, depth_m: 60, state: moving, note: "Sentries on the rampart turn them back (Caesar 7.78)." }
+      - { t: "-52-08-25T19:00", at: [4.48150, 47.53450], facing: 0, frontage_m: 260, depth_m: 80, state: formed, note: "Neither side lets them in (Dio 40.40)." }
+      - { t: "-52-08-29T17:00", at: [4.48150, 47.53450], facing: 0, frontage_m: 260, depth_m: 80, state: formed, note: "Between the town and the Roman works. Dio writes that they perish there 'most miserably' (40.40). Caesar does not say what becomes of them." }
+      - { t: "-52-08-30T08:00", at: [4.48150, 47.53450], facing: 0, frontage_m: 260, depth_m: 80, state: gone }
+    later: "Nobody counted them. Caesar says only that he did not let them in. Dio, more than two centuries later, writes that all died between the town and the camp because neither side would have them (40.40)."
+  - id: relief-foot-1
+    side: gauls
+    name: "Relief army, foot"
+    short: "Relief army"
+    type: infantry
+    strength: 60000
+    commander: commius
+    named: true
+    track:
+      - { t: "-52-08-29T08:00", at: [4.39500, 47.50500], facing: 40, frontage_m: 300, depth_m: 500, state: moving, note: "Caesar gives the levy as 8,000 horsemen and about 250,000 on foot, from more than forty peoples (7.75-76). Most modern writers think this far too many." }
+      - { t: "-52-08-29T16:00", at: [4.43950, 47.52700], facing: 70, frontage_m: 800, depth_m: 300, state: formed, note: "On a hill not more than a mile from the Roman works (Caesar 7.79). The hill of Mussy fits." }
+      - { t: "-52-08-30T19:00", at: [4.43950, 47.52700], facing: 70, frontage_m: 800, depth_m: 300, state: formed }
+      - { t: "-52-09-01T00:00", at: [4.43950, 47.52700], facing: 70, frontage_m: 800, depth_m: 300, state: moving, note: "At midnight, in silence, with hurdles, ladders and hooks (Caesar 7.81)." }
+      - { t: "-52-09-01T00:40", at: [4.45900, 47.53500], facing: 85, frontage_m: 1300, depth_m: 130, state: engaged, note: "They raise a sudden shout, so that the town may hear it (Caesar 7.81)." }
+      - { t: "-52-09-01T03:00", at: [4.46000, 47.53500], facing: 85, frontage_m: 1300, depth_m: 130, state: engaged, note: "Near the works they run onto iron hooks and fall into the pits (Caesar 7.82)." }
+      - { t: "-52-09-01T05:00", at: [4.46000, 47.53500], facing: 85, frontage_m: 1300, depth_m: 130, state: moving, note: "Towards daybreak they give up (Caesar 7.82)." }
+      - { t: "-52-09-01T06:30", at: [4.43950, 47.52700], facing: 70, frontage_m: 800, depth_m: 300, state: formed }
+      - { t: "-52-09-02T11:30", at: [4.43950, 47.52700], facing: 70, frontage_m: 800, depth_m: 300, state: moving }
+      - { t: "-52-09-02T12:30", at: [4.45400, 47.53450], facing: 85, frontage_m: 1300, depth_m: 200, state: formed, note: "They show themselves before the camp (Caesar 7.83)." }
+      - { t: "-52-09-02T16:39", at: [4.45400, 47.53450], facing: 85, frontage_m: 1300, depth_m: 200 }
+      - { t: "-52-09-02T16:45", at: [4.45400, 47.53450], facing: 250, frontage_m: 1300, depth_m: 200, state: routed, note: "When they hear what has happened they flee from their camp (Caesar 7.88)." }
+      - { t: "-52-09-02T19:00", at: [4.41800, 47.50800], facing: 250, frontage_m: 1300, depth_m: 200, state: routed }
+      - { t: "-52-09-02T21:00", at: [4.39500, 47.49500], facing: 250, frontage_m: 1300, depth_m: 200, state: gone }
+  - id: relief-foot-2
+    side: gauls
+    name: "Relief army, foot"
+    short: "Relief army"
+    type: infantry
+    strength: 60000
+    named: false
+    track:
+      - { t: "-52-08-29T08:00", at: [4.39700, 47.50100], facing: 40, frontage_m: 300, depth_m: 500, state: moving }
+      - { t: "-52-08-29T16:00", at: [4.43484, 47.53331], facing: 70, frontage_m: 800, depth_m: 300, state: formed }
+      - { t: "-52-09-01T20:00", at: [4.43484, 47.53331], facing: 70, frontage_m: 800, depth_m: 300, state: formed, note: "60,000 are chosen from the peoples with the best name for courage (Caesar 7.83)." }
+      - { t: "-52-09-01T20:24", at: [4.43484, 47.53331], facing: 70, frontage_m: 800, depth_m: 300 }
+      - { t: "-52-09-01T20:30", at: [4.43484, 47.53331], facing: 30, frontage_m: 250, depth_m: 900, state: moving, note: "In the first watch of the night, round the north of the hills (Caesar 7.83). The way is a guess." }
+      - { t: "-52-09-01T23:00", at: [4.43000, 47.55200], facing: 30, frontage_m: 250, depth_m: 900, state: moving }
+      - { t: "-52-09-02T02:00", at: [4.44800, 47.56500], facing: 30, frontage_m: 250, depth_m: 900, state: moving }
+      - { t: "-52-09-02T05:00", at: [4.47400, 47.56500], facing: 180, frontage_m: 700, depth_m: 300, state: formed, note: "Behind the hill, out of sight, they rest (Caesar 7.83)." }
+      - { t: "-52-09-02T11:40", at: [4.47400, 47.56500], facing: 180, frontage_m: 700, depth_m: 300, state: moving }
+      - { t: "-52-09-02T12:15", at: [4.47750, 47.55450], facing: 175, frontage_m: 750, depth_m: 200, state: engaged, note: "They come down the slope on the Roman camp, some throwing, some under a roof of shields. Fresh men take the place of the tired (Caesar 7.85)." }
+      - { t: "-52-09-02T14:00", at: [4.47780, 47.55270], facing: 175, frontage_m: 750, depth_m: 200, state: engaged, note: "They heap earth over the traps and against the rampart (Caesar 7.85)." }
+      - { t: "-52-09-02T16:04", at: [4.47780, 47.55270], facing: 175, frontage_m: 750, depth_m: 200 }
+      - { t: "-52-09-02T16:10", at: [4.47780, 47.55250], facing: 350, frontage_m: 900, depth_m: 300, state: routed, note: "Roman horsemen appear behind them, and they turn to flee (Caesar 7.88)." }
+      - { t: "-52-09-02T17:30", at: [4.46000, 47.56600], facing: 350, frontage_m: 900, depth_m: 300, state: routed }
+      - { t: "-52-09-02T19:00", at: [4.44000, 47.57600], facing: 350, frontage_m: 900, depth_m: 300, state: gone }
+    later: "Sedulius, a chief of the Lemovices, was killed and Vercassivellaunus taken alive. 74 standards were brought to Caesar. Few of the men came back to their camp (7.88)."
+  - id: relief-foot-3
+    side: gauls
+    name: "Relief army, foot"
+    short: "Relief army"
+    type: infantry
+    strength: 70000
+    named: false
+    track:
+      - { t: "-52-08-29T08:00", at: [4.39900, 47.49700], facing: 40, frontage_m: 300, depth_m: 500, state: moving }
+      - { t: "-52-08-29T16:00", at: [4.44615, 47.52114], facing: 70, frontage_m: 800, depth_m: 300, state: formed }
+      - { t: "-52-09-02T16:39", at: [4.44615, 47.52114], facing: 70, frontage_m: 800, depth_m: 300 }
+      - { t: "-52-09-02T16:45", at: [4.44615, 47.52114], facing: 230, frontage_m: 800, depth_m: 300, state: routed }
+      - { t: "-52-09-02T18:30", at: [4.43000, 47.50300], facing: 230, frontage_m: 800, depth_m: 300, state: routed }
+      - { t: "-52-09-02T20:30", at: [4.41500, 47.49200], facing: 230, frontage_m: 800, depth_m: 300, state: gone }
+  - id: relief-horse
+    side: gauls
+    name: "Relief army, horsemen"
+    short: "Relief horse"
+    type: cavalry
+    strength: 8000
+    track:
+      - { t: "-52-08-29T08:00", at: [4.40500, 47.51500], facing: 40, frontage_m: 300, depth_m: 300, state: moving }
+      - { t: "-52-08-29T16:00", at: [4.44500, 47.53300], facing: 70, frontage_m: 700, depth_m: 150, state: formed }
+      - { t: "-52-08-30T09:00", at: [4.44500, 47.53300], facing: 70, frontage_m: 700, depth_m: 150, state: moving }
+      - { t: "-52-08-30T11:30", at: [4.45300, 47.54000], facing: 80, frontage_m: 1500, depth_m: 250, state: formed, note: "They fill the whole plain, with archers and light troops set among them (Caesar 7.79-80)." }
+      - { t: "-52-08-30T12:00", at: [4.45350, 47.54000], facing: 80, frontage_m: 1500, depth_m: 250, state: engaged, note: "Many Romans are wounded by arrows that they did not see coming (Caesar 7.80)." }
+      - { t: "-52-08-30T18:24", at: [4.45350, 47.54000], facing: 80, frontage_m: 1500, depth_m: 250 }
+      - { t: "-52-08-30T18:30", at: [4.45300, 47.54000], facing: 250, frontage_m: 1500, depth_m: 250, state: routed, note: "The archers, left alone, are surrounded and killed (Caesar 7.80)." }
+      - { t: "-52-08-30T19:30", at: [4.44200, 47.53100], facing: 70, frontage_m: 700, depth_m: 150, state: formed }
+      - { t: "-52-09-02T11:30", at: [4.44200, 47.53100], facing: 70, frontage_m: 700, depth_m: 150, state: moving }
+      - { t: "-52-09-02T12:15", at: [4.45450, 47.54000], facing: 85, frontage_m: 1300, depth_m: 200, state: formed, note: "They come up to the works in the plain (Caesar 7.83)." }
+      - { t: "-52-09-02T16:39", at: [4.45450, 47.54000], facing: 85, frontage_m: 1300, depth_m: 200 }
+      - { t: "-52-09-02T16:45", at: [4.45450, 47.54000], facing: 260, frontage_m: 1300, depth_m: 200, state: routed }
+      - { t: "-52-09-02T18:30", at: [4.41500, 47.52500], facing: 260, frontage_m: 1300, depth_m: 200, state: routed }
+      - { t: "-52-09-02T20:00", at: [4.39500, 47.51500], facing: 260, frontage_m: 1300, depth_m: 200, state: gone }
+  - id: legions-south
+    side: romans
+    name: "Roman legions, south"
+    short: "Legions, south"
+    type: infantry
+    named: true
+    track:
+      - { t: "-52-07-17T17:00", at: [4.50500, 47.50400], facing: 0, frontage_m: 500, depth_m: 180, state: moving }
+      - { t: "-52-07-18T08:00", at: [4.50100, 47.52120], facing: 0, frontage_m: 500, depth_m: 180, state: formed, note: "On the hill of Flavigny. The largest camp here has room for one legion that was not at full strength (Reddé)." }
+      - { t: "-52-09-02T13:20", at: [4.50100, 47.52120], facing: 0, frontage_m: 500, depth_m: 180, state: moving }
+      - { t: "-52-09-02T13:50", at: [4.49900, 47.52830], facing: 5, frontage_m: 1100, depth_m: 60, state: engaged, note: "Along the inner line. The Gauls from the town drive them from the towers (Caesar 7.86)." }
+      - { t: "-52-09-02T17:00", at: [4.49900, 47.52830], facing: 5, frontage_m: 1100, depth_m: 60, state: formed }
+      - { t: "-52-09-03T18:00", at: [4.49900, 47.52830], facing: 5, frontage_m: 1100, depth_m: 60, state: formed }
+  - id: legions-north-east
+    side: romans
+    name: "Labienus's legions"
+    short: "Legions, north-east"
+    type: infantry
+    commander: labienus
+    named: true
+    track:
+      - { t: "-52-07-17T17:00", at: [4.52500, 47.50500], facing: 215, frontage_m: 500, depth_m: 180, state: moving }
+      - { t: "-52-07-18T08:00", at: [4.53850, 47.55000], facing: 215, frontage_m: 500, depth_m: 180, state: formed, note: "On the hill of Bussy. Two sling bullets found by this camp bear the name T. LABI, probably Titus Labienus." }
+      - { t: "-52-09-03T18:00", at: [4.53850, 47.55000], facing: 215, frontage_m: 500, depth_m: 180, state: formed }
+  - id: legions-east
+    side: romans
+    name: "Roman legions, east"
+    short: "Legions, east"
+    type: infantry
+    named: true
+    track:
+      - { t: "-52-07-17T17:00", at: [4.53500, 47.51200], facing: 285, frontage_m: 600, depth_m: 100, state: moving }
+      - { t: "-52-07-18T08:00", at: [4.53350, 47.53050], facing: 285, frontage_m: 600, depth_m: 100, state: formed, note: "Whether the works on this side were ever finished is not known." }
+      - { t: "-52-09-03T18:00", at: [4.53350, 47.53050], facing: 285, frontage_m: 600, depth_m: 100, state: formed }
+  - id: legions-plain-south
+    side: romans
+    name: "Legions of Antonius and Trebonius"
+    short: "Legions in the plain"
+    type: infantry
+    commander: antonius
+    named: true
+    track:
+      - { t: "-52-07-17T17:00", at: [4.48000, 47.50600], facing: 265, frontage_m: 700, depth_m: 110, state: moving }
+      - { t: "-52-07-18T08:00", at: [4.46620, 47.53250], facing: 265, frontage_m: 700, depth_m: 110, state: formed, note: "In the plain in the west, where no hill helps them." }
+      - { t: "-52-09-01T00:20", at: [4.46620, 47.53250], facing: 265, frontage_m: 700, depth_m: 110, state: engaged, note: "Each man goes to his place on the rampart. They answer with slings, stakes and stones, and machines shoot into the dark (Caesar 7.81)." }
+      - { t: "-52-09-01T05:00", at: [4.46620, 47.53250], facing: 265, frontage_m: 700, depth_m: 110, state: formed }
+      - { t: "-52-09-02T12:54", at: [4.46620, 47.53250], facing: 265, frontage_m: 700, depth_m: 110 }
+      - { t: "-52-09-02T13:00", at: [4.46620, 47.53250], facing: 75, frontage_m: 700, depth_m: 110, state: engaged }
+      - { t: "-52-09-02T14:30", at: [4.46620, 47.53250], facing: 75, frontage_m: 700, depth_m: 110, state: formed }
+      - { t: "-52-09-03T18:00", at: [4.46620, 47.53250], facing: 75, frontage_m: 700, depth_m: 110, state: formed }
+  - id: legions-plain-north
+    side: romans
+    name: "Legions of Antonius and Trebonius"
+    short: "Legions in the plain"
+    type: infantry
+    commander: trebonius
+    named: false
+    track:
+      - { t: "-52-07-17T17:00", at: [4.48500, 47.50000], facing: 275, frontage_m: 700, depth_m: 110, state: moving }
+      - { t: "-52-07-18T08:00", at: [4.46500, 47.53850], facing: 275, frontage_m: 700, depth_m: 110, state: formed }
+      - { t: "-52-09-01T00:20", at: [4.46500, 47.53850], facing: 275, frontage_m: 700, depth_m: 110, state: engaged }
+      - { t: "-52-09-01T05:00", at: [4.46500, 47.53850], facing: 275, frontage_m: 700, depth_m: 110, state: formed }
+      - { t: "-52-09-02T12:54", at: [4.46500, 47.53850], facing: 275, frontage_m: 700, depth_m: 110 }
+      - { t: "-52-09-02T13:00", at: [4.46500, 47.53850], facing: 95, frontage_m: 700, depth_m: 110, state: engaged }
+      - { t: "-52-09-02T14:30", at: [4.46500, 47.53850], facing: 95, frontage_m: 700, depth_m: 110, state: formed }
+      - { t: "-52-09-03T18:00", at: [4.46500, 47.53850], facing: 95, frontage_m: 700, depth_m: 110, state: formed }
+  - id: upper-camp
+    side: romans
+    name: "Two legions of Reginus and Rebilus"
+    short: "Upper camp"
+    type: infantry
+    commander: reginus
+    named: true
+    track:
+      - { t: "-52-07-17T17:00", at: [4.49000, 47.51500], facing: 0, frontage_m: 420, depth_m: 200, state: moving }
+      - { t: "-52-07-18T08:00", at: [4.47900, 47.55030], facing: 0, frontage_m: 420, depth_m: 200, state: formed, note: "The hill above was too large to bring inside the works, so the camp lies on a slope, with the enemy's ground above it (Caesar 7.83)." }
+      - { t: "-52-09-02T12:15", at: [4.47900, 47.55060], facing: 350, frontage_m: 600, depth_m: 130, state: engaged }
+      - { t: "-52-09-02T14:00", at: [4.47900, 47.55030], facing: 350, frontage_m: 600, depth_m: 130, state: engaged, note: "They have 'neither arms nor strength enough' (Caesar 7.85)." }
+      - { t: "-52-09-02T16:20", at: [4.47900, 47.55030], facing: 350, frontage_m: 600, depth_m: 130, state: formed }
+      - { t: "-52-09-03T18:00", at: [4.47900, 47.55030], facing: 350, frontage_m: 600, depth_m: 130, state: formed }
+  - id: six-cohorts
+    side: romans
+    name: "Six cohorts under Labienus"
+    short: "Six cohorts"
+    type: infantry
+    commander: labienus
+    track:
+      - { t: "-52-09-02T13:15", at: [4.51500, 47.55050], facing: 280, frontage_m: 250, depth_m: 120, state: moving, note: "Caesar sends them to help. They are to fight their way out if they cannot hold the camp (Caesar 7.86). Where they came from is not told." }
+      - { t: "-52-09-02T14:10", at: [4.48420, 47.55070], facing: 345, frontage_m: 350, depth_m: 100, state: engaged }
+      - { t: "-52-09-02T15:15", at: [4.48420, 47.55070], facing: 345, frontage_m: 700, depth_m: 100, state: engaged, note: "Labienus gathers forty cohorts here from the nearest posts (Caesar 7.87)." }
+      - { t: "-52-09-02T16:20", at: [4.48420, 47.55070], facing: 345, frontage_m: 700, depth_m: 100, state: formed }
+      - { t: "-52-09-03T18:00", at: [4.48420, 47.55070], facing: 345, frontage_m: 700, depth_m: 100, state: formed }
+  - id: reserves
+    side: romans
+    name: "Reserves of Brutus, Fabius and Caesar"
+    short: "Reserves"
+    type: infantry
+    commander: caesar
+    track:
+      - { t: "-52-09-02T13:50", at: [4.48500, 47.52350], facing: 30, frontage_m: 250, depth_m: 120, state: moving, note: "First cohorts under young Brutus, then others under Fabius, then fresh troops that Caesar leads himself (Caesar 7.87)." }
+      - { t: "-52-09-02T14:40", at: [4.49150, 47.52800], facing: 10, frontage_m: 600, depth_m: 70, state: engaged }
+      - { t: "-52-09-02T15:04", at: [4.49150, 47.52800], facing: 10, frontage_m: 600, depth_m: 70 }
+      - { t: "-52-09-02T15:10", at: [4.49150, 47.52800], facing: 330, frontage_m: 250, depth_m: 150, state: moving, note: "The Gauls from the town are thrown back. Caesar takes four cohorts from the nearest fort and hurries on (Caesar 7.87)." }
+      - { t: "-52-09-02T16:00", at: [4.47550, 47.54930], facing: 5, frontage_m: 400, depth_m: 90, state: engaged }
+      - { t: "-52-09-02T17:00", at: [4.47550, 47.54930], facing: 5, frontage_m: 400, depth_m: 90, state: formed }
+      - { t: "-52-09-03T09:00", at: [4.47550, 47.54930], facing: 5, frontage_m: 400, depth_m: 90, state: moving }
+      - { t: "-52-09-03T10:30", at: [4.46700, 47.53100], facing: 60, frontage_m: 500, depth_m: 100, state: formed }
+      - { t: "-52-09-03T18:00", at: [4.46700, 47.53100], facing: 60, frontage_m: 500, depth_m: 100, state: formed }
+  - id: roman-horse
+    side: romans
+    name: "Roman and allied horsemen"
+    short: "Roman horse"
+    type: cavalry
+    track:
+      - { t: "-52-07-17T17:00", at: [4.48000, 47.51300], facing: 350, frontage_m: 400, depth_m: 120, state: moving }
+      - { t: "-52-07-18T08:00", at: [4.46000, 47.52600], facing: 0, frontage_m: 500, depth_m: 120, state: formed }
+      - { t: "-52-07-20T09:30", at: [4.46000, 47.52600], facing: 0, frontage_m: 500, depth_m: 120, state: moving }
+      - { t: "-52-07-20T10:30", at: [4.46500, 47.53720], facing: 90, frontage_m: 900, depth_m: 120, state: engaged, note: "They are hard pressed until Caesar sends the Germans (Caesar 7.70)." }
+      - { t: "-52-07-20T13:00", at: [4.47000, 47.53720], facing: 90, frontage_m: 900, depth_m: 120, state: moving }
+      - { t: "-52-07-20T14:30", at: [4.46000, 47.52600], facing: 0, frontage_m: 500, depth_m: 120, state: formed }
+      - { t: "-52-08-30T11:15", at: [4.46000, 47.52600], facing: 0, frontage_m: 500, depth_m: 120, state: moving }
+      - { t: "-52-08-30T12:00", at: [4.45750, 47.54000], facing: 265, frontage_m: 1400, depth_m: 120, state: engaged }
+      - { t: "-52-08-30T18:30", at: [4.45700, 47.54000], facing: 265, frontage_m: 1400, depth_m: 120, state: moving, note: "They chase the enemy up to his camp (Caesar 7.80)." }
+      - { t: "-52-08-30T19:15", at: [4.44700, 47.53400], facing: 265, frontage_m: 1400, depth_m: 120, state: moving }
+      - { t: "-52-08-30T21:00", at: [4.46000, 47.52600], facing: 0, frontage_m: 500, depth_m: 120, state: formed }
+      - { t: "-52-09-02T15:00", at: [4.46000, 47.52600], facing: 350, frontage_m: 200, depth_m: 350, state: moving, note: "Caesar has some of the horsemen ride round outside the works, to come upon the enemy from behind (Caesar 7.87)." }
+      - { t: "-52-09-02T15:30", at: [4.45200, 47.54800], facing: 350, frontage_m: 200, depth_m: 350, state: moving }
+      - { t: "-52-09-02T16:00", at: [4.46600, 47.56000], facing: 350, frontage_m: 200, depth_m: 350, state: moving }
+      - { t: "-52-09-02T16:10", at: [4.47450, 47.55800], facing: 150, frontage_m: 700, depth_m: 120, state: engaged }
+      - { t: "-52-09-02T17:30", at: [4.46000, 47.56650], facing: 150, frontage_m: 700, depth_m: 120, state: moving }
+      - { t: "-52-09-02T21:00", at: [4.45000, 47.54800], facing: 150, frontage_m: 700, depth_m: 120, state: formed }
+      - { t: "-52-09-03T00:15", at: [4.45000, 47.54800], facing: 150, frontage_m: 700, depth_m: 120, state: moving, note: "Just after midnight they set out after the fleeing army and catch its rear (Caesar 7.88)." }
+      - { t: "-52-09-03T03:00", at: [4.40000, 47.50000], facing: 150, frontage_m: 700, depth_m: 120, state: gone }
+  - id: german-horse
+    side: romans
+    name: "German horsemen"
+    short: "German horse"
+    type: cavalry
+    track:
+      - { t: "-52-07-18T08:00", at: [4.46650, 47.52650], facing: 0, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-52-07-20T11:15", at: [4.46650, 47.52650], facing: 0, frontage_m: 250, depth_m: 120, state: moving, note: "Caesar sends them in when his other horsemen are in trouble (Caesar 7.70)." }
+      - { t: "-52-07-20T11:50", at: [4.46600, 47.53500], facing: 80, frontage_m: 500, depth_m: 100, state: engaged }
+      - { t: "-52-07-20T12:40", at: [4.50600, 47.53180], facing: 60, frontage_m: 350, depth_m: 100, state: engaged, note: "They pursue right up to the Gallic ditch, where many are killed (Caesar 7.70)." }
+      - { t: "-52-07-20T13:09", at: [4.50600, 47.53180], facing: 60, frontage_m: 350, depth_m: 100 }
+      - { t: "-52-07-20T13:15", at: [4.50600, 47.53180], facing: 240, frontage_m: 350, depth_m: 100, state: moving }
+      - { t: "-52-07-20T14:30", at: [4.46650, 47.52650], facing: 0, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-52-08-30T11:15", at: [4.46650, 47.52650], facing: 0, frontage_m: 250, depth_m: 120, state: moving }
+      - { t: "-52-08-30T12:15", at: [4.45650, 47.54800], facing: 240, frontage_m: 450, depth_m: 100, state: engaged }
+      - { t: "-52-08-30T18:20", at: [4.45600, 47.54800], facing: 240, frontage_m: 450, depth_m: 100, state: engaged, note: "Near sunset they mass their squadrons, charge and break the enemy (Caesar 7.80)." }
+      - { t: "-52-08-30T19:00", at: [4.44800, 47.53800], facing: 240, frontage_m: 450, depth_m: 100, state: moving }
+      - { t: "-52-08-30T21:00", at: [4.46650, 47.52650], facing: 0, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: "-52-09-03T18:00", at: [4.46650, 47.52650], facing: 0, frontage_m: 250, depth_m: 120, state: formed }
+    later: "Caesar had hired them from across the Rhine that year (7.65)."
+people:
+  - id: caesar
+    name: "Julius Caesar"
+    role: "Governor of the Roman provinces in Gaul. He has been at war here for seven years. Most of what we know of the siege comes from his own book."
+    side: romans
+    commander: julius-caesar
+    mounted: true
+    track:
+      - { t: "-52-07-17T17:00", at: [4.49850, 47.51200] }
+      - { t: "-52-07-18T08:00", at: [4.49250, 47.52220] }
+      - { t: "-52-09-02T12:30", at: [4.49250, 47.52220] }
+      - { t: "-52-09-02T13:00", at: [4.48700, 47.52400] }
+      - { t: "-52-09-02T14:20", at: [4.48700, 47.52400] }
+      - { t: "-52-09-02T14:40", with: reserves }
+      - { t: "-52-09-03T10:30", at: [4.46720, 47.53220] }
+      - { t: "-52-09-03T18:00", at: [4.46720, 47.53220] }
+    events:
+      - { t: "-52-07-22T09:00", kind: command, text: "He learns from deserters and prisoners what Vercingetorix plans, and decides on the works (7.72)." }
+      - { t: "-52-08-25T18:00", kind: command, text: "He has sentries posted on the rampart and forbids them to let the people from the town in (7.78)." }
+      - { t: "-52-09-02T13:00", kind: command, text: "He has found a spot from which he can see every part of the field, and sends help where it is needed (7.85). Where the spot was is not known." }
+      - { t: "-52-09-02T16:00", kind: action, text: "The enemy knows him by the colour of his cloak (7.88)." }
+      - { t: "-52-09-03T11:00", kind: action, text: "He sits in the works before his camp and has the leaders brought to him (7.89)." }
+    later: "He wintered at Bibracte, and Rome gave thanks for twenty days (7.90). Three years later he led his army against his rivals in Rome."
+  - id: vercingetorix
+    name: "Vercingetorix"
+    role: "A young nobleman of the Arverni whom most peoples of Gaul have chosen to lead the war against Rome."
+    side: gauls
+    mounted: true
+    track:
+      - { t: "-52-07-17T17:00", at: [4.50350, 47.53800] }
+      - { t: "-52-09-01T00:20", at: [4.50350, 47.53800] }
+      - { t: "-52-09-01T02:00", with: garrison-east }
+      - { t: "-52-09-01T07:00", at: [4.50350, 47.53800] }
+      - { t: "-52-09-02T12:30", at: [4.50350, 47.53800] }
+      - { t: "-52-09-02T13:15", with: garrison-east }
+      - { t: "-52-09-02T18:00", at: [4.50350, 47.53800] }
+      - { t: "-52-09-03T10:00", at: [4.50350, 47.53800] }
+      - { t: "-52-09-03T11:15", at: [4.46850, 47.53270] }
+      - { t: "-52-09-03T18:00", at: [4.46850, 47.53270] }
+    events:
+      - { t: "-52-07-22T21:00", kind: command, text: "He asks the horsemen to bring all men who can carry arms. If they fail, he tells them, 80,000 men will die with him (Caesar 7.71)." }
+      - { t: "-52-07-23T06:00", kind: command, text: "All corn is to be brought to him, on pain of death. He hands out the cattle and measures the corn out sparingly (Caesar 7.71)." }
+      - { t: "-52-09-03T08:00", kind: action, text: "He tells the council that he did not fight for himself but for the liberty of all, and that they may kill him or hand him over alive (Caesar 7.89)." }
+      - { t: "-52-09-03T11:15", kind: captured, text: "He gives himself up." }
+    later: "Caesar put him in chains, led him through Rome in his triumph and then had him put to death (Dio 40.41). That was in 46 BCE."
+  - id: critognatus
+    name: "Critognatus"
+    role: "A nobleman of the Arverni (Caesar 7.77)."
+    side: gauls
+    track:
+      - { t: "-52-07-17T17:00", at: [4.50500, 47.53650] }
+      - { t: "-52-08-24T10:00", at: [4.50420, 47.53780] }
+      - { t: "-52-08-24T18:00", at: [4.50420, 47.53780] }
+    events:
+      - { t: "-52-08-24T11:00", kind: action, text: "He speaks against giving up. As their fathers did in an older war, they should eat the bodies of those too old to fight rather than surrender (Caesar 7.77)." }
+      - { t: "-52-08-24T18:00", kind: leaves }
+    later: "Caesar does not name him again. He called the speech one of 'remarkable and abominable cruelty' (7.77)."
+  - id: labienus
+    name: "Titus Labienus"
+    role: "Caesar's most experienced officer."
+    side: romans
+    mounted: true
+    track:
+      - { t: "-52-07-17T17:00", with: legions-north-east }
+      - { t: "-52-09-02T13:15", with: six-cohorts }
+      - { t: "-52-09-03T18:00", with: six-cohorts }
+    events:
+      - { t: "-52-09-02T15:15", kind: action, text: "Neither rampart nor ditch holds the attackers any more. He gathers forty cohorts and sends word to Caesar (7.87)." }
+    later: "When Caesar marched on Rome, Labienus went over to Pompey. He fought against Caesar at Pharsalus four years after Alesia."
+  - id: commius
+    name: "Commius"
+    role: "King of the Atrebates. He once served Caesar well in Britain (Caesar 7.76). Now he is one of the four leaders of the relief army."
+    side: gauls
+    mounted: true
+    track:
+      - { t: "-52-08-29T08:00", with: relief-foot-1 }
+      - { t: "-52-09-02T21:00", with: relief-foot-1 }
+    events:
+      - { t: "-52-09-02T21:00", kind: leaves }
+  - id: vercassivellaunus
+    name: "Vercassivellaunus"
+    role: "One of the four leaders of the relief army, and a cousin of Vercingetorix (Caesar 7.76)."
+    side: gauls
+    track:
+      - { t: "-52-08-29T08:00", with: relief-foot-2 }
+      - { t: "-52-09-02T16:20", with: relief-foot-2 }
+      - { t: "-52-09-02T16:30", at: [4.47750, 47.55550] }
+      - { t: "-52-09-03T18:00", at: [4.47750, 47.55550] }
+    events:
+      - { t: "-52-09-02T16:30", kind: captured, text: "Taken alive in the flight (Caesar 7.88)." }
+    later: "Caesar does not say what became of him."
+  - id: antonius
+    name: "Marcus Antonius"
+    role: "One of the officers who command in the plain (Caesar 7.81)."
+    side: romans
+    mounted: true
+    track:
+      - { t: "-52-07-17T17:00", with: legions-plain-south }
+      - { t: "-52-09-03T18:00", with: legions-plain-south }
+    events:
+      - { t: "-52-09-01T01:30", kind: command, text: "He and Trebonius call men from forts that are not attacked (Caesar 7.81)." }
+    later: "He is the Mark Antony who later ruled half the Roman world and lost it at Actium."
+  - id: trebonius
+    name: "Gaius Trebonius"
+    role: "The other officer who commands in the plain (Caesar 7.81)."
+    side: romans
+    mounted: true
+    track:
+      - { t: "-52-07-17T17:00", with: legions-plain-north }
+      - { t: "-52-09-03T18:00", with: legions-plain-north }
+  - id: reginus
+    name: "Gaius Antistius Reginus"
+    role: "He and Gaius Caninius Rebilus command the upper camp (Caesar 7.83)."
+    side: romans
+    mounted: true
+    track:
+      - { t: "-52-07-17T17:00", with: upper-camp }
+      - { t: "-52-09-03T18:00", with: upper-camp }
+places:
+  - { name: "Alesia", at: [4.50300, 47.54000], text: "Town of the Mandubii, on Mont Auxois. In Greek legend Heracles founded it (Diodorus 4.19)." }
+  - { name: "Alise-Sainte-Reine", at: [4.48850, 47.53720], text: "The village of today. Its name keeps that of Alesia." }
+  - { name: "Lines rebuilt", at: [4.46900, 47.53460], text: "A stretch of both rings stands rebuilt at the MuséoParc Alésia." }
+moments:
+  - t: "-52-07-17T17:00"
+    title: "A town on a hill"
+    body:
+      - "Caesar has been conquering Gaul for seven years. This year most of its peoples have risen together under Vercingetorix, a young nobleman of the Arverni. A few days' march from here his horsemen attacked the Roman army on the road, and lost."
+      - "He has fallen back to Alesia, a town of the Mandubii. It lies on a hill with steep sides, with rivers in two of the valleys and a plain in the west. Caesar follows, sees that he cannot storm it, and decides to shut it in (Caesar 7.68-69)."
+    facts: [["In the town", "80,000 men (Caesar)"], ["Roman army", "perhaps 10 to 12 legions (Reddé)"]]
+    doubt: "No source gives a date. The days here count back from Jona Lendering's estimate for the last fights, 30 August to 3 September by our reckoning. The Roman calendar ran more than three weeks ahead, so a Roman would have said September."
+    view: { center: [4.48500, 47.54000], size_km: [11.5, 8] }
+  - t: "-52-07-20T10:30"
+    title: "Horsemen in the plain"
+    body:
+      - "The Romans have begun to dig. The Gallic horsemen ride out to stop them, and the two sides fight in the plain. When his own riders are in trouble, Caesar sends in Germans whom he has hired from across the Rhine (7.65, 7.70)."
+      - "The Gauls flee to their camp below the wall. The gates are too narrow for the crowd. Some leave their horses and try to climb over. Vercingetorix has the town's gates shut, so that nobody deserts the camp (7.70)."
+    view: { center: [4.46600, 47.53900], size_km: [6, 4.4] }
+  - t: "-52-07-22T21:30"
+    title: "A last way out"
+    body:
+      - "The ring is not closed yet. In the dark Vercingetorix sends all his horsemen away through a gap. Each is to go home and bring back every man who can carry arms (Caesar 7.71)."
+      - "He has corn for thirty days, or a little more if he is sparing. He takes all of it into his own hands, with death for anybody who hides some. The Mandubii have driven large herds into the town, and he shares them out among the soldiers (7.71)."
+    doubt: "Dio gives a plainer reason: there was no fodder left for the horses (40.40)."
+    view: { center: [4.48500, 47.54000], size_km: [11.5, 8] }
+  - t: "-52-08-02T10:00"
+    title: "Ditches, stakes and pits"
+    body:
+      - "Caesar now builds a ring round the town. Across the plain runs a ditch twenty feet wide. Behind it come two more ditches, one filled with water from the river, then a rampart twelve feet high with towers. In front of them the men plant rows of sharpened branches, cover pits with stakes in them, and bury iron hooks. They call them markers, lilies and spurs (Caesar 7.72-73)."
+      - "People have dug here since 1861, and a French and German team did so from 1991 to 1997. The works are real. They are also less regular than in the book. The towers in the plain stood 12.5 to 17 metres apart, where Caesar writes 80 feet, about 24 metres. The traps never lay in the order that he gives."
+    facts: [["Length of the ring, Caesar", "11 Roman miles, 16 km"], ["Length, measured on the ground", "about 12 to 15 km"]]
+    doubt: "The reports of 1991 to 1997 themselves could not be consulted. Their figures are taken from an article by Michel Reddé, who led the work, and from the notes of French Wikipedia."
+    view: { center: [4.46600, 47.53900], size_km: [6, 4.4] }
+  - t: "-52-08-14T10:00"
+    title: "A second ring, facing outwards"
+    body:
+      - "An army will come to help the town. So Caesar has the same works built once more, facing away from Alesia, 14 Roman miles round. His men now live between two walls and have to gather food for thirty days (Caesar 7.74)."
+      - "Caesar counts 23 forts. Only three of those that Napoleon III's men numbered have been confirmed by the spade. Two camps on the hills could each hold one legion that was not at full strength. The one on the hill of Bussy has given up two sling bullets marked T. LABI, probably for Labienus (Reddé)."
+    facts: [["Length of the outer ring, Caesar", "14 Roman miles, 21 km"], ["Largest camps found", "6.9 and 7.3 hectares"]]
+    doubt: "On Mont Réa in the north-west and Mont Pennevelle in the east nobody knows where the works ran, or whether there were any. Those stretches are guesses."
+    view: { center: [4.48500, 47.54000], size_km: [11.5, 8] }
+  - t: "-52-08-24T10:00"
+    title: "No corn left"
+    body:
+      - "The day on which help was to come has passed, and the corn is gone. Nobody in the town knows what is happening outside. The leaders meet. Some want to give up, some to break out while they still have strength (Caesar 7.77)."
+      - "Critognatus, a nobleman of the Arverni, wants neither. He says that they should live on the bodies of those who are too old or too young to fight, as their fathers did when the Cimbri and Teutons shut them in. The council decides to try everything else first (7.77-78)."
+    doubt: "Only Caesar tells of this speech. He was outside the walls, and it made his enemy look savage. How he learned of it he does not say."
+    view: { center: [4.50000, 47.53850], size_km: [5, 3.8] }
+  - t: "-52-08-25T10:30"
+    title: "The people sent out"
+    body:
+      - "Those who are too weak or too old to fight have to leave the town. For the most part they are its own people. 'The Mandubii, whose town had received them, were compelled to leave it with wives and children' (Caesar 7.78)."
+      - "They walk down to the Roman works and beg in tears to be taken in as slaves, if only they are fed. Caesar has guards posted on the rampart and does not let them through (7.78). The town does not take them back either."
+      - "Caesar's story leaves them there. Dio, a Roman historian of the third century, finishes it. They 'perished most miserably between the city and the camp, because neither party would receive them' (40.40)."
+    doubt: "Nobody wrote down how many they were or on which side they stood. The place on the map is a guess. Dio thinks that Caesar hoped they would be let back in and eat what was left in the town."
+    view: { center: [4.48500, 47.53700], size_km: [5, 3.8] }
+  - t: "-52-08-29T15:30"
+    title: "The army of Gaul"
+    body:
+      - "Help comes at last. More than forty peoples have sent men, under four leaders. Commius, one of them, was Caesar's friend until this year. They camp on a hill not a mile from the Roman works (Caesar 7.75-76, 7.79)."
+      - "From the town the besieged can see them, and they run together and congratulate each other (7.79). The Romans now stand between two armies."
+    facts: [["Relief army, Caesar", "8,000 horsemen, about 250,000 on foot"], ["Plutarch", "300,000 (Caesar 27)"]]
+    doubt: "Most modern writers think that these numbers are far too high. Nobody can say what the true one was. The hill was probably that of Mussy, south-west of the plain."
+    view: { center: [4.48500, 47.54000], size_km: [11.5, 8] }
+  - t: "-52-08-30T12:00"
+    title: "A battle that everybody can see"
+    body:
+      - "The next day the Gallic horsemen fill the plain. Caesar sends his own out against them. Archers hidden among the Gauls wound many Romans, and from the hills and the town both armies shout for their side (Caesar 7.79-80)."
+      - "It goes on from noon until almost sunset. Then the German horsemen mass in one place, charge and break the line. The archers are left behind and killed. The men who came out of Alesia go back in, close to despair (7.80)."
+    view: { center: [4.46600, 47.53900], size_km: [6, 4.4] }
+  - t: "-52-09-01T00:10"
+    title: "Midnight on the ramparts"
+    body:
+      - "The Gauls spend a day making hurdles, ladders and hooks. At midnight they come silently across the plain, and then shout so that the town will hear. Vercingetorix has the trumpet blown and leads his men out (Caesar 7.81)."
+      - "It is too dark to see far, and many are hurt on both sides. Marcus Antonius and Gaius Trebonius bring men up from forts that are not attacked. Close to the works the Gauls run into the hooks and pits. Before daybreak they turn back. The men from the town are still filling in the first ditches (7.81-82)."
+    view: { center: [4.46600, 47.53900], size_km: [6, 4.4] }
+  - t: "-52-09-02T12:10"
+    title: "The weak place"
+    body:
+      - "People from the neighbourhood tell the Gauls where the ring is weak. In the north a hill was too big to be enclosed, and two legions camp on the slope below it. Vercassivellaunus takes 60,000 chosen men round behind that hill in the night. They rest, and at noon they come down on the camp (Caesar 7.83)."
+      - "At the same time the horsemen move up in the plain, and Vercingetorix comes out of the town with hooks and hurdles. The Romans have to fight everywhere at once, and they hear shouting behind their backs (7.83-84)."
+    doubt: "Napoleon III's men thought that they had found this camp at the foot of Mont Réa. The digs of the 1990s did not confirm it, and it has not been found since. The map puts it on the slope of Mont Réa, which fits Caesar's words."
+    view: { center: [4.48000, 47.55200], size_km: [4.6, 3.4] }
+  - t: "-52-09-02T14:00"
+    title: "Attacked from both sides"
+    body:
+      - "Caesar has found a place from which he can see the field, and sends help from there. Labienus goes to the upper camp with six cohorts, perhaps 2,000 to 3,000 men (Caesar 7.85-86)."
+      - "The men from the town give up on the strong works in the plain and climb against the steep places. They drive the Romans from the towers, fill the ditches and pull down the rampart. Caesar sends young Brutus, then Gaius Fabius, and at last goes himself with fresh men. The gap holds (7.86-87)."
+    doubt: "Which steep places these were is not told. The map puts them below the hill of Flavigny. That a cohort had 300 to 500 men by now is an estimate."
+    view: { center: [4.49200, 47.53400], size_km: [5, 3.8] }
+  - t: "-52-09-02T15:45"
+    title: "The red cloak"
+    body:
+      - "At the upper camp the attackers have heaped earth over the traps and against the rampart. Labienus gathers forty cohorts and sends word that he must fight in the open. Caesar comes with four more cohorts and some of the horsemen. Both sides know him by the colour of his cloak, and a shout runs along the whole ring (Caesar 7.87-88)."
+      - "The Romans throw no spears and draw their swords. Then other horsemen, whom Caesar sent round outside the works, appear behind the Gauls. They turn and run, and very many are killed. In the town they see it and call their men back. The great army leaves its camp the same evening (7.88)."
+    doubt: "Caesar writes of the cloak's colour and does not name it. His translator Edwards explains that it was the scarlet cloak of a general."
+    view: { center: [4.48000, 47.55200], size_km: [4.6, 3.4] }
+  - t: "-52-09-03T11:00"
+    title: "Vercingetorix gives himself up"
+    body:
+      - "Vercingetorix tells the council that he fought for the freedom of all, and that they may hand him over dead or alive. Caesar sits down in front of his camp. The weapons are given up and the leaders are brought to him (Caesar 7.89)."
+      - "Others tell it with more show. In Plutarch he puts on his finest armour, rides round Caesar once, jumps down and sits at his feet (Caesar 27). In Dio he comes without a word to anybody, very tall in his armour, and falls on his knees (40.41)."
+      - "Each Roman soldier gets one prisoner as his share. Caesar keeps back the Aedui and Arverni, some 20,000, to win their peoples over (7.89-90). The others will be slaves. What became of Alesia's own people, he does not say."
+    facts: [["Sent home", "about 20,000"], ["Vercingetorix", "six years a prisoner, then put to death"]]
+    view: { center: [4.47200, 47.53500], size_km: [4.4, 3.3] }
+notes:
+  - "Almost everything here comes from one witness, Julius Caesar, who won and who wrote for readers in Rome. Dio, writing more than two centuries later, tells some things differently, and the text says where."
+  - "The dates and hours are estimates. Caesar gives the order of events, the days between some of them and times such as midnight, noon and sunset. The number of days from the start of the siege to the arrival of help is worked out from the thirty days of corn."
+  - "Where each legion stood, how many men a mark stands for and the ways between the places are a sketch. The Roman works follow plans of the excavations and may be some 300 metres off."
+  - "Numbers are Caesar's unless the text says otherwise. Modern writers doubt the large ones."
+sources:
+  - { title: "Caesar, The Gallic War 7.63-74, trans. H. J. Edwards (Loeb, 1917), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/7F*.html" }
+  - { title: "Caesar, The Gallic War 7.75-90, trans. H. J. Edwards (Loeb, 1917), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/7G*.html" }
+  - { title: "Cassius Dio, Roman History 40.39-41, trans. E. Cary (Loeb, 1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/40*.html" }
+  - { title: "Plutarch, Life of Caesar 27, trans. B. Perrin (Loeb, 1919), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html" }
+  - { title: "Michel Reddé, L'avenir d'Alésia, in the journal of UN@ éditions", url: "https://una-editions.fr/32-l-avenir-d-alesia/" }
+  - { title: "Siège d'Alésia (French Wikipedia), for its notes on the excavations", url: "https://fr.wikipedia.org/wiki/Si%C3%A8ge_d%27Al%C3%A9sia" }
+  - { title: "Battle of Alesia (Wikipedia), for modern estimates of the numbers", url: "https://en.wikipedia.org/wiki/Battle_of_Alesia" }
+  - { title: "Vercingetorix (Wikipedia), for the year of his death", url: "https://en.wikipedia.org/wiki/Vercingetorix" }
+  - { title: "Jona Lendering, Alesia (52 BCE), on Livius.org", url: "https://www.livius.org/articles/battle/alesia-52-bce/" }

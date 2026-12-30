@@ -2,8 +2,9 @@ id: bulavin-rebellion
 name: Bulavin Rebellion
 start: "1707"
 end: "1708"
-tier: C
+tier: B
 summary: A rising of Don Cossacks and runaway peasants against Peter the Great’s government, begun in October 1707 when the ataman Kondraty Bulavin and his men killed Prince Yury Dolgorukov, sent to hunt down fugitive serfs on the Don. In 1708 Bulavin took the Don Cossack capital, Cherkassk, but a government army under Yury’s brother Vasily burned Cossack settlements, Bulavin died that July when Cossacks turned against him, and some 2,000 of his followers fled to the Kuban.
+countries: [ru, ua]
 sides:
   - id: reb
     name: Bulavin’s rebels
@@ -18,8 +19,148 @@ sides:
     success: Government success
 notes:
   - Dates are Old Style (Julian), as used in Russia, which ran eleven days behind the Gregorian calendar.
+  - "Accounts differ on some dates: the attack at Shulgin is put on 8 or 9 October, and the fall of Tsaritsyn before or after Bulavin’s death."
 sources:
   - title: Bulavin Rebellion (Wikipedia)
     url: https://en.wikipedia.org/wiki/Bulavin_Rebellion
   - title: Kondraty Bulavin (Wikipedia)
     url: https://en.wikipedia.org/wiki/Kondraty_Bulavin
+  - title: Bulavin Rebellion (Wikipedia, in Russian)
+    url: https://ru.wikipedia.org/wiki/Булавинское_восстание
+  - title: Bulavin Rebellion (Wikipedia, in Ukrainian)
+    url: https://uk.wikipedia.org/wiki/Булавінське_повстання
+  - title: Bulavin, Kondratii (Internet Encyclopedia of Ukraine)
+    url: https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CU%5CBulavinKondratii.htm
+steps:
+  - title: A night on the Aidar
+    date: September – December 1707
+    when: "1707-09"
+    borders: "1707-10-09"
+    countries: [ru, ua]
+    body:
+      - War with Sweden and new taxes drove Russian peasants from their villages. Thousands ran to the Don, where by old custom the Cossacks gave nobody back. In July 1707 Peter the Great ordered a search. Prince Yury Dolgorukov went from settlement to settlement along the Donets and its side rivers, wrote down everyone who had come lately and sent some 2,000 people back to their owners, by one account more than 3,000. His men flogged and beat those who hid.
+      - On the night of 8 October about 150 men under Kondraty Bulavin, a Cossack captain from the salt town of Bakhmut, fell on the prince’s camp in Shulgin and killed him and his officers. The Don’s own ataman, Maksimov, turned on Bulavin. With Cossacks and Kalmyk horsemen he scattered the rebels at Zakotny. Of 230 prisoners some were executed and others maimed. Bulavin escaped to the Zaporozhian Cossacks and wintered at Kodak on the Dnieper, from where he sent out letters calling people to rise.
+    facts:
+      - [People sent back, "about 2,000, or more than 3,000 by another count"]
+      - [Attack at Shulgin, "night of 8 October 1707, Old Style"]
+    markers:
+      - kind: event
+        side: ru
+        name: Cherkassk
+        date: September 1707
+        text: Seat of the Don Cossacks. Dolgorukov read out the tsar’s order here.
+        lonlat: [40.04, 47.24]
+        lp: b
+      - kind: battle
+        side: reb
+        name: Shulgin
+        date: 8 October 1707
+        text: Prince Yury Dolgorukov killed. Some accounts give 9 October.
+        lonlat: [38.95, 49.2]
+        lp: r
+      - kind: event
+        side: reb
+        name: Bakhmut
+        date: 1705–1707
+        text: Its salt pans were the cause of an older quarrel. Bulavin had seized them once already, in 1705.
+        lonlat: [38.0, 48.6]
+        lp: b
+      - kind: held
+        side: reb
+        name: Kodak
+        date: winter of 1707–1708
+        text: Bulavin’s winter quarters. The hetman Mazepa ordered his arrest, and the Zaporozhians refused.
+        lonlat: [35.1, 48.4]
+        lp: l
+    arrows:
+      - side: ru
+        label: Yury Dolgorukov
+        phase: 1
+        via: [[40.1, 47.35], [40.75, 47.7], [40.35, 48.3], [39.6, 48.7], [39.1, 49.1]]
+        label_at: [41.0, 48.1]
+      - side: reb
+        label: Bulavin
+        phase: 2
+        via: [[38.75, 49.1], [37.8, 48.95], [36.5, 48.75], [35.25, 48.45]]
+  - title: Ataman for two months
+    date: April – July 1708
+    when: "1708-04"
+    borders: "1708-06"
+    countries: [ru, ua]
+    body:
+      - In spring Bulavin came back and gathered followers on the Khopyor, 20,000 by the highest count. On 1 May the poorer Cossacks of Cherkassk let him in. Maksimov was executed and his treasury shared out. The new rulers set a low price for bread, and on 9 May Bulavin was elected ataman. He wrote to the tsar for peace and to the Zaporozhians for help, and he split his forces three ways. One part went up the Donets, one to the Volga and one to the fortress of Azov.
+      - The dead prince’s brother, Vasily Dolgorukov, came against him with about 32,000 men, among them Ukrainian Cossack regiments sent by Mazepa. They burned settlements as they went and killed the people in them. After defeats on the Donets and at Azov, the better-off Cossacks saw that the rising was lost. On 7 July they surrounded Bulavin’s house. He was found shot in the head. The government said that he had killed himself.
+    facts:
+      - [Government army, "about 32,000, or 30,000 by another count"]
+      - [Bulavin’s death, "7 July 1708, Old Style; suicide or murder"]
+    markers:
+      - kind: taken
+        side: reb
+        name: Cherkassk
+        date: 1 May 1708
+        text: Opened to Bulavin by the poorer Cossacks. He died here ten weeks later.
+        lonlat: [40.04, 47.24]
+        lp: r
+      - kind: battle
+        side: ru
+        name: Tor
+        date: 30 June and 2 July 1708
+        text: The northern rebels were beaten here, by today’s Sloviansk, and at Kryva Luka nearby. Their leader Semyon Drany was killed.
+        lonlat: [37.62, 48.85]
+        lp: l
+      - kind: siege
+        side: ru
+        name: Saratov
+        date: 26 May 1708
+        text: Besieged in vain by Ignat Nekrasov’s band.
+        lonlat: [46.03, 51.53]
+        lp: t
+      - kind: taken
+        side: reb
+        name: Tsaritsyn
+        date: summer of 1708
+        text: Today’s Volgograd. The rebels took it and executed the governor; troops from Astrakhan drove them out by August.
+        lonlat: [44.5, 48.7]
+        lp: r
+      - kind: battle
+        side: ru
+        name: Azov
+        date: 6 July 1708
+        text: The attack on the tsar’s fortress failed.
+        lonlat: [39.42, 47.11]
+        lp: l
+    arrows:
+      - side: reb
+        label: Bulavin
+        phase: 1
+        via: [[41.7, 51.0], [42.2, 50.2], [42.5, 49.4], [42.7, 48.6], [42.1, 47.75], [40.9, 47.45], [40.15, 47.3]]
+      - side: reb
+        label: Nekrasov
+        phase: 2
+        via: [[41.8, 47.75], [43.3, 48.9], [45.0, 50.0], [45.85, 51.35]]
+      - side: reb
+        label: Drany
+        phase: 2
+        via: [[39.95, 47.4], [39.9, 48.2], [39.0, 48.75], [37.8, 48.9]]
+      - side: ru
+        label: Vasily Dolgorukov
+        phase: 3
+        via: [[38.2, 50.4], [37.9, 49.7], [37.65, 49.0]]
+      - side: reb
+        phase: 3
+        via: [[39.95, 47.22], [39.7, 47.15], [39.48, 47.12]]
+      - side: ru
+        phase: 4
+        via: [[37.9, 48.75], [38.9, 48.3], [39.8, 47.6], [39.99, 47.33]]
+outcome:
+  title: The Don loses its freedom
+  countries: [ru, ua]
+  body:
+    - The government won. Dolgorukov entered Cherkassk on 27 July, the Cossacks swore loyalty to the tsar, and forty leaders were hanged a week later. Nikita Goly fought on in the steppe until November. At least eight settlements were wiped out, and by one estimate the Don lost up to a third of its people, dead, sent back or fled. Fugitives were returned to their owners.
+    - Ignat Nekrasov took about 2,000 people out of the tsar’s reach, to the Kuban in the land of the Crimean khan. When Russian armies came there too, the group moved on to the Ottoman Empire in 1740 and kept its language, customs and dress. A large group of descendants came back to the Soviet Union in 1962. Peter took the land along the Donets from the Don Cossacks and ended most of their self-rule.
+  facts:
+    - [Result, "Government victory"]
+    - [Land, "Cossack land on the Donets went to the state; the map shows it as Russian throughout"]
+    - [Hanged at Cherkassk, "40, on 3 August 1708"]
+    - [The Don’s losses, "up to a third of the population, by one estimate"]
+    - [Fled to the Kuban, "about 2,000"]
