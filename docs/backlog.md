@@ -98,6 +98,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Jerusalem's citadel before 1099,** which the 3D city lacks, and its houses after the fall of 70, which look unharmed. *Suggested place.*
 - [ ] **Taytu and Alula against Prouty's and Erlich's books,** and a Kunama or Nara voice for the raid of 1886. *Suggested place.*
 - [ ] **Bly, Lindbergh and Earhart against their sources,** and the Atlantic flights of Chamberlin and Byrd in 1927. *Suggested place.*
+- [ ] **Delhi:** the Magazine, the kotwali, Hindu Rao's house, Metcalfe House, Ludlow Castle and Birla House are missing, and the bridge of boats ends in the water short of Salimgarh. The stage of 1947 puts the flag on the Red Fort on 15 August, and one history of the ceremonies says 16 August. *Suggested place.*
+- [ ] **Delhi's two stories against their witnesses.** Dastanbuy, Tytler and Kidwai are still to be read in full. *Suggested place.*
 
 ## Priority 3: open to everyone
 
