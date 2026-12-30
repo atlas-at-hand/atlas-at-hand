@@ -2,7 +2,7 @@ id: cayuse-war
 name: Cayuse War
 start: "1847-11-29"
 end: "1855"
-tier: C
+tier: B
 summary: "A war in the Oregon Country between the Cayuse and the American settlers of the Willamette Valley, which began with the killing of the missionaries Marcus and Narcissa Whitman. Wagon trains on the Oregon Trail brought measles to the Columbia Plateau in 1847, and the epidemic killed about half of the Cayuse, while most white children treated at the Whitman mission at Waiilatpu, near today’s Walla Walla, recovered. On 29 November 1847 a group of Cayuse men led by Tiloukaikt and Tomahas, believing that Whitman was poisoning their people, killed him, his wife and eleven others at the mission and held some fifty people captive, most of them women and children, until Peter Skene Ogden of the Hudson’s Bay Company ransomed them a month later. The Provisional Government of Oregon raised about 500 volunteers, the Oregon Rifles, under Cornelius Gilliam, who fought the Cayuse and some of their allies at Sand Hollow on 24 February 1848 and burned villages, but could not bring the war to an end; Gilliam was killed in an accident in March. The war led Congress to organise Oregon Territory in August 1848. In 1850 the Cayuse handed over five men, Tiloukaikt, Tomahas, Klokamas, Isaiachalakis and Kimasumpkin, who were tried and hanged at Oregon City on 3 June 1850; whether all of them had taken part in the killings is doubted. Raids and patrols went on until the Walla Walla Council of 1855, where the Cayuse ceded most of their land and were placed with the Umatilla and Walla Walla on the Umatilla Reservation, and some of them fought again in the Yakima War."
 countries: [us]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Cayuse
     polities: [cayuse]
     ink: brown
+    moves: Cayuse moves
+    success: Cayuse success
   - id: us
     name: Provisional Government of Oregon (Oregon Rifles), then the United States
     polities: [united-states]
     ink: blue
+    moves: Oregon volunteers’ moves
+    success: Oregon volunteers’ success
 notes:
   - "The Cayuse saw the Whitmans’ mission as part of a wave of settlement on their land, and in Cayuse belief a healer whose patients died could be held responsible; American accounts long called the killings the Whitman massacre and remembered the Whitmans as martyrs."
 sources:
@@ -25,3 +29,111 @@ sources:
     url: https://www.nps.gov/whmi/index.htm
   - title: Cayuse people (Wikipedia)
     url: https://en.wikipedia.org/wiki/Cayuse_people
+  - title: "Cayuse Indian War, 1847–1855 (William L. Lang, Oregon Encyclopedia)"
+    url: https://www.oregonencyclopedia.org/articles/cayuse-indian-war-1847-1855/
+  - title: Cornelius Gilliam (Oregon Encyclopedia)
+    url: https://www.oregonencyclopedia.org/articles/gilliam_cornelius/
+  - title: "Palouse Indians and Oregon Volunteers battle, March 14, 1848 (HistoryLink)"
+    url: https://www.historylink.org/File/7807
+  - title: "History of Oregon, volume 1, chapter 25 (H. H. Bancroft, 1886, Wikisource)"
+    url: https://en.wikisource.org/wiki/History_of_Oregon_(Bancroft)/Volume_1/Chapter_25
+  - title: Cayuse Five (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Cayuse_Five
+steps:
+  - title: Measles and the killings at Waiilatpu
+    date: "November 1847 – January 1848"
+    when: "1847-11-29"
+    borders: "1847-11-29"
+    countries: [us]
+    body:
+      - "Marcus and Narcissa Whitman had kept a mission among the Cayuse since 1836, and it had become a stop for wagon trains bound for the Willamette. In 1847 measles killed about half of the Cayuse. Whitman treated the sick, but his Cayuse patients died while most white children lived. Many came to believe that he was poisoning them. On 29 November a group of Cayuse men killed him, his wife and eleven others."
+      - "About fifty people were held at the mission. Peter Skene Ogden of the Hudson’s Bay Company came up the river from Fort Vancouver and got them released on 29 December for blankets, shirts, guns and tobacco. By then the settlers’ government in the Willamette valley had voted to raise 500 men, and a first company had reached The Dalles."
+    facts:
+      - [Cayuse dead of measles, "About half the nation"]
+      - [Killed at the mission, "13; about 50 people held for a month"]
+    markers:
+      - kind: event
+        side: cay
+        name: Waiilatpu
+        date: "29 November 1847"
+        text: "The Whitman mission in Cayuse country, near today’s Walla Walla."
+        lonlat: [-118.464, 46.042]
+        lp: r
+      - kind: event
+        name: Fort Vancouver
+        date: "December 1847"
+        text: "Base of the Hudson’s Bay Company, which bought the captives free."
+        lonlat: [-122.657, 45.625]
+        lp: t
+      - kind: event
+        side: us
+        name: Oregon City
+        date: "December 1847"
+        text: The settlers’ provisional government voted to go to war.
+        lonlat: [-122.607, 45.357]
+        lp: b
+    arrows:
+      - side: us
+        label: First company
+        via: [[-122.55, 45.4], [-122.1, 45.6], [-121.6, 45.68], [-121.2, 45.62]]
+  - title: Gilliam’s march
+    date: "February – March 1848"
+    when: "1848-02-24"
+    borders: "1848-02-24"
+    countries: [us]
+    body:
+      - "Cornelius Gilliam led the volunteers up the Columbia in February 1848. Three commissioners rode with them to look for peace, and he had little patience with them. On 24 February some 300 Cayuse met the column among the sand hills and fought until sunset. The Cayuse had eight dead, by the settlers’ count, and their chief Five Crows was badly wounded. Five volunteers were hurt."
+      - "The volunteers built Fort Waters from the ruins of the mission. The Nez Perce came to talk on 7 March and stayed out of the war. The men who had killed the Whitmans had fled. Hunting for them near the Tucannon, Gilliam’s men took a herd of horses, by some accounts a Palouse herd. The Palouse, who had no part in the killings, fought them for thirty hours on the way back to the Touchet. On 24 March Gilliam died when a gun went off by accident."
+    facts:
+      - [Sand Hollow, "24 February 1848; 8 Cayuse killed by the settlers’ count, 5 volunteers wounded"]
+      - [Fight with the Palouse, "14–15 March 1848, about 30 hours"]
+    markers:
+      - kind: battle
+        side: us
+        name: Sand Hollow (approximate)
+        date: "24 February 1848"
+        text: The Cayuse tried to stop the column here and fell back at sunset.
+        lonlat: [-119.5, 45.68]
+        lp: t
+      - kind: event
+        side: us
+        name: Fort Waters
+        date: "March 1848"
+        text: "The volunteers’ camp in the ruins of the mission, where the Nez Perce came to council."
+        lonlat: [-118.464, 46.042]
+        lp: b
+      - kind: battle
+        side: cay
+        name: Touchet River (approximate)
+        date: "15 March 1848"
+        text: Some 400 to 500 Palouse raced the volunteers to the river. The volunteers got across and marched back to the mission.
+        lonlat: [-118, 46.3]
+        lp: r
+      - kind: event
+        name: Well Spring (approximate)
+        date: "24 March 1848"
+        text: Gilliam was killed by accident at this camp on the Oregon Trail.
+        lonlat: [-119.71, 45.62]
+        lp: b
+    arrows:
+      - side: us
+        label: Gilliam
+        phase: 1
+        via: [[-121.1, 45.6], [-120.4, 45.62], [-119.65, 45.7], [-119, 45.95], [-118.55, 46.05]]
+      - side: us
+        label: To the Tucannon and back
+        phase: 2
+        via: [[-118.45, 46.1], [-118.35, 46.35], [-118.19, 46.53]]
+outcome:
+  title: "Five hanged, and the land signed away"
+  borders: "1855-06-30"
+  countries: [us]
+  land: false  # the Cayuse own no land on the map
+  body:
+    - "The volunteers went home in 1848 without the men they had come for, but the settlers got what they wanted. News of the war pushed Congress to make Oregon a territory that August. The Cayuse, few and ill, were cut off and hunted in the hills. In 1850 five men gave themselves up or were handed over. They were tried at Oregon City in May and hanged on 3 June."
+    - "The judge rejected the defence that Cayuse law allowed the killings and that Oregon had no territorial government when they happened. In 1855 the Cayuse signed the treaty of Walla Walla and moved to a reservation on the Umatilla that they still share with the Umatilla and Walla Walla."
+  facts:
+    - [Result, "Settlers’ victory; the Cayuse forced to give up five men"]
+    - [Cayuse lost, "Most of their land, by the treaty of 1855"]
+    - [Executed, "Five Cayuse men, Oregon City, 3 June 1850"]
+    - [Treaties, "Walla Walla, June 1855"]
