@@ -23,7 +23,7 @@ method: >-
   gauges. The Volga, the Ural and other large rivers are Natural Earth's of today, cut where the sea begins, and run on
   over the dry sea floor along lines that the atlas estimates.
 uncertainty: >-
-  The ground is today's. The Volga has built much of its delta since, so its shores before 1900 may be wrong by tens of kilometres. On the
+  The ground is today's. The Volga and the Ural have built much of their deltas since. Where the deltas met the sea at its high stands is an estimate, the same at every date, and may be wrong by tens of kilometres. On the
   northern plain one metre of level moves the shore by up to 30 km. The highest dated shore of the Khvalynian sea lies at 35 metres, which is drawn for about
   16,500 to 15,000 years ago. A higher one at 48 to 50 metres has no date and is not drawn. Others put the high stand at 22 metres, or
   a first one before 25,000 years ago. The low at the end of the ice age lay at 50 metres below the ocean at least, by some accounts at 80.
@@ -48,7 +48,7 @@ natural_earth:                          # all other rivers and lakes in the box 
   rivers: [Volga, Ural, Terek, Sulak, Samur, Kura, Sefid, Atrek]
 
 levels:
-  - name: Caspian Sea
+  - name: Caspian Sea of the ice age
     # Without the ground west of the divide in the Manych, which today lies at 26 m. The overflow narrows there.
     area: [[44.00, 42.50], [44.00, 45.70], [43.10, 46.02], [43.10, 46.10], [44.00, 46.40], [44.00, 52.00], [56.50, 52.00], [56.50, 36.25], [46.00, 36.25], [46.00, 42.50]]
     steps: 2
@@ -62,6 +62,17 @@ levels:
       - [10050 BCE, -12]
       - [9000 BCE, -50]                 # Mangyshlak, about 11,000 to 8,600 radiocarbon years ago
       - [7650 BCE, -50]
+      - [7649 BCE, none]
+  # The same sea since the end of the ice age. The Volga and the Ural have built their plains and deltas into it, and the contour of today's ground would
+  # flood them up to Sarai at each high stand. So the area ends at a line where the delta may have met the sea before the 19th century. An estimate.
+  - name: Caspian Sea of the last 9,000 years
+    area: [[44.00, 42.50], [44.00, 45.90], [46.60, 45.85], [47.10, 45.62], [47.45, 45.78], [47.85, 45.74], [48.20, 45.90], [48.60, 45.92], [48.95, 46.10], [49.25, 46.35], [49.55, 46.48], [49.90, 46.80], [50.50, 47.10], [51.00, 47.32],
+           [51.40, 47.38], [51.62, 47.30], [51.85, 47.02], [52.05, 47.05], [52.35, 47.30], [52.90, 47.36], [53.40, 47.25], [53.80, 47.05], [56.50, 47.00],
+           [56.50, 42.40], [52.95, 42.35], [52.60, 42.00], [52.68, 41.75], [52.76, 41.45], [52.85, 41.20], [52.88, 41.05], [52.87, 40.85], [52.82, 40.62], [53.40, 40.45], [56.50, 40.40], [56.50, 36.25], [46.00, 36.25], [46.00, 42.50]]   # not the Garabogazkol
+    steps: 2
+    levels:
+      - [7650 BCE, none]
+      - [7649 BCE, -50]
       - [6000 BCE, -24]                 # an estimate. "Generally moderately high" (Leroy and others)
       - [300, -25]
       - [600, -29]                      # Karpychev: -28 to -31 from 600 to 900
@@ -92,25 +103,26 @@ levels:
       - [2017, -28]
       - [2023, -29.1]                   # November 2023
       - [2026, -29.3]                   # NASA's satellites have it 0.2 m lower than in January 2024
-  # Its bed lies above the level that GEBCO's water surface shows, so that one outline stands for all levels.
+  # GEBCO has a made-up bed there and not the spits before it, so one contour stands for all levels, and the spits are a gap between the two areas.
   - name: Garabogazkol
-    area: [[52.74, 41.75], [52.86, 41.35], [52.94, 41.00], [53.02, 40.60], [54.00, 40.55], [55.10, 40.70], [55.10, 41.20], [54.20, 41.85], [53.95, 42.25], [53.00, 42.25]]
+    area: [[52.76, 41.75], [52.84, 41.45], [52.92, 41.20], [52.95, 41.05], [52.95, 40.85], [52.98, 40.60], [54.00, 40.55], [55.10, 40.70], [55.10, 41.20], [54.20, 41.85], [53.95, 42.25], [53.00, 42.25]]
     levels:
-      - [20000 BCE, -27.6]
-      - [9600 BCE, -27.6]
+      - [20000 BCE, -25.5]
+      - [9600 BCE, -25.5]
       - [9500 BCE, none]                # cut off. An estimate
       - [6700 BCE, none]
-      - [6600 BCE, -27.6]
-      - [1050, -27.6]
+      - [6600 BCE, -25.5]
+      - [1050, -25.5]
       - [1100, none]                    # cut off while the sea stands lower than about -31 m. An estimate
       - [1234, none]
-      - [1270, -27.6]
-      - [1980, -27.6]                   # the dam closes in March
+      - [1270, -25.5]
+      - [1980, -25.5]                   # the dam closes in March
       - [1984, none]
       - [1992, none]                    # opened in June
-      - [1996, -27.6]
+      - [1996, -25.5]
 
 rivers:
+  - {name: Strait to the Garabogazkol, lines: [[[52.84, 41.08], [52.97, 41.07]]], periods: [[6600 BCE, 1050], [1270, 1980], [1992, now]]}
   - {name: Volga, natural_earth: Volga, area: [[42.48, 45.50], [49.50, 45.50], [49.50, 52.00], [42.48, 52.00]], periods: [[20000 BCE, now]]}
   - {name: Volga over the sea floor, lines: [[[48.63, 46.09], [48.90, 45.70], [49.30, 45.20], [49.60, 44.70], [50.00, 44.20], [50.10, 43.90]]], periods: [[20000 BCE, now]]}
   - {name: Ural, natural_earth: Ural, area: [[50.00, 46.50], [56.60, 46.50], [56.60, 52.00], [50.00, 52.00]], periods: [[20000 BCE, now]]}

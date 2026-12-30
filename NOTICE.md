@@ -185,7 +185,13 @@ The shores of Ionia and the bay of Troy are the project's own lines. Single plac
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the
 plains was made by a script from Copernicus WorldDEM-30, with the same notice as at
-Constantinople, changed. Today's coast, lakes and rivers in all these regions are
+Constantinople, changed. The shores of the Aral Sea, Lake Sarykamysh and the
+Caspian Sea are contour lines of the GEBCO_2026 Grid, made by a script and changed.
+The levels of the Caspian follow the lists in Naderi Beni and others (2013),
+doi:10.5194/cp-9-1645-2013, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
+and in Gelfan and others (2024), doi:10.5194/hess-28-241-2024, CC BY 4.0. The
+outline of the eastern Aral basin in 2004 follows points read by eye off NASA's Blue
+Marble. The rivers there are Natural Earth's, in the public domain. Today's coast, lakes and rivers in all these regions are
 from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
