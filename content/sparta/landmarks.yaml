@@ -1,0 +1,251 @@
+# The landmarks of Sparta, Amyclae, the Menelaion and Mystras, with the recipe each one is drawn from (web/src/city/landmarks.ts and sparta.ts
+# know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places are those of OpenStreetMap, or are read by eye from the
+# plan in the Ephorate's guide to the acropolis. Sizes are published ones where the README's sources give them, else those of the map; heights are
+# estimates. New here is the kind lakonian: the throne of Apollo, his round altar, the shrine of the Menelaion and the round building.
+
+# The age of the palaces
+- {id: mansion-menelaion, name: Mansion on the ridge, at: [37.066339, 22.454683], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 24, depth: 20, height: 6, court: [8, 6]},
+   phases: [[1450 BCE, 1420 BCE, whole], [1420 BCE, 1330 BCE, whole, {kind: hittite, width: 24, depth: 18, height: 6, court: [7, 6]}], [1330 BCE, 1210 BCE, whole], [1210 BCE, 1000 BCE, ruin], [1973, now, floor]], built: "three houses in turn from about 1450 BCE; burned in the late 13th century BCE",
+   text: "Three great houses stood here one after another. The first, of about 1450 BCE, had three rows of rooms with a hall in the middle and was soon destroyed. The last burned in the late 13th century BCE. Some think that such houses were the models for the palaces of Mycenae and Pylos. The size and height here are estimates.", wiki: "fr:Ménélaion"}
+- {id: vapheio, name: Tomb of Vapheio, at: [37.020237, 22.467677], turn: 55, rank: 1, evidence: standing,
+   shape: {kind: beehive, diameter: 10.2, height: 9.5, dromos: [3.3, 29.8], door: [1.9, 4]},
+   phases: [[1490 BCE, 1000 BCE, whole], [1000 BCE, 1889, grass], [1889, now, ruin]], built: "about 1500 to 1450 BCE; dug in 1889",
+   text: "A beehive tomb with a passage almost 30 metres long. Christos Tsountas found a pit in its floor that robbers had missed, with two gold cups on which men catch bulls. They are now in Athens. The vault has fallen, and its walls were raised to about 6 metres in 1962.", wiki: Vaphio}
+- {id: ayios-vasileios, name: Palace of Ayios Vasileios, at: [36.979206, 22.478352], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 62, depth: 48, height: 6, court: [30, 22]},
+   phases: [[1400 BCE, 1290 BCE, whole], [1290 BCE, 1270 BCE, ruin], [1270 BCE, 1200 BCE, whole, {kind: hittite, width: 40, depth: 32, height: 5.5, court: [18, 14]}], [1200 BCE, 1000 BCE, ruin], [2009, now, floor]], built: "14th century BCE; found in 2008",
+   text: "A palace around a court with porches, and probably the seat of the rulers of this valley. Clay tablets in Linear B, found in 2008, show that its scribes counted goods in Greek. A fire destroyed it about 1300 BCE, a part was built up again, and that burned too. Only a part is dug, so its outline here is an estimate.", wiki: "Agios Vasileios, Laconia", also: ["de:Agios Vasileios (Lakonien)"]}
+
+# Helen, Menelaus and Apollo
+- {id: menelaion, name: Menelaion, at: [37.065746, 22.453578], turn: 235, rank: 1, evidence: standing,
+   shape: {kind: lakonian, form: heroon, width: 23, depth: 16, height: 5, shrine: 4.5},
+   phases: [[700 BCE, 580 BCE, whole, {kind: shrine, side: 5, foot: 0.6, height: 4, square: true}], [580 BCE, 470 BCE, whole, {kind: lakonian, form: heroon, width: 13, depth: 10, height: 1.6, shrine: 4}], [470 BCE, 100 BCE, whole], [100 BCE, now, ruin]], built: "worship from about 700 BCE; the terrace of the 5th century BCE",
+   text: "The shrine of Menelaus and his wife Helen, for whom the legend sends the Greeks to Troy. People left gifts here from about 700 BCE; a small bronze bottle says that a certain Deinis gave it to Helen, wife of Menelaus. The terrace of large blocks still stands. The shrine on it, its size and the year in which worship ended are estimates.", wiki: "fr:Ménélaion", also: ["en:Therapne"]}
+- {id: throne-apollo, name: Throne of Apollo, earlier: [Colossus of Apollo, 540 BCE], at: [37.036267, 22.450268], turn: 95, rank: 1, evidence: excavated,
+   shape: {kind: lakonian, form: throne, width: 22, depth: 20, height: 8, statue: 15},
+   phases: [[620 BCE, 540 BCE, early], [540 BCE, 400, whole], [400, 480, ruin], [1890, now, floor]], built: "statue of the late 7th century BCE; throne by Bathykles of Magnesia, about 560 to 520 BCE",
+   text: "Apollo of Amyclae was a shaft of wood clad in bronze, with a face, feet and hands, a helmet, a spear and a bow. Pausanias guessed him to be 30 cubits high, about 14 metres. Bathykles from Asia Minor built a throne like a hall around him, covered with carved legends. Under it lay the tomb of Hyakinthos, whom the god had killed by accident. Little more than foundations is left, so its look is a reconstruction.", wiki: Amyclae, also: ["https://amyklaion.gr/en/sanctuary/throne/", "https://www.theoi.com/Text/Pausanias3B.html"]}
+- {id: altar-amyclae, name: Round altar of Amyclae, at: [37.036159, 22.450572], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: lakonian, form: altar, width: 8, depth: 8, height: 4},
+   phases: [[520 BCE, 400, whole], [1925, now, ruin]], built: "6th century BCE",
+   text: "A round altar of steps, about 8 metres across and 4 high. At the Hyakinthia, a feast of three days in early summer, the first day was for mourning and the next for songs, races and a common meal. Helots and strangers ate with the citizens.", wiki: "https://amyklaion.gr/en/sanctuary/altar/", also: ["en:Hyacinthia"]}
+- {id: churches-amyclae, name: Church on Apollo's hill, at: [37.036321, 22.450133], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 9, depth: 17, height: 6.5},
+   phases: [[480, 640, whole], [640, 950, ruin], [950, 1400, whole, {kind: crossed, width: 9, depth: 10, height: 5.5, dome: 4, top: 9.5}], [1400, 1800, ruin], [1800, 1890, whole, {kind: church, width: 6, depth: 11, height: 4.5}]], built: "5th or 6th century; again in the 10th; Saint Kyriaki about 1800",
+   text: "Christians built a church with a font on the ruins of the throne, then a small one with three apses in the 10th century, and about 1800 the chapel of Saint Kyriaki. Between them people carried the stones of the throne away for buildings in the valley.", wiki: "https://amyklaion.gr/en/sanctuary/chronology/"}
+
+# Artemis Orthia
+- {id: orthia-temple, name: Temple of Artemis Orthia, at: [37.082871, 22.435118], turn: 99, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 7.6, depth: 16.8, step: 0.6, column: 4.6, front: 4, side: 7, stone: poros, around: false},
+   phases: [[700 BCE, 575 BCE, whole, {kind: megaron, width: 4.6, depth: 12, height: 4, porch: 1.5}], [570 BCE, 395, whole], [395, 900, ruin], [900, 1906, grass, {kind: platform, width: 9, depth: 18, height: 0.5, colour: stone}], [1910, now, floor, {kind: platform, width: 7.6, depth: 16.8, height: 0.8, colour: stone}]], built: "about 700 BCE; again about 570 BCE after a flood; renewed in the 2nd century BCE",
+   text: "The goddess Orthia, later joined with Artemis, had her place in a hollow by the river from the 10th or 9th century BCE. After a flood about 570 BCE the ground was raised with sand and a second temple was built. The diggers of 1906 to 1910 found clay masks, ivory carvings and more than 100,000 small lead figures.", wiki: "Sanctuary of Artemis Orthia", also: ["fr:Sanctuaire d'Artémis Orthia"]}
+- {id: orthia-altar, name: Altar of Orthia, at: [37.082835, 22.435366], turn: 99, rank: 2, evidence: excavated,
+   shape: {kind: platform, width: 8.2, depth: 2.6, height: 1.3, colour: stone},
+   phases: [[850 BCE, 395, whole], [1910, now, whole, {kind: platform, width: 8.2, depth: 2.6, height: 0.7, colour: stone}]], built: "9th century BCE, renewed often",
+   text: "Boys were whipped at this altar. A text of Xenophon tells of a contest in which they stole cheeses from it under blows. Under Rome it had become a test of endurance, and Cicero, who came here, was told that boys had died of it. All these reports come from visitors and not from Spartans.", wiki: Sanctuary of Artemis Orthia, also: ["https://antigonejournal.com/2026/05/spartan-cult-artemis-orthia/"]}
+- {id: orthia-theatre, name: Theatre of Orthia, at: [37.082826, 22.435422], turn: 279, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 54, height: 8, orchestra: 23, angle: 285},
+   phases: [[230, 395, whole], [395, 700, ruin], [700, 1906, grass, {kind: cavea, diameter: 54, height: 2.6, orchestra: 23, angle: 285}], [1906, now, ruin, {kind: cavea, diameter: 54, height: 3, orchestra: 23, angle: 285}]], built: "3rd century CE",
+   text: "A horseshoe of stone seats around the altar, open towards the temple. It was built for the people who came from all over the empire to see boys flogged as their forefathers were said to have been. The contest went on into the 4th century.", wiki: "Sanctuary of Artemis Orthia"}
+
+# The acropolis and the agora
+- {id: athena-chalkioikos, name: Athena of the Bronze House, at: [37.082745, 22.423383], turn: 95, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 9, depth: 16, step: 0.6, column: 4.8, front: 4, side: 7, stone: poros, around: false},
+   phases: [[750 BCE, 560 BCE, whole, {kind: megaron, width: 6, depth: 11, height: 4, porch: 2}], [560 BCE, 380, whole], [380, 800, ruin], [1907, now, floor, {kind: platform, width: 9, depth: 14, height: 0.6, colour: stone}]], built: "cult from the 8th century BCE; the bronze house of the 6th",
+   text: "The temple of the city's goddess, named after plates of bronze on its walls. The regent Pausanias, who had won at Plataea and was then accused of treason, fled into it about 470 BCE and was walled in to starve. Only corners of walls are left, so its size and look are guesses.", wiki: Sparta, also: ["https://www.theoi.com/Text/Pausanias3B.html"]}
+- {id: archaic-stoa, name: Archaic stoa, at: [37.082565, 22.423653], turn: 185, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 20, depth: 5, height: 4, stone: poros},
+   phases: [[550 BCE, 40 BCE, whole], [40 BCE, 30 BCE, ruin]], built: "6th century BCE",
+   text: "A small hall with wooden columns on stone bases between the temple of Athena and the later theatre. How long it stood is an estimate.", wiki: "https://www.archaeology.wiki/wp-content/uploads/2025/12/%CE%A4123_Ancient_Sparta_small_guide.pdf"}
+- {id: round-building, name: Round building, at: [37.081486, 22.426472], turn: 150, rank: 2, evidence: excavated,
+   shape: {kind: lakonian, form: round, width: 43, depth: 43, height: 4},
+   phases: [[600 BCE, 400, whole], [400, now, ruin]], built: "about 600 BCE; mended in Roman times",
+   text: "A round terrace of large blocks around a low knoll, on three steps. It may be the Skias, a hall for assemblies and music, or a round building that Pausanias calls the work of Epimenides. The American School dug here in 1892 and 1893.", wiki: "fr:Sparte", also: ["https://www.theoi.com/Text/Pausanias3A.html"]}
+- {id: persian-stoa, name: Persian Stoa, at: [37.081900, 22.426370], turn: 180, rank: 1, evidence: inferred,
+   shape: {kind: stoa, width: 48, depth: 12, height: 7, stone: poros},
+   phases: [[475 BCE, 300 BCE, whole, {kind: stoa, width: 30, depth: 9, height: 5.5, stone: poros}], [300 BCE, 380, whole], [380, 700, ruin]], built: "after the victory over the Persians in 479 BCE; enlarged later",
+   text: "A hall on the agora, paid for with the booty of the Persian war. Pausanias saw figures of Persians on its columns. Where it stood is not known. The map puts it at a large stoa of the 4th or 3rd century BCE by the round building, which some take for it.", wiki: "https://www.theoi.com/Text/Pausanias3A.html", also: ["fr:Sparte"]}
+- {id: council-house, name: Council of the elders, at: [37.080389, 22.428647], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 12, depth: 18, height: 6},
+   phases: [[500 BCE, 260, whole]], built: "date not known",
+   text: "Two kings, 28 elders over sixty, elected for life, and five ephors chosen each year ruled Sparta. Citizens in the assembly voted by shouting. Pausanias names the elders' council house and the offices of the ephors on the agora. The place and look here are guesses.", wiki: Gerousia, also: ["https://www.theoi.com/Text/Pausanias3A.html"]}
+- {id: theatre, name: Theatre of Sparta, at: [37.082071, 22.423507], turn: 194, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 141, height: 24, orchestra: 26, angle: 196, stage: [44, 9, 11]},
+   phases: [[30 BCE, 78, whole, {kind: cavea, diameter: 141, height: 24, orchestra: 26, angle: 196, stage: [36, 5, 6]}], [78, 390, whole], [390, 960, ruin], [960, 1320, grass, {kind: cavea, diameter: 141, height: 24, orchestra: 26, angle: 196}], [1320, 1906, grass, {kind: cavea, diameter: 141, height: 24, orchestra: 26, angle: 196}], [1906, now, ruin, {kind: cavea, diameter: 141, height: 24, orchestra: 26, angle: 196}]], built: "about 30 to 20 BCE",
+   text: "One of the largest theatres of Greece, for about 16,000 people, built of local marble under Eurykles, a friend of Augustus. Its first stage was of wood and rolled on wheels along three stone tracks. Vespasian gave a fixed one of marble in 78. The lists of Sparta's officials are cut into its eastern wall. In the Middle Ages houses filled it. Published figures for its width run from 114 to 141 metres.", wiki: "el:Αρχαίο θέατρο Σπάρτης", also: ["https://diazoma.gr/en/theaters/ancient-theatre-sparta/"]}
+- {id: roman-stoa, name: Roman stoa, at: [37.081396, 22.427858], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: stoa, width: 187, depth: 14.5, height: 10, storeys: 2, stone: marble},
+   phases: [[137, 390, whole], [390, 1320, ruin, {kind: stoa, width: 187, depth: 14.5, height: 6, stone: marble}], [1989, now, floor, {kind: platform, width: 40, depth: 14.5, height: 1.2, colour: stone}]], built: "about 125 to 150",
+   text: "A hall 187 metres long with Doric columns on both sides, on two floors along most of its southern front. It closed the side of the agora. The late wall later ran along it.", wiki: "fr:Sparte"}
+- {id: leonidaion, name: So-called Tomb of Leonidas, at: [37.076684, 22.425390], turn: 100, rank: 2, evidence: standing,
+   shape: {kind: greek, width: 8.3, depth: 12.5, step: 0.6, column: 4.4, front: 4, side: 6, stone: poros, around: false},
+   phases: [[410 BCE, 390, whole], [390, now, ruin, {kind: hall, width: 8.3, depth: 12.5, height: 3}]], built: "late 5th century BCE",
+   text: "The foundation of a small temple of huge limestone blocks. Travellers called it the grave of Leonidas, the king who fell at Thermopylae in 480 BCE. Whose temple it was is not known. It was the only ancient monument inside the new town of 1834.", wiki: "Sparta (modern city)"}
+- {id: mosaic-house, name: House with mosaics, at: [37.077628, 22.424364], turn: 170, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 30, depth: 26, height: 5, porch: 4},
+   phases: [[120, 390, whole], [390, 1000, ruin], [1880, now, floor, {kind: platform, width: 28, depth: 24, height: 0.4, colour: stone}]], built: "Roman",
+   text: "One of the rich houses of the Roman town, with rooms around a court and floors of coloured stone. Mosaics came to light from 1872 on, when the new town was built. The plan here is an estimate.", wiki: "fr:Sparte"}
+- {id: mosaic-house-2, name: Roman house in the north-west, at: [37.078482, 22.423518], turn: 170, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 26, depth: 24, height: 5, porch: 3.5},
+   phases: [[150, 390, whole], [390, 1000, ruin], [1960, now, floor, {kind: platform, width: 24, depth: 22, height: 0.4, colour: stone}]], built: "Roman",
+   text: "Remains of another Roman house in a fenced plot. The plan and the years here are estimates.", wiki: "fr:Sparte"}
+
+# Taygetos
+- {id: kaiadas, name: Kaiadas, at: [37.095734, 22.340364], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: trench, width: 6, depth: 16, height: 3, bare: true},
+   phases: [[700 BCE, now, whole]], built: "a natural cleft in the rock",
+   text: "The Spartans threw prisoners and condemned people into a deep cleft in Taygetos. Bones found in this one, explored in 1983, are of grown men and a few women. Plutarch, writing 500 years later, says that weak newborns were left on Taygetos. No bones of babies were found here.", wiki: "el:Καιάδας"}
+- {id: prophet-elias, name: Chapel on the summit of Taygetos, at: [36.953018, 22.349997], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 6, depth: 9, height: 2.6},
+   phases: [[1700, now, ruin]], built: "date not known, an estimate",
+   text: "Low walls of loose stone at 2,405 metres, a chapel of the Prophet Elias without a roof. People climb up for his feast on 20 July and light a great fire.", wiki: Taygetus}
+
+# Christian Lakedaimon
+- {id: basilica-nikon, name: "Basilica of Osios Nikon", earlier: [Cathedral of Lakedaimon, 1300], at: [37.082224, 22.424792], turn: 288, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 21, depth: 38, height: 11, brick: true},
+   phases: [[570, 640, whole], [640, 880, ruin], [880, 1310, whole], [1310, 1900, ruin, {kind: hall, width: 21, depth: 38, height: 6}], [1900, now, ruin, {kind: hall, width: 21, depth: 38, height: 2.6}]], built: "late 6th or 7th century",
+   text: "A church with three aisles, probably the cathedral of Lakedaimon. It is called after the monk Nikon, who preached repentance here from about 970, but scholars no longer think that this is the church he built. The story of his life tells of sick and starving people who called him, and of the town's Jews, whom he had driven out. When the church was in use after the 7th century is an estimate.", wiki: Nikon the Metanoeite, also: ["https://www.thebyzantinelegacy.com/sparta", "https://spartan-roots.com/2018/01/26/amykles-book-excerpt-st-nikon/"]}
+- {id: two-niched, name: Building with two niches, at: [37.082475, 22.423834], turn: 185, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 26, depth: 13, height: 6, apse: true},
+   phases: [[420, 620, whole], [620, now, ruin, {kind: hall, width: 26, depth: 13, height: 2}]], built: "after the 4th century",
+   text: "A building of the Christian centuries with two niches, above the seats of the theatre. What it was for is not known.", wiki: "https://www.archaeology.wiki/wp-content/uploads/2025/12/%CE%A4123_Ancient_Sparta_small_guide.pdf"}
+- {id: church-round, name: Byzantine church by the round building, at: [37.081405, 22.426190], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: crossed, width: 10, depth: 11, height: 6, dome: 4.5, top: 11},
+   phases: [[960, 1310, whole], [1310, now, ruin, {kind: hall, width: 10, depth: 11, height: 1.8}]], built: "10th century",
+   text: "A small, almost square church built against the old round building, in the years when Lakedaimon was full of people again.", wiki: "https://www.thebyzantinelegacy.com/sparta"}
+
+# Mystras
+- {id: castle-mystras, name: Castle of Mystras, at: [37.071982, 22.367072], turn: 330, rank: 1, evidence: standing,
+   shape: {kind: block, width: 17, depth: 10, height: 10, style: plaster, roof: flat},
+   phases: [[1249, 1826, whole], [1826, now, ruin, {kind: hall, width: 17, depth: 10, height: 6}]], built: "1249",
+   text: "William of Villehardouin, the Frankish prince of Achaea, built this castle in 1249 to hold the valley and the Melingoi, Slavs of Taygetos who paid no lord. He lost a battle ten years later and gave the castle to the Byzantine emperor as his ransom. Under the Ottomans a garrison lived in it.", wiki: Mystras}
+- {id: palace-mystras, name: Palace of the Despots, at: [37.074868, 22.366731], turn: 40, rank: 2, evidence: standing,
+   shape: {kind: block, width: 30, depth: 14, height: 11, style: plaster, roof: hip},
+   phases: [[1255, 1826, whole], [1826, 1990, ruin, {kind: hall, width: 30, depth: 14, height: 8}], [1990, now, whole]], built: "1249 to 1262, enlarged from about 1350",
+   text: "The oldest wing goes back to the Franks or the first Byzantine governors. From 1349 a despot ruled the Peloponnese from here, usually a son or brother of the emperor in Constantinople. Restorers have put its roofs back.", wiki: "fr:Mistra"}
+- {id: throne-hall-mystras, name: Throne hall of the Palaiologoi, at: [37.074706, 22.366461], turn: 118, rank: 1, evidence: standing,
+   shape: {kind: block, width: 39, depth: 12.5, height: 15, style: plaster, roof: hip},
+   phases: [[1410, 1826, whole], [1826, 2000, ruin, {kind: hall, width: 39, depth: 12.5, height: 10}], [2000, now, whole]], built: "early 15th century",
+   text: "The upper floor was one hall, 36 metres long and more than 10 wide, In January 1449 Constantine, the last emperor, was proclaimed at Mystras, perhaps in this palace. The Ottomans' governor later lived in it. When its roof was rebuilt is an estimate.", wiki: "fr:Mistra"}
+- {id: metropolis-mystras, name: Metropolis, at: [37.075832, 22.368850], turn: 304, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 13, depth: 21, height: 9, dome: 4.6, top: 15, domes: 5},
+   phases: [[1270, 1430, whole, {kind: church, width: 13, depth: 21, height: 9.5}], [1430, now, whole]], built: "between 1263 and 1292; domes in the 15th century",
+   text: "The church of Saint Demetrios, seat of the bishop who had moved up from Lakedaimon. It began as a plain church with three aisles. In the 15th century a bishop had its upper part rebuilt with domes.", wiki: "el:Μητρόπολη Μυστρά"}
+- {id: metropolis-tower, name: Bell tower of the Metropolis, at: [37.075715, 22.368838], turn: 304, rank: 4, evidence: standing,
+   shape: {kind: campanile, side: 4.4, height: 13, top: 16, stone: true, spire: pyramid},
+   phases: [[1300, now, whole]], built: "date not known, an estimate",
+   text: "The bell tower stands beside the church, above its court.", wiki: "fr:Mistra"}
+- {id: theodoroi, name: Saints Theodore, at: [37.076047, 22.367418], turn: 290, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 13, depth: 14, height: 9, dome: 8, top: 18},
+   phases: [[1294, 1826, whole], [1826, 1935, ruin, {kind: hall, width: 13, depth: 14, height: 9}], [1935, now, whole]], built: "about 1290 to 1295",
+   text: "The oldest large church of Mystras after the Metropolis, with a wide dome on eight supports. It belonged to the monastery of Brontochion. The year of its repair is an estimate.", wiki: Mystras}
+- {id: hodegetria, name: Hodegetria, at: [37.076011, 22.366561], turn: 287, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 15, depth: 17, height: 10, dome: 5, top: 17, domes: 5},
+   phases: [[1312, 1826, whole], [1826, 1938, ruin, {kind: hall, width: 15, depth: 17, height: 9}], [1938, now, whole]], built: "about 1310 to 1322",
+   text: "The abbot Pachomios built this church for the monastery of Brontochion. The emperor's gifts of land are written on its walls. It is also called Aphentiko. The year of its repair is an estimate.", wiki: "fr:Mistra"}
+- {id: hagia-sophia-mystras, name: Hagia Sophia of Mystras, at: [37.073771, 22.365966], turn: 272, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 11, depth: 19, height: 8.5, dome: 5.5, top: 14.5},
+   phases: [[1355, 1826, whole], [1826, 1938, ruin, {kind: hall, width: 11, depth: 19, height: 8}], [1938, now, whole]], built: "1350s, under the despot Manuel Kantakouzenos",
+   text: "The church of the palace, built by the first despot, Manuel. The Ottomans used it as a mosque and turned its tower into a minaret. The year of its repair is an estimate.", wiki: "Hagia Sophia, Mystras"}
+- {id: evangelistria, name: Evangelistria, at: [37.075849, 22.368015], turn: 293, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 8, depth: 11, height: 7, dome: 3.6, top: 12},
+   phases: [[1400, now, whole]], built: "late 14th or early 15th century",
+   text: "A small church among graves, probably for burials. Priests scratched their names into its walls in 1633 and 1711, so it seems never to have become a mosque.", wiki: "fr:Mistra"}
+- {id: peribleptos, name: Peribleptos, at: [37.071894, 22.370904], turn: 319, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 9, depth: 14, height: 7.5, dome: 4, top: 13},
+   phases: [[1360, now, whole]], built: "14th century",
+   text: "The church of a monastery built against the cliff, with some of the finest wall paintings of its century.", wiki: "Peribleptos Monastery, Mystras"}
+- {id: pantanassa, name: Pantanassa, at: [37.073143, 22.368762], turn: 327, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 11, depth: 18, height: 9.5, dome: 4.6, top: 15, domes: 5},
+   phases: [[1428, now, whole]], built: "1428",
+   text: "The last great church of Byzantine Mystras, given by the minister John Frangopoulos, with a carved front that is part Byzantine and part Gothic. Nuns live here still, the only people left inside the walls.", wiki: Pantanassa Monastery}
+- {id: pantanassa-cells, name: Cells of the Pantanassa, at: [37.073278, 22.368897], turn: 57, rank: 4, evidence: standing,
+   shape: {kind: block, width: 50, depth: 6, height: 5.5, style: plaster, roof: hip},
+   phases: [[1428, now, whole]], built: "15th century, much rebuilt",
+   text: "The long house in which the nuns live.", wiki: Pantanassa Monastery}
+- {id: nicholas-mystras, name: Saint Nicholas of Mystras, at: [37.073754, 22.367386], turn: 251, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 10, depth: 18, height: 7.5, dome: 5.5, top: 13},
+   phases: [[1640, now, whole]], built: "17th century",
+   text: "A large church from the Ottoman age, when most people of Mystras were still Christians.", wiki: "fr:Mistra"}
+- {id: palataki, name: Palataki, at: [37.073655, 22.367014], turn: 40, rank: 3, evidence: standing,
+   shape: {kind: block, width: 21, depth: 13, height: 10, style: plaster, roof: hip},
+   phases: [[1290, 1826, whole], [1826, now, ruin, {kind: hall, width: 21, depth: 13, height: 6}]], built: "about 1250 to 1300, enlarged in the 14th century",
+   text: "The little palace, one of the oldest large houses of Mystras, on the edge of the upper town.", wiki: "fr:Mistra"}
+- {id: frangopoulos-house, name: House of Frangopoulos, at: [37.073935, 22.369663], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 9, height: 8, style: plaster, roof: hip},
+   phases: [[1420, 1826, whole], [1826, now, ruin, {kind: hall, width: 18, depth: 9, height: 5.5}]], built: "15th century",
+   text: "A house of a rich family, with its rooms over a vaulted ground floor. Which ruin on the map it is, is an estimate.", wiki: "fr:Mistra"}
+- {id: mosque-mystras, name: Mosque on the palace square, at: [37.074392, 22.366315], turn: 215, rank: 3, evidence: excavated,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.5, top: 12, minarets: [{at: [7, 4], height: 20}]},
+   phases: [[1520, 1826, whole], [1826, now, ruin, {kind: hall, width: 11, depth: 11, height: 1.4}]], built: "Ottoman, an estimate",
+   text: "Remains by the palace square, drawn here as a mosque of the Ottoman town. Travellers of the 1850s still speak of fallen mosques at Mystras. Its size and years are estimates.", wiki: "fr:Mistra"}
+- {id: monemvasia-gate, name: Monemvasia Gate, at: [37.074401, 22.367228], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 5, height: 9, tower: 6},
+   phases: [[1262, 1826, whole], [1826, now, ruin]], built: "13th century",
+   text: "One of the only two gates between the lower and the upper town.", wiki: "fr:Mistra"}
+- {id: nauplia-gate, name: Nauplia Gate, at: [37.073375, 22.365324], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 5, height: 9, tower: 6},
+   phases: [[1262, 1826, whole], [1826, now, ruin]], built: "13th century",
+   text: "The western gate of the upper town, under the castle.", wiki: "fr:Mistra"}
+
+# The town of 1834 and its surroundings
+- {id: town-hall, name: Town hall, at: [37.073680, 22.429188], turn: 343, osm: w145557683, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 11, colour: ochre, roof: {kind: hipped, pitch: 22, colour: tiles}},
+   phases: [[1909, now, whole]], built: "1909, by G. Katsaros; an earlier one in 1872",
+   text: "The neoclassical town hall on the main square of the new town. The Bavarian officer Friedrich Stauffert planned that town in 1834 for 100,000 people. It has never had a fifth of that.", wiki: "Sparta (modern city)"}
+- {id: museum, name: Archaeological museum, at: [37.074274, 22.431420], turn: 253, osm: w134956263, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 6.5, colour: white, roof: {kind: hipped, pitch: 20, colour: tiles}},
+   phases: [[1876, now, whole]], built: "1874 to 1876",
+   text: "One of the oldest museums in Greece outside Athens. It keeps the lead figures and masks of Orthia, stones from the throne of Amyclae and the marble warrior whom people call Leonidas.", wiki: Archaeological Museum of Sparta}
+- {id: cathedral, name: Cathedral of the Annunciation, at: [37.072448, 22.424725], turn: 265, osm: w61456509, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 17, depth: 32, height: 12, dome: 9, top: 23, domes: 1},
+   phases: [[1893, now, whole]], built: "finished in 1893",
+   text: "The cathedral of the new town, at the western end of the first blocks.", wiki: "el:Σπάρτη"}
+- {id: nikon-church, name: Church of Osios Nikon, at: [37.075137, 22.431758], turn: 252, osm: w145611174, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 17, depth: 36, height: 12, dome: 10, top: 24, domes: 1},
+   phases: [[1960, now, whole]], built: "begun in 1953, by Anastasios Orlandos",
+   text: "The church of the town's patron, the monk Nikon of the 10th century. The year of its completion here is an estimate.", wiki: "el:Ιερός ναός Οσίου Νίκωνος"}
+- {id: courthouse, name: Courthouse, at: [37.073689, 22.425142], turn: 83, osm: w61317108, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 11, colour: white, roof: flat},
+   phases: [[1965, now, whole]], built: "estimated 1960s",
+   text: "Sparta has had a court since 1837, one of the first offices of the new town. The year of this building is an estimate.", wiki: "el:Σπάρτη"}
+- {id: olive-museum, name: Museum of the Olive, at: [37.070416, 22.426247], turn: 85, osm: w420837140, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 9, colour: ochre, roof: {kind: hipped, pitch: 20, colour: tiles}},
+   phases: [[1935, now, whole]], built: "between the world wars; a museum since 2002",
+   text: "A museum of how olives have been grown and pressed in the valley since prehistory, behind the front of the town's old power station.", wiki: "https://www.piop.gr/en/diktuo-mouseion/museum-of-the-olive-and-greek-olive-oil/"}
+- {id: statue-leonidas, name: Statue of Leonidas, at: [37.079058, 22.428399], turn: 163, rank: 1, evidence: standing,
+   shape: {kind: statue, height: 7}, phases: [[1969, now, whole]], built: "1960s (estimate)",
+   text: "The modern bronze king at the end of the main avenue. The Spartathlon, a race of 246 kilometres from Athens, has ended at his feet each September since 1983. What Leonidas looked like is not known.", wiki: Spartathlon}
+- {id: stadium-modern, name: Municipal stadium, at: [37.079841, 22.428129], turn: 163, rank: 3, evidence: standing,
+   shape: {kind: olympian, form: track, width: 84, depth: 172, height: 3, bank: 6, banks: "l"},
+   phases: [[1965, now, whole]], built: "estimated 1960s",
+   text: "The town's sports ground, at the foot of the acropolis.", wiki: "Sparta (modern city)"}
+- {id: spyridon, name: Saint Spyridon, at: [37.081252, 22.434171], turn: 246, osm: w176223590, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 11, depth: 26, height: 9, dome: 6, top: 16},
+   phases: [[1975, now, whole]], built: "20th century, an estimate",
+   text: "The church of the quarter that grew up between the acropolis and Orthia after 1960.", wiki: "Sparta (modern city)"}
+- {id: nicholas-town, name: Saint Nicholas, at: [37.068077, 22.429594], turn: 262, osm: w134956266, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 17, depth: 34, height: 11, dome: 9, top: 20},
+   phases: [[1985, now, whole]], built: "20th century, an estimate",
+   text: "A large church in the southern part of the town, by the Magoulitsa.", wiki: "Sparta (modern city)"}
+- {id: hospital, name: Hospital of Sparta, at: [37.087349, 22.420226], turn: 224, osm: w134956264, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: white, roof: flat},
+   phases: [[1990, now, whole]], built: "late 20th century, an estimate",
+   text: "The hospital of Laconia, on the ridge behind the acropolis.", wiki: "Sparta (modern city)"}
+- {id: george-magoula, name: Saint George of Magoula, at: [37.078050, 22.413035], turn: 264, rank: 4, evidence: standing,
+   shape: {kind: church, width: 8, depth: 14, height: 5.5},
+   phases: [[1750, now, whole]], built: "date not known, an estimate",
+   text: "A small church in the olive groves between Sparta and Magoula, where ancient Pitana lay.", wiki: "el:Μαγούλα Λακωνίας"}
+- {id: church-magoula, name: Church of Magoula, at: [37.081196, 22.404332], turn: 278, osm: w134976638, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 13, depth: 21, height: 9, dome: 6, top: 16},
+   phases: [[1880, now, whole]], built: "date not known, an estimate",
+   text: "The church of the village west of Sparta. Until 1834 this village, and not a town, was the nearest place to the ruins.", wiki: "el:Μαγούλα Λακωνίας"}
+- {id: sainopouleio, name: Sainopouleio theatre, at: [37.085211, 22.386676], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: cavea, diameter: 54, height: 8, orchestra: 18, angle: 180},
+   phases: [[1990, now, whole]], built: "1990",
+   text: "An open theatre in a park with a view of Taygetos, given by the Sainopoulos foundation. Plays are shown here in summer.", wiki: "el:Σαϊνοπούλειο Αμφιθέατρο"}
+- {id: chrysaphitissa, name: Chapel of Our Lady Chrysaphitissa, at: [37.077066, 22.528327], turn: 309, osm: w815625303, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 7, depth: 13, height: 6, dome: 4, top: 10},
+   phases: [[1300, now, whole]], built: "date not known, an estimate",
+   text: "A lonely church in the hills towards Chrysapha.", wiki: Mystras}

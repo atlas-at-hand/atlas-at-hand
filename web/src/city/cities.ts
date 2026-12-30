@@ -429,6 +429,11 @@ export const CITIES = [
     home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
   },
   {
+    // From over the Delaware, along Penn's grid from the old city to City Hall and the towers of Center City.
+    id: 'philadelphia', lat: 39.9515, lon: -75.1585, reach: 13_000,
+    home: { lat: 39.9510, lon: -75.1540, height: 3_600, tilt: 59, heading: 285 },
+  },
+  {
     // From over the bay, the towers of downtown and Brickell on both sides of the river's mouth, with the port on the right.
     id: 'miami', lat: 25.775, lon: -80.195, reach: 13_000,
     home: { lat: 25.7705, lon: -80.1870, height: 3_200, tilt: 58, heading: -62 },
@@ -707,6 +712,11 @@ export const CITIES = [
     home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
   },
   {
+    // From over the north-east of the plaza, across it to Structure II, with the great swamp behind on the right.
+    id: 'calakmul', lat: 18.107, lon: -89.809, reach: 13_000,
+    home: { lat: 18.1056, lon: -89.8102, height: 1_300, tilt: 60, heading: 200 },
+  },
+  {
     // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
     id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
     home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },
@@ -725,6 +735,11 @@ export const CITIES = [
     // From over the Rhône, with the cathedral across the Saône and the theatres and the basilica on the hill behind it.
     id: 'lyon', lat: 45.758, lon: 4.832, reach: 13_000,
     home: { lat: 45.7605, lon: 4.8265, height: 1_700, tilt: 62, heading: 290 },
+  },
+  {
+    // From over the southern blocks, along the main avenue to the theatre and the acropolis, with Taygetos to the left.
+    id: 'sparta', lat: 37.066, lon: 22.43, reach: 13_000,
+    home: { lat: 37.0785, lon: 22.4265, height: 1_900, tilt: 61, heading: 330 },
   },
 ] as const satisfies readonly CityPlace[];
 

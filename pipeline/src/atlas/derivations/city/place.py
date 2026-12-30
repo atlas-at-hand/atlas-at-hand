@@ -307,6 +307,12 @@ NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
 # sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
 WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
 
+# On Market Street near 11th Street, between City Hall and Independence Hall, so that both rivers, Old City, Center City and
+# the campus of the University lie on the finer ground in the middle, and Fairmount Park with the Centennial, Germantown
+# with Cliveden 11 km to the north, Frankford, Camden, the Navy Yard, Fort Mifflin and the airport on the rest. The rivers
+# lie at the sea's level, and the hills in the north-west rise to about 130 m. Its story begins with the Lenape.
+PHILADELPHIA = City("philadelphia", 39.9515, -75.1585, first=1500, base=10.0)
+
 # Beside City Hall, between the Plaza and Bunker Hill, so that the Los Angeles River, Boyle Heights, Echo Park, Elysian Park
 # with Dodger Stadium and the Arts District lie on the finer ground in the middle, and Hollywood, Griffith Park, Glendale,
 # the Arroyo Seco up to Pasadena, Exposition Park and Watts on the rest. The plain lies 40 to 120 m up, and Mount Lee in
@@ -684,6 +690,11 @@ OSAKA = City("osaka", 34.6550, 135.5000, first=-3999, fine=(900.0, 2800.0))
 # traders of Vaise in the 6th century BCE.
 LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
 
+# On the ground just north of the Great Plaza, so that the acropolises, the great reservoir 2 km to the north and the swamp's edge lie on the finer
+# ground, and the seasonal stream around the city, the swamp El Laberinto and the first kilometres of the causeways on the rest. The
+# swamp lies some 210 m up and the plaza about 240 m. The story begins with the first houses of about 550 BCE.
+CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
@@ -703,6 +714,11 @@ VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
 # North-west of the ruins, so that El Tajín with its two streams lies on the finer ground, and Papantla 7 km to the east and the oil town of
 # Poza Rica 12 km to the north-west on the rest. The low hills between the rivers reach about 300 m.
 EL_TAJIN = City("el_tajin", 20.4540, -97.3860, first=-99, base=120.0)
+
+# In the fields south of the town, so that the acropolis, the sanctuaries by the Eurotas, the Menelaion, today's town and Amyclae's hill lie on the
+# finer ground, and Mystras 5 kilometres to the west, the gorges and forests of Taygetos up to its summit of 2,405 m, the palace of Ayios Vasileios in
+# the south and Sellasia in the north on the rest. The mountains need a step of 4 cm. The story begins with the lords of the Menelaion.
+SPARTA = City("sparta", 37.0660, 22.4300, first=-1999, low=50.0, base=200.0, step=0.04, fine=(400.0, -400.0))
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 

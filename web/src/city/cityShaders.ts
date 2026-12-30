@@ -171,6 +171,8 @@ uniform float dry;
 uniform float withered;
 // 1 where fields climb slopes.
 uniform float slopes;
+// Between which heights the mountains go over into bare grey limestone. 0 leaves it out.
+uniform vec2 crags;
 // The two colours of the bare rock in the desert, where the city's own differs, and between which places east of the middle
 // (west, east, and how softly it ends) it lies. A width of 0 leaves it out.
 uniform vec3 rockPale;
@@ -387,6 +389,13 @@ void main() {
   vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
   float wooded = mix(wildHere, ground.g, modern);
   soil = mix(soil, wood, wooded * 0.85);
+  if (crags.y > 0.0) {
+    // Grey limestone with grass in its folds above the trees, and cliffs below them.
+    float high = smoothstep(crags.x, crags.y, at.z + 420.0 * (patches - 0.5) + 260.0 * (noise(at.xy / 95.0) - 0.5));
+    float cliff = smoothstep(0.80, 0.68, normal.z + 0.12 * (noise(at.xy / 60.0) - 0.5)) * smoothstep(0.12 * crags.x, 0.4 * crags.x, at.z);
+    vec3 limestone = mix(vec3(0.62, 0.61, 0.57), vec3(0.47, 0.47, 0.43), smoothstep(0.25, 0.75, 0.35 * noise(vec2(at.z / 26.0, length(at.xy) / 90.0)) + 0.65 * noise(at.xy / 41.0))) * (0.9 + 0.12 * tufts + 0.06 * blades);
+    soil = mix(soil, limestone, max(high * 0.88, cliff * 0.65));
+  }
   if (dry > 0.0) {
     // Reeds and pools in the low parts of the valley, sand and gravel beside it, and bare rock on the slopes.
     soil = mix(soil, mix(vec3(0.30, 0.38, 0.19), vec3(0.25, 0.34, 0.22), smoothstep(0.5, 0.72, clouds(at.xy / 60.0))), marsh * 0.8 * smoothstep(0.58, 0.72, clouds(at.xy / 520.0 + 9.0)));

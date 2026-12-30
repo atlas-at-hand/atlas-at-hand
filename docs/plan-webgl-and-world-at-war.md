@@ -1760,6 +1760,18 @@ The holy place in the valley of the Alpheios, from a mound of the Bronze Age to 
 - **Speed:** on the build machine 60 frames a second in a large sharp window in 396 BCE with all tents (3.8 ms a frame, 4.3 million triangles). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes about two minutes with other work running beside it.
 
+## The city of Sparta (2026-12-30)
+
+The valley of the Eurotas from 2000 BCE to today in 36 stages: the tomb of Vapheio, the mansions of the Menelaion, the palace of Ayios Vasileios, the villages, the helots and perioikoi, Orthia, the throne of Apollo, the earthquake, Thucydides on a city without fine buildings, Epaminondas, Pyrrhus, the wall of Nabis, the Roman town and its floggings for visitors, the late wall, Lakedaimon, Mystras from the castle of 1249 to the fire of 1825, the grid of 1834 and the town of today. Mystras and the summit of Taygetos are on its ground.
+
+- **What is known:** 58 landmarks. The ruins, walls and lanes of Mystras stand where OpenStreetMap's mappers drew them. Today's 13,058 houses are Overture's outlines.
+- **The villages:** Classical Sparta is drawn as loose hamlets with fields between them. Where the houses stood is not known, and the texts say so.
+- **The ground:** the acropolis has no hollow before the theatre was built (`ground_before`). `crags` in a city's `grounds/` file is new: from which height mountains are bare limestone, with cliffs below. Other cities do not set it.
+- **What is estimated:** every house before about 1975 and how full each place was, the lines of the palisade, of the wall of Nabis and of most of the late wall, the ancient streets, the places of the agora, the Persian Stoa and the council house, the look of the throne, the older houses of Magoula, most groves and every tree of the past.
+- **Known flaws:** the wall of Nabis is 7.5 kilometres long here and was 48 stades, about 9. The Eurotas keeps today's bed. Houses on the slope of Mystras stand on level floors, so their downhill walls look tall.
+- **Speed** on the build machine, with other work running beside it, in a large sharp window while the map turns over the town: 50 to 53 frames a second in 480 BCE, 1430 and today (5 to 8 ms and up to 2.6 million triangles), and 35 over Mystras in 1430. In a window of a phone's size it is 40 today. It has not been measured on a real phone.
+- **Size:** 8 MB on disk for all dates. Deriving takes about 100 seconds while other work runs beside it.
+
 ## The city of Thessaloniki (2026-12-30)
 
 Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 stages: the towns by the bay, Cassander's foundation, the Roman agora, the palace, arch and Rotunda of Galerius, Constantine's harbour, the great walls and churches, the sacks of 904, 1185 and 1430, the Ottoman city, the Jewish city after 1492, the first quay, the fire of 1917 and Hébrard's plan, the exchange of populations, the deportation of 1943 and the city of today. Toumba, Karabournaki, Kalamaria, the plain in the west and the airport are on its ground too.
@@ -1772,6 +1784,19 @@ Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 st
 - **Known flaws:** beyond the city's square the map draws today's delta as land in antiquity, so its shore breaks off at the western edge. That needs a file for the Thermaic Gulf in `content/shores/`. The sea stands at today's height in every age. Eight small mosques stand for more than forty.
 - **Speed** on the build machine, in a large sharp window, while the map turns over the city: 60 frames a second in 310, 1900 and today (4 ms and up to 4.7 million triangles). It has not been measured on a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes 220 to 340 seconds while other cities are built beside it.
+
+## The city of Calakmul (2026-12-30)
+
+The seat of the Kaanul, the snake kings, in the forest of Campeche, from the first houses on a dome of rock over a swamp to the Maya Train in 32 stages: the temples under Structure II, the pyramid like those of El Mirador, the kings before the snake, the court that moved here from Dzibanche in the 630s, the painted people of the market, Lady K'abel and Lady Six Sky, the defeat of 695, the last stelae with signs that say nothing, the families who cooked on the pyramid, the pilgrims, the chicle gatherers and Cyrus Lundell, the thieves of the 1960s and the biosphere reserve.
+
+- **What is known:** 53 landmarks with a name and 34 without one. The numbered structures have the places of OpenStreetMap and published sizes. Structure II has four shapes of its own for its ages.
+- **What is debated:** whether Chiik Nahb was a market, who beat Tikal in 562, how many people lived here, and why they left. The texts say so.
+- **What is estimated:** every house of the people, the courts of the acropolises, the rows of the market, three of the five reservoirs, the lines and years of the causeways, the ends of the long wall, and most first years of buildings.
+- **The ground:** Copernicus's tree tops less 14 m on dry land and 5 m in the swamps. The Great Plaza comes out 1 m below the height of a survey.
+- **Shared code:** `relief.bare` and `trees.forest` of Tikal take the height of the forest and how far out every tree stands for itself, with Tikal's as the defaults. `vaulted` can stand on a wider `terrace`.
+- **Known flaws:** the ground does not change with time, so the plazas are level before anybody built them. Most small buildings are missing or laid out by chance, because the surveys are not open.
+- **Speed** on the build machine while the map turns over the city: 60 frames a second in 700 with 8.3 million triangles in a window of 1,600 by 1,000 at double sharpness, as at Tikal, and 60 in 700 and 2024 in a window the size of a phone. It fell to 21 once while many builds ran beside it. It has not been measured on a real phone.
+- **Size:** 6 MB on disk for all dates. Deriving takes about two minutes.
 
 ## The city of Dubrovnik (2026-12-30)
 
@@ -1860,6 +1885,20 @@ The town between the Rhône and the Saône from traders with Marseille about 550
 - **Shared code:** none changed but the lists where a city is added.
 - **Speed** on the build machine while the map turns over the middle, in a large sharp window: 60 frames a second in 150 (4.8 ms and 3.8 million triangles) and today (4.7 ms, 4.8 million), and 38 to 48 in moments when other builds used the same graphics card, which also slowed Paris. It has not been measured on a real phone.
 - **Size:** 16 MB on disk for all dates, with 224,000 houses and 187,000 trees in 256 tiles. Deriving took 456 to 534 seconds with many other builds beside it, more than the five minutes aimed at.
+
+## The city of Philadelphia (2026-12-30)
+
+The city that William Penn planned between the Delaware and the Schuylkill, with Camden, Germantown, Manayunk and Frankford, from the towns of the Lenape in 1500 to today in 31 stages. They show Penn's plan and how slowly it filled from the Delaware side, the port, the years 1776 and 1787, the yellow fever, the mills and rail yards, the Centennial, City Hall, and Center City today. They also tell of Mother Bethel and the free Black community, the nine people whom the Washingtons enslaved in the President's House, the riots of 1844 and 1964, and the bombing on Osage Avenue in 1985.
+
+- **What is known:** 168 landmarks. Those that stand have the outlines of OpenStreetMap, and their dates come from the cited articles. The population is the census's from 1790 on, with the suburbs added until 1850. The streets of the plan are today's streets.
+- **What is debated:** whether Penn's treaty at Shackamaxon was ever written down, where Fort Beversreede and Coaquannock stood, and who made the first flag. The texts say so.
+- **What is estimated:** nearly every year of an ordinary house, the outlines of the town at 16 dates, the old bank of the Delaware, every wharf, the mills beyond the named ones, the shape and place of most buildings that are gone, and the houses of the Lenape.
+- **Years from the census:** the American Community Survey says how many homes of each block group are from each decade (`importers/acs_housing_age.py`), and `derivations/philadelphia/modern.py` shares these out among the buildings. It works for any city of the United States. All homes from before 1940 are one group, and the city's growth gives their year.
+- **The city's own data is left out.** Its licence reserves all rights. With an open one, the outlines, heights and years of building would replace most of these estimates.
+- **Known flaws:** the ground is today's in every age, so the bluff at the Delaware is lower than it was. Creeks are drawn wider than they were. Streets that are gone are missing, such as the small ones under Independence Mall. Large halls of today stand in the port and at the Navy Yard a few decades too early or too late.
+- **Shared code:** `rowhouse` is a new style of house, at the end of both lists. `washington/waters.py` can take other rivers, `washington/fabric.py` another rule for paved ground, and `new_york/ground_3dep.py` another source. `Woods` in `city/trees.py` can place its stands loosely, and `aside` in `mexico_city/work.py` runs a step beside the others. Other cities stay as they were.
+- **Speed** on the build machine while the map turns over the middle of the city today: 60 frames a second in a window of 1400 by 900 (2.3 ms and 3.1 million triangles) and in the size of a phone (2 ms and 2.9 million). It has not been measured on a real phone.
+- **Size:** 20 MB on disk for all dates. Deriving takes 6 to 6.5 minutes with 8 workers while other cities build beside it, which is more than the 5 that the skill asks for. A third of that goes to today's 508,000 outlines, from their years to their joined rows.
 
 ## Not decided here
 
