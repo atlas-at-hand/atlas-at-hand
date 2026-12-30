@@ -9,6 +9,7 @@ from importlib import import_module
 
 from atlas.derivations import (
     battlefields,
+    battlegrounds,
     early_peoples,
     gapslip,
     happenings,
@@ -47,6 +48,7 @@ DERIVATIONS = {
     shores.SOURCE_ID: shores.STEPS,
     happenings.SOURCE_ID: happenings.STEPS,
     battlefields_importer.SOURCE_ID: battlefields.STEPS,
+    battlegrounds.SOURCE_ID: battlegrounds.STEPS,
     sea_ice_index.SOURCE_ID: sea_ice.STEPS,
     beyer.SOURCE_ID: landscape.STEPS,
     world_at_war_importer.SOURCE_ID: world_at_war.STEPS,

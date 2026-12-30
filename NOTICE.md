@@ -156,6 +156,12 @@ the Nile delta mostly those of Stanley and Warne (1998). Today's coast, lakes an
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
+The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
+4.0, drawn after the works that `content/battlefields/` names. Its relief is made
+from Copernicus WorldDEM-30, with the same notice as at Constantinople, changed.
+Its streams, coasts and some other shapes are from © OpenStreetMap contributors
+and stay under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+
 The ground of 15 battles (`battlefields/`) is adapted from the battle sites of
 World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, CC
 BY-SA 4.0. Its relief is derived from Copernicus GLO-30 (© DLR e.V. 2010-2014

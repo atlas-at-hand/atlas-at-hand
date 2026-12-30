@@ -1,0 +1,855 @@
+id: great-fire-of-london-1666
+name: The Great Fire of London
+kind: event
+checked: false
+city: london
+streets: true
+passages:   # the bridges over the Fleet, at Ludgate and at Holborn, by today's Ludgate Circus and Holborn Viaduct
+  - [[-0.10540, 51.51408], [-0.10270, 51.51405]]
+  - [[-0.10600, 51.51722], [-0.10330, 51.51712]]
+summary: >-
+  In September 1666 a fire that begins in a baker’s house burns for four days and destroys most of the City of London, over 13,000 houses.
+  Few deaths are written down. Tens of thousands sleep in the fields. A crowd looks for foreigners to blame,
+  and in October a young Frenchman is hanged for a fire that nobody who judged him believed he had lit.
+start: 1666-09-02T01:00
+end: 1666-10-27T15:00
+view: {center: [-0.0930, 51.5128], height: 2100, tilt: 57, heading: 10}
+sides:
+  - {id: fire, name: The fire, ink: orange}
+  - {id: people, name: People of London, ink: blue}
+  - {id: crown, name: The king and his men, ink: red}
+  - {id: strangers, name: Foreigners who are blamed, ink: purple}
+
+places:
+  - {name: Pudding Lane, at: [-0.08560, 51.51060], text: "A narrow lane of wooden houses above the wharves. The baker’s house stood where Monument Street now runs."}
+  - {name: The Steelyard, at: [-0.09090, 51.51120], text: "A wharf and warehouses on the river, where Cannon Street station is now."}
+  - {name: Three Cranes, at: [-0.09400, 51.51090], text: "A wharf in the Vintry, the wine merchants’ quarter."}
+  - {name: Queenhithe, at: [-0.09620, 51.51090], text: "An old dock of the City."}
+  - {name: Bankside, at: [-0.09500, 51.50745], text: "The south bank, with alehouses and theatres."}
+  - {name: Navy Office, at: [-0.07900, 51.51090], text: "In Seething Lane. Samuel Pepys works and lives here."}
+  - {name: Barking Church, at: [-0.07930, 51.50945], text: "All Hallows by the Tower. The old name comes from the abbey of Barking, which once owned it."}
+  - {name: Moorfields, at: [-0.08780, 51.51950], text: "Open ground north of the city wall."}
+  - {name: Pie Corner, at: [-0.10240, 51.51670], text: "By Smithfield. The fire stops here."}
+  - {name: Temple, at: [-0.11100, 51.51270], text: "Where the lawyers live and work."}
+  - {name: Tyburn, at: [-0.16044, 51.51315], text: "The place of the gallows, near today’s Marble Arch."}
+
+units:
+  # Each is a quarter that burns. The hours follow the sources where they name one, and are estimates otherwise.
+  - id: fire-bakery
+    side: fire
+    name: The fire
+    type: fire
+    track:
+      - {t: 1666-09-02T01:00, at: [-0.08535, 51.51015], facing: 0, frontage_m: 16, depth_m: 16, state: engaged, note: "Fire breaks out in the baker’s house in Pudding Lane.", told: ["at one of the clock in the Morning (the London Gazette)", "01:00"]}
+      - {t: 1666-09-02T03:00, at: [-0.08535, 51.51020], frontage_m: 60, depth_m: 70}
+      - {t: 1666-09-02T08:00, at: [-0.08520, 51.51020], frontage_m: 130, depth_m: 150}
+      - {t: 1666-09-02T23:00, at: [-0.08520, 51.51020], frontage_m: 140, depth_m: 160, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08520, 51.51020], state: gone}
+  - id: fire-fish-street
+    side: fire
+    name: Fish Street Hill
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T03:30, at: [-0.08650, 51.50990], facing: 0, frontage_m: 30, depth_m: 40, state: engaged}
+      - {t: 1666-09-02T08:00, at: [-0.08680, 51.51000], frontage_m: 180, depth_m: 230}
+      - {t: 1666-09-03T01:00, at: [-0.08680, 51.51000], frontage_m: 190, depth_m: 240, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08680, 51.51000], state: gone}
+  - id: fire-bridge
+    side: fire
+    name: Houses on the bridge
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T05:30, at: [-0.08625, 51.50900], facing: 20, frontage_m: 14, depth_m: 20, state: engaged}
+      - {t: 1666-09-02T08:30, at: [-0.08640, 51.50870], facing: 20, frontage_m: 16, depth_m: 85, note: "The houses at the north end of London Bridge burn. A gap between the houses keeps the fire from the south bank."}
+      - {t: 1666-09-02T15:00, at: [-0.08640, 51.50870], facing: 20, frontage_m: 16, depth_m: 85, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08640, 51.50870], state: gone}
+  - id: fire-old-swan
+    side: fire
+    name: Old Swan
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T07:30, at: [-0.08800, 51.51010], facing: 0, frontage_m: 40, depth_m: 50, state: engaged}
+      - {t: 1666-09-02T09:45, at: [-0.08900, 51.51040], frontage_m: 230, depth_m: 170}
+      - {t: 1666-09-03T03:00, at: [-0.08900, 51.51040], frontage_m: 240, depth_m: 190, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08900, 51.51040], state: gone}
+  - id: fire-steelyard
+    side: fire
+    name: The Steelyard
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T09:30, at: [-0.09040, 51.51070], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1666-09-02T15:00, at: [-0.09120, 51.51100], frontage_m: 220, depth_m: 180}
+      - {t: 1666-09-03T09:00, at: [-0.09120, 51.51100], frontage_m: 230, depth_m: 190, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09120, 51.51100], state: gone}
+  - id: fire-billingsgate
+    side: fire
+    name: Billingsgate
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T12:00, at: [-0.08400, 51.50980], facing: 0, frontage_m: 40, depth_m: 60, state: engaged}
+      - {t: 1666-09-03T12:00, at: [-0.08330, 51.50990], frontage_m: 180, depth_m: 170, note: "Against the wind the fire creeps only slowly to the east."}
+      - {t: 1666-09-04T08:00, at: [-0.08310, 51.50990], frontage_m: 200, depth_m: 180, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08310, 51.50990], state: gone}
+  - id: fire-cannon-street
+    side: fire
+    name: Cannon Street
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T15:00, at: [-0.08750, 51.51130], facing: 0, frontage_m: 80, depth_m: 40, state: engaged}
+      - {t: 1666-09-02T23:00, at: [-0.08850, 51.51180], frontage_m: 320, depth_m: 140}
+      - {t: 1666-09-03T17:00, at: [-0.08850, 51.51180], frontage_m: 340, depth_m: 160, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08850, 51.51180], state: gone}
+  - id: fire-three-cranes
+    side: fire
+    name: The Vintry
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T18:00, at: [-0.09300, 51.51110], facing: 0, frontage_m: 60, depth_m: 80, state: engaged, note: "The fire reaches the Three Cranes in the Vintry."}
+      - {t: 1666-09-03T06:00, at: [-0.09400, 51.51150], frontage_m: 240, depth_m: 230}
+      - {t: 1666-09-03T20:00, at: [-0.09400, 51.51150], frontage_m: 250, depth_m: 230, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09400, 51.51150], state: gone}
+  - id: fire-gracechurch
+    side: fire
+    name: Gracechurch Street
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-02T20:00, at: [-0.08530, 51.51150], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1666-09-03T10:00, at: [-0.08500, 51.51230], frontage_m: 190, depth_m: 230}
+      - {t: 1666-09-04T06:00, at: [-0.08500, 51.51230], frontage_m: 200, depth_m: 240, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08500, 51.51230], state: gone}
+  - id: fire-walbrook
+    side: fire
+    name: Walbrook
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-03T08:00, at: [-0.09080, 51.51230], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1666-09-03T16:00, at: [-0.09130, 51.51280], frontage_m: 240, depth_m: 180}
+      - {t: 1666-09-04T09:00, at: [-0.09130, 51.51280], frontage_m: 250, depth_m: 180, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09130, 51.51280], state: gone}
+  - id: fire-queenhithe
+    side: fire
+    name: Queenhithe
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-03T09:00, at: [-0.09600, 51.51130], facing: 0, frontage_m: 60, depth_m: 70, state: engaged}
+      - {t: 1666-09-03T19:00, at: [-0.09690, 51.51170], frontage_m: 250, depth_m: 200}
+      - {t: 1666-09-04T12:00, at: [-0.09690, 51.51170], frontage_m: 260, depth_m: 200, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09690, 51.51170], state: gone}
+  - id: fire-exchange
+    side: fire
+    name: Lombard Street and the Exchange
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-03T13:00, at: [-0.08780, 51.51260], facing: 0, frontage_m: 60, depth_m: 40, state: engaged, note: "Lombard Street, where the bankers live, begins to burn in the afternoon."}
+      - {t: 1666-09-03T17:00, at: [-0.08770, 51.51330], frontage_m: 280, depth_m: 180, note: "The Royal Exchange burns, the great hall of the merchants."}
+      - {t: 1666-09-04T10:00, at: [-0.08770, 51.51330], frontage_m: 290, depth_m: 180, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08770, 51.51330], state: gone}
+  - id: fire-fenchurch
+    side: fire
+    name: Fenchurch Street
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-03T15:00, at: [-0.08320, 51.51190], facing: 0, frontage_m: 50, depth_m: 80, state: engaged}
+      - {t: 1666-09-04T12:00, at: [-0.08250, 51.51180], frontage_m: 230, depth_m: 220}
+      - {t: 1666-09-05T06:00, at: [-0.08250, 51.51180], frontage_m: 230, depth_m: 220, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08250, 51.51180], state: gone}
+  - id: fire-baynard
+    side: fire
+    name: Baynard’s Castle
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-03T18:00, at: [-0.09930, 51.51150], facing: 0, frontage_m: 50, depth_m: 60, state: engaged, note: "Baynard’s Castle, an old royal house with thick stone walls, takes fire and burns all night."}
+      - {t: 1666-09-04T05:00, at: [-0.10050, 51.51180], frontage_m: 240, depth_m: 190}
+      - {t: 1666-09-04T18:00, at: [-0.10050, 51.51180], frontage_m: 240, depth_m: 190, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.10050, 51.51180], state: gone}
+  - id: fire-bread-street
+    side: fire
+    name: Bread Street and Friday Street
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-03T20:00, at: [-0.09450, 51.51290], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1666-09-04T09:00, at: [-0.09530, 51.51320], frontage_m: 260, depth_m: 180}
+      - {t: 1666-09-04T17:00, at: [-0.09530, 51.51320], frontage_m: 260, depth_m: 180, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09530, 51.51320], state: gone}
+  - id: fire-lothbury
+    side: fire
+    name: Lothbury
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T06:00, at: [-0.08850, 51.51420], facing: 0, frontage_m: 60, depth_m: 40, state: engaged}
+      - {t: 1666-09-04T22:00, at: [-0.08870, 51.51470], frontage_m: 280, depth_m: 170}
+      - {t: 1666-09-05T10:00, at: [-0.08870, 51.51470], frontage_m: 280, depth_m: 170, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08870, 51.51470], state: gone}
+  - id: fire-fleet
+    side: fire
+    name: Blackfriars and Bridewell
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T06:00, at: [-0.10270, 51.51240], facing: 0, frontage_m: 60, depth_m: 120, state: engaged, note: "Early in the morning the flames jump over the little river Fleet."}
+      - {t: 1666-09-04T12:00, at: [-0.10500, 51.51250], frontage_m: 370, depth_m: 250}
+      - {t: 1666-09-05T06:00, at: [-0.10530, 51.51250], frontage_m: 400, depth_m: 260, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.10530, 51.51250], state: gone}
+  - id: fire-cheapside
+    side: fire
+    name: Cheapside
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T08:00, at: [-0.09200, 51.51400], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "Cheapside, the widest and richest shopping street, takes fire from several lanes at once."}
+      - {t: 1666-09-04T13:00, at: [-0.09330, 51.51460], frontage_m: 400, depth_m: 160}
+      - {t: 1666-09-05T02:00, at: [-0.09330, 51.51460], frontage_m: 410, depth_m: 170, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09330, 51.51460], state: gone}
+  - id: fire-fleet-street
+    side: fire
+    name: Fleet Street
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T13:00, at: [-0.10550, 51.51400], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1666-09-04T22:00, at: [-0.10760, 51.51430], frontage_m: 400, depth_m: 180}
+      - {t: 1666-09-05T12:00, at: [-0.10770, 51.51430], frontage_m: 410, depth_m: 180, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.10770, 51.51430], state: gone}
+  - id: fire-newgate
+    side: fire
+    name: Newgate and the Old Bailey
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T14:00, at: [-0.10000, 51.51480], facing: 0, frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1666-09-04T23:00, at: [-0.10080, 51.51550], frontage_m: 360, depth_m: 250}
+      - {t: 1666-09-05T12:00, at: [-0.10080, 51.51550], frontage_m: 370, depth_m: 260, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.10080, 51.51550], state: gone}
+  - id: fire-tower-street
+    side: fire
+    name: Tower Street
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T14:00, at: [-0.08200, 51.51020], facing: 0, frontage_m: 40, depth_m: 60, state: engaged}
+      - {t: 1666-09-05T02:00, at: [-0.08090, 51.51040], frontage_m: 170, depth_m: 150, note: "The fire comes to the church at the bottom of Seething Lane.", told: ["About two in the morning (Pepys)", "02:00"]}
+      - {t: 1666-09-05T07:00, at: [-0.08090, 51.51040], frontage_m: 170, depth_m: 150, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.08090, 51.51040], state: gone}
+  - id: fire-guildhall
+    side: fire
+    name: Guildhall
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T16:00, at: [-0.09300, 51.51520], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1666-09-05T00:00, at: [-0.09290, 51.51600], frontage_m: 440, depth_m: 220, note: "The oak frame of the Guildhall glows for hours without a flame, “as if it had been a palace of gold”, a preacher writes."}
+      - {t: 1666-09-05T16:00, at: [-0.09290, 51.51600], frontage_m: 460, depth_m: 230, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09290, 51.51600], state: gone}
+  - id: fire-st-pauls
+    side: fire
+    name: St Paul’s Cathedral
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-04T20:00, at: [-0.09850, 51.51375], facing: 0, frontage_m: 40, depth_m: 40, state: engaged, note: "Flames break out on the roof of St Paul’s.", told: ["About eight o’clock (the schoolboy Taswell)", "20:00"]}
+      - {t: 1666-09-04T21:00, at: [-0.09850, 51.51375], frontage_m: 180, depth_m: 80, note: "The burning church is so bright that Taswell can read a small book by it, more than two kilometres away.", told: ["before nine (the schoolboy Taswell)", "20:00", "21:00"]}
+      - {t: 1666-09-05T08:00, at: [-0.09850, 51.51375], frontage_m: 190, depth_m: 90, state: destroyed}
+      - {t: 1666-09-06T06:00, at: [-0.09850, 51.51375], state: gone}
+  - id: fire-temple
+    side: fire
+    name: The Temple
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-06T18:00, at: [-0.11050, 51.51260], facing: 0, frontage_m: 30, depth_m: 30, state: engaged, note: "Sparks set fire to wooden buildings at the Temple.", told: ["that Evening (the London Gazette)", "16:00", "21:00"]}
+      - {t: 1666-09-06T22:00, at: [-0.11050, 51.51260], frontage_m: 60, depth_m: 50}
+      - {t: 1666-09-07T04:30, at: [-0.11050, 51.51260], frontage_m: 40, depth_m: 40, state: destroyed, note: "The fire at the Temple is out, after houses around it were blown up.", told: ["before day (the London Gazette)", "03:00", "05:30"]}
+      - {t: 1666-09-07T12:00, at: [-0.11050, 51.51260], state: gone}
+  - id: fire-bishopsgate
+    side: fire
+    name: By Bishopsgate
+    named: false
+    type: fire
+    track:
+      - {t: 1666-09-06T05:00, at: [-0.08210, 51.51570], facing: 0, frontage_m: 16, depth_m: 16, state: engaged, note: "A new fire breaks out near Bishopsgate, where none had been.", told: ["about five o’clock (Pepys)", "05:00"]}
+      - {t: 1666-09-06T05:50, at: [-0.08210, 51.51570], state: gone, note: "Workmen of the navy put it out."}
+
+  - id: neighbours
+    side: people
+    name: Neighbours
+    type: crowd
+    strength: 60
+    track:
+      - {t: 1666-09-02T01:15, at: [-0.08600, 51.51090], frontage_m: 12, depth_m: 25, note: "The neighbours try to put the fire out."}
+      - {t: 1666-09-02T03:20, at: [-0.08600, 51.51090], frontage_m: 12, depth_m: 25, state: moving, note: "They give up and begin to carry out what they own."}
+      - {t: 1666-09-02T03:30, at: [-0.08520, 51.51260], frontage_m: 12, depth_m: 30, state: gone}
+  - id: riverside
+    side: people
+    name: People at the river stairs
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1666-09-02T08:20, at: [-0.08960, 51.50985], frontage_m: 90, depth_m: 10, note: "People throw their goods into the river or bring them to boats. The poor stay in their houses until the fire touches them."}
+      - {t: 1666-09-02T10:00, at: [-0.08960, 51.50985], frontage_m: 90, depth_m: 10, state: gone}
+  - id: boats-one
+    side: people
+    name: Boats full of goods
+    type: ship
+    track:
+      - {t: 1666-09-02T08:20, at: [-0.08930, 51.50900], facing: 100, state: moving}
+      - {t: 1666-09-02T10:00, at: [-0.08950, 51.50890], state: moving}
+      - {t: 1666-09-02T10:25, at: [-0.09150, 51.50770], facing: 200}
+      - {t: 1666-09-02T11:30, at: [-0.09150, 51.50770], state: moving}
+      - {t: 1666-09-02T12:00, at: [-0.09350, 51.50960], facing: 280}
+      - {t: 1666-09-02T20:30, at: [-0.09350, 51.50960], state: gone}
+  - id: boats-two
+    side: people
+    name: Lighters
+    named: false
+    type: ship
+    track:
+      - {t: 1666-09-02T08:20, at: [-0.09020, 51.50905], facing: 280}
+      - {t: 1666-09-02T12:30, at: [-0.09020, 51.50905], state: moving}
+      - {t: 1666-09-02T13:00, at: [-0.09650, 51.50980], facing: 280}
+      - {t: 1666-09-03T18:00, at: [-0.09650, 51.50980], state: gone}
+  - id: boats-three
+    side: people
+    name: Lighters
+    named: false
+    type: ship
+    track:
+      - {t: 1666-09-02T09:00, at: [-0.09120, 51.50930], facing: 90}
+      - {t: 1666-09-02T14:00, at: [-0.09120, 51.50930], state: moving}
+      - {t: 1666-09-02T14:40, at: [-0.10000, 51.50990], facing: 270}
+      - {t: 1666-09-04T06:00, at: [-0.10000, 51.50990], state: gone}
+  - id: cocke-coach
+    side: people
+    name: Captain Cocke’s coach
+    type: baggage
+    track:
+      - {t: 1666-09-02T11:00, at: [-0.12640, 51.50520], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1666-09-02T11:20, at: [-0.10070, 51.51385], frontage_m: 4, depth_m: 10}
+      - {t: 1666-09-02T11:25, at: [-0.10070, 51.51385], state: gone}
+  - id: pepys-boat
+    side: people
+    name: Pepys’s boat
+    type: ship
+    track:
+      - {t: 1666-09-02T08:20, at: [-0.07758, 51.50627], state: moving}
+      - {t: 1666-09-02T08:32, at: [-0.08690, 51.50790], state: moving}
+      - {t: 1666-09-02T08:38, at: [-0.08950, 51.50860], state: moving}
+      - {t: 1666-09-02T09:40, at: [-0.09150, 51.50900], state: moving}
+      - {t: 1666-09-02T09:55, at: [-0.10300, 51.51020], state: moving}
+      - {t: 1666-09-02T10:10, at: [-0.11500, 51.50960], state: moving}
+      - {t: 1666-09-02T10:25, at: [-0.12330, 51.50560]}
+      - {t: 1666-09-02T10:35, at: [-0.12330, 51.50560], state: gone}
+      - {t: 1666-09-02T14:10, at: [-0.09950, 51.51030], state: moving}
+      - {t: 1666-09-02T14:40, at: [-0.08800, 51.50840], state: moving}
+      - {t: 1666-09-02T15:00, at: [-0.09620, 51.50990]}
+      - {t: 1666-09-02T15:20, at: [-0.09620, 51.50990], state: moving}
+      - {t: 1666-09-02T15:35, at: [-0.08800, 51.50840], state: moving}
+      - {t: 1666-09-02T15:55, at: [-0.10300, 51.51020], state: moving}
+      - {t: 1666-09-02T16:10, at: [-0.11500, 51.50960], state: moving}
+      - {t: 1666-09-02T16:25, at: [-0.12330, 51.50560]}
+      - {t: 1666-09-02T17:15, at: [-0.12330, 51.50560], state: moving}
+      - {t: 1666-09-02T17:30, at: [-0.11500, 51.50960], state: moving}
+      - {t: 1666-09-02T17:45, at: [-0.10300, 51.51020], state: moving}
+      - {t: 1666-09-02T18:05, at: [-0.09520, 51.50830]}
+      - {t: 1666-09-02T19:20, at: [-0.09520, 51.50830], state: moving}
+      - {t: 1666-09-02T19:32, at: [-0.08690, 51.50790], state: moving}
+      - {t: 1666-09-02T19:45, at: [-0.07758, 51.50627], state: gone}
+      - {t: 1666-09-05T02:35, at: [-0.07758, 51.50627], state: moving}
+      - {t: 1666-09-05T02:42, at: [-0.06162, 51.50228], state: moving}
+      - {t: 1666-09-05T02:46, at: [-0.05483, 51.50228], state: moving}
+      - {t: 1666-09-05T02:54, at: [-0.04456, 51.50764], state: moving}
+      - {t: 1666-09-05T02:58, at: [-0.03576, 51.50810], state: moving}
+      - {t: 1666-09-05T03:02, at: [-0.03136, 51.50445], state: moving}
+      - {t: 1666-09-05T03:10, at: [-0.03099, 51.49257], state: moving}
+      - {t: 1666-09-05T03:16, at: [-0.02200, 51.48698], state: moving}
+      - {t: 1666-09-05T03:24, at: [-0.00600, 51.48500], state: moving}
+      - {t: 1666-09-05T03:32, at: [0.00000, 51.49350], state: moving}
+      - {t: 1666-09-05T03:40, at: [0.00050, 51.50450], state: moving}
+      - {t: 1666-09-05T03:44, at: [0.00700, 51.50750], state: moving}
+      - {t: 1666-09-05T03:52, at: [0.02200, 51.50300], state: moving}
+      - {t: 1666-09-05T04:00, at: [0.03600, 51.49600], state: moving}
+      - {t: 1666-09-05T04:15, at: [0.06300, 51.49580]}
+      - {t: 1666-09-05T04:50, at: [0.06300, 51.49580], state: moving}
+      - {t: 1666-09-05T05:05, at: [0.03600, 51.49600], state: moving}
+      - {t: 1666-09-05T05:14, at: [0.02200, 51.50300], state: moving}
+      - {t: 1666-09-05T05:23, at: [0.00700, 51.50750], state: moving}
+      - {t: 1666-09-05T05:28, at: [0.00050, 51.50450], state: moving}
+      - {t: 1666-09-05T05:36, at: [0.00000, 51.49350], state: moving}
+      - {t: 1666-09-05T05:45, at: [-0.00600, 51.48500], state: moving}
+      - {t: 1666-09-05T05:55, at: [-0.02200, 51.48698], state: moving}
+      - {t: 1666-09-05T06:02, at: [-0.03099, 51.49257], state: moving}
+      - {t: 1666-09-05T06:11, at: [-0.03136, 51.50445], state: moving}
+      - {t: 1666-09-05T06:15, at: [-0.03576, 51.50810], state: moving}
+      - {t: 1666-09-05T06:20, at: [-0.04456, 51.50764], state: moving}
+      - {t: 1666-09-05T06:29, at: [-0.05483, 51.50228], state: moving}
+      - {t: 1666-09-05T06:34, at: [-0.06162, 51.50228], state: moving}
+      - {t: 1666-09-05T06:46, at: [-0.07758, 51.50627]}
+      - {t: 1666-09-05T06:52, at: [-0.07758, 51.50627], state: gone}
+  - id: kings-barge
+    side: crown
+    name: The king’s barge
+    type: ship
+    track:
+      - {t: 1666-09-02T14:20, at: [-0.12330, 51.50560], state: moving}
+      - {t: 1666-09-02T14:35, at: [-0.11500, 51.50960], state: moving}
+      - {t: 1666-09-02T14:50, at: [-0.10300, 51.51020], state: moving}
+      - {t: 1666-09-02T15:00, at: [-0.09580, 51.51020], note: "The king comes to Queenhithe and orders houses pulled down fast."}
+      - {t: 1666-09-02T15:20, at: [-0.09580, 51.51020], state: moving}
+      - {t: 1666-09-02T15:35, at: [-0.08750, 51.50860]}
+      - {t: 1666-09-02T15:50, at: [-0.08750, 51.50860], state: moving}
+      - {t: 1666-09-02T16:10, at: [-0.10300, 51.51040], state: moving}
+      - {t: 1666-09-02T16:25, at: [-0.11500, 51.50960], state: moving}
+      - {t: 1666-09-02T16:40, at: [-0.12330, 51.50560], state: gone}
+  - id: carts
+    side: people
+    name: People with carts
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1666-09-02T11:20, at: [-0.08950, 51.51150], frontage_m: 8, depth_m: 90, note: "They bring goods to churches and friends’ houses in Cannon Street and Lombard Street."}
+      - {t: 1666-09-02T14:00, at: [-0.08950, 51.51150], frontage_m: 8, depth_m: 90, state: moving, note: "The fire comes nearer, and they load everything again."}
+      - {t: 1666-09-02T14:12, at: [-0.08850, 51.51300], frontage_m: 8, depth_m: 90}
+      - {t: 1666-09-03T07:00, at: [-0.08850, 51.51300], frontage_m: 8, depth_m: 120, state: moving, note: "Now Lombard Street too has to be cleared. They make for the fields."}
+      - {t: 1666-09-03T07:25, at: [-0.08850, 51.51780], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 1666-09-03T07:32, at: [-0.08780, 51.51950], frontage_m: 220, depth_m: 120, note: "They stay in Moorfields and watch over their things, by day and by night."}
+      - {t: 1666-09-05T22:30, at: [-0.08780, 51.51950], frontage_m: 220, depth_m: 130, state: engaged, note: "A cry goes round that an army of French and Dutch is coming. People take up whatever can be a weapon."}
+      - {t: 1666-09-06T01:00, at: [-0.08780, 51.51950], frontage_m: 220, depth_m: 120, state: formed, note: "The alarm was false. Soldiers send them back to the fields."}
+      - {t: 1666-09-09T12:00, at: [-0.08780, 51.51950], frontage_m: 220, depth_m: 120, state: gone, note: "Most have found a roof, in the suburbs or in villages around."}
+  - id: tower-hill
+    side: people
+    name: People on Tower Hill
+    type: crowd
+    strength: 250
+    track:
+      - {t: 1666-09-03T07:00, at: [-0.07730, 51.51000], frontage_m: 90, depth_m: 80, note: "The hill is full of goods that people have brought here."}
+      - {t: 1666-09-05T18:00, at: [-0.07730, 51.51000], frontage_m: 90, depth_m: 80, state: gone}
+  - id: cheapside-people
+    side: people
+    name: People from Cheapside
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1666-09-04T07:00, at: [-0.09680, 51.51455], frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1666-09-04T07:14, at: [-0.10250, 51.51640], frontage_m: 8, depth_m: 140, state: moving}
+      - {t: 1666-09-04T07:45, at: [-0.10236, 51.52333], frontage_m: 120, depth_m: 80, note: "They camp in the fields towards Islington."}
+      - {t: 1666-09-08T12:00, at: [-0.10236, 51.52333], frontage_m: 120, depth_m: 80, state: gone}
+  - id: scholars
+    side: people
+    name: Westminster scholars
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1666-09-03T09:00, at: [-0.08210, 51.50975], frontage_m: 10, depth_m: 20, note: "The Dean of Westminster has led his schoolboys here to fight the fire. For many hours they carry water behind St Dunstan’s church."}
+      - {t: 1666-09-03T16:00, at: [-0.08210, 51.50975], frontage_m: 10, depth_m: 20, state: gone}
+  - id: duke-guard
+    side: crown
+    name: The duke’s guard
+    type: cavalry
+    commander: duke-of-york
+    track:
+      - {t: 1666-09-03T09:00, at: [-0.11150, 51.51375], frontage_m: 8, depth_m: 40, state: moving, note: "The duke rides up and down the City with his guard to keep order. They take foreigners out of the hands of angry crowds."}
+      - {t: 1666-09-03T09:25, at: [-0.09680, 51.51460], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1666-09-03T09:50, at: [-0.08500, 51.51480], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1666-09-03T10:15, at: [-0.07870, 51.51120], frontage_m: 8, depth_m: 40}
+      - {t: 1666-09-03T10:30, at: [-0.07870, 51.51120], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1666-09-03T10:55, at: [-0.08500, 51.51480], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1666-09-03T11:20, at: [-0.09680, 51.51460], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1666-09-03T11:45, at: [-0.11150, 51.51375], frontage_m: 12, depth_m: 40}
+      - {t: 1666-09-04T04:30, at: [-0.11150, 51.51375], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1666-09-04T04:40, at: [-0.10600, 51.51405], frontage_m: 60, depth_m: 20, note: "The duke’s men make a stand along the river Fleet."}
+      - {t: 1666-09-04T06:10, at: [-0.10600, 51.51405], frontage_m: 8, depth_m: 40, state: moving, note: "The flames jump the Fleet and come round behind them. They run."}
+      - {t: 1666-09-04T06:16, at: [-0.11150, 51.51375], frontage_m: 20, depth_m: 30}
+      - {t: 1666-09-06T18:30, at: [-0.11150, 51.51375], frontage_m: 20, depth_m: 30, note: "The duke watches the whole night at the Temple while his men blow up houses around the new fire."}
+      - {t: 1666-09-07T05:00, at: [-0.11150, 51.51375], frontage_m: 20, depth_m: 30, state: gone}
+  - id: yard-men
+    side: crown
+    name: Workmen from the navy’s yards
+    short: Navy workmen
+    type: crowd
+    strength: 80
+    track:
+      - {t: 1666-09-05T04:30, at: [-0.07960, 51.51010], frontage_m: 12, depth_m: 30, note: "They come up from Woolwich and Deptford, and blow up houses with gunpowder to make a gap."}
+      - {t: 1666-09-06T05:05, at: [-0.07960, 51.51010], frontage_m: 6, depth_m: 40, state: moving}
+      - {t: 1666-09-06T05:20, at: [-0.08240, 51.51540], frontage_m: 12, depth_m: 20}
+      - {t: 1666-09-06T06:00, at: [-0.08240, 51.51540], frontage_m: 6, depth_m: 40, state: moving}
+      - {t: 1666-09-06T06:20, at: [-0.07900, 51.51090], frontage_m: 12, depth_m: 20, state: gone}
+  - id: soldiers
+    side: crown
+    name: Soldiers
+    type: infantry
+    track:
+      - {t: 1666-09-05T23:15, at: [-0.08950, 51.51820], frontage_m: 60, depth_m: 12, note: "The king sends soldiers and guards to calm the fields."}
+      - {t: 1666-09-06T04:00, at: [-0.08950, 51.51820], frontage_m: 60, depth_m: 12, state: gone}
+  - id: hubert-guard
+    side: crown
+    name: Citizens on guard
+    type: crowd
+    strength: 20
+    track:
+      - {t: 1666-10-17T10:00, at: [-0.10190, 51.51560], frontage_m: 4, depth_m: 8, state: moving, note: "Citizens lead Robert Hubert from prison to the ruins. The judges want to see whether he knows the house."}
+      - {t: 1666-10-17T10:25, at: [-0.08600, 51.51200], frontage_m: 4, depth_m: 8, note: "They show him a wrong place first. He says no, it was lower, nearer to the Thames."}
+      - {t: 1666-10-17T10:35, at: [-0.08600, 51.51200], frontage_m: 4, depth_m: 8, state: moving}
+      - {t: 1666-10-17T10:40, at: [-0.08550, 51.51050], frontage_m: 4, depth_m: 8, note: "He points out the heap that was the baker’s house, and describes its door, its windows and its yard."}
+      - {t: 1666-10-17T11:10, at: [-0.08550, 51.51050], frontage_m: 4, depth_m: 8, state: moving}
+      - {t: 1666-10-17T11:40, at: [-0.10190, 51.51560], frontage_m: 4, depth_m: 8, state: gone}
+      - {t: 1666-10-27T10:00, at: [-0.10190, 51.51560], frontage_m: 6, depth_m: 20, state: moving, note: "They take Hubert along the road to Tyburn, five kilometres west of where the fire began."}
+      - {t: 1666-10-27T11:15, at: [-0.16000, 51.51320], frontage_m: 60, depth_m: 40, note: "A large crowd waits at the gallows."}
+      - {t: 1666-10-27T14:00, at: [-0.16000, 51.51320], frontage_m: 60, depth_m: 40, state: gone}
+
+people:
+  - id: farriner
+    name: Thomas Farriner
+    role: Baker to the king’s navy
+    side: people
+    track:
+      - {t: 1666-09-02T01:00, at: [-0.08535, 51.51015], indoors: true, note: "He wakes in smoke. The stairs are on fire."}
+      - {t: 1666-09-02T01:17, at: [-0.08535, 51.51015]}
+      - {t: 1666-09-02T01:20, at: [-0.08565, 51.51060], note: "He and his daughter climb out of an upper window and reach the house next door."}
+      - {t: 1666-09-02T03:20, at: [-0.08565, 51.51060]}
+    events:
+      - {t: 1666-09-02T03:20, kind: leaves}
+    later: "He swears that he raked up his fire that night and that no window was where Hubert says. All the same he and his children sign the charge against Hubert. He builds up his bakery again and dies in 1670."
+  - id: maid
+    name: The baker’s maid
+    role: Her name is not known
+    side: people
+    track:
+      - {t: 1666-09-02T01:00, at: [-0.08530, 51.51010], indoors: true}
+    events:
+      - {t: 1666-09-02T01:30, kind: killed, text: "She does not dare to climb along the roof, and stays. She is the first to die in the fire."}
+      - {t: 1666-09-02T06:00, kind: leaves}
+  - id: bludworth
+    name: Thomas Bludworth
+    role: Lord Mayor of London
+    side: people
+    track:
+      - {t: 1666-09-02T02:45, at: [-0.08600, 51.51100], note: "The constables want to pull down the houses around the fire. He refuses, because he cannot ask the owners."}
+      - {t: 1666-09-02T03:10, at: [-0.08600, 51.51100]}
+      - {t: 1666-09-02T11:25, at: [-0.09000, 51.51150], note: "He is having houses pulled down now. The fire comes faster than his men can work."}
+      - {t: 1666-09-02T11:50, at: [-0.09000, 51.51150], note: "He says that he has been up all night, and goes home to rest."}
+    events:
+      - {t: 1666-09-02T03:10, kind: leaves}
+      - {t: 1666-09-02T11:50, kind: leaves}
+    later: "Many blame him. Some historians think that nobody could have done much with the means of the time."
+  - id: pepys
+    name: Samuel Pepys
+    role: Official of the navy, who keeps a secret diary
+    side: people
+    track:
+      - {t: 1666-09-02T03:00, at: [-0.07900, 51.51090], indoors: true, note: "His maid Jane wakes him. He looks at a fire far off, and goes back to bed.", told: ["about three in the morning", "03:00"]}
+      - {t: 1666-09-02T07:00, at: [-0.07900, 51.51090], indoors: true, note: "He gets up. Jane has heard that more than 300 houses are gone.", told: ["About seven", "07:00"]}
+      - {t: 1666-09-02T07:50, at: [-0.07890, 51.51080]}
+      - {t: 1666-09-02T07:58, at: [-0.07700, 51.50860], note: "He climbs one of the high places of the Tower, with the small son of its lieutenant."}
+      - {t: 1666-09-02T08:12, at: [-0.07700, 51.50860]}
+      - {t: 1666-09-02T08:20, with: pepys-boat, note: "He takes a boat through the bridge, past the fire."}
+      - {t: 1666-09-02T10:32, at: [-0.12480, 51.50510], indoors: true, note: "At the palace he tells the king that only pulling down houses can stop the fire."}
+      - {t: 1666-09-02T11:00, with: cocke-coach}
+      - {t: 1666-09-02T11:20, at: [-0.10070, 51.51385], note: "He goes on foot. Everybody comes towards him with a load, and here and there the sick are carried in their beds."}
+      - {t: 1666-09-02T11:35, at: [-0.09030, 51.51145], note: "He finds the Lord Mayor and gives him the king’s order."}
+      - {t: 1666-09-02T11:44, at: [-0.09030, 51.51145]}
+      - {t: 1666-09-02T11:52, at: [-0.08550, 51.51300]}
+      - {t: 1666-09-02T12:02, at: [-0.07900, 51.51090], indoors: true, note: "Home. He has guests for dinner, “as merry, as at this time we could be”.", told: ["about twelve o’clock", "11:50", "12:10"]}
+      - {t: 1666-09-02T13:20, at: [-0.07890, 51.51080]}
+      - {t: 1666-09-02T13:32, at: [-0.08550, 51.51350]}
+      - {t: 1666-09-02T13:50, at: [-0.09720, 51.51430]}
+      - {t: 1666-09-02T14:00, at: [-0.09950, 51.51110]}
+      - {t: 1666-09-02T14:10, with: pepys-boat}
+      - {t: 1666-09-02T16:30, at: [-0.12600, 51.50500], note: "He meets his wife and friends in St James’s Park and takes them to see the fire."}
+      - {t: 1666-09-02T17:10, at: [-0.12600, 51.50500]}
+      - {t: 1666-09-02T17:15, with: pepys-boat, note: "On the river the sparks almost burn their faces."}
+      - {t: 1666-09-02T18:08, at: [-0.09500, 51.50745], note: "They watch from an alehouse on the south bank until it is almost dark."}
+      - {t: 1666-09-02T19:15, at: [-0.09500, 51.50745]}
+      - {t: 1666-09-02T19:20, with: pepys-boat}
+      - {t: 1666-09-02T19:55, at: [-0.07900, 51.51090], indoors: true, note: "By moonlight he carries his goods into the garden, and his gold to the office."}
+      - {t: 1666-09-03T04:00, at: [-0.07890, 51.51080], note: "He sends off his money and best things in a cart, and rides on it in his night-gown.", told: ["About four o’clock in the morning", "04:00"]}
+      - {t: 1666-09-03T04:45, at: [-0.05500, 51.52700], note: "He brings his treasure to a friend at Bethnal Green."}
+      - {t: 1666-09-03T05:15, at: [-0.05500, 51.52700]}
+      - {t: 1666-09-03T06:05, at: [-0.07890, 51.51080], note: "All day he and his household carry their things over Tower Hill to a boat."}
+      - {t: 1666-09-03T19:58, at: [-0.07890, 51.51080]}
+      - {t: 1666-09-03T20:00, at: [-0.07900, 51.51090], indoors: true, note: "He sleeps a little in the office, on a borrowed quilt."}
+      - {t: 1666-09-04T17:58, at: [-0.07900, 51.51090], indoors: true}
+      - {t: 1666-09-04T18:00, at: [-0.07880, 51.51100], note: "He buries his wine and his Parmesan cheese in a pit in the garden.", told: ["in the evening", "16:00", "21:00"]}
+      - {t: 1666-09-04T21:00, at: [-0.07880, 51.51100]}
+      - {t: 1666-09-04T21:05, at: [-0.07960, 51.50990], note: "In the dark he walks down to Tower Street, which is all on fire. Houses near the Tower are being blown up."}
+      - {t: 1666-09-04T21:25, at: [-0.07960, 51.50990]}
+      - {t: 1666-09-04T21:30, at: [-0.07900, 51.51090], indoors: true}
+      - {t: 1666-09-05T02:00, at: [-0.07900, 51.51090], indoors: true, note: "His wife wakes him. The fire is at the bottom of their lane.", told: ["About two in the morning", "02:00"]}
+      - {t: 1666-09-05T02:20, at: [-0.07890, 51.51080]}
+      - {t: 1666-09-05T02:35, with: pepys-boat, note: "He takes his wife, his gold and the maid Jane down the river to Woolwich."}
+      - {t: 1666-09-05T06:52, at: [-0.07820, 51.50890]}
+      - {t: 1666-09-05T07:00, at: [-0.07900, 51.51060], note: "He is back, and finds his house still standing.", told: ["about seven o’clock", "07:00"]}
+      - {t: 1666-09-05T07:30, at: [-0.07900, 51.51060]}
+      - {t: 1666-09-05T07:35, at: [-0.07930, 51.50945], indoors: true, note: "He climbs the steeple of Barking Church, and soon comes down again, afraid."}
+      - {t: 1666-09-05T07:55, at: [-0.07930, 51.50945], indoors: true}
+      - {t: 1666-09-05T08:00, at: [-0.07900, 51.51060], note: "He eats a piece of cold meat, the first food since Sunday but for leftovers."}
+      - {t: 1666-09-05T09:55, at: [-0.07900, 51.51060]}
+      - {t: 1666-09-05T10:00, at: [-0.08000, 51.51170]}
+      - {t: 1666-09-05T10:20, at: [-0.08730, 51.51330], note: "He walks into the burnt town over hot coals. Of the Exchange nothing stands."}
+      - {t: 1666-09-05T10:30, at: [-0.08730, 51.51330]}
+      - {t: 1666-09-05T10:50, at: [-0.08850, 51.51880], note: "He finds Moorfields full of people. A plain penny loaf costs him two pence."}
+      - {t: 1666-09-05T11:30, at: [-0.08850, 51.51880]}
+      - {t: 1666-09-05T12:00, at: [-0.09650, 51.51460], note: "He sees a cat taken out of a chimney. Its hair is burnt off, and it lives."}
+      - {t: 1666-09-05T12:10, at: [-0.09650, 51.51460]}
+      - {t: 1666-09-05T12:45, at: [-0.07900, 51.51090], indoors: true}
+      - {t: 1666-09-06T05:05, at: [-0.07890, 51.51080], note: "He goes with workmen to put out a new fire."}
+      - {t: 1666-09-06T05:20, at: [-0.08250, 51.51540]}
+      - {t: 1666-09-06T06:00, at: [-0.08250, 51.51540], note: "He sees women work hard, sweeping water along the gutters."}
+    events:
+      - {t: 1666-09-06T06:00, kind: leaves}
+    later: "The fire stops at the end of his lane, and he brings his goods home. His diary, in shorthand, runs until May 1669."
+  - id: king-charles
+    name: Charles II
+    role: King of England
+    side: crown
+    track:
+      - {t: 1666-09-02T10:30, at: [-0.12490, 51.50500], indoors: true}
+      - {t: 1666-09-02T14:15, at: [-0.12490, 51.50500]}
+      - {t: 1666-09-02T14:20, with: kings-barge}
+    events:
+      - {t: 1666-09-02T10:40, kind: command, text: "The Lord Mayor is to spare no houses, and to pull them down before the fire on every side."}
+      - {t: 1666-09-02T16:40, kind: leaves}
+  - id: duke-of-york
+    name: James, Duke of York
+    role: The king’s brother
+    side: crown
+    track:
+      - {t: 1666-09-02T14:20, with: kings-barge}
+      - {t: 1666-09-02T16:40, at: [-0.12500, 51.50560]}
+      - {t: 1666-09-03T09:00, with: duke-guard, note: "The king has put him in charge of the City."}
+    events:
+      - {t: 1666-09-02T16:41, kind: leaves}
+      - {t: 1666-09-07T05:00, kind: leaves}
+    later: "He is king from 1685 to 1688."
+  - id: taswell
+    name: William Taswell
+    role: Schoolboy at Westminster
+    side: people
+    track:
+      - {t: 1666-09-02T10:30, at: [-0.12740, 51.49940], indoors: true, note: "He stands on the pulpit steps in Westminster Abbey when people begin to run about. London is burning.", told: ["between ten and eleven", "10:00", "11:00"]}
+      - {t: 1666-09-02T10:45, at: [-0.12640, 51.50050]}
+      - {t: 1666-09-02T10:50, at: [-0.12430, 51.50070], note: "At the river he sees four boats of people who have saved nothing but a blanket."}
+      - {t: 1666-09-02T11:20, at: [-0.12430, 51.50070]}
+      - {t: 1666-09-03T09:00, with: scholars}
+      - {t: 1666-09-04T18:25, at: [-0.12430, 51.50090], note: "He stands on the landing stage at Westminster and watches the fire come nearer to St Paul’s.", told: ["just after sunset", "18:15", "18:45"]}
+      - {t: 1666-09-04T21:15, at: [-0.12430, 51.50090]}
+      - {t: 1666-09-06T05:45, at: [-0.12640, 51.50090], note: "He sets out to see St Paul’s.", told: ["soon after sunrising", "05:30", "06:15"]}
+      - {t: 1666-09-06T06:25, at: [-0.10440, 51.51417], note: "On Fleet Bridge he has to rest. The air is so hot that he nearly faints."}
+      - {t: 1666-09-06T06:35, at: [-0.10440, 51.51417]}
+      - {t: 1666-09-06T06:45, at: [-0.10060, 51.51385], note: "He finds the metal of the bells melting, and fills his pockets with it. By the east wall lies an old woman who had looked for safety here."}
+      - {t: 1666-09-06T07:15, at: [-0.10060, 51.51385]}
+    events:
+      - {t: 1666-09-02T11:20, kind: leaves}
+      - {t: 1666-09-03T16:00, kind: leaves}
+      - {t: 1666-09-04T21:15, kind: leaves}
+      - {t: 1666-09-06T07:15, kind: leaves}
+    later: "His father’s houses burn too, and men who offer to carry the family’s goods steal part of them. He becomes a clergyman and tells of the fire in his memoirs."
+  - id: evelyn
+    name: John Evelyn
+    role: Writer and gardener, who keeps a diary
+    side: people
+    track:
+      - {t: 1666-09-03T14:00, at: [-0.09620, 51.50755], note: "He comes by coach with his wife and son to look at the fire from the south bank.", told: ["after dinner", "13:00", "16:00"]}
+      - {t: 1666-09-03T15:30, at: [-0.09620, 51.50755]}
+      - {t: 1666-09-05T11:00, at: [-0.10960, 51.51640], note: "The king has given him the end of Fetter Lane to defend."}
+      - {t: 1666-09-05T13:00, at: [-0.10960, 51.51640], note: "The wind and the fire grow weaker.", told: ["about noon", "11:30", "13:00"]}
+      - {t: 1666-09-07T07:30, at: [-0.12590, 51.50590], note: "He sets out on foot through the ruins.", told: ["this morning", "05:30", "11:00"]}
+      - {t: 1666-09-07T08:20, at: [-0.10440, 51.51417]}
+      - {t: 1666-09-07T08:30, at: [-0.10060, 51.51385], note: "The great stones of St Paul’s have burst. The books that were brought into its crypt for safety are still burning."}
+      - {t: 1666-09-07T08:45, at: [-0.10060, 51.51385]}
+      - {t: 1666-09-07T09:10, at: [-0.08730, 51.51330], note: "The ground burns the soles of his shoes. He often does not know where he is."}
+      - {t: 1666-09-07T09:20, at: [-0.08730, 51.51330]}
+      - {t: 1666-09-07T09:45, at: [-0.08850, 51.51880]}
+      - {t: 1666-09-07T10:15, at: [-0.08850, 51.51880]}
+    events:
+      - {t: 1666-09-03T15:30, kind: leaves}
+      - {t: 1666-09-05T13:00, kind: leaves}
+      - {t: 1666-09-07T10:15, kind: leaves}
+  - id: portuguese-servant
+    name: A Portuguese servant
+    role: In the house of Portugal’s ambassador. His name is not known
+    side: strangers
+    track:
+      - {t: 1666-09-04T09:30, at: [-0.10010, 51.51600], note: "A citizen swears that he threw a fireball into a shop. A crowd takes his sword and beats him."}
+      - {t: 1666-09-04T10:15, at: [-0.10010, 51.51600]}
+    events:
+      - {t: 1666-09-04T09:50, kind: action, text: "Two lords bring him to the house. A piece of bread lies there on a shelf. He had picked it up from the street, as is the custom in his country."}
+      - {t: 1666-09-04T10:15, kind: captured, text: "The lords believe him, and still hand him to a constable for some hours."}
+      - {t: 1666-09-04T10:40, kind: leaves}
+  - id: hubert
+    name: Robert Hubert
+    role: Watchmaker’s son from Rouen, about 26
+    side: strangers
+    track:
+      - {t: 1666-10-17T09:00, at: [-0.10190, 51.51570], indoors: true, note: "He sits in Newgate prison. He says that he set the first house on fire, for a coin and the promise of five more."}
+      - {t: 1666-10-17T10:00, with: hubert-guard}
+      - {t: 1666-10-17T11:40, at: [-0.10190, 51.51570], indoors: true}
+      - {t: 1666-10-27T09:00, at: [-0.10190, 51.51570], indoors: true}
+      - {t: 1666-10-27T10:00, with: hubert-guard}
+      - {t: 1666-10-27T11:15, at: [-0.16044, 51.51315]}
+    events:
+      - {t: 1666-10-27T12:00, kind: killed, text: "He is hanged. Nobody but he himself had accused him."}
+
+moments:
+  - t: 1666-09-02T01:10
+    title: A baker’s house in Pudding Lane
+    city_year: 1665
+    view: {center: [-0.0857, 51.5104], height: 420, tilt: 55, heading: -10}
+    body:
+      - "It is Sunday, one in the morning. The summer has been dry, and a strong wind blows from the east. In Pudding Lane, a narrow lane of wooden houses near London Bridge, the house of Thomas Farriner is on fire. He bakes for the king’s navy."
+      - "Farriner and his daughter get out by an upper window and reach the house next door. Their maid is too frightened to follow. She dies. No record that we have read gives her name."
+    doubt: "How the fire began is not known. Farriner swore that he had raked up his fire for the night. The official newspaper says one o’clock, the diarist John Evelyn about ten the evening before."
+  - t: 1666-09-02T02:50
+    title: The Lord Mayor will not pull down houses
+    view: {center: [-0.0861, 51.5106], height: 420, tilt: 55, heading: 20}
+    body:
+      - "The neighbours pour water. The constables want to do what always helps, which is to pull down the next houses with long hooks so that the fire finds nothing to burn. Thomas Bludworth, the Lord Mayor, is fetched from his bed."
+      - "He refuses. Most houses are rented, and he cannot ask the owners. Down the hill lie the wharves, full of oil, pitch and brandy."
+    doubt: "He is said to have mocked the fire, that a woman could put it out by passing water, and gone home. The saying is often repeated. We have not traced it to a witness."
+  - t: 1666-09-02T08:34
+    title: Samuel Pepys takes a boat
+    view: {center: [-0.0880, 51.5095], height: 800, tilt: 58, heading: 10}
+    body:
+      - "By morning some 300 houses are gone, the houses on the end of the bridge are burning, and the fire runs along the river. Samuel Pepys, an official of the navy who keeps a diary, watches from a boat for about an hour."
+      - "People throw their goods into the river or into boats. The poorest stay in their houses until the fire touches them, and then climb from one river stair to the next. The pigeons too will not leave, and some burn their wings. Nobody, Pepys writes, tries to put the fire out."
+    facts: [["Houses burned by morning, as his maid had heard", "over 300"]]
+  - t: 1666-09-02T11:25
+    title: "“Lord! what can I do?”"
+    view: {center: [-0.0915, 51.5122], height: 850, tilt: 57, heading: 10}
+    body:
+      - "Pepys has been to the palace and told the king, Charles II, that only pulling down houses can help. The king sends him to the Lord Mayor with the order to spare none."
+      - "He finds Bludworth in Cannon Street, worn out, with a cloth around his neck. “Lord! what can I do?” the mayor cries. “I am spent: people will not obey me.” He is pulling down houses now, but the fire is faster. The streets are so full of carts that nobody gets through. The churches fill with furniture."
+  - t: 1666-09-02T15:00
+    title: The king comes by water
+    view: {center: [-0.0930, 51.5106], height: 900, tilt: 58, heading: 15}
+    body:
+      - "In the afternoon the king and his brother James, Duke of York, come down the river in their barge. They too order houses pulled down, and quickly. It is too late for that here. The timber of the fallen houses lies in the gap, and the fire goes over it."
+      - "The river is full of boats with goods. In about one of three Pepys sees a keyboard instrument."
+  - t: 1666-09-02T18:30
+    title: An arch of fire
+    view: {center: [-0.0905, 51.5105], height: 1300, tilt: 66, heading: 10}
+    body:
+      - "Pepys has come back with his wife. When the sparks drive them off the river, they sit down in an alehouse on the south bank. As it grows dark they see one arch of fire, more than a mile long, up the hill and over the city. “It made me weep to see it”, he writes."
+      - "At home his clerk is waiting, whose own house has burned. By moonlight the household begins to pack."
+  - t: 1666-09-03T07:00
+    title: Everybody wants a cart
+    view: {center: [-0.0865, 51.5155], height: 1600, tilt: 52, heading: 0}
+    body:
+      - "On Monday the wind drives the fire up into the City. All night people have carried their things from one house to the next, further away, and then from there. Now they leave, through the few gates in the old wall, for the fields outside."
+      - "A cart that cost a couple of shillings last week costs up to 40 pounds today, more than most could pay. Whoever has no money carries what he can. Pepys, who can send for a cart, brings his gold to a village in his night-gown."
+  - t: 1666-09-03T09:00
+    title: Schoolboys and a duke
+    view: {center: [-0.0900, 51.5125], height: 1900, tilt: 55, heading: 5}
+    body:
+      - "The Lord Mayor is no longer heard of. The king gives the command to his brother James, who rides through the streets with his guard. The Dean of Westminster marches his schoolboys through the town, and for many hours they carry water to a church near the Tower."
+      - "Strange fires break out far from the front, lit by flakes that the wind carries. People do not believe that. England is at war with the Dutch and with France, and so they say that foreigners throw balls of fire. William Taswell, one of the schoolboys, sees a blacksmith strike down a Frenchman who is only walking along the street."
+    doubt: "Taswell wrote it down later and does not name the day of the attack."
+  - t: 1666-09-03T14:00
+    title: The bankers’ street
+    view: {center: [-0.0885, 51.5122], height: 1500, tilt: 60, heading: 10}
+    body:
+      - "The fire reaches Lombard Street, where the bankers and goldsmiths live, and then the Royal Exchange. They have had time to carry off their gold. The people by the river, where it began, had none."
+      - "John Evelyn, a well-to-do writer, comes in a coach with his wife and son to look at it from the south bank. In his diary the people run about “like distracted creatures” and do not even try to save their goods. Pepys saw them do little else."
+  - t: 1666-09-04T06:00
+    title: Over the Fleet
+    view: {center: [-0.1035, 51.5133], height: 1100, tilt: 57, heading: 10}
+    body:
+      - "Tuesday is the worst day. The duke’s men wait along the Fleet, a small river west of the wall that is meant to hold the fire. The wind blows the flames over it, and round behind them. They have to run."
+      - "In the evening the fire has eaten Cheapside, the richest shopping street, and most of Fleet Street."
+  - t: 1666-09-04T09:30
+    title: A piece of bread
+    view: {center: [-0.0997, 51.5156], height: 600, tilt: 55, heading: 0}
+    body:
+      - "Near Newgate a crowd beats a man who speaks no English. He is a servant of the Portuguese ambassador. A citizen has seen him put his hand in his pocket and throw a fireball into a shop, and right after that the house burned."
+      - "Two lords go and look. On a shelf in the shop lies a piece of bread. At home people pick up bread that has fallen and lay it somewhere clean. The house that burns is two doors further. They lock him up all the same, for his own safety too. Many foreigners and Catholics spend these days in prison."
+    doubt: "Lord Clarendon, one of the king’s ministers, tells it in his memoirs. He gives no day. He also writes that nobody was killed outright in these attacks. Taswell’s brother told of a Frenchman cut almost to pieces in Moorfields, because of a box of tennis balls."
+  - t: 1666-09-04T20:00
+    title: St Paul’s burns
+    view: {center: [-0.0985, 51.5136], height: 800, tilt: 60, heading: 35}
+    body:
+      - "Everybody thought that St Paul’s Cathedral was safe, with its thick walls and open ground around it. Booksellers have packed its crypt with their stock and closed every hole. But the church is under repair, and wooden scaffolds stand against it."
+      - "At eight in the evening the roof catches fire. Lead runs down the streets, and stones burst off the walls. In Westminster young Taswell can read a book by the light."
+    facts: [["Lead roof, as Evelyn reckons", "6 acres, 2.4 hectares"]]
+  - t: 1666-09-05T02:00
+    title: Gunpowder by the Tower
+    view: {center: [-0.0795, 51.5098], height: 700, tilt: 57, heading: -20}
+    body:
+      - "The fire creeps east against the wind too, towards the Tower, where the gunpowder of the navy and the army is kept. Here people have stopped pulling houses down with hooks. They blow them up. The fire finds a gap, and stops."
+      - "Pepys takes his wife and his gold down the river to Woolwich. He comes back at seven and does not dare to ask whether his house is still there. It is."
+    facts: [["Gold that Pepys carries off", "about £2,350"]]
+  - t: 1666-09-05T07:35
+    title: “The saddest sight of desolation”
+    view: {center: [-0.0890, 51.5125], height: 1900, tilt: 60, heading: -40}
+    body:
+      - "The wind has dropped. From the steeple of the church at the end of his lane Pepys sees fires everywhere, but no longer one great fire. By evening it stops, at the Temple, at Pie Corner, at the gates and at the lanes by the Tower."
+      - "He walks through the ashes. The Exchange is gone. A cat is lifted out of a chimney with its hair burnt off, alive."
+    facts: [["Houses burned", "about 13,200"], ["Churches", "86 or 87, and St Paul’s"], ["Deaths written down", "fewer than ten"]]
+    doubt: "Few deaths were recorded, and most historians believe that there were not many. One, Neil Hanson, thinks of hundreds or thousands: the poor were not counted, and great heat leaves no bodies. Others died later in the camps."
+  - t: 1666-09-05T22:30
+    title: A night in Moorfields
+    view: {center: [-0.0880, 51.5188], height: 700, tilt: 55, heading: 0}
+    body:
+      - "Thousands lie in the open on Moorfields and in the fields beyond, beside whatever they have saved. A penny loaf costs two pence. The king orders the country around to send bread, and it comes."
+      - "In the night somebody cries that the French and the Dutch have landed and are coming to cut their throats. People grab whatever is at hand and fall on foreigners. Soldiers bring them back to the fields. There is no army."
+    doubt: "Pepys and the preacher Thomas Vincent put the alarm in this night. Evelyn tells of it under Friday the 7th. He guesses at 200,000 people in the fields, which would be fifteen for every house that burned."
+  - t: 1666-09-06T06:05
+    title: What is left
+    city_year: 1666
+    view: {center: [-0.0960, 51.5132], height: 1500, tilt: 57, heading: 10}
+    body:
+      - "Thursday morning. Four fifths of the old City are gone. Taswell walks to St Paul’s and has to rest on the way, so hot is the air. Metal from the bells lies melting on the ground. Beside the wall he finds the body of an old woman who had thought that the church was safe."
+      - "The Thames runs past a bare slope. Between the bridge and the Temple Pepys sees no house and no church standing by the river. Cellars burn on for weeks."
+    facts: [["Burned inside the walls", "about four fifths"]]
+  - t: 1666-09-07T07:30
+    title: Nobody begs
+    view: {center: [-0.0950, 51.5155], height: 2400, tilt: 50, heading: 0}
+    body:
+      - "John Evelyn climbs over smoking rubble and often does not know where he is, because there is no street to go by. Then he goes on to the camps towards Islington and Highgate. People of all ranks lie beside their little heaps. They are close to starving, he writes, and yet nobody asks him for a penny."
+      - "The camps empty within days. Friends, villages and the suburbs take people in, and some put up sheds on their own ruins."
+    doubt: "Lord Clarendon writes that the fields were empty after four days. The historian Neil Hanson tells of people who lived in shacks among the ruins through the cold winter, and of some who died there."
+  - t: 1666-10-17T10:00
+    title: Robert Hubert confesses
+    view: {center: [-0.0950, 51.5140], height: 1500, tilt: 55, heading: 10}
+    body:
+      - "Six weeks later. Robert Hubert, a watchmaker’s son from Rouen in France, was arrested at Romford, east of London, on suspicion of leaving the country. He says that he set fire to the baker’s house. Before that, he had said that he lit a fire in Westminster, where none was. He names 23 plotters, then three."
+      - "The judges send him to the ruins, and he finds the place. The baker says that there never was a window where Hubert claims to have thrown his fireball in."
+    doubt: "The trial was in October. The day on which he was taken to the ruins is not recorded, and the one shown is a guess."
+  - t: 1666-10-27T10:00
+    title: Hanged for what he had not done
+    view: {center: [-0.1310, 51.5150], height: 5600, tilt: 40, heading: 0}
+    body:
+      - "Hubert is taken to the gallows at Tyburn. The Lord Chief Justice has told the king that he does not believe him. Lord Clarendon writes that nobody at the trial did, and that he was “a poor distracted wretch, weary of his life”. He is hanged on his own word, because the town wants somebody to be guilty."
+      - "Afterwards the master of the ship that brought him says that Hubert only landed two days after the fire had begun. In January the king’s council finds that the fire was an accident. From 1681 until 1830 words on the Monument, the column near Pudding Lane, still blame the Catholics. Hubert was a Protestant."
+    doubt: "The Museum of London gives 27 October as the day of his death, others the 29th. Some of his time took him for a Catholic."
+
+notes:
+  - "England still used the old calendar, ten days behind most of Europe. The dates here are those that Pepys and the newspaper wrote. In Paris the fire began on 12 September."
+  - "The hours in quotation marks come from the diaries of Pepys and Evelyn, the memoirs of Taswell and the London Gazette. Evelyn seems to have written his entries later and is less exact."
+  - "Where the fire stood at each hour is our estimate. It follows the streets that the sources name for each day and the edge of the burnt ground. Each patch of flames stands for a whole quarter."
+  - "The 3D city shows London in 1665 until the morning of 6 September, and then the burnt city of 1666."
+  - "The Lord Mayor’s early visit, the cost of a cart and the numbers of houses and churches come from the Wikipedia article, which draws on the historians Adrian Tinniswood, Stephen Porter and Neil Hanson. We have not read their books."
+sources:
+  - {title: "The Diary of Samuel Pepys, September 1666", url: "https://www.gutenberg.org/ebooks/4200"}
+  - {title: "The Diary of John Evelyn, volume 2", url: "https://www.gutenberg.org/ebooks/42081"}
+  - {title: "The London Gazette, 3 to 10 September 1666, transcript of the Museum of London", url: "http://fe02.museumoflondon.org.uk/imagestore/382/media-382943/original.pdf"}
+  - {title: "Autobiography and Anecdotes by William Taswell, Camden Miscellany II, 1853", url: "https://archive.org/details/camdenmiscellan02britgoog"}
+  - {title: "Thomas Vincent, God’s Terrible Voice in the City", url: "https://archive.org/details/101165066.nlm.nih.gov"}
+  - {title: "The Life of Edward Earl of Clarendon, volume 3, 1827", url: "https://archive.org/details/lifeofedwardearl03clariala"}
+  - {title: "The City Remembrancer, 1769, on Hubert’s ship", url: "https://archive.org/details/b30529104_0004"}
+  - {title: "Museum of London, Information on Robert Hubert", url: "http://col4.museumoflondon.org.uk/mediaLib/382/media-382948/original.pdf"}
+  - {title: "Wikipedia: Great Fire of London", url: "https://en.wikipedia.org/wiki/Great_Fire_of_London"}
+  - {title: "Wikipedia: Robert Hubert", url: "https://en.wikipedia.org/wiki/Robert_Hubert"}
+  - {title: "Wikipedia: Thomas Farriner", url: "https://en.wikipedia.org/wiki/Thomas_Farriner"}
