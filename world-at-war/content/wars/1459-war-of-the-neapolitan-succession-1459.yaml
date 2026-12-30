@@ -2,7 +2,7 @@ id: war-of-the-neapolitan-succession-1459
 name: War of the Neapolitan Succession, 1459–1464
 start: "1459-10"
 end: "1464"
-tier: C
+tier: B
 summary: The war for the Kingdom of Naples after the death of Alfonso V of Aragon in 1458, who left it to his illegitimate son Ferdinand (Ferrante). Many barons, led by the Prince of Taranto, Giovanni Antonio Orsini del Balzo, rose against him and called in John of Anjou, son of René, who landed in October 1459 with help from French-ruled Genoa. On 7 July 1460 the Angevins and rebels beat Ferdinand near Sarno, and the condottiere Jacopo Piccinino overran the Abruzzi for them. Ferdinand held on with help from Pope Pius II, Francesco Sforza of Milan and the Albanian leader Skanderbeg, who crossed the Adriatic with troops in 1461, and on 18 August 1462 he and Alessandro Sforza routed John and Piccinino at Troia in Apulia. The Prince of Taranto made peace, other barons followed, and in 1464 John left the kingdom; Angevin holdouts on Ischia were beaten at sea in 1465.
 countries: [it, al]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Ferdinand I of Naples and his allies
     polities: [naples, milan, papal-states]
     ink: gold
+    moves: Moves by Ferdinand and his allies
+    success: Success for Ferdinand
   - id: anj
     name: John of Anjou and the rebel barons
     polities: [genoa]
     ink: blue
+    moves: Angevin moves
+    success: Angevin success
 notes:
   - Italian historians often call the barons’ revolt of 1459–1462 the first conspiracy of the barons, to distinguish it from that of 1485–1486. Genoa was under French rule from 1458 until it rebelled in 1461.
 sources:
@@ -25,3 +29,153 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Troia
   - title: Ferdinand I, king of Naples (Britannica)
     url: https://www.britannica.com/biography/Ferdinand-I-king-of-Naples
+  - title: Skanderbeg’s Italian expedition (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Skanderbeg%27s_Italian_expedition
+  - title: Skanderbeg (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Skanderbeg
+steps:
+  - title: The barons’ king and Sarno
+    date: 1459–1460
+    when: "1460-07-07"
+    borders: "1460-07-07"
+    countries: [it]
+    body:
+      - "Alfonso V left Naples to his son Ferdinand, whose mother had not been his wife. Many barons did not want so strong a king, and the greatest of them, the Prince of Taranto, was the uncle of Ferdinand’s own queen. They called in John of Anjou, whose family had ruled Naples until 1442. He landed in October 1459 with ships from Genoa."
+      - "On 7 July 1460 Ferdinand attacked the rebels at Sarno, below Vesuvius, and was beaten. He got away to Naples, by one account because townsmen of Cava came down from the hills and held up the enemy. The hired captain Jacopo Piccinino brought another army for the Angevins over the Abruzzi. Ferdinand was left with Naples and a few fortresses. John came as far as the walls of Naples, where Queen Isabella had armed the townspeople, and turned back."
+    facts:
+      - [Landing of John of Anjou, October 1459]
+      - [Battle of the Sarno, "7 July 1460, Angevin victory"]
+    markers:
+      - kind: battle
+        side: anj
+        name: Sarno
+        date: 7 July 1460
+        text: Ferdinand’s army was beaten here, and most of the kingdom went over to the Angevins.
+        lonlat: [14.62, 40.81]
+        lp: r
+      - kind: held
+        side: nap
+        name: Naples
+        date: 1460
+        text: Queen Isabella armed the city, and John did not get in.
+        lonlat: [14.25, 40.84]
+        lp: l
+    arrows:
+      - side: anj
+        label: John of Anjou
+        phase: 1
+        via: [[12.6, 41.2], [13.3, 40.95], [13.85, 41.0]]
+      - side: nap
+        label: Ferdinand
+        phase: 2
+        via: [[14.32, 40.86], [14.45, 40.87], [14.59, 40.82]]
+      - side: anj
+        label: Piccinino
+        phase: 3
+        via: [[13.9, 42.85], [14.15, 42.35], [14.7, 42.0], [15.3, 41.65]]
+  - title: Skanderbeg in Apulia
+    date: September 1460 – February 1462
+    when: "1461-09-03"
+    borders: "1461-09-03"
+    countries: [it, al, hr]
+    commanders: [skanderbeg]
+    body:
+      - "Skanderbeg had been the vassal of Ferdinand’s father. He sent about 500 horsemen over the sea in September 1460. When the Prince of Taranto wrote to him that Ferdinand’s cause was lost, he answered that he was no hired captain looking for a fortune. He named Pyrrhus of Epirus, who had once crossed to Italy to fight the Romans. He made a truce with the sultan, collected money at Ragusa and landed at Barletta on 3 September 1461 with a thousand horsemen and two thousand on foot. The Angevins had given up the siege of the town when his first ships came in."
+      - "The Albanians rode without heavy armour, three times as far in a day as Italian horsemen by the reports, and plundered the lands of the prince until he asked for a truce. The king wrote to Milan that they were laying Apulia waste and taking whatever they could. The farmers there paid for the war of the two kings. They got the town of Trani by a trick in December. Skanderbeg sailed home early in 1462. Ferdinand gave him Monte Sant’Angelo, and some of his soldiers stayed."
+    facts:
+      - [Albanian troops, "about 500 horsemen in 1460; some 3,000 men in 1461"]
+      - [Trani, "surrendered on 28 December 1461"]
+      - [Reward, "Monte Sant’Angelo and San Giovanni Rotondo, granted later"]
+    markers:
+      - kind: held
+        side: nap
+        name: Barletta
+        date: August 1461
+        text: The Angevins lifted the siege when the first Albanian ships came in on 24 August. Skanderbeg made the town his base.
+        lonlat: [16.281, 41.32]
+        lp: t
+      - kind: taken
+        side: nap
+        name: Trani
+        date: 28 December 1461
+        text: Skanderbeg caught the commander outside the walls with 16 men, and at his pleading the town surrendered.
+        lonlat: [16.418, 41.277]
+        lp: r
+      - kind: event
+        side: nap
+        name: Ragusa
+        date: August 1461 and January 1462
+        text: Today’s Dubrovnik. Crowds came out to see Skanderbeg, and the city gave him food and the pope’s money.
+        lonlat: [18.11, 42.641]
+      - kind: event
+        side: nap
+        name: Monte Sant’Angelo
+        date: 1461
+        text: Albanians captured the lord of the castle. Ferdinand later gave the place to Skanderbeg.
+        lonlat: [15.955, 41.706]
+      - kind: toll
+        side: anj
+        name: Lands of Taranto
+        date: autumn 1461
+        text: Skanderbeg’s men plundered the prince’s country from Andria towards Taranto.
+        lonlat: [17.0, 40.75]
+        lp: b
+    arrows:
+      - side: nap
+        label: Skanderbeg
+        phase: 1
+        via: [[19.42, 41.18], [18.9, 41.8], [18.15, 42.55]]
+      - side: nap
+        phase: 2
+        via: [[18.0, 42.6], [17.2, 42.1], [16.35, 41.4]]
+      - side: nap
+        phase: 3
+        via: [[16.3, 41.25], [16.6, 40.95], [17.1, 40.6]]
+  - title: Troia and the end
+    date: 1462–1465
+    when: "1462-08-18"
+    borders: "1462-08-18"
+    countries: [it]
+    body:
+      - "On 18 August 1462 Ferdinand and Alessandro Sforza met John and Piccinino between Orsara and Troia. After six hours the Angevins broke and ran for the town, which fell soon after. Some accounts put Skanderbeg in this battle, but he had sailed home months before. Whether the men he left in Italy took part is not known."
+      - "The Prince of Taranto made peace and died in November 1463. People suspected poison. Piccinino was called to Naples in 1465 to take command of the king’s troops, arrested there and murdered in prison. John left the kingdom in 1464. His last ships were beaten off Ischia on 7 July 1465."
+    facts:
+      - [Battle of Troia, "18 August 1462, victory for Ferdinand"]
+      - [Naval battle off Ischia, 7 July 1465]
+    markers:
+      - kind: battle
+        side: nap
+        name: Troia
+        date: 18 August 1462
+        text: The battle that decided the war, on the plain between Orsara and Troia.
+        lonlat: [15.29, 41.33]
+      - kind: taken
+        side: nap
+        name: Accadia
+        date: 9 August 1462
+        text: Ferdinand’s troops took the hill town after 19 days.
+        lonlat: [15.33, 41.16]
+        lp: b
+      - kind: naval
+        side: nap
+        name: Ischia
+        date: 7 July 1465
+        text: Galleys from Aragon helped to beat the last Angevin fleet.
+        lonlat: [13.9, 40.8]
+        lp: l
+    arrows:
+      - side: nap
+        label: Ferdinand
+        via: [[14.8, 41.13], [15.2, 41.17], [15.28, 41.29]]
+outcome:
+  title: Ferdinand keeps his father’s kingdom
+  body:
+    - "Ferdinand won and ruled until 1494. The claim of the House of Anjou passed to the kings of France, and with it Charles VIII marched on Naples in the year Ferdinand died. That was the start of the Italian Wars."
+    - "The barons lost most. Ferdinand took the vast lands of the Prince of Taranto for the crown and imprisoned his own brother-in-law, Marino Marzano. In 1485 the barons rose again. No borders moved. For the battle of Troia the numbers of the dead run from 2,500 to 5,000, and nobody counted the country people."
+    - "The Albanians who stayed in Apulia and Molise were among the first of the Arbëreshë, though a few villages claim to be older. Many more came after Skanderbeg’s death."
+  facts:
+    - [Result, "Victory for Ferdinand I of Naples"]
+    - [Land, "No change between states; the lands of the Prince of Taranto went to the crown"]
+    - [Killed, "Perhaps 2,500 to 5,000 at Troia; not known for the whole war"]
+    - [Skanderbeg’s reward, "Monte Sant’Angelo and San Giovanni Rotondo in Apulia"]
+    - [Treaties, "None with Anjou; the Prince of Taranto made peace in September 1462"]

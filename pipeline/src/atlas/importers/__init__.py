@@ -51,7 +51,6 @@ from atlas.importers import (
     osm_austria,
     osm_brandenburg,
     osm_beijing,
-    osm_croatia,
     osm_cuba,
     osm_czechia,
     osm_egypt,
@@ -85,6 +84,7 @@ from atlas.importers import (
     osm_sweden,
     osm_syria,
     osm_lebanon,
+    osm_croatia,
     osm_thailand,
     osm_turkey,
     osm_vietnam,
@@ -114,6 +114,8 @@ from atlas.importers import (
     osm_pakistan,
     osm_scotland,
     osm_zhejiang,
+    osm_hong_kong,
+    ohm_hong_kong,
     osm_shanghai,
     osm_zimbabwe,
     osm_ethiopia,
@@ -210,6 +212,8 @@ from atlas.importers import (
     osm_haiti,
     osm_bulgaria,
     osm_kosovo,
+    osm_chugoku,
+    osm_kyushu,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -263,7 +267,6 @@ DOWNLOADS = {
     osm_austria.SOURCE_ID: osm_austria.DOWNLOADS,
     osm_brandenburg.SOURCE_ID: osm_brandenburg.DOWNLOADS,
     osm_beijing.SOURCE_ID: osm_beijing.DOWNLOADS,
-    osm_croatia.SOURCE_ID: osm_croatia.DOWNLOADS,
     osm_cuba.SOURCE_ID: osm_cuba.DOWNLOADS,
     osm_czechia.SOURCE_ID: osm_czechia.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
@@ -292,6 +295,7 @@ DOWNLOADS = {
     osm_sweden.SOURCE_ID: osm_sweden.DOWNLOADS,
     osm_syria.SOURCE_ID: osm_syria.DOWNLOADS,
     osm_lebanon.SOURCE_ID: osm_lebanon.DOWNLOADS,
+    osm_croatia.SOURCE_ID: osm_croatia.DOWNLOADS,
     osm_south_korea.SOURCE_ID: osm_south_korea.DOWNLOADS,
     osm_thailand.SOURCE_ID: osm_thailand.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
@@ -326,6 +330,8 @@ DOWNLOADS = {
     osm_india_south.SOURCE_ID: osm_india_south.DOWNLOADS,
     osm_india_west.SOURCE_ID: osm_india_west.DOWNLOADS,
     osm_zhejiang.SOURCE_ID: osm_zhejiang.DOWNLOADS,
+    osm_hong_kong.SOURCE_ID: osm_hong_kong.DOWNLOADS,
+    ohm_hong_kong.SOURCE_ID: ohm_hong_kong.DOWNLOADS,
     osm_shanghai.SOURCE_ID: osm_shanghai.DOWNLOADS,
     osm_zimbabwe.SOURCE_ID: osm_zimbabwe.DOWNLOADS,
     osm_ethiopia.SOURCE_ID: osm_ethiopia.DOWNLOADS,
@@ -418,6 +424,8 @@ DOWNLOADS = {
     osm_haiti.SOURCE_ID: osm_haiti.DOWNLOADS,
     osm_bulgaria.SOURCE_ID: osm_bulgaria.DOWNLOADS,
     osm_kosovo.SOURCE_ID: osm_kosovo.DOWNLOADS,
+    osm_chugoku.SOURCE_ID: osm_chugoku.DOWNLOADS,
+    osm_kyushu.SOURCE_ID: osm_kyushu.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
