@@ -166,6 +166,7 @@ interface HeldShore extends Kept {
 
 /** Heights as stored: a code a cell, so that a cell's metres are `code * step + low`. Two bytes a cell, not four. */
 interface Heights {
+  /** Cells in a row. */
   cells: number;
   codes: Uint16Array;
   step: number;
@@ -480,7 +481,7 @@ export class CityLayer {
       const shores = [...new Set((index.shores ?? []).map(({ path, half }) => sized(path, half)))];
       const changes = [index.ground_before ?? []].flat();
       const [ground, inner, cover, land, fields, ...earlier] = await Promise.all(
-        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), ...shores, ...changes.flatMap(({ path, inner }) => [path, inner])]
+        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), ...shores, ...changes.flatMap(({ path, inner, patch }) => [path, inner ?? patch?.path])]
           .map((path) => path === undefined ? undefined : loadBlob(this.files(path))),
       );
       // Their files are small. A picture is decoded and sent to the GPU only while its years are shown.
@@ -495,15 +496,16 @@ export class CityLayer {
         land: kept(await this.opened(land!, (image) => this.inFrame(() => this.picture(image, gl.LINEAR)))),
         ...(fields && { fields: kept(await this.opened(fields, (image) => this.inFrame(() => this.picture(image, gl.NEAREST)))) }),
       };
-      const upload = async (file: Blob) => {
-        const read = await this.opened(file, (image) => decode(image, index));
+      const upload = async (file: Blob, at?: [column: number, row: number]) => {
+        const piece = await this.opened(file, (image) => decode(image, index));
+        const read = at ? patched(heights.inner, piece, at) : piece;
         const halves = halfFloats(metresOf(read));
         return { heights: read, texture: kept(await this.inFrame(() => this.numbers(read.cells, halves))) };
       };
       const before: Made['before'] = [];
-      for (const [i, { until }] of changes.entries()) {
+      for (const [i, { until, patch }] of changes.entries()) {
         const [whole, finer] = earlier.slice(shores.length + i * 2);
-        before.push({ until, ...(await upload(whole!)), ...(finer && { inner: await upload(finer) }) });
+        before.push({ until, ...(whole ? await upload(whole) : { heights: heights.all, texture: made.ground }), ...(finer && { inner: await upload(finer, patch?.at) }) });
       }
       const ways = await this.inFrame(() => this.uploadWays(shapes.ways, buffers));
       for (const group of shapes.made) await this.inFrame(() => this.uploadSolids(group));
@@ -965,10 +967,10 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, denseAround = [0, 0], paddies = 0, silt = 0, lawns = 0, closedWoods = 0, paddyGrid, fields = 0, rock, crags = [0, 0] } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, oasis = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, denseAround = [0, 0], paddies = 0, silt = 0, lawns = 0, closedWoods = 0, paddyGrid, fields = 0, rock, crags = [0, 0] } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
     const ownFields = this.made!.textures.fields ? fields : 0;
-    for (const [name, value] of Object.entries({ yards: 0, strips: 0, withered: 0, ...rest, ownFields, fieldCode: fieldCode(this.year), wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, closedWoods, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6, lowland: index.lowland ? 1 : 0 })) gl.uniform1f(ground.at(name), value);
+    for (const [name, value] of Object.entries({ yards: 0, strips: 0, withered: 0, ...rest, ownFields, fieldCode: fieldCode(this.year), wildness: wild, stoned: stone, asphalted: asphalt, green, dry, oasis, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, closedWoods, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6, lowland: index.lowland ? 1 : 0 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
     gl.uniform4fv(ground.at('yardsAround'), yardsAround);
     gl.uniform2fv(ground.at('denseAround'), denseAround);
@@ -1319,6 +1321,13 @@ function decode(image: ImageBitmap, { step, low }: CityIndex): Heights {
   const codes = new Uint16Array(image.width * image.height);
   for (let i = 0; i < codes.length; i++) codes[i] = data[i * 4]! * 256 + data[i * 4 + 1]!;
   return { cells: image.width, codes, step, low };
+}
+
+/** Heights with a small piece of them replaced, whose north-west cell lies at a column and row. */
+export function patched(whole: Heights, piece: Heights, [column, row]: [number, number]): Heights {
+  const codes = whole.codes.slice();
+  for (let i = 0; i * piece.cells < piece.codes.length; i++) codes.set(piece.codes.subarray(i * piece.cells, (i + 1) * piece.cells), (row + i) * whole.cells + column);
+  return { ...whole, codes };
 }
 
 /** The heights in metres, for the GPU, which keeps them as half floats. A plain loop is many times faster than `Float32Array.from` with a function. */

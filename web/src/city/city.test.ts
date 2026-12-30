@@ -1308,6 +1308,24 @@ describe('shapes', () => {
     expect(highest(round, 'ruin')).toBeLessThan(highest(round));
   });
 
+  it('builds the forms of Jericho as high as their recipe says, and leaves little of them as ruins', () => {
+    const forms: [Extract<Shape, { kind: 'ariha' }>, number][] = [
+      [{ kind: 'ariha', form: 'garden', width: 130, depth: 40, height: 5 }, 2.5],
+      [{ kind: 'ariha', form: 'bath', width: 29, depth: 29, height: 16 }, 3],
+      [{ kind: 'ariha', form: 'mill', width: 40, depth: 34, height: 12 }, 9],
+      [{ kind: 'ariha', form: 'cliff', width: 100, depth: 9, height: 14 }, 6],
+    ];
+    for (const [shape, left] of forms) {
+      expect(highest(shape)).toBeGreaterThan(shape.height * 0.75);
+      expect(highest(shape)).toBeLessThan(shape.height * 1.25);
+      expect(highest(shape, 'ruin')).toBeLessThan(left);
+    }
+    // The tower stands to this day as high as it was found.
+    expect(highest({ kind: 'ariha', form: 'tower', width: 9, depth: 7, height: 8.5 })).toBeCloseTo(8.7, 1);
+    expect(highest({ kind: 'ariha', form: 'rooms', width: 9, depth: 11, height: 1.4 })).toBeCloseTo(1.4, 1);
+    expect(highest({ kind: 'ariha', form: 'cover', width: 48, depth: 40, height: 13 })).toBeCloseTo(13, 1);
+  });
+
   it('builds the Great Altar and the Red Hall of Pergamon, and leaves the walls of the hall without a roof', () => {
     const altar: Shape = { kind: 'pergamene', form: 'altar', width: 35.6, depth: 33.4, height: 9.7 };
     expect(highest(altar)).toBeGreaterThan(9);

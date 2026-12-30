@@ -717,6 +717,11 @@ export const CITIES = [
     home: { lat: 18.1056, lon: -89.8102, height: 1_300, tilt: 60, heading: 200 },
   },
   {
+    // From over the oasis, across the tell to the Mount of Temptation.
+    id: 'jericho', lat: 31.862, lon: 35.448, reach: 13_000,
+    home: { lat: 31.8700, lon: 35.4445, height: 1_500, tilt: 62, heading: 300 },
+  },
+  {
     // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
     id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
     home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },

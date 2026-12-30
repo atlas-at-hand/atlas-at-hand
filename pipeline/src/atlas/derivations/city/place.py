@@ -702,6 +702,10 @@ CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 
+# Between the spring at the foot of Tell es-Sultan and the modern town, deep below the sea. The stored heights begin under the Dead Sea's
+# shore and reach the hills of the desert of Judea, 820 metres up.
+JERICHO = City("jericho", 31.8620, 35.4480, first=-9999, low=-450.0, base=-250.0)
+
 # North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
 # and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
 DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)

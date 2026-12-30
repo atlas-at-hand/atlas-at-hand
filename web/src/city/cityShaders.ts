@@ -114,6 +114,8 @@ uniform float tide;
 uniform float tideBelow;
 // Ground higher than this lies at its own height while it is water, as a loch above the sea does.
 uniform float seaBelow;
+// 1 where the watered land is an oasis around springs.
+uniform float oasis;
 // 1 where the landscape has sea on low ground that is land.
 uniform float lowland;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
@@ -349,6 +351,9 @@ void main() {
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
+  // Around an oasis blue is how near to its springs the ground lies, and the water reaches as far as the age led it.
+  valley = mix(valley, smoothstep(withered - 0.06, withered + 0.06, ground.b + 0.16 * (clouds(at.xy / 190.0 + 17.0) - 0.5) + 0.05 * (tufts - 0.5)) * step(0.02, ground.b), oasis);
+  fieldsNow = mix(fieldsNow, sown, oasis);
   float tilledHere = tilled * flat_ * mix(sown, fieldsNow, modern);
   // Where the forest can close over the whole land, wildness is the share that it covers.
   float wildHere = mix(smoothstep(0.50, 0.60, patches) * wildness, smoothstep(0.70 - 0.5 * wildness, 0.80 - 0.5 * wildness, patches), closedWoods);
@@ -416,7 +421,7 @@ void main() {
       sand = mix(sand, mix(sand, rockPale, 0.55), own);
     }
     sand = mix(sand, rock, smoothstep(0.985, 0.93, normal.z));
-    soil = mix(sand, soil, max(valley * (1.0 - withered * (1.0 - fieldsNow)), wooded * modern));
+    soil = mix(sand, soil, max(valley * (1.0 - withered * (1.0 - fieldsNow) * (1.0 - oasis)), wooded * modern));
   }
   // The low ground by the river was marsh until it was drained.
   float low = marsh * (1.0 - dry) * (1.0 - smoothstep(wetland.x, wetland.y, at.z)) * (1.0 - smoothstep(wetland.z, wetland.w, length(at.xy)));
@@ -432,9 +437,9 @@ void main() {
     soil = mix(soil, vec3(0.17, 0.23, 0.21), ditch * drained * 0.8);
   }
 
-  // From high up low ground stays where the landscape has sea, in the landscape's duller green.
-  float lowGround = lowland * (1.0 - smoothstep(9.0, 15.0, at.z));
-  soil = mix(soil, mix(vec3(dot(soil, vec3(0.3, 0.5, 0.2))), vec3(0.42), 0.4) * vec3(1.06, 1.04, 0.66), lowGround * (1.0 - country) * 0.9);
+  // From high up low ground stays where the landscape has sea, in the landscape's duller green, or in its own colours in the desert.
+  float lowGround = lowland * (1.0 - smoothstep(mix(9.0, 120.0, dry), mix(15.0, 220.0, dry), at.z));
+  soil = mix(soil, mix(vec3(dot(soil, vec3(0.3, 0.5, 0.2))), vec3(0.42), 0.4) * vec3(1.06, 1.04, 0.66), lowGround * (1.0 - country) * (1.0 - dry) * 0.9);
 
   // Streets and yards between the buildings: earth at first, basalt and travertine, and asphalt in our time.
   float town = built(at.xy);

@@ -1,4 +1,4 @@
-"""Today's Jerusalem from OpenStreetMap (osm.py reads it)."""
+"""Today's Jerusalem, Hebron and Jericho from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 

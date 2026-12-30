@@ -1757,6 +1757,18 @@ Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks and outlines in `content/sparta/` are the atlas's own, under
 CC BY-SA 4.0.
 
+The houses, streets, water, fields and trees of Jericho (`jericho/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The outline of
+Tell es-Sultan and the places of what stands today are those that OpenStreetMap's
+mappers drew. The years and heights of many of today's houses come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed. The texts,
+landmarks and outlines in `content/jericho/` are the atlas's own, under
+CC BY-SA 4.0.
+
 The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and so
 are these. The heights of the ground come from the same Copernicus WorldDEM-30 as

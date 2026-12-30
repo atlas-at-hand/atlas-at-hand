@@ -128,6 +128,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "akhet",
          "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen",
          "prisms", "hangers", "gull", "knoll", "junk", "pans",
+         "ariha",
          "eboracan",
          "volubilitan",
          "tajin",
@@ -185,6 +186,7 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "hispalense", "hemiciclo",
          "sagrada", "catalana",
          "nigra", "trierdom", "liebfrauen", "aula", "caldarium",
+         "ariha",
          "eboracan",
          "tajin",
          "lakonian"}
@@ -248,6 +250,7 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "ravennate": 2, "vitale": 4, "teodorico": 6,
           "sagrada": 6, "catalana": 2,
           "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3,
+          "ariha": 2,
           "eboracan": 1,
           "volubilitan": 1,
           "tajin": 2}
@@ -818,6 +821,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.Point(x, y).buffer(side / 2) if shape.get("round") else place.rectangle(x, y, side, side, turn)
     if kind == "liberty":
         return shapely.Point(x, y).buffer(shape["star"] / 2)
+    if kind == "ariha" and shape["form"] == "tower":
+        return shapely.Point(x, y).buffer(shape["width"] / 2)
     if kind == "olympian":
         # The camp stands among trees and lets the ground be. A stadium's banks lie on the ground around its track, which alone is level.
         if shape["form"] in ("ashaltar", "camp"):

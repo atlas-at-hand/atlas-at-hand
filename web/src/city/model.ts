@@ -1485,6 +1485,12 @@ export type Shape =
    */
   | { kind: 'lakonian'; form: 'throne' | 'altar' | 'heroon' | 'round'; width: number; depth: number; height: number; statue?: number; shrine?: number }
   /**
+   * Jericho (jericho.ts), by `form`: the Neolithic tower, `width` across its foot and `depth` across its top; `rooms` of the same town without
+   * their roofs; Herod's sunken `garden`; the hall of the `bath` of Khirbat al-Mafjar, and the `cover` of 2021 over its mosaic; a sugar `mill` on
+   * steps in a slope, whose water comes from the back; and a monastery on a `cliff`, `height` metres high with the wall under it as deep again.
+   */
+  | { kind: 'ariha'; form: 'tower' | 'rooms' | 'garden' | 'bath' | 'cover' | 'mill' | 'cliff'; width: number; depth: number; height: number }
+  /**
    * Shanghai (shanghai.ts). The Oriental Pearl Tower, `diameter` across its largest ball; the Jin Mao Tower and the World Financial Center, `width` across the
    * side of their square foot; the Shanghai Tower, `diameter` across its rounded triangle; and the China Pavilion, `width` across its roof.
    */
@@ -1730,9 +1736,12 @@ export interface TileEntry {
 /** The ground until a year. A city that has several of them lists them in the order of their years. */
 export interface GroundBefore {
   until: number;
-  path: string;
+  /** The whole ground. Without it the change lies in the finer middle alone. */
+  path?: string;
   /** The finer middle, where the change reaches into it. */
   inner?: string;
+  /** A small piece of the finer middle that differs from today's, with the column and row of its north-west cell, in place of `inner`. */
+  patch?: { path: string; at: [column: number, row: number] };
 }
 
 export interface CityIndex {
