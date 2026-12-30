@@ -107,6 +107,8 @@ from atlas.importers import (
     osm_koeln,
     osm_lithuania,
     osm_henan,
+    osm_hubei,
+    osm_niedersachsen,
     overture,
     paleogris,
     paleomist,
@@ -269,6 +271,8 @@ DOWNLOADS = {
     osm_koeln.SOURCE_ID: osm_koeln.DOWNLOADS,
     osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
     osm_henan.SOURCE_ID: osm_henan.DOWNLOADS,
+    osm_hubei.SOURCE_ID: osm_hubei.DOWNLOADS,
+    osm_niedersachsen.SOURCE_ID: osm_niedersachsen.DOWNLOADS,
     **overture.DOWNLOADS,
     **microsoft_buildings.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
@@ -330,6 +334,7 @@ IN_REPOSITORY = {
     "trade-routes": lambda: CONTENT_DIR / "routes",
     "shores": lambda: CONTENT_DIR / "shores",
     "happenings": lambda: CONTENT_DIR / "happenings",
+    "battlegrounds": lambda: CONTENT_DIR / "battlefields",
     # Each city's hand-written files are in content/<city>.
     **{city.id: (lambda city=city: city.content) for city in place.CITIES},
 }

@@ -47,6 +47,8 @@ sources:
     url: https://en.wikipedia.org/wiki/Third_Partition_of_Poland
   - title: The Battle of Maciejowice (Polish History Museum)
     url: https://muzhp.pl/kalendarium/bitwa-pod-maciejowicami
+  - title: "W. Lyon Blease, Suvorof (Constable, 1920), Internet Archive"
+    url: https://archive.org/details/suvorofa00bleauoft
 steps:
   - title: Kraków and Racławice
     date: March – April 1794
@@ -125,6 +127,7 @@ steps:
     when: "1794-07"
     borders: "1794-10-10"
     countries: [pl, lt, by, ru, de]
+    commanders: [suvorov]
     body:
       - From 13 July about 41,000 Russians and 25,000 Prussians, the latter led by Frederick William II, besieged Warsaw, defended by Kościuszko behind earthworks. In August Greater Poland rose behind the Prussian lines, and on 6 September the besiegers withdrew. Jan Henryk Dąbrowski led a raid into Greater Poland and took Bydgoszcz on 2 October. In Lithuania, though, the Russians took back Vilnius on 12 August.
       - Catherine II sent her best general, Alexander Suvorov, north from Ukraine. He beat the Lithuanian corps of Karol Sierakowski near Brest in September. To stop Ivan Fersen’s army joining him, Kościuszko moved to block it at Maciejowice, where Fersen attacked on 10 October before Polish reinforcements arrived. The Polish army was beaten, and Kościuszko was wounded and taken prisoner. He was held in St Petersburg until 1796.
@@ -175,31 +178,55 @@ steps:
         label: Fersen
         phase: 3
         via: [[21.05, 51.45], [21.4, 51.62], [21.57, 51.7]]
-  - title: Praga and the Third Partition
-    date: November 1794 – 1795
-    when: "1794-11"
-    borders: "1795-10-24"
-    countries: [pl, lt, by, ua, ru, de, at]
+  - title: The storming of Praga
+    date: October – November 1794
+    when: "1794-10-26"
+    borders: "1794-11-16"
+    countries: [pl, ru]
+    commanders: [suvorov]
     body:
-      - Suvorov joined Fersen and on 4 November stormed Praga, the fortified suburb of Warsaw on the east bank of the Vistula. Russian troops then killed defenders and inhabitants alike; some estimates put the dead, soldiers and civilians together, at up to 20,000. Warsaw capitulated the next day to avoid the same fate. The last insurgent army, under Tomasz Wawrzecki, surrendered near Radoszyce on 16 November.
-      - Russia, Prussia and Austria divided what remained. Russia and Austria agreed terms in January 1795, and the final convention was signed on 24 October. Russia took Lithuania, western Belarus, western Volhynia and Courland; Prussia took Warsaw, Masovia and Podlasie; Austria took Kraków, Lublin and the lands between. Stanisław August abdicated at Grodno on 25 November 1795. Poland–Lithuania disappeared from the map, and no Polish state existed again until 1807.
+      - After Maciejowice Suvorov joined Fersen, beat a Polish force at Kobyłka on 26 October and turned on Praga, Warsaw’s suburb on the east bank of the Vistula, fortified and held by some 22,000 to 30,000 regulars and citizens under Józef Zajączek. Before the attack he ordered his men to give quarter to those who asked for it and not to harm the unarmed, women or children. At five in the morning on 4 November some 22,000 to 25,000 Russians attacked. They were over the ramparts in an hour and a half, and by nine they held the suburb.
+      - What followed was a massacre. Soldiers went through the streets and houses and killed people of every age. Many of them came from regiments that had lost comrades in the Warsaw rising in April. The Jewish quarter suffered badly, and Berek Joselewicz’s Jewish regiment of about 500 volunteers was almost wiped out on the ramparts. Fugitives drowned in the Vistula, and fire destroyed much of the suburb. “The whole of Praga was strewn with dead bodies, blood was flowing in streams”, Suvorov wrote. Estimates of the dead run from about 9,000 to 20,000, soldiers and civilians together, and none is certain. Historians still argue over whether he lost control or let it happen, and whether he had the bridge broken to keep his own men out of Warsaw. The capital, which had watched from across the river, gave up within days. He spared it, and let many of the captured Poles go home. The last insurgent army, under Tomasz Wawrzecki, laid down its arms at Radoszyce on 16 November.
     facts:
-      - [Storming of Praga, "4 November 1794"]
-      - [Third Partition, "Final convention 24 October 1795"]
-      - [Abdication of the last king, "25 November 1795"]
+      - [Storming of Praga, "4 November 1794, Russian victory"]
+      - [Killed, "about 9,000–20,000 defenders and inhabitants, by different estimates"]
+      - [Russian losses, "about 1,500–2,000 killed and wounded"]
     markers:
+      - kind: battle
+        side: ru
+        name: Battle of Kobyłka
+        date: 26 October 1794
+        text: Suvorov destroys a Polish force falling back on Warsaw.
+        lonlat: [21.2, 52.34]
       - kind: battle
         side: ru
         name: Storming of Praga
         date: 4 November 1794
         text: The assault took a few hours. The killing that followed, of civilians as well as soldiers, became notorious across Europe.
         lonlat: [21.04, 52.25]
+        lp: l
       - kind: event
         side: ru
         name: Radoszyce
         date: 16 November 1794
         text: Wawrzecki’s remaining troops laid down their arms, ending the rising.
         lonlat: [20.25, 51.07]
+    arrows:
+      - side: ru
+        label: Suvorov
+        via: [[23.65, 52.08], [22.9, 52.2], [22.2, 52.25], [21.6, 52.38], [21.2, 52.34], [21.07, 52.26]]
+  - title: The Third Partition
+    date: 1795
+    when: "1795-01-03"
+    borders: "1795-10-24"
+    countries: [pl, lt, by, ua, ru, de, at]
+    body:
+      - Russia, Prussia and Austria divided what remained. Russia and Austria agreed terms in January 1795, and the final convention was signed on 24 October. Russia took Lithuania, western Belarus, western Volhynia and Courland; Prussia took Warsaw, Masovia and Podlasie; Austria took Kraków, Lublin and the lands between.
+      - Stanisław August abdicated at Grodno on 25 November 1795. Poland–Lithuania disappeared from the map, and no Polish state existed again until 1807.
+    facts:
+      - [Third Partition, "Final convention 24 October 1795"]
+      - [Abdication of the last king, "25 November 1795"]
+    markers:
       - kind: event
         name: The king abdicates
         date: 25 November 1795

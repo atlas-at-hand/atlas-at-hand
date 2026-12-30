@@ -611,6 +611,11 @@ export const CITIES = [
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
   {
+    // From over the south of Caral, with the sunken plaza of the amphitheatre temple below, the Great Pyramid ahead and the green valley behind it.
+    id: 'caral', lat: -10.893, lon: -77.52, reach: 13_000,
+    home: { lat: -10.8915, lon: -77.5212, height: 620, tilt: 58, heading: 12 },
+  },
+  {
     // From over the bay by the Ferry Building, up Market Street to Twin Peaks, with the towers and Telegraph Hill on the right.
     id: 'san_francisco', lat: 37.79, lon: -122.42, reach: 13_000,
     home: { lat: 37.7945, lon: -122.3975, height: 3_600, tilt: 58, heading: 262 },

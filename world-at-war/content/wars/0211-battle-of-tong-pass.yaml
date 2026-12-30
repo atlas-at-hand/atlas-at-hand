@@ -1,0 +1,132 @@
+id: battle-of-tong-pass
+name: Battle of Tong Pass
+start: 211-04
+end: 211-12
+tier: B
+summary: In 211 Cao Cao announced a campaign against Zhang Lu in Hanzhong. The generals of the north-west, led by Ma Chao and Han Sui, believed that he meant them and rose together, ten divisions strong, and held Tong Pass, the gate between the Yellow River plain and the land of the Wei River. Cao Cao came in the autumn, crossed the Yellow River to the north and then back again behind them, sowed distrust between the two leaders and beat them south of the Wei. Ma Chao and Han Sui fled west, and the old heartland around Chang’an came under Cao Cao’s rule.
+countries: [cn]
+sides:
+  - id: cao
+    name: Cao Cao
+    polities: [han-dynasty]
+    ink: navy
+    moves: Moves of Cao Cao
+    success: Success of Cao Cao
+  - id: west
+    name: Ma Chao, Han Sui and the generals of the north-west
+    polities: [han-dynasty]
+    ink: orange
+    moves: Moves of the north-western army
+    success: Success of the north-western army
+notes:
+  - The map shows the Han realm as one polity, for all the warlords claimed to serve the Han emperor.
+  - Months are those of the Chinese lunar calendar, which begin some weeks later than the Western ones; Western dates are given where the sources convert them.
+  - The north-western army is put at 100,000 men, a round figure from the histories.
+sources:
+  - title: "Rafe de Crespigny, To Establish Peace: Being the Chronicle of Later Han for the Years 189 to 220 AD, from Sima Guang’s Zizhi tongjian (Australian National University, 1996)"
+    url: http://hdl.handle.net/1885/212581
+  - title: Battle of Tong Pass (211) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Tong_Pass_(211)
+steps:
+  - title: Across the Yellow River
+    date: spring – autumn 211
+    when: 211-08
+    borders: 211-10
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Ma Chao’s father Ma Teng was living at Cao Cao’s court, in effect a hostage. Ma Chao rose all the same, and Han Sui, whose son was also there, joined him. Cao Cao forbade his generals to fight before he came, and reached Tong Pass in the eighth month. Each time a new enemy division arrived he was pleased. It saved him, he explained later, from hunting them one by one across the west.
+      - While he kept them busy at the pass, Xu Huang and Zhu Ling took 4,000 men over the Yellow River at Puban and dug in on the west bank. In the intercalary month Cao Cao himself crossed to the north. He was still on the south bank with a hundred guards when Ma Chao attacked with 10,000 men. Xu Chu got him into a boat, held up a saddle against the arrows and rowed with his other hand. An officer drove cattle and horses loose, and the attackers broke off to catch them.
+    facts:
+      - [North-western army, 'ten divisions, put at 100,000 men']
+      - [Crossing at Puban, '4,000 men']
+    markers:
+      - kind: held
+        side: west
+        name: Tong Pass
+        date: from spring 211
+        text: Ma Chao and Han Sui block the road to the west.
+        lonlat: [110.25, 34.61]
+        lp: b
+      - kind: event
+        side: cao
+        name: Puban
+        date: autumn 211
+        text: Xu Huang crosses the Yellow River and holds the west bank.
+        lonlat: [110.32, 34.85]
+        lp: r
+      - kind: capital
+        side: west
+        name: Chang’an
+        date: "211"
+        text: Held by Zhong Yao for Cao Cao until the generals rose.
+        lonlat: [108.88, 34.32]
+        lp: b
+    arrows:
+      - side: cao
+        label: Cao Cao
+        phase: 1
+        via: [[111.2, 34.72], [110.7, 34.58], [110.38, 34.6]]
+      - side: cao
+        phase: 2
+        via: [[110.38, 34.62], [110.45, 34.75], [110.3, 34.9], [110.1, 34.85]]
+      - side: west
+        label: Ma Chao and Han Sui
+        phase: 1
+        via: [[108.95, 34.35], [109.6, 34.5], [110.2, 34.58]]
+  - title: The altered letter
+    date: autumn – winter 211
+    when: 211-10
+    borders: 211-12
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Cao Cao built a walled road down to the Wei and crossed it by night on a bridge of boats. Ma Chao offered land and hostages for peace. Cao Cao’s adviser Jia Xu told him to agree and then to divide them. Cao Cao rode out to talk with Han Sui, whose father he had known, and they spoke of old times in the capital and laughed. Ma Chao asked what they had said. Nothing important, said Han Sui, and Ma Chao did not believe him. Some days later Cao Cao wrote Han Sui a letter full of crossings-out, as if Han Sui had changed it himself.
+      - Then Cao Cao set a day for battle. He let light troops fight first and sent his armoured horsemen in from both sides. Two of the generals, Cheng Yi and Li Kan, were killed, and Ma Chao and Han Sui fled to Liang province. Yang Qiu surrendered at Anding in the tenth month. Cao Cao went home at the end of the year and left Xiahou Yuan at Chang’an.
+    facts:
+      - [Battle south of the Wei, ninth month of 211]
+      - [Killed, the generals Cheng Yi and Li Kan]
+    markers:
+      - kind: battle
+        side: cao
+        name: South of the Wei
+        date: ninth month of 211
+        text: Cao Cao’s armoured horsemen win the battle.
+        lonlat: [110.05, 34.58]
+        lp: b
+      - kind: taken
+        side: cao
+        name: Chang’an
+        date: autumn 211
+        text: Xiahou Yuan stays here with a garrison.
+        lonlat: [108.88, 34.32]
+        lp: b
+      - kind: taken
+        side: cao
+        name: Anding
+        date: tenth month of 211
+        text: Yang Qiu surrenders and keeps his titles.
+        lonlat: [107.3, 35.45]
+        lp: t
+    arrows:
+      - side: cao
+        label: Cao Cao
+        phase: 1
+        via: [[110.15, 34.85], [110.05, 34.72], [110.05, 34.62]]
+      - side: cao
+        phase: 2
+        via: [[110.0, 34.57], [109.0, 34.38], [108.3, 34.8], [107.4, 35.4]]
+      - side: west
+        label: Flight of Ma Chao and Han Sui
+        phase: 2
+        via: [[109.95, 34.55], [108.9, 34.28], [107.3, 34.4], [106.0, 34.6]]
+outcome:
+  title: The road to the west is open
+  body:
+    - The land around Chang’an, ruined by twenty years of war between generals, came under Cao Cao’s governors. In 212 he had Ma Teng and his family at court put to death for his son’s rising.
+    - Ma Chao came back with the Qiang and Di of the western hills, took Ji in Liang province and lost it again. He fled to Zhang Lu and in 214 to Liu Bei. Han Sui was killed by his own people in 215. With the Wei valley in his hands Cao Cao could now march on Hanzhong.
+  facts:
+    - [Result, Victory of Cao Cao]
+    - [Land, Cao Cao gained the Wei valley around Chang’an]
+    - [Treaties, None; the peace Ma Chao asked for was a trick of Cao Cao’s]
+    - [Afterwards, Ma Chao joined Liu Bei in 214]

@@ -2,7 +2,7 @@ id: kutrigur-invasion-of-559
 name: Kutrigur invasion of 559
 start: "559-03"
 end: "559"
-tier: C
+tier: B
 summary: A raid deep into the Balkans by the Kutrigur nomads of the Pontic steppe. Early in 559 their khan Zabergan crossed the frozen Danube with Kutrigurs and Slavs and divided his army. One force raided into Greece as far as Thermopylae, another attacked the Thracian Chersonese and was stopped at the wall across the Gallipoli peninsula, and the main force reached the Long Walls of Thrace and threatened Constantinople. The aged Belisarius, recalled for the emergency, beat it with a small force near the village of Chettos, and Justinian I paid Zabergan to leave while encouraging the rival Utigurs to attack the Kutrigurs, who were soon weakened by war among themselves and absorbed by the Avars.
 countries: [bg, gr, tr]
 sides:
@@ -27,3 +27,72 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Melantias
   - title: "Agathias, The Histories, book V"
   - title: "Florin Curta, Southeastern Europe in the Middle Ages, 500–1250 (Cambridge University Press, 2006)"
+  - title: Zabergan (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Zabergan
+  - title: Belisarius (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Belisarius
+steps:
+  - title: Belisarius called out of retirement
+    date: spring 559
+    when: "559-03"
+    borders: "559-03"
+    countries: [bg, gr, tr]
+    commanders: [belisarius]
+    body:
+      - "In March 559 the Kutrigur khan Zabergan led his horsemen over the frozen Danube and split them in three. One band went to Greece, one to the Chersonese, and about 7,000 riders came straight for Constantinople. The Long Walls that should have stopped them had been cracked by earthquakes and stood almost unguarded. In the capital the treasures of the churches outside the walls were ferried across the Bosphorus."
+      - "Justinian had few soldiers at hand. He turned to Belisarius, who was about sixty and had not fought for ten years. Belisarius had 300 veterans, and townsmen and farmers with whatever arms they could find. He dug a ditch round the village of Chettus and lit fires all over the plain, so that his camp looked large."
+      - "Zabergan sent 2,000 horsemen. Belisarius let them ride into a narrow place where slingers and javelin men waited in the woods on both sides, and charged them head on, while the farmers shouted and beat the trees. The riders were packed so close that they could not draw their bows. About 400 were killed. Before he could follow them, Justinian called him back to the city."
+    facts:
+      - [Zabergan’s main force, "7,000 horsemen (Agathias)"]
+      - [With Belisarius, "300 veterans and some untrained men"]
+      - [Kutrigurs killed, "about 400"]
+    markers:
+      - kind: event
+        side: kut
+        name: Long Walls
+        date: March 559
+        text: The Kutrigurs came through the cracked and unguarded wall.
+        lonlat: [28.35, 41.3]
+        lp: t
+      - kind: battle
+        side: byz
+        name: Battle of Melantias
+        date: spring 559
+        text: Belisarius ambushed 2,000 horsemen with a few hundred soldiers and a crowd of farmers. The marker is placed approximately.
+        lonlat: [28.65, 41.05]
+        lp: b
+      - kind: siege
+        side: byz
+        name: Wall of the Chersonese
+        date: "559"
+        text: The band that attacked the peninsula was stopped at the wall across it.
+        lonlat: [26.85, 40.58]
+        lp: l
+      - kind: event
+        side: byz
+        name: Thermopylae
+        date: "559"
+        text: The band that went to Greece came as far as the pass.
+        lonlat: [22.54, 38.8]
+    arrows:
+      - side: kut
+        label: Zabergan
+        via: [[27.9, 44.4], [27.4, 43.4], [27.1, 42.5], [27.4, 41.8], [28.2, 41.35], [28.6, 41.12]]
+      - side: kut
+        via: [[27.0, 42.2], [26.6, 41.6], [26.7, 41.0], [26.82, 40.65]]
+      - side: kut
+        via: [[26.4, 42.0], [25.0, 41.2], [23.3, 41.0], [22.6, 40.4], [22.4, 39.6], [22.5, 38.95]]
+      - side: byz
+        label: Belisarius
+        via: [[28.92, 41.02], [28.78, 41.04], [28.68, 41.05]]
+outcome:
+  title: The raiders paid to leave
+  body:
+    - "Constantinople was saved, but Thrace was not. The Kutrigurs plundered it on their way back to the Danube, and Justinian paid ransom for the people they had taken. No land changed hands. How many farmers and townspeople of Thrace were killed or never came back is not recorded."
+    - "Justinian wrote to Sandilch, khan of the Utigurs, that the Kutrigurs now had riches that belonged by right to him, and that he would make friends with them instead if Sandilch did nothing. The two related peoples fought each other until both were too weak to threaten the empire."
+    - "The people of the city loved Belisarius for his victory, but he had no reward for it. In 562 he was accused of knowing about a plot against the emperor and was kept under guard in his house. He was cleared the next year and died in March 565, a few months before Justinian."
+  facts:
+    - [Result, "The Kutrigurs beaten off from Constantinople and paid to leave"]
+    - [Land, "None changed hands"]
+    - [Killed, "About 400 Kutrigurs at Melantias; the dead of Thrace were not counted"]
+    - [Money, "Gold for the ransom of prisoners; the sum is not known"]

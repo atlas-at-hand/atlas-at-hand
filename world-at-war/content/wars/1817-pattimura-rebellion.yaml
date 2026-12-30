@@ -2,7 +2,7 @@ id: pattimura-rebellion
 name: Pattimura’s rebellion
 start: "1817-05-15"
 end: "1817-12-16"
-tier: C
+tier: B
 summary: "A rising in the islands of the central Moluccas against the return of Dutch rule after the British occupation of 1810–1817. Under the Convention of London of 1814 Britain handed the Moluccas back to the Netherlands, and the transfer took place at Ambon in March 1817. People on Saparua and the other Lease islands feared a return to the Company-era burdens of forced deliveries and forced labour, and the conscription of Ambonese men, many of them former soldiers of the British Amboina Corps, for service in Java. On 14 May 1817 village leaders meeting on Saparua chose Thomas Matulessy, a Protestant former sergeant-major of the Amboina Corps, as their captain, Kapitan Pattimura. On 15–16 May they took Fort Duurstede, the Dutch post on Saparua, and killed its garrison and the young Resident, Johannes Rudolph van den Berg, with his wife and children; one five-year-old son survived. A relief force of about 300 men under Major Beetjes landed on Saparua on 20 May and was destroyed; most of its men, Beetjes among them, were killed. The rising spread to Haruku, Nusalaut, parts of Ambon and the coast of Seram, Christian and Muslim villages fighting together, and on 1 June the rebels attacked Fort Nieuw Zeelandia on Haruku but were beaten off. Dutch warships with reinforcements, helped by fleets of the sultans of Ternate and Tidore, retook Fort Duurstede on 3 August, and by November the rising had been crushed. Pattimura was betrayed and captured at Booi on Saparua on 12 November, and on 16 December 1817 he was hanged with four other leaders in front of Fort Nieuw Victoria in Ambon; Kapitan Paulus Tiahahu of Nusalaut was executed, and his daughter Martha Christina Tiahahu, who had fought beside him, died on a Dutch ship taking her to forced labour in Java in January 1818. Pattimura was declared a National Hero of Indonesia in 1973, and both he and Martha Christina Tiahahu are commemorated in Maluku."
 countries: [id, nl]
 sides:
@@ -27,3 +27,150 @@ sources:
     url: https://en.wikipedia.org/wiki/Martha_Christina_Tiahahu
   - title: Fort Duurstede (Wikipedia)
     url: https://en.wikipedia.org/wiki/Fort_Duurstede
+  - title: Hans Straver, Christina Martha Tiahahu, mythe en geschiedenis (in Dutch)
+    url: https://moluksevoetstappen.nl/christina-martha-tiahahu-mythe-en-geschiedenis/
+  - title: Q.M.R. Ver Huell’s account of the war, in Uit menschlievendheid zoude ik barbaar kunnen worden (DBNL, in Dutch)
+    url: https://www.dbnl.org/tekst/salv007uitm01_01/salv007uitm01_01_0009.php
+  - title: Thomas Matulessy, Kapitan Poelo atau Kapitan Pattimura (Sinar Harapan, in Indonesian)
+    url: https://www.sinarharapan.net/thomas-matulessy-kapitan-poelo-atau-kapitan-pattimura-2/
+  - title: Arnold Adriaan Buyskes (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Arnold_Adriaan_Buyskes
+steps:
+  - title: Fort Duurstede falls
+    date: May – June 1817
+    when: "1817-05"
+    borders: "1817-05-20"
+    countries: [id]
+    view:
+      center: [128.62, -3.59]
+      size: [75, 62]
+    body:
+      - When the Dutch came back in March 1817, they brought back forced labour and pressed men who had served the British into their own army. On 13 or 14 May the new Resident of Saparua, Johannes van den Berg, rode out to look into the beating of one of his guards. Men of Porto and Haria seized him. They let him go back to his family in Fort Duurstede, and crowds gathered around it. Village leaders chose as captain Thomas Matulessy of Haria, who was about 34, could read and write, and had been a sergeant major under the British.
+      - On 16 May the fort fell, and the people in it were killed, the Resident’s wife and children among them. A woman found his small son alive among the bodies, and Matulessy let her family keep him. Ambon sent Major Beetjes with about 300 soldiers and sailors. On 20 May he landed on a beach less than five metres deep, with thick bush behind it, and was shot down with most of his men. The rising spread to Haruku, Nusalaut, Seram and Ambon. On Haruku the garrison of Fort Zeelandia held out against three attacks.
+    facts:
+      - [Fort Duurstede taken, "16 May 1817"]
+      - [Dead in the fort, "about 40 by one account"]
+      - [Beetjes’s landing, "about 300 men; between 150 and 240 killed"]
+    markers:
+      - kind: taken
+        side: pat
+        name: Fort Duurstede
+        date: 16 May 1817
+        text: The Dutch fort on Saparua, built in 1691 on a rock about six metres high. The rebels held it until August.
+        lonlat: [128.66, -3.575]
+        lp: r
+      - kind: event
+        side: pat
+        name: Haria
+        date: 14–29 May 1817
+        text: Matulessy’s home village. On 29 May the leaders of 21 villages signed a list of their grievances here.
+        lonlat: [128.62, -3.582]
+        lp: l
+      - kind: battle
+        side: pat
+        name: Waisisil beach
+        date: 20 May 1817
+        text: The relief force under Major Beetjes was destroyed as it came ashore. The place is approximate.
+        lonlat: [128.648, -3.59]
+        lp: r
+      - kind: held
+        side: nl
+        name: Fort Zeelandia
+        date: May – June 1817
+        text: The fort on Haruku beat off attacks on 30 May and on 3 and 9 June, by the count of Hans Straver.
+        lonlat: [128.415, -3.603]
+        lp: l
+    arrows:
+      - side: nl
+        label: Beetjes
+        phase: 1
+        via: [[128.33, -3.72], [128.45, -3.7], [128.6, -3.69], [128.68, -3.65], [128.655, -3.6]]
+      - side: pat
+        label: Attack on Haruku
+        phase: 2
+        via: [[128.61, -3.585], [128.54, -3.63], [128.46, -3.625], [128.425, -3.608]]
+  - title: The Dutch return
+    date: August – November 1817
+    when: "1817-08"
+    borders: "1817-11-11"
+    countries: [id]
+    view:
+      center: [128.62, -3.59]
+      size: [75, 62]
+    body:
+      - A new force took back Fort Duurstede on 3 August, but its men could hardly leave it. On 29 August several hundred islanders stormed the walls twice and failed. At the end of September Rear Admiral Buyskes brought more ships and soldiers from Java. The sultans of Ternate and Tidore sent about 1,500 men in war canoes. The fleet cleared the north of Ambon first and then Haruku. At Pelauw, a Muslim village, 23 local leaders were shot without a trial.
+      - On 11 November Major Meijer marched with 118 men on the villages of Ulath and Ouw. The islanders fired from behind stone walls and, when their powder ran out, threw stones. Meijer was shot from a palm tree and died. His men burned Ouw, and the men of Ternate and Tidore plundered Ulath. That day or the next, Matulessy was seized near Booi. By most accounts its raja gave him away. His second in command Anthony Rhebok and the raja of Tiow were taken too, and people came out of the woods to hand in their weapons.
+    facts:
+      - [Fort Duurstede retaken, "3 August 1817"]
+      - [Auxiliaries from Ternate and Tidore, "about 1,500 men"]
+      - [Fight at Ulath and Ouw, "more than 40 Dutch soldiers killed or wounded; the islanders’ losses are unknown"]
+    markers:
+      - kind: taken
+        side: nl
+        name: Fort Duurstede
+        date: 3 August 1817
+        text: Retaken by the Dutch, who beat off two assaults on 29 August.
+        lonlat: [128.66, -3.575]
+        lp: t
+      - kind: event
+        side: nl
+        name: Pelauw
+        date: October 1817
+        text: Major Meijer’s troops shot 23 local leaders here. Buyskes later took the responsibility on himself.
+        lonlat: [128.468, -3.52]
+        lp: t
+      - kind: battle
+        side: nl
+        name: Ulath and Ouw
+        date: 11–12 November 1817
+        text: The last and hardest fight of the war. Both villages were burned.
+        lonlat: [128.725, -3.61]
+        lp: r
+      - kind: event
+        side: nl
+        name: Booi
+        date: 11–12 November 1817
+        text: Matulessy was captured near this village in the hills of Saparua.
+        lonlat: [128.655, -3.612]
+        lp: l
+      - kind: event
+        side: nl
+        name: Nusalaut
+        date: 17 November 1817
+        text: Paulus Tiahahu, a captain in his seventies, was shot here in front of Fort Beverwijk while his daughter Christina Martha was on the island.
+        lonlat: [128.765, -3.65]
+        lp: b
+    arrows:
+      - side: nl
+        label: Buyskes’s fleet
+        phase: 1
+        via: [[128.31, -3.52], [128.38, -3.49], [128.45, -3.505]]
+      - side: nl
+        phase: 2
+        via: [[128.52, -3.48], [128.58, -3.5], [128.6, -3.54], [128.635, -3.565]]
+      - side: nl
+        label: Meijer
+        phase: 3
+        via: [[128.672, -3.578], [128.7, -3.583], [128.718, -3.602]]
+outcome:
+  title: The gallows at Ambon
+  land: false  # the Dutch lost and retook one fort, and the islands were Dutch on the map before and after
+  view:
+    center: [128.45, -3.62]
+    size: [110, 90]
+  body:
+    - The Dutch won. On 16 December 1817 they hanged Matulessy, Rhebok and two or three other leaders in front of the fort at Ambon; the lists differ. A Dutch captain who was there wrote that Matulessy died calmly. The commissioners Van Middelkoop and Engelhard, who had governed when the rising broke out, were dismissed.
+    - Buyskes also banished 27 people whom village chiefs called troublemakers. One was Christina Martha Tiahahu, whose father had been shot in November. She fell ill on the ship to Java and died on 2 January 1818. The captain had guessed her age at sixteen to eighteen. Indonesia made both her and Matulessy national heroes. The historian Hans Straver has shown how much of her story grew later. The captain also wrote that she had carried her father’s weapons, but no document shows her in the fighting. The Van den Berg boy was taken to his relatives on Java and was known afterwards as Van den Berg van Saparoea.
+  facts:
+    - [Result, "Dutch victory; the leaders executed"]
+    - [Land, "None changed hands; the rebels held Saparua’s fort for eleven weeks and its villages for six months"]
+    - [Killed, "about 200 to 300 on the Dutch side; the islanders’ dead were not counted"]
+    - [Banished to Java, "27 people from Nusalaut, besides other prisoners"]
+  markers:
+    - kind: event
+      side: nl
+      name: Fort Victoria, Ambon
+      date: 16 December 1817
+      text: Matulessy, Rhebok and two or three others were hanged in front of the fort where the Dutch had taken over from the British nine months before.
+      lonlat: [128.18, -3.693]
+      lp: r

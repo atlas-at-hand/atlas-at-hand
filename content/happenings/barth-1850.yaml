@@ -1,0 +1,578 @@
+id: barth-1850
+name: Heinrich Barth in the Sahara and the Sahel
+kind: voyage
+summary: >-
+  From 1850 to 1855 the German scholar Heinrich Barth travels for the British government from Tripoli to Lake Chad and Timbuktu and back. Both
+  his companions die. He learns the languages, lives by the protection of African rulers, and writes down what he sees, also the slave raids.
+checked: true
+clock: false
+start: 1850-03-29T08:00
+end: 1855-09-06T18:00
+view: {center: [7, 22], size_km: [3400, 2500]}
+sides:
+  - {id: mission, name: The British mission, ink: blue}
+  - {id: hosts, name: Rulers and people along the way, ink: orange}
+  - {id: army, name: The army of Bornu, ink: red}
+
+places:
+  - {name: Tripoli, at: [13.188, 32.888]}
+  - {name: Murzuk, at: [13.9, 25.9], text: "The chief town of the Fezzan, under Turkish rule."}
+  - {name: Mount Idinen, at: [10.42, 25.30], text: "The Tuareg take it for the home of spirits."}
+  - {name: Ghat, at: [10.176, 24.959]}
+  - {name: Tintellust, at: [8.9, 18.6], text: "The village of the chief Annur. The place is estimated from Barth’s map."}
+  - {name: Agadez, at: [7.991, 16.972]}
+  - {name: Katsina, at: [7.6, 12.99]}
+  - {name: Kano, at: [8.517, 12.0]}
+  - {name: Ngurutuwa, at: [12.35, 12.75], text: "Richardson’s grave. The place is an estimate."}
+  - {name: Kukawa, at: [13.568, 12.925], text: "The capital of Bornu."}
+  - {name: Yola, at: [12.46, 9.23], text: "The capital of Adamawa."}
+  - {name: Masena, at: [16.167, 11.4], text: "The capital of Bagirmi."}
+  - {name: Zinder, at: [8.988, 13.805]}
+  - {name: Sokoto, at: [5.24, 13.06]}
+  - {name: Say, at: [2.367, 13.1], text: "The ferry over the Niger."}
+  - {name: Dori, at: [-0.035, 14.035]}
+  - {name: Hombori, at: [-1.7, 15.28]}
+  - {name: Timbuktu, at: [-3.009, 16.776]}
+  - {name: Gao, at: [-0.05, 16.267], text: "Once the capital of the Songhay empire."}
+  - {name: Bilma, at: [12.917, 18.683], text: "An oasis that lives by its salt."}
+
+units:
+  - id: caravan
+    side: mission
+    name: Barth and his people
+    short: Barth
+    type: crowd
+    commander: barth
+    track:
+      - {t: 1850-03-29T08:00, at: [13.270, 32.813], note: "The mission leaves its camp at Ain Zara outside Tripoli."}
+      - {t: 1850-04-04T18:00, at: [13.020, 32.170]}
+      - {t: 1850-04-08T18:00, at: [12.983, 31.445]}
+      - {t: 1850-04-11T08:00, at: [12.983, 31.445]}
+      - {t: 1850-04-18T18:00, at: [13.420, 30.420]}
+      - {t: 1850-04-24T18:00, at: [13.700, 28.900]}
+      - {t: 1850-04-30T18:00, at: [14.000, 27.500]}
+      - {t: 1850-05-06T12:00, at: [13.900, 25.900], note: "Murzuk. They wait five weeks for an escort of Tuareg."}
+      - {t: 1850-06-13T08:00, at: [13.900, 25.900]}
+      - {t: 1850-06-28T18:00, at: [12.200, 26.000]}
+      - {t: 1850-07-12T18:00, at: [10.850, 25.500]}
+      - {t: 1850-07-15T04:00, at: [10.550, 25.420]}
+      - {t: 1850-07-15T10:00, at: [10.420, 25.300], note: "Barth climbs the mountain alone and does not find the way back."}
+      - {t: 1850-07-16T18:00, at: [10.480, 25.240]}
+      - {t: 1850-07-18T12:00, at: [10.176, 24.959], note: "Ghat."}
+      - {t: 1850-07-26T08:00, at: [10.176, 24.959]}
+      - {t: 1850-08-05T18:00, at: [8.700, 23.600]}
+      - {t: 1850-08-16T18:00, at: [7.900, 20.900]}
+      - {t: 1850-08-22T18:00, at: [8.100, 19.700]}
+      - {t: 1850-08-27T11:00, at: [8.500, 19.250], note: "The caravan camps before noon, and a crowd gathers round the tent of the three."}
+      - {t: 1850-08-29T12:00, at: [8.500, 19.250]}
+      - {t: 1850-09-04T10:00, at: [8.900, 18.600], note: "Tintellust, where the chief Annur takes them under his protection."}
+      - {t: 1850-10-04T08:00, at: [8.900, 18.600], note: "Barth goes on to Agadez alone, for a time on the back of an ox."}
+      - {t: 1850-10-10T10:00, at: [7.991, 16.972]}
+      - {t: 1850-10-30T10:00, at: [7.991, 16.972]}
+      - {t: 1850-11-06T18:00, at: [8.900, 18.600]}
+      - {t: 1850-12-12T08:00, at: [8.900, 18.600], note: "He goes south with Annur’s salt caravan."}
+      - {t: 1850-12-24T18:00, at: [8.600, 16.500]}
+      - {t: 1851-01-07T12:00, at: [8.400, 14.600]}
+      - {t: 1851-01-10T10:00, at: [8.400, 14.600]}
+      - {t: 1851-01-14T18:00, at: [7.987, 13.757]}
+      - {t: 1851-01-18T08:00, at: [7.987, 13.757]}
+      - {t: 1851-01-21T18:00, at: [7.600, 12.990], note: "Katsina. The governor holds him for days and wants presents."}
+      - {t: 1851-01-30T10:00, at: [7.600, 12.990]}
+      - {t: 1851-02-02T18:00, at: [8.517, 12.000], note: "Kano."}
+      - {t: 1851-03-09T14:00, at: [8.517, 12.000]}
+      - {t: 1851-03-15T18:00, at: [9.390, 12.630], note: "In Gumel he gets the first letters from home in months. They hold two dollars, his only money."}
+      - {t: 1851-03-21T18:00, at: [10.400, 12.950]}
+      - {t: 1851-03-24T12:00, at: [11.300, 12.850], note: "A rider tells him that Richardson is dead."}
+      - {t: 1851-03-27T18:00, at: [12.350, 12.750]}
+      - {t: 1851-04-02T12:00, at: [13.568, 12.925], note: "Kukawa. He rides up to the gate alone."}
+      - {t: 1851-05-29T16:00, at: [13.568, 12.925], note: "He leaves for Adamawa in the south."}
+      - {t: 1851-06-05T18:00, at: [13.300, 11.400]}
+      - {t: 1851-06-13T18:00, at: [13.200, 10.300]}
+      - {t: 1851-06-18T10:00, at: [12.900, 9.350], note: "The Benue."}
+      - {t: 1851-06-20T16:00, at: [12.460, 9.230]}
+      - {t: 1851-06-24T12:00, at: [12.460, 9.230], note: "The governor of Yola sends him back."}
+      - {t: 1851-07-10T18:00, at: [13.250, 10.500]}
+      - {t: 1851-07-22T16:00, at: [13.568, 12.925]}
+      - {t: 1851-09-11T10:00, at: [13.568, 12.925], note: "He goes to Kanem with Arab horsemen who live by robbery."}
+      - {t: 1851-09-24T18:00, at: [13.200, 14.000]}
+      - {t: 1851-10-01T18:00, at: [14.200, 14.650]}
+      - {t: 1851-10-20T18:00, at: [14.900, 14.550], note: "Their camp is attacked, and they turn back."}
+      - {t: 1851-10-31T18:00, at: [13.200, 14.000]}
+      - {t: 1851-11-14T16:00, at: [13.568, 12.925]}
+      - {t: 1851-11-25T10:00, at: [13.568, 12.925], note: "He and Overweg go south with the army of Bornu."}
+      - {t: 1851-12-08T18:00, at: [14.100, 11.950]}
+      - {t: 1851-12-22T18:00, at: [14.700, 11.200]}
+      - {t: 1851-12-28T14:00, at: [15.050, 10.700]}
+      - {t: 1851-12-30T18:00, at: [15.250, 10.450]}
+      - {t: 1852-01-15T08:00, at: [15.050, 10.750]}
+      - {t: 1852-01-19T08:00, at: [14.900, 10.900]}
+      - {t: 1852-02-01T16:00, at: [13.568, 12.925]}
+      - {t: 1852-03-05T10:00, at: [13.568, 12.925], note: "He leaves for Bagirmi in the south-east."}
+      - {t: 1852-03-13T18:00, at: [15.104, 11.781]}
+      - {t: 1852-03-17T08:00, at: [15.104, 11.781]}
+      - {t: 1852-03-19T18:00, at: [15.350, 11.650]}
+      - {t: 1852-04-10T08:00, at: [16.100, 11.350]}
+      - {t: 1852-04-18T18:00, at: [15.350, 11.650], note: "Mele on the Shari. He has given up and wants to turn back."}
+      - {t: 1852-04-24T18:00, at: [15.350, 11.650]}
+      - {t: 1852-04-27T12:00, at: [16.167, 11.400], note: "Masena. He waits more than two months for the sultan."}
+      - {t: 1852-08-10T12:00, at: [16.167, 11.400]}
+      - {t: 1852-08-20T16:00, at: [13.568, 12.925]}
+      - {t: 1852-11-25T10:30, at: [13.568, 12.925], note: "He sets out for the west."}
+      - {t: 1852-12-06T18:00, at: [11.930, 12.880]}
+      - {t: 1852-12-16T14:00, at: [10.270, 13.987]}
+      - {t: 1852-12-19T10:00, at: [10.270, 13.987]}
+      - {t: 1852-12-25T12:00, at: [8.988, 13.805], note: "Zinder. He waits for money from home."}
+      - {t: 1853-01-30T10:00, at: [8.988, 13.805]}
+      - {t: 1853-02-05T16:00, at: [7.600, 12.990]}
+      - {t: 1853-03-21T10:00, at: [7.600, 12.990]}
+      - {t: 1853-03-28T18:00, at: [6.500, 12.700]}
+      - {t: 1853-04-01T08:00, at: [5.700, 13.200], note: "The sultan of Sokoto receives him in his camp."}
+      - {t: 1853-04-04T18:00, at: [5.428, 13.284]}
+      - {t: 1853-05-08T10:00, at: [5.428, 13.284]}
+      - {t: 1853-05-10T18:00, at: [5.240, 13.060]}
+      - {t: 1853-05-17T14:00, at: [4.643, 12.502]}
+      - {t: 1853-06-04T10:00, at: [4.643, 12.502]}
+      - {t: 1853-06-07T18:00, at: [4.200, 12.454]}
+      - {t: 1853-06-16T18:00, at: [3.000, 12.800]}
+      - {t: 1853-06-20T10:00, at: [2.430, 13.110]}
+      - {t: 1853-06-20T16:00, at: [2.367, 13.100], note: "He crosses the Niger in a boat made of two hollowed trunks."}
+      - {t: 1853-06-24T10:00, at: [2.367, 13.100]}
+      - {t: 1853-07-06T18:00, at: [0.529, 13.439]}
+      - {t: 1853-07-09T08:00, at: [0.529, 13.439]}
+      - {t: 1853-07-12T12:00, at: [-0.035, 14.035]}
+      - {t: 1853-07-21T10:00, at: [-0.035, 14.035]}
+      - {t: 1853-07-25T16:00, at: [-0.863, 14.229]}
+      - {t: 1853-08-02T08:00, at: [-1.150, 14.750], note: "From here on he passes for an Arab."}
+      - {t: 1853-08-06T18:00, at: [-1.700, 15.280]}
+      - {t: 1853-08-18T16:00, at: [-2.600, 15.700]}
+      - {t: 1853-08-25T10:00, at: [-2.600, 15.700]}
+      - {t: 1853-08-27T18:00, at: [-3.350, 16.150]}
+      - {t: 1853-09-01T07:45, at: [-3.350, 16.150], note: "They go on by boat through the flooded country."}
+      - {t: 1853-09-06T14:00, at: [-2.985, 16.707], note: "Kabara, the harbour of Timbuktu."}
+      - {t: 1853-09-07T12:00, at: [-3.009, 16.776], note: "Timbuktu."}
+      - {t: 1854-03-17T07:00, at: [-3.009, 16.776], note: "He has to leave the town and lives in tents outside."}
+      - {t: 1854-04-19T11:00, at: [-2.900, 16.820], note: "He starts for home with El Bakkay."}
+      - {t: 1854-04-29T18:00, at: [-2.100, 16.980]}
+      - {t: 1854-05-10T18:00, at: [-2.500, 16.900], note: "A quarrel among the Tuareg makes them turn round."}
+      - {t: 1854-05-17T12:00, at: [-2.400, 16.930]}
+      - {t: 1854-05-28T18:00, at: [-1.400, 17.033]}
+      - {t: 1854-06-13T18:00, at: [-0.354, 16.953]}
+      - {t: 1854-06-20T10:00, at: [-0.050, 16.267], note: "Gao. The old capital has some 300 huts and the ruined tower of a mosque."}
+      - {t: 1854-07-05T10:00, at: [-0.050, 16.267]}
+      - {t: 1854-07-09T08:00, at: [0.250, 15.900], note: "He takes leave of El Bakkay and crosses the river."}
+      - {t: 1854-07-18T18:00, at: [0.850, 14.850]}
+      - {t: 1854-07-28T16:00, at: [2.367, 13.100]}
+      - {t: 1854-08-03T08:00, at: [2.400, 13.110]}
+      - {t: 1854-08-14T18:00, at: [4.200, 12.454]}
+      - {t: 1854-08-18T18:00, at: [4.643, 12.502]}
+      - {t: 1854-08-23T10:00, at: [4.643, 12.502]}
+      - {t: 1854-08-30T16:00, at: [5.428, 13.284], note: "He is ill with dysentery and rests in Wurno."}
+      - {t: 1854-10-05T15:00, at: [5.428, 13.284]}
+      - {t: 1854-10-10T18:00, at: [6.500, 12.600]}
+      - {t: 1854-10-17T12:00, at: [8.517, 12.000]}
+      - {t: 1854-11-23T12:00, at: [8.517, 12.000]}
+      - {t: 1854-11-27T18:00, at: [9.390, 12.630]}
+      - {t: 1854-12-01T09:00, at: [10.850, 12.980], note: "In the forest a European comes riding towards him."}
+      - {t: 1854-12-01T12:00, at: [10.850, 12.980]}
+      - {t: 1854-12-11T16:00, at: [13.568, 12.925], note: "Kukawa. He has to wait four more months for money and company."}
+      - {t: 1855-05-04T16:00, at: [13.568, 12.925], note: "He leaves for home."}
+      - {t: 1855-05-19T08:00, at: [13.500, 13.350]}
+      - {t: 1855-05-24T18:00, at: [13.111, 14.253]}
+      - {t: 1855-06-02T08:00, at: [13.280, 16.830]}
+      - {t: 1855-06-05T12:00, at: [13.280, 16.900]}
+      - {t: 1855-06-14T08:00, at: [12.917, 18.683]}
+      - {t: 1855-06-18T14:00, at: [12.950, 19.050]}
+      - {t: 1855-06-27T12:00, at: [13.650, 21.950]}
+      - {t: 1855-07-03T18:00, at: [14.250, 23.450], note: "The well of Meshru."}
+      - {t: 1855-07-06T12:00, at: [14.560, 24.262]}
+      - {t: 1855-07-09T12:00, at: [14.576, 24.929]}
+      - {t: 1855-07-14T10:00, at: [13.900, 25.900], note: "Murzuk. He pays off Mohammed el Gatroni, with the 50 dollars that he had promised him."}
+      - {t: 1855-07-20T16:00, at: [13.900, 25.900]}
+      - {t: 1855-07-25T18:00, at: [14.430, 27.040]}
+      - {t: 1855-08-02T08:00, at: [15.785, 29.067]}
+      - {t: 1855-08-12T16:00, at: [15.785, 29.067], note: "The land around is in revolt against the Turks, so he takes a way further west."}
+      - {t: 1855-08-19T18:00, at: [14.600, 30.900]}
+      - {t: 1855-08-22T18:00, at: [14.014, 31.762]}
+      - {t: 1855-08-28T10:00, at: [13.188, 32.888], note: "Tripoli and the sea."}
+      - {t: 1855-09-01T08:00, at: [13.188, 32.888], state: gone}
+  - id: mission-camp
+    side: mission
+    name: Richardson and Overweg
+    type: crowd
+    track:
+      - {t: 1850-10-04T08:00, at: [8.930, 18.640], note: "They stay in the camp near Tintellust."}
+      - {t: 1850-12-12T08:00, at: [8.930, 18.640]}
+      - {t: 1850-12-24T18:00, at: [8.640, 16.520]}
+      - {t: 1851-01-07T12:00, at: [8.440, 14.620]}
+      - {t: 1851-01-10T10:00, at: [8.440, 14.620], state: gone}
+  - id: richardson-caravan
+    side: mission
+    name: Richardson’s caravan
+    type: crowd
+    commander: richardson
+    track:
+      - {t: 1851-01-10T10:00, at: [8.440, 14.620], note: "Richardson takes the eastern way by Zinder."}
+      - {t: 1851-01-15T12:00, at: [8.988, 13.805]}
+      - {t: 1851-02-08T08:00, at: [8.988, 13.805]}
+      - {t: 1851-03-03T18:00, at: [12.350, 12.750], note: "He arrives in Ngurutuwa in the evening, weak and ill."}
+      - {t: 1851-03-12T08:00, at: [12.350, 12.750], state: gone}
+  - id: overweg-caravan
+    side: mission
+    name: Overweg’s caravan
+    type: crowd
+    commander: overweg
+    track:
+      - {t: 1851-01-10T10:00, at: [8.440, 14.620], note: "Overweg goes to visit Gobir and Maradi in the west."}
+      - {t: 1851-02-01T12:00, at: [7.100, 13.500]}
+      - {t: 1851-03-20T08:00, at: [7.100, 13.500]}
+      - {t: 1851-04-05T12:00, at: [8.988, 13.805]}
+      - {t: 1851-05-07T12:00, at: [13.568, 12.925], state: gone, note: "He reaches Kukawa, thin and tired."}
+  - id: bornu-army
+    side: army
+    name: The army of Bornu
+    type: cavalry
+    track:
+      - {t: 1851-11-25T10:00, at: [13.600, 12.880]}
+      - {t: 1851-12-08T18:00, at: [14.140, 11.920]}
+      - {t: 1851-12-22T18:00, at: [14.740, 11.170]}
+      - {t: 1851-12-28T14:00, at: [15.090, 10.670], state: engaged, note: "They surround villages of the Musgu."}
+      - {t: 1851-12-30T18:00, at: [15.290, 10.420], state: engaged}
+      - {t: 1852-01-15T08:00, at: [15.090, 10.720], state: formed}
+      - {t: 1852-01-19T08:00, at: [14.940, 10.870]}
+      - {t: 1852-02-01T16:00, at: [13.600, 12.880]}
+      - {t: 1852-02-10T16:00, at: [13.600, 12.880], state: gone}
+  - id: musgu
+    side: hosts
+    name: Captured Musgu
+    type: crowd
+    strength: 3000
+    track:
+      - {t: 1851-12-28T14:00, at: [15.120, 10.610], state: captured, note: "500 to 1,000 people are seized on this day."}
+      - {t: 1851-12-30T18:00, at: [15.320, 10.360]}
+      - {t: 1852-01-15T08:00, at: [15.120, 10.660], note: "The captives are shared out. Most are old women and small children."}
+      - {t: 1852-01-19T08:00, at: [14.970, 10.810]}
+      - {t: 1852-02-01T16:00, at: [13.630, 12.820]}
+      - {t: 1852-02-10T16:00, at: [13.630, 12.820], state: gone}
+  - id: el-bakkay-party
+    side: hosts
+    name: El Bakkay and his pupils
+    type: crowd
+    commander: el-bakkay
+    track:
+      - {t: 1853-09-26T03:00, at: [-3.030, 16.800]}
+      - {t: 1854-04-19T11:00, at: [-2.930, 16.845]}
+      - {t: 1854-04-29T18:00, at: [-2.130, 17.005]}
+      - {t: 1854-05-10T18:00, at: [-2.530, 16.930]}
+      - {t: 1854-05-17T12:00, at: [-2.430, 16.960]}
+      - {t: 1854-05-28T18:00, at: [-1.430, 17.060]}
+      - {t: 1854-06-13T18:00, at: [-0.370, 16.990]}
+      - {t: 1854-06-20T10:00, at: [-0.030, 16.300]}
+      - {t: 1854-07-05T10:00, at: [-0.030, 16.300]}
+      - {t: 1854-07-09T08:00, at: [0.270, 15.930]}
+      - {t: 1854-07-20T08:00, at: [-0.030, 16.300], state: gone}
+  - id: vogel-caravan
+    side: mission
+    name: Vogel’s caravan
+    type: crowd
+    commander: vogel
+    track:
+      - {t: 1854-11-20T08:00, at: [13.568, 12.925], note: "Vogel sets out from Kukawa for Zinder."}
+      - {t: 1854-12-01T09:00, at: [10.890, 13.010]}
+      - {t: 1854-12-01T12:00, at: [10.890, 13.010]}
+      - {t: 1854-12-12T12:00, at: [8.988, 13.805]}
+      - {t: 1854-12-18T08:00, at: [8.988, 13.805]}
+      - {t: 1854-12-29T12:00, at: [13.568, 12.925]}
+      - {t: 1855-01-20T08:00, at: [13.568, 12.925], state: gone}
+  - id: steamer
+    side: mission
+    name: The steamers home
+    type: ship
+    track:
+      - {t: 1855-09-01T08:00, at: [13.220, 32.930], note: "The steamer that brought Turkish soldiers takes them to Malta."}
+      - {t: 1855-09-02T04:00, at: [14.450, 35.850]}
+      - {t: 1855-09-02T05:00, at: [14.530, 35.920]}
+      - {t: 1855-09-02T08:00, at: [14.530, 35.920]}
+      - {t: 1855-09-02T10:00, at: [14.317, 36.183]}
+      - {t: 1855-09-03T00:00, at: [11.200, 37.600]}
+      - {t: 1855-09-03T12:00, at: [8.500, 38.600]}
+      - {t: 1855-09-03T14:00, at: [8.312, 38.968]}
+      - {t: 1855-09-03T16:00, at: [8.218, 39.197]}
+      - {t: 1855-09-03T17:00, at: [8.127, 39.456]}
+      - {t: 1855-09-03T19:00, at: [8.036, 39.813]}
+      - {t: 1855-09-03T20:00, at: [7.974, 40.106]}
+      - {t: 1855-09-03T22:00, at: [7.900, 40.500]}
+      - {t: 1855-09-04T03:00, at: [7.163, 41.249]}
+      - {t: 1855-09-04T07:00, at: [6.641, 41.778]}
+      - {t: 1855-09-04T08:00, at: [6.368, 42.056]}
+      - {t: 1855-09-04T10:00, at: [6.069, 42.358]}
+      - {t: 1855-09-04T12:00, at: [5.755, 42.676]}
+      - {t: 1855-09-04T14:00, at: [5.529, 42.904]}
+      - {t: 1855-09-04T15:00, at: [5.317, 43.117]}
+      - {t: 1855-09-04T16:00, at: [5.300, 43.280], note: "Marseilles."}
+      - {t: 1855-09-05T04:00, at: [5.300, 43.280], state: gone}
+  - id: railway
+    side: mission
+    name: Barth on the way to London
+    short: To London
+    type: crowd
+    track:
+      - {t: 1855-09-05T04:00, at: [5.370, 43.300]}
+      - {t: 1855-09-05T10:00, at: [4.830, 45.760]}
+      - {t: 1855-09-05T20:00, at: [2.350, 48.850], note: "He passes through Paris without a stop."}
+      - {t: 1855-09-06T04:00, at: [1.850, 50.950]}
+      - {t: 1855-09-06T07:00, at: [1.320, 51.120]}
+      - {t: 1855-09-06T10:00, at: [-0.110, 51.507], note: "London."}
+
+people:
+  - id: barth
+    name: Heinrich Barth
+    role: Scholar from Hamburg, 29 years old when they start. On the way he calls himself Abd el Kerim
+    side: mission
+    track:
+      - {t: 1850-03-29T08:00, with: caravan}
+      - {t: 1855-09-01T08:00, with: steamer}
+      - {t: 1855-09-05T04:00, with: railway}
+    events:
+      - {t: 1852-04-19T08:00, kind: captured, text: "Put in irons at Mele."}
+      - {t: 1852-04-23T20:00, kind: action, text: "Set free again. The pilgrim Bu-Bakr has the irons taken off."}
+    later: "He writes five volumes about the journey. In Berlin he gets a professorship without regular pay. He dies there in 1865, 44 years old."
+  - id: richardson
+    name: James Richardson
+    role: Leader of the mission, an opponent of the slave trade
+    side: mission
+    track:
+      - {t: 1850-03-29T08:00, with: caravan}
+      - {t: 1850-10-04T08:00, with: mission-camp}
+      - {t: 1851-01-10T10:00, with: richardson-caravan}
+    events:
+      - {t: 1851-03-04T06:00, kind: killed, text: "Dies early in the morning. The people of the village bury him under a fig tree."}
+  - id: overweg
+    name: Adolf Overweg
+    role: Geologist from Hamburg
+    side: mission
+    track:
+      - {t: 1850-03-29T08:00, with: caravan}
+      - {t: 1850-10-04T08:00, with: mission-camp}
+      - {t: 1851-01-10T10:00, with: overweg-caravan}
+      - {t: 1851-05-07T12:00, at: [13.568, 12.925], note: "He sails on Lake Chad in a boat that was carried through the desert in pieces."}
+      - {t: 1851-11-25T09:00, at: [13.568, 12.925]}
+      - {t: 1851-11-25T10:00, with: caravan}
+      - {t: 1852-02-01T16:00, at: [13.568, 12.925]}
+      - {t: 1852-09-23T08:00, at: [13.568, 12.925]}
+      - {t: 1852-09-24T08:00, at: [13.700, 12.950], note: "He has himself taken to Maduwari near the lake, ill with fever."}
+    events:
+      - {t: 1852-09-26T06:00, kind: killed, text: "Dies at dawn, in his thirtieth year. Barth buries him by the lake."}
+  - id: annur
+    name: Annur
+    role: Chief of the Kel Owi Tuareg
+    side: hosts
+    track:
+      - {t: 1850-09-04T10:00, at: [8.860, 18.560]}
+      - {t: 1850-12-12T08:00, with: mission-camp}
+    events:
+      - {t: 1851-01-10T09:00, kind: leaves, text: "He goes to Zinder and leaves Barth in the care of his brother."}
+  - id: omar
+    name: Sheikh Omar
+    role: Ruler of Bornu
+    side: hosts
+    track:
+      - {t: 1851-04-02T12:00, at: [13.545, 12.900], note: "He receives Barth, gives him a house and feeds his people."}
+    events:
+      - {t: 1853-10-04T08:00, kind: action, text: "While Barth is in the west, his brother Abd e’ Rahman drives him from power, for eleven months."}
+      - {t: 1855-05-09T12:00, kind: leaves, text: "He says goodbye to Barth."}
+  - id: gatroni
+    name: Mohammed el Gatroni
+    role: Barth’s chief servant, from the Fezzan
+    side: mission
+    track:
+      - {t: 1850-06-13T08:00, with: caravan, note: "He enters Barth’s service."}
+      - {t: 1851-05-28T08:00, at: [13.568, 12.925], note: "Barth sends him home with letters and with Richardson’s things."}
+      - {t: 1851-07-10T08:00, at: [14.576, 24.929]}
+      - {t: 1852-09-01T08:00, at: [14.576, 24.929], note: "He leaves his wife and children again and returns to Barth."}
+      - {t: 1852-11-10T08:00, at: [13.568, 12.925]}
+      - {t: 1852-11-25T10:30, with: caravan}
+    events:
+      - {t: 1855-07-19T08:00, kind: leaves, text: "He is home."}
+  - id: dorugu
+    name: Dyrregu
+    role: Hausa boy, also written Dorugu, taken in a slave raid as a child
+    side: mission
+    later: "He becomes a Christian in England and helps to write the first book printed in Hausa, which holds his own life story. In 1864 he goes back to Africa, works as an interpreter and dies in 1912."
+    track:
+      - {t: 1852-09-26T12:00, at: [13.568, 12.925], note: "Overweg had bought him and set him free. He now goes with Barth, who needs his Hausa."}
+      - {t: 1852-11-25T10:30, with: caravan}
+      - {t: 1855-09-01T08:00, with: steamer}
+      - {t: 1855-09-05T04:00, with: railway}
+  - id: abbega
+    name: Abbega
+    role: A young Marghi, freed by Overweg
+    side: mission
+    track:
+      - {t: 1852-09-26T12:00, at: [13.568, 12.925]}
+      - {t: 1852-11-25T10:30, with: caravan}
+      - {t: 1855-09-01T08:00, with: steamer}
+      - {t: 1855-09-05T04:00, with: railway}
+  - id: el-bakkay
+    name: Ahmed el Bakkay
+    role: Sheikh and scholar in Timbuktu
+    side: hosts
+    track:
+      - {t: 1853-09-26T03:00, with: el-bakkay-party, note: "He returns to the town at three in the morning, with music."}
+    events:
+      - {t: 1854-07-19T08:00, kind: leaves, text: "He turns back to Timbuktu."}
+  - id: vogel
+    name: Eduard Vogel
+    role: Astronomer from Germany, 25 years old, sent to find Barth
+    side: mission
+    track:
+      - {t: 1854-11-20T08:00, with: vogel-caravan}
+    events:
+      - {t: 1855-01-20T07:00, kind: leaves, text: "He goes south from Kukawa on a journey of his own."}
+    later: "He is killed in Wadai in 1856."
+
+moments:
+  - t: 1850-04-02T12:00
+    title: Three men and a boat
+    view: {center: [13.3, 30.9], size_km: [1150, 780]}
+    body:
+      - "A caravan leaves Tripoli for the Sahara. The British government has sent James Richardson to make friends with the rulers beyond the desert and to work against the slave trade. Two young Germans go with him to explore the country, Heinrich Barth and Adolf Overweg. Barth pays 200 pounds towards his own costs."
+      - "Barth has already travelled around the Mediterranean for three years, and he speaks Arabic. In Tunis a slave from the Hausa country once told him: “Please God, you shall go and visit Kano.” Between the boxes the camels carry a boat, cut into four pieces, for the lake in the middle of Africa."
+    facts: [[Paid by Barth himself, "£200"], ["The whole journey, in the end", "about £1,600"]]
+  - t: 1850-07-15T12:00
+    title: Lost on the mountain of spirits
+    view: {center: [10.45, 25.2], size_km: [260, 175]}
+    body:
+      - "Near Ghat stands Mount Idinen. The Tuareg take it for a castle of the spirits and will not guide him there. So Barth goes alone, with dry biscuit, dates and a little water. From the top he cannot see the caravan. At noon he drinks his last water."
+      - "He lies under a bare tree for a night and a day. He sees a fire in the distance and is too weak to go there. In his thirst he sucks his own blood, until he faints."
+      - "Towards evening he hears a camel. A Tuareg named Musa has followed his footprints. “Water, water,” Barth calls. “Yes, yes,” says the other, and washes his face before he lets him drink."
+    facts: [[Alone, "about 36 hours"]]
+    doubt: "The place of the mountain and of the tree is estimated from Barth’s map and text."
+  - t: 1850-08-27T19:00
+    title: One tent for three
+    view: {center: [8.6, 18.9], size_km: [420, 280]}
+    body:
+      - "In the mountains of the Aïr armed men have been following the caravan for days, and it has paid them off. Near Tidik it suddenly camps before noon. Many men of religion come together. The three Christians are told to change their faith or die, and they refuse."
+      - "They sit in one tent and wait. “Let us talk a little,” says Richardson. “We must die; what is the use of sitting so mute?” Then a man of the caravan runs in with the words “You are not to die”. They pay with goods instead. People believe that their iron boxes are full of money, but they hold dry biscuit."
+      - "A week later they reach the village of the old chief Annur. Barth finds him stingy, and also straightforward and trustworthy, a man who keeps to his terms. They stay under his protection until the new year."
+    facts: [["Camels still missing two days later", "15"], ["All their goods were worth", "barely £200"]]
+    doubt: "Barth thinks that some people in their own caravan were in the plot. How it was made he never found out."
+  - t: 1850-10-10T12:00
+    title: Agadez
+    view: {center: [8.4, 17.7], size_km: [420, 280]}
+    body:
+      - "Barth goes to Agadez alone, with a small caravan. The town was once as large as Tunis, he has read. Now most houses are in ruins even in the middle of the town, and about 7,000 people live there."
+      - "Sultan Abd el Kader receives him kindly. He has never heard of the English, only of “English powder”. Barth writes down everything he hears, about the names of tribes, prices and roads. To his surprise, people here speak the language of Timbuktu, 800 km away in the west."
+    facts: [[People in the town, "about 7,000"], [Stay, "three weeks"]]
+  - t: 1851-01-10T10:00
+    title: They part
+    view: {center: [8.4, 14.0], size_km: [620, 415]}
+    body:
+      - "South of the desert, at Tagelel, the money is nearly gone. The three decide to go three ways and to meet in Kukawa, the capital of Bornu, about the first of April. Barth goes to Kano with the salt caravan, Overweg west, Richardson east."
+      - "Barth shakes his hand. Richardson carries an umbrella against the sun, which he bears badly. They will not see each other again."
+  - t: 1851-02-03T12:00
+    title: Kano
+    view: {center: [8.5, 12.5], size_km: [420, 280]}
+    body:
+      - "Kano is the great market of the Sudan. Barth estimates 30,000 people, and twice as many in the months when the caravans come. They weave and dye cotton. Almost every family has a part in it, and people wear Kano’s blue cloth from the Atlantic to Tripoli."
+      - "He also sees the shed where slaves are sold, set in rows like cattle, and thinks that there are nearly as many slaves as free people in the town. He is in debt himself and soon has a fever. The merchant who holds his goods leaves him without a single shell, the small money here, for two weeks."
+    facts: [[People, "30,000, in the busy months 60,000"], ["Cloth sent to Timbuktu each year", "300 camel loads"]]
+  - t: 1851-04-02T12:00
+    title: Alone in Kukawa
+    view: {center: [12.7, 12.8], size_km: [420, 280]}
+    body:
+      - "On the road a rider in rich clothes asks Barth if he is the Christian from Kano, and tells him that Richardson is dead. Barth finds the grave under a fig tree, with thorns around it. The people of the village have taken care of it, and he gives a man a small present to go on doing so."
+      - "He rides into Kukawa alone and without money, and finds himself in debt to the dead man’s servants and to a merchant. Sheikh Omar, the ruler of Bornu, gives him a house and food. Five weeks later Overweg arrives."
+    facts: [[Richardson died, "4 March 1851"]]
+  - t: 1851-06-18T10:00
+    title: The meeting of the waters
+    view: {center: [12.9, 10.2], size_km: [420, 280]}
+    body:
+      - "In the south Barth comes to a river 800 yards wide. It is the Benue, which flows west to the Niger, and here another, the Faro, joins it. Large boats, he believes, could come up here from the Niger, into the heart of Africa. He calls it “one of the happiest moments in my life”. People take him over in hollowed trunks, and his horses swim."
+      - "Two days later he is in Yola, in the emirate of Adamawa. Its governor quarrels with the envoy of Bornu over some villages and suspects Barth. He sends him away with polite words. He is only a slave of the sultan of Sokoto, he lets him say, and Barth is a far greater man."
+    facts: [[Width of the Benue, "800 yards, 730 m"], [Days in Yola, "4"]]
+  - t: 1851-12-28T14:00
+    title: A slave raid
+    view: {center: [14.6, 11.4], size_km: [520, 350]}
+    body:
+      - "Bornu is in need of money, and its army goes south to rob. Barth and Overweg ride along, as guests of the vizier. They want to see the country. Barth writes that they could not prevent what happened."
+      - "The Musgu live in well-built villages between fields and shady trees. At Kakala the horsemen seize 500 to 1,000 people. They kill 170 grown men, most by letting them bleed to death. Barth sees it “to our utmost horror”."
+      - "In the cold nights that follow he hears the captives cry. Almost all are old women, and children under eight, because the others could flee. When the army shares them out he counts at least 3,000."
+    facts: [[Captives, "at least 3,000"], [Men killed, "about 300"], ["Captives, as the army boasts", "10,000"]]
+    doubt: "All we know of this raid comes from Barth, who was the guest of the raiders. He describes the captives with contempt for their looks in the same lines in which he pities them. No Musgu voice is recorded."
+  - t: 1852-04-19T12:00
+    title: In irons
+    view: {center: [15.2, 11.9], size_km: [420, 280]}
+    body:
+      - "In Bagirmi, south-east of the lake, nobody knows what to make of the stranger. The sultan is away at war. In the village of Mele, by the ferry, people suddenly seize Barth in his tent and put his feet in irons. They take his weapons, his compass and his diary."
+      - "For four days he sits and reads Mungo Park, a Scot who was held captive in Africa before him. Then an old friend comes, the pilgrim Bu-Bakr Sadik, and is angry at the sight. He has the irons taken off, and Barth gets everything back but one pistol."
+      - "In these days he writes in his diary that Europeans would have to settle here if they wanted to change the country."
+    facts: [[In irons, "19 to 23 April 1852"]]
+  - t: 1852-09-26T08:00
+    title: Overweg dies
+    view: {center: [13.7, 13.0], size_km: [260, 175]}
+    body:
+      - "Overweg has sailed on Lake Chad in the mission’s boat. In September he goes shooting, wades into deep water after a bird, and keeps his wet clothes on all day. He says nothing of it. A fever takes him within a week."
+      - "He dies at dawn in Maduwari near the lake, in his thirtieth year. Barth buries him there in the shade of a tree. “My sole friend and companion,” he writes."
+      - "He cannot bear to stay. The government in London has made him leader of the mission and would like him to try to reach Timbuktu. He decides to go west."
+    doubt: "Barth gives the day as a Sunday late in September, and elsewhere as the 27th, which was a Monday. The map takes Sunday the 26th."
+  - t: 1853-06-20T10:00
+    title: Over the Niger
+    view: {center: [3.6, 13.2], size_km: [620, 415]}
+    body:
+      - "Barth has crossed the realm of Sokoto, which the preacher Usman dan Fodio and his followers founded by a holy war 50 years before. Sultan Aliyu has given him a letter that promises safety to English merchants. Between the towns he has ridden through land laid waste by raids."
+      - "Now he stands by the Niger at Say. It is 700 yards wide here. He goes over with his people, his camels and his horses. Among them are the servant Mohammed el Gatroni and two young men freed from slavery, Dyrregu and Abbega."
+    facts: [[Width of the Niger at Say, "700 yards, 640 m"]]
+  - t: 1853-09-07T12:00
+    title: Timbuktu
+    view: {center: [-2.6, 16.2], size_km: [420, 280]}
+    body:
+      - "For five weeks Barth has passed for an Arab. The rulers of Masina, to whom Timbuktu belongs, would not let a Christian in. Now riders come out to greet him, and he gallops ahead with his gun in his hand, so that nobody asks him too much."
+      - "He falls ill as soon as he is in his house. People soon know who he is. Some want him killed. Everything hangs on one man, Sheikh Ahmed el Bakkay, who comes back to the town after three weeks. The sheikh sends him oxen, rice and butter, and a warning to eat nothing that does not come from his house."
+    facts: [[People living there, "about 13,000"], [With the traders of the season, "up to 10,000 more"]]
+    doubt: "Barth dates both his arrival at the harbour of Kabara and his entry into the town to 7 September. A night lay between, so one of them is a slip."
+  - t: 1854-05-17T12:00
+    title: The sheikh keeps his word
+    view: {center: [-1.3, 16.6], size_km: [520, 350]}
+    body:
+      - "For eight months the rulers of Masina have ordered that Barth be driven out or handed over. El Bakkay has refused. The two have talked much about religion, also about the return of Jesus, in which Muslims believe too."
+      - "Now they are really on the way. El Bakkay goes along himself for weeks, down the Niger past Gao, once the capital of the Songhay empire. He is never in a hurry, and Barth despairs of him. When they part on 9 July, Barth writes that he esteems him more highly than anybody else he has met on the whole journey."
+    facts: [["In and near Timbuktu", "September 1853 to May 1854"]]
+  - t: 1854-12-01T10:00
+    title: Coffee in the forest
+    view: {center: [11.2, 12.9], size_km: [420, 280]}
+    body:
+      - "Near Bundi a young man with a very fair face rides out of the forest. It is Eduard Vogel, whom the government in London has sent after Barth. Neither has expected the other. Vogel has been told that Barth is dead, and has left a letter from him unopened, because the address was in Arabic."
+      - "They sit down on the ground and make coffee. Barth has not spoken with a European for more than two years. He asks for wine, and Vogel has none. After two hours each rides on."
+    facts: [["Last European he had met", "Overweg, September 1852"]]
+    doubt: "The day is counted from the last date in the diary before it, 29 November."
+  - t: 1855-07-03T18:00
+    title: The well of bones
+    view: {center: [13.6, 21.0], size_km: [1150, 780]}
+    body:
+      - "Barth goes home through the desert with traders who take slaves north. One night they march so long that the slaves can hardly be made to go on. They have been singing to keep up their courage. At the well of Agadem a woman hides in the bushes, is found, and is flogged."
+      - "The well of Meshru is known for the bones that lie around it, of slaves who died there. The wind blows them into the water. “It would form a good study for a painter,” Barth writes."
+      - "The mission was meant to work against this trade. After five years it still goes on."
+    doubt: "Barth does not say how many slaves went with the caravan, nor what became of them."
+  - t: 1855-09-06T10:00
+    title: London
+    view: {center: [6, 44.5], size_km: [2900, 2050]}
+    body:
+      - "From Tripoli Barth goes by steamer to Malta and Marseilles, and on 6 September he is in London. Dyrregu and Abbega come with him. The ministers Palmerston and Clarendon receive him."
+      - "His five volumes hold 3,500 pages of roads, words, prices and chronicles. They tell of African states with rulers, scholars and chronicles of their own. Historians still use them."
+    facts: [[Time away, "5 years and 5 months from Tripoli to London"]]
+
+notes:
+  - "The story follows Barth’s own book, Travels and Discoveries in North and Central Africa, in the English edition of 1857 and 1858. Nearly everything known of the journey comes from it. He wrote for readers who had paid for the journey, and he judges people by the ideas of his time. What his hosts, servants and the captives thought is seldom told."
+  - "He dated almost every day. Dates between two entries are estimates, such as those of Overweg’s and Vogel’s own ways, of the days on the Benue and the Shari, and of the voyage from Tripoli to London, of which only the end is dated."
+  - "The line on the map joins the towns and wells that he names. Between them he took more turns than it shows. Some places no longer exist, and lie here where his distances put them: Tintellust, Tagelel, Ngurutuwa, Kakala, Mele, and the wells."
+  - "Barth writes names by ear, with many accents. The story uses the forms of today for the towns and plain ones for people."
+sources:
+  - {title: "Heinrich Barth, Travels and Discoveries in North and Central Africa, volume 1, London 1857", url: "https://www.gutenberg.org/ebooks/76316"}
+  - {title: "Heinrich Barth, Travels and Discoveries, volume 2, 1857", url: "https://www.gutenberg.org/ebooks/76317"}
+  - {title: "Heinrich Barth, Travels and Discoveries, volume 3, 1857", url: "https://www.gutenberg.org/ebooks/76318"}
+  - {title: "Heinrich Barth, Travels and Discoveries, volume 4, 1858", url: "https://www.gutenberg.org/ebooks/76319"}
+  - {title: "Heinrich Barth, Travels and Discoveries, volume 5, 1858", url: "https://www.gutenberg.org/ebooks/76320"}
+  - {title: "Heinrich Barth (Wikipedia)", url: "https://en.wikipedia.org/wiki/Heinrich_Barth"}
+  - {title: "Umar Kura (Wikipedia)", url: "https://en.wikipedia.org/wiki/Umar_Kura"}
+  - {title: "Dorugu (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dorugu"}
+  - {title: "Eduard Vogel (Wikipedia)", url: "https://en.wikipedia.org/wiki/Eduard_Vogel"}
