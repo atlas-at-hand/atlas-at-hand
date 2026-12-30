@@ -118,7 +118,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "kushite", "meroitic",
          "pergamene",
          "ravennate", "vitale", "teodorico", "sacello", "cilindro", "liburna", "refrigerante",
-         "pearl", "jinmao", "aperture", "helix", "dougong"}
+         "pearl", "jinmao", "aperture", "helix", "dougong",
+         "prisms", "hangers", "gull", "knoll", "junk", "pans"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -533,6 +534,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.LineString([(x + px, y + py) for px, py in shape["path"]]).buffer(shape["width"] / 2, cap_style="flat")
     if kind == "bigo":
         return shapely.Point(x, y).buffer(shape["reach"] * 0.3)
+    if kind == "junk":
+        # Several ride at anchor on open water and take no land.
+        return place.rectangle(x, y, shape["length"] * 0.24, shape["length"], turn)
+    if kind == "knoll":
+        # It covers the ground, which keeps its own height, as an oval.
+        return shapely.affinity.rotate(shapely.affinity.scale(shapely.Point(x, y).buffer(0.5, 12), shape["width"], shape["depth"]), -turn)
     if kind == "pearl":
         # The hall around its foot; its three legs stand out farther.
         return shapely.Point(x, y).buffer(shape["diameter"] * 0.7)

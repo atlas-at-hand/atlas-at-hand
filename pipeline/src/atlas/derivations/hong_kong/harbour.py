@@ -25,6 +25,8 @@ SMALL, LOOSE = 150.0, 8_000.0
 PUDDLE = 30_000.0
 # How far the pieces reach into each other, so that no thread of land stays between two of them.
 OVER = 2.0
+# The coast keeps its corners to within so many metres, a tenth of a cell of the map's pictures.
+FINE = 1.3
 
 
 @dataclass
@@ -38,7 +40,7 @@ class Harbour(Shores):
         water = super().before(year)
         parts = shapely.get_parts(water)
         water = shapely.union_all(parts[(shapely.area(parts) > PUDDLE) | shapely.intersects(parts, self.today)])
-        later = [shape.buffer(4) for made, shape in self.lakes if made >= year]
+        later = [shape.buffer(4, quad_segs=2) for made, shape in self.lakes if made >= year]
         return water.difference(shapely.union_all(later)) if later else water
 
 
@@ -51,6 +53,7 @@ def parcels(features: Iterable[Feature]) -> list[Feature]:
 def harbour(today: BaseGeometry, features: Iterable[Feature], inland: list[shapely.Polygon], written: dict) -> Harbour:
     """The sea in every age. `written` is the part `sea` of the city's geography."""
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
+    today = shapely.make_valid(today.simplify(FINE))
     ages = sorted(written["ages"])
     islands = shapely.union_all([place.area(e["area"]) for e in written["islands"]])
 
@@ -68,7 +71,7 @@ def harbour(today: BaseGeometry, features: Iterable[Feature], inland: list[shape
     for f in parcels(features):
         if f.id in written["leave"]:
             continue
-        shape = shapely.make_valid(place.plane(f.shape).simplify(0.8)).intersection(window)
+        shape = shapely.make_valid(place.plane(f.shape).simplify(FINE)).intersection(window)
         if shape.difference(today).area < SMALL:
             continue
         year = written["made"].get(f.id) or ohm.years(f)[1]
@@ -87,9 +90,8 @@ def harbour(today: BaseGeometry, features: Iterable[Feature], inland: list[shape
         known = known.union(shape)
     fills = []
     for a in ages:
-        shape = shapely.union_all([s.buffer(OVER) for s in found[a]]).difference(shapely.union_all([today, islands]))
-        shapely.prepare(shape)
-        fills.append((a, shape))
+        shape = shapely.union_all([s.buffer(OVER, quad_segs=2) for s in found[a]]).difference(shapely.union_all([today, islands]))
+        fills.append((a, shape.simplify(0.3)))
     lakes = []
     for lake in written["lakes"]:
         at = shapely.Point(place.spot(lake["at"]))
