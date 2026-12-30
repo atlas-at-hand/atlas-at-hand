@@ -156,6 +156,21 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N29_00_E113", "N29_00_E114", "N30_00_E113", "N30_00_E114",  # Red Cliffs
          "N34_00_E126",  # Myeongnyang
          "N49_00_E001",  # Rouen
+         "N50_00_E003",  # Bouvines
+         "N50_00_E001",  # Crécy
+         "N53_00_E020",  # Grunwald
+         "N47_00_E004",  # Alesia
+         "N39_00_E022",  # Pharsalus
+         "N39_00_E020",  # Actium, north of the strait
+         "N43_00_E018",  # Sarajevo
+         "N29_00_E076", "N29_00_E077",  # Panipat
+         "N34_00_E137",  # Nagashino
+         "N23_00_E088",  # Plassey
+         "S06_00_E105", "S06_00_E106", "S07_00_E105", "S07_00_E106",  # Krakatoa
+         "N42_00_W071", "N42_00_W072",  # Boston
+         "N46_00_E000",  # Tours
+         "N38_00_E042", "N39_00_E042",  # Manzikert
+         "N38_00_W004",  # Las Navas de Tolosa
          "N30_00_E028", "N30_00_E029",  # El Alamein
          "N48_00_E044",  # Stalingrad
          "N50_00_E036", "N51_00_E036")  # Prokhorovka
