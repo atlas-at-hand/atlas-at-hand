@@ -1,0 +1,543 @@
+id: plague-of-athens-430bce
+name: The plague of Athens
+kind: event
+checked: true
+city: athens
+war: peloponnesian-war
+step: 2
+clock: false
+streets: true
+passages:   # over the open Agora and round the foot of the Acropolis, where the city has no streets
+  - [[23.72340, 37.97523], [23.72410, 37.97460], [23.72445, 37.97360], [23.72450, 37.97270], [23.72430, 37.97215]]
+  - [[23.72300, 37.97555], [23.72340, 37.97523]]
+  - [[23.71880, 37.97905], [23.71790, 37.97835], [23.71772, 37.97787], [23.71700, 37.97790], [23.71620, 37.97790]]   # among the graves outside the walls
+summary: >-
+  In the summer of 430 BCE Athens is at war with Sparta and packed with people who have fled from the countryside. Then a sickness that no doctor
+  knows comes ashore at the harbour. In four years it kills perhaps a quarter of the people. The historian Thucydides had it, lived, and wrote down
+  what he saw. What it was is still not known.
+start: -430-05-20T08:00
+end: -425-01-22T18:00
+view: {center: [23.7205, 37.9745], height: 1900, tilt: 50, heading: 10}
+sides:
+  - {id: country, name: People from the countryside, ink: orange}
+  - {id: sick, name: The sick and the dead, ink: purple}
+  - {id: carers, name: Those who nurse and bury, ink: teal}
+  - {id: city, name: Pericles and the city, ink: red}
+  - {id: witness, name: Thucydides, ink: blue}
+  - {id: others, name: Others, ink: slate}
+
+places:
+  - {name: Between the Long Walls, at: [23.70160, 37.96381], text: "Two walls of some seven kilometres join Athens with its harbour, so that food can always come in by sea. The country people built huts between them. The city does not show the huts."}
+  - {name: The Pelasgian ground, at: [23.72430, 37.97215], text: "A piece of land below the citadel where nobody was allowed to live. Its edges are not known, and the place shown is a guess."}
+  - {name: Piraeus, at: [23.64380, 37.94270], text: "The harbour town. In 430 it had no wells, only tanks that gathered the rain."}
+  - {name: The mass grave, at: [23.71620, 37.97790], text: "Found in 1994 at the corner of today’s Iera Odos and Piraeus Street, during work for the metro. The place shown may be off by a hundred metres."}
+  - {name: Pnyx, at: [23.71932, 37.97151], text: "The slope where the citizens met to vote."}
+
+units:
+  - id: camp
+    side: country
+    name: Families from the villages
+    type: crowd
+    strength: 400
+    track:
+      - {t: -430-05-20T08:00, at: [23.70160, 37.96381], facing: 35, frontage_m: 90, depth_m: 45, note: "They have lived here in huts since last year. Their sheep and cattle are on the island of Euboea."}
+      - {t: -430-10-20T18:00, at: [23.70160, 37.96381], facing: 35, frontage_m: 90, depth_m: 45, state: gone, note: "The army from the Peloponnese has long gone home. How many go back to their fields is not told."}
+  - id: camp-west
+    side: country
+    name: More huts by the road
+    named: false
+    type: crowd
+    strength: 250
+    track:
+      - {t: -430-05-20T08:00, at: [23.69820, 37.96250], facing: 35, frontage_m: 70, depth_m: 40}
+      - {t: -430-10-20T18:00, at: [23.69820, 37.96250], facing: 35, frontage_m: 70, depth_m: 40, state: gone}
+  - id: camp-east
+    side: country
+    name: Huts nearer the city
+    named: false
+    type: crowd
+    strength: 250
+    track:
+      - {t: -430-05-20T08:00, at: [23.70400, 37.96560], facing: 35, frontage_m: 70, depth_m: 40}
+      - {t: -430-10-20T18:00, at: [23.70400, 37.96560], facing: 35, frontage_m: 70, depth_m: 40, state: gone}
+  - id: forbidden
+    side: country
+    name: People on the forbidden ground
+    short: On forbidden ground
+    type: crowd
+    strength: 120
+    track:
+      - {t: -430-05-20T08:00, at: [23.72430, 37.97215], facing: 0, frontage_m: 40, depth_m: 24, note: "An oracle says that nobody should live here. They have nowhere else to go."}
+      - {t: -430-10-20T18:00, at: [23.72430, 37.97215], facing: 0, frontage_m: 40, depth_m: 24, state: gone}
+  - id: family-cart
+    side: country
+    name: A family with a cart
+    type: baggage
+    track:
+      - {t: -430-05-20T08:30, at: [23.71800, 37.98010], frontage_m: 4, depth_m: 14, note: "The Spartans and their allies are in Attica again. A family comes in from the fields with what it can carry."}
+      - {t: -430-05-20T08:48, at: [23.72300, 37.97555], frontage_m: 4, depth_m: 14}
+      - {t: -430-05-20T09:10, at: [23.72300, 37.97555], frontage_m: 4, depth_m: 14, note: "They ask for a room. There is none."}
+      - {t: -430-05-20T09:22, at: [23.72430, 37.97240], frontage_m: 4, depth_m: 14}
+      - {t: -430-05-20T18:00, at: [23.72430, 37.97240], frontage_m: 4, depth_m: 14, state: gone}
+
+  - id: trader
+    side: others
+    name: A trading ship
+    type: ship
+    track:
+      - {t: -430-05-28T07:00, at: [23.62520, 37.94050], note: "A ship comes in from the east. Nobody knows which one brought the sickness, or if it was a ship at all."}
+      - {t: -430-05-28T07:20, at: [23.63250, 37.94090]}
+      - {t: -430-05-28T07:40, at: [23.64190, 37.94340]}
+      - {t: -430-06-04T10:00, at: [23.64190, 37.94340], state: gone}
+  - id: harbour
+    side: sick
+    name: People of Piraeus
+    type: crowd
+    strength: 40
+    track:
+      - {t: -430-05-28T07:00, at: [23.64338, 37.94330], facing: 90, frontage_m: 22, depth_m: 9, note: "Dockers, sailors and stallholders wait for work on the quay. Many of them are not Athenians."}
+      - {t: -430-05-30T08:00, at: [23.64338, 37.94330], facing: 90, frontage_m: 22, depth_m: 9, note: "Some fall sick from one hour to the next. They say that the enemy has poisoned the water tanks."}
+      - {t: -430-06-04T18:00, at: [23.64338, 37.94330], facing: 90, frontage_m: 22, depth_m: 9, state: gone}
+  - id: road
+    side: others
+    name: People on the road to the city
+    type: crowd
+    strength: 20
+    track:
+      - {t: -430-06-02T07:00, at: [23.65950, 37.94860], frontage_m: 5, depth_m: 24, note: "Porters, traders and families walk up from the harbour, as on every day."}
+      - {t: -430-06-02T08:25, at: [23.71640, 37.97540], frontage_m: 5, depth_m: 24, note: "Behind them, along the road between the walls, people have begun to fall sick."}
+      - {t: -430-06-02T08:42, at: [23.72300, 37.97555], frontage_m: 12, depth_m: 12}
+      - {t: -430-06-02T18:00, at: [23.72300, 37.97555], frontage_m: 12, depth_m: 12, state: gone}
+
+  - id: doctors
+    side: carers
+    name: Doctors
+    type: crowd
+    strength: 3
+    track:
+      - {t: -430-06-12T08:00, at: [23.72290, 37.97575], frontage_m: 3, depth_m: 3, note: "They go from one sick house to the next. No treatment helps."}
+      - {t: -430-06-12T08:09, at: [23.72071, 37.97749], frontage_m: 3, depth_m: 3}
+      - {t: -430-06-12T09:00, at: [23.72071, 37.97749], frontage_m: 3, depth_m: 3, note: "What does good to one does harm to another."}
+      - {t: -430-06-12T09:10, at: [23.72290, 37.97575], frontage_m: 3, depth_m: 3}
+      - {t: -430-07-02T18:00, at: [23.72290, 37.97575], frontage_m: 3, depth_m: 3, state: gone, note: "Doctors visit the sick most often, and die in the greatest numbers."}
+  - id: nursing-house
+    side: carers
+    name: A household that nurses its own
+    short: Nursing at home
+    type: crowd
+    strength: 5
+    track:
+      - {t: -430-06-10T08:00, at: [23.72120, 37.97775], frontage_m: 5, depth_m: 5, indoors: true, note: "They sit with a sick child and with the neighbours’ sick. Who nurses, falls ill."}
+      - {t: -430-06-24T18:00, at: [23.72120, 37.97775], frontage_m: 5, depth_m: 5, state: gone, note: "The house stands empty."}
+  - id: recovered
+    side: carers
+    name: Those who have had it and live
+    short: The recovered
+    type: crowd
+    strength: 6
+    track:
+      - {t: -430-06-18T08:00, at: [23.72071, 37.97749], frontage_m: 4, depth_m: 4, note: "They go to the sick without fear. Nobody seems to catch it twice, or at least not to die of it."}
+      - {t: -430-06-18T12:00, at: [23.72071, 37.97749], frontage_m: 4, depth_m: 4}
+      - {t: -430-06-18T12:14, at: [23.72410, 37.97460], frontage_m: 4, depth_m: 4}
+      - {t: -430-07-05T18:00, at: [23.72410, 37.97460], frontage_m: 4, depth_m: 4, state: gone}
+  - id: thirsty
+    side: sick
+    name: The sick at a fountain
+    type: crowd
+    strength: 30
+    track:
+      - {t: -430-06-28T08:00, at: [23.72400, 37.97435], facing: 20, frontage_m: 16, depth_m: 9, note: "They burn inside and cannot bear even thin linen on the skin. Some throw themselves into the rain tanks."}
+      - {t: -430-07-12T18:00, at: [23.72400, 37.97435], facing: 20, frontage_m: 16, depth_m: 9, state: gone}
+  - id: shrine
+    side: sick
+    name: Families lodged at a temple
+    type: crowd
+    strength: 40
+    track:
+      - {t: -430-05-20T08:00, at: [23.72190, 37.97545], facing: 90, frontage_m: 18, depth_m: 12, note: "Families from the villages sleep in the grounds of temples and shrines, all but a few that stay locked."}
+      - {t: -430-07-01T09:00, at: [23.72190, 37.97545], facing: 90, frontage_m: 18, depth_m: 12, note: "The dead lie here beside the living. To die on holy ground is against all custom."}
+      - {t: -430-07-14T18:00, at: [23.72190, 37.97545], facing: 90, frontage_m: 18, depth_m: 12, state: gone}
+
+  - id: mourners
+    side: carers
+    name: A family at a pyre
+    type: crowd
+    strength: 8
+    track:
+      - {t: -430-07-08T06:30, at: [23.71772, 37.97805], facing: 180, frontage_m: 7, depth_m: 4, note: "They have stacked wood for one of their own."}
+      - {t: -430-07-08T12:00, at: [23.71772, 37.97805], facing: 180, frontage_m: 7, depth_m: 4, state: gone}
+  - id: bearers
+    side: carers
+    name: People with a body
+    type: crowd
+    strength: 4
+    track:
+      - {t: -430-07-08T06:40, at: [23.71990, 37.97810], frontage_m: 3, depth_m: 4, note: "They carry a dead relative and have no wood. So many of their friends have died that nobody is left to help."}
+      - {t: -430-07-08T06:49, at: [23.71772, 37.97787], frontage_m: 3, depth_m: 4, note: "They lay the body on the strangers’ pyre."}
+      - {t: -430-07-08T06:55, at: [23.71772, 37.97787], frontage_m: 3, depth_m: 4, note: "They walk off."}
+      - {t: -430-07-08T07:05, at: [23.71990, 37.97810], frontage_m: 3, depth_m: 4, state: gone}
+  - id: pyre
+    side: sick
+    name: A pyre
+    type: fire
+    track:
+      - {t: -430-07-08T06:45, at: [23.71772, 37.97794], frontage_m: 4, depth_m: 3, state: engaged}
+      - {t: -430-07-08T16:00, at: [23.71772, 37.97794], frontage_m: 4, depth_m: 3, state: destroyed}
+      - {t: -430-07-20T16:00, at: [23.71772, 37.97794], state: gone}
+  - id: pyre-two
+    side: sick
+    name: More pyres
+    named: false
+    type: fire
+    track:
+      - {t: -430-07-07T06:45, at: [23.71745, 37.97760], frontage_m: 4, depth_m: 3, state: engaged}
+      - {t: -430-07-09T16:00, at: [23.71745, 37.97760], frontage_m: 4, depth_m: 3, state: destroyed}
+      - {t: -430-07-20T16:00, at: [23.71745, 37.97760], state: gone}
+  - id: pyre-three
+    side: sick
+    name: More pyres to the north
+    named: false
+    type: fire
+    track:
+      - {t: -430-07-07T09:45, at: [23.71725, 37.97815], frontage_m: 4, depth_m: 3, state: engaged}
+      - {t: -430-07-09T18:00, at: [23.71725, 37.97815], frontage_m: 4, depth_m: 3, state: destroyed}
+      - {t: -430-07-20T16:00, at: [23.71725, 37.97815], state: gone}
+
+  - id: fleet
+    side: city
+    name: Pericles’ fleet
+    type: galley
+    commander: pericles
+    strength: 100
+    track:
+      - {t: -430-06-20T06:00, at: [23.64770, 37.93720], facing: 180, note: "A hundred warships of Athens lie ready, with 4,000 foot soldiers and 300 horsemen. One ship stands here for all."}
+      - {t: -430-06-20T09:00, at: [23.64770, 37.93720]}
+      - {t: -430-06-20T09:12, at: [23.64870, 37.93520]}
+      - {t: -430-06-20T09:30, at: [23.65100, 37.93200], note: "They leave to raid the coast of the Peloponnese. The sickness goes with them."}
+      - {t: -430-06-20T10:30, at: [23.64600, 37.92000], state: gone}
+  - id: hagnon-ships
+    side: city
+    name: Hagnon’s ships
+    type: galley
+    commander: hagnon
+    track:
+      - {t: -430-09-10T08:00, at: [23.64600, 37.92000], note: "The fleet comes back from the siege of Potidaea in the north. One ship stands here for all."}
+      - {t: -430-09-10T09:00, at: [23.65100, 37.93200]}
+      - {t: -430-09-10T09:30, at: [23.64830, 37.93600]}
+      - {t: -430-09-12T18:00, at: [23.64830, 37.93600], state: gone}
+
+  - id: foreigners
+    side: others
+    name: Foreigners who live in Athens
+    short: Resident foreigners
+    type: crowd
+    strength: 24
+    track:
+      - {t: -430-07-20T08:00, at: [23.72330, 37.97575], facing: 0, frontage_m: 14, depth_m: 8, note: "Craftsmen, traders and bankers from other cities, with their families. They pay a tax of their own, serve in the army and cannot vote."}
+      - {t: -430-07-20T19:00, at: [23.72330, 37.97575], facing: 0, frontage_m: 14, depth_m: 8, state: gone}
+  - id: enslaved
+    side: others
+    name: Enslaved women and men at the water
+    short: Enslaved people
+    type: crowd
+    strength: 16
+    track:
+      - {t: -430-07-20T08:00, at: [23.72400, 37.97435], facing: 20, frontage_m: 11, depth_m: 7, note: "They fetch water and nurse and carry for other people. No writer says how many of them die."}
+      - {t: -430-07-20T19:00, at: [23.72400, 37.97435], facing: 20, frontage_m: 11, depth_m: 7, state: gone}
+
+  - id: assembly
+    side: city
+    name: The assembly
+    type: crowd
+    strength: 5000
+    track:
+      - {t: -430-09-25T07:00, at: [23.71935, 37.97165], facing: 200, frontage_m: 70, depth_m: 34, note: "Citizens, all of them men, fill the slope. Many have buried someone this summer."}
+      - {t: -430-09-25T11:00, at: [23.71935, 37.97165], facing: 200, frontage_m: 70, depth_m: 34, state: gone, note: "They vote to go on with the war."}
+      - {t: -430-10-15T07:00, at: [23.71935, 37.97165], facing: 200, frontage_m: 70, depth_m: 34, note: "They have taken his command away. A court fines him."}
+      - {t: -430-10-15T11:00, at: [23.71935, 37.97165], facing: 200, frontage_m: 70, depth_m: 34, state: gone}
+      - {t: -429-06-20T07:00, at: [23.71935, 37.97165], facing: 200, frontage_m: 70, depth_m: 34, note: "They have made him general again. Now he asks them for something for himself."}
+      - {t: -429-06-20T11:00, at: [23.71935, 37.97165], facing: 200, frontage_m: 70, depth_m: 34, state: gone, note: "They say yes."}
+  - id: friends
+    side: city
+    name: Friends at the bedside
+    type: crowd
+    strength: 7
+    track:
+      - {t: -429-10-05T08:00, at: [23.72555, 37.97460], frontage_m: 5, depth_m: 4, indoors: true, note: "They sit round him, count his victories and think that he no longer hears."}
+      - {t: -429-10-06T12:00, at: [23.72555, 37.97460], frontage_m: 5, depth_m: 4, state: gone}
+
+  - id: gravediggers
+    side: carers
+    name: Those who bring the dead to the pit
+    short: Bearers at the pit
+    type: crowd
+    strength: 10
+    track:
+      - {t: -427-12-10T07:00, at: [23.71990, 37.97760], frontage_m: 4, depth_m: 10, note: "The sickness is back. They bring one body after another out through the gate."}
+      - {t: -427-12-10T07:11, at: [23.71640, 37.97790], frontage_m: 4, depth_m: 6, note: "The first dead are laid down with some care. Those who come after them are heaped in as they fall."}
+      - {t: -427-12-11T17:00, at: [23.71640, 37.97790], frontage_m: 4, depth_m: 6, state: gone, note: "The pit is full after a day or two."}
+
+  - id: delos-ship
+    side: city
+    name: The ship to Delos
+    type: galley
+    track:
+      - {t: -425-01-20T07:30, at: [23.64190, 37.94340], note: "Athenians set out to cleanse Apollo’s island."}
+      - {t: -425-01-20T08:30, at: [23.64190, 37.94340]}
+      - {t: -425-01-20T08:55, at: [23.63250, 37.94090]}
+      - {t: -425-01-20T09:15, at: [23.62520, 37.94050]}
+      - {t: -425-01-20T10:00, at: [23.61200, 37.93300], state: gone}
+
+people:
+  - id: thucydides
+    name: Thucydides
+    role: A rich Athenian, who is writing down this war
+    side: witness
+    later: "He became a general in 424 BCE, failed to save a city in the north and was banished for twenty years. His unfinished history is still read."
+    track:
+      - {t: -430-06-08T08:00, at: [23.72071, 37.97787], indoors: true, note: "He is ill. He has set himself to write down exactly what this sickness does."}
+      - {t: -430-06-26T08:00, at: [23.72071, 37.97787], indoors: true, note: "He is one of those who get well."}
+      - {t: -430-07-01T08:28, at: [23.72071, 37.97787], indoors: true}
+      - {t: -430-07-01T08:30, at: [23.72071, 37.97749]}
+      - {t: -430-07-01T08:45, at: [23.72415, 37.97455], note: "He watches the others who have it."}
+      - {t: -430-07-01T18:00, at: [23.72415, 37.97455]}
+    events:
+      - {t: -430-07-01T18:05, kind: leaves}
+  - id: pericles
+    name: Pericles
+    role: General, the leading man of Athens
+    side: city
+    track:
+      - {t: -430-05-20T08:00, at: [23.72555, 37.97455], indoors: true, note: "He has told the Athenians to give up their land, stay behind the walls and trust in the fleet."}
+      - {t: -430-06-19T18:00, at: [23.72555, 37.97455], indoors: true}
+      - {t: -430-06-20T06:30, with: fleet}
+      - {t: -430-06-20T10:30, with: fleet}
+      - {t: -430-09-25T07:20, at: [23.71922, 37.97140], note: "He steps up on the speakers’ platform."}
+      - {t: -430-09-25T11:00, at: [23.71922, 37.97140]}
+      - {t: -430-10-15T07:20, at: [23.71922, 37.97140]}
+      - {t: -430-10-15T11:00, at: [23.71922, 37.97140]}
+      - {t: -430-10-20T08:00, at: [23.72555, 37.97455], indoors: true, note: "He stays at home. Many of his friends are dead, and so is his sister."}
+      - {t: -429-06-20T07:05, at: [23.72555, 37.97455], indoors: true}
+      - {t: -429-06-20T07:20, at: [23.71922, 37.97140]}
+      - {t: -429-06-20T11:00, at: [23.71922, 37.97140]}
+      - {t: -429-06-21T08:00, at: [23.72555, 37.97455], indoors: true}
+      - {t: -429-09-15T08:00, at: [23.72555, 37.97455], indoors: true, note: "He is ill. It wears him down slowly."}
+    events:
+      - {t: -430-06-19T18:01, kind: leaves}
+      - {t: -430-06-20T10:31, kind: leaves}
+      - {t: -430-09-25T08:00, kind: action, text: "He tells the angry citizens that he expected their anger."}
+      - {t: -430-09-25T11:01, kind: leaves}
+      - {t: -430-10-15T11:01, kind: leaves}
+      - {t: -429-06-20T11:05, kind: leaves}
+      - {t: -429-10-06T10:00, kind: killed, text: "He dies at home."}
+  - id: aspasia
+    name: Aspasia
+    role: A woman from Miletus who shares Pericles’ house
+    side: others
+    later: "Later writers say that she then lived with a dealer in sheep called Lysicles. Nothing in her own words survives."
+    track:
+      - {t: -430-10-20T08:00, at: [23.72560, 37.97462], indoors: true, note: "As a foreigner she cannot be his wife by law. Comic poets call her names, and Plutarch says that Socrates came to hear her talk."}
+      - {t: -429-10-06T12:00, at: [23.72560, 37.97462], indoors: true}
+    events:
+      - {t: -429-10-06T12:01, kind: leaves}
+  - id: young-pericles
+    name: Pericles the younger
+    role: The son of Pericles and Aspasia
+    side: others
+    later: "He was one of the generals who won the sea battle of Arginusae in 406 BCE. The Athenians put them to death because shipwrecked sailors had not been saved."
+    track:
+      - {t: -430-10-20T08:00, at: [23.72562, 37.97450], indoors: true, note: "His mother is a foreigner, so under his father’s own law he is no citizen."}
+      - {t: -429-06-20T12:00, at: [23.72562, 37.97450], indoors: true, note: "He is a citizen now, and bears his father’s name."}
+      - {t: -429-10-06T12:00, at: [23.72562, 37.97450], indoors: true}
+    events:
+      - {t: -429-10-06T12:01, kind: leaves}
+  - id: paralus
+    name: Paralus
+    role: The last of the two sons that Pericles had with his wife
+    side: sick
+    track:
+      - {t: -430-10-20T08:00, at: [23.72548, 37.97448], indoors: true, note: "His brother Xanthippus, who had quarrelled with their father, is dead of the plague."}
+      - {t: -429-02-10T08:00, at: [23.72548, 37.97448], indoors: true, note: "He is ill."}
+    events:
+      - {t: -429-02-18T09:00, kind: killed, text: "He dies. His father lays a wreath on his head and weeps aloud."}
+  - id: hagnon
+    name: Hagnon
+    role: General at the siege of Potidaea
+    side: city
+    track:
+      - {t: -430-09-10T08:00, with: hagnon-ships, note: "He has lost 1,050 of his 4,000 soldiers to the plague in about forty days."}
+      - {t: -430-09-12T18:00, with: hagnon-ships}
+    events:
+      - {t: -430-09-12T18:01, kind: leaves}
+  - id: girl
+    name: A girl of about eleven
+    role: Her name is not known
+    side: sick
+    later: "Her skull was found in the mass grave. Scientists have rebuilt her face and called her Myrtis. Three teeth from the grave, one of them hers, were tested for the germs that killed."
+    track:
+      - {t: -427-12-01T08:00, at: [23.71990, 37.97800], indoors: true, note: "She has fallen ill. Where she lived is a guess."}
+      - {t: -427-12-10T06:59, at: [23.71990, 37.97800], indoors: true}
+      - {t: -427-12-10T07:00, with: gravediggers, note: "She is dead, and is carried out with the others."}
+      - {t: -427-12-10T07:14, with: gravediggers}
+    events:
+      - {t: -427-12-10T07:15, kind: killed, text: "She is laid in the pit with many others."}
+
+moments:
+  - t: -430-05-20T09:00
+    title: A city too full
+    view: {center: [23.72360, 37.97330], height: 560, tilt: 56, heading: 15}
+    body:
+      - "Athens has been at war with Sparta for a year. Sparta has the better army and Athens the better fleet. So Pericles, the leading man of the city, has told the people of the countryside to leave their farms to the enemy and come behind the walls."
+      - "They have come with their furniture, and some with the doors and beams of their houses. Few have a house here, or friends to take them in. They camp in temple grounds, in the towers of the walls and even on a piece of ground below the citadel that is under a curse. Now it is summer, and the enemy is back in the fields outside."
+    facts: [["People in Attica before the war", "250,000 to 300,000, a modern estimate"], ["Told by", "Thucydides, who was there"]]
+    doubt: "Thucydides tells the seasons and no days. Every day in this story is an estimate that fits them. How many people came in is not known."
+  - t: -430-05-28T07:36
+    title: It comes by the harbour
+    view: {center: [23.64090, 37.94250], height: 900, tilt: 48, heading: 45}
+    body:
+      - "A few days after the enemy has come, people in the harbour town of Piraeus fall sick. They say that the enemy has poisoned the water tanks."
+      - "Others say that the sickness began in Ethiopia, beyond Egypt, and has passed through Egypt, Libya and much of the Persian Empire. It has been on the island of Lemnos too. Piraeus lives by its ships, and grain comes here from half the known world."
+    facts: [["First seen", "in Piraeus, at the beginning of summer 430 BCE"], ["Told by", "Thucydides"]]
+    doubt: "Thucydides reports where people thought that it came from, and will not say himself what caused it. No source names a ship."
+  - t: -430-06-02T08:02
+    title: Seven kilometres of huts
+    view: {center: [23.70250, 37.96440], height: 900, tilt: 52, heading: 50}
+    body:
+      - "From Piraeus a road runs up to the city between two long walls. The land beside it is packed with families from the villages. It is the hot time of year, and they live in huts that hardly let in any air."
+      - "The sickness goes up the road with the people. In the city far more die than in the harbour. And it is among the newcomers in the huts that it is worst."
+    facts: [["The Long Walls", "about 4.5 miles, says Thucydides, or some 7 km"], ["Told by", "Thucydides"]]
+    doubt: "The atlas shows some of the families and none of the huts. Nobody described a hut or has dug one up."
+  - t: -430-06-10T09:00
+    title: “I had the disease myself”
+    view: {center: [23.72090, 37.97760], height: 300, tilt: 56, heading: -30}
+    body:
+      - "One of the sick is a rich man of about thirty, Thucydides. He is writing a history of the war. He lives, and decides to describe the sickness so well that people will know it if it ever comes back."
+      - "It begins suddenly, with heat in the head and red eyes. The throat bleeds. Then come sneezing, a hard cough and vomiting. The skin is reddish, with small blisters and sores. Most die on the seventh or eighth day. Some who live lose their fingers, toes or eyes. Others wake up and do not know their own family, or themselves."
+    facts: [["Until death", "7 or 8 days for most"], ["Told by", "Thucydides, in Richard Crawley’s translation"]]
+    doubt: "He says that he had it, and not when or where. His house and his days in bed are guesses here."
+  - t: -430-06-18T09:00
+    title: Those who come to help
+    view: {center: [23.72130, 37.97730], height: 320, tilt: 54, heading: 25}
+    body:
+      - "The doctors know no cure, and they die faster than anybody, because they are with the sick most. The same happens to the kind. Those who are ashamed to leave a friend alone go into the house and catch it. Those who stay away let their friends die alone."
+      - "So the best nurses are people who have had it and got well. They know what it is like, and they need not be afraid. Thucydides saw that nobody took it twice, or at least nobody died of it. Today we call this immunity."
+    facts: [["Told by", "Thucydides"]]
+    doubt: "He does not say who did the daily nursing. In most houses that must have been women and slaves, but he does not mention them."
+  - t: -430-06-20T08:40
+    title: The fleet takes it along
+    view: {center: [23.64920, 37.93450], height: 1300, tilt: 48, heading: 200}
+    body:
+      - "Pericles will not fight the army in the fields. He mans a hundred ships with four thousand soldiers and goes to raid the enemy’s coast. Men die on board as they die in the city."
+      - "The enemy hears from runaways what is happening behind the walls, and can see the burials. Some say that this is why the army goes home. But it has stayed forty days and wasted the whole country, longer than in any other year."
+    facts: [["Ships", "100 from Athens and 50 from Chios and Lesbos"], ["Soldiers", "4,000 on foot and 300 on horseback"], ["Told by", "Thucydides"]]
+    doubt: "Plutarch tells that the sun went dark as the ships were about to leave, and that Pericles held his cloak before a frightened helmsman’s eyes to show him what an eclipse was. No eclipse fits that summer. There was one the year before."
+  - t: -430-07-01T09:00
+    title: The gods do not help
+    view: {center: [23.72310, 37.97470], height: 330, tilt: 55, heading: -20}
+    body:
+      - "People have prayed in the temples and asked the oracles. It has made no difference, and they have stopped. Around the fountains lie people half dead with thirst. In the holy places, where the families from the villages sleep, the dead lie among the living."
+      - "Old men remember a verse that a Dorian war would come, “and with it death”. The Spartans are Dorians. Others are sure that the word was dearth, not death. In Greek too the two words sound much alike. Thucydides notes drily that people remember what fits their pain."
+    facts: [["The two Greek words", "loimos, plague, and limos, famine"], ["Told by", "Thucydides"]]
+    doubt: "Which fountains and shrines he means is not told. The places shown are examples."
+  - t: -430-07-08T06:47
+    title: Somebody else’s pyre
+    view: {center: [23.71800, 37.97800], height: 280, tilt: 56, heading: 60}
+    body:
+      - "In Athens the dead are washed, mourned and then buried or burned outside the gates. Now there are too many. Some families have lost so many people that they have neither wood nor hands left."
+      - "They come upon a pyre that others have built, lay their own dead on it and light it. Or they throw the body on one that already burns, and go."
+      - "Thucydides sees more than burials fall apart. Rich people die in a day, and those who had nothing own everything. Why save, or fear a court, if nobody expects to live until the trial?"
+    facts: [["Told by", "Thucydides"]]
+    doubt: "Historians ask if law and custom really broke down as he says. He was a moralist too, and no other witness tells of it."
+  - t: -430-07-20T09:00
+    title: The ones nobody counted
+    view: {center: [23.72350, 37.97500], height: 360, tilt: 54, heading: 5}
+    body:
+      - "Thucydides will give the number of dead soldiers with armour, and of dead horsemen. For everyone else he writes of a multitude whose number was never found out. That is most of the city: women, children, poor citizens, foreigners and slaves."
+      - "The foreigners who live here, called metics, had sent three thousand armed men on campaign the year before. The slaves worked in houses, workshops and silver mines. None of them has left a word about the plague."
+      - "A few months before it came, Pericles spoke at the funeral of the first war dead. The best a widow could hope for, he said, was to be least talked of among the men, “whether for good or for bad”. The writers of his time held to that."
+    facts: [["Counted", "4,400 foot soldiers with armour and 300 horsemen, in all the years"], ["Not counted", "everybody else"], ["Told by", "Thucydides"]]
+    doubt: "The share who died is worked out from the soldiers. It comes to a quarter or a third of them, and nobody knows if the poor died more often. Some scholars think that Thucydides made too much of it all."
+  - t: -430-09-10T09:10
+    title: One soldier in four
+    view: {center: [23.64900, 37.93500], height: 1200, tilt: 48, heading: 20}
+    body:
+      - "The same ships had gone on to the north, to help take the rebel city of Potidaea. Now they are back. In about forty days the general Hagnon has lost 1,050 of his 4,000 men, nearly all to the plague."
+      - "The soldiers who were already camped there had been well. They caught it from the men sent to help them."
+    facts: [["Dead", "1,050 of 4,000"], ["Told by", "Thucydides"]]
+    doubt: "This is the only place where a source gives both the dead and how many there were. The month is an estimate."
+  - t: -430-09-25T08:00
+    title: “I was not unprepared”
+    view: {center: [23.71935, 37.97165], height: 300, tilt: 56, heading: -160}
+    body:
+      - "The Athenians have asked Sparta for peace and have been turned down. Now they blame Pericles. It was he who wanted the war, and he who crowded everybody into the city."
+      - "He calls the assembly together. “I was not unprepared for the indignation of which I have been the object”, he begins. Did they not vote for the war themselves? A city that stands can help those who suffer, he says, but nobody can help them once the city falls. He also tells them that their empire is by now like a tyranny, and that it is dangerous to let it go."
+      - "They go on with the war. They do not forgive him."
+    facts: [["Told by", "Thucydides"]]
+    doubt: "Thucydides says that he wrote speeches as he thought the speakers would have put it. These may not be Pericles’ own words."
+  - t: -430-10-15T08:00
+    title: Fined
+    view: {center: [23.72000, 37.97200], height: 520, tilt: 52, heading: -120}
+    body:
+      - "The citizens take his command away and fine him heavily. “In fact, the public feeling against him did not subside until he had been fined”, writes Thucydides."
+      - "Plutarch, five hundred years later, knows why they were so angry. People said that Pericles had penned the country folk up in the heat like cattle, to infect each other, and then did nothing for them."
+    facts: [["The fine", "15 to 50 talents, says Plutarch. One talent paid the crew of a warship for a month"], ["Told by", "Thucydides and Plutarch"]]
+    doubt: "Plutarch found three different names for the man who accused him. He was probably tried in a court. The atlas shows the assembly, because the place of that court is not known."
+  - t: -429-02-18T09:00
+    title: The wreath
+    view: {center: [23.72530, 37.97440], height: 260, tilt: 55, heading: 30}
+    body:
+      - "The plague is in Pericles’ own house. His elder son Xanthippus has died without making peace with him. His sister and most of his friends are dead too. He has not been seen to weep, says Plutarch, or even to go to a burial."
+      - "Then his younger son Paralus dies. As Pericles lays the wreath on the young man’s head he breaks down and cries aloud, as he had never done in his life."
+    facts: [["Told by", "Plutarch, about 500 years later, from older books that are lost"]]
+    doubt: "Plutarch gives no dates for these deaths. Where Pericles lived is not known, and the house is a guess."
+  - t: -429-06-20T08:00
+    title: His own law
+    view: {center: [23.71935, 37.97165], height: 320, tilt: 55, heading: 170}
+    body:
+      - "The Athenians have tried other generals, and miss him. They give him back his command. He comes out of his house and asks for one thing."
+      - "Twenty-two years ago he had a law passed that only the child of two Athenians is a citizen. People lost their rights by it. Now his two sons by his Athenian wife are dead. The son who is left has a foreign mother, Aspasia of Miletus. He asks them to make an exception. They think that he has been punished enough, and agree."
+    facts: [["The law on citizens", "451 BCE"], ["Told by", "Plutarch"]]
+    doubt: "Plutarch writes that nearly 5,000 people were sold as slaves under this law. Many historians doubt that."
+  - t: -429-10-05T09:00
+    title: The death of Pericles
+    view: {center: [23.72530, 37.97440], height: 280, tilt: 54, heading: -25}
+    body:
+      - "In the autumn Pericles falls ill, two and a half years after the war began. It does not strike him like the others. It wears him away slowly. He shows a friend the charm that the women have hung round his neck. He must be very ill, he means, to put up with such nonsense."
+      - "His friends sit by the bed and count his victories. They think that he cannot hear them. But he speaks up. They have forgotten the best thing, he says: “No Athenian, through my means, ever wore mourning.”"
+    facts: [["Told by", "Plutarch, in the translation called Dryden’s. Thucydides gives only the time"]]
+    doubt: "Thucydides does not say what he died of. Plutarch thought that it was the plague in a slow form. It may have been something else. The last words, from a man who had urged the war, puzzled readers even then, and they may be made up."
+  - t: -427-12-10T07:05
+    title: It comes back
+    view: {center: [23.71790, 37.97790], height: 300, tilt: 55, heading: 80}
+    body:
+      - "It had never quite gone. In the winter of 427 it breaks out again and lasts for another year. “Nothing distressed the Athenians and reduced their power more than this”, writes Thucydides."
+      - "In one of these years, just outside the western gates, people dig a pit and fill it within a day or two. The first dead lie in some order. The last are thrown in on top, with no earth between them. Small children are laid in big jars. The few pots beside them are the cheapest kind."
+      - "Workers for the Athens metro came upon the pit in 1994. The archaeologist Effie Baziotopoulou-Valavani found 89 people in it, and thought that there had once been more than 150. A girl of about eleven was among them. The city has built over the spot since."
+    facts: [["The pit", "6.5 m long and 1.6 m deep"], ["Its date", "about 430 to 426 BCE, from the pots"], ["Told by", "Thucydides, and reports of the dig"]]
+    doubt: "The pit may be from the first outbreak as well as from the second. That these people died of the plague is very likely, but not proved. Reports differ on the number of children, eight or ten."
+  - t: -425-01-20T08:35
+    title: What was it?
+    view: {center: [23.63900, 37.94250], height: 1500, tilt: 46, heading: 250}
+    body:
+      - "The plague has ended. In the next winter the Athenians send people to Apollo’s island, Delos. They open its graves, carry the bones away and forbid anyone to be born or to die there. Thucydides says only that an oracle asked for it. It may have been done because of the plague. Nearly six centuries afterwards the traveller Pausanias saw a statue of Apollo in Athens that was called Averter of Evil, because the god had ended this sickness."
+      - "What it was is an open question. Typhus fits the crowding, the week until death and the lost fingers. Smallpox and measles have been proposed, and fevers like Ebola, which kill those who nurse. In 2006 a team in Athens found the germ of typhoid in three teeth from the pit. Others looked at the same figures and answered that this was not typhoid, though it may have been a relative of its germ."
+      - "The war goes on for another twenty-one years."
+    facts: [["The outbreaks", "two years, then at least one more"], ["Dead", "perhaps 75,000 to 100,000, about a quarter, a modern estimate"]]
+    doubt: "Thucydides described the sickness so that it could be known again. About thirty diseases have been proposed. It may be one that no longer exists."
+
+notes:
+  - "Nearly everything comes from one man. Thucydides lived through the plague and had it. Plutarch wrote five hundred years later, from books that are lost."
+  - "Thucydides gives seasons and lengths of time. The days, hours and walks shown are estimates that fit them."
+  - "The groups of people stand for many. Nobody told who stood at which fountain, or which families shared a pyre."
+  - "The atlas shows no huts between the walls, no fountain house and no shrine for the villagers, because their places or looks are not known. The houses of Pericles and Thucydides are guesses."
+  - "Metics, slaves and women appear in no account of the plague. What is said of them comes from what the same writers tell of other days."
+sources:
+  - {title: "Thucydides, History of the Peloponnesian War, translated by Richard Crawley, books 2 and 3", url: "https://www.gutenberg.org/ebooks/7142"}
+  - {title: "Plutarch, Life of Pericles, in the translation called Dryden’s, revised by A. H. Clough", url: "https://www.gutenberg.org/ebooks/674"}
+  - {title: "Pausanias, Description of Greece, book 1, translated by W. H. S. Jones", url: "https://www.theoi.com/Text/Pausanias1A.html"}
+  - {title: "Archaeology magazine, Plague Victims Found: Mass Burial in Athens, 1998", url: "https://archive.archaeology.org/online/news/kerameikos.html"}
+  - {title: "Backdirt 2020, Cotsen Institute of Archaeology at UCLA, on the mass grave and where it lay", url: "https://ioa.ucla.edu/sites/default/files/media/assets/Backdirt2020.pdf"}
+  - {title: "Papagrigorakis and others, Typhoid Fever Epidemic in Ancient Athens, in Paleomicrobiology, 2008", url: "https://www.academia.dk/BiologiskAntropologi/PDF/Paleomicrobiology/10.pdf"}
+  - {title: "Shapiro, Rambaut and Gilbert, No proof that typhoid caused the Plague of Athens, 2006", url: "https://pubmed.ncbi.nlm.nih.gov/16730469/"}
+  - {title: "Plague of Athens, Wikipedia", url: "https://en.wikipedia.org/wiki/Plague_of_Athens"}
+  - {title: "Myrtis, Wikipedia", url: "https://en.wikipedia.org/wiki/Myrtis"}
