@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import ModuleType
 
@@ -98,11 +99,16 @@ def averaged(data_dir: Path, importer: ModuleType, side: int, step: int = 5) -> 
     west, top = min(east) * 1000, max(north) * 1000 + side
     size = side // step
     grid = np.full(((top - min(north) * 1000) // step, (max(east) * 1000 + side - west) // step), np.nan, np.float32)
-    for e, n in importer.TILES:
-        with rasterio.open(raw_path(data_dir, lock.get(importer.name(e, n)).sha256)) as tile:
-            data = tile.read(1, out_shape=(size, size), resampling=Resampling.average, masked=True).filled(np.nan)
-        row, column = (top - n * 1000 - side) // step, (e * 1000 - west) // step
-        grid[row:row + size, column:column + size] = data
+
+    def read(corner: tuple[int, int]) -> np.ndarray:
+        with rasterio.open(raw_path(data_dir, lock.get(importer.name(*corner)).sha256)) as tile:
+            return tile.read(1, out_shape=(size, size), resampling=Resampling.average, masked=True).filled(np.nan)
+
+    # Reading the metres takes nearly all of the time, and threads share it well.
+    with ThreadPoolExecutor(4) as pool:
+        for (e, n), data in zip(importer.TILES, pool.map(read, importer.TILES), strict=True):
+            row, column = (top - n * 1000 - side) // step, (e * 1000 - west) // step
+            grid[row:row + size, column:column + size] = data
     return ground.Raster(grid.astype(float), Affine(step, 0, west, 0, -step, top), importer.CRS, step)
 
 

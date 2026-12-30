@@ -1,6 +1,6 @@
 # Trier
 
-The city of Trier, Augusta Treverorum in Roman times: `uv run atlas derive trier` (SECONDS), after fetching `openstreetmap-rheinland-pfalz-luxembourg-2026`, `dgm1-rheinland-pfalz-2025`, `lod2-rheinland-pfalz-2026`, `copernicus-dem-glo-30` and `ghs-built-s-r2023a`. OpenStreetMap gives today's houses, streets, parks and the Mosel. The state's 3D model gives the heights and roofs of the houses, and its terrain model of 1 metre the ground. Copernicus fills in the ground in Luxembourg, and GHSL gives the years of ground built up since 1975.
+The city of Trier, Augusta Treverorum in Roman times: `uv run atlas derive trier` (6 minutes on a machine busy with other builds), after fetching `openstreetmap-rheinland-pfalz-luxembourg-2026`, `dgm1-rheinland-pfalz-2025`, `lod2-rheinland-pfalz-2026`, `copernicus-dem-glo-30` and `ghs-built-s-r2023a`. OpenStreetMap gives today's houses, streets, parks and the Mosel. The state's 3D model gives the heights and roofs of the houses, and its terrain model of 1 metre the ground. Copernicus fills in the ground in Luxembourg, and GHSL gives the years of ground built up since 1975.
 
 | File | What it holds |
 |---|---|
