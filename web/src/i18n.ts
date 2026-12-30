@@ -469,6 +469,7 @@ const en = {
   'cityEnterText.guangzhou': 'See Guangzhou grow from Panyu of the kings of Nanyue to the port of the Tang, the walls of the Ming, the Thirteen Factories and today, while its river shrinks, up close.',
   'cityEnterText.amarna': 'See Akhetaten rise in an empty bay of the desert cliffs around 1346 BCE as the city of Akhenaten and Nefertiti, stand for some fifteen years, and be left, taken apart and dug out again, up close.',
   'cityEnterText.trier': 'See Trier grow from a Roman bridge into the emperors\' capital of the west, shrink to a few hamlets among ruins, and rise again as a town of archbishops, vineyards and abbeys, up close.',
+  'cityEnterText.calakmul': 'See Calakmul grow around one of the largest pyramids of the Maya, become the seat of the snake kings who beat Tikal and were beaten by it, and go back to the forest, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

@@ -1773,6 +1773,19 @@ Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 st
 - **Speed** on the build machine, in a large sharp window, while the map turns over the city: 60 frames a second in 310, 1900 and today (4 ms and up to 4.7 million triangles). It has not been measured on a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes 220 to 340 seconds while other cities are built beside it.
 
+## The city of Calakmul (2026-12-30)
+
+The seat of the Kaanul, the snake kings, in the forest of Campeche, from the first houses on a dome of rock over a swamp to the Maya Train in 32 stages: the temples under Structure II, the pyramid like those of El Mirador, the kings before the snake, the court that moved here from Dzibanche in the 630s, the painted people of the market, Lady K'abel and Lady Six Sky, the defeat of 695, the last stelae with signs that say nothing, the families who cooked on the pyramid, the pilgrims, the chicle gatherers and Cyrus Lundell, the thieves of the 1960s and the biosphere reserve.
+
+- **What is known:** 53 landmarks with a name and 34 without one. The numbered structures have the places of OpenStreetMap and published sizes. Structure II has four shapes of its own for its ages.
+- **What is debated:** whether Chiik Nahb was a market, who beat Tikal in 562, how many people lived here, and why they left. The texts say so.
+- **What is estimated:** every house of the people, the courts of the acropolises, the rows of the market, three of the five reservoirs, the lines and years of the causeways, the ends of the long wall, and most first years of buildings.
+- **The ground:** Copernicus's tree tops less 14 m on dry land and 5 m in the swamps. The Great Plaza comes out 1 m below the height of a survey.
+- **Shared code:** `relief.bare` and `trees.forest` of Tikal take the height of the forest and how far out every tree stands for itself, with Tikal's as the defaults. `vaulted` can stand on a wider `terrace`.
+- **Known flaws:** the ground does not change with time, so the plazas are level before anybody built them. Most small buildings are missing or laid out by chance, because the surveys are not open.
+- **Speed** on the build machine while the map turns over the city: 60 frames a second in 700 with 8.3 million triangles in a window of 1,600 by 1,000 at double sharpness, as at Tikal, and 60 in 700 and 2024 in a window the size of a phone. It fell to 21 once while many builds ran beside it. It has not been measured on a real phone.
+- **Size:** 6 MB on disk for all dates. Deriving takes about two minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

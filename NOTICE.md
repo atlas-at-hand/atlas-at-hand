@@ -1703,3 +1703,10 @@ traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struc
 (1905). The course of the walls and the harbour that are gone follows Struck and
 the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
 and outlines are the atlas's own, under CC BY-SA 4.0.
+
+The ruins' places, paths, streams, road and two reservoirs of Calakmul (`calakmul/`
+in a release) are derived from OpenStreetMap, and are offered under the Open
+Database License as well. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed. No plan of the city
+was traced, because none is under an open licence. The texts, landmarks and
+outlines in `content/calakmul/` are the atlas's own, under CC BY-SA 4.0.
