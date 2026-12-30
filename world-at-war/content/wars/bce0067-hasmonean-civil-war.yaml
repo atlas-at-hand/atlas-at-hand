@@ -2,7 +2,7 @@ id: hasmonean-civil-war
 name: Hasmonean civil war
 start: "-67"
 end: "-63"
-tier: C
+tier: B
 summary: The war between the sons of the Hasmonean queen Salome Alexandra that ended with Judea under Roman control. After her death in 67 BCE her younger son Aristobulus II defeated his brother Hyrcanus II near Jericho and took the throne and the high priesthood. Antipater, an Idumaean adviser of Hyrcanus, won the support of the Nabatean king Aretas III, whose army besieged Aristobulus in Jerusalem in 65 BCE until Pompey’s legate Marcus Aemilius Scaurus ordered it to withdraw. In 63 BCE Pompey took Hyrcanus’s side. Aristobulus surrendered, but his followers held the Temple Mount for three months until the Romans stormed it, killing thousands, and Pompey entered the Holy of Holies. Judea became a Roman client, ruled by Hyrcanus as high priest without the title of king, and lost the coastal cities and the Greek cities east of the Jordan.
 countries: [il, ps, jo]
 sides:
@@ -28,3 +28,95 @@ sources:
   - title: Hasmonean dynasty (Wikipedia)
     url: https://en.wikipedia.org/wiki/Hasmonean_dynasty
   - title: Peter Schäfer, The History of the Jews in the Greco-Roman World (Routledge, 2003)
+  - title: "Josephus, The Antiquities of the Jews, book XIV, tr. William Whiston (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/2848
+  - title: "Cassius Dio, Roman History, books 36–44 (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/11607
+steps:
+  - title: Two brothers and a king from Petra
+    date: 67–65 BCE
+    when: "-67"
+    borders: "-65"
+    countries: [il, ps, jo]
+    body:
+      - "Hyrcanus, the elder son of Queen Salome Alexandra, was high priest already and became king when she died. His brother Aristobulus attacked him near Jericho, many of Hyrcanus’s soldiers changed sides, and Hyrcanus gave up the throne to live as a private man. Antipater, a rich and well-connected Idumaean, told him day after day that his life was in danger. One night the two fled to Petra. Hyrcanus promised King Aretas III twelve cities that his father had taken from the Nabataeans."
+      - "Aretas came with 50,000 men, by Josephus’s count, beat Aristobulus and shut him up in the Temple in Jerusalem. The people of the city stood with Hyrcanus and most of the priests with Aristobulus. An old man named Onias, known for having once prayed for rain and got it, was told to curse the besieged. He prayed instead that God would listen to neither side, and men in the crowd stoned him to death."
+      - "Both brothers offered money to Pompey’s officer Scaurus, who had come to Damascus. He took the side of Aristobulus and ordered Aretas to leave. As the Nabataeans marched home Aristobulus fell on them at Papyron and killed 6,000."
+    facts:
+      - [Aretas’s army, "50,000 men (Josephus)"]
+      - [Bribe to Scaurus, "400 talents, or 300 in Josephus’s other account"]
+      - [Killed at Papyron, "about 6,000 (Josephus)"]
+    markers:
+      - kind: battle
+        side: ari
+        name: Jericho
+        date: 67 BCE
+        text: Many of Hyrcanus’s soldiers went over to his brother.
+        lonlat: [35.45, 31.86]
+        lp: r
+      - kind: event
+        side: hyr
+        name: Petra
+        date: about 66 BCE
+        text: Aretas III took Hyrcanus in and promised to bring him back.
+        lonlat: [35.44, 30.33]
+      - kind: siege
+        side: hyr
+        name: Jerusalem
+        date: 65 BCE
+        text: Aretas and Hyrcanus besieged Aristobulus in the Temple at Passover.
+        lonlat: [35.23, 31.78]
+        lp: l
+    arrows:
+      - side: hyr
+        label: Aretas and Hyrcanus
+        via: [[35.5, 30.4], [35.75, 31.0], [35.8, 31.6], [35.55, 31.85], [35.28, 31.8]]
+  - title: Pompey takes the Temple
+    date: 63 BCE
+    when: "-63"
+    borders: "-63"
+    countries: [il, ps, jo]
+    commanders: [pompey]
+    body:
+      - "Pompey heard both brothers at Damascus and put off his answer. Aristobulus left without waiting for it and went to his fortress of Alexandrium. Pompey followed with his army and made him give up his strongholds in letters of his own hand. At Jericho Aristobulus promised him money and the city of Jerusalem, but his soldiers shut the gates against the Romans who came for them, and Pompey had him arrested."
+      - "Hyrcanus’s party opened the city. The men of Aristobulus broke the bridge to the Temple and held out behind its walls. Pompey brought siege engines from Tyre and filled the ditch on the north side, chiefly on the Sabbath, when the defenders would fight back but not disturb the work. In the third month a tower fell. The priests went on with the sacrifices while they were being killed at the altar, and many of the dead fell at the hands of their own countrymen on the other side."
+      - "Pompey and some of his men walked into the innermost room, which only the high priest might enter, once a year. He saw the golden table, the lamp, the vessels and 2,000 talents of sacred money and touched none of it, Josephus says. The next day he had the Temple cleansed and the services begun again."
+    facts:
+      - [Siege of the Temple, "three months in 63 BCE"]
+      - [Killed, "about 12,000 Jews and very few Romans (Josephus)"]
+    markers:
+      - kind: event
+        side: hyr
+        name: Damascus
+        date: spring 63 BCE
+        text: Pompey heard the two brothers here.
+        lonlat: [36.31, 33.51]
+      - kind: event
+        side: ari
+        name: Alexandrium
+        date: 63 BCE
+        text: The hill fortress to which Aristobulus went, and which he had to give up.
+        lonlat: [35.46, 32.09]
+      - kind: siege
+        side: hyr
+        name: Temple in Jerusalem
+        date: 63 BCE
+        text: The Romans stormed the Temple in the third month.
+        lonlat: [35.235, 31.778]
+        lp: l
+    arrows:
+      - side: hyr
+        label: Pompey
+        via: [[36.25, 33.45], [35.95, 32.9], [35.65, 32.6], [35.52, 32.4], [35.5, 32.15], [35.45, 31.88], [35.27, 31.8]]
+outcome:
+  title: Judea under Rome
+  body:
+    - "Neither brother won. Hyrcanus became high priest again and governed the country, but he might not call himself king. Aristobulus was taken to Rome with his two sons and two daughters and walked in Pompey’s triumph in 61 BCE. One son, Alexander, escaped on the way."
+    - "Pompey made Jerusalem pay tribute and took from it the cities on the coast and east of the Jordan that the Hasmoneans had conquered, among them Gaza, Joppa, Scythopolis and Gadara. They were joined to the new Roman province of Syria. What was left had no port on the Mediterranean. The Romans took more than 10,000 talents out of the country in a short time, Josephus writes."
+    - "“We lost our liberty, and became subject to the Romans,” Josephus says of the quarrel of the brothers. The man who gained most was Antipater, the adviser of Hyrcanus. The Romans later made his son Herod king of Judea."
+  facts:
+    - [Result, "Roman victory; Hyrcanus II high priest under Rome, without the title of king"]
+    - [Judea lost, "The cities of the coast and the Greek cities beyond the Jordan, joined to Syria"]
+    - [Killed, "About 12,000 in the storming of the Temple (Josephus)"]
+    - [Money, "More than 10,000 talents taken by the Romans (Josephus), and a yearly tribute"]
+    - [Captives, "Aristobulus II and his children, taken to Rome"]

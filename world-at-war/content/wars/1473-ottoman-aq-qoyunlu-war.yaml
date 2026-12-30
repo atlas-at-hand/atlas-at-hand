@@ -2,7 +2,7 @@ id: ottoman-aq-qoyunlu-war
 name: Ottoman–Aq Qoyunlu War
 start: "1472"
 end: "1473-08-11"
-tier: C
+tier: B
 summary: The war between Mehmed II and Uzun Hasan, ruler of the Aq Qoyunlu (White Sheep) Turkmen, who had made himself master of eastern Anatolia, Iran and Iraq. Allied with Venice and the Karamanids, Uzun Hasan sent an army into Anatolia in 1472 that sacked Tokat and drove into Karaman before it was beaten back. In 1473 Mehmed marched east with a large army and his sons Bayezid and Mustafa. On the upper Euphrates near Tercan, an Ottoman force that crossed the river was routed early in August, but on 11 August 1473 at Otlukbeli the Ottoman janissaries, guns and firearms broke Uzun Hasan’s army. Mehmed did not pursue him into Iran, but the Aq Qoyunlu never again threatened Ottoman Anatolia, and the Karamanids and Venice lost their eastern ally.
 countries: [tr, ir]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Aq Qoyunlu
     polities: [aq-qoyunlu]
     ink: brown
+    moves: Aq Qoyunlu moves
+    success: Aq Qoyunlu success
   - id: ott
     name: Ottoman Empire
     polities: [ottoman]
     ink: teal
+    moves: Ottoman moves
+    success: Ottoman success
 notes:
   - The size of both armies is very uncertain; the sources give anything from 70,000 to several hundred thousand. Otlukbeli is also called the Battle of Başkent or of Tercan.
 sources:
@@ -23,3 +27,66 @@ sources:
     url: https://en.wikipedia.org/wiki/Uzun_Hasan
   - title: Aq Qoyunlu (Wikipedia)
     url: https://en.wikipedia.org/wiki/Aq_Qoyunlu
+steps:
+  - title: The march to Otlukbeli
+    date: 1472 – August 1473
+    when: "1473-08-11"
+    borders: "1473-08"
+    countries: [tr]
+    commanders: [mehmed-ii]
+    body:
+      - Venice, at war with Mehmed since 1463, had long looked for an ally in his rear. In 1472 Uzun Hasan’s horsemen sacked Tokat, rode on into Karaman and set its old rulers up again, until the Ottomans beat them near Beyşehir. Mehmed spent the winter preparing. In April 1473 he set out from Yenişehir near Bursa, and his sons Bayezid and Mustafa brought him the troops of their provinces. They marched for weeks over the mountains, once through a snowstorm, without finding the enemy. People fled from them into the hills.
+      - Early in August Uzun Hasan’s army showed itself across the Euphrates near Tercan. Has Murad Pasha, a young governor, crossed the river, followed horsemen who only pretended to flee, and was killed with many of his men. A week later, on 11 August, the Aq Qoyunlu came down from the heights of Otlukbeli on the Ottomans as they were camping in a narrow valley. This time they met janissaries and guns. Uzun Hasan’s son Zeynel fell, and Uzun Hasan fled from the field.
+    facts:
+      - [Sack of Tokat, "1472"]
+      - [Ottoman army, "70,000–85,000, by the lower accounts"]
+      - [Crossing of the Euphrates, "early August 1473, Aq Qoyunlu victory"]
+      - [Battle of Otlukbeli, "11 August 1473, Ottoman victory"]
+    markers:
+      - kind: battle
+        side: ott
+        name: Otlukbeli
+        date: 11 August 1473
+        text: Firearms decide the battle against the best cavalry of the region. The site is approximate.
+        lonlat: [40.02, 39.97]
+        lp: t
+      - kind: battle
+        side: aq
+        name: Tercan
+        date: early August 1473
+        text: Has Murad Pasha is lured across the Euphrates and killed.
+        lonlat: [40.39, 39.78]
+        lp: b
+      - kind: taken
+        side: aq
+        name: Tokat
+        date: "1472"
+        text: Uzun Hasan’s army plunders and burns the town.
+        lonlat: [36.55, 40.31]
+        lp: t
+      - kind: taken
+        side: ott
+        name: Şebinkarahisar
+        date: 24 August 1473
+        text: The castle surrenders to Mehmed on his way home. He leaves a garrison of a thousand men.
+        lonlat: [38.42, 40.29]
+        lp: t
+    arrows:
+      - side: aq
+        label: Uzun Hasan’s army, 1472
+        phase: 1
+        via: [[38.8, 39.7], [37.6, 40.0], [36.7, 40.2]]
+      - side: ott
+        label: Mehmed II, 1473
+        phase: 2
+        via: [[29.65, 40.26], [32.0, 39.9], [34.8, 39.8], [37.01, 39.75], [38.3, 40.15], [39.49, 39.75], [40.25, 39.75]]
+outcome:
+  title: The Aq Qoyunlu turn east
+  body:
+    - "Mehmed did not follow Uzun Hasan into Iran. He took the castle of Şebinkarahisar and had the news of his victory sent out in several languages, in one letter in the Chagatai Turkish of the east, written in Uyghur script. The frontier stayed almost where it had been."
+    - Uzun Hasan kept Iran, Iraq and eastern Anatolia, but he did not attack the Ottomans again, though Venice sent envoys to ask him to. One of his sons rebelled, and he died near Tabriz in January 1478. Thirty years later his empire fell to Shah Ismail I, the founder of the Safavid state.
+    - No reliable figures for the losses are known.
+  facts:
+    - [Result, "Ottoman victory"]
+    - [Land, "Şebinkarahisar to the Ottoman Empire; otherwise almost none"]
+    - [Killed, "Has Murad Pasha and Zeynel, son of Uzun Hasan; no reliable totals"]

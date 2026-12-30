@@ -143,7 +143,7 @@ export function App() {
   const cityChoices = useMemo(() => CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id)
     .map(({ id, title }): CityChoice => ({ id, name: title, about: t(`cityEnterText.${city.id}`) }))), [citySets]);
   // The ground of the battle on show, which takes the place of a city there.
-  const [battlefield, setBattlefield] = useState<(Battlefield & { id: string }) | null>(null);
+  const [battlefield, setBattlefield] = useState<(Battlefield & { id: string; set: VectorSet }) | null>(null);
   const under = battlefield ? null : cityUnder(state.camera);
   const citySet = citySets.find(({ id }) => id === under?.id);
   const nearest = nearestCity(state.camera, citySets.map(({ id }) => id));
@@ -156,7 +156,8 @@ export function App() {
   const inCity = loadedCities.find(({ id }) => id === citySet?.id) ?? null;
   const story = state.layers.includes('wars') && warSet && state.story && isOfWars(state.story) ? state.story : null;
   const happeningSet = catalogue?.vectors?.find((set) => set.id === 'happenings' && state.layers.includes('happenings'));
-  const fieldSet = catalogue?.vectors?.find((set) => set.id === 'battlefields');
+  // The grounds taken over from World at War, and those made here.
+  const fieldSets = useMemo(() => catalogue?.vectors?.filter((set) => set.id === 'battlefields' || set.id === 'battlegrounds') ?? [], [catalogue]);
   const played = happeningSet && state.story?.kind === 'happening' ? state.story : null;
   const { entries: happenings, happening } = useHappenings(state.release, happeningSet, played?.id ?? null, failed);
   // Its first moment is the one of the link. From then on the clock leads, and the link follows.
@@ -175,18 +176,18 @@ export function App() {
     if (playedId === null || !catalogue) return;
     let current = true;
     void (async () => {
-      const ground = await openField(state.release, fieldSet, playedId);
+      const set = await openField(state.release, fieldSets, playedId);
       if (!current) return;
       setReadyFor(playedId);
-      const loaded = ground && fieldSet ? await loadField(state.release, fieldSet, playedId) : null;
-      if (current) setBattlefield(loaded && { ...loaded, id: playedId });
+      const loaded = set && { ...(await loadField(state.release, set, playedId)), id: playedId, set };
+      if (current) setBattlefield(loaded);
     })().catch((error) => current && failed(error));
     return () => {
       current = false;
       setBattlefield(null);
       setReadyFor(null);
     };
-  }, [playedId, catalogue, fieldSet, state.release, failed]);
+  }, [playedId, catalogue, fieldSets, state.release, failed]);
   useEffect(() => {
     if (!battlefield) return;
     return () => {
@@ -342,7 +343,7 @@ export function App() {
       const turn = ++opening.current;
       if (!happeningSet) return;
       try {
-        const [{ day, moments }] = await Promise.all([loadHappening(state.release, happeningSet, next.id), openField(state.release, fieldSet, next.id)]);
+        const [{ day, moments }] = await Promise.all([loadHappening(state.release, happeningSet, next.id), openField(state.release, fieldSets, next.id)]);
         if (turn !== opening.current) return;
         const { m, view: shown } = moments[Math.min(next.step ?? 0, moments.length - 1)]!;
         if (store.get().mode === 'text') store.setMode('globe');
@@ -368,7 +369,7 @@ export function App() {
     } catch (error) {
       failed(error);
     }
-  }, [index, state.release, happeningSet, fieldSet, link, flyTo, failed]);
+  }, [index, state.release, happeningSet, fieldSets, link, flyTo, failed]);
   const placeless = useRef(openedWithoutPlace);
   useEffect(() => {
     if (!placeless.current || !player || readyFor !== player.happening.id) return;
@@ -394,7 +395,7 @@ export function App() {
     const year = second ? state.compareYear! : state.year;
     const under = second ? compareGround : ground;
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
-    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : []), ...(battlefield && fieldSet ? [fieldSet] : [])];
+    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : []), ...(battlefield ? [battlefield.set] : [])];
     const { scene, loading } = second ? compareRegions : regions;
     const roadsLoading = roadSets.some((set, i) => covers(set, year) && roadIndexes[i] === null);
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
@@ -475,7 +476,7 @@ export function App() {
           <HappeningPanel
             happening={player.happening}
             player={player}
-            relief={battlefield?.field.relief ?? null}
+            ground={battlefield?.field ?? null}
             actor={actor}
             onActor={setActor}
             onMoment={goToMoment}

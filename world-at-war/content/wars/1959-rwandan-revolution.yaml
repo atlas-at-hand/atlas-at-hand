@@ -2,7 +2,7 @@ id: rwandan-revolution
 name: Rwandan Revolution and the Inyenzi raids
 start: "1959-11-01"
 end: "1967"
-tier: C
+tier: B
 summary: "The violent overthrow of the Tutsi monarchy in Rwanda, then a Belgian-administered UN trust territory, and the armed attempts of Tutsi exiles to return, from 1959 to the late 1960s. Under Belgian rule the Tutsi elite around the king (mwami) held almost all chiefships, and in 1957 Hutu intellectuals led by Grégoire Kayibanda answered with the Bahutu Manifesto. After King Mutara III Rudahigwa died in July 1959, his brother Kigeli V was installed against Belgian wishes and monarchists formed UNAR, while Kayibanda founded PARMEHUTU. On 1 November 1959 UNAR youths attacked the Hutu sub-chief Dominique Mbonyumutwa at Byimana; rumours of his death set off Hutu attacks on Tutsi officials and the burning of Tutsi homes across the country, and from 7 November the king’s militias struck back, killing Hutu leaders. The Belgian Colonel Guy Logiest restored order and then replaced Tutsi chiefs with Hutu, and PARMEHUTU won the communal elections of mid-1960; Kigeli left the country in July 1960. On 28 January 1961, with Logiest’s backing, Hutu councillors meeting at Gitarama proclaimed a republic, confirmed by a referendum on 25 September 1961 that abolished the monarchy, and Rwanda became independent on 1 July 1962 with Kayibanda as president. Local massacres of Tutsi went on through 1960 and 1961, and by late 1964 at least 336,000 Tutsi had fled to Burundi, Uganda, Tanganyika and the Congo. From late 1960 armed exiles, called Inyenzi (“cockroaches”), raided Rwanda from these countries. On 21 December 1963 several hundred crossed from Burundi, took the army camp at Gako in Bugesera and advanced towards Kigali before they were beaten. The government’s reprisals were the largest killing of Tutsi before 1994: estimates for December 1963 and January 1964 range from 1,000–3,000 (UN) and at least 10,000 (René Lemarchand) to 10,000–14,000 (World Council of Churches) and higher, many of them in Gikongoro prefecture, and the Tutsi politicians still in the country were executed. Smaller Inyenzi raids were repelled until about 1966–1967. The exiles and their children later formed the Rwandan Patriotic Front, which invaded in 1990."
 countries: [rw, bi, ug, cd, tz, be]
 sides:
@@ -10,14 +10,20 @@ sides:
     name: PARMEHUTU and the Republic of Rwanda
     polities: [parmehutu, rwanda]
     ink: olive
+    moves: PARMEHUTU and government moves
+    success: PARMEHUTU and government success
   - id: be
     name: Belgian administration (Colonel Guy Logiest)
     polities: [belgium, ruanda-urundi]
     ink: gold
+    moves: Belgian moves
+    success: Belgian success
   - id: unar
     name: Monarchists, UNAR and the Inyenzi exiles
     polities: [unar]
     ink: purple
+    moves: Royalist and exile moves
+    success: Royalist and exile success
 notes:
   - "The events are called the Hutu Revolution, the Social Revolution or, in Kinyarwanda, muyaga (“the wind”). Historians differ on how far it was a popular uprising and how far it was steered by Belgian officials and the Catholic Church."
 sources:
@@ -29,3 +35,166 @@ sources:
     url: https://en.wikipedia.org/wiki/Kigeli_V_of_Rwanda
   - title: Rwanda (Britannica)
     url: https://www.britannica.com/place/Rwanda
+  - title: "Rwanda, A Chronology (1867–1994) (Sciences Po, Mass Violence and Resistance)"
+    url: https://www.sciencespo.fr/mass-violence-war-massacre-resistance/en/news/rwanda-a-chronology-1867-1994/
+steps:
+  - title: November 1959
+    date: 1–14 November 1959
+    when: "1959-11-01"
+    borders: "1959-11-01"
+    countries: [rw, be]
+    body:
+      - "Under Belgian rule almost all of Rwanda’s chiefs were Tutsi. On 1 November 1959 young supporters of the royalist party UNAR beat Dominique Mbonyumutwa, one of ten Hutu sub-chiefs. A rumour said that he was dead. From 2 November crowds in his home district of Ndiza attacked Tutsi chiefs and burned houses, and within a week the fires had spread to most of the country. Many who took part believed that the king had ordered it."
+      - "King Kigeli V’s followers struck back from Nyanza, his capital, and killed several Hutu leaders. The Belgian colonel Guy Logiest took command of the troops, who had been reinforced from the Congo, and martial law followed. Several hundred people were killed, most of them Tutsi, and at least 10,000 fled. Logiest then replaced Tutsi chiefs who were dead, dismissed or in flight with Hutu, a policy that he defended openly."
+    facts:
+      - [Attack on Mbonyumutwa, "1 November 1959"]
+      - [Killed, "From over 200 to several hundred"]
+      - [Refugees, "About 10,000 by most estimates"]
+      - [Chiefs and sub-chiefs replaced, "Some 335 by the end of 1959"]
+    markers:
+      - kind: event
+        name: Byimana
+        date: 1 November 1959
+        text: Mbonyumutwa was beaten here by young men of UNAR.
+        lonlat: [29.736, -2.151]
+        lp: r
+      - kind: event
+        name: Ndiza
+        date: 2–4 November 1959
+        text: Crowds killed a Tutsi sub-chief and burned Tutsi homes. The violence spread from here.
+        lonlat: [29.753, -1.878]
+        lp: r
+      - kind: event
+        name: Nyanza
+        date: 6–10 November 1959
+        text: From the royal capital, bands loyal to the king went out to kill Hutu politicians.
+        lonlat: [29.75, -2.352]
+        lp: r
+    arrows:
+      - side: hutu
+        label: Burnings spread north-west
+        phase: 1
+        via: [[29.72, -1.85], [29.55, -1.76], [29.35, -1.71]]
+      - side: hutu
+        label: To the north
+        phase: 1
+        via: [[29.75, -1.83], [29.72, -1.68], [29.66, -1.54]]
+      - side: unar
+        label: Royalist bands
+        phase: 2
+        via: [[29.76, -2.37], [29.79, -2.43], [29.795, -2.52]]
+    areas:
+      - style: outline
+        side: be
+        label: Rwanda under Belgian administration
+        atoms: [RW-01, RW-02, RW-03, RW-04, RW-05]
+  - title: The republic of Gitarama
+    date: June 1960 – July 1962
+    when: "1961-01-28"
+    borders: "1961-01-28"
+    countries: [rw, be]
+    body:
+      - "In the communal elections of June and July 1960, in which only men could vote, PARMEHUTU won 70 per cent of the vote. Kigeli V left the country in July and never ruled again. On 28 January 1961 more than 2,800 mayors and councillors met at Gitarama, guarded by Belgian paratroopers, and declared a republic. The United Nations demanded a new vote. On 25 September 1961 about 80 per cent of voters rejected the monarchy, while UNAR leaders were being arrested."
+      - "The burnings went on through these years. Around Astrida (Butare) alone, 150 people were killed and 22,000 fled in August and September 1961. After a raid from Uganda had killed four men in Byumba in March 1962, crowds killed between 1,000 and 2,000 Tutsi there in two days and divided up their land. Rwanda became independent on 1 July 1962 with Grégoire Kayibanda as president."
+    facts:
+      - [Republic declared, "28 January 1961"]
+      - [Referendum on the monarchy, "25 September 1961; about 80% against"]
+      - [Killed around Byumba, "1,000–2,000 people, 26–27 March 1962"]
+      - [Independence, "1 July 1962"]
+    markers:
+      - kind: event
+        side: hutu
+        name: Gitarama
+        date: 28 January 1961
+        text: The assembly of mayors and councillors declared the republic.
+        lonlat: [29.757, -2.074]
+        lp: l
+      - kind: event
+        name: Astrida (Butare)
+        date: August – September 1961
+        text: Before the vote 150 people were killed in the region, and 22,000 fled.
+        lonlat: [29.739, -2.597]
+        lp: r
+      - kind: event
+        name: Byumba
+        date: 26–27 March 1962
+        text: Between 1,000 and 2,000 Tutsi were killed after a raid by exiles.
+        lonlat: [30.067, -1.576]
+        lp: r
+    arrows:
+      - side: unar
+        label: Raid from Uganda
+        phase: 1
+        via: [[30.15, -1.25], [30.13, -1.38], [30.09, -1.52]]
+  - title: The raid on Bugesera and the killings after it
+    date: December 1963 – 1967
+    when: "1963-12-21"
+    borders: "1963-12-21"
+    countries: [rw, bi, ug]
+    body:
+      - "Exiles in Burundi prepared to return by force. Before dawn on 21 December 1963 between 200 and 300 of them crossed at Nemba, armed mostly with spears and bows. They took weapons from the army camp at Gako and went on to Nyamata, where many uprooted Tutsi had been resettled, and at least 1,000 joined them. The national guard under Belgian officers stopped them at the Kanzenze bridge, 19 km from Kigali. Smaller groups from the Congo and Uganda were beaten near Cyangugu and in the north-east."
+      - "The government then had about 20 Tutsi and opposition politicians shot at Ruhengeri, and it told officials to organise “self-defence”. From 23 December crowds led by local officials killed Tutsi families, above all in Gikongoro prefecture, where mission stations sheltered those who reached them. The government admitted 870 deaths. René Lemarchand counted at least 10,000 and the World Council of Churches up to 14,000. Small raids went on until about 1967 and changed nothing."
+    facts:
+      - [Border crossed at Nemba, "21 December 1963"]
+      - [Killed in the reprisals, "870 (government) to 10,000–14,000 (World Council of Churches)"]
+      - [Refugees by late 1964, "336,000"]
+    markers:
+      - kind: taken
+        side: unar
+        name: Gako
+        date: 21 December 1963
+        text: The exiles surprised the army camp and took its weapons.
+        lonlat: [30.188, -2.222]
+        lp: r
+      - kind: battle
+        side: hutu
+        name: Kanzenze bridge
+        date: 21 December 1963
+        text: The national guard broke the column at the crossing of the Nyabarongo.
+        lonlat: [30.083, -2.092]
+        lp: l
+      - kind: event
+        name: Gikongoro
+        date: From 25 December 1963
+        text: Thousands of Tutsi were killed in this prefecture. The missions of Cyanika and Kaduha took people in.
+        lonlat: [29.574, -2.464]
+        lp: b
+      - kind: event
+        name: Ruhengeri
+        date: December 1963
+        text: About 20 Tutsi and opposition politicians were shot here without trial.
+        lonlat: [29.635, -1.5]
+        lp: r
+      - kind: battle
+        side: hutu
+        name: North-east border
+        date: 27 December 1963
+        text: About 600 exiles from Uganda were driven back, and 300 of them were killed.
+        lonlat: [30.323, -1.295]
+        lp: r
+    arrows:
+      - side: unar
+        label: Exiles from Burundi
+        phase: 1
+        via: [[30.24, -2.42], [30.21, -2.3], [30.13, -2.18], [30.09, -2.11]]
+      - side: hutu
+        label: National guard
+        phase: 2
+        via: [[30.06, -1.96], [30.05, -2.02], [30.075, -2.08]]
+      - side: unar
+        label: Raid from the Congo
+        phase: 2
+        via: [[29.02, -2.86], [28.9, -2.68], [28.9, -2.52]]
+outcome:
+  title: A republic, and a people in exile
+  land: false                # Rwanda became independent from Belgium in its old borders
+  countries: [rw, bi, ug, be]
+  body:
+    - "The monarchy was gone and PARMEHUTU ruled alone. The raids had helped it, since they served as the reason to kill or silence its opponents, and by 1965 it held every seat in parliament. Most offices that Tutsi had held went to Hutu, but politics soon turned into a contest between the north and the centre of the country, and the army took power in 1973."
+    - "Historians still argue about 1959. Some see a rising of the poor against their lords, others a change of rulers steered by Belgian officers and mission priests. The number of dead over the whole period is uncertain, and one estimate for 1959–1967 is nearly 20,000 Tutsi. More than 300,000 people lived as refugees in the neighbouring countries. Their children were among the soldiers who invaded from Uganda in 1990."
+  facts:
+    - [Result, "The monarchy abolished; victory of PARMEHUTU"]
+    - [Land, "No change of borders; Rwanda independent from 1 July 1962"]
+    - [Killed, "Nearly 20,000 Tutsi in 1959–1967 by one estimate"]
+    - [Refugees, "336,000 by late 1964"]
+    - [Agreements, "New York, 28 February 1962: ministries promised to UNAR, not given"]

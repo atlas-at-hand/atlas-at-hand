@@ -906,6 +906,16 @@ export type Shape =
       walls?: [x: number, y: number, width: number, depth: number, height: number][]; ramps?: [x: number, y: number, width: number, run: number, low: number, high: number][];
       paint?: 'moche' | 'chimu'; roof?: [x: number, y: number, width: number, depth: number, top: number];
     }
+  /**
+   * Caral (caral.ts). A platform in terraces, or several `parts` (x, y, width, depth, top, terraces), with `stairs` up the front (x, y of the top, width, top, run),
+   * `rooms` on the parts of those numbers, `walls` around courts, and a round `plaza` (x, y, across the outside, across the floor, depth below the ground, height of
+   * the ring above it) with tall `stones` by its stairs, so many metres above the ring, or rows of `seats` inside. `paint` is the coat of its walls.
+   */
+  | {
+      kind: 'supe'; width: number; depth: number; height: number; parts?: [x: number, y: number, width: number, depth: number, top: number, terraces?: number][];
+      stairs?: [x: number, y: number, width: number, top: number, run?: number][]; rooms?: number[]; walls?: [x: number, y: number, width: number, depth: number, height: number][];
+      plaza?: [x: number, y: number, outer: number, inner: number, deep: number, rise: number]; stones?: number; seats?: number; paint?: 'white' | 'yellow' | 'red' | 'grey';
+    }
   /** Boats of reeds stood up to dry in a row `width` long. */
   | { kind: 'caballitos'; width: number; depth: number; height: number; count: number }
   /**

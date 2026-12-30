@@ -2,7 +2,7 @@ id: dissolution-of-gran-colombia
 name: Dissolution of Gran Colombia
 start: "1826-04-30"
 end: "1831-04-28"
-tier: C
+tier: B
 summary: "The revolts and civil conflicts of 1826–1831 that broke up the Republic of Colombia (Gran Colombia) into Venezuela, Ecuador and New Granada. In April 1826 José Antonio Páez, commander in Venezuela, refused a summons from the Congress in Bogotá, and Valencia and Caracas backed him in the movement called La Cosiata. Bolívar returned from Peru and pardoned Páez in January 1827, but the quarrel between his supporters and Vice-President Santander’s liberals deepened. After the Convention of Ocaña failed in 1828, Bolívar took dictatorial powers, survived an assassination attempt in Bogotá on 25 September, and faced revolts in the south and in Antioquia, where José María Córdova was killed at El Santuario in October 1829. In late 1829 Venezuela broke away under Páez, and in May 1830 Ecuador under Juan José Flores. Bolívar resigned and died at Santa Marta in December 1830; Sucre was murdered at Berruecos in June. Rafael Urdaneta’s coup in Bogotá ended in April 1831, and New Granada became a separate republic."
 countries: [co, ve, ec, pa]
 sides:
@@ -33,3 +33,185 @@ sources:
     url: https://en.wikipedia.org/wiki/La_Cosiata
   - title: Venezuela – The independence movement (Britannica)
     url: https://www.britannica.com/place/Venezuela/The-independence-movement
+  - title: F. Loraine Petre, Simon Bolivar “El Libertador” (1910)
+    url: https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/1a3d4849-c1e1-46d8-9a53-c8f51909981d/content
+  - title: Convention of Ocaña (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Convention_of_Oca%C3%B1a
+  - title: Conspiración Septembrina (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Conspiraci%C3%B3n_septembrina
+  - title: José María Córdova (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Jos%C3%A9_Mar%C3%ADa_C%C3%B3rdova
+  - title: Murder of Antonio José de Sucre (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Asesinato_de_Antonio_Jos%C3%A9_de_Sucre
+  - title: Rafael Urdaneta (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Rafael_Urdaneta
+  - title: Simón Bolívar (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar
+  - title: Slavery in Colombia (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Slavery_in_Colombia
+steps:
+  - title: La Cosiata and Bolívar’s return
+    date: April 1826 – July 1827
+    when: "1826-04-30"
+    borders: "1826-04-30"
+    countries: [ve, co, ec]
+    commanders: [simon-bolivar]
+    body:
+      - "Colombia had been put together during the war against Spain, and its parts were weeks of travel from each other. In 1824 the vice-president in Bogotá, Francisco de Paula Santander, ordered a general call-up, and Venezuela was to send 50,000 men. José Antonio Páez, who commanded there, put it off, and in January 1826 he had soldiers seize men in the streets of Caracas. The Senate suspended him in March 1826 and called him to Bogotá to be tried. On 30 April the town council of Valencia took him back as commander, and Caracas followed. The movement got the name La Cosiata, a word that an Italian comedian had made popular for any affair of no importance."
+      - "Bolívar left Lima in September and rode by way of Quito and Pasto to Bogotá, where he arrived in November. He went on to Venezuela, where men had already died at Puerto Cabello and Cumaná. On 1 January 1827 he pardoned everybody and left Páez in command. Páez’s own following had been melting away as he came nearer. Santander and his friends in Bogotá were bitter that a rebel was rewarded while those who had kept to the constitution were passed over. In July Bolívar left Caracas, his birthplace, for the last time."
+    facts:
+      - [Páez suspended, "March 1826"]
+      - [Valencia takes Páez back, "30 April 1826"]
+      - [Bolívar leaves Lima, "early September 1826"]
+      - [Amnesty, "1 January 1827"]
+    markers:
+      - kind: event
+        side: vs
+        name: Valencia
+        date: 30 April 1826
+        text: The town council took Páez back as commander against the will of the Senate.
+        lonlat: [-68.0, 10.18]
+        lp: b
+      - kind: event
+        side: gc
+        name: Puerto Cabello
+        date: 1 January 1827
+        text: Bolívar, who had come by way of Maracaibo and Coro, declared an amnesty here.
+        lonlat: [-68.01, 10.47]
+        lp: l
+      - kind: event
+        side: none
+        name: Caracas
+        date: January 1827
+        text: Bolívar entered the city on 10 or 12 January and stayed until July.
+        lonlat: [-66.91, 10.5]
+        lp: r
+      - kind: capital
+        side: gc
+        name: Bogotá
+        date: November 1826
+        text: The capital of Colombia. Bolívar stayed eleven days before he went on to Venezuela.
+        lonlat: [-74.07, 4.6]
+    arrows:
+      - side: gc
+        label: Bolívar
+        via: [[-79.88, -2.19], [-78.5, -0.22], [-77.28, 1.21], [-76.61, 2.44], [-75.28, 2.93], [-74.07, 4.6], [-72.65, 7.38], [-72.3, 8.8], [-71.61, 10.64], [-69.67, 11.4], [-68.01, 10.47]]
+  - title: Ocaña, the dictatorship and the September night
+    date: April 1828 – October 1829
+    when: "1828-09-25"
+    borders: "1828-09-25"
+    countries: [co, ec, ve]
+    commanders: [simon-bolivar]
+    body:
+      - "A convention met at Ocaña in April 1828 to write a new constitution. Bolívar wanted a strong president, and Santander’s side wanted more power for the provinces. In June Bolívar’s supporters walked out, and it broke up. On 27 August he took all power by decree and abolished the office of vice-president. On the night of 25 September about 12 civilians and 25 soldiers forced their way into his palace in Bogotá to kill him. Manuela Sáenz, who shared his life, woke him and held them up at the door while he jumped from the window. He hid under a bridge. Fourteen men were put to death. One was Admiral José Prudencio Padilla, a hero of the war at sea against Spain. He was already in prison for an earlier revolt and had taken no part. Santander was sent into exile."
+      - "José María Obando and José Hilario López had risen in Popayán and Pasto, and Bolívar came to terms with them in early 1829 on his way to the war with Peru (see Gran Colombia–Peru War). While he lay ill in Guayaquil, his ministers in Bogotá planned with French envoys to make a prince of the house of Bourbon king after him. The plan was hated. General José María Córdova, who had fought at his side at Ayacucho, rebelled in Antioquia. On 17 October 1829 government troops under Daniel O’Leary beat him at El Santuario, where the officer Rupert Hand killed him."
+    facts:
+      - [Convention of Ocaña, "April – June 1828"]
+      - [Decree on the dictatorship, "27 August 1828"]
+      - [Attempt on Bolívar’s life, "25 September 1828"]
+      - [Put to death afterwards, "14"]
+      - [El Santuario, "17 October 1829"]
+    markers:
+      - kind: event
+        side: none
+        name: Ocaña
+        date: April – June 1828
+        text: The convention broke up when Bolívar’s supporters left. He waited in Bucaramanga for news of it.
+        lonlat: [-73.36, 8.24]
+        lp: r
+      - kind: event
+        side: gc
+        name: Bogotá
+        date: 25 September 1828
+        text: Conspirators broke into the palace of San Carlos. Bolívar’s aide William Ferguson was killed, and Bolívar escaped.
+        lonlat: [-74.07, 4.6]
+        lp: r
+      - kind: event
+        side: none
+        name: Popayán
+        date: late 1828 – early 1829
+        text: Obando and López rose against the dictatorship here and in Pasto, and then made peace with Bolívar.
+        lonlat: [-76.61, 2.44]
+        lp: l
+      - kind: battle
+        side: gc
+        name: El Santuario
+        date: 17 October 1829
+        text: Troops under Daniel O’Leary beat Córdova, who was killed there.
+        lonlat: [-75.26, 6.14]
+        lp: l
+    arrows:
+      - side: gc
+        label: Bolívar
+        via: [[-74.07, 4.6], [-75.28, 2.93], [-76.61, 2.44], [-77.28, 1.21], [-78.5, -0.22]]
+  - title: Venezuela and Ecuador leave
+    date: November 1829 – April 1831
+    when: "1829-11-25"
+    borders: "1830-05-13"
+    countries: [ve, ec, co, pa]
+    commanders: [simon-bolivar]
+    body:
+      - "In late November 1829 assemblies in Valencia and Caracas declared for leaving Colombia and named Páez their leader. Bolívar came back to Bogotá in January 1830 and opened a congress that was meant to save the union. It turned down his plan to go and meet Páez. He gave up the presidency and left the city on 8 May. By then a congress of Venezuela was sitting in Valencia. On 13 May notables in Quito declared Ecuador a state of its own under General Juan José Flores, who was a Venezuelan."
+      - "Antonio José de Sucre, whom many saw as Bolívar’s heir, was shot from an ambush in the forest of Berruecos on 4 June, on his way home to Quito. In Bogotá the government lost control of its own soldiers. Venezuelan troops beat its forces near Funza on 27 August, and General Rafael Urdaneta took power in Bolívar’s name. Panama broke away in September and came back. Bolívar refused to come back and died near Santa Marta on 17 December. Obando and López then marched on the capital, and at Apulo on 28 April 1831 Urdaneta agreed to give up power."
+    facts:
+      - [Assembly in Caracas, "25 November 1829"]
+      - [Ecuador leaves, "13 May 1830"]
+      - [Sucre murdered, "4 June 1830"]
+      - [Urdaneta takes power, "5 September 1830"]
+      - [Bolívar dies, "17 December 1830"]
+      - [Agreement of Apulo, "28 April 1831"]
+    markers:
+      - kind: event
+        side: vs
+        name: Valencia
+        date: 6 May 1830
+        text: Seat of the congress that made Venezuela a state of its own.
+        lonlat: [-68.0, 10.18]
+        lp: b
+      - kind: event
+        side: ec
+        name: Quito
+        date: 13 May 1830
+        text: An assembly declared the southern provinces a separate state. Guayaquil and Cuenca joined within a week.
+        lonlat: [-78.5, -0.22]
+        lp: l
+      - kind: event
+        side: none
+        name: Berruecos
+        date: 4 June 1830
+        text: Sucre was murdered on the forest road between Popayán and Pasto.
+        lonlat: [-77.13, 1.5]
+        lp: r
+      - kind: battle
+        side: gc
+        name: Funza
+        date: 27 August 1830
+        text: The Callao battalion, Venezuelans loyal to Bolívar, beat the troops of the government, and Urdaneta took power.
+        lonlat: [-74.21, 4.72]
+        lp: l
+      - kind: event
+        side: none
+        name: Santa Marta
+        date: 17 December 1830
+        text: Bolívar died on an estate outside the town.
+        lonlat: [-74.18, 11.23]
+      - kind: treaty
+        side: none
+        name: Apulo
+        date: 28 April 1831
+        text: Urdaneta agreed to hand over the government.
+        lonlat: [-74.59, 4.52]
+        lp: b
+outcome:
+  title: Three republics in place of one
+  body:
+    - "The union was over. Venezuela became a republic under Páez and Ecuador one under Flores. What was left, today’s Colombia and Panama, took the name New Granada in November 1831, a few months after this war. Santander came home from exile and became president of New Granada in 1833."
+    - "There was little fighting and nobody counted the dead. Apolinar Morillo confessed to the murder of Sucre, named Obando as the man who had ordered it, and was shot in 1842. Obando and Flores had each blamed the other, and the case is still disputed."
+    - "For most people little changed. The enslaved gained nothing from the breakup. The law of 1821, which freed only children born after it, and only as adults, stayed in force in the new states, and slavery itself lasted there until the 1850s."
+  facts:
+    - [Result, "The Republic of Colombia broke up"]
+    - [Venezuela, "a separate republic under Páez"]
+    - [Ecuador, "a separate republic under Flores"]
+    - [New Granada, "the rest, with Panama, from November 1831"]
+    - [Dead, "not counted; little fighting"]
+    - [Treaties, "Agreement of Apulo, 28 April 1831"]
