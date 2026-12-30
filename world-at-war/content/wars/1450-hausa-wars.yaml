@@ -2,7 +2,7 @@ id: hausa-wars
 name: Wars of the Hausa kingdoms
 start: "1450"
 end: "1650"
-tier: C
+tier: B
 summary: "Wars among the Hausa kingdoms of today’s northern Nigeria and southern Niger, and with the empires around them, from about 1450 to 1650, as the Kano Chronicle and other Hausa, Bornu and Timbuktu writings tell them. Kano, Katsina, Zazzau (Zaria), Gobir and the other walled city-states grew rich on the trade between the forest and the Sahara and fought one another for routes, farmland and tribute, while Zazzau, on the southern frontier, raided southwards and supplied the others with slaves. Bornu claimed overlordship: the Kano Chronicle says that Abdullahi Burja (1438–1452 in its reckoning) paid tribute to Bornu, and that Muhammad Kisoki (1509–1565) raided the Bornu province of Birnin Unguru and beat off a Bornu army that attacked Kano soon after. The same chronicle tells of the first war between Kano and Katsina, under Muhammad Rumfa (1463–1499), which lasted eleven years without a victor. Songhai’s Askia Muhammad led an expedition to Katsina in 1512–1513, and Kanta Kotal of Kebbi broke away from Songhai to found a kingdom in the west (see Askia Muhammad’s wars); Leo Africanus wrote that the askia had conquered the Hausa states, which historians doubt. Hausa tradition remembers Amina, queen of Zazzau, as a conqueror who took tribute as far as Nupe and Kwararafa and built walled camps; the Kano Chronicle places her in the early fifteenth century, other traditions and the historian Abdullahi Smith in the sixteenth, after 1576, and the details of her life are debated. Under Muhammad Zaki (1582–1618), after years in which Katsina harried Kano, a Kano army defeated Katsina at Guraji and took about 400 horses; Kutumbi (1623–1648) besieged Katsina and, by the chronicle’s account, died of wounds after a later battle with it. Pressed by the raids of Kwararafa from the south, Kano and Katsina made peace about 1650."
 countries: [ng, ne]
 sides:
@@ -10,22 +10,32 @@ sides:
     name: Kano
     polities: [kano]
     ink: blue
+    moves: Kano moves
+    success: Kano success
   - id: kt
     name: Katsina
     polities: [katsina]
     ink: red
+    moves: Katsina moves
+    success: Katsina success
   - id: zz
     name: Zazzau (Zaria)
     polities: [zazzau]
     ink: purple
+    moves: Zazzau moves
+    success: Zazzau success
   - id: br
     name: Bornu
     polities: [kanem-bornu]
     ink: teal
+    moves: Bornu moves
+    success: Bornu success
   - id: so
     name: Songhai Empire
     polities: [songhai]
     ink: orange
+    moves: Songhai moves
+    success: Songhai success
 notes:
   - The Kano Chronicle, the main source, was written down in its present form in the late nineteenth century from older materials and traditions; its reign dates are its own reckoning and its versions differ. Bornu and Timbuktu writers and the traveller Leo Africanus add a few independent notices.
 sources:
@@ -45,3 +55,178 @@ sources:
     url: https://en.wikipedia.org/wiki/Kutumbi
   - title: Kwararafa (Wikipedia)
     url: https://en.wikipedia.org/wiki/Kwararafa
+  - title: "H. R. Palmer, The Kano Chronicle (Journal of the Royal Anthropological Institute 38, 1908)"
+    url: https://archive.org/details/v38a39journalofro38royauoft
+steps:
+  - title: Kano between Katsina and Bornu
+    date: c. 1450–1509
+    when: "1463"
+    borders: "1499-06-01"
+    countries: [ng, ne]
+    body:
+      - "The Kano Chronicle, written down from older traditions, is the main witness to these wars, and its dates are its own reckoning. Under Abdullahi Burja (1438–1452), it says, Kano began to send tribute to Bornu. In the same reign the galadima Daudu raided the south for seven years and settled the captives in 21 new towns, 1,000 slaves in each. The first war with Katsina came under Muhammad Rumfa (1463–1499). It lasted eleven years, and neither side won."
+      - "Rumfa’s son Abdullahi (1499–1509) camped for four months at Tsagero near Katsina and then marched on Zazzau. The chronicle claims that he conquered both, but both stayed independent. The king of Bornu, the overlord, then came with an army and camped at Gunduawa near Kano. Abdullahi went out to him with his scholars and submitted, and Bornu withdrew. The chronicle also tells of Amina, princess of Zazzau, who conquered as far as Nupe and Kwararafa. It puts her before 1438, while other traditions place her a century later."
+    facts:
+      - [First war of Kano and Katsina, "Eleven years, under Rumfa (1463–1499)"]
+      - [Camp at Tsagero, "Four months, between 1499 and 1509"]
+      - [Kano submits to Bornu, "Between 1499 and 1509"]
+    markers:
+      - kind: capital
+        side: kn
+        name: Kano
+        date: 15th century
+        text: Rumfa extended the city walls and founded the Kurmi market.
+        lonlat: [8.517, 12.0]
+        lp: r
+      - kind: siege
+        side: kn
+        name: Tsagero
+        date: c. 1499–1509
+        text: Abdullahi of Kano camped here for four months in his war on Katsina.
+        lonlat: [7.75, 12.9]
+        lp: r
+      - kind: capital
+        side: kt
+        name: Katsina
+        date: 15th century
+        text: Kano’s rival on the road to the Sahara.
+        lonlat: [7.602, 12.991]
+        lp: l
+      - kind: capital
+        side: zz
+        name: Zazzau (Turunku, later Zaria)
+        date: 15th century
+        text: The southern kingdom, attacked by Abdullahi of Kano.
+        lonlat: [7.55, 10.95]
+        lp: b
+    arrows:
+      - side: kn
+        label: Abdullahi to Tsagero
+        phase: 1
+        via: [[8.4, 12.1], [8.1, 12.5], [7.8, 12.83]]
+      - side: kn
+        label: Against Zazzau
+        phase: 2
+        via: [[7.7, 12.7], [7.5, 11.9], [7.55, 11.1]]
+      - side: br
+        label: King of Bornu
+        phase: 3
+        via: [[11.8, 12.9], [10.2, 12.6], [8.75, 12.15]]
+  - title: Kisoki’s raid and Katsina at the gates
+    date: 1509–1573
+    when: "1512"
+    borders: "1550-01-01"
+    countries: [ng, ne]
+    body:
+      - "Songhai marched on Katsina in about 1512, but it did not hold the Hausa cities for long. Muhammad Kisoki of Kano (1509–1565) felt strong enough to raid Bornu. He took the town of Birnin Unguru and ordered his men to seize no people, only clothes and horses. The king of Bornu asked what he meant by it, and Kisoki answered that he did not know, except that war was the will of God. Bornu’s army came to Kano the next year and left without taking it."
+      - "Under Abubakr Kado (1565–1573) it was Katsina that attacked. Its army camped before the gates of Kano, beat the men who came out and laid the country waste. The chronicle says that people were left only in walled towns and rocky places such as Karaye, while the king and his chiefs spent their days in prayer."
+    facts:
+      - [Songhai’s expedition to Katsina, "1512–1513"]
+      - [Raid on Birnin Unguru, "Under Kisoki (1509–1565)"]
+      - [Katsina at the gates of Kano, "Between 1565 and 1573"]
+    markers:
+      - kind: taken
+        side: kn
+        name: Birnin Unguru (perhaps Nguru)
+        date: Before 1565
+        text: Kisoki took the Bornu town for clothes and horses. That it was today’s Nguru is a guess from the name.
+        lonlat: [10.455, 12.877]
+        lp: r
+      - kind: held
+        side: kn
+        name: Kano
+        date: Before 1565
+        text: The army of Bornu failed to take the city.
+        lonlat: [8.517, 12.0]
+        lp: b
+      - kind: held
+        name: Karaye
+        date: 1565–1573
+        text: One of the walled and rocky places where people were safe from Katsina’s raids.
+        lonlat: [8.015, 11.784]
+        lp: l
+    arrows:
+      - side: kn
+        label: Kisoki
+        phase: 1
+        via: [[8.65, 12.15], [9.4, 12.6], [10.3, 12.87]]
+      - side: br
+        label: Bornu
+        phase: 2
+        via: [[11.6, 12.6], [10.1, 12.2], [8.7, 11.98]]
+      - side: kt
+        label: Katsina
+        phase: 3
+        via: [[7.7, 12.9], [8.0, 12.5], [8.4, 12.1]]
+    areas:
+      - style: contested
+        side: kt
+        label: Country laid waste by Katsina (approximate)
+        polygon: [[7.75, 12.5], [8.2, 12.65], [8.75, 12.3], [8.7, 11.85], [8.2, 11.75], [7.8, 12.0]]
+  - title: Guraji, Kutumbi and the peace
+    date: 1582–1651
+    when: "1582"
+    borders: "1618-01-01"
+    countries: [ng, ne]
+    body:
+      - "Muhammad Zaki of Kano (1582–1618) had enemies on two sides. Kwararafa, a power on the Benue, overran Kano, and people fled north to Daura. There was a famine that the chronicle says lasted eleven years. Near the end of his life Zaki led an army to Katsina and won a battle at Guraji on the morning of the feast. His men took 400 horses and 60 suits of horse armour. He died at Karaye on the way home."
+      - "His son Nazaki offered peace, which Katsina refused, and beat the Katsina army at Karaye. Kutumbi (1623–1648) shut Katsina in for nine months from his camp at Dugazawa. In a later war he camped too close to the western gate. The Katsina army came out by night, broke his camp and chased his men as far as Yashi, and he died within three days. Under Shekkarau (1649–1651) three men of religion, Shehu Atuman, Mallam Bawa and Liman Yandoiya, made peace between the two cities."
+    facts:
+      - [Taken at Guraji, "400 horses and 60 suits of horse armour"]
+      - [Siege from Dugazawa, "Nine months, under Kutumbi (1623–1648)"]
+      - [Peace of Kano and Katsina, "Between 1649 and 1651"]
+    markers:
+      - kind: battle
+        side: kn
+        name: Guraji (approximate)
+        date: c. 1618
+        text: Zaki of Kano beat the Katsina army on the day of the feast. The exact place is not known.
+        lonlat: [7.68, 13.05]
+        lp: t
+      - kind: siege
+        side: kn
+        name: Dugazawa
+        date: 1623–1648
+        text: From this camp Kutumbi closed the roads to Katsina for nine months.
+        lonlat: [7.646, 12.829]
+        lp: r
+      - kind: battle
+        side: kn
+        name: Karaye
+        date: 1618–1623
+        text: Nazaki of Kano beat an invading army from Katsina.
+        lonlat: [8.015, 11.784]
+        lp: b
+      - kind: battle
+        side: kt
+        name: Yashi
+        date: c. 1648
+        text: The Katsina army pursued Kutumbi’s broken force to this place.
+        lonlat: [7.929, 12.369]
+        lp: r
+    arrows:
+      - side: kn
+        label: Zaki
+        phase: 1
+        via: [[7.95, 11.95], [7.6, 12.4], [7.5, 12.8]]
+      - side: kn
+        label: Kutumbi
+        phase: 2
+        via: [[8.45, 12.12], [8.15, 12.55], [7.75, 12.78]]
+      - side: kt
+        label: Pursuit
+        phase: 3
+        via: [[7.5, 12.93], [7.55, 12.6], [7.85, 12.42]]
+outcome:
+  title: Two centuries of war without a winner
+  land: false                # the borders moved between Songhai, Kebbi and Bornu in other wars, not between the Hausa cities
+  countries: [ng, ne]
+  body:
+    - "The Kano Chronicle ends the long war with a sentence of Shehu Atuman, that whichever of the two attacked the other would never win until the day of judgment. Kano and Katsina kept their walls, kings and lands, and no city had managed to unite the Hausa country. The chronicle is Kano’s own story. Katsina’s side of it is not known to the same degree."
+    - "Farmers outside the walls lost most, through raids, hunger and capture, and people from the south were taken as slaves and settled on royal estates. Kwararafa attacked again soon after the peace and broke down one of Kano’s gates in the 1650s. The kingdoms stood until the jihad of Usman dan Fodio in 1804–1808."
+  facts:
+    - [Result, "No winner; peace between Kano and Katsina"]
+    - [Land, "No lasting change between the cities"]
+    - [Losses, "Not known"]
+    - [Tribute, "Kano to Bornu from the 15th century, by its own chronicle"]
+    - [Treaties, "Peace of Kano and Katsina, 1649–1651"]

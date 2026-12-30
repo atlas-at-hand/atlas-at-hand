@@ -40,8 +40,22 @@ export function formatHour(minute: number): string {
   return `${String(Math.floor(inDay / 60)).padStart(2, '0')}:${String(inDay % 60).padStart(2, '0')}`;
 }
 
+/** How a story counts its time: its first day, and whether its days and hours are known. */
+export interface Dated {
+  day: number;
+  clock: boolean;
+  days?: false;
+}
+
+/** The day of a minute, or such as "c. 1003" in a story whose days nobody knows. */
+export function formatDate({ day, days }: Dated, minute: number): string {
+  const date = dayAt(day, minute);
+  return days === false ? t('warCirca', { date: formatYear(date.year, locale, eraLabels) }) : formatDay(date);
+}
+
 /** The time of a minute as the player shows it. */
-export function formatTime({ day, clock }: { day: number; clock: boolean }, minute: number): string {
-  const date = formatDay(dayAt(day, minute));
+export function formatTime(story: Dated, minute: number): string {
+  const { clock } = story;
+  const date = formatDate(story, minute);
   return clock ? t('happeningTime', { date, hour: formatHour(minute) }) : date;
 }
