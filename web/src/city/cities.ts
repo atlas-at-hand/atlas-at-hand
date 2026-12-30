@@ -705,6 +705,11 @@ export const CITIES = [
     id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
     home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },
   },
+  {
+    // From over the castle and the Ouse, across the walled town to the minster.
+    id: 'york', lat: 53.9590, lon: -1.0830, reach: 13_000,
+    home: { lat: 53.9590, lon: -1.0825, height: 1_900, tilt: 58, heading: 350 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

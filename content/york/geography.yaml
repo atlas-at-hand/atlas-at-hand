@@ -1,0 +1,414 @@
+# Where York was built up and when, its walls, its two rivers and the King's Fishpool, the streets cut through it,
+# squares, gardens, bridges and the villages around it. Places are latitude and longitude. The fortress is laid out from
+# the lines and gates in the Royal Commission's inventory (https://www.british-history.ac.uk/rchme/york/vol1/pp5-47), and
+# the walls follow OpenStreetMap. The rest is drawn by hand from today's streets and from what the articles say, and is
+# approximate.
+
+# Parts of the city where today's buildings without a year of their own take one by rule (modern.py), in this order.
+zones:
+  # Between the Ouse, the Foss and the walls: the ground of the fortress and of the Viking town below it.
+  northeast: &northeast [[53.96026, -1.08718], [53.96136, -1.08711], [53.96256, -1.08530], [53.96461, -1.08207], [53.96280, -1.07865], [53.96184, -1.07675], [53.96122, -1.07618],
+                         [53.96128, -1.07460], [53.95960, -1.07540], [53.95840, -1.07690], [53.95730, -1.07860], [53.95600, -1.07870], [53.95470, -1.07820], [53.95430, -1.08010],
+                         [53.95560, -1.08200], [53.95730, -1.08330], [53.95880, -1.08480]]
+  # The walled town over the Ouse, on the ground of the Roman colonia.
+  micklegate: &micklegate [[53.95390, -1.08200], [53.95317, -1.08445], [53.95403, -1.08645], [53.95488, -1.08844], [53.95583, -1.09080], [53.95654, -1.09246], [53.95775, -1.09153],
+                           [53.95870, -1.09012], [53.95973, -1.08798], [53.95850, -1.08560], [53.95700, -1.08440], [53.95540, -1.08290]]
+  # The walled suburb between the Foss and the King's Fishpool.
+  walmgate: &walmgate [[53.95765, -1.07770], [53.95700, -1.07600], [53.95740, -1.07350], [53.95796, -1.07140], [53.95642, -1.07089], [53.95541, -1.07074], [53.95457, -1.07147],
+                       [53.95403, -1.07515], [53.95389, -1.07661], [53.95460, -1.07740], [53.95610, -1.07710]]
+
+# The fortress of the Ninth Legion: its west corner under the Multangular Tower, which way its length runs, and how long
+# and wide it is in metres. legion.py lays out its barracks.
+fortress: {corner: [53.96137, -1.08715], bearing: 42.9, length: 474, width: 411}
+
+# Places before the later streets, with the share of their lots built on in each year. A place belongs to the first
+# quarter that holds it. 
+early:
+  # Shops, workshops and houses outside the fortress, between its south-west front and the Ouse, down to the Foss.
+  - name: The settlement by the Ouse
+    lot: 300
+    levels: [[72, 0], [90, 0.25], [150, 0.4], [250, 0.5], [330, 0.4], [400, 0.1], [430, 0]]
+    area: [[53.96055, -1.08740], [53.96110, -1.08730], [53.95870, -1.08280], [53.95960, -1.08080], [53.95800, -1.07900], [53.95700, -1.08050], [53.95780, -1.08330]]
+  # The enclosure of unknown use beside the fortress and the houses along the road to the north.
+  - name: The settlement by Bootham
+    lot: 340
+    levels: [[80, 0], [120, 0.15], [200, 0.25], [330, 0.2], [400, 0]]
+    area: [[53.96270, -1.08560], [53.96160, -1.08760], [53.96240, -1.08950], [53.96440, -1.08860], [53.96400, -1.08720]]
+  # The town over the river, with its public buildings and houses along a grid of streets on terraces.
+  - name: The colonia by the bridge
+    lot: 420
+    levels: [[80, 0], [110, 0.15], [150, 0.35], [210, 0.6], [300, 0.65], [350, 0.5], [390, 0.2], [430, 0]]
+    area: [[53.95960, -1.08830], [53.95880, -1.09000], [53.95760, -1.08880], [53.95640, -1.08640], [53.95700, -1.08480], [53.95850, -1.08600]]
+  - name: The colonia on the hill
+    lot: 480
+    levels: [[120, 0], [160, 0.15], [210, 0.45], [300, 0.5], [350, 0.4], [390, 0.15], [430, 0]]
+    area: [[53.95780, -1.09100], [53.95660, -1.09220], [53.95560, -1.09000], [53.95420, -1.08660], [53.95350, -1.08440], [53.95440, -1.08320], [53.95720, -1.08480], [53.95880, -1.09000]]
+  - name: The suburb on the road to Tadcaster
+    lot: 380
+    levels: [[100, 0], [180, 0.15], [300, 0.15], [390, 0]]
+    area: [[53.95560, -1.09090], [53.95590, -1.09160], [53.95300, -1.09560], [53.95270, -1.09500]]
+  # The church and the houses of the bishop and his people, whose places nobody has found.
+  - name: Eoforwic around the minster
+    lot: 300
+    levels: [[600, 0], [630, 0.08], [735, 0.2], [780, 0.28], [860, 0.25], [880, 0.35], [950, 0]]
+    area: [[53.96330, -1.08360], [53.96400, -1.08180], [53.96190, -1.07860], [53.96060, -1.08080], [53.96160, -1.08360]]
+  - name: Houses among the Roman walls
+    lot: 320
+    levels: [[430, 0], [450, 0.03], [620, 0.05], [735, 0.12], [860, 0.12], [900, 0]]
+    area: [[53.96130, -1.08690], [53.96240, -1.08500], [53.96050, -1.08100], [53.95900, -1.08260]]
+  # The trading place at the meeting of the Ouse and the Foss, found by digging in Fishergate.
+  - name: The trading place by Fishergate
+    lot: 240
+    levels: [[690, 0], [715, 0.4], [780, 0.35], [860, 0.2], [880, 0]]
+    area: [[53.95400, -1.07700], [53.95360, -1.07560], [53.95120, -1.07560], [53.95130, -1.07760]]
+  - name: Farms on the hill of Bishophill
+    lot: 340
+    levels: [[640, 0], [700, 0.08], [800, 0.12], [870, 0.15], [920, 0]]
+    area: [[53.95720, -1.08500], [53.95600, -1.08900], [53.95480, -1.08720], [53.95480, -1.08450]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside.
+growth:
+  # The Viking town: Coppergate and the streets down to both rivers, and those laid over the fortress.
+  - year: 920
+    areas: [[[53.95930, -1.08260], [53.96040, -1.08060], [53.95990, -1.07960], [53.95890, -1.07850], [53.95760, -1.07820], [53.95680, -1.08020], [53.95730, -1.08290], [53.95810, -1.08350]],
+            [[53.95770, -1.08520], [53.95770, -1.08700], [53.95640, -1.08900], [53.95590, -1.08860], [53.95690, -1.08600], [53.95620, -1.08420], [53.95700, -1.08400]]]
+  - year: 985
+    areas: [[[53.96080, -1.08650], [53.96180, -1.08430], [53.96180, -1.08200], [53.96300, -1.07900], [53.96230, -1.07760], [53.96030, -1.07940], [53.95870, -1.08260], [53.95880, -1.08470]],
+            [[53.95780, -1.07790], [53.95730, -1.07560], [53.95620, -1.07420], [53.95560, -1.07480], [53.95660, -1.07700]],
+            [[53.95700, -1.08940], [53.95620, -1.09090], [53.95530, -1.08980], [53.95610, -1.08760], [53.95450, -1.08400], [53.95560, -1.08290], [53.95770, -1.08520], [53.95890, -1.08640], [53.95830, -1.08780]]]
+  - year: 1060
+    areas: [[[53.96110, -1.07760], [53.96100, -1.07570], [53.95900, -1.07620], [53.95830, -1.07750], [53.95970, -1.07960]],
+            [[53.95650, -1.07520], [53.95560, -1.07130], [53.95470, -1.07180], [53.95540, -1.07560]],
+            [[53.96320, -1.08470], [53.96440, -1.08220], [53.96330, -1.08000], [53.96170, -1.08250], [53.96170, -1.08450]]]
+  # The suburbs outside the bars of the medieval town.
+  - year: 1200
+    areas: [[[53.96300, -1.08530], [53.96430, -1.08820], [53.96490, -1.08790], [53.96380, -1.08500]],
+            [[53.96300, -1.08500], [53.96500, -1.08340], [53.96470, -1.08260], [53.96290, -1.08440]],
+            [[53.96290, -1.07840], [53.96450, -1.07560], [53.96400, -1.07490], [53.96240, -1.07760]],
+            [[53.95560, -1.07060], [53.95480, -1.06560], [53.95420, -1.06580], [53.95500, -1.07080]],
+            [[53.95560, -1.09090], [53.95600, -1.09150], [53.95400, -1.09400], [53.95360, -1.09320]],
+            [[53.95390, -1.07700], [53.95390, -1.07540], [53.95160, -1.07540], [53.95160, -1.07640]],
+            [[53.95310, -1.08430], [53.95290, -1.08040], [53.95230, -1.08040], [53.95240, -1.08420]]]
+  - year: 1320
+    areas: [*northeast, *micklegate, *walmgate,
+            [[53.96430, -1.08820], [53.96600, -1.09120], [53.96650, -1.09060], [53.96480, -1.08760]],
+            [[53.96360, -1.08720], [53.96100, -1.09090], [53.96150, -1.09150], [53.96420, -1.08790]],
+            [[53.95480, -1.06560], [53.95460, -1.06060], [53.95410, -1.06060], [53.95420, -1.06580]]]
+  # What was built again after the siege of 1644, when the suburbs had burned.
+  - year: 1760
+    areas: [[[53.95400, -1.09450], [53.95300, -1.09580], [53.95260, -1.09500], [53.95350, -1.09330]],
+            [[53.96560, -1.07400], [53.96430, -1.07600], [53.96380, -1.07520], [53.96520, -1.07340]]]
+  - year: 1832
+    areas: [[[53.96530, -1.08340], [53.96660, -1.08060], [53.96560, -1.07880], [53.96400, -1.08060], [53.96480, -1.08260]],
+            [[53.95310, -1.09570], [53.95130, -1.09860], [53.95080, -1.09800], [53.95260, -1.09480]],
+            [[53.95560, -1.09100], [53.95520, -1.08960], [53.95300, -1.08500], [53.95250, -1.08560], [53.95480, -1.09100]],
+            [[53.95390, -1.07520], [53.95400, -1.07160], [53.95250, -1.07200], [53.95260, -1.07560]],
+            [[53.96600, -1.09120], [53.96860, -1.09560], [53.96910, -1.09480], [53.96660, -1.09040]],
+            [[53.96640, -1.07300], [53.96700, -1.06900], [53.96620, -1.06860], [53.96560, -1.07280]]]
+  - year: 1852
+    areas: [[[53.96660, -1.08060], [53.96800, -1.08000], [53.96760, -1.07660], [53.96500, -1.07640], [53.96560, -1.07880]],
+            [[53.95310, -1.08480], [53.95300, -1.08100], [53.95080, -1.08140], [53.95100, -1.08520]],
+            [[53.95430, -1.09400], [53.95460, -1.10000], [53.95300, -1.10060], [53.95280, -1.09580]],
+            [[53.95430, -1.07150], [53.95410, -1.06620], [53.95200, -1.06700], [53.95210, -1.07210]]]
+  # From here on the houses are today's (modern.py): the terraces of the railway and the chocolate works.
+  - year: 1892
+    areas: [[[53.95280, -1.08600], [53.95200, -1.08100], [53.94650, -1.08250], [53.94640, -1.08800], [53.95150, -1.08950]],
+            [[53.95260, -1.07650], [53.95240, -1.07200], [53.94850, -1.07300], [53.94850, -1.07650]],
+            [[53.96480, -1.11150], [53.96520, -1.10400], [53.96330, -1.10250], [53.96280, -1.10950]],
+            [[53.97200, -1.08300], [53.97200, -1.07700], [53.96760, -1.07700], [53.96780, -1.08250]],
+            [[53.95760, -1.10900], [53.95740, -1.10000], [53.95320, -1.09960], [53.95330, -1.10850]],
+            [[53.96900, -1.09600], [53.97100, -1.10000], [53.97250, -1.09800], [53.96800, -1.08800], [53.96650, -1.09000]],
+            [[53.96780, -1.06900], [53.96800, -1.05700], [53.96450, -1.05700], [53.96480, -1.06950]]]
+  - year: 1914
+    areas: [[[53.95150, -1.09500], [53.95150, -1.08450], [53.94300, -1.08600], [53.94250, -1.09350]],
+            [[53.97450, -1.08300], [53.97500, -1.07100], [53.96900, -1.07050], [53.96850, -1.08250]],
+            [[53.97200, -1.09500], [53.97250, -1.08500], [53.96750, -1.08500], [53.96750, -1.09300]],
+            [[53.95700, -1.12600], [53.95750, -1.10800], [53.95300, -1.10800], [53.95250, -1.12500]],
+            [[53.95900, -1.07050], [53.96000, -1.06000], [53.95400, -1.06000], [53.95450, -1.07050]],
+            [[53.94850, -1.07650], [53.94850, -1.07050], [53.93900, -1.07050], [53.93900, -1.07600]]]
+  - year: 1939
+    areas: [[[53.96750, -1.06500], [53.96900, -1.04000], [53.95400, -1.03800], [53.95350, -1.06200]],
+            [[53.98100, -1.09500], [53.98100, -1.07000], [53.97200, -1.06900], [53.97100, -1.09500]],
+            [[53.96600, -1.13800], [53.96500, -1.11000], [53.95000, -1.11000], [53.94950, -1.13500]],
+            [[53.95000, -1.12000], [53.95000, -1.09800], [53.93200, -1.10200], [53.93200, -1.12000]],
+            [[53.98000, -1.12000], [53.98000, -1.09500], [53.96900, -1.09700], [53.97000, -1.11500]]]
+  - year: 1970
+    areas: [[[53.97200, -1.15500], [53.97000, -1.13000], [53.94000, -1.12500], [53.93500, -1.14500], [53.95000, -1.15500]],
+            [[54.00000, -1.07500], [54.00000, -1.05000], [53.97500, -1.05000], [53.97300, -1.07000]],
+            [[53.94000, -1.08000], [53.94000, -1.05500], [53.92500, -1.05800], [53.92500, -1.07800]],
+            [[53.97000, -1.04500], [53.97000, -1.02000], [53.94800, -1.02500], [53.95000, -1.04500]]]
+
+# Areas where a fire or a war ended most houses at once. Most of an area was built again within `until`, and `rebuilt` is
+# the share of lots that were. In September 1069 the Norman garrisons set fire to the houses around the castles, and the
+# fire took the city. In 1086 much of it still lay waste. In June 1137 a fire is said to have burned the minster, St Mary's
+# and many churches. The Royalists burned the suburbs before and during the siege of 1644. The areas are estimates.
+fires:
+  - {year: 1069, until: 1150, rebuilt: 0.85, area: *northeast}
+  - {year: 1069, until: 1150, rebuilt: 0.8, area: *micklegate}
+  - {year: 1069, until: 1160, rebuilt: 0.8, area: *walmgate}
+  - {year: 1137, until: 1150, rebuilt: 0.95, area: [[53.96400, -1.08250], [53.96250, -1.07900], [53.95900, -1.07900], [53.95750, -1.08300], [53.96100, -1.08650]]}
+  - &siege {year: 1644, until: 1720, rebuilt: 0.7, area: [[53.96290, -1.08540], [53.96480, -1.08200], [53.96900, -1.08600], [53.96900, -1.09700], [53.96400, -1.09300], [53.96100, -1.09200], [53.96240, -1.08940], [53.96370, -1.08710]]}
+  - {<<: *siege, area: [[53.96280, -1.07860], [53.96150, -1.07560], [53.96500, -1.07100], [53.96900, -1.07100], [53.96650, -1.07800], [53.96480, -1.08150]]}
+  - {<<: *siege, area: [[53.95560, -1.07060], [53.95400, -1.07150], [53.95380, -1.07700], [53.95000, -1.07700], [53.95000, -1.06000], [53.95600, -1.06000]]}
+  - {<<: *siege, area: [[53.95600, -1.09120], [53.95390, -1.08640], [53.95300, -1.08440], [53.95370, -1.08000], [53.95000, -1.08000], [53.95000, -1.10200], [53.95400, -1.10200]]}
+
+# Villages around the city, with the share of their lots built on in each year, until the city swallowed them. Most are
+# in Domesday Book, many of them waste or half waste after the harrying of 1069 and 1070.
+villages:
+  - {name: Clifton, at: [53.97000, -1.09780], radius: 150, levels: &near [[850, 0], [950, 0.25], [1068, 0.3], [1071, 0.05], [1200, 0.35], [1340, 0.45], [1400, 0.3], [1640, 0.35], [1646, 0.15], [1700, 0.35], [1850, 0]]}
+  - {name: Heworth, at: [53.96630, -1.05900], radius: 170, levels: *near}
+  - {name: Fulford, at: [53.93780, -1.07270], radius: 200, levels: *near}
+  - {name: Acomb, at: [53.95620, -1.12650], radius: 230, levels: &far [[850, 0], [950, 0.25], [1068, 0.3], [1071, 0.05], [1200, 0.35], [1340, 0.45], [1400, 0.3], [1700, 0.4], [1880, 0.5], [1935, 0]]}
+  - {name: Holgate, at: [53.95560, -1.10700], radius: 110, levels: *near}
+  - {name: Dringhouses, at: [53.94020, -1.10670], radius: 160, levels: *far}
+  - {name: Middlethorpe, at: [53.92900, -1.09700], radius: 140, levels: *far}
+  - {name: Bishopthorpe, at: [53.92180, -1.10020], radius: 200, levels: &whole [[850, 0], [950, 0.25], [1068, 0.3], [1071, 0.05], [1200, 0.35], [1340, 0.45], [1400, 0.3], [1700, 0.4], [1880, 0.5], [1960, 0]]}
+  - {name: Copmanthorpe, at: [53.91520, -1.14050], radius: 200, levels: *whole}
+  - {name: Askham Bryan, at: [53.92850, -1.16250], radius: 170, levels: *whole}
+  - {name: Askham Richard, at: [53.92500, -1.18400], radius: 160, levels: *whole}
+  - {name: Rufforth, at: [53.95650, -1.20000], radius: 180, levels: *whole}
+  - {name: Knapton, at: [53.96450, -1.15200], radius: 130, levels: *whole}
+  - {name: Nether Poppleton, at: [53.98900, -1.14900], radius: 190, levels: *whole}
+  - {name: Upper Poppleton, at: [53.98000, -1.15500], radius: 190, levels: *whole}
+  - {name: Skelton, at: [54.00100, -1.13300], radius: 170, levels: *whole}
+  - {name: Rawcliffe, at: [53.98350, -1.11500], radius: 130, levels: *whole}
+  - {name: Wigginton, at: [54.01900, -1.09300], radius: 180, levels: *whole}
+  - {name: Haxby, at: [54.01620, -1.07800], radius: 230, levels: *whole}
+  - {name: Huntington, at: [53.99350, -1.06200], radius: 200, levels: *whole}
+  - {name: Earswick, at: [54.00700, -1.05700], radius: 130, levels: *whole}
+  - {name: Stockton on the Forest, at: [53.99050, -1.00300], radius: 200, levels: *whole}
+  - {name: Osbaldwick, at: [53.95320, -1.03050], radius: 170, levels: *whole}
+  - {name: Murton, at: [53.96050, -1.00900], radius: 140, levels: *whole}
+  - {name: Dunnington, at: [53.95900, -0.98500], radius: 220, levels: *whole}
+  - {name: Heslington, at: [53.94600, -1.04780], radius: 210, levels: *whole}
+  - {name: Naburn, at: [53.90600, -1.08900], radius: 180, levels: *whole}
+  - {name: Elvington, at: [53.92100, -0.93500], radius: 190, levels: *whole}
+  - {name: Holtby, at: [53.97500, -0.96300], radius: 140, levels: *whole}
+  - {name: Warthill, at: [53.98900, -0.96700], radius: 150, levels: *whole}
+  - {name: Strensall, at: [54.03800, -1.03600], radius: 200, levels: *whole}
+
+# The two rivers were wider before the town took ground from their banks: today's water grows by so many metres until a
+# year. The King's Fishpool in `fills` was water from the year the Conqueror dammed the Foss until each part had silted up
+# or was filled. `dug` are waters of today that were dug later. How wide the rivers were and where the pool lay are
+# estimates from the low ground on Ordnance Survey's heights.
+banks:
+  - {name: Ouse, until: 350, by: 16, area: &ouse [[53.86000, -1.18000], [53.86000, -1.05000], [53.95200, -1.07900], [53.95500, -1.08020], [53.96200, -1.08600], [53.97500, -1.09000], [54.06000, -1.20000], [53.97000, -1.28000]]}
+  - {name: Ouse, until: 1068, by: 12, area: *ouse}
+  - {name: Ouse, until: 1250, by: 7, area: *ouse}
+  - {name: Foss, until: 1068, by: 13, area: [[53.95200, -1.07900], [53.95500, -1.08020], [53.96200, -1.08600], [53.97500, -1.09000], [54.06000, -1.10000], [54.06000, -1.02000], [53.97000, -1.05500], [53.95200, -1.07000]]}
+fills:
+  - {name: The pool by the castle, from: 1069, year: 1740, area: [[53.95410, -1.07880], [53.95530, -1.07800], [53.95620, -1.07830], [53.95720, -1.07840], [53.95770, -1.07770], [53.95700, -1.07730],
+                                                     [53.95600, -1.07720], [53.95500, -1.07720], [53.95410, -1.07760]]}
+  - {name: The pool below Hungate, from: 1069, year: 1740, area: [[53.95765, -1.07790], [53.95840, -1.07690], [53.95900, -1.07560], [53.95990, -1.07500], [53.96100, -1.07400], [53.96120, -1.07260],
+                                                      [53.95900, -1.07180], [53.95790, -1.07180], [53.95740, -1.07350], [53.95700, -1.07560], [53.95730, -1.07740]]}
+  - {name: Foss Islands, from: 1069, year: 1855, area: [[53.96100, -1.07400], [53.96130, -1.07150], [53.96080, -1.06950], [53.95960, -1.06900], [53.95830, -1.06960], [53.95800, -1.07100], [53.95900, -1.07180]]}
+  - {name: The arm towards St Nicholas's, from: 1069, year: 1740, area: [[53.96110, -1.07000], [53.96090, -1.06700], [53.96040, -1.06300], [53.95970, -1.06300], [53.95950, -1.06700], [53.95930, -1.06960]]}
+  - {name: The arm up the Foss, from: 1069, year: 1740, area: [[53.96090, -1.07420], [53.96250, -1.07340], [53.96400, -1.07360], [53.96560, -1.07400], [53.96560, -1.07280], [53.96400, -1.07240], [53.96250, -1.07200],
+                                                    [53.96110, -1.07230]]}
+  # The moat of the castle, fed by the dammed Foss.
+  - {name: The castle moat, from: 1069, year: 1740, flat: false, area: [[53.95430, -1.07930], [53.95480, -1.08000], [53.95540, -1.08080], [53.95600, -1.08110], [53.95640, -1.08020], [53.95625, -1.07880], [53.95600, -1.07880],
+                                               [53.95615, -1.08000], [53.95590, -1.08070], [53.95550, -1.08040], [53.95500, -1.07960], [53.95450, -1.07900]]}
+dug:
+  - {name: Wormald's Cut, from: 1856, lines: [w59091133], width: 14}
+  - {name: The lake of the university, from: 1965, osm: [r8160311]}
+  - {name: The lake of the campus at Heslington East, from: 2009, osm: [w181672058]}
+  - {name: Rawcliffe Lake, from: 1990, osm: [w24302569]}
+# Every other lake and pond of today: clay and gravel pits, reservoirs, and waters dug for fishing. The year is an estimate.
+ponds: 1900
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Thursday Market, from: 1150, to: now, area: [[53.95975, -1.08250], [53.95985, -1.08175], [53.95940, -1.08150], [53.95925, -1.08225]]}
+  - {name: Parliament Street, from: 1836, to: now, area: [[53.95955, -1.08235], [53.95965, -1.08195], [53.95850, -1.08005], [53.95825, -1.08035]]}
+  - {name: Pavement, from: 1100, to: now, area: [[53.95840, -1.08045], [53.95860, -1.08015], [53.95900, -1.07930], [53.95880, -1.07915], [53.95825, -1.08010]]}
+  - {name: St Helen's Square, from: 1745, to: now, area: [[53.96035, -1.08465], [53.96035, -1.08430], [53.95990, -1.08430], [53.95990, -1.08470]]}
+  - {name: King's Square, from: 1937, to: now, area: [[53.96020, -1.08070], [53.96025, -1.08020], [53.95995, -1.08015], [53.95988, -1.08060]]}
+  - {name: Duncombe Place, from: 1862, to: now, area: [[53.96210, -1.08390], [53.96180, -1.08345], [53.96135, -1.08490], [53.96165, -1.08520]]}
+  - {name: The yard of the castle, from: 1100, to: now, area: [[53.95555, -1.07980], [53.95565, -1.07860], [53.95510, -1.07850], [53.95500, -1.07970]]}
+# Grass where nobody built houses, in the years they were kept open. Unlike squares, they are not paved.
+open:
+  - {name: The castle, from: 1068, to: now, area: [[53.95430, -1.07930], [53.95480, -1.08000], [53.95540, -1.08085], [53.95600, -1.08115], [53.95645, -1.08020], [53.95635, -1.07870], [53.95560, -1.07795], [53.95430, -1.07810]]}
+  - {name: The minster's close, from: 640, to: now, area: [[53.96290, -1.08330], [53.96330, -1.08140], [53.96230, -1.08010], [53.96160, -1.08080], [53.96150, -1.08290], [53.96200, -1.08380]]}
+  - {name: The precinct of St Mary's Abbey, from: 1089, to: now, area: [[53.96110, -1.09060], [53.96240, -1.08900], [53.96360, -1.08720], [53.96290, -1.08600], [53.96190, -1.08640], [53.96050, -1.08760]]}
+  - {name: St George's Field, from: 1100, to: now, area: [[53.95480, -1.08100], [53.95430, -1.07920], [53.95180, -1.08000], [53.95300, -1.08080]]}
+  - {name: The Old Baile, from: 1068, to: 1880, area: [[53.95430, -1.08290], [53.95390, -1.08280], [53.95325, -1.08440], [53.95390, -1.08560], [53.95450, -1.08420]]}
+  - {name: The Dominican friary, from: 1227, to: 1538, area: [[53.95770, -1.09130], [53.95840, -1.08980], [53.95780, -1.08950], [53.95690, -1.09080]]}
+  - {name: The priory of the Holy Trinity, from: 1089, to: 1540, area: [[53.95700, -1.08930], [53.95620, -1.08800], [53.95540, -1.08890], [53.95600, -1.09030]]}
+  - {name: The Franciscan friary, from: 1243, to: 1538, area: [[53.95670, -1.08180], [53.95640, -1.08060], [53.95560, -1.08110], [53.95600, -1.08240]]}
+  - {name: The Knavesmire, from: 1000, to: now, area: [[53.94650, -1.10000], [53.94600, -1.09400], [53.93900, -1.09300], [53.93400, -1.09700], [53.93500, -1.10300], [53.94100, -1.10300]]}
+  - {name: Walmgate Stray, from: 1000, to: now, area: [[53.94800, -1.06900], [53.94700, -1.06000], [53.93900, -1.06100], [53.94000, -1.06800]]}
+
+# Parks of today without the trees of a park: the racecourse on the Knavesmire.
+bare: []
+
+# Gardens that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The gardens of St Mary's Abbey, spread: 260, from: 1140, to: 1540, area: [[53.96150, -1.08980], [53.96200, -1.08860], [53.96110, -1.08760], [53.96070, -1.08850]]}
+  - {name: The gardens of the archbishop's palace, spread: 240, from: 1190, to: 1620, area: [[53.96370, -1.08330], [53.96410, -1.08200], [53.96340, -1.08090], [53.96310, -1.08260]]}
+  - {name: Gardens of the Vicars Choral, spread: 200, from: 1260, to: 1780, area: [[53.96180, -1.07880], [53.96220, -1.07800], [53.96160, -1.07730], [53.96110, -1.07800]]}
+  - {name: The garden of the Merchant Taylors, spread: 200, from: 1420, to: now, area: [[53.96180, -1.07760], [53.96200, -1.07720], [53.96140, -1.07640], [53.96120, -1.07690]]}
+  - {name: The Museum Gardens, spread: 190, from: 1830, to: now, area: [[53.96220, -1.08900], [53.96130, -1.08700], [53.96030, -1.08740], [53.96100, -1.09000]]}
+  - {name: Gardens on the Bishophill, spread: 180, from: 1545, to: 1850, area: [[53.95620, -1.08600], [53.95530, -1.08750], [53.95440, -1.08500], [53.95530, -1.08400]]}
+# Trees in the gardens and orchards behind the houses and outside the walls.
+orchards: [[53.96700, -1.09300], [53.96700, -1.07300], [53.95100, -1.07000], [53.95100, -1.09700]]
+forests:
+  - {name: The forest of Galtres, from: 1000 BCE, to: 1630, area: [[54.05500, -1.17000], [54.05500, -0.98000], [54.00500, -1.00500], [53.99500, -1.05000], [54.00500, -1.10500], [54.02000, -1.16000]]}
+  - {name: Woods in the vale, from: 1000 BCE, to: 150, area: [[53.98000, -1.13000], [53.98500, -1.05000], [53.96800, -1.04000], [53.96600, -1.07000], [53.96800, -1.10500]]}
+  - {name: Woods south of the rivers, from: 1000 BCE, to: 200, area: [[53.95000, -1.06500], [53.94900, -1.02000], [53.92500, -1.02500], [53.93000, -1.06500]]}
+  - {name: Woods on the moraine, from: 1000 BCE, to: 150, area: [[53.96000, -1.15500], [53.95800, -1.11500], [53.94000, -1.11800], [53.93500, -1.15500]]}
+  - {name: Hagg Wood, from: 1000 BCE, to: now, area: [[53.93700, -0.98700], [53.93700, -0.97400], [53.93100, -0.97400], [53.93100, -0.98700]]}
+  - {name: Askham Bogs, from: 1000 BCE, to: now, area: [[53.92700, -1.12900], [53.92600, -1.12200], [53.92200, -1.12400], [53.92350, -1.13000]]}
+
+# Walls and ramparts. The lines of the medieval wall are OpenStreetMap's, joined where the map has gaps.
+walls:
+  # The fortress: a rampart of turf with a palisade, then a wall of stone with small towers inside it.
+  - {name: Rampart of the fortress, from: 71, to: 108, width: 6, height: 4, surface: wood, towers: 44, tower: [5, 6, 0], ditch: 9, around: [53.96175, -1.08228],
+     points: &fortress [[53.96137, -1.08715], [53.96272, -1.08505], [53.96461, -1.08207], [53.96280, -1.07865], [53.96198, -1.07763], [53.96010, -1.08040], [53.95886, -1.08255], [53.96010, -1.08480], [53.96137, -1.08715]]}
+  - {name: Wall of the fortress, from: 108, to: 420, width: 2, height: 6, surface: travertine, towers: 44, tower: [6, 8, 0], merlons: 2.6, around: [53.96175, -1.08228], points: *fortress}
+  # After Rome the north-west and north-east sides stood nearly whole, and the other two were robbed for stone.
+  - {name: Roman walls, from: 420, to: 870, width: 2, height: 4.5, surface: travertine, points: [[53.96137, -1.08715], [53.96272, -1.08505], [53.96461, -1.08207], [53.96280, -1.07865], [53.96215, -1.07790]]}
+  - {name: Robbed Roman walls, from: 420, to: 870, width: 2, height: 2, surface: travertine, points: [[53.96198, -1.07763], [53.96010, -1.08040], [53.95886, -1.08255], [53.96010, -1.08480], [53.96125, -1.08695]]}
+  # What still stands of it in the Museum Gardens.
+  - {name: Roman wall in the Museum Gardens, from: 1830, to: now, width: 2, height: 5, surface: travertine, points: [[53.96134, -1.08702], [53.96104, -1.08641]]}
+  # The wall of the colonia has been seen in a few cuttings only.
+  - {name: Wall of the colonia, from: 237, to: 420, width: 2, height: 5, surface: travertine, merlons: 2.8, around: [53.95700, -1.08750],
+     points: [[53.95405, -1.08274], [53.95317, -1.08440], [53.95413, -1.08668], [53.95583, -1.09075], [53.95656, -1.09246], [53.95775, -1.09153], [53.95899, -1.08961], [53.95973, -1.08798]]}
+  # The earth banks of the Vikings with a palisade, which buried the Roman walls and ran on to both rivers.
+  - {name: Rampart of Jórvík, from: 876, to: 1255, width: 11, height: 4.5, surface: bank, ditch: 10, around: [53.96000, -1.08200],
+     points: [[53.96026, -1.08718], [53.96137, -1.08715], [53.96272, -1.08505], [53.96461, -1.08207], [53.96280, -1.07865], [53.96184, -1.07675], [53.96122, -1.07618], [53.96128, -1.07500]]}
+  - {name: Palisade of Jórvík, from: 876, to: 1255, width: 1.2, height: 6.8, surface: wood,
+     points: [[53.96026, -1.08718], [53.96137, -1.08715], [53.96272, -1.08505], [53.96461, -1.08207], [53.96280, -1.07865], [53.96184, -1.07675], [53.96122, -1.07618], [53.96128, -1.07500]]}
+  - {name: Bank around Micklegate, from: 950, to: 1255, width: 10, height: 4, surface: bank, ditch: 9, around: [53.95700, -1.08750], points: &southwest [[53.95405, -1.08274], [53.95352, -1.08371], [53.95317, -1.08440], [53.95378, -1.08581],
+     [53.95413, -1.08668], [53.95488, -1.08844], [53.95546, -1.08982], [53.95583, -1.09075], [53.95619, -1.09155], [53.95654, -1.09246], [53.95731, -1.09194], [53.95818, -1.09116], [53.95870, -1.09012],
+     [53.95899, -1.08961], [53.95951, -1.08854], [53.95973, -1.08798]]}
+  - {name: Bank around Walmgate, from: 1160, to: 1345, width: 9, height: 3.5, surface: bank, ditch: 8, around: [53.95620, -1.07400], points: [[53.95796, -1.07140], [53.95642, -1.07089], [53.95541, -1.07074], [53.95457, -1.07147],
+     [53.95403, -1.07515], [53.95389, -1.07661], [53.95443, -1.07682]]}
+  # The walls of white limestone on top of the banks, from about 1250.
+  - {name: The bank under the city walls, from: 1255, to: now, width: 13, height: 3.2, surface: bank, points: &north [[53.96311, -1.08447], [53.96369, -1.08354], [53.96428, -1.08266], [53.96461, -1.08207], [53.96415, -1.08115], [53.96350, -1.07995], [53.96284, -1.07875]]}
+  - {name: City walls, from: 1255, to: now, width: 2, height: 7, surface: travertine, towers: 62, tower: [6, 8, 3], merlons: 2.4, around: [53.96175, -1.08228], points: [[53.96272, -1.08505], [53.96311, -1.08447], [53.96369, -1.08354],
+     [53.96428, -1.08266], [53.96461, -1.08207], [53.96415, -1.08115], [53.96350, -1.07995], [53.96284, -1.07875]]}
+  - {name: The bank under the city walls, from: 1255, to: now, width: 13, height: 3, surface: bank, points: [[53.96275, -1.07850], [53.96184, -1.07675], [53.96122, -1.07618], [53.96130, -1.07507], [53.96128, -1.07460]]}
+  - {name: City walls, from: 1255, to: now, width: 2, height: 6.6, surface: travertine, towers: 58, tower: [6, 8, 3], merlons: 2.4, around: [53.96175, -1.08228], points: [[53.96276, -1.07850], [53.96184, -1.07675], [53.96122, -1.07618], [53.96130, -1.07507], [53.96128, -1.07460]]}
+  # From Bootham Bar to the Ouse, of which the part by the bar went for St Leonard's Place.
+  - {name: City walls, from: 1255, to: 1832, width: 2, height: 6, surface: travertine, merlons: 2.4, around: [53.96175, -1.08228], points: [[53.96265, -1.08520], [53.96196, -1.08621], [53.96154, -1.08683]]}
+  - {name: City walls, from: 1255, to: now, width: 2, height: 6, surface: travertine, merlons: 2.4, around: [53.96175, -1.08228], points: [[53.96196, -1.08621], [53.96137, -1.08715], [53.96054, -1.08700], [53.96026, -1.08718]]}
+  - {name: The bank under the city walls, from: 1255, to: now, width: 13, height: 3.2, surface: bank, points: [[53.95405, -1.08274], [53.95352, -1.08371], [53.95317, -1.08440], [53.95378, -1.08581], [53.95413, -1.08668],
+     [53.95488, -1.08844], [53.95546, -1.08982], [53.95577, -1.09058]]}
+  - {name: City walls, from: 1255, to: now, width: 2, height: 7, surface: travertine, towers: 58, tower: [6, 8, 3], merlons: 2.4, around: [53.95700, -1.08750], points: [[53.95405, -1.08274], [53.95352, -1.08371], [53.95317, -1.08440],
+     [53.95378, -1.08581], [53.95413, -1.08668], [53.95488, -1.08844], [53.95546, -1.08982], [53.95577, -1.09058]]}
+  - {name: The bank under the city walls, from: 1255, to: now, width: 13, height: 3.2, surface: bank, points: [[53.95592, -1.09098], [53.95619, -1.09155], [53.95654, -1.09246], [53.95731, -1.09194], [53.95818, -1.09116], [53.95870, -1.09012],
+     [53.95899, -1.08961], [53.95951, -1.08854], [53.95965, -1.08815]]}
+  - {name: City walls, from: 1255, to: now, width: 2, height: 7, surface: travertine, towers: 58, tower: [6, 8, 3], merlons: 2.4, around: [53.95700, -1.08750], points: [[53.95592, -1.09098], [53.95619, -1.09155], [53.95654, -1.09246], [53.95731, -1.09194],
+     [53.95818, -1.09116], [53.95870, -1.09012], [53.95899, -1.08961], [53.95951, -1.08854], [53.95973, -1.08798]]}
+  # The walls of Walmgate, begun with a contract of 1345.
+  - {name: City walls, from: 1345, to: now, width: 1.8, height: 5, surface: travertine, towers: 60, tower: [6, 6.5, 3], merlons: 2.4, around: [53.95620, -1.07400], points: [[53.95796, -1.07140], [53.95684, -1.07104], [53.95599, -1.07071], [53.95541, -1.07074], [53.95523, -1.07090]]}
+  - {name: City walls, from: 1345, to: now, width: 1.8, height: 5, surface: travertine, towers: 60, tower: [6, 6.5, 3], merlons: 2.4, around: [53.95620, -1.07400], points: [[53.95505, -1.07108], [53.95457, -1.07147], [53.95452, -1.07157], [53.95403, -1.07505]]}
+  - {name: City walls, from: 1345, to: now, width: 1.8, height: 5, surface: travertine, towers: 60, tower: [6, 6.5, 3], merlons: 2.4, around: [53.95620, -1.07400], points: [[53.95401, -1.07530], [53.95390, -1.07654], [53.95389, -1.07661], [53.95437, -1.07680], [53.95443, -1.07682]]}
+  # The castle: a palisade on a bank, and the stone curtain of Henry III, of which the south side stands.
+  - {name: Palisade of the castle, from: 1068, to: 1250, width: 2, height: 4.5, surface: wood, joined: true, points: &bailey [[53.95600, -1.07880], [53.95590, -1.07830], [53.95540, -1.07800], [53.95490, -1.07825], [53.95480, -1.07920], [53.95515, -1.07990], [53.95555, -1.08020]]}
+  - {name: Curtain wall of the castle, from: 1250, to: 1826, width: 2, height: 9, surface: travertine, towers: 48, tower: [9, 12, 3], merlons: 2.4, around: [53.95540, -1.07910], points: *bailey}
+  - {name: Curtain wall of the castle, from: 1826, to: now, width: 2, height: 8, surface: travertine, towers: 48, tower: [9, 11, 3], merlons: 2.4, around: [53.95540, -1.07910], points: [[53.95494, -1.07825], [53.95483, -1.07917], [53.95500, -1.07965]]}
+  - {name: Wall of the county prison, from: 1826, to: 1935, width: 1.5, height: 11, surface: quartzite, points: [[53.95610, -1.07850], [53.95640, -1.07960], [53.95625, -1.08080], [53.95560, -1.08110], [53.95510, -1.08040]]}
+  - {name: Rampart of the Old Baile, from: 1068, to: 1330, width: 9, height: 4, surface: bank, points: [[53.95430, -1.08290], [53.95460, -1.08420], [53.95410, -1.08560], [53.95378, -1.08581]]}
+  # The wall around St Mary's Abbey, begun in 1266 and raised in 1318.
+  - {name: Wall of St Mary's Abbey, from: 1266, to: now, width: 1.6, height: 5, surface: travertine, towers: 60, tower: [6, 7.5, 3], merlons: 2.6, around: [53.96180, -1.08780],
+     points: [[53.96114, -1.09069], [53.96219, -1.08948], [53.96250, -1.08904], [53.96305, -1.08809], [53.96364, -1.08729], [53.96366, -1.08718], [53.96283, -1.08544]]}
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length, and today's with their years.
+bridges:
+  # From the end of Stonegate over the Ouse, where the Guildhall stands, on the line of the road from Tadcaster.
+  - {name: Roman bridge, from: 80, to: 420, at: [53.95935, -1.08640], bearing: 52, length: 110, width: 8, span: 14, surface: wood}
+  - {name: Ouse Bridge of wood, from: 880, to: 1154, at: [53.95745, -1.08385], bearing: 80, length: 85, width: 6, span: 9, surface: wood}
+  - {name: Ouse Bridge, from: 1170, to: 1565, at: [53.95745, -1.08385], bearing: 80, length: 85, width: 9, span: 14, surface: travertine}
+  - {name: Ouse Bridge with the great arch, from: 1566, to: 1810, at: [53.95745, -1.08385], bearing: 80, length: 85, width: 9, span: 25, surface: travertine}
+  - {name: Foss Bridge of wood, from: 950, to: 1403, at: [53.95770, -1.07770], bearing: 330, length: 48, width: 5, span: 8, surface: wood}
+  - {name: Foss Bridge, from: 1403, to: 1811, at: [53.95770, -1.07770], bearing: 330, length: 48, width: 8, span: 10, surface: travertine}
+  - {name: Layerthorpe Bridge, from: 1200, to: 1829, at: [53.96140, -1.07420], bearing: 45, length: 50, width: 6, span: 9, surface: travertine}
+  - {name: Castle Mills Bridge, from: 1100, to: 1836, at: [53.95415, -1.07820], bearing: 100, length: 50, width: 6, span: 9, surface: wood}
+bridge_years: {Ouse Bridge: 1821, Foss Bridge: 1812, Lendal Bridge: 1863, Skeldergate Bridge: 1881, Clifton Bridge: 1963, Millennium Bridge: 2001, Scarborough Bridge: 1845, Blue Bridge: 1930}
+# Railway bridges over the Ouse, and others that the map names otherwise, by their way in the map.
+rail_bridges:
+  - {name: Scarborough Bridge, from: 1845, osm: [w22887751, w38652736, w683266194], width: 11, span: 23, surface: travertine}
+
+# Streets drawn by hand. Today's streets are the map's.
+streets:
+  - {name: Via principalis, from: 71, to: 870, width: 9, surface: earth, points: [[53.96272, -1.08505], [53.96010, -1.08040]]}
+  - {name: Via praetoria, from: 71, to: 870, width: 9, surface: earth, points: [[53.96010, -1.08480], [53.96147, -1.08273]]}
+  - {name: Via decumana, from: 71, to: 870, width: 7, surface: earth, points: [[53.96204, -1.08182], [53.96324, -1.07993]]}
+  - {name: Road to Tadcaster, from: 71, to: 900, width: 8, surface: earth, points: [[53.96010, -1.08480], [53.95935, -1.08640], [53.95780, -1.08890], [53.95570, -1.09110], [53.95400, -1.09400], [53.95020, -1.09870], [53.94210, -1.10500],
+     [53.93390, -1.11220], [53.91500, -1.13500], [53.90000, -1.16000]]}
+  - {name: Road to Aldborough, from: 75, to: 900, width: 7, surface: earth, points: [[53.96272, -1.08505], [53.96430, -1.08810], [53.96840, -1.09480], [53.97120, -1.09880], [53.98000, -1.11200], [54.00000, -1.13800], [54.03000, -1.17500]]}
+  - {name: Road to Malton, from: 75, to: 900, width: 7, surface: earth, points: [[53.96324, -1.07993], [53.96450, -1.07500], [53.96640, -1.06850], [53.97200, -1.05000], [53.98200, -1.01500], [53.99500, -0.97000], [54.01000, -0.92000]]}
+  - {name: Road to Brough, from: 75, to: 900, width: 7, surface: earth, points: [[53.96010, -1.08040], [53.95830, -1.07800], [53.95640, -1.07420], [53.95520, -1.07040], [53.95440, -1.06100], [53.95300, -1.03000], [53.95200, -0.98000], [53.95000, -0.92000]]}
+  - {name: Street of the colonia, from: 100, to: 500, width: 5, surface: earth, points: [[53.95590, -1.08700], [53.95760, -1.08580], [53.95870, -1.08480]]}
+  - {name: Street of the colonia, from: 100, to: 500, width: 5, surface: earth, points: [[53.95480, -1.08800], [53.95600, -1.08700], [53.95700, -1.08950]]}
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: Parliament Street, year: 1836, width: 26}
+  - {street: St Leonard's Place, year: 1834, width: 16}
+  - {street: Clifford Street, year: 1881, width: 15}
+  - {street: Duncombe Place, year: 1862, width: 28}
+  - {street: Museum Street, year: 1863, width: 14}
+  - {street: Lendal Bridge, year: 1863, width: 13}
+  - {street: Rougier Street, year: 1841, width: 13}
+  - {street: Station Road, year: 1877, width: 16}
+  - {street: Station Rise, year: 1877, width: 13}
+  - {street: Piccadilly, year: 1912, width: 15}
+  - {street: Deangate, year: 1903, width: 12}
+  - {street: The Stonebow, year: 1955, width: 13}
+  - {street: Foss Islands Road, year: 1856, width: 13}
+  - {street: Tower Street, year: 1700, width: 12}
+  - {street: New Street, year: 1746, width: 10}
+  - {street: Priory Street, year: 1854, width: 12}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: River Ouse, at: [53.95620, -1.08340], kind: water, from: 1000 BCE, to: now}
+  - {name: River Ouse, at: [53.96700, -1.10500], kind: water, from: 1000 BCE, to: now}
+  - {name: River Ouse, at: [53.93600, -1.08300], kind: water, from: 1000 BCE, to: now}
+  - {name: River Foss, at: [53.95900, -1.07460], kind: water, from: 1000 BCE, to: 1069}
+  - {name: River Foss, at: [53.97300, -1.07200], kind: water, from: 1000 BCE, to: now}
+  - {name: King's Fishpool, at: [53.95960, -1.07250], kind: water, from: 1069, to: 1740}
+  - {name: Foss Islands, at: [53.95960, -1.07150], kind: quarter, from: 1740, to: now}
+  - {name: Eboracum, at: [53.96175, -1.08228], kind: quarter, from: 71, to: 450}
+  - {name: The colonia, at: [53.95700, -1.08760], kind: quarter, from: 237, to: 430}
+  - {name: Eoforwic, at: [53.96100, -1.08200], kind: quarter, from: 600, to: 866}
+  - {name: Jórvík, at: [53.95850, -1.08050], kind: quarter, from: 866, to: 1066}
+  - {name: York, at: [53.96000, -1.08200], kind: quarter, from: 1066, to: 1830}
+  - {name: Micklegate, at: [53.95700, -1.08840], kind: quarter, from: 1150, to: now}
+  - {name: Bishophill, at: [53.95550, -1.08620], kind: quarter, from: 1000, to: now}
+  - {name: Walmgate, at: [53.95620, -1.07380], kind: quarter, from: 1080, to: now}
+  - {name: Hungate, at: [53.95880, -1.07650], kind: quarter, from: 1160, to: now}
+  - {name: Bedern, at: [53.96170, -1.07930], kind: quarter, from: 1250, to: now}
+  - {name: Aldwark, at: [53.96130, -1.07740], kind: quarter, from: 1200, to: now}
+  - {name: Bootham, at: [53.96470, -1.08860], kind: quarter, from: 1150, to: now}
+  - {name: Layerthorpe, at: [53.96230, -1.07200], kind: quarter, from: 1180, to: now}
+  - {name: Clementhorpe, at: [53.95230, -1.08250], kind: quarter, from: 1130, to: now}
+  - {name: Fishergate, at: [53.95150, -1.07570], kind: quarter, from: 700, to: now}
+  - {name: The Mount, at: [53.95250, -1.09600], kind: quarter, from: 1650, to: now}
+  - {name: The Groves, at: [53.96650, -1.07850], kind: quarter, from: 1835, to: now}
+  - {name: Holgate, at: [53.95600, -1.10600], kind: quarter, from: 1086, to: now}
+  - {name: South Bank, at: [53.94700, -1.08700], kind: quarter, from: 1880, to: now}
+  - {name: Tang Hall, at: [53.95950, -1.05200], kind: quarter, from: 1920, to: now}
+  - {name: Heworth, at: [53.96630, -1.05900], kind: quarter, from: 950, to: now}
+  - {name: Clifton, at: [53.97000, -1.09780], kind: quarter, from: 950, to: now}
+  - {name: Clifton Moor, at: [53.99000, -1.09500], kind: quarter, from: 1983, to: now}
+  - {name: Acomb, at: [53.95620, -1.12650], kind: quarter, from: 950, to: now}
+  - {name: Dringhouses, at: [53.94020, -1.10670], kind: quarter, from: 950, to: now}
+  - {name: Fulford, at: [53.93780, -1.07270], kind: quarter, from: 950, to: now}
+  - {name: Heslington, at: [53.94600, -1.04780], kind: quarter, from: 950, to: now}
+  - {name: Osbaldwick, at: [53.95320, -1.03050], kind: quarter, from: 950, to: now}
+  - {name: Huntington, at: [53.99350, -1.06200], kind: quarter, from: 950, to: now}
+  - {name: New Earswick, at: [53.98950, -1.07700], kind: quarter, from: 1902, to: now}
+  - {name: Haxby, at: [54.01620, -1.07800], kind: quarter, from: 950, to: now}
+  - {name: Skelton, at: [54.00100, -1.13300], kind: quarter, from: 950, to: now}
+  - {name: Poppleton, at: [53.98400, -1.15200], kind: quarter, from: 950, to: now}
+  - {name: Rawcliffe, at: [53.98350, -1.11500], kind: quarter, from: 950, to: now}
+  - {name: Bishopthorpe, at: [53.92180, -1.10020], kind: quarter, from: 1200, to: now}
+  - {name: Copmanthorpe, at: [53.91520, -1.14050], kind: quarter, from: 950, to: now}
+  - {name: Naburn, at: [53.90600, -1.08900], kind: quarter, from: 950, to: now}
+  - {name: Dunnington, at: [53.95900, -0.98500], kind: quarter, from: 950, to: now}
+  - {name: Forest of Galtres, at: [54.02500, -1.08500], kind: quarter, from: 1100, to: 1630}
+  - {name: Knavesmire, at: [53.94100, -1.09800], kind: quarter, from: 1300, to: now}

@@ -127,7 +127,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela",
          "akhet",
          "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen",
-         "prisms", "hangers", "gull", "knoll", "junk", "pans"}
+         "prisms", "hangers", "gull", "knoll", "junk", "pans",
+         "eboracan"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -180,7 +181,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ravennate", "vitale", "teodorico",
          "hispalense", "hemiciclo",
          "sagrada", "catalana",
-         "nigra", "trierdom", "liebfrauen", "aula", "caldarium"}
+         "nigra", "trierdom", "liebfrauen", "aula", "caldarium",
+         "eboracan"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -240,7 +242,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "olympian": 2,
           "ravennate": 2, "vitale": 4, "teodorico": 6,
           "sagrada": 6, "catalana": 2,
-          "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3}
+          "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3,
+          "eboracan": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -273,6 +276,20 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return outline
     if kind == "bastions":
         return ramparts(shape, x, y)
+    if kind == "eboracan":
+        if shape["form"] in ("motte", "multangular"):
+            return shapely.Point(x, y).buffer(shape["width"] / 2)
+        if shape["form"] == "bar":
+            # The barbican stands before the gate.
+            out = shape.get("barbican", 0)
+            return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+        # A cross, with the chapter house beside the north transept, on the right of the front.
+        nave, a = shape["width"] * 0.44, np.radians(turn)
+        parts = [place.rectangle(x, y, shape["width"] + 2, shape["depth"], turn), place.rectangle(x, y, shape["transept"], nave * 1.75, turn)]
+        if shape.get("chapter"):
+            side, back = shape["transept"] / 2 + 9, -nave * 1.72
+            parts.append(shapely.Point(x + side * np.cos(a) + back * np.sin(a), y - side * np.sin(a) + back * np.cos(a)).buffer(12))
+        return shapely.union_all(parts)
     if kind == "djeser":
         return place.rectangle(x, y, shape["width"], sum(deep for deep, _ in shape["terraces"]) + shape["top"], turn)
     if kind == "colossi":
@@ -921,6 +938,8 @@ def top(shape: dict) -> float:
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] in ("fort", "khmer", "arg", "turrets") else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
+    if shape["kind"] == "eboracan":
+        highs += [shape.get("crossing", 0), shape.get("spire", 0), shape["height"] + shape.get("tall", 14) if shape.get("keep") else 0]
     if shape["kind"] == "earthwork" and shape.get("hall"):
         highs.append(shape["height"] + shape["hall"][2])
     if shape["kind"] == "teocalli":

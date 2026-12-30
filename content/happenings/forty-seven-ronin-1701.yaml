@@ -1,0 +1,450 @@
+id: forty-seven-ronin-1701
+name: The forty-seven rōnin
+kind: event
+city: tokyo
+streets: true
+summary: >-
+  In April 1701 a young lord attacks an old court official in Edo Castle, and nobody knows why. He must take his own life that evening,
+  and his men lose their posts and homes. In January 1703 forty-seven of them break into the old man’s house before dawn and kill him.
+  The government lets them die by their own hand. Plays soon make them heroes, and add much that never happened.
+start: 1701-04-21T09:00
+end: 1703-03-21T12:00
+view: {center: [139.7700, 35.6750], height: 6500, tilt: 40, heading: 0}
+sides:
+  - {id: asano, name: "Asano Naganori and his men", ink: blue}
+  - {id: kira, name: "Kira Yoshinaka and his house", ink: red}
+  - {id: state, name: "The shōgun, his officials and lords", ink: purple}
+  - {id: town, name: "People of Edo", ink: gold}
+passages:   # gates of Kira's house, and bridges and yards that the 3D city lacks
+  - [[139.79500, 35.69309], [139.79470, 35.69309]]
+  - [[139.79322, 35.69309], [139.79352, 35.69309]]
+  - [[139.75505, 35.68546], [139.75580, 35.68560]]
+  - [[139.79158, 35.69240], [139.79158, 35.69130]]
+  - [[139.79470, 35.68420], [139.79480, 35.68280]]
+  - [[139.78715, 35.67574], [139.78645, 35.67574]]
+  - [[139.78045, 35.67472], [139.77998, 35.67412]]
+places:
+  - {name: Pine corridor, at: [139.75500, 35.68545], text: "Matsu no Ōrōka, a long corridor between two halls of state, with pines painted on its sliding doors. A stone marks the place today. The spot shown is approximate."}
+  - {name: Hirakawa Gate, at: [139.75783, 35.68964], text: "The gate through which the castle sent out its dead and its criminals."}
+  - {name: Tamura’s house, at: [139.75360, 35.66410], text: "The Edo house of the lord of Ichinoseki, below the hill of Atago. The spot shown is approximate."}
+  - {name: Ekō-in, at: [139.79220, 35.69355], text: "A temple founded for the dead of the great fire of 1657, across the lane from Kira’s back gate."}
+  - {name: Sengoku’s house, at: [139.74780, 35.66740], text: "The house of the chief inspector Sengoku Hisanao. The spot shown is approximate."}
+  - {name: House of the Hosokawa, at: [139.73470, 35.63890], text: "Seventeen of the men were held here, among them Ōishi. The spot shown is approximate."}
+  - {name: House of the Matsudaira, at: [139.74220, 35.65040], text: "Ten were held here, among them Ōishi’s son. The Italian embassy stands on its ground."}
+  - {name: House of the Mōri, at: [139.73060, 35.66030], text: "Ten were held here. A pond in the Roppongi Hills keeps the name of the family."}
+  - {name: House of the Mizuno, at: [139.74560, 35.64720], text: "Nine were held here. The spot shown is approximate."}
+
+units:
+  - id: envoys
+    side: state
+    name: The envoys from Kyoto and their hosts
+    type: crowd
+    track:
+      - {t: 1701-04-21T09:00, at: [139.75560, 35.68520], frontage_m: 30, depth_m: 14, facing: 180, indoors: true, note: "Envoys of the emperor and of the retired emperor wait for the shōgun’s answer to their New Year greetings. It is the last ceremony of their visit."}
+      - {t: 1701-04-21T14:00, at: [139.75560, 35.68520], frontage_m: 30, depth_m: 14, indoors: true, state: gone}
+  - id: tamura-guard
+    side: state
+    name: Tamura’s men with the litter
+    type: infantry
+    strength: 75
+    track:
+      - {t: 1701-04-21T15:30, at: [139.75770, 35.68900], frontage_m: 6, depth_m: 40, facing: 0, note: "Seventy-five men of the lord of Ichinoseki fetch the prisoner in a litter covered with a net."}
+      - {t: 1701-04-21T15:50, at: [139.75770, 35.68900], frontage_m: 6, depth_m: 40, facing: 0, state: moving, told: ["the last part of the hour of the sheep, about 3.50 p.m. (Japanese Wikipedia on Asano, from the records of the Tamura house)", "15:30", "16:10"]}
+      - {t: 1701-04-21T17:00, at: [139.75365, 35.66430], frontage_m: 12, depth_m: 20, facing: 180, state: formed, note: "The room for the prisoner is ready. Its sliding doors are nailed shut and covered with boards and white paper."}
+      - {t: 1701-04-21T20:00, at: [139.75365, 35.66430], frontage_m: 12, depth_m: 20, facing: 180, state: gone}
+  - id: retainers
+    side: asano
+    name: Asano’s men and their families in Edo
+    type: crowd
+    track:
+      - {t: 1701-04-21T19:30, at: [139.77680, 35.66680], frontage_m: 50, depth_m: 24, facing: 0, indoors: true, note: "The men who live in the lord’s houses learn that they must leave them."}
+      - {t: 1701-04-22T20:00, at: [139.77680, 35.66680], frontage_m: 50, depth_m: 24, facing: 0, indoors: true, state: gone}
+  - id: looters
+    side: town
+    name: Looters
+    type: crowd
+    track:
+      - {t: 1701-04-22T01:00, at: [139.77600, 35.66790], frontage_m: 16, depth_m: 8, facing: 160, note: "Townsmen and rōnin creep or push into the lord’s houses to steal. Retainers drive them off, and related lords send guards. The hour is an estimate."}
+      - {t: 1701-04-22T04:00, at: [139.77600, 35.66790], frontage_m: 16, depth_m: 8, facing: 160, state: gone}
+  - id: sleepers
+    side: kira
+    name: Kira’s men in the long houses
+    type: crowd
+    strength: 101
+    track:
+      - {t: 1703-01-31T03:30, at: [139.79410, 35.69284], frontage_m: 90, depth_m: 4, facing: 0, indoors: true, note: "Grooms, foot soldiers and servants sleep in the long houses along the edge of the lot."}
+      - {t: 1703-01-31T04:10, at: [139.79410, 35.69284], frontage_m: 90, depth_m: 4, facing: 0, indoors: true, note: "The attackers fasten the doors with iron clamps. The 101 people who stay behind them are not hurt."}
+      - {t: 1703-01-31T07:30, at: [139.79410, 35.69284], frontage_m: 90, depth_m: 4, facing: 0, indoors: true, state: gone}
+  - id: kira-men
+    side: kira
+    name: Kira’s men who fight
+    type: infantry
+    strength: 40
+    track:
+      - {t: 1703-01-31T04:14, at: [139.79425, 35.69309], frontage_m: 24, depth_m: 12, facing: 90, state: engaged, indoors: true, note: "About forty men get to their weapons and fight in the dark rooms."}
+      - {t: 1703-01-31T05:20, at: [139.79425, 35.69309], frontage_m: 24, depth_m: 12, facing: 90, state: destroyed, indoors: true, note: "Fifteen to eighteen are dead, and some twenty hurt. The lists of the dead do not agree."}
+      - {t: 1703-01-31T09:00, at: [139.79425, 35.69309], frontage_m: 24, depth_m: 12, indoors: true, state: gone}
+  - id: front
+    side: asano
+    name: The party at the front gate
+    type: infantry
+    strength: 23
+    track:
+      - {t: 1703-01-31T02:30, at: [139.80110, 35.69300], frontage_m: 10, depth_m: 8, facing: 270, indoors: true, note: "In rented houses in the quarter the men change their clothes and take up their weapons. They have made their mail themselves, so that nobody would ask why they buy it. Where the houses stood is an estimate."}
+      - {t: 1703-01-31T03:45, at: [139.80110, 35.69300], frontage_m: 10, depth_m: 8, facing: 270, state: moving, told: ["the first part of the hour of the tiger, about 3.30 or 4 a.m. (Japanese Wikipedia)", "03:30", "04:00"]}
+      - {t: 1703-01-31T03:58, at: [139.79500, 35.69309], frontage_m: 8, depth_m: 10, facing: 270, state: formed}
+      - {t: 1703-01-31T04:08, at: [139.79500, 35.69309], frontage_m: 8, depth_m: 10, facing: 270, state: moving, note: "They climb over the gate house with ladders. Hara Sōemon slips as he jumps down and sprains his foot."}
+      - {t: 1703-01-31T04:10, at: [139.79468, 35.69309], frontage_m: 24, depth_m: 5, facing: 270, state: engaged, note: "Before the porch they set up a bamboo pole with a letter in a box. It says why they have come."}
+      - {t: 1703-01-31T04:30, at: [139.79440, 35.69309], frontage_m: 24, depth_m: 10, facing: 270, indoors: true}
+      - {t: 1703-01-31T06:00, at: [139.79440, 35.69309], frontage_m: 24, depth_m: 10, facing: 270, indoors: true, state: gone}
+  - id: rear
+    side: asano
+    name: The party at the back gate
+    type: infantry
+    strength: 24
+    track:
+      - {t: 1703-01-31T02:30, at: [139.80040, 35.69390], frontage_m: 10, depth_m: 8, facing: 270, indoors: true}
+      - {t: 1703-01-31T03:45, at: [139.80040, 35.69390], frontage_m: 10, depth_m: 8, facing: 270, state: moving}
+      - {t: 1703-01-31T03:57, at: [139.79420, 35.69352], frontage_m: 5, depth_m: 14, facing: 270, state: moving}
+      - {t: 1703-01-31T04:02, at: [139.79322, 35.69309], frontage_m: 6, depth_m: 10, facing: 90, state: formed}
+      - {t: 1703-01-31T04:10, at: [139.79322, 35.69309], frontage_m: 6, depth_m: 10, facing: 90, state: moving, note: "They break the back gate with a great mallet and shout “Fire!” to confuse the house."}
+      - {t: 1703-01-31T04:12, at: [139.79352, 35.69309], frontage_m: 20, depth_m: 4, facing: 90, state: engaged}
+      - {t: 1703-01-31T04:30, at: [139.79384, 35.69309], frontage_m: 22, depth_m: 10, facing: 90, indoors: true, note: "Chikamatsu Kanroku falls into the garden pond in a fight and is stabbed in the thigh."}
+      - {t: 1703-01-31T06:00, at: [139.79384, 35.69309], frontage_m: 22, depth_m: 10, facing: 90, indoors: true, state: gone}
+  - id: march
+    side: asano
+    name: The rōnin on the way back
+    type: infantry
+    strength: 46
+    track:
+      - {t: 1703-01-31T06:00, at: [139.79322, 35.69309], frontage_m: 5, depth_m: 26, facing: 0, note: "They come out through the back gate with Kira’s head."}
+      - {t: 1703-01-31T06:05, at: [139.79312, 35.69345], frontage_m: 5, depth_m: 24, facing: 0, note: "They ask to rest at Ekō-in. The monks keep the gate shut, afraid of what may follow."}
+      - {t: 1703-01-31T06:25, at: [139.79312, 35.69345], frontage_m: 5, depth_m: 24, facing: 180, state: moving, note: "They walk south along the river. The hours of the walk are estimates."}
+      - {t: 1703-01-31T07:20, at: [139.78880, 35.67480], frontage_m: 5, depth_m: 26, facing: 290, state: moving, note: "They cross Eitai Bridge, which has stood for five years."}
+      - {t: 1703-01-31T07:50, at: [139.77800, 35.66980], frontage_m: 5, depth_m: 26, facing: 220, state: moving, note: "Guards of other lords keep them away from the house that was once their master’s. They go around."}
+      - {t: 1703-01-31T08:30, at: [139.75900, 35.66360], frontage_m: 5, depth_m: 26, facing: 210, state: moving}
+      - {t: 1703-01-31T09:40, at: [139.73850, 35.63810], frontage_m: 5, depth_m: 26, facing: 270, state: moving}
+      - {t: 1703-01-31T09:46, at: [139.73640, 35.63760], frontage_m: 14, depth_m: 8, facing: 0, state: formed, note: "They stand before their master’s grave."}
+      - {t: 1703-01-31T10:40, at: [139.73640, 35.63760], frontage_m: 14, depth_m: 8, facing: 0}
+      - {t: 1703-01-31T10:45, at: [139.73636, 35.63790], frontage_m: 14, depth_m: 8, facing: 180, indoors: true, note: "The monks give them gruel, and rice wine when they ask for it. They keep their weapons by them, in case Kira’s son sends men."}
+      - {t: 1703-01-31T19:00, at: [139.73636, 35.63790], frontage_m: 14, depth_m: 8, facing: 180, state: moving, note: "Three officers have come at about six. They lead the men to the inspector’s house."}
+      - {t: 1703-01-31T20:15, at: [139.74780, 35.66740], frontage_m: 14, depth_m: 8, facing: 0, indoors: true, note: "The men are questioned, and each is told which lord will hold him."}
+      - {t: 1703-01-31T23:30, at: [139.74780, 35.66740], frontage_m: 14, depth_m: 8, indoors: true, state: gone}
+  - id: onlookers
+    side: town
+    name: Townspeople
+    type: crowd
+    track:
+      - {t: 1703-01-31T08:20, at: [139.75840, 35.66290], frontage_m: 30, depth_m: 6, facing: 300, note: "People come out to look. By the evening all Edo talks of it. Where they stood is an estimate."}
+      - {t: 1703-01-31T09:00, at: [139.75840, 35.66290], frontage_m: 30, depth_m: 6, facing: 300, state: gone}
+  - id: at-hosokawa
+    side: asano
+    name: The seventeen in the house of the Hosokawa
+    type: crowd
+    strength: 17
+    track:
+      - {t: 1703-02-01T02:00, at: [139.73470, 35.63890], frontage_m: 12, depth_m: 6, facing: 180, indoors: true, note: "The lord of Kumamoto treats his seventeen prisoners as guests."}
+      - {t: 1703-03-20T17:30, at: [139.73470, 35.63890], frontage_m: 12, depth_m: 6, facing: 180, indoors: true, state: destroyed, note: "All seventeen are dead. The lord forbids his men to wash the place."}
+      - {t: 1703-03-21T08:00, at: [139.73470, 35.63890], frontage_m: 12, depth_m: 6, indoors: true, state: gone}
+  - id: at-matsudaira
+    side: asano
+    name: The ten in the house of the Matsudaira
+    type: crowd
+    strength: 10
+    track:
+      - {t: 1703-02-01T02:00, at: [139.74220, 35.65040], frontage_m: 10, depth_m: 5, facing: 180, indoors: true, note: "Chikara, who is fifteen by our count, is among these ten."}
+      - {t: 1703-03-20T17:30, at: [139.74220, 35.65040], frontage_m: 10, depth_m: 5, facing: 180, indoors: true, state: destroyed}
+      - {t: 1703-03-21T08:00, at: [139.74220, 35.65040], frontage_m: 10, depth_m: 5, indoors: true, state: gone}
+  - id: at-mori
+    side: asano
+    name: The ten in the house of the Mōri
+    type: crowd
+    strength: 10
+    track:
+      - {t: 1703-02-01T02:00, at: [139.73060, 35.66060], frontage_m: 10, depth_m: 5, facing: 180, indoors: true, note: "Here the prisoners’ rooms are nailed shut. They may not bathe or talk with each other."}
+      - {t: 1703-03-20T17:30, at: [139.73060, 35.66060], frontage_m: 10, depth_m: 5, facing: 180, indoors: true, state: destroyed}
+      - {t: 1703-03-21T08:00, at: [139.73060, 35.66060], frontage_m: 10, depth_m: 5, indoors: true, state: gone}
+  - id: at-mizuno
+    side: asano
+    name: The nine in the house of the Mizuno
+    type: crowd
+    strength: 9
+    track:
+      - {t: 1703-02-01T02:00, at: [139.74560, 35.64720], frontage_m: 9, depth_m: 5, facing: 180, indoors: true}
+      - {t: 1703-03-20T17:30, at: [139.74560, 35.64720], frontage_m: 9, depth_m: 5, facing: 180, indoors: true, state: destroyed}
+      - {t: 1703-03-21T08:00, at: [139.74560, 35.64720], frontage_m: 9, depth_m: 5, indoors: true, state: gone}
+
+people:
+  - id: asano-naganori
+    name: Asano Naganori
+    role: Lord of Akō, host of the envoys
+    side: asano
+    track:
+      - {t: 1701-04-21T09:00, at: [139.75540, 35.68530], indoors: true}
+      - {t: 1701-04-21T11:30, at: [139.75540, 35.68530], indoors: true}
+      - {t: 1701-04-21T11:36, at: [139.75505, 35.68546], indoors: true}
+      - {t: 1701-04-21T11:44, at: [139.75505, 35.68546], indoors: true}
+      - {t: 1701-04-21T11:52, at: [139.75580, 35.68560], indoors: true}
+      - {t: 1701-04-21T15:20, at: [139.75580, 35.68560], indoors: true}
+      - {t: 1701-04-21T15:30, with: tamura-guard}
+      - {t: 1701-04-21T17:00, with: tamura-guard}
+      - {t: 1701-04-21T17:04, at: [139.75360, 35.66410], indoors: true}
+      - {t: 1701-04-21T18:10, at: [139.75360, 35.66410], indoors: true}
+    events:
+      - {t: 1701-04-21T11:40, kind: action, text: "He comes from behind and strikes at Kira with his short sword, then twice more as Kira turns and runs.", told: ["the last part of the hour of the snake, past 11.30 a.m. (Japanese Wikipedia)", "11:30", "12:00"]}
+      - {t: 1701-04-21T11:43, kind: captured, text: "Kajikawa Yosobei seizes him from behind, and others help."}
+      - {t: 1701-04-21T17:20, kind: action, text: "He asks about Kira’s wounds, and is told that they are deep and that an old man may not live."}
+      - {t: 1701-04-21T18:10, kind: killed, text: "He dies by seppuku in the garden, at the age of 33. The hour is an estimate. He has been in the house for less than two hours."}
+    later: "He is buried at Sengaku-ji. His brother was pardoned in 1709 and given a small estate, and so the family lived on."
+  - id: kira
+    name: Kira Yoshinaka
+    role: Master of ceremonies at the shōgun’s court
+    side: kira
+    track:
+      - {t: 1701-04-21T09:00, at: [139.75500, 35.68550], indoors: true}
+      - {t: 1701-04-21T11:42, at: [139.75500, 35.68550], indoors: true}
+      - {t: 1701-04-21T11:50, at: [139.75560, 35.68575], indoors: true}
+      - {t: 1701-04-21T16:00, at: [139.75560, 35.68575], indoors: true}
+      - {t: 1703-01-30T18:00, at: [139.79400, 35.69314], indoors: true}
+      - {t: 1703-01-31T04:12, at: [139.79400, 35.69314], indoors: true}
+      - {t: 1703-01-31T04:16, at: [139.79376, 35.69318], indoors: true}
+      - {t: 1703-01-31T05:40, at: [139.79376, 35.69318], indoors: true}
+    events:
+      - {t: 1701-04-21T11:41, kind: wounded, text: "He is cut on the back and on the forehead. The metal rim of his court cap stops one of the blows."}
+      - {t: 1701-04-21T13:00, kind: action, text: "A surgeon sews up his wounds. He says that he knows of no grudge, and that Asano must have lost his mind."}
+      - {t: 1701-04-21T16:00, kind: leaves, text: "The shōgun tells him to take care of himself and come back to his duties when he is well."}
+      - {t: 1703-01-30T18:00, kind: arrives, text: "He gives a tea party in the house at Honjo. He is 61 and has retired."}
+      - {t: 1703-01-31T04:12, kind: action, text: "He leaves his bed and hides with two men in a store for charcoal beside the kitchen."}
+      - {t: 1703-01-31T05:40, kind: killed, text: "The searchers hear voices in the store. Hazama Jūjirō thrusts his spear at a man in white, and Takebayashi Tadashichi cuts him down. The hour is an estimate."}
+    later: "Two monks of Sengaku-ji brought his head back to his family, and the temple still has the receipt. The surgeon who had treated him in 1701 sewed it to the body for the burial."
+  - id: kajikawa
+    name: Kajikawa Yosobei
+    role: Officer of the household of the shōgun’s wife
+    side: state
+    track:
+      - {t: 1701-04-21T11:30, at: [139.75510, 35.68538], indoors: true}
+      - {t: 1701-04-21T12:30, at: [139.75510, 35.68538], indoors: true}
+    events:
+      - {t: 1701-04-21T11:36, kind: action, text: "He stands talking with Kira about the day’s plans when Asano strikes."}
+      - {t: 1701-04-21T12:30, kind: leaves}
+    later: "He was given more land for it. In his diary he wrote that he felt for Asano, who must have died sorry that he had not killed Kira, but that in the moment he could not have acted otherwise."
+  - id: aguri
+    name: Aguri, later Yōzeiin
+    role: Asano’s wife
+    side: asano
+    track:
+      - {t: 1701-04-21T19:30, at: [139.77690, 35.66730], indoors: true}
+      - {t: 1701-04-23T10:00, at: [139.77690, 35.66730], indoors: true}
+    events:
+      - {t: 1701-04-21T21:00, kind: action, text: "She cuts off her hair as a widow and takes the name of a nun."}
+      - {t: 1701-04-23T10:00, kind: leaves, text: "She moves to a house of her own family in Akasaka. The hour is an estimate."}
+    later: "She lived in retirement until 1714."
+  - id: oishi
+    name: Ōishi Kuranosuke Yoshio
+    role: Chief councillor of Akō, leader of the rōnin
+    side: asano
+    track:
+      - {t: 1703-01-18T14:00, at: [139.79960, 35.67250], indoors: true}
+      - {t: 1703-01-18T17:00, at: [139.79960, 35.67250], indoors: true}
+      - {t: 1703-01-31T02:30, with: front}
+      - {t: 1703-01-31T04:10, with: front}
+      - {t: 1703-01-31T04:14, at: [139.79472, 35.69302]}
+      - {t: 1703-01-31T05:44, at: [139.79472, 35.69302]}
+      - {t: 1703-01-31T05:55, at: [139.79320, 35.69312]}
+      - {t: 1703-01-31T06:00, with: march}
+      - {t: 1703-01-31T23:30, with: march}
+      - {t: 1703-02-01T02:00, with: at-hosokawa}
+      - {t: 1703-03-20T16:00, with: at-hosokawa}
+    events:
+      - {t: 1703-01-18T14:00, kind: arrives, text: "He has been in Edo for some weeks, in an inn near Nihonbashi, under a false name."}
+      - {t: 1703-01-18T17:00, kind: leaves}
+      - {t: 1703-01-31T04:14, kind: command, text: "He commands at the front gate."}
+      - {t: 1703-01-31T23:30, kind: action, text: "He parts from his son here and does not see him again."}
+      - {t: 1703-03-20T16:00, kind: killed, text: "He dies with the seventeen, at the age of about 44. The hour is an estimate."}
+    later: "His youngest son was taken into the service of the Asano of Hiroshima at his father’s old pay."
+  - id: chikara
+    name: Ōishi Chikara Yoshikane
+    role: His eldest son
+    side: asano
+    track:
+      - {t: 1703-01-31T02:30, with: rear}
+      - {t: 1703-01-31T05:55, with: rear}
+      - {t: 1703-01-31T06:00, with: march}
+      - {t: 1703-01-31T23:30, with: march}
+      - {t: 1703-02-01T02:00, with: at-matsudaira}
+      - {t: 1703-03-20T16:00, with: at-matsudaira}
+    events:
+      - {t: 1703-01-31T04:02, kind: command, text: "He leads the party at the back gate in name. An older man, Yoshida Chūzaemon, is beside him."}
+      - {t: 1703-03-20T16:00, kind: killed, text: "He is the youngest to die."}
+  - id: yoshida
+    name: Yoshida Chūzaemon
+    role: Former district officer
+    side: asano
+    track:
+      - {t: 1703-01-31T02:30, with: rear}
+      - {t: 1703-01-31T05:55, with: rear}
+      - {t: 1703-01-31T06:00, with: march}
+      - {t: 1703-01-31T08:30, with: march}
+      - {t: 1703-01-31T08:55, at: [139.74780, 35.66740], indoors: true}
+      - {t: 1703-01-31T23:30, at: [139.74780, 35.66740], indoors: true}
+      - {t: 1703-02-01T02:00, with: at-hosokawa}
+      - {t: 1703-03-20T17:00, with: at-hosokawa}
+    events:
+      - {t: 1703-01-31T08:30, kind: action, text: "He and Tominomori Sukeemon leave the others, to report the deed to the chief inspector."}
+      - {t: 1703-03-20T17:00, kind: killed, text: "He dies with the seventeen. One of his sons is sent to the island of Ōshima."}
+  - id: terasaka
+    name: Terasaka Kichiemon
+    role: Foot soldier
+    side: asano
+    track:
+      - {t: 1703-01-31T02:30, with: rear}
+      - {t: 1703-01-31T05:55, with: rear}
+    events:
+      - {t: 1703-01-31T02:30, kind: action, text: "He is the only one of the forty-seven who is not a samurai by rank."}
+      - {t: 1703-01-31T05:55, kind: leaves, text: "He goes missing after the raid. He himself wrote that he left “for a reason”, and did not give it."}
+    later: "Nobody hunted him. He served the family of Yoshida’s daughter for years, and died in Edo in 1747, aged 82. Whether he ran away or was sent away is still disputed."
+  - id: yoshichika
+    name: Kira Yoshichika
+    role: Kira’s grandson and adopted son, head of the house
+    side: kira
+    track:
+      - {t: 1703-01-31T04:12, at: [139.79420, 35.69302], indoors: true}
+      - {t: 1703-01-31T07:30, at: [139.79420, 35.69302], indoors: true}
+    events:
+      - {t: 1703-01-31T04:35, kind: wounded, text: "The young man fights with his own hands, is cut on the face and back, and faints."}
+      - {t: 1703-01-31T07:30, kind: leaves, text: "He sends word of the raid to the government."}
+      - {t: 1703-03-20T14:00, kind: action, text: "The court takes his land and hands him to the lord of Takashima as a prisoner. It blames him for his conduct that night, and for his grandfather’s."}
+    later: "He died in custody in 1706, at the age of 19, and the house of Kira ended with him."
+
+moments:
+  - t: 1701-04-21T09:00
+    title: The last day of the envoys
+    view: {center: [139.7557, 35.6858], height: 900, tilt: 52, heading: 10}
+    city_year: 1701
+    facts: [["Shōgun", "Tokugawa Tsunayoshi, the fifth"], ["Japanese date", "14th day of the 3rd month, Genroku 14"]]
+    body:
+      - "Edo is the seat of the shōgun, who rules Japan. The emperor lives far away in Kyoto and has little power, but great honour. Each spring he sends envoys, and a lord must pay for their stay and wait on them."
+      - "This year it is Asano Naganori, the lord of the small domain of Akō, who is 33. He has done it once before. Kira Yoshinaka, 59, knows the ceremonies better than anybody at court, and Asano has to follow his directions. Today the shōgun gives the envoys his answer, and then it is over."
+    doubt: "The 3D city shows the halls of the palace in roughly the right part of the castle. Their shapes are guesses."
+  - t: 1701-04-21T11:38
+    title: In the pine corridor
+    view: {center: [139.7552, 35.6856], height: 420, tilt: 50, heading: 10}
+    body:
+      - "Shortly before noon Kira stands in a long corridor and talks with an officer, Kajikawa Yosobei. Asano comes up behind him and strikes him with his short sword. Kira turns, is cut on the forehead and runs. Kajikawa throws his arms around Asano and holds him."
+      - "To draw a blade in the castle means death. Asano says that he bears Kira a grudge. He does not say what it is, then or later."
+    doubt: "The reason is unknown to this day. That Kira wanted a bribe and mocked Asano was told soon afterwards, but by people who were not there. One copy of Kajikawa’s diary has Asano shout “Do you remember my grudge of these days?” Another says only that he called out. The accounts put the attack between ten and noon."
+  - t: 1701-04-21T15:46
+    title: Out through the gate of the dead
+    view: {center: [139.7567, 35.6785], height: 3300, tilt: 45, heading: 0}
+    body:
+      - "Four hours later Asano leaves the castle in a litter, through the gate for corpses and criminals. The men of another lord, Tamura, take him to their house below the hill of Atago."
+      - "The shōgun is furious. He wants his mother to receive a high rank from the emperor, and the ceremony has been spoilt before the envoys. While the litter is on its way he gives his decision. Asano is to die today, and his domain is taken away. Kira never touched his sword, so he goes free."
+    doubt: "By the custom of the warriors both sides of a quarrel were punished. The government held that this had been no quarrel, but an attack by one man."
+  - t: 1701-04-21T17:55
+    title: A garden in Shiba
+    view: {center: [139.7537, 35.6644], height: 420, tilt: 50, heading: -20}
+    body:
+      - "Mats and a rug lie ready in Tamura’s garden. A lord would die indoors, but an order from above says that it is to be outside. Asano thanks the officials for letting him die by seppuku, the death of a warrior, and not as a criminal."
+      - "In the evening his own men fetch the body. They bury him at Sengaku-ji, a temple outside the town, almost in silence."
+    doubt: "A farewell poem and a last meeting with a servant are often told. Both stand only in a text called the notes of Okado Denpachirō, which contains so many errors that historians distrust it."
+  - t: 1701-04-21T21:00
+    title: The house is emptied
+    view: {center: [139.7768, 35.6674], height: 700, tilt: 50, heading: 0}
+    body:
+      - "Asano’s men and their families must leave the houses in Edo. That night thieves come to steal what they can. Asano’s wife Aguri cuts off her hair as a widow, and goes back to her own family two days later."
+      - "Messengers in litters race day and night to Akō, 600 kilometres to the west, and need four and a half days. There the shopkeepers storm the office that issued the domain’s paper money. The chief councillor, Ōishi Kuranosuke, pays them six tenths of its value. In May he hands over the castle. More than 300 warriors are now rōnin, men without a lord, a post or an income."
+    doubt: "The number of 300 is the usual figure and is approximate."
+  - t: 1703-01-18T14:00
+    title: A meeting in Fukagawa
+    view: {center: [139.7965, 35.6825], height: 3600, tilt: 42, heading: 0}
+    city_year: 1702
+    facts: [["Signed the first oath", "about 60"], ["At most", "about 120"], ["Left at the end", "47"]]
+    body:
+      - "Twenty-one months later some fifty men sit in a tea house by the shrine of Hachiman, as if they were a savings club. Ōishi had hoped that Asano’s brother would be made lord. The hot-headed men in Edo wanted Kira’s death at once. In August 1702 the government gave the brother into the keeping of his relatives, and that hope was gone. Then Ōishi sent all the oaths back, and only those who still wanted it could stay. Many left."
+      - "Kira has lost his post and his house by the castle. He was given another in Honjo, a new and lonely quarter across the river. He has handed over to his grandson and is often away. The men need a night when he is sure to be there. Soon a friend who studies with a tea master hears of a party on the 14th."
+    doubt: "Plays tell that Ōishi drank and lived with women in Kyoto to fool Kira’s spies. A record of the time says that he did, but its source are men who had left the plot. Some historians believe that he simply enjoyed himself, others that none of it is true."
+  - t: 1703-01-31T03:40
+    title: Before dawn
+    view: {center: [139.7972, 35.6934], height: 800, tilt: 50, heading: 0}
+    facts: [["Japanese date", "14th day of the 12th month, Genroku 15"], ["By our calendar", "31 January 1703"]]
+    body:
+      - "Forty-seven men walk through Honjo in two groups. Most are former officers and clerks. The oldest is over 75, and the youngest, Ōishi’s son Chikara, is 15. They carry spears, bows, ladders and mallets, and have written down who does what, and that all share the same honour, whether they kill Kira or guard a wall."
+    doubt: "In Japan the day began at dawn, so to them this was still the night of the 14th, our 30 January. By our clock it is the morning of the 31st. Pictures and films show the raid in snow. The articles that we used do not mention any."
+  - t: 1703-01-31T04:07
+    title: Two gates
+    view: {center: [139.7941, 35.6931], height: 330, tilt: 52, heading: 0}
+    body:
+      - "One group climbs over the front gate in the east, and the other breaks down the back gate in the west. They nail up the long houses where most of Kira’s people sleep. A hundred stay inside and live. About forty reach their swords, among them the grandson, who is 16."
+      - "A neighbour’s servants look down from the roof. Two of the men call up to them that this is revenge and not robbery. The neighbours hang out more lanterns, and do nothing."
+    doubt: "Kira’s house is drawn from its known size and place. Its rooms are guesses. The legend has Ōishi beat a drum as the signal. Our main source, which compares the old accounts, does not mention one."
+  - t: 1703-01-31T04:50
+    title: The bed is still warm
+    view: {center: [139.7941, 35.6931], height: 260, tilt: 48, heading: 0}
+    facts: [["Dead in Kira’s house", "15 to 18, and Kira"], ["Wounded there", "19 to 23"], ["Rōnin wounded", "2"], ["Rōnin killed", "none"]]
+    body:
+      - "The fight is short, for most of the defenders were asleep a moment ago. But Kira’s bed is empty. One man puts his hand under the quilt and finds it warm. For an hour they search the house."
+      - "Then they hear voices in a store room for charcoal. Bowls and coal fly at them, and two men rush out and are killed. In the back is an old man in white night clothes. They kill him too, and look for the scar that their master left on his back. A foot soldier of the house has to tell them who it is. A whistle calls the others."
+    doubt: "Accounts by the rōnin say that Kira drew a dagger. One of them wrote in a letter that he did not fight back and was beaten to death. That Ōishi knelt and offered him an honourable death is told in later tales."
+  - t: 1703-01-31T06:02
+    title: Nobody opens the door
+    view: {center: [139.7890, 35.6825], height: 2900, tilt: 45, heading: 0}
+    body:
+      - "They put out the lamps and fires, so that the quarter does not burn, and leave. The temple next door will not let them in. One of the forty-seven, the foot soldier Terasaka, is no longer with them."
+      - "Kira’s other son is the powerful lord Uesugi, and they expect his soldiers at any moment. Nobody comes. The government has sent word to Uesugi to stay at home. They walk down the river and across Eitai Bridge."
+    doubt: "No source gives their whole way. That they crossed Eitai Bridge and had to go around their master’s old house is told, the streets between are estimates."
+  - t: 1703-01-31T08:25
+    title: Two go to the inspector
+    view: {center: [139.7480, 35.6530], height: 4300, tilt: 42, heading: 0}
+    body:
+      - "In Shiba two men turn off, to tell the chief inspector Sengoku Hisanao what they have done. The others go on along the great road to the west. People come out of their houses to look at them."
+      - "Behind them, officials go through the rooms in Honjo and list the dead by name. They too were men who had stood by their lord."
+    doubt: "Stories tell of lords and shopkeepers who offered the men food and wine on the way. Our main sources tell mostly of closed gates and guards who turned them away."
+  - t: 1703-01-31T09:50
+    title: At the grave
+    view: {center: [139.7366, 35.6377], height: 420, tilt: 50, heading: 0}
+    body:
+      - "They wash the head at a well and lay it before Asano’s grave. One after the other they burn incense. Then they wait in the temple for the government to decide about them. The monks bring them food."
+      - "Their letter has gone to the inspector. “One cannot live under the same sky as the enemy of one’s lord or father,” it says. The old saying speaks only of the father. The word lord is new."
+    doubt: "A paper that is said to have been read aloud at the grave admits that they did not know why their master had attacked Kira. It was translated in 1871 from a copy in the temple, and may have been written later."
+  - t: 1703-01-31T20:10
+    title: Four houses
+    view: {center: [139.7400, 35.6525], height: 4600, tilt: 40, heading: 0}
+    facts: [["Hosokawa", "17 men"], ["Matsudaira", "10"], ["Mōri", "10"], ["Mizuno", "9"]]
+    body:
+      - "In the evening officers take the men from the temple to Sengoku’s house. He questions them until late, and gives them into the keeping of four lords. Father and son Ōishi go to different houses."
+      - "The government thinks about it for seven weeks. In the streets the men are already heroes. Scholars argue. Some say that they did their duty to their lord. Others say that Kira had not killed Asano, the law had, and that the men broke that law."
+    doubt: "A report in which the high court asks for mercy is often quoted. Most historians hold it for a forgery."
+  - t: 1703-03-20T15:30
+    title: The sentence
+    view: {center: [139.7400, 35.6500], height: 3900, tilt: 42, heading: 0}
+    city_year: 1702
+    facts: [["Dead", "46"], ["Japanese date", "4th day of the 2nd month, Genroku 16"]]
+    body:
+      - "On 20 March messengers bring the same words to all four houses. The men have “claimed” to avenge their lord, have banded together and broken into a house with weapons. For that they must die. But they may die by seppuku, as warriors."
+      - "It is done the same afternoon in the four gardens. By now the act is a form. A man reaches for the short sword, and a helper behind him strikes. They are buried beside Asano."
+      - "The same day the court takes the land of Kira’s grandson and sends him into custody. The sons of the dead men are punished too. Four who are over 15 are shipped to the island of Ōshima, and one of them dies there."
+    doubt: "The hours of the day are estimates."
+  - t: 1703-03-21T09:00
+    title: What the stage made of it
+    view: {center: [139.7366, 35.6378], height: 600, tilt: 48, heading: 0}
+    body:
+      - "Two weeks later, it is said, a theatre in Edo plays a piece about an old vendetta that everybody understands. The authorities stop it. Many more follow. The most famous is Chūshingura, a puppet play of 1748."
+      - "Because living politics were forbidden on stage, it moves everything back to the 14th century and changes the names. There the villain tries to seduce the lord’s wife, which explains the attack. The play fills the gap that the real Asano left. Most of what people know of the forty-seven comes from it and from the prints, novels and films after it."
+      - "In the lands that Kira once held people have tried to clear his name. Some of the good works told of him there turned out to be modern stories too."
+notes:
+  - "The story rests mainly on the articles of the Japanese Wikipedia on the event and its people. They compare the accounts of eyewitnesses with later tales, and follow historians such as Yamamoto Hirofumi, Taniguchi Shinko and Miyazawa Seiichi. We did not read those books, nor the old records, ourselves."
+  - "The closest witnesses are Kajikawa’s diary for the attack in the castle, letters and notes of the men themselves for the raid, and the notes of Horiuchi Den’emon, who guarded Ōishi and the others in the Hosokawa house."
+  - "Old Japanese hours were long and changed with the season, so every time here is approximate. Ages are by our count. By the Japanese count of the time each is one or two years higher."
+  - "Japanese names have the family name first. Kira’s own name is read Yoshinaka or Yoshihisa. Many people are better known by a title, as Asano Takumi no Kami and Kira Kōzuke no Suke."
+  - "The 3D city was given Kira’s house, Asano’s house and more halls in the palace for this story. Their places are known roughly, and how they looked is a guess."
+sources:
+  - {title: "Akō incident (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/赤穂事件"}
+  - {title: "Asano Naganori (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/浅野長矩"}
+  - {title: "Kira Yoshihisa (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/吉良義央"}
+  - {title: "Ōishi Yoshio (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/大石良雄"}
+  - {title: "Kajikawa Yoriteru (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/梶川頼照"}
+  - {title: "Terasaka Nobuyuki (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/寺坂信行"}
+  - {title: "Sengoku Hisanao (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/仙石久尚"}
+  - {title: "Honjo Matsuzaka-chō Park (Japanese Wikipedia)", url: "https://ja.wikipedia.org/wiki/本所松坂町公園"}
+  - {title: "Forty-seven rōnin", url: "https://en.wikipedia.org/wiki/Forty-seven_rōnin"}
+  - {title: "A. B. Mitford, Tales of Old Japan, 1871, which tells the legend", url: "https://www.gutenberg.org/ebooks/13015"}

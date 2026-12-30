@@ -672,6 +672,12 @@ OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
 # south, on the rest. The story begins with the village on the mound of Toumba.
 THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 
+# On the Ouse just below the Guildhall, so that the fortress, the colonia over the river, the walls, the castles, the Rowntree works in the
+# north and Terry's in the south lie on the finer ground in the middle, and Fulford, Heslington, Marston Moor 12 km to the west and Stamford
+# Bridge 11 km to the east on the rest. The rivers lie at about 5 m, the city on a low ridge of a moraine at 10 to 20 m, and the edge of
+# the Wolds in the east rises to about 50 m.
+YORK = City("york", 53.9590, -1.0830, base=12.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
