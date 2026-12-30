@@ -2,7 +2,7 @@ id: fall-of-trebizond
 name: Fall of Trebizond
 start: "1461"
 end: "1461-08-15"
-tier: C
+tier: B
 summary: Mehmed II’s campaign of 1461 against the Empire of Trebizond, the last Byzantine Greek state, on the Black Sea coast of Anatolia. Emperor David Megas Komnenos had refused tribute and relied on alliances with the Aq Qoyunlu ruler Uzun Hasan, Georgia and the Turkish lords of the north. Mehmed’s fleet sailed along the coast while his army forced the Candarid lord of Sinope to give up his realm, marched east, made peace with Uzun Hasan and crossed the Pontic mountains. Trebizond was blockaded by land and sea, and on 15 August 1461 David surrendered the city on terms. He and his family were given estates near Serres in Macedonia but were executed in Constantinople in 1463; many of the city’s people were deported to Constantinople or enslaved, and boys were taken for the janissaries.
 countries: [tr, ge]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Empire of Trebizond
     polities: [trebizond]
     ink: orange
+    moves: Moves of Trebizond
+    success: Success of Trebizond
   - id: ott
     name: Ottoman Empire
     polities: [ottoman]
     ink: teal
+    moves: Ottoman moves
+    success: Ottoman success
 notes:
   - The Genoese port of Amasra (Amastris) was taken in 1459 or 1460, before the campaign; dates for the march differ between sources.
 sources:
@@ -23,3 +27,69 @@ sources:
     url: https://en.wikipedia.org/wiki/Empire_of_Trebizond
   - title: David of Trebizond (Wikipedia)
     url: https://en.wikipedia.org/wiki/David_of_Trebizond
+  - title: Sara Khatun (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Sara_Khatun
+  - title: Isfendiyarids (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Isfendiyarids
+steps:
+  - title: Over the mountains to Trebizond
+    date: Spring – 15 August 1461
+    when: "1461-08-15"
+    borders: "1461-08-15"
+    countries: [tr]
+    commanders: [mehmed-ii]
+    body:
+      - In 1461 Mehmed sent a fleet of some 200 galleys along the Black Sea coast and marched east himself from Bursa. He kept the aim of the campaign secret even from his officers. First he frightened the lord of Sinope, İsmail Bey, into handing over his harbour, with its 400 cannon, in return for lands in Europe. Then he turned inland by way of Sivas towards the country of Uzun Hasan, the Aq Qoyunlu ruler, whose wife came from the imperial family of Trebizond. Uzun Hasan’s mother, Sara Khatun, came to the camp and made peace between them, but she could not save Trebizond.
+      - The way over the Pontic mountains was hard, through rain, forest and mud. Sara Khatun, who had to come along, asked the sultan why he took such trouble over one city, and a chronicler has him answer that he did it for the faith. The fleet had been lying before the walls for a month when the grand vizier Mahmud Pasha arrived with the first troops. The emperor David negotiated through the scholar George Amiroutzes, by one account a cousin of the grand vizier, and gave up the city on 15 August 1461.
+    facts:
+      - [Ottoman fleet, "about 200 galleys and 10 warships"]
+      - [Siege by the fleet, "about a month"]
+      - [Trebizond surrenders, "15 August 1461"]
+    markers:
+      - kind: taken
+        side: ott
+        name: Trebizond
+        date: 15 August 1461
+        text: The last Byzantine emperor gives up his city in return for his life and an income.
+        lonlat: [39.722, 41.005]
+      - kind: taken
+        side: ott
+        name: Sinope
+        date: Summer 1461
+        text: İsmail Bey surrenders the harbour without a fight and gets lands near Philippopolis.
+        lonlat: [35.15, 42.03]
+        lp: r
+      - kind: treaty
+        name: Peace with Uzun Hasan
+        date: Summer 1461
+        text: Sara Khatun, his mother, makes peace with the sultan on the frontier near Koyulhisar.
+        lonlat: [37.83, 40.3]
+        lp: b
+    arrows:
+      - side: ott
+        label: Kasım Pasha’s fleet
+        phase: 1
+        via: [[29.15, 41.3], [31.4, 41.65], [33.5, 42.25], [35.3, 42.25]]
+      - side: ott
+        label: Mehmed II
+        phase: 1
+        via: [[29.06, 40.2], [31.0, 39.95], [32.86, 39.94], [34.0, 41.0], [35.0, 41.9]]
+      - side: ott
+        label: Fleet
+        phase: 2
+        via: [[35.5, 42.2], [37.2, 41.6], [38.8, 41.3], [39.6, 41.08]]
+      - side: ott
+        label: Mehmed II
+        phase: 2
+        via: [[35.1, 41.85], [35.9, 40.6], [37.01, 39.75], [37.8, 40.2], [39.0, 40.25], [39.45, 40.6], [39.7, 40.95]]
+outcome:
+  title: The last Byzantine state
+  body:
+    - The empire had split off from Constantinople in 1204 and outlived it by eight years. Its city and coast became an Ottoman province with a garrison of 400 janissaries in the citadel. The villages in the mountains behind did not all submit, and some resisted for as long as ten years. Sinope and Kastamonu, which had belonged to İsmail Bey’s family, were also the sultan’s now.
+    - David and his family were taken to Constantinople with their possessions and given estates. In 1463 Mehmed accused him of plotting and had him and his sons killed.
+    - What happened to the townspeople is told in two ways. By one account a third of them had to move to Constantinople, a third were made slaves and a third had to live outside the walls. Kritoboulos, who wrote for the sultan, says that only the most influential men were moved. He gives 1,500 as the number of children taken as slaves, the other account 800 boys for the janissaries.
+  facts:
+    - [Result, "Ottoman conquest of the Empire of Trebizond"]
+    - [Land, "Trebizond, Sinope and Kastamonu to the Ottoman Empire"]
+    - [Children taken, "1,500 (Kritoboulos) or 800 boys (the other account)"]
+    - [Tribute before the war, "3,000 gold pieces a year"]
