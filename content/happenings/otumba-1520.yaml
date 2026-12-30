@@ -1,0 +1,402 @@
+id: otumba-1520
+name: The battle of Otumba
+kind: battle
+war: spanish-conquest-of-the-aztec-empire
+step: 7
+clock: true
+summary: >-
+  A week after the Noche Triste about a thousand hungry and wounded people are on their way from Tenochtitlan to Tlaxcala. More than
+  half of them are Tlaxcalans, whom Hernán Cortés hardly mentions. On 7 July 1520 a great army of the Mexica and their allies
+  surrounds them near Otumba, and they get away. The Spaniards later made a legend of it.
+checked: false
+start: 1520-07-06T15:30
+end: 1520-07-08T18:00
+view: {center: [-98.7750, 19.7010], size_km: [15, 10]}
+sides:
+  - {id: mexica, name: "The Mexica of Tenochtitlan and Tlatelolco", ink: green}
+  - {id: towns, name: "Texcoco, Otumba and other allies of the Mexica", ink: teal}
+  - {id: spain, name: Spaniards, ink: red}
+  - {id: allies, name: "Tlaxcalans and other allies of the Spaniards", ink: orange}
+
+places:
+  - {name: Hueyotlipan, at: [-98.34805, 19.46944], text: "The first town of Tlaxcala."}
+  - {name: Tlaxcala, at: [-98.23900, 19.31650], text: "Four allied towns that the Mexica have never conquered."}
+
+units:
+  - id: foot
+    side: spain
+    name: Spaniards on foot
+    short: Spaniards
+    type: infantry
+    strength: 420
+    track:
+      - {t: 1520-07-06T15:30, at: [-98.82260, 19.73140], facing: 120, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-06T16:00, at: [-98.81940, 19.73030], facing: 135, frontage_m: 70, depth_m: 30, state: formed, note: "The village is empty. They lie down in its houses."}
+      - {t: 1520-07-07T07:30, at: [-98.81940, 19.73030], facing: 135, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T08:10, at: [-98.80000, 19.71350], facing: 115, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T08:55, at: [-98.77510, 19.70500], facing: 125, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T09:30, at: [-98.75400, 19.69520], facing: 100, frontage_m: 140, depth_m: 30, state: engaged, note: "They stay close together and thrust with their swords."}
+      - {t: 1520-07-07T14:00, at: [-98.75400, 19.69520], facing: 100, frontage_m: 140, depth_m: 30, state: engaged}
+      - {t: 1520-07-07T15:00, at: [-98.75400, 19.69520], facing: 50, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T15:35, at: [-98.74000, 19.70400], facing: 40, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T16:20, at: [-98.72300, 19.72300], facing: 42, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T17:05, at: [-98.70500, 19.74200], facing: 83, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T18:25, at: [-98.66000, 19.74700], facing: 98, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-07T19:30, at: [-98.62500, 19.74200], facing: 98, frontage_m: 70, depth_m: 30, state: formed, note: "They sleep in and round a small house in the plain."}
+      - {t: 1520-07-08T05:00, at: [-98.62500, 19.74200], facing: 130, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-08T06:20, at: [-98.58500, 19.70000], facing: 140, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-08T08:20, at: [-98.53000, 19.64000], facing: 140, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-08T11:30, at: [-98.45000, 19.55000], facing: 130, frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1520-07-08T15:00, at: [-98.34805, 19.46944], facing: 130, frontage_m: 90, depth_m: 40, state: formed}
+      - {t: 1520-07-08T18:00, at: [-98.34805, 19.46944], facing: 130, frontage_m: 90, depth_m: 40, state: formed}
+  - id: tlaxcalans
+    side: allies
+    name: Tlaxcalan warriors
+    short: Tlaxcalans
+    type: infantry
+    track:
+      - {t: 1520-07-06T15:30, at: [-98.82420, 19.73180], facing: 120, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-06T16:05, at: [-98.82090, 19.72940], facing: 135, frontage_m: 90, depth_m: 30, state: formed, note: "They have brought the Spaniards this far. One of them knows the way."}
+      - {t: 1520-07-07T07:32, at: [-98.82090, 19.72940], facing: 135, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T08:14, at: [-98.80130, 19.71440], facing: 115, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T09:00, at: [-98.77660, 19.70560], facing: 125, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T09:32, at: [-98.75570, 19.69460], facing: 225, frontage_m: 170, depth_m: 30, state: engaged, note: "Those who are not wounded stand against the enemy, and the wounded are behind them."}
+      - {t: 1520-07-07T14:00, at: [-98.75570, 19.69460], facing: 225, frontage_m: 170, depth_m: 30, state: engaged, note: "They fight on with swords taken from the enemy. “Very lions,” Bernal Díaz calls them."}
+      - {t: 1520-07-07T15:02, at: [-98.75570, 19.69460], facing: 50, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T15:40, at: [-98.74140, 19.70290], facing: 40, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T16:25, at: [-98.72420, 19.72170], facing: 42, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T17:10, at: [-98.70620, 19.74080], facing: 83, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T18:30, at: [-98.66150, 19.74690], facing: 98, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-07T19:32, at: [-98.62600, 19.74270], facing: 98, frontage_m: 90, depth_m: 30, state: formed}
+      - {t: 1520-07-08T05:02, at: [-98.62600, 19.74270], facing: 130, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-08T06:25, at: [-98.58600, 19.70110], facing: 140, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-08T08:25, at: [-98.53100, 19.64110], facing: 140, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-08T11:35, at: [-98.45100, 19.55110], facing: 130, frontage_m: 10, depth_m: 150, state: moving}
+      - {t: 1520-07-08T15:05, at: [-98.34900, 19.46900], facing: 130, frontage_m: 90, depth_m: 40, state: formed, note: "They are home. Many who went with them are not."}
+      - {t: 1520-07-08T18:00, at: [-98.34900, 19.46900], facing: 130, frontage_m: 90, depth_m: 40, state: formed}
+  - id: wounded
+    side: allies
+    name: Wounded, bearers and women
+    short: Wounded
+    type: crowd
+    track:
+      - {t: 1520-07-06T15:30, at: [-98.82340, 19.73160], facing: 120, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-06T16:02, at: [-98.82000, 19.73000], facing: 135, frontage_m: 50, depth_m: 30, state: formed}
+      - {t: 1520-07-06T20:00, at: [-98.82000, 19.73000], facing: 135, frontage_m: 50, depth_m: 30, state: formed, note: "The wounded are told to make themselves crutches. The horses must be free tomorrow."}
+      - {t: 1520-07-07T07:31, at: [-98.82000, 19.73000], facing: 135, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T08:12, at: [-98.80070, 19.71390], facing: 115, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T08:57, at: [-98.77580, 19.70530], facing: 125, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T09:31, at: [-98.75490, 19.69490], facing: 100, frontage_m: 50, depth_m: 40, state: formed, note: "They stand in the middle, with the fighting on every side."}
+      - {t: 1520-07-07T15:01, at: [-98.75490, 19.69490], facing: 50, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T15:37, at: [-98.74070, 19.70340], facing: 40, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T16:22, at: [-98.72360, 19.72240], facing: 42, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T17:07, at: [-98.70560, 19.74140], facing: 83, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T18:27, at: [-98.66080, 19.74695], facing: 98, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-07T19:31, at: [-98.62550, 19.74160], facing: 98, frontage_m: 50, depth_m: 30, state: formed}
+      - {t: 1520-07-08T05:01, at: [-98.62550, 19.74160], facing: 130, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-08T06:22, at: [-98.58550, 19.70055], facing: 140, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-08T08:22, at: [-98.53050, 19.64055], facing: 140, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-08T11:32, at: [-98.45050, 19.55055], facing: 130, frontage_m: 12, depth_m: 90, state: moving}
+      - {t: 1520-07-08T15:02, at: [-98.34850, 19.47000], facing: 130, frontage_m: 50, depth_m: 30, state: formed, note: "Men and women of Tlaxcala come with food, and carry those who cannot walk on their backs. So the Spaniards told it later."}
+      - {t: 1520-07-08T18:00, at: [-98.34850, 19.47000], facing: 130, frontage_m: 50, depth_m: 30, state: formed}
+  - id: riders
+    side: spain
+    name: Horsemen with Cortés
+    short: Horsemen
+    type: cavalry
+    strength: 10
+    commander: cortes
+    track:
+      - {t: 1520-07-06T15:30, at: [-98.82130, 19.73090], facing: 120, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-06T15:55, at: [-98.81850, 19.72960], facing: 135, frontage_m: 25, depth_m: 10, state: formed}
+      - {t: 1520-07-07T07:25, at: [-98.81850, 19.72960], facing: 135, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T08:06, at: [-98.79870, 19.71300], facing: 115, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T08:50, at: [-98.77380, 19.70450], facing: 125, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T09:28, at: [-98.75330, 19.69560], facing: 100, frontage_m: 30, depth_m: 8, state: engaged, note: "They ride in parties of five through the ranks and back, with the lances at the height of the faces."}
+      - {t: 1520-07-07T10:00, at: [-98.75080, 19.69560], facing: 90, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T10:20, at: [-98.75330, 19.69560], facing: 270, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T11:00, at: [-98.75380, 19.69310], facing: 180, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T11:20, at: [-98.75330, 19.69560], facing: 0, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T12:10, at: [-98.75080, 19.69500], facing: 100, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T12:30, at: [-98.75330, 19.69520], facing: 280, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T13:25, at: [-98.75330, 19.69480], facing: 150, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T13:40, at: [-98.75045, 19.69115], facing: 145, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T14:30, at: [-98.75100, 19.68900], facing: 180, frontage_m: 60, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T14:55, at: [-98.75300, 19.69560], facing: 50, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T15:32, at: [-98.73900, 19.70510], facing: 40, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T16:17, at: [-98.72200, 19.72400], facing: 42, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T17:02, at: [-98.70390, 19.74210], facing: 83, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T18:22, at: [-98.65880, 19.74680], facing: 98, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T19:28, at: [-98.62400, 19.74250], facing: 98, frontage_m: 25, depth_m: 10, state: formed}
+      - {t: 1520-07-08T04:58, at: [-98.62400, 19.74250], facing: 130, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-08T06:17, at: [-98.58410, 19.69900], facing: 140, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-08T08:17, at: [-98.52910, 19.63900], facing: 140, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-08T11:27, at: [-98.44910, 19.54900], facing: 130, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-08T14:58, at: [-98.34720, 19.46900], facing: 130, frontage_m: 25, depth_m: 10, state: formed}
+      - {t: 1520-07-08T18:00, at: [-98.34720, 19.46900], facing: 130, frontage_m: 25, depth_m: 10, state: formed}
+  - id: riders-rear
+    side: spain
+    name: The other horsemen
+    short: Horsemen
+    type: cavalry
+    strength: 10
+    track:
+      - {t: 1520-07-07T07:36, at: [-98.82180, 19.73000], facing: 135, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T08:18, at: [-98.80270, 19.71540], facing: 115, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T09:04, at: [-98.77820, 19.70620], facing: 125, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T09:34, at: [-98.75650, 19.69520], facing: 300, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T10:10, at: [-98.75850, 19.69620], facing: 300, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T10:30, at: [-98.75650, 19.69520], facing: 120, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T11:30, at: [-98.75640, 19.69290], facing: 190, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T11:50, at: [-98.75650, 19.69520], facing: 10, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T13:50, at: [-98.75650, 19.69520], facing: 190, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T14:30, at: [-98.75700, 19.69000], facing: 190, frontage_m: 60, depth_m: 8, state: engaged}
+      - {t: 1520-07-07T15:04, at: [-98.75680, 19.69400], facing: 50, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T15:43, at: [-98.74260, 19.70200], facing: 40, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T16:28, at: [-98.72530, 19.72050], facing: 42, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T17:13, at: [-98.70730, 19.73960], facing: 83, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T18:33, at: [-98.66280, 19.74670], facing: 98, frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1520-07-07T19:34, at: [-98.62680, 19.74200], facing: 98, frontage_m: 25, depth_m: 10, state: formed}
+      - {t: 1520-07-08T05:04, at: [-98.62680, 19.74200], facing: 98, frontage_m: 25, depth_m: 10, state: gone}
+  - id: mexica
+    side: mexica
+    name: Army of Tenochtitlan and Tlatelolco
+    short: Mexica
+    type: infantry
+    track:
+      - {t: 1520-07-06T17:00, at: [-98.77200, 19.66800], facing: 350, frontage_m: 300, depth_m: 500, state: moving}
+      - {t: 1520-07-06T18:00, at: [-98.76500, 19.67500], facing: 330, frontage_m: 900, depth_m: 250, state: formed, note: "They camp at the foot of a mountain called Tonan, to cut off the way."}
+      - {t: 1520-07-07T08:30, at: [-98.76500, 19.67500], facing: 330, frontage_m: 900, depth_m: 250, state: moving, note: "Lookouts have shouted down that the enemy is on the march. Everybody runs to be there."}
+      - {t: 1520-07-07T09:30, at: [-98.75350, 19.69150], facing: 345, frontage_m: 900, depth_m: 200, state: engaged, note: "They surround the column and throw themselves at it. Those who come close are killed in great numbers."}
+      - {t: 1520-07-07T13:45, at: [-98.75350, 19.69150], facing: 345, frontage_m: 900, depth_m: 200, state: engaged}
+      - {t: 1520-07-07T14:30, at: [-98.75500, 19.68700], facing: 200, frontage_m: 900, depth_m: 250, state: routed}
+      - {t: 1520-07-07T15:20, at: [-98.76200, 19.67800], facing: 330, frontage_m: 600, depth_m: 200, state: formed}
+      - {t: 1520-07-07T16:00, at: [-98.76200, 19.67800], facing: 30, frontage_m: 300, depth_m: 200, state: moving}
+      - {t: 1520-07-07T16:40, at: [-98.75350, 19.69150], facing: 330, frontage_m: 400, depth_m: 150, state: formed, note: "They come back to the field and look for their dead. They know the famous warriors among them, burn them all and bury the bones."}
+      - {t: 1520-07-08T07:00, at: [-98.75350, 19.69150], facing: 330, frontage_m: 400, depth_m: 150, state: formed}
+      - {t: 1520-07-08T09:00, at: [-98.77200, 19.67300], facing: 230, frontage_m: 200, depth_m: 400, state: gone, note: "They go home. People there think that the Spaniards have left for ever."}
+  - id: acolhua
+    side: towns
+    name: Warriors of Texcoco
+    short: Texcoco
+    type: infantry
+    track:
+      - {t: 1520-07-07T08:45, at: [-98.73700, 19.70500], facing: 235, frontage_m: 600, depth_m: 180, state: moving}
+      - {t: 1520-07-07T09:35, at: [-98.74930, 19.69660], facing: 255, frontage_m: 600, depth_m: 150, state: engaged, note: "Diego Muñoz Camargo, a historian of Tlaxcala, says that most of the enemies came from Texcoco."}
+      - {t: 1520-07-07T13:50, at: [-98.74930, 19.69660], facing: 255, frontage_m: 600, depth_m: 150, state: engaged}
+      - {t: 1520-07-07T14:20, at: [-98.74300, 19.69300], facing: 110, frontage_m: 600, depth_m: 200, state: routed}
+      - {t: 1520-07-07T15:30, at: [-98.73200, 19.68800], facing: 110, frontage_m: 600, depth_m: 200, state: gone}
+  - id: otompaneca
+    side: towns
+    name: People of Otumba and nearby towns
+    short: Otumba
+    type: infantry
+    track:
+      - {t: 1520-07-07T07:30, at: [-98.75920, 19.70080], facing: 150, frontage_m: 300, depth_m: 120, state: formed, note: "Their grandchildren say that they had gathered for a yearly feast with a parade of warriors, and that nobody had warned them."}
+      - {t: 1520-07-07T09:15, at: [-98.75920, 19.70080], facing: 150, frontage_m: 300, depth_m: 120, state: moving}
+      - {t: 1520-07-07T09:40, at: [-98.75870, 19.69730], facing: 150, frontage_m: 420, depth_m: 100, state: engaged}
+      - {t: 1520-07-07T13:50, at: [-98.75870, 19.69730], facing: 150, frontage_m: 420, depth_m: 100, state: engaged}
+      - {t: 1520-07-07T14:15, at: [-98.76020, 19.70100], facing: 330, frontage_m: 420, depth_m: 100, state: routed}
+      - {t: 1520-07-07T15:00, at: [-98.76100, 19.70500], facing: 330, frontage_m: 420, depth_m: 100, state: gone}
+  - id: pyres
+    side: mexica
+    name: The fires for the dead
+    short: Fires
+    type: fire
+    track:
+      - {t: 1520-07-07T18:30, at: [-98.75300, 19.69330], facing: 0, frontage_m: 30, depth_m: 15, state: engaged, note: "The Mexica burn their dead on the field, as the custom is."}
+      - {t: 1520-07-08T01:00, at: [-98.75300, 19.69330], facing: 0, frontage_m: 60, depth_m: 25, state: engaged}
+      - {t: 1520-07-08T06:00, at: [-98.75300, 19.69330], facing: 0, frontage_m: 60, depth_m: 25, state: destroyed}
+      - {t: 1520-07-08T09:00, at: [-98.75300, 19.69330], facing: 0, frontage_m: 60, depth_m: 25, state: gone}
+
+people:
+  - id: cortes
+    name: Hernán Cortés
+    role: Leader of the Spanish expedition. Two sling stones have wounded him on the head
+    side: spain
+    mounted: true
+    track:
+      - {t: 1520-07-06T15:30, with: riders}
+      - {t: 1520-07-08T18:00, with: riders}
+  - id: malintzin
+    name: Malintzin
+    role: Nahua woman, given to the Spaniards as a slave, now their interpreter Marina
+    side: allies
+    track:
+      - {t: 1520-07-06T15:30, with: wounded}
+      - {t: 1520-07-08T18:00, with: wounded}
+  - id: luisa
+    name: Luisa
+    role: Daughter of the Tlaxcalan lord Xicotencatl, given to the captain Pedro de Alvarado
+    side: allies
+    track:
+      - {t: 1520-07-06T15:30, with: wounded}
+      - {t: 1520-07-08T18:00, with: wounded}
+  - id: guide
+    name: The guide from Tlaxcala
+    role: "A Tlaxcalan who knows the way. Cortés mentions him and does not name him"
+    side: allies
+    track:
+      - {t: 1520-07-06T15:30, with: tlaxcalans}
+      - {t: 1520-07-08T18:00, with: tlaxcalans}
+  - id: estrada
+    name: María de Estrada
+    role: "The only Spanish woman in Mexico then, says Díaz"
+    side: spain
+    mounted: true
+    later: "She was given the town of Tetela and its people to live from, together with her husband Pedro Sánchez Farfán."
+    track:
+      - {t: 1520-07-06T15:30, with: foot}
+      - {t: 1520-07-07T09:15, with: foot}
+      - {t: 1520-07-07T09:36, at: [-98.75450, 19.69590], note: "She fights on horseback with a lance, “like one of the bravest men in the world”, writes Muñoz Camargo. He was born later, and nobody who was there mentions it."}
+      - {t: 1520-07-07T14:40, at: [-98.75450, 19.69590]}
+      - {t: 1520-07-07T15:00, with: foot}
+      - {t: 1520-07-08T18:00, with: foot}
+  - id: diaz
+    name: Bernal Díaz del Castillo
+    role: "Soldier, who writes down his memories as an old man"
+    side: spain
+    track:
+      - {t: 1520-07-06T15:30, with: foot}
+      - {t: 1520-07-08T18:00, with: foot}
+  - id: sandoval
+    name: Gonzalo de Sandoval
+    role: Captain of horse
+    side: spain
+    mounted: true
+    track:
+      - {t: 1520-07-07T09:28, with: riders}
+      - {t: 1520-07-07T14:55, with: riders}
+    events:
+      - {t: 1520-07-07T10:30, kind: action, text: "“Now, gentlemen, this is the day when we are bound to be victorious,” he calls, as Díaz remembers it."}
+      - {t: 1520-07-07T14:55, kind: leaves}
+  - id: salamanca
+    name: Juan de Salamanca
+    role: Horseman
+    side: spain
+    mounted: true
+    later: "The king gave him the captured plume as his coat of arms, says Díaz."
+    track:
+      - {t: 1520-07-07T09:28, with: riders}
+      - {t: 1520-07-07T15:00, with: riders}
+    events:
+      - {t: 1520-07-07T13:40, kind: action, text: "He kills the captain with the banner, says Díaz. Others say that Cortés did it."}
+      - {t: 1520-07-07T15:00, kind: leaves}
+  - id: captain
+    name: The captain with the banner
+    role: "A leader of the army. Later books call him Matlatzincatzin, second man of Tenochtitlan. Muñoz Camargo calls him Cihuacatzin, captain of Teotihuacan"
+    side: mexica
+    track:
+      - {t: 1520-07-07T09:30, at: [-98.75020, 19.69080]}
+      - {t: 1520-07-07T13:40, at: [-98.75020, 19.69080]}
+    events:
+      - {t: 1520-07-07T13:40, kind: killed, text: "Killed by the horsemen. Cortés says only that he must have been an important chief."}
+
+moments:
+  - t: 1520-07-06T15:40
+    title: Empty houses
+    view: {center: [-98.8190, 19.7290], size_km: [3, 2]}
+    body:
+      - "Six days ago Hernán Cortés and his allies fled from Tenochtitlan by night, and most of them died. About a thousand are left. They go round the lakes on their way to Tlaxcala, and are attacked every day. The country people have hidden and left them nothing to eat but some maize."
+      - "This afternoon they reach a village at the foot of Mount Aztaquemecan. It is empty too. They eat a horse that was killed today, “without leaving even the skin”, writes Cortés."
+    facts:
+      - ["Spaniards", "About 440, with 20 horses (Díaz)"]
+      - ["Tlaxcalans and other allies", "Not counted. More than 500, by estimate"]
+    doubt: "Cortés and Díaz give no number for their allies. Modern guesses run from a few hundred to 3,000. So most of this column is probably from Tlaxcala."
+  - t: 1520-07-06T20:00
+    title: Two camps
+    view: {center: [-98.7900, 19.7120], size_km: [14, 9.3]}
+    body:
+      - "Many of the wounded have been riding on the horses. Tonight Cortés has them make crutches, so that every horse is free to fight."
+      - "A few kilometres off, the Mexica set up camp at the foot of another mountain. They call it Tonan, our mother. They mean to cut off the way."
+    doubt: "Which hills these were is not certain. The camp of the Mexica is known from the Florentine Codex, which men of Tlatelolco told in their own language, Nahuatl, decades later. It is nearly the only voice from their side."
+  - t: 1520-07-07T08:22
+    title: "“O Mexica, your enemies are going!”"
+    view: {center: [-98.7800, 19.7050], size_km: [10, 6.7]}
+    body:
+      - "The Spaniards and Tlaxcalans have eaten and set out. The Mexica too have eaten and drunk ground maize with chia seeds. Their lookouts stand high on the mountain."
+      - "“O Mexica, your enemies are going!” they shout. “No one must stay behind!” In the camp everybody runs."
+    doubt: "In the codex the Mexica catch up with the column soon after it leaves. By Cortés’s and Díaz’s accounts it has gone more than a league, some six to eight kilometres."
+  - t: 1520-07-07T09:20
+    title: The fields are full
+    view: {center: [-98.7550, 19.6975], size_km: [3.6, 2.4]}
+    body:
+      - "Scouts gallop back. The plain ahead is full of warriors, with gold and feathers shining. There is no way round, and soon there is no way back."
+      - "Cortés writes that he could not see the ground for people. “Certainly we believed that to be our last day.”"
+    facts:
+      - ["The Mexica and their allies", "Not known"]
+      - ["In Spanish books", "200,000, a number nobody believes today"]
+    doubt: "The people of Otumba later said that they had been together for a yearly feast and had met the Spaniards by chance. Muñoz Camargo, who writes this down, takes it for a false excuse."
+  - t: 1520-07-07T09:45
+    title: Back to back
+    view: {center: [-98.7545, 19.6948], size_km: [1.8, 1.2]}
+    body:
+      - "The wounded, the bearers and the women stand in the middle, and round them everybody who can still fight. The horsemen ride out in parties of five, break through the ranks and come back. On this flat ground a horse can do what it could not do in the city."
+      - "It goes on for hours. Cortés says that so many crowd in on them that they get in each other’s way."
+  - t: 1520-07-07T11:00
+    title: Who is fighting here?
+    view: {center: [-98.7548, 19.6949], size_km: [0.8, 0.53]}
+    body:
+      - "Read Cortés’s letter to his king, and you would think that only Spaniards fought at Otumba. He speaks of his Tlaxcalan guide, and later of the many sons and brothers whom Tlaxcala lost. That Tlaxcalans stand beside him in the battle he does not say. Díaz praises them in a single sentence."
+      - "Among the Spaniards is María de Estrada. Diego Muñoz Camargo, the son of a Tlaxcalan woman and a Spaniard, has her fight on horseback with a lance."
+    facts:
+      - ["Tlaxcalans lost since the flight", "Over 1,000 (Díaz)"]
+      - ["Spaniards lost", "Over 860 (Díaz)"]
+    doubt: "Neither Cortés nor Díaz writes that Estrada fought here. Tales of her birth and faith that go round today have no document behind them."
+  - t: 1520-07-07T12:20
+    title: "“They hurled themselves into their hands”"
+    view: {center: [-98.7540, 19.6945], size_km: [1.8, 1.2]}
+    body:
+      - "So the Mexica remembered it: “Mexica and Tlatelolca died there in great abundance. They simply gave themselves to them, they hurled themselves into their hands.” Those who kept their distance lived."
+      - "The Florentine Codex names no general and no banner. It speaks of the many who died because they came too close."
+    doubt: "These are the words of James Lockhart’s translation from Nahuatl."
+  - t: 1520-07-07T13:30
+    title: The man with the banner
+    view: {center: [-98.7520, 19.6945], size_km: [1.4, 0.93]}
+    body:
+      - "Three months later Cortés writes that at last an important chief fell, and that his death ended the battle. That is all."
+      - "In Díaz’s old age the story is longer. Cortés sees a captain in golden armour with a banner and rides him down with a handful of men. Juan de Salamanca kills him and takes his plume. In other books Cortés does it alone, and then St James himself rides along on a white horse."
+    facts:
+      - ["What Cortés writes in 1520", "One chief falls"]
+      - ["What books tell 40 years later", "A charge of a few horsemen at a golden banner"]
+    doubt: "Celso Mendoza argued in 2025 that the tale of the banner is mostly made up, and that the column fought its way on and won no great victory. We know his article only from summaries."
+  - t: 1520-07-07T17:00
+    title: The dead of Otumba
+    view: {center: [-98.7540, 19.6930], size_km: [2.4, 1.6]}
+    body:
+      - "The Spaniards and Tlaxcalans have gone, with the bearers last. The Mexica do not follow. They go over the field and look for the warriors whom they know."
+      - "They burn all the dead here, gather the bones and bury them. Then they go home. In Tenochtitlan people think that the strangers have gone for good."
+    facts:
+      - ["Dead of the Mexica and their allies", "Not known"]
+    doubt: "Spanish books give 20,000 dead. Nobody counted them."
+  - t: 1520-07-07T19:35
+    title: A small house in the plain
+    view: {center: [-98.6900, 19.7270], size_km: [20, 13.3]}
+    body:
+      - "The column has gone on until evening, with some enemies still behind it. It stops at a small house in the open country. In the distance they can see the mountains of Tlaxcala."
+      - "The Tlaxcalans are nearly home. The Spaniards are glad, and afraid. They are few and weak now. What if the lords of Tlaxcala decide to be rid of them? Cortés writes that this worried them as much as the battle."
+    doubt: "Where the house stood is not known. The way there is an estimate too."
+  - t: 1520-07-08T15:10
+    title: What Tlaxcala decides
+    view: {center: [-98.4700, 19.5800], size_km: [58, 39]}
+    body:
+      - "On Sunday they come to Hueyotlipan, the first town of Tlaxcala. The people take them in, but want gold for much of the food. After some days the lords Maxixcatzin and Xicotencatl come. They mourn for their dead, and they keep the alliance."
+      - "It is their choice that decides the war. In 1521 Cortés goes back to Tenochtitlan, and by far the most of his army are Tlaxcalans and other enemies of the Mexica."
+    facts:
+      - ["Way from Tenochtitlan", "8 days"]
+    doubt: "One of their leaders, Xicotencatl the Younger, was against it."
+
+notes:
+  - "Hernán Cortés wrote in October 1520, when he had to explain to his king how he had lost the city. Bernal Díaz wrote decades later. Diego Muñoz Camargo wrote in Tlaxcala near the end of the century. The Mexica side is told in book 12 of the Florentine Codex, written down in Nahuatl under the friar Bernardino de Sahagún. Apart from the one sentence of the people of Otumba in Muñoz Camargo we know of no other."
+  - "The day follows from Cortés’s letter. He reaches Tlaxcala on Sunday, 8 July, the day after the battle. Many books say that the battle was on 8 July, and Díaz says 14 July. The days are those of the old Julian calendar."
+  - "The hours, the exact field, the way to and from it and how the groups stood are estimates. The field and the camps lie where the story of the Noche Triste has them."
+  - "The guess for the allies: that story counts about a thousand survivors, and 440 of them are Spaniards."
+sources:
+  - {title: "Hernán Cortés, Letters, volume 1, second letter, translated by F. A. MacNutt (1908)", url: "https://archive.org/details/lettersofcorts01cortuoft"}
+  - {title: "Bernal Díaz del Castillo, The True History of the Conquest of New Spain, volume 2, translated by A. P. Maudslay (1910)", url: "https://archive.org/details/truehistoryofcon0002bern"}
+  - {title: "Florentine Codex, book 12, with James Lockhart’s translation from Nahuatl (1993), Getty Research Institute", url: "https://florentinecodex.getty.edu/en/book/12/folio/49v"}
+  - {title: "Diego Muñoz Camargo, Historia de Tlaxcala (late 16th century), edited by Germán Vázquez (1986)", url: "https://archive.org/details/munoz-camargo-diego.-historia-de-tlaxcala-ocr-1986"}
+  - {title: "Juan Pablo Salazar Andreu, La mujer soldado y encomendera en Puebla de los Ángeles: María de Estrada (2021)", url: "https://www.redalyc.org/journal/5175/517569474051/html/"}
+  - {title: "Wikipedia, Battle of Otumba", url: "https://en.wikipedia.org/wiki/Battle_of_Otumba"}
+  - {title: "Wikipedia in Spanish, Batalla de Otumba", url: "https://es.wikipedia.org/wiki/Batalla_de_Otumba"}
+  - {title: "Wikipedia, María de Estrada", url: "https://en.wikipedia.org/wiki/María_de_Estrada"}

@@ -1,19 +1,23 @@
 id: algiers-expedition
 name: Algiers Expedition
-start: "1541-10-19"
-end: "1541-11"
-tier: C
-summary: Emperor Charles V’s attempt to take Algiers, the corsair base ruled for the Ottomans by Hasan Agha, Hayreddin Barbarossa’s deputy. Charles sailed late in the year, against the advice of his admiral Andrea Doria, with a fleet of over 500 sails gathered at Majorca and some 24,000 German, Spanish and Italian soldiers, joined by Knights of Malta; Hernán Cortés, the conqueror of Mexico, came as a volunteer. The army landed east of the city on 23 October, but on the night of 24–25 October a violent storm drenched the troops’ powder, wrecked many ships on the shore and allowed the defenders to make a fierce sortie, held off at the Bab Azoun gate largely by the knights. Doria gathered what was left of the fleet at Cape Matifou, and the army re-embarked and sailed to Spanish Bougie, from where Charles left for Spain in late November. About 150 ships were lost, with many soldiers and sailors, and so many were taken prisoner that slaves were said to be sold in Algiers for almost nothing. The defeat left the corsairs of Algiers secure for the rest of the century.
+start: "1541-10-18"
+end: "1541-11-23"
+tier: B
+summary: Emperor Charles V’s attempt to take Algiers, the corsair base ruled for the Ottomans by Hasan Agha, Hayreddin Barbarossa’s deputy. Charles sailed late in the year, against the advice of his admiral Andrea Doria, with a fleet of over 500 sails gathered at Majorca and some 24,000 German, Spanish and Italian soldiers, joined by Knights of Malta; Hernán Cortés, the conqueror of Mexico, came as a volunteer. The army landed east of the city on 23 October, but on the night of 24–25 October a violent storm drenched the troops’ powder, wrecked many ships on the shore and allowed the defenders to make a fierce sortie, which the knights did most to hold off at the Bab Azoun gate. Doria gathered what was left of the fleet at Cape Matifou, and the army re-embarked and sailed to Spanish Bougie, from where Charles left for Spain in late November. About 150 ships were lost, with many soldiers and sailors, and so many were taken prisoner that slaves were said to be sold in Algiers for almost nothing. The defeat left the corsairs of Algiers secure for the rest of the century.
 countries: [dz, es, it, mt]
 sides:
   - id: ch
     name: Charles V and his allies
     polities: [spain, habsburg, genoa, naples, sicily, malta]
     ink: gold
+    moves: Moves by Charles V and his allies
+    success: Success for Charles V and his allies
   - id: ot
     name: Algiers and the Ottomans
     polities: [algeria, ottoman]
     ink: teal
+    moves: Algerian moves
+    success: Algerian success
 notes:
   - Dates are Julian. Figures for the size of the expedition and its losses vary between sources.
   - Charles V’s earlier and more successful expedition against Tunis in 1535 has its own entry.
@@ -24,3 +28,129 @@ sources:
     url: https://en.wikipedia.org/wiki/Hasan_Agha
   - title: Regency of Algiers (Wikipedia)
     url: https://en.wikipedia.org/wiki/Regency_of_Algiers
+  - title: Jornada de Argel (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Jornada_de_Argel
+  - title: "Diego de Haedo, Topographia e historia general de Argel (1612), on Cid Butica (in Spanish)"
+    url: https://archive.org/details/bub_gb_iSEMZP5l1cEC
+  - title: Stanley Lane-Poole, The Barbary Corsairs (1890)
+    url: https://www.gutenberg.org/ebooks/22169
+steps:
+  - title: Late in the year
+    date: 18–24 October 1541
+    when: "1541-10-18"
+    borders: "1541-10-24"
+    countries: [dz, es, it, mt]
+    commanders: [andrea-doria]
+    body:
+      - Andrea Doria and the pope had both told Charles V that autumn was no time to land on the coast of Africa. The admiral was in his seventies and knew what the weather could do there. Charles sailed all the same. His ships gathered at Majorca, left on 18 October and came in sight of Algiers the next day, but the swell kept the army on board until the 23rd.
+      - The soldiers waded ashore east of the town with food for two or three days. The tents, the heavy guns and most of the bread stayed on the ships. Algiers was held by Hasan Agha, a Sardinian whom corsairs had carried off as a boy and castrated. Barbarossa had freed him and left the city in his charge. He had about 800 Turkish soldiers and some 5,000 townsmen, many of them Moriscos who had left Spain. Charles sent to ask for the town, and Hasan refused.
+    facts:
+      - [Fleet, "65 galleys and about 300 to 450 sailing ships"]
+      - [Army, "20,000 to 24,000 soldiers"]
+      - [Garrison, "about 800 Turks and 5,000 townsmen"]
+    markers:
+      - kind: event
+        side: ch
+        name: Palma
+        date: 18 October 1541
+        text: The galleys and the ships from Italy met in the bay and sailed from here.
+        lonlat: [2.64, 39.56]
+      - kind: siege
+        side: ch
+        name: Algiers
+        date: 23–24 October 1541
+        text: The army landed east of the town and drew up on the hills above it.
+        lonlat: [3.06, 36.785]
+        lp: l
+    arrows:
+      - side: ch
+        label: Charles V and Andrea Doria
+        phase: 1
+        via: [[2.6, 39.45], [2.6, 38.4], [3.0, 37.4], [3.12, 36.8]]
+      - side: ch
+        label: Ships from Málaga
+        phase: 1
+        via: [[-4.4, 36.68], [-1.8, 36.6], [1.0, 36.95], [2.9, 36.87]]
+  - title: The storm
+    date: 24–25 October 1541
+    when: "1541-10-24"
+    borders: "1541-10-25"
+    countries: [dz, es, it, mt]
+    commanders: [andrea-doria]
+    body:
+      - On the evening of the 24th a storm came up from the sea. The men stood all night in rain and mud, and in the morning their powder was wet. The garrison came out through the Bab Azoun gate and drove the Italian companies before it. The Knights of Malta pushed it back to the gate and lost many men there.
+      - Ships dragged their anchors and broke up on the beach through the whole day, with the food, the guns and the horses in them. Some 150 were lost. Rowers and sailors who reached the shore alive were killed or taken there. Doria had cut loose with what he could save and lay behind Cape Matifou. He sent word that the emperor should come to him while there were still ships.
+    facts:
+      - [Ships lost, "about 150, among them 15 galleys"]
+      - [Killed in the fight at the gate, "about 300 of Charles’s men"]
+    markers:
+      - kind: battle
+        side: ot
+        name: Bab Azoun
+        date: 25 October 1541
+        text: The garrison came out by this gate and broke the Italian companies. The Knights of Malta fought it back to the wall.
+        lonlat: [3.062, 36.779]
+        lp: l
+      - kind: event
+        side: ch
+        name: Cape Matifou
+        date: 25 October 1541
+        text: Doria brought the ships that were left into the lee of the cape.
+        lonlat: [3.24, 36.81]
+        lp: r
+    arrows:
+      - side: ot
+        label: Hasan Agha
+        phase: 1
+        via: [[3.063, 36.778], [3.067, 36.765], [3.077, 36.752]]
+      - side: ch
+        label: Doria’s ships
+        phase: 2
+        via: [[3.09, 36.79], [3.15, 36.82], [3.22, 36.822]]
+  - title: The way back
+    date: 26 October – 23 November 1541
+    when: "1541-10-26"
+    borders: "1541-11-23"
+    countries: [dz, es, it]
+    commanders: [andrea-doria]
+    body:
+      - The army killed its horses for food and walked along the shore to the cape, with the Algerians behind it. It crossed the flooded El Harrach on a bridge made from the timber of wrecked ships. Hernán Cortés, who had conquered Mexico, asked to be left there with the men who were still fit and promised to take the town. Nobody called him to the council, and Charles gave the order to go.
+      - There was too little room on the ships, so the last horses were thrown into the sea. A second storm caught the fleet as it left. Charles and Doria reached Spanish Bougie on 4 November and were held there by the weather until the 23rd, in a town that had no food for them. Charles landed at Cartagena at the beginning of December.
+      - So many prisoners were left behind that people in Algiers said a Christian could be had for an onion.
+    facts:
+      - [Embarked, "31 October – 2 November 1541"]
+      - [Charles V at Bougie, "4–23 November 1541"]
+    markers:
+      - kind: event
+        side: ch
+        name: Cape Matifou
+        date: 29 October – 2 November 1541
+        text: What was left of the army went on board here.
+        lonlat: [3.24, 36.81]
+        lp: t
+      - kind: event
+        side: ch
+        name: Bougie
+        date: 4–23 November 1541
+        text: Charles and Doria waited nearly three weeks in this Spanish port for the wind to drop.
+        lonlat: [5.084, 36.756]
+    arrows:
+      - side: ch
+        label: Charles V’s army
+        phase: 1
+        via: [[3.08, 36.75], [3.14, 36.735], [3.21, 36.75], [3.24, 36.795]]
+      - side: ch
+        label: Andrea Doria
+        phase: 2
+        via: [[3.28, 36.85], [3.9, 37.02], [4.7, 36.98], [5.08, 36.79]]
+outcome:
+  title: Algiers left alone
+  body:
+    - Charles V never came back to Algiers, and no great fleet tried to take it again in his time. People in the town said that a dead holy man, Cid Butica, had risen from his grave the night before and prayed for the storm, and long afterwards their ships still saluted his tomb by the Bab Azoun gate as they left. Guns from the wrecks were set up on its walls. The sultan raised Hasan Agha’s rank, and in 1542 Hasan marched on Mers el-Kébir, the harbour of Spanish Oran.
+    - No count was made of the dead on Charles’s side, and it seems that nobody wished to make one. Later writers put them at 8,000 soldiers and 300 officers, a Turkish chronicler at 12,000. Those taken alive became slaves of the town, and those who could write home hoped for a ransom. For the villages on the coasts of Spain, Italy and the islands the raids went on.
+  facts:
+    - [Result, "Failure of Charles V’s expedition; Algiers stayed Ottoman"]
+    - [Ships, "About 150 lost"]
+    - [Killed, "Never counted; 8,000 by later writers, 12,000 by a Turkish chronicler"]
+    - [Guns, "100 to 200 recovered from the wrecks by Algiers"]
+    - [Treaties, "None"]
