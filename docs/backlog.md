@@ -24,7 +24,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Credits that cover the map.** On a computer the credits stand open over the lower third of the map near a city, and over more than half of it in the compare view in a small window. On a phone they fold into a button. *Suggested place.*
 - [ ] **Harbours before they were dug.** `derivations/budapest/waters.py` widens all of today's water in early years, which may show harbours that were dug later. Cologne had the same fault and was put right in its own code. Look at Budapest before the 1870s first. *Suggested place.*
 - [ ] **Borders and years that stories found wrong.** Serbia's border of 1914 lies too far north at Belgrade, so Semlin shows as Serbian. Cyprus in the 13th century is drawn as Nicaean and then Byzantine, but it was the Lusignan kingdom. Ireland shows as the United Kingdom until December 1922. Tokyo's fire of 1923 leaves out western Kanda, and the empty depot ground in Honjo has buildings in 1922. Ring roads of today show round Ahmedabad in 1930. The war gives 21 April 1526 for Panipat, but the battle's own story reckons 20 April from the weekday and the moon. Dengzhou and Xinyang show in Qi's colour when Yue Fei takes them in 1134, because the pieces of the map are coarse there. *Suggested place.*
-- [ ] **More commanders of battles that are told:** McClellan, Custer, de Grasse, and those of the sieges of Jerusalem. *Suggested place.*
+- [ ] **More commanders of battles that are told:** McClellan, de Grasse, and those of the sieges of Jerusalem. *Suggested place.*
 - [ ] **Two wars that commanders took part in and World at War lacks:** Tenshō-Jingo 1582 and Clive's attack on Gheria 1756. *Suggested place.*
 - [ ] **Estimated birth years of commanders lose their "c."** The content says "c. -230" for Han Xin, and the panel shows "230-196 BCE". *Suggested place.*
 - [ ] **Snow on the ground of a battle.** Stalingrad in January 1943 lies on green ground. *Suggested place.*
@@ -41,7 +41,6 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **The border of Sind around 1000 crosses the flooded Rann of Kutch** in straight lines, now that `content/shores/indus-delta.yaml` shows the water there. *Suggested place.*
 - [ ] **The Thermaic Gulf through time** in `content/shores/`. Beyond Thessaloniki's square the map draws today's delta as land in antiquity. *Suggested place.*
 - [ ] **Check Torres's way through the strait against Hilder's book of 1980.** *Suggested place.*
-- [ ] **A war for the southern Plains, 1867 to 1869** (Hancock's War, the Washita). *Suggested place.*
 - [ ] **Move the grounds of Mohács and the Granicus** if the new digs and Körpe's survey settle where they were fought. *Suggested place.*
 - [ ] **Draw floods and fires whose middle lies behind the camera.** They vanish when a reader moves close to the ground inside one. *Suggested place.*
 - [ ] **States before 800 have no French or Swedish names** on World at War's own site. *Suggested place.*
@@ -73,7 +72,6 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Hong Kong's buildings from the Lands Department.** Its terms do not say whether the data may be changed and published. Somebody has to ask. *Suggested place.*
 - [ ] **York's ground and railways.** The heights come from OS Terrain 50, because the LIDAR server of the Environment Agency refused in December 2026. The station of 1841 has no rails into its hall, and the Rowntree works is one plain block. *Suggested place.*
 - [ ] **Beijing's landmarks placed by hand** may stand a few hundred metres off, as ten gates did until December 2026. *Suggested place.*
-- [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
 - [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
 - [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
 - [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
@@ -132,13 +130,16 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Names of places that move:** "Mekong Delta" stands over the sea until about 1300 BCE and "Hoabinhian culture" over the Thai bay about 6400 BCE. Such a name needs a period or a place that follows the shore. *Suggested place.*
 - [ ] **The Mekong and the Chao Phraya:** Tonle Sap with its yearly flood, more of Funan's canals after Malleret and Bourdonneau, the Rangsit canals with sourced years, and the river's cuts of 1538, 1608, 1636 and 1722. The Mekong is a line above Long Xuyen and Vinh Long, although it is about 1 km wide there. *Suggested place.*
 - [ ] **Londonderry, Henson and David-Néel:** read Zheutlin, Herbert, Harper and Désiré-Marchand's maps and correct the stories, then set `checked`. Londonderry needs a marker for a bicycle, and Henson and Peary could be explorers to follow. *Suggested place.*
-- [ ] **Commanders nobody has begun:** Thutmose III, Ramesses II, Sennacherib, Nebuchadnezzar, Chandragupta, Ashoka, Rani Lakshmibai, Ranjit Singh, Amina, Osei Tutu, Usman dan Fodio, de Grasse, McClellan, Custer, Bór-Komorowski, Berling and Rokossovsky. *Suggested place.*
+- [ ] **Commanders nobody has begun:** Thutmose III, Ramesses II, Sennacherib, Nebuchadnezzar, Chandragupta, Ashoka, Rani Lakshmibai, Ranjit Singh, Amina, Osei Tutu, Usman dan Fodio, de Grasse, McClellan, Bór-Komorowski, Berling and Rokossovsky. *Suggested place.*
 - [ ] **Events, battles and flights nobody has begun:** Seoul on 1 March 1919, Lisbon on 25 April 1974, King John's baggage in 1216, the flood at Wisbech in 1236, Old Winchelsea in 1287, Preveza in 1538, the Four Days' Battle and the Medway, and the flights of Chamberlin and Byrd in 1927. *Suggested place.*
 - [ ] **Riga:** quays instead of green banks, the sand hills before the ramparts, ornaments on the art nouveau houses, and a derivation faster than its 7 minutes. *Suggested place.*
 - [ ] **Fei River, Talas and Panipat in 1761:** compare World at War's texts on these wars with the stories, since some numbers differ. Read Rogers, Bielenstein and Diefenbach. Fu Jian, Xie Xuan, Gao Xianzhi, Ahmad Shah Durrani and Sadashivrao Bhau could be commanders. *Suggested place.*
 - [ ] **1968:** Nanterre and the Renault works on Île Seguin are missing in Paris, and Ruzyně airport in Prague. Bratislava is not a 3D city. Dubček, Svoboda and de Gaulle could be followed. *Suggested place.*
 - [ ] **Caillié, Burton and Speke, Stanley:** compare Stanley's numbers and fights with Jeal's biography and the published diaries of Stanley and Frank Pocock, and look for oral histories of Bumbireh and the Congo towns. Cameron's crossing of 1873 to 1875 is missing. *Suggested place.*
 - [ ] **Lake Tanganyika** has a coarse outline: Ujiji and Kasenge island lie on land, 5 to 11 km from the water. *Suggested place.*
+- [ ] **Soldier Spring, December 1868,** is missing from the war of the southern Plains, because no open source was found. *Suggested place.*
+- [ ] **Beijing in 1919 and 1989:** the canal and bridge at Muxidi, figures for the Goddess of Democracy and the tents that stand for part of a year, the troops from north, east and south on 3 and 4 June, and the walls and gates of the Legation Quarter. Check whether the Capital Museum of 2005 already stands in 1989. *Suggested place.*
+- [ ] **World at War in French and Swedish:** the notes on borders (`borderSources`, 1,722 strings) and 1,503 wars are still in English. Older French in the war files is from a machine and has errors, such as "Vers" for Worms and "Poissons" for Soissons. Use one French form for each place, such as Cordoue, Capoue, Édesse and Salerne. *Suggested place.*
 
 ## Priority 3: open to everyone
 
