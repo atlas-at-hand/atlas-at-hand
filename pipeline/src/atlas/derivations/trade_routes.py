@@ -175,6 +175,8 @@ def river_lines(regions: dict) -> list[shapely.LineString]:
     arcs = [np.cumsum(np.array(a, float), axis=0) * scale + start for a in regions["arcs"]]
     out = []
     for river in regions["rivers"]:
+        if river.get("cut"):
+            continue  # The part of another river outside a region of content/shores.
         for part in river["arcs"]:
             points = np.concatenate([arcs[a] if a >= 0 else arcs[~a][::-1] for a in part])
             if len(points) > 1:

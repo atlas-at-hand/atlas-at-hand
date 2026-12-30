@@ -5,22 +5,27 @@ The map adds a coarse change in height to the ground of today, so at every date 
 ```yaml
 id: nile-delta
 name: Nile delta
-box: [28.9, 29.1, 33.6, 32.6]           # west, south, east, north. The changes fade out towards its edge
+box: [28.9, 29.1, 33.6, 32.6]           # west, south, east, north. The changes fade out towards its edge. No two regions may overlap
+sea: [north]                            # every side of the box that the open sea touches. North if left out
 note: ...                               # short, plain sentences in the present tense
 method: ...
 uncertainty: ...
 sources: [{title: ..., url: ...}]       # works that say it, never invented
+attribution: ...                        # the credit on the map
+openstreetmap: [openstreetmap-egypt-2026]   # the extracts with today's water, as ids of sources/
+cut_rivers: true                        # Natural Earth's rivers that go on outside end at the box, and `rivers` below has them inside it
 reconstruction_until: 8000 BCE          # until then the sea of the terrain's own reconstruction shows
 
 coasts:                                 # in order of time
   - year: 2500 BCE
-    line: [[28.9, 30.83], ...]          # the shore from west to east, with the sea to the north
+    line: [[28.9, 30.83], ...]          # the shore from west to east, or from south to north where the first side of `sea` is east or west
+    islands: [[[...], ...]]             # land before it, if there is any
   - year: 1800
     today: true                         # OpenStreetMap's coast
-    moved: [[30.28, 0], [30.37, 1.5]]   # kilometres to the north from today's, at some longitudes
+    moved: [[30.28, 0], [30.37, 1.5]]   # kilometres out to sea from today's, at some longitudes, or latitudes beside an eastern or western sea
 
 waters:                                 # lakes, lagoons and bays
-  - name: Lake Mareotis
+  - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it
     shapes:
       - {year: 1200 BCE, area: none}
       - {year: 600 BCE, area: [[29.51, 30.90], ...]}
@@ -40,7 +45,7 @@ rivers:                                 # from the parting to the sea, cut where
 - **From `none` or to `none`** a lake grows from its middle or shrinks to it.
 - **A beach** stays between the sea and a lagoon drawn by hand. Today's water comes as it is.
 - **What is an estimate is said** in `uncertainty`, or in a comment at the entry.
-- Natural Earth's undated rivers and lakes that lie wholly inside the box no longer show, so the file needs every river the map should have there.
+- Natural Earth's undated rivers and lakes that lie wholly inside the box no longer show, so the file needs every river the map should have there. With `cut_rivers` that holds for the large rivers that go on outside too.
 
 ## Check and derive
 
@@ -48,7 +53,7 @@ In `pipeline/`:
 
     uv run python -m atlas.derivations.shores check           # and --links for its Wikipedia articles
     uv run atlas derive world-at-war                          # after a new region, whose rivers it hides
-    uv run atlas derive shores --step today                   # 3 minutes, after a change of box or of OpenStreetMap names
+    uv run atlas derive shores --step today                   # 3 minutes. Reads the regions that are new, or whose box, extracts or names of rivers changed
     uv run atlas derive shores --step shores
 
-It needs `openstreetmap-egypt-2026` and `atlas.gebco_stream`. Then look at every age in pictures: tests do not see a lake that is missing.
+It needs the extracts that the regions name, fetched, and `atlas.gebco_stream`. Then look at every age in pictures: tests do not see a lake that is missing.
