@@ -684,6 +684,11 @@ export const CITIES = [
     id: 'olympia', lat: 37.64, lon: 21.628, reach: 13_000,
     home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
   },
+  {
+    // From over the oasis, across the tell to the Mount of Temptation.
+    id: 'jericho', lat: 31.862, lon: 35.448, reach: 13_000,
+    home: { lat: 31.8700, lon: 35.4445, height: 1_500, tilt: 62, heading: 300 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

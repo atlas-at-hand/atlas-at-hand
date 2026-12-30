@@ -125,7 +125,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "fleet", "ladies", "transamerica", "sutro", "saddles",
          "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela",
          "akhet",
-         "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen"}
+         "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen",
+         "ariha"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -178,7 +179,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ravennate", "vitale", "teodorico",
          "hispalense", "hemiciclo",
          "sagrada", "catalana",
-         "nigra", "trierdom", "liebfrauen", "aula", "caldarium"}
+         "nigra", "trierdom", "liebfrauen", "aula", "caldarium",
+         "ariha"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -238,7 +240,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "olympian": 2,
           "ravennate": 2, "vitale": 4, "teodorico": 6,
           "sagrada": 6, "catalana": 2,
-          "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3}
+          "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3,
+          "ariha": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -759,6 +762,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.Point(x, y).buffer(side / 2) if shape.get("round") else place.rectangle(x, y, side, side, turn)
     if kind == "liberty":
         return shapely.Point(x, y).buffer(shape["star"] / 2)
+    if kind == "ariha" and shape["form"] == "tower":
+        return shapely.Point(x, y).buffer(shape["width"] / 2)
     if kind == "olympian":
         # The camp stands among trees and lets the ground be. A stadium's banks lie on the ground around its track, which alone is level.
         if shape["form"] in ("ashaltar", "camp"):

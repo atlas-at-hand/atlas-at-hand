@@ -664,6 +664,9 @@ OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 
+# Between the spring at the foot of Tell es-Sultan and the modern town, deep below the sea. The stored heights begin under the Dead Sea's
+# shore and reach the hills of the desert of Judea, 820 metres up.
+JERICHO = City("jericho", 31.8620, 35.4480, first=-9999, low=-450.0, base=-250.0)
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

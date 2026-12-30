@@ -101,6 +101,8 @@ class Building:
     seed: int = 0
     # Whether streets and yards lie around it, or grass.
     paved: bool = True
+    # The ground it stands on, where that of its years is not today's (ground.Ground).
+    ground: object | None = None
 
 
 def inset(ring: np.ndarray, by: float) -> np.ndarray:
@@ -216,7 +218,7 @@ def _write_tile(tile: tuple[int, int]) -> dict:
     low, high = np.inf, -np.inf
     for b in group:
         rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]
-        heights = ground.at(rings[0][:, 0], rings[0][:, 1])
+        heights = (b.ground or ground).at(rings[0][:, 0], rings[0][:, 1])
         foot, floor = float(heights.min()) - 1.5, float(np.median(heights))
         numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot - datum), _tenths(floor - datum),
                     _tenths(b.height), _tenths(b.rise), _tenths(b.inset), b.start, b.end]
