@@ -1871,7 +1871,8 @@ The town on the Daugava from the Liv and Curonian villages on the Rīdzene to to
 - **Where the sources disagree:** the Latvian article gives the cathedral a tower of 140 metres about 1300 and the German one in 1595, and the text on the cathedral tells both. For the town hall (2001 or 2003) and the riflemen's museum (1970 or 1971) the atlas takes the later year.
 - **Known flaws:** the ground is today's, without the sand hills that were levelled before the ramparts, and at the reservoir's level above the dam before 1974. The river front has a green bank where there are quays. The art nouveau houses have no ornaments.
 - **Shared code:** `filled_in` in `derivations/city/terrain.py` is the second half of `without_embankments` under its own name, and the waters of St Petersburg take the number of `corners` on a round bank. Both do the same as before for the other cities.
-SPEED
+- **Speed** on the Linux workstation with many builds running beside it, while the map turns over the old town: 60 frames a second in a window of 1,600 by 1,000 at double sharpness in 1700 and 2024 (5 to 6 ms and 6.5 to 6.8 million triangles), and 41 to 59 in several runs at a phone's size (6 to 11 ms and 4.6 to 5.2 million). It has not been measured on a real phone.
+- **Size:** 16 MB on disk for all dates. Deriving took 7 minutes on the same machine at full load, more than the five minutes aimed at. The waters of 21 ages and the houses along the streets take most of it.
 
 ## Not decided here
 
