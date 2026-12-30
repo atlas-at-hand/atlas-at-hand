@@ -91,6 +91,7 @@ import { canton, zhongshan } from './guangzhou';
 import { motherland, rainbow } from './kyiv';
 import { cantilever } from './neworleans';
 import { logchurch, millennium, zvonnitsa } from './novgorod';
+import { gaisma, riga, tripod } from './riga';
 import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
@@ -308,6 +309,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'millennium': return millennium(out, shape);
     case 'zvonnitsa': return zvonnitsa(out, shape);
     case 'logchurch': return logchurch(out, shape);
+    case 'riga': return riga(out, shape);
+    case 'tripod': return tripod(out, shape);
+    case 'gaisma': return gaisma(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);

@@ -38,8 +38,9 @@ def _shapes(entry: dict, known: dict[str, list[BaseGeometry]]) -> BaseGeometry:
     return shapely.union_all(parts)
 
 
-def waters(geography: dict, features: list[Feature], whole: BaseGeometry, inland: list[shapely.Polygon]) -> shores.Waters:
-    """Today's water, and all water until each year in which something changed."""
+def waters(geography: dict, features: list[Feature], whole: BaseGeometry, inland: list[shapely.Polygon],
+           corners: int = 16) -> shores.Waters:
+    """Today's water, and all water until each year in which something changed. Fewer `corners` on a round bank take less time."""
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
     known: dict[str, list[BaseGeometry]] = {}
     for f in features:
@@ -69,7 +70,7 @@ def waters(geography: dict, features: list[Feature], whole: BaseGeometry, inland
             *(s for made, s in won if made > year),
             *(s for start, end, s in lost if start <= year < end),
         ])
-        ages.append((until, shores.without_specks(shape.intersection(window).buffer(3).buffer(-3))))
+        ages.append((until, shores.without_specks(shape.intersection(window).buffer(3, corners).buffer(-3, corners))))
     return shores.Waters(whole, [*ages, (place.NOW, whole)])
 
 

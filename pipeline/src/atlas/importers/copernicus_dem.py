@@ -202,7 +202,9 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N35_00_E136", "N35_00_E137",  # Okehazama
          "N32_00_E034",  # Megiddo, the southern end of the Aruna pass
          "N34_00_E036",  # Kadesh
-         "N31_00_E034")  # Lachish
+         "N31_00_E034",  # Lachish
+         "N32_00_E116", "N32_00_E117",  # Fei River
+         "N42_00_E071")  # Talas
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"
