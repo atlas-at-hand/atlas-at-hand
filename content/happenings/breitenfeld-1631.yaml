@@ -1,0 +1,939 @@
+id: breitenfeld-1631
+name: Battle of Breitenfeld
+kind: battle
+summary: >-
+  North of Leipzig the armies of Sweden and Saxony meet the Catholic army that destroyed Magdeburg in May. The Saxons run away within an hour. The Swedes, with Finns, Scots and many Germans among them, turn their line round in a quarter of an hour, take the enemy's guns and win. Afterwards peasants hunt the beaten soldiers through the villages.
+checked: true
+war: thirty-years-war
+step: 11
+start: 1631-09-17T05:30
+end: 1631-09-18T08:00
+view:
+  center: [12.3920, 51.4180]
+  size_km: [11, 8.2]
+sides:
+  - { id: swedes, name: Swedish army, ink: blue, polities: [sweden] }
+  - { id: saxons, name: Saxon army, ink: green, polities: [saxony] }
+  - { id: imperials, name: Imperial and Catholic League army, ink: red, polities: [hre] }
+  - { id: villagers, name: People of the villages, ink: brown }
+units:
+  # Swedes. Strengths after Mankell and Glete
+  - id: sw-finns
+    side: swedes
+    name: "Finnish horse of Tott, Stålhandske and Wunsch"
+    short: "Finnish horse"
+    type: cavalry
+    strength: 1500
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3670, 51.4528], facing: 185, state: moving, frontage_m: 300, depth_m: 250 }
+      - { t: 1631-09-17T09:00, at: [12.3656, 51.4465], facing: 185, state: formed, frontage_m: 700, depth_m: 100 }
+      - { t: 1631-09-17T10:00, at: [12.3656, 51.4465], facing: 185, frontage_m: 700, depth_m: 100 }
+      - { t: 1631-09-17T11:00, at: [12.3642, 51.4321], facing: 185, state: moving, frontage_m: 500, depth_m: 150 }
+      - { t: 1631-09-17T12:00, at: [12.3606, 51.4240], facing: 180, state: formed, frontage_m: 800, depth_m: 90, note: "Every man wears a green branch, to be known by. The enemy wears white" }
+      - { t: 1631-09-17T14:20, at: [12.3606, 51.4240], facing: 180, frontage_m: 800, depth_m: 90 }
+      - { t: 1631-09-17T14:35, at: [12.3591, 51.4240], facing: 205, state: engaged, frontage_m: 800, depth_m: 90, note: "They wait for the enemy's pistols, let the musketeers beside them fire, then ride at him with the sword" }
+      - { t: 1631-09-17T15:30, at: [12.3570, 51.4240], facing: 225, state: engaged, frontage_m: 900, depth_m: 90 }
+      - { t: 1631-09-17T16:00, at: [12.3548, 51.4217], facing: 215, state: moving, frontage_m: 900, depth_m: 90, note: "After the seventh attack it is their turn to ride" }
+      - { t: 1631-09-17T16:30, at: [12.3613, 51.4159], facing: 185, state: engaged, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T16:55, at: [12.3670, 51.4159], facing: 120, state: formed, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T17:10, at: [12.3771, 51.4146], facing: 90, state: moving, frontage_m: 700, depth_m: 90, note: "The king leads them up the ridge" }
+      - { t: 1631-09-17T17:25, at: [12.3858, 51.4146], facing: 80, state: engaged, frontage_m: 700, depth_m: 90, note: "They ride over the gunners. The guns now fire on the army they came with" }
+      - { t: 1631-09-17T17:50, at: [12.4030, 51.4186], facing: 55, state: engaged, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T18:40, at: [12.3987, 51.4105], facing: 210, state: moving, frontage_m: 700, depth_m: 120 }
+      - { t: 1631-09-17T19:20, at: [12.3714, 51.4006], facing: 250, state: moving, frontage_m: 600, depth_m: 150, note: "They follow the flight until it is dark" }
+      - { t: 1631-09-17T20:30, at: [12.3570, 51.3979], facing: 260, state: formed, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-18T08:00, at: [12.3570, 51.3979], facing: 260, frontage_m: 500, depth_m: 120 }
+  - id: sw-smaland
+    side: swedes
+    name: "Horse of Småland and East Gothland"
+    short: "Småland horse"
+    type: cavalry
+    strength: 550
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3742, 51.4528], facing: 185, state: moving, frontage_m: 120, depth_m: 200 }
+      - { t: 1631-09-17T09:00, at: [12.3742, 51.4465], facing: 185, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.3742, 51.4465], facing: 185, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T11:00, at: [12.3714, 51.4321], facing: 185, state: moving, frontage_m: 250, depth_m: 100 }
+      - { t: 1631-09-17T12:00, at: [12.3692, 51.4240], facing: 180, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T14:20, at: [12.3692, 51.4240], facing: 180, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T14:35, at: [12.3685, 51.4240], facing: 195, state: engaged, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T16:00, at: [12.3670, 51.4222], facing: 200, state: moving, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T16:30, at: [12.3699, 51.4177], facing: 185, state: engaged, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T16:55, at: [12.3728, 51.4177], facing: 120, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T17:10, at: [12.3800, 51.4159], facing: 90, state: moving, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T17:25, at: [12.3901, 51.4159], facing: 80, state: engaged, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T17:50, at: [12.4045, 51.4217], facing: 60, state: engaged, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T18:10, at: [12.3930, 51.4096], facing: 200, state: moving, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T18:30, at: [12.3886, 51.4078], facing: 200, state: engaged, frontage_m: 300, depth_m: 90, note: "They ride at four regiments that stand before the wood, and get nowhere until the guns come" }
+      - { t: 1631-09-17T19:20, at: [12.3829, 51.4060], facing: 230, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-18T08:00, at: [12.3829, 51.4060], facing: 230, frontage_m: 300, depth_m: 90 }
+  - id: sw-westgoths
+    side: swedes
+    name: "Horse of West Gothland under Soop"
+    short: "West Gothland horse"
+    type: cavalry
+    strength: 400
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3771, 51.4528], facing: 185, state: moving, frontage_m: 100, depth_m: 200 }
+      - { t: 1631-09-17T09:00, at: [12.3786, 51.4465], facing: 185, state: formed, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.3786, 51.4465], facing: 185, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T11:00, at: [12.3757, 51.4321], facing: 185, state: moving, frontage_m: 200, depth_m: 100 }
+      - { t: 1631-09-17T12:00, at: [12.3735, 51.4240], facing: 180, state: formed, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T14:20, at: [12.3735, 51.4240], facing: 180, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T14:35, at: [12.3735, 51.4240], facing: 190, state: engaged, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T16:00, at: [12.3728, 51.4226], facing: 190, state: moving, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T16:30, at: [12.3750, 51.4204], facing: 185, state: formed, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T16:55, at: [12.3800, 51.4208], facing: 95, state: moving, frontage_m: 250, depth_m: 90, note: "They ride along the whole front of their own army" }
+      - { t: 1631-09-17T17:15, at: [12.3944, 51.4204], facing: 90, state: engaged, frontage_m: 250, depth_m: 90, note: "They hit the last fresh imperial horse from the side" }
+      - { t: 1631-09-17T17:50, at: [12.4074, 51.4249], facing: 80, state: engaged, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T18:40, at: [12.4059, 51.4231], facing: 80, state: formed, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-18T08:00, at: [12.4059, 51.4231], facing: 80, frontage_m: 250, depth_m: 90 }
+  - id: sw-second
+    side: swedes
+    name: "Second line of the right wing: Germans, Livonians and Courlanders"
+    short: "Second line"
+    type: cavalry
+    strength: 1350
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3685, 51.4546], facing: 185, state: moving, frontage_m: 300, depth_m: 200 }
+      - { t: 1631-09-17T09:00, at: [12.3670, 51.4501], facing: 185, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.3670, 51.4501], facing: 185, frontage_m: 600, depth_m: 90 }
+      - { t: 1631-09-17T11:00, at: [12.3656, 51.4348], facing: 185, state: moving, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T12:00, at: [12.3656, 51.4276], facing: 180, state: formed, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T14:45, at: [12.3656, 51.4276], facing: 180, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T15:10, at: [12.3519, 51.4253], facing: 240, state: moving, frontage_m: 600, depth_m: 90, note: "The king calls them out one by one to make his line longer" }
+      - { t: 1631-09-17T15:20, at: [12.3505, 51.4249], facing: 245, state: engaged, frontage_m: 600, depth_m: 90 }
+      - { t: 1631-09-17T16:00, at: [12.3498, 51.4240], facing: 240, state: engaged, frontage_m: 600, depth_m: 90 }
+      - { t: 1631-09-17T16:30, at: [12.3469, 51.4168], facing: 215, state: moving, frontage_m: 600, depth_m: 120 }
+      - { t: 1631-09-17T17:15, at: [12.3382, 51.4069], facing: 225, state: moving, frontage_m: 500, depth_m: 150, note: "Livonians and Courlanders chase the beaten wing past Breitenfeld" }
+      - { t: 1631-09-17T18:30, at: [12.3281, 51.4006], facing: 240, state: formed, frontage_m: 400, depth_m: 120 }
+      - { t: 1631-09-18T08:00, at: [12.3281, 51.4006], facing: 240, frontage_m: 400, depth_m: 120 }
+  - id: sw-platoons
+    side: swedes
+    name: "Banér's musketeers, in platoons between the horse"
+    short: "Platoons of musketeers"
+    type: musketeers
+    strength: 900
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3699, 51.4501], facing: 185, state: moving, frontage_m: 100, depth_m: 200 }
+      - { t: 1631-09-17T09:00, at: [12.3685, 51.4447], facing: 185, state: formed, frontage_m: 600, depth_m: 50 }
+      - { t: 1631-09-17T10:00, at: [12.3685, 51.4447], facing: 185, frontage_m: 600, depth_m: 50 }
+      - { t: 1631-09-17T11:00, at: [12.3685, 51.4312], facing: 185, state: moving, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T12:00, at: [12.3656, 51.4234], facing: 180, state: formed, frontage_m: 1200, depth_m: 40 }
+      - { t: 1631-09-17T14:20, at: [12.3656, 51.4234], facing: 180, frontage_m: 1200, depth_m: 40 }
+      - { t: 1631-09-17T14:35, at: [12.3642, 51.4231], facing: 205, state: engaged, frontage_m: 1200, depth_m: 40, note: "Fifty men stand in each gap between the squadrons and fire all at once" }
+      - { t: 1631-09-17T15:30, at: [12.3613, 51.4231], facing: 220, state: engaged, frontage_m: 1300, depth_m: 40 }
+      - { t: 1631-09-17T16:10, at: [12.3613, 51.4231], facing: 215, state: formed, frontage_m: 1300, depth_m: 40 }
+      - { t: 1631-09-17T17:00, at: [12.3656, 51.4204], facing: 190, state: formed, frontage_m: 1000, depth_m: 40 }
+      - { t: 1631-09-18T08:00, at: [12.3656, 51.4204], facing: 190, frontage_m: 1000, depth_m: 40 }
+  - id: sw-yellow
+    side: swedes
+    name: "Yellow Brigade"
+    short: "Yellow Brigade"
+    type: infantry
+    strength: 1700
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3836, 51.4510], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T09:00, at: [12.3836, 51.4447], facing: 185, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T10:00, at: [12.3836, 51.4447], facing: 185, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T11:15, at: [12.3807, 51.4321], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T12:00, at: [12.3793, 51.4240], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T14:30, at: [12.3793, 51.4240], facing: 180, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T16:00, at: [12.3778, 51.4235], facing: 200, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T16:20, at: [12.3728, 51.4199], facing: 215, state: engaged, frontage_m: 350, depth_m: 80, note: "Its muskets and small guns open a gap between the Holsteiners and the horse beside them" }
+      - { t: 1631-09-17T17:00, at: [12.3699, 51.4181], facing: 215, state: engaged, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T17:30, at: [12.3742, 51.4168], facing: 180, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T18:00, at: [12.3829, 51.4146], facing: 150, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-18T08:00, at: [12.3829, 51.4146], facing: 150, state: formed, frontage_m: 350, depth_m: 80 }
+  - id: sw-oxenstierna
+    side: swedes
+    name: "Oxenstierna's brigade of Dalecarlians and other Swedes, with Finns from Savolax"
+    short: "Oxenstierna's brigade"
+    type: infantry
+    strength: 1400
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3901, 51.4510], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T09:00, at: [12.3901, 51.4447], facing: 185, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T10:00, at: [12.3901, 51.4447], facing: 185, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T11:15, at: [12.3872, 51.4321], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T12:00, at: [12.3858, 51.4240], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T14:30, at: [12.3858, 51.4240], facing: 180, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T17:30, at: [12.3858, 51.4235], facing: 185, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T18:00, at: [12.3886, 51.4150], facing: 150, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-18T08:00, at: [12.3886, 51.4150], facing: 150, state: formed, frontage_m: 350, depth_m: 80 }
+  - id: sw-hand
+    side: swedes
+    name: "Hand's brigade of East and West Gothland"
+    short: "Hand's brigade"
+    type: infantry
+    strength: 1750
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3966, 51.4510], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T09:00, at: [12.3966, 51.4447], facing: 185, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T10:00, at: [12.3966, 51.4447], facing: 185, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T11:15, at: [12.3937, 51.4321], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T12:00, at: [12.3922, 51.4240], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T14:30, at: [12.3922, 51.4240], facing: 180, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T17:30, at: [12.3922, 51.4235], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T18:00, at: [12.3944, 51.4159], facing: 130, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-18T08:00, at: [12.3944, 51.4159], facing: 130, state: formed, frontage_m: 350, depth_m: 80 }
+  - id: sw-blue
+    side: swedes
+    name: "Blue Brigade"
+    short: "Blue Brigade"
+    type: infantry
+    strength: 1800
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4028, 51.4510], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T09:00, at: [12.4028, 51.4447], facing: 185, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T10:00, at: [12.4028, 51.4447], facing: 185, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T11:15, at: [12.3999, 51.4321], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T12:00, at: [12.3984, 51.4240], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T14:30, at: [12.3984, 51.4240], facing: 180, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T15:20, at: [12.3984, 51.4235], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T15:45, at: [12.3984, 51.4235], facing: 165, state: engaged, frontage_m: 350, depth_m: 80, note: "They have Tilly's own regiment in front of them and do not move" }
+      - { t: 1631-09-17T17:30, at: [12.3984, 51.4235], facing: 150, state: engaged, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T18:15, at: [12.4045, 51.4240], facing: 100, state: moving, frontage_m: 350, depth_m: 80, note: "Sent to help Hepburn. The fight is over before they arrive, writes Monro" }
+      - { t: 1631-09-18T08:00, at: [12.4045, 51.4240], facing: 100, state: formed, frontage_m: 350, depth_m: 80 }
+  - id: sw-scots
+    side: swedes
+    name: "Green Brigade: Hepburn's and Monro's Scots, and Bock's Germans"
+    short: "Hepburn's Scots"
+    type: infantry
+    strength: 2200
+    commander: hepburn
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3944, 51.4537], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T09:00, at: [12.3944, 51.4483], facing: 185, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T10:00, at: [12.3944, 51.4483], facing: 185, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T11:15, at: [12.3930, 51.4357], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T12:00, at: [12.3915, 51.4280], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T16:20, at: [12.3915, 51.4280], facing: 180, frontage_m: 350, depth_m: 80, note: "Dust hides everything. They take the two great blocks on their left for Saxons" }
+      - { t: 1631-09-17T16:40, at: [12.4045, 51.4307], facing: 100, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T16:50, at: [12.4088, 51.4298], facing: 105, state: engaged, frontage_m: 350, depth_m: 80, note: "Three ranks kneel and three stand, and all fire together" }
+      - { t: 1631-09-17T17:20, at: [12.4102, 51.4294], facing: 110, state: engaged, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T17:50, at: [12.4131, 51.4285], facing: 115, state: engaged, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T18:30, at: [12.4160, 51.4267], facing: 150, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-18T08:00, at: [12.4160, 51.4267], facing: 150, frontage_m: 350, depth_m: 80 }
+  - id: sw-thurn
+    side: swedes
+    name: "Thurn's brigade"
+    short: "Thurn's brigade"
+    type: infantry
+    strength: 1900
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3872, 51.4537], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T09:00, at: [12.3872, 51.4483], facing: 185, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T10:00, at: [12.3872, 51.4483], facing: 185, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T11:15, at: [12.3858, 51.4357], facing: 185, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1631-09-17T12:00, at: [12.3843, 51.4280], facing: 180, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T16:25, at: [12.3843, 51.4280], facing: 180, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T16:50, at: [12.4066, 51.4339], facing: 100, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T17:10, at: [12.4088, 51.4339], facing: 105, state: engaged, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T17:50, at: [12.4131, 51.4330], facing: 115, state: engaged, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-17T18:30, at: [12.4146, 51.4312], facing: 150, state: formed, frontage_m: 350, depth_m: 80 }
+      - { t: 1631-09-18T08:00, at: [12.4146, 51.4312], facing: 150, frontage_m: 350, depth_m: 80 }
+  - id: sw-vitzthum
+    side: swedes
+    name: "Vitzthum von Eckstädt's brigade"
+    short: "Vitzthum's brigade"
+    type: infantry
+    strength: 1200
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4002, 51.4537], facing: 185, state: moving, frontage_m: 60, depth_m: 300 }
+      - { t: 1631-09-17T09:00, at: [12.4002, 51.4483], facing: 185, state: formed, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T10:00, at: [12.4002, 51.4483], facing: 185, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T11:15, at: [12.3987, 51.4357], facing: 185, state: moving, frontage_m: 60, depth_m: 300 }
+      - { t: 1631-09-17T12:00, at: [12.3980, 51.4280], facing: 180, state: formed, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T16:20, at: [12.3980, 51.4280], facing: 180, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T16:35, at: [12.4038, 51.4267], facing: 105, state: moving, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T16:50, at: [12.4059, 51.4258], facing: 105, state: engaged, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T17:50, at: [12.4102, 51.4249], facing: 110, state: engaged, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-17T18:30, at: [12.4117, 51.4240], facing: 150, state: formed, frontage_m: 300, depth_m: 80 }
+      - { t: 1631-09-18T08:00, at: [12.4117, 51.4240], facing: 150, frontage_m: 300, depth_m: 80 }
+  - id: sw-vanguard
+    side: swedes
+    name: "Musketeers of Ramsay, Hamilton and Monro of Foulis"
+    short: "Scots musketeers"
+    type: musketeers
+    strength: 1000
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3930, 51.4474], facing: 185, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1631-09-17T09:00, at: [12.3915, 51.4420], facing: 185, state: formed, frontage_m: 400, depth_m: 50 }
+      - { t: 1631-09-17T10:00, at: [12.3915, 51.4420], facing: 185, frontage_m: 400, depth_m: 50 }
+      - { t: 1631-09-17T11:00, at: [12.3901, 51.4303], facing: 185, state: moving, frontage_m: 400, depth_m: 50, note: "They go ahead of the army" }
+      - { t: 1631-09-17T12:00, at: [12.3886, 51.4260], facing: 180, state: formed, frontage_m: 400, depth_m: 50 }
+      - { t: 1631-09-17T16:50, at: [12.3886, 51.4260], facing: 180, frontage_m: 400, depth_m: 50 }
+      - { t: 1631-09-17T17:40, at: [12.4059, 51.4276], facing: 100, state: moving, frontage_m: 300, depth_m: 50 }
+      - { t: 1631-09-17T18:30, at: [12.4088, 51.4276], facing: 100, state: formed, frontage_m: 300, depth_m: 50 }
+      - { t: 1631-09-18T08:00, at: [12.4088, 51.4276], facing: 100, frontage_m: 300, depth_m: 50 }
+  - id: sw-guns
+    side: swedes
+    name: "Torstensson's guns"
+    short: "Swedish guns"
+    type: artillery
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3886, 51.4546], facing: 185, state: moving, frontage_m: 40, depth_m: 500 }
+      - { t: 1631-09-17T09:00, at: [12.3886, 51.4501], facing: 185, state: formed, frontage_m: 40, depth_m: 400 }
+      - { t: 1631-09-17T10:15, at: [12.3886, 51.4501], facing: 185, frontage_m: 40, depth_m: 400 }
+      - { t: 1631-09-17T11:30, at: [12.3872, 51.4303], facing: 185, state: moving, frontage_m: 40, depth_m: 500 }
+      - { t: 1631-09-17T12:15, at: [12.3879, 51.4222], facing: 180, state: engaged, frontage_m: 900, depth_m: 40, note: "Twelve heavy guns, and small ones that two or three men can drag along" }
+      - { t: 1631-09-17T14:30, at: [12.3879, 51.4222], facing: 180, state: engaged, frontage_m: 900, depth_m: 40 }
+      - { t: 1631-09-17T17:20, at: [12.3879, 51.4222], facing: 160, state: engaged, frontage_m: 900, depth_m: 40 }
+      - { t: 1631-09-17T18:10, at: [12.3930, 51.4168], facing: 120, state: moving, frontage_m: 500, depth_m: 40 }
+      - { t: 1631-09-17T18:30, at: [12.3930, 51.4168], facing: 170, state: engaged, frontage_m: 500, depth_m: 40 }
+      - { t: 1631-09-17T19:10, at: [12.3930, 51.4168], facing: 170, state: formed, frontage_m: 500, depth_m: 40 }
+      - { t: 1631-09-18T08:00, at: [12.3930, 51.4168], facing: 170, frontage_m: 500, depth_m: 40 }
+  - id: sw-horn
+    side: swedes
+    name: "Baudissin's horse and Waldstein's musketeers"
+    short: "Horn's wing"
+    type: cavalry
+    strength: 1600
+    commander: horn
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4045, 51.4528], facing: 185, state: moving, frontage_m: 150, depth_m: 300 }
+      - { t: 1631-09-17T09:00, at: [12.4045, 51.4456], facing: 185, state: formed, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.4045, 51.4456], facing: 185, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-17T11:15, at: [12.4030, 51.4321], facing: 185, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1631-09-17T12:00, at: [12.4042, 51.4244], facing: 180, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T15:55, at: [12.4042, 51.4244], facing: 180, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T16:10, at: [12.4052, 51.4271], facing: 100, state: formed, frontage_m: 700, depth_m: 90, note: "A quarter of an hour, and the wing stands along the Düben road with the ditches in front of it" }
+      - { t: 1631-09-17T16:20, at: [12.4052, 51.4271], facing: 100, state: engaged, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T16:40, at: [12.4033, 51.4220], facing: 125, state: engaged, frontage_m: 450, depth_m: 90, note: "They close the gap between the new line and the Blue Brigade" }
+      - { t: 1631-09-17T17:15, at: [12.4033, 51.4220], facing: 125, state: engaged, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T18:10, at: [12.4117, 51.4204], facing: 120, state: engaged, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T18:40, at: [12.4146, 51.4195], facing: 200, state: formed, frontage_m: 600, depth_m: 90 }
+      - { t: 1631-09-18T08:00, at: [12.4146, 51.4195], facing: 200, frontage_m: 600, depth_m: 90 }
+  - id: sw-caldenbach
+    side: swedes
+    name: "Caldenbach's cuirassiers"
+    short: "Caldenbach"
+    type: cavalry
+    strength: 650
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4074, 51.4546], facing: 185, state: moving, frontage_m: 100, depth_m: 200 }
+      - { t: 1631-09-17T09:00, at: [12.4081, 51.4456], facing: 185, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.4081, 51.4456], facing: 185, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T11:15, at: [12.4066, 51.4348], facing: 185, state: moving, frontage_m: 200, depth_m: 150 }
+      - { t: 1631-09-17T12:00, at: [12.4081, 51.4253], facing: 180, state: formed, frontage_m: 280, depth_m: 90 }
+      - { t: 1631-09-17T15:55, at: [12.4081, 51.4253], facing: 180, frontage_m: 280, depth_m: 90 }
+      - { t: 1631-09-17T16:10, at: [12.4066, 51.4312], facing: 100, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1631-09-17T16:25, at: [12.4138, 51.4298], facing: 105, state: engaged, frontage_m: 300, depth_m: 90, note: "They ride alone at the foot that is climbing out of the ditches" }
+      - { t: 1631-09-17T16:35, at: [12.4138, 51.4298], facing: 105, state: destroyed, frontage_m: 300, depth_m: 90, note: "Caldenbach and almost all his men are killed" }
+  - id: sw-hornsecond
+    side: swedes
+    name: "Horse of Hall and Courville, with Taupadel's dragoons"
+    short: "Horn's second line"
+    type: cavalry
+    strength: 1500
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4030, 51.4555], facing: 185, state: moving, frontage_m: 150, depth_m: 250 }
+      - { t: 1631-09-17T09:00, at: [12.4059, 51.4492], facing: 185, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.4059, 51.4492], facing: 185, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T11:15, at: [12.4045, 51.4366], facing: 185, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1631-09-17T12:00, at: [12.4052, 51.4285], facing: 180, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T15:55, at: [12.4052, 51.4285], facing: 180, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T16:12, at: [12.4066, 51.4361], facing: 90, state: formed, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-17T16:25, at: [12.4088, 51.4366], facing: 80, state: engaged, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-17T17:15, at: [12.4088, 51.4366], facing: 95, state: engaged, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-17T18:10, at: [12.4160, 51.4339], facing: 120, state: engaged, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-17T18:40, at: [12.4189, 51.4312], facing: 150, state: formed, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-18T08:00, at: [12.4189, 51.4312], facing: 150, frontage_m: 500, depth_m: 90 }
+  - id: sw-baggage
+    side: swedes
+    name: "Swedish wagons, with drivers, wives and children"
+    short: "Swedish wagons"
+    type: baggage
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3915, 51.4546], facing: 185, state: formed, frontage_m: 500, depth_m: 120, note: "Most of the train was sent back to Bad Düben the day before" }
+      - { t: 1631-09-17T15:30, at: [12.3915, 51.4546], facing: 185, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T16:10, at: [12.3915, 51.4546], facing: 185, state: engaged, frontage_m: 500, depth_m: 120, note: "Fleeing Saxons plunder the wagons of their own side" }
+      - { t: 1631-09-17T18:00, at: [12.3915, 51.4546], facing: 185, state: disabled, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-18T08:00, at: [12.3915, 51.4546], facing: 185, frontage_m: 500, depth_m: 120 }
+  # Saxons, after Glete
+  - id: sx-foot
+    side: saxons
+    name: "Saxon foot"
+    short: "Saxon foot"
+    type: infantry
+    strength: 12100
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4290, 51.4528], facing: 195, state: moving, frontage_m: 400, depth_m: 500 }
+      - { t: 1631-09-17T09:00, at: [12.4275, 51.4474], facing: 195, state: formed, frontage_m: 1200, depth_m: 110 }
+      - { t: 1631-09-17T10:00, at: [12.4275, 51.4474], facing: 195, frontage_m: 1200, depth_m: 110 }
+      - { t: 1631-09-17T11:15, at: [12.4247, 51.4384], facing: 195, state: moving, frontage_m: 700, depth_m: 250 }
+      - { t: 1631-09-17T12:00, at: [12.4239, 51.4316], facing: 190, state: formed, frontage_m: 1300, depth_m: 110, note: "Some regiments are militia. The Saxons look down on the ragged Swedes, writes Monro" }
+      - { t: 1631-09-17T14:45, at: [12.4239, 51.4316], facing: 190, state: engaged, frontage_m: 1300, depth_m: 110 }
+      - { t: 1631-09-17T15:30, at: [12.4247, 51.4325], facing: 190, state: engaged, frontage_m: 1300, depth_m: 110 }
+      - { t: 1631-09-17T15:55, at: [12.4290, 51.4384], facing: 60, state: routed, frontage_m: 1200, depth_m: 250, note: "They throw their colours down and run" }
+      - { t: 1631-09-17T16:30, at: [12.4434, 51.4510], facing: 50, state: routed, frontage_m: 900, depth_m: 500 }
+      - { t: 1631-09-17T16:50, at: [12.4549, 51.4541], facing: 60, state: gone, frontage_m: 900, depth_m: 500 }
+  - id: sx-right
+    side: saxons
+    name: "Saxon horse of the right, with Arnim and Taube"
+    short: "Saxon right"
+    type: cavalry
+    strength: 2300
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4174, 51.4537], facing: 195, state: moving, frontage_m: 200, depth_m: 300 }
+      - { t: 1631-09-17T09:00, at: [12.4160, 51.4474], facing: 195, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.4160, 51.4474], facing: 195, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T11:15, at: [12.4131, 51.4384], facing: 195, state: moving, frontage_m: 300, depth_m: 200 }
+      - { t: 1631-09-17T12:00, at: [12.4124, 51.4307], facing: 190, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T14:45, at: [12.4124, 51.4307], facing: 190, state: engaged, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T15:40, at: [12.4124, 51.4321], facing: 185, state: engaged, frontage_m: 400, depth_m: 90 }
+      - { t: 1631-09-17T16:00, at: [12.4002, 51.4384], facing: 200, state: moving, frontage_m: 250, depth_m: 90, note: "Two regiments hold together and form again behind the Swedes" }
+      - { t: 1631-09-17T17:00, at: [12.4016, 51.4366], facing: 120, state: formed, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T18:30, at: [12.4174, 51.4285], facing: 170, state: moving, frontage_m: 250, depth_m: 90 }
+      - { t: 1631-09-17T19:30, at: [12.3973, 51.3979], facing: 200, state: moving, frontage_m: 250, depth_m: 90, note: "They are Germans of this country, and ride after the beaten all night" }
+      - { t: 1631-09-17T20:30, at: [12.3915, 51.3826], facing: 200, state: gone, frontage_m: 250, depth_m: 90 }
+  - id: sx-left
+    side: saxons
+    name: "Saxon horse of the left, under Bindauf"
+    short: "Saxon left"
+    type: cavalry
+    strength: 2900
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4405, 51.4537], facing: 195, state: moving, frontage_m: 200, depth_m: 300 }
+      - { t: 1631-09-17T09:00, at: [12.4405, 51.4474], facing: 195, state: formed, frontage_m: 550, depth_m: 90 }
+      - { t: 1631-09-17T10:00, at: [12.4405, 51.4474], facing: 195, frontage_m: 550, depth_m: 90 }
+      - { t: 1631-09-17T11:15, at: [12.4391, 51.4393], facing: 195, state: moving, frontage_m: 300, depth_m: 200 }
+      - { t: 1631-09-17T12:00, at: [12.4383, 51.4330], facing: 190, state: formed, frontage_m: 550, depth_m: 90 }
+      - { t: 1631-09-17T14:45, at: [12.4383, 51.4330], facing: 190, state: engaged, frontage_m: 550, depth_m: 90 }
+      - { t: 1631-09-17T15:20, at: [12.4391, 51.4339], facing: 190, state: engaged, frontage_m: 500, depth_m: 90 }
+      - { t: 1631-09-17T15:35, at: [12.4434, 51.4402], facing: 60, state: routed, frontage_m: 500, depth_m: 200, note: "General Bindauf is shot dead, and his regiments ride off" }
+      - { t: 1631-09-17T16:10, at: [12.4578, 51.4510], facing: 60, state: gone, frontage_m: 500, depth_m: 300 }
+  - id: sx-guns
+    side: saxons
+    name: "Twelve Saxon guns"
+    short: "Saxon guns"
+    type: artillery
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4261, 51.4546], facing: 195, state: moving, frontage_m: 40, depth_m: 300 }
+      - { t: 1631-09-17T09:00, at: [12.4261, 51.4501], facing: 195, state: formed, frontage_m: 40, depth_m: 250 }
+      - { t: 1631-09-17T10:15, at: [12.4261, 51.4501], facing: 195, frontage_m: 40, depth_m: 250 }
+      - { t: 1631-09-17T12:00, at: [12.4232, 51.4298], facing: 190, state: engaged, frontage_m: 500, depth_m: 40 }
+      - { t: 1631-09-17T15:40, at: [12.4232, 51.4298], facing: 190, state: engaged, frontage_m: 500, depth_m: 40 }
+      - { t: 1631-09-17T16:00, at: [12.4232, 51.4298], facing: 280, state: captured, frontage_m: 500, depth_m: 40, note: "Taken by the imperial horse, who turn them on the Swedes" }
+      - { t: 1631-09-17T17:50, at: [12.4232, 51.4298], facing: 280, state: captured, frontage_m: 500, depth_m: 40 }
+      - { t: 1631-09-18T08:00, at: [12.4232, 51.4298], facing: 280, state: captured, frontage_m: 500, depth_m: 40 }
+  - id: sx-baggage
+    side: saxons
+    name: "Saxon wagons"
+    short: "Saxon wagons"
+    type: baggage
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4319, 51.4550], facing: 195, state: formed, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T15:45, at: [12.4319, 51.4550], facing: 195, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T16:20, at: [12.4319, 51.4550], facing: 60, state: engaged, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T18:00, at: [12.4319, 51.4550], facing: 60, state: disabled, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-18T08:00, at: [12.4319, 51.4550], facing: 60, frontage_m: 500, depth_m: 100 }
+  # Imperial and League army
+  - id: im-pappenheim
+    side: imperials
+    name: "Pappenheim's cuirassiers and harquebusiers"
+    short: "Pappenheim's horse"
+    type: cavalry
+    strength: 3800
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3598, 51.4096], facing: 0, state: formed, frontage_m: 900, depth_m: 120 }
+      - { t: 1631-09-17T09:30, at: [12.3598, 51.4096], facing: 0, frontage_m: 900, depth_m: 120 }
+      - { t: 1631-09-17T10:00, at: [12.3670, 51.4294], facing: 20, state: moving, frontage_m: 700, depth_m: 150, note: "Part of them ride down to the brook, but too late to stop the crossing" }
+      - { t: 1631-09-17T10:45, at: [12.3670, 51.4294], facing: 20, state: engaged, frontage_m: 700, depth_m: 150 }
+      - { t: 1631-09-17T11:15, at: [12.3627, 51.4186], facing: 180, state: moving, frontage_m: 700, depth_m: 150 }
+      - { t: 1631-09-17T11:40, at: [12.3591, 51.4101], facing: 0, state: formed, frontage_m: 1000, depth_m: 100 }
+      - { t: 1631-09-17T13:55, at: [12.3591, 51.4101], facing: 0, frontage_m: 1000, depth_m: 100 }
+      - { t: 1631-09-17T14:10, at: [12.3498, 51.4159], facing: 25, state: moving, frontage_m: 1000, depth_m: 100, note: "They ride without an order from Tilly" }
+      - { t: 1631-09-17T14:30, at: [12.3512, 51.4204], facing: 40, state: engaged, frontage_m: 1000, depth_m: 100 }
+      - { t: 1631-09-17T14:40, at: [12.3498, 51.4181], facing: 35, state: engaged, frontage_m: 1000, depth_m: 100, note: "They ride up rank by rank, fire their pistols and turn away to load" }
+      - { t: 1631-09-17T15:20, at: [12.3447, 51.4217], facing: 60, state: engaged, frontage_m: 1000, depth_m: 100 }
+      - { t: 1631-09-17T15:55, at: [12.3454, 51.4204], facing: 50, state: engaged, frontage_m: 1000, depth_m: 100, note: "Seven attacks in two hours, and none gets through" }
+      - { t: 1631-09-17T16:20, at: [12.3469, 51.4123], facing: 210, state: routed, frontage_m: 1000, depth_m: 200 }
+      - { t: 1631-09-17T17:00, at: [12.3411, 51.4051], facing: 230, state: routed, frontage_m: 900, depth_m: 250 }
+      - { t: 1631-09-17T17:40, at: [12.3224, 51.3970], facing: 250, state: gone, frontage_m: 900, depth_m: 300 }
+  - id: im-holstein
+    side: imperials
+    name: "Foot regiment of Duke Adolf of Holstein-Gottorp"
+    short: "Holstein regiment"
+    type: infantry
+    strength: 1500
+    commander: holstein
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3670, 51.4105], facing: 0, state: formed, frontage_m: 120, depth_m: 110 }
+      - { t: 1631-09-17T14:05, at: [12.3670, 51.4105], facing: 0, frontage_m: 120, depth_m: 110 }
+      - { t: 1631-09-17T14:40, at: [12.3606, 51.4168], facing: 20, state: moving, frontage_m: 120, depth_m: 110 }
+      - { t: 1631-09-17T15:00, at: [12.3591, 51.4181], facing: 20, state: engaged, frontage_m: 120, depth_m: 110 }
+      - { t: 1631-09-17T16:10, at: [12.3606, 51.4168], facing: 20, state: engaged, frontage_m: 120, depth_m: 110, note: "The horse has gone. They stand alone in a square with their pikes out" }
+      - { t: 1631-09-17T16:55, at: [12.3606, 51.4168], facing: 20, state: engaged, frontage_m: 120, depth_m: 110 }
+      - { t: 1631-09-17T17:05, at: [12.3606, 51.4168], facing: 20, state: destroyed, frontage_m: 120, depth_m: 110, note: "About 300 of 1,500 men are left" }
+  - id: im-west
+    side: imperials
+    name: "Regiments of Baldiron, Chiesa and Blankart"
+    short: "Tercios on the left"
+    type: pike
+    strength: 4100
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3742, 51.4119], facing: 355, state: formed, frontage_m: 600, depth_m: 110 }
+      - { t: 1631-09-17T12:00, at: [12.3742, 51.4119], facing: 355, frontage_m: 600, depth_m: 110 }
+      - { t: 1631-09-17T14:00, at: [12.3742, 51.4119], facing: 355, state: engaged, frontage_m: 600, depth_m: 110 }
+      - { t: 1631-09-17T15:30, at: [12.3757, 51.4119], facing: 355, state: formed, frontage_m: 600, depth_m: 110 }
+      - { t: 1631-09-17T16:50, at: [12.3800, 51.4105], facing: 340, state: formed, frontage_m: 600, depth_m: 110 }
+      - { t: 1631-09-17T17:20, at: [12.3843, 51.4083], facing: 340, state: moving, frontage_m: 500, depth_m: 110 }
+      - { t: 1631-09-17T17:50, at: [12.3879, 51.4060], facing: 0, state: formed, frontage_m: 400, depth_m: 110, note: "They turn at the edge of the wood and stand" }
+      - { t: 1631-09-17T18:10, at: [12.3879, 51.4060], facing: 0, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T19:00, at: [12.3879, 51.4056], facing: 0, state: engaged, frontage_m: 220, depth_m: 90, note: "At dark some 600 of them are left" }
+      - { t: 1631-09-17T19:20, at: [12.3771, 51.3988], facing: 240, state: moving, frontage_m: 100, depth_m: 200 }
+      - { t: 1631-09-17T20:30, at: [12.3281, 51.3916], facing: 260, state: gone, frontage_m: 100, depth_m: 300 }
+  - id: im-tilly
+    side: imperials
+    name: "Tilly's own regiment and that of Gallas"
+    short: "Tercios in the middle"
+    type: pike
+    strength: 3100
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3843, 51.4132], facing: 355, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T12:00, at: [12.3843, 51.4132], facing: 355, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T12:20, at: [12.3843, 51.4132], facing: 355, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T15:00, at: [12.3843, 51.4132], facing: 355, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T15:40, at: [12.3958, 51.4177], facing: 0, state: moving, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T16:00, at: [12.3984, 51.4188], facing: 355, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T17:20, at: [12.4002, 51.4188], facing: 345, state: engaged, frontage_m: 400, depth_m: 110 }
+      - { t: 1631-09-17T17:50, at: [12.4059, 51.4195], facing: 330, state: engaged, frontage_m: 350, depth_m: 120 }
+      - { t: 1631-09-17T18:20, at: [12.4016, 51.4114], facing: 200, state: routed, frontage_m: 400, depth_m: 250 }
+      - { t: 1631-09-17T19:00, at: [12.3886, 51.3952], facing: 215, state: routed, frontage_m: 400, depth_m: 400 }
+      - { t: 1631-09-17T19:40, at: [12.3714, 51.3844], facing: 235, state: gone, frontage_m: 400, depth_m: 500 }
+  - id: im-goess
+    side: imperials
+    name: "Regiments of Göss, Geleen, Savelli and Fürstenberg"
+    short: "Tercios on the right"
+    type: pike
+    strength: 4900
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3922, 51.4146], facing: 355, state: formed, frontage_m: 550, depth_m: 110 }
+      - { t: 1631-09-17T12:00, at: [12.3922, 51.4146], facing: 355, frontage_m: 550, depth_m: 110 }
+      - { t: 1631-09-17T12:20, at: [12.3922, 51.4146], facing: 355, state: engaged, frontage_m: 550, depth_m: 110 }
+      - { t: 1631-09-17T15:00, at: [12.3922, 51.4146], facing: 355, frontage_m: 550, depth_m: 110 }
+      - { t: 1631-09-17T15:30, at: [12.4074, 51.4204], facing: 40, state: moving, frontage_m: 550, depth_m: 110, note: "Thousands of men in deep blocks march down the hill and off to the right" }
+      - { t: 1631-09-17T16:00, at: [12.4174, 51.4240], facing: 20, state: moving, frontage_m: 550, depth_m: 110 }
+      - { t: 1631-09-17T16:20, at: [12.4174, 51.4249], facing: 290, state: moving, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T16:45, at: [12.4138, 51.4244], facing: 285, state: engaged, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T17:20, at: [12.4131, 51.4240], facing: 285, state: engaged, frontage_m: 450, depth_m: 120 }
+      - { t: 1631-09-17T17:50, at: [12.4160, 51.4231], facing: 285, state: engaged, frontage_m: 400, depth_m: 130 }
+      - { t: 1631-09-17T18:20, at: [12.4146, 51.4150], facing: 200, state: routed, frontage_m: 400, depth_m: 250 }
+      - { t: 1631-09-17T19:00, at: [12.4030, 51.3979], facing: 210, state: routed, frontage_m: 400, depth_m: 400 }
+      - { t: 1631-09-17T19:40, at: [12.3886, 51.3835], facing: 215, state: gone, frontage_m: 400, depth_m: 500 }
+  - id: im-east
+    side: imperials
+    name: "League regiments of Philipp Pappenheim, Wahl and Comargo"
+    short: "League tercios"
+    type: pike
+    strength: 6600
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4002, 51.4159], facing: 355, state: formed, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T12:00, at: [12.4002, 51.4159], facing: 355, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T12:20, at: [12.4002, 51.4159], facing: 355, state: engaged, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T15:00, at: [12.4002, 51.4159], facing: 355, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T15:30, at: [12.4174, 51.4231], facing: 40, state: moving, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T16:00, at: [12.4261, 51.4294], facing: 20, state: moving, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T16:25, at: [12.4232, 51.4321], facing: 285, state: moving, frontage_m: 500, depth_m: 130, note: "The blocks need half an hour to turn. Those on the outside are so crowded that they cannot fight" }
+      - { t: 1631-09-17T16:50, at: [12.4160, 51.4312], facing: 285, state: engaged, frontage_m: 500, depth_m: 130 }
+      - { t: 1631-09-17T17:20, at: [12.4167, 51.4307], facing: 285, state: engaged, frontage_m: 450, depth_m: 130 }
+      - { t: 1631-09-17T17:50, at: [12.4196, 51.4303], facing: 285, state: engaged, frontage_m: 400, depth_m: 150 }
+      - { t: 1631-09-17T18:20, at: [12.4218, 51.4204], facing: 190, state: routed, frontage_m: 400, depth_m: 300 }
+      - { t: 1631-09-17T19:00, at: [12.4131, 51.4015], facing: 200, state: routed, frontage_m: 400, depth_m: 400 }
+      - { t: 1631-09-17T19:40, at: [12.4002, 51.3844], facing: 210, state: gone, frontage_m: 400, depth_m: 500 }
+  - id: im-guns
+    side: imperials
+    name: "Heavy guns on the ridge"
+    short: "Heavy guns"
+    type: artillery
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3858, 51.4148], facing: 355, state: formed, frontage_m: 700, depth_m: 40 }
+      - { t: 1631-09-17T11:20, at: [12.3858, 51.4148], facing: 355, frontage_m: 700, depth_m: 40 }
+      - { t: 1631-09-17T11:40, at: [12.3858, 51.4148], facing: 355, state: engaged, frontage_m: 700, depth_m: 40 }
+      - { t: 1631-09-17T15:00, at: [12.3858, 51.4148], facing: 355, state: engaged, frontage_m: 700, depth_m: 40 }
+      - { t: 1631-09-17T17:15, at: [12.3858, 51.4148], facing: 355, state: engaged, frontage_m: 700, depth_m: 40 }
+      - { t: 1631-09-17T17:25, at: [12.3858, 51.4148], facing: 100, state: captured, frontage_m: 700, depth_m: 40 }
+      - { t: 1631-09-17T19:00, at: [12.3858, 51.4148], facing: 170, state: captured, frontage_m: 700, depth_m: 40 }
+      - { t: 1631-09-18T08:00, at: [12.3858, 51.4148], facing: 170, state: captured, frontage_m: 700, depth_m: 40 }
+  - id: im-erwitte
+    side: imperials
+    name: "Erwitte's horse in reserve"
+    short: "Erwitte's horse"
+    type: cavalry
+    strength: 2000
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3858, 51.4083], facing: 355, state: formed, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T15:00, at: [12.3858, 51.4083], facing: 355, frontage_m: 700, depth_m: 90 }
+      - { t: 1631-09-17T15:40, at: [12.4016, 51.4150], facing: 20, state: moving, frontage_m: 600, depth_m: 90 }
+      - { t: 1631-09-17T16:20, at: [12.4081, 51.4181], facing: 315, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T16:45, at: [12.4074, 51.4197], facing: 310, state: engaged, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T17:15, at: [12.4074, 51.4195], facing: 310, state: engaged, frontage_m: 450, depth_m: 90 }
+      - { t: 1631-09-17T17:30, at: [12.4110, 51.4190], facing: 110, state: routed, frontage_m: 450, depth_m: 150, note: "Thrown back into their own foot" }
+      - { t: 1631-09-17T18:10, at: [12.4117, 51.4096], facing: 200, state: routed, frontage_m: 450, depth_m: 250 }
+      - { t: 1631-09-17T18:50, at: [12.4002, 51.3934], facing: 215, state: gone, frontage_m: 450, depth_m: 300 }
+  - id: im-furstenberg
+    side: imperials
+    name: "Fürstenberg's horse"
+    short: "Fürstenberg's horse"
+    type: cavalry
+    strength: 3200
+    commander: furstenberg
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4102, 51.4168], facing: 5, state: formed, frontage_m: 700, depth_m: 100 }
+      - { t: 1631-09-17T12:00, at: [12.4102, 51.4168], facing: 5, frontage_m: 700, depth_m: 100 }
+      - { t: 1631-09-17T14:20, at: [12.4102, 51.4168], facing: 5, frontage_m: 700, depth_m: 100 }
+      - { t: 1631-09-17T14:45, at: [12.4232, 51.4280], facing: 15, state: engaged, frontage_m: 800, depth_m: 100 }
+      - { t: 1631-09-17T15:30, at: [12.4275, 51.4312], facing: 20, state: engaged, frontage_m: 800, depth_m: 100 }
+      - { t: 1631-09-17T16:00, at: [12.4319, 51.4375], facing: 30, state: moving, frontage_m: 800, depth_m: 150, note: "Some shout 'Victoria' and ride after the Saxons and their wagons" }
+      - { t: 1631-09-17T16:20, at: [12.4232, 51.4384], facing: 270, state: moving, frontage_m: 600, depth_m: 100 }
+      - { t: 1631-09-17T16:30, at: [12.4174, 51.4375], facing: 265, state: engaged, frontage_m: 600, depth_m: 100 }
+      - { t: 1631-09-17T17:20, at: [12.4189, 51.4366], facing: 275, state: engaged, frontage_m: 600, depth_m: 100 }
+      - { t: 1631-09-17T17:50, at: [12.4247, 51.4321], facing: 250, state: moving, frontage_m: 500, depth_m: 120 }
+      - { t: 1631-09-17T18:20, at: [12.4232, 51.4168], facing: 200, state: routed, frontage_m: 500, depth_m: 200 }
+      - { t: 1631-09-17T18:50, at: [12.4059, 51.3934], facing: 215, state: gone, frontage_m: 500, depth_m: 250 }
+  - id: im-croats
+    side: imperials
+    name: "Isolani's Croats and Hungarians"
+    short: "Croats"
+    type: cavalry
+    strength: 1000
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4189, 51.4195], facing: 10, state: formed, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T09:30, at: [12.4189, 51.4195], facing: 10, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T10:00, at: [12.4088, 51.4348], facing: 0, state: engaged, frontage_m: 500, depth_m: 100, note: "They swarm round the villages while the allies come over the brook" }
+      - { t: 1631-09-17T10:50, at: [12.4088, 51.4348], facing: 0, state: engaged, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T11:20, at: [12.4203, 51.4195], facing: 10, state: formed, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T14:20, at: [12.4203, 51.4195], facing: 10, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T14:45, at: [12.4376, 51.4289], facing: 10, state: engaged, frontage_m: 500, depth_m: 100 }
+      - { t: 1631-09-17T15:30, at: [12.4434, 51.4375], facing: 40, state: moving, frontage_m: 500, depth_m: 150 }
+      - { t: 1631-09-17T16:10, at: [12.4376, 51.4528], facing: 0, state: engaged, frontage_m: 500, depth_m: 150, note: "They plunder the Saxon wagons" }
+      - { t: 1631-09-17T16:45, at: [12.4247, 51.4411], facing: 240, state: moving, frontage_m: 400, depth_m: 120 }
+      - { t: 1631-09-17T17:00, at: [12.4174, 51.4402], facing: 235, state: engaged, frontage_m: 400, depth_m: 120 }
+      - { t: 1631-09-17T17:50, at: [12.4290, 51.4348], facing: 150, state: moving, frontage_m: 400, depth_m: 120 }
+      - { t: 1631-09-17T18:20, at: [12.4362, 51.4150], facing: 190, state: routed, frontage_m: 400, depth_m: 200 }
+      - { t: 1631-09-17T18:50, at: [12.4232, 51.3934], facing: 200, state: gone, frontage_m: 400, depth_m: 250 }
+  - id: im-wangler
+    side: imperials
+    name: "Wangler's foot regiment"
+    short: "Wangler"
+    type: infantry
+    strength: 1200
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4066, 51.4163], facing: 0, state: formed, frontage_m: 110, depth_m: 100 }
+      - { t: 1631-09-17T15:00, at: [12.4066, 51.4163], facing: 0, frontage_m: 110, depth_m: 100 }
+      - { t: 1631-09-17T15:30, at: [12.4232, 51.4258], facing: 30, state: moving, frontage_m: 110, depth_m: 100 }
+      - { t: 1631-09-17T16:00, at: [12.4319, 51.4321], facing: 10, state: moving, frontage_m: 110, depth_m: 100 }
+      - { t: 1631-09-17T16:30, at: [12.4275, 51.4348], facing: 280, state: moving, frontage_m: 110, depth_m: 100 }
+      - { t: 1631-09-17T17:50, at: [12.4261, 51.4339], facing: 280, state: formed, frontage_m: 110, depth_m: 100 }
+      - { t: 1631-09-17T18:20, at: [12.4304, 51.4222], facing: 190, state: routed, frontage_m: 110, depth_m: 200 }
+      - { t: 1631-09-17T19:00, at: [12.4218, 51.4024], facing: 200, state: gone, frontage_m: 110, depth_m: 250 }
+  - id: im-camp
+    side: imperials
+    name: "Tilly's camp, with servants, wives and children"
+    short: "Camp of the train"
+    type: baggage
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3598, 51.3799], facing: 0, state: formed, frontage_m: 1200, depth_m: 400 }
+      - { t: 1631-09-17T18:00, at: [12.3598, 51.3799], facing: 0, frontage_m: 1200, depth_m: 400 }
+      - { t: 1631-09-17T19:00, at: [12.3598, 51.3799], facing: 0, state: routed, frontage_m: 1200, depth_m: 400, note: "What happened to the people of the camp is not told in the works read here" }
+      - { t: 1631-09-18T08:00, at: [12.3598, 51.3799], facing: 0, state: disabled, frontage_m: 1200, depth_m: 400 }
+  - id: villagers
+    side: villagers
+    name: "Peasants of the villages on the way to Halle"
+    short: "Peasants"
+    type: crowd
+    track:
+      - { t: 1631-09-17T19:15, at: [12.3281, 51.4060], facing: 120, state: formed, frontage_m: 80, depth_m: 60, note: "Bells ring from village to village. This army has laid their country waste" }
+      - { t: 1631-09-17T19:40, at: [12.3238, 51.3988], facing: 120, state: moving, frontage_m: 100, depth_m: 60 }
+      - { t: 1631-09-17T20:30, at: [12.3238, 51.3979], facing: 120, state: engaged, frontage_m: 100, depth_m: 60 }
+      - { t: 1631-09-18T06:00, at: [12.3238, 51.3979], facing: 120, state: formed, frontage_m: 100, depth_m: 60 }
+      - { t: 1631-09-18T08:00, at: [12.3281, 51.4060], facing: 120, frontage_m: 60, depth_m: 60 }
+people:
+  - id: gustavus
+    name: "Gustavus Adolphus"
+    role: "King of Sweden, 36 years old"
+    side: swedes
+    commander: gustavus-adolphus
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3858, 51.4492] }
+      - { t: 1631-09-17T09:00, at: [12.3858, 51.4429], note: "He speaks briefly to the regiments and gives out the word, 'God with us'" }
+      - { t: 1631-09-17T10:00, at: [12.3858, 51.4429] }
+      - { t: 1631-09-17T11:15, at: [12.3843, 51.4294] }
+      - { t: 1631-09-17T12:00, at: [12.3714, 51.4253] }
+      - { t: 1631-09-17T14:30, at: [12.3656, 51.4249], note: "He is with the right wing" }
+      - { t: 1631-09-17T15:10, at: [12.3570, 51.4258] }
+      - { t: 1631-09-17T16:00, at: [12.3584, 51.4240] }
+      - { t: 1631-09-17T16:20, at: [12.3843, 51.4258], note: "He rides to the middle, where Arnim tells him that the Saxons are gone" }
+      - { t: 1631-09-17T16:32, at: [12.3915, 51.4285] }
+      - { t: 1631-09-17T16:55, at: [12.3685, 51.4172] }
+      - { t: 1631-09-17T17:10, with: sw-finns }
+      - { t: 1631-09-17T17:50, with: sw-finns }
+      - { t: 1631-09-17T18:20, at: [12.3944, 51.4159] }
+      - { t: 1631-09-17T19:20, at: [12.3915, 51.4186] }
+      - { t: 1631-09-18T08:00, at: [12.3915, 51.4186] }
+    events:
+      - { t: 1631-09-17T16:32, kind: command, text: "Teuffel has been killed. The king rides to Hepburn himself and orders the second line to turn and charge" }
+  - id: horn
+    name: "Gustav Horn"
+    role: "Swedish field marshal, 38 years old, commander of the left wing"
+    side: swedes
+    track:
+      - { t: 1631-09-17T05:30, with: sw-horn }
+      - { t: 1631-09-18T08:00, with: sw-horn }
+  - id: baner
+    name: "Johan Banér"
+    role: "Swedish general, 35 years old, with the right wing"
+    side: swedes
+    track:
+      - { t: 1631-09-17T05:30, with: sw-second }
+      - { t: 1631-09-17T12:00, at: [12.3627, 51.4262] }
+      - { t: 1631-09-17T15:50, at: [12.3598, 51.4253] }
+      - { t: 1631-09-17T16:10, with: sw-finns }
+      - { t: 1631-09-17T17:00, at: [12.3642, 51.4186] }
+      - { t: 1631-09-17T18:00, at: [12.3742, 51.4123] }
+      - { t: 1631-09-18T08:00, at: [12.3742, 51.4123] }
+  - id: teuffel
+    name: "Maximilian Teuffel"
+    role: "commander of the first line of brigades"
+    side: swedes
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3901, 51.4501] }
+      - { t: 1631-09-17T09:00, at: [12.3901, 51.4438] }
+      - { t: 1631-09-17T12:00, at: [12.3843, 51.4258] }
+      - { t: 1631-09-17T16:15, at: [12.3872, 51.4262] }
+      - { t: 1631-09-17T16:25, at: [12.3944, 51.4276], note: "He asks Monro who the men in the dust are, and turns back to tell the king" }
+    events:
+      - { t: 1631-09-17T16:28, kind: killed, text: "A musket ball kills him on the way back" }
+  - id: hepburn
+    name: "Sir John Hepburn"
+    role: "Scottish colonel, commander of the second line"
+    side: swedes
+    track:
+      - { t: 1631-09-17T05:30, with: sw-scots }
+      - { t: 1631-09-18T08:00, with: sw-scots }
+  - id: monro
+    name: "Robert Monro"
+    role: "Scottish officer, who will write a book about this war"
+    side: swedes
+    track:
+      - { t: 1631-09-17T05:30, with: sw-scots }
+      - { t: 1631-09-17T17:20, with: sw-scots }
+      - { t: 1631-09-17T17:35, at: [12.4110, 51.4280], note: "He has lost the enemy, his friends and the light in the dust" }
+      - { t: 1631-09-18T08:00, at: [12.4146, 51.4262] }
+  - id: drummer
+    name: "A drummer"
+    role: "with Monro's musketeers. His name is not told"
+    side: swedes
+    track:
+      - { t: 1631-09-17T05:30, with: sw-scots }
+      - { t: 1631-09-17T17:20, with: sw-scots }
+      - { t: 1631-09-17T17:35, at: [12.4113, 51.4279], note: "He beats the Scots march, so that the others can find their way to him" }
+      - { t: 1631-09-18T08:00, at: [12.4149, 51.4262] }
+    events:
+      - { t: 1631-09-17T17:35, kind: action, text: "Monro has him beat the Scots march until the dust clears" }
+  - id: caldenbach
+    name: "Moritz Pensen von Caldenbach"
+    role: "colonel of horse"
+    side: swedes
+    track:
+      - { t: 1631-09-17T05:30, with: sw-caldenbach }
+      - { t: 1631-09-17T16:32, with: sw-caldenbach }
+    events:
+      - { t: 1631-09-17T16:32, kind: killed, text: "He falls in the charge that he began on his own" }
+  - id: elector
+    name: "John George I"
+    role: "Elector of Saxony, 46 years old"
+    side: saxons
+    track:
+      - { t: 1631-09-17T05:30, at: [12.4261, 51.4510] }
+      - { t: 1631-09-17T09:00, at: [12.4261, 51.4465] }
+      - { t: 1631-09-17T12:00, at: [12.4232, 51.4339] }
+      - { t: 1631-09-17T15:45, at: [12.4232, 51.4348], note: "He tries to stop his men" }
+      - { t: 1631-09-17T16:05, at: [12.4376, 51.4447] }
+      - { t: 1631-09-17T16:35, at: [12.4578, 51.4528], note: "He is carried away in the crowd, towards Eilenburg" }
+    events:
+      - { t: 1631-09-17T16:36, kind: leaves, text: "He rides off with his guards and takes the battle for lost" }
+  - id: arnim
+    name: "Hans Georg von Arnim"
+    role: "Saxon field marshal"
+    side: saxons
+    track:
+      - { t: 1631-09-17T05:30, with: sx-right }
+      - { t: 1631-09-17T15:50, with: sx-right }
+      - { t: 1631-09-17T16:18, at: [12.3858, 51.4267], note: "He finds the king and tells him that Tilly's whole army is turning on Horn" }
+      - { t: 1631-09-17T17:00, with: sx-right }
+      - { t: 1631-09-17T20:00, with: sx-right }
+  - id: tilly
+    name: "Johann Tserclaes, Count of Tilly"
+    role: "commander of the Imperial and League army, 72 years old"
+    side: imperials
+    track:
+      - { t: 1631-09-17T05:30, at: [12.3858, 51.4123] }
+      - { t: 1631-09-17T14:00, at: [12.3858, 51.4123] }
+      - { t: 1631-09-17T14:15, at: [12.3858, 51.4123], note: "He sees Pappenheim ride off without an order" }
+      - { t: 1631-09-17T15:40, at: [12.4002, 51.4168] }
+      - { t: 1631-09-17T16:30, at: [12.4102, 51.4222] }
+      - { t: 1631-09-17T17:50, at: [12.4131, 51.4213] }
+      - { t: 1631-09-17T18:15, at: [12.4074, 51.4132] }
+      - { t: 1631-09-17T19:00, at: [12.3800, 51.3934] }
+      - { t: 1631-09-17T19:40, at: [12.3397, 51.3916] }
+      - { t: 1631-09-17T20:20, at: [12.3195, 51.3889], note: "He is on his way to Halle" }
+    events:
+      - { t: 1631-09-17T18:05, kind: wounded, text: "Three musket balls hit him in the chest and the neck, and a German officer in the king's pay beats him about the head. A duke of Saxe-Lauenburg shoots the officer" }
+      - { t: 1631-09-17T20:21, kind: leaves, text: "Cuirassiers take him towards Halle" }
+  - id: pappenheim
+    name: "Gottfried Heinrich von Pappenheim"
+    role: "Imperial general, 37 years old, commander of the left wing"
+    side: imperials
+    track:
+      - { t: 1631-09-17T05:30, with: im-pappenheim }
+      - { t: 1631-09-17T16:40, with: im-pappenheim }
+      - { t: 1631-09-17T17:30, at: [12.3771, 51.4069] }
+      - { t: 1631-09-17T17:50, at: [12.3872, 51.4051], note: "He comes back and takes over the four regiments before the wood" }
+      - { t: 1631-09-17T19:10, at: [12.3872, 51.4047] }
+      - { t: 1631-09-17T19:20, with: im-west }
+      - { t: 1631-09-17T20:25, with: im-west }
+  - id: furstenberg
+    name: "Egon von Fürstenberg"
+    role: "Imperial general, commander of the right wing"
+    side: imperials
+    track:
+      - { t: 1631-09-17T05:30, with: im-furstenberg }
+      - { t: 1631-09-17T18:45, with: im-furstenberg }
+  - id: holstein
+    name: "Duke Adolf of Holstein-Gottorp"
+    role: "colonel of foot"
+    side: imperials
+    track:
+      - { t: 1631-09-17T05:30, with: im-holstein }
+      - { t: 1631-09-17T17:05, with: im-holstein }
+    later: "He died in Eilenburg two days later."
+    events:
+      - { t: 1631-09-17T17:05, kind: wounded, text: "He is badly hurt and taken prisoner" }
+places:
+  - { name: "Podelwitz", at: [12.3820, 51.4271], text: "The village behind the Swedish line. It is burning" }
+  - { name: "God's Acre", at: [12.3858, 51.4141], text: "Monro's name for the ridge on which Tilly's army stands" }
+moments:
+  # Monro; Glete and Mankell through Swedish Wikipedia
+  - t: 1631-09-17T05:30
+    title: "As the lark begins to peep"
+    view: { center: [12.3915, 51.4393], size_km: [11, 8.2] }
+    body:
+      - "For thirteen years Protestants and Catholics, princes and foreign kings have fought over Germany. In May the army of the emperor and the Catholic League stormed Magdeburg, and some 20,000 people died there. Now its old commander Tilly has marched into Saxony and taken Leipzig."
+      - "So the Elector of Saxony has gone over to the king of Sweden. Their two armies have slept a few miles north of Tilly, lying where they stood. 'As the larke begun to peep,' writes Robert Monro, a Scot in Swedish pay, drums and trumpets call them to march. The trains have been sent back. Before they start, they pray."
+    facts: [["Swedish army", "about 22,800"], ["Of them from Sweden and Finland", "4,628"], ["Saxons", "about 17,300"]]
+    doubt: "The strengths are the historian Jan Glete's, from muster rolls. Monro thought that the allies were 30,000 and the enemy 44,000."
+  # Schiller; Dodge; Monro
+  - t: 1631-09-17T10:30
+    title: "The village on fire"
+    view: { center: [12.3915, 51.4303], size_km: [7, 5.2] }
+    body:
+      - "Between the armies runs the Lober, a small brook with boggy banks. An army is weakest while it crosses. Pappenheim, who commands Tilly's horse, rides down to stop them. Croats swarm round the villages on both sides."
+      - "He comes with too few men, and too late. Before he goes back he has the village of Podelwitz set on fire. The smoke drives into the faces of the Swedes. Where the villagers are this morning, no source read here says."
+    facts: [["Width of the brook", "a few metres"]]
+    doubt: "Schiller tells of the fire. The hour is a guess: Monro has the armies halt half a mile from the enemy at nine, and stand in line by twelve."
+  # Schiller; Monro; Swedish Wikipedia
+  - t: 1631-09-17T12:15
+    title: "Two ways to stand"
+    view: { center: [12.3915, 51.4249], size_km: [7.5, 5.6] }
+    body:
+      - "Tilly has the better ground, a low ridge with the sun and wind behind him. His foot stands in the old way, in blocks of one or two thousand men, with a forest of pikes in the middle of each and muskets round it."
+      - "The Swedes stand six men deep, in brigades that can turn quickly, with small guns in front of each. Between their horsemen stand platoons of musketeers. To their left, beyond the road, are the Saxons, who look far smarter. The two armies have never fought together. The Swedes put green branches on their hats. Their word is 'God with us', and the other side's is 'Jesus Maria'."
+    facts: [["Tilly's army", "about 31,400"], ["His guns", "27"], ["Allied guns", "66, of them 42 light"]]
+    doubt: "Swedish Wikipedia puts the Saxons at the western end in one place. All others have them in the east."
+  # Monro; Swedish Wikipedia
+  - t: 1631-09-17T13:30
+    title: "Firm like a wall"
+    view: { center: [12.3901, 51.4249], size_km: [6.5, 4.9] }
+    body:
+      - "For more than two hours the guns fire and nobody moves. A ball that hits one of Tilly's blocks kills many men. The Swedish guns are served faster, up to three shots for one."
+      - "'Our battles of horse and foot stood firm like a wall,' writes Monro, 'the cannon now and then making great breaches amongst us.' Officers fill the holes with men from behind and have the wounded carried to the surgeons. The field was ploughed not long ago, and the wind blows its dust into the Swedes' eyes."
+    facts: [["Killed by guns, Swedes", "about 1,000"], ["Saxons", "about as many"], ["Tilly's army", "about 2,000"]]
+    doubt: "The figures are those of Swedish Wikipedia, which names no count they come from."
+  # Monro; Swedish Wikipedia
+  - t: 1631-09-17T14:40
+    title: "Pappenheim's seven attacks"
+    view: { center: [12.3584, 51.4195], size_km: [4.6, 3.4] }
+    body:
+      - "Pappenheim loses patience and attacks without orders, round the end of the Swedish line. His men ride up, fire their pistols and turn away to load. This time fifty musketeers stand in every gap between the squadrons in front of them. They fire all at once, and then the Swedish and Finnish horsemen come with drawn swords."
+      - "He tries it seven times in two hours. Each time he reaches farther round, and each time the king sends more men to that side."
+    facts: [["Pappenheim's horse", "about 3,800"], ["Swedish right wing", "about 5,000"]]
+    doubt: "Monro has the horse attack only after half past two, once the guns had slackened. Swedish Wikipedia says about two."
+  # Monro; Swedish Wikipedia; Dodge
+  - t: 1631-09-17T15:50
+    title: "The Saxons run"
+    view: { center: [12.4218, 51.4366], size_km: [6.5, 4.9] }
+    body:
+      - "At the other end Fürstenberg's horsemen and the Croats hit the Saxons. Then Tilly's foot comes down the ridge, thousands of men in great blocks, slanting off to the right. The Saxon gunners go first, then the militia, then nearly all. The elector is carried along in the crowd."
+      - "They run through their own wagons and plunder them as they go, and those of the Swedes too. 'Cullions,' writes Monro, which means scoundrels. Two regiments stay. More than a third of the allied army has gone in an hour, and the other side shouts 'Victoria'."
+    facts: [["Saxons at noon", "about 17,300"], ["Saxons who stayed", "two regiments of horse"]]
+    doubt: "Monro was a proud Scot who saw little of it for dust. Several of the Saxon regiments were militia."
+  # Swedish Wikipedia after Mankell
+  - t: 1631-09-17T16:12
+    title: "A quarter of an hour"
+    view: { center: [12.4102, 51.4276], size_km: [4.6, 3.4] }
+    body:
+      - "Now Tilly has the open end of the Swedish line in front of him. If he rolls it up, the war is over for Sweden. But his blocks need time to turn, and they get in each other's way."
+      - "Field Marshal Horn needs fifteen minutes. He swings his wing round like a door until it stands along the Düben road, behind its deep ditches. When the first blocks climb across, Colonel Caldenbach rides at them alone with his regiment. Nearly all of them die, and Horn has a little more time."
+    facts: [["Tilly's foot on this side", "about 20,000 with horse"], ["Horn at first", "fewer than 4,000"]]
+    doubt: "Where the lines stood is an estimate, from the road and the villages. No survey of musket balls on this field is known to us."
+  # Monro
+  - t: 1631-09-17T16:55
+    title: "The Scots march"
+    view: { center: [12.4102, 51.4294], size_km: [3.4, 2.5] }
+    body:
+      - "The king sends the second line across to Horn. In front are Hepburn's Scots. In the dust they take the blocks before them for Saxons, until Monro sees that they are the enemy. General Teuffel rides back with the news and is shot dead."
+      - "Small guns fire twice, then the muskets, and then they go in 'with push of pike'. Monro takes some of the enemy's guns and stops, because he sees nothing at all, 'as in a dark cloud'. He has a drummer beside him beat the Scots march. Out of the dust his people come to the sound, those who are alive."
+    facts: [["Hepburn's brigade", "about 2,200"], ["Block against it", "about 2,400"]]
+    doubt: "Monro gives the glory to the Scots. Swedish Wikipedia has pipers or drummers play for the whole brigade."
+  # Swedish Wikipedia with Gualdo Priorato; Monro
+  - t: 1631-09-17T17:20
+    title: "The guns turned round"
+    view: { center: [12.3872, 51.4159], size_km: [4.6, 3.4] }
+    body:
+      - "In the west Pappenheim's horse is beaten and gone. Between it and Tilly's foot is a wide gap. The king rides into it with Finns and Swedes, up the ridge and over the gunners."
+      - "The Germans call the Finns hakkapeliitta, after a battle cry that means 'cut them down'. The Italian officer Gualdo Priorato writes that they called loudly to each other and feared nothing. Now Tilly's own guns fire down into his blocks, and the Swedish small guns from the other side. The men are packed so close that they cannot use their pikes."
+    facts: [["Finns in the three regiments", "about 1,500"], ["Imperial guns taken", "all 27"]]
+    doubt: "Monro counts 32 captured guns, perhaps with those taken back from the Saxons."
+  # Swedish Wikipedia; Schiller; Dodge
+  - t: 1631-09-17T18:15
+    title: "Before the wood"
+    view: { center: [12.3886, 51.4087], size_km: [4, 3.0] }
+    body:
+      - "Tilly's army falls apart. He is 72, and three musket balls have hit him. A captain of the king's horse beats him on the head to make him give up, until a duke of Saxe-Lauenburg shoots the captain. Cuirassiers bring the old man away towards Halle."
+      - "What is left of four regiments stops at the edge of a wood called the Linkelwald and forms a square. Pappenheim has come back to lead them. They hold off cavalry, and then guns, until it is dark, and most of the others get away behind them."
+    facts: [["The regiments before the wood", "4,100 at noon"], ["Left at dark", "about 600"]]
+    doubt: "The place of the wood is known only roughly. Schiller lets the four regiments cut their way to it through the Swedes."
+  # Schiller; Monro; Swedish Wikipedia
+  - t: 1631-09-17T20:00
+    title: "The bells"
+    view: { center: [12.3598, 51.4042], size_km: [9, 6.8] }
+    body:
+      - "The roads to Halle and Leipzig are full of men without weapons. In the villages the alarm bells ring. This army has laid the country waste since it marched in, and now its soldiers are alone. Schiller writes that whoever fell into the peasants' hands was lost."
+      - "Up to 5,000 of Tilly's men are said to have deserted or been killed by peasants in the days after. On the battlefield the Swedes sit by fires of broken wagons and pikes, 'without drink', writes Monro, awake beside their dead friends."
+    facts: [["Deserted or killed by peasants", "up to 5,000"]]
+    doubt: "Nobody counted. The number stands in Wikipedia after two Swedish historians, and does not say how many of them died."
+  # Monro; Schiller; Dodge; Britannica 1911; Swedish Wikipedia
+  - t: 1631-09-18T08:00
+    title: "Who counted"
+    view: { center: [12.3886, 51.4150], size_km: [9, 6.8] }
+    body:
+      - "Monro writes that the enemy lost nearly 8,000 on the field, and his own side, with the Saxons, no more than 3,000. Later historians come near him for Tilly: about 7,600 dead and 6,000 prisoners. For the Swedes they reach 3,550, and for the Saxons 2,000 to 3,000."
+      - "Many of the prisoners take Swedish pay within days. One of Tilly's soldiers, Peter Hagendorf, writes in his diary that they had to vomit up here what they had eaten in the Altmark. For the Protestants it is the first great victory of the war."
+    facts: [["Tilly's dead", "7,000 to 8,000"], ["Prisoners", "5,000 to 7,000"], ["Swedes killed", "700 (Schiller) to 3,550 (Mankell)"], ["Saxons lost", "2,000 to 4,000"]]
+    doubt: "Mankell's number for the Swedes may include wounded men."
+notes:
+  - "The date is that of the new calendar, as in the story of the war. The Protestants still used the old one and wrote 7 September."
+  - "The course follows Robert Monro, who fought here, and Swedish Wikipedia, which follows the officer Julius Mankell (1857) and the historian Jan Glete. Dodge, Schiller and the Britannica of 1911 were compared. Monro was read in an edition with modern spelling."
+  - "The hours after noon differ by up to an hour between the works. Every place of a regiment is an estimate from the villages, the brook, the road and the ridge. We know of no published survey of musket balls from this field."
+  - "Tilly's regiments of foot are drawn in four groups, and the brigades each as one. In truth both armies left gaps between their blocks."
+  - "In 1642 a second battle was fought on nearly the same ground, and Sweden won that one too."
+sources:
+  - { title: "Robert Monro, His Expedition with the Worthy Scots Regiment, 1637, in modern spelling", url: "https://www.exclassics.com/monro/monro.pdf" }
+  - { title: "Slaget vid Breitenfeld, on Swedish Wikipedia, with Mankell's and Glete's numbers", url: "https://sv.wikipedia.org/wiki/Slaget_vid_Breitenfeld_(1631)" }
+  - { title: "Theodore Ayrault Dodge, Gustavus Adolphus, 1895", url: "https://archive.org/details/gustavusadolphus01dodg" }
+  - { title: "Hakkapeliitta, on Wikipedia", url: "https://en.wikipedia.org/wiki/Hakkapeliitta" }
+  - { title: "Friedrich Schiller, The History of the Thirty Years' War, translated by A. J. W. Morrison", url: "https://www.gutenberg.org/ebooks/6775" }
+  - { title: "Breitenfeld, in the Encyclopædia Britannica of 1911", url: "https://en.wikisource.org/wiki/1911_Encyclopædia_Britannica/Breitenfeld" }
