@@ -706,8 +706,10 @@ release) are derived from OpenStreetMap, under the Open Database License, and
 so are these. The heights of the ground come from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
 and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
-(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
-landmarks and outlines in `content/copenhagen/` are the atlas's own.
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The area of the
+fire of 1728 was traced from Joachim Hassing's map of that year (Wikimedia
+Commons, public domain) and changed: set on the ground and simplified. The texts,
+landmarks and other outlines in `content/copenhagen/` are the atlas's own.
 
 The houses, streets, waters, walls and trees of Toledo (`toledo/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
