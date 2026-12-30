@@ -1,0 +1,598 @@
+# The battle of Berlin, from the Oder to the surrender. Times are Berlin time, which was two hours ahead of Greenwich.
+id: battle-of-berlin-1945
+name: The battle of Berlin
+kind: battle
+war: second-world-war
+step: 48
+city: berlin
+streets: true
+summary: >-
+  In April 1945 the Red Army fights its way from the Oder into Berlin. In the city some 2.7 million people wait in cellars, most of them women and children, and
+  among them are hundreds of thousands of forced labourers and a few thousand Jews in hiding. After seventeen days Hitler is dead and the city surrenders. For
+  some it is the day they are freed, and for many women the terror begins with it.
+start: 1945-04-16T02:30
+end: 1945-05-02T20:00
+view: {center: [13.3850, 52.5150], height: 20000, tilt: 40, heading: 0}
+sides:
+  - {id: soviet, name: Red Army and Polish troops, ink: red}
+  - {id: german, name: German forces, ink: slate}
+  - {id: civilians, name: People of Berlin, ink: blue}
+  - {id: persecuted, name: "Forced labourers, prisoners and Jews", ink: gold}
+  - {id: flood, name: Water, ink: teal}
+  - {id: fire, name: Fire, ink: orange}
+
+places:
+  - {name: Seelow Heights, at: [14.38000, 52.53400], text: "A slope above the marshes of the Oder, 60 kilometres east of the city."}
+  - {name: Reichstag, at: [13.37610, 52.51860], text: "The parliament, a ruin since the fire of 1933. To the Soviet soldiers it stands for Hitler’s Germany."}
+  - {name: Ministry of the Interior, at: [13.36980, 52.52040], text: "Beside the Moltke Bridge. The Soviet soldiers call it Himmler’s house. It is gone today, and the 3D city does not have it yet."}
+  - {name: Hitler’s bunker, at: [13.38130, 52.51240], text: "Under the garden of the chancellery."}
+  - {name: Anhalter Bahnhof, at: [13.38203, 52.50298], text: "A main station with a station of the S-Bahn beneath it, and a tall bunker beside it."}
+  - {name: The tunnel under the canal, at: [13.38360, 52.49920], text: "Here the tunnel of the S-Bahn passes below the Landwehrkanal. Its ceiling was blown in here."}
+  - {name: Schulenburgring 2, at: [13.38170, 52.48390], text: "A block of flats in Tempelhof. General Chuikov has his headquarters on the ground floor. Its place in the street is an estimate."}
+  - {name: Bendlerblock, at: [13.36220, 52.50720], text: "The headquarters of the German commander of Berlin."}
+  - {name: Jewish Hospital, at: [13.36980, 52.55540], text: "The only Jewish institution of Berlin besides the cemetery of Weißensee that outlasted the Nazis."}
+  - {name: Prison in Lehrter Straße, at: [13.36500, 52.52720], text: "The Gestapo holds men here who took part in the plot against Hitler of 1944."}
+  - {name: Dreieinigkeit allotments, at: [13.47160, 52.53110], text: "Small gardens with huts in Lichtenberg. The place is an estimate."}
+  - {name: Zoo flak tower, at: [13.33630, 52.50940], text: "A concrete tower with guns on its roof. Many thousands shelter in it."}
+
+units:
+  - id: flood-tunnel
+    side: flood
+    name: Water in the tunnel
+    type: flood
+    track:
+      - {t: 1945-05-02T07:55, at: [13.38360, 52.49920], facing: 350, frontage_m: 60, depth_m: 60, note: "The water runs below the ground, in the tunnel of the S-Bahn and later of the U-Bahn. Its outline on the map is an estimate.", told: ["at 7.55 a.m. (an engineer of the railway)", "07:55"]}
+      - {t: 1945-05-02T14:00, at: [13.38450, 52.50700], facing: 350, frontage_m: 110, depth_m: 1500}
+      - {t: 1945-05-02T20:00, at: [13.38600, 52.51300], facing: 350, frontage_m: 130, depth_m: 2900}
+  - id: fire-centre
+    side: fire
+    name: Fires in the centre
+    type: fire
+    track:
+      - {t: 1945-04-26T12:00, at: [13.38800, 52.50750], frontage_m: 300, depth_m: 250, state: engaged, note: "Whole blocks burn, and there is no water to put them out. Where exactly is an estimate."}
+      - {t: 1945-04-29T12:00, at: [13.38800, 52.50750], frontage_m: 900, depth_m: 600, state: engaged}
+      - {t: 1945-05-02T20:00, at: [13.38800, 52.50750], frontage_m: 900, depth_m: 600, state: destroyed}
+  # The Red Army
+  - id: searchlights
+    side: soviet
+    name: Searchlights
+    type: engineers
+    strength: 143
+    track:
+      - {t: 1945-04-16T02:30, at: [14.49500, 52.54800], facing: 260, frontage_m: 9000, depth_m: 250}
+      - {t: 1945-04-16T03:30, at: [14.49500, 52.54800], facing: 260, frontage_m: 9000, depth_m: 250, state: engaged, note: "More than 140 searchlights are meant to blind the Germans. Smoke and dust throw the light back, and it blinds the attackers."}
+      - {t: 1945-04-16T07:00, at: [14.49500, 52.54800], facing: 260, frontage_m: 9000, depth_m: 250, state: gone}
+  - id: guards8
+    side: soviet
+    name: Eighth Guards Army
+    type: infantry
+    commander: chuikov
+    track:
+      - {t: 1945-04-16T03:30, at: [14.48000, 52.54600], facing: 260, frontage_m: 9000, depth_m: 1600, state: engaged, note: "The infantry wades through mud and flooded fields."}
+      - {t: 1945-04-16T16:00, at: [14.42500, 52.54100], facing: 260, frontage_m: 9000, depth_m: 1600, state: engaged, note: "Zhukov sends in his tank armies as well. Tanks, guns and men block each other on the few roads."}
+      - {t: 1945-04-18T20:00, at: [14.33000, 52.53000], facing: 260, frontage_m: 9000, depth_m: 1600, state: engaged}
+      - {t: 1945-04-21T20:00, at: [13.68000, 52.46500], facing: 270, frontage_m: 6000, depth_m: 1600, state: moving}
+      - {t: 1945-04-23T20:00, at: [13.54000, 52.46000], facing: 280, frontage_m: 4500, depth_m: 1200, state: engaged}
+      - {t: 1945-04-26T14:00, at: [13.40500, 52.47300], facing: 300, frontage_m: 3000, depth_m: 900, state: engaged, note: "It takes the airport of Tempelhof."}
+      - {t: 1945-04-28T20:00, at: [13.37700, 52.49750], facing: 350, frontage_m: 2000, depth_m: 140, state: engaged, note: "It stands on the Landwehrkanal, within two kilometres of the chancellery."}
+      - {t: 1945-05-01T18:30, at: [13.37300, 52.50080], facing: 350, frontage_m: 1800, depth_m: 120, state: engaged}
+      - {t: 1945-05-02T13:00, at: [13.37000, 52.50500], facing: 350, frontage_m: 1600, depth_m: 120, state: formed}
+  - id: shock5
+    side: soviet
+    name: Fifth Shock Army
+    type: infantry
+    commander: berzarin
+    track:
+      - {t: 1945-04-16T03:30, at: [14.45500, 52.62500], facing: 260, frontage_m: 7000, depth_m: 1500, state: engaged}
+      - {t: 1945-04-18T20:00, at: [14.28000, 52.60500], facing: 260, frontage_m: 7000, depth_m: 1500, state: engaged}
+      - {t: 1945-04-21T11:00, at: [13.57500, 52.54600], facing: 265, frontage_m: 4500, depth_m: 1200, state: engaged, note: "Its first men cross the city line at Marzahn."}
+      - {t: 1945-04-23T20:00, at: [13.47500, 52.52500], facing: 265, frontage_m: 3200, depth_m: 900, state: engaged}
+      - {t: 1945-04-26T20:00, at: [13.43000, 52.51500], facing: 260, frontage_m: 2200, depth_m: 200, state: engaged}
+      - {t: 1945-04-30T12:00, at: [13.39900, 52.51000], facing: 270, frontage_m: 1500, depth_m: 120, state: engaged}
+      - {t: 1945-05-02T10:00, at: [13.38900, 52.51100], facing: 270, frontage_m: 1200, depth_m: 120, state: formed}
+  - id: shock3
+    side: soviet
+    name: Third Shock Army
+    type: infantry
+    track:
+      - {t: 1945-04-16T03:30, at: [14.40500, 52.69000], facing: 260, frontage_m: 6000, depth_m: 1500, state: engaged}
+      - {t: 1945-04-19T20:00, at: [14.00000, 52.65000], facing: 260, frontage_m: 6000, depth_m: 1500, state: engaged}
+      - {t: 1945-04-22T20:00, at: [13.44000, 52.57500], facing: 240, frontage_m: 4000, depth_m: 1100, state: engaged}
+      - {t: 1945-04-26T20:00, at: [13.35500, 52.54200], facing: 190, frontage_m: 2200, depth_m: 250, state: engaged}
+      - {t: 1945-04-28T16:00, at: [13.36000, 52.52560], facing: 160, frontage_m: 900, depth_m: 120, state: engaged}
+      - {t: 1945-05-02T13:00, at: [13.36300, 52.52400], facing: 160, frontage_m: 900, depth_m: 120, state: formed}
+  - id: rifles150
+    side: soviet
+    name: Rifle divisions 150 and 171
+    type: infantry
+    track:
+      - {t: 1945-04-28T16:00, at: [13.36740, 52.52280], facing: 130, frontage_m: 260, depth_m: 120, state: formed, note: "At the Moltke Bridge. German engineers have blown it up, but it only sags."}
+      - {t: 1945-04-29T00:30, at: [13.36930, 52.52150], facing: 130, frontage_m: 160, depth_m: 90, state: engaged, note: "Under fire they cross the bridge."}
+      - {t: 1945-04-29T07:00, at: [13.36980, 52.52050], facing: 160, frontage_m: 160, depth_m: 100, state: engaged, note: "They fight for the ministry from room to room, for a day and a night.", told: ["from 7 in the morning", "07:00"]}
+      - {t: 1945-04-30T05:00, at: [13.37000, 52.51990], facing: 120, frontage_m: 200, depth_m: 90, state: engaged, note: "Their first attacks across Königsplatz break down."}
+      - {t: 1945-04-30T14:00, at: [13.37080, 52.51950], facing: 110, frontage_m: 240, depth_m: 90, state: engaged, note: "89 guns have fired on the Reichstag. Now they go over the open square, past a flooded pit."}
+      - {t: 1945-04-30T14:25, at: [13.37440, 52.51870], facing: 95, frontage_m: 160, depth_m: 70, state: engaged, note: "The first men reach the steps. Many lie on the square under fire until dark.", told: ["at 14.25", "14:25"]}
+      - {t: 1945-04-30T22:00, at: [13.37600, 52.51860], facing: 95, frontage_m: 90, depth_m: 60, state: engaged, note: "Inside they fight in the dark halls."}
+      - {t: 1945-05-02T13:00, at: [13.37600, 52.51860], facing: 95, frontage_m: 90, depth_m: 60, state: formed, note: "The last Germans come up from the cellars and give themselves up."}
+  - id: guards-tank3
+    side: soviet
+    name: Third Guards Tank Army
+    type: armour
+    commander: konev
+    track:
+      - {t: 1945-04-20T12:00, at: [13.50000, 52.15000], facing: 350, frontage_m: 5000, depth_m: 1500, state: moving, note: "Konev’s tanks come from the south. Stalin lets the two marshals race for the city."}
+      - {t: 1945-04-22T20:00, at: [13.28000, 52.40000], facing: 0, frontage_m: 4500, depth_m: 1200, state: engaged, note: "On the Teltow Canal."}
+      - {t: 1945-04-24T12:00, at: [13.29000, 52.42500], facing: 0, frontage_m: 4000, depth_m: 1000, state: engaged}
+      - {t: 1945-04-28T20:00, at: [13.32000, 52.48400], facing: 0, frontage_m: 2200, depth_m: 200, state: engaged}
+      - {t: 1945-05-02T10:00, at: [13.31800, 52.50000], facing: 0, frontage_m: 1800, depth_m: 150, state: formed}
+  - id: polish1
+    side: soviet
+    name: Polish Kościuszko division
+    type: infantry
+    track:
+      - {t: 1945-04-30T08:00, at: [13.30500, 52.51600], facing: 100, frontage_m: 700, depth_m: 120, state: engaged, note: "Polish soldiers go into the street fighting in Charlottenburg, some of them with the fight for Warsaw behind them."}
+      - {t: 1945-05-01T20:00, at: [13.32400, 52.51150], facing: 100, frontage_m: 700, depth_m: 120, state: engaged}
+      - {t: 1945-05-02T08:00, at: [13.35000, 52.51450], facing: 90, frontage_m: 400, depth_m: 100, state: formed, note: "At the Victory Column. Polish soldiers raise their flag on it."}
+  # The Germans
+  - id: oder-front
+    side: german
+    name: German Ninth Army
+    type: infantry
+    track:
+      - {t: 1945-04-16T02:30, at: [14.39000, 52.54000], facing: 80, frontage_m: 14000, depth_m: 1200, state: formed, note: "Most of its men have been drawn back from the first trenches in the night. The barrage falls on almost empty ground."}
+      - {t: 1945-04-16T16:00, at: [14.37500, 52.53800], facing: 80, frontage_m: 14000, depth_m: 1200, state: engaged}
+      - {t: 1945-04-18T20:00, at: [14.24000, 52.52500], facing: 80, frontage_m: 11000, depth_m: 1000, state: engaged}
+      - {t: 1945-04-19T20:00, at: [14.10000, 52.48000], facing: 80, frontage_m: 9000, depth_m: 1000, state: routed, note: "Its line is broken. The larger part is pushed away to the south-east of Berlin."}
+      - {t: 1945-04-21T12:00, at: [13.90000, 52.25000], facing: 30, frontage_m: 9000, depth_m: 1000, state: gone}
+  - id: panzer56
+    side: german
+    name: The garrison
+    type: infantry
+    commander: weidling
+    strength: 45000
+    track:
+      - {t: 1945-04-21T12:00, at: [13.55000, 52.51000], facing: 90, frontage_m: 9000, depth_m: 700, state: engaged, note: "Some 45,000 soldiers and SS men, among them volunteers from all over Europe, and 40,000 old men and boys of the Volkssturm."}
+      - {t: 1945-04-24T12:00, at: [13.44000, 52.50500], facing: 110, frontage_m: 7000, depth_m: 700, state: engaged}
+      - {t: 1945-04-27T12:00, at: [13.39600, 52.50700], facing: 140, frontage_m: 2600, depth_m: 150, state: engaged}
+      - {t: 1945-04-30T12:00, at: [13.38000, 52.50750], facing: 170, frontage_m: 1300, depth_m: 110, state: engaged}
+      - {t: 1945-05-02T06:00, at: [13.38000, 52.50800], facing: 170, frontage_m: 1200, depth_m: 110, state: engaged}
+      - {t: 1945-05-02T13:00, at: [13.38000, 52.50800], facing: 170, frontage_m: 1200, depth_m: 110, state: captured}
+  - id: reichstag-garrison
+    side: german
+    name: Defenders of the Reichstag
+    type: infantry
+    strength: 1000
+    track:
+      - {t: 1945-04-28T16:00, at: [13.37650, 52.51860], facing: 275, frontage_m: 90, depth_m: 40, state: formed}
+      - {t: 1945-04-30T14:00, at: [13.37650, 52.51860], facing: 275, frontage_m: 90, depth_m: 40, state: engaged}
+      - {t: 1945-05-02T13:00, at: [13.37650, 52.51860], facing: 275, frontage_m: 90, depth_m: 40, state: captured}
+  - id: ss-squad
+    side: german
+    name: SS men
+    type: infantry
+    strength: 30
+    track:
+      - {t: 1945-04-23T00:30, at: [13.36500, 52.52700], frontage_m: 10, depth_m: 12, facing: 190, note: "They tell the prisoners that they will be moved to another prison. The hour is an estimate."}
+      - {t: 1945-04-23T01:00, at: [13.36420, 52.52370], frontage_m: 10, depth_m: 12, state: engaged}
+      - {t: 1945-04-23T01:20, at: [13.36420, 52.52370], frontage_m: 10, depth_m: 12, state: gone}
+  - id: bunker-breakout
+    side: german
+    name: Men from the bunker
+    type: infantry
+    strength: 150
+    track:
+      - {t: 1945-05-01T23:00, at: [13.38250, 52.51150], frontage_m: 8, depth_m: 60, facing: 90, note: "They leave in ten groups, ten minutes apart."}
+      - {t: 1945-05-02T00:30, at: [13.38800, 52.52120], frontage_m: 8, depth_m: 60, state: engaged, note: "At Weidendammer Brücke. Many of those who try to break out here are killed."}
+      - {t: 1945-05-02T03:00, at: [13.38800, 52.52120], frontage_m: 8, depth_m: 60, state: gone}
+  # People of Berlin, forced labourers and prisoners
+  - id: hermannplatz
+    side: civilians
+    name: People in the street
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1945-04-21T10:30, at: [13.42440, 52.48680], frontage_m: 5, depth_m: 40, facing: 0, note: "People are out in the street. Their number is an estimate."}
+      - {t: 1945-04-21T11:30, at: [13.42440, 52.48680], frontage_m: 5, depth_m: 40, facing: 0, state: engaged, note: "Shells fall among them."}
+      - {t: 1945-04-21T11:45, at: [13.42440, 52.48680], frontage_m: 5, depth_m: 40, state: gone}
+  - id: cellar-neukoelln
+    side: civilians
+    name: People in a cellar
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1945-04-20T12:00, at: [13.42900, 52.48000], indoors: true, frontage_m: 12, depth_m: 8, note: "One of many thousand cellars. Where this one is drawn is an estimate. The anonymous diary was kept in such a house."}
+      - {t: 1945-05-02T18:00, at: [13.42900, 52.48000], indoors: true, frontage_m: 12, depth_m: 8}
+  - id: tunnel-people
+    side: civilians
+    name: People from the bunker at the station
+    type: crowd
+    strength: 500
+    track:
+      - {t: 1945-04-28T12:00, at: [13.38170, 52.50330], indoors: true, frontage_m: 20, depth_m: 60, note: "Hundreds wait on the platforms of the S-Bahn, and thousands in the tall bunker next door."}
+      - {t: 1945-05-01T09:00, at: [13.38170, 52.50330], indoors: true, frontage_m: 20, depth_m: 60, state: moving, note: "SS men drive them into the tunnel.", told: ["at 9 in the morning (a woman of Berlin)", "09:00"]}
+      - {t: 1945-05-01T10:30, at: [13.37650, 52.50950], indoors: true, frontage_m: 5, depth_m: 120, state: moving, note: "Potsdamer Platz. They stumble over the sleepers in the dark."}
+      - {t: 1945-05-01T13:00, at: [13.38700, 52.52030], indoors: true, frontage_m: 5, depth_m: 120, state: moving, note: "Friedrichstraße. They change to the tunnel of the U-Bahn."}
+      - {t: 1945-05-01T16:00, at: [13.38770, 52.53050], frontage_m: 14, depth_m: 40, state: routed, note: "At Stettiner Bahnhof they are chased up into the street, under shellfire. The hours of this walk are estimates."}
+      - {t: 1945-05-01T18:00, at: [13.38770, 52.53050], frontage_m: 14, depth_m: 40, state: gone}
+  - id: lehrter
+    side: persecuted
+    name: Prisoners of the Gestapo
+    type: crowd
+    strength: 16
+    track:
+      - {t: 1945-04-23T00:30, at: [13.36510, 52.52690], frontage_m: 4, depth_m: 9, facing: 190, state: captured, note: "Among them are the lawyer Klaus Bonhoeffer and the poet and geographer Albrecht Haushofer."}
+      - {t: 1945-04-23T01:00, at: [13.36390, 52.52360], frontage_m: 12, depth_m: 2, state: destroyed, note: "The SS men shoot them on the ground of the old exhibition. One lives."}
+      - {t: 1945-04-23T06:00, at: [13.36390, 52.52360], frontage_m: 12, depth_m: 2, state: gone}
+  - id: hospital
+    side: persecuted
+    name: People in the Jewish Hospital
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1945-04-20T12:00, at: [13.36980, 52.55540], indoors: true, frontage_m: 90, depth_m: 60, note: "Some 370 patients, almost 1,000 interned Jews, 93 children and 76 prisoners of the police."}
+      - {t: 1945-04-24T12:00, at: [13.36980, 52.55540], indoors: true, frontage_m: 90, depth_m: 60, note: "Soldiers of the Red Army and people of the Red Cross reach them. The hour is an estimate."}
+      - {t: 1945-05-02T18:00, at: [13.36980, 52.55540], indoors: true, frontage_m: 90, depth_m: 60}
+  - id: warschauer
+    side: persecuted
+    name: Prisoners in a shelter
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1945-04-28T12:00, at: [13.44900, 52.50930], indoors: true, frontage_m: 20, depth_m: 15, note: "Poles and others, brought here by their guards. German soldiers hide among them and ask them for plain clothes."}
+      - {t: 1945-04-30T10:00, at: [13.44909, 52.50917], frontage_m: 22, depth_m: 10, note: "They hang out a white rag and come out with raised hands. The hour is an estimate."}
+      - {t: 1945-04-30T16:00, at: [13.44909, 52.50917], frontage_m: 22, depth_m: 10, state: gone}
+  - id: pow-column
+    side: german
+    name: German prisoners
+    type: infantry
+    track:
+      - {t: 1945-05-02T13:00, at: [13.41500, 52.52200], frontage_m: 6, depth_m: 700, facing: 75, state: captured, note: "Long columns march east through the ruins. It is forbidden to give them anything."}
+      - {t: 1945-05-02T19:00, at: [13.49000, 52.51450], frontage_m: 6, depth_m: 700, facing: 90, state: captured}
+
+people:
+  - id: zhukov
+    name: Georgy Zhukov
+    commander: georgy-zhukov
+    role: Commander of the 1st Belorussian Front
+    side: soviet
+    track:
+      - {t: 1945-04-16T02:50, at: [14.53500, 52.54300], note: "He watches from Chuikov’s command post on the Reitwein ridge. Where it is drawn is an estimate."}
+      - {t: 1945-04-18T20:00, at: [14.53500, 52.54300]}
+    events:
+      - {t: 1945-04-16T16:00, kind: command, text: "Sends in both his tank armies before the heights have fallen, against his own plan."}
+      - {t: 1945-04-18T20:30, kind: leaves}
+  - id: chuikov
+    name: Vasily Chuikov
+    role: Commander of the Eighth Guards Army
+    side: soviet
+    track:
+      - {t: 1945-04-16T02:50, at: [14.53490, 52.54310]}
+      - {t: 1945-04-18T20:00, at: [14.53490, 52.54310]}
+      - {t: 1945-04-27T12:00, at: [13.38170, 52.48390], indoors: true, note: "He led the defence of Stalingrad. Now his headquarters is in a flat in Tempelhof."}
+      - {t: 1945-05-02T19:00, at: [13.38170, 52.48390], indoors: true}
+  - id: konev
+    name: Ivan Konev
+    role: Commander of the 1st Ukrainian Front
+    side: soviet
+    track:
+      - {t: 1945-04-20T12:00, with: guards-tank3}
+      - {t: 1945-04-28T20:00, with: guards-tank3}
+    events:
+      - {t: 1945-04-28T20:30, kind: leaves}
+  - id: berzarin
+    name: Nikolai Berzarin
+    role: Commander of the Fifth Shock Army
+    side: soviet
+    track:
+      - {t: 1945-04-16T03:30, with: shock5}
+      - {t: 1945-05-02T10:00, with: shock5}
+    events:
+      - {t: 1945-04-28T12:00, kind: command, text: "Becomes commandant of the city while the battle still goes on. Some give 24 April. He is to get food, water and light to its people."}
+    later: "He died in Berlin on 16 June 1945."
+  - id: weidling
+    name: Helmuth Weidling
+    role: Last German commander of Berlin
+    side: german
+    track:
+      - {t: 1945-04-23T18:00, at: [13.38130, 52.51240], indoors: true, note: "Hitler wanted to have him shot. Now he puts him in charge of the city’s defence."}
+      - {t: 1945-04-24T12:00, at: [13.36220, 52.50720], indoors: true}
+      - {t: 1945-05-02T00:50, at: [13.36220, 52.50720], indoors: true, note: "By radio he asks for a ceasefire, five times in Russian.", told: ["at 0.50 (his radio message)", "00:50"]}
+      - {t: 1945-05-02T03:00, at: [13.36220, 52.50720]}
+      - {t: 1945-05-02T03:50, at: [13.38165, 52.48395], indoors: true}
+      - {t: 1945-05-02T05:50, at: [13.38165, 52.48395], indoors: true, note: "He agrees to call on the soldiers to stop fighting.", told: ["towards 5.50 (Berliner Kurier)", "05:50"]}
+      - {t: 1945-05-02T19:00, at: [13.38165, 52.48395], indoors: true}
+    events:
+      - {t: 1945-05-02T03:50, kind: captured, text: "Gives himself up at Chuikov’s headquarters."}
+    later: "He died as a prisoner in the Soviet Union in 1955."
+  - id: hitler
+    name: Adolf Hitler
+    role: Dictator of Germany
+    side: german
+    track:
+      - {t: 1945-04-20T12:00, at: [13.38130, 52.51240], indoors: true}
+      - {t: 1945-04-30T15:30, at: [13.38130, 52.51240], indoors: true}
+    events:
+      - {t: 1945-04-30T15:30, kind: killed, text: "Shoots himself in the bunker. Eva Braun, whom he married the night before, dies of poison beside him."}
+      - {t: 1945-05-01T01:00, kind: leaves}
+  - id: krebs
+    name: Hans Krebs
+    role: Chief of staff of the German army
+    side: german
+    track:
+      - {t: 1945-05-01T02:00, at: [13.38146, 52.51216]}
+      - {t: 1945-05-01T03:50, at: [13.38175, 52.48385], indoors: true, note: "He tells Chuikov that Hitler is dead, and offers talks.", told: ["not quite four hours into 1 May", "03:40", "03:59"]}
+      - {t: 1945-05-01T13:05, at: [13.38175, 52.48385], note: "He goes back with the answer that only surrender will do.", told: ["shortly after 1 p.m.", "13:00", "13:15"]}
+      - {t: 1945-05-01T15:30, at: [13.38140, 52.51230], indoors: true, told: ["towards 3.30 p.m.", "15:25", "15:35"]}
+      - {t: 1945-05-01T23:30, at: [13.38140, 52.51230], indoors: true}
+    events:
+      - {t: 1945-05-02T00:30, kind: killed, text: "Shoots himself in the bunker. The hour is an estimate."}
+      - {t: 1945-05-02T04:00, kind: leaves}
+  - id: rosenthal
+    name: Hans Rosenthal
+    role: Jew in hiding, 20
+    side: persecuted
+    track:
+      - {t: 1945-04-20T12:00, at: [13.47160, 52.53110], indoors: true, note: "He has lived hidden in a garden hut for two years. First Ida Jauch took him in, and after her death Maria Schönebeck."}
+      - {t: 1945-04-25T09:30, at: [13.47160, 52.53110], note: "He hears tank tracks. “It was the sound of freedom.”"}
+      - {t: 1945-04-25T10:00, at: [13.46600, 52.53050], note: "Near the cattle yard he meets the crew of a Soviet tank. The hour is an estimate."}
+      - {t: 1945-04-25T11:00, at: [13.46600, 52.53050]}
+    events:
+      - {t: 1945-04-25T11:30, kind: leaves}
+    later: "He became one of the best known quiz masters of German television. He told the public of his years in hiding only in 1980."
+  - id: arletti
+    name: Marino Arletti
+    role: Italian forced labourer, 22
+    side: persecuted
+    track:
+      - {t: 1945-04-22T18:00, at: [13.32510, 52.61530], indoors: true, note: "In the camp of the Volta works in Hermsdorf."}
+      - {t: 1945-04-23T12:00, at: [13.32510, 52.61530], note: "He writes on the back of his identity card."}
+    events:
+      - {t: 1945-04-23T18:00, kind: leaves}
+  - id: kudrenko
+    name: Wasyl Kudrenko
+    role: Ukrainian forced labourer
+    side: persecuted
+    track:
+      - {t: 1945-04-22T18:00, at: [13.42250, 52.47650], indoors: true, note: "He was carried off from his village at 16 and digs graves in Berlin. About a hundred men live in the camp on the cemetery."}
+      - {t: 1945-04-24T15:00, at: [13.42250, 52.47650], note: "He comes out of his hiding place near the hut. “I began to cry.” The hour is an estimate."}
+    events:
+      - {t: 1945-04-24T20:00, kind: leaves}
+    later: "Like most men among the freed Soviet labourers he was questioned and then put into the Red Army."
+  - id: gelfand
+    name: Vladimir Gelfand
+    role: Lieutenant from Ukraine, who keeps a diary
+    side: soviet
+    track:
+      - {t: 1945-04-25T14:30, at: [13.47800, 52.48745], note: "He rides a bicycle beside the Spree, for the first time in his life. The place and the hour are estimates."}
+      - {t: 1945-04-25T16:00, at: [13.46950, 52.49130]}
+    events:
+      - {t: 1945-04-25T17:00, kind: leaves}
+  - id: andreas-friedrich
+    name: Ruth Andreas-Friedrich
+    role: Journalist who has hidden Jews, 43
+    side: civilians
+    track:
+      - {t: 1945-04-20T12:00, at: [13.34320, 52.45260], indoors: true}
+      - {t: 1945-05-01T11:00, at: [13.34320, 52.45260], note: "In Steglitz the shelling is over, and people are in the streets again."}
+      - {t: 1945-05-01T12:00, at: [13.34320, 52.45260]}
+    events:
+      - {t: 1945-05-01T12:30, kind: leaves}
+  - id: doernberg
+    name: Stefan Doernberg
+    mounted: true
+    role: Lieutenant of the Red Army and refugee from Berlin, 20
+    side: soviet
+    track:
+      - {t: 1945-05-02T07:00, at: [13.38160, 52.48400], indoors: true, note: "He is in Chuikov’s headquarters when Weidling signs."}
+      - {t: 1945-05-02T14:30, at: [13.38160, 52.48400]}
+      - {t: 1945-05-02T15:10, at: [13.32690, 52.46256], note: "He stands before the house where he grew up. His parents fled from the Nazis with him in 1935."}
+      - {t: 1945-05-02T18:00, at: [13.32700, 52.46250], indoors: true, note: "The tenants are afraid at first. Then they give him a cup of thin coffee."}
+
+moments:
+  - t: 1945-04-16T03:20
+    title: Light over the Oder
+    city_year: 1945
+    view: {center: [14.4400, 52.5450], height: 30000, tilt: 40, heading: 270}
+    body:
+      - "At three in the morning thousands of guns open fire on the Oder. Then more than 140 searchlights go on. They are meant to blind the Germans, but they light up smoke and dust, and the soldiers of the Red Army stumble forward into a glowing fog."
+      - "Between them and Berlin lie the Seelow Heights. Georgy Zhukov wanted to have them on the first day. It takes his men three."
+      - "Every German knows by now that the war is lost. Hitler has forbidden retreat."
+    facts:
+      - ["Soviet dead at the heights", "5,000 to 6,000 (the historian Isaev), 30,000 and more (the historians Hastings and Beevor)"]
+      - ["German dead there", "about 12,000"]
+  - t: 1945-04-18T20:00
+    title: The way is open
+    view: {center: [13.9300, 52.4900], height: 90000, tilt: 25, heading: 0}
+    body:
+      - "On the third evening the Red Army breaks through. North and south of the heights the German line has given way too. Ivan Konev’s tanks have crossed the Neisse and drive towards Berlin from the south."
+      - "Stalin has left open which marshal shall take the city. Both of them hurry, and their soldiers pay for it."
+  - t: 1945-04-20T12:00
+    title: The city waits
+    view: {center: [13.4000, 52.5050], height: 14000, tilt: 45, heading: 0}
+    body:
+      - "Some 2.7 million people are still in Berlin. Two in three are women and girls. Air raids have wrecked large parts of the city, and there is less and less water, light and gas. People live in the cellars."
+      - "It is Hitler’s birthday. For it the heavy guns of the Red Army fire their first shells into Berlin, and British and American bombers fly a last great raid."
+      - "About 370,000 forced labourers are here, carried off from half of Europe. Most of them may not go into the shelters. Several thousand Jews live hidden or under the thin protection of a German husband or wife."
+  - t: 1945-04-21T11:30
+    title: Shells at noon
+    view: {center: [13.4247, 52.4869], height: 700, tilt: 52, heading: 0}
+    body:
+      - "Towards noon shells fall on the middle of the city and take everybody by surprise. The Soviet guns are now close enough. At Hermannplatz they hit people in the street."
+      - "On the same day the first soldiers of the Red Army cross the city line, at Marzahn in the east."
+    doubt: "No number was found for the dead of Hermannplatz."
+  - t: 1945-04-23T01:00
+    title: Sixteen prisoners
+    view: {center: [13.3645, 52.5255], height: 700, tilt: 52, heading: 0}
+    body:
+      - "In the prison in Lehrter Straße the Gestapo holds men who were in the plot against Hitler. In the night SS men fetch sixteen of them and say that they are to be moved. They shoot them on a ruined exhibition ground nearby."
+      - "Klaus Bonhoeffer dies here, and Albrecht Haushofer. Three weeks later his brother finds him, with the sonnets that he wrote in his cell in his coat. Herbert Kosney, a young Communist, is badly wounded and lives. He is the one who tells."
+      - "In these days SS men and fanatics hold courts in the street and kill people who no longer want to fight."
+    facts: [["Murdered on this ground that night", "15"]]
+  - t: 1945-04-23T12:00
+    title: “We are cooking gnocchi”
+    view: {center: [13.3250, 52.6140], height: 1400, tilt: 45, heading: 0}
+    body:
+      - "“Berlin, 23.04.1945. A day that I will never forget,” Marino Arletti writes on the back of his identity card. The Russians have come and freed him. A sergeant has let him shave his beard. “But enough of this. I must go and make the sauce. We are cooking gnocchi.”"
+      - "In Tegel the French prisoner Jean René sees the first Soviet infantry walk by at eight in the morning. All the foreigners stand on the pavements in joy. “The Germans hide in the houses.”"
+      - "In Neukölln the Ukrainian Wasyl Kudrenko writes the next day, “This is the happiest day of my young life.”"
+  - t: 1945-04-24T12:00
+    title: The hospital
+    view: {center: [13.3702, 52.5555], height: 700, tilt: 52, heading: 0}
+    body:
+      - "In the Jewish Hospital in Iranische Straße soldiers of the Red Army find some 1,500 people alive. They are patients, nurses, children and prisoners, most of them Jews. The Gestapo has had its own camp here, from which it sent people to their death."
+      - "Five days ago an order came to shoot the prisoners in the camps. Curt Naumann, a Jew who had been a bank clerk, persuaded an SS officer by telephone that the order was to let them go. It saved about 180 people."
+    facts: [["Jews in Berlin before the Nazis", "more than 160,000"], ["Murdered", "about 55,000"], ["Alive in Berlin in 1945", "6,000 to 9,000, by different counts"]]
+  - t: 1945-04-25T10:00
+    title: “Massel tov”
+    view: {center: [13.4668, 52.5306], height: 800, tilt: 52, heading: 270}
+    body:
+      - "Hans Rosenthal is 20. For two years he has lived hidden in a hut among the gardens of Lichtenberg. The women who shared their food with him risked their own lives."
+      - "Now he pins the yellow star to his jacket and walks towards the tanks. One of the soldiers is a Jew and speaks German with him. In a few minutes the crew must go on, into the centre. “Massel tov,” says Rosenthal, good luck."
+      - "By a misunderstanding other soldiers nearly shoot him, against the wall of a pumping station. A Jewish officer has him say the prayer Shema Yisrael, and lets him go."
+  - t: 1945-04-25T14:30
+    title: What the women tell
+    view: {center: [13.4750, 52.4895], height: 1100, tilt: 48, heading: 0}
+    body:
+      - "West of Berlin the armies of Zhukov and Konev meet. The city is surrounded."
+      - "In the east, where the fighting is over, Lieutenant Vladimir Gelfand meets a group of women by the Spree with suitcases and bundles. “With horror on their faces” they tell him what Soviet soldiers did to them in the first night. They dread the next. One of the younger ones begs him to stay, so that only he will touch her."
+      - "Gelfand is a Jew from Ukraine. On his way here he has passed through villages in which the Germans had killed everybody."
+    doubt: "Gelfand’s diary is one of very few by a Soviet soldier that speak of it. He was writing in secret, because diaries were forbidden."
+  - t: 1945-04-27T21:00
+    title: In the cellars
+    view: {center: [13.4290, 52.4797], height: 500, tilt: 55, heading: 0}
+    body:
+      - "Night after night Soviet soldiers go into the cellars and rape women and girls. A woman in Berlin keeps a diary of it. She speaks some Russian, and fetches an officer. He scolds the soldiers. “It happens anyway,” he says. When he has gone, they wait for her in the passage. Her neighbours have shut the door."
+      - "Many are raped more than once. Some hide in lofts, some look for one officer who will keep the others away, and some take their own lives. Women who had been forced labourers are raped as well, Soviet women among them."
+      - "Stalin has ordered that civilians be treated better. Some officers punish the men, and many look away. Other soldiers share their bread with children."
+    facts:
+      - ["Women raped in Berlin", "about 100,000, reckoned from the records of a few hospitals"]
+      - ["As doctors guessed at the time", "20,000 to 100,000"]
+      - ["Suicides reported in Berlin in April 1945", "3,881"]
+    doubt: "Nobody counted, and the figure of 100,000 is argued over. For decades hardly anybody in either German state wished to hear of it. When the diary came out in German in 1959, readers accused its author of shaming German women. It was printed again only after her death."
+  - t: 1945-04-28T20:00
+    title: The Moltke Bridge
+    view: {center: [13.3695, 52.5212], height: 900, tilt: 55, heading: 150}
+    body:
+      - "From the north men of the Third Shock Army come to the Spree. The bridge before them has been blown up, but it still hangs together. In the night the first ones cross it under fire."
+      - "Behind it lies the Ministry of the Interior, and behind that, 400 metres away, the Reichstag. All that is left to the Germans is a strip of the centre some kilometres long."
+  - t: 1945-04-29T01:00
+    title: A wedding under the ground
+    view: {center: [13.3815, 52.5123], height: 700, tilt: 52, heading: 0}
+    body:
+      - "Below the garden of the chancellery Hitler marries Eva Braun after midnight. Then he dictates his will. He blames the Jews for the war that he began, and calls on those who live to go on hating them."
+      - "Above, boys of the Hitler Youth fight tanks at the crossings with one-shot launchers."
+  - t: 1945-04-30T10:00
+    title: Two sides of a yard
+    view: {center: [13.4490, 52.5092], height: 600, tilt: 52, heading: 0}
+    body:
+      - "Near Warschauer Straße some 300 prisoners sit in a shelter. Zenobius Gorzkiewicz from Poland is 16. Through a crack he sees Soviet soldiers."
+      - "The prisoners come out with raised hands. An officer has the Poles and the other prisoners stand on the right side of the yard, and the Germans on the left. “They shot the Germans before our eyes,” he remembers."
+    doubt: "Gorzkiewicz wrote this in 1998. How many German soldiers were shot he does not say."
+  - t: 1945-04-30T14:25
+    title: Across the square
+    view: {center: [13.3745, 52.5189], height: 650, tilt: 58, heading: 110}
+    body:
+      - "Since the early morning men have run out of the ministry towards the Reichstag, and have been shot down. Now, after a new barrage, some reach the steps. Rakhimzhan Koshkarbaev, a Kazakh, and Grigory Bulatov, who is 19, tie a red flag to a column at the entrance."
+      - "Word goes to Moscow that the Reichstag is taken. It is not. Most of the men lie on the square until it gets dark."
+    doubt: "Several groups had flags with them, and their claims to have been first have been argued over ever since."
+  - t: 1945-04-30T15:30
+    title: The end in the bunker
+    view: {center: [13.3815, 52.5123], height: 600, tilt: 52, heading: 0}
+    body:
+      - "Hitler shoots himself in his study. Eva Braun takes poison. Their bodies are burnt in the garden, as he ordered."
+      - "Hardly anybody in the city learns of it. The fighting goes on."
+  - t: 1945-04-30T22:40
+    title: Flags on the roof
+    view: {center: [13.3750, 52.5187], height: 500, tilt: 58, heading: 95}
+    body:
+      - "In the dark the soldiers fight their way through the halls. Towards half past ten Mikhail Minin and three comrades put a flag on the roof. A few hours later Mikhail Yegorov and Meliton Kantaria follow with the banner that will be famous."
+      - "In the cellars below them more than a thousand Germans still hold out."
+    doubt: "The well known photograph was taken on 2 May, when Yevgeny Khaldei had soldiers act the scene for him."
+  - t: 1945-05-01T03:50
+    title: A flat in Tempelhof
+    view: {center: [13.3817, 52.4841], height: 450, tilt: 55, heading: 0}
+    body:
+      - "General Krebs comes through the lines with a white flag. In a ground-floor flat he tells General Chuikov that Hitler is dead, and proposes talks between the two states that have lost most in the war."
+      - "They talk for nine hours. Stalin wants surrender without conditions. Goebbels refuses, and at half past six in the evening all the Soviet guns fire again."
+      - "The house belonged to people too. The Jewish family Grunwald lived here until the Nazis deported them."
+  - t: 1945-05-01T09:00
+    title: Into the tunnel
+    view: {center: [13.3820, 52.5075], height: 2200, tilt: 48, heading: 0}
+    body:
+      - "Thousands have fled to Anhalter Bahnhof, into its bunker and on to the platforms below. At nine in the morning SS men drive the people out through the tunnel of the S-Bahn. In the dark many fall over the sleepers and break their legs, and are left behind."
+      - "“Then an SS man called, ‘Foreigners, step out to the right,’” a woman writes some weeks later. The people around her pull some of the foreigners in among them. Then they hear shots."
+      - "At Stettiner Bahnhof they are chased up into the shellfire. “It would not become night, so blood-red was the burning sky over Berlin.”"
+    doubt: "The woman’s name is not known. Her report was in the Berliner Zeitung of 11 June 1945. Another account has 10,000 people leave the bunker from five in the morning on."
+  - t: 1945-05-01T11:30
+    title: “Yesterday brown, today red”
+    view: {center: [13.3432, 52.4528], height: 600, tilt: 50, heading: 0}
+    body:
+      - "In Steglitz the shelling has stopped. Ruth Andreas-Friedrich, who hid Jews with her friends through all these years, goes out into the street."
+      - "People with white armbands come towards her, and women with red headscarves. In the middle of each scarf she sees a round patch that has not faded. A swastika was sewn on there. “Yesterday brown. Today red.”"
+  - t: 1945-05-01T23:00
+    title: The last night
+    view: {center: [13.3850, 52.5165], height: 1500, tilt: 52, heading: 0}
+    body:
+      - "In the bunker Magda and Joseph Goebbels have had their six children killed with poison, and then took their own lives. Others try to break out to the north in small groups. Many of them die at Weidendammer Brücke."
+      - "At 10.26 p.m. the radio says that Hitler has fallen “fighting to the last breath”. It is a lie."
+  - t: 1945-05-02T05:50
+    title: “Left in the lurch”
+    view: {center: [13.3817, 52.4841], height: 450, tilt: 55, heading: 0}
+    body:
+      - "The commander of Berlin, General Weidling, has come over to Chuikov. After two hours he agrees to write to his soldiers. By killing himself, it says, Hitler has “left in the lurch all who had sworn loyalty to him”. Every hour of fighting prolongs the suffering of the people and the wounded."
+      - "Cars with loudspeakers carry the text through the streets. SS men do not listen. In Wilhelmstraße they hang seven boys of the Hitler Youth that same morning, a Berlin newspaper reports."
+    doubt: "When Weidling signed is told differently, from the early to the late morning."
+  - t: 1945-05-02T07:55
+    title: Water
+    view: {center: [13.3840, 52.5010], height: 1100, tilt: 52, heading: 0}
+    body:
+      - "An explosion tears open the tunnel of the S-Bahn under the Landwehrkanal. The water of the canal runs into it, and from Friedrichstraße on into the tunnels of the U-Bahn."
+      - "On the platforms and in standing trains there had been wounded and people who sought shelter. It was long said that thousands drowned. When the water had been pumped out, about a hundred dead were found, and many of them had died of their wounds before."
+    facts:
+      - ["Bodies found by the railway", "about 90"]
+      - ["Other estimates", "80 to 200"]
+      - ["Claimed at the time", "up to 15,000"]
+    doubt: "Neither the day nor the culprit is certain. An engineer of the railway gives this hour. Letters speak of 1 May, and others of the last days of April. It was most likely German soldiers or SS men, because the work took skill and time."
+  - t: 1945-05-02T15:10
+    title: An unusual quiet
+    view: {center: [13.3700, 52.4900], height: 9000, tilt: 45, heading: 0}
+    body:
+      - "By the afternoon the guns fall silent. Lieutenant Stefan Doernberg speaks of “an unusual quiet”. He is 20 and was born in Berlin. His Jewish parents fled with him, and now he has come back with the Red Army. This morning he typed the order to surrender. He goes to see the house in Steglitz where he was a child."
+      - "In Lichtenberg Marta Mierendorff watches prisoners go by in long columns. She has no water, no gas and no light. “End of the war!” she writes."
+      - "Evamaria is eleven. A shell has just killed her mother, in a garden in Pankow."
+  - t: 1945-05-02T18:00
+    title: The dead and the living
+    view: {center: [13.3850, 52.5150], height: 16000, tilt: 42, heading: 0}
+    body:
+      - "No one has ever been able to count the dead of the city. They lie in parks, in yards and under rubble. The first Soviet commandant, Nikolai Berzarin, now has to get food, water and light to the living."
+      - "Chuikov’s army had come all the way from Stalingrad."
+      - "A week later, on the night of 8 May, Germany surrenders in Karlshorst. With that the war in Europe ends."
+    facts:
+      - ["Soviet and Polish dead and missing in the whole operation", "about 81,000 (Krivosheev, from Soviet files)"]
+      - ["Other estimates", "more than 100,000"]
+      - ["German soldiers killed", "92,000 to 100,000, with those of Seelow and Halbe"]
+      - ["Civilians killed", "tens of thousands in the city, about 125,000 by one estimate for the whole operation"]
+      - ["German prisoners in Berlin", "70,000 to 134,000"]
+
+notes:
+  - "The outlines of the armies are drawn far simpler than they were. Their places between the named points, and the ways through the city, are estimates."
+  - "Clocks are a trap in this story. The Red Army kept Moscow time and Berlin its summer time, so the same event can have two hours in the books. The hours here are those of Berlin."
+sources:
+  - {title: "Schlacht um Berlin, German Wikipedia", url: "https://de.wikipedia.org/wiki/Schlacht_um_Berlin"}
+  - {title: "Battle in Berlin, Wikipedia", url: "https://en.wikipedia.org/wiki/Battle_in_Berlin"}
+  - {title: "Schlacht um die Seelower Höhen, German Wikipedia", url: "https://de.wikipedia.org/wiki/Schlacht_um_die_Seelower_Höhen"}
+  - {title: "Zu Ende, aber nicht vorbei: NS-Zwangslager in Berlin 1945, 23 April (Dokumentationszentrum NS-Zwangsarbeit)", url: "https://www.zwangslager-berlin-1945.de/april/23/"}
+  - {title: "The same, 24 April, on Wasyl Kudrenko and Rosemarie Heinze", url: "https://www.zwangslager-berlin-1945.de/april/24/"}
+  - {title: "The same, 25 April, on Hans Rosenthal", url: "https://www.zwangslager-berlin-1945.de/april/25/"}
+  - {title: "The same, 30 April, on Zenobius Gorzkiewicz", url: "https://www.zwangslager-berlin-1945.de/april/30/"}
+  - {title: "The same, 1 May, on the S-Bahn tunnel", url: "https://www.zwangslager-berlin-1945.de/mai/1/"}
+  - {title: "Zellengefängnis Lehrter Straße, German Wikipedia", url: "https://de.wikipedia.org/wiki/Zellengefängnis_Lehrter_Straße"}
+  - {title: "Albrecht Haushofer, German Wikipedia", url: "https://de.wikipedia.org/wiki/Albrecht_Haushofer"}
+  - {title: "Hans Rosenthal: Gerettet von der Dreieinigkeit, Corrigenda", url: "https://www.corrigenda.online/kultur/100-geburtstag-hans-rosenthal-gerettet-von-der-dreieinigkeit"}
+  - {title: "Jüdisches Krankenhaus Berlin, German Wikipedia", url: "https://de.wikipedia.org/wiki/Jüdisches_Krankenhaus_Berlin"}
+  - {title: "The rape of Berlin, on the diaries of Vladimir Gelfand and of an anonymous woman, BBC", url: "https://www.bbc.com/news/magazine-32529679"}
+  - {title: "Rape during the occupation of Germany, Wikipedia", url: "https://en.wikipedia.org/wiki/Rape_during_the_occupation_of_Germany"}
+  - {title: "Berlins Kapitulation, 1 and 2 May 1945, Berliner Kurier", url: "https://www.berliner-kurier.de/berlin/berlins-kapitulation-li.81165"}
+  - {title: "Chronicle of the house Schulenburgring 2", url: "https://sites.google.com/site/schulenburgring2/chronik"}
+  - {title: "Wer zerstörte 1945 den Nord-Süd-Tunnel?, Der Tagesspiegel", url: "https://www.tagesspiegel.de/berlin/wer-zerstorte-1945-den-nord-sud-tunnel-4411054.html"}
+  - {title: "Wasser stürzte in den Tunnel, taz", url: "https://taz.de/Wasser-stuerzte-in-den-Tunnel/!1513003/"}
