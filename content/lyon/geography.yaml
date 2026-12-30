@@ -1,0 +1,474 @@
+# Where Lyon was built up and when, what fires, the siege of 1793, floods and bombs destroyed, its walls and forts, the Rhône
+# and the Saône before their quays, squares, gardens, bridges, aqueducts and the villages around it. Places are latitude and
+# longitude, drawn by hand from today's streets, from what stands in OpenStreetMap and from the descriptions in the French
+# Wikipedia, and approximate. `osm` takes an area or a line from OpenStreetMap.
+
+# The land inside the walls of the 16th century on both banks of the Saône.
+old_town: &inside [[45.76996, 4.81537], [45.77239, 4.81679], [45.77464, 4.81962], [45.77450, 4.82555], [45.77468, 4.83200], [45.77450, 4.83677], [45.77311, 4.83806], [45.76789, 4.83832], [45.76340, 4.83819], [45.75980, 4.83767], [45.75746, 4.83677], [45.75395, 4.83432], [45.75188, 4.83303], [45.75260, 4.83007], [45.75224, 4.82659], [45.75296, 4.82375], [45.75449, 4.82298], [45.75458, 4.82104], [45.75503, 4.81834], [45.75638, 4.81898], [45.75854, 4.82091], [45.76070, 4.82298], [45.76304, 4.82478], [45.76591, 4.82478], [45.76650, 4.82040], [45.76699, 4.81679], [45.76771, 4.81369]]
+
+# Houses that were built again on their old plots are not known one by one.
+rebuilt: []
+
+# Parts of today's city whose houses without a year of their own take one from these spans (modern.py). The first area that
+# holds a house counts.
+zones:
+  - {name: Vieux Lyon, since: [1450, 1650], area: &vieux [[45.76636, 4.82478], [45.76726, 4.82775], [45.76573, 4.82923], [45.76304, 4.82936], [45.76097, 4.82858], [45.75818, 4.82659], [45.75593, 4.82478], [45.75296, 4.82311], [45.75296, 4.82246], [45.75665, 4.82375], [45.75854, 4.82504], [45.76097, 4.82581], [45.76376, 4.82646], [45.76564, 4.82581]]}
+  - {name: Presqu'île, since: [1600, 1860], area: &presquile [[45.76807, 4.82659], [45.76780, 4.83071], [45.76789, 4.83832], [45.76340, 4.83819], [45.75980, 4.83767], [45.75746, 4.83677], [45.75395, 4.83432], [45.75117, 4.83264], [45.75116, 4.82401], [45.75350, 4.82478], [45.75575, 4.82594], [45.75854, 4.82878], [45.76070, 4.83058], [45.76304, 4.83148], [45.76519, 4.83123], [45.76681, 4.82968]]}
+  - {name: Slopes of the Croix-Rousse, since: [1780, 1850], area: &pentes [[45.76996, 4.81537], [45.77239, 4.81679], [45.77464, 4.81962], [45.77450, 4.82555], [45.77468, 4.83200], [45.77450, 4.83677], [45.77311, 4.83806], [45.76789, 4.83832], [45.76780, 4.83071], [45.76816, 4.82659], [45.76798, 4.82298], [45.76753, 4.81911], [45.76834, 4.81524]]}
+  - {name: Plateau of the Croix-Rousse, since: [1815, 1900], area: &plateau [[45.77491, 4.81679], [45.77464, 4.83754], [45.77734, 4.83922], [45.78048, 4.83974], [45.78273, 4.83587], [45.78318, 4.82813], [45.78138, 4.82039], [45.77958, 4.81524]]}
+  - {name: Brotteaux, since: [1840, 1914], area: &brotteaux [[45.77599, 4.84090], [45.76429, 4.84128], [45.75935, 4.84102], [45.75935, 4.85971], [45.77149, 4.85985], [45.77284, 4.85134]]}
+  - {name: La Guillotière, since: [1830, 1914], area: &guillotiere [[45.75935, 4.84089], [45.75575, 4.83922], [45.75081, 4.83522], [45.74721, 4.83277], [45.74586, 4.84231], [45.74901, 4.85004], [45.74990, 4.85906], [45.75935, 4.85971]]}
+  - {name: Vaise, since: [1820, 1930], area: &vaise [[45.77463, 4.80815], [45.78138, 4.81008], [45.78543, 4.81266], [45.78498, 4.80621], [45.77733, 4.79783], [45.77148, 4.79719], [45.76924, 4.80493], [45.77149, 4.81073]]}
+
+# Places before today's streets had their houses, with the share of their lots that were built on in each year. Between
+# two years the share runs straight. Where two of them hold a place in the same years, it belongs to the first.
+early:
+  - name: Traders of Vaise
+    lot: 640
+    levels: [[550 BCE, 0.16], [500 BCE, 0.22], [450 BCE, 0.14], [400 BCE, 0]]
+    area: [[45.77733, 4.79976], [45.77733, 4.80750], [45.77239, 4.80879], [45.77014, 4.80557], [45.77104, 4.79977]]
+  - name: The Gauls at Vaise
+    lot: 760
+    levels: [[180 BCE, 0], [150 BCE, 0.1], [100 BCE, 0.1], [60 BCE, 0.04], [40 BCE, 0]]
+    area: [[45.77643, 4.80041], [45.77643, 4.80621], [45.77239, 4.80750], [45.77149, 4.80170]]
+  - name: The Gauls on Fourvière
+    lot: 900
+    levels: [[180 BCE, 0], [140 BCE, 0.07], [80 BCE, 0.09], [50 BCE, 0.05], [43 BCE, 0]]
+    area: [[45.76357, 4.81331], [45.76429, 4.82169], [45.76070, 4.82298], [45.75710, 4.82104], [45.75665, 4.81653], [45.75935, 4.81266]]
+  - name: Condate
+    lot: 380
+    levels: [[130 BCE, 0], [100 BCE, 0.1], [20 BCE, 0.2], [30, 0.4], [120, 0.55], [200, 0.45], [260, 0.2], [340, 0.04], [400, 0]]
+    area: [[45.76816, 4.82401], [45.76933, 4.82478], [45.76960, 4.82813], [45.76933, 4.83393], [45.76861, 4.83716], [45.76771, 4.83741], [45.76753, 4.83329], [45.76798, 4.82878]]
+  - name: The first colony
+    lot: 420
+    levels: [[43 BCE, 0], [41 BCE, 0.35], [15 BCE, 0.6], [30, 0.8], [150, 0.82], [195, 0.75], [220, 0.5], [270, 0.22], [330, 0.05], [390, 0]]
+    area: &firstcolony [[45.75926, 4.81189], [45.76303, 4.81228], [45.76429, 4.81679], [45.76376, 4.82040], [45.76097, 4.82169], [45.75917, 4.81898], [45.75782, 4.81589]]
+  - name: The colony
+    lot: 460
+    levels: [[30 BCE, 0], [10 BCE, 0.25], [40, 0.6], [130, 0.72], [195, 0.65], [220, 0.4], [270, 0.16], [330, 0.05], [390, 0]]
+    area: &colony [[45.76070, 4.81086], [45.76375, 4.81189], [45.76510, 4.81653], [45.76492, 4.82143], [45.76376, 4.82427], [45.76142, 4.82439], [45.75935, 4.82311], [45.75728, 4.82259], [45.75548, 4.82104], [45.75530, 4.81782], [45.75629, 4.81486], [45.75818, 4.81241]]
+  - name: The road to Aquitania
+    lot: 560
+    levels: [[20 BCE, 0], [30, 0.2], [130, 0.35], [200, 0.25], [260, 0.05], [320, 0]]
+    area: [[45.75818, 4.81215], [45.75665, 4.81395], [45.75503, 4.80944], [45.75566, 4.80687]]
+  - name: The bank of Saint-Jean and Saint-Georges
+    lot: 380
+    levels: [[1, 0], [40, 0.2], [150, 0.4], [250, 0.45], [300, 0.55], [400, 0.6], [500, 0.5], [600, 0.38], [750, 0.28], [800, 0.36], [930, 0.42], [1000, 0]]
+    area: [[45.76663, 4.82620], [45.76663, 4.82813], [45.76519, 4.82897], [45.76304, 4.82910], [45.76097, 4.82826], [45.75827, 4.82646], [45.75620, 4.82478], [45.75665, 4.82414], [45.75854, 4.82504], [45.76097, 4.82594], [45.76376, 4.82652], [45.76537, 4.82620]]
+  - name: The Canabae
+    lot: 620
+    levels: [[1, 0], [30, 0.12], [80, 0.3], [150, 0.5], [210, 0.45], [260, 0.2], [330, 0.04], [420, 0]]
+    area: [[45.75692, 4.82659], [45.75854, 4.83007], [45.75908, 4.83393], [45.75710, 4.83587], [45.75422, 4.83368], [45.75260, 4.83136], [45.75296, 4.82684], [45.75422, 4.82530]]
+  - name: The plain by Saint-Nizier
+    lot: 520
+    levels: [[60, 0], [150, 0.12], [230, 0.1], [300, 0.03], [450, 0.05], [600, 0.08], [800, 0.1], [930, 0.16], [1000, 0]]
+    area: [[45.76663, 4.83123], [45.76663, 4.83458], [45.76340, 4.83535], [45.76178, 4.83458], [45.76178, 4.83200], [45.76430, 4.83200]]
+  - name: The suburb at the ford of the Rhône
+    lot: 700
+    levels: [[20, 0], [100, 0.1], [200, 0.1], [260, 0.02], [320, 0]]
+    area: [[45.75665, 4.84180], [45.75503, 4.84811], [45.75386, 4.84747], [45.75548, 4.84102]]
+  - name: The houses of Saint-Just
+    lot: 520
+    levels: [[380, 0], [450, 0.14], [600, 0.14], [800, 0.12], [930, 0.18], [1000, 0]]
+    area: [[45.75620, 4.81228], [45.75665, 4.81847], [45.75503, 4.81937], [45.75422, 4.81589], [45.75458, 4.81215]]
+  - name: Vaise under the Romans
+    lot: 1100
+    levels: [[20 BCE, 0], [30, 0.12], [200, 0.12], [280, 0.03], [350, 0]]
+    area: [[45.77823, 4.79976], [45.77778, 4.80815], [45.77239, 4.80944], [45.76969, 4.80557], [45.77104, 4.79912]]
+
+# The city from the 10th century on, along today's streets: the share of the lots that had a house in each year. The first
+# district that holds a place counts.
+districts:
+  - {name: Saint-Jean and Saint-Paul, old: true, levels: [[920, 0], [950, 0.35], [1100, 0.6], [1250, 0.8], [1348, 0.85], [1400, 0.7], [1450, 0.82], [1550, 0.97], [1900, 0.97]],
+     area: [[45.76636, 4.82478], [45.76726, 4.82775], [45.76573, 4.82923], [45.76304, 4.82936], [45.76097, 4.82858], [45.75818, 4.82659], [45.75854, 4.82504], [45.76097, 4.82581], [45.76376, 4.82646], [45.76564, 4.82581]]}
+  - {name: Saint-Georges, old: true, levels: [[950, 0], [1000, 0.2], [1200, 0.45], [1350, 0.5], [1450, 0.55], [1550, 0.9], [1900, 0.95]], area: *vieux}
+  - {name: Saint-Nizier and the Mercière, old: true, levels: [[930, 0], [960, 0.12], [1080, 0.3], [1200, 0.65], [1348, 0.8], [1400, 0.65], [1450, 0.8], [1550, 0.97], [1900, 0.97]],
+     area: [[45.76681, 4.82968], [45.76519, 4.83123], [45.76304, 4.83148], [45.76070, 4.83058], [45.75980, 4.82994], [45.75962, 4.83252], [45.76070, 4.83445], [45.76681, 4.83458]]}
+  - {name: Cordeliers and the Rhône, old: true, levels: [[1050, 0], [1200, 0.2], [1300, 0.45], [1450, 0.45], [1550, 0.85], [1700, 0.95]],
+     area: [[45.76070, 4.83445], [45.76681, 4.83458], [45.76771, 4.83832], [45.76340, 4.83819], [45.75980, 4.83767], [45.75854, 4.83716], [45.75908, 4.83393]]}
+  - {name: Around the Terreaux, old: true, levels: [[1100, 0], [1200, 0.15], [1400, 0.3], [1550, 0.6], [1650, 0.9]], area: [[45.76816, 4.82878], [45.76888, 4.83819], [45.76753, 4.83832], [45.76663, 4.83445], [45.76672, 4.82968]]}
+  - {name: Saint-Vincent, old: true, levels: [[1000, 0], [1200, 0.25], [1400, 0.45], [1550, 0.7], [1700, 0.85], [1900, 0.95]], area: [[45.76753, 4.81885], [45.76789, 4.82298], [45.76807, 4.82659], [45.76807, 4.82942], [45.76906, 4.82865], [45.76906, 4.82426], [45.76825, 4.81911]]}
+  - {name: Around Bellecour, old: true, levels: [[1150, 0], [1300, 0.1], [1450, 0.12], [1560, 0.3], [1660, 0.6], [1715, 0.85], [1780, 0.95]], area: [[45.75980, 4.82994], [45.75962, 4.83252], [45.76070, 4.83445], [45.75854, 4.83716], [45.75746, 4.83677], [45.75620, 4.83587], [45.75746, 4.82659], [45.75863, 4.82878]]}
+  - {name: Ainay, old: true, levels: [[1200, 0], [1300, 0.03], [1550, 0.08], [1650, 0.25], [1740, 0.6], [1780, 0.88], [1850, 0.95]], area: [[45.75746, 4.82659], [45.75620, 4.83587], [45.75395, 4.83432], [45.75179, 4.83264], [45.75260, 4.83007], [45.75242, 4.82659], [45.75287, 4.82427], [45.75368, 4.82478], [45.75584, 4.82594]]}
+  - {name: Perrache, levels: [[1779, 0], [1800, 0.02], [1826, 0.1], [1840, 0.4], [1856, 0.7], [1880, 0.92]], area: [[45.75179, 4.83264], [45.75260, 4.83007], [45.75242, 4.82659], [45.75287, 4.82427], [45.75081, 4.82246], [45.74991, 4.82427], [45.74964, 4.83200]]}
+  - {name: Behind the vaults, levels: [[1826, 0], [1840, 0.12], [1860, 0.35], [1890, 0.6], [1914, 0.75], [1935, 0.8]], area: [[45.74856, 4.82143], [45.74631, 4.82878], [45.74001, 4.82362], [45.74001, 4.81744], [45.74316, 4.81486]]}
+  - {name: The confluence, levels: [[1860, 0], [1914, 0.12], [1935, 0.15]], area: [[45.74001, 4.82362], [45.74001, 4.81744], [45.74316, 4.81486], [45.73552, 4.81409], [45.73237, 4.81654], [45.73462, 4.81976]]}
+  - {name: Saint-Clair, old: true, levels: [[1748, 0], [1760, 0.4], [1780, 0.85], [1800, 0.95]], area: [[45.76879, 4.83625], [45.76879, 4.83845], [45.77329, 4.83870], [45.77554, 4.83922], [45.77509, 4.83806], [45.77149, 4.83690]]}
+  - {name: The lower slopes, old: true, levels: [[1150, 0], [1300, 0.12], [1500, 0.2], [1600, 0.35], [1780, 0.42], [1800, 0.45], [1830, 0.92]], area: [[45.76807, 4.82659], [45.76780, 4.83071], [45.76879, 4.83832], [45.76996, 4.83625], [45.77005, 4.82813], [45.76933, 4.82401]]}
+  - {name: The slopes of the Croix-Rousse, levels: [[1500, 0], [1600, 0.03], [1789, 0.05], [1808, 0.15], [1820, 0.6], [1834, 0.88], [1870, 0.95]], area: *pentes}
+  - {name: The plateau of the Croix-Rousse, levels: [[1550, 0], [1650, 0.03], [1780, 0.07], [1810, 0.2], [1825, 0.5], [1850, 0.72], [1900, 0.9]], area: *plateau}
+  - {name: Serin and Cuire, levels: [[1600, 0], [1780, 0.03], [1840, 0.1], [1900, 0.35], [1935, 0.6]], area: [[45.77958, 4.81524], [45.78138, 4.82039], [45.78318, 4.82813], [45.78273, 4.83587], [45.78048, 4.83974], [45.78408, 4.84490], [45.79127, 4.84103], [45.79397, 4.82942], [45.78768, 4.81781], [45.78048, 4.81201], [45.77509, 4.81330], [45.77491, 4.81679]]}
+  - {name: Saint-Just and Saint-Irénée, levels: [[930, 0], [960, 0.12], [1180, 0.3], [1350, 0.4], [1550, 0.42], [1562, 0.35], [1700, 0.45], [1850, 0.6], [1914, 0.75]], area: [[45.75665, 4.81215], [45.75818, 4.81395], [45.75665, 4.81847], [45.75539, 4.82066], [45.75422, 4.81847], [45.75413, 4.81215], [45.75530, 4.81009]]}
+  - {name: The hill of Fourvière, levels: [[1180, 0], [1300, 0.02], [1650, 0.05], [1850, 0.08], [1914, 0.12]], area: [[45.76375, 4.81189], [45.76510, 4.81653], [45.76609, 4.82143], [45.76591, 4.82478], [45.76376, 4.82581], [45.75854, 4.82504], [45.75665, 4.82375], [45.75296, 4.82246], [45.75458, 4.82092], [45.75665, 4.81847], [45.75818, 4.81395], [45.76070, 4.81086]]}
+  - {name: Vaise, levels: [[950, 0], [1100, 0.03], [1500, 0.1], [1700, 0.16], [1800, 0.24], [1835, 0.45], [1856, 0.6], [1900, 0.82]], area: *vaise}
+  - {name: The street of La Guillotière, old: true, levels: [[1100, 0], [1190, 0.08], [1350, 0.25], [1550, 0.35], [1700, 0.5], [1800, 0.7], [1840, 0.9]], area: [[45.75746, 4.84102], [45.75692, 4.84309], [45.75422, 4.84940], [45.75296, 4.85649], [45.75188, 4.85623], [45.75296, 4.84876], [45.75512, 4.84257], [45.75593, 4.84025]]}
+  - {name: Around Place Morand, levels: [[1771, 0], [1780, 0.12], [1792, 0.3], [1794, 0.15], [1820, 0.4], [1845, 0.75], [1880, 0.95]], area: [[45.77014, 4.84102], [45.76996, 4.84812], [45.76564, 4.84799], [45.76573, 4.84141]]}
+  - {name: Les Brotteaux, levels: [[1800, 0], [1826, 0.08], [1845, 0.25], [1865, 0.55], [1890, 0.8], [1912, 0.95]], area: *brotteaux}
+  - {name: La Guillotière, levels: [[1700, 0], [1790, 0.04], [1826, 0.15], [1850, 0.45], [1880, 0.75], [1912, 0.93]], area: *guillotiere}
+  - {name: La Villette and Montchat, levels: [[1830, 0], [1858, 0.08], [1880, 0.22], [1914, 0.5], [1935, 0.72]], area: [[45.77149, 4.85985], [45.74990, 4.85971], [45.74990, 4.88226], [45.76878, 4.88357]]}
+  - {name: Les Charpennes and Villeurbanne, levels: [[1800, 0], [1850, 0.05], [1880, 0.2], [1914, 0.5], [1935, 0.78]], area: [[45.76879, 4.85985], [45.76878, 4.88357], [45.76428, 4.89130], [45.76787, 4.89646], [45.77777, 4.88616], [45.77913, 4.85985]]}
+  - {name: Monplaisir and Grange-Blanche, levels: [[1827, 0], [1850, 0.08], [1890, 0.25], [1914, 0.45], [1935, 0.72]], area: [[45.74900, 4.85520], [45.74990, 4.88226], [45.74270, 4.88741], [45.73461, 4.87710], [45.73821, 4.85777], [45.74361, 4.85133]]}
+  - {name: Gerland, levels: [[1845, 0], [1880, 0.12], [1914, 0.35], [1935, 0.6]], area: [[45.74676, 4.83277], [45.74541, 4.84231], [45.74271, 4.85004], [45.72832, 4.85068], [45.72562, 4.83973], [45.72652, 4.82556], [45.73372, 4.82234], [45.74091, 4.82685]]}
+  - {name: The United States quarter, levels: [[1920, 0], [1934, 0.4]], area: [[45.73821, 4.85777], [45.73461, 4.87710], [45.72472, 4.87580], [45.72562, 4.85648]]}
+  - {name: Oullins and La Mulatière, levels: [[1000, 0], [1300, 0.03], [1800, 0.08], [1850, 0.2], [1900, 0.5], [1935, 0.7]], area: [[45.73552, 4.81332], [45.72922, 4.81590], [45.71483, 4.81912], [45.71123, 4.81268], [45.71393, 4.80366], [45.72562, 4.80624], [45.73462, 4.81010]]}
+  - {name: Caluire, levels: [[1500, 0], [1800, 0.04], [1900, 0.15], [1935, 0.35]], area: [[45.79127, 4.84103], [45.78453, 4.84490], [45.78947, 4.85908], [45.79937, 4.85909], [45.80476, 4.84232], [45.79487, 4.83071]]}
+
+# What fires, the siege of 1793, the flood of 1856 and bombs ended. Inside an area, each house that stands in `year` ends then
+# with the chance of `share`; it may be built again within `until` with the chance of `rebuilt`, or else waits for today's house
+# on its ground. Houses hit in 1944 leave ruins until a year in `cleared`. The first area that holds a house counts for each
+# year. The areas and shares are estimates from what the articles tell.
+destroyed:
+  - {name: The great fire of 65, year: 65, share: 0.35, until: 72, rebuilt: 1, area: [[45.75926, 4.81215], [45.76483, 4.82169], [45.76376, 4.82439], [45.76142, 4.82439], [45.75935, 4.82311], [45.75548, 4.82104], [45.75629, 4.81486]]}
+  - {name: The battle and the sack of 197, year: 197, share: 0.18, until: 205, rebuilt: 0.5, area: *colony}
+  - {name: The siege of 1793 on the peninsula, year: 1793, share: 0.07, until: 1806, rebuilt: 1, area: *presquile}
+  - {name: The siege of 1793 at the Brotteaux, year: 1793, share: 0.55, until: 1815, rebuilt: 0.6, area: *brotteaux}
+  - {name: The siege of 1793 at the Croix-Rousse, year: 1793, share: 0.25, until: 1805, rebuilt: 1, area: *plateau}
+  - {name: The flood of May 1856 at the Brotteaux, year: 1856, share: 0.2, until: 1862, rebuilt: 1, area: *brotteaux}
+  - {name: The flood of May 1856 at La Guillotière, year: 1856, share: 0.22, until: 1862, rebuilt: 1, area: *guillotiere}
+  - {name: The bombs of 26 May 1944 on Vaise, year: 1944, share: 0.22, until: 1946, rebuilt: 0.2, cleared: [1946, 1955], area: *vaise}
+  - {name: The bombs of 26 May 1944 by Avenue Berthelot, year: 1944, share: 0.28, until: 1946, rebuilt: 0.2, cleared: [1946, 1955], area: [[45.74856, 4.83393], [45.74586, 4.85133], [45.74271, 4.85133], [45.74496, 4.83329]]}
+
+# Villages and small towns around, by their old churches, with the share of their lots built on in each year, until the city
+# swallowed them.
+villages:
+  - {name: Écully, at: [45.7745, 4.7780], radius: 260, levels: &village [[950, 0], [1100, 0.2], [1300, 0.35], [1800, 0.45], [1900, 0.5], [1950, 0.4], [1968, 0]]}
+  - {name: Sainte-Foy-lès-Lyon, at: [45.7345, 4.8020], radius: 230, levels: *village}
+  - {name: Francheville, at: [45.7365, 4.7640], radius: 200, levels: *village}
+  - {name: Craponne, at: [45.7450, 4.7235], radius: 220, levels: *village}
+  - {name: Tassin, at: [45.7640, 4.7610], radius: 200, levels: *village}
+  - {name: Chaponost, at: [45.7105, 4.7425], radius: 240, levels: *village}
+  - {name: Brindas, at: [45.7205, 4.6945], radius: 220, levels: *village}
+  - {name: Grézieu-la-Varenne, at: [45.7470, 4.6900], radius: 200, levels: *village}
+  - {name: Saint-Genis-Laval, at: [45.6952, 4.7930], radius: 270, levels: *village}
+  - {name: Irigny, at: [45.6733, 4.8225], radius: 230, levels: *village}
+  - {name: Charly, at: [45.6480, 4.7950], radius: 200, levels: *village}
+  - {name: Vernaison, at: [45.6480, 4.8110], radius: 190, levels: *village}
+  - {name: Brignais, at: [45.6740, 4.7540], radius: 260, levels: *village}
+  - {name: Dardilly, at: [45.8060, 4.7530], radius: 210, levels: *village}
+  - {name: Champagne-au-Mont-d'Or, at: [45.7945, 4.7905], radius: 180, levels: *village}
+  - {name: Saint-Didier-au-Mont-d'Or, at: [45.8125, 4.7990], radius: 230, levels: *village}
+  - {name: Saint-Cyr-au-Mont-d'Or, at: [45.8145, 4.8180], radius: 230, levels: *village}
+  - {name: Collonges, at: [45.8190, 4.8430], radius: 180, levels: *village}
+  - {name: Couzon, at: [45.8445, 4.8290], radius: 220, levels: *village}
+  - {name: Limonest, at: [45.8365, 4.7720], radius: 200, levels: *village}
+  - {name: Lissieu, at: [45.8650, 4.7430], radius: 170, levels: *village}
+  - {name: Fontaines-sur-Saône, at: [45.8345, 4.8480], radius: 200, levels: *village}
+  - {name: Fontaines-Saint-Martin, at: [45.8450, 4.8535], radius: 170, levels: *village}
+  - {name: Rochetaillée, at: [45.8445, 4.8395], radius: 150, levels: *village}
+  - {name: Neuville-sur-Saône, at: [45.8762, 4.8410], radius: 230, levels: *village}
+  - {name: Rillieux, at: [45.8235, 4.8995], radius: 220, levels: *village}
+  - {name: Miribel, at: [45.8243, 4.9520], radius: 220, levels: *village}
+  - {name: Vaulx-en-Velin, at: [45.7800, 4.9215], radius: 230, levels: *village}
+  - {name: Décines, at: [45.7690, 4.9590], radius: 200, levels: *village}
+  - {name: Meyzieu, at: [45.7665, 5.0030], radius: 210, levels: *village}
+  - {name: Bron, at: [45.7385, 4.9120], radius: 210, levels: *village}
+  - {name: Vénissieux, at: [45.6975, 4.8865], radius: 270, levels: *village}
+  - {name: Saint-Priest, at: [45.6965, 4.9430], radius: 240, levels: *village}
+  - {name: Chassieu, at: [45.7445, 4.9690], radius: 200, levels: *village}
+  - {name: Feyzin, at: [45.6730, 4.8590], radius: 200, levels: *village}
+  - {name: Corbas, at: [45.6685, 4.9020], radius: 200, levels: *village}
+  - {name: Saint-Rambert, at: [45.7955, 4.8275], radius: 170, levels: *village}
+  - {name: Cusset, at: [45.7660, 4.8995], radius: 170, levels: *village}
+
+# The Rhône and the Saône before today's courses. In the first Iron Age the Rhône ran over the peninsula in many arms and met
+# the Saône near Saint-Paul. Since then the rivers met south of Ainay, among islands, until the works that Perrache began in
+# 1772. An arm of the Saône ran at the foot of Fourvière until the 3rd century. East of today's bed the Rhône braided over the
+# plain of the Brotteaux, more so in the cold centuries from about 1400 to 1850, until the dyke of the Tête d'Or closed its
+# largest arm. The arm behind the island of Béchevelin was filled in 1871. Which arm ran where in which century is estimated.
+rivers:
+  channels:
+    iron_north: [[45.77149, 4.83922, 150], [45.76861, 4.83741, 140], [45.76663, 4.83458, 120], [45.76519, 4.83174, 110], [45.76376, 4.82994, 120]]
+    iron_middle: [[45.76609, 4.83922, 120], [45.76376, 4.83625, 90], [45.76178, 4.83355, 80], [45.75980, 4.83123, 80], [45.75836, 4.82865, 110]]
+    iron_south: [[45.76070, 4.83870, 120], [45.75854, 4.83587, 80], [45.75692, 4.83277, 70], [45.75530, 4.82994, 70], [45.75422, 4.82659, 90]]
+    foot: [[45.76699, 4.82813, 46], [45.76609, 4.82704, 40], [45.76483, 4.82652, 38], [45.76304, 4.82620, 38], [45.76097, 4.82568, 38], [45.75908, 4.82478, 38], [45.75746, 4.82401, 40], [45.75593, 4.82356, 46]]
+    confluence_north: [[45.75296, 4.83432, 190], [45.75117, 4.83226, 170], [45.75018, 4.82878, 150], [45.74991, 4.82478, 150], [45.74937, 4.82169, 160]]
+    confluence_middle: [[45.74946, 4.83200, 150], [45.74694, 4.82878, 130], [45.74496, 4.82478, 130], [45.74316, 4.82040, 140], [45.74091, 4.81589, 150]]
+    confluence_south: [[45.74316, 4.82749, 120], [45.73956, 4.82401, 110], [45.73732, 4.82040, 110], [45.73462, 4.81654, 120]]
+    perrache_left: [[45.74523, 4.82646, 60], [45.74325, 4.82298, 70], [45.74181, 4.81911, 80], [45.74046, 4.81525, 90]]
+    tete_dor: [[45.78812, 4.87069, 150], [45.78480, 4.86360, 170], [45.78210, 4.85715, 190], [45.77868, 4.85134, 190], [45.77617, 4.84683, 180], [45.77401, 4.84335, 170], [45.77149, 4.84077, 150]]
+    tete_dor_left: [[45.78210, 4.85715, 60], [45.77868, 4.85134, 60], [45.77617, 4.84683, 55], [45.77401, 4.84335, 50], [45.77149, 4.84077, 60]]
+    brotteaux: [[45.77868, 4.85134, 80], [45.77509, 4.84915, 70], [45.77149, 4.84747, 64], [45.76789, 4.84657, 60], [45.76429, 4.84566, 60], [45.76070, 4.84437, 56], [45.75854, 4.84334, 54], [45.75620, 4.84205, 64], [45.75422, 4.84025, 70]]
+    morand_arm: [[45.77329, 4.84231, 70], [45.76969, 4.84335, 60], [45.76654, 4.84309, 54], [45.76358, 4.84206, 60], [45.76142, 4.84089, 70]]
+    bechevelin: [[45.75746, 4.83999, 60], [45.75566, 4.84089, 60], [45.75332, 4.83973, 60], [45.75045, 4.83754, 60], [45.74775, 4.83522, 64], [45.74514, 4.83303, 70], [45.74226, 4.82994, 80]]
+    gerland: [[45.74775, 4.83522, 70], [45.74361, 4.83741, 60], [45.73911, 4.83625, 60], [45.73507, 4.83264, 60], [45.73147, 4.82813, 70], [45.72832, 4.82363, 80]]
+    velin_north: [[45.81453, 5.00232, 150], [45.81275, 4.98683, 150], [45.81727, 4.97136, 150], [45.81639, 4.95458, 140], [45.80831, 4.94037, 150], [45.80293, 4.92617, 150], [45.80204, 4.91198, 140], [45.79935, 4.90037, 150], [45.79396, 4.88746, 150]]
+    velin_middle: [[45.80104, 5.00228, 140], [45.80286, 4.98551, 130], [45.79929, 4.96873, 130], [45.80290, 4.95326, 130], [45.79842, 4.93777, 130], [45.79664, 4.92229, 130], [45.79395, 4.90810, 130], [45.78946, 4.89262, 130]]
+    velin_south: [[45.79115, 5.00225, 130], [45.79387, 4.98807, 120], [45.78939, 4.97387, 120], [45.78581, 4.95967, 120], [45.78762, 4.94420, 120], [45.78494, 4.92872, 110], [45.78405, 4.91324, 110], [45.78676, 4.89906, 120], [45.79126, 4.88875, 130]]
+    feyzin: [[45.70314, 4.84101, 90], [45.69505, 4.84552, 80], [45.68605, 4.84359, 80], [45.67706, 4.84037, 80], [45.66807, 4.83843, 80], [45.65907, 4.83522, 80], [45.65008, 4.83007, 80], [45.64019, 4.82300, 90]]
+  ponds:
+    vaise_station: [[45.78309, 4.80801], [45.78102, 4.80930], [45.78057, 4.80814], [45.78102, 4.80608], [45.78192, 4.80544], [45.78336, 4.80672]]
+  banks:
+    - {until: 1400, by: 14, area: &left_bank [[45.77868, 4.83922], [45.77868, 4.84361], [45.76699, 4.84180], [45.75800, 4.84180], [45.74991, 4.83587], [45.74001, 4.82813], [45.72922, 4.82298], [45.72922, 4.82620], [45.74091, 4.83329], [45.74991, 4.83741], [45.75710, 4.84025]]}
+    - {until: 1768, by: 22, area: *left_bank}
+    - {until: 1855, by: 12, area: *left_bank}
+    - {until: 1840, by: 7, area: &saone [[45.78498, 4.81008], [45.77329, 4.81524], [45.76924, 4.82040], [45.76879, 4.82813], [45.76519, 4.83277], [45.76070, 4.83123], [45.75575, 4.82749], [45.75170, 4.82427], [45.75260, 4.82040], [45.75890, 4.82555], [45.76430, 4.82813], [45.76609, 4.82298], [45.76609, 4.81395], [45.77149, 4.81008], [45.77868, 4.80621]]}
+  ages:
+    - {until: 450 BCE, channels: [iron_north, iron_middle, iron_south, foot, confluence_north, confluence_middle, confluence_south, tete_dor, brotteaux, velin_north, velin_middle, velin_south, gerland, feyzin]}
+    - {until: 200, channels: [foot, confluence_north, confluence_middle, confluence_south, tete_dor, bechevelin, velin_north, velin_middle, velin_south, feyzin]}
+    - {until: 1400, channels: [confluence_north, confluence_middle, confluence_south, tete_dor, bechevelin, gerland, velin_north, velin_middle, velin_south, feyzin]}
+    - {until: 1770, channels: [confluence_north, confluence_middle, confluence_south, tete_dor, brotteaux, morand_arm, bechevelin, gerland, velin_north, velin_middle, velin_south, feyzin]}
+    - {until: 1826, channels: [confluence_middle, confluence_south, tete_dor_left, brotteaux, bechevelin, gerland, velin_north, velin_middle, velin_south, feyzin]}
+    - {until: 1857, channels: [perrache_left, tete_dor_left, bechevelin, velin_north, velin_middle, velin_south, feyzin], ponds: [vaise_station]}
+    - {until: 1871, channels: [bechevelin, velin_middle, velin_south, feyzin], ponds: [vaise_station]}
+    - {until: 1899, channels: [velin_middle, velin_south], ponds: [vaise_station]}
+    - {until: 1968, ponds: [vaise_station]}
+    - {until: 2010}
+    - {until: now}
+
+# Waters of today that were dug or dammed later, with the year from which they held water. The pits for gravel have no years
+# in the map; those of Miribel-Jonage were dug from the 1960s on, and 1968 stands for all of them, and for the dam of 1966.
+dug:
+  - {name: The lake of the Parc de la Tête d'Or, from: 1857, osm: [r255155]}
+  - {name: Canal de Miribel, from: 1857, osm: [w59993869, w177698716]}
+  - {name: Canal de Jonage, from: 1899, osm: [r5290883, w4725673]}
+  - {name: Port Édouard-Herriot, from: 1938, osm: [w4132069]}
+  - {name: The canal and the dam of Pierre-Bénite, from: 1968, osm: [w853353610]}
+  - {name: The lakes and basins of Miribel-Jonage and the plain, from: 1968, osm: [r14437, r51753, w4750054, w209447632, r6772513, r3989164, r51751, r8787161, r51752, w130466664, w136238873, w136474379, w136474387, w23416442, w33492283, w38867649, w38909993, w44721776, w44721794, r530427, w83345258, w128666378, w139122192, w155512006, w165434691, w191036772, w199570853, w375673607, w376498502, w376498504, w408200908, w464870205, w472347639, r7564693, w532948693, w532948694, w581182918, w668031498, w690340860, w1262975074, r4580667, w9608226, w10559718, w19749765, w19749768, w19749936, w19749937, w23416424]}
+  - {name: The basin of the Confluence, from: 2010, osm: [w15736507]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Place Bellecour, from: 1715, to: now, osm: w4161405}
+  - {name: The camp and drill ground of Bellecour, from: 1562, to: 1715, osm: w4161405}
+  - {name: Place des Terreaux, from: 1580, to: now, area: [[45.76794, 4.83277], [45.76785, 4.83400], [45.76726, 4.83393], [45.76735, 4.83271]]}
+  - {name: Place Saint-Jean, from: 1200, to: now, area: [[45.76124, 4.82613], [45.76140, 4.82678], [45.76088, 4.82691], [45.76070, 4.82626]]}
+  - {name: Place du Change, from: 1200, to: now, area: [[45.76421, 4.82833], [45.76422, 4.82891], [45.76389, 4.82891], [45.76389, 4.82833]]}
+  - {name: Place des Jacobins, from: 1560, to: now, area: [[45.76079, 4.83310], [45.76074, 4.83393], [45.76025, 4.83393], [45.76025, 4.83316]]}
+  - {name: Place Antonin-Poncet, from: 1937, to: now, area: [[45.75719, 4.83368], [45.75688, 4.83477], [45.75607, 4.83432], [45.75634, 4.83322]]}
+  - {name: The quay before the Hôtel-Dieu, from: 1741, to: now, area: [[45.75744, 4.83636], [45.75741, 4.83672], [45.75984, 4.83780], [45.75990, 4.83747]]}
+  - {name: Place Louis-Pradel, from: 1975, to: now, osm: w243282335}
+  - {name: Place des Célestins, from: 1792, to: now, osm: w15783040}
+  - {name: Place Carnot, from: 1850, to: now, area: [[45.75179, 4.82646], [45.75108, 4.82891], [45.74991, 4.82826], [45.75063, 4.82581]]}
+  - {name: Place de la Croix-Rousse, from: 1700, to: now, osm: w23406686}
+  - {name: Place Maréchal-Lyautey, from: 1775, to: now, area: [[45.76915, 4.84141], [45.76920, 4.84270], [45.76807, 4.84277], [45.76803, 4.84148]]}
+  - {name: Place de la République, from: 1857, to: now, area: [[45.76088, 4.83529], [45.76088, 4.83587], [45.75998, 4.83587], [45.75998, 4.83529]]}
+  - {name: Barracks of La Part-Dieu, from: 1851, to: 1968, area: [[45.76339, 4.85108], [45.76339, 4.85856], [45.75854, 4.85868], [45.75854, 4.85121]]}
+  - {name: Tracks and yards of the station of the Brotteaux and the Guillotière, from: 1859, to: now, area: [[45.76969, 4.85985], [45.76969, 4.86114], [45.75260, 4.86113], [45.75260, 4.85997]]}
+
+# Gardens that the city kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The garden of Ainay, spread: 220, from: 900, to: 1690, area: [[45.75530, 4.82594], [45.75503, 4.82839], [45.75413, 4.82891], [45.75278, 4.82659], [45.75332, 4.82504]]}
+  - {name: The close of the Charterhouse, spread: 260, from: 1590, to: 1800, area: [[45.77005, 4.81717], [45.77239, 4.81808], [45.77284, 4.82143], [45.77149, 4.82362], [45.76996, 4.82323], [45.76924, 4.81975]]}
+  - {name: The Jacobins' garden, spread: 240, from: 1296, to: 1790, area: [[45.76070, 4.83174], [45.76079, 4.83277], [45.75962, 4.83290], [45.75953, 4.83174]]}
+  - {name: The Cordeliers' garden, spread: 240, from: 1226, to: 1790, area: [[45.76376, 4.83716], [45.76376, 4.83806], [45.76268, 4.83793], [45.76268, 4.83716]]}
+  - {name: The Ladies of Saint-Pierre, spread: 240, from: 900, to: 1660, area: [[45.76708, 4.83303], [45.76717, 4.83432], [45.76645, 4.83439], [45.76641, 4.83303]]}
+  - {name: The Jardin des Plantes, spread: 160, from: 1798, to: 1857, area: [[45.77104, 4.82955], [45.77095, 4.83123], [45.77005, 4.83123], [45.77010, 4.82955]]}
+  - {name: Cemetery of Loyasse, spread: 260, from: 1807, to: now, osm: r2133664}
+  - {name: Cemeteries of La Guillotière, spread: 300, from: 1822, to: now, osm: r13138513}
+  - {name: Parc de la Tête d'Or, spread: 340, from: 1857, to: now, osm: w4077207}
+  - {name: The gardens of the Rosary, spread: 170, from: 1894, to: now, osm: w29176499}
+  - {name: Jardin des Chartreux, spread: 160, from: 1855, to: now, osm: w23486517}
+  - {name: Parc de la Cerisaie, spread: 200, from: 1913, to: now, osm: w22664120}
+  - {name: Parc des Berges du Rhône, spread: 260, from: 2006, to: now, osm: w4582241}
+
+# Vines, gardens and orchards inside the walls and before them, until houses filled the ground.
+orchards:
+  - {count: 1500, from: 400, to: 1880, area: [[45.76303, 4.81228], [45.76483, 4.82143], [45.76304, 4.82478], [45.75935, 4.82311], [45.75548, 4.82092], [45.75629, 4.81486], [45.75926, 4.81189]]}
+  - {count: 1500, from: 1100, to: 1815, area: [[45.77149, 4.81911], [45.77419, 4.82040], [45.77419, 4.83587], [45.77239, 4.83754], [45.77041, 4.83587], [45.77014, 4.82426]]}
+  - {count: 800, from: 1100, to: 1700, area: [[45.75755, 4.82684], [45.75638, 4.83522], [45.75350, 4.83355], [45.75395, 4.82620]]}
+  - {count: 1300, from: 1550, to: 1840, area: [[45.77554, 4.81911], [45.77554, 4.83716], [45.78048, 4.83845], [45.78273, 4.82942], [45.78048, 4.81910]]}
+  - {count: 900, from: 1200, to: 1880, area: [[45.75305, 4.84489], [45.75170, 4.85907], [45.74541, 4.85906], [45.74676, 4.84618]]}
+
+# Woods and the willows of the islands. What stood where is an estimate.
+forests:
+  - {name: The oak woods of the hills, from: 550 BCE, to: 60, area: [[45.76834, 4.80493], [45.76609, 4.81911], [45.76430, 4.82478], [45.75530, 4.82298], [45.75170, 4.81911], [45.74451, 4.81267], [45.73462, 4.80752], [45.73821, 4.79721], [45.75350, 4.79849]]}
+  - {name: The wood of the Croix-Rousse, from: 550 BCE, to: 300, area: [[45.77509, 4.81717], [45.77509, 4.83716], [45.78228, 4.84103], [45.78948, 4.83974], [45.79127, 4.82684], [45.78228, 4.81395]]}
+  - {name: Willows and poplars of the Brotteaux, from: 550 BCE, to: 1770, area: [[45.77643, 4.85070], [45.78003, 4.85650], [45.78363, 4.86682], [45.77868, 4.86939], [45.77149, 4.86165], [45.76789, 4.85134], [45.77239, 4.84979]]}
+  - {name: Willows and poplars by the Rhône, from: 550 BCE, to: 1840, area: [[45.74631, 4.84360], [45.74901, 4.84102], [45.74451, 4.83909], [45.73732, 4.83780], [45.73372, 4.83393], [45.72832, 4.84102], [45.73642, 4.84617]]}
+  - {name: The islands of the Velin, from: 550 BCE, to: 1960, area: [[45.79934, 4.91198], [45.80471, 4.93908], [45.80828, 4.96747], [45.80914, 4.99714], [45.80375, 4.99713], [45.80199, 4.96874], [45.80022, 4.93907], [45.79664, 4.91326]]}
+  - {name: The woods of the Mont d'Or, from: 550 BCE, to: now, area: [[45.83803, 4.78682], [45.84973, 4.79843], [45.86141, 4.79068], [45.85961, 4.77647], [45.84612, 4.77132]]}
+
+# The walls and the forts of earth. `osm` takes the lines of the walls that stand from the map.
+walls:
+  - {name: The Gauls' rampart at Place Abbé-Larue, from: 60 BCE, to: 40 BCE, width: 4, height: 3.5, surface: rampart, ditch: 6, points: [[45.75503, 4.82143], [45.75575, 4.82040], [45.75620, 4.81898], [45.75692, 4.81795]]}
+  - {name: Ditch and palisade of the first colony, from: 43 BCE, to: 10, width: 3, height: 2.6, surface: bank, ditch: 4, points: [[45.75926, 4.81189], [45.76303, 4.81228], [45.76429, 4.81679], [45.76376, 4.82040], [45.76097, 4.82169], [45.75917, 4.81898], [45.75782, 4.81589], [45.75926, 4.81189]]}
+  - {name: Wall of the colony, from: 40, to: 400, width: 2.4, height: 7, surface: travertine, towers: 130, tower: [7, 7, 3], around: [45.76070, 4.81782], points: [[45.75818, 4.81241], [45.76070, 4.81086], [45.76375, 4.81189], [45.76510, 4.81653], [45.76492, 4.82143], [45.76376, 4.82427], [45.76142, 4.82439], [45.75935, 4.82311], [45.75728, 4.82259], [45.75548, 4.82104], [45.75530, 4.81782], [45.75629, 4.81486], [45.75818, 4.81241]]}
+  - {name: Wall of the cloister of Saint-Jean, from: 1175, to: 1562, width: 2, height: 8, surface: travertine, towers: 90, tower: [5, 5, 3], around: [45.76070, 4.82710], points: [[45.76169, 4.82852], [45.76188, 4.82659], [45.76160, 4.82568], [45.76070, 4.82530], [45.75971, 4.82555], [45.75953, 4.82775]]}
+  - {name: The old wall of the peninsula, from: 1200, to: 1560, width: 2, height: 7, surface: travertine, towers: 110, tower: [6, 6, 3], ditch: 12, around: [45.76430, 4.83393], points: [[45.76708, 4.82968], [45.76753, 4.83123], [45.76780, 4.83406], [45.76794, 4.83625], [45.76803, 4.83832]]}
+  - {name: Wall above the Rhône, from: 1370, to: 1740, width: 1.8, height: 6, surface: travertine, towers: 170, tower: [6, 6, 3], around: [45.76250, 4.83200], points: [[45.76798, 4.83832], [45.76564, 4.83829], [45.76340, 4.83816], [45.76115, 4.83787], [45.75908, 4.83735]]}
+  - {name: Wall above the Rhône by Bellecour, from: 1420, to: 1740, width: 1.8, height: 5, surface: travertine, points: [[45.75728, 4.83664], [45.75539, 4.83548], [45.75368, 4.83419], [45.75224, 4.83316]]}
+  - {name: Wall of the hill, from: 1360, to: 1834, width: 2.2, height: 7, surface: travertine, towers: 150, tower: [7, 7, 4], merlons: 3, around: [45.76160, 4.82298],
+     points: [[45.76686, 4.81588], [45.76573, 4.81485], [45.76465, 4.81292], [45.76303, 4.81150], [45.76070, 4.81112], [45.75854, 4.81241], [45.75692, 4.81537], [45.75503, 4.81808], [45.75449, 4.82040], [45.75458, 4.82246], [45.75503, 4.82349]]}
+  - {name: Wall of the hill, from: 1834, to: now, width: 2.4, height: 6, surface: travertine, osm: [w154475631, w154475632]}
+  - {name: Rampart of the Croix-Rousse, from: 1515, to: 1865, width: 7, height: 7, surface: travertine, towers: 260, tower: [18, 14, 1], ditch: 16, around: [45.76969, 4.82813], points: [[45.77005, 4.81537], [45.77239, 4.81653], [45.77468, 4.81962], [45.77453, 4.82555], [45.77471, 4.83200], [45.77453, 4.83677], [45.77410, 4.83767], [45.77320, 4.83832]]}
+  - {name: Rampart of Ainay, from: 1540, to: 1777, width: 6, height: 5, surface: travertine, towers: 240, tower: [16, 12, 1], ditch: 12, around: [45.75620, 4.83071], points: [[45.75215, 4.83322], [45.75269, 4.83045], [45.75238, 4.82684], [45.75296, 4.82427]]}
+  - {name: Wall between the forts of Caluire and Montessuy, from: 1832, to: 1895, width: 10, height: 4, surface: bank, ditch: 12, points: [[45.79361, 4.83123], [45.79388, 4.83690], [45.79352, 4.84232], [45.79262, 4.84632]]}
+  - {name: Fort of Caluire, from: 1831, to: 1895, width: 12, height: 5, surface: bank, ditch: 14, points: [[45.79406, 4.83574], [45.79406, 4.83819], [45.79235, 4.83806], [45.79199, 4.83697], [45.79235, 4.83587], [45.79406, 4.83574]]}
+  - {name: Redoubt of the Tête d'Or, from: 1832, to: 1895, width: 10, height: 4, surface: bank, ditch: 14, points: [[45.77491, 4.84657], [45.77563, 4.84915], [45.77455, 4.85005], [45.77365, 4.84863], [45.77383, 4.84683], [45.77491, 4.84657]]}
+  - {name: Lunette of Les Charpennes, from: 1842, to: 1895, width: 10, height: 4, surface: bank, ditch: 14, points: [[45.77275, 4.85624], [45.77284, 4.85856], [45.77167, 4.85920], [45.77059, 4.85817], [45.77086, 4.85624], [45.77275, 4.85624]]}
+  - {name: Fort of the Brotteaux, from: 1831, to: 1890, width: 14, height: 5, surface: bank, ditch: 26, points: [[45.76870, 4.85766], [45.76906, 4.85920], [45.76834, 4.86036], [45.76591, 4.86036], [45.76519, 4.85920], [45.76555, 4.85765], [45.76870, 4.85766]]}
+  - {name: Redoubt of La Part-Dieu, from: 1831, to: 1895, width: 12, height: 4, surface: bank, ditch: 14, points: [[45.76303, 4.85134], [45.76330, 4.85765], [45.76222, 4.85868], [45.75980, 4.85868], [45.75881, 4.85765], [45.75890, 4.85134], [45.76303, 4.85134]]}
+  - {name: Fort Montluc, from: 1831, to: 1921, width: 14, height: 5, surface: bank, ditch: 18, points: [[45.75296, 4.86074], [45.75314, 4.86319], [45.75242, 4.86422], [45.75098, 4.86409], [45.75044, 4.86293], [45.75080, 4.86074], [45.75296, 4.86074]]}
+  - {name: Redoubt of Les Hirondelles, from: 1832, to: 1904, width: 10, height: 4, surface: bank, ditch: 12, points: [[45.75008, 4.85881], [45.74999, 4.86138], [45.74900, 4.86203], [45.74801, 4.86074], [45.74828, 4.85881], [45.75008, 4.85881]]}
+  - {name: Fort Lamothe, from: 1831, to: 1960, width: 14, height: 5, surface: bank, ditch: 18, points: [[45.74631, 4.85030], [45.74757, 4.85391], [45.74694, 4.85610], [45.74469, 4.85713], [45.74307, 4.85545], [45.74361, 4.85133], [45.74631, 4.85030]]}
+  - {name: Fort of the Colombier, from: 1831, to: 1890, width: 12, height: 5, surface: bank, ditch: 16, points: [[45.74694, 4.84128], [45.74721, 4.84437], [45.74604, 4.84527], [45.74478, 4.84424], [45.74496, 4.84154], [45.74694, 4.84128]]}
+  - {name: Fort of La Vitriolerie, from: 1840, to: 1914, width: 14, height: 5, surface: bank, ditch: 18, points: [[45.73992, 4.82646], [45.74397, 4.82891], [45.74424, 4.83239], [45.74271, 4.83445], [45.73974, 4.83200], [45.73920, 4.82942], [45.73992, 4.82646]]}
+  - {name: Wall of the city on the left bank, from: 1884, to: 1928, width: 14, height: 5, surface: bank, ditch: 16, points: [[45.78452, 4.88977], [45.78092, 4.89519], [45.77102, 4.90227], [45.76607, 4.90806], [45.76067, 4.90934], [45.74988, 4.90868], [45.74089, 4.90609], [45.73100, 4.90028], [45.72336, 4.88997], [45.71842, 4.87837], [45.71618, 4.86291], [45.71618, 4.84488]]}
+  - {name: Fort of Vaise, from: 1838, to: now, width: 6, height: 6, surface: travertine, ditch: 8, points: [[45.77158, 4.81021], [45.77221, 4.81163], [45.77122, 4.81214], [45.77032, 4.81137], [45.77050, 4.81008], [45.77158, 4.81021]]}
+  - {name: Fort of Loyasse, from: 1838, to: now, width: 5, height: 6, surface: travertine, ditch: 10, points: [[45.76699, 4.80931], [45.76663, 4.81008], [45.76519, 4.81086], [45.76429, 4.81060], [45.76420, 4.80957], [45.76519, 4.80815], [45.76636, 4.80815], [45.76699, 4.80931]]}
+  - {name: Fort Saint-Jean, from: 1834, to: now, width: 4, height: 9, surface: travertine, osm: [w88016404]}
+  - {name: Fort Saint-Irénée, from: 1838, to: now, width: 5, height: 6, surface: travertine, osm: [w154470450, w154470451, w154470453]}
+  - {name: Fort of Sainte-Foy, from: 1843, to: now, width: 5, height: 6, surface: travertine, osm: [w154464344]}
+  - {name: Fort of La Duchère, from: 1846, to: now, width: 5, height: 6, surface: travertine, osm: [w154372966]}
+
+# The aqueducts where they ran above the ground: the siphon bridges in the valleys, the arches of Chaponost and Craponne and
+# the last arches before the town. The rest of their course lay underground.
+aqueducts:
+  - {name: Aqueduct of the Gier, from: 90, to: 400, width: 3, height: 9, span: 7, surface: brick, points: [[45.75454, 4.81086], [45.75620, 4.81292], [45.75764, 4.81473], [45.75926, 4.81679], [45.76097, 4.81834]]}
+  - {name: Arches of the Yzeron at Craponne, from: 10 BCE, to: 350, width: 3, height: 8, span: 7, surface: travertine, points: [[45.74518, 4.72246], [45.74635, 4.72452], [45.74734, 4.72658]]}
+  - {name: Last arches of the Brévenne, from: 50, to: 350, width: 3, height: 7, span: 7, surface: brick, points: [[45.76025, 4.80931], [45.76070, 4.81138], [45.76097, 4.81395]]}
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (budapest/bridges.py),
+# with their years in `bridge_years`. An empty list is a bridge that is a landmark of its own (landmarks.yaml).
+bridges:
+  - {name: Bridge of the Romans over the Saône, from: 20, to: 500, at: [45.76376, 4.83032], bearing: 97, length: 150, width: 8, surface: wood, span: 16}
+# These two ran on over islands that are fill today, up to 171 m high, so their way lies higher over the water than it did.
+  - {name: Wooden bridge over the Rhône, from: 1183, to: 1310, at: [45.75678, 4.83918], bearing: 114, length: 450, width: 7, surface: wood, span: 14, clear: 11.5}
+  - {name: Pont Morand, from: 1774, to: 1890, at: [45.76861, 4.83961], bearing: 90, length: 208, width: 12, surface: wood, span: 13}
+  - {name: Pont Lafayette, from: 1828, to: 1888, at: [45.76354, 4.83989], bearing: 90, length: 214, width: 13, surface: wood, span: 30}
+  - {name: Pont du Midi, from: 1849, to: 1889, at: [45.74833, 4.83223], bearing: 115, length: 200, width: 8, surface: wood, span: 60}
+  - {name: Pont de l'Hôtel-Dieu, from: 1839, to: 1912, at: [45.76004, 4.83961], bearing: 94, length: 205, width: 7, surface: wood, span: 60}
+  - {name: Pont Saint-Clair, from: 1846, to: 1953, at: [45.77347, 4.84025], bearing: 100, length: 200, width: 7, surface: wood, span: 65}
+  - {name: Pont de la Boucle, from: 1903, to: 1982, at: [45.77877, 4.84232], bearing: 117, length: 250, width: 11, surface: concrete, span: 75}
+  - {name: Pont Saint-Vincent, from: 1656, to: 1711, at: [45.76771, 4.82659], bearing: 20, length: 95, width: 6, surface: wood, span: 14}
+  - {name: Pont Saint-Vincent, from: 1777, to: 1832, at: [45.76771, 4.82659], bearing: 20, length: 95, width: 7, surface: wood, span: 26}
+  - {name: Pont de l'Archevêché, from: 1642, to: 1781, at: [45.75946, 4.82869], bearing: 113, length: 130, width: 8, surface: wood, span: 13}
+  - {name: Pont Tilsitt, from: 1807, to: 1863, at: [45.75946, 4.82869], bearing: 113, length: 130, width: 13, surface: travertine, span: 25}
+  - {name: Pont Volant, from: 1638, to: 1778, at: [45.76148, 4.83020], bearing: 107, length: 140, width: 5, surface: wood, span: 14}
+  - {name: Pont Volant on boats, from: 1780, to: 1795, at: [45.76148, 4.83020], bearing: 107, length: 140, width: 5, surface: wood, clear: 1.2}
+  - {name: Pont Volant, from: 1797, to: 1833, at: [45.76148, 4.83020], bearing: 107, length: 140, width: 5, surface: wood, span: 18}
+  - {name: Pont du Change, from: 1847, to: 1974, at: [45.76412, 4.83052], bearing: 95, length: 130, width: 14, surface: travertine, span: 33}
+  - {name: Pont de Serin, from: 1749, to: 1780, at: [45.76996, 4.81328], bearing: 76, length: 100, width: 9, surface: wood, span: 14}
+  - {name: Pont de Serin, from: 1815, to: 1971, at: [45.76996, 4.81328], bearing: 76, length: 100, width: 9, surface: travertine, span: 20}
+  - {name: Pont Mouton, from: 1847, to: 1952, at: [45.77383, 4.81008], bearing: 85, length: 140, width: 8, surface: wood, span: 45}
+  - {name: Pont de l'Homme de la Roche, from: 1912, to: 1986, at: [45.76735, 4.82053], bearing: 163, length: 97, width: 8, surface: concrete, span: 32}
+  - {name: Pont d'Ainay, from: 1749, to: 1793, at: [45.75386, 4.82427], bearing: 112, length: 120, width: 8, surface: wood, span: 15}
+  - {name: Pont d'Ainay, from: 1818, to: 1898, at: [45.75386, 4.82427], bearing: 112, length: 120, width: 9, surface: wood, span: 24}
+  - {name: Pont d'Ainay, from: 1898, to: 1944, at: [45.75386, 4.82427], bearing: 112, length: 120, width: 14, surface: concrete, span: 40}
+  - {name: Pont de Chazourne, from: 1828, to: 1834, at: [45.75139, 4.82246], bearing: 115, length: 120, width: 6, surface: wood, span: 14}
+  - {name: Pont de la Mulatière, from: 1782, to: 1783, at: [45.73129, 4.81602], bearing: 28, length: 230, width: 8, surface: wood, span: 20}
+  - {name: Pont de la Mulatière, from: 1792, to: 1829, at: [45.73129, 4.81602], bearing: 28, length: 250, width: 8, surface: wood, span: 23}
+  - {name: Pont de la Mulatière, from: 1830, to: 1936, at: [45.73129, 4.81602], bearing: 28, length: 230, width: 10, surface: wood, span: 25}
+  - {name: Pont des Abattoirs, from: 1914, to: 1918, at: [45.73339, 4.82052], bearing: 111, length: 240, width: 8, surface: wood, span: 20}
+  - {name: Old bridge of the Saône, from: 1076, to: 1842, at: [45.76412, 4.83052], bearing: 95, length: 150, width: 8, surface: travertine, span: 17}
+  - {name: Bridge of the Rhône at La Guillotière, from: 1310, to: 1820, at: [45.75673, 4.83933], bearing: 114, length: 480, width: 8, surface: travertine, span: 26, clear: 11.5}
+  - {name: Bridge of the Rhône at La Guillotière, from: 1820, to: 1952, at: [45.75692, 4.83844], bearing: 114, length: 280, width: 11, surface: travertine, span: 26}
+# Houses on the first piers of the bridge over the Saône.
+bridge_houses:
+  - {at: [45.76415, 4.82987], bearing: 95, length: 50, gap: 6, deep: 6, from: 1200, to: 1780}
+  - {at: [45.76408, 4.83116], bearing: 95, length: 34, gap: 6, deep: 6, from: 1300, to: 1780}
+bridge_years:
+  Pont Raymond Poincaré: [[1950, now]]
+  Pont Winston Churchill: 1982
+  Pont de Lattre de Tassigny: 1956
+  Pont Morand: [[1890, 1944], [1948, 1974], [1976, now]]
+  Pont Lafayette: [[1890, 1944], [1946, now]]
+  Pont Wilson: [[1918, 1944], [1948, now]]
+  Pont de la Guillotière: 1958
+  Pont de l'Université: [[1903, 1944], [1947, now]]
+  Pont Gallieni: [[1891, 1944], [1946, 1962], [1965, now]]
+  Pont Pasteur: [[1923, 1944], [1952, now]]
+  Pont Robert Schuman: 2014
+  Pont Georges Clemenceau: 1952
+  Pont Maréchal Kœnig: 1971
+  Pont de la Feuillée: [[1831, 1910], [1912, 1944], [1949, now]]
+  Pont Alphonse Juin: 1973
+  Pont Bonaparte: [[1864, 1944], [1950, now]]
+  Pont Kitchener-Marchand: [[1849, 1944], [1949, now]]
+  Pont routier de la Mulatière: [[1936, 1944], [1946, now]]
+  Pont Perrache: 1856
+  Pont de l'Île Barbe: []
+  Pont Paul Bocuse: 1997
+  Pont Général Leclerc: 1950
+  Pont de Cusset: 1899
+  Pont de la Sucrerie: 1899
+  Pont de Décines: 1899
+  Pont de Croix-Luizet: 1899
+
+# Streets drawn by hand: the colony's grid, of which only a few lines are known from digs, and the roads that Agrippa laid
+# out from the town. The rest of the grid is drawn at even distances and estimated.
+streets:
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.75545, 4.81866], [45.75644, 4.82169]]}
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.75571, 4.81695], [45.75751, 4.82249]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75612, 4.81572], [45.75840, 4.82272]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75660, 4.81466], [45.75929, 4.82294]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75717, 4.81393], [45.76029, 4.82353]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75774, 4.81318], [45.76132, 4.82416]]}
+  - {name: Main street of the colony, from: 43 BCE, to: 500, width: 9, surface: stone, points: [[45.75833, 4.81248], [45.76214, 4.82420]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75901, 4.81207], [45.76294, 4.82415]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75968, 4.81165], [45.76372, 4.82405]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.76036, 4.81123], [45.76418, 4.82295]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.76115, 4.81117], [45.76463, 4.82184]]}
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.76207, 4.81148], [45.76487, 4.82008]]}
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.76298, 4.81179], [45.76495, 4.81782]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75743, 4.81358], [45.76107, 4.81114]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75616, 4.81559], [45.76223, 4.81154]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75566, 4.81710], [45.76339, 4.81193]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75545, 4.81841], [45.76389, 4.81277]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75551, 4.81954], [45.76418, 4.81373]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75557, 4.82066], [45.76446, 4.81471]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75615, 4.82144], [45.76474, 4.81569]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75691, 4.82209], [45.76499, 4.81670]]}
+  - {name: A street of the colony, from: 43 BCE, to: 330, width: 5, surface: stone, points: [[45.75791, 4.82259], [45.76494, 4.81788]]}
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.75919, 4.82291], [45.76491, 4.81908]]}
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.76014, 4.82343], [45.76486, 4.82028]]}
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.76105, 4.82399], [45.76476, 4.82151]]}
+  - {name: A street of the colony, from: 10, to: 330, width: 5, surface: stone, points: [[45.76251, 4.82418], [45.76411, 4.82312]]}
+  - {name: Main street of Condate, from: 20 BCE, to: 420, width: 7, surface: stone, points: [[45.76870, 4.82375], [45.76902, 4.82684], [45.76893, 4.83007], [45.76857, 4.83355], [45.76825, 4.83741]]}
+  - {name: Road up to the colony, from: 20 BCE, to: 900, width: 6, surface: stone, points: [[45.76376, 4.82936], [45.76376, 4.82775], [45.76268, 4.82671], [45.76196, 4.82555], [45.76304, 4.82478], [45.76268, 4.82401], [45.76178, 4.82349], [45.76133, 4.82169]]}
+  - {name: Street by the Saône, from: 20, to: 1000, width: 6, surface: stone, points: [[45.76681, 4.82775], [45.76483, 4.82787], [45.76304, 4.82775], [45.76097, 4.82704], [45.75908, 4.82581], [45.75692, 4.82440], [45.75503, 4.82311], [45.75260, 4.82169], [45.75080, 4.81963]]}
+  - {name: Road to Aquitania, from: 30 BCE, to: 1880, width: 8, surface: earth, points: [[45.75971, 4.81679], [45.75872, 4.81395], [45.75818, 4.81241], [45.75665, 4.81009], [45.75530, 4.80493], [45.75440, 4.79333], [45.75529, 4.77529], [45.75258, 4.75982], [45.74897, 4.73921], [45.74491, 4.72117], [45.74622, 4.69282], [45.74439, 4.66447]]}
+  - {name: Road to the Ocean and the Rhine by the Saône, from: 30 BCE, to: 1880, width: 8, surface: earth, points: [[45.76663, 4.82659], [45.76636, 4.82040], [45.76663, 4.81524], [45.77059, 4.81137], [45.77508, 4.80686], [45.77958, 4.80234], [45.78767, 4.79331], [45.79756, 4.78556], [45.81195, 4.77652], [45.82543, 4.76489], [45.84341, 4.75454], [45.85869, 4.74419], [45.87487, 4.73383]]}
+  - {name: Road to Narbonensis on the right bank, from: 30 BCE, to: 1880, width: 7, surface: earth, points: [[45.75575, 4.81911], [45.75260, 4.81808], [45.74451, 4.81267], [45.73462, 4.81010], [45.72562, 4.81139], [45.71303, 4.81268], [45.70224, 4.80753], [45.68605, 4.80368], [45.66807, 4.81012], [45.65008, 4.81270], [45.64109, 4.80885]]}
+  - {name: Road to Italy and Vienna, from: 20 BCE, to: 1880, width: 8, surface: earth, points: [[45.75629, 4.84128], [45.75539, 4.84424], [45.75350, 4.84940], [45.75098, 4.85713], [45.74361, 4.86551], [45.73191, 4.87194], [45.71752, 4.87708], [45.69863, 4.88351], [45.67705, 4.88735], [45.64107, 4.89503]]}
+  - {name: Road to the Alps, from: 1, to: 1880, width: 7, surface: earth, points: [[45.75224, 4.85713], [45.75350, 4.87067], [45.75412, 4.88613], [45.75213, 4.90933], [45.74896, 4.93510], [45.74623, 4.96732], [45.74079, 4.99952]]}
+  - {name: Road to Geneva, from: 100, to: 1880, width: 6, surface: earth, points: [[45.76825, 4.83741], [45.77329, 4.83870], [45.77868, 4.84103], [45.78453, 4.84619], [45.78947, 4.85779], [45.79396, 4.87456], [45.80295, 4.89392], [45.80833, 4.91586], [45.82000, 4.94169], [45.82897, 4.96752], [45.83702, 4.99981]]}
+  - {name: Grande-Côte, from: 1300, to: 1880, width: 6, surface: stone, points: [[45.76852, 4.83226], [45.76996, 4.83213], [45.77149, 4.83187], [45.77329, 4.83174], [45.77464, 4.83187], [45.77779, 4.83226], [45.78228, 4.83277], [45.78768, 4.83393], [45.79487, 4.83845], [45.80476, 4.84361], [45.82095, 4.85136]]}
+  - {name: Road to Crémieu, from: 1300, to: 1880, width: 6, surface: earth, points: [[45.75413, 4.84811], [45.75935, 4.85391], [45.76564, 4.86165], [45.76699, 4.87325], [45.76608, 4.89130], [45.76517, 4.90419], [45.76695, 4.92869], [45.76872, 4.96350], [45.76597, 4.99959]]}
+  - {name: Embankment to the bridge of the Rhône, from: 1310, to: 1880, width: 7, surface: stone, points: [[45.75971, 4.83252], [45.75854, 4.83432], [45.75724, 4.83677]]}
+
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: Rue de la République, year: 1857, width: 22}
+  - {street: Rue Président Édouard Herriot, year: 1860, width: 18}
+  - {street: Rue Grenette, year: 1850, width: 14}
+  - {street: Rue de Brest, year: 1848, width: 13}
+  - {street: Rue Octavio Mey, year: 1873, width: 16}
+  - {street: Rue Grolée, year: 1890, width: 15}
+  - {street: Rue Childebert, year: 1890, width: 14}
+  - {street: Boulevard Vivier-Merle, year: 1970, width: 30}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Rhône, at: [45.76609, 4.83961], kind: water, from: 1000, to: now}
+  - {name: Rhodanus, at: [45.76609, 4.83961], kind: water, from: 200 BCE, to: 600}
+  - {name: Saône, at: [45.76430, 4.83045], kind: water, from: 1000, to: now}
+  - {name: Arar, at: [45.76430, 4.83045], kind: water, from: 200 BCE, to: 600}
+  - {name: Condate, at: [45.76897, 4.83007], kind: quarter, from: 100 BCE, to: 400}
+  - {name: Canabae, at: [45.75575, 4.83007], kind: quarter, from: 1, to: 300}
+  - {name: Fourvière, at: [45.76250, 4.82040], kind: hill, from: 1100, to: now}
+  - {name: Croix-Rousse, at: [45.77734, 4.83071], kind: hill, from: 1560, to: now}
+  - {name: Saint-Jean, at: [45.76268, 4.82723], kind: quarter, from: 800, to: now}
+  - {name: Saint-Paul, at: [45.76609, 4.82723], kind: quarter, from: 850, to: now}
+  - {name: Saint-Georges, at: [45.75665, 4.82427], kind: quarter, from: 1100, to: now}
+  - {name: Saint-Just, at: [45.75575, 4.81847], kind: quarter, from: 1000, to: now}
+  - {name: Les Terreaux, at: [45.76762, 4.83342], kind: quarter, from: 1600, to: now}
+  - {name: Cordeliers, at: [45.76304, 4.83625], kind: quarter, from: 1226, to: now}
+  - {name: Bellecour, at: [45.75764, 4.83200], kind: quarter, from: 1562, to: now}
+  - {name: Ainay, at: [45.75395, 4.82813], kind: quarter, from: 900, to: now}
+  - {name: Perrache, at: [45.74901, 4.82620], kind: quarter, from: 1780, to: now}
+  - {name: La Confluence, at: [45.73911, 4.81718], kind: quarter, from: 2003, to: now}
+  - {name: Vaise, at: [45.77508, 4.80492], kind: quarter, from: 1000, to: now}
+  - {name: La Guillotière, at: [45.75440, 4.84618], kind: quarter, from: 1300, to: now}
+  - {name: Les Brotteaux, at: [45.76699, 4.85134], kind: quarter, from: 1500, to: now}
+  - {name: La Part-Dieu, at: [45.76097, 4.85585], kind: quarter, from: 1850, to: now}
+  - {name: Montchat, at: [45.75394, 4.87711], kind: quarter, from: 1860, to: now}
+  - {name: Monplaisir, at: [45.74450, 4.87066], kind: quarter, from: 1830, to: now}
+  - {name: Gerland, at: [45.73192, 4.83587], kind: quarter, from: 1700, to: now}
+  - {name: Villeurbanne, at: [45.76788, 4.87970], kind: quarter, from: 1100, to: now}
+  - {name: La Duchère, at: [45.78452, 4.79460], kind: quarter, from: 1400, to: now}
+  - {name: Caluire, at: [45.80027, 4.85135], kind: quarter, from: 1100, to: now}
+  - {name: Île Barbe, at: [45.79667, 4.83200], kind: quarter, from: 450, to: now}
+  - {name: Oullins, at: [45.71753, 4.81139], kind: quarter, from: 1100, to: now}
+  - {name: Vénissieux, at: [45.69773, 4.88608], kind: quarter, from: 1100, to: now}
+  - {name: Vaulx-en-Velin, at: [45.78045, 4.92098], kind: quarter, from: 1100, to: now}

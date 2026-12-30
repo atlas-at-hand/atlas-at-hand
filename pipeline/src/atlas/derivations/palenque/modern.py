@@ -28,10 +28,10 @@ LEAST, FIRST = 24, 1950
 SLAB = 0.24
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], ruins: list) -> list[today.Outline]:
-    """Today's outlines, without the landmarks' and those on the land of a ruin."""
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], ruins: list, source: str = SOURCE_ID) -> list[today.Outline]:
+    """Today's outlines from one of Overture's boxes, without the landmarks' and those on the land of a ruin."""
     landmarks = shapely.STRtree(ruins)
-    return [row for row in baghdad.outlines(data_dir, features, taken, SOURCE_ID)
+    return [row for row in baghdad.outlines(data_dir, features, taken, source)
             if row.shape.area >= LEAST and not row.tags.get("historic") and not row.tags.get("ruins") and not len(landmarks.query(row.shape, predicate="intersects"))]
 
 

@@ -1,0 +1,503 @@
+# The landmarks of Volubilis and Moulay Idriss Zerhoun, with the recipe each one is drawn from (web/src/city/landmarks.ts and
+# volubilis.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places and outlines were read by eye
+# off the published plans that the README names, and can be wrong by 5 to 15 metres. Sizes are the sources' where the texts give them. Heights are
+# estimates but for the arch and the inside of the basilica. The last year of a building in use is an estimate too: Rome left about 285, an
+# earthquake brought the town down before about 425, and what lay under the rubble comes back in the year it was dug.
+# New here: `volubilitan`, whose `form` is the `basilica`, the `arch`, the `capitol`, an `arcade` along a street on a ground that rises by
+# `slope`, a `gate` with its `openings`, an olive `press`, low rooms around a `yard`, and a `mound`. In a ruin `standing` is the share of the columns or arches that stand.
+
+
+# The Mauretanian town
+- {id: tumulus, name: Tumulus, at: [34.073894, -5.554384], turn: 20, rank: 2, evidence: excavated,
+   shape: {kind: volubilitan, form: mound, width: 52, depth: 40, height: 6},
+   phases: [[250 BCE, now, whole]],
+   built: "3rd or 2nd century BCE, debated",
+   text: "An oval mound of earth and stones on the edge of the old town, partly dug out. The files of UNESCO call it a burial mound of the 3rd or 2nd century BCE outside the Mauretanian wall. Panetier and Limane think of a memorial raised after 40 CE for the men who fell in the war against Aedemon. The map shows the older date. The mound was higher once; its height here is a guess.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://whc.unesco.org/en/list/836"]}
+- {id: temple-a, name: Punic temple under the Capitol, at: [34.072725, -5.554406], turn: 353, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 38.5, depth: 41.5, height: 3.2, porch: 0, stone: true, open: true},
+   phases: [[200 BCE, 40 BCE, whole]],
+   built: "3rd or 2nd century BCE",
+   text: "A walled court under the open sky, about 41 by 38 metres, with an altar and a small temple in it, as in the sanctuaries of the Punic world. The people who prayed here were Mauri, and which god they called on is not known. The court was given up in the 1st century BCE, before Juba II by one view, and the Capitol was later built over it.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://cyberdoc.univ-lemans.fr/theses/2008/2008LEMA3003_1.pdf"]}
+- {id: temple-a-altar, name: Altar of the old temple, at: [34.072698, -5.554297], turn: 353, rank: 4, evidence: excavated,
+   shape: {kind: platform, width: 3.7, depth: 3.5, height: 1.5, colour: stone},
+   phases: [[200 BCE, 425, whole], [1924, now, whole]],
+   built: "3rd or 2nd century BCE",
+   text: "The builders of the Capitol pulled the old sanctuary down but kept its altar, and closed it into a room beside the new court. It is still there.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://cyberdoc.univ-lemans.fr/theses/2008/2008LEMA3003_1.pdf"]}
+- {id: twin-temples, name: Twin temples, at: [34.071915, -5.555828], turn: 62, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 9, depth: 8.3, podium: 2.6, column: 5, front: 4},
+   phases: [[90 BCE, 230, whole], [230, 560, ruin], [1960, now, floor]],
+   built: "2nd or 1st century BCE",
+   text: "Two small temples side by side on podiums of fine tufa, which the finders numbered G and H. One podium covers 75 square metres. They are older than Rome's rule and were used into the 2nd or 3rd century. The wall of the 6th century runs over them. One is drawn here; its columns and the year it was dug are estimates.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://cyberdoc.univ-lemans.fr/theses/2008/2008LEMA3003_1.pdf"]}
+- {id: temple-c, name: Temple C, at: [34.073826, -5.554053], turn: 73, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 21, depth: 28, height: 4, walk: 3.5, spacing: 3, plain: true, wall: 4.6},
+   phases: [[1, 300, whole], [300, 420, ruin], [1950, now, floor]],
+   built: before the 3rd century,
+   text: "A court with halls on three sides by the foot of the mound, and in it a little temple of 7.5 by 4.5 metres. It stands on the line of the old wall of mud brick. It was long dated to the 3rd century, but may be older than Rome's rule. Soon after 285 people built houses in it. Its years here are estimates.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://cyberdoc.univ-lemans.fr/theses/2008/2008LEMA3003_1.pdf"]}
+- {id: temple-c-cella, name: Chapel of temple C, at: [34.073808, -5.554123], turn: 73, rank: 4, evidence: excavated,
+   shape: {kind: temple, width: 4.5, depth: 7.5, podium: 0.8, column: 3.4, front: 2},
+   phases: [[1, 300, whole], [300, 420, ruin]],
+   built: before the 3rd century,
+   text: "The chapel itself, 7.5 by 4.5 metres. Its columns are an estimate.",
+   wiki: "fr:Site archéologique de Volubilis"}
+
+# The middle of the Roman town
+- {id: forum, name: Forum, at: [34.073111, -5.554873], turn: 353, rank: 2, evidence: excavated,
+   shape: {kind: platform, width: 20, depth: 33, height: 0.3, colour: stone},
+   phases: [[70, 425, whole], [1916, now, whole]],
+   built: "about 70, paved anew in the late 2nd century",
+   text: "The paved square of the municipium, with the basilica on its east side and shops and a temple on its west. The whole forum covers about 1,300 square metres. Bases of statues still stand here, with the names of emperors and of men and women of the leading families, most of them Berbers with Roman names. It was closed by gates, and only people on foot came in.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: rostra, name: "Speakers' platform", at: [34.072959, -5.554851], turn: 353, rank: 4, evidence: excavated,
+   shape: {kind: platform, width: 9, depth: 5, height: 1.5, colour: stone},
+   phases: [[190, 425, whole], [1916, now, whole]],
+   built: late 2nd century,
+   text: "From here magistrates spoke to the citizens on the forum. Its size here is an estimate.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: basilica, name: Basilica, at: [34.073084, -5.554628], turn: 263, rank: 1, evidence: standing,
+   shape: {kind: volubilitan, form: basilica, width: 42.2, depth: 22.3, height: 15, level: true},
+   phases: [[212, 420, whole], [420, 1755, ruin, {kind: volubilitan, form: basilica, width: 42.2, depth: 22.3, height: 15, level: true, standing: 0.55}], [1755, 1966, ruin, {kind: volubilitan, form: basilica, width: 42.2, depth: 22.3, height: 15, level: true, standing: 0.3}], [1966, now, ruin, {kind: volubilitan, form: basilica, width: 42.2, depth: 22.3, height: 15, level: true, standing: 0.85}]],
+   built: about 210 to 218,
+   text: "The largest building of the town, 42 metres long, with a round apse at each end where judges sat and two rows of columns between. Trials and business were held here. A first one may be as old as the late 1st century. Eight arches open to the forum. Travellers saw much of it upright before the earthquakes of 1755. Its front and some columns were put up again from 1965 to 1967. Its upper storey is a reconstruction.",
+   wiki: Volubilis, also: ["fr:Site archéologique de Volubilis"]}
+- {id: curia, name: "Council house (probable)", at: [34.073093, -5.554427], turn: 83, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 27, depth: 11, height: 7},
+   phases: [[212, 420, whole], [420, 560, ruin, {kind: domus, width: 27, depth: 11, height: 3.4}], [1930, now, ruin, {kind: domus, width: 27, depth: 11, height: 2.6}]],
+   built: early 3rd century,
+   text: "Two doors lead from the basilica into this long hall. The town council probably met here: up to a hundred landowners in other towns of the empire, though how many here is not known. No woman, freed slave or slave could sit in it.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: capitol, name: Capitol, at: [34.072644, -5.554531], turn: 353, rank: 1, evidence: standing,
+   shape: {kind: volubilitan, form: capitol, width: 13, depth: 20, height: 7.4, base: 2.6, level: true},
+   phases: [[218, 420, whole], [420, 640, ruin, {kind: volubilitan, form: capitol, width: 13, depth: 20, height: 7.4, base: 2.6, level: true, standing: 0.3}], [1924, 1955, ruin, {kind: volubilitan, form: capitol, width: 13, depth: 20, height: 7.4, base: 2.6, level: true, standing: 0.3}], [1955, 1962, ruin, {kind: volubilitan, form: capitol, width: 13, depth: 20, height: 7.4, base: 2.6, level: true, standing: 0.45}], [1962, now, ruin, {kind: volubilitan, form: capitol, width: 13, depth: 20, height: 7.4, base: 2.6, level: true, standing: 1}]],
+   built: "218",
+   text: "The temple of Jupiter, Juno and Minerva, whom Rome set over every town of its own. An inscription dates it to 217 or 218, under Macrinus. Thirteen steps lead up from its court, where the council prayed for the city at the altar. It stands over an older sanctuary. The stair, the walls and the columns were put up again in 1955 and 1962.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: capitol-altar, name: Altar of the Capitol, at: [34.072797, -5.554536], turn: 353, rank: 4, evidence: excavated,
+   shape: {kind: platform, width: 3, depth: 3, height: 1.2, colour: stone},
+   phases: [[218, 425, whole], [1924, now, whole]],
+   built: "218",
+   text: "The altar for offerings to the three gods, before the steps of the temple.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: capitol-court, name: Court of the Capitol, at: [34.072734, -5.55446], turn: 353, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 38, depth: 42, height: 4.4, walk: 4, spacing: 3.2, plain: true, wall: 5},
+   phases: [[218, 420, whole], [420, 560, ruin], [1924, now, floor]],
+   built: "218",
+   text: "Halls with columns ran around the paved court of the Capitol. Their columns here are placed by rule.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: temple-d, name: Temple of four chapels, at: [34.073165, -5.555459], turn: 83, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 24, depth: 11, height: 6.5, face: columns},
+   phases: [[50 BCE, 300, whole], [300, 560, floor], [1930, now, floor]],
+   built: from the 1st century BCE,
+   text: "On the west side of the forum stood first two small temples, then one with two halls, then four chapels in a row. Perhaps the emperors were worshipped here. In 158 a club of worshippers of the imperial house, open to slaves and freedmen, paid for a temple to Antoninus Pius on ground of its own; whether it was this one is not known.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://cyberdoc.univ-lemans.fr/theses/2008/2008LEMA3003_1.pdf"]}
+- {id: west-hall, name: Hall west of the forum, at: [34.072977, -5.555101], turn: 83, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 22, depth: 20, height: 5.5, yards: [[0, 0, 9, 8]]},
+   phases: [[190, 420, whole], [420, 560, ruin, {kind: domus, width: 22, depth: 20, height: 3, yards: [[0, 0, 9, 8]]}], [1930, now, ruin, {kind: domus, width: 22, depth: 20, height: 2.4, yards: [[0, 0, 9, 8]]}]],
+   built: late 2nd century,
+   text: "Small rooms around a court. It has been called a row of shops and a market hall. Others say that its rooms do not look like shops, and what it was for is open.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: arch, name: Arch of Caracalla, at: [34.074038, -5.555372], turn: 67, rank: 1, evidence: standing,
+   shape: {kind: volubilitan, form: arch, width: 19.34, depth: 4.44, height: 14},
+   phases: [[217, 420, whole], [420, 1755, ruin, {kind: volubilitan, form: arch, width: 19.34, depth: 4.44, height: 10.5}], [1755, 1933, ruin, {kind: volubilitan, form: arch, width: 19.34, depth: 4.44, height: 9.25, standing: 0.2}], [1933, now, ruin, {kind: volubilitan, form: arch, width: 19.34, depth: 4.44, height: 9.25}]],
+   built: "217",
+   text: "The town thanked Caracalla and his mother Julia Domna with this arch of grey Zerhoun limestone, after he had let it off its taxes. The governor Marcus Aurelius Sebastenus dedicated it between December 216 and April 217. Bronze horses drew a chariot on top, and it was then about 14 metres high. The English travellers Henry Boyde and John Windus drew it about 1720. It fell in 1755 and was put together again from 1930 to 1934, not in every part rightly.",
+   wiki: Volubilis, also: ["fr:Site archéologique de Volubilis"]}
+- {id: fountain, name: Fountain by the arch, at: [34.074227, -5.555112], turn: 146, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 9, depth: 3.5, height: 1.1},
+   phases: [[80, 420, whole], [1925, now, whole, {kind: basin, width: 9, depth: 3.5, height: 1.1, dry: true}]],
+   built: about 80,
+   text: "The aqueduct filled this public basin by the north baths. Most families had no water of their own and carried it home from here in jars, work that fell mostly to women, children and slaves. Its place and size are only roughly known.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: north-baths, name: North baths, at: [34.074146, -5.554829], turn: 327, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 50, depth: 40, height: 7, yards: [[-9, -6, 22, 17]], gardens: [[14, 10, 9, 7]]},
+   phases: [[75, 420, whole], [420, 560, ruin, {kind: domus, width: 50, depth: 40, height: 3.6, yards: [[-9, -6, 22, 17]], gardens: [[14, 10, 9, 7]]}], [1920, now, ruin, {kind: domus, width: 50, depth: 40, height: 2.6, yards: [[-9, -6, 22, 17]], gardens: [[14, 10, 9, 7]]}]],
+   built: about 60 to 120,
+   text: "The largest baths of the town, about 1,500 square metres with rooms from cold to hot and a yard for sport. Entry was cheap in Roman towns, and rich and poor came. Under the floors, men kept the fires going all day. Whether they were built in the 60s or half a century later is debated.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: capitol-baths, name: Baths of the forum, at: [34.072806, -5.554845], turn: 353, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 20, depth: 28, height: 6, yards: [[2, 8, 8, 7]]},
+   phases: [[90, 420, whole], [420, 560, ruin, {kind: domus, width: 20, depth: 28, height: 3.2, yards: [[2, 8, 8, 7]]}], [1930, now, ruin, {kind: domus, width: 20, depth: 28, height: 2.6, yards: [[2, 8, 8, 7]]}]],
+   built: late 1st century,
+   text: "Small baths of 560 square metres between the forum and the Capitol, enlarged about 200. They had everything a Roman bath needed and must have been busy.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: gallienus-baths, name: Baths of Gallienus, at: [34.072199, -5.554963], turn: 81.8, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 45.6, depth: 33.6, height: 6.2, gardens: [], yards: [[-4, 6, 10, 9]]},
+   phases: [[150, 420, whole], [420, 610, ruin, {kind: domus, width: 45.6, depth: 33.6, height: 4, gardens: [], yards: [[-4, 6, 10, 9]]}], [1935, now, ruin, {kind: domus, width: 45.6, depth: 33.6, height: 2.8, gardens: [], yards: [[-4, 6, 10, 9]]}]],
+   built: "2nd century, restored about 260",
+   text: "Baths of 1,200 to 1,330 square metres, with a yard for exercise and latrines. They have their name from an inscription to the emperor Gallienus, in whose time they were rebuilt, one of the last public works Rome paid for here. A few mosaics are left.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: press, name: "Olive press, built again", at: [34.072077, -5.555252], turn: 83, rank: 3, evidence: standing,
+   shape: {kind: volubilitan, form: press, width: 11, depth: 7, height: 3.2},
+   phases: [[1990, now, whole]],
+   built: rebuilt in our time,
+   text: "A Roman olive press put together for visitors by the baths of Gallienus: a round mill, a long beam to press the baskets of crushed olives, and a tank where the oil rose from the water. Pressing rooms like this have been found in 58 places in the town. The work was hard and in the cold of winter, and slaves and hired hands did much of it. Its exact place and the year it was built here are estimates.",
+   wiki: "fr:Site archéologique de Volubilis"}
+
+# The Decumanus Maximus
+- {id: arcade-n1, name: Arcade of the Decumanus, at: [34.074856, -5.55441], turn: 138.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 64, depth: 4.4, height: 4.6, slope: -2.9},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 64, depth: 4.4, height: 4.6, standing: 0.3, slope: -2.9}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 64, depth: 4.4, height: 4.6, standing: 0.3, slope: -2.9}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+- {id: arcade-n2, name: Arcade of the Decumanus, at: [34.075258, -5.553861], turn: 138.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 67, depth: 4.4, height: 4.6, slope: -3},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 67, depth: 4.4, height: 4.6, standing: 0.3, slope: -3}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 67, depth: 4.4, height: 4.6, standing: 0.3, slope: -3}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+- {id: arcade-n3, name: Arcade of the Decumanus, at: [34.075669, -5.553299], turn: 138.5, rank: 3, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 65, depth: 4.4, height: 4.6, slope: -2.9},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 65, depth: 4.4, height: 4.6, standing: 0.3, slope: -2.9}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 65, depth: 4.4, height: 4.6, standing: 0.3, slope: -2.9}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: arcade-n4, name: Arcade of the Decumanus, at: [34.07603, -5.552807], turn: 138.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 44, depth: 4.4, height: 4.6, slope: -2},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 44, depth: 4.4, height: 4.6, standing: 0.3, slope: -2}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 44, depth: 4.4, height: 4.6, standing: 0.3, slope: -2}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+- {id: arcade-s1, name: Arcade of the Decumanus, at: [34.074885, -5.554128], turn: 318.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 23, depth: 4.4, height: 4.6, slope: 1},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 23, depth: 4.4, height: 4.6, standing: 0.3, slope: 1}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 23, depth: 4.4, height: 4.6, standing: 0.3, slope: 1}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+- {id: arcade-s2, name: Arcade of the Decumanus, at: [34.075087, -5.553852], turn: 318.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 37, depth: 4.4, height: 4.6, slope: 1.7},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 37, depth: 4.4, height: 4.6, standing: 0.3, slope: 1.7}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 37, depth: 4.4, height: 4.6, standing: 0.3, slope: 1.7}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+- {id: arcade-s3, name: Arcade of the Decumanus, at: [34.075424, -5.553392], turn: 318.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 64, depth: 4.4, height: 4.6, slope: 2.9},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 64, depth: 4.4, height: 4.6, standing: 0.3, slope: 2.9}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 64, depth: 4.4, height: 4.6, standing: 0.3, slope: 2.9}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+- {id: arcade-s4, name: Arcade of the Decumanus, at: [34.075713, -5.552998], turn: 318.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 29, depth: 4.4, height: 4.6, slope: 1.3},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 29, depth: 4.4, height: 4.6, standing: 0.3, slope: 1.3}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 29, depth: 4.4, height: 4.6, standing: 0.3, slope: 1.3}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+- {id: arcade-s5, name: Arcade of the Decumanus, at: [34.075936, -5.552693], turn: 318.5, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: arcade, width: 34, depth: 4.4, height: 4.6, slope: 1.5},
+   phases: [[170, 420, whole], [420, 560, ruin, {kind: volubilitan, form: arcade, width: 34, depth: 4.4, height: 4.6, standing: 0.3, slope: 1.5}], [1930, now, ruin, {kind: volubilitan, form: arcade, width: 34, depth: 4.4, height: 4.6, standing: 0.3, slope: 1.5}]],
+   built: about 170,
+   text: "Covered walks ran along both sides of the main street, with shops behind them. In the north-east quarter alone 120 shops of about 24 square metres have been dug. Shopkeepers and their families often lived in a loft above. How many arches stand is drawn by rule.",
+   wiki: "fr:Site archéologique de Volubilis", minor: true}
+
+# Houses of the north-east quarter and the south. Their outlines are those of the plan of the site, their courts are
+# placed by rule, and the years they were dug are estimates except where a text names one
+- {id: gordian-palace, name: Palace of Gordian, at: [34.075909, -5.553557], turn: 139.3, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 66.1, depth: 66.9, height: 7, gardens: [[-16, -4, 20, 24], [17, -6, 15, 18]], yards: [[14, 22, 8, 8]]},
+   phases: [[241, 330, whole], [330, 520, ruin, {kind: domus, width: 66.1, depth: 66.9, height: 4, gardens: [[-16, -4, 20, 24], [17, -6, 15, 18]], yards: [[14, 22, 8, 8]]}], [1925, now, ruin, {kind: domus, width: 66.1, depth: 66.9, height: 2.8, gardens: [[-16, -4, 20, 24], [17, -6, 15, 18]], yards: [[14, 22, 8, 8]]}]],
+   built: "238 to 244",
+   text: "The largest house of the town, 74 by 69 metres with 74 rooms, made of two older houses between 238 and 244. The governor probably lived and worked here when he was in town. It had baths of its own, a dozen shops behind its row of columns, and three olive presses. Many of the people in it were servants and slaves, who left no names.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: house-orpheus, name: House of Orpheus, at: [34.07184, -5.554741], turn: 356.3, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 70.5, depth: 29.6, height: 6.2, gardens: [[8, -3, 18, 12]], yards: [[-20, 4, 9, 9]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 70.5, depth: 29.6, height: 4, gardens: [[8, -3, 18, 12]], yards: [[-20, 4, 9, 9]]}], [1927, now, ruin, {kind: domus, width: 70.5, depth: 29.6, height: 2.8, gardens: [[8, -3, 18, 12]], yards: [[-20, 4, 9, 9]]}]],
+   built: "2nd or 3rd century",
+   text: "The great house of the southern quarter fills a whole block of about 1,700 square metres. On the floor of its hall Orpheus plays to a ring of beasts and birds, in the largest round mosaic of the town. It had two baths, one perhaps for guests, and an oil press. The mosaic came to light between 1926 and 1928.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: house-venus, name: House of Venus, at: [34.075009, -5.552778], turn: 327.7, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 30.3, depth: 36.1, height: 6.2, gardens: [[0, -2.2, 12.7, 12.3]], yards: [[8.5, 11.6, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 30.3, depth: 36.1, height: 4, gardens: [[0, -2.2, 12.7, 12.3]], yards: [[8.5, 11.6, 5, 5]]}], [1918, now, ruin, {kind: domus, width: 30.3, depth: 36.1, height: 2.8, gardens: [[0, -2.2, 12.7, 12.3]], yards: [[8.5, 11.6, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "One of the richest houses, on the second street. Mosaics show Diana surprised at her bath, Hylas pulled into the water by nymphs, and a chariot race with teams of peacocks, geese and ducks. The archaeologists of the site date these three to the 4th century, so rich families still lived here long after Rome had left. A bronze head of Cato stood on its base in one room. Later people lit their hearth on one of the floors.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: house-ephebe, name: House of the Ephebe, at: [34.074372, -5.555782], turn: 159.7, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 36.6, depth: 60.2, height: 6.2, gardens: [[0, -3.6, 15.4, 20]], yards: [[10.2, 19.3, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 36.6, depth: 60.2, height: 4, gardens: [[0, -3.6, 15.4, 20]], yards: [[10.2, 19.3, 5, 5]]}], [1932, now, ruin, {kind: domus, width: 36.6, depth: 60.2, height: 2.8, gardens: [[0, -3.6, 15.4, 20]], yards: [[10.2, 19.3, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "Named after the bronze youth with a crown of ivy that was found here in 1932 and is now in Rabat. Around its court lie rooms with mosaics, one of Bacchus in a chariot drawn by leopards or tigers. Under the house is a tomb from before Rome, so this was once ground outside the town.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: house-hercules, name: House of the Labours of Hercules, at: [34.07497, -5.554711], turn: 143.3, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 36.3, depth: 63.2, height: 6.2, gardens: [[0, -3.8, 15.2, 20]], yards: [[10.2, 20.2, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 36.3, depth: 63.2, height: 4, gardens: [[0, -3.8, 15.2, 20]], yards: [[10.2, 20.2, 5, 5]]}], [1925, now, ruin, {kind: domus, width: 36.3, depth: 63.2, height: 2.8, gardens: [[0, -3.8, 15.2, 20]], yards: [[10.2, 20.2, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "With 41 rooms on 2,000 square metres it was one of the largest houses. Its dining room has the twelve labours of Hercules on the floor, clumsily drawn and much loved. They may flatter the emperor Commodus, who liked to be seen as Hercules.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: house-cavalier, name: House of the Cavalier, at: [34.074746, -5.554965], turn: 160.2, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 34.4, depth: 56.1, height: 6.2, gardens: [[0, -3.4, 14.4, 19.1]], yards: [[9.6, 18, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 34.4, depth: 56.1, height: 4, gardens: [[0, -3.4, 14.4, 19.1]], yards: [[9.6, 18, 5, 5]]}], [1918, now, ruin, {kind: domus, width: 34.4, depth: 56.1, height: 2.8, gardens: [[0, -3.4, 14.4, 19.1]], yards: [[9.6, 18, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "On a mosaic Bacchus finds the sleeping Ariadne. A bronze rider found in 1918 gave the house its name. It covers about 1,700 square metres, with eight or nine shops to the street and a large olive press, so its owners lived on oil and rents.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: house-columns, name: House of the Columns, at: [34.074624, -5.555273], turn: 156.9, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 21, depth: 46.1, height: 6.2, gardens: [[0, -2.8, 8.8, 15.7]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 21, depth: 46.1, height: 4, gardens: [[0, -2.8, 8.8, 15.7]]}], [1920, now, ruin, {kind: domus, width: 21, depth: 46.1, height: 2.8, gardens: [[0, -2.8, 8.8, 15.7]]}]],
+   built: "2nd or 3rd century",
+   text: "Around the pool of its garden stand columns with twisted shafts. A wide door with columns led in from the street, with smaller doors beside it for people on foot.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-desultor, name: House of the Athlete, at: [34.073507, -5.555319], turn: 346.2, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 70.3, depth: 30.5, height: 6.2, gardens: [[0, -1.8, 22, 10.4]], yards: [[19.7, 9.8, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 70.3, depth: 30.5, height: 4, gardens: [[0, -1.8, 22, 10.4]], yards: [[19.7, 9.8, 5, 5]]}], [1925, now, ruin, {kind: domus, width: 70.3, depth: 30.5, height: 2.8, gardens: [[0, -1.8, 22, 10.4]], yards: [[19.7, 9.8, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "On a small mosaic a man rides a donkey backwards and holds up a cup, a joke about the riders who jumped from horse to horse in the circus. Another floor shows men fishing with line and net.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis]}
+- {id: house-dog, name: House of the Dog, at: [34.073795, -5.555409], turn: 351.4, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 27.9, depth: 32.9, height: 6.2, gardens: [[0, -2, 11.7, 11.2]], yards: [[7.8, 10.5, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 27.9, depth: 32.9, height: 4, gardens: [[0, -2, 11.7, 11.2]], yards: [[7.8, 10.5, 5, 5]]}], [1916, now, ruin, {kind: domus, width: 27.9, depth: 32.9, height: 2.8, gardens: [[0, -2, 11.7, 11.2]], yards: [[7.8, 10.5, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "A house by the arch, named after the bronze dog, ready to leap, that was found in its court in 1916. The dog was part of a fountain.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-dionysus, name: House of Dionysus and the Four Seasons, at: [34.075297, -5.554321], turn: 138, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 16.4, depth: 57.1, height: 6.2, gardens: [[0, -3.4, 6.9, 19.4]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 16.4, depth: 57.1, height: 4, gardens: [[0, -3.4, 6.9, 19.4]]}], [1935, now, ruin, {kind: domus, width: 16.4, depth: 57.1, height: 2.8, gardens: [[0, -3.4, 6.9, 19.4]]}]],
+   built: "2nd or 3rd century",
+   text: "Its mosaic of 7.6 by 6.2 metres shows Bacchus leaning on a pillar, with muses, fish, birds and the four seasons.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-nymphs, name: House of the Bath of the Nymphs, at: [34.0754, -5.554177], turn: 138.1, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 16.6, depth: 54.2, height: 6.2, gardens: [[0, -3.3, 7, 18.4]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 16.6, depth: 54.2, height: 4, gardens: [[0, -3.3, 7, 18.4]]}], [1935, now, ruin, {kind: domus, width: 16.6, depth: 54.2, height: 2.8, gardens: [[0, -3.3, 7, 18.4]]}]],
+   built: "2nd or 3rd century",
+   text: "A long narrow house between two others, named after its mosaic. Like its neighbours it had its shops on the street and the family's rooms behind.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-beasts, name: House of the Wild Beasts, at: [34.075485, -5.554056], turn: 138.1, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 13.7, depth: 54.2, height: 6.2, gardens: [[0, -3.3, 5.8, 18.4]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 13.7, depth: 54.2, height: 4, gardens: [[0, -3.3, 5.8, 18.4]]}], [1935, now, ruin, {kind: domus, width: 13.7, depth: 54.2, height: 2.8, gardens: [[0, -3.3, 5.8, 18.4]]}]],
+   built: "2nd or 3rd century",
+   text: "The mosaic of lions, bulls and other animals that names it is large, 6.2 by 3.5 metres, but in a poor state. A second small flat lies inside the house, perhaps for relatives or tenants.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-flavius, name: House of Flavius Germanus, at: [34.075169, -5.554479], turn: 139.3, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 20.8, depth: 59.2, height: 6.2, gardens: [[0, -3.6, 8.7, 20]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 20.8, depth: 59.2, height: 4, gardens: [[0, -3.6, 8.7, 20]]}], [1932, now, ruin, {kind: domus, width: 20.8, depth: 59.2, height: 2.8, gardens: [[0, -3.6, 8.7, 20]]}]],
+   built: "2nd or 3rd century",
+   text: "The only house whose owner we can name: Titus Flavius Germanus, by an altar in it to the gods of the home. It had shops on two streets and a bakery with its own mill and stores for grain.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-west-gordian, name: House west of the Palace of Gordian, at: [34.075602, -5.553888], turn: 142.4, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 23.7, depth: 56.1, height: 6.2, gardens: [[0, -3.4, 10, 19.1]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 23.7, depth: 56.1, height: 4, gardens: [[0, -3.4, 10, 19.1]]}], [1928, now, ruin, {kind: domus, width: 23.7, depth: 56.1, height: 2.8, gardens: [[0, -3.4, 10, 19.1]]}]],
+   built: "2nd or 3rd century",
+   text: "A house around a small court with a pool, with shops on two streets, a second flat with heated rooms, and a cold pool large enough for several people.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-disciplina, name: House of the Disciplinae, at: [34.076275, -5.553067], turn: 140.2, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 42.6, depth: 67.7, height: 6.2, gardens: [[0, -4.1, 17.9, 20]], yards: [[11.9, 21.7, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 42.6, depth: 67.7, height: 4, gardens: [[0, -4.1, 17.9, 20]], yards: [[11.9, 21.7, 5, 5]]}], [1950, now, ruin, {kind: domus, width: 42.6, depth: 67.7, height: 2.8, gardens: [[0, -4.1, 17.9, 20]], yards: [[11.9, 21.7, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "A very large court with rooms around it and shops to the north and south. It is named after an inscription to Discipline, a virtue that the army worshipped, so perhaps a club of soldiers met here and not a family.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-nereids, name: House of the Nereids, at: [34.07494, -5.553696], turn: 318.7, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 36.9, depth: 37.1, height: 6.2, gardens: [[0, -2.2, 15.5, 12.6]], yards: [[10.3, 11.9, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 36.9, depth: 37.1, height: 4, gardens: [[0, -2.2, 15.5, 12.6]], yards: [[10.3, 11.9, 5, 5]]}], [1938, now, ruin, {kind: domus, width: 36.9, depth: 37.1, height: 2.8, gardens: [[0, -2.2, 15.5, 12.6]], yards: [[10.3, 11.9, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "Sea nymphs on a mosaic name this house. Just south of it, by the aqueduct, were small baths for the neighbourhood, with a door to the street.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-presses, name: House of the Two Presses, at: [34.07518, -5.553386], turn: 321.5, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 30.7, depth: 38.5, height: 6.2, gardens: [[0, -2.3, 12.9, 13.1]], yards: [[8.6, 12.3, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 30.7, depth: 38.5, height: 4, gardens: [[0, -2.3, 12.9, 13.1]], yards: [[8.6, 12.3, 5, 5]]}], [1940, now, ruin, {kind: domus, width: 30.7, depth: 38.5, height: 2.8, gardens: [[0, -2.3, 12.9, 13.1]], yards: [[8.6, 12.3, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "Two olive presses stood in this house of 1,065 square metres, which had doors to the main street and to the lane behind. In all 58 pressing rooms are known in the town, many of them in large houses.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-bust, name: House of the Bronze Bust, at: [34.074798, -5.553109], turn: 315.1, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 38.3, depth: 36.7, height: 6.2, gardens: [[0, -2.2, 16.1, 12.5]], yards: [[10.7, 11.7, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 38.3, depth: 36.7, height: 4, gardens: [[0, -2.2, 16.1, 12.5]], yards: [[10.7, 11.7, 5, 5]]}], [1944, now, ruin, {kind: domus, width: 38.3, depth: 36.7, height: 2.8, gardens: [[0, -2.2, 16.1, 12.5]], yards: [[10.7, 11.7, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "The bronze head of a young king found here is probably Juba II, though others have been proposed. It may have stood in the House of Venus across the street before somebody carried it over. In a corner of the house was a bakery with three mills.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-coin, name: House of the Gold Coin, at: [34.075695, -5.552448], turn: 323.3, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 32.6, depth: 60.7, height: 6.2, gardens: [[0, -3.6, 13.7, 20]], yards: [[9.1, 19.4, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 32.6, depth: 60.7, height: 4, gardens: [[0, -3.6, 13.7, 20]], yards: [[9.1, 19.4, 5, 5]]}], [1945, now, ruin, {kind: domus, width: 32.6, depth: 60.7, height: 2.8, gardens: [[0, -3.6, 13.7, 20]], yards: [[9.1, 19.4, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "One of the largest houses of the street, nearly 1,700 square metres, half dwelling and half shops, workrooms and a bakery. A gold coin found in it gave the name.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-bacchus, name: House of the Marble Bacchus, at: [34.075551, -5.552835], turn: 321, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 28.5, depth: 41.4, height: 6.2, gardens: [[0, -2.5, 12, 14.1]], yards: [[8, 13.2, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 28.5, depth: 41.4, height: 4, gardens: [[0, -2.5, 12, 14.1]], yards: [[8, 13.2, 5, 5]]}], [1944, now, ruin, {kind: domus, width: 28.5, depth: 41.4, height: 2.8, gardens: [[0, -2.5, 12, 14.1]], yards: [[8, 13.2, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "Named after a statue of Bacchus in marble, a stone used sparingly here. It held two flats, one around a large court and one around a small one, and a bakery.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-sundial, name: House of the Sundial, at: [34.075371, -5.553094], turn: 321.5, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 29.5, depth: 38.5, height: 6.2, gardens: [[0, -2.3, 12.4, 13.1]], yards: [[8.3, 12.3, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 29.5, depth: 38.5, height: 4, gardens: [[0, -2.3, 12.4, 13.1]], yards: [[8.3, 12.3, 5, 5]]}], [1934, now, ruin, {kind: domus, width: 29.5, depth: 38.5, height: 2.8, gardens: [[0, -2.3, 12.4, 13.1]], yards: [[8.3, 12.3, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "A sundial found in 1934 names it. In the middle of the 3rd century its owner built baths of 230 square metres over an old street. They had doors to the street, so perhaps neighbours paid to use them.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-semi-columns, name: House of the Half Columns, at: [34.074755, -5.553981], turn: 319.9, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 22.4, depth: 34, height: 6.2, gardens: [[0, -2, 9.4, 11.6]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 22.4, depth: 34, height: 4, gardens: [[0, -2, 9.4, 11.6]]}], [1936, now, ruin, {kind: domus, width: 22.4, depth: 34, height: 2.8, gardens: [[0, -2, 9.4, 11.6]]}]],
+   built: "2nd or 3rd century",
+   text: "Half columns frame its large hall, which opens to the street. There was an oil press in the western part.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-portico, name: House of the Portico, at: [34.075165, -5.552483], turn: 329.1, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 33.1, depth: 35, height: 6.2, gardens: [[0, -2.1, 13.9, 11.9]], yards: [[9.3, 11.2, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 33.1, depth: 35, height: 4, gardens: [[0, -2.1, 13.9, 11.9]], yards: [[9.3, 11.2, 5, 5]]}], [1946, now, ruin, {kind: domus, width: 33.1, depth: 35, height: 2.8, gardens: [[0, -2.1, 13.9, 11.9]], yards: [[9.3, 11.2, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "It opens to the street through a covered walk with columns, from which it has its name. It had a small open court, a dining room and shops.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-ring, name: House of the Gold Ring, at: [34.074542, -5.553403], turn: 317.4, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 28, depth: 36.9, height: 6.2, gardens: [[0, -2.2, 11.8, 12.5]], yards: [[7.8, 11.8, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 28, depth: 36.9, height: 4, gardens: [[0, -2.2, 11.8, 12.5]], yards: [[7.8, 11.8, 5, 5]]}], [1944, now, ruin, {kind: domus, width: 28, depth: 36.9, height: 2.8, gardens: [[0, -2.2, 11.8, 12.5]], yards: [[7.8, 11.8, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "Named after a gold ring found in it. Streets ran along all four sides, and it had an oil press, shops and rooms below the ground.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-pilasters, name: House of the Large Pilasters, at: [34.074465, -5.552797], turn: 322.6, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 37.2, depth: 33.9, height: 6.2, gardens: [[0, -2, 15.6, 11.5]], yards: [[10.4, 10.8, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 37.2, depth: 33.9, height: 4, gardens: [[0, -2, 15.6, 11.5]], yards: [[10.4, 10.8, 5, 5]]}], [1946, now, ruin, {kind: domus, width: 37.2, depth: 33.9, height: 2.8, gardens: [[0, -2, 15.6, 11.5]], yards: [[10.4, 10.8, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "Flat pillars decorate its front, and its southern wall leans on the wall of the town. It covers 1,235 square metres, with a court and pool, and a separate flat in the south.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-crypt, name: House of the Crypt, at: [34.074243, -5.553189], turn: 326.4, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 16.6, depth: 28.7, height: 6.2, gardens: [[0, -1.7, 7, 9.8]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 16.6, depth: 28.7, height: 4, gardens: [[0, -1.7, 7, 9.8]]}], [1946, now, ruin, {kind: domus, width: 16.6, depth: 28.7, height: 2.8, gardens: [[0, -1.7, 7, 9.8]]}]],
+   built: "2nd or 3rd century",
+   text: "Named after its vaulted cellar. On its mosaic Diana bathes with two nymphs, Pegasus stands by, and Actaeon is turning into a stag. An oil press worked at the back.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-trefoil, name: House of the Trefoil Basin, at: [34.075333, -5.552124], turn: 339, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 26.7, depth: 29.9, height: 6.2, gardens: [[0, -1.8, 11.2, 10.2]], yards: [[7.5, 9.6, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 26.7, depth: 29.9, height: 4, gardens: [[0, -1.8, 11.2, 10.2]], yards: [[7.5, 9.6, 5, 5]]}], [1950, now, ruin, {kind: domus, width: 26.7, depth: 29.9, height: 2.8, gardens: [[0, -1.8, 11.2, 10.2]], yards: [[7.5, 9.6, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "The pool in its court has the shape of a clover leaf. A bakery stood at its north-west side.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-no-peristyle, name: House without a Peristyle, at: [34.075415, -5.551883], turn: 342.6, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 27.4, depth: 33.6, height: 6.2, gardens: [], yards: [[0, 0, 9, 10]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 27.4, depth: 33.6, height: 4, gardens: [], yards: [[0, 0, 9, 10]]}], [1950, now, ruin, {kind: domus, width: 27.4, depth: 33.6, height: 2.8, gardens: [], yards: [[0, 0, 9, 10]]}]],
+   built: "2nd or 3rd century",
+   text: "An unusual house without shops and without a court of columns. Around a small yard with a basin lie its rooms, three of them in a row, probably stores.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-cistern, name: House of the Cistern, at: [34.075105, -5.55547], turn: 161.8, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 64.2, depth: 44.5, height: 6.2, gardens: [[0, -2.7, 22, 15.1]], yards: [[18, 14.2, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 64.2, depth: 44.5, height: 4, gardens: [[0, -2.7, 22, 15.1]], yards: [[18, 14.2, 5, 5]]}], [1950, now, ruin, {kind: domus, width: 64.2, depth: 44.5, height: 2.8, gardens: [[0, -2.7, 22, 15.1]], yards: [[18, 14.2, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "It was built over small baths of the late 1st century, probably the oldest of the town. Christians buried their dead in its ruins after Rome, heads to the west, in graves of stone slabs.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: house-compass, name: House of the Compass, at: [34.07411, -5.55615], turn: 157.1, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 47.6, depth: 32.8, height: 6.2, gardens: [[0, -2, 20, 11.2]], yards: [[13.3, 10.5, 5, 5]]},
+   phases: [[190, 420, whole], [420, 610, ruin, {kind: domus, width: 47.6, depth: 32.8, height: 4, gardens: [[0, -2, 20, 11.2]], yards: [[13.3, 10.5, 5, 5]]}], [1930, now, ruin, {kind: domus, width: 47.6, depth: 32.8, height: 2.8, gardens: [[0, -2, 20, 11.2]], yards: [[13.3, 10.5, 5, 5]]}]],
+   built: "2nd or 3rd century",
+   text: "A house of 890 square metres on two levels, because of the slope, on the street to the western gate. Its ruins too became a Christian burial ground.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: bakery, name: Bakery, at: [34.073624, -5.554699], turn: 165, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 34, depth: 17, height: 5},
+   phases: [[190, 420, whole], [420, 560, ruin, {kind: domus, width: 34, depth: 17, height: 3}], [1930, now, ruin, {kind: domus, width: 34, depth: 17, height: 2.4}]],
+   built: "2nd or 3rd century",
+   text: "Rooms and shops on the street to the forum. Sixteen bakeries have been counted in the town, and 64 millstones of volcanic rock. Donkeys turned the large mills, and people, often slaves in Roman towns, turned the small ones. That this very block baked is a guess.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: bakery-west-house, name: House west of the bakery, at: [34.072896, -5.55547], turn: 353, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 34, depth: 20, height: 5.5, yards: [[4, 2, 9, 7]]},
+   phases: [[190, 420, whole], [420, 560, ruin, {kind: domus, width: 34, depth: 20, height: 3, yards: [[4, 2, 9, 7]]}], [1935, now, ruin, {kind: domus, width: 34, depth: 20, height: 2.4, yards: [[4, 2, 9, 7]]}]],
+   built: "2nd or 3rd century",
+   text: "A plain house south-west of the forum. Most people of the town lived in two rooms of brick and dried mud, and such houses are far less often shown.",
+   wiki: "fr:Site archéologique de Volubilis"}
+
+# The sanctuary across the stream, the gates of the wall of 168 and 169, and the fort
+- {id: temple-b, name: "Temple B, of Saturn", at: [34.073184, -5.552332], turn: 265, rank: 1, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 53, depth: 55, height: 4.6, walk: 6, spacing: 3.6, plain: true, wall: 5.2},
+   phases: [[60, 300, whole], [300, 1000, ruin], [1925, now, ruin, {kind: palmyrene, form: court, width: 53, depth: 55, height: 4.6, walk: 6, spacing: 3.6, plain: true, wall: 1.4, standing: 0.1}]],
+   built: "from the 1st century BCE, walled in the 1st century",
+   text: "Across the ravine of the Fertassa the people of Volubilis kept a holy place of their own, older than the Roman town. They set up about 900 small stones here with a figure at prayer or an offering, and none with a name. Later it got walls, halls on three sides and three altars in its court. Most scholars call its god Saturn, after Baal Hammon of Carthage, but it may have been a local one, perhaps Aulisua.",
+   wiki: "fr:Site archéologique de Volubilis", also: [Volubilis, "https://cyberdoc.univ-lemans.fr/theses/2008/2008LEMA3003_1.pdf"]}
+- {id: temple-b-altars, name: Altars of temple B, at: [34.073184, -5.552365], turn: 265, rank: 4, evidence: excavated,
+   shape: {kind: platform, width: 12, depth: 3.5, height: 1.1, colour: stone},
+   phases: [[40 BCE, 600, whole], [1925, now, whole]],
+   built: "1st century BCE to 2nd century",
+   text: "Three altars stood in the middle of the court. Their size here is an estimate.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: tangier-gate, name: Tangier Gate, at: [34.076763, -5.551637], turn: 48.5, rank: 2, evidence: excavated,
+   shape: {kind: volubilitan, form: gate, width: 20, depth: 8, height: 9.5, openings: 3},
+   phases: [[169, 480, whole], [480, 1968, ruin, {kind: volubilitan, form: gate, width: 20, depth: 8, height: 9.5, openings: 3, standing: 0.2}], [1968, now, ruin, {kind: volubilitan, form: gate, width: 20, depth: 8, height: 9.5, openings: 3, standing: 0.8}]],
+   built: "168 to 169",
+   text: "The main street ends at this gate with one way for carts and two for people on foot, where the road to Tingis began, today's Tangier. The wall was built in 168 and 169 under Marcus Aurelius. The gate was put up again from 1967 to 1969, a restoration that scholars dispute.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: north-west-gate, name: North-west gate, at: [34.074676, -5.557858], turn: 315.9, rank: 3, evidence: excavated,
+   shape: {kind: volubilitan, form: gate, width: 20, depth: 8, height: 9.5, openings: 3},
+   phases: [[169, 1000, whole], [1000, now, ruin, {kind: volubilitan, form: gate, width: 20, depth: 8, height: 9.5, openings: 3, standing: 0.2}]],
+   built: "168 to 169",
+   text: "A gate with three ways in the northern wall. Only its foot is left.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: north-gate, name: North gate, at: [34.075486, -5.556284], turn: 341.6, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: gate, width: 15, depth: 8, height: 9.5, openings: 1},
+   phases: [[169, 480, whole], [480, now, ruin, {kind: volubilitan, form: gate, width: 15, depth: 8, height: 9.5, openings: 1, standing: 0.2}]],
+   built: "168 to 169",
+   text: "One of the smaller gates of the wall. Sources count six, eight or nine gates in all.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: north-east-gate, name: Small north gate, at: [34.076223, -5.555003], turn: 319.6, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: gate, width: 14, depth: 8, height: 9.5, openings: 1},
+   phases: [[169, 480, whole], [480, now, ruin, {kind: volubilitan, form: gate, width: 14, depth: 8, height: 9.5, openings: 1, standing: 0.2}]],
+   built: "168 to 169",
+   text: "A small gate behind the houses of the north-east quarter.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: west-gate, name: West gate, at: [34.072608, -5.558987], turn: 247, rank: 2, evidence: excavated,
+   shape: {kind: volubilitan, form: gate, width: 16, depth: 8, height: 9.5, openings: 1},
+   phases: [[169, 1000, whole], [1000, now, ruin, {kind: volubilitan, form: gate, width: 16, depth: 8, height: 9.5, openings: 1, standing: 0.2}]],
+   built: "168 to 169",
+   text: "The gate to the river and the plain. In the 8th century a quarter grew up beside it whose finds differ from the rest of the town: eastern coins, new kinds of pots. Perhaps Arab soldiers and their families lived there.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://sitedevolubilis.org/wp-content/uploads/2021/06/2018-19_Volubilis_Project_Report.pdf"]}
+- {id: south-east-gate, name: South-east gate, at: [34.070881, -5.552744], turn: 100, rank: 3, evidence: excavated,
+   shape: {kind: volubilitan, form: gate, width: 15, depth: 8, height: 9.5, openings: 1},
+   phases: [[169, 480, whole], [480, now, ruin, {kind: volubilitan, form: gate, width: 15, depth: 8, height: 9.5, openings: 1, standing: 0.2}]],
+   built: "168 to 169",
+   text: "The gate towards the Zerhoun and its springs. Visitors come in close to it today.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: south-gate, name: South gate, at: [34.069964, -5.557033], turn: 190, rank: 4, evidence: excavated,
+   shape: {kind: volubilitan, form: gate, width: 14, depth: 8, height: 9.5, openings: 1},
+   phases: [[169, 1000, whole], [1000, now, ruin, {kind: volubilitan, form: gate, width: 14, depth: 8, height: 9.5, openings: 1, standing: 0.2}]],
+   built: "168 to 169",
+   text: "A gate towards the Oued Khoumane, known from its traces.",
+   wiki: "fr:Site archéologique de Volubilis"}
+- {id: tocolosida, name: Fort of Tocolosida, at: [34.038106, -5.581296], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 30, depth: 34, height: 6, yards: [[0, 6, 16, 14]]},
+   phases: [[145, 285, whole], [285, 420, ruin, {kind: domus, width: 30, depth: 34, height: 3, yards: [[0, 6, 16, 14]]}]],
+   built: about 140 to 160,
+   text: "The southernmost Roman fort in this part of Africa, on a hill 5 kilometres from the town. Horsemen first raised in Gaul and in Syria served here, with Berber recruits beside them. Its commander's house stands in the middle here. Another fort lay at Aïn Schkor to the north, whose exact place this atlas does not know, and a third at Sidi Moussa, some 20 kilometres away. The buildings and the size of the fort are estimates.",
+   wiki: Tocolsida, also: ["fr:Site archéologique de Volubilis"]}
+
+# Walila after Rome
+- {id: christian-cemetery, name: Christian graves, at: [34.073849, -5.555654], turn: 67, rank: 3, evidence: excavated,
+   shape: {kind: estelas, width: 0.7, depth: 0.25, count: 8, spacing: 4, rows: 4, gap: 4.5, height: 0.9, altars: false},
+   phases: [[599, 760, whole]],
+   built: "599 to 655, by its dated stones",
+   text: "Around the old arch the Christians of the town buried their dead. Four stones give dates between 599 and 655, in Latin and by the year count of the lost Roman province, three centuries after Rome had left. People from Altava, in today's Algeria, were among them. The places of the single graves are not evidence of any one.",
+   wiki: Volubilis, also: ["fr:Site archéologique de Volubilis"]}
+- {id: idris-court, name: Court of Idris I, at: [34.070593, -5.557825], turn: 25, rank: 1, evidence: excavated,
+   shape: {kind: volubilitan, form: yard, width: 26, depth: 26, height: 4.2},
+   phases: [[789, 860, whole], [860, 1000, ruin, {kind: volubilitan, form: yard, width: 26, depth: 26, height: 1.9}], [2003, now, floor]],
+   built: about 789,
+   text: "In 788 or 789 Idris, a great-grandson of the Prophet's grandson Hasan, came here in flight from the Abbasids. Ishaq ibn Muhammad, chief of the Awraba Berbers, took him in, and he was proclaimed imam here. Digs outside the wall found three large courts with long rooms around them, which the archaeologists take for his headquarters. Two of them are shown here. He died in 791, perhaps poisoned by order of the caliph.",
+   wiki: Idris I of Morocco, also: ["https://sitedevolubilis.org/wp-content/uploads/2021/08/Report2003.pdf", "https://sitedevolubilis.org/wp-content/uploads/2021/06/2018-19_Volubilis_Project_Report.pdf"]}
+- {id: idris-store, name: Court with the grain silos, at: [34.070863, -5.557695], turn: 25, rank: 3, evidence: excavated,
+   shape: {kind: volubilitan, form: yard, width: 27, depth: 20, height: 3.6},
+   phases: [[789, 860, whole], [2003, now, floor]],
+   built: about 789,
+   text: "Between the baths and the town wall lay a walled yard with many large pits for grain, some two metres deep, and many lost coins. The archaeologists think of a market or a public store. Its size here is an estimate.",
+   wiki: Volubilis, also: ["https://sitedevolubilis.org/wp-content/uploads/2021/08/Report2003.pdf", "https://sitedevolubilis.org/wp-content/uploads/2021/06/2018-19_Volubilis_Project_Report.pdf"]}
+- {id: idris-baths, name: Baths of Idris I, at: [34.070827, -5.557967], turn: 25, rank: 2, evidence: excavated,
+   shape: {kind: vaults, width: 15, depth: 9, height: 4.2, count: 4},
+   phases: [[789, 940, whole], [940, 1960, ruin], [1960, now, floor]],
+   built: late 8th century,
+   text: "Four small rooms, only one of them heated, built with stones from the Roman town. They are the oldest Islamic baths known in the Maghreb. Farther up lay the Roman ones that no aqueduct had filled for centuries; these took their water from the river.",
+   wiki: "fr:Site archéologique de Volubilis", also: ["https://sitedevolubilis.org/wp-content/uploads/2021/06/2018-19_Volubilis_Project_Report.pdf", Volubilis]}
+
+# Moulay Idriss Zerhoun
+- {id: mausoleum, name: Mausoleum of Moulay Idriss, at: [34.054502, -5.522491], turn: 273, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 74, depth: 52, height: 8, court: [26, 20], aisles: 5, colour: white, minaret: {at: [-28, 16], height: 30, side: 5}, pyramid: {at: [24, -12], side: 15, top: 17}},
+   phases: [[1318, 1720, whole, {kind: jamaa, width: 26, depth: 24, height: 5.5, court: [10, 8], aisles: 2, colour: white, roofs: flat, pyramid: {at: [7, -5], side: 8, top: 9}}], [1720, 1822, whole, {kind: jamaa, width: 52, depth: 42, height: 7, court: [20, 15], aisles: 4, colour: white, minaret: {at: [-20, 14], height: 24, side: 4.6}, pyramid: {at: [16, -9], side: 13, top: 15}}], [1822, now, whole]],
+   built: "tomb from 791, rebuilt from 1719 to 1721 and enlarged in 1822 and after 1956",
+   text: "Idris I was buried here in 791. In 1318 people said that his body had been found, and the place became the most visited shrine of Morocco. Moulay Ismail built it anew from 1719 to 1721. Pilgrims come for its festival every August. The town was closed to people of other faiths until 1912, and the shrine still is. Its plan and heights here are rough.",
+   wiki: Moulay Idriss Zerhoun, also: [Idris I of Morocco]}
+- {id: round-minaret, name: Mosque with the round minaret, at: [34.05657, -5.520559], turn: 273, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 17, depth: 15, height: 6, aisles: 2, colour: white},
+   phases: [[1939, now, whole]],
+   built: "1939",
+   text: "The Sentissi mosque, today a school for the Quran, is said to have the only round minaret of Morocco, covered with green tiles that spell out a chapter of the Quran. A man of the town had it built when he came back from Mecca. That it stands at this spot is likely but not certain.",
+   wiki: Moulay Idriss Zerhoun}
+- {id: round-minaret-tower, name: Round minaret, at: [34.056516, -5.520483], turn: 273, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 3.4, height: 17, cap: dome, tiled: true},
+   phases: [[1939, now, whole]],
+   built: "1939",
+   text: "The round minaret of the Sentissi mosque with its green and white tiles. Its height here is an estimate.",
+   wiki: Moulay Idriss Zerhoun}
+- {id: mi-gate, name: Gate of the town, at: [34.055285, -5.527506], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 12, depth: 6, height: 8},
+   phases: [[1720, now, whole]],
+   built: "about 1720, an estimate",
+   text: "The western gate, where the road from Volubilis comes up the hill. Its year is a guess.",
+   wiki: Moulay Idriss Zerhoun}

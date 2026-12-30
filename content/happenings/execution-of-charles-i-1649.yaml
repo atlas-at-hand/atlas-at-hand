@@ -1,0 +1,590 @@
+id: execution-of-charles-i-1649
+name: The trial and execution of Charles I
+kind: event
+checked: false
+city: london
+war: wars-of-the-three-kingdoms
+step: 11
+streets: true
+passages:   # the bridges over the Fleet, King’s Street, and the ways through the palaces and the park
+  - [[-0.10540, 51.51408], [-0.10270, 51.51405]]
+  - [[-0.10600, 51.51722], [-0.10330, 51.51712]]
+  - [[-0.12615, 51.50250], [-0.12625, 51.50210], [-0.12625, 51.50160], [-0.12622, 51.50110]]
+  - [[-0.12380, 51.49950], [-0.12430, 51.49940], [-0.12500, 51.49945], [-0.12548, 51.49962], [-0.12544, 51.49972]]
+  - [[-0.12500, 51.49910], [-0.12500, 51.49945]]
+  - [[-0.12475, 51.49975], [-0.12500, 51.49970], [-0.12490, 51.49940]]
+  - [[-0.12544, 51.49972], [-0.12530, 51.50020], [-0.12520, 51.50050], [-0.12580, 51.50041], [-0.12622, 51.50041], [-0.12622, 51.50110]]
+  - [[-0.13770, 51.50475], [-0.13700, 51.50430], [-0.13000, 51.50462], [-0.12720, 51.50460], [-0.12630, 51.50430], [-0.12540, 51.50420], [-0.12490, 51.50440]]
+  - [[-0.12490, 51.50440], [-0.12540, 51.50420], [-0.12575, 51.50452], [-0.12592, 51.50458], [-0.12625, 51.50458]]
+  - [[-0.12490, 51.50440], [-0.12360, 51.50480]]
+summary: >-
+  After two civil wars the army takes hold of Parliament, and what is left of it puts King Charles I on trial. He refuses to answer.
+  On 30 January 1649 he is beheaded in the open street before his own palace. Many in England are against it, among them some of the army’s own radicals.
+start: 1648-12-06T06:30
+end: 1649-02-08T16:00
+view: {center: [-0.1258, 51.5022], height: 1500, tilt: 55, heading: 0}
+sides:
+  - {id: king, name: The king and those who stand by him, ink: blue}
+  - {id: army, name: The army and the court, ink: red}
+  - {id: others, name: Other people, ink: teal}
+
+places:
+  - {name: House of Commons, at: [-0.12475, 51.49975], text: "The elected house sits in St Stephen’s, a former chapel of the palace."}
+  - {name: Painted Chamber, at: [-0.12500, 51.49910], text: "An old hall of the palace, where the judges meet behind closed doors. The place is an estimate, for the map shows the palace as one block."}
+  - {name: Cotton House, at: [-0.12430, 51.49940], text: "A house between the palace and the river, with a famous library. The king is held here during the trial. The map does not show it."}
+  - {name: Hell, at: [-0.12595, 51.49990], text: "A tavern beside Westminster Hall. The exact place is an estimate."}
+  - {name: The scaffold, at: [-0.12625, 51.50458], text: "It stood in the street, against the west wall of the Banqueting House."}
+  - {name: Hurst Castle, at: [-1.55110, 50.70640], text: "A small fort on a spit of shingle in the sea."}
+  - {name: Windsor Castle, at: [-0.60700, 51.48360], text: "A royal castle, held by the army."}
+
+units:
+  - id: pride-men
+    side: army
+    name: Colonel Pride’s soldiers
+    type: musketeers
+    track:
+      - {t: 1648-12-06T07:00, at: [-0.12520, 51.50050], facing: 0, frontage_m: 40, depth_m: 12, note: "Soldiers stand at every way into Parliament.", told: ["by seven (Gardiner)", "07:00"]}
+      - {t: 1648-12-06T18:30, at: [-0.12520, 51.50050], frontage_m: 40, depth_m: 12, state: gone}
+  - id: members
+    side: others
+    name: Members who are held
+    type: crowd
+    strength: 41
+    track:
+      - {t: 1648-12-06T07:30, at: [-0.12500, 51.49970], frontage_m: 4, depth_m: 4, indoors: true, strength: 5}
+      - {t: 1648-12-06T10:00, at: [-0.12500, 51.49970], frontage_m: 5, depth_m: 5, indoors: true, strength: 41}
+      - {t: 1648-12-06T10:03, at: [-0.12490, 51.49940], frontage_m: 8, depth_m: 8, indoors: true, note: "They are kept in a room called the Queen’s Court."}
+      - {t: 1648-12-06T19:25, at: [-0.12490, 51.49940], frontage_m: 8, depth_m: 8, indoors: true}
+      - {t: 1648-12-06T19:29, at: [-0.12595, 51.49990], frontage_m: 5, depth_m: 8, indoors: true, note: "They are led to the tavern for the night. The hour is an estimate."}
+      - {t: 1648-12-07T12:00, at: [-0.12595, 51.49990], state: gone, note: "They are moved to inns in the Strand. The hour is an estimate."}
+  - id: king-journey
+    side: king
+    name: The king and his guard
+    type: cavalry
+    track:
+      - {t: 1648-12-19T07:00, at: [-1.55110, 50.70640], frontage_m: 20, depth_m: 40, state: moving, note: "Soldiers bring the king out of Hurst Castle."}
+      - {t: 1648-12-19T10:00, at: [-1.79000, 50.84500], state: moving}
+      - {t: 1648-12-19T14:00, at: [-1.49500, 50.98900], state: moving}
+      - {t: 1648-12-19T17:00, at: [-1.30800, 51.06320], note: "In Winchester the mayor and the townspeople come out to welcome him."}
+      - {t: 1648-12-20T08:00, at: [-1.30800, 51.06320], state: moving}
+      - {t: 1648-12-20T17:00, at: [-0.79900, 51.21500], note: "At Farnham he speaks with Colonel Harrison, whom he had suspected of planning his murder."}
+      - {t: 1648-12-23T08:00, at: [-0.79900, 51.21500], state: moving}
+      - {t: 1648-12-23T17:00, at: [-0.60700, 51.48360], note: "He comes to Windsor Castle, a prisoner in his own house."}
+      - {t: 1649-01-19T10:00, at: [-0.60700, 51.48360], state: moving, note: "A coach takes him from Windsor to London, with soldiers around it."}
+      - {t: 1649-01-19T14:00, at: [-0.30800, 51.48600], state: moving}
+      - {t: 1649-01-19T15:00, at: [-0.22700, 51.49100], state: moving}
+      - {t: 1649-01-19T16:30, at: [-0.13850, 51.50400], state: gone, note: "He is brought to St James’s Palace."}
+  - id: commissioners
+    side: army
+    name: The judges
+    type: crowd
+    strength: 68
+    track:
+      - {t: 1649-01-08T09:30, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 52, note: "52 of the 135 who were named as judges come to the first meeting."}
+      - {t: 1649-01-08T13:00, at: [-0.12500, 51.49910], state: gone}
+      - {t: 1649-01-20T12:00, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 60}
+      - {t: 1649-01-20T13:55, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 60}
+      - {t: 1649-01-20T13:57, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true, strength: 68, note: "68 answer when their names are called."}
+      - {t: 1649-01-20T15:30, at: [-0.12549, 51.49962], state: gone}
+      - {t: 1649-01-22T14:00, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true}
+      - {t: 1649-01-22T15:30, at: [-0.12549, 51.49962], state: gone}
+      - {t: 1649-01-23T14:00, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true}
+      - {t: 1649-01-23T15:00, at: [-0.12549, 51.49962], state: gone}
+      - {t: 1649-01-25T09:30, at: [-0.12503, 51.49902], frontage_m: 8, depth_m: 8, indoors: true, strength: 30}
+      - {t: 1649-01-25T13:00, at: [-0.12503, 51.49902], state: gone}
+      - {t: 1649-01-27T13:00, at: [-0.12549, 51.49962], facing: 10, frontage_m: 16, depth_m: 7, indoors: true, strength: 67}
+      - {t: 1649-01-27T15:15, at: [-0.12549, 51.49962], state: gone}
+      - {t: 1649-01-29T13:30, at: [-0.12500, 51.49910], frontage_m: 8, depth_m: 14, indoors: true, strength: 48}
+      - {t: 1649-01-29T16:00, at: [-0.12500, 51.49910], state: gone}
+  - id: hall-guard
+    side: army
+    name: Colonel Axtell’s soldiers
+    type: musketeers
+    track:
+      - {t: 1649-01-20T13:30, at: [-0.12541, 51.49983], facing: 10, frontage_m: 16, depth_m: 4, indoors: true, note: "Soldiers stand between the court and the public."}
+      - {t: 1649-01-20T15:40, at: [-0.12541, 51.49983], state: gone}
+      - {t: 1649-01-22T13:30, at: [-0.12541, 51.49983], facing: 10, frontage_m: 16, depth_m: 4, indoors: true}
+      - {t: 1649-01-22T15:40, at: [-0.12541, 51.49983], state: gone}
+      - {t: 1649-01-23T13:30, at: [-0.12541, 51.49983], facing: 10, frontage_m: 16, depth_m: 4, indoors: true}
+      - {t: 1649-01-23T15:10, at: [-0.12541, 51.49983], state: gone}
+      - {t: 1649-01-27T12:30, at: [-0.12541, 51.49983], facing: 10, frontage_m: 16, depth_m: 4, indoors: true}
+      - {t: 1649-01-27T15:40, at: [-0.12541, 51.49983], state: gone}
+  - id: hall-public
+    side: others
+    name: The public in the hall
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1649-01-20T13:40, at: [-0.12528, 51.50006], facing: 190, frontage_m: 16, depth_m: 26, indoors: true}
+      - {t: 1649-01-20T15:40, at: [-0.12528, 51.50006], state: gone}
+      - {t: 1649-01-22T13:40, at: [-0.12528, 51.50006], facing: 190, frontage_m: 16, depth_m: 26, indoors: true}
+      - {t: 1649-01-22T15:40, at: [-0.12528, 51.50006], state: gone}
+      - {t: 1649-01-23T13:40, at: [-0.12528, 51.50006], facing: 190, frontage_m: 16, depth_m: 26, indoors: true}
+      - {t: 1649-01-23T15:10, at: [-0.12528, 51.50006], state: gone}
+      - {t: 1649-01-27T12:40, at: [-0.12528, 51.50006], facing: 190, frontage_m: 16, depth_m: 26, indoors: true}
+      - {t: 1649-01-27T15:30, at: [-0.12528, 51.50006], state: gone}
+  - id: king-boat
+    side: army
+    name: Boat with the king
+    type: ship
+    track:
+      - {t: 1649-01-20T12:20, at: [-0.12360, 51.50480], facing: 190, frontage_m: 4, depth_m: 12}
+      - {t: 1649-01-20T12:24, at: [-0.12360, 51.50480], facing: 190, frontage_m: 4, depth_m: 12, state: moving, note: "The king is rowed the short way to Westminster, so that no crowd can greet him in the street."}
+      - {t: 1649-01-20T12:36, at: [-0.12370, 51.49955], frontage_m: 4, depth_m: 12}
+      - {t: 1649-01-20T13:00, at: [-0.12370, 51.49955], frontage_m: 4, depth_m: 12, state: gone}
+  - id: witnesses
+    side: others
+    name: Witnesses
+    type: crowd
+    strength: 33
+    track:
+      - {t: 1649-01-25T09:30, at: [-0.12497, 51.49918], frontage_m: 8, depth_m: 6, indoors: true, note: "Witnesses tell where they saw the king with his army."}
+      - {t: 1649-01-25T13:00, at: [-0.12497, 51.49918], state: gone}
+  - id: street-soldiers
+    side: army
+    name: Soldiers along King’s Street
+    type: infantry
+    track:
+      - {t: 1649-01-27T15:00, at: [-0.12605, 51.50170], facing: 270, frontage_m: 130, depth_m: 3}
+      - {t: 1649-01-27T16:15, at: [-0.12605, 51.50170], facing: 270, frontage_m: 130, depth_m: 3, state: gone}
+  - id: street-people
+    side: others
+    name: People at the stalls and windows
+    type: crowd
+    strength: 150
+    track:
+      - {t: 1649-01-27T15:00, at: [-0.12645, 51.50175], facing: 90, frontage_m: 120, depth_m: 4}
+      - {t: 1649-01-27T16:15, at: [-0.12645, 51.50175], facing: 90, frontage_m: 120, depth_m: 4, state: gone}
+  - id: park-soldiers
+    side: army
+    name: Regiments in the park
+    type: infantry
+    track:
+      - {t: 1649-01-30T09:30, at: [-0.13250, 51.50485], facing: 180, frontage_m: 420, depth_m: 8, note: "Two rows of foot soldiers stand along the way through the park. The drums beat."}
+      - {t: 1649-01-30T10:40, at: [-0.13250, 51.50485], frontage_m: 420, depth_m: 8, state: gone}
+  - id: scaffold-guard
+    side: army
+    name: Soldiers around the scaffold
+    type: pike
+    track:
+      - {t: 1649-01-30T09:00, at: [-0.12645, 51.50458], facing: 270, frontage_m: 50, depth_m: 6}
+      - {t: 1649-01-30T15:00, at: [-0.12645, 51.50458], facing: 270, frontage_m: 50, depth_m: 6, state: gone}
+  - id: crowd-north
+    side: others
+    name: The crowd in Whitehall
+    type: crowd
+    strength: 600
+    track:
+      - {t: 1649-01-30T10:00, at: [-0.12672, 51.50535], facing: 170, frontage_m: 26, depth_m: 80, note: "People wait in the street for hours."}
+      - {t: 1649-01-30T14:12, at: [-0.12672, 51.50535], facing: 170, frontage_m: 26, depth_m: 80, state: routed}
+      - {t: 1649-01-30T14:18, at: [-0.12733, 51.50735], frontage_m: 40, depth_m: 60, state: gone}
+  - id: crowd-south
+    side: others
+    name: The crowd towards Westminster
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1649-01-30T10:00, at: [-0.12625, 51.50375], facing: 0, frontage_m: 26, depth_m: 60}
+      - {t: 1649-01-30T14:12, at: [-0.12625, 51.50375], facing: 0, frontage_m: 26, depth_m: 60, state: routed}
+      - {t: 1649-01-30T14:15, at: [-0.12615, 51.50270], frontage_m: 26, depth_m: 60, state: gone}
+  - id: horse-north
+    side: army
+    name: Cavalry from Charing Cross
+    type: cavalry
+    track:
+      - {t: 1649-01-30T14:10, at: [-0.12733, 51.50740], facing: 170, frontage_m: 18, depth_m: 16, state: moving, note: "One troop rides down the street from the north, another comes up from the south, to scatter the crowd."}
+      - {t: 1649-01-30T14:18, at: [-0.12660, 51.50520], frontage_m: 18, depth_m: 16}
+      - {t: 1649-01-30T15:30, at: [-0.12660, 51.50520], frontage_m: 18, depth_m: 16, state: gone}
+  - id: horse-south
+    side: army
+    name: Cavalry from King’s Street
+    type: cavalry
+    track:
+      - {t: 1649-01-30T14:10, at: [-0.12622, 51.50120], facing: 0, frontage_m: 14, depth_m: 18, state: moving}
+      - {t: 1649-01-30T14:18, at: [-0.12625, 51.50375], frontage_m: 14, depth_m: 18}
+      - {t: 1649-01-30T15:30, at: [-0.12625, 51.50375], frontage_m: 14, depth_m: 18, state: gone}
+  - id: headsmen
+    side: army
+    name: Two masked men
+    type: crowd
+    strength: 2
+    track:
+      - {t: 1649-01-30T13:50, at: [-0.12628, 51.50463], frontage_m: 2, depth_m: 2, note: "Two men in masks and false hair wait by the block. Nobody is told who they are."}
+      - {t: 1649-01-30T14:25, at: [-0.12628, 51.50463], frontage_m: 2, depth_m: 2, state: gone}
+    later: "Most historians think that the one with the axe was Richard Brandon, London’s hangman, who died in June 1649. In 1660 a soldier, William Hulet, was convicted of having done it, and then pardoned."
+  - id: coffin
+    side: king
+    name: The king’s coffin
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1649-02-08T13:30, at: [-0.60650, 51.48370], frontage_m: 10, depth_m: 20, state: moving, note: "Soldiers carry the coffin through falling snow. A few lords and Bishop Juxon follow."}
+      - {t: 1649-02-08T14:30, at: [-0.60700, 51.48360], frontage_m: 10, depth_m: 20, indoors: true, note: "The king is buried in St George’s Chapel, without the service that Juxon wanted to read."}
+      - {t: 1649-02-08T16:00, at: [-0.60700, 51.48360], state: gone}
+
+people:
+  - id: pride
+    name: Thomas Pride
+    role: Colonel in the army
+    side: army
+    track:
+      - {t: 1648-12-06T07:00, at: [-0.12506, 51.49974], indoors: true, note: "Stands at the door of the Commons with a list of names in his hand."}
+      - {t: 1648-12-06T12:00, at: [-0.12506, 51.49974], indoors: true}
+    events:
+      - {t: 1648-12-06T12:05, kind: leaves}
+  - id: cromwell
+    name: Oliver Cromwell
+    role: Lieutenant General and member of Parliament
+    side: army
+    commander: oliver-cromwell
+    mounted: true
+    track:
+      - {t: 1648-12-06T19:45, at: [-0.12733, 51.50740], note: "Rides in from the north when all is done. The hour is an estimate."}
+      - {t: 1648-12-06T19:50, at: [-0.12640, 51.50480]}
+      - {t: 1649-01-08T09:30, at: [-0.12496, 51.49912], indoors: true}
+      - {t: 1649-01-08T13:00, at: [-0.12496, 51.49912], indoors: true}
+      - {t: 1649-01-20T12:00, at: [-0.12472, 51.49913], indoors: true}
+      - {t: 1649-01-20T12:45, at: [-0.12472, 51.49913], indoors: true, note: "Sees from the window how the king comes up through the garden."}
+      - {t: 1649-01-20T13:57, with: commissioners}
+      - {t: 1649-01-27T13:00, with: commissioners}
+      - {t: 1649-01-29T13:30, at: [-0.12496, 51.49916], indoors: true, note: "Signs the warrant, third in the first column."}
+      - {t: 1649-01-29T16:00, at: [-0.12496, 51.49916], indoors: true}
+    events:
+      - {t: 1648-12-06T19:52, kind: leaves}
+      - {t: 1649-01-08T13:02, kind: leaves}
+      - {t: 1649-01-20T15:28, kind: leaves}
+      - {t: 1649-01-27T15:14, kind: leaves}
+      - {t: 1649-01-29T16:02, kind: leaves}
+    later: "He ruled as Lord Protector from 1653 and died in 1658. After the monarchy came back, his body was dug up and hanged."
+  - id: fairfax
+    name: Thomas Fairfax
+    role: Commander of the army
+    side: army
+    commander: thomas-fairfax
+    track:
+      - {t: 1649-01-08T09:30, at: [-0.12504, 51.49915], indoors: true}
+      - {t: 1649-01-08T13:00, at: [-0.12504, 51.49915], indoors: true, note: "Comes to this first meeting of the judges, and to no other."}
+      - {t: 1649-01-30T14:20, at: [-0.12545, 51.50425], indoors: true, note: "Meets the king’s servant in the gallery and asks how the king is. The servant thinks that he does not know."}
+      - {t: 1649-01-30T14:40, at: [-0.12545, 51.50425], indoors: true}
+    events:
+      - {t: 1649-01-08T13:02, kind: leaves}
+      - {t: 1649-01-30T14:45, kind: leaves}
+  - id: king-charles
+    name: King Charles
+    role: King of England, Scotland and Ireland, 48
+    side: king
+    track:
+      - {t: 1649-01-20T11:00, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1649-01-20T12:15, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1649-01-20T12:18, at: [-0.12380, 51.50470]}
+      - {t: 1649-01-20T12:20, with: king-boat}
+      - {t: 1649-01-20T12:37, at: [-0.12390, 51.49950]}
+      - {t: 1649-01-20T12:38, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-20T14:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-20T14:10, at: [-0.12544, 51.49972], indoors: true, note: "Sits down on a chair of red velvet before the judges, and keeps his hat on."}
+      - {t: 1649-01-20T15:25, at: [-0.12544, 51.49972], indoors: true}
+      - {t: 1649-01-20T15:27, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-22T14:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-22T14:10, at: [-0.12544, 51.49972], indoors: true}
+      - {t: 1649-01-22T15:20, at: [-0.12544, 51.49972], indoors: true}
+      - {t: 1649-01-22T15:22, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-23T14:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-23T14:10, at: [-0.12544, 51.49972], indoors: true}
+      - {t: 1649-01-23T14:50, at: [-0.12544, 51.49972], indoors: true}
+      - {t: 1649-01-23T14:52, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-24T10:00, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-27T12:30, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-27T13:08, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-27T13:10, at: [-0.12544, 51.49972], indoors: true}
+      - {t: 1649-01-27T15:10, at: [-0.12544, 51.49972], indoors: true}
+      - {t: 1649-01-27T15:12, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-27T15:33, at: [-0.12430, 51.49940], indoors: true}
+      - {t: 1649-01-27T15:39, at: [-0.12580, 51.50041], note: "Is carried away in a closed chair between two rows of soldiers."}
+      - {t: 1649-01-27T15:47, at: [-0.12615, 51.50340]}
+      - {t: 1649-01-27T15:50, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1649-01-27T18:00, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1649-01-29T08:00, at: [-0.13770, 51.50475], indoors: true, note: "Burns his papers and keeps himself for his children."}
+      - {t: 1649-01-29T18:00, at: [-0.13770, 51.50475], indoors: true}
+      - {t: 1649-01-30T05:30, at: [-0.13770, 51.50475], indoors: true, note: "Gets up before dawn and asks for a second shirt, so that he will not shiver from the cold and seem afraid."}
+      - {t: 1649-01-30T10:00, at: [-0.13770, 51.50475], indoors: true}
+      - {t: 1649-01-30T10:14, at: [-0.12720, 51.50460]}
+      - {t: 1649-01-30T10:17, at: [-0.12490, 51.50440], indoors: true, note: "Is brought over the gate into the palace, to the room where he used to sleep."}
+      - {t: 1649-01-30T13:56, at: [-0.12490, 51.50440], indoors: true}
+      - {t: 1649-01-30T13:59, at: [-0.12592, 51.50458], indoors: true}
+      - {t: 1649-01-30T14:00, at: [-0.12624, 51.50457], note: "Steps out onto the scaffold."}
+    events:
+      - {t: 1649-01-24T10:05, kind: leaves, text: "Moved to St James’s Palace for some days."}
+      - {t: 1649-01-27T18:05, kind: leaves, text: "Moved to St James’s again. Herbert gives this evening, Gardiner the day after."}
+      - {t: 1649-01-29T18:05, kind: leaves}
+      - {t: 1649-01-30T14:10, kind: killed, text: "Beheaded with one blow."}
+  - id: bradshaw
+    name: John Bradshaw
+    role: Lawyer, president of the court
+    side: army
+    track:
+      - {t: 1649-01-20T13:57, at: [-0.12546, 51.49964], indoors: true, note: "Wears a hat lined with steel, for fear of an attack."}
+      - {t: 1649-01-20T15:28, at: [-0.12546, 51.49964], indoors: true}
+      - {t: 1649-01-22T14:00, at: [-0.12546, 51.49964], indoors: true}
+      - {t: 1649-01-22T15:28, at: [-0.12546, 51.49964], indoors: true}
+      - {t: 1649-01-23T14:00, at: [-0.12546, 51.49964], indoors: true}
+      - {t: 1649-01-23T14:58, at: [-0.12546, 51.49964], indoors: true}
+      - {t: 1649-01-27T13:00, at: [-0.12546, 51.49964], indoors: true, note: "Comes in a red gown. The king takes it as a sign that this is the last day."}
+      - {t: 1649-01-27T15:14, at: [-0.12546, 51.49964], indoors: true}
+      - {t: 1649-01-29T13:30, at: [-0.12503, 51.49906], indoors: true}
+      - {t: 1649-01-29T16:00, at: [-0.12503, 51.49906], indoors: true}
+    events:
+      - {t: 1649-01-20T15:29, kind: leaves}
+      - {t: 1649-01-22T15:29, kind: leaves}
+      - {t: 1649-01-23T14:59, kind: leaves}
+      - {t: 1649-01-27T15:15, kind: leaves}
+      - {t: 1649-01-29T16:02, kind: leaves}
+    later: "He died in 1659. His body was dug up and hanged with Cromwell’s."
+  - id: lady-fairfax
+    name: Lady Fairfax
+    role: Anne Fairfax, wife of the army’s commander
+    side: others
+    track:
+      - {t: 1649-01-20T13:45, at: [-0.12560, 51.49968], indoors: true, note: "Sits masked in a gallery above the court."}
+      - {t: 1649-01-20T14:40, at: [-0.12560, 51.49968], indoors: true}
+    events:
+      - {t: 1649-01-20T13:59, kind: action, text: "Calls down that her husband “has more wit than to be here”."}
+      - {t: 1649-01-20T14:42, kind: leaves, text: "Is made to go."}
+  - id: herbert
+    name: Thomas Herbert
+    role: The king’s last servant
+    side: king
+    track:
+      - {t: 1649-01-29T08:00, at: [-0.13776, 51.50479], indoors: true}
+      - {t: 1649-01-29T18:00, at: [-0.13776, 51.50479], indoors: true}
+      - {t: 1649-01-30T05:30, at: [-0.13776, 51.50479], indoors: true}
+      - {t: 1649-01-30T10:00, at: [-0.13776, 51.50479], indoors: true}
+      - {t: 1649-01-30T10:14, at: [-0.12728, 51.50462], note: "The king gives him his silver clock on the way."}
+      - {t: 1649-01-30T10:17, at: [-0.12496, 51.50444], indoors: true}
+      - {t: 1649-01-30T13:56, at: [-0.12496, 51.50444], indoors: true}
+      - {t: 1649-01-30T13:59, at: [-0.12586, 51.50461], indoors: true, note: "Waits inside at the door. He cannot bear to see it."}
+      - {t: 1649-01-30T14:18, at: [-0.12586, 51.50461], indoors: true}
+      - {t: 1649-01-30T14:20, at: [-0.12541, 51.50422], indoors: true}
+      - {t: 1649-01-30T14:40, at: [-0.12541, 51.50422], indoors: true}
+    events:
+      - {t: 1649-01-29T18:05, kind: leaves}
+      - {t: 1649-01-30T14:45, kind: leaves}
+    later: "He wrote down his memories about thirty years after these days. Some of his dates and places do not fit the other accounts."
+  - id: elizabeth
+    name: Princess Elizabeth
+    role: The king’s daughter, 13
+    side: king
+    track:
+      - {t: 1649-01-29T09:50, at: [-0.13764, 51.50471], indoors: true}
+      - {t: 1649-01-29T11:00, at: [-0.13764, 51.50471], indoors: true}
+    events:
+      - {t: 1649-01-29T11:05, kind: leaves, text: "Is led away in tears."}
+    later: "She wrote down what her father had said to her. She was a prisoner until she died of an illness at Carisbrooke Castle in September 1650, at 14."
+  - id: henry
+    name: Henry, Duke of Gloucester
+    role: The king’s youngest son, 8
+    side: king
+    track:
+      - {t: 1649-01-29T09:50, at: [-0.13768, 51.50468], indoors: true}
+      - {t: 1649-01-29T11:00, at: [-0.13768, 51.50468], indoors: true}
+    events:
+      - {t: 1649-01-29T11:05, kind: leaves}
+    later: "Later Cromwell let him go abroad to his mother. He died of smallpox in September 1660, months after his brother had become king."
+  - id: marten
+    name: Henry Marten
+    role: Member of Parliament who wants a republic
+    side: army
+    track:
+      - {t: 1649-01-20T12:00, at: [-0.12498, 51.49906], indoors: true}
+      - {t: 1649-01-20T13:55, at: [-0.12498, 51.49906], indoors: true}
+      - {t: 1649-01-29T13:30, at: [-0.12490, 51.49910], indoors: true}
+      - {t: 1649-01-29T16:00, at: [-0.12490, 51.49910], indoors: true}
+    events:
+      - {t: 1649-01-20T13:57, kind: leaves}
+      - {t: 1649-01-29T16:02, kind: leaves}
+  - id: juxon
+    name: William Juxon
+    role: Bishop of London
+    side: king
+    track:
+      - {t: 1649-01-29T08:00, at: [-0.13780, 51.50472], indoors: true}
+      - {t: 1649-01-29T18:00, at: [-0.13780, 51.50472], indoors: true}
+      - {t: 1649-01-30T06:30, at: [-0.13780, 51.50472], indoors: true, note: "Prays with the king and reads the chapter for the day, on the death of Jesus."}
+      - {t: 1649-01-30T10:00, at: [-0.13780, 51.50472], indoors: true}
+      - {t: 1649-01-30T10:14, at: [-0.12718, 51.50457]}
+      - {t: 1649-01-30T10:17, at: [-0.12484, 51.50442], indoors: true}
+      - {t: 1649-01-30T13:56, at: [-0.12484, 51.50442], indoors: true}
+      - {t: 1649-01-30T13:59, at: [-0.12590, 51.50455], indoors: true}
+      - {t: 1649-01-30T14:00, at: [-0.12621, 51.50454]}
+      - {t: 1649-01-30T14:20, at: [-0.12621, 51.50454]}
+      - {t: 1649-02-08T13:30, with: coffin}
+    events:
+      - {t: 1649-01-29T18:05, kind: leaves}
+      - {t: 1649-01-30T14:22, kind: leaves}
+      - {t: 1649-02-08T15:55, kind: leaves}
+    later: "He became Archbishop of Canterbury in 1660."
+  - id: philip-henry
+    name: Philip Henry
+    role: Student, 17
+    side: others
+    track:
+      - {t: 1649-01-30T12:00, at: [-0.12660, 51.50500], note: "Stands in the crowd."}
+      - {t: 1649-01-30T14:12, at: [-0.12660, 51.50500]}
+      - {t: 1649-01-30T14:20, at: [-0.12733, 51.50735]}
+    events:
+      - {t: 1649-01-30T14:21, kind: leaves, text: "Gets away as the horsemen clear the street."}
+    later: "He became a minister in Wales, and lost his church in 1662 because he would not follow the new rules of the Church of England."
+
+moments:
+  - t: 1648-12-06T07:30
+    title: Colonel Pride’s list
+    view: {center: [-0.12495, 51.50005], height: 330, tilt: 52, heading: -50}
+    body:
+      - "It is the morning of 6 December 1648. King Charles has lost two civil wars against his Parliament and is a prisoner. Most members of Parliament still want to make peace with him. The army does not. It holds him to blame for all the blood."
+      - "Soldiers stand around the House of Commons. Colonel Thomas Pride waits at the door with a list. He turns members away, or has them locked up. One asks by what right. “By the power of the sword,” answers the army preacher Hugh Peters."
+    facts: [["Held on this day", "41"], ["Turned away", "96"]]
+    doubt: "Fairfax, who commanded the army, had given no order for this. His officers and some members of Parliament had gone through the names the day before."
+  - t: 1648-12-06T19:47
+    title: A night in Hell
+    view: {center: [-0.12620, 51.50230], height: 850, tilt: 50, heading: 0}
+    body:
+      - "In the evening the prisoners are taken to a tavern by Westminster Hall. Its name is Hell. 39 of them spend the night there on benches and chairs. Seven of the oldest may go home if they promise to come back. They refuse."
+      - "Oliver Cromwell, the army’s second man, reaches London on the same evening. He says that he did not know of the plan, but is glad that it is done."
+      - "So few members now sit in the Commons that people will call them the Rump."
+    doubt: "Whether Cromwell really had not known is still argued about."
+  - t: 1648-12-19T12:00
+    title: A king on the road
+    view: {center: [-0.95000, 51.13000], size_km: [150, 105]}
+    body:
+      - "Soldiers fetch the king from a lonely fort by the sea and bring him to Windsor. In Winchester the people come out to greet him."
+      - "At Windsor nobody may serve him on his knees any more. “Is there any thing more contemptible than a despised Prince?” he asks, and eats in his bedroom."
+    doubt: "The hours on the road are estimates, and so is the way between the places."
+  - t: 1649-01-08T10:00
+    title: Who may judge a king?
+    view: {center: [-0.12490, 51.49920], height: 260, tilt: 50, heading: -50}
+    body:
+      - "The Commons want a court to try the king for making war on his own people. The House of Lords refuses. Then the Commons declare that “the people are, under God, the original of all just power”, and that they need no Lords."
+      - "They name 135 judges. Only 52 come to the first meeting. Fairfax comes once and never again. Algernon Sidney says that no court can try the king, and that this court can try nobody. “I tell you, we will cut off his head with the Crown upon it,” Cromwell answers him."
+      - "The Levellers want votes and equal law for common men. Their leader John Lilburne was offered a place in the court and refused. The king should have a jury, he says, like the poorest man. He has left London."
+    facts: [["Named as judges", "135"], ["At the first meeting", "52"]]
+    doubt: "Sidney wrote down his talk with Cromwell almost twelve years later."
+  - t: 1649-01-20T12:34
+    title: He is come
+    view: {center: [-0.12420, 51.49975], height: 300, tilt: 48, heading: -60}
+    body:
+      - "Two weeks later, on Saturday 20 January, a boat brings the king to Westminster. He walks up through a garden to Cotton House. The judges are meeting behind closed doors in the Painted Chamber."
+      - "Cromwell sees him from the window and turns “as white as the wall”, a witness says. He asks what they will answer if the king wants to know by what right they try him. Nobody speaks. At last Henry Marten says: in the name of the Commons, and all the good people of England."
+    doubt: "The witness was a man of the king’s side, who said in 1660 that he had hidden behind a wall hanging. The historian Gardiner doubts part of it. The king’s servant Herbert remembered a chair through the street, and no boat."
+  - t: 1649-01-20T14:11
+    title: “By what power I am called hither”
+    view: {center: [-0.12535, 51.49985], height: 240, tilt: 45, heading: -50}
+    body:
+      - "The trial opens in Westminster Hall. When Fairfax’s name is read out, a masked lady calls from the gallery: “He has more wit than to be here.” It is his wife."
+      - "The charge is read in the name of the people of England. “Not half, nor a quarter of the people,” she calls. “Oliver Cromwell is a traitor.” Colonel Axtell orders his men to fire at the gallery. They do not."
+      - "The king laughs when he hears himself called a tyrant and a traitor. “I would know by what power I am called hither,” he says. “Remember I am your King, your lawful King.” Soldiers shout for justice. From the back of the hall others shout: “God save the King!”"
+    facts: [["Judges who answered to their names", "68"]]
+    doubt: "Lady Fairfax’s second cry is told in several wordings. The printed trial places it on the last day, witnesses in 1660 at the reading of the charge."
+  - t: 1649-01-22T14:20
+    title: He will not answer
+    view: {center: [-0.12535, 51.49985], height: 240, tilt: 45, heading: -50}
+    body:
+      - "On Monday, and again on Tuesday, the king is asked whether he is guilty. He says that no court on earth can try him, and that he speaks for the freedom of his people too. If power without law can make laws, he says, nobody in England can be “sure of his life, or anything that he calls his own”."
+      - "John Bradshaw, who leads the court, tells him that he is not there to ask questions."
+      - "As the king goes out, a soldier says: “God bless you, Sir.” An officer hits the man with a cane. “The Punishment exceeded the Offence,” says the king."
+    doubt: "The hours of the sittings are estimates. Herbert, who tells of the soldier, wrote thirty years later."
+  - t: 1649-01-25T10:00
+    title: A painter, a weaver, a ferryman
+    view: {center: [-0.12490, 51.49915], height: 240, tilt: 50, heading: -50}
+    body:
+      - "The king’s silence counts as a confession. The judges hear witnesses all the same, without him, in the Painted Chamber. Most are plain men who saw him with his army."
+      - "Robert Lacy of Nottingham painted the pole of the king’s banner, with which the first war began. Richard Blomfield is a weaver from London, and George Cornwall works a ferry. Humphrey Browne, a farm worker of 22, was at Leicester when the town was taken. Prisoners were stripped and cut there after they had given up."
+      - "The king saw it, Browne says. “I do not care if they cut them three times more, for they are mine enemies,” he heard him say."
+    doubt: "The king was not there to answer the witnesses, and nobody spoke for him."
+  - t: 1649-01-27T13:15
+    title: The sentence
+    view: {center: [-0.12535, 51.49985], height: 240, tilt: 45, heading: -50}
+    body:
+      - "On Saturday 27 January Bradshaw comes in a red gown. The king asks to be heard by Lords and Commons before any sentence. One of the judges, John Downes, stands up and says that he is not satisfied. The court goes out for half an hour, comes back and says no."
+      - "Bradshaw speaks at length. A king is under the law, he says, and has a contract with his people. A clerk reads the sentence: death, by “severing his head from his body”. All 67 judges stand up to show that they agree."
+      - "The king wants to speak. He is not allowed to. “I am not suffered to speak: expect what justice other people will have,” he says as he is taken out."
+    facts: [["Judges present", "67"]]
+  - t: 1649-01-27T15:42
+    title: Through King’s Street
+    view: {center: [-0.12600, 51.50190], height: 480, tilt: 50, heading: 0}
+    body:
+      - "Two men carry the king in a closed chair up the street to Whitehall. Soldiers stand on both sides and say nothing. Behind them people fill the shop stalls and the windows. Many weep, and some pray for him aloud."
+      - "Neither side has asked the people of England. No vote on the king is ever held."
+    doubt: "Only Herbert tells of this walk. He was on the king’s side."
+  - t: 1649-01-29T10:00
+    title: Two children
+    view: {center: [-0.13720, 51.50470], height: 330, tilt: 50, heading: 20}
+    body:
+      - "On Monday two of the king’s children may come to him at St James’s Palace. He has not seen them for more than a year. Elizabeth is 13, Henry is 8. The others are abroad."
+      - "He takes the boy on his knee. “Sweetheart, now they will cut off thy father’s head,” he says. He must not let them make him king while his brothers live. “I will sooner be torn in pieces first!” says the child."
+      - "He gives them his jewels, all but one. That night Elizabeth writes down what he has said."
+  - t: 1649-01-29T14:00
+    title: The warrant
+    view: {center: [-0.12490, 51.49920], height: 240, tilt: 50, heading: -50}
+    body:
+      - "On the same day the judges finish the order for the execution. 59 of them sign and set their seals. It is to be done tomorrow “in the open street before Whitehall”, between ten in the morning and five in the afternoon."
+      - "Dutch envoys and London ministers plead for the king’s life. Major White, an officer who sides with the Levellers, has written to Fairfax that he does not see what good the king’s death can do the people."
+    facts: [["Signatures", "59"], ["Sentenced him", "67"]]
+    doubt: "Dates and two names on the parchment stand over older writing that was scraped away. Some judges probably signed days before. After 1660 several said that they had been forced, or that Cromwell and Marten had smeared ink on each other like boys. They were then on trial for their lives."
+  - t: 1649-01-30T10:01
+    title: Across the park
+    view: {center: [-0.13330, 51.50430], height: 1000, tilt: 52, heading: 10}
+    body:
+      - "It is Tuesday 30 January, and bitterly cold. The king has put on two shirts. If he shivers, people will say that he is afraid. “I fear not Death!” he tells Herbert."
+      - "At about ten Colonel Hacker knocks at the door. The king walks fast through St James’s Park between Bishop Juxon and an officer. The drums are so loud that nobody can hear another speak."
+    doubt: "In the 3D city the way through the park, and the gallery by which he crossed the street into the palace, are missing. His way is an estimate."
+  - t: 1649-01-30T12:00
+    title: Four hours of waiting
+    view: {center: [-0.12590, 51.50450], height: 330, tilt: 52, heading: 30}
+    body:
+      - "The scaffold stands ready, but the king waits in his bedroom for almost four hours. He prays. About noon he eats a piece of bread and drinks a glass of red wine."
+      - "Down the road the Commons hurry through a law. Without it his son would be king at the moment of his death. Now nobody may be proclaimed king."
+      - "Of the three officers who are to write the order for the headsman, Colonel Huncks refuses. “Colonel Huncks, I am ashamed of you,” says Axtell. Cromwell writes it, and Hacker signs."
+    doubt: "Who refused and who signed is known from trials in 1660, in which Huncks spoke against the others."
+  - t: 1649-01-30T13:58
+    title: The scaffold
+    view: {center: [-0.12630, 51.50465], height: 230, tilt: 48, heading: 60}
+    body:
+      - "At about two the king walks through his Banqueting House, under a ceiling painted in praise of his father, and out through an opening in the wall. The block is very low. Two masked men stand beside it. Rows of soldiers keep the crowd so far away that he speaks to those around him."
+      - "The people’s freedom lies in good laws, he says, not in a share in government. “A subject and a sovereign are clean different things.” He calls himself “the Martyr of the People”."
+      - "To Juxon he says: “I go from a corruptible to an incorruptible crown.” He gives him his jewel with one word, “Remember”. Then he lies down and stretches out his hands."
+    doubt: "What Juxon was to remember is not known. The hour is an estimate from accounts that say about two."
+  - t: 1649-01-30T14:10
+    title: The groan
+    view: {center: [-0.12650, 51.50490], height: 420, tilt: 50, heading: 0}
+    body:
+      - "The axe falls once. Philip Henry, a student of 17, stands in the crowd. There was “such a Grone by the Thousands then present, as I never heard before & desire I may never hear again,” he writes."
+      - "Horsemen ride into the street from both ends and drive the people away. Soldiers dip their handkerchiefs in the king’s blood."
+      - "The masked men are gone. The hangman Richard Brandon most likely held the axe. A boatman said later that he had rowed him away shaking."
+    doubt: "Only Henry tells of the groan, and his family stood close to the court. Others have been named as the headsman. A printed confession of Brandon’s from 1649 is thought to be a fake. Whether the headsman cried “Behold the head of a traitor!” is disputed."
+  - t: 1649-02-08T13:40
+    title: Snow at Windsor
+    view: {center: [-0.60000, 51.48000], size_km: [60, 45]}
+    body:
+      - "Nine days later the king is buried at Windsor. The governor forbids Bishop Juxon to read the old prayers. Snow falls on the black cloth of the coffin until it is white. A book in the king’s name, printed at once, sells in great numbers."
+      - "In March the Commons abolish the kingship as “unnecessary, burdensome, and dangerous”, and then the House of Lords. In May England becomes a republic. The Levellers ask when the people will get their votes. Lilburne is in prison by the end of March, and in May Cromwell and Fairfax break a mutiny of Leveller soldiers at Burford."
+      - "In 1660 the monarchy comes back under the king’s son. 20 of the 59 who signed are dead by then. Others flee, or are locked up for life. The new king has some of them hanged and cut into quarters."
+    facts: [["Kingship abolished", "17 March 1649"], ["Republic declared", "19 May 1649"], ["Monarchy restored", "May 1660"]]
+
+notes:
+  - "**Dates** are those of the English calendar of the time, ten days behind most of Europe. The year is counted here from 1 January. In England it began on 25 March, so the warrant is dated January 1648."
+  - "**How we know.** The court’s own record and newspapers of the time tell of the trial. Much of the rest was told after 1660, when the king’s judges were on trial, or by Herbert, who wrote some thirty years later in honour of his master."
+  - "**The city.** The map shows the old palace of Westminster as one block, without the Painted Chamber, Cotton House and the tavern. Houses stand on part of the palace yards and the park. The scaffold, the galleries of Whitehall and the gate house rooms are missing."
+  - "**Estimates.** Hours without a source, the numbers in crowds and the places inside the palaces are estimates. The ways through the streets are the shortest ones."
+
+sources:
+  - {title: "The trial of Charles I and the trials of the regicides, in Cobbett’s State Trials, vol. 4 (1809)", url: "https://archive.org/details/cobbettscomplete0004unse"}
+  - {title: "Samuel Rawson Gardiner, History of the Great Civil War, vol. 4 (1893)", url: "https://archive.org/details/historyofgreatcigard_2"}
+  - {title: "Thomas Herbert, Memoirs of the Last Two Years of the Reign of King Charles I", url: "https://archive.org/details/memoirsoftwolast00herbuoft"}
+  - {title: "Diaries and Letters of Philip Henry (1882)", url: "https://archive.org/details/diarieslettersof00henr"}
+  - {title: "The Memoirs of Edmund Ludlow, vol. 1", url: "https://archive.org/details/memoirsofedmundl01ludluoft"}
+  - {title: "The Trials of Charles the First, and of some of the Regicides (1832)", url: "https://archive.org/details/trialsofcharlesf00char"}
+  - {title: "Constitutional Documents of the Puritan Revolution, edited by S. R. Gardiner", url: "https://archive.org/details/constitutionaldo00garduoft"}
+  - {title: "Theodore Calvin Pease, The Leveller Movement (1916)", url: "https://archive.org/details/levellermovemen01peasgoog"}
+  - {title: "Wikipedia: Execution of Charles I", url: "https://en.wikipedia.org/wiki/Execution_of_Charles_I"}
+  - {title: "Wikipedia: List of regicides of Charles I", url: "https://en.wikipedia.org/wiki/List_of_regicides_of_Charles_I"}
+  - {title: "Wikipedia: Elizabeth Stuart", url: "https://en.wikipedia.org/wiki/Elizabeth_Stuart_(daughter_of_Charles_I)"}
+  - {title: "Wikipedia: Henry Stuart, Duke of Gloucester", url: "https://en.wikipedia.org/wiki/Henry_Stuart,_Duke_of_Gloucester"}

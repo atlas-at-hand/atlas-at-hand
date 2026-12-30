@@ -19,7 +19,8 @@ from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building, clean, roofed
 from atlas.derivations.city.lots import Growth, box_around, courtyard, halves
 from atlas.derivations.city.quarters import Quarter, laid_out, quarters, streets
-from atlas.derivations.london.streets import OPEN, RULE, Street, by_rule, gone
+from atlas.derivations.london.streets import HALF, NARROW, OPEN, RULE, Street, by_rule, gone
+from atlas.importers.osm import Feature
 
 # Metres along the street and behind it: of a house where the town is oldest, beside it, and of a piece of terrace farther out.
 OLD, NEAR, FAR = (6.6, 12.5), (8.0, 11.5), (28.0, 9.5)
@@ -77,6 +78,23 @@ def blocks(streets_: list[Street], geography: dict, closed: BaseGeometry, kept: 
         parts = place.polygons(block.difference(shapely.union_all([c.buffer(RULE, quad_segs=2) for c in cuts]))) if cuts else [block]
         out += [p for p in parts if p.area > SMALLEST]
     return out, ruled
+
+
+def blocks_today(features: list[Feature], geography: dict, closed: BaseGeometry) -> list[shapely.Polygon]:
+    """The land between today's streets, without those that were cut later, in a town with no list of the streets it lost."""
+    later = {entry["street"] for entry in geography["opened"]}
+    grown = shapely.union_all([place.area(a) for entry in geography["growth"] for a in entry["areas"]])
+    old = prep(until_1560(geography))
+    strips = [line.buffer(5, quad_segs=2) for line in lost(geography)]
+    for f in features:
+        half = HALF.get(f.tags.get("highway", ""))
+        if half is None or f.shape.geom_type != "LineString" or f.tags.get("name") in later or f.tags.get("tunnel"):
+            continue
+        line = place.plane(f.shape)
+        if line.length > 6:
+            strips.append(line.buffer(half * (NARROW if old.contains(line.centroid) else 1), quad_segs=2))
+    ground = shapely.union_all([streets(geography, until=1900), closed, *strips])
+    return [p for p in place.polygons(grown.difference(ground)) if p.area > SMALLEST]
 
 
 def until_1560(geography: dict) -> BaseGeometry:

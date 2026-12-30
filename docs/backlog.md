@@ -24,7 +24,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Credits that cover the map.** On a computer the credits stand open over the lower third of the map near a city, and over more than half of it in the compare view in a small window. On a phone they fold into a button. *Suggested place.*
 - [ ] **Harbours before they were dug.** `derivations/budapest/waters.py` widens all of today's water in early years, which may show harbours that were dug later. Cologne had the same fault and was put right in its own code. Look at Budapest before the 1870s first. *Suggested place.*
 - [ ] **Borders and years that stories found wrong.** Serbia's border of 1914 lies too far north at Belgrade, so Semlin shows as Serbian. Cyprus in the 13th century is drawn as Nicaean and then Byzantine, but it was the Lusignan kingdom. Ireland shows as the United Kingdom until December 1922. Tokyo's fire of 1923 leaves out western Kanda, and the empty depot ground in Honjo has buildings in 1922. Ring roads of today show round Ahmedabad in 1930. The war gives 21 April 1526 for Panipat, but the battle's own story reckons 20 April from the weekday and the moon. Dengzhou and Xinyang show in Qi's colour when Yue Fei takes them in 1134, because the pieces of the map are coarse there. *Suggested place.*
-- [ ] **More commanders of battles that are told:** McClellan, Custer, Cornwallis, Rochambeau, de Grasse, Prince Rupert and Empress Taytu. *Suggested place.*
+- [ ] **More commanders of battles that are told:** McClellan, Custer, de Grasse, and those of the sieges of Jerusalem. *Suggested place.*
 - [ ] **Two wars that commanders took part in and World at War lacks:** Tenshō-Jingo 1582 and Clive's attack on Gheria 1756. *Suggested place.*
 - [ ] **Estimated birth years of commanders lose their "c."** The content says "c. -230" for Han Xin, and the panel shows "230-196 BCE". *Suggested place.*
 - [ ] **Snow on the ground of a battle.** Stalingrad in January 1943 lies on green ground. *Suggested place.*
@@ -75,6 +75,31 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Beijing's landmarks placed by hand** may stand a few hundred metres off, as ten gates did until December 2026. *Suggested place.*
 - [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
 - [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
+- [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
+- [ ] **The Snapphanar,** the peasants who fought Swedish rule in Scania, in the Scanian War and its story. *Suggested place.*
+- [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
+- [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
+- [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
+- [ ] **The lakes of the Sylhet basin and Chalan Beel** in Bengal through time. *Suggested place.*
+- [ ] **A drawn ground for Takashima**, where the Mongol fleet lay in 1281, and the Gyokuyo and Conlan's translation of the invasion scrolls read for the Japanese battles. *Suggested place.*
+- [ ] **Giáp, Atatürk and Tōgō against their biographies.** The texts come mostly from Wikipedia. Currey, Mango, Kinross, Falk and Ogasawara are still unread. *Suggested place.*
+- [ ] **Nine happenings whose war step has other dates or places**, by a rough comparison: Actium, Blenheim, Bouvines, Joan of Arc, Poltava, the sack of Rome, the Stockholm bloodbath, Zama and Zhang Qian. Look at each and correct the step or the story. *Suggested place.*
+- [ ] **State names in French and Swedish.** `map.yaml` in World at War's translations lacks 678 names of states, 919 strings of commanders, 410 notes on peoples and some 230 capitals in each language, so maps show them in English. *Suggested place.*
+- [ ] **104 wars with commanders lack French and Swedish**, 3,442 strings in each language. The Muslim conquest of the Levant, Caesar's civil war and Red Cliffs lack the most. Some older French files, such as those of the Napoleonic wars and the Great Northern War, are raw machine translation and leave sentences out. *Suggested place.*
+- [ ] **El Tajín's six missing ball courts and its terrace walls**, once an open source gives their places. *Suggested place.*
+- [ ] **Volubilis: the forts of Aïn Schkor and Sidi Moussa** and the third court by the river, once a plan gives their places. *Suggested place.*
+- [ ] **Osaka: the first castle's own moats**, the grounds of Expo '70 and Kansai Airport. *Suggested place.*
+- [ ] **Lyon: the traboules**, better roofs from LiDAR HD, and more states of the Rhône between 1770 and 1860. *Suggested place.*
+- [ ] **Dublin: bare ground between Prince's Street and Middle Abbey Street**, and the Grand Canal broken at Mount Street. *Suggested place.*
+- [ ] **Garibaldi, Dessalines and Romanos: better places** for Cormier, Tyropoion and Larissa, and the date of São José do Norte. *Suggested place.*
+- [ ] **London's old Palace of Westminster in its real buildings**, with the House of Lords, the Painted Chamber and clear yards, the Tower's outer wall and lodgings, and houses in Hoxton. *Suggested place.*
+- [ ] **Paris in 1871:** barricades, Père-Lachaise cemetery, more houses in Belleville and Charonne, and the Vendôme Column gone from 16 May. *Suggested place.*
+- [ ] **French and Swedish for the outcomes of the American, Mysore and Irish wars** that Cornwallis fought in. *Suggested place.*
+- [ ] **Jerusalem's citadel before 1099,** which the 3D city lacks, and its houses after the fall of 70, which look unharmed. *Suggested place.*
+- [ ] **Taytu and Alula against Prouty's and Erlich's books,** and a Kunama or Nara voice for the raid of 1886. *Suggested place.*
+- [ ] **Bly, Lindbergh and Earhart against their sources,** and the Atlantic flights of Chamberlin and Byrd in 1927. *Suggested place.*
+- [ ] **Delhi:** the Magazine, the kotwali, Hindu Rao's house, Metcalfe House, Ludlow Castle and Birla House are missing, and the bridge of boats ends in the water short of Salimgarh. The stage of 1947 puts the flag on the Red Fort on 15 August, and one history of the ceremonies says 16 August. *Suggested place.*
+- [ ] **Delhi's two stories against their witnesses.** Dastanbuy, Tytler and Kidwai are still to be read in full. *Suggested place.*
 
 ## Priority 3: open to everyone
 

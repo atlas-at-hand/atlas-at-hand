@@ -156,8 +156,7 @@ the Nile delta mostly those of Stanley and Warne (1998). Those of the Po delta a
 traced by script from the maps of Cibin and Stefani (2009) in the notes to sheet
 187 Codigoro of the Geological Map of Italy, © ISPRA, whose site publishes under
 CC BY 4.0, and from Vanio Preti's animation of the delta (Wikimedia Commons, CC
-BY-SA 3.0), and are changed from both. Those of the Rhine delta
-the Nile delta mostly those of Stanley and Warne (1998). Those of the Danube delta
+BY-SA 3.0), and are changed from both. Those of the Danube delta
 are drawn through the dated places that Vespremeanu-Stroe and others (2017) list,
 and after points read by eye off a map of 1867 and a chart of 1919, both in the
 public domain. No line of them is traced from a map. Those of the Rhine delta
@@ -172,21 +171,22 @@ the ground, simplified, smoothed, cut at the shores and joined to other lines.
 Shores from 602 BCE to 1855 and two old lakes follow points read off the same map
 by eye. The shores of 4000 and 2500 BCE there follow points read off a map of
 Wang and others (2020), doi:10.5194/esurf-2020-21, CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
-rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://creativecommons.org/licenses/by/4.0/), changed. For the Indus delta the
 points of the old arms and of the shore of 325 BCE were read by eye off the maps
 in M. R. Haig, The Indus Delta Country (1894), whose copyright has expired. Its
 shores of 1758, 1896, 1953 and 2000 were traced by a script from the zero line
 of the GEBCO_2026 Grid (GEBCO Compilation Group 2026), which is in the public
-domain, and changed. Today's coast, lakes and rivers in them are from ©
-OpenStreetMap contributors and stay under the ODbL 1.0
-(https://creativecommons.org/licenses/by/4.0/), changed. Those at the mouth of the
+domain, and changed. Those at the mouth of the
 Guadalquivir follow the maps in R. L. D. Villarías-Robles, A. Rodríguez-Ramírez and
 others (2024), Frontiers in Marine Science 11, 1379920, CC BY 4.0, and the first
 edition of the Mapa Topográfico Nacional 1:50,000 of the Instituto Geográfico
 Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
-Today's coast, lakes and rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
+The shores of Ionia and the bay of Troy are the project's own lines. Single places
+on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
+(2005), of which no line is traced, and the foot of the hills beside the
+plains was made by a script from Copernicus WorldDEM-30, with the same notice as at
+Constantinople, changed. Today's coast, lakes and rivers in all these regions are
+from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
@@ -496,6 +496,21 @@ houses and some years come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
 ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/tokyo/` are the atlas's own.
+
+The houses, streets, canals and trees of Osaka (`osaka/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines and heights of the buildings of the cities of Osaka and Sakai come
+from PLATEAU, the 3D city models of the Ministry of Land, Infrastructure,
+Transport and Tourism (出典：国土交通省 PLATEAU, https://www.mlit.go.jp/plateau/),
+with the copyright of the City of Osaka and the City of Sakai, as converted by
+Pacific Spatial Solutions, inc. (Flateau,
+https://source.coop/pacificspatial/flateau, CC BY 4.0). The atlas edited them:
+it joins low houses into blocks, gives every building a year by rule, and leaves
+out sheds. They are not the ministry's or the cities' own. The heights of other
+houses and some years come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/osaka/` are the atlas's own.
 
 The houses, streets, ponds and trees of Kyoto (`kyoto/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and from the
@@ -1741,3 +1756,42 @@ years and heights of what was built after 1975 come from GHS-BUILT-S and
 GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/york/` are the atlas's
 own, under CC BY-SA 4.0.
+
+The houses, streets, streams, olive groves and trees of Volubilis and Moulay
+Idriss Zerhoun (`volubilis/` in a release) are derived from Overture Maps'
+buildings theme, which holds data from OpenStreetMap and Microsoft, and from
+OpenStreetMap. They are offered under the Open Database License as well. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, and the years and heights of many of today's
+houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), all changed. Places of houses and walls were read by
+eye from the plan on the site of the Volubilis project (sitedevolubilis.org) and
+from plans on Wikimedia Commons, and drawn anew. The texts, landmarks and outlines
+in `content/volubilis/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, water and forest of El Tajín, Papantla and Poza Rica
+(`el_tajin/` in a release) are derived from OpenStreetMap, and today's houses from
+Overture Maps (with data from OpenStreetMap, Google Open Buildings, CC BY 4.0, and
+Microsoft ML Buildings), and are offered under the Open Database License as well.
+The years and heights of today's houses come from GHS-BUILT-S and GHS-BUILT-H
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed. The
+heights of the ground: Fuente: INEGI, Modelo Digital de Elevación de Alta
+Resolución LiDAR, tipo terreno, escala 1:10 000, under INEGI's Términos de Libre
+Uso de la Información (https://www.inegi.org.mx/inegi/terminos.html). The atlas has
+changed them: it averages them to another grid and sets plazas and terraces level,
+so they are not INEGI's heights there. INEGI does not endorse the atlas. Where
+INEGI has no chart, the ground comes from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/el_tajin/` are the atlas's own.
+
+The houses, streets, rivers, walls, bridges and trees of Lyon (`lyon/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. Today's houses with their heights and years come from BD TOPO,
+and the heights of the ground from RGE ALTI, both by IGN, the French national
+institute of geographic and forest information, as served in December 2026,
+under the Licence Ouverte 2.0
+(https://www.etalab.gouv.fr/licence-ouverte-open-licence/), changed. The years of
+some houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/lyon/` are the atlas's own, written from the articles of the French
+Wikipedia (CC BY-SA 4.0) that each landmark names.

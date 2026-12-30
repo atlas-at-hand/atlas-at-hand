@@ -45,7 +45,8 @@ sides:
     success: Russian success
 notes:
   - Dates in Germany and Poland are New Style (Gregorian); Scandinavian dates are mostly Old Style (Julian), as usually cited, which ran ten days behind.
-  - Migrated from Sweden at War, so the story is told from Sweden’s side.
+  - Migrated from Sweden at War, so much of the story is told from Sweden’s side. The steps on the occupation of Poland, on Karelia and Ingria, on Prussia and on the storm of Copenhagen use Polish, Finnish, German and Danish accounts.
+  - The main contemporary history of Charles X Gustav, by Samuel Pufendorf, was paid for by the Swedish crown and praises him. The killing at Praga is told here after Polish accounts.
 sources:
   - url: https://en.wikipedia.org/wiki/Second_Northern_War
     title: Second Northern War (Wikipedia)
@@ -89,10 +90,35 @@ sources:
     url: https://da.wikipedia.org/wiki/Karl_Gustav-krigene
   - title: Enevælde (Danish Wikipedia)
     url: https://da.wikipedia.org/wiki/Enev%C3%A6lde
+  - title: "Stellan Dahlgren, Karl X Gustav, in Svenskt biografiskt lexikon"
+    url: https://sok.riksarkivet.se/sbl/artikel/12355
+  - title: The Deluge in Polish history (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Deluge_(history)
+  - title: Potop szwedzki (Polish Wikipedia)
+    url: https://pl.wikipedia.org/wiki/Potop_szwedzki
+  - title: Bitwa pod Warszawą, 1656 (Polish Wikipedia)
+    url: https://pl.wikipedia.org/wiki/Bitwa_pod_Warszaw%C4%85_(1656)
+  - title: Oblężenie Krakowa, 1655 (Polish Wikipedia)
+    url: https://pl.wikipedia.org/wiki/Obl%C4%99%C5%BCenie_Krakowa_(1655)
+  - title: Ruptuurisota (Finnish Wikipedia)
+    url: https://fi.wikipedia.org/wiki/Ruptuurisota
+  - title: Tatarensturm (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Tatarensturm
+  - title: Zweiter Nordischer Krieg (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Zweiter_Nordischer_Krieg
+  - title: Tåget över Bält (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/T%C3%A5get_%C3%B6ver_B%C3%A4lt
+  - title: Stormningen av Köpenhamn (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Stormningen_av_K%C3%B6penhamn
+  - title: The storm of Copenhagen (Lex – Denmark’s national encyclopaedia)
+    url: https://lex.dk/Stormen_p%C3%A5_K%C3%B8benhavn
+  - title: Freden i Roskilde (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Freden_i_Roskilde
 steps:
   - title: The Deluge
     date: "1655"
-    when: "1655"
+    when: "1655-07-25"
+    commanders: [charles-x-gustav]
     borders: "1654"
     countries:
       - se
@@ -107,8 +133,8 @@ steps:
         - 1055
         - 917
     body:
-      - Charles X Gustav invaded Poland–Lithuania in July 1655, while it was already fighting Russia and the Cossacks. At Ujście on 25 July the nobles of Greater Poland surrendered without a real fight, and on 17 August Janusz Radziwiłł placed Lithuania under Swedish protection at Kėdainiai.
-      - Charles entered Warsaw on 8 September. Kraków fell in October, and King John II Casimir fled to Silesia. Only the fortified monastery of Jasna Góra at Częstochowa held out, and its defence rallied Polish resistance. Far away, on the Delaware, the Dutch took the colony of New Sweden that September.
+      - In 1654 Charles X Gustav had won his council for a war on Poland–Lithuania, which was already fighting Russia and the Cossacks. He wanted the coast of Prussia and Courland, and a war abroad would feed an army that Sweden could not pay at home. The pretext was that John II Casimir, of the Polish branch of the house of Vasa, still called himself king of Sweden. Arvid Wittenberg’s army crossed the border in July 1655, and the king followed in August. At Ujście on 25 July the nobles of Greater Poland surrendered without a real fight, and on 17 August Janusz Radziwiłł placed Lithuania under Swedish protection at Kėdainiai.
+      - Charles entered Warsaw on 8 September. Kraków fell in October, and John II Casimir fled to Silesia. Only the fortified monastery of Jasna Góra at Częstochowa held out, and its defence rallied Polish resistance. Far away, on the Delaware, the Dutch took the colony of New Sweden that September.
     facts:
       - - Polish name
         - Potop, the Deluge
@@ -312,9 +338,59 @@ steps:
         side: se
         label: Under Swedish protection after Kėdainiai
         atoms: [LT-SA, LT-TE, LT-PN, LT-TA]
+  - title: An occupied country
+    date: Sep 1655 – 1660
+    when: "1655-10-17"
+    borders: "1655"
+    countries: [pl]
+    commanders: [charles-x-gustav]
+    view:
+      center: [19.6, 51.6]
+      size: [760, 660]
+    side_names:
+      foe: Polish success
+    body:
+      - At Kraków on 17 October 1655 the Swedes signed eleven articles. They promised the city its Catholic worship and its old rights, and they promised safety for people and property. Charles X Gustav rode in soon after and was shown round the cathedral. Almost at once the city and its churches had to pay a huge contribution, and the cathedral lost all its church vessels. The king had an army of hired soldiers and little money, so the occupied country had to feed and pay it.
+      - Villagers and townspeople were hit hardest. Peasants killed patrols that came for food, and on 13 December peasant bands took the town of Nowy Sącz. On 8 January 1656 John II Casimir called on the peasants to fight. Violence came from the Polish side too. In April 1656 troops loyal to the king burned Leszno, a mainly Protestant town that had let the Swedes in, and killed some of its people. Cossacks and Polish–Lithuanian soldiers killed many thousands of Jews in these years. In 1658 the Polish Brethren, a small church of radical Protestants, were expelled.
+      - Nobody counted the dead. A group of Polish historians estimates that the four central provinces lost a quarter of their people, and Royal Prussia about 60 percent. Fighting, hunger and epidemics all had a part in it. Warsaw is said to have shrunk from 20,000 people to 2,000. The soldiers sent home libraries, archives, paintings and even marble from the palaces. Many of these things are still in Sweden.
+    facts:
+      - [Kraków’s terms, "11 articles, 17 October 1655"]
+      - [People lost, "About a quarter in four central provinces, about 60 percent in Royal Prussia (estimates)"]
+      - [Warsaw, "From about 20,000 people to about 2,000 (estimate)"]
+    markers:
+      - kind: event
+        side: se
+        name: Kraków pays
+        date: October 1655
+        lonlat: [19.94, 50.06]
+        lp: l
+        text: Polish accounts put the plunder taken from the city at 5 million złoty.
+      - kind: taken
+        side: foe
+        name: Peasants take Nowy Sącz
+        date: 13 December 1655
+        lonlat: [20.69, 49.62]
+        text: Within weeks the Swedes also left other small towns of Lesser Poland.
+      - kind: event
+        name: Leszno burned
+        date: April 1656
+        lonlat: [16.57, 51.84]
+        lp: r
+        text: The town was a home of the Bohemian Brethren, and the teacher and writer John Amos Comenius lived there. Troops of the Polish king destroyed it.
+      - kind: event
+        side: se
+        name: Warsaw emptied
+        date: 1655–1656
+        lonlat: [21.01, 52.23]
+        text: Boats took the loot down the Vistula to the sea. Some of them sank, and archaeologists have raised about 70 pieces from the river bed that probably come from the Royal Castle.
+    areas:
+      - style: occupied
+        side: se
+        atoms: [PL-KP, PL-LD, PL-MA, PL-MZ, PL-PM, PL-SK, PL-WP]
   - title: The Commonwealth rallies
     date: Dec 1655 – Jul 1656
-    when: "1655-12"
+    when: "1655-12-29"
+    commanders: [charles-x-gustav]
     borders: "1655"
     countries: [pl, ua]
     side_names:
@@ -377,7 +453,8 @@ steps:
         via: [[21.0, 52.15], [21.9, 51.45], [23.1, 50.75], [22.7, 50.1]]
   - title: Victory at Warsaw, and Russia attacks
     date: "1656"
-    when: "1656"
+    when: "1656-07-28"
+    commanders: [charles-x-gustav]
     borders: "1654"
     countries:
       - se
@@ -395,11 +472,14 @@ steps:
         - 1030
         - 1069
     body:
-      - "Polish resistance grew fast, and a Swedish force was destroyed at Warka in April. Frederick William of Brandenburg had already become Charles’s vassal for Ducal Prussia, and on 28–30 July 1656 their combined army beat a larger Polish-Lithuanian army at Warsaw. The victory changed little: the allies were beaten at Prostki in October, and in November Charles had to grant Frederick William full sovereignty in Prussia at Labiau."
+      - "Polish resistance grew fast, and a Swedish force was destroyed at Warka in April. Frederick William of Brandenburg had already become Charles’s vassal for Ducal Prussia, and on 28–30 July 1656 their combined army beat a larger Polish-Lithuanian army at Warsaw. The victory changed little. The allies were beaten at Prostki in October, and in November Charles had to grant Frederick William full sovereignty in Prussia at Labiau."
+      - The king had about 19,000 men at Warsaw, Swedes and Brandenburgers. Against them stood 24,000 regular soldiers, about 10,000 men of the noble levy and 2,000 Tatars. On the third day John II Casimir’s army gave way. Part of it fled over a single bridge across the Vistula, and many people drowned. Polish historians tell what came next. On the river bank by the burned suburb of Praga stood a crowd of peasants, and townspeople with what they had saved. The king had them killed, children too. The city gave up the next morning. In the weeks that followed soldiers plundered its churches, its palaces and the Royal Castle.
       - Meanwhile Tsar Alexis declared war in May 1656. A Russian army besieged Riga from August to October without success, but another took Dorpat.
     facts:
       - - Battle of Warsaw
         - Swedish-Brandenburg victory
+      - - Dead at Warsaw
+        - About 2,000 on the Polish–Lithuanian side, about 1,000 on the other, civilians not counted
       - - New front
         - Russo-Swedish War, 1656–1658
     markers:
@@ -526,9 +606,122 @@ steps:
         label: Swedish on a 30-year pledge
         atoms:
           - SE-N
+  - title: Karelia and Ingria, neighbour against neighbour
+    date: Jun 1656 – Dec 1658
+    when: "1656-08"
+    borders: "1655"
+    countries: [fi, ru]
+    view:
+      center: [30.6, 61.2]
+      size: [560, 480]
+    move_names:
+      ru: Russian moves
+    body:
+      - Sweden had taken Kexholm county and Ingria from Russia in 1617. Many of the people there were Orthodox, and Swedish church policy had pressed on them for a generation. The best troops of Finland were away in Poland and Livonia when Russian forces crossed the border in June 1656. They burned Nyen and besieged Nöteborg and Kexholm. Many Orthodox peasants swore loyalty to the tsar. Some did so freely, and others under threat of death.
+      - The fighting became a war between villages. Orthodox bands attacked Lutheran churches, parsonages and manors, and burned farms far into Savo. When Swedish troops came back, Lutherans took revenge, and in August the commander in Finland, Gustaf Adolf Lewenhaupt, declared that Orthodox people guilty of crimes in the rising could be killed. In January 1657 General Erik Kruse burned 66 villages north-east of Lake Ladoga. His men killed the people they caught, whatever their age or sex. Per Brahe, a former governor-general of Finland, condemned it sharply.
+      - A truce was signed at Valiesar in December 1658. In the decade up to 1660 about 14,000 Orthodox people left Kexholm county for Russia, and 6,500 to 7,500 left Ingria. Lutheran settlers from Savo and the Karelian Isthmus took over the empty farms. In Finnish the war is called the ruptuurisota, the war of the rupture.
+    facts:
+      - [Left for Russia, "About 14,000 from Kexholm county and 6,500–7,500 from Ingria, 1651–1660 (estimates)"]
+      - [Finnish name, "Ruptuurisota, the war of the rupture"]
+    markers:
+      - kind: held
+        side: se
+        name: Kexholm
+        date: July – October 1656
+        lonlat: [30.12, 61.03]
+        lp: l
+        text: The castle on Lake Ladoga held out until the Russians left in the autumn.
+      - kind: held
+        side: se
+        name: Nöteborg
+        date: June – November 1656
+        lonlat: [31.04, 59.95]
+        lp: r
+        text: Only about a hundred men kept up the siege of the island fortress, while the rest raided the country around.
+      - kind: taken
+        side: ru
+        name: Nyen
+        date: June 1656
+        lonlat: [30.40, 59.94]
+        lp: l
+        text: Officials and burghers fled from the trading town on the Neva. The Russians shared out its grain among the peasants, and the wooden town burned down.
+      - kind: event
+        side: se
+        name: Kruse’s raid
+        date: January 1657
+        lonlat: [31.9, 61.6]
+        text: Kruse marched from Sortavala along the north shore of Ladoga as far as Olonets. More than 300 farms and about ten churches burned.
+    arrows:
+      - side: ru
+        phase: 1
+        via: [[32.2, 60.0], [31.6, 59.85], [31.15, 59.88]]
+      - side: ru
+        phase: 1
+        via: [[32.9, 61.05], [32.0, 61.45], [31.0, 61.72], [30.35, 61.25]]
+      - side: se
+        label: Kruse
+        phase: 2
+        via: [[30.75, 61.78], [31.5, 61.68], [32.1, 61.45], [32.8, 61.1]]
+  - title: Prussia between the armies
+    date: Jan 1656 – Sep 1657
+    when: "1656-10-08"
+    borders: "1655"
+    countries: [pl, lt, ru]
+    view:
+      center: [20.9, 54.3]
+      size: [520, 430]
+    move_names:
+      foe: Polish–Lithuanian and Tatar moves
+    body:
+      - Frederick William, elector of Brandenburg, held the Duchy of Prussia as a vassal of the Polish king. In January 1656 Charles X Gustav forced him to become a vassal of Sweden instead. In June he became Charles’s ally, and in November a sovereign duke. In September 1657, at Wehlau, Poland gave him the same sovereignty, and he changed sides. This was how Brandenburg’s rulers came to hold a land outside any other king’s power, which in 1701 became the Kingdom of Prussia.
+      - The people of the duchy paid for these bargains. After the Polish–Lithuanian victory at Prostki on 8 October 1656, Crimean Tatars in Polish service raided the south and east of the country. They burned towns and villages and led people away as slaves. The chronicler Christoph Hartknoch wrote that 13 towns, 249 villages and 37 churches were destroyed, 23,000 people killed and 3,400 enslaved, and that 80,000 died of hunger and disease. He wrote decades later, and his numbers cannot be checked. In German the raids are called the Tatarensturm, the Tatar storm.
+    facts:
+      - [Overlord of Prussia, "Poland, then Sweden (January 1656), then nobody (1656–1657)"]
+      - [Killed in the raids, "23,000 by Hartknoch’s count, which is uncertain"]
+    markers:
+      - kind: treaty
+        side: se
+        name: Treaty of Königsberg
+        date: 17 January 1656
+        lonlat: [20.51, 54.71]
+        lp: l
+        text: The elector accepted the Swedish king as his overlord in Prussia.
+      - kind: treaty
+        side: se
+        name: Treaty of Marienburg
+        date: June 1656
+        lonlat: [19.03, 54.04]
+        lp: l
+        text: The elector promised troops, and was promised Polish land in return.
+      - kind: battle
+        side: foe
+        name: Prostki
+        date: 8 October 1656
+        lonlat: [22.43, 53.70]
+        lp: b
+        text: Wincenty Gosiewski’s Lithuanians and Tatars beat a Swedish and Brandenburg force near the border.
+      - kind: event
+        name: Raids on Prussia
+        date: Autumn 1656 – winter 1657
+        lonlat: [21.8, 54.35]
+        text: The raids hit the lake country in the south hardest, and the land around Insterburg and Gumbinnen.
+      - kind: treaty
+        side: foe
+        name: Treaty of Wehlau
+        date: 19 September 1657
+        lonlat: [21.23, 54.62]
+        lp: r
+        text: Poland gave up its overlordship, and Brandenburg left the Swedish side.
+    arrows:
+      - side: foe
+        label: Gosiewski
+        via: [[23.1, 53.15], [22.7, 53.45], [22.45, 53.66]]
+      - side: foe
+        via: [[22.35, 53.8], [21.9, 54.0], [21.6, 54.25]]
   - title: Enemies on every side
     date: "1657"
-    when: "1657"
+    when: "1657-06-20"
+    commanders: [charles-x-gustav]
     borders: "1654"
     countries:
       - se
@@ -544,7 +737,7 @@ steps:
         - 1331
         - 1130
     body:
-      - Charles X Gustav allied with George II Rákóczi of Transylvania, whose army of about 25,000 invaded Poland in January 1657 and even took Warsaw in June. The campaign then fell apart and Rákóczi had to surrender. Austria joined Poland, and Brandenburg switched sides in return for full sovereignty over Ducal Prussia.
+      - Charles X Gustav allied with George II Rákóczi of Transylvania, whose army of about 25,000 invaded Poland in January 1657 and even took Warsaw in June. His soldiers burned and looted their way through Lesser Poland. The campaign then fell apart and Rákóczi had to surrender. Austria joined Poland, and Brandenburg switched sides in return for full sovereignty over Ducal Prussia.
       - Denmark declared war in June 1657, hoping to win back its losses. Charles welcomed the chance to leave Poland. He marched his army across Germany into Holstein and Jutland, and in late October his troops stormed the fortress of Frederiksodde.
     facts:
       - - New enemies
@@ -691,7 +884,8 @@ steps:
           - SE-N
   - title: The March across the Belts
     date: Jan – Feb 1658
-    when: "1658"
+    when: "1658-01-30"
+    commanders: [charles-x-gustav]
     borders: "1654"
     countries:
       - se
@@ -707,6 +901,7 @@ steps:
     body:
       - The winter was so harsh that the Danish straits froze and the Danish fleet was stuck in port. On 30 January 1658 Charles led his army across the ice of the Little Belt from Jutland to Funen and overwhelmed the defenders.
       - On 5 February he crossed the Great Belt via Langeland to Lolland, then over Falster to Zealand, losing two cavalry squadrons through the ice on the way. Copenhagen had not expected an attack before spring, and Denmark asked for peace. A preliminary treaty was signed at Taastrup in mid-February.
+      - Most of the soldiers were hired men from abroad. Of the 17,000 whom the king had brought from Poland only some 4,000 came from the Swedish kingdom itself. On the shore of Funen a third of the 4,500 defenders were peasants called up to fight, and the cavalry cut down several of them before the rest surrendered. Swedish riders plundered farms and vicarages as they went. At Nakskov on Lolland 1,500 more peasants were disarmed and sent home. The engineer Erik Dahlbergh, who had scouted the ice to Lolland, later claimed much of the honour for the decision to cross. Historians have argued ever since about how much of it was his.
     facts:
       - - Across the Great Belt
         - About 7,500 men and 20 guns
@@ -823,7 +1018,8 @@ steps:
           - SE-N
   - title: The Treaty of Roskilde
     date: 26 February 1658
-    when: "1658"
+    when: "1658-02-26"
+    commanders: [charles-x-gustav]
     borders: "1654"
     countries:
       - se
@@ -839,6 +1035,7 @@ steps:
     body:
       - "Denmark–Norway lost about a third of its territory: Scania, Blekinge and Halland, the island of Bornholm, and from Norway the provinces of Bohuslän and Trøndelag (then including Nordmøre and Romsdal). Halland, held since 1645 on a 30-year pledge, became Swedish for good."
       - Denmark also had to renounce its anti-Swedish alliances and keep hostile warships out of the Baltic. Sweden had never been larger.
+      - The English envoy Philip Meadows and the French envoy Hugues de Terlon mediated. On the Swedish side sat Corfitz Ulfeldt, a Danish nobleman and once the first man at the Danish court, who had gone over to the enemy. Nobody asked the people of the ceded provinces. Article 9 promised that they would keep their old laws, privileges and church order. In the 1680s Swedish law and the Swedish church order replaced them.
     facts:
       - - Ceded by Denmark
         - Scania, Blekinge, Halland, Bornholm
@@ -881,8 +1078,9 @@ steps:
           - SE-N
           - SE-O~bohus
   - title: The siege of Copenhagen
-    date: Aug 1658 – Feb 1659
-    when: "1658"
+    date: Aug 1658 – May 1660
+    when: "1658-08-07"
+    commanders: [charles-x-gustav]
     borders: "1658"
     countries:
       - se
@@ -897,7 +1095,8 @@ steps:
         - 248
     body:
       - Barely six months later Charles broke the peace, now aiming to wipe out Denmark as an independent state. His army landed at Korsør on 7 August 1658 and laid siege to Copenhagen, and Kronborg fell on 6 September.
-      - The Dutch would not let one power hold both shores of the Sound. Their relief fleet of about 45 ships beat the Swedish fleet in the Battle of the Sound on 29 October 1658 and got supplies and troops into the city. On the night of 10–11 February 1659 a Swedish storming of Copenhagen was thrown back with heavy losses.
+      - The Dutch would not let one power hold both shores of the Sound. Their relief fleet of about 45 ships beat the Swedish fleet in the Battle of the Sound on 29 October 1658 and got supplies and troops into the city.
+      - Charles could not pay his army and dared not disband it, and he had come to think that Denmark would join his enemies whenever it could. Frederick III refused to flee. He is quoted as saying that he would die in his nest. He promised the burghers of Copenhagen new rights, and in return they worked on the walls and lent him money. The suburbs were burned to clear the ground for the guns, and about 7,000 people from there crowded into the city. Soldiers were lodged with the townspeople, quarrels broke out, and some soldiers were thrown out and froze to death. In October the Swedes burned the farms of Amager, which had fed the city.
     facts:
       - - Dutch relief fleet
         - About 45 ships
@@ -929,15 +1128,6 @@ steps:
           - 12.7001
           - 55.9302
         text: The Dutch under Admiral Obdam broke the Swedish blockade and joined the Danish fleet trapped in Copenhagen.
-      - kind: battle
-        side: dk
-        name: Assault on Copenhagen
-        date: 10–11 February 1659
-        lonlat:
-          - 12.5693
-          - 55.6804
-        lp: b
-        text: Warned of the plan, the Danes and Dutch beat off the night attack. Afterwards Charles tried to starve the city out instead.
     arrows:
       - side: se
         phase: 1
@@ -1015,7 +1205,7 @@ steps:
           - PL-PM
   - title: Norway and Bornholm fight back
     date: 1658 – 1660
-    when: "1658"
+    when: "1658-12-08"
     borders: "1658"
     countries:
       - se
@@ -1117,6 +1307,63 @@ steps:
           - NO-15
           - NO-16
           - NO-17
+  - title: The storm of Copenhagen
+    date: 10–11 February 1659
+    when: "1659-02-11"
+    borders: "1658"
+    countries: [dk, se]
+    commanders: [charles-x-gustav]
+    view:
+      center: [12.555, 55.682]
+      size: [34, 26]
+    side_names:
+      dk: Danish and Dutch success
+    body:
+      - Copenhagen could not be starved while Dutch ships brought it food, so Charles X Gustav decided to storm it over the frozen water. The defenders knew. Spies had told them of the plan, and on the evening of 10 February a deserter told them that the attack would come that night, and that the soldiers had been promised three days of plunder. About 10,600 people stood on the walls. More than 4,000 of them were burghers, craftsmen, shop boys and students, and the rest were soldiers and sailors. They had some 300 guns there and had kept the ice cut open in front of the walls.
+      - At half past one at night two tar barrels were lit on Valby hill as the signal. The king watched from old siege works just out of range. His main columns, about 4,000 men, went out over the ice towards the castle, straight in front of the strongest batteries. The channels cut in the ice were wider than the bridges they had brought. Danish peasants forced to serve the Swedes had to bring longer ones forward under fire. The walls were coated with ice, and stones, boiling water and burning tar came down on the ladders. The attacks on the northern and eastern gates failed as well, and before dawn it was over.
+      - The Danes counted about 20 dead of their own, not including the Dutch. Charles told the English envoy that he had lost 532 killed and 894 wounded. Later estimates say 1,700 to 2,000 in all. After the attack the defenders killed badly wounded men in the ditches and stripped the dead. The Swedes stayed outside the city for another year.
+    facts:
+      - [Attackers, "7,750 men, 1,250 of them with bridges and ladders"]
+      - [Defenders, "About 10,600, more than 4,000 of them civilians"]
+      - [Swedish losses, "1,426 by the king’s own count, up to 2,000 in other estimates"]
+    markers:
+      - kind: event
+        side: se
+        name: Valby hill
+        date: 11 February 1659, 1.30 a.m.
+        lonlat: [12.515, 55.666]
+        lp: l
+        text: Two burning tar barrels gave the signal.
+      - kind: battle
+        side: dk
+        name: The ice before the castle
+        date: 11 February 1659, 2.30 a.m.
+        lonlat: [12.574, 55.671]
+        lp: b
+        text: Within a quarter of an hour the guns here fired some 300 balls into the columns. General Erik Stenbock was killed at the head of a reserve regiment.
+      - kind: held
+        side: dk
+        name: Østerport
+        date: 11 February 1659, 4.30 a.m.
+        lonlat: [12.588, 55.691]
+        lp: r
+        text: Gustaf Banér’s men lost their way in the dark and came three hours late. The Dutch let them cross the ditch and then opened fire.
+      - kind: event
+        side: se
+        name: Carlstad
+        date: 1658–1660
+        lonlat: [12.498, 55.704]
+        lp: l
+        text: The Swedish camp on the hills of Brønshøj was built as a town with streets. The timber came from houses pulled down in the villages around.
+    arrows:
+      - side: se
+        label: Main attack
+        phase: 1
+        via: [[12.535, 55.663], [12.553, 55.664], [12.570, 55.669]]
+      - side: se
+        label: Banér
+        phase: 2
+        via: [[12.573, 55.715], [12.580, 55.704], [12.586, 55.694]]
   - title: The allies close in
     date: 1658 – 1659
     when: "1659-11-14"
