@@ -117,7 +117,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "gopura", "mandapa", "koil", "salu", "dibba", "aramane", "kamal", "gajashala", "snana", "kaval", "ratha", "murti", "kalyani",
          "kushite", "meroitic",
          "pergamene",
-         "ravennate", "vitale", "teodorico", "sacello", "cilindro", "liburna", "refrigerante"}
+         "ravennate", "vitale", "teodorico", "sacello", "cilindro", "liburna", "refrigerante",
+         "pearl", "jinmao", "aperture", "helix", "dougong"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -293,7 +294,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone", "shaftgraves", "rundbau", "kouloura", "lobed", "icehouse", "hafezieh", "teodorico", "cilindro", "refrigerante"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone", "shaftgraves", "rundbau", "kouloura", "lobed", "icehouse", "hafezieh", "teodorico", "cilindro", "refrigerante", "helix"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -532,6 +533,9 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.LineString([(x + px, y + py) for px, py in shape["path"]]).buffer(shape["width"] / 2, cap_style="flat")
     if kind == "bigo":
         return shapely.Point(x, y).buffer(shape["reach"] * 0.3)
+    if kind == "pearl":
+        # The hall around its foot; its three legs stand out farther.
+        return shapely.Point(x, y).buffer(shape["diameter"] * 0.7)
     if kind in ("bolla", "matitone"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + 2)
     if kind == "gantries":
