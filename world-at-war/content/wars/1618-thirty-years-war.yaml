@@ -47,6 +47,7 @@ sides:
     success: Spanish success
 notes:
   - Dates in Germany and Poland are New Style (Gregorian); Scandinavian dates are mostly Old Style (Julian), as usually cited, which ran ten days behind.
+  - The steps on Bohemia’s land, on Wallenstein’s armies and his murder, and on Turenne in Bavaria use the New Style throughout. The battle of Lützen, 16 November 1632 here, was on 6 November by the Julian calendar.
   - The Swedish phase (1630–1648) was migrated from Sweden at War and is told from Sweden’s side. The Danish phase (1625–1629), the Bohemian and Palatine phases (1618–1623) and France’s war against Spain and Bavaria (1635–1645) were added for World at War.
 sources:
   - url: https://en.wikipedia.org/wiki/Treaty_of_Stettin_(1630)
@@ -115,6 +116,26 @@ sources:
     url: https://en.wikipedia.org/wiki/Swedish_Pomerania
   - title: Swedish Wismar (Wikipedia)
     url: https://en.wikipedia.org/wiki/Swedish_Wismar
+  - title: Wallenstein (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Wallenstein
+  - title: Albrecht von Wallenstein (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Albrecht_von_Wallenstein
+  - title: Ermordung Wallensteins (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Ermordung_Wallensteins
+  - title: Herzogtum Friedland (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Herzogtum_Friedland
+  - title: Kipper- und Wipperzeit (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Kipper-_und_Wipperzeit
+  - title: Battle of Dessau Bridge (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Dessau_Bridge
+  - title: Truce of Ulm (1647) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Truce_of_Ulm_(1647)
+  - title: Battle of Zusmarshausen (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Zusmarshausen
+  - title: "Henri de La Tour d’Auvergne, Viscount of Turenne (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Henri_de_La_Tour_d%27Auvergne,_Viscount_of_Turenne
+  - title: "Thomas Longueville, Marshall Turenne (Longmans, 1907), Internet Archive"
+    url: https://archive.org/details/marshallturenne00longrich
 steps:
   - title: Defenestration and the Bohemian Revolt
     date: 1618–1619
@@ -346,11 +367,54 @@ steps:
         side: es
         label: Occupied by Spain
         atoms: [DE-RP~pfalz, DE-SL~pfalz]
+  - title: Bohemia’s land and its bad coin
+    date: 1621–1624
+    when: "1622-01-18"
+    borders: "1623-02-25"
+    countries: [cz, at]
+    commanders: [wallenstein]
+    side_names:
+      foe: Imperial success
+    body:
+      - After the White Mountain the Emperor seized the estates of nobles who had joined the revolt. The papal nuncio Carlo Carafa valued them at 40 million gulden, but the treasury got far less, because it sold in haste, pledged land for its debts and gave some away to generals, the Archbishop of Prague and the Jesuits. Albrecht von Wallenstein, a Bohemian noble who had fought for the Emperor, was one of those who gained. A deed with the same date as the executions in Prague pledged him the lordships of Friedland and Reichenberg for a loan of 85,000 gulden.
+      - On 18 January 1622 a group of financiers leased the mints of Bohemia, Moravia and Lower Austria for a year, for 6 million gulden. Prince Karl of Liechtenstein, who had presided over the trials and now ran the confiscations, was among them, with the banker Hans de Witte, the court financier Jacob Bassevi and Wallenstein. They struck about 42 million gulden with so little silver that craftsmen and dealers refused them even under threat of death. Prices ran away, soldiers mutinied over worthless pay, and people in Bohemia went hungry. In 1623 the state called the coins in at eight for one good one. Golo Mann reckons that Wallenstein earned only about 20,000 gulden from the mint. But he bought land with the bad money, and what he kept made him lord of nearly a fifth of Bohemia.
+    facts:
+      - [Confiscated estates, "40 million gulden, by the nuncio Carafa’s estimate"]
+      - [Coins from one mark of silver, "79 gulden, in place of 19"]
+      - [Wallenstein’s lands, "about 9,000 km², the duchy of Friedland from 1625"]
+    markers:
+      - kind: event
+        side: foe
+        name: Prague
+        date: 18 January 1622
+        text: The mint contract was signed on the day on which Liechtenstein took the chair of the commission that sold the rebels’ estates.
+        lonlat: [14.421, 50.087]
+        lp: l
+      - kind: event
+        side: foe
+        name: Kutná Hora
+        date: 1622–1623
+        text: The old silver town had one of the mints of Bohemia. The group bought up good coin and scrap silver and struck it again with copper.
+        lonlat: [15.268, 49.948]
+        lp: b
+      - kind: event
+        side: foe
+        name: Friedland
+        date: June 1621
+        text: Wallenstein took this lordship as a pledge, bought it the next year and named his duchy after it. The town is today’s Frýdlant.
+        lonlat: [15.08, 50.921]
+      - kind: event
+        side: foe
+        name: Gitschin
+        date: from 1623
+        text: Wallenstein made a small market town the capital of his lands and had Italian architects build it anew. It is today’s Jičín.
+        lonlat: [15.352, 50.437]
   - title: Christian IV enters the war
     date: 1625 – spring 1626
     when: "1625"
     borders: "1625"
     countries: [dk, de]
+    commanders: [wallenstein]
     side_names:
       foe: Imperial and Catholic League success
     move_names:
@@ -423,11 +487,83 @@ steps:
         label: Retreat to Stade
         phase: 2
         via: [[10.3, 52.05], [9.9, 52.9], [9.5, 53.55]]
+  - title: An army that lives off the land
+    date: 1625–1627
+    when: "1626-09-09"
+    borders: "1626"
+    countries: [cz, sk, de, pl, hu]
+    commanders: [wallenstein]
+    side_names:
+      foe: Imperial success
+      dk: Success for Denmark–Norway and its allies
+    move_names:
+      foe: Imperial moves
+      dk: Moves by Denmark–Norway and its allies
+    body:
+      - The Emperor had no money for an army of his own. Wallenstein raised one on his own credit and that of his banker, Hans de Witte. In June 1625 he was told to find 24,000 men, and by the end of July he commanded more than 50,000. To feed them he turned the contribution, until then a sum forced out of occupied places, into a regular war tax on all lands, those of friends and of the Emperor himself included. His rules forbade plunder, since people who had lost everything could pay nothing. The rules did not hold. Complaints about the soldiers and the weight of the payments reached Vienna in the spring of 1627 from Moravia and from the Emperor’s own ally Bavaria. Friedland, spared from quartering, sold the army its bread, boots and powder.
+      - In August 1626 Wallenstein marched after Mansfeld from the Elbe to Hungary with 14,000 men, more than 800 km in 30 days. Some 3,000 died on the way of sickness, exhaustion and hunger. No stores waited for them at Neuhäusel. The men ate unripe crops, a disease like dysentery spread, and 2,000 more died of exhaustion or froze on the march to winter quarters. Prince Gabriel Bethlen of Transylvania, whom Mansfeld had hoped to join, slipped away by night without a battle and made peace in December, and Mansfeld died in Bosnia. In June 1627 Wallenstein came to Silesia with 40,000 men and drove out the garrisons Mansfeld and the Danes had left there. His army burned towns and villages, among them Prudnik, Bytom and Rybnik.
+    facts:
+      - [Wallenstein’s army, "over 50,000 men by the end of July 1625"]
+      - [Died on the march to Hungary, "about 3,000 of 14,000, and 2,000 more on the way back"]
+      - [Peace of Pressburg, "December 1626, with Gabriel Bethlen"]
+    markers:
+      - kind: event
+        side: foe
+        name: Halberstadt
+        date: Winter 1625–1626
+        text: Wallenstein’s army took its first winter quarters in the bishoprics of Halberstadt and Magdeburg, which had to feed it.
+        lonlat: [11.05, 51.9]
+        lp: l
+      - kind: event
+        side: foe
+        name: Neuhäusel
+        date: 9 September 1626
+        text: Wallenstein camped here with a starving army. The place is today’s Nové Zámky in Slovakia.
+        lonlat: [18.162, 47.985]
+        lp: l
+      - kind: event
+        name: Neograd
+        date: 30 September 1626
+        text: Wallenstein and Bethlen faced each other here. Bethlen’s army was gone by morning.
+        lonlat: [19.05, 47.905]
+      - kind: treaty
+        name: Peace of Pressburg
+        date: December 1626
+        text: Bethlen made peace with the Emperor and promised not to fight him again. The town is today’s Bratislava.
+        lonlat: [17.108, 48.149]
+        lp: l
+      - kind: event
+        side: foe
+        name: Neisse
+        date: June – August 1627
+        text: Wallenstein gathered 40,000 men here for the campaign that cleared Silesia. The town is today’s Nysa.
+        lonlat: [17.334, 50.474]
+        lp: r
+      - kind: taken
+        side: foe
+        name: Prudnik
+        date: "1627"
+        text: One of the towns of Upper Silesia that Wallenstein’s army ravaged and burned.
+        lonlat: [17.578, 50.322]
+        lp: b
+    arrows:
+      - side: dk
+        label: Mansfeld
+        phase: 1
+        via: [[13.0, 52.4], [15.0, 52.0], [17.0, 51.1], [18.0, 50.1], [18.6, 49.4], [18.7, 48.7]]
+      - side: foe
+        label: Wallenstein, 1626
+        phase: 2
+        via: [[12.24, 51.88], [14.3, 51.6], [16.1, 51.2], [17.3, 50.5], [17.25, 49.6], [17.6, 48.8], [18.1, 48.05]]
+      - side: foe
+        phase: 3
+        via: [[18.2, 48.0], [18.6, 47.95], [19.0, 47.92]]
   - title: Wallenstein in Jutland
     date: "1627"
     when: "1627-09"
     borders: "1627"
     countries: [dk, de]
+    commanders: [wallenstein]
     side_names:
       foe: Imperial and Catholic League success
     move_names:
@@ -473,6 +609,7 @@ steps:
     when: "1628-05"
     borders: "1629-05-22"
     countries: [dk, de]
+    commanders: [wallenstein]
     side_names:
       foe: Imperial and Catholic League success
     move_names:
@@ -759,7 +896,7 @@ steps:
     countries:
       - se
       - de
-    commanders: [gustavus-adolphus]
+    commanders: [gustavus-adolphus, wallenstein]
     view:
       center:
         - 10.8532
@@ -894,9 +1031,75 @@ steps:
           - PL-ZP
           - PL-ZP~pomO
           - PL-ZP~pomS
+  - title: The general murdered at Eger
+    date: 1633–1634
+    when: "1633-10-11"
+    borders: "1634-02-25"
+    countries: [cz, de, pl]
+    commanders: [wallenstein]
+    side_names:
+      foe: Imperial success
+      se: Swedish success
+    move_names:
+      foe: Imperial moves
+      se: Swedish and allied moves
+    body:
+      - After Lützen Wallenstein let his army lie in north-western Bohemia, which had to feed it, and talked. He dealt with Saxony, Sweden, France and the Bohemian exiles, and kept much of it from the Emperor. In May 1633 the Swedish chancellor Oxenstierna offered him the crown of Bohemia if he changed sides, and the French ambassador supported it. He gave no answer. On 11 October he forced a Swedish corps at Steinau on the Oder to lay down its arms. With it he caught Count Thurn, a leader of the revolt of 1618, whom he let go in return for the towns the exiles held in Silesia. In November the Swedes took Regensburg. Wallenstein set out too late to save it, turned back at Furth on the border and went into winter quarters at Pilsen. By now he was too ill to ride.
+      - On 12 January 1634 he had 49 of his colonels sign a pledge to stand by him. The court in Vienna had already decided in secret to be rid of him. A secret order of 24 January removed him from his command, and a public one of 18 February charged him with treason. Most of his officers left him. He set out for Eger with about 1,300 men, hoping to meet the Swedes there, and arrived on 24 February. The next evening Irish and Scottish officers of his own army killed his four closest companions at a dinner in the castle, and Captain Walter Devereux ran Wallenstein through with a partisan in his bedroom. The killers were paid with land taken from their victims. Whether he planned treason, or a peace that nobody would grant him, is still disputed.
+    facts:
+      - [Battle of Steinau, "11 October 1633, Imperial victory"]
+      - [First Pilsen pledge, "12 January 1634, signed by 49 colonels"]
+      - [Killed at Eger, "25 February 1634, Wallenstein and four companions"]
+    markers:
+      - kind: battle
+        side: foe
+        name: Battle of Steinau
+        date: 11 October 1633
+        text: Wallenstein’s last success. The town on the Oder is today’s Ścinawa.
+        lonlat: [16.425, 51.415]
+      - kind: taken
+        side: se
+        name: Regensburg
+        date: November 1633
+        text: Bernhard of Saxe-Weimar took the city on the Danube for Sweden, and his troops laid Bavaria waste until the end of the year.
+        lonlat: [12.095, 49.017]
+        lp: b
+      - kind: event
+        side: foe
+        name: Furth im Wald
+        date: Late 1633
+        text: Wallenstein heard here, on the road out of Bohemia, that Regensburg had fallen, and turned back. He refused the pleas of the elector and the Emperor to drive the Swedes from Bavaria.
+        lonlat: [12.84, 49.31]
+        lp: l
+      - kind: event
+        side: foe
+        name: Pilsen
+        date: December 1633 – February 1634
+        text: Wallenstein’s last headquarters. His officers signed two pledges here, the second weaker than the first. The town is today’s Plzeň.
+        lonlat: [13.378, 49.748]
+      - kind: event
+        side: foe
+        name: Eger
+        date: 25 February 1634
+        text: Ilow, Trčka, Kinský and Niemann were killed in the castle, and Wallenstein at about ten in the evening in a house on the market square. The town is today’s Cheb.
+        lonlat: [12.37, 50.08]
+        lp: l
+    arrows:
+      - side: foe
+        label: Wallenstein, October 1633
+        phase: 1
+        via: [[16.5, 50.83], [16.3, 51.1], [16.4, 51.36]]
+      - side: se
+        label: Bernhard
+        phase: 2
+        via: [[11.2, 48.75], [11.6, 48.85], [12.02, 49.0]]
+      - side: foe
+        label: Flight to Eger
+        phase: 3
+        via: [[13.3, 49.77], [12.95, 49.8], [12.6, 49.95], [12.43, 50.05]]
   - title: Nördlingen and the Peace of Prague
     date: 1633–1635
-    when: "1633"
+    when: "1634-09-06"
     borders: "1630"
     countries:
       - se
@@ -1344,6 +1547,7 @@ steps:
     when: "1643-11-24"
     borders: "1645-08-03"
     countries: [de, fr]
+    commanders: [turenne]
     side_names:
       foe: Bavarian and Imperial success
     move_names:
@@ -1414,15 +1618,99 @@ steps:
         label: Enghien and Turenne, 1645
         phase: 4
         via: [[8.6, 49.2], [9.5, 49.05], [10.2, 48.9], [10.58, 48.86]]
+  - title: Turenne and Wrangel in Bavaria
+    date: 1646–1647
+    when: "1646-08"
+    borders: "1647-03-14"
+    countries: [de, fr, se, at]
+    commanders: [turenne]
+    side_names:
+      foe: Imperial and Bavarian success
+      fr: French and Swedish success
+    move_names:
+      foe: Imperial and Bavarian moves
+      fr: French and Swedish moves
+    body:
+      - For years the French and Swedish armies in Germany had fought apart. In the summer of 1646 Mazarin ordered Marshal Turenne to stay away from the Swedes, because the Elector of Bavaria had promised in return not to help the Emperor. When the Bavarians joined the Emperor’s army all the same, Turenne made a long detour down the Rhine, crossed at Wesel and joined Carl Gustaf Wrangel in Hesse. The two slipped past the larger army facing them and marched for the Danube.
+      - They took Rain and besieged Augsburg, but fell back when the Emperor’s brother, Archduke Leopold Wilhelm, came up. In the snow of late autumn they tricked him with a line of horsemen drawn up as if for battle, marched round him in a day and a night and seized his stores at Landsberg. Turenne sent 3,000 horsemen to the gates of Munich. The armies plundered the country as far as Bregenz. In the Truce of Ulm of 14 March 1647 the elector left the Emperor’s side, but he went back to it in September.
+    facts:
+      - [Turenne’s detour, "down the Rhine to the bridge at Wesel and back through Hesse"]
+      - [Stores taken, "Landsberg, late autumn 1646"]
+      - [Truce of Ulm, "14 March 1647; broken by Bavaria on 14 September"]
+    markers:
+      - kind: event
+        side: fr
+        name: Wesel
+        date: Summer 1646
+        text: Turenne crossed the Rhine here, on the lower river, because no bridge farther south was open to him. The Dutch, who held the town, were slow to let him over.
+        lonlat: [6.62, 51.66]
+        lp: l
+      - kind: taken
+        side: fr
+        name: Rain
+        date: Late summer 1646
+        text: Wrangel and Turenne took the fortress where the Lech meets the Danube, and with it the way into Bavaria.
+        lonlat: [10.917, 48.69]
+        lp: t
+      - kind: siege
+        side: foe
+        name: Augsburg
+        date: Autumn 1646
+        text: The city might have surrendered to Turenne at once, but Wrangel called him away to Rain. By the time they came back it had a garrison, and they had to give up the siege.
+        lonlat: [10.898, 48.371]
+        lp: l
+      - kind: taken
+        side: fr
+        name: Landsberg
+        date: Late autumn 1646
+        text: A hundred men guarded the food for the whole Imperial and Bavarian army. Turenne and Wrangel took it by surprise.
+        lonlat: [10.875, 48.05]
+        lp: r
+      - kind: event
+        side: fr
+        name: Munich
+        date: Late autumn 1646
+        text: French horsemen appeared at the gates while the elector had no news of his own army.
+        lonlat: [11.579, 48.139]
+        lp: r
+      - kind: event
+        side: fr
+        name: Bregenz
+        date: Winter 1646–1647
+        text: The allied armies plundered their way to the shore of Lake Constance.
+        lonlat: [9.747, 47.503]
+        lp: l
+      - kind: treaty
+        name: Truce of Ulm
+        date: 14 March 1647
+        text: Elector Maximilian of Bavaria left the Emperor’s alliance and made a truce with France and Sweden.
+        lonlat: [9.99, 48.398]
+        lp: l
+    arrows:
+      - side: fr
+        label: Turenne
+        phase: 1
+        via: [[8.2, 50.0], [6.95, 50.9], [6.62, 51.6]]
+      - side: fr
+        phase: 2
+        via: [[6.7, 51.66], [8.0, 51.4], [8.76, 50.4]]
+      - side: fr
+        label: Turenne and Wrangel
+        phase: 3
+        via: [[8.8, 50.3], [9.3, 49.75], [10.0, 49.0], [10.85, 48.72]]
+      - side: fr
+        phase: 4
+        via: [[10.45, 48.55], [10.4, 48.2], [10.8, 48.06], [11.5, 48.14]]
   - title: The last campaigns and the Peace of Westphalia
     date: 1646–1648
-    when: "1646"
+    when: "1648-05-17"
     borders: "1648"
     countries:
       - se
       - de
       - cz
       - fr
+    commanders: [turenne]
     view:
       center:
         - 11.3785

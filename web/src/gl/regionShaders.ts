@@ -72,6 +72,9 @@ uniform bool shaded;
 const float FAINT = 0.05;
 // Over the landscape, states end at its own coast and leave its ice bare, which would look like land in their colours.
 uniform bool natural;
+uniform vec3 lakeInk;
+// Lakes do not reach on to the land around them.
+bool held(vec4 area) { return area.a >= FAINT && distance(area.rgb, lakeInk * area.a) > 0.02; }
 out vec4 colour;
 void main() {
   vec4 area = texelFetch(drawn, ivec2(gl_FragCoord.xy), 0);
@@ -84,11 +87,11 @@ void main() {
       int ring = i / 12 + 1;
       float angle = (float(i - (ring - 1) * 12) + 0.5 * float(ring - ring / 2 * 2)) * 0.5235988;
       vec2 way = vec2(cos(angle), sin(angle));
-      area = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy + way * float(ring) * reach), ivec2(0), edge), 0);
-      if (area.a < FAINT) continue;
+      vec4 found = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy + way * float(ring) * reach), ivec2(0), edge), 0);
+      if (!held(found)) continue;
       // Past the smoothed edge, unless the land there is too narrow.
       vec4 past = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy + way * (float(ring) * reach + 3.0)), ivec2(0), edge), 0);
-      if (past.a > area.a) area = past;
+      area = past.a > found.a && held(past) ? past : found;
       break;
     }
   }

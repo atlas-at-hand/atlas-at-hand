@@ -82,12 +82,17 @@ export class Solids {
     return this;
   }
 
-  /** Moves the axes by so many metres along themselves, until the function it gives back is called. */
-  shift(x: number, y: number, z: number): () => void {
-    const kept = this.origin;
-    this.origin = [kept[0] + x * this.right[0] + y * this.front[0], kept[1] + x * this.right[1] + y * this.front[1], kept[2] + z];
+  /** Moves the axes by so many metres along themselves, and turns them clockwise by `turn` degrees, until the function it gives back is called. */
+  shift(x: number, y: number, z: number, turn = 0): () => void {
+    const [origin, front, right] = [this.origin, this.front, this.right];
+    this.origin = [origin[0] + x * right[0] + y * front[0], origin[1] + x * right[1] + y * front[1], origin[2] + z];
+    if (turn) {
+      const [sin, cos] = [Math.sin((turn * Math.PI) / 180), Math.cos((turn * Math.PI) / 180)];
+      this.front = [front[0] * cos + right[0] * sin, front[1] * cos + right[1] * sin];
+      this.right = [right[0] * cos - front[0] * sin, right[1] * cos - front[1] * sin];
+    }
     return () => {
-      this.origin = kept;
+      [this.origin, this.front, this.right] = [origin, front, right];
     };
   }
 

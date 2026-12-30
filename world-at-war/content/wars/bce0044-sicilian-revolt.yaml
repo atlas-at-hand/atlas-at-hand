@@ -2,7 +2,7 @@ id: sicilian-revolt
 name: Sicilian revolt of Sextus Pompey
 start: "-44"
 end: "-36"
-tier: C
+tier: A
 summary: The war waged from the sea by Sextus Pompeius, younger son of Pompey the Great, against the Caesarians and then the Second Triumvirate. Having survived Munda, Sextus gathered a fleet in Hispania, and the Senate made him commander of the fleet in 43 BCE. Outlawed by the triumvirs, he seized Sicily, which became a refuge for the proscribed and for runaway slaves, added Sardinia and Corsica, and starved Rome by cutting off its grain ships. The Pact of Misenum in 39 BCE recognised his hold on the islands, but the peace broke down. After Octavian’s fleet was beaten in the Strait of Messina and wrecked by a storm in 38 BCE, Marcus Agrippa built a new fleet, trained in a harbour made from Lake Avernus, and in 36 BCE won at Mylae and, after Octavian himself was beaten off Tauromenium, at Naulochus off north-eastern Sicily. Sextus fled to Asia, where he was captured and executed in 35 BCE; Lepidus, who had tried to take Sicily for himself, was stripped of his power.
 countries: [it, fr]
 sides:
@@ -10,11 +10,16 @@ sides:
     name: Octavian, Agrippa and Lepidus
     polities: [roman-empire]
     ink: red
+    moves: Moves of the triumvirs
+    success: Success of the triumvirs
   - id: sex
     name: Sextus Pompey
     polities: [roman-empire]
     ink: blue
+    moves: Moves of Sextus Pompey
+    success: Success of Sextus Pompey
 notes:
+  - The war is told from the side that won. Augustus called Sextus a pirate and his men runaway slaves. The enslaved who joined him left no words of their own. Figures for them come from their enemies.
   - Sextus never claimed a state of his own; his hold on Sicily, Sardinia and Corsica in 42–36 BCE is not drawn on the base map.
 sources:
   - title: Sicilian revolt (Wikipedia)
@@ -24,3 +29,233 @@ sources:
   - title: Sextus Pompeius Magnus (Britannica)
     url: https://www.britannica.com/biography/Sextus-Pompeius-Magnus-Pius
   - title: "Anton Powell and Kathryn Welch (eds.), Sextus Pompeius (Classical Press of Wales, 2002)"
+  - title: Appian, The Civil Wars, book 4 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/4*.html
+  - title: Appian, The Civil Wars, book 5 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/5*.html
+  - title: Plutarch, Life of Antony (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html
+  - title: Suetonius, Life of Augustus (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Augustus*.html
+  - title: Cassius Dio, Roman History, book 48 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/48*.html
+  - title: Cassius Dio, Roman History, book 49 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/49*.html
+  - title: Augustus, Res Gestae (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html
+  - title: Velleius Paterculus, Roman History, book 2 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Velleius_Paterculus/2C*.html
+  - title: Orosius, History against the Pagans, book 6 (Attalus)
+    url: http://www.attalus.org/translate/orosius6B.html
+steps:
+  - title: A refuge in Sicily
+    date: 44–41 BCE
+    when: "-44"
+    borders: "-42"
+    countries: [it]
+    body:
+      - "Sextus was the last living son of Pompey the Great. In 43 BCE the Senate made him commander of the fleet. A few months later the triumvirs put him on their list of men to be killed. He sailed to Sicily and took the island."
+      - "He sent boats along the coast of Italy to look for people in flight from the proscriptions and gave them clothes and money. Appian says he offered twice the triumvirs’ reward to anyone, slave or free, who saved a proscribed man."
+      - "Enslaved people came to him as well. So many ran away that the Vestal Virgins prayed at their sacrifices for it to stop, Cassius Dio writes. In Sicily the runaways were free, and many rowed his ships or fought on them. In 42 BCE his fleet beat Octavian’s admiral Salvidienus in the Strait of Messina. No word of the runaways’ own has come down to us."
+    facts:
+      - [Reward for saving a proscribed man, "twice what the triumvirs paid for his head (Appian)"]
+    markers:
+      - kind: held
+        side: sex
+        name: Messana
+        date: from 43 BCE
+        text: Sextus’s main port, on the strait.
+        lonlat: [15.56, 38.19]
+      - kind: naval
+        side: sex
+        name: Off Scyllaeum
+        date: 42 BCE
+        text: Sextus’s crews, used to the currents of the strait, beat Octavian’s fleet under Salvidienus.
+        lonlat: [15.68, 38.27]
+        lp: t
+      - kind: event
+        name: Rome
+        date: from 43 BCE
+        text: The Vestal Virgins prayed that the enslaved would stop running away to Sicily.
+        lonlat: [12.49, 41.89]
+        lp: l
+  - title: Hunger in Rome and the pact of Misenum
+    date: 40–39 BCE
+    when: "-40-10"
+    borders: "-39"
+    countries: [it]
+    commanders: [mark-antony, augustus]
+    body:
+      - "Sextus’s ships took Sardinia and stopped the grain ships. Rome starved. When Octavian and Antony ordered a tax for the war of twelve and a half drachmas for every slave owned, a crowd in the Forum stoned Octavian. Antony brought soldiers to get him out. They killed many, and the bodies were thrown into the Tiber, where thieves stripped them. The hunger went on, Appian says."
+      - "In the summer of 39 BCE the three met near Misenum, on platforms built in the sea with water between them. Sextus was to keep Sicily, Sardinia and Corsica and receive the Peloponnese, let the grain through and take in no more runaways. Those who had fled from the lists could come home and get back a quarter of their property. Slaves who had served in his forces were to be free."
+      - "Then they dined on Sextus’s ship. Plutarch tells that his admiral Menas whispered to him, “Shall I cut the cables and make you master of all the Romans?” Sextus answered that he should have done it without asking."
+    facts:
+      - [Tax, "12.5 drachmas for each slave owned (Appian)"]
+      - [Promised to slaves in Sextus’s forces, "freedom"]
+      - [Returned to the proscribed, "a quarter of their property (Appian)"]
+    markers:
+      - kind: toll
+        name: Rome
+        date: 40 BCE
+        text: Antony’s soldiers killed many in a hungry crowd to rescue Octavian.
+        lonlat: [12.49, 41.89]
+        lp: l
+      - kind: treaty
+        name: Pact of Misenum
+        date: summer 39 BCE
+        text: Octavian, Antony and Sextus made peace on platforms in the sea.
+        lonlat: [14.09, 40.79]
+      - kind: taken
+        side: sex
+        name: Sardinia
+        date: 40 BCE
+        text: Taken by Sextus’s admiral Menas, a freed slave.
+        lonlat: [9.11, 39.22]
+  - title: Storm in the strait
+    date: 38 BCE
+    when: "-38"
+    borders: "-38"
+    countries: [it]
+    commanders: [augustus]
+    body:
+      - "The peace did not last a year. Each side said the other had broken it. Menas went over to Octavian with Sardinia, Corsica and three legions. Octavian’s fleet came down the coast in two parts. One was mauled off Cumae, and Sextus drove the other onto the rocks below Scyllaeum."
+      - "Octavian jumped ashore and helped to pull his men out of the water. They had no food and lit fires on the hills. The next day a south wind rose and beat the anchored ships to pieces against the coast and each other. Fewer than half were left, Appian says, and most of those were damaged."
+    facts:
+      - [Fleet left after the storm, "less than half (Appian)"]
+    markers:
+      - kind: naval
+        side: sex
+        name: Battle of Cumae
+        date: 38 BCE
+        text: Menecrates, a freedman of Sextus, beat Octavian’s ships and died of his wounds.
+        lonlat: [14.03, 40.82]
+      - kind: naval
+        side: sex
+        name: Scyllaeum
+        date: 38 BCE
+        text: Octavian lost ships in the battle and more in the storm the day after.
+        lonlat: [15.71, 38.26]
+        lp: t
+    arrows:
+      - side: tri
+        label: Octavian
+        via: [[17.23, 40.47], [17.22, 40.46], [17.18, 40.42], [17.26, 38.82], [16.1, 37.78], [15.58, 37.9], [15.58, 38.06], [15.62, 38.1], [15.64, 38.1]]
+      - side: sex
+        label: Sextus
+        via: [[15.6, 38.2], [15.66, 38.24], [15.72, 38.3]]
+  - title: Agrippa’s harbour
+    date: 37 BCE
+    when: "-37"
+    borders: "-37"
+    countries: [it]
+    commanders: [augustus, marcus-agrippa]
+    body:
+      - "Octavian called Agrippa back from Gaul, where he had won a victory and crossed the Rhine. Agrippa was consul that year. He refused a triumph, because it would not be fitting while Octavian had done so badly, Cassius Dio says, and set to work on a fleet."
+      - "The coast had no safe harbour, so he made one. He cut through the narrow strip between the sea and the Lucrine Lake and joined it to Lake Avernus behind. There he trained the crews all winter. For the oars Octavian freed 20,000 slaves, Suetonius writes. Others were given by friends and taken from the rich. Thus freed men rowed on both sides of this war."
+      - "At Tarentum Antony lent Octavian more than a hundred ships and was promised soldiers for his Parthian war. The ships came. Most of the soldiers never did."
+    facts:
+      - [Freed for the oars, "20,000 slaves (Suetonius)"]
+      - [Antony’s ships, "120 (Appian) or 100 with 20 light craft (Plutarch)"]
+    markers:
+      - kind: event
+        side: tri
+        name: Portus Julius
+        date: 37 BCE
+        text: Agrippa’s harbour, made from the Lucrine Lake and Lake Avernus. Most of it now lies under the sea.
+        lonlat: [14.08, 40.83]
+        lp: l
+      - kind: treaty
+        name: Tarentum
+        date: 37 BCE
+        text: Octavia brought her husband and her brother to terms.
+        lonlat: [17.23, 40.47]
+  - title: Mylae, Tauromenium and Naulochus
+    date: July – September 36 BCE
+    when: "-36-07-01"
+    borders: "-36-09-03"
+    countries: [it]
+    commanders: [augustus, marcus-agrippa]
+    body:
+      - "Three fleets set out for Sicily on 1 July 36 BCE. Octavian came from Puteoli, Taurus from Tarentum with Antony’s ships, and Lepidus from Africa with 1,000 transports and twelve legions. A storm sent the first two back. In August Agrippa beat part of Sextus’s fleet off Mylae and sank or took thirty ships for five of his own."
+      - "Octavian used the day to land an army near Tauromenium. Sextus appeared from Messana and destroyed most of his ships. Octavian reached the mainland at night with a single armour-bearer. The men he had left on shore marched for days round Etna with little water over hot lava until Agrippa’s troops found them."
+      - "The last battle was fought off Naulochus on 3 September, 300 ships against 300. Agrippa’s catapults shot a grapnel on a long iron-bound beam, which the enemy could not cut loose. He lost three ships. Sextus lost twenty-eight, nearly all the others burned or gave up, and he fled with seventeen."
+    facts:
+      - [Mylae, "Sextus lost 30 ships, Agrippa 5 (Appian)"]
+      - [Naulochus, "3 September 36 BCE, about 300 ships on each side"]
+      - [Escaped with Sextus, "17 ships (Appian)"]
+    markers:
+      - kind: naval
+        side: tri
+        name: Battle of Mylae
+        date: August 36 BCE
+        text: Agrippa’s higher and heavier ships won.
+        lonlat: [15.24, 38.3]
+        lp: l
+      - kind: naval
+        side: sex
+        name: Off Tauromenium
+        date: August 36 BCE
+        text: Sextus destroyed Octavian’s ships and cut off the army he had landed.
+        lonlat: [15.35, 37.83]
+        lp: b
+      - kind: naval
+        side: tri
+        name: Battle of Naulochus
+        date: 3 September 36 BCE
+        text: The end of Sextus’s fleet.
+        lonlat: [15.45, 38.3]
+        lp: t
+      - kind: siege
+        side: tri
+        name: Lilybaeum
+        date: July 36 BCE
+        text: Lepidus landed here from Africa and besieged the town.
+        lonlat: [12.44, 37.8]
+    arrows:
+      - side: tri
+        label: Agrippa
+        via: [[14.12, 40.82], [14.1, 40.82], [14.18, 40.58], [15.26, 38.34], [15.24, 38.33]]
+      - side: tri
+        label: Lepidus
+        via: [[10.33, 36.85], [10.34, 36.86], [10.42, 36.9], [12.38, 37.78], [12.42, 37.78], [12.44, 37.8]]
+      - side: tri
+        label: Octavian
+        via: [[16.1, 37.95], [15.7, 37.8], [15.4, 37.82]]
+  - title: The enslaved are handed back
+    date: September 36 – 35 BCE
+    when: "-36-09-05"
+    borders: "-36-10"
+    countries: [it]
+    commanders: [augustus]
+    body:
+      - "Messana gave up and was plundered. Lepidus now had twenty-two legions in Sicily and claimed the island. Octavian walked into his camp almost alone, was driven out with a blow on the breastplate, and came back with his army. Lepidus’s soldiers left him by night. He kept his life and his priesthood and lost everything else."
+      - "At Misenum the slaves who served with Sextus had been promised their freedom, and the Senate had confirmed it. Octavian now sent a sealed letter to every army, to be opened on one and the same day. On that day the men were arrested. Those whose masters, or their heirs, could be found in Rome, Italy or Sicily were given back. The others were put to death beside the towns they had run away from. This is Appian’s account."
+      - "Augustus set the number down himself, in the record of his deeds that was cut in bronze before his tomb. He had freed the sea from pirates, he wrote, and handed about 30,000 slaves back to their masters for punishment. Orosius, four centuries later, writes that 6,000 without a master were crucified. Cassius Dio tells the same without a number."
+    facts:
+      - [Handed back for punishment, "about 30,000 (Augustus, Res Gestae 25)"]
+      - [Crucified, "6,000 (Orosius, early fifth century)"]
+      - [Lepidus, "stripped of his power, 22 legions lost to Octavian (Appian)"]
+    markers:
+      - kind: toll
+        name: Messana
+        date: September 36 BCE
+        text: Lepidus let his troops and Sextus’s plunder the city together through the night.
+        lonlat: [15.56, 38.19]
+      - kind: toll
+        name: Rome
+        date: 36 BCE
+        text: The enslaved who had fled to Sextus were arrested on one day, handed back or put to death.
+        lonlat: [12.49, 41.89]
+        lp: l
+outcome:
+  title: One master in the West
+  body:
+    - "Sextus fled to Asia, gathered a new army there and was caught. Titius, an officer of Antony’s, had him killed at Miletus in 35 BCE without a trial. He was about forty. The triumvirate was down to two men, and Octavian held the whole West with forty-five legions and 600 warships, by Appian’s count."
+    - "His soldiers mutinied at once and wanted what Philippi’s veterans had been given. He let 20,000 go. Sicily had to pay 1,600 talents, and land in Italy and Sicily went to more veterans. In Rome the price of grain fell. Agrippa received a golden crown set with ships’ beaks, which nobody had been given before him, Velleius Paterculus says."
+    - "The enslaved lost the most. By these figures tens of thousands had lived as free people in Sicily for up to seven years. Augustus counted their return to slavery among his good deeds."
+  facts:
+    - [Result, "Victory of Octavian and Agrippa; Sextus killed in 35 BCE, Lepidus removed"]
+    - [Land, "Sicily, Sardinia and Corsica to Octavian; all sides were Roman"]
+    - [Returned to slavery, "about 30,000 (Augustus); 6,000 more crucified (Orosius)"]
+    - [Money, "1,600 talents from Sicily (Appian)"]
+    - [Peace, "None"]

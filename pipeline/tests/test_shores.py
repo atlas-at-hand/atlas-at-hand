@@ -51,9 +51,9 @@ def test_content_is_sound():
     for region in found:
         blocked = [source for source in region.openstreetmap if publication_blockers(load_source(SOURCES_DIR / f"{source}.yaml"))]
         assert not blocked and all((SOURCES_DIR / f"{source}.lock.json").exists() for source in region.openstreetmap)
-    # Where two regions overlap, the map could show only one of them.
+    # Where two regions overlap, the map could show only one of them. They may share an edge.
     boxes = [shapely.box(*region.box) for region in found]
-    assert not any(a.intersects(b) for i, a in enumerate(boxes) for b in boxes[:i])
+    assert not any(a.intersection(b).area > 0 for i, a in enumerate(boxes) for b in boxes[:i])
 
 
 @pytest.mark.parametrize("changes", [
@@ -122,6 +122,14 @@ def test_a_bay_is_open_and_islands_are_dry(data):
     coasts = [{"year": 1000, "line": [[30, 31.5], [32, 31.5]], "islands": [[[30.9, 31.7], [31.1, 31.7], [31.1, 31.9], [30.9, 31.9]]]}]
     made = shores.Shores(region(waters=bay, coasts=coasts), data)
     assert all(land(made, 1000, 31, lat) < 0 for lat in (31.4, 31.497, 31.55)) and land(made, 1000, 31, 31.8) > 0
+
+
+def test_a_traced_outline_has_no_made_up_bends(data):
+    ring = [*([round(30.5 + i / 10, 1), 30.5] for i in range(11)), [31.5, 30.9], [30.5, 30.9]]
+    drawn, traced = (shores.Shores(region(waters=[{"name": "Lagoon", "traced": traced, "shapes": [{"year": 1000, "area": ring}]}]), data) for traced in (False, True))
+    along = [[abs(land(made, 1000, lon, 30.5)) for lon in np.arange(30.8, 31.2, 0.02)] for made in (drawn, traced)]
+    # The shore lies on the line that the map gives, to within a cell.
+    assert max(along[1]) < 500 < max(along[0])
 
 
 def test_the_ice_age_sea_is_the_reconstructions_own(data):

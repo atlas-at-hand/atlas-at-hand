@@ -2,7 +2,8 @@
 
 Today's outlines are OpenStreetMap's. Rivers and streams of today show at every date, ponds and lakes from `others` on,
 as most of them were dug for parks after 1950. `waters` in content/seoul/geography.yaml says which waters came or went
-in which year: today's by their ids, and the lost ones as areas, or as courses with a width at each point (`channel`).
+in which year: today's by their ids, and the lost ones as areas, or as courses with a width at each point (`channel`). A narrow creek or a moat that keeps to its streets
+has a `line` and one `width` instead, since a `channel` is smoothed over 600 metres.
 Entries with `land` are islands or banks that were dry, which the water of their years leaves out. An entry with
 `within` keeps only the part inside an area.
 """
@@ -26,6 +27,9 @@ def _shape(feature: Feature) -> BaseGeometry:
 
 
 def _entry(entry: dict, by_id: dict[str, Feature]) -> BaseGeometry:
+    if "shape" in entry:
+        # Made by a city's own code, as Guangzhou's river is.
+        return entry["shape"]
     if "within" in entry:
         return _entry({k: v for k, v in entry.items() if k != "within"}, by_id).intersection(place.area(entry["within"]))
     if "area" in entry:
@@ -33,6 +37,8 @@ def _entry(entry: dict, by_id: dict[str, Feature]) -> BaseGeometry:
         return rough(place.area(entry["area"]).buffer(-15).buffer(15), 10, 120)
     if "channel" in entry:
         return channel(entry["channel"])
+    if "line" in entry:
+        return place.line(entry["line"]).buffer(entry["width"] / 2)
     if missing := [i for i in entry["osm"] if i not in by_id]:
         raise ValueError(f"OpenStreetMap has no water {', '.join(missing)}")
     parts = [_shape(by_id[i]) for i in entry["osm"]]

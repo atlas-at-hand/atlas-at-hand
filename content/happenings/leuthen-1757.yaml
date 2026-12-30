@@ -1,0 +1,689 @@
+id: leuthen-1757
+name: Battle of Leuthen
+kind: battle
+summary: >-
+  Frederick the Great has 35,000 men and finds an Austrian army of about 66,000 drawn up across the road to Breslau. He marches his foot along the whole of its front behind low hills and falls on its southern end. The fight goes from house to house through the village of Leuthen and is over when the sun sets.
+checked: true
+war: seven-years-war
+step: 2
+start: 1757-12-04T17:00
+end: 1757-12-06T12:00
+view:
+  center: [16.7850, 51.1450]
+  size_km: [16, 12]
+sides:
+  - { id: prussians, name: Prussian army, ink: blue, polities: [prussia] }
+  - { id: austrians, name: Austrian army, ink: red, polities: [habsburg] }
+  - { id: allies, name: "Württembergers, Bavarians and Würzburgers", ink: gold, polities: [hre] }
+  - { id: villagers, name: People of the villages, ink: brown }
+
+units:
+  # Prussians
+  - id: vanguard
+    side: prussians
+    name: "Hussars and dragoons of the vanguard"
+    short: "Vanguard"
+    type: cavalry
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6500, 51.1637], facing: 92, state: moving, frontage_m: 700, depth_m: 130 }
+      - { t: 1757-12-05T06:50, at: [16.7080, 51.1614], facing: 92, state: moving, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T07:00, at: [16.7085, 51.1613], facing: 92, state: engaged, frontage_m: 1200, depth_m: 78, note: "They meet horsemen drawn up across the road, and cannot see how many" }
+      - { t: 1757-12-05T07:10, at: [16.7105, 51.1613], facing: 92, state: engaged, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T07:20, at: [16.7230, 51.1608], facing: 85, state: moving, frontage_m: 1200, depth_m: 78, note: "They chase the outpost through Borne at full gallop" }
+      - { t: 1757-12-05T08:00, at: [16.7540, 51.1540], facing: 90, state: formed, frontage_m: 1600, depth_m: 78, note: "They hold the knolls east of Borne. From below, only riders can be seen up there" }
+      - { t: 1757-12-05T13:00, at: [16.7540, 51.1540], facing: 90, frontage_m: 1600, depth_m: 78 }
+      - { t: 1757-12-05T15:30, at: [16.7560, 51.1560], facing: 90, state: formed, frontage_m: 1600, depth_m: 78 }
+      - { t: 1757-12-05T16:20, at: [16.7800, 51.1590], facing: 100, state: moving, frontage_m: 1600, depth_m: 78 }
+      - { t: 1757-12-05T16:45, at: [16.8150, 51.1560], facing: 100, state: engaged, frontage_m: 1200, depth_m: 98, note: "They ride after the beaten army and take prisoners" }
+      - { t: 1757-12-05T18:00, at: [16.8250, 51.1530], facing: 100, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-06T12:00, at: [16.8250, 51.1530], facing: 100, frontage_m: 900, depth_m: 98 }
+  - id: wedell
+    side: prussians
+    name: "Six battalions under Wedell"
+    short: "Wedell"
+    type: infantry
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6420, 51.1635], facing: 92, state: moving, frontage_m: 80, depth_m: 600 }
+      - { t: 1757-12-05T07:40, at: [16.7100, 51.1611], facing: 92, state: formed, frontage_m: 200, depth_m: 400 }
+      - { t: 1757-12-05T10:15, at: [16.7100, 51.1611], facing: 92, frontage_m: 200, depth_m: 400 }
+      - { t: 1757-12-05T10:45, at: [16.7220, 51.1500], facing: 172, state: moving, frontage_m: 80, depth_m: 600 }
+      - { t: 1757-12-05T11:45, at: [16.7290, 51.1250], facing: 160, state: moving, frontage_m: 80, depth_m: 600 }
+      - { t: 1757-12-05T12:20, at: [16.7450, 51.1130], facing: 115, state: moving, frontage_m: 80, depth_m: 600 }
+      - { t: 1757-12-05T12:50, at: [16.7690, 51.1085], facing: 38, state: formed, frontage_m: 750, depth_m: 78 }
+      - { t: 1757-12-05T13:00, at: [16.7725, 51.1108], facing: 38, state: moving, frontage_m: 750, depth_m: 78 }
+      - { t: 1757-12-05T13:20, at: [16.7790, 51.1145], facing: 38, state: engaged, frontage_m: 750, depth_m: 78, note: "They go through the first line in one push" }
+      - { t: 1757-12-05T13:50, at: [16.7845, 51.1180], facing: 25, state: engaged, frontage_m: 750, depth_m: 78, note: "The battery of 14 guns behind Sagschütz is taken" }
+      - { t: 1757-12-05T14:25, at: [16.7920, 51.1275], facing: 10, state: engaged, frontage_m: 750, depth_m: 78 }
+      - { t: 1757-12-05T15:00, at: [16.7950, 51.1325], facing: 0, state: engaged, frontage_m: 600, depth_m: 65 }
+      - { t: 1757-12-05T15:40, at: [16.7960, 51.1370], facing: 10, state: formed, frontage_m: 600, depth_m: 65 }
+      - { t: 1757-12-05T16:10, at: [16.8030, 51.1430], facing: 60, state: moving, frontage_m: 600, depth_m: 65 }
+      - { t: 1757-12-05T16:40, at: [16.8150, 51.1470], facing: 60, state: formed, frontage_m: 600, depth_m: 65 }
+      - { t: 1757-12-05T18:30, at: [16.8150, 51.1470], facing: 60, frontage_m: 600, depth_m: 65 }
+      - { t: 1757-12-05T20:00, at: [16.8450, 51.1500], facing: 60, state: formed, frontage_m: 600, depth_m: 65 }
+      - { t: 1757-12-06T12:00, at: [16.8450, 51.1500], facing: 60, frontage_m: 600, depth_m: 65 }
+  - id: brummer
+    side: prussians
+    name: "The ten Brummer"
+    short: "Heavy guns"
+    type: artillery
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6340, 51.1637], facing: 92, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1757-12-05T08:30, at: [16.6950, 51.1618], facing: 92, state: formed, frontage_m: 60, depth_m: 300 }
+      - { t: 1757-12-05T10:30, at: [16.6950, 51.1618], facing: 92, frontage_m: 60, depth_m: 300 }
+      - { t: 1757-12-05T11:15, at: [16.7215, 51.1450], facing: 172, state: moving, frontage_m: 60, depth_m: 300 }
+      - { t: 1757-12-05T12:15, at: [16.7360, 51.1190], facing: 125, state: moving, frontage_m: 60, depth_m: 300 }
+      - { t: 1757-12-05T12:55, at: [16.7655, 51.1095], facing: 40, state: formed, frontage_m: 200, depth_m: 60, note: "Ten heavy guns from the walls of Glogau. The soldiers call them Brummer, the bellowers" }
+      - { t: 1757-12-05T13:05, at: [16.7655, 51.1095], facing: 40, state: engaged, frontage_m: 200, depth_m: 60, note: "They fire at the barrier of felled trees by Sagschütz" }
+      - { t: 1757-12-05T13:50, at: [16.7655, 51.1095], facing: 40, frontage_m: 200, depth_m: 60 }
+      - { t: 1757-12-05T14:20, at: [16.7760, 51.1180], facing: 20, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1757-12-05T14:40, at: [16.7800, 51.1230], facing: 10, state: engaged, frontage_m: 200, depth_m: 60, note: "The guns have been dragged after the foot and now fire into Leuthen" }
+      - { t: 1757-12-05T15:40, at: [16.7800, 51.1230], facing: 10, frontage_m: 200, depth_m: 60 }
+      - { t: 1757-12-05T16:00, at: [16.7800, 51.1230], facing: 10, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1757-12-06T12:00, at: [16.7800, 51.1230], facing: 10, frontage_m: 200, depth_m: 60 }
+  - id: right-foot
+    side: prussians
+    name: "First line, the right half under Prince Moritz"
+    short: "Moritz"
+    type: infantry
+    commander: moritz
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6320, 51.1650], facing: 92, state: moving, frontage_m: 100, depth_m: 1000 }
+      - { t: 1757-12-05T08:30, at: [16.6950, 51.1640], facing: 92, state: formed, frontage_m: 200, depth_m: 900 }
+      - { t: 1757-12-05T10:20, at: [16.6950, 51.1640], facing: 92, frontage_m: 200, depth_m: 900 }
+      - { t: 1757-12-05T11:00, at: [16.7210, 51.1480], facing: 172, state: moving, frontage_m: 90, depth_m: 1300, note: "The foot marches in open columns, a platoon's width from one platoon to the next, so that each can turn into its place in the line" }
+      - { t: 1757-12-05T12:00, at: [16.7300, 51.1230], facing: 160, state: moving, frontage_m: 90, depth_m: 1300 }
+      - { t: 1757-12-05T12:35, at: [16.7480, 51.1120], facing: 110, state: moving, frontage_m: 90, depth_m: 1300 }
+      - { t: 1757-12-05T12:55, at: [16.7625, 51.1095], facing: 28, state: formed, frontage_m: 1100, depth_m: 78, note: "One turn to the left, and the two columns are two lines" }
+      - { t: 1757-12-05T13:10, at: [16.7625, 51.1095], facing: 28, frontage_m: 1100, depth_m: 78 }
+      - { t: 1757-12-05T13:40, at: [16.7740, 51.1150], facing: 28, state: engaged, frontage_m: 1100, depth_m: 78, note: "Each battalion steps off fifty paces after the one on its right" }
+      - { t: 1757-12-05T14:25, at: [16.7870, 51.1285], facing: 15, state: engaged, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T15:00, at: [16.7885, 51.1330], facing: 5, state: engaged, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T15:35, at: [16.7890, 51.1368], facing: 5, state: engaged, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T16:05, at: [16.7950, 51.1410], facing: 50, state: moving, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T16:35, at: [16.8080, 51.1470], facing: 60, state: formed, frontage_m: 1300, depth_m: 78 }
+      - { t: 1757-12-05T18:30, at: [16.8080, 51.1470], facing: 60, frontage_m: 1300, depth_m: 78 }
+      - { t: 1757-12-05T20:00, at: [16.8480, 51.1465], facing: 60, state: formed, frontage_m: 1300, depth_m: 78 }
+      - { t: 1757-12-06T12:00, at: [16.8480, 51.1465], facing: 60, frontage_m: 1300, depth_m: 78 }
+  - id: left-foot
+    side: prussians
+    name: "First line, the left half under Retzow"
+    short: "Retzow"
+    type: infantry
+    commander: retzow
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6315, 51.1610], facing: 92, state: moving, frontage_m: 100, depth_m: 900 }
+      - { t: 1757-12-05T08:30, at: [16.6830, 51.1640], facing: 92, state: formed, frontage_m: 200, depth_m: 900 }
+      - { t: 1757-12-05T10:40, at: [16.6830, 51.1640], facing: 92, frontage_m: 200, depth_m: 900 }
+      - { t: 1757-12-05T11:20, at: [16.7205, 51.1480], facing: 172, state: moving, frontage_m: 90, depth_m: 1300 }
+      - { t: 1757-12-05T12:20, at: [16.7300, 51.1250], facing: 165, state: moving, frontage_m: 90, depth_m: 1300 }
+      - { t: 1757-12-05T12:55, at: [16.7490, 51.1150], facing: 28, state: formed, frontage_m: 1100, depth_m: 78 }
+      - { t: 1757-12-05T13:40, at: [16.7490, 51.1150], facing: 28, frontage_m: 1100, depth_m: 78, note: "The left wing is held back on purpose" }
+      - { t: 1757-12-05T14:25, at: [16.7640, 51.1260], facing: 15, state: moving, frontage_m: 1100, depth_m: 78 }
+      - { t: 1757-12-05T14:45, at: [16.7660, 51.1320], facing: 15, state: formed, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T15:20, at: [16.7690, 51.1350], facing: 15, state: engaged, frontage_m: 1200, depth_m: 78, note: "Now the left goes in as well. Guns on the windmill hill throw it back once" }
+      - { t: 1757-12-05T15:40, at: [16.7700, 51.1375], facing: 15, state: engaged, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T16:00, at: [16.7770, 51.1430], facing: 40, state: moving, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T16:35, at: [16.7970, 51.1500], facing: 60, state: formed, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T18:30, at: [16.7970, 51.1500], facing: 60, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-05T20:00, at: [16.8330, 51.1530], facing: 60, state: formed, frontage_m: 1200, depth_m: 78 }
+      - { t: 1757-12-06T12:00, at: [16.8330, 51.1530], facing: 60, frontage_m: 1200, depth_m: 78 }
+  - id: second-line
+    side: prussians
+    name: "Second line of foot"
+    short: "Second line"
+    type: infantry
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6320, 51.1580], facing: 92, state: moving, frontage_m: 100, depth_m: 900 }
+      - { t: 1757-12-05T08:30, at: [16.6830, 51.1600], facing: 92, state: formed, frontage_m: 200, depth_m: 900 }
+      - { t: 1757-12-05T10:20, at: [16.6830, 51.1600], facing: 92, frontage_m: 200, depth_m: 900 }
+      - { t: 1757-12-05T11:00, at: [16.7160, 51.1480], facing: 172, state: moving, frontage_m: 90, depth_m: 1500 }
+      - { t: 1757-12-05T12:10, at: [16.7250, 51.1210], facing: 160, state: moving, frontage_m: 90, depth_m: 1500 }
+      - { t: 1757-12-05T12:55, at: [16.7535, 51.1080], facing: 28, state: formed, frontage_m: 1800, depth_m: 65 }
+      - { t: 1757-12-05T13:40, at: [16.7620, 51.1130], facing: 28, state: moving, frontage_m: 1800, depth_m: 65 }
+      - { t: 1757-12-05T14:25, at: [16.7750, 51.1240], facing: 15, state: formed, frontage_m: 1800, depth_m: 65 }
+      - { t: 1757-12-05T15:00, at: [16.7800, 51.1298], facing: 10, state: engaged, frontage_m: 1800, depth_m: 65, note: "Leuthen swallows one battalion after another. The second line goes in too" }
+      - { t: 1757-12-05T15:40, at: [16.7820, 51.1330], facing: 10, state: formed, frontage_m: 1800, depth_m: 65 }
+      - { t: 1757-12-05T16:20, at: [16.7950, 51.1410], facing: 45, state: moving, frontage_m: 1800, depth_m: 65 }
+      - { t: 1757-12-05T16:45, at: [16.8030, 51.1430], facing: 60, state: formed, frontage_m: 1600, depth_m: 65 }
+      - { t: 1757-12-05T18:30, at: [16.8030, 51.1430], facing: 60, frontage_m: 1600, depth_m: 65 }
+      - { t: 1757-12-05T20:00, at: [16.8350, 51.1480], facing: 60, state: formed, frontage_m: 1600, depth_m: 65 }
+      - { t: 1757-12-06T12:00, at: [16.8350, 51.1480], facing: 60, frontage_m: 1600, depth_m: 65 }
+  - id: guard
+    side: prussians
+    name: "Third battalion of the Guard"
+    short: "Guard"
+    type: infantry
+    commander: moellendorff
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6420, 51.1660], facing: 92, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1757-12-05T08:30, at: [16.6990, 51.1660], facing: 92, state: formed, frontage_m: 100, depth_m: 200 }
+      - { t: 1757-12-05T10:30, at: [16.6990, 51.1660], facing: 92, frontage_m: 100, depth_m: 200 }
+      - { t: 1757-12-05T11:15, at: [16.7240, 51.1420], facing: 172, state: moving, frontage_m: 100, depth_m: 200 }
+      - { t: 1757-12-05T12:55, at: [16.7590, 51.1085], facing: 28, state: formed, frontage_m: 220, depth_m: 60 }
+      - { t: 1757-12-05T13:40, at: [16.7680, 51.1160], facing: 28, state: moving, frontage_m: 220, depth_m: 60 }
+      - { t: 1757-12-05T14:20, at: [16.7790, 51.1290], facing: 5, state: moving, frontage_m: 220, depth_m: 60 }
+      - { t: 1757-12-05T14:40, at: [16.7800, 51.1335], facing: 5, state: engaged, frontage_m: 200, depth_m: 40, note: "It stands as if on the parade ground and fires at eighty paces (Prince de Ligne)" }
+      - { t: 1757-12-05T14:55, at: [16.7801, 51.1348], facing: 0, state: engaged, frontage_m: 160, depth_m: 40, note: "The attack halts before the churchyard wall" }
+      - { t: 1757-12-05T15:02, at: [16.7801, 51.1348], facing: 0, frontage_m: 160, depth_m: 40 }
+      - { t: 1757-12-05T15:10, at: [16.7801, 51.1356], facing: 0, state: engaged, frontage_m: 100, depth_m: 60, note: "Captain Möllendorff breaks in at the gate with nine muskets firing at him" }
+      - { t: 1757-12-05T15:20, at: [16.7801, 51.1356], facing: 0, state: formed, frontage_m: 100, depth_m: 60 }
+      - { t: 1757-12-05T15:45, at: [16.7800, 51.1385], facing: 5, state: formed, frontage_m: 200, depth_m: 40 }
+      - { t: 1757-12-05T16:40, at: [16.7800, 51.1385], facing: 5, frontage_m: 200, depth_m: 40 }
+      - { t: 1757-12-05T20:00, at: [16.8650, 51.1450], facing: 90, state: formed, frontage_m: 200, depth_m: 40 }
+      - { t: 1757-12-06T12:00, at: [16.8650, 51.1450], facing: 90, frontage_m: 200, depth_m: 40 }
+  - id: zieten-horse
+    side: prussians
+    name: "Zieten's horse"
+    short: "Zieten"
+    type: cavalry
+    commander: zieten
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6320, 51.1665], facing: 92, state: moving, frontage_m: 200, depth_m: 1000 }
+      - { t: 1757-12-05T08:30, at: [16.6950, 51.1585], facing: 92, state: formed, frontage_m: 300, depth_m: 900 }
+      - { t: 1757-12-05T10:15, at: [16.6950, 51.1585], facing: 92, frontage_m: 300, depth_m: 900 }
+      - { t: 1757-12-05T11:00, at: [16.7265, 51.1440], facing: 172, state: moving, frontage_m: 150, depth_m: 1500 }
+      - { t: 1757-12-05T12:10, at: [16.7440, 51.1060], facing: 120, state: moving, frontage_m: 150, depth_m: 1500 }
+      - { t: 1757-12-05T12:55, at: [16.7715, 51.1035], facing: 40, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T13:15, at: [16.7790, 51.1060], facing: 45, state: engaged, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T13:25, at: [16.7755, 51.1040], facing: 45, state: routed, frontage_m: 900, depth_m: 98, note: "Austrian horsemen come down the slope at them and throw them back. A few battalions of foot beside them open fire and save them" }
+      - { t: 1757-12-05T13:40, at: [16.7790, 51.1060], facing: 45, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T13:55, at: [16.7920, 51.1130], facing: 30, state: engaged, frontage_m: 900, depth_m: 98, note: "On open ground they ride into the fleeing foot and take whole battalions prisoner" }
+      - { t: 1757-12-05T14:40, at: [16.8070, 51.1250], facing: 350, state: engaged, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T15:40, at: [16.8080, 51.1290], facing: 350, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T16:15, at: [16.8110, 51.1420], facing: 10, state: moving, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T16:45, at: [16.8230, 51.1465], facing: 60, state: engaged, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T18:00, at: [16.8230, 51.1465], facing: 60, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-06T12:00, at: [16.8230, 51.1465], facing: 60, frontage_m: 900, depth_m: 98 }
+  - id: driesen-horse
+    side: prussians
+    name: "Driesen's horse"
+    short: "Driesen"
+    type: cavalry
+    commander: driesen
+    track:
+      - { t: 1757-12-05T05:30, at: [16.6315, 51.1555], facing: 92, state: moving, frontage_m: 200, depth_m: 1000 }
+      - { t: 1757-12-05T08:30, at: [16.6900, 51.1555], facing: 92, state: formed, frontage_m: 300, depth_m: 900 }
+      - { t: 1757-12-05T11:15, at: [16.6900, 51.1555], facing: 92, frontage_m: 300, depth_m: 900 }
+      - { t: 1757-12-05T12:15, at: [16.7210, 51.1420], facing: 160, state: moving, frontage_m: 150, depth_m: 1500 }
+      - { t: 1757-12-05T13:00, at: [16.7390, 51.1320], facing: 70, state: formed, frontage_m: 1000, depth_m: 130, note: "They stand in a hollow by Radaxdorf. Their order is to guard the flank of the foot and to do nothing else" }
+      - { t: 1757-12-05T15:35, at: [16.7390, 51.1320], facing: 70, frontage_m: 1000, depth_m: 130 }
+      - { t: 1757-12-05T15:45, at: [16.7560, 51.1440], facing: 80, state: engaged, frontage_m: 1200, depth_m: 98, note: "Driesen lets the enemy ride past, then comes out of the hollow into their flank and back" }
+      - { t: 1757-12-05T16:00, at: [16.7760, 51.1450], facing: 85, state: engaged, frontage_m: 1200, depth_m: 98, note: "The beaten horsemen are driven into their own foot" }
+      - { t: 1757-12-05T16:20, at: [16.7960, 51.1500], facing: 85, state: moving, frontage_m: 1200, depth_m: 98 }
+      - { t: 1757-12-05T16:45, at: [16.8120, 51.1530], facing: 90, state: formed, frontage_m: 1200, depth_m: 98 }
+      - { t: 1757-12-06T12:00, at: [16.8120, 51.1530], facing: 90, frontage_m: 1200, depth_m: 98 }
+  # Austrians and their allies
+  - id: nostitz-horse
+    side: austrians
+    name: "Outpost of Saxon dragoons and hussars"
+    short: "Nostitz"
+    type: dragoons
+    commander: nostitz
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7130, 51.1630], facing: 272, state: formed, frontage_m: 1400, depth_m: 65, note: "The outpost is to give the alarm if the Prussians come" }
+      - { t: 1757-12-05T06:50, at: [16.7130, 51.1630], facing: 272, frontage_m: 1400, depth_m: 65 }
+      - { t: 1757-12-05T07:05, at: [16.7130, 51.1630], facing: 272, state: engaged, frontage_m: 1400, depth_m: 65, note: "In the dark and the mist the attack comes from the front and the side at once" }
+      - { t: 1757-12-05T07:20, at: [16.7380, 51.1640], facing: 85, state: routed, frontage_m: 900, depth_m: 300, note: "They ride for their lives, through Borne and on to Nippern" }
+      - { t: 1757-12-05T07:50, at: [16.7830, 51.1790], facing: 80, state: disabled, frontage_m: 600, depth_m: 130 }
+      - { t: 1757-12-05T15:50, at: [16.7830, 51.1790], facing: 80, frontage_m: 600, depth_m: 130 }
+      - { t: 1757-12-05T16:40, at: [16.8350, 51.1650], facing: 100, state: moving, frontage_m: 600, depth_m: 130 }
+      - { t: 1757-12-05T19:00, at: [16.8980, 51.1650], facing: 100, state: gone, frontage_m: 600, depth_m: 130 }
+  - id: north-foot
+    side: austrians
+    name: "Foot of the right wing"
+    short: "Right wing"
+    type: infantry
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7895, 51.1705], facing: 270, state: formed, frontage_m: 2700, depth_m: 98 }
+      - { t: 1757-12-05T08:00, at: [16.7895, 51.1705], facing: 270, state: formed, frontage_m: 2700, depth_m: 98, note: "Eight battalions are in Nippern, behind bogs that nobody can cross" }
+      - { t: 1757-12-05T14:00, at: [16.7895, 51.1705], facing: 270, frontage_m: 2700, depth_m: 98 }
+      - { t: 1757-12-05T14:25, at: [16.7850, 51.1580], facing: 200, state: moving, frontage_m: 1800, depth_m: 300, note: "They have to run two miles to the new line" }
+      - { t: 1757-12-05T14:55, at: [16.7740, 51.1430], facing: 190, state: formed, frontage_m: 1500, depth_m: 162, note: "They stand on the swell behind the village, in places a hundred men deep" }
+      - { t: 1757-12-05T15:20, at: [16.7740, 51.1430], facing: 190, state: engaged, frontage_m: 1500, depth_m: 162 }
+      - { t: 1757-12-05T15:55, at: [16.7810, 51.1450], facing: 200, state: routed, frontage_m: 1500, depth_m: 162 }
+      - { t: 1757-12-05T16:10, at: [16.8080, 51.1540], facing: 250, state: formed, frontage_m: 1600, depth_m: 130, note: "They try once more to form a line, on both sides of the road at Saara" }
+      - { t: 1757-12-05T16:30, at: [16.8350, 51.1500], facing: 100, state: routed, frontage_m: 900, depth_m: 500 }
+      - { t: 1757-12-05T18:00, at: [16.8800, 51.1470], facing: 90, state: routed, frontage_m: 900, depth_m: 500 }
+      - { t: 1757-12-05T19:30, at: [16.8980, 51.1490], facing: 90, state: gone, frontage_m: 900, depth_m: 500 }
+  - id: centre-foot
+    side: austrians
+    name: "Foot of the centre"
+    short: "Centre"
+    type: infantry
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7960, 51.1460], facing: 270, state: formed, frontage_m: 2200, depth_m: 98 }
+      - { t: 1757-12-05T13:40, at: [16.7960, 51.1460], facing: 270, frontage_m: 2200, depth_m: 98 }
+      - { t: 1757-12-05T14:10, at: [16.7960, 51.1400], facing: 210, state: moving, frontage_m: 1600, depth_m: 162 }
+      - { t: 1757-12-05T14:30, at: [16.7930, 51.1378], facing: 190, state: engaged, frontage_m: 1500, depth_m: 162, note: "The army has turned a quarter circle in an hour. Many regiments never get into line" }
+      - { t: 1757-12-05T15:35, at: [16.7950, 51.1395], facing: 195, state: engaged, frontage_m: 1500, depth_m: 162 }
+      - { t: 1757-12-05T15:55, at: [16.8020, 51.1430], facing: 200, state: routed, frontage_m: 1500, depth_m: 162 }
+      - { t: 1757-12-05T16:10, at: [16.8210, 51.1465], facing: 240, state: formed, frontage_m: 1400, depth_m: 130 }
+      - { t: 1757-12-05T16:30, at: [16.8450, 51.1470], facing: 90, state: routed, frontage_m: 700, depth_m: 600 }
+      - { t: 1757-12-05T18:00, at: [16.8850, 51.1465], facing: 90, state: routed, frontage_m: 700, depth_m: 600 }
+      - { t: 1757-12-05T19:15, at: [16.8980, 51.1495], facing: 90, state: gone, frontage_m: 700, depth_m: 600 }
+  - id: south-foot
+    side: austrians
+    name: "Foot between Leuthen and Sagschütz"
+    short: "Left wing"
+    type: infantry
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7945, 51.1280], facing: 270, state: formed, frontage_m: 1400, depth_m: 98 }
+      - { t: 1757-12-05T13:15, at: [16.7945, 51.1280], facing: 270, frontage_m: 1400, depth_m: 98 }
+      - { t: 1757-12-05T13:35, at: [16.7900, 51.1235], facing: 220, state: moving, frontage_m: 1000, depth_m: 130, note: "They hurry down to help. The men in flight run into them before they have formed" }
+      - { t: 1757-12-05T13:55, at: [16.7930, 51.1255], facing: 215, state: routed, frontage_m: 1000, depth_m: 130 }
+      - { t: 1757-12-05T14:25, at: [16.8010, 51.1360], facing: 200, state: disabled, frontage_m: 700, depth_m: 300 }
+      - { t: 1757-12-05T15:40, at: [16.8010, 51.1360], facing: 200, frontage_m: 700, depth_m: 300 }
+      - { t: 1757-12-05T16:10, at: [16.8330, 51.1445], facing: 90, state: routed, frontage_m: 600, depth_m: 400 }
+      - { t: 1757-12-05T17:30, at: [16.8850, 51.1455], facing: 90, state: routed, frontage_m: 600, depth_m: 400 }
+      - { t: 1757-12-05T18:30, at: [16.8980, 51.1490], facing: 90, state: gone, frontage_m: 600, depth_m: 400 }
+  - id: arenberg
+    side: austrians
+    name: "Reserve, with the Prince de Ligne's battalion"
+    short: "Reserve"
+    type: infantry
+    commander: ligne
+    track:
+      - { t: 1757-12-04T17:00, at: [16.8130, 51.1480], facing: 270, state: formed, frontage_m: 1200, depth_m: 98 }
+      - { t: 1757-12-05T14:00, at: [16.8130, 51.1480], facing: 270, frontage_m: 1200, depth_m: 98 }
+      - { t: 1757-12-05T14:15, at: [16.8030, 51.1395], facing: 235, state: moving, frontage_m: 700, depth_m: 130, note: "'We ran what we could run,' writes the Prince de Ligne, 22 years old" }
+      - { t: 1757-12-05T14:30, at: [16.7915, 51.1346], facing: 200, state: engaged, frontage_m: 500, depth_m: 65, note: "They cross two ditches in an orchard and try to form in front of the houses. Case shot hits them. Their lieutenant colonel falls, then the major" }
+      - { t: 1757-12-05T15:10, at: [16.7880, 51.1395], facing: 195, state: disabled, frontage_m: 250, depth_m: 100, note: "Ligne has at most 200 men left and takes them back to the height with the windmill" }
+      - { t: 1757-12-05T15:50, at: [16.7950, 51.1430], facing: 60, state: routed, frontage_m: 250, depth_m: 100 }
+      - { t: 1757-12-05T16:30, at: [16.8450, 51.1475], facing: 90, state: routed, frontage_m: 250, depth_m: 100 }
+      - { t: 1757-12-05T18:00, at: [16.8850, 51.1470], facing: 90, state: routed, frontage_m: 250, depth_m: 100 }
+      - { t: 1757-12-05T19:15, at: [16.8980, 51.1495], facing: 90, state: gone, frontage_m: 250, depth_m: 100 }
+  - id: garrison
+    side: allies
+    name: "Garrison of Leuthen, with a regiment from Würzburg"
+    short: "Leuthen"
+    type: infantry
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7830, 51.1354], facing: 225, state: formed, frontage_m: 500, depth_m: 65 }
+      - { t: 1757-12-05T14:25, at: [16.7830, 51.1354], facing: 225, state: engaged, frontage_m: 500, depth_m: 65, note: "Seven battalions hold the village. Behind the churchyard wall stands a regiment of the Prince-Bishop of Würzburg" }
+      - { t: 1757-12-05T14:55, at: [16.7810, 51.1356], facing: 190, state: engaged, frontage_m: 400, depth_m: 90 }
+      - { t: 1757-12-05T15:15, at: [16.7830, 51.1375], facing: 190, state: routed, frontage_m: 400, depth_m: 98, note: "The churchyard is lost. Few get out of it" }
+      - { t: 1757-12-05T15:50, at: [16.7950, 51.1420], facing: 60, state: routed, frontage_m: 400, depth_m: 98 }
+      - { t: 1757-12-05T16:30, at: [16.8500, 51.1475], facing: 90, state: routed, frontage_m: 400, depth_m: 98 }
+      - { t: 1757-12-05T18:00, at: [16.8850, 51.1472], facing: 90, state: routed, frontage_m: 400, depth_m: 98 }
+      - { t: 1757-12-05T19:15, at: [16.8980, 51.1495], facing: 90, state: gone, frontage_m: 400, depth_m: 98 }
+  - id: wuerttemberg
+    side: allies
+    name: "Württembergers"
+    short: "Württemberg"
+    type: infantry
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7835, 51.1175], facing: 255, state: formed, frontage_m: 1000, depth_m: 65 }
+      - { t: 1757-12-05T12:50, at: [16.7835, 51.1175], facing: 255, frontage_m: 1000, depth_m: 65, note: "They stand behind felled trees. They are Protestants like the Prussians, and the generals do not quite trust them" }
+      - { t: 1757-12-05T13:10, at: [16.7825, 51.1165], facing: 235, state: engaged, frontage_m: 900, depth_m: 65 }
+      - { t: 1757-12-05T13:25, at: [16.7870, 51.1210], facing: 230, state: routed, frontage_m: 700, depth_m: 130, note: "They fire steadily until the Prussians come out of the smoke. Then they run, and sweep the Bavarians along" }
+      - { t: 1757-12-05T14:00, at: [16.8000, 51.1320], facing: 220, state: disabled, frontage_m: 600, depth_m: 300 }
+      - { t: 1757-12-05T15:30, at: [16.8230, 51.1420], facing: 90, state: moving, frontage_m: 600, depth_m: 300 }
+      - { t: 1757-12-05T16:30, at: [16.8650, 51.1460], facing: 90, state: routed, frontage_m: 600, depth_m: 300 }
+      - { t: 1757-12-05T18:00, at: [16.8980, 51.1490], facing: 90, state: gone, frontage_m: 600, depth_m: 300 }
+  - id: bavarians
+    side: allies
+    name: "Bavarians"
+    short: "Bavarians"
+    type: infantry
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7930, 51.1125], facing: 185, state: formed, frontage_m: 1000, depth_m: 65 }
+      - { t: 1757-12-05T13:15, at: [16.7930, 51.1125], facing: 185, state: engaged, frontage_m: 1000, depth_m: 65 }
+      - { t: 1757-12-05T13:35, at: [16.7970, 51.1190], facing: 220, state: routed, frontage_m: 700, depth_m: 130 }
+      - { t: 1757-12-05T14:05, at: [16.8060, 51.1300], facing: 220, state: disabled, frontage_m: 500, depth_m: 300 }
+      - { t: 1757-12-05T15:30, at: [16.8260, 51.1410], facing: 90, state: moving, frontage_m: 500, depth_m: 300 }
+      - { t: 1757-12-05T16:30, at: [16.8700, 51.1455], facing: 90, state: routed, frontage_m: 500, depth_m: 300 }
+      - { t: 1757-12-05T17:45, at: [16.8980, 51.1490], facing: 90, state: gone, frontage_m: 500, depth_m: 300 }
+  - id: croats
+    side: austrians
+    name: "Croat light infantry"
+    short: "Croats"
+    type: infantry
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7830, 51.1096], facing: 215, state: formed, frontage_m: 350, depth_m: 80, note: "They lie among the firs, behind ditches and ponds" }
+      - { t: 1757-12-05T13:05, at: [16.7830, 51.1096], facing: 215, state: engaged, frontage_m: 350, depth_m: 80 }
+      - { t: 1757-12-05T13:20, at: [16.7900, 51.1105], facing: 200, state: routed, frontage_m: 350, depth_m: 80 }
+      - { t: 1757-12-05T13:50, at: [16.8100, 51.1200], facing: 60, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1757-12-05T15:00, at: [16.8280, 51.1390], facing: 60, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1757-12-05T17:00, at: [16.8580, 51.1430], facing: 270, state: formed, frontage_m: 300, depth_m: 100 }
+      - { t: 1757-12-05T19:00, at: [16.8580, 51.1430], facing: 270, state: engaged, frontage_m: 300, depth_m: 100, note: "About twelve of them fire at a lantern on the road" }
+      - { t: 1757-12-05T19:20, at: [16.8700, 51.1452], facing: 270, state: engaged, frontage_m: 300, depth_m: 100 }
+      - { t: 1757-12-05T20:00, at: [16.8800, 51.1470], facing: 270, state: gone, frontage_m: 300, depth_m: 100 }
+  - id: battery
+    side: austrians
+    name: "Battery of 14 guns"
+    short: "14 guns"
+    type: artillery
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7865, 51.1190], facing: 225, state: formed, frontage_m: 220, depth_m: 50 }
+      - { t: 1757-12-05T13:10, at: [16.7865, 51.1190], facing: 225, state: engaged, frontage_m: 220, depth_m: 50 }
+      - { t: 1757-12-05T13:48, at: [16.7865, 51.1190], facing: 225, state: captured, frontage_m: 220, depth_m: 50 }
+      - { t: 1757-12-06T12:00, at: [16.7865, 51.1190], facing: 225, frontage_m: 220, depth_m: 50 }
+  - id: nadasdy-horse
+    side: austrians
+    name: "Nádasdy's horse"
+    short: "Nádasdy"
+    type: cavalry
+    commander: nadasdy
+    track:
+      - { t: 1757-12-04T17:00, at: [16.8050, 51.1140], facing: 200, state: formed, frontage_m: 1100, depth_m: 98 }
+      - { t: 1757-12-05T13:05, at: [16.8050, 51.1140], facing: 200, frontage_m: 1100, depth_m: 98 }
+      - { t: 1757-12-05T13:20, at: [16.7860, 51.1078], facing: 235, state: engaged, frontage_m: 900, depth_m: 78, note: "They charge before the Prussian horse has started, and drive it back" }
+      - { t: 1757-12-05T13:30, at: [16.7960, 51.1110], facing: 235, state: engaged, frontage_m: 900, depth_m: 78, note: "Foot beside the road opens fire on them, and they have to turn" }
+      - { t: 1757-12-05T14:00, at: [16.8080, 51.1220], facing: 230, state: engaged, frontage_m: 900, depth_m: 78 }
+      - { t: 1757-12-05T14:40, at: [16.8150, 51.1310], facing: 230, state: formed, frontage_m: 900, depth_m: 78, note: "Nádasdy covers the retreat" }
+      - { t: 1757-12-05T15:50, at: [16.8150, 51.1310], facing: 230, frontage_m: 900, depth_m: 78 }
+      - { t: 1757-12-05T16:30, at: [16.8450, 51.1430], facing: 80, state: moving, frontage_m: 900, depth_m: 78 }
+      - { t: 1757-12-05T18:00, at: [16.8850, 51.1480], facing: 80, state: moving, frontage_m: 900, depth_m: 78 }
+      - { t: 1757-12-05T18:45, at: [16.8980, 51.1495], facing: 80, state: gone, frontage_m: 900, depth_m: 78 }
+  - id: lucchesi-horse
+    side: austrians
+    name: "Lucchesi's horse"
+    short: "Lucchesi"
+    type: cavalry
+    commander: lucchesi
+    track:
+      - { t: 1757-12-04T17:00, at: [16.7960, 51.1840], facing: 270, state: formed, frontage_m: 1100, depth_m: 98 }
+      - { t: 1757-12-05T08:00, at: [16.7960, 51.1840], facing: 270, frontage_m: 1100, depth_m: 98, note: "Lucchesi sees Prussian riders on the knolls opposite and is sure that the attack is coming at him" }
+      - { t: 1757-12-05T14:20, at: [16.7960, 51.1840], facing: 270, frontage_m: 1100, depth_m: 98 }
+      - { t: 1757-12-05T14:50, at: [16.7900, 51.1650], facing: 200, state: moving, frontage_m: 700, depth_m: 400 }
+      - { t: 1757-12-05T15:20, at: [16.7780, 51.1530], facing: 210, state: formed, frontage_m: 1100, depth_m: 130 }
+      - { t: 1757-12-05T15:35, at: [16.7780, 51.1530], facing: 210, frontage_m: 1100, depth_m: 130 }
+      - { t: 1757-12-05T15:42, at: [16.7655, 51.1462], facing: 185, state: engaged, frontage_m: 1100, depth_m: 130, note: "Some 70 squadrons ride at the open flank of the Prussian foot" }
+      - { t: 1757-12-05T15:47, at: [16.7655, 51.1462], facing: 185, frontage_m: 1100, depth_m: 130 }
+      - { t: 1757-12-05T15:55, at: [16.7760, 51.1470], facing: 90, state: routed, frontage_m: 1100, depth_m: 130 }
+      - { t: 1757-12-05T16:10, at: [16.8000, 51.1520], facing: 85, state: routed, frontage_m: 900, depth_m: 500 }
+      - { t: 1757-12-05T17:30, at: [16.8600, 51.1520], facing: 90, state: routed, frontage_m: 900, depth_m: 500 }
+      - { t: 1757-12-05T18:30, at: [16.8980, 51.1530], facing: 90, state: gone, frontage_m: 900, depth_m: 500 }
+  - id: reserve-horse
+    side: austrians
+    name: "Reserve of horse"
+    short: "Reserve horse"
+    type: cavalry
+    commander: daun
+    track:
+      - { t: 1757-12-04T17:00, at: [16.8180, 51.1390], facing: 270, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T11:15, at: [16.8180, 51.1390], facing: 270, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T11:30, at: [16.8130, 51.1480], facing: 340, state: moving, frontage_m: 400, depth_m: 600, note: "After Lucchesi's third message Daun leads all the spare horsemen north, away from where the attack will come" }
+      - { t: 1757-12-05T12:15, at: [16.8020, 51.1760], facing: 270, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T14:00, at: [16.8020, 51.1760], facing: 270, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T14:40, at: [16.8020, 51.1560], facing: 190, state: moving, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T15:00, at: [16.7990, 51.1470], facing: 200, state: formed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T15:55, at: [16.8060, 51.1480], facing: 200, state: routed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T16:40, at: [16.8450, 51.1510], facing: 90, state: routed, frontage_m: 900, depth_m: 98 }
+      - { t: 1757-12-05T18:00, at: [16.8980, 51.1530], facing: 90, state: gone, frontage_m: 900, depth_m: 98 }
+  - id: windmill-guns
+    side: austrians
+    name: "Guns at the windmills"
+    short: "Guns"
+    type: artillery
+    track:
+      - { t: 1757-12-05T14:20, at: [16.7850, 51.1440], facing: 200, state: moving, frontage_m: 200, depth_m: 100 }
+      - { t: 1757-12-05T14:40, at: [16.7800, 51.1412], facing: 195, state: engaged, frontage_m: 350, depth_m: 60, note: "The guns fire over the village. Beside them men dig ditches" }
+      - { t: 1757-12-05T15:45, at: [16.7800, 51.1412], facing: 195, state: engaged, frontage_m: 350, depth_m: 60 }
+      - { t: 1757-12-05T15:55, at: [16.7800, 51.1412], facing: 195, state: captured, frontage_m: 350, depth_m: 60 }
+      - { t: 1757-12-06T12:00, at: [16.7800, 51.1412], facing: 195, frontage_m: 350, depth_m: 60 }
+people:
+  - id: frederick
+    name: "Frederick the Great"
+    role: "King of Prussia, 45 years old"
+    side: prussians
+    commander: frederick-the-great
+    track:
+      - { t: 1757-12-05T05:30, with: vanguard, note: "The king rides with the vanguard" }
+      - { t: 1757-12-05T07:30, at: [16.7330, 51.1600] }
+      - { t: 1757-12-05T08:15, at: [16.7548, 51.1514], note: "From a low knoll he sees the whole Austrian line, and can count the men through his glass (Carlyle)" }
+      - { t: 1757-12-05T11:00, at: [16.7548, 51.1514] }
+      - { t: 1757-12-05T11:40, at: [16.7400, 51.1300] }
+      - { t: 1757-12-05T12:15, at: [16.7385, 51.1200], note: "He watches from the windmill of Lobetinz" }
+      - { t: 1757-12-05T13:00, at: [16.7385, 51.1200] }
+      - { t: 1757-12-05T13:30, at: [16.7680, 51.1120] }
+      - { t: 1757-12-05T14:40, at: [16.7690, 51.1290] }
+      - { t: 1757-12-05T15:10, at: [16.7590, 51.1285], note: "He is by the little wood of Radaxdorf when Prussian guns begin to fire at it. An aide has to ride over and tell his brother Ferdinand to stop" }
+      - { t: 1757-12-05T15:50, at: [16.7760, 51.1370] }
+      - { t: 1757-12-05T16:45, at: [16.8130, 51.1500] }
+      - { t: 1757-12-05T18:15, at: [16.8290, 51.1497] }
+      - { t: 1757-12-05T18:45, at: [16.8350, 51.1488], note: "The landlord of Saara walks beside his horse with a lantern" }
+      - { t: 1757-12-05T19:10, at: [16.8560, 51.1454] }
+      - { t: 1757-12-05T19:30, at: [16.87058, 51.14635], indoors: true, note: "He enters the castle of Lissa" }
+      - { t: 1757-12-06T12:00, at: [16.87058, 51.14635], indoors: true }
+  - id: moritz
+    name: "Prince Moritz of Anhalt-Dessau"
+    role: "commander of the Prussian foot, 45 years old"
+    side: prussians
+    track:
+      - { t: 1757-12-05T05:30, with: right-foot }
+      - { t: 1757-12-06T12:00, with: right-foot }
+    events:
+      - { t: 1757-12-05T17:00, kind: command, text: "The king rides past and calls to him, 'I congratulate you on the victory, Field Marshal!' Moritz is busy and has not noticed his new rank. The king has to say it again" }
+  - id: zieten
+    name: "Hans Joachim von Zieten"
+    role: "Prussian cavalry general, 58 years old"
+    side: prussians
+    track:
+      - { t: 1757-12-05T05:30, with: zieten-horse }
+      - { t: 1757-12-06T12:00, with: zieten-horse }
+  - id: driesen
+    name: "Georg Wilhelm von Driesen"
+    role: "Prussian cavalry general"
+    side: prussians
+    track:
+      - { t: 1757-12-05T05:30, with: driesen-horse }
+      - { t: 1757-12-06T12:00, with: driesen-horse }
+  - id: retzow
+    name: "Wolf Frederick von Retzow"
+    role: "Prussian general of foot"
+    side: prussians
+    track:
+      - { t: 1757-12-05T05:30, with: left-foot }
+      - { t: 1757-12-06T12:00, with: left-foot }
+  - id: moellendorff
+    name: "Wichard von Möllendorff"
+    role: "captain in the Guard, 33 years old"
+    side: prussians
+    track:
+      - { t: 1757-12-05T05:30, with: guard }
+      - { t: 1757-12-06T12:00, with: guard }
+    events:
+      - { t: 1757-12-05T15:02, kind: action, text: "An officer in command hesitates before the gate. Möllendorff calls 'Ein andrer Mann!', another man, and goes first" }
+  - id: charles
+    name: "Prince Charles of Lorraine"
+    role: "commander of the Austrian army, brother of the emperor"
+    side: austrians
+    track:
+      - { t: 1757-12-04T17:00, at: [16.8335, 51.1492], indoors: true, note: "He has taken the best room of the inn at Saara" }
+      - { t: 1757-12-05T09:00, at: [16.8335, 51.1492] }
+      - { t: 1757-12-05T09:45, at: [16.7970, 51.1550] }
+      - { t: 1757-12-05T11:30, at: [16.7970, 51.1550] }
+      - { t: 1757-12-05T13:40, at: [16.7980, 51.1450] }
+      - { t: 1757-12-05T14:30, at: [16.7950, 51.1410] }
+      - { t: 1757-12-05T14:55, at: [16.7950, 51.1410] }
+      - { t: 1757-12-05T15:10, at: [16.8330, 51.1492], note: "He passes the inn again with a crowd of officers, at full speed for Lissa" }
+      - { t: 1757-12-05T15:40, at: [16.8720, 51.1457] }
+      - { t: 1757-12-05T16:10, at: [16.8980, 51.1495], note: "He leaves the field" }
+  - id: daun
+    name: "Leopold von Daun"
+    role: "Austrian field marshal"
+    side: austrians
+    track:
+      - { t: 1757-12-04T17:00, at: [16.8325, 51.1488] }
+      - { t: 1757-12-05T08:30, at: [16.8325, 51.1488] }
+      - { t: 1757-12-05T09:00, at: [16.7950, 51.1500], note: "He takes the marching columns for a retreat. 'The good people are slipping away,' he says. 'Let them go in peace'" }
+      - { t: 1757-12-05T11:10, at: [16.7950, 51.1500] }
+      - { t: 1757-12-05T11:20, with: reserve-horse }
+      - { t: 1757-12-05T17:55, with: reserve-horse }
+  - id: lucchesi
+    name: "Joseph Lucchesi"
+    role: "Austrian cavalry general"
+    side: austrians
+    track:
+      - { t: 1757-12-04T17:00, with: lucchesi-horse }
+      - { t: 1757-12-05T15:48, with: lucchesi-horse }
+    events:
+      - { t: 1757-12-05T15:48, kind: killed, text: "A cannonball kills him" }
+  - id: nadasdy
+    name: "Franz Leopold von Nádasdy"
+    role: "commander of the Austrian left wing"
+    side: austrians
+    track:
+      - { t: 1757-12-04T17:00, with: nadasdy-horse }
+      - { t: 1757-12-05T18:40, with: nadasdy-horse }
+  - id: nostitz
+    name: "General Nostitz"
+    role: "commander of the Saxon dragoons"
+    side: austrians
+    track:
+      - { t: 1757-12-04T17:00, with: nostitz-horse }
+      - { t: 1757-12-05T07:10, with: nostitz-horse }
+      - { t: 1757-12-05T08:00, with: nostitz-horse }
+    later: "He died of his wounds in Breslau twelve days later."
+    events:
+      - { t: 1757-12-05T07:12, kind: wounded, text: "He is badly wounded in the first attack" }
+  - id: ligne
+    name: "Charles-Joseph de Ligne"
+    role: "captain in the Austrian foot, 22 years old"
+    side: austrians
+    track:
+      - { t: 1757-12-04T17:00, with: arenberg }
+      - { t: 1757-12-05T19:10, with: arenberg }
+    later: "He became a famous writer. His diary is one of the sources of this story."
+    events:
+      - { t: 1757-12-05T14:35, kind: command, text: "All officers above him are dead or wounded, so the captain takes over the battalion" }
+  - id: landlord
+    name: "The landlord of Saara"
+    role: "innkeeper, whose name is not told"
+    side: villagers
+    track:
+      - { t: 1757-12-04T17:00, at: [16.8335, 51.1492], indoors: true, note: "For two days his house has been full of officers and their servants. He keeps a great fire going in the kitchen all night" }
+      - { t: 1757-12-05T15:05, at: [16.8335, 51.1492], indoors: true }
+      - { t: 1757-12-05T15:15, at: [16.8333, 51.1491], note: "He stands at the road and watches the Austrians run past for more than an hour" }
+      - { t: 1757-12-05T16:30, at: [16.8333, 51.1491], indoors: true }
+      - { t: 1757-12-05T18:35, at: [16.8335, 51.1490], note: "Somebody calls for a lantern" }
+      - { t: 1757-12-05T18:45, at: [16.8350, 51.1488] }
+      - { t: 1757-12-05T19:10, at: [16.8559, 51.1453], note: "He holds on to the stirrup of a general he does not know, and tells him what he thinks of the Austrians" }
+      - { t: 1757-12-05T20:00, at: [16.8559, 51.1453] }
+      - { t: 1757-12-05T21:00, at: [16.8335, 51.1492], indoors: true }
+      - { t: 1757-12-06T12:00, at: [16.8335, 51.1492], indoors: true }
+moments:
+  # Carlyle with Nicolai; Umgebungskarte
+  - t: 1757-12-04T20:00
+    title: "The inn at Saara"
+    view: { center: [16.8, 51.145], size_km: [15, 11] }
+    body:
+      - "Silesia is a rich province. Frederick took it from Austria seventeen years ago, and two weeks ago Austria won back Breslau, its capital. Its army has crossed the river called Schweidnitz Water and sleeps in a line five miles long, across the road to Breslau."
+      - "Prince Charles, who commands it, has the parlour of the inn at Saara. Messengers run in and out all night, and officers crowd into the kitchen to warm themselves. The landlord hears them talk. The king of Prussia is coming with his Potsdam parade guard, says one. He will not dare, says another. The guests' servants have plundered the house."
+    facts: [["Austrians and allies", "about 66,000"], ["Prussians", "33,000 to 36,000"]]
+    doubt: "The size of the Austrian army is given as 65,000 or 66,000 in newer works, and as 80,000 by Carlyle."
+  # Carlyle; Wikipedia
+  - t: 1757-12-05T07:05
+    title: "Horsemen in the mist"
+    view: { center: [16.725, 51.16], size_km: [7, 5.3] }
+    body:
+      - "The Prussians have marched since before five. Shortly before daylight the king and his vanguard find riders drawn up across the road by Borne, and cannot see where the line ends. They attack it from the front and the side."
+      - "It was only an outpost, three regiments of Saxon dragoons and some hussars. It breaks at once. The rest of the Austrian army learns nothing from it, except that it has gone. From now on no Austrian can see behind the knolls of Borne."
+    facts: [["Prisoners", "540"]]
+  # Carlyle with Tempelhof; the map of the surroundings
+  - t: 1757-12-05T09:30
+    title: "The king on the knoll"
+    view: { center: [16.76, 51.15], size_km: [12, 9] }
+    body:
+      - "The mist lifts. From a low hill east of Borne Frederick sees the whole enemy line, from the bogs of Nippern in the north to Sagschütz in the south. He knows this ground. His army has held its manoeuvres here."
+      - "He sees that the northern end is safe behind its bogs. The southern end lies in open fields. A chain of low knolls runs from north to south between the armies. An army could walk behind it all the way down and not be seen."
+    facts: [["Austrian line", "5 to 6 miles, 8 to 9 km"], ["Prussian heavy guns", "at least 71"]]
+  # Carlyle with Müller, Nicolai, Montazet
+  - t: 1757-12-05T11:20
+    title: "The wrong end"
+    view: { center: [16.765, 51.15], size_km: [14, 10.5] }
+    body:
+      - "Austrian generals climb windmills and church towers and see little. Lucchesi, on the northern wing, is sure that he will be attacked. He sends for more horsemen. Unless they were snipes they could not get at him through that bog, says a French officer. Lucchesi asks again, and then a third time."
+      - "Daun himself takes the reserve of horse to him at a trot. At the same time the Prussian foot walks south on the other side of the hills. The heads of the columns stay level, as if on parade. Daun thinks they are going home."
+    facts: [["Prussian way south", "about 5 km"], ["Daun's way north", "about 3 km"]]
+    doubt: "The hours of the march are estimates. Carlyle says it took about two."
+  # Carlyle with Preuss
+  - t: 1757-12-05T12:00
+    title: "A hymn in the ranks"
+    view: { center: [16.73, 51.13], size_km: [6, 4.5] }
+    body:
+      - "A column begins to sing. It is a verse from the Prussian hymn book: 'Grant that with zeal and skill I do what I am meant to do.' The bands take it up. An officer asks whether he should stop it. 'By no means,' says the king."
+      - "The men have walked some ten miles since the night. Many come from regiments that were beaten at Breslau two weeks ago. Now they turn left behind the windmill of Lobetinz and stand in two lines, close to an enemy who has not seen them."
+    doubt: "Carlyle has the hymn from the historian Preuss. He calls the fact certain and its details unsure."
+  # Carlyle; English Wikipedia
+  - t: 1757-12-05T13:15
+    title: "Sagschütz"
+    view: { center: [16.783, 51.113], size_km: [5, 3.8] }
+    body:
+      - "At about one the Prussians come over the rise. Six battalions go first, and every battalion behind them starts fifty paces later than its neighbour. So the line hits the enemy at a slant, with all its weight on one end. Heavy guns fire over their heads."
+      - "The end of the Austrian line is held by Württembergers and Bavarians. They have been lent to the empress by their princes. They fire until the blue coats come out of the smoke, and then they run. Austrian horsemen throw Zieten's riders back once, until the foot fires into them."
+    facts: [["First attack", "6 battalions and 10 heavy guns"]]
+    doubt: "Austrian officers blamed the Württembergers afterwards. Carlyle doubts that others would have stood."
+  # Prince de Ligne in Carlyle
+  - t: 1757-12-05T14:30
+    title: "In front of the orchards"
+    view: { center: [16.788, 51.135], size_km: [4.2, 3.2] }
+    body:
+      - "The Austrian army has to turn round. Regiments that faced west run towards Leuthen to make a new line facing south. The Prince de Ligne, a captain of 22, comes with his battalion through an orchard and over two ditches. His lieutenant colonel is shot, then his major, then nearly every officer."
+      - "'It stood as if on the parade ground,' he writes of the Prussian battalion opposite, 'and waited for us, without stirring.' The regiment beside him is jammed between the houses, thirty men deep, and some of its bullets hit his own men in the back. When he goes back, at most 200 are still with him."
+    facts: [["Officers left in Ligne's battalion", "3"], ["Men left", "at most 200 of about 1,000"]]
+    doubt: "The hour is Carlyle's guess."
+  # Carlyle with Müller; both Wikipedias
+  - t: 1757-12-05T15:03
+    title: "The churchyard"
+    view: { center: [16.781, 51.1356], size_km: [1.6, 1.2] }
+    body:
+      - "Leuthen is one long street with farmhouses, barns and stables on both sides, more than a mile from end to end. Soldiers fire from every window. In the middle is the church, in a yard with a high stone wall. Men from Würzburg hold it."
+      - "The Prussian Guard stops before the gate. Captain Möllendorff runs at it, and they break it in. Many of the defenders are killed around the church and in it. No source read here says where the people of the village are, or how many of them die."
+    facts: [["Fight for the village", "about an hour"]]
+    doubt: "The village has two churches today. That the fight was at this one is an estimate, after a map that puts a cross here."
+  # Carlyle; English Wikipedia
+  - t: 1757-12-05T15:25
+    title: "A hundred men deep"
+    view: { center: [16.78, 51.139], size_km: [4.6, 3.5] }
+    body:
+      - "Behind the village the ground rises to two windmills. The Austrians have brought up guns there, and in front of them their foot stands in a crowd up to a hundred men deep. For most of an hour nobody gets on."
+      - "The king sends in the wing that he has kept back all day, and the guns throw it back. He has his heavy guns dragged forward to a knoll west of the village. Some who were there will say that these guns, more than the foot, decided the battle."
+    facts: [["Austrian guns", "about 210 on the whole field"], ["Prussian guns", "about 167"]]
+  # Carlyle; both Wikipedias
+  - t: 1757-12-05T15:45
+    title: "Out of the hollow"
+    view: { center: [16.768, 51.143], size_km: [5.4, 4] }
+    body:
+      - "Lucchesi has come down from the north at last. He sees the side of the Prussian foot open before him and rides at it with some 70 squadrons."
+      - "He has not seen the hollow by Radaxdorf. Driesen's riders have stood there for hours. They let him go by and then charge into his side and his back. A cannonball kills Lucchesi. His horsemen are pushed into their own foot, and the crowd at the windmills gives way."
+    facts: [["Lucchesi", "about 70 squadrons"], ["Driesen", "30 to 50 squadrons"]]
+    doubt: "The accounts differ on the hour, up to five o'clock. The sun set at about four, and Carlyle has the battle over by then."
+  # Carlyle with Nicolai
+  - t: 1757-12-05T16:20
+    title: "Past the inn again"
+    view: { center: [16.83, 51.15], size_km: [7, 5.3] }
+    body:
+      - "The sun is going down. At Saara some regiments try to stand once more, and are broken at the first push. The way home is one road and four wooden bridges."
+      - "The landlord stands at his door. Prince Charles has already gone by with a swarm of officers. After him, for an hour and more, come riders and foot soldiers all mixed up, on a road that is too narrow for them. Snow begins to fall."
+    facts: [["Bridges over the river", "4"]]
+  # Carlyle with Nicolai, Kutzen; German Wikipedia
+  - t: 1757-12-05T19:00
+    title: "A lantern on the road"
+    view: { center: [16.856, 51.1465], size_km: [4.2, 3.2] }
+    body:
+      - "The king rides on in the dark with three battalions. He has called for a light, and the landlord walks beside him, one hand on the stirrup. He does not know who the rider is. 'You have had a great deal to suffer, I suppose,' says the general. 'I am clean plundered out,' says the landlord."
+      - "Then he understands whom he is talking to, and begs pardon. Shots come out of the dark, aimed at the lantern, and hit some horses. In Lissa the castle is full of Austrian officers. 'Good evening, gentlemen,' says the king. 'Is there still room?'"
+    doubt: "The talk was printed about thirty years later by Friedrich Nicolai. The scene in the castle is probably a legend in this form."
+  # Carlyle; Wikipedias
+  - t: 1757-12-06T09:00
+    title: "What is left"
+    view: { center: [16.79, 51.14], size_km: [13, 10] }
+    body:
+      - "Some 10,000 Austrians lie dead or wounded on the fields and in the lanes, and more than 6,000 Prussians. A story says that the whole army sang 'Now thank we all our God' in the night. It is told in many books, and probably did not happen that way."
+      - "Breslau surrenders two weeks later, and Silesia stays Prussian. The war goes on for five more years."
+      - "The names on this map are gone. After 1945 the Germans of Silesia had to leave, and Poles were settled here. Leuthen is Lutynia now, Borne is Źródła, and Lissa is Leśnica, a part of Wrocław. A column with a gilded Victory was put up near Heidau in 1854. It was blown up after the Second World War."
+    facts: [["Austrians killed and wounded", "about 10,000"], ["Austrian prisoners", "12,000 on the day"], ["Prussians killed", "1,141"], ["Prussians wounded", "5,118"]]
+    doubt: "No source read here counts the dead of the villages, or says who buried the soldiers."
+notes:
+  - "The hours before one o'clock and after three are estimates. The accounts give the attack at about one, the fight for the village from about half past two to half past three, and the last stand at sunset, which was at about four."
+  - "The units stand for whole wings, not for regiments. Their places follow the maps of the United States Military Academy and Carlyle's text, laid over the villages of today. The widths of their lines are estimates."
+  - "Carlyle wrote a hundred years later. He quotes witnesses such as Tempelhof and the Prince de Ligne, and collectors of stories such as Nicolai, Müller and Kutzen. Those books were read here only as he quotes them."
+  - "The English Wikipedia calls the day a Sunday. 5 December 1757 was a Monday."
+sources:
+  - { title: "Thomas Carlyle, History of Friedrich II of Prussia, book 18, chapter 10", url: "https://www.gutenberg.org/ebooks/2118" }
+  - { title: "Wikipedia, Battle of Leuthen", url: "https://en.wikipedia.org/wiki/Battle_of_Leuthen" }
+  - { title: "Wikipedia, Schlacht bei Leuthen (German)", url: "https://de.wikipedia.org/wiki/Schlacht_bei_Leuthen" }
+  - { title: "Umgebungskarte Leuthen 5 Dezember 1757, on Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Umgebungskarte_Leuthen_5_Dezember_1757.jpg" }
+  - { title: "Battle of Leuthen, The press. Map of the United States Military Academy, on Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Battle_of_Leuthen,_5_December_1757_-_The_press.png" }

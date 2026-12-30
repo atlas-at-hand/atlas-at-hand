@@ -4,7 +4,7 @@ export default {
   Stockholm: 'City of Stockholm Holmia Tukholma Gamla stan Staden mellan broarna', 'Tre Kronor': 'Three Crowns castle Slottet Tre Kronor',
   'Stockholm Palace': 'Royal Palace Kungliga slottet Stockholms slott', Storkyrkan: 'Stockholm Cathedral Church of Saint Nicholas Sankt Nikolai kyrka',
   'German Church': 'Tyska kyrkan Saint Gertrude', 'Riddarholmen Church': 'Riddarholmskyrkan Greyfriars Gråbrödraklostret', 'House of Nobility': 'Riddarhuset',
-  'Stock Exchange Building': 'Börshuset Nobel Prize Museum Swedish Academy', 'Stockholm City Hall': 'Stadshuset Blue Hall', 'Stockholm Concert Hall': 'Konserthuset',
+  'Town hall of the Middle Ages': 'Rådstugan Rådhuset Old town hall', 'Stock Exchange Building': 'Börshuset Nobel Prize Museum Swedish Academy', 'Stockholm City Hall': 'Stadshuset Blue Hall', 'Stockholm Concert Hall': 'Konserthuset',
   'Hötorget buildings': 'Hötorgsskraporna Hötorgscity', 'Kaknäs Tower': 'Kaknästornet', 'Avicii Arena': 'Globen Ericsson Globe Globe Arena',
   'Katarina Church': 'Katarina kyrka', 'Klara Church': 'Klara kyrka', 'Saint James\'s Church': 'Sankt Jakobs kyrka', 'Vasa Museum': 'Vasamuseet Wasa',
   Vasa: 'Wasa warship regalskeppet', 'Nordic Museum': 'Nordiska museet', 'Stockholm Public Library': 'Stadsbiblioteket Asplund', 'Stockholm Olympic Stadium': 'Stadion',

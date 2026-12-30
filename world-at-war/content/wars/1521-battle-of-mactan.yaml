@@ -2,7 +2,7 @@ id: battle-of-mactan
 name: Battle of Mactan
 start: "1521-04-27"
 end: "1521-04-27"
-tier: C
+tier: B
 summary: "The battle on the island of Mactan, off Cebu, in which the warriors of the datu Lapulapu defeated a landing party of Ferdinand Magellan’s Spanish expedition and killed Magellan. The expedition, sailing west to reach the Spice Islands, arrived among the Visayan islands in March 1521. At Cebu, Rajah Humabon made an alliance with Magellan and was baptised with his queen and many of his people, and Magellan required the neighbouring chiefs to submit to Humabon and to the King of Spain. On Mactan one of the two chiefs, Zula, sent gifts, but Lapulapu refused to submit or pay tribute. Before dawn on 27 April Magellan crossed to Mactan with about 60 Spaniards and 20 to 30 boats of Humabon’s warriors, whom he told to stay back and watch. Because of the reef the boats could not come near the shore, and Magellan waded in with 49 armoured men; the guns firing from the boats were out of range. Lapulapu’s men, about 1,500 according to the chronicler Antonio Pigafetta, attacked from the front and both flanks with arrows, bamboo spears and swords, aiming at the soldiers’ unprotected legs. Magellan burned some houses, was wounded in the leg and the arm and was killed in the shallows while covering the retreat. Pigafetta counted eight Spaniards and four baptised Cebuanos dead, and fifteen of the Mactan warriors. A few days later Humabon turned on his guests and had some two dozen of them killed at a feast, and the survivors sailed on; under Juan Sebastián Elcano one ship completed the first voyage around the world in 1522. Spain returned to the islands with Legazpi in 1565. In the Philippines Lapulapu is honoured as the first to resist foreign rule, and 27 April is Lapulapu Day."
 countries: [ph, es]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Mactan (Lapulapu)
     polities: [barangay-polities]
     ink: olive
+    moves: Moves of Mactan
+    success: Success of Mactan
   - id: es
     name: Magellan’s expedition (Spain), with Humabon of Cebu
     polities: [spain]
     ink: gold
+    moves: Spanish moves
+    success: Spanish success
 notes:
   - Almost everything known about the battle comes from Antonio Pigafetta, an Italian member of the expedition. None of the European writers says that he saw Lapulapu, and it is not certain that Lapulapu fought in person. His name, first written Çilapulapu, has been spelled Lapulapu by the Philippine government since 2021. The date follows the Julian calendar used by the expedition.
 sources:
@@ -27,3 +31,125 @@ sources:
     url: https://www.britannica.com/biography/Ferdinand-Magellan
   - title: Cebu City (Britannica)
     url: https://www.britannica.com/place/Cebu-City
+  - title: Antonio Pigafetta, First Voyage Around the World, tr. James A. Robertson, in Blair and Robertson, The Philippine Islands, vol. 33 (Project Gutenberg)
+    url: https://www.gutenberg.org/files/42884/42884-h/42884-h.htm
+  - title: Rajah Humabon (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Rajah_Humabon
+steps:
+  - title: Allies at Cebu
+    date: 7 – 26 April 1521
+    when: "1521-04"
+    borders: "1521-04-27"
+    countries: [ph]
+    body:
+      - Magellan’s three ships reached Cebu on 7 April 1521, after a year and a half at sea. His enslaved interpreter Enrique, a Malay, could make himself understood. The ruler of the town, Humabon, first asked for the toll that every trader paid. Then he chose an alliance. He and Magellan drew blood from their arms, and on 14 April he was baptised as Carlos. Some 800 people were baptised with him or soon after.
+      - Magellan told the chiefs around Cebu that Humabon was now their king, and that he would kill those who disobeyed. His men burned Bulaia, a village on Mactan that refused. Mactan had two chiefs. On 26 April one of them, Zula, sent two goats and asked for a boatload of men to help him against the other, Lapulapu, who would not obey the king of Spain. Magellan’s officers begged him not to go. He took three boats.
+    facts:
+      - [Arrival at Cebu, "7 April 1521"]
+      - [Baptised, "about 800, says Pigafetta"]
+      - [Demand, "obey Humabon and the king of Spain, and pay tribute"]
+    markers:
+      - kind: treaty
+        side: es
+        name: Cebu
+        date: 7 – 14 April 1521
+        text: Alliance and baptism. The queen asked for a small wooden figure of the child Jesus.
+        lonlat: [123.895, 10.297]
+        lp: l
+      - kind: event
+        side: es
+        name: Bulaia
+        date: April 1521
+        text: A village burned for refusing to obey. The place on Mactan is an estimate.
+        lonlat: [123.965, 10.272]
+        lp: b
+    arrows:
+      - phase: 1
+        side: es
+        label: Magellan
+        via: [[124.9, 10.05], [124.55, 10.45], [124.25, 10.62], [124.03, 10.42], [123.93, 10.31]]
+  - title: The landing
+    date: 27 April 1521
+    when: "1521-04-27"
+    borders: "1521-04-27"
+    countries: [ph]
+    view:
+      center: [123.98, 10.29]
+      size: [45, 32]
+    body:
+      - Sixty Europeans, with Humabon and twenty or thirty of his boats, reached Mactan three hours before dawn. Magellan sent word that the island could have his friendship for obedience and tribute, or feel his lances. The answer was that they had lances too, of bamboo and fire-hardened stakes. Humabon was told to stay in his boat and watch how Spaniards fought.
+      - The reef kept the boats far out. Forty-nine men waded ashore, farther than two crossbow shots, and more than 1,500 warriors met them from three sides. Magellan had twenty or thirty houses set on fire to frighten them, and that made them furious. They aimed at the bare legs below the armour. A poisoned arrow hit him, most of his men ran for the boats, and he held out in the shallows with six or eight for about an hour until he was killed.
+    facts:
+      - [Landed, "49 men; 11 stayed with the boats"]
+      - [Men of Mactan, "more than 1,500 (Pigafetta); 3,000–4,000 (another man of the fleet)"]
+      - [Dead, "8 of the expedition, 4 baptised Cebuanos, 15 of Mactan"]
+    markers:
+      - kind: battle
+        side: ma
+        name: Battle of Mactan
+        date: 27 April 1521
+        text: The shore is thought to be the bay at today’s Lapu-Lapu City. The four Cebuanos were hit by the expedition’s own guns, Pigafetta writes.
+        lonlat: [124.012, 10.311]
+        lp: b
+      - kind: event
+        side: es
+        name: Cebu
+        date: 26 April 1521
+        text: The boats left at midnight.
+        lonlat: [123.9, 10.295]
+        lp: l
+    arrows:
+      - phase: 1
+        side: es
+        label: Magellan and Humabon
+        via: [[123.915, 10.3], [123.95, 10.325], [123.985, 10.345], [124.018, 10.336], [124.018, 10.318]]
+      - phase: 2
+        side: ma
+        label: Lapulapu’s men
+        via: [[123.985, 10.285], [124.0, 10.3], [124.01, 10.307]]
+  - title: The feast at Cebu
+    date: 1 May 1521
+    when: "1521-05-01"
+    borders: "1521-05"
+    countries: [ph]
+    body:
+      - Humabon offered Lapulapu goods for Magellan’s body. The answer was that they would not give it up for all the riches in the world and would keep it as a memorial. Magellan had promised in his will that Enrique would go free when he died. The new commander Duarte Barbosa told him instead that he was still a slave and threatened to have him whipped. Pigafetta believed that Enrique then went to Humabon and planned what followed.
+      - On 1 May Humabon invited the officers to a meal to receive jewels for the king of Spain. Twenty-four men went. Two felt something was wrong and came back, and then there were screams. João Serrão stood on the beach, bound and bleeding, and begged his friends to ransom him. They sailed without him.
+    facts:
+      - [Went to the feast, "24 men; two came back"]
+      - [Burned by the crew, "the Concepción, off Bohol, for want of hands"]
+      - [Fate of Enrique, "unknown"]
+    markers:
+      - kind: event
+        side: ma
+        name: Cebu
+        date: 1 May 1521
+        text: The two commanders, Barbosa and Serrão, were among those lost here.
+        lonlat: [123.895, 10.297]
+        lp: l
+      - kind: event
+        side: es
+        name: Bohol
+        date: May 1521
+        text: Too few were left to sail three ships, so the crew burned one.
+        lonlat: [123.65, 9.55]
+        lp: r
+    arrows:
+      - phase: 1
+        side: es
+        via: [[123.92, 10.27], [123.8, 10.05], [123.62, 9.75], [123.6, 9.58]]
+      - phase: 2
+        side: es
+        via: [[123.55, 9.48], [123.2, 9.05], [122.7, 8.7], [122.35, 8.3]]
+outcome:
+  title: Free for forty-four years
+  date: 1521 and after
+  land: false  # the barangays of the Visayas are not drawn as a state, and none changed hands
+  body:
+    - Lapulapu won, and Mactan and Cebu stayed free. The ships went on to the Moluccas without the man who had planned the voyage. One of them, the Victoria under Juan Sebastián Elcano, came home to Spain in September 1522 with eighteen men, the first to have sailed round the world. In 1565 Miguel López de Legazpi came to Cebu with soldiers to stay, and Spain ruled the islands until 1898.
+    - We know the battle from the losing side. Nothing that Lapulapu said or did is known from his own people, and stories about his life were written down centuries later. In the Philippines he is honoured as the first to resist colonial rule. His statue and Magellan’s monument stand near each other on Mactan.
+  facts:
+    - [Result, "Victory of Mactan"]
+    - [Land, "No change; Spain came back to stay in 1565"]
+    - [Killed, "12 on the attackers’ side and 15 of Mactan on 27 April; about two dozen of the crew at Cebu"]
+    - [Home in 1522, "18 men on the Victoria, of about 270 who had set out"]

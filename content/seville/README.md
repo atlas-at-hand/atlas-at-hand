@@ -1,0 +1,13 @@
+# Seville
+
+The city of Seville: `uv run atlas derive seville`, after fetching `openstreetmap-andalucia-2026`, `overture-seville-2026`, `ign-mdt05-seville`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. The middle lies on the Avenida de la Constitución, so that the 13 km around it hold Italica, the Copper Age town of Valencina, El Carambolo, the villages of the Aljarafe and the airport.
+
+Today's buildings are OpenStreetMap's, and where it has none those of Spain's Instituto Geográfico Nacional with their floors, which Overture Maps passes on. Their years are estimates (`year` in `modern.py`). The Spanish cadastre has the real years, but its download service could not be reached in December 2026 and its web feature service answered that the hour's requests were used up. `importers/catastro.py` reads its files, so they can take the estimates' place later. The ground is IGN's MDT05 (`importers/ign_mdt_seville.py`).
+
+The river moved more here than at any other city of the atlas. `waters` in `geography.yaml` holds each course with its years, and `derivations/seoul/waters.py` puts them together. Before 1100 they follow the maps of Borja Barrera and others (2018), then Spain's map 1:50,000 and the aerial photographs of 1956 and 1973 to 1986. No house or tree stands in the river of its time (`dry` in `fabric.py`).
+
+`geography.yaml` also has the `towns` with their share of built land by year, the `villages`, the extent of the city in `later` years, the squares, the `gardens`, the `huertas` and `olives`, the walls of Hispalis, Seville, Italica and San Juan de Aznalfarache, the bridges, the aqueduct, the old roads and the brooks Tagarete and Tamarguillo.
+
+In `derivations/seville/`, `__init__.py` runs the steps, `modern.py` gives today's buildings their years and looks, `fabric.py` makes the houses before ours, and `trees.py` the orange trees, orchards, olive groves and the trees along each course of the river. `web/src/city/seville.ts` draws the Giralda in its three ages, the Golden Tower, the cathedral, the Plaza de España and the Metropol Parasol.
+
+What is estimated: the river's courses before the 18th century (to about 200 metres, and their years to a century), the wall, forum, stores and church of Hispalis, the plans of the Al-Mubarak palace, the Buhaira and the House of Trade, the line of the wall between its remains and gates, how full each quarter was, the ships, the gardens and orchards, the years of today's houses, and every house before the 20th century. The ground is today's in every year, so the beds dug since 1926 are low ground before they hold water. Only the open pit of the mine Cobre Las Cruces is filled up (`filled` in `__init__.py`), because IGN has no heights on its floor.

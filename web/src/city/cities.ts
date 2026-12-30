@@ -359,6 +359,11 @@ export const CITIES = [
     home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
   },
   {
+    // From over Hongkou up the Huangpu, with the Bund and the old city to the right of the river and Lujiazui to the left.
+    id: 'shanghai', lat: 31.233, lon: 121.485, reach: 13_000,
+    home: { lat: 31.2370, lon: 121.4920, height: 3_400, tilt: 60, heading: 200 },
+  },
+  {
     // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
     // centre behind.
     id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,
@@ -629,6 +634,15 @@ export const CITIES = [
     // From over the south of Caral, with the sunken plaza of the amphitheatre temple below, the Great Pyramid ahead and the green valley behind it.
     id: 'caral', lat: -10.893, lon: -77.52, reach: 13_000,
     home: { lat: -10.8915, lon: -77.5212, height: 620, tilt: 58, heading: 12 },
+  }, {
+    // Up the old river from the south, with the Golden Tower and the cathedral on the right and Triana on the left.
+    id: 'seville', lat: 37.386, lon: -5.992, reach: 13_000,
+    home: { lat: 37.3865, lon: -5.9955, height: 1_900, tilt: 60, heading: 350 },
+  },
+  {
+    // From over the bay by the Ferry Building, up Market Street to Twin Peaks, with the towers and Telegraph Hill on the right.
+    id: 'san_francisco', lat: 37.79, lon: -122.42, reach: 13_000,
+    home: { lat: 37.7945, lon: -122.3975, height: 3_600, tilt: 58, heading: 262 },
   },
   {
     // From Wukro Maray in the west to the airport in the east, with Beta Giyorgis, the stelae, the quarries of Gobedra and the plain in the south.
@@ -644,6 +658,21 @@ export const CITIES = [
     // From over the town, up the steep southern and western sides of the hill to the theatre and Trajan's temple.
     id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
     home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
+  },
+  {
+    // From over Honam in the south, across the Pearl River to the old city, with Yuexiu Hill and the hills of Baiyun behind.
+    id: 'guangzhou', lat: 23.123, lon: 113.268, reach: 13_000,
+    home: { lat: 23.1230, lon: 113.2620, height: 3_600, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the harbour, across the Barceloneta and the old town to the grid of the Eixample, with the Sagrada Família behind and Collserola at the back.
+    id: 'barcelona', lat: 41.385, lon: 2.17, reach: 13_000,
+    home: { lat: 41.3868, lon: 2.1745, height: 3_600, tilt: 60, heading: 330 },
+  },
+  {
+    // From the southwest over the river front, along the Royal Road past the two temples, to the bay of cliffs behind them.
+    id: 'amarna', lat: 27.684, lon: 30.88, reach: 13_000,
+    home: { lat: 27.6475, lon: 30.8985, height: 1_900, tilt: 60, heading: 45 },
   },
   {
     // From the south-west over the harbour side of the merchants' city, with its rivers in front and the castle on its ridge behind.

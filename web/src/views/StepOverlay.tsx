@@ -7,7 +7,7 @@ import type { GlobeMap } from '../gl/map';
 import { projector, type View } from '../gl/view';
 import { t } from '../i18n';
 import { inkStyle, journeyPaths, MARKERS } from '../wars/looks';
-import { type Arrow, byWater, inkOf, type Leg, type Marker, type Step, type War } from '../wars/wars';
+import { type Arrow, inkOf, type Leg, type Marker, type Step, type War, wayOf } from '../wars/wars';
 import { written } from './words';
 
 interface Props {
@@ -93,7 +93,7 @@ export function StepOverlay({ map, war, step, open, onOpen }: Props) {
         <svg className="journey" aria-hidden="true">
           {/* The light edges of all legs lie under the lines. */}
           {step.journey.map((_, i) => <path key={i} data-leg={i} className="casing" />)}
-          {step.journey.map((leg, i) => journeyPaths(byWater(leg)).slice(1).map((name) => <path key={`${i} ${name}`} data-leg={i} className={name} />))}
+          {step.journey.map((leg, i) => journeyPaths(wayOf(leg)).slice(1).map((name) => <path key={`${i} ${name}`} data-leg={i} className={name} />))}
           {stopsOn(step.journey).map((_, i) => <circle key={i} r={2.8} />)}
         </svg>
       )}
@@ -215,9 +215,9 @@ function putCard(card: HTMLElement, { viewport }: View, spot: Spot | null): void
   put(card, { x, y: Math.min(viewport.height - height - margin, Math.max(margin, y)) });
 }
 
-/** Where a journey starts, ends, and changes between land and water. */
+/** Where a journey starts, ends, and changes between land, water and air. */
 function stopsOn(journey: readonly Leg[]): [number, number][] {
-  const ends = journey.flatMap((leg, i) => (i === 0 || byWater(leg) !== byWater(journey[i - 1]!) ? [leg.line[0]!] : []));
+  const ends = journey.flatMap((leg, i) => (i === 0 || wayOf(leg) !== wayOf(journey[i - 1]!) ? [leg.line[0]!] : []));
   const last = journey.at(-1)?.line.at(-1);
   return last ? [...ends, last] : [];
 }

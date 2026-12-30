@@ -27,10 +27,13 @@ import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched
 import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
 import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
+import { akhet } from './amarna';
 import { supe } from './caral';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
 import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, morandi, sanlorenzo, scafo, soprana } from './genoa';
+import { aperture, dougong, helix, jinmao, pearl } from './shanghai';
+import { calatrava, catalana, collserola, gaudi, sagrada, vela } from './barcelona';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { kushite, meroitic } from './meroe';
@@ -66,12 +69,15 @@ import { kofun } from './nara';
 import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { deco } from './miami';
+import { fleet, ladies, saddles, sutro, transamerica } from './sanfrancisco';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
 import { campanario, mezquita, noria } from './cordoba';
+import { giralda, hemiciclo, hispalense, setas, torreoro } from './seville';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
+import { canton, zhongshan } from './guangzhou';
 import { motherland, rainbow } from './kyiv';
 import { cantilever } from './neworleans';
 import { logchurch, millennium, zvonnitsa } from './novgorod';
@@ -126,7 +132,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes', 'flyover']);
+const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes', 'flyover', 'fleet']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -366,6 +372,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'flyover': return flyover(out, shape);
     case 'gantries': return gantries(out, shape);
     case 'ferraris': return ferraris(out, shape);
+    case 'fleet': return fleet(out, shape);
+    case 'ladies': return ladies(out, shape);
+    case 'transamerica': return transamerica(out, shape);
+    case 'sutro': return sutro(out, shape);
+    case 'saddles': return saddles(out, shape);
     case 'aramane': return aramane(out, shape, look, seedOf(landmark));
     case 'dibba': return dibba(out, shape, look, seedOf(landmark));
     case 'gajashala': return gajashala(out, shape, look);
@@ -381,6 +392,16 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'snana': return snana(out, shape, look);
     case 'kushite': return kushite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'meroitic': return meroitic(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'pearl': return pearl(out, shape);
+    case 'jinmao': return jinmao(out, shape);
+    case 'aperture': return aperture(out, shape);
+    case 'helix': return helix(out, shape);
+    case 'dougong': return dougong(out, shape);
+    case 'giralda': return giralda(out, shape);
+    case 'torreoro': return torreoro(out, shape);
+    case 'hispalense': return hispalense(out, shape);
+    case 'hemiciclo': return hemiciclo(out, shape);
+    case 'setas': return setas(out, shape);
     case 'halletoren': return halletoren(out, shape);
     case 'stadspoort': return stadspoort(out, shape);
     case 'raadhuis': return raadhuis(out, shape);
@@ -467,6 +488,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'vaults': return vaults(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ciudadela': return ciudadela(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'huaca': return huaca(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'akhet': return akhet(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'supe': return supe(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'caballitos': return caballitos(out, shape, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'kukulkan': return kukulkan(out, shape, look);
@@ -581,6 +603,14 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'cilindro': return cilindro(out, shape);
     case 'liburna': return liburna(out, shape);
     case 'refrigerante': return refrigerante(out, shape);
+    case 'canton': return canton(out, shape);
+    case 'zhongshan': return zhongshan(out, shape);
+    case 'sagrada': return sagrada(out, shape);
+    case 'catalana': return catalana(out, shape, look);
+    case 'gaudi': return gaudi(out, shape, landmark);
+    case 'calatrava': return calatrava(out, shape);
+    case 'collserola': return collserola(out, shape);
+    case 'vela': return vela(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -1111,11 +1141,11 @@ function block(out: Solids, { width, depth, height, style, roof }: Of<'block'>):
 
 function rotunda(out: Solids, { diameter, height, dome: rise, surface, aisle, roof }: Of<'rotunda'>, look: Look): void {
   const r = diameter / 2;
-  const wall = patterned(surface === 'concrete' ? S.concrete : S.brick, surface === 'concrete' ? MATERIAL.flats : MATERIAL.windows, r * 0.45, height * 0.5);
+  const wall = surface === 'glass' ? patterned(S.glass, MATERIAL.glass, 3, 4) : patterned(surface === 'concrete' ? S.concrete : S.brick, surface === 'concrete' ? MATERIAL.flats : MATERIAL.windows, r * 0.45, height * 0.5);
   if (look === 'ruin') return ragged(out, circle(0, 0, r, 10), 0, height, S.brick, 1.8, diameter);
-  if (aisle) out.round(0, 0, -2, height * 0.45, r + aisle, r + aisle, wall, 32).round(0, 0, height * 0.45, height * 0.62, r + aisle + 0.6, r, S.tiles, 32);
+  if (aisle) out.round(0, 0, -2, height * 0.45, r + aisle, r + aisle, wall, 32).round(0, 0, height * 0.45, height * 0.62, r + aisle + 0.6, r, surface === 'glass' ? wall : S.tiles, 32);
   out.round(0, 0, -2, height, r, r, wall, 32);
-  const cover = roof === 'lead' ? S.lead : surface === 'concrete' ? S.concrete : S.tiles;
+  const cover = surface === 'glass' ? { ...S.glass, colour: [150, 178, 168] as const } : roof === 'lead' ? S.lead : surface === 'concrete' ? S.concrete : S.tiles;
   if (rise) out.dome(0, 0, height, r * 1.02, rise, cover, { sides: 32 });
   else out.round(0, 0, height, height + r * 0.35, r * 1.04, 0.2, cover, 32);
 }

@@ -2,7 +2,7 @@ id: juan-santos-atahualpa-rebellion
 name: Juan Santos Atahualpa rebellion
 start: "1742-05"
 end: "1752-08"
-tier: C
+tier: B
 summary: "The rising of the peoples of the central Peruvian Amazon against Spanish missions and rule, led by Juan Santos Atahualpa, an Andean man who claimed descent from the Inca Atahualpa. In May 1742 he appeared in the Gran Pajonal, east of Tarma, announcing that he had come to drive out the Spaniards and restore the realm of the Incas. The Asháninka, Yanesha, Yine, Nomatsiguenga, Shipibo and other peoples, who had suffered epidemics, forced labour and Franciscan control in the missions, rose with him and expelled the missionaries from more than 20 missions in the Cerro de la Sal and Chanchamayo regions. The rebels ambushed Spanish columns, in late 1743 took the newly built fort of Quimiri and killed its garrison, and in 1746 defeated an expedition of nearly 1,000 men sent by the viceroy Manso de Velasco; another expedition failed in 1750. On 4 August 1752 Juan Santos led his followers into the highlands and held the town of Andamarca for three days, hoping in vain for an Andean uprising, then withdrew. The Spaniards gave up trying to reconquer the region and built forts to seal it off; nothing is known of Juan Santos after about 1756, and the central forest stayed free of colonial control for about a century."
 countries: [pe]
 sides:
@@ -20,6 +20,7 @@ sides:
     success: Spanish success
 notes:
   - "Juan Santos’s origins are uncertain: he may have come from Cusco or Huamanga and is said to have travelled with a Jesuit to Spain and Africa. How and when he died is unknown; his followers told different stories, and some believed he would return."
+  - "The missions of the forest are placed roughly. The Spaniards wrote nearly all the reports, and they often gave rebel numbers that they could not know. Accounts differ on how many missions fell (21 of 23, or 27) and on whether the men at Quimiri were 60 or 80."
 sources:
   - title: Juan Santos Atahualpa (Wikipedia)
     url: https://en.wikipedia.org/wiki/Juan_Santos_Atahualpa
@@ -27,3 +28,146 @@ sources:
     url: https://en.wikipedia.org/wiki/Ash%C3%A1ninka
   - title: Rebelión de Juan Santos Atahualpa (Wikipedia, Spanish)
     url: https://es.wikipedia.org/wiki/Rebeli%C3%B3n_de_Juan_Santos_Atahualpa
+  - title: Juan Santos Atahualpa (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Juan_Santos_Atahualpa
+steps:
+  - title: The missions empty
+    date: "May – September 1742"
+    when: "1742-05"
+    borders: "1742-05-31"
+    countries: [pe]
+    body:
+      - "Franciscans had drawn the Asháninka, Yanesha and other forest peoples into mission villages with steel tools and control of the salt mountain. The missions brought sickness: at Eneno an epidemic cut 800 people to 220. In 1737 the headman Torote had killed five priests. One was told: “You and yours are killing us every day with your sermons and doctrines, taking our freedom away.”"
+      - "In May 1742 a man from the Andes came to Quisopango on the Gran Pajonal with a Yine leader, Bisabequi. He called himself Juan Santos Atahualpa, spoke Quechua and forest languages, and said that he had come for his kingdom. Within weeks people had walked out of almost every mission. In September a militia led by three friars was ambushed and killed near Quimiri."
+    facts:
+      - [The missions in 1736, "24 villages with 4,835 people"]
+      - [Abandoned in 1742, "21 of 23; another source says 27"]
+    markers:
+      - kind: event
+        side: js
+        name: Quisopango (approximate)
+        date: "May 1742"
+        text: Mission where Juan Santos first appeared.
+        lonlat: [-74.3, -11.05]
+        lp: r
+      - kind: taken
+        side: js
+        name: Eneno (approximate)
+        date: "1742"
+        text: "Mission on the Perené river, which became Juan Santos’s base."
+        lonlat: [-75.1, -10.9]
+        lp: t
+      - kind: battle
+        side: js
+        name: Quimiri
+        date: "September 1742"
+        text: A militia with three Franciscans was ambushed near here.
+        lonlat: [-75.33, -11.05]
+        lp: l
+      - kind: event
+        side: sp
+        name: Ocopa
+        date: "1742"
+        text: Franciscan house in the highlands from which the missions were run.
+        lonlat: [-75.294, -11.874]
+        lp: b
+    arrows:
+      - side: js
+        label: Juan Santos
+        via: [[-74.35, -11.02], [-74.7, -10.88], [-75.02, -10.88]]
+  - title: The fort at Quimiri
+    date: "1743 – 1746"
+    when: "1743-12"
+    borders: "1743-12"
+    countries: [pe]
+    body:
+      - "In October 1743 a column from Tarma went down to Quimiri, built a fort with cannon and left a garrison of 60 or 80 men under Captain Bertholi. The rebels took its food convoy and shut it in. Seventeen men of a relief party died on the road. Hunger and sickness did the rest, and around the end of the year the whole garrison was killed."
+      - "Juan Santos had first wanted both Spaniards and their African slaves gone. That changed. Africans who had been enslaved at the missions joined him, and they knew cannon and Spanish tactics. In 1746 nearly 1,000 soldiers went in and were beaten, more by rain and forest than by arrows. In the highlands three towns that stirred in sympathy were harshly punished."
+    facts:
+      - [Garrison of Quimiri, "60 or 80 men, all killed"]
+      - [Expedition of 1746, "Nearly 1,000 soldiers"]
+    markers:
+      - kind: taken
+        side: js
+        name: Fort of Quimiri
+        date: "End of 1743"
+        text: Starved and stormed by the rebels. The town of La Merced stands here today.
+        lonlat: [-75.33, -11.05]
+        lp: r
+      - kind: taken
+        side: js
+        name: Monobamba
+        date: "24 June 1746"
+        text: Village on the edge of the highlands taken by the rebels.
+        lonlat: [-75.327, -11.361]
+        lp: r
+      - kind: event
+        side: sp
+        name: Tarma
+        date: "1743–1746"
+        text: Highland town from which the Spanish columns set out.
+        lonlat: [-75.69, -11.419]
+        lp: l
+    arrows:
+      - side: sp
+        label: Column from Tarma
+        phase: 1
+        via: [[-75.66, -11.38], [-75.52, -11.2], [-75.38, -11.09]]
+      - side: js
+        label: Rebels
+        phase: 2
+        via: [[-75.1, -10.92], [-75.2, -10.98], [-75.29, -11.03]]
+  - title: Three days in Andamarca
+    date: "1750 – 1752"
+    when: "1752-08-04"
+    borders: "1752-08-04"
+    countries: [pe]
+    body:
+      - "A new expedition failed in 1750. The next year Asháninka and Yine families moved back south to the lands around Satipo and Mazamari, and the Spaniards left Sonomoro, the last mission. They were now holding a line of forts along the foot of the Andes."
+      - "On 4 August 1752 Juan Santos climbed into the highlands and took the town of Andamarca. He spared the townspeople and the priests. A friar had written that with 200 archers he might raise every Indian of the kingdom. No rising came, and after three days he went back down. He is last heard of around 1755 or 1756."
+    facts:
+      - [Held Andamarca, "Three days, without killing the townspeople"]
+      - [Freed land, "About 200 by 170 km"]
+    markers:
+      - kind: taken
+        side: js
+        name: Andamarca
+        date: "4 August 1752"
+        text: Highland town held for three days.
+        lonlat: [-74.802, -11.728]
+        lp: l
+      - kind: taken
+        side: js
+        name: Sonomoro
+        date: "1751"
+        text: "The last mission, given up by the Spaniards."
+        lonlat: [-74.489, -11.428]
+        lp: r
+      - kind: event
+        side: js
+        name: Cerro de la Sal
+        date: "1742–1752"
+        text: Salt mountain shared by the forest peoples. It lay in the freed land.
+        lonlat: [-75.273, -10.691]
+        lp: l
+    arrows:
+      - side: js
+        label: Juan Santos
+        via: [[-75.05, -10.95], [-74.75, -11.25], [-74.68, -11.52], [-74.78, -11.69]]
+    areas:
+      - style: occupied
+        side: js
+        label: Freed from Spanish rule (approximate)
+        polygon: [[-75.55, -10.05], [-74.9, -9.95], [-74.2, -10.2], [-73.85, -10.7], [-73.9, -11.25], [-74.35, -11.65], [-74.8, -11.7], [-75.15, -11.4], [-75.42, -11.1], [-75.5, -10.6]]
+outcome:
+  title: A forest left alone for a century
+  countries: [pe]
+  land: false  # the map draws no realm for the forest peoples
+  body:
+    - "Spain lost the central forest, and it was one of the few Native risings in the Americas that kept what it had won. The viceroy closed the border with forts. New posts at the southern edge in 1788 changed little. Only in 1868, when Peru founded La Merced at old Quimiri, did settlers come in numbers."
+    - "What Juan Santos wanted and what the forest peoples wanted were not quite the same. He spoke of an Inca crown. Two African captives were told that the people “wanted no priests and they did not wish to be Christians”. They got that, and four generations lived without missions. How Juan Santos died is not known. Two followers said in 1766 that his body had gone up in smoke."
+  facts:
+    - [Result, "Rebel victory in the forest; no rising in the highlands"]
+    - [Spain lost, "The missions between the Andes and the Ucayali"]
+    - [Killed, "No total in the sources read"]
+    - [Treaties, "None"]

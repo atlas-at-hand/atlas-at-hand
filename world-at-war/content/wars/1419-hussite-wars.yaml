@@ -55,26 +55,69 @@ sources:
     url: https://en.wikipedia.org/wiki/Sigismund,_Holy_Roman_Emperor
   - title: Husitské války (Czech Wikipedia)
     url: https://cs.wikipedia.org/wiki/Husitsk%C3%A9_v%C3%A1lky
+  - title: Jan Žižka (Czech Wikipedia)
+    url: https://cs.wikipedia.org/wiki/Jan_%C5%BDi%C5%BEka
+  - title: "Count Lützow, The Hussite Wars, 1914 (Internet Archive)"
+    url: https://archive.org/details/hussitewars00lt
+  - title: "W. W. Tomek, Jan Žižka, 1879, in Czech (Internet Archive)"
+    url: https://archive.org/details/janikaosepsniwo00tomegoog
 steps:
-  - title: The defenestration and Vítkov
-    date: 1419–1420
+  - title: The defenestration of Prague
+    date: 1415–1419
     when: "1419-07-30"
-    borders: "1420-11-01"
-    countries: [cz, de, hu, pl]
+    borders: "1419-11-13"
+    countries: [cz, de]
+    commanders: [jan-zizka]
     body:
       - Jan Hus, the Prague preacher who had attacked the wealth and corruption of the Church, was burned as a heretic at the Council of Constance on 6 July 1415, although King Sigismund had given him a safe conduct. Hundreds of Bohemian and Moravian nobles protested, and his followers took up communion in both kinds, bread and wine; the chalice became their sign. On 30 July 1419 a Hussite crowd led by the priest Jan Želivský stormed Prague’s New Town Hall and threw the councillors from the windows. When King Wenceslaus IV died on 16 August, his heir was his brother Sigismund, king of Hungary and of the Romans.
-      - On 17 March 1420 a papal bull calling a crusade against the Hussites was proclaimed at Breslau, and Sigismund led an army of Germans, Hungarians and others into Bohemia. Radicals gathered at the new hilltop town of Tábor, and their captain, the veteran soldier Jan Žižka, used wagons as a fort to beat royalist cavalry at Sudoměř. The crusaders besieged Prague, but on 14 July Žižka’s men on Vítkov hill threw back their attack and the army broke up. Sigismund had himself crowned in Prague Castle and withdrew; on 1 November the Hussites beat him again below Vyšehrad.
+      - The writer Lawrence of Březová says that Jan Žižka, a courtier of the king, joined this crowd. He was a minor nobleman from the south of Bohemia, about 60 years old and blind in one eye, who had been a robber, a mercenary in Poland and a doorkeeper at court. On 25 October he was with the men who seized the castle of Vyšehrad outside the city.
+      - There was fighting between the Hussites and the royal garrison across the river, and part of the Lesser Town burned. On 13 November the Prague councils made a truce with the queen and the great lords and gave Vyšehrad back. The radicals thought it a betrayal, and Žižka left for Plzeň with some of them.
     facts:
       - [Defenestration of Prague, 30 July 1419]
-      - [Battle of Vítkov Hill, "14 July 1420, Hussite victory"]
       - [Four Articles of Prague, "free preaching, communion in both kinds, no worldly wealth for the clergy, punishment of public sins"]
     markers:
       - kind: event
-        side: cru
-        name: Breslau
-        date: 17 March 1420
-        text: The papal legate proclaimed the crusade in the Silesian capital, where Sigismund had just had a leader of the city’s Hussite-minded rising of 1418 executed.
-        lonlat: [17.03, 51.11]
+        side: hus
+        name: Prague, New Town Hall
+        date: 30 July 1419
+        text: The crowd killed the councillors who had been thrown down. The new council was made up of Hussites.
+        lonlat: [14.42, 50.078]
+        lp: l
+      - kind: taken
+        side: hus
+        name: Vyšehrad
+        date: 25 October 1419
+        text: Hussites of the New Town took the castle on its rock above the Vltava, and gave it back in November.
+        lonlat: [14.418, 50.064]
+        lp: r
+  - title: Plzeň, Sudoměř and Tábor
+    date: December 1419 – April 1420
+    when: "1419-12-20"
+    borders: "1420-04-05"
+    countries: [cz]
+    commanders: [jan-zizka]
+    body:
+      - In Plzeň the Hussites drove out part of the Catholics and raided the castles round the town. Near the fort of Nekmíř, at the turn of the year, horsemen of the Catholic lords caught Žižka on the road with some 300 men and seven wagons. He placed the wagons as a wall and beat them off. It is the first time in these wars that anyone is known to have done so.
+      - By March the Hussites were shut in at Plzeň and had enemies inside the walls. They agreed to leave, on a promise that they could go in peace. About 400 men, women and children set out for the new hilltop town of Tábor with twelve wagons and nine horsemen. On 25 March royalist horsemen, perhaps 2,000 of them, attacked them all the same at Sudoměř. The wagons stood on a dyke between two ponds, and the fight went on until dark.
+      - At Tábor people had put their money into tubs in the street to share it. Four captains were chosen, and Žižka was one. He trained farmers to fight with flails and other tools. On 5 April he attacked a royalist camp at Mladá Vožice before dawn and brought back horses and armour.
+    facts:
+      - [Battle of Sudoměř, "25 March 1420, Hussite victory"]
+      - [With Žižka at Sudoměř, "about 400 people, 12 wagons, 9 horsemen"]
+    markers:
+      - kind: battle
+        side: hus
+        name: Nekmíř
+        date: December 1419 or January 1420
+        text: The place is known only roughly. After the fight he went on and took three small forts the same night.
+        lonlat: [13.26, 49.865]
+        lp: t
+      - kind: event
+        side: hus
+        name: Plzeň
+        date: December 1419 – March 1420
+        text: Hussite for a winter. Afterwards the town was the strongest Catholic place in western Bohemia for the rest of the wars.
+        lonlat: [13.378, 49.747]
+        lp: l
       - kind: battle
         side: hus
         name: Battle of Sudoměř
@@ -87,12 +130,59 @@ steps:
         date: "1420"
         text: Radical Hussites founded a new town on a hill above the Lužnice and named it after the biblical Mount Tabor. It became their capital.
         lonlat: [14.66, 49.41]
+      - kind: battle
+        side: hus
+        name: Mladá Vožice
+        date: 5 April 1420
+        text: Žižka gave prisoners back in return for Hussites held by the other side.
+        lonlat: [14.809, 49.533]
+    arrows:
+      - side: hus
+        label: Žižka
+        phase: 1
+        via: [[13.4, 49.72], [13.68, 49.46], [14.0, 49.26]]
+      - side: cru
+        label: The “Iron Lords”
+        phase: 1
+        via: [[14.16, 49.36], [14.12, 49.29], [14.08, 49.25]]
+      - side: hus
+        phase: 2
+        via: [[14.1, 49.24], [14.42, 49.23], [14.63, 49.38]]
+      - side: hus
+        phase: 3
+        via: [[14.68, 49.43], [14.75, 49.49], [14.8, 49.52]]
+  - title: The first crusade and Vítkov
+    date: March–August 1420
+    when: "1420-05-18"
+    borders: "1420-07-30"
+    countries: [cz, de, hu, pl]
+    commanders: [jan-zizka]
+    body:
+      - On 17 March 1420 a papal bull calling a crusade against the Hussites was proclaimed at Breslau, and Sigismund led an army of Germans, Hungarians and others into Bohemia. Prague asked for help. On 18 May several thousand people left Tábor, women and children among them. They burned Benešov on the way, fought off royal troops who surrounded them in the dark at Poříčí on the Sázava, and entered Prague on 20 May.
+      - The crusaders camped round the city. Only the road in from the east was still open, and it ran below Vítkov hill. Žižka had two small timber forts built up there, with a wall of earth and stone. On 14 July horsemen from Meissen and Austria attacked them. Lawrence of Březová writes that two women and a girl fought with 26 men in the front fort and that one of the women, without armour, refused to give way before Antichrist and was killed. Žižka came up himself and would have died if his men had not pulled him out with their flails.
+      - Then archers and men with flails came out of the city behind a priest carrying the sacrament, and the horsemen fled down the steep side. A few hundred died. The crusaders quarrelled, burned villages and killed Czechs whom they took for heretics. Sigismund had himself crowned in Prague Castle on 28 July, and the army broke up.
+    facts:
+      - [Battle of Poříčí, "19–20 May 1420, Hussite victory"]
+      - [Battle of Vítkov Hill, "14 July 1420, Hussite victory"]
+    markers:
+      - kind: event
+        side: cru
+        name: Breslau
+        date: 17 March 1420
+        text: The papal legate proclaimed the crusade in the Silesian capital, where Sigismund had just had a leader of the city’s Hussite-minded rising of 1418 executed.
+        lonlat: [17.03, 51.11]
       - kind: held
         side: cru
         name: Kutná Hora
         date: "1420"
         text: The rich silver-mining town, with many German townspeople, held for Sigismund and was his base.
         lonlat: [15.27, 49.95]
+      - kind: battle
+        side: hus
+        name: Poříčí nad Sázavou
+        date: 19–20 May 1420
+        text: The people from Tábor had just crossed the river when three royal forces closed in on them at nightfall.
+        lonlat: [14.67, 49.84]
       - kind: battle
         side: hus
         name: Battle of Vítkov Hill
@@ -105,20 +195,159 @@ steps:
         phase: 1
         via: [[16.48, 50.84], [15.83, 50.21], [15.27, 49.95], [14.55, 50.08]]
       - side: hus
-        label: Žižka
+        label: From Tábor
         phase: 2
-        via: [[14.66, 49.41], [14.7, 49.75], [14.47, 50.06]]
-  - title: Kutná Hora and Německý Brod
-    date: 1421–1422
-    when: "1421"
-    borders: "1422-01-10"
-    countries: [cz, de, hu]
+        via: [[14.66, 49.41], [14.69, 49.78], [14.6, 49.9], [14.45, 50.06]]
+  - title: Žižka in the south, and Vyšehrad
+    date: August–December 1420
+    when: "1420-10-12"
+    borders: "1420-11-18"
+    countries: [cz]
+    commanders: [jan-zizka]
     body:
-      - By the summer of 1421 the Hussites held most of Bohemia, and in June a diet at Čáslav refused to accept Sigismund as king and set up a provisional government. Žižka, already blind in one eye, lost the other at the siege of Rabí castle but went on commanding. A second crusade, from the Rhineland and Saxony, besieged Žatec in September and fled when a Hussite army approached. In December Sigismund invaded from Moravia with Hungarians and Germans. Žižka was camped outside Kutná Hora when its mainly German townspeople turned against the Hussites, and the royal army closed in.
-      - On the night of 21–22 December Žižka broke out, his wagons rolling forward with guns firing, and withdrew to Kolín. Sigismund thought the Hussites beaten and sent his troops into winter quarters. Reinforced, Žižka struck back on 6 January 1422, routing the royal army at Nebovidy, and pursued it south. On 10 January he caught it at Německý Brod. Hundreds of fleeing soldiers drowned when the ice of the Sázava broke, and against Žižka’s orders his men stormed the town and killed many of its people.
+      - The people of Tábor fell out with the citizens of Prague, whom they found too worldly, and left on 22 August. Žižka turned against Oldřich of Rožmberk, the greatest lord in the south, who had gone back to the Catholic side. He took Vodňany and Lomnice. On 12 October Rožmberk’s and other lords’ troops, with Austrians and Hungarians, found him near Horažďovice. He put his wagons round a hilltop church at Bor and held it.
+      - On 12 November he stormed Prachatice. The men were killed, many of them in the sacristy of the church, which was set on fire, and the women and children were driven out of the town. Six days later Rožmberk asked for a truce.
+      - Žižka was not in Prague on 1 November, when the citizens and their allies beat Sigismund below Vyšehrad, and many Moravian nobles died for the king. In December he was there again for the surrender of Říčany castle, where eleven priests were burned to death.
     facts:
-      - [Breakout at Kutná Hora, 21–22 December 1421]
-      - [Battle of Německý Brod, "10 January 1422, Hussite victory"]
+      - [Battle of Bor, "12 October 1420, Hussite victory"]
+      - [Prachatice stormed, "12 November 1420"]
+      - [Battle of Vyšehrad, "1 November 1420, Hussite victory, without Žižka"]
+    markers:
+      - kind: taken
+        side: hus
+        name: Vodňany
+        date: September 1420
+        text: The first town Žižka took from Rožmberk.
+        lonlat: [14.175, 49.148]
+        lp: r
+      - kind: battle
+        side: hus
+        name: Bor
+        date: 12 October 1420
+        text: Fought round the church of Mary Magdalene in today’s Malý Bor.
+        lonlat: [13.66, 49.33]
+        lp: l
+      - kind: taken
+        side: hus
+        name: Prachatice
+        date: 12 November 1420
+        text: The town had been Hussite in spring, had then changed sides and had killed or driven out its Hussites.
+        lonlat: [13.998, 49.013]
+        lp: b
+      - kind: battle
+        side: hus
+        name: Battle of Vyšehrad
+        date: 1 November 1420
+        text: The royal garrison had promised to give up the castle if no help came by that morning. Sigismund came some hours late.
+        lonlat: [14.43, 50.06]
+      - kind: taken
+        side: hus
+        name: Říčany
+        date: 4 December 1420
+        text: The garrison was let go. The priests in the castle were not.
+        lonlat: [14.654, 49.992]
+    arrows:
+      - side: hus
+        label: Žižka
+        phase: 1
+        via: [[14.15, 49.3], [14.17, 49.17]]
+      - side: hus
+        phase: 2
+        via: [[14.2, 49.13], [14.7, 49.07], [14.3, 49.2], [13.72, 49.33]]
+      - side: hus
+        phase: 3
+        via: [[13.7, 49.3], [13.85, 49.15], [13.98, 49.03]]
+      - side: hus
+        phase: 4
+        via: [[14.1, 49.05], [14.18, 49.3], [14.5, 49.75], [14.64, 49.97]]
+  - title: The towns of 1421
+    date: January–July 1421
+    when: "1421-03-16"
+    borders: "1421-07-01"
+    countries: [cz]
+    commanders: [jan-zizka]
+    body:
+      - In the first half of 1421 the Hussites took town after town. Žižka began in the west, where he captured the leader of the Catholic lords, Bohuslav of Švamberk, who later became a Hussite captain himself. He besieged Plzeň for four weeks without success. On 16 March, Palm Sunday, his men stormed Chomutov and killed almost everyone, women and children too, some 2,400 people by the chronicle. When Beroun fell on 1 April he had some forty priests and others burned.
+      - In April he turned on people in his own camp, who were called Pikarts. They did not believe that Christ was bodily present in the bread and wine, and some were said to go naked and share everything. He had about fifty men and women burned at Klokoty near Tábor.
+      - Together with Prague he then led an army through eastern Bohemia. Most towns opened their gates. Near Litoměřice he took a timber fort on a hill, called it Kalich, the Chalice, and named himself after it. It was the only property he took in the wars. In June a diet at Čáslav refused to accept Sigismund as king and set up a provisional government, with Žižka as one of its twenty members.
+      - Then he went to besiege Rabí castle, and an arrow hit his good eye. A chronicle says that he hardly came out of it alive.
+    facts:
+      - [Killed at Chomutov, "about 2,400, by the chronicle"]
+      - [Diet of Čáslav, "3–7 June 1421"]
+    markers:
+      - kind: siege
+        side: cru
+        name: Plzeň
+        date: February–March 1421
+        text: A truce ended the siege. The town promised to take up the Four Articles and never did.
+        lonlat: [13.378, 49.747]
+        lp: l
+      - kind: taken
+        side: hus
+        name: Chomutov
+        date: 16 March 1421
+        text: A largely German town. About thirty people were kept alive to bury the dead.
+        lonlat: [13.417, 50.46]
+      - kind: taken
+        side: hus
+        name: Beroun
+        date: 1 April 1421
+        text: Three masters of the university of Prague were among those burned.
+        lonlat: [14.072, 49.964]
+        lp: r
+      - kind: taken
+        side: hus
+        name: Jaroměř
+        date: 15 May 1421
+        text: The last of the eastern towns that Žižka took together with the army of Prague, after Chrudim, Polička and Litomyšl.
+        lonlat: [15.92, 50.356]
+      - kind: event
+        side: hus
+        name: Kalich
+        date: May 1421
+        text: A few walls of Žižka’s own small castle are left.
+        lonlat: [14.19, 50.6]
+      - kind: event
+        side: hus
+        name: Čáslav
+        date: 3–7 June 1421
+        text: Hussite and Catholic lords, towns and knights met here and adopted the Four Articles for the country.
+        lonlat: [15.39, 49.911]
+      - kind: event
+        name: Rabí
+        date: June 1421
+        text: Žižka was wounded while besieging the castle and lost the sight of his remaining eye.
+        lonlat: [13.62, 49.28]
+    arrows:
+      - side: hus
+        label: Žižka
+        phase: 1
+        via: [[13.4, 49.78], [13.35, 50.1], [13.4, 50.42]]
+      - side: hus
+        phase: 2
+        via: [[13.5, 50.42], [14.2, 50.1], [14.09, 49.98]]
+      - side: hus
+        phase: 3
+        via: [[14.7, 49.45], [15.4, 49.85], [15.79, 49.95], [16.26, 49.75], [16.2, 50.0], [15.94, 50.33]]
+      - side: hus
+        phase: 4
+        via: [[15.85, 50.43], [14.91, 50.42], [14.25, 50.58]]
+      - side: hus
+        phase: 5
+        via: [[15.35, 49.88], [14.6, 49.6], [13.65, 49.3]]
+  - title: Žatec, the Adamites and Vladař
+    date: August–November 1421
+    when: "1421-10-21"
+    borders: "1421-11-15"
+    countries: [cz, de]
+    commanders: [jan-zizka]
+    body:
+      - A second crusade, from the Rhineland and Saxony, besieged Žatec in September and fled when a Hussite army approached. Žižka, now blind, was in the south. He had himself driven in a wagon and asked those beside him what the land looked like.
+      - In October he attacked an island in the river Nežárka where a group called Adamites lived. Some had escaped from Klokoty. Their enemies said that they went naked, had no marriages and robbed and killed in the villages at night. Nothing they wrote themselves survives. They fought hard. About forty were taken alive, and Žižka had all but one of them burned. That one was to tell what they believed.
+      - In November he marched from Klatovy with 1,500 men on foot and 400 riders to help a castle in the west, and ran into a stronger army of Catholic lords. He got away northwards, fighting as he went, and held out for three days in bitter cold on Vladař, a flat-topped hill near Žlutice. Then he broke through to Žatec.
+    facts:
+      - [Žatec, "crusaders fled on 2 October 1421"]
+      - [Vladař, "three days in November 1421, Hussites broke out"]
     markers:
       - kind: held
         side: hus
@@ -127,10 +356,43 @@ steps:
         text: The crusaders failed to storm the Hussite town and retreated in disorder on hearing that a relief army was coming.
         lonlat: [13.54, 50.33]
       - kind: event
-        name: Rabí
-        date: June 1421
-        text: Žižka was wounded while besieging the castle and lost the sight of his remaining eye.
-        lonlat: [13.62, 49.28]
+        side: hus
+        name: The Adamites’ island
+        date: October 1421
+        text: It lay in the woods along the Nežárka. Some look for it near Stráž, others farther downstream.
+        lonlat: [14.76, 49.16]
+      - kind: battle
+        side: hus
+        name: Vladař
+        date: November 1421
+        text: The hill has ramparts from the Iron Age, which the Hussites used again.
+        lonlat: [13.21, 50.078]
+        lp: l
+    arrows:
+      - side: cru
+        label: Second crusade
+        phase: 1
+        via: [[12.37, 50.08], [13.0, 50.25], [13.5, 50.32]]
+      - side: hus
+        label: Žižka
+        phase: 2
+        via: [[13.3, 49.42], [13.05, 49.75], [13.18, 50.05]]
+      - side: hus
+        phase: 3
+        via: [[13.24, 50.1], [13.4, 50.2], [13.52, 50.31]]
+  - title: Kutná Hora and Německý Brod
+    date: December 1421 – January 1422
+    when: "1421-12-21"
+    borders: "1422-01-10"
+    countries: [cz, de, hu]
+    commanders: [jan-zizka]
+    body:
+      - On 1 December Žižka came to Prague, and the bells rang for him as for a prince. That month Sigismund invaded from Moravia with Hungarians and Germans, who burned villages and killed and raped on their way. Žižka was camped outside Kutná Hora when its mainly German townspeople turned against the Hussites, and the royal army closed in.
+      - On the night of 21–22 December Žižka broke out, his wagons rolling forward with guns firing, and withdrew to Kolín. Sigismund thought the Hussites beaten and sent his troops into winter quarters. Reinforced, Žižka struck back on 6 January 1422, routing the royal army at Nebovidy, and pursued it south. On 10 January he caught it at Německý Brod. Hundreds of fleeing soldiers drowned when the ice of the Sázava broke, and against Žižka’s orders his men stormed the town and killed many of its people.
+    facts:
+      - [Breakout at Kutná Hora, 21–22 December 1421]
+      - [Battle of Německý Brod, "10 January 1422, Hussite victory"]
+    markers:
       - kind: battle
         side: hus
         name: Battle of Kutná Hora
@@ -147,28 +409,25 @@ steps:
     arrows:
       - side: cru
         label: Sigismund
-        phase: 2
+        phase: 1
         via: [[16.61, 49.19], [15.59, 49.4], [15.3, 49.85]]
       - side: hus
         label: Žižka
-        phase: 3
+        phase: 2
         via: [[15.2, 50.03], [15.32, 49.9], [15.48, 49.75], [15.57, 49.63]]
-      - side: cru
-        label: Second crusade
-        phase: 1
-        via: [[12.37, 50.08], [13.0, 50.25], [13.5, 50.32]]
-  - title: Žižka’s last years and Ústí
-    date: 1422–1426
-    when: "1422"
-    borders: "1426-06-16"
-    countries: [cz, de, pl, lt]
+  - title: Hussite against Hussite
+    date: 1422–1423
+    when: "1423-04-20"
+    borders: "1423-08-04"
+    countries: [cz, pl, lt]
+    commanders: [jan-zizka]
     body:
-      - Without a common enemy in the field, the Hussites fell out. In Prague the radical preacher Želivský was arrested and beheaded in March 1422. Seeking a king of their own faith, the Hussites offered the crown to Władysław II Jagiełło of Poland and then to Grand Duke Vytautas of Lithuania, who sent his nephew Sigismund Korybut to govern. Žižka, now leading the radicals of Tábor and the eastern Bohemian brotherhood of Orebites, beat the Prague Utraquists and their noble allies at Hořice in 1423 and at Malešov on 7 June 1424. He died of illness on 11 October 1424 while besieging Přibyslav; his followers called themselves the Orphans.
-      - Prokop the Great, a married priest, became the leading commander of the radicals. In 1426 an army from Saxony and Meissen came to relieve Ústí nad Labem, an Elbe town that Sigismund had pledged to the Margrave of Meissen and which the Hussites were besieging. On 16 June it attacked the Hussite wagon fort on a hill near the town, broke through the chains between the wagons and was surrounded and cut down. The Hussites gave no quarter. The chronicles speak of tens of thousands; modern historians think the armies were much smaller, but the crusaders’ losses were heavy.
+      - Without a common enemy in the field, the Hussites fell out. In Prague the radical preacher Želivský was arrested and beheaded in March 1422. Seeking a king of their own faith, the Hussites offered the crown to Władysław II Jagiełło of Poland and then to Grand Duke Vytautas of Lithuania, who sent his kinsman Sigismund Korybut to govern. Žižka accepted Korybut, wrote to him as his lord, and told the Praguers to do the same.
+      - Early in 1423 Žižka left Tábor, whose priests he thought too radical, and joined the brotherhood of the Orebites in the east. On the hill of St Gotthard at Hořice in April he beat the lords round Čeněk of Vartenberk. The slope was so steep that their horsemen had to climb it on foot.
+      - In summer he took Hradec Králové away from Prague. The army of Prague came to win it back, and on 4 August he beat it at Strauch’s Court outside the town. Both sides carried the sacrament before them, so that, a chronicle says, ark went against ark. That year he gave his army a written order. It set out who marched where and how loot was to be shared, and it threatened anyone who stole, ran away or started a quarrel with death, whether prince or farmer.
     facts:
-      - [Battle of Malešov, "7 June 1424, Žižka defeats the Prague Utraquists"]
-      - [Death of Žižka, "11 October 1424, near Přibyslav"]
-      - [Battle of Ústí nad Labem, "16 June 1426, Hussite victory"]
+      - [Battle of Hořice, "about 20 April 1423, victory for Žižka"]
+      - [Battle of Strauch’s Court, "4 August 1423, victory over Prague"]
     markers:
       - kind: battle
         name: Battle of Hořice
@@ -176,15 +435,90 @@ steps:
         text: In the first battle between Hussite factions, Žižka beat the Utraquist lords under Čeněk of Wartenberg.
         lonlat: [15.63, 50.37]
       - kind: battle
+        name: Strauch’s Court
+        date: 4 August 1423
+        text: Žižka is said to have killed the priest who carried the sacrament for Prague with his own mace.
+        lonlat: [15.81, 50.225]
+        lp: r
+      - kind: event
+        name: Jihlava
+        date: September 1423
+        text: Žižka marched to the border of Moravia. A later chronicle has him go on into Hungary, which most historians no longer believe.
+        lonlat: [15.59, 49.396]
+        lp: l
+    arrows:
+      - side: hus
+        label: Žižka, April
+        phase: 1
+        via: [[15.56, 49.62], [15.6, 49.95], [15.72, 50.2], [15.65, 50.34]]
+      - side: hus
+        label: To Moravia
+        phase: 2
+        via: [[15.8, 50.18], [15.42, 49.93], [15.52, 49.6], [15.58, 49.43]]
+  - title: Malešov, and the death at Přibyslav
+    date: January–October 1424
+    when: "1424-06-07"
+    borders: "1424-10-11"
+    countries: [cz]
+    commanders: [jan-zizka]
+    body:
+      - In the autumn of 1423 moderate Hussites and Catholic lords in Prague had made a league against Žižka. He spent the first half of 1424 on the march, and in early June their army shut him in at Kostelec on the Elbe. He got across the river and drew them after him to Malešov. There he let half of them into a valley, sent wagons filled with stones rolling down on them, by one account, and attacked behind them. A chronicle counts 1,400 dead, one of them his own son-in-law.
+      - The next day he took Kutná Hora and had dozens of its people killed. In September he stood before Prague and meant to destroy it. His own men did not like to besiege the city that led their faith. A young priest, Jan Rokycana, came out to talk to him, and on 14 September at Libeň they made peace and piled up stones as a sign of it.
+      - Then all the Hussites set out together for Moravia. On the way Žižka lay before the castle of Přibyslav, fell ill, and died on 11 October. A chronicle has his last words, a request to those round him to defend God’s truth for the sake of the eternal reward. His men took the castle and burned it. They called themselves the Orphans.
+    facts:
+      - [Battle of Malešov, "7 June 1424, Žižka defeats the Prague Utraquists"]
+      - [Peace of Libeň, 14 September 1424]
+      - [Death of Žižka, "11 October 1424, near Přibyslav"]
+    markers:
+      - kind: battle
+        side: hus
+        name: Skalice
+        date: 6 January 1424
+        text: Žižka beat Catholic lords of the north-east here.
+        lonlat: [16.04, 50.395]
+      - kind: siege
+        name: Kostelec nad Labem
+        date: early June 1424
+        text: The enemy stood on three sides and the Elbe ran on the fourth. Hynek Boček of Poděbrady helped him across.
+        lonlat: [14.585, 50.226]
+        lp: t
+      - kind: battle
         name: Battle of Malešov
         date: 7 June 1424
         text: Žižka let the army of Prague and its noble allies advance up a valley, then attacked downhill and routed it.
         lonlat: [15.22, 49.91]
+      - kind: treaty
+        name: Libeň
+        date: 14 September 1424
+        text: Žižka is said to have remarked that this peace would last as long as the one made at Konopiště the year before.
+        lonlat: [14.475, 50.105]
+        lp: l
       - kind: event
         name: Přibyslav
         date: 11 October 1424
         text: Žižka died in the camp during the siege of the castle. Plague used to be blamed, but historians now think a carbuncle more likely.
         lonlat: [15.74, 49.58]
+    arrows:
+      - side: hus
+        label: Žižka
+        phase: 1
+        via: [[14.62, 50.21], [14.95, 50.15], [15.18, 49.94]]
+      - side: hus
+        phase: 2
+        via: [[15.25, 49.98], [15.1, 50.5], [14.9, 50.35], [14.5, 50.12]]
+      - side: hus
+        phase: 3
+        via: [[14.5, 50.07], [15.25, 49.93], [15.55, 49.65], [15.72, 49.59]]
+  - title: Prokop and the battle of Ústí
+    date: 1425–1426
+    when: "1426-06-16"
+    borders: "1426-06-16"
+    countries: [cz, de, lt]
+    body:
+      - Prokop the Great, a married priest, became the leading commander of the radicals. In 1426 an army from Saxony and Meissen came to relieve Ústí nad Labem, an Elbe town that Sigismund had pledged to the Margrave of Meissen and which the Hussites were besieging. On 16 June it attacked the Hussite wagon fort on a hill near the town, broke through the chains between the wagons and was surrounded and cut down. The Hussites gave no quarter. The chronicles speak of tens of thousands; modern historians think the armies were much smaller, but the crusaders’ losses were heavy.
+    facts:
+      - [Battle of Ústí nad Labem, "16 June 1426, Hussite victory"]
+    markers:
       - kind: battle
         side: hus
         name: Battle of Ústí nad Labem

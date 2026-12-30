@@ -770,6 +770,41 @@ describe('shapes', () => {
     expect(highest({ kind: 'lying', length: 10 })).toBeLessThan(4);
   });
 
+  it('builds the shapes of Amarna: temples without a roof, their tables, and low walls where the city stood', () => {
+    const corners = (shape: Shape) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      return out.count;
+    };
+    const temple: Shape = { kind: 'akhet', form: 'sunlit', width: 32, depth: 205, height: 6.5, courts: 7, porch: true, masts: 5 };
+    // The poles before the first gate stand higher than the gate, and the gate higher than the walls.
+    expect(highest(temple)).toBeGreaterThan(12);
+    expect(highest(temple)).toBeLessThan(6.5 * 2.1);
+    expect(highest(temple, 'ruin')).toBeLessThan(1);
+    // New blocks show the plan today, and columns that were put up again stand over them.
+    expect(highest(temple, 'floor')).toBeLessThan(1);
+    expect(highest({ ...temple, courts: 2, height: 8.5, columns: 2 }, 'floor')).toBeGreaterThan(7);
+    for (const shape of [
+      { kind: 'akhet', form: 'altars', width: 80, depth: 52, height: 1, gap: 5, stair: true }, { kind: 'akhet', form: 'bridge', width: 62, depth: 9, height: 11 },
+      { kind: 'akhet', form: 'estate', width: 58, depth: 52, height: 5.8, house: [19, 18], silos: 4, shrine: true }, { kind: 'akhet', form: 'village', width: 69, depth: 69, height: 4.4, rows: 6 },
+      { kind: 'akhet', form: 'dais', width: 34, depth: 34, height: 1.8, ramps: 2, kiosk: true }, { kind: 'akhet', form: 'stores', width: 74, depth: 62, height: 3.6, rows: 3 },
+      { kind: 'akhet', form: 'offices', width: 62, depth: 148, height: 4, rows: 4 },
+    ] as Extract<Shape, { kind: 'akhet' }>[]) {
+      const whole = highest(shape);
+      expect(whole, shape.form).toBeGreaterThan(shape.height * 0.9);
+      expect(highest(shape, 'ruin'), shape.form).toBeLessThan(whole * 0.75);
+    }
+    // Graves lie on the slope under them.
+    const field: Shape = { kind: 'akhet', form: 'graves', width: 40, depth: 200, height: 0.6, count: 200 };
+    expect(highest({ ...field, relief: [[0, 0], [5, 5], [10, 10]] })).toBeGreaterThan(9);
+    expect(highest(field)).toBeLessThan(2);
+    // Powder took a stela, but not the cliff around it.
+    const stela: Shape = { kind: 'akhet', form: 'stela', width: 3, depth: 6, height: 4.4, statues: 1 };
+    expect(corners({ ...stela, lost: true })).toBeLessThan(corners(stela));
+    expect(highest({ ...stela, lost: true })).toBeGreaterThan(4);
+    expect(corners({ kind: 'akhet', form: 'graves', width: 80, depth: 330, height: 0.6, count: 600 })).toBeGreaterThan(600 * 20);
+  });
+
   it('sets the gifts of Delphi on their shafts, and leaves a stump of them', () => {
     expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3 })).toBeCloseTo(12.45, 0);
     expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3, stump: 1.1 }, 'ruin')).toBeLessThan(2);
@@ -1301,6 +1336,53 @@ describe('shapes', () => {
     ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
   });
 
+  it('builds the towers of Lujiazui and the red crown of the Expo as high as they are, on the ground they take', () => {
+    for (const shape of [
+      { kind: 'pearl', diameter: 50, height: 468 }, { kind: 'jinmao', width: 53, depth: 53, height: 420.5 }, { kind: 'aperture', width: 58, depth: 58, height: 492 },
+      { kind: 'helix', diameter: 90, height: 632 }, { kind: 'dougong', width: 138, depth: 138, height: 63 },
+    ] as const) {
+      expect(Math.abs(highest(shape) - shape.height), shape.kind).toBeLessThan(1);
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const [west, , east] = out.bounds(0);
+      const wide = shape.kind === 'pearl' || shape.kind === 'helix' ? shape.diameter : shape.width;
+      // The square of the World Financial Center stands on its corner, and the legs of the Pearl reach out beyond its ball.
+      expect((east - west) / wide, shape.kind).toBeGreaterThan(0.8);
+      expect((east - west) / wide, shape.kind).toBeLessThan(shape.kind === 'pearl' ? 2.4 : 1.5);
+    }
+  });
+
+  it('builds Seville’s towers, cathedral, half-oval palace and parasols as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'giralda', side: 13.6, height: 82, crown: 'orbs' }, 82], [{ kind: 'giralda', side: 13.6, height: 70, crown: 'cross' }, 70], [{ kind: 'giralda', side: 13.6, height: 98, crown: 'belfry' }, 98],
+      [{ kind: 'torreoro', diameter: 15.2, height: 30 }, 30], [{ kind: 'torreoro', diameter: 15.2, height: 36.8, lantern: true }, 36.8],
+      [{ kind: 'hispalense', width: 82, depth: 118, height: 37 }, 46], [{ kind: 'hispalense', width: 82, depth: 118, height: 37, works: true }, 24],
+      [{ kind: 'hemiciclo', width: 262, reach: 158, depth: 17, height: 16, towers: 72 }, 72], [{ kind: 'setas', width: 72, depth: 150, height: 26 }, 26],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
+  });
+
+  it('builds San Francisco’s ships, houses, towers and cathedral as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'transamerica', side: 53, height: 260 }, 260], [{ kind: 'sutro', side: 45, height: 298 }, 298], [{ kind: 'saddles', side: 60, base: 12, height: 58 }, 62],
+      [{ kind: 'ladies', count: 7, width: 7.6, depth: 18, height: 13 }, 13], [{ kind: 'ladies', count: 7, width: 7.6, depth: 18, height: 13, step: -1 }, 16],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(5);
+    const fleet: Parameters<typeof highest>[0] = { kind: 'fleet', path: [[0, 0], [60, 20], [130, -10]], depth: 36, heading: 40, spread: 20 };
+    expect(highest(fleet)).toBeGreaterThan(20);
+    expect(highest(fleet)).toBeLessThan(45);
+  });
+
+  it('builds Barcelona’s churches, Gaudí’s houses, the towers of 1992 and the hotel as high as their recipes say', () => {
+    const church = { kind: 'catalana', width: 40, depth: 93, height: 28, aisles: 0.84, bays: 8 } as const;
+    for (const [shape, top] of [
+      [church, 28], [{ ...church, bells: [{ x: 24, y: -14, side: 8, height: 53 }] }, 53], [{ ...church, front: 'gothic', spire: 80 }, 80],
+      [{ kind: 'sagrada', width: 76, depth: 96, height: 5, built: 'crypt' }, 5], [{ kind: 'sagrada', width: 76, depth: 96, height: 107, built: 'nativity' }, 107],
+      [{ kind: 'sagrada', width: 76, depth: 96, height: 172.5, built: 'whole' }, 172.5],
+      [{ kind: 'gaudi', form: 'batllo', width: 14.5, depth: 30, height: 32 }, 32], [{ kind: 'gaudi', form: 'mila', width: 35, depth: 58, height: 26 }, 31],
+      [{ kind: 'gaudi', form: 'hall', width: 44, depth: 42, height: 8 }, 8], [{ kind: 'gaudi', form: 'lodge', width: 12, depth: 16, height: 29 }, 29],
+      [{ kind: 'calatrava', width: 33, depth: 33, height: 136 }, 136], [{ kind: 'collserola', width: 150, depth: 150, height: 288 }, 288], [{ kind: 'vela', width: 110, depth: 62, height: 99 }, 99],
+    ] as const) expect([shape.kind, Math.abs(highest(shape as Parameters<typeof highest>[0]) - top) < 3.5 || highest(shape as Parameters<typeof highest>[0])]).toEqual([shape.kind, true]);
+  });
+
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
@@ -1475,6 +1557,21 @@ describe('shapes', () => {
     expect(top({ kind: 'hyperboloid', diameter: 40, height: 160, sections: 6 })).toBeCloseTo(160, 0);
     expect(top({ kind: 'stepped', width: 24, depth: 24, height: 12, steps: 5 })).toBeCloseTo(12, 0);
     expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
+  });
+
+  it('draws the Canton Tower in to a waist two thirds up, and the memorial hall of Guangzhou to its point', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape']) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const tower = corners({ kind: 'canton', width: 80, depth: 60, height: 454, top: 604 });
+    const reach = (low: number, high: number) => Math.max(...tower.filter(([, , z]) => z! >= low && z! <= high).map(([x, y]) => Math.hypot(x!, y!)));
+    expect(Math.max(...tower.map(([, , z]) => z!))).toBeCloseTo(604, 0);
+    expect(reach(270, 305)).toBeLessThan(reach(0, 10) * 0.6);
+    expect(reach(270, 305)).toBeLessThan(reach(440, 454) * 0.85);
+    expect(Math.max(...corners({ kind: 'zhongshan', width: 71, height: 52 }).map(([, , z]) => z!))).toBeCloseTo(52, 0);
   });
 
   it('builds the lighthouse of Alexandria, whole and in ruins, and the tilted roof of its library, as high as their recipes say', () => {

@@ -251,6 +251,12 @@ const STYLES: Style[] = [
     { tiled: 90, roofs: SLATES, flats: some('#b9aa98', '#a89c8e', '#c2b4a2', '#ad8f7c') }),
   style(MATERIAL.windows, 3.3, 3.4, some('#a39c8e', '#b0a693', '#968f82', '#b89a7c', '#a88468', '#bdb29c', '#9c8a76'),
     { tiled: 94, roofs: SLATES, flats: some('#a79d8f', '#9a9186') }),
+  // shikumen (the terraces of Shanghai's lanes: grey and red brick with rows of windows, a narrow house every four metres, under dark tiles)
+  style(MATERIAL.windows, 2.1, 3.2, some('#948f88', '#8a857f', '#9f9a91', '#a5735c', '#99634e', '#ae7f66', '#b5a48c', '#837e79', '#a88a74'),
+    { gable: true, tiled: 92, roofs: some('#55565a', '#5f5f61', '#4c4e52', '#68676a', '#7c5a4c', '#5a5755'), flats: some('#8c8a86', '#9a9791', '#7f7d7a') }),
+  // redwood (the wooden houses of San Francisco, painted in soft colours, under shingles, tar and gravel)
+  style(MATERIAL.windows, 2.7, 3.4, some('#e6dfcf', '#d8cdb5', '#c6cecc', '#b9c3b4', '#dbc6a6', '#cdb09a', '#b8b3a9', '#ebe7dd', '#a9b6be', '#c7a681', '#d9d2c4'),
+    { tiled: 90, roofs: some('#77716a', '#6d6964', '#857c72', '#7f756a', '#8c8479'), flats: some('#8d8983', '#9b968e', '#7f7b75', '#a8a298') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
