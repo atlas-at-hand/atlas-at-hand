@@ -262,7 +262,9 @@ export class ActorLayer {
   private steps(spotOf: (at: readonly [number, number]) => Spot | null): void {
     for (const { person, ink, dead } of this.people) {
       if (dead || !person.track.some(({ way }) => way)) continue;
-      const since = Math.max(this.since, this.player.minute - STEPS, person.track[0]!.m);
+      let since = Math.max(this.since, this.player.minute - STEPS, person.track[0]!.m);
+      // While somebody goes with a unit, the unit's trail shows the way. Their own begins where they leave it.
+      for (let m = this.player.minute; m > since; m--) if (personAt(person, m, this.units)?.with) since = m;
       this.fading(person.track, since, (minute) => personAt(person, minute, this.units)?.at, ink, 3, this.dark ? '#0f151c' : '#fdfdfb', spotOf);
     }
   }
