@@ -108,6 +108,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Moscow in 1812:** the 3D city shows the Kremlin already blown up in September, lacks the bridges at Dorogomilovo and over the Yauza, and labels the trading rows of 1825 "GUM". Then read Tolycheva, Caulaincourt and Stendhal's letters. *Suggested place.*
 - [ ] **Baghdad in 1258:** its gates are drawn closed, and the rampart that the Mongols dug around it is missing. *Suggested place.*
 - [ ] **Calakmul:** its causeways 1, 2, 7 and 8, Structures X, XVI and XVIII and eight reservoirs, once an open source gives their places. World at War has it as the Kaanul capital at all dates, but before about 635 that was Dzibanche. *Suggested place.*
+- [ ] **Red Cloud and Cortés against books.** Red Cloud's autobiography (R. Eli Paul, 1997) in full, a source for Red Cloud at Platte Bridge in 1865, and a monograph on Cortés's estates for the counts of enslaved people in 1549. *Suggested place.*
 
 ## Priority 3: open to everyone
 
