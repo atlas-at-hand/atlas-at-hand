@@ -187,7 +187,11 @@ and stay under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Th
 burned ground, the shore and some rivers of Hiroshima in 1945 were traced by a
 script from a map in "The Effects of Atomic Bombs on Hiroshima and Nagasaki" of
 the United States Strategic Bombing Survey (1946), in the public domain, and
-changed: set on today's ground and simplified.
+changed: set on today's ground and simplified. The town, quays, trams, railway and
+burned ground of Nagasaki in 1945 were traced and changed in the same way from two
+maps of the United States government in the public domain: "Nagasaki Area (Urban)"
+of XX Bomber Command (1945) and the map of damage in "The Atomic Bombings of
+Hiroshima and Nagasaki" of the Manhattan Engineer District (1946).
 
 The ground of 15 battles (`battlefields/`) is adapted from the battle sites of
 World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, CC
