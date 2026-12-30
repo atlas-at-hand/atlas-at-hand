@@ -30,7 +30,7 @@ sources: [{title: ..., url: ...}]
 - **`basis` says how each thing is known,** and `estimate: true` marks what is a guess. The panel lists the estimates, and what is drawn as it lies today.
 - **One way of saying where:** `at` for a point, `at` with `across_m` for a rough area (`turn` in degrees clockwise), `line`, `polygon`, `osm` for OpenStreetMap's features by name or number, or `sea: true` for the sea beside today's coastline.
 - **Old shores:** `plus` adds areas to a water or a wood, as sea that is land today, and `minus` takes some off, as a harbour that was land. Contours and shading stop at the water.
-- **`from` and `until`** let a thing come or go during the battle, with times as in the happening.
+- **`from` and `until`** let a thing or a cover come or go during the battle, with times as in the happening.
 - **Kinds** are in `AREAS`, `LINES` and `POINTS` of `battlegrounds.py`. `hill`, `cape`, `sector` and `island` are names alone.
 - **Order counts.** `areas` lie below `features`.
 

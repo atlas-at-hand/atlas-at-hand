@@ -16,11 +16,12 @@ const ITALIC = new Set(['hill', 'stream', 'river', 'depth', 'shoal', 'cape', 'wo
 const NAMELESS = new Set(['block', 'street', 'square', 'gate', 'church', 'castle', 'moat', 'wall', 'building', 'fence']);
 const LARGE = new Set(['town', 'hill', 'river', 'beach', 'depth', 'shoal', 'cape', 'island']);
 
-export const isThere = ({ from, until }: Feature, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
+export const isThere = ({ from, until }: Pick<Feature, 'from' | 'until'>, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
 
 export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, minute: number, quick = false): void {
   const { context, scale } = pen;
   const features = field.features.filter((feature) => isThere(feature, minute));
+  const grounds = field.areas.filter((area) => isThere(area, minute));
   // On a map of many kilometres roads are thin.
   const far = scale < 0.03;
   const [low, high] = field.box;
@@ -38,7 +39,7 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
 
   pen.fill([whole], field.ground ? cover(pen, field.ground) : C.land);
   const kinds = new Map<GroundKind, CanvasPattern>();
-  for (const { kind, rings } of field.areas) {
+  for (const { kind, rings } of grounds) {
     if (!pen.sees(rings, 0.8)) continue;
     if (!kinds.has(kind)) kinds.set(kind, cover(pen, kind));
     pen.fill(rings, kinds.get(kind)!);
@@ -61,7 +62,7 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     if (!main && scale < 0.06) continue;
     pen.stroke(rings.filter((ring) => pen.sees([ring], 1)), C.contour, main ? 1.1 : 0.6);
   }
-  for (const { kind, rings } of field.areas) if (kind === 'woods' && pen.sees(rings, 4)) trees(pen, rings, quick);
+  for (const { kind, rings } of grounds) if (kind === 'woods' && pen.sees(rings, 4)) trees(pen, rings, quick);
   for (const one of features) if (one.kind === 'woods' && one.rings && pen.sees(one.rings, 4)) trees(pen, one.rings, quick);
 
   areas('town', C.village, C.roofEdge, 1.2);
@@ -202,7 +203,7 @@ export function labelsOf({ areas, features }: Field, minute: number): Label[] {
       return { kind: rings.length > 12 ? 'town' : 'village', name, at: [spots.reduce((sum, [x]) => sum + x, 0) / spots.length, spots.reduce((sum, [, y]) => sum + y, 0) / spots.length] };
     }),
     ...named.map(({ kind, name, at, rings, lines }): Label => ({ kind, name: name!, at: at ?? (rings ? middle(rings[0]!) : point(lines![0]!, kind === 'road' ? 0.3 : 0.5)) })),
-    ...areas.filter(({ label }) => label).map(({ kind, label, rings }): Label => ({ kind: kind === 'meadow' ? 'stream' : kind, name: label!, at: middle(rings[0]!) })),
+    ...areas.filter((area) => area.label && isThere(area, minute)).map(({ kind, label, rings }): Label => ({ kind: kind === 'meadow' ? 'stream' : kind, name: label!, at: middle(rings[0]!) })),
   ].sort((a, b) => rank(a) - rank(b));
 }
 

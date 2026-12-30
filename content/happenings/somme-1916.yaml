@@ -1,0 +1,727 @@
+id: somme-1916
+name: Battle of the Somme
+kind: battle
+summary: >-
+  On a summer morning more than 57,000 British soldiers are killed or wounded, and the attack goes on for four and a half months. British, French, German and many other men fight for villages and woods on low chalk hills. The front moves some ten kilometres, and more than a million men are dead, wounded or missing.
+checked: true
+war: first-world-war
+step: 17
+start: 1916-06-30T18:00
+end: 1916-11-18T18:00
+view:
+  center: [2.7500, 50.0100]
+  size_km: [28, 32]
+sides:
+  - { id: german, name: German army, ink: gold, polities: [germany] }
+  - { id: british, name: British Empire, ink: red, polities: [united-kingdom] }
+  - { id: french, name: French army, ink: blue, polities: [france] }
+
+units:
+  # The British, 1 July, from north to south
+  - id: gb-vii
+    side: british
+    name: "VII Corps at Gommecourt"
+    short: "VII Corps"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6330, 50.1400], facing: 90, state: formed, frontage_m: 2600, depth_m: 500, note: "A feint, to draw the Germans' eyes and guns" }
+      - { t: 1916-07-01T07:30, at: [2.6390, 50.1395], facing: 90, state: engaged, frontage_m: 2600, depth_m: 400 }
+      - { t: 1916-07-01T21:00, at: [2.6330, 50.1400], facing: 90, state: formed, frontage_m: 2600, depth_m: 500, note: "Back where it started, with 6,758 men lost" }
+      - { t: 1916-07-12T12:00, at: [2.6330, 50.1400], facing: 90, state: gone, frontage_m: 2600, depth_m: 500 }
+  - id: gb-31
+    side: british
+    name: "31st Division, the Pals"
+    short: "31st, Pals"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6430, 50.1060], facing: 90, state: formed, frontage_m: 1400, depth_m: 500, note: "Battalions of friends, neighbours and workmates from northern towns who joined up together" }
+      - { t: 1916-07-01T07:20, at: [2.6480, 50.1060], facing: 90, state: moving, frontage_m: 1300, depth_m: 300 }
+      - { t: 1916-07-01T07:30, at: [2.6520, 50.1060], facing: 90, state: engaged, frontage_m: 1300, depth_m: 300 }
+      - { t: 1916-07-01T10:00, at: [2.6500, 50.1060], facing: 90, state: engaged, frontage_m: 1100, depth_m: 300, note: "A few men reach the village of Serre. None come back" }
+      - { t: 1916-07-01T21:00, at: [2.6430, 50.1060], facing: 90, state: formed, frontage_m: 1200, depth_m: 500, note: "3,600 men lost" }
+      - { t: 1916-07-04T12:00, at: [2.6430, 50.1060], facing: 90, state: gone, frontage_m: 1200, depth_m: 500 }
+  - id: gb-4
+    side: british
+    name: "4th Division"
+    short: "4th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6430, 50.0940], facing: 90, state: formed, frontage_m: 1300, depth_m: 500 }
+      - { t: 1916-07-01T07:30, at: [2.6500, 50.0940], facing: 90, state: engaged, frontage_m: 1300, depth_m: 400 }
+      - { t: 1916-07-01T21:00, at: [2.6430, 50.0940], facing: 90, state: formed, frontage_m: 1300, depth_m: 500 }
+      - { t: 1916-07-12T12:00, at: [2.6430, 50.0940], facing: 90, state: gone, frontage_m: 1300, depth_m: 500 }
+  - id: gb-29
+    side: british
+    name: "29th Division"
+    short: "29th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6430, 50.0815], facing: 90, state: formed, frontage_m: 1500, depth_m: 450, note: "Here since the spring, from Gallipoli" }
+      - { t: 1916-07-01T07:30, at: [2.6475, 50.0810], facing: 90, state: engaged, frontage_m: 1500, depth_m: 300 }
+      - { t: 1916-07-01T10:05, at: [2.6440, 50.0815], facing: 90, state: engaged, frontage_m: 1400, depth_m: 400, note: "Its general stops the attack" }
+      - { t: 1916-07-01T21:00, at: [2.6430, 50.0815], facing: 90, state: formed, frontage_m: 1400, depth_m: 450 }
+      - { t: 1916-07-12T12:00, at: [2.6430, 50.0815], facing: 90, state: gone, frontage_m: 1400, depth_m: 450 }
+  - id: gb-newfoundland
+    side: british
+    name: "Newfoundland Regiment"
+    short: "Newfoundlanders"
+    type: infantry
+    echelon: battalion
+    strength: 780
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6420, 50.0722], facing: 60, state: formed, frontage_m: 500, depth_m: 120, note: "In a trench named after their capital, St John's" }
+      - { t: 1916-07-01T09:05, at: [2.6420, 50.0722], facing: 60, state: moving, frontage_m: 500, depth_m: 120 }
+      - { t: 1916-07-01T09:15, at: [2.6470, 50.0738], facing: 60, state: engaged, frontage_m: 450, depth_m: 120, note: "The only men who move on the whole slope" }
+      - { t: 1916-07-01T09:35, at: [2.6500, 50.0752], facing: 60, state: engaged, frontage_m: 350, depth_m: 150, strength: 110, note: "Most have fallen by a dead tree halfway to the German wire" }
+      - { t: 1916-07-01T21:00, at: [2.6420, 50.0722], facing: 60, state: formed, frontage_m: 150, depth_m: 80, strength: 68 }
+      - { t: 1916-07-14T12:00, at: [2.6420, 50.0722], facing: 60, state: formed, frontage_m: 150, depth_m: 80 }
+      - { t: 1916-07-17T12:00, at: [2.6150, 50.0700], facing: 250, state: gone, frontage_m: 150, depth_m: 80 }
+      - { t: 1916-10-10T12:00, at: [2.8420, 50.0580], facing: 40, state: formed, frontage_m: 400, depth_m: 120 }
+      - { t: 1916-10-12T14:05, at: [2.8530, 50.0640], facing: 40, state: engaged, frontage_m: 400, depth_m: 120, note: "Filled up with new men, the regiment takes and holds a trench by Gueudecourt" }
+      - { t: 1916-10-20T12:00, at: [2.8530, 50.0640], facing: 40, state: formed, frontage_m: 400, depth_m: 120 }
+      - { t: 1916-10-22T12:00, at: [2.8000, 50.0100], facing: 200, state: gone, frontage_m: 400, depth_m: 120 }
+  - id: gb-36
+    side: british
+    name: "36th (Ulster) Division"
+    short: "Ulster"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6750, 50.0600], facing: 110, state: formed, frontage_m: 1500, depth_m: 450, note: "Protestants from the north of Ireland. Many had joined a militia against Home Rule before the war" }
+      - { t: 1916-07-01T07:15, at: [2.6780, 50.0605], facing: 110, state: moving, frontage_m: 1500, depth_m: 350, note: "Creep out of the wood and lie down close to the German wire" }
+      - { t: 1916-07-01T07:30, at: [2.6810, 50.0610], facing: 110, state: engaged, frontage_m: 1500, depth_m: 350 }
+      - { t: 1916-07-01T10:00, at: [2.6870, 50.0630], facing: 110, state: engaged, frontage_m: 1200, depth_m: 400, note: "In the Schwaben Redoubt, alone, with Germans on both sides" }
+      - { t: 1916-07-01T22:00, at: [2.6800, 50.0600], facing: 110, state: routed, frontage_m: 1200, depth_m: 500, note: "Driven out after fourteen hours. 5,104 men lost" }
+      - { t: 1916-07-02T21:00, at: [2.6700, 50.0560], facing: 110, state: gone, frontage_m: 1200, depth_m: 500 }
+  - id: gb-32
+    side: british
+    name: "32nd Division"
+    short: "32nd"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6740, 50.0480], facing: 90, state: formed, frontage_m: 1500, depth_m: 450 }
+      - { t: 1916-07-01T07:30, at: [2.6790, 50.0470], facing: 90, state: engaged, frontage_m: 1500, depth_m: 300, note: "Takes the tip of the Leipzig salient, but not Thiepval" }
+      - { t: 1916-07-04T12:00, at: [2.6790, 50.0470], facing: 90, state: gone, frontage_m: 1500, depth_m: 300 }
+  - id: gb-8
+    side: british
+    name: "8th Division"
+    short: "8th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6790, 50.0290], facing: 80, state: formed, frontage_m: 1500, depth_m: 450 }
+      - { t: 1916-07-01T07:30, at: [2.6880, 50.0285], facing: 80, state: engaged, frontage_m: 1500, depth_m: 300, note: "Over 700 metres of open valley" }
+      - { t: 1916-07-01T21:00, at: [2.6790, 50.0290], facing: 80, state: formed, frontage_m: 1400, depth_m: 450 }
+      - { t: 1916-07-03T12:00, at: [2.6790, 50.0290], facing: 80, state: gone, frontage_m: 1400, depth_m: 450 }
+  - id: gb-34
+    side: british
+    name: "34th Division"
+    short: "34th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6770, 50.0140], facing: 60, state: formed, frontage_m: 1700, depth_m: 600 }
+      - { t: 1916-07-01T07:30, at: [2.6850, 50.0170], facing: 60, state: engaged, frontage_m: 1700, depth_m: 500, note: "Has to walk 1.5 km downhill before it reaches its own front trench" }
+      - { t: 1916-07-01T21:00, at: [2.6880, 50.0170], facing: 60, state: engaged, frontage_m: 1500, depth_m: 500, note: "6,380 men lost, more than in any other division" }
+      - { t: 1916-07-05T12:00, at: [2.6880, 50.0170], facing: 60, state: gone, frontage_m: 1500, depth_m: 500 }
+  - id: gb-21
+    side: british
+    name: "21st Division"
+    short: "21st"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7000, 50.0010], facing: 80, state: formed, frontage_m: 1700, depth_m: 450 }
+      - { t: 1916-07-01T07:30, at: [2.7050, 50.0020], facing: 80, state: engaged, frontage_m: 1700, depth_m: 350, note: "One battalion beside it, the 10th West Yorkshires, loses 733 men" }
+      - { t: 1916-07-02T12:00, at: [2.7150, 50.0040], facing: 60, state: engaged, frontage_m: 1700, depth_m: 400 }
+      - { t: 1916-07-04T12:00, at: [2.7150, 50.0040], facing: 60, state: gone, frontage_m: 1700, depth_m: 400 }
+  - id: gb-7
+    side: british
+    name: "7th Division"
+    short: "7th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7280, 49.9850], facing: 10, state: formed, frontage_m: 1700, depth_m: 450 }
+      - { t: 1916-07-01T07:30, at: [2.7300, 49.9890], facing: 10, state: engaged, frontage_m: 1700, depth_m: 350 }
+      - { t: 1916-07-01T16:05, at: [2.7340, 49.9990], facing: 10, state: engaged, frontage_m: 1700, depth_m: 350, note: "In Mametz" }
+      - { t: 1916-07-05T12:00, at: [2.7340, 49.9990], facing: 10, state: gone, frontage_m: 1700, depth_m: 350 }
+  - id: gb-18
+    side: british
+    name: "18th Division"
+    short: "18th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7560, 49.9880], facing: 10, state: formed, frontage_m: 1500, depth_m: 450 }
+      - { t: 1916-07-01T07:30, at: [2.7560, 49.9930], facing: 10, state: engaged, frontage_m: 1500, depth_m: 350 }
+      - { t: 1916-07-01T15:00, at: [2.7580, 50.0070], facing: 10, state: engaged, frontage_m: 1500, depth_m: 350 }
+      - { t: 1916-07-08T12:00, at: [2.7580, 50.0070], facing: 10, state: gone, frontage_m: 1500, depth_m: 350 }
+  - id: gb-30
+    side: british
+    name: "30th Division"
+    short: "30th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7780, 49.9880], facing: 10, state: formed, frontage_m: 1500, depth_m: 450, note: "With battalions of Pals from Liverpool and Manchester" }
+      - { t: 1916-07-01T07:30, at: [2.7780, 49.9930], facing: 10, state: engaged, frontage_m: 1500, depth_m: 350 }
+      - { t: 1916-07-01T13:00, at: [2.7800, 50.0095], facing: 10, state: engaged, frontage_m: 1500, depth_m: 350, note: "In Montauban. Everything it was told to take is taken" }
+      - { t: 1916-07-08T12:00, at: [2.7800, 50.0095], facing: 10, state: gone, frontage_m: 1500, depth_m: 350 }
+  - id: gb-guns
+    side: british
+    name: "British guns"
+    short: "Guns"
+    type: artillery
+    echelon: corps
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6600, 50.0350], facing: 80, state: engaged, frontage_m: 2500, depth_m: 400, note: "More than 1.5 million shells in a week" }
+      - { t: 1916-07-13T12:00, at: [2.6600, 50.0350], facing: 80, state: engaged, frontage_m: 2500, depth_m: 400 }
+      - { t: 1916-07-20T12:00, at: [2.7500, 50.0100], facing: 20, state: engaged, frontage_m: 2500, depth_m: 400 }
+      - { t: 1916-11-18T18:00, at: [2.7500, 50.0100], facing: 20, state: engaged, frontage_m: 2500, depth_m: 400 }
+  # Later
+  - id: gb-dawn
+    side: british
+    name: "Four divisions of the dawn attack"
+    short: "Dawn attack"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-07-13T20:00, at: [2.7750, 50.0140], facing: 15, state: formed, frontage_m: 5000, depth_m: 500 }
+      - { t: 1916-07-14T03:25, at: [2.7780, 50.0210], facing: 15, state: engaged, frontage_m: 5000, depth_m: 400, note: "They crept up in the dark, close to the German wire" }
+      - { t: 1916-07-14T10:00, at: [2.7800, 50.0290], facing: 15, state: engaged, frontage_m: 5000, depth_m: 400 }
+      - { t: 1916-07-30T12:00, at: [2.7800, 50.0320], facing: 15, state: formed, frontage_m: 4500, depth_m: 400 }
+      - { t: 1916-08-15T12:00, at: [2.7800, 50.0320], facing: 15, state: gone, frontage_m: 4500, depth_m: 400 }
+  - id: gb-cavalry
+    side: british
+    name: "Indian and British cavalry"
+    short: "Deccan Horse"
+    type: cavalry
+    echelon: regiment
+    track:
+      - { t: 1916-07-14T07:40, at: [2.7200, 49.9700], facing: 40, state: moving, frontage_m: 200, depth_m: 700, note: "Ordered up in the morning. Trenches and craters hold them up all day" }
+      - { t: 1916-07-14T18:00, at: [2.7850, 50.0160], facing: 20, state: moving, frontage_m: 200, depth_m: 500 }
+      - { t: 1916-07-14T19:30, at: [2.7930, 50.0350], facing: 20, state: engaged, frontage_m: 500, depth_m: 150, note: "They ride with lances through standing corn" }
+      - { t: 1916-07-14T21:30, at: [2.7920, 50.0335], facing: 20, state: formed, frontage_m: 500, depth_m: 100 }
+      - { t: 1916-07-15T04:00, at: [2.7920, 50.0335], facing: 20, state: moving, frontage_m: 500, depth_m: 100 }
+      - { t: 1916-07-15T08:00, at: [2.7600, 49.9900], facing: 220, state: gone, frontage_m: 200, depth_m: 500 }
+  - id: gb-sa
+    side: british
+    name: "South African Brigade"
+    short: "South Africans"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1916-07-14T18:00, at: [2.8000, 50.0190], facing: 40, state: formed, frontage_m: 700, depth_m: 300 }
+      - { t: 1916-07-15T05:00, at: [2.8080, 50.0255], facing: 40, state: engaged, frontage_m: 700, depth_m: 300 }
+      - { t: 1916-07-15T14:00, at: [2.8130, 50.0285], facing: 40, state: engaged, frontage_m: 900, depth_m: 500, note: "Holds the wood, except for one corner" }
+      - { t: 1916-07-18T09:00, at: [2.8130, 50.0285], facing: 40, state: engaged, frontage_m: 900, depth_m: 500, note: "The Germans put down up to 400 shells a minute on village and wood" }
+      - { t: 1916-07-19T12:00, at: [2.8090, 50.0250], facing: 40, state: engaged, frontage_m: 400, depth_m: 250, note: "A few hold one corner for two more days" }
+      - { t: 1916-07-20T18:00, at: [2.8090, 50.0250], facing: 40, state: formed, frontage_m: 400, depth_m: 250, note: "2,536 lost" }
+      - { t: 1916-07-21T08:00, at: [2.7900, 50.0080], facing: 220, state: gone, frontage_m: 200, depth_m: 250 }
+  - id: gb-anzac
+    side: british
+    name: "Australian divisions"
+    short: "Australians"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-07-22T21:00, at: [2.7170, 50.0360], facing: 40, state: formed, frontage_m: 1400, depth_m: 500 }
+      - { t: 1916-07-23T00:30, at: [2.7220, 50.0385], facing: 40, state: engaged, frontage_m: 1400, depth_m: 500 }
+      - { t: 1916-07-26T17:00, at: [2.7270, 50.0410], facing: 40, state: engaged, frontage_m: 1400, depth_m: 500, note: "In Pozières, under the heaviest shelling that any of them has known" }
+      - { t: 1916-08-05T12:00, at: [2.7320, 50.0445], facing: 40, state: engaged, frontage_m: 1400, depth_m: 500, note: "At the windmill, the highest point of the battlefield" }
+      - { t: 1916-08-20T12:00, at: [2.7200, 50.0480], facing: 330, state: engaged, frontage_m: 1400, depth_m: 500, note: "Before Mouquet Farm" }
+      - { t: 1916-09-03T12:00, at: [2.7200, 50.0480], facing: 330, state: engaged, frontage_m: 1400, depth_m: 500 }
+      - { t: 1916-09-05T18:00, at: [2.6900, 50.0200], facing: 220, state: gone, frontage_m: 1400, depth_m: 500, note: "About 23,000 lost in six weeks" }
+  - id: gb-canada
+    side: british
+    name: "Canadian Corps"
+    short: "Canadians"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-09-05T18:00, at: [2.7340, 50.0460], facing: 20, state: formed, frontage_m: 2300, depth_m: 500 }
+      - { t: 1916-09-15T06:20, at: [2.7340, 50.0460], facing: 20, state: engaged, frontage_m: 2300, depth_m: 500 }
+      - { t: 1916-09-15T19:00, at: [2.7450, 50.0600], facing: 20, state: engaged, frontage_m: 2300, depth_m: 500, note: "Takes Courcelette" }
+      - { t: 1916-10-10T12:00, at: [2.7420, 50.0660], facing: 0, state: engaged, frontage_m: 2300, depth_m: 500 }
+      - { t: 1916-11-18T18:00, at: [2.7400, 50.0690], facing: 0, state: formed, frontage_m: 2300, depth_m: 500 }
+  - id: gb-nz
+    side: british
+    name: "New Zealand Division"
+    short: "New Zealanders"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-09-11T12:00, at: [2.7970, 50.0350], facing: 20, state: formed, frontage_m: 1100, depth_m: 450 }
+      - { t: 1916-09-15T06:20, at: [2.7970, 50.0350], facing: 20, state: engaged, frontage_m: 1100, depth_m: 450 }
+      - { t: 1916-09-15T11:00, at: [2.8090, 50.0500], facing: 20, state: engaged, frontage_m: 1100, depth_m: 450 }
+      - { t: 1916-09-27T12:00, at: [2.8130, 50.0600], facing: 20, state: engaged, frontage_m: 1100, depth_m: 450 }
+      - { t: 1916-10-03T12:00, at: [2.8130, 50.0600], facing: 20, state: formed, frontage_m: 1100, depth_m: 450 }
+      - { t: 1916-10-04T18:00, at: [2.8000, 50.0200], facing: 200, state: gone, frontage_m: 1100, depth_m: 450 }
+  - id: gb-tanks
+    side: british
+    name: "Tanks"
+    short: "Tanks"
+    type: armour
+    echelon: company
+    strength: 49
+    track:
+      - { t: 1916-09-14T20:00, at: [2.8110, 50.0310], facing: 20, state: formed, frontage_m: 500, depth_m: 200, note: "49 were sent. Many break down or stick before the start" }
+      - { t: 1916-09-15T06:20, at: [2.8130, 50.0350], facing: 20, state: moving, frontage_m: 400, depth_m: 300 }
+      - { t: 1916-09-15T08:20, at: [2.8200, 50.0460], facing: 10, state: engaged, frontage_m: 300, depth_m: 300, strength: 18, note: "One drives up the street of Flers with soldiers walking behind it" }
+      - { t: 1916-09-15T19:00, at: [2.8190, 50.0440], facing: 10, state: formed, frontage_m: 300, depth_m: 300, strength: 18 }
+      - { t: 1916-09-17T12:00, at: [2.8190, 50.0440], facing: 10, state: gone, frontage_m: 300, depth_m: 300 }
+  - id: gb-41
+    side: british
+    name: "41st Division"
+    short: "41st"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-09-12T12:00, at: [2.8130, 50.0320], facing: 15, state: formed, frontage_m: 1100, depth_m: 450 }
+      - { t: 1916-09-15T06:20, at: [2.8130, 50.0320], facing: 15, state: engaged, frontage_m: 1100, depth_m: 450 }
+      - { t: 1916-09-15T10:00, at: [2.8210, 50.0480], facing: 15, state: engaged, frontage_m: 1100, depth_m: 450, note: "In Flers" }
+      - { t: 1916-09-18T12:00, at: [2.8210, 50.0480], facing: 15, state: gone, frontage_m: 1100, depth_m: 450 }
+  - id: gb-guards
+    side: british
+    name: "Guards Division and 6th Division"
+    short: "Guards"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-09-12T12:00, at: [2.8370, 50.0250], facing: 50, state: formed, frontage_m: 1900, depth_m: 500 }
+      - { t: 1916-09-15T06:20, at: [2.8370, 50.0250], facing: 50, state: engaged, frontage_m: 1900, depth_m: 500 }
+      - { t: 1916-09-15T18:00, at: [2.8450, 50.0320], facing: 50, state: engaged, frontage_m: 1900, depth_m: 500, note: "Short of what they were told to reach. Morval and Lesbœufs fall ten days later" }
+      - { t: 1916-09-26T12:00, at: [2.8650, 50.0380], facing: 60, state: engaged, frontage_m: 1900, depth_m: 500 }
+      - { t: 1916-10-20T12:00, at: [2.8650, 50.0380], facing: 60, state: formed, frontage_m: 1900, depth_m: 500 }
+      - { t: 1916-11-18T18:00, at: [2.8700, 50.0420], facing: 60, state: formed, frontage_m: 1900, depth_m: 500 }
+  - id: gb-farr
+    side: british
+    name: "1st West Yorkshires"
+    short: "West Yorkshires"
+    type: infantry
+    echelon: battalion
+    track:
+      - { t: 1916-09-16T12:00, at: [2.8000, 50.0050], facing: 40, state: formed, frontage_m: 400, depth_m: 150 }
+      - { t: 1916-09-17T18:00, at: [2.8380, 50.0190], facing: 60, state: engaged, frontage_m: 400, depth_m: 150 }
+      - { t: 1916-09-20T12:00, at: [2.8380, 50.0190], facing: 60, state: formed, frontage_m: 400, depth_m: 150 }
+      - { t: 1916-10-10T12:00, at: [2.7800, 50.0000], facing: 220, state: formed, frontage_m: 400, depth_m: 150 }
+      - { t: 1916-10-20T12:00, at: [2.7800, 50.0000], facing: 220, state: gone, frontage_m: 400, depth_m: 150 }
+  - id: gb-highland
+    side: british
+    name: "51st (Highland) Division"
+    short: "Highlanders"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-11-11T12:00, at: [2.6440, 50.0815], facing: 90, state: formed, frontage_m: 1500, depth_m: 450 }
+      - { t: 1916-11-13T05:45, at: [2.6480, 50.0820], facing: 90, state: engaged, frontage_m: 1500, depth_m: 400, note: "Thick fog, deep mud" }
+      - { t: 1916-11-13T16:00, at: [2.6620, 50.0850], facing: 90, state: engaged, frontage_m: 1500, depth_m: 400, note: "Beaumont-Hamel is taken" }
+      - { t: 1916-11-18T18:00, at: [2.6640, 50.0850], facing: 90, state: formed, frontage_m: 1500, depth_m: 400 }
+  - id: gb-naval
+    side: british
+    name: "63rd (Royal Naval) Division"
+    short: "Naval Division"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-11-11T12:00, at: [2.6620, 50.0690], facing: 50, state: formed, frontage_m: 1200, depth_m: 450 }
+      - { t: 1916-11-13T05:45, at: [2.6680, 50.0705], facing: 50, state: engaged, frontage_m: 1200, depth_m: 400 }
+      - { t: 1916-11-14T10:00, at: [2.6860, 50.0800], facing: 50, state: engaged, frontage_m: 1200, depth_m: 400, note: "In Beaucourt" }
+      - { t: 1916-11-16T12:00, at: [2.6860, 50.0800], facing: 50, state: gone, frontage_m: 1200, depth_m: 400 }
+  - id: gb-thiepval
+    side: british
+    name: "18th Division"
+    short: "18th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-09-24T12:00, at: [2.6880, 50.0480], facing: 0, state: formed, frontage_m: 1300, depth_m: 400 }
+      - { t: 1916-09-26T12:35, at: [2.6880, 50.0480], facing: 0, state: engaged, frontage_m: 1300, depth_m: 400 }
+      - { t: 1916-09-27T10:00, at: [2.6890, 50.0560], facing: 0, state: engaged, frontage_m: 1300, depth_m: 400, note: "Takes Thiepval, a goal of the first morning" }
+      - { t: 1916-10-05T12:00, at: [2.6890, 50.0560], facing: 0, state: formed, frontage_m: 1300, depth_m: 400 }
+      - { t: 1916-11-18T18:00, at: [2.7000, 50.0700], facing: 0, state: formed, frontage_m: 1300, depth_m: 400 }
+  # The French
+  - id: fr-xx
+    side: french
+    name: "French XX Corps"
+    short: "XX Corps"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7960, 49.9760], facing: 70, state: formed, frontage_m: 3300, depth_m: 600 }
+      - { t: 1916-07-01T07:30, at: [2.8010, 49.9770], facing: 70, state: engaged, frontage_m: 3300, depth_m: 500 }
+      - { t: 1916-07-01T18:00, at: [2.8170, 49.9760], facing: 70, state: engaged, frontage_m: 3300, depth_m: 500, note: "In Curlu and everything else it was told to take" }
+      - { t: 1916-07-20T12:00, at: [2.8240, 49.9820], facing: 70, state: engaged, frontage_m: 3300, depth_m: 500 }
+      - { t: 1916-08-24T12:00, at: [2.8480, 49.9860], facing: 70, state: engaged, frontage_m: 3300, depth_m: 500 }
+      - { t: 1916-09-12T16:00, at: [2.9120, 49.9870], facing: 70, state: engaged, frontage_m: 3600, depth_m: 500, note: "The French Sixth Army takes Bouchavesnes and cuts the road from Péronne to Bapaume" }
+      - { t: 1916-11-18T18:00, at: [2.9200, 49.9950], facing: 70, state: formed, frontage_m: 3600, depth_m: 500 }
+  - id: fr-colonial
+    side: french
+    name: "French Colonial Corps"
+    short: "Colonial Corps"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7850, 49.9230], facing: 80, state: formed, frontage_m: 3300, depth_m: 600 }
+      - { t: 1916-07-01T09:30, at: [2.7930, 49.9230], facing: 80, state: engaged, frontage_m: 3300, depth_m: 500 }
+      - { t: 1916-07-01T12:00, at: [2.8130, 49.9200], facing: 80, state: engaged, frontage_m: 3300, depth_m: 500 }
+      - { t: 1916-07-01T18:00, at: [2.8290, 49.9120], facing: 80, state: engaged, frontage_m: 3300, depth_m: 500 }
+      - { t: 1916-07-09T12:00, at: [2.8780, 49.9130], facing: 80, state: engaged, frontage_m: 3600, depth_m: 500, note: "Before Péronne. Farther than anyone else will get in the first two weeks" }
+      - { t: 1916-07-20T12:00, at: [2.8780, 49.9130], facing: 80, state: engaged, frontage_m: 3600, depth_m: 500, note: "An attack at Barleux fails with 2,000 lost. Some colonial soldiers refuse to go on" }
+      - { t: 1916-08-20T12:00, at: [2.8780, 49.9130], facing: 80, state: formed, frontage_m: 3600, depth_m: 500 }
+      - { t: 1916-08-22T12:00, at: [2.7600, 49.9100], facing: 260, state: gone, frontage_m: 3600, depth_m: 500 }
+  - id: fr-african
+    side: french
+    name: "Battalions from French West Africa"
+    short: "West Africans"
+    type: infantry
+    echelon: battalion
+    track:
+      - { t: 1916-07-02T12:00, at: [2.8000, 49.9130], facing: 80, state: formed, frontage_m: 900, depth_m: 250 }
+      - { t: 1916-07-05T12:00, at: [2.8560, 49.9120], facing: 80, state: engaged, frontage_m: 900, depth_m: 250 }
+      - { t: 1916-08-20T12:00, at: [2.8600, 49.9120], facing: 80, state: formed, frontage_m: 900, depth_m: 250 }
+      - { t: 1916-08-22T12:00, at: [2.7600, 49.9050], facing: 260, state: gone, frontage_m: 900, depth_m: 250 }
+  - id: fr-xxxv
+    side: french
+    name: "French XXXV Corps"
+    short: "XXXV Corps"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7880, 49.8850], facing: 80, state: formed, frontage_m: 2200, depth_m: 600 }
+      - { t: 1916-07-01T09:30, at: [2.7970, 49.8850], facing: 80, state: engaged, frontage_m: 2200, depth_m: 500 }
+      - { t: 1916-07-01T18:00, at: [2.8160, 49.8840], facing: 80, state: engaged, frontage_m: 2200, depth_m: 500 }
+      - { t: 1916-07-05T12:00, at: [2.8450, 49.8820], facing: 80, state: engaged, frontage_m: 2600, depth_m: 500 }
+      - { t: 1916-11-18T18:00, at: [2.8480, 49.8800], facing: 80, state: formed, frontage_m: 2600, depth_m: 500 }
+  # The Germans
+  - id: de-52
+    side: german
+    name: "German troops at Gommecourt and Serre"
+    short: "Gommecourt, Serre"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6640, 50.1230], facing: 270, state: formed, frontage_m: 3700, depth_m: 450 }
+      - { t: 1916-07-01T07:30, at: [2.6640, 50.1230], facing: 270, state: engaged, frontage_m: 3700, depth_m: 450, note: "They come up from dugouts six metres and more under the ground" }
+      - { t: 1916-07-01T21:00, at: [2.6640, 50.1230], facing: 270, state: formed, frontage_m: 3700, depth_m: 450 }
+      - { t: 1916-11-18T18:00, at: [2.6640, 50.1230], facing: 270, state: formed, frontage_m: 3700, depth_m: 450 }
+  - id: de-119
+    side: german
+    name: "Reserve Regiment 119"
+    short: "119th"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6560, 50.0800], facing: 270, state: formed, frontage_m: 1500, depth_m: 300 }
+      - { t: 1916-07-01T07:20, at: [2.6560, 50.0800], facing: 270, state: engaged, frontage_m: 1500, depth_m: 300, note: "A mine goes up under Hawthorn Ridge ten minutes before the attack and warns everyone else" }
+      - { t: 1916-07-01T21:00, at: [2.6560, 50.0800], facing: 270, state: formed, frontage_m: 1500, depth_m: 300, note: "292 men lost" }
+      - { t: 1916-09-20T12:00, at: [2.6560, 50.0800], facing: 270, state: formed, frontage_m: 1500, depth_m: 300 }
+      - { t: 1916-09-22T12:00, at: [2.6900, 50.0950], facing: 45, state: gone, frontage_m: 1500, depth_m: 300 }
+  - id: de-november
+    side: german
+    name: "German garrison"
+    short: "Beaumont-Hamel"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-09-22T12:00, at: [2.6560, 50.0820], facing: 270, state: formed, frontage_m: 1700, depth_m: 300 }
+      - { t: 1916-11-13T05:45, at: [2.6560, 50.0820], facing: 270, state: engaged, frontage_m: 1700, depth_m: 300 }
+      - { t: 1916-11-13T14:00, at: [2.6600, 50.0840], facing: 270, state: captured, frontage_m: 1200, depth_m: 300, note: "Surrounded in the fog, they give up" }
+      - { t: 1916-11-14T12:00, at: [2.6600, 50.0840], facing: 270, state: gone, frontage_m: 1200, depth_m: 300 }
+  - id: de-99
+    side: german
+    name: "Reserve Regiment 99"
+    short: "99th"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6885, 50.0550], facing: 270, state: formed, frontage_m: 1700, depth_m: 350 }
+      - { t: 1916-07-01T07:30, at: [2.6885, 50.0550], facing: 270, state: engaged, frontage_m: 1700, depth_m: 350 }
+      - { t: 1916-07-01T22:00, at: [2.6885, 50.0550], facing: 270, state: engaged, frontage_m: 1700, depth_m: 350, note: "With Bavarian battalions it takes the redoubt back" }
+      - { t: 1916-07-20T12:00, at: [2.6885, 50.0550], facing: 270, state: formed, frontage_m: 1700, depth_m: 350 }
+      - { t: 1916-07-22T12:00, at: [2.6950, 50.0650], facing: 45, state: gone, frontage_m: 1500, depth_m: 350 }
+  - id: de-thiepval
+    side: german
+    name: "Infantry Regiment 180, in Thiepval"
+    short: "Thiepval"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-07-20T12:00, at: [2.6885, 50.0550], facing: 270, state: formed, frontage_m: 1700, depth_m: 350 }
+      - { t: 1916-09-26T12:35, at: [2.6885, 50.0550], facing: 180, state: engaged, frontage_m: 1700, depth_m: 350 }
+      - { t: 1916-09-27T10:00, at: [2.6950, 50.0650], facing: 180, state: routed, frontage_m: 1500, depth_m: 350 }
+      - { t: 1916-10-10T12:00, at: [2.7000, 50.0790], facing: 180, state: gone, frontage_m: 1500, depth_m: 350 }
+  - id: de-180
+    side: german
+    name: "German garrison of Ovillers"
+    short: "Ovillers"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6985, 50.0320], facing: 260, state: formed, frontage_m: 1500, depth_m: 300, note: "Infantry Regiment 180 on the first day, other troops later" }
+      - { t: 1916-07-01T07:30, at: [2.6985, 50.0320], facing: 260, state: engaged, frontage_m: 1500, depth_m: 300 }
+      - { t: 1916-07-16T18:00, at: [2.6985, 50.0320], facing: 260, state: captured, frontage_m: 1500, depth_m: 300, note: "The last of them give up after two weeks in the cellars" }
+      - { t: 1916-07-17T12:00, at: [2.6985, 50.0320], facing: 260, state: gone, frontage_m: 1500, depth_m: 300 }
+  - id: de-110
+    side: german
+    name: "Reserve Regiment 110"
+    short: "110th"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6970, 50.0190], facing: 240, state: formed, frontage_m: 1700, depth_m: 300, note: "A listening post has picked up a British telephone message. They know what is coming" }
+      - { t: 1916-07-01T07:28, at: [2.6970, 50.0190], facing: 240, state: engaged, frontage_m: 1700, depth_m: 300 }
+      - { t: 1916-07-04T12:00, at: [2.7180, 50.0270], facing: 240, state: routed, frontage_m: 1200, depth_m: 400 }
+      - { t: 1916-07-06T12:00, at: [2.7600, 50.0600], facing: 60, state: gone, frontage_m: 1200, depth_m: 400 }
+  - id: de-109
+    side: german
+    name: "Reserve Regiment 109"
+    short: "109th"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-06-30T18:00, at: [2.7350, 49.9950], facing: 190, state: formed, frontage_m: 2600, depth_m: 350 }
+      - { t: 1916-07-01T07:30, at: [2.7350, 49.9950], facing: 190, state: engaged, frontage_m: 2600, depth_m: 350 }
+      - { t: 1916-07-01T16:00, at: [2.7400, 50.0060], facing: 190, state: routed, frontage_m: 1500, depth_m: 400, note: "2,147 men lost" }
+      - { t: 1916-07-02T12:00, at: [2.7600, 50.0330], facing: 10, state: gone, frontage_m: 1500, depth_m: 400 }
+  - id: de-bavarian
+    side: german
+    name: "Bavarian Reserve Regiment 6"
+    short: "Bavarian 6th"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-06-30T18:00, at: [2.8000, 50.0030], facing: 200, state: formed, frontage_m: 3300, depth_m: 350 }
+      - { t: 1916-07-01T07:30, at: [2.8000, 50.0030], facing: 200, state: engaged, frontage_m: 3300, depth_m: 350 }
+      - { t: 1916-07-01T17:00, at: [2.8050, 50.0070], facing: 200, state: routed, frontage_m: 2000, depth_m: 500, note: "1,809 men lost" }
+      - { t: 1916-07-02T12:00, at: [2.8300, 50.0200], facing: 60, state: gone, frontage_m: 1500, depth_m: 500 }
+  - id: de-121
+    side: german
+    name: "German 121st Division and others"
+    short: "South of the river"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-06-30T18:00, at: [2.8010, 49.9080], facing: 260, state: formed, frontage_m: 5500, depth_m: 400 }
+      - { t: 1916-07-01T09:30, at: [2.8010, 49.9080], facing: 260, state: engaged, frontage_m: 5500, depth_m: 400, note: "The generals here thought that the French, busy at Verdun, could not attack" }
+      - { t: 1916-07-01T14:00, at: [2.8330, 49.9080], facing: 260, state: routed, frontage_m: 5500, depth_m: 700 }
+      - { t: 1916-07-05T12:00, at: [2.8850, 49.9070], facing: 260, state: engaged, frontage_m: 6000, depth_m: 500 }
+      - { t: 1916-11-18T18:00, at: [2.8980, 49.9000], facing: 260, state: formed, frontage_m: 6000, depth_m: 500 }
+  - id: de-reserves
+    side: german
+    name: "German second line"
+    short: "Second line"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-07-03T12:00, at: [2.7750, 50.0310], facing: 200, state: formed, frontage_m: 6500, depth_m: 400 }
+      - { t: 1916-07-14T03:25, at: [2.7750, 50.0310], facing: 200, state: engaged, frontage_m: 6500, depth_m: 400 }
+      - { t: 1916-07-14T10:00, at: [2.7850, 50.0440], facing: 200, state: engaged, frontage_m: 6500, depth_m: 400 }
+      - { t: 1916-07-18T09:00, at: [2.8100, 50.0410], facing: 200, state: engaged, frontage_m: 6000, depth_m: 500, note: "They go back into Delville Wood again and again" }
+      - { t: 1916-09-15T06:20, at: [2.8050, 50.0470], facing: 200, state: engaged, frontage_m: 6500, depth_m: 500 }
+      - { t: 1916-09-15T14:00, at: [2.8150, 50.0620], facing: 200, state: routed, frontage_m: 6500, depth_m: 500 }
+      - { t: 1916-10-01T12:00, at: [2.8200, 50.0720], facing: 200, state: engaged, frontage_m: 6500, depth_m: 500, note: "New trenches stand behind each one that is lost" }
+      - { t: 1916-11-18T18:00, at: [2.8250, 50.0780], facing: 200, state: formed, frontage_m: 6500, depth_m: 500 }
+  - id: de-pozieres
+    side: german
+    name: "German troops at Pozières"
+    short: "Pozières"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-07-04T12:00, at: [2.7300, 50.0360], facing: 220, state: formed, frontage_m: 2300, depth_m: 400 }
+      - { t: 1916-07-23T00:30, at: [2.7300, 50.0360], facing: 220, state: engaged, frontage_m: 2300, depth_m: 400 }
+      - { t: 1916-07-26T12:00, at: [2.7380, 50.0520], facing: 220, state: engaged, frontage_m: 2300, depth_m: 400 }
+      - { t: 1916-09-15T06:20, at: [2.7380, 50.0520], facing: 220, state: engaged, frontage_m: 2300, depth_m: 400 }
+      - { t: 1916-09-15T19:00, at: [2.7490, 50.0720], facing: 200, state: engaged, frontage_m: 2300, depth_m: 400 }
+      - { t: 1916-11-18T18:00, at: [2.7430, 50.0790], facing: 190, state: formed, frontage_m: 2300, depth_m: 400 }
+  - id: de-combles
+    side: german
+    name: "German troops between Combles and the river"
+    short: "Combles"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-07-05T12:00, at: [2.8430, 49.9930], facing: 250, state: formed, frontage_m: 3600, depth_m: 400 }
+      - { t: 1916-09-03T12:00, at: [2.8600, 49.9880], facing: 250, state: engaged, frontage_m: 3600, depth_m: 400 }
+      - { t: 1916-09-12T16:00, at: [2.9280, 49.9930], facing: 250, state: engaged, frontage_m: 3600, depth_m: 400 }
+      - { t: 1916-11-18T18:00, at: [2.9360, 50.0000], facing: 250, state: formed, frontage_m: 3600, depth_m: 400 }
+
+people:
+  - id: malins
+    name: "Geoffrey Malins"
+    role: "Cameraman for the army"
+    side: british
+    later: "His film, The Battle of the Somme, ran in British cinemas while the battle still went on. Some of its scenes were acted behind the lines."
+    track:
+      - { t: 1916-07-01T06:30, at: [2.6410, 50.0860] }
+      - { t: 1916-07-01T12:00, at: [2.6410, 50.0860] }
+    events:
+      - { t: 1916-07-01T07:19, kind: action, text: "Starts to turn the handle of his camera, and films the mine under Hawthorn Ridge" }
+      - { t: 1916-07-01T12:00, kind: leaves }
+  - id: hadow
+    name: "Arthur Hadow"
+    role: "Lieutenant colonel. He commands the Newfoundland Regiment"
+    side: british
+    track:
+      - { t: 1916-06-30T18:00, at: [2.6415, 50.0722] }
+      - { t: 1916-07-04T12:00, at: [2.6415, 50.0722] }
+    events:
+      - { t: 1916-07-01T08:45, kind: command, text: "The trenches ahead are blocked with dead and wounded. He sends his men over the open ground" }
+      - { t: 1916-07-04T12:00, kind: leaves }
+  - id: thackeray
+    name: "Edward Thackeray"
+    role: "Lieutenant colonel. He commands the last South Africans in Delville Wood"
+    side: british
+    track:
+      - { t: 1916-07-17T20:00, at: [2.8085, 50.0247] }
+      - { t: 1916-07-20T18:00, at: [2.8085, 50.0247] }
+    events:
+      - { t: 1916-07-17T20:00, kind: command, text: "Takes over from Colonel Tanner, who is wounded" }
+      - { t: 1916-07-20T18:00, kind: leaves, text: "Comes out of the wood with the men who are left" }
+  - id: farr
+    name: "Harry Farr"
+    role: "Private in the 1st West Yorkshires, a scaffolder from London, 25 years old"
+    side: british
+    later: "His widow lost her pension and her home, and kept the reason to herself for decades. In 2006 he was pardoned, with 305 others. Nobody knows where his grave is."
+    track:
+      - { t: 1916-09-17T09:00, at: [2.7900, 49.9950] }
+      - { t: 1916-09-17T23:00, at: [2.7900, 49.9930] }
+      - { t: 1916-09-18T09:00, at: [2.7900, 49.9930] }
+      - { t: 1916-09-25T12:00, at: [2.6120, 49.9620], note: "Under arrest at Ville-sur-Ancre" }
+      - { t: 1916-10-02T12:00, at: [2.6120, 49.9620] }
+      - { t: 1916-10-17T12:00, at: [2.7560, 49.9830] }
+      - { t: 1916-10-18T06:00, at: [2.7560, 49.9830] }
+    events:
+      - { t: 1916-09-17T09:00, kind: action, text: "Says that he is ill and cannot fight. He has been in hospital with shell shock for five months, and treated twice more since" }
+      - { t: 1916-09-17T23:00, kind: action, text: "Says that he cannot stand it, and will not go forward" }
+      - { t: 1916-10-02T12:00, kind: action, text: "Tried for cowardice, with nobody to defend him. The doctor who treated him has been wounded" }
+      - { t: 1916-10-18T06:00, kind: killed, text: "Shot by twelve men of his own regiment. He does not want the blindfold" }
+
+places:
+  - { name: The danger tree, at: [2.6500, 50.0750], text: "A dead tree halfway to the German wire, where the Newfoundlanders were to gather. A model of it stands there today." }
+
+moments:
+  # English Wikipedia (First day on the Somme), Edmonds, Hawthorn Ridge Redoubt
+  - t: 1916-07-01T07:20
+    title: Ten minutes too early
+    view: { center: [2.6620, 50.0790], size_km: [9, 7.2] }
+    body:
+      - "British and French generals planned this attack together in December. Since then the battle at Verdun has eaten up most of the French share. So the British lead it, and most of their men are volunteers who have never fought. Many joined up with friends from the same street or mill, in battalions called Pals."
+      - "For a week British guns have fired 1.5 million shells at the German trenches. The Germans have sat through it in dugouts six metres and more deep. In many places the barbed wire in front of them is still whole."
+      - "At twenty past seven a mine blows the top off Hawthorn Ridge, in front of a film camera. The others follow at 7:28. The attack begins at half past. Now every German here knows."
+    facts: [["Mine under Hawthorn Ridge", "18 tonnes of explosives"], ["Guns heard", "in London"]]
+  # English Wikipedia (First day on the Somme), Edmonds
+  - t: 1916-07-01T07:45
+    title: Over the top
+    view: { center: [2.7100, 50.0480], size_km: [17, 14] }
+    body:
+      - "Along 25 km the infantry climbs out of the trenches. By the old story they walk in straight lines into machine guns. Some do. Most battalions have crept out before the time, or rush. It helps little where the German guns and machine guns are still firing, as from Serre to La Boisselle."
+      - "The 34th Division has to come 1.5 km down an open hillside before it even reaches its own front trench. It loses 6,380 men, the most of all. Pals from Accrington and Sheffield fall in front of Serre."
+      - "The Ulster Division has lain down close to the German wire. It runs when the shelling lifts, and takes the Schwaben Redoubt. By ten at night it has been driven out, because nobody came up on either side."
+    facts: [["Lost by the 31st Division at Serre", "3,600"], ["Lost by the German regiments facing it and its neighbours", "292, 560 and 362"]]
+  # Edmonds 435-436, Wikipedia (Royal Newfoundland Regiment, Beaumont-Hamel Newfoundland Memorial)
+  - t: 1916-07-01T09:20
+    title: The Newfoundlanders
+    view: { center: [2.6480, 50.0755], size_km: [3, 2.4] }
+    body:
+      - "Newfoundland is an island of fishing villages with 240,000 people, and not yet part of Canada. It has sent one regiment. The first wave here has failed, but the general thinks that it got through. He orders the Newfoundlanders to follow."
+      - "The trenches in front are blocked with dead and wounded. So they climb out and walk over the open hill, alone. An officer who watches sees men drop at every yard. Most get no farther than a dead tree halfway. It takes about a quarter of an hour."
+      - "Next morning 68 men answer the roll call. In Newfoundland 1 July is a day of mourning to this day."
+    facts: [["Went forward", "about 780"], ["Killed, wounded or missing", "710, every officer among them"]]
+    doubt: "Edmonds has them set out at 9:05 and most of them hit soon after the British wire. Others say 9:15."
+  # English Wikipedia (First day on the Somme), Edmonds 342-343
+  - t: 1916-07-01T13:00
+    title: Where it worked
+    view: { center: [2.7950, 49.9700], size_km: [15, 14] }
+    body:
+      - "In the south it goes otherwise. French heavy guns have broken the German batteries here. The British take Montauban by one o'clock and Mametz in the afternoon. On both sides of the river the French take all they were told to, and more. The Germans had not believed that they could attack at all."
+      - "French colonial divisions go in south of the river. This summer battalions from West Africa come to this front too. For the French the day costs 1,590 men."
+      - "By early afternoon a wide gap is open here. It is not where the generals had looked for it, and they let the chance go by."
+    facts: [["British losses on 1 July", "57,470"], ["Of these killed", "19,240"], ["German losses that day", "10,000 to 12,000, an estimate"]]
+    doubt: "It took days to count. On the evening of 1 July the British headquarters thought that 16,000 men were lost. How many of the West Africans fell here we have not found."
+  # English Wikipedia (Attacks on High Wood, Bazentin Ridge)
+  - t: 1916-07-14T19:30
+    title: Lances in the corn
+    view: { center: [2.7850, 50.0310], size_km: [7, 5.6] }
+    body:
+      - "Before dawn four divisions crept up close to the German second line. After five minutes of shelling they rushed it, and it fell. A wood on the next hill, High Wood, stood empty, and for most of the day nobody was sent there."
+      - "In the evening Indian and British cavalry at last arrives. Riders of the 20th Deccan Horse, a regiment first raised in Hyderabad in the south of India, go through standing corn with lances. They are hard to hit. But by night the Germans are back in the wood. It takes two more months to get them out."
+    facts: [["Cavalry killed", "8"], ["Wounded", "about 100"], ["Horses lost", "130"]]
+  # English Wikipedia (Battle of Delville Wood)
+  - t: 1916-07-18T09:00
+    title: Delville Wood
+    view: { center: [2.8120, 50.0290], size_km: [4.5, 3.6] }
+    body:
+      - "Three days ago the South African Brigade was told to take this wood at all costs. It did, and has had to hold it since, with Germans on three sides. The men cannot dig proper trenches among the roots. This morning shells fall on wood and village at up to 400 a minute."
+      - "A few under Colonel Thackeray hold on in one corner until the evening of the 20th. The brigade has lost 2,536 men. All of them were white. South Africa's government did not want black men to fight beside white men. From the autumn it sends them to France as labourers."
+    facts: [["Fighting in the wood", "seven weeks"]]
+  # English Wikipedia (Battle of Pozières), Bean
+  - t: 1916-07-26T17:00
+    title: Pozières
+    view: { center: [2.7260, 50.0430], size_km: [6, 4.8] }
+    body:
+      - "Pozières lies on the ridge that the whole battlefield looks up to. The Australians took it on the 23rd. It was the only success of that day, and now all the German guns in reach are turned on it. Nothing of the village is left above the ground."
+      - "Many of these men were on Gallipoli. In six weeks here three Australian divisions lose as many as all did there in eight months. Soon after, Australia votes on whether to force men to serve, and says no."
+    facts: [["1st Division", "7,700 lost"], ["2nd Division", "8,100"], ["4th Division", "7,100"]]
+  # English Wikipedia (Battle of Flers-Courcelette)
+  - t: 1916-09-15T08:20
+    title: The first tanks
+    view: { center: [2.8020, 50.0480], size_km: [13, 10.4] }
+    body:
+      - "A new machine crawls out of the mist at walking pace. The British have built it in secret and call it a tank. Of 49 only 18 get into the fight. The others break down, get lost or stick in the mud. One drives into Flers, and soldiers follow it."
+      - "Canadians take Courcelette, and New Zealanders and Londoners cross the hill beyond High Wood. It is twice as much ground as on 1 July for about half the losses. It is still no breakthrough, and behind it the Germans dig the next line."
+      - "Three days ago the French took Bouchavesnes, farther south."
+    doubt: "Some say that Haig gave the secret away for too little. Others say that a new machine has to be tried somewhere."
+  # English Wikipedia (Harry Farr)
+  - t: 1916-10-18T05:55
+    title: Harry Farr
+    view: { center: [2.7620, 49.9870], size_km: [6, 4.8] }
+    body:
+      - "At six in the morning twelve men of the West Yorkshire Regiment shoot a man of their own. Harry Farr has fought for nearly two years. Last year he shook so much that others had to write his letters. Five months in hospital, and then he was sent back."
+      - "In September he said that he could not stand it any more. The court took this for cowardice. The trial took twenty minutes. He had to defend himself, and the doctor who knew him was away wounded. The chaplain writes to his widow that a finer soldier never lived."
+      - "British courts pass many such sentences in this war, and about one in nine is carried out."
+    facts: [["Pardoned in 2006", "306 British soldiers"]]
+  # English Wikipedia (Battle of the Ancre)
+  - t: 1916-11-13T08:00
+    title: Fog and mud
+    view: { center: [2.6700, 50.0790], size_km: [7, 5.6] }
+    body:
+      - "It has rained for weeks. In a fog so thick that men lose each other, the Highland Division goes at Beaumont-Hamel, over the slope where the Newfoundlanders fell. This time the guns have fired twice as heavily. By evening the garrison is surrounded and the village is taken."
+      - "Along the river goes the Naval Division, sailors for whom there were no ships. Next day it takes Beaucourt. Serre, a goal of the first morning, is still German."
+    facts: [["Prisoners in this last attack", "about 7,000"], ["Lost by the Highland Division", "about 2,200"], ["Lost by the Naval Division", "about 3,500"]]
+  # English Wikipedia (Battle of the Somme)
+  - t: 1916-11-18T12:00
+    title: What it cost
+    view: { center: [2.7700, 50.0100], size_km: [28, 24] }
+    body:
+      - "The last attack stops in freezing rain, snow and mud. The front has moved some 10 km at most. Bapaume, a goal of the first days, is still 5 km off. In the villages between, hardly a wall stands."
+      - "The Germans had to stop attacking at Verdun. In February they will go back of their own will to a new line farther east, and will wreck the land they leave. Some historians call the Somme a victory, because it wore the German army out. Others see a waste of men that nothing can excuse."
+      - "On the arch at Thiepval stand the names of more than 72,000 British and South African men whose bodies were never found or never known. Harry Farr's is one of them."
+    facts: [["British losses", "419,654 (Edmonds, 1932)"], ["French losses", "202,567 (French official history)"], ["German losses, by the German archive", "237,159"], ["German losses, by British official historians", "445,000 to 680,000"], ["German losses, by many historians today", "about 500,000"]]
+    doubt: "Edmonds added 27 per cent to the German figures for lightly wounded men whom the Germans had not counted. Later historians think that he had no right to. Losses are the dead, the wounded, the missing and prisoners."
+
+notes:
+  - "Only the units that the story tells of are drawn, and from July on one block often stands for many divisions that came and went. Their places are drawn by eye from the villages and woods that the sources name."
+  - "Where the battalions from West Africa stood on this front is a guess. The sources that were read say only that they came."
+  - "Times are those that the English-language books give."
+  - "For the German side only what English-language books say of it was read."
+sources:
+  - { title: "J. E. Edmonds, Military Operations France and Belgium 1916, volume 1 (London 1932), on 1 July", url: "https://en.wikipedia.org/wiki/History_of_the_Great_War" }
+  - { title: "Wikipedia, First day on the Somme", url: "https://en.wikipedia.org/wiki/First_day_on_the_Somme" }
+  - { title: "Wikipedia, Battle of the Somme, with the debate on the losses", url: "https://en.wikipedia.org/wiki/Battle_of_the_Somme" }
+  - { title: "Wikipedia, Royal Newfoundland Regiment", url: "https://en.wikipedia.org/wiki/Royal_Newfoundland_Regiment" }
+  - { title: "Wikipedia, Attacks on High Wood", url: "https://en.wikipedia.org/wiki/Attacks_on_High_Wood" }
+  - { title: "Wikipedia, Battle of Delville Wood", url: "https://en.wikipedia.org/wiki/Battle_of_Delville_Wood" }
+  - { title: "Wikipedia, Battle of Pozières", url: "https://en.wikipedia.org/wiki/Battle_of_Pozi%C3%A8res" }
+  - { title: "Wikipedia, Battle of Flers–Courcelette", url: "https://en.wikipedia.org/wiki/Battle_of_Flers%E2%80%93Courcelette" }
+  - { title: "Wikipedia, Harry Farr", url: "https://en.wikipedia.org/wiki/Harry_Farr" }
+  - { title: "Wikipedia, Battle of the Ancre", url: "https://en.wikipedia.org/wiki/Battle_of_the_Ancre" }
+  - { title: "Wikipédia, Tirailleurs sénégalais, with a picture of West African troops arriving on the Somme in 1916", url: "https://fr.wikipedia.org/wiki/Tirailleurs_s%C3%A9n%C3%A9galais" }
+  - { title: "John Masefield, The Old Front Line (London 1917)", url: "https://www.gutenberg.org/ebooks/20616" }
