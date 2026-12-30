@@ -1,0 +1,473 @@
+# The landmarks of Ravenna and Classe, with the recipe each one is drawn from (web/src/city/landmarks.ts and ravenna.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. New here, in ravenna.ts: ravennate is a basilica of bare
+# brick with its high nave, apse, front hall, yard and bell tower, vitale is San Vitale, teodorico the mausoleum of Theoderic,
+# sacello a small church in the shape of a cross under a square tower, and cilindro a round bell tower. Places and sizes of
+# what stands were read from OpenStreetMap, and a size that no source gives is an estimate from its outline.
+
+# Rome and the fleet
+- {id: porta-aurea, name: "Porta Aurea", at: [44.41382, 12.19227], turn: 220, rank: 1, evidence: excavated,
+   shape: {kind: gate, width: 22, depth: 8, height: 13, tower: 16},
+   phases: [[43, 1240, whole], [1240, 1582, ruin]], built: "43",
+   text: "The emperor Claudius gives the town a marble gate with two arches between round towers. It becomes part of the later wall. In 1582 it is pulled down for its stone, or in 1545 as others have it. Carved pieces of it are in the National Museum. Its towers are drawn by estimate.", wiki: "https://www.turismo.ra.it/en/myravenna/city-of-art/the-gates-of-ravenna/"}
+- {id: capitol, name: "Temple on the forum", at: [44.41835, 12.19835], turn: 190, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 15, depth: 26, podium: 2.5, column: 8, front: 6},
+   phases: [[80 BCE, 430, whole], [430, 600, ruin]], built: "about the 1st century BCE",
+   text: "Tradition puts a temple of the Capitol where San Domenico stands now. Nothing of it has been found, and its place and look are an estimate.", wiki: "https://www.edificistoriciravenna.it/san-domenico/"}
+- {id: lighthouse, name: "Lighthouse of the port", at: [44.39811, 12.22529], turn: 110, rank: 1, evidence: inferred,
+   shape: {kind: pharos, width: 14, depth: 14, height: 34},
+   phases: [[20 BCE, 540, whole]], built: "about the time of Augustus",
+   text: "Pliny the Elder names Ravenna's lighthouse beside that of Alexandria and that of Ostia. Its remains have never been found. Its place at the mouth of the harbour and its look are an estimate.", wiki: "Classe,_ancient_port_of_Ravenna"}
+- {id: warship-1, name: "Warships of the fleet", at: [44.40203, 12.21073], turn: 67, rank: 2, evidence: inferred,
+   shape: {kind: liburna, length: 30, count: 16, spacing: 13},
+   phases: [[20 BCE, 380, whole]], built: "from about 20 BCE",
+   text: "Augustus bases one of Rome's two great fleets here. Jordanes, who quotes Cassius Dio, writes that the harbour could hold 250 ships. Where in the lagoon they lay is debated, and those drawn stand for the rest.", wiki: "it:Classis_Ravennatis"}
+- {id: warship-2, name: "Warships of the fleet", at: [44.40391, 12.20995], turn: 67, rank: 3, evidence: inferred,
+   shape: {kind: liburna, length: 30, count: 14, spacing: 13},
+   phases: [[20 BCE, 380, whole]], built: "from about 20 BCE",
+   text: "Augustus bases one of Rome's two great fleets here. Jordanes, who quotes Cassius Dio, writes that the harbour could hold 250 ships. Where in the lagoon they lay is debated, and those drawn stand for the rest.", wiki: "it:Classis_Ravennatis"}
+- {id: warship-3, name: "Warships of the fleet", at: [44.40005, 12.21186], turn: 67, rank: 3, evidence: inferred,
+   shape: {kind: liburna, length: 30, count: 14, spacing: 13},
+   phases: [[20 BCE, 380, whole]], built: "from about 20 BCE",
+   text: "Augustus bases one of Rome's two great fleets here. Jordanes, who quotes Cassius Dio, writes that the harbour could hold 250 ships. Where in the lagoon they lay is debated, and those drawn stand for the rest.", wiki: "it:Classis_Ravennatis"}
+- {id: warship-4, name: "Galley of the fleet", at: [44.40351, 12.20761], turn: 350, rank: 3, evidence: inferred,
+   shape: {kind: liburna, length: 30, count: 1, spacing: 13},
+   phases: [[20 BCE, 380, whole]], built: "from about 20 BCE",
+   text: "A light galley of the fleet that guarded the Adriatic and the East. Its place is an estimate.", wiki: "it:Classis_Ravennatis"}
+- {id: warship-5, name: "Galley of the fleet", at: [44.39883, 12.20811], turn: 160, rank: 3, evidence: inferred,
+   shape: {kind: liburna, length: 30, count: 1, spacing: 13},
+   phases: [[20 BCE, 380, whole]], built: "from about 20 BCE",
+   text: "A light galley of the fleet that guarded the Adriatic and the East. Its place is an estimate.", wiki: "it:Classis_Ravennatis"}
+- {id: warship-6, name: "Galley of the fleet", at: [44.39631, 12.18860], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: liburna, length: 30, count: 1, spacing: 13},
+   phases: [[20 BCE, 380, whole]], built: "from about 20 BCE",
+   text: "A light galley of the fleet that guarded the Adriatic and the East. Its place is an estimate.", wiki: "it:Classis_Ravennatis"}
+- {id: fleet-camp, name: "Camp of the fleet", at: [44.40171, 12.21415], turn: 70, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 120, depth: 90, height: 7, courts: 2, wing: 10, colour: brick, roof: tiles},
+   phases: [[10, 330, whole], [330, 480, ruin]], built: "about the 1st century",
+   text: "Tombstones name the crews: men from Dalmatia, Egypt, Greece and Pannonia, who served 26 years. Their camp gave Classe its name, which means fleet. Its place and plan are an estimate.", wiki: "it:Classis_Ravennatis"}
+- {id: domus-tappeti, name: "House of the Stone Carpets", at: [44.41891, 12.19476], turn: 300, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 34, depth: 30, height: 6, colour: plaster},
+   phases: [[20 BCE, 480, whole], [480, 750, whole, {kind: palace, width: 36, depth: 34, height: 8, courts: 1, wing: 9, colour: brick, roof: tiles}], [750, 900, ruin]], built: "5th to 6th century, on older houses",
+   text: "Builders of an underground garage find it in 1993. A palace with floors of mosaic and marble stood here in the 6th century, over houses of the Roman town. One floor shows the four Seasons dancing. The floors can be visited three metres below the street.", wiki: "it:Domus_dei_Tappeti_di_Pietra"}
+
+# The port of Classe
+- {id: storehouse-1, name: "Storehouses of Classe", at: [44.39573, 12.21838], turn: 62, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 58, depth: 24, height: 7, style: arches, roof: hip},
+   phases: [[425, 700, whole], [700, 860, ruin], [2015, now, floor]], built: "5th century",
+   text: "Storehouses of 320 to 430 square metres with porches stand along a street of trachyte and the canal. Digs since 1974 found jars of oil, wine and fish sauce from Africa and the East. The park opened in 2015. The archaeologists of the park date them to the 5th century, others to the early 6th.", wiki: "Classe,_ancient_port_of_Ravenna", also: ["https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Adriatic/Classis-Cirelli2013.pdf"]}
+- {id: storehouse-2, name: "Storehouses of Classe", at: [44.39552, 12.21920], turn: 62, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 52, depth: 22, height: 7, style: arches, roof: hip},
+   phases: [[425, 700, whole], [700, 860, ruin], [2015, now, floor]], built: "5th century",
+   text: "One of the long brick halls by the canal, where goods from Africa and the East were kept for the court and the army.", wiki: "Classe,_ancient_port_of_Ravenna"}
+- {id: storehouse-3, name: "Storehouses of Classe", at: [44.39522, 12.21996], turn: 62, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 48, depth: 22, height: 7, style: arches, roof: hip},
+   phases: [[425, 700, whole], [700, 860, ruin], [2015, now, floor]], built: "5th century",
+   text: "One of the long brick halls by the canal, where goods from Africa and the East were kept for the court and the army.", wiki: "Classe,_ancient_port_of_Ravenna"}
+- {id: storehouse-4, name: "Storehouses of Classe", at: [44.39507, 12.21882], turn: 62, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 46, depth: 20, height: 7, style: arches, roof: hip},
+   phases: [[425, 700, whole], [700, 860, ruin], [2015, now, floor]], built: "5th century",
+   text: "One of the long brick halls by the canal, where goods from Africa and the East were kept for the court and the army.", wiki: "Classe,_ancient_port_of_Ravenna"}
+- {id: storehouse-5, name: "Storehouses of Classe", at: [44.39477, 12.21964], turn: 62, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 52, depth: 22, height: 7, style: arches, roof: hip},
+   phases: [[425, 700, whole], [700, 860, ruin], [2015, now, floor]], built: "5th century",
+   text: "One of the long brick halls by the canal, where goods from Africa and the East were kept for the court and the army.", wiki: "Classe,_ancient_port_of_Ravenna"}
+- {id: petriana, name: "Basilica Petriana", at: [44.39392, 12.22254], turn: 250, rank: 1, evidence: excavated,
+   shape: {kind: ravennate, width: 44, depth: 82, height: 20, atrium: 0, narthex: 8},
+   phases: [[440, 744, whole], [744, 860, ruin]], built: "about 430 to 450",
+   text: "Bishop Peter Chrysologus begins the largest church of Classe, about 82 metres long with its apse. Agnellus writes that an earthquake brought it down in the 8th century. King Aistulf wants to rebuild it, but only pillars rise. Only its foundations are known.", wiki: "it:Classe_(Ravenna)", also: ["https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Adriatic/Classis-Cirelli2013.pdf"]}
+- {id: san-severo, name: "San Severo", at: [44.39002, 12.22447], turn: 258, rank: 1, evidence: excavated,
+   shape: {kind: ravennate, width: 27, depth: 65, height: 17, narthex: 6},
+   phases: [[582, 900, whole], [900, 1285, whole, {kind: ravennate, width: 27, depth: 65, height: 17, narthex: 6, tower: {x: 18, y: 14, side: 6, height: 26}}], [1285, 1468, ruin], [1475, 1821, whole, {kind: church, width: 12, depth: 26.6, height: 9, brick: true}], [2011, now, floor]], built: "570 to 582",
+   text: "The last great basilica of the port, for a bishop of the 4th century who is said to have been a weaver. Otto the Great has a palace beside its abbey. It is in ruins by 1285, and smaller churches follow in its nave until 1821. Digs found the plan and mosaics.", wiki: "it:Basilica_di_San_Severo"}
+- {id: sant-apollinare-in-classe, name: "Sant'Apollinare in Classe", osm: w158591056, at: [44.38032, 12.23301], turn: 244, rank: 1, evidence: standing,
+   shape: {kind: ravennate, width: 31, depth: 66, height: 21, narthex: 7},
+   phases: [[549, 860, whole, {kind: ravennate, width: 31, depth: 86, height: 21, narthex: 7, atrium: 20}], [860, now, whole, {kind: ravennate, width: 31, depth: 66, height: 21, narthex: 7, tower: {x: 18.5, y: -12.3, diameter: 7.4, height: 37.5}}]], built: "consecrated 549",
+   text: "Archbishop Maximian consecrates it over the grave of Apollinaris, the first bishop. The banker Julian pays for it. A green meadow with sheep fills the mosaic of the apse. The round bell tower is of the 9th or 10th century. The sea lay close by, and the town has gone, so that the church stands alone in the fields.", wiki: "Basilica_of_Sant'Apollinare_in_Classe"}
+- {id: classe-abbey, name: "Abbey of Classe", at: [44.37996, 12.23293], turn: 154, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 46, depth: 36, height: 8, courts: 1, wing: 7, colour: brick, roof: tiles},
+   phases: [[975, 1515, whole], [1515, 1800, ruin]], built: "10th century",
+   text: "Benedictine and later Camaldolese monks live beside the church. The young Romuald of Ravenna enters here about 972. After the sack of 1512 the monks move inside the city walls. The plan is an estimate.", wiki: "it:Basilica_di_Sant'Apollinare_in_Classe"}
+- {id: merchant-1, name: "Merchant ship", at: [44.39634, 12.21881], turn: 92, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 21, height: 5, masts: 1},
+   phases: [[10 BCE, 690, whole]], built: "1st to 7th century",
+   text: "Ships bring grain, oil and wine up the harbour canal. Their places are an estimate.", wiki: "Classe,_ancient_port_of_Ravenna"}
+- {id: merchant-2, name: "Merchant ship", at: [44.39660, 12.21516], turn: 97, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 21, height: 5, masts: 1},
+   phases: [[10 BCE, 690, whole]], built: "1st to 7th century",
+   text: "Ships bring grain, oil and wine up the harbour canal. Their places are an estimate.", wiki: "Classe,_ancient_port_of_Ravenna"}
+- {id: merchant-3, name: "Merchant ship", at: [44.39730, 12.22787], turn: 75, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 21, height: 5, masts: 1},
+   phases: [[10 BCE, 690, whole]], built: "1st to 7th century",
+   text: "Ships bring grain, oil and wine up the harbour canal. Their places are an estimate.", wiki: "Classe,_ancient_port_of_Ravenna"}
+
+# Capital of the West, the Goths and the exarchs
+- {id: palace, name: "Palace of the emperors", at: [44.41637, 12.20622], turn: 257, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 110, depth: 95, height: 11, courts: 2, wing: 13, colour: brick, roof: tiles},
+   phases: [[408, 493, whole], [493, 784, whole, {kind: palace, width: 125, depth: 100, height: 13, courts: 2, wing: 14, colour: brick, roof: tiles}], [784, 1250, ruin]], built: "5th century, larger under Theoderic",
+   text: "Honorius moves the court here in 402. Theoderic enlarges the palace, and the exarchs govern from it until 751. In 784 Charlemagne has its marbles and mosaics carried to Aachen with the pope's leave. Digs of 1908 to 1914 found a court with rooms and floors around it. The rest of the plan is an estimate.", wiki: "it:Palazzo_di_Teodorico"}
+- {id: cathedral, name: "Ravenna Cathedral", osm: w253313954, at: [44.41535, 12.19697], turn: 308, rank: 1, evidence: standing,
+   shape: {kind: lombarda, width: 36, depth: 84, height: 24, nave: true, plastered: true, front: plaster, transept: 46, lantern: {along: -20, across: 19, top: 47.4}},
+   phases: [[407, 1733, whole, {kind: ravennate, width: 35, depth: 64, height: 19, five: true}], [1745, now, whole]], built: "about 407, rebuilt 1734 to 1745",
+   text: "Bishop Ursus builds a church with five naves, the Ursiana. Archbishop Farsetti has it pulled down in 1733, and Gianfrancesco Buonamici builds the one of today on its place. The dome is of 1780 to 1782. Bombs hit it in August 1944.", wiki: "it:Duomo_di_Ravenna"}
+- {id: cathedral-tower, name: "Bell tower of the cathedral", osm: w157922532, at: [44.41565, 12.19697], turn: 308, rank: 3, evidence: standing,
+   shape: {kind: cilindro, diameter: 9, height: 38},
+   phases: [[960, now, whole]], built: "about the 10th century",
+   text: "The round tower of the old cathedral stands beside the new one. The date is an estimate.", wiki: "it:Duomo_di_Ravenna"}
+- {id: neonian, name: "Neonian Baptistery", osm: w157923784, at: [44.41559, 12.19736], turn: 255, rank: 1, evidence: standing,
+   shape: {kind: ottagono, width: 13, depth: 13, height: 10.5, top: 14.5, stone: brick},
+   phases: [[410, now, whole]], built: "early 5th century, dome about 458",
+   text: "The eight-sided baptistery of the cathedral. Bishop Neon gives it a dome and mosaics of the baptism of Christ. The street has risen some three metres since, so that its old doors are under the ground.", wiki: "Baptistery_of_Neon"}
+- {id: archbishop-palace, name: "Archbishop's Palace", osm: w157922129, turn: 134, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, storey: 4.5, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[450, 1500, whole, {kind: block, width: 38, depth: 20, height: 10, style: brick, roof: hip}], [1500, now, whole]], built: "5th century, today's mostly 16th century and later",
+   text: "The bishops have lived beside their cathedral since the 5th century. On the first floor is the small chapel of Sant'Andrea of about 495, the only chapel of a Catholic bishop that is left from the years of Arian rule.", wiki: "Archbishop's_Chapel,_Ravenna"}
+- {id: santa-croce, name: "Santa Croce", osm: w253330594, at: [44.42119, 12.19737], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: sacello, width: 13, depth: 21, height: 9, arm: 9, tower: 0},
+   phases: [[426, 1602, whole, {kind: sacello, width: 27, depth: 36, height: 13, arm: 12, tower: 0}], [1602, now, whole]], built: "about 425",
+   text: "Galla Placidia, who rules for her small son, builds a church in the shape of a cross. A long hall across its front ends in the chapel that bears her name. In 1602 the front is cut off for a street. The small church of today stands in the middle of the dig.", wiki: "it:Basilica_di_Santa_Croce_(Ravenna)"}
+- {id: galla-placidia, name: "Mausoleum of Galla Placidia", osm: w157758113, at: [44.42096, 12.19709], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: sacello, width: 10.3, depth: 12.8, height: 7.4, arm: 4.9, tower: 10.6},
+   phases: [[430, now, whole]], built: "about 425 to 450",
+   text: "A plain brick cross outside, and inside the oldest mosaics of the city, with golden stars on dark blue. Placidia died in Rome in 450 and is probably buried there. It may have been a chapel of Saint Lawrence.", wiki: "Mausoleum_of_Galla_Placidia"}
+- {id: san-giovanni-evangelista, name: "San Giovanni Evangelista", osm: w330496193, at: [44.41837, 12.20567], turn: 265, rank: 1, evidence: standing,
+   shape: {kind: ravennate, width: 24, depth: 51, height: 17, narthex: 4, tower: {x: -11, y: 23, side: 6, height: 42}},
+   phases: [[426, 950, whole, {kind: ravennate, width: 24, depth: 48, height: 17, narthex: 4, atrium: 0}], [950, 1944, whole], [1944, 1950, ruin], [1950, now, whole]], built: "about 424",
+   text: "Galla Placidia builds it to thank Saint John for saving her and her children in a storm at sea. The tower of 42 metres is of the 9th or 10th century. Bombs aimed at the station next to it wreck it in August 1944. It is rebuilt by 1950 or so, which is an estimate.", wiki: "it:Chiesa_di_San_Giovanni_Evangelista_(Ravenna)"}
+- {id: san-francesco, name: "San Francesco", osm: w253313001, at: [44.41591, 12.20119], turn: 261, rank: 1, evidence: standing,
+   shape: {kind: ravennate, width: 24, depth: 48, height: 15, tower: {x: -10, y: 19.8, side: 6.4, height: 32.6}},
+   phases: [[455, 950, whole, {kind: ravennate, width: 24, depth: 46, height: 15}], [950, now, whole]], built: "about 450, rebuilt in the 10th century",
+   text: "Bishop Neon's church of the Apostles gets its shape of today in the 10th century. Franciscans take it over in 1261. Dante's funeral is held here in 1321. The crypt lies below the water in the ground, and goldfish swim over its mosaics.", wiki: "it:Basilica_di_San_Francesco_(Ravenna)"}
+- {id: sant-agata, name: "Sant'Agata Maggiore", osm: w158277810, at: [44.41396, 12.20153], turn: 255, rank: 2, evidence: standing,
+   shape: {kind: ravennate, width: 26, depth: 48, height: 15, tower: {x: -4.9, y: 28.2, diameter: 6.6, height: 25}},
+   phases: [[490, 1500, whole, {kind: ravennate, width: 26, depth: 62, height: 15, atrium: 14}], [1500, now, whole]], built: "5th century",
+   text: "A church of three naves, built by 494 or so. Its round bell tower is of the 15th century. Stone coffins stand in the garden where its front court was. The earthquake of 1688 took the mosaic of its apse, and the bombs of 1944 most of the apse itself.", wiki: "it:Basilica_di_Sant'Agata_Maggiore"}
+- {id: sant-apollinare-nuovo, name: "Sant'Apollinare Nuovo", osm: w253315225, at: [44.41678, 12.20495], turn: 257, rank: 1, evidence: standing,
+   shape: {kind: ravennate, width: 24, depth: 62, height: 21, narthex: 5, front: marble, tower: {x: -13.9, y: 28.9, diameter: 6.8, height: 38}},
+   phases: [[505, 950, whole, {kind: ravennate, width: 24, depth: 76, height: 21, atrium: 18}], [950, 1500, whole, {kind: ravennate, width: 24, depth: 62, height: 21, tower: {x: -13.9, y: 28.9, diameter: 6.8, height: 38}}], [1500, now, whole]], built: "about 505",
+   text: "Theoderic builds it as the church of his palace, for the Arian Christians. After 561 it passes to the Catholics, who take the king and his court out of the mosaics. Hands still show on the columns of the palace. Rows of martyrs in gold follow instead. The bell tower is of the 9th or 10th century.", wiki: "Basilica_of_Sant'Apollinare_Nuovo"}
+- {id: spirito-santo, name: "Spirito Santo", osm: w253315791, at: [44.41883, 12.20290], turn: 261, rank: 2, evidence: standing,
+   shape: {kind: ravennate, width: 20, depth: 32, height: 12, narthex: 5},
+   phases: [[496, 1540, whole, {kind: ravennate, width: 20, depth: 28, height: 12}], [1540, now, whole]], built: "about 500",
+   text: "The cathedral of the Arian Goths, some 26 by 17 metres. It becomes a Catholic church after the emperor's army takes the city in 540. The hall before it is of the 16th century.", wiki: "it:Chiesa_dello_Spirito_Santo_(Ravenna)"}
+- {id: arian-baptistery, name: "Arian Baptistery", osm: w158269491, at: [44.41871, 12.20242], turn: 121, rank: 1, evidence: standing,
+   shape: {kind: ottagono, width: 10.5, depth: 10.5, height: 8.4, top: 11.5, stone: brick},
+   phases: [[500, now, whole]], built: "about 500",
+   text: "Theoderic's Goths are Arians, Christians who hold that Christ is below God the Father. They have their own cathedral and this baptistery, while the Romans keep theirs. The river god of the Jordan looks on in its mosaic.", wiki: "Arian_Baptistery"}
+- {id: sant-andrea-goti, name: "Sant'Andrea dei Goti", at: [44.42168, 12.20446], turn: 265, rank: 3, evidence: inferred,
+   shape: {kind: ravennate, width: 18, depth: 34, height: 13},
+   phases: [[500, 1457, whole]], built: "about 500",
+   text: "A church of the Goths near their quarter in the north-east. The Venetians take it down for their fortress. Its marble capitals carry the arches of the Palazzetto Veneziano. The place and size are an estimate.", wiki: "it:Piazza_del_Popolo_(Ravenna)"}
+- {id: mausoleum-theoderic, name: "Mausoleum of Theoderic", osm: r19514766, at: [44.42504, 12.20914], turn: 265, rank: 1, evidence: standing,
+   shape: {kind: teodorico, diameter: 14, height: 16},
+   phases: [[520, now, whole]], built: "about 520",
+   text: "The king builds his tomb of Istrian stone outside the walls, by the graves of the Goths. One block of about 230 tonnes, 10.76 metres wide, is its roof. How it was brought here and lifted is not known. His body is gone, and the porphyry tub in the upper room may have held it.", wiki: "Mausoleum_of_Theodoric"}
+- {id: san-lorenzo, name: "San Lorenzo in Caesarea", at: [44.40909, 12.20924], turn: 265, rank: 2, evidence: inferred,
+   shape: {kind: ravennate, width: 26, depth: 52, height: 16, narthex: 5},
+   phases: [[415, 1553, whole]], built: "early 5th century",
+   text: "A church in Caesarea, the suburb between Ravenna and Classe. It is pulled down in the 1550s, and its marbles go into Santa Maria in Porto. The place and the plan are an estimate.", wiki: "it:Storia_di_Ravenna"}
+- {id: san-vitale, name: "San Vitale", osm: w157757738, at: [44.42052, 12.19636], turn: 294, rank: 1, evidence: standing,
+   shape: {kind: vitale, width: 35, depth: 48, height: 28.7, narthex: 5},
+   phases: [[547, 1100, whole], [1100, now, whole, {kind: vitale, width: 35, depth: 48, height: 28.7, narthex: 5, belfry: 33}]], built: "about 526 to 547",
+   text: "Bishop Ecclesius begins it under the Goths, and Maximian consecrates it in 547 under the emperor Justinian. The banker Julian pays 26,000 gold coins. Justinian and Theodora face each other in the mosaics, though neither ever came to Ravenna. Charlemagne's chapel in Aachen follows its plan.", wiki: "Basilica_of_San_Vitale"}
+- {id: santa-maria-maggiore, name: "Santa Maria Maggiore", osm: w570235754, at: [44.42045, 12.19726], turn: 284, rank: 2, evidence: standing,
+   shape: {kind: ravennate, width: 20, depth: 34, height: 12, front: plaster, tower: {x: -15, y: 18.9, diameter: 6.2, height: 24}},
+   phases: [[530, 950, whole, {kind: ravennate, width: 20, depth: 34, height: 13}], [950, now, whole]], built: "about 522 to 533, rebuilt 1671",
+   text: "Bishop Ecclesius makes a church of his family's house, as Agnellus tells. The apse of the 6th century is left. The round tower is of the 9th or 10th century.", wiki: "https://www.edificistoriciravenna.it/santa-maria-maggiore/"}
+- {id: san-michele, name: "San Michele in Africisco", at: [44.41936, 12.19978], turn: 265, rank: 2, evidence: standing,
+   shape: {kind: ravennate, width: 14, depth: 24, height: 11},
+   phases: [[547, 1805, whole], [1805, now, whole, {kind: block, width: 22, depth: 14, height: 9, style: brick, roof: hip}]], built: "547",
+   text: "The banker Julian builds this small church by the river Padenna. It is sold in 1805, and the king of Prussia buys the mosaic of its apse in 1843. The mosaic is in the Bode Museum in Berlin. The church is a shop.", wiki: "https://www.edificistoriciravenna.it/san-michele-in-africisco/"}
+- {id: san-michele-tower, name: "Tower of San Michele", osm: w157920159, at: [44.41936, 12.20012], turn: 265, rank: 3, evidence: standing,
+   shape: {kind: campanile, side: 7, height: 22, top: 25},
+   phases: [[1350, now, whole]], built: "14th century",
+   text: "The bell tower of San Michele in Africisco, with its pointed windows.", wiki: "https://www.edificistoriciravenna.it/san-michele-in-africisco/"}
+- {id: san-giovanni-battista, name: "San Giovanni Battista", osm: w253318740, at: [44.42056, 12.20122], turn: 268, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 25, depth: 42, height: 17, front: brick},
+   phases: [[555, 1688, whole, {kind: ravennate, width: 22, depth: 42, height: 14}], [1694, now, whole]], built: "6th century, rebuilt about 1694",
+   text: "It stood by a ferry over the Padenna, where there was no bridge. The earthquake of 1688 ruins the old church. A Baroque one takes its place beside the round tower.", wiki: "https://www.edificistoriciravenna.it/san-giovanni-battista/"}
+- {id: san-giovanni-battista-tower, name: "Bell tower of San Giovanni Battista", osm: w157758252, at: [44.42069, 12.20102], turn: 268, rank: 3, evidence: standing,
+   shape: {kind: cilindro, diameter: 5.6, height: 26},
+   phases: [[950, now, whole]], built: "about the 10th century",
+   text: "One of the city's round bell towers. The date and the height are an estimate.", wiki: "https://www.edificistoriciravenna.it/san-giovanni-battista/"}
+- {id: calchi, name: "San Salvatore ad Calchi", osm: w157919697, turn: 250, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 11.5, colour: brick, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 2.5, colour: tiles}},
+   phases: [[720, now, whole]], built: "7th or 8th century",
+   text: "Long called the palace of Theoderic. It is the front of a church, or a guardhouse, from the last years of the exarchs or just after them, and stands on the remains of the real palace.", wiki: "it:Palazzo_di_Teodorico"}
+- {id: giovanni-paolo, name: "Santi Giovanni e Paolo", osm: w570235755, at: [44.41838, 12.19356], turn: 309, rank: 3, evidence: standing,
+   shape: {kind: church, width: 14, depth: 20, height: 10, brick: true, tower: {x: -6, y: 6, side: 4.6, height: 19}},
+   phases: [[560, 1758, whole, {kind: ravennate, width: 15, depth: 24, height: 11}], [1758, now, whole]], built: "6th century, rebuilt in 1758",
+   text: "A church by the western wall. The poet Venantius Fortunatus tells how the oil of its lamp healed his eyes. Its tower of the 9th century is square below and round above.", wiki: "https://www.edificistoriciravenna.it/santi-giovanni-e-paolo-chiesa-degli-angeli-custodi/"}
+- {id: veclo, name: "Sant'Apollinare in Veclo", osm: w157757759, at: [44.42132, 12.19889], turn: 279, rank: 3, evidence: standing,
+   shape: {kind: church, width: 12, depth: 25, height: 10, brick: true},
+   phases: [[650, 1762, whole, {kind: sacello, width: 13, depth: 16, height: 8, arm: 6, tower: 11}], [1763, now, whole]], built: "before 671, rebuilt 1763",
+   text: "A monastery stood here by 671, when its abbot Reparatus became archbishop. The church of today is of 1763, or of 1758 as OpenStreetMap has it.", wiki: "https://www.edificistoriciravenna.it/sant-apollinare-in-veclo/"}
+
+# The Middle Ages
+- {id: porto-fuori, name: "Santa Maria in Porto Fuori", osm: w158424759, at: [44.40269, 12.24522], turn: 252, rank: 1, evidence: standing,
+   shape: {kind: ravennate, width: 16, depth: 31, height: 12, narthex: 0},
+   phases: [[1103, 1944, whole, {kind: ravennate, width: 18, depth: 44, height: 15, tower: {x: -3, y: 20, side: 9, height: 36}}], [1944, 1950, ruin], [1952, now, whole]], built: "11th century, restored from 1103",
+   text: "Canons live by the sea here, and Dante names their house in the Paradiso. By tradition Peter the Sinner founds it in 1096, but a church stands here by 1062. Bombs destroy it and its paintings of the 14th century on 5 November 1944. The new church stands on its place. The old one's size is an estimate.", wiki: "it:Chiesa_di_Santa_Maria_in_Porto_Fuori", also: ["https://www.treccani.it/enciclopedia/pietro-peccatore_(Enciclopedia-Dantesca)/"]}
+- {id: torre-comunale, name: "Torre Comunale", osm: w252470944, at: [44.41901, 12.19998], turn: 91, rank: 1, evidence: standing,
+   shape: {kind: tower, side: 6, height: 26},
+   phases: [[1150, 2000, whole, {kind: tower, side: 6, height: 39}], [2000, now, whole]], built: "12th century",
+   text: "A tower of brick, first named in 1202. It leaned to the west more and more. In our time its upper third was taken down, and wood and steel hold the rest. The year of that work is an estimate.", wiki: "https://www.edificistoriciravenna.it/torre-comunale/"}
+- {id: traversari, name: "House of the Traversari", at: [44.42001, 12.19690], turn: 205, rank: 3, evidence: standing,
+   shape: {kind: block, width: 16, depth: 10, height: 9, style: brick, roof: hip},
+   phases: [[1250, now, whole]], built: "13th century",
+   text: "The Traversari led Ravenna in the 12th and 13th centuries, and Dante mourns the end of the family. That this house was theirs is a guess. The place is approximate.", wiki: "https://www.edificistoriciravenna.it/casa-dei-traversari/"}
+- {id: polentani, name: "House of the da Polenta", at: [44.41524, 12.20167], turn: 261, rank: 3, evidence: standing,
+   shape: {kind: block, width: 15, depth: 11, height: 9, style: brick, roof: hip},
+   phases: [[1270, now, whole]], built: "13th century",
+   text: "The da Polenta ruled Ravenna from 1275 to 1441. Francesca of the Inferno was a daughter of the house, and Guido Novello took Dante in. The house is probably one of their many. The place is approximate.", wiki: "https://www.edificistoriciravenna.it/casa-detta-dei-polentani/"}
+- {id: san-domenico, name: "San Domenico", osm: w157923626, at: [44.41848, 12.19842], turn: 190, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 18, depth: 39, height: 18, front: brick},
+   phases: [[1269, now, whole]], built: "1269, rebuilt about 1700",
+   text: "The church of the Dominicans by the Padenna. It was made new inside about 1700, and its front was never finished.", wiki: "https://www.edificistoriciravenna.it/san-domenico/"}
+- {id: santa-chiara, name: "Santa Chiara", osm: w158423499, at: [44.41559, 12.20573], turn: 256, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 15, depth: 40, height: 14, front: brick},
+   phases: [[1255, now, whole]], built: "about 1250",
+   text: "Clare da Polenta founds a convent of nuns here. The church is the Rasi theatre now. Its paintings of the 14th century are in the National Museum.", wiki: "https://www.edificistoriciravenna.it/santa-chiara-teatro-rasi/"}
+- {id: croci, name: "Santa Maria delle Croci", osm: w158278382, at: [44.41527, 12.20112], turn: 258, rank: 3, evidence: standing,
+   shape: {kind: church, width: 9.8, depth: 22.9, height: 9, brick: true},
+   phases: [[1250, now, whole]], built: "about the 13th century",
+   text: "A small brick church of one nave. It is a house now.", wiki: "https://www.edificistoriciravenna.it/santa-maria-delle-croci/"}
+- {id: carlino, name: "San Carlino", osm: w158277316, at: [44.41517, 12.20219], turn: 248, rank: 3, evidence: standing,
+   shape: {kind: church, width: 7.3, depth: 14.8, height: 8, brick: true},
+   phases: [[1062, now, whole]], built: "1062, rebuilt 1756",
+   text: "A small church that a brotherhood of laymen has used since 1660.", wiki: "https://www.edificistoriciravenna.it/san-carlino/"}
+- {id: santa-barbara, name: "Santa Barbara", osm: w157920503, at: [44.41685, 12.20430], turn: 252, rank: 3, evidence: standing,
+   shape: {kind: church, width: 9.9, depth: 14.3, height: 8, brick: true},
+   phases: [[1109, now, whole]], built: "by 1109",
+   text: "It stood at the edge of the front court of Sant'Apollinare Nuovo.", wiki: "https://www.edificistoriciravenna.it/santa-barbara/"}
+- {id: dante, name: "Tomb of Dante", osm: w158269535, at: [44.41616, 12.20091], turn: 174, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 6, depth: 6, height: 7.5, dome: {diameter: 5, top: 11}},
+   phases: [[1321, 1483, whole, {kind: block, width: 4, depth: 3, height: 3, style: brick, roof: hip}], [1483, 1780, whole, {kind: block, width: 5.5, depth: 5.5, height: 6, style: brick, roof: hip}], [1781, now, whole]], built: "1780 to 1781",
+   text: "Dante, banished from Florence, finishes the Divine Comedy in Ravenna and dies here in September 1321. When Florence claims his bones, the friars hide them, and a mason finds them in a wall in 1865. The small temple is by Camillo Morigia.", wiki: "it:Tomba_di_Dante"}
+
+# Venice and the popes
+- {id: rocca, name: "Rocca Brancaleone", at: [44.42240, 12.20588], turn: 155, rank: 1, evidence: standing,
+   shape: {kind: fort, brick: true, wall: 10, towers: [[44.4216, 12.2064, 13, 13], [44.4214, 12.2057, 17, 14], [44.4219, 12.2053, 12, 13], [44.4227, 12.2048, 13, 13], [44.4231, 12.2045, 13, 13], [44.4234, 12.2052, 13, 14], [44.4228, 12.2062, 10, 12], [44.4219, 12.2073, 13, 15]]},
+   phases: [[1465, 1700, whole], [1700, now, whole, {kind: fort, brick: true, wall: 6, towers: [[44.4216, 12.2064, 13, 8], [44.4214, 12.2057, 17, 8], [44.4219, 12.2053, 12, 8], [44.4227, 12.2048, 13, 8], [44.4231, 12.2045, 13, 8], [44.4234, 12.2052, 13, 8], [44.4228, 12.2062, 10, 8], [44.4219, 12.2073, 13, 8]]}]], built: "1457 to about 1470",
+   text: "Venice builds a fortress into the corner of the walls, to hold the city as much as to guard it. From the 1630s on its stones are taken. It is a park with an open-air theatre now. The heights are an estimate.", wiki: "it:Rocca_Brancaleone"}
+- {id: palazzo-comunale, name: "Town hall", osm: w158269627, at: [44.41760, 12.19895], turn: 78, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 15, colour: brick, storey: 5, roof: {kind: hipped, pitch: 22, rise: 3, colour: tiles}},
+   phases: [[1290, 1681, whole, {kind: block, width: 24, depth: 20, height: 11, style: brick, roof: hip}], [1681, now, whole]], built: "1681, on a house of the 13th century",
+   text: "The town hall on the Piazza del Popolo, over the filled bed of the Padenna.", wiki: "it:Piazza_del_Popolo_(Ravenna)"}
+- {id: palazzetto-veneziano, name: "Palazzetto Veneziano", osm: w846692361, at: [44.41749, 12.19945], turn: 345, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 11, colour: brick, storey: 5, roof: {kind: hipped, pitch: 22, rise: 2.5, colour: tiles}},
+   phases: [[1444, now, whole]], built: "1444",
+   text: "Three years after Venice takes the city, its governor builds this house over an open hall. The columns come from the Goths' church of Sant'Andrea, and four of the capitals bear Theoderic's name.", wiki: "it:Piazza_del_Popolo_(Ravenna)"}
+- {id: column-1, name: "Column of Sant'Apollinare", at: [44.41765, 12.19920], turn: 78, rank: 3, evidence: standing,
+   shape: {kind: column, height: 9, diameter: 0.9},
+   phases: [[1483, now, whole]], built: "1483",
+   text: "One of two granite columns that Venice sets up on the square, with bases by Pietro Lombardo. One carried the lion of Saint Mark until 1509. The height is an estimate.", wiki: "it:Piazza_del_Popolo_(Ravenna)"}
+- {id: column-2, name: "Column of San Vitale", at: [44.41767, 12.19931], turn: 78, rank: 3, evidence: standing,
+   shape: {kind: column, height: 9, diameter: 0.9},
+   phases: [[1483, now, whole]], built: "1483",
+   text: "One of two granite columns that Venice sets up on the square, with bases by Pietro Lombardo. One carried the lion of Saint Mark until 1509. The height is an estimate.", wiki: "it:Piazza_del_Popolo_(Ravenna)"}
+- {id: porta-adriana, name: "Porta Adriana", osm: w249206741, at: [44.41971, 12.19435], turn: 296, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 15, depth: 8, height: 11, openings: 1},
+   phases: [[900, 1582, whole, {kind: gate, width: 14, depth: 8, height: 10, tower: 13}], [1583, now, whole]], built: "1583",
+   text: "The western gate, first named in the 10th century. Marble of the Porta Aurea went into this one.", wiki: "it:Porta_Adriana"}
+- {id: porta-serrata, name: "Porta Serrata", osm: w252470943, at: [44.42256, 12.20169], turn: 350, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 13, depth: 9, height: 10, openings: 1},
+   phases: [[430, 1583, whole, {kind: gate, width: 12, depth: 8, height: 10, tower: 13}], [1583, now, whole]], built: "about 1583, restored about 1650",
+   text: "The northern gate, on the road along the old coast. Its name means the shut gate, for it was walled up for decades until Pope Julius II opened it in 1511.", wiki: "https://www.turismo.ra.it/en/myravenna/city-of-art/the-gates-of-ravenna/"}
+- {id: porta-nuova, name: "Porta Nuova", osm: w252470942, at: [44.41232, 12.20631], turn: 165, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 13, depth: 7, height: 12, openings: 1},
+   phases: [[1585, now, whole]], built: "1580 to 1585, restored 1653",
+   text: "The southern gate, on the road to Classe and Rome. It was restored in 1653 under Pope Innocent X, whose canal, the Panfilio, reached the city here.", wiki: "it:Porta_Nuova_(Ravenna)"}
+- {id: porta-sisi, name: "Porta Sisi", osm: w473670019, at: [44.41201, 12.20158], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 10, depth: 5, height: 10, openings: 1},
+   phases: [[1100, 1568, whole, {kind: gate, width: 11, depth: 7, height: 9, tower: 12}], [1568, now, whole]], built: "1568",
+   text: "A small gate towards the Ronco.", wiki: "https://www.turismo.ra.it/en/myravenna/city-of-art/the-gates-of-ravenna/"}
+- {id: san-mama, name: "Porta San Mama", osm: w473670009, at: [44.41196, 12.20072], turn: 177, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 9, depth: 4, height: 9, openings: 1},
+   phases: [[1050, 1602, whole, {kind: gate, width: 11, depth: 7, height: 9, tower: 12}], [1602, now, whole]], built: "11th century, restored about 1600",
+   text: "The assault of the French on the city in April 1512 begins at this gate. It takes some 90 years until the gate is whole again.", wiki: "https://www.turismo.ra.it/en/myravenna/city-of-art/the-gates-of-ravenna/"}
+- {id: wall-tower-1, name: "Torrione della Polveriera", osm: w1039146110, at: [44.42212, 12.19510], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 13, height: 10, cap: none, stone: red},
+   phases: [[1480, now, whole]], built: "15th century",
+   text: "A round tower for guns, which the Venetians added to the wall. The height is an estimate.", wiki: "it:Mura_di_Ravenna"}
+- {id: wall-tower-2, name: "Southern bastion tower", osm: w918849658, at: [44.41262, 12.19448], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 18, height: 10, cap: none, stone: red},
+   phases: [[1480, now, whole]], built: "15th century",
+   text: "A round tower for guns, which the Venetians added to the wall. The height is an estimate.", wiki: "it:Mura_di_Ravenna"}
+- {id: torrione, name: "Santa Maria del Torrione", osm: w157447172, at: [44.41524, 12.18970], turn: 310, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 17, height: 13},
+   phases: [[1330, 1728, whole, {kind: spire, diameter: 16, height: 15, cap: none, stone: red}], [1730, now, whole]], built: "tower of the 14th century, church of 1789",
+   text: "A round tower at the western corner of the walls, rebuilt by the Venetian governor Andrea Zancan. A small church of about 1730 used what was left of it, and the church of today takes its place in 1789.", wiki: "https://www.edificistoriciravenna.it/madonna-del-torrione/"}
+- {id: porto-monastery, name: "Monastery of Porto", at: [44.41390, 12.20685], turn: 80, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 72, depth: 62, height: 12, courts: 2, wing: 10, colour: brick, roof: tiles},
+   phases: [[1503, now, whole]], built: "1496 to about 1525",
+   text: "The canons of Porto leave the coast for the city in the time of Venice. The Loggetta Lombardesca, five storeys of light arches, looks on the garden. It is the city's art museum.", wiki: "https://www.edificistoriciravenna.it/monastero-di-porto-loggetta-lombardesca/"}
+- {id: santa-maria-in-porto, name: "Santa Maria in Porto", osm: w253314649, at: [44.41445, 12.20635], turn: 265, rank: 1, evidence: standing,
+   shape: {kind: lombarda, width: 30, depth: 68, height: 25, nave: true, front: stone, transept: 42, lantern: {along: -16, across: 15, top: 40}},
+   phases: [[1606, now, whole]], built: "1553 to 1606, front of 1784",
+   text: "The canons' new church, with marbles of San Lorenzo in Caesarea. Camillo Morigia gives it its white front. Its choir is hit by bombs in July 1944.", wiki: "it:Basilica_di_Santa_Maria_in_Porto"}
+- {id: classense, name: "Classense abbey", osm: r2119605, at: [44.41450, 12.19976], turn: 347, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, storey: 4.5, roof: {kind: hipped, pitch: 22, rise: 3, colour: tiles}},
+   phases: [[1515, 1620, whole, {kind: block, width: 40, depth: 30, height: 9, style: brick, roof: hip}], [1620, now, whole]], built: "from 1515, library about 1707 to 1714",
+   text: "Monks driven out of Classe by the sack of 1512 build one of the largest abbeys of their order. Its library is the city's since 1803. Byron read here, and the manuscript of Aristophanes from about 950 is its treasure.", wiki: "it:Biblioteca_Classense"}
+- {id: san-romualdo, name: "San Romualdo", osm: w158277125, at: [44.41397, 12.19988], turn: 257, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 20, depth: 39.5, height: 18, front: brick},
+   phases: [[1637, now, whole]], built: "1629 to 1637",
+   text: "The church of the Classense abbey. It is a museum now.", wiki: "https://www.edificistoriciravenna.it/san-romualdo/"}
+- {id: san-benedetto, name: "Abbey of San Vitale", osm: r2109460, at: [44.42097, 12.19600], turn: 294, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 12, colour: brick, storey: 4.5, roof: {kind: hipped, pitch: 22, rise: 3, colour: tiles}},
+   phases: [[980, 1500, whole, {kind: block, width: 40, depth: 34, height: 9, style: brick, roof: hip}], [1500, now, whole]], built: "10th century, courts of the 16th to 18th century",
+   text: "Benedictine monks hold San Vitale from the 10th century until 1798. Then soldiers live here. The National Museum has had the courts since 1913.", wiki: "it:Museo_nazionale_di_Ravenna"}
+- {id: suffragio, name: "Santa Maria del Suffragio", osm: w253315957, at: [44.41811, 12.20051], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: ottagono, width: 24, depth: 24, height: 15, top: 27, stone: brick},
+   phases: [[1714, now, whole]], built: "1701 to 1714",
+   text: "An eight-sided church by Francesco Fontana. Its dome fell while it was being built.", wiki: "https://www.edificistoriciravenna.it/santa-maria-del-suffragio/"}
+- {id: giustina, name: "Santa Giustina", osm: w330496184, at: [44.41536, 12.19611], turn: 30, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 16, height: 13, dome: 1},
+   phases: [[1747, now, whole]], built: "1745 to 1747",
+   text: "A round church by Gianfrancesco Buonamici, beside his cathedral.", wiki: "https://www.edificistoriciravenna.it/santa-giustina/"}
+- {id: eufemia, name: "Santa Eufemia", osm: w253330940, at: [44.41885, 12.19484], turn: 127, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 20, height: 11, colour: plaster},
+   phases: [[1000, 1742, whole, {kind: church, width: 11, depth: 20, height: 9, brick: true}], [1747, now, whole]], built: "1742 to 1747, on an older church",
+   text: "Tradition calls it the first church of Ravenna. One goes down from it to the House of the Stone Carpets.", wiki: "https://www.edificistoriciravenna.it/santa-eufemia/"}
+- {id: maddalena, name: "Santa Maria Maddalena", osm: w158269476, at: [44.41647, 12.19989], turn: 256, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 9, depth: 17.6, height: 11, colour: plaster},
+   phases: [[1749, now, whole]], built: "1748 to 1749",
+   text: "It stands on the place of a larger church that was known by 1076.", wiki: "https://www.edificistoriciravenna.it/santa-maria-maddalena/"}
+- {id: rasponi-teste, name: "Palazzo Rasponi dalle Teste", osm: w157923659, turn: 39, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: yellow, storey: 4.6, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1715, now, whole]], built: "early 18th century",
+   text: "The town house of the Rasponi, the richest family of papal Ravenna. The city restored it for shows.", wiki: "https://www.edificistoriciravenna.it/palazzo-rasponi-dalle-teste/"}
+- {id: rasponi-sale, name: "Palazzo Rasponi del Sale", osm: w158269457, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: red, storey: 4.6, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1770, now, whole]], built: "about 1770",
+   text: "A Baroque palace of another branch of the Rasponi.", wiki: "https://www.edificistoriciravenna.it/palazzo-rasponi-del-sale-gargantini/"}
+- {id: guiccioli, name: "Palazzo Guiccioli", osm: w157923884, turn: 195, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, storey: 4.6, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1700, now, whole]], built: "17th century or before",
+   text: "Byron lives here from 1819 to 1821 in the house of Count Guiccioli, whose young wife Teresa he loves. Since November 2024 the house holds a museum of Byron and one of the Risorgimento, the making of Italy. The date of the building is an estimate.", wiki: "it:Palazzo_Guiccioli"}
+- {id: corradini, name: "Palazzo Corradini", osm: w158269371, turn: 256, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: red, storey: 4.6, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1650, now, whole]], built: "17th century",
+   text: "A large palace that belongs to the university now.", wiki: "https://www.edificistoriciravenna.it/palazzo-corradini-borghi/"}
+- {id: santacroce, name: "Palazzo Santacroce", osm: r2119516, turn: 83, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, storey: 4.6, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1777, now, whole]], built: "1777, changed in the 19th century",
+   text: "A palace of the counts Santacroce, used by the university.", wiki: "https://www.edificistoriciravenna.it/palazzo-santacroce/"}
+- {id: lovatelli, name: "Palazzo Lovatelli Dal Corno", osm: w158277184, turn: 81, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: red, storey: 4.6, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1650, now, whole]], built: "about the 17th century",
+   text: "A family palace on the Via Mazzini. The date is an estimate.", wiki: "https://www.edificistoriciravenna.it/palazzo-lovatelli-dal-corno/"}
+- {id: casa-capra, name: "Casa Capra", osm: w157923083, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 11, colour: brick, storey: 4, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1637, now, whole]], built: "1637",
+   text: "The house of Donato Capra, canon and doctor.", wiki: "https://www.edificistoriciravenna.it/casa-capra/"}
+- {id: prandi, name: "Palazzo Prandi", osm: w157923634, turn: 126, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 12, colour: brick, storey: 4, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1580, now, whole]], built: "about the 16th century",
+   text: "Shells and masks are carved over its gate of Istrian stone. The date is an estimate.", wiki: "https://www.edificistoriciravenna.it/palazzo-prandi/"}
+- {id: pompili, name: "Palazzo Pompili", osm: w158269554, turn: 268, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 12, colour: brick, storey: 4, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1600, now, whole]], built: "about 1600",
+   text: "A house of fine bare brick on the Via Cavour side of the market.", wiki: "https://www.edificistoriciravenna.it/palazzo-pompili/"}
+- {id: torraccia, name: "Torraccia", osm: w159505725, at: [44.38236, 12.27946], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 12, height: 14},
+   phases: [[1670, now, whole]], built: "1670",
+   text: "A watchtower against pirates and plague ships, built about 100 metres from the sea at the mouth of the Candiano. Today it stands in fields some three kilometres inland, which shows how fast the coast grew. The height is an estimate.", wiki: "it:Porto_Corsini"}
+- {id: french-column, name: "Column of the French", at: [44.38498, 12.19641], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: column, height: 6, diameter: 0.9},
+   phases: [[1557, now, whole]], built: "1557",
+   text: "Gaston de Foix and his French army beat Spain and the pope by the Ronco on Easter Sunday, 11 April 1512, and he died that day. About 20,000 men are said to have fallen. A papal governor sets up this pillar of Istrian stone 45 years later. It was moved a little in 1972. It stands on the bank of the river by Madonna dell'Albero, where the place shown is approximate and the height an estimate.", wiki: "it:Battaglia_di_Ravenna_(1512)"}
+
+# Kingdom and republic
+- {id: teatro, name: "Teatro Alighieri", osm: w158269489, at: [44.41749, 12.20104], turn: 256, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 17, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 22, rise: 3.5, colour: tiles}},
+   phases: [[1852, now, whole]], built: "opened 15 May 1852",
+   text: "The Venetian brothers Meduna, who rebuilt the Fenice, plan the theatre.", wiki: "it:Teatro_Alighieri"}
+- {id: station, name: "Ravenna station", osm: w235289479, at: [44.41917, 12.20801], turn: 259, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 10, colour: yellow, storey: 4.5, roof: {kind: hipped, pitch: 20, rise: 2.5, colour: tiles}},
+   phases: [[1863, 1944, whole], [1952, now, whole]], built: "1863, rebuilt 1952",
+   text: "The railway from Castel Bolognese opens on 23 August 1863. Bombs destroy the station in 1944. From here people were deported to the camps, among them Jews held in Ravenna, as a plaque tells.", wiki: "it:Stazione_di_Ravenna"}
+- {id: mercato, name: "Mercato Coperto", osm: w157920132, at: [44.41903, 12.19917], turn: 134, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, storey: 6, roof: {kind: hipped, pitch: 20, rise: 3, colour: tiles}},
+   phases: [[1922, now, whole]], built: "opened 1922",
+   text: "The covered market stands where a guild of fishermen sold its catch from the 10th century on.", wiki: "it:Mercato_coperto_(Ravenna)"}
+- {id: provincia, name: "Palazzo della Provincia", osm: r2119514, turn: 347, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 15, colour: brick, storey: 5, roof: {kind: hipped, pitch: 24, rise: 3, colour: tiles}},
+   phases: [[1885, 1922, whole, {kind: block, width: 50, depth: 32, height: 14, style: plaster, roof: hip}], [1928, now, whole]], built: "1925 to 1928",
+   text: "The Hotel Byron stood here, and then the seat of the cooperatives, the pride of the farm labourers' movement. Fascists burn it in July 1922. The province builds its palace on the place.", wiki: "https://www.edificistoriciravenna.it/palazzo-della-provincia/"}
+- {id: sugar-factory, name: "Sugar factory of Classe", osm: w158591028, turn: 154, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 13, colour: brick, storey: 6, roof: {kind: hipped, pitch: 24, rise: 2.5, colour: tiles}},
+   phases: [[1900, now, whole]], built: "about 1900",
+   text: "A factory for beet sugar, with a steam tram to the city. It closes in 1986. Since December 2018 the Classis museum shows the history of the city in it.", wiki: "it:Museo_Classis_Ravenna"}
+- {id: sir, name: "Sulphur and fertiliser store", osm: w157452627, turn: 142, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 0, roof: {kind: gable, pitch: 26, rise: 7, colour: tiles}},
+   phases: [[1957, now, whole]], built: "1950s",
+   text: "A store of fertilisers on the old dock, 176 metres long. Shows are held in it now. The date is an estimate.", wiki: "it:Porto_di_Ravenna"}
+- {id: allocchi, name: "Ponte degli Allocchi", at: [44.41247, 12.19502], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 2, height: 3},
+   phases: [[1945, now, whole]], built: "1944",
+   text: "On 25 August 1944 Fascists shoot ten prisoners and hang Umberto Ricci and Natalina Vacchi by this bridge, after the killing of one of their own. The square is called after the twelve martyrs of freedom.", wiki: "it:Eccidio_del_Ponte_degli_Allocchi"}
+- {id: capanno-garibaldi, name: "Capanno Garibaldi", osm: w158772064, at: [44.47651, 12.24653], turn: 85, rank: 2, evidence: standing,
+   shape: {kind: block, width: 9, depth: 6, height: 3.4, style: brick, roof: hip},
+   phases: [[1810, now, whole]], built: "1810, rebuilt 1911",
+   text: "A hunter's hut in the marsh. Garibaldi hides here in August 1849, when soldiers of four armies hunt him after the fall of the Roman Republic. His wife Anita had died two days before on a farm to the north. Poor people of the marsh led him from hut to hut.", wiki: "it:Capanno_Garibaldi"}
+- {id: faro, name: "Lighthouse of Marina di Ravenna", osm: w295329598, at: [44.49192, 12.28413], turn: 50, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 35, cap: dome, stone: white},
+   phases: [[1863, 1944, whole, {kind: spire, diameter: 6, height: 25, cap: dome, stone: white}], [1947, now, whole]], built: "1863, rebuilt 1947",
+   text: "The light at the mouth of the harbour canal. German troops blow up the first tower in the war. The light of today is 35 metres high.", wiki: "it:Marina_di_Ravenna"}
+- {id: hamon-1, name: "Hamon towers", at: [44.42491, 12.23393], turn: 40, rank: 2, evidence: inferred,
+   shape: {kind: refrigerante, diameter: 44, height: 55},
+   phases: [[1955, 2024, whole]], built: "1950s",
+   text: "Two cooling towers of the Sarom refinery, some 55 metres high. The refinery begins in 1950 and brings the first oil tankers. It closes in the 1980s, and Eni takes the towers down in spring 2024. The place on the canal is approximate.", wiki: "it:Porto_di_Ravenna", also: ["https://www.ravennatoday.it/cronaca/torri-hamon-demolite-area-ex-sarom-ravenna.html"]}
+- {id: hamon-2, name: "Hamon towers", at: [44.42532, 12.23456], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: refrigerante, diameter: 44, height: 55},
+   phases: [[1955, 2024, whole]], built: "1950s",
+   text: "Two cooling towers of the Sarom refinery, some 55 metres high. The refinery begins in 1950 and brings the first oil tankers. It closes in the 1980s, and Eni takes the towers down in spring 2024. The place on the canal is approximate.", wiki: "it:Porto_di_Ravenna", also: ["https://www.ravennatoday.it/cronaca/torri-hamon-demolite-area-ex-sarom-ravenna.html"]}
+- {id: anic, name: "ANIC chemical works", at: [44.44982, 12.23595], turn: 17, rank: 1, evidence: standing,
+   shape: {kind: power, width: 150, depth: 70, height: 24, top: 90, chimneys: [[-60, 10], [-20, 10], [20, 10], [60, 10]]},
+   phases: [[1957, now, whole]], built: "opened 1958",
+   text: "Eni of Enrico Mattei turns the gas found near Ravenna into rubber and fertiliser. The works open in 1958. Thousands of field hands become factory workers. The main plant drawn here is an estimate.", wiki: "it:ANIC"}
+- {id: anic-cooling, name: "Cooling tower of the chemical works", osm: w604652280, at: [44.44620, 12.23290], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: refrigerante, diameter: 42, height: 40},
+   phases: [[1960, now, whole]], built: "about 1960",
+   text: "It is 40 metres high. The year is an estimate.", wiki: "it:ANIC"}
+- {id: teodora, name: "Teodora power station", at: [44.48480, 12.26608], turn: 36, rank: 2, evidence: standing,
+   shape: {kind: power, width: 150, depth: 60, height: 34, top: 100, chimneys: [[-45, 10], [0, 10], [45, 10]]},
+   phases: [[1959, 2002, whole], [2002, now, whole, {kind: power, width: 130, depth: 55, height: 30, top: 90, chimneys: [[-30, 10], [30, 10]]}]], built: "1956 to 1959, rebuilt about 2002",
+   text: "A power station by the harbour canal, planned by the architect Ignazio Gardella. It runs on oil from 1959 with four units in the end, and on gas since it was rebuilt around 2002. The plan and the height of the chimneys are an estimate.", wiki: "it:Porto_Corsini", also: ["https://risveglioduemila.it/2024/02/enel-presenta-il-progetto-di-potenziamento-della-centrale-termoelettrica-di-porto-corsini/"]}
+- {id: gantries, name: "Container terminal", at: [44.47391, 12.26356], turn: 125, rank: 2, evidence: standing,
+   shape: {kind: gantries, count: 4, spacing: 70, height: 48},
+   phases: [[1975, now, whole]], built: "1970s",
+   text: "Ravenna's port moves cereals, clay for the tile makers of Emilia, steel and containers. The place of the cranes is approximate and their year an estimate.", wiki: "it:Porto_di_Ravenna"}
+- {id: freighter-1, name: "Freighter", at: [44.45944, 12.25435], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 24, depth: 150, height: 15},
+   phases: [[1972, now, whole]], built: "today",
+   text: "A freighter on the Candiano canal, for the many that come each year.", wiki: "it:Porto_di_Ravenna"}
+- {id: freighter-2, name: "Freighter", at: [44.48344, 12.26950], turn: 52, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 24, depth: 150, height: 15},
+   phases: [[1972, now, whole]], built: "today",
+   text: "A freighter on the Candiano canal, for the many that come each year.", wiki: "it:Porto_di_Ravenna"}
+- {id: freighter-3, name: "Freighter", at: [44.43822, 12.23809], turn: 35, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 24, depth: 150, height: 15},
+   phases: [[1972, now, whole]], built: "today",
+   text: "A freighter on the Candiano canal, for the many that come each year.", wiki: "it:Porto_di_Ravenna"}
+- {id: stadium, name: "Stadio Bruno Benelli", osm: r1701426, at: [44.40624, 12.19489], turn: 163, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 169, width: 130, height: 9, field: [105, 68]},
+   phases: [[1966, now, whole]], built: "1966",
+   text: "The football ground of the city. Juventus wins the first match here. It bears the name of Bruno Benelli, mayor when it was built.", wiki: "it:Stadio_Bruno_Benelli"}
+- {id: pala, name: "Pala De André", at: [44.42203, 12.22675], turn: 62, rank: 2, evidence: standing,
+   shape: {kind: tent, diameter: 60, height: 26},
+   phases: [[1990, now, whole]], built: "1990",
+   text: "A hall for sport and concerts under a light dome of 54 metres a side. Raul Gardini, then head of the Ferruzzi group, had it built. The city's music festival plays here.", wiki: "it:Pala_De_André"}
+- {id: costa, name: "Palazzetto Angelo Costa", osm: w157456175, turn: 319, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, storey: 0, roof: flat},
+   phases: [[1985, now, whole]], built: "about 1985",
+   text: "The hall where Ravenna's volleyball teams won the championships of Italy and Europe around 1990. The year is an estimate.", wiki: "it:Ravenna"}
+- {id: mosque, name: "Mosque of Ravenna", osm: w450476443, at: [44.45134, 12.21853], turn: 177, rank: 2, evidence: standing,
+   shape: {kind: block, width: 28, depth: 26, height: 9, style: plaster, roof: hip},
+   phases: [[2013, now, whole]], built: "opened 5 October 2013",
+   text: "One of the larger mosques of Italy, in the zone of workshops by the port. People from Senegal, Morocco, Albania and Bangladesh paid for much of it.", wiki: "it:Ravenna"}
+- {id: mirabilandia, name: "Mirabilandia", at: [44.33740, 12.26470], turn: 148, rank: 2, evidence: standing,
+   shape: {kind: wheel, diameter: 80, height: 90},
+   phases: [[1999, now, whole]], built: "opened 4 July 1992, wheel 1999",
+   text: "A large amusement park by the pinewood. The Eurowheel is about 90 metres high. Its place in the park is approximate.", wiki: "it:Mirabilandia"}

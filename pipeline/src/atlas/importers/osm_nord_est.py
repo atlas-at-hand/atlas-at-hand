@@ -1,4 +1,4 @@
-"""Today's Venice from OpenStreetMap (osm.py reads it)."""
+"""Today's Venice and Ravenna from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 
