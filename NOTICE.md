@@ -152,7 +152,11 @@ BY-SA 4.0, and each names its sources.
 
 The shores and river arms through time (`shores/`) are the project's own, CC BY-SA
 4.0, measured by hand off the published maps that `content/shores/` names, for
-the Nile delta mostly those of Stanley and Warne (1998). Today's coast, lakes and
+the Nile delta mostly those of Stanley and Warne (1998). Those of the Rhine delta
+are adapted from the palaeogeographic maps of the Atlas of the Holocene
+Netherlands, version 2.1, by P. Vos, M. van der Meulen, H. Weerts and J.
+Bazelmans, © Rijksdienst voor het Cultureel Erfgoed, TNO and Deltares, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
@@ -1493,6 +1497,58 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, streams, reservoirs and trees of Aksum (`aksum/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Google Open Buildings.
+Overture offers them under the Open Database License, and so are these. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed. The texts, landmarks, ways and
+outlines in `content/aksum/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, canals, waters, boulders and trees of Vijayanagara at Hampi
+(`vijayanagara/` in a release) are derived from OpenStreetMap and from the
+buildings of the Overture Maps Foundation (release 2026-12-16.0), which joins
+data of OpenStreetMap, Google Open Buildings (CC BY 4.0) and Microsoft. Overture
+offers them under the Open Database License, and so are these. The heights of the
+ground come from the same Copernicus WorldDEM-30 as at Constantinople, with the
+same terms, changed. The texts, landmarks and outlines in `content/vijayanagara/`
+are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, waters and trees of Veliky Novgorod (`novgorod/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The years and heights of houses without a
+year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed. The streets before the regular plan and the
+places of lost churches follow a plan of the town of 1756, which is in the public
+domain. The texts, landmarks and outlines in `content/novgorod/` are the atlas's
+own.
+
+The houses, streets, river, walls and trees of Meroë (`meroe/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both are
+under the Open Database License, and so are these. The heights of the ground come
+from the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
+changed. Places of buildings were read from the plans in John Garstang's "Meroë,
+the City of the Ethiopians" (1911, public domain) and in the nomination of the
+site to UNESCO's World Heritage List, as facts, without copying the plans. The
+texts, landmarks and outlines in `content/meroe/` are the atlas's own, under
+CC BY-SA 4.0.
+
+The houses, streets, streams, fields and trees of Pergamon (`pergamon/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The ancient
+buildings, walls, streets and terraces and the contour lines of the hill follow
+the "Digital Map of Pergamon 2.0" by B. Ludwig, D. Stappmanns and F. Pirson,
+German Archaeological Institute (https://doi.org/10.34780/fkop9jry, CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/), changed. The years of many of
+today's houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground around the map from
+the same Copernicus WorldDEM-30 as at Constantinople, with the same terms,
+changed. The texts, landmarks and outlines in `content/pergamon/` are the
+atlas's own, under CC BY-SA 4.0.
 
 The houses, streets, water and trees of Barcelona (`barcelona/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these. The
