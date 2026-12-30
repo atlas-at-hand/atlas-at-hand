@@ -23,6 +23,14 @@ coasts:                                 # in order of time
   - year: 1800
     today: true                         # OpenStreetMap's coast
     moved: [[30.28, 0], [30.37, 1.5]]   # kilometres out to sea from today's, at some longitudes, or latitudes beside an eastern or western sea
+  - {year: 1500, map: rce-1500nc}       # all water of a published map: a name in MAPS of derivations/shore_maps.py. `today` is OpenStreetMap's water with its lakes
+
+changes:                                # places between two coasts that changed in one year
+  - {name: Grote Waard, year: 1421, area: [...]}      # the coast before shows here until then, and the next one after
+  - {name: Haarlemmermeer, year: 1852, area: [...], drained: true, full: 1740}   # a lake that grew to the bed on the next coast's map, by 1740 if `full` says so
+dams:                                   # land across the water from a year on, drawn 660 metres wide
+  - {name: Afsluitdijk, year: 1932, line: [[5.041, 52.933], ...]}
+known: [[3.2, 51.40], ...]              # optional: the ground the file knows. Outside it the terrain's own shore shows
 
 waters:                                 # lakes, lagoons and bays
   - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it, and `traced: true` for outlines traced from a map, which then get no made-up bends
@@ -45,6 +53,9 @@ rivers:                                 # from the parting to the sea, cut where
 - **Between two years** a shore moves evenly. A change within one year, such as a cut dyke, takes two entries a year apart. The distances in the files stop at 30 km, so where a shore moves further than about 50 km, write one or two years in between. Otherwise pale ground that is neither land nor sea shows halfway.
 - **From `none` or to `none`** a lake grows from its middle or shrinks to it.
 - **A beach** stays between the sea and a lagoon drawn by hand. Today's water comes as it is.
+- **Land below the sea** behind dykes needs nothing special. What these files call land the map draws as land, whatever its height.
+- **The box cuts today's coastline** at both ends. An extract ends its coastline a little outside its country, and where the coastline ends inside the box, land and sea become one.
+- **A map** needs an open licence, a source record and a reader in `shore_maps.py`. Name it in `attribution`. Rivers narrower than 400 metres are left out of its water, so draw them under `rivers`.
 - **What is an estimate is said** in `uncertainty`, or in a comment at the entry.
 - Natural Earth's undated rivers and lakes that lie wholly inside the box no longer show, so the file needs every river the map should have there. With `cut_rivers` that holds for the large rivers that go on outside too, and for the dated ones inside.
 
@@ -54,7 +65,9 @@ In `pipeline/`:
 
     uv run python -m atlas.derivations.shores check           # and --links for its Wikipedia articles
     uv run atlas derive world-at-war                          # after a new region, whose rivers it hides
+    uv run atlas fetch rce-paleogeography-2.1                 # the maps of the Rhine delta
     uv run atlas derive shores --step today                   # 3 minutes. Reads the regions that are new, or whose box, extracts or names of rivers changed
     uv run atlas derive shores --step shores
+    uv run atlas derive shores --step roads                   # keeps the old ways and the modern roads of the release off the water of their time
 
-It needs the extracts that the regions name, fetched, and `atlas.gebco_stream`. Then look at every age in pictures: tests do not see a lake that is missing.
+It needs the extracts that the regions name, fetched, and `atlas.gebco_stream`. An extract ends near the border of its country or state. The coastline must run on to the edge of the box, or land and sea come out as one, so end the box before it stops or name the neighbour's extract too. Then look at every age in pictures: tests do not see a lake that is missing.

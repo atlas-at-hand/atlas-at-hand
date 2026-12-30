@@ -129,12 +129,13 @@ def heaps(houses: list[Building]) -> list[Building]:
     return out
 
 
-def footings(houses: list[Building], excavated: list[dict]) -> list[Building]:
-    """The footings of the Hittite houses on the lots that the excavators cleared, from the year they did."""
+def footings(houses: list[Building], excavated: list[dict], ages: tuple[int, int] = (ANITTA, BURNED + 1)) -> list[Building]:
+    """The footings of the houses begun between two years, here the Hittites', on the lots that the excavators cleared, from the
+    year they did."""
     areas = [(prep(place.area(e["area"])), place.year(e["from"])) for e in excavated]
     seen, out = set(), []
     for b in houses:
-        if not (-1700 < b.start < BURNED + 1):
+        if not (ages[0] < b.start < ages[1]):
             continue
         middle = b.shape.centroid
         key = (round(middle.x), round(middle.y))

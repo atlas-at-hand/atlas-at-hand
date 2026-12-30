@@ -6,7 +6,8 @@ Each city is a package of its own beside this one, with its hand-written files i
 - index.json: landmarks with the recipes they are drawn from, walls, bridges, aqueducts, streets, names, the stages of
   the city's story, its population, and where the other files are (web/src/city/model.ts)
 - ground.webp and inner.webp: heights (ground.py)
-- ground-before.webp: the heights before people changed the land itself, for a city that has them (corinth/water.py)
+- ground-before.webp: the heights before people changed the land itself, for a city that has them (corinth/water.py), and
+  inner-before.webp: the same for the finer middle, where the change reaches it (pergamon/relief.py)
 - cover.webp: from when until when the ground was built on
 - land.webp: the water, and today's parks and fields
 - fields.webp: the fields of each age, for a city that has them (fields.py)

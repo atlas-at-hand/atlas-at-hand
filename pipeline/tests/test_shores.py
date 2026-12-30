@@ -8,7 +8,9 @@ import shapely
 from pydantic import ValidationError
 
 from atlas import grids
-from atlas.derivations import shores
+from atlas.derivations import shore_maps, shores
+from atlas.derivations.modern_roads import write_lines
+from atlas.derivations.road_files import NEAR, cut_again, unpacked
 from atlas.handwritten import NOW
 from atlas.paths import SOURCES_DIR
 from atlas.sources import load_source, publication_blockers
@@ -45,7 +47,7 @@ def land(made: shores.Shores, year: int, lon: float, lat: float) -> float:
 
 def test_content_is_sound():
     found = shores.regions()
-    assert "nile-delta" in [region.id for region in found]
+    assert {"nile-delta", "rhine-delta"} <= {region.id for region in found}
     for region in found:
         blocked = [source for source in region.openstreetmap if publication_blockers(load_source(SOURCES_DIR / f"{source}.yaml"))]
         assert not blocked and all((SOURCES_DIR / f"{source}.lock.json").exists() for source in region.openstreetmap)
@@ -157,6 +159,9 @@ def test_the_sea_lies_to_the_right_of_its_coastline():
     south = shores.sea(coast, BOX)
     assert south.contains(shapely.Point(31, 31.9)) and not south.contains(shapely.Point(31, 31))
     assert shores.sea([shapely.reverse(coast[0])], BOX).contains(shapely.Point(31, 31))
+    assert shores.sea([], BOX).is_empty
+    bent = [shapely.linestrings([(33, 31.5), (31, 31.5003), (29, 31.5)])]
+    assert shores.sea(bent, BOX, narrow=0).bounds[1] == pytest.approx(31.5) and not shores.sea(bent, BOX, narrow=0, simpler=0).contains(shapely.Point(31, 31.5002))
 
 
 def test_only_undated_rivers_wholly_inside_are_replaced():
@@ -238,6 +243,67 @@ def test_a_trade_route_may_follow_an_arm(data, monkeypatch):
     shores.arm.cache_clear()
 
 
+def box(west: float, south: float, east: float, north: float) -> list[tuple[float, float]]:
+    return [(west, south), (east, south), (east, north), (west, north)]
+
+
+@pytest.fixture
+def maps(monkeypatch):
+    """Two maps of the made-up region with the sea in the north. The later one has a gulf, and a dry lake with its bed."""
+    old = [shapely.box(30, 31.5, 32, 32), shapely.box(30.95, 30.95, 31.05, 31.05)]
+    monkeypatch.setitem(shore_maps.MAPS, "old", lambda grid, today: shore_maps.broad(grid.mask(old), grid))
+    monkeypatch.setitem(shore_maps.MAPS, "new", lambda grid, today: grid.mask([old[0], shapely.box(30.2, 31, 30.6, 31.6)]))
+    monkeypatch.setitem(shore_maps.BEDS, "new", lambda grid, today: grid.mask([shapely.box(30.8, 30.8, 31.2, 31.2)]))
+    return [{"year": 1000, "map": "old"}, {"year": 1900, "map": "new"}]
+
+
+def test_a_place_changes_at_once_between_two_maps(data, maps):
+    flood = {"name": "Gulf", "year": 1500, "area": box(30.1, 30.9, 30.7, 31.5)}
+    made = shores.Shores(region(coasts=maps, waters=[], changes=[flood]), data)
+    assert land(made, 1499, 30.4, 31.2) > 0 > land(made, 1500, 30.4, 31.2)
+    slow = shores.Shores(region(coasts=maps, waters=[]), data)
+    assert land(slow, 1500, 30.4, 31.05) > 0 > land(slow, 1900, 30.4, 31.05)
+
+
+def test_a_lake_grows_until_it_is_drained(data, maps):
+    lake = {"name": "Lake", "year": 1600, "drained": True, "area": box(30.75, 30.75, 31.25, 31.25)}
+    edge = (31.15, 31)
+    made = shores.Shores(region(coasts=maps, waters=[], changes=[lake]), data)
+    assert land(made, 1000, *edge) > 0 and land(made, 1200, *edge) > 0 > land(made, 1599, *edge)
+    assert land(made, 1599, 31, 31) < 0 < land(made, 1600, 31, 31)
+    early = shores.Shores(region(coasts=maps, waters=[], changes=[{**lake, "full": 1100}]), data)
+    assert land(early, 1100, *edge) < 0
+
+
+def test_a_dam_is_land_across_the_water(data, maps):
+    dam = {"name": "Dam", "year": 1700, "line": [[30, 31.75], [32, 31.75]]}
+    made = shores.Shores(region(coasts=maps, waters=[], dams=[dam]), data)
+    assert land(made, 1699, 31, 31.75) < 0 < land(made, 1700, 31, 31.75)
+    assert land(made, 1700, 31, 31.9) < 0 and land(made, 1700, 31, 31.6) < 0
+
+
+@pytest.mark.parametrize("changes", [
+    {"changes": [{"name": "Early", "year": 900, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "No bed", "year": 1950, "drained": True, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "Full too late", "year": 1500, "full": 1600, "drained": True, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "Full too early", "year": 1500, "full": 900, "drained": True, "area": box(30, 30, 31, 31)}]},
+    {"changes": [{"name": "Not a lake", "year": 1500, "full": 1200, "area": box(30, 30, 31, 31)}]},
+    {"dams": [{"name": "Too early", "year": 1000, "line": [[30, 31], [31, 31]]}]},
+])
+def test_faults_of_changes_are_found(maps, changes):
+    coasts = [*maps, {"year": 2000, "map": "today"}]
+    region(coasts=coasts)
+    with pytest.raises(ValidationError):
+        region(coasts=coasts, **changes)
+
+
+def test_the_files_count_only_on_the_ground_they_know(data):
+    made = shores.Shores(region(known=box(30, 30, 31, 32)), data)
+    counts = made.counts(1000)
+    middle = counts.shape[0] // 2
+    assert counts[middle, round(0.5 * shores.PARTS)] == 1 and counts[middle, round(1.5 * shores.PARTS)] == 0
+
+
 def test_an_estimated_way_stays_out_of_the_water_of_its_time():
     grid = shores.Grid((30.0, 31.0, 31.0, 32.0))
     dry, wide, narrow = (np.ones(grid.shape, np.float32) for _ in range(3))
@@ -254,6 +320,36 @@ def test_an_estimated_way_stays_out_of_the_water_of_its_time():
     assert ground.cut(away, 200, 1500) == [(200, 1500, away)]
     short = shapely.LineString([(30.8, 31.5), (30.81, 31.5)])
     assert ground.cut(short, 200, 400) == [(200, 400, short)]
+
+
+def test_old_ways_of_a_release_are_cut_again(tmp_path):
+    grid = shores.Grid((30.0, 31.0, 31.0, 32.0))
+    wide = np.ones(grid.shape, np.float32)
+    wide[:, 100:150] = -1
+    ground = object.__new__(shores.DryGround)
+    ground.regions = [(shapely.box(*grid.box), grid, {(0, 500): wide, (500, NOW): np.ones(grid.shape, np.float32)})]
+    way, away = shapely.LineString([(30.1, 31.5), (30.9, 31.5)]), shapely.LineString([(10.0, 50.0), (10.5, 50.2)])
+    folder = tmp_path / "old-ways"
+    write_lines({(30, 30): [(4, 200, 1500, way, ["way"])], (10, 50): [(4, 200, 1500, away, ["way"])]}, folder)
+    other = (folder / "near" / "10_50.json").read_text()
+    areas = [area for area, _, _ in ground.regions]
+    assert cut_again(folder, areas, lambda row, line: ground.cut(line, row[1], row[2])) == 1
+    near, far = json.loads((folder / "near" / "30_30.json").read_text()), json.loads((folder / "far.json").read_text())
+    assert [row[1:3] for row in near] == [[200, 499], [200, 499], [500, 1500]] and {row[4] for row in near} == {"way"}
+    assert unpacked(near[2][3], NEAR).tolist() == [[30.1, 31.5], [30.9, 31.5]]
+    assert [len(box) for box in far] == [1, 3] and (folder / "near" / "10_50.json").read_text() == other
+    # A second time there is nothing left to cut.
+    assert cut_again(folder, areas, lambda row, line: ground.cut(line, row[1], row[2])) == 0
+
+
+def test_a_road_waits_until_its_ground_is_dry():
+    grid = shores.Grid((30.0, 31.0, 31.0, 32.0))
+    before, after = np.ones(grid.shape, np.float32), np.ones(grid.shape, np.float32)
+    before[:, 100:200], after[:, 180:] = -5_000, -5_000
+    ground = object.__new__(shores.DryGround)
+    ground.regions = [(shapely.box(*grid.box), grid, {(0, 1942): before, (1942, NOW): after})]
+    polder, old, bridge, away = (np.array([(lon, 31.5), (lon + 0.05, 31.5)]) for lon in (30.5, 30.1, 30.8, 10.0))
+    assert ground.since([polder, old, bridge, away]).tolist() == [1942, 0, shores.FIRST_YEAR, shores.FIRST_YEAR]
 
 
 def test_the_source_can_be_published():
