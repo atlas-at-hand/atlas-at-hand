@@ -71,7 +71,7 @@ export interface Unit {
   /** False for a unit that gets no name on the map. */
   named?: false;
   type: string;
-  looks: 'land' | 'crowd' | 'ship' | 'air';
+  looks: 'land' | 'crowd' | 'ship' | 'air' | 'fire' | 'floats';
   size: [width: number, depth: number];
   echelon?: string;
   strength?: number;
@@ -354,6 +354,9 @@ export function around(person: Person, units: ReadonlyMap<string, Unit>, from: n
   return [from, ...turns.filter((m) => m > from && m < until)].some((minute) => personAt(person, minute, units) !== null);
 }
 
+/** Whether it is a fire or a line of floats, which goes nowhere. */
+export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats';
+
 /** The shortest way in metres that counts as a route, rather than a few steps. */
 const ROUTE = 20;
 
@@ -371,7 +374,7 @@ export const routeAt = (who: Unit | Person, minute: number): boolean | null => r
 
 /** Who takes a route between two minutes that is only a guess, and who one that a source names. Some do both. */
 export function routes({ units, people }: Pick<Happening, 'units' | 'people'>, from: number, until: number): { guessed: string[]; told: string[] } {
-  const all = [...units, ...people].map((who) => ({ name: who.name, sure: routesOf(who, from, until) }));
+  const all = [...units.filter((unit) => !lies(unit)), ...people].map((who) => ({ name: who.name, sure: routesOf(who, from, until) }));
   return { guessed: all.filter(({ sure }) => sure.includes(false)).map(({ name }) => name), told: all.filter(({ sure }) => sure.includes(true)).map(({ name }) => name) };
 }
 
