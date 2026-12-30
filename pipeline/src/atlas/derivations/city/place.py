@@ -618,12 +618,42 @@ VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, ba
 # the river in Lake Ilmen on the rest. The river runs about 18 m up and the hills around reach no more than 40 m.
 NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 
+# On the old town, so that it and Theoderic's mausoleum lie on the finer ground, and Classe with its port and pinewood in the south, the ship
+# canal, Marina di Ravenna and the sea in the east, the pinewood of San Vitale and the lagoons of the north-east on the rest. The ground lies
+# a metre or two above the sea, and in the drained lagoons below it.
+RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
+# On the Avenida de la Constitución, north of the cathedral, so that the old town, Triana, La Cartuja and the park of María Luisa lie on the
+# finer ground in the middle, and Italica 8 km to the north-west, the Copper Age town of Valencina and El Carambolo on the edge of the
+# Aljarafe, the old bends of the Guadalquivir, the airport and Dos Hermanas on the rest. The plain lies 3 to 15 m above the sea and the
+# plateau of the Aljarafe rises to some 150 m. Its story begins with Valencina.
+SEVILLE = City("seville", 37.3860, -5.9920, first=-2699)
+
+# On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
+# lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the
+# Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
+SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
+
+# On Russian Hill's western foot, so that Yerba Buena Cove with the towers of today, Chinatown, Mission Dolores and the Presidio lie on the
+# finer ground in the middle, and the Golden Gate with its bridge, Alcatraz, Angel Island, the Marin Headlands and Sausalito, Ocean
+# Beach, Hunters Point, San Bruno Mountain, Treasure Island, the port of Oakland and the shellmound of Emeryville 12 km to the east on
+# the rest. The hills of the city rise to 283 m, and San Bruno Mountain to 400. Its story begins with the shellmounds of the Ohlone and those before them.
+SAN_FRANCISCO = City("san_francisco", 37.7900, -122.4200, first=-2999)
+
+# By the Plaça de Catalunya, so that the old town, the Eixample, Montjuïc and the port lie on the finer ground, and the ridge of
+# Collserola, the airport in the delta of the Llobregat, Sant Cugat and Badalona on the rest. A third of the square is the sea.
+BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
+
 # The Altis, so that the sanctuary, the hippodrome, the hill of Kronos and today's village lie on the finer ground, and the valley of the
 # Alpheios with Pisa, Miraka, Krestena and Skillous on the rest. The valley floor lies 25 to 40 m up and the hills reach 800 m.
 OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
+# In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
+# the Thirteen Factories lie on the finer ground, and the Pearl River with Honam, Huangpu's pagoda at Pazhou, Tianhe's
+# towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
+GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

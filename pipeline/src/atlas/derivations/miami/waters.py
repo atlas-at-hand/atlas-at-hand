@@ -24,12 +24,13 @@ ISLAND = 2_600_000
 
 
 def surveyed(entries: list[dict]) -> dict[int, tuple[BaseGeometry, BaseGeometry]]:
-    """Of each survey, the area it covers and the land in it."""
+    """Of each survey, the area it covers, one outline or several, and the land in it."""
     out = {}
     for entry in entries:
         land = [shapely.make_valid(shapely.Polygon([place.spot(p) for p in outline], [[place.spot(p) for p in hole] for hole in holes]))
                 for outline, *holes in entry["land"]]
-        out[entry["year"]] = (place.area(entry["area"]), shapely.union_all(land))
+        covered = [place.area(area) for area in entry.get("areas") or [entry["area"]]]
+        out[entry["year"]] = (shapely.union_all(covered) if len(covered) > 1 else covered[0], shapely.union_all(land))
     return out
 
 
@@ -51,13 +52,19 @@ def ages(geography: dict, surveys: dict[int, tuple[BaseGeometry, BaseGeometry]],
         water = _like(water.union(sea.difference(seen)).intersection(window), sea, grown, shapely.union_all(edges).buffer(9))
         for fill in geography["filled"]:
             if place.year(fill["from"]) > until:
-                water = water.union(_fill(fill, [surveys[year][1] for year in bases], window.difference(sea)))
+                made = _fill(fill, [surveys[year][1] for year in bases], window.difference(sea))
+                # A fill with a `shore` goes only as far as the land of that survey.
+                water = water.union(made.difference(surveys[fill["shore"]][1]) if "shore" in fill else made)
         for cut in geography["cuts"]:
             if place.year(cut["from"]) > until:
                 water = water.difference(place.area(cut["area"]))
         for old in geography["channels"]:
             if place.year(old["from"]) <= until < place.year(old["to"]):
                 water = water.union(shapely.LineString([place.spot(p) for p in old["points"]]).buffer(old["width"] / 2))
+        # Banks and causeways of earth that ran out into the water and are gone.
+        for mole in geography.get("moles", []):
+            if place.year(mole["from"]) <= until < place.year(mole["to"]):
+                water = water.difference(shapely.LineString([place.spot(p) for p in mole["points"]]).buffer(mole["width"] / 2, cap_style="flat"))
         ponds = [p for p in lakes if _dug(p, geography) <= until]
         return until, without_specks(shapely.union_all([water, *ponds]).intersection(window).buffer(3).buffer(-3))
 

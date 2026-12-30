@@ -1,6 +1,8 @@
 """The ground of the battles in content/battlefields, on made-up hills and shapes."""
 
 import json
+from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -59,6 +61,11 @@ def test_a_shore_can_be_moved():
     assert sea(minus=[square(10.05, 50.001 if south else 50.03)]).area == pytest.approx(plain.area - 0.00005)
 
 
+def test_an_area_is_an_area_even_where_an_outline_doubles_back():
+    houses = Shape(kind="building", basis="A plan", polygon=[(20.1, 40.1), (20.2, 40.1), (20.2, 40.2), (20.1, 40.2)], plus=[[(20.4, 40.4), (20.5, 40.4), (20.5, 40.5), (20.5, 40.4)]])
+    assert "polygons" in battlegrounds._coordinates(battlegrounds.placed(houses, (20, 40, 21, 41), []), 0)
+
+
 def test_contours_go_round_a_hill():
     x, y = np.meshgrid(np.linspace(-1, 1, 81), np.linspace(-1, 1, 81))
     lines = battlegrounds.contours(100 * (1 - np.hypot(x, y)), (0.0, 0.0, 1.0, 1.0), [50.0, 20.0, 500.0])
@@ -78,6 +85,14 @@ def test_the_shade_falls_away_from_the_light_and_not_on_water():
     assert (south[:, 30:, 3] == 0).all()
 
 
+def test_a_ground_can_be_flat():
+    # No tile of heights is read here: there is none for this box.
+    lines, picture = battlegrounds.relief(ground(relief=False), shapely.Polygon(), Path("/nowhere"))
+    assert lines["contours"] == [] and picture[:4] == b"RIFF"
+    assert not any("heights" in note for note in battlegrounds.about(ground(relief=False)))
+    assert any("heights" in note for note in battlegrounds.about(ground()))
+
+
 def test_a_ground_comes_out_as_the_map_reads_it(monkeypatch, tmp_path):
     hills = np.tile(np.sin(np.linspace(0, 9, 240)) * 40 + 200, (185, 1))
     monkeypatch.setattr(battlegrounds, "heights", lambda box, data: hills)
@@ -85,14 +100,32 @@ def test_a_ground_comes_out_as_the_map_reads_it(monkeypatch, tmp_path):
     one = ground(features=[
         {"kind": "water", "name": "The lake", "polygon": [[10.0, 50.0], [10.05, 50.0], [10.05, 50.05], [10.0, 50.05]], "minus": [[[10.01, 50.01], [10.02, 50.01], [10.02, 50.02]]], "basis": "A map", "estimate": True},
         {"kind": "village", "name": "Upper", "at": [10.07, 50.02], "across_m": [600, 200], "basis": "A map"},
+        {"kind": "block", "settlement": "Upper", "at": [10.08, 50.02], "across_m": [60, 40], "basis": "A map"},
         {"kind": "earthwork", "line": [[10.06, 50.03], [10.07, 50.03]], "from": "-216-08-02T10:00", "basis": "A book"},
     ])
     out, picture = battlegrounds.make(one, battlegrounds.happenings._minute("-216-08-02T06:00"), tmp_path)
     json.dumps(out)
-    lake, village, works = out["features"]
-    assert len(lake["rings"]) == 2 and len(village["rings"]) == 1 and works["from"] == 600
+    lake, village, block, works = out["features"]
+    assert len(lake["rings"]) == 2 and len(village["rings"]) == 1 and works["from"] == 600 and block["settlement"] == "Upper"
     assert out["ground"] == "ploughland" and out["interval"] == 5 and picture[:4] == b"RIFF"
     # No contour runs through the lake, which is the western half, but over its island.
     xs = [x for c in out["contours"] for line in c["lines"] for x in line[::2]]
     assert out["contours"] and min(xs) > -3000
     assert "Estimated: The lake." in out["about"] and out["about"][0] == "Nobody was there."
+
+
+def test_a_source_of_several_files_is_read_whole_and_only_once(tmp_path, monkeypatch):
+    lock = SimpleNamespace(files=[SimpleNamespace(sha256="aa"), SimpleNamespace(sha256="bb")])
+    reads = []
+
+    def read(path, box):
+        reads.append(path.name)
+        return [osm.Feature(f"w{len(reads)}", {"waterway": "river"}, shapely.LineString([(0, 0), (1, 1)]))]
+
+    monkeypatch.setattr(battlegrounds, "load_lock", lambda folder, source: lock)
+    monkeypatch.setattr(battlegrounds, "raw_path", lambda data, sha256: tmp_path / sha256)
+    monkeypatch.setattr(battlegrounds.osm, "read", read)
+    one = SimpleNamespace(id="made-up", openstreetmap="two-states", box=(0.0, 0.0, 1.0, 1.0))
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2"]
+    assert [f.id for f in battlegrounds.today(one, tmp_path)] == ["w1", "w2"]
+    assert reads == ["aa", "bb"]
