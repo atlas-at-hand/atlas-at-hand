@@ -1,0 +1,79 @@
+# The High Coast, Umeå, the Kvarken and Vaasa as the land rose out of the Gulf of Bothnia, from about 8300 BCE to today.
+# README.md says how to write such a file. The maps are made by pipeline/src/atlas/derivations/shore_maps_baltic.py.
+id: kvarken
+name: The High Coast and the Kvarken
+box: [17.2, 62.5, 23.2, 64.0]
+sea: [north, south]
+
+note: >-
+  Nowhere on Earth has the land risen more since the ice sheet melted than on the High Coast. The highest beach there now lies 286 metres above the sea, on the hill Skuleberget.
+  When the last ice leaves the coast, about 8300 BCE, the water is the Ancylus Lake, a lake as large as the Baltic. It covers all of
+  Ostrobothnia in Finland and reaches far up the Swedish valleys. Later it becomes the salty Littorina Sea. On the steep Swedish side the
+  shore moves little and the islands grow into high hills. On the flat Finnish side the shore moves west by more than 100 kilometres. The oldest
+  harbour of Vaasa becomes too shallow in the 1640s and its harbour moves. After the town burns down in 1852 it is built again 7 kilometres closer to the sea, in 1862. Söderfjärden,
+  a round bay in the crater of a meteorite, dries up and people pump out its last water in the 1920s. The land still rises
+  by 8 to 10 millimetres a year, and new islets come up in the Kvarken. In about 2,000 years it may be dry land from Finland to Sweden, and the Bothnian Bay a lake.
+
+method: >-
+  On the Swedish side the shores until 1850 come from the shore displacement model of the Geological Survey of Sweden (SGU), as at Mälaren. That model has
+  only coarse heights in Finland. There the atlas lays the level of each year, from the same published curves, over the ground model of the National Land Survey of
+  Finland with cells of 10 metres. What lies lower and joins the sea is water. The level is tilted, since the land rises fastest between the High Coast, Umeå and Vaasa. Today's lakes
+  show in every year in which the sea does not cover them, without the reservoirs of the 20th century near Seinäjoki. Today's water is OpenStreetMap's.
+uncertainty: >-
+  A shore can be up to 500 years off. Ostrobothnia is so flat that a metre more or less moves it by a kilometre or more. For Ångermanland another study has the
+  water at 152 metres about 7150 BCE and 128 metres about 5850 BCE, where this model has 177 and 126. Later mud, bogs, erosion, digging and dykes are ignored,
+  so the wide plains of clay along the Kyrönjoki may have been sea for longer than the map shows, and Söderfjärden was deeper. The dates of the Ancylus Lake and the Littorina Sea differ by several centuries between authors.
+  Inside the square of the 3D city of Umeå the city's own water follows other heights, and differs from this one in about 4 of 100 places.
+
+sources:
+  - {title: "Geological Survey of Sweden (2024), Strandförskjutningsmodell, product description (in Swedish), CC0", url: "https://resource.sgu.se/dokument/produkter/strandforskjutningsmodell-beskrivning.pdf"}
+  - {title: "Påsse and Daniels (2015), Past shore-level and sea-level displacements, SGU Rapporter och meddelanden 137", url: "https://resource.sgu.se/dokument/publikation/rm/rm137rapport/rm137-rapport.pdf"}
+  - {title: "National Land Survey of Finland, Elevation model 10 m, CC BY 4.0", url: "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-10-m"}
+  - {title: "High Coast (Wikipedia)", url: "https://en.wikipedia.org/wiki/High_Coast"}
+  - {title: "Skuleberget (Wikipedia)", url: "https://en.wikipedia.org/wiki/Skuleberget"}
+  - {title: "Kvarken (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kvarken"}
+  - {title: "Vaasa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Vaasa"}
+  - {title: "Gamla Vasa (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Gamla_Vasa"}
+  - {title: "Söderfjärden (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/S%C3%B6derfj%C3%A4rden"}
+  - {title: "Ancylus Lake (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ancylus_Lake"}
+  - {title: "Littorina Sea (Wikipedia)", url: "https://en.wikipedia.org/wiki/Littorina_Sea"}
+
+attribution: Shores of the Kvarken by Atlas at hand (CC BY-SA 4.0), from the shore displacement model of the Geological Survey of Sweden (SGU, CC0) and the elevation model 10 m of the National Land Survey of Finland (2019, CC BY 4.0), changed, with © OpenStreetMap contributors (ODbL)
+openstreetmap: [openstreetmap-sweden-2026, openstreetmap-finland-2026]
+cut_rivers: true
+wide_rivers: true
+
+# The ice of the default reconstruction leaves here at this date.
+reconstruction_until: 8300 BCE
+
+coasts:
+  # The Ancylus Lake at its highest, 17 metres above the ocean.
+  - {year: 8250 BCE, map: baltic-8250bce}
+  - {year: 7550 BCE, map: baltic-7550bce}
+  # The Littorina Sea.
+  - {year: 6500 BCE, map: baltic-6500bce}
+  - {year: 5500 BCE, map: baltic-5500bce}
+  - {year: 4500 BCE, map: baltic-4500bce}
+  - {year: 3500 BCE, map: baltic-3500bce}
+  - {year: 2500 BCE, map: baltic-2500bce}
+  - {year: 1000 BCE, map: baltic-1000bce}
+  - {year: 500 BCE, map: baltic-500bce}
+  - {year: 1, map: baltic-1}
+  - {year: 800, map: baltic-800}
+  # Vaasa is founded in 1606.
+  - {year: 1600, map: baltic-1600}
+  - {year: 1850, map: baltic-1850}
+  - {year: 2000, map: today}
+
+# Today's courses, each from when its ground was dry, up to the edge of the box. Outside it the sea is that of the reconstruction, which these would cross.
+rivers:
+  - {name: Ångermanälven, openstreetmap: [Ångermanälven], area: &box [[17.2, 62.5], [23.2, 62.5], [23.2, 64.0], [17.2, 64.0]], periods: [[8250 BCE, now]]}
+  - {name: Indalsälven, openstreetmap: [Indalsälven], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Gideälven, openstreetmap: [Gideälven], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Lögdeälven, openstreetmap: [Lögdeälven], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Öre älv, openstreetmap: [Öre älv], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Umeälven, openstreetmap: [Umeälven], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Vindelälven, openstreetmap: [Vindelälven], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Kyrönjoki, openstreetmap: [Kyrönjoki, Kyro älv], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Lapuanjoki, openstreetmap: [Lapuanjoki, Lappo å, Nykarleby älv], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Ähtävänjoki, openstreetmap: [Esse å], area: *box, periods: [[8250 BCE, now]]}

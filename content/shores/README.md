@@ -56,6 +56,7 @@ rivers:                                 # from the parting to the sea, cut where
 - **Between two years** a shore moves evenly. A change within one year, such as a cut dyke, takes two entries a year apart. The distances in the files stop at 30 km, so where a shore moves further than about 50 km, write one or two years in between. Otherwise pale ground that is neither land nor sea shows halfway.
 - **From `none` or to `none`** a lake grows from its middle or shrinks to it.
 - **A beach** stays between the sea and a lagoon drawn by hand. Today's water comes as it is.
+- **Land that rises out of the sea**, as around the Baltic, has maps that `shore_maps_baltic.py` makes from heights and the level of each year. `baltic-1200` is that of 1200 and `baltic-500bce` that of 500 BCE. For a new year add it to `YEARS` there. They exist for the boxes of `malaren.yaml`, `kvarken.yaml` and `oulu.yaml` only.
 - **Land below the sea** behind dykes needs nothing special. What these files call land the map draws as land, whatever its height.
 - **The box cuts today's coastline** at both ends. An extract ends its coastline a little outside its country, and where the coastline ends inside the box, land and sea become one.
 - **A map** needs an open licence, a source record and a reader in `shore_maps.py`. Name it in `attribution`. Rivers narrower than 400 metres are left out of its water, so draw them under `rivers`.
@@ -69,6 +70,7 @@ In `pipeline/`:
     uv run python -m atlas.derivations.shores check           # and --links for its Wikipedia articles
     uv run atlas derive world-at-war                          # after a new region, whose rivers it hides
     uv run atlas fetch rce-paleogeography-2.1                 # the maps of the Rhine delta
+    uv run atlas fetch sgu-shore-displacement-1.0             # 210 MB, for the Baltic, with nls-finland-dem-10m-2019 (700 MB)
     uv run atlas derive shores --step today                   # 3 to 8 minutes. Reads the regions that are new, or whose box, extracts or names of rivers changed
     uv run atlas derive shores --step shores
     uv run atlas derive shores --step roads                   # keeps the old ways and the modern roads of the release off the water of their time

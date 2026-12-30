@@ -46,6 +46,7 @@ from atlas.importers import (
     viabundus,
     legacy_vegetation,
     nadi1,
+    nls_finland_dem,
     namphora,
     osm_bosnia,
     osm_greece,
@@ -56,6 +57,7 @@ from atlas.importers import (
     osm_cuba,
     osm_czechia,
     osm_egypt,
+    osm_finland,
     osm_gcc,
     osm_idf,
     osm_india,
@@ -217,6 +219,7 @@ from atlas.importers import (
     osm_norcal,
     usgs_3dep_san_francisco,
     sf_buildings,
+    sgu_shore_displacement,
     osm_southern_russia,
     osm_haiti,
     osm_bulgaria,
@@ -444,6 +447,9 @@ DOWNLOADS = {
     osm_kosovo.SOURCE_ID: osm_kosovo.DOWNLOADS,
     osm_chugoku.SOURCE_ID: osm_chugoku.DOWNLOADS,
     osm_kyushu.SOURCE_ID: osm_kyushu.DOWNLOADS,
+    osm_finland.SOURCE_ID: osm_finland.DOWNLOADS,
+    nls_finland_dem.SOURCE_ID: nls_finland_dem.DOWNLOADS,
+    sgu_shore_displacement.SOURCE_ID: sgu_shore_displacement.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

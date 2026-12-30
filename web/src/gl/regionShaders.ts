@@ -75,32 +75,52 @@ uniform bool natural;
 uniform vec3 lakeInk;
 // Lakes do not reach on to the land around them.
 bool held(vec4 area) { return area.a >= FAINT && distance(area.rgb, lakeInk * area.a) > 0.02; }
+// Land of today that no state holds (BARE in regions/tables.ts). Nothing shows there, and no state reaches past it.
+bool bare(vec4 area) { return area.r > area.a + 0.002; }
 out vec4 colour;
 void main() {
   vec4 area = texelFetch(drawn, ivec2(gl_FragCoord.xy), 0);
+  bool none = bare(area);
   Place p = place();
   // States are drawn within the coasts and lakes of today. Where the shores of the date have land beyond those, they reach on to it.
-  if (natural && area.a < FAINT && shoreAt(p.uv, p.dx, p.dy).y > 0.5) {
+  bool within = natural && !none && shoreAt(p.uv, p.dx, p.dy).y > 0.5;
+  ivec2 edge = textureSize(drawn, 0) - 1;
+  if (within && area.a < FAINT) {
     float reach = 2.5 / max(length(p.dy) * 20015.0, 1e-6);
-    ivec2 edge = textureSize(drawn, 0) - 1;
-    for (int i = 0; i < 144; i++) {
+    int until = 144;
+    for (int i = 0; i < until; i++) {
       int ring = i / 12 + 1;
       float angle = (float(i - (ring - 1) * 12) + 0.5 * float(ring - ring / 2 * 2)) * 0.5235988;
       vec2 way = vec2(cos(angle), sin(angle));
       vec4 found = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy + way * float(ring) * reach), ivec2(0), edge), 0);
+      if (bare(found)) break;
       if (!held(found)) continue;
-      // Past the smoothed edge, unless the land there is too narrow.
+      // Past the smoothed edge.
       vec4 past = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy + way * (float(ring) * reach + 3.0)), ivec2(0), edge), 0);
-      area = past.a > found.a && held(past) ? past : found;
-      break;
+      bool whole = held(past) && past.a >= found.a;
+      if (whole) found = past;
+      if (found.a > area.a) area = found;
+      if (whole) break;
+      // A corner or narrow land, whose smoothed edge is paler than the state. Two more rings may find more of it.
+      until = min(until, i + 24);
     }
+  } else if (within && held(area)) {
+    // The smoothed edge itself would show as a line where the state goes on beyond it.
+    vec4 most = area;
+    bool border = false;
+    for (int i = 0; i < 4; i++) {
+      vec4 beside = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy) + ivec2(i / 2 * 4 - 2, i % 2 * 4 - 2), ivec2(0), edge), 0);
+      border = border || bare(beside);
+      if (held(beside) && beside.a > most.a) most = beside;
+    }
+    if (!border) area = most;
   }
   if (natural) {
     area *= max(landAt(groundHeight(p)), dryAt(satellite(p.uv, p.dx, p.dy)) * (1.0 - shoreAt(p.uv, p.dx, p.dy).y));
     float ice = textureGrad(shares, p.uv, p.dx, p.dy).r;
     area *= 1.0 - clamp((ice - 0.5) / max(fwidth(ice), 1e-3) + 0.5, 0.0, 1.0);
   }
-  if (area.a * p.cover == 0.0) discard;
+  if (none || area.a * p.cover == 0.0) discard;
   colour = vec4(area.rgb * (shaded ? shade(p) : 1.0), area.a) * p.cover;
 }`;
 

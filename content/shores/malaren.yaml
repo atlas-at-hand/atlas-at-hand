@@ -1,0 +1,82 @@
+# Lake Mälaren, the archipelago of Stockholm and the coast of Uppland as the land rose out of the Baltic, from about 9300 BCE to today.
+# README.md says how to write such a file. The maps are made by pipeline/src/atlas/derivations/shore_maps_baltic.py.
+id: malaren
+name: Mälaren and Stockholm's archipelago
+box: [15.1, 58.7, 19.5, 60.6]
+sea: [east, north, south]
+
+note: >-
+  The ice sheet pressed this land down, and since the ice melted it has been rising out of the Baltic. When the ice leaves, about 9300 BCE,
+  the sea stands some 160 metres higher than today, and only the highest hills in the west are dry. This is the Yoldia Sea, which joins the ocean through a
+  strait across central Sweden. The land rises faster than the sea, closes the strait, and the Baltic becomes the Ancylus Lake.
+  When the ocean comes back through Denmark, it becomes the salty Littorina Sea. All this time islands grow and join, and hills become
+  a broad land. About 1000 BCE the plain of Uppsala is still a bay. About 800 ships sail from the open Baltic to Birka, on an island in
+  a long inlet with water 5 metres higher than today, and boats come up close to Old Uppsala. By about 1200 the narrows at Stockholm and Södertälje
+  are so shallow that ships have to unload there, and the inlet becomes a lake, Mälaren. Stockholm grows up at its outlet. The land still rises here by almost half a metre in a century.
+
+method: >-
+  The shores until 1850 come from the shore displacement model of the Geological Survey of Sweden (SGU). It fits a curve to dated lakes that the
+  falling sea cut off, tide gauges and the highest old shorelines, and lays the level of each age over the heights of today's ground. The atlas turns its maps into one image of the
+  height at which each place left the sea, and draws the years here from that with the same curves. The water is higher in the north, where the land rises faster. Today's lakes show in
+  every year in which the sea does not cover them. Today's water is OpenStreetMap's.
+uncertainty: >-
+  SGU says that its model shows the general course and not details. A shore can be up to 500 years off, and the level a few metres before
+  the Bronze Age. Later mud, erosion, digging and filled land are ignored, so narrow bays that have silted up and thresholds that people dug out may be wrong. The dates of
+  the stages of the Baltic differ between authors. The model has the Yoldia Sea until 8550 BCE and the Ancylus Lake until 6950 BCE, others put
+  both changes 200 to 900 years earlier. Mälaren became a lake slowly between about 1000 and 1300, and its level was never exactly the sea's after that, but the map does not
+  show the difference. Inside the square of the 3D city of Stockholm and that of Uppsala the city's own water follows other heights, and differs from this one in 2 to 3 of 100 places since 500.
+
+sources:
+  - {title: "Geological Survey of Sweden (2024), Strandförskjutningsmodell, product description (in Swedish), CC0", url: "https://resource.sgu.se/dokument/produkter/strandforskjutningsmodell-beskrivning.pdf"}
+  - {title: "Påsse and Daniels (2015), Past shore-level and sea-level displacements, SGU Rapporter och meddelanden 137", url: "https://resource.sgu.se/dokument/publikation/rm/rm137rapport/rm137-rapport.pdf"}
+  - {title: "Mälaren (Wikipedia)", url: "https://en.wikipedia.org/wiki/M%C3%A4laren"}
+  - {title: "Mälaren (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/M%C3%A4laren"}
+  - {title: "Norrström (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Norrstr%C3%B6m"}
+  - {title: "Birka (Wikipedia)", url: "https://en.wikipedia.org/wiki/Birka"}
+  - {title: "Gamla Uppsala (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gamla_Uppsala"}
+  - {title: "Yoldia Sea (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yoldia_Sea"}
+  - {title: "Ancylus Lake (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ancylus_Lake"}
+  - {title: "Littorina Sea (Wikipedia)", url: "https://en.wikipedia.org/wiki/Littorina_Sea"}
+
+attribution: Shores of Mälaren by Atlas at hand (CC BY-SA 4.0), from the shore displacement model of the Geological Survey of Sweden (SGU, CC0), changed, with © OpenStreetMap contributors (ODbL)
+openstreetmap: [openstreetmap-sweden-2026]
+cut_rivers: true
+wide_rivers: true
+
+# The ice of the default reconstruction leaves here at this date.
+reconstruction_until: 9300 BCE
+
+coasts:
+  # The Yoldia Sea.
+  - {year: 9250 BCE, map: baltic-9250bce}
+  # The land closes the strait to the ocean.
+  - {year: 8550 BCE, map: baltic-8550bce}
+  # The Ancylus Lake at its highest, 17 metres above the ocean.
+  - {year: 8250 BCE, map: baltic-8250bce}
+  - {year: 7550 BCE, map: baltic-7550bce}
+  # The Littorina Sea.
+  - {year: 6500 BCE, map: baltic-6500bce}
+  - {year: 5500 BCE, map: baltic-5500bce}
+  - {year: 4500 BCE, map: baltic-4500bce}
+  - {year: 3500 BCE, map: baltic-3500bce}
+  - {year: 2500 BCE, map: baltic-2500bce}
+  - {year: 1000 BCE, map: baltic-1000bce}
+  - {year: 500 BCE, map: baltic-500bce}
+  - {year: 1, map: baltic-1}
+  # Birka.
+  - {year: 800, map: baltic-800}
+  # Mälaren is cut off.
+  - {year: 1200, map: baltic-1200}
+  - {year: 1850, map: baltic-1850}
+  - {year: 2000, map: today}
+
+# Today's courses, each from when its ground was dry, up to the edge of the box. Outside it the sea is that of the reconstruction, which these would cross.
+rivers:
+  - {name: Dalälven, openstreetmap: [Dalälven], area: &box [[15.1, 58.7], [19.5, 58.7], [19.5, 60.6], [15.1, 60.6]], periods: [[9250 BCE, now]]}
+  - {name: Arbogaån, openstreetmap: [Arbogaån], area: *box, periods: [[9250 BCE, now]]}
+  - {name: Hedströmmen, openstreetmap: [Hedströmmen], area: *box, periods: [[9250 BCE, now]]}
+  - {name: Kolbäcksån, openstreetmap: [Kolbäcksån], area: *box, periods: [[9250 BCE, now]]}
+  - {name: Svartån, openstreetmap: [Svartån], area: *box, periods: [[9250 BCE, now]]}
+  - {name: Eskilstunaån, openstreetmap: [Eskilstunaån], area: *box, periods: [[9250 BCE, now]]}
+  - {name: Fyrisån, openstreetmap: [Fyrisån], area: *box, periods: [[9250 BCE, now]]}
+  - {name: Nyköpingsån, openstreetmap: [Nyköpingsån], area: *box, periods: [[9250 BCE, now]]}

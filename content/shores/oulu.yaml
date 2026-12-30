@@ -1,0 +1,64 @@
+# The coast at Oulu, Hailuoto and Raahe as the land rose out of the Bothnian Bay, from about 8300 BCE to today.
+# README.md says how to write such a file. The maps are made by pipeline/src/atlas/derivations/shore_maps_baltic.py.
+id: oulu
+name: Oulu and Hailuoto
+box: [24.0, 64.5, 26.2, 65.4]
+sea: [west, north]
+
+note: >-
+  This flat coast at the head of the Baltic is young. When the ice sheet melts, the Ancylus Lake and then the salty Littorina Sea cover all of it. The land rises
+  out of the water, fast at first and by less than a centimetre a year today, and the shore moves west. About 2000 BCE it runs near
+  today's Muhos, 25 kilometres inland. The mouth of the river Oulujoki moves with it, down to where Oulu is founded in 1605. The island of
+  Hailuoto comes up out of the sea as a few sandbanks about 1,700 years ago. Its four parts were still separate islands two
+  centuries ago, and one day it will join the mainland.
+
+method: >-
+  The level of each year comes from the curves that the Geological Survey of Sweden published for the whole of the Baltic, which use Finnish dates and tide gauges
+  too. The atlas lays it over the ground model of the National Land Survey of Finland with cells of 10 metres. What lies lower and joins the sea is water. Today's lakes
+  show in every year in which the sea does not cover them, without the reservoirs of the 20th century near Raahe. Today's water is OpenStreetMap's.
+uncertainty: >-
+  A shore can be up to 500 years off, and a metre more or less moves it by a kilometre on this flat ground. Later mud, bogs, dunes, erosion, digging and
+  harbours are ignored. The sand of Hailuoto still moves, so the shapes of its first islands are only roughly known. The dates of the Ancylus Lake and the Littorina Sea differ by several centuries between authors.
+
+sources:
+  - {title: "Påsse and Daniels (2015), Past shore-level and sea-level displacements, SGU Rapporter och meddelanden 137", url: "https://resource.sgu.se/dokument/publikation/rm/rm137rapport/rm137-rapport.pdf"}
+  - {title: "National Land Survey of Finland, Elevation model 10 m, CC BY 4.0", url: "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-10-m"}
+  - {title: "Hailuoto (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hailuoto"}
+  - {title: "Oulu (Wikipedia)", url: "https://en.wikipedia.org/wiki/Oulu"}
+  - {title: "Ancylus Lake (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ancylus_Lake"}
+  - {title: "Littorina Sea (Wikipedia)", url: "https://en.wikipedia.org/wiki/Littorina_Sea"}
+
+attribution: Shores at Oulu by Atlas at hand (CC BY-SA 4.0), from the elevation model 10 m of the National Land Survey of Finland (2019, CC BY 4.0) and the curves of Påsse and Daniels (2015), changed, with © OpenStreetMap contributors (ODbL)
+openstreetmap: [openstreetmap-finland-2026]
+cut_rivers: true
+wide_rivers: true
+
+# The ice of the default reconstruction leaves here at this date.
+reconstruction_until: 8300 BCE
+
+coasts:
+  # The Ancylus Lake.
+  - {year: 8250 BCE, map: baltic-8250bce}
+  # The Littorina Sea.
+  - {year: 6500 BCE, map: baltic-6500bce}
+  - {year: 5500 BCE, map: baltic-5500bce}
+  - {year: 4500 BCE, map: baltic-4500bce}
+  - {year: 3500 BCE, map: baltic-3500bce}
+  - {year: 2500 BCE, map: baltic-2500bce}
+  - {year: 1750 BCE, map: baltic-1750bce}
+  - {year: 1000 BCE, map: baltic-1000bce}
+  - {year: 500 BCE, map: baltic-500bce}
+  - {year: 1, map: baltic-1}
+  - {year: 400, map: baltic-400}
+  - {year: 800, map: baltic-800}
+  - {year: 1200, map: baltic-1200}
+  - {year: 1600, map: baltic-1600}
+  - {year: 1850, map: baltic-1850}
+  - {year: 2000, map: today}
+
+# Today's courses, each from when its ground was dry, up to the edge of the box. Outside it the sea is that of the reconstruction, which these would cross.
+rivers:
+  - {name: Oulujoki, openstreetmap: [Oulujoki], area: &box [[24.0, 64.5], [26.2, 64.5], [26.2, 65.4], [24.0, 65.4]], periods: [[8250 BCE, now]]}
+  - {name: Siikajoki, openstreetmap: [Siikajoki], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Kiiminkijoki, openstreetmap: [Kiiminkijoki], area: *box, periods: [[8250 BCE, now]]}
+  - {name: Iijoki, openstreetmap: [Iijoki], area: *box, periods: [[8250 BCE, now]]}
