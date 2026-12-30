@@ -194,15 +194,17 @@ export interface WayPoint {
   m: number;
   at: LonLat;
   sure?: true;
+  /** It leaves the map here, and nobody knows of a way to the next point. */
+  gone?: true;
 }
 
 /** The way of a track, round its corners, as points close enough to each other to bend with the globe. */
-export function wayOf(track: readonly (WayPoint & { way?: LonLat[] })[]): WayPoint[] {
+export function wayOf(track: readonly (WayPoint & { way?: LonLat[]; state?: UnitState })[]): WayPoint[] {
   const minutes = turnsOf(track);
-  const turns = track.flatMap(({ at, way, sure }, i) => [at, ...(track[i + 1] ? (way ?? []) : [])].map((spot) => ({ at: spot, ...(sure && { sure }) }))).map((turn, i) => ({ m: minutes[i]!, ...turn }));
+  const turns = track.flatMap(({ at, way, sure, state }, i) => [at, ...(track[i + 1] ? (way ?? []) : [])].map((spot) => ({ at: spot, ...(sure && { sure }), ...(state === 'gone' && { gone: true as const }) }))).map((turn, i) => ({ m: minutes[i]!, ...turn }));
   return turns.flatMap((point, i) => {
     const next = turns[i + 1];
-    if (!next) return [point];
+    if (!next || point.gone) return [point];
     const steps = Math.max(1, Math.ceil(Math.hypot(wrap(next.at[0] - point.at[0]), next.at[1] - point.at[1]) / 2));
     return Array.from({ length: steps }, (_, k) => ({ ...point, m: point.m + ((next.m - point.m) * k) / steps, at: between(point.at, next.at, k / steps) }));
   });
