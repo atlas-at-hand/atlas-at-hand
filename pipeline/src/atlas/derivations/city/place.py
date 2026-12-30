@@ -588,6 +588,11 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
+# lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the
+# Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
+SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

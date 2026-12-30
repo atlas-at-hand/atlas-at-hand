@@ -1579,6 +1579,17 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of Shanghai (2026-12-30)
+
+From the wide Wusong and its creeks in 950 to today in 31 stages: the pagoda of Longhua, the market of 1074, the county of 1292, cotton, the river led into the Huangpu in 1403, the wall of 1553, Yu Garden, Xu Guangqi, the sand junks, the British guns of 1842, the three settlements, the Small Swords, the lanes full of refugees, the arsenal, the mills, the wall coming down, 1921 and 1927, the new Bund, the fires of 1932 and 1937, the Nationalists' centre at Jiangwan, the ghetto in Hongkou, 1949, the workers' villages, the Cultural Revolution, Pudong, the towers, the Expo and today.
+
+- **What is known:** 170 landmarks, most of them on their outlines in OpenStreetMap, sized by published figures where there are any. The claims of the stages, the population and most of the landmarks were checked against the articles they cite, in English or Chinese. The wall follows the ring road laid on its line, the filled creeks the streets that took their beds, with the years they were filled. Today's buildings are Overture's, 290,089 from Shi and others and 80,606 from OpenStreetMap.
+- **What is estimated:** every ordinary house before 1950. The old town has Hangzhou's houses, and the settlements and Zhabei have terraces along lanes between today's streets. How full each quarter was in a year is a guess, and so is how much of it burned in 1932 and 1937. About 300 buildings have a year in OpenStreetMap. The others take theirs from drawn outlines of the growing city, from their height and from satellites. A low house inside the city of 1938 is older than that in about seven cases of ten, and one above six floors is later than 1976. The Wusong before 1403 and the creek that became the Huangpu can be wrong by a kilometre in place and in width. Villages lie where place names keep their names, and their size is a guess.
+- **Known flaws:** the ground is today's, and Copernicus's roofs leave it a few metres uneven. The banks of the Huangpu are today's from 1403 on. The narrow creeks are drawn up to twice as wide as they were, and hundreds of small ones are missing. Pagodas, halls and churches are plain solids, the roof of the opera house is flat, and the Concert Hall stands on its place of today from the start.
+- **Shared code:** a new house style, `shikumen`, and five new shapes of landmarks stand at the end of their lists. `outlines` in `beijing/modern.py` can be given the distances beyond which small houses are left out, and no other city's files change.
+- **Speed** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

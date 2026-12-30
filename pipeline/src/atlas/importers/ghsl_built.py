@@ -34,7 +34,7 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus and Corinth
          "R5_C20",  # Naples
          "R3_C18",  # Edinburgh and Dublin
          "R6_C29",  # Nanjing
-         "R6_C30",  # Hangzhou
+         "R6_C30",  # Hangzhou and Shanghai
          "R6_C25",  # Lahore
          "R6_C18",  # Marrakesh
          "R5_C29",  # Luoyang and Kaifeng

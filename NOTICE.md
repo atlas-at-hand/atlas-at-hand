@@ -1182,6 +1182,16 @@ ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/hangzhou/` are the atlas's
 own.
 
+The houses, streets, waters, walls and trees of Shanghai (`shanghai/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, release 2026-12-16.0, with the same data of OpenStreetMap and of
+Shi and others (2023) as at Hangzhou, under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/shanghai/` are the atlas's own.
+
 The houses, streets, waters, walls and trees of Warsaw (`warsaw/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
 these. The heights of the ground come from the terrain model NMT of Główny
