@@ -605,6 +605,11 @@ AKSUM = City("aksum", 14.1300, 38.7200, first=-720, low=1450.0, base=2130.0)
 # lived among the boulders in the late Stone Age.
 VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, base=460.0, fine=(3200.0, 1900.0))
 
+# South of the bridge between the Detinets and the Trade Side, so that the town inside its rampart, Rurikovo Gorodishche, the monasteries of
+# Yuriev and Antoniev and Peryn's hill lie on the finer ground in the middle, and the Volkhov down to Khutyn in the north and the mouth of
+# the river in Lake Ilmen on the rest. The river runs about 18 m up and the hills around reach no more than 40 m.
+NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

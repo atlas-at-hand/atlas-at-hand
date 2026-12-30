@@ -1618,6 +1618,18 @@ The capital of southern India at Hampi, from the painted rocks of about 1500 BCE
 - **Speed** on the build machine's desktop graphics card while the map turns over the royal centre, in a window of 1,400 by 900 at double sharpness and with other work running: 50 frames a second in 1550 (11 ms and 3.4 million triangles) and 56 today (8 ms, 2.7 million). It has not been measured on a real phone.
 - **Size:** 8 MB on disk for all dates. Deriving takes 3 to 4 minutes on the build machine with other cities being built beside it.
 
+## The town of Veliky Novgorod (2026-12-30)
+
+Novgorod on the Volkhov, from the farms by Lake Ilmen in 750 to today in 33 stages: the fortress of Rurikovo Gorodishche, the first streets of split logs, the baptism, St Sophia, the republic of the assembly and its hired princes, the yards of the Hanse and of Gotland, the fire of 1211, the famine of 1230, the Mongols who turned back, the ramparts, the Detinets of stone and brick, Moscow's conquest in 1478, the people deported, the killings of 1570, the Swedish occupation, the plan of 1778, the monument of 1862, the war of 1941 to 1944, the rebuilding, the digs and today.
+
+- **What is known:** 127 landmarks, those that stand on their outlines in OpenStreetMap, with the dates of their articles. The streets before 1785 are those of a plan of 1756, laid on today's map through churches and towers that still stand. The size of the homesteads, their fences and their log houses follow the digs.
+- **What is estimated:** every single homestead and house before today, how far the town reached in each year and which share of it people lived on, the 26 lost churches of the plan of 1756, the farms of the villages, the fields and the woods. That homesteads stood inside the Detinets until about 1700 is a guess. The oldest walls of the Detinets and the palisade of Gorodishche show an area, not a dug line. Most of today's houses have no year in the map and take one from rules and satellites.
+- **What is debated:** how many people lived in the medieval town, whether the round place at Peryn was a shrine of Perun, whether Rurik's seat was at Gorodishche, and how many died in 1570. The texts say so.
+- **Known flaws:** the Volkhov, Lake Ilmen and the ground lie as today, though the lake changes by metres within a year and the ground of the old town has risen by up to 9 metres. From 30 kilometres up, Lake Ilmen shows the coarse, pointed shore of the map's own lakes over the finer one of the town. Most churches stand without the yards and lesser buildings of their monasteries. About 3,000 houses are drawn in 1940, more than the 2,346 dwellings that were counted.
+- **Shared code:** the Russian church can have three domes, domes like helmets, a middle dome of another colour and a tower for the stairs. No church of another city uses these. The three new kinds stand at the end of their lists, and there is no new style of house.
+- **Speed:** on the build machine while the map turns over the middle, in a large sharp window and with other work running: 57 frames a second today (8 ms and 3.9 million triangles) and in 1450 (9 ms and 5.9 million). It has not been measured on a real phone.
+- **Size:** 11 MB on disk for all dates. Deriving takes 2 to 4 minutes, by how much other work runs beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

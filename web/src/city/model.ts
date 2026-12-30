@@ -273,14 +273,18 @@ export type Shape =
   /** Rings of petals around a hall, as of a lotus flower. */
   | { kind: 'petals'; diameter: number; height: number }
   /**
-   * A Russian church: walls up to `height` with apses at the back, and `domes` onions (1, 5, or 9 with four small ones
-   * over the corners). `dome` is the middle drum's diameter, `top` its cross's. `refectory` is a lower hall in front.
+   * A Russian church: walls up to `height` with apses at the back, and `domes` onions (1, 3 with two by the front, 5, or 9 with
+   * four small ones over the corners). `dome` is the middle drum's diameter, `top` its cross's. `refectory` is a lower hall in front. `crown` is
+   * the colour of the middle dome where the others have another. `helm` domes are shaped like a helmet, as the oldest were, and
+   * `stair` is a tower for the stairs at `at` with a dome of its own.
    */
   | {
       kind: 'onion'; width: number; depth: number; height: number; top: number; domes?: number; dome?: number;
-      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; wall?: 'white' | 'red' | 'plaster' | 'green' | 'blue'; apses?: number;
+      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; crown?: 'gold' | 'green' | 'blue' | 'silver' | 'black';
+      wall?: 'white' | 'red' | 'plaster' | 'green' | 'blue'; apses?: number;
       belfry?: { at: [x: number, y: number]; side: number; height: number; tent?: boolean };
-      refectory?: [width: number, depth: number, height: number];
+      refectory?: [width: number, depth: number, height: number]; helm?: boolean;
+      stair?: { at: [x: number, y: number]; side: number; dome: number; top: number };
     }
   /** A church under a tall tent of eight sides up to `top`, with chapels around it under onions. */
   | {
@@ -571,6 +575,10 @@ export type Shape =
   | { kind: 'longhouse'; width: number; depth: number; height: number }
   | { kind: 'barn'; width: number; depth: number; height: number; count?: number; paint?: 'red' | 'grey' }
   | { kind: 'klockstapel'; width: number; depth: number; height: number }
+  /** Novgorod (novgorod.ts). The monument of 1862, a wall with bells in its `arches`, and a church of logs under a gable, a tent or 13 domes. */
+  | { kind: 'millennium'; diameter: number; height: number }
+  | { kind: 'zvonnitsa'; width: number; depth: number; height: number; arches: number }
+  | { kind: 'logchurch'; width: number; depth: number; height: number; top: number; domes?: 1 | 13; tented?: boolean }
   /**
    * Florence (florence.ts). Santa Maria del Fiore with its front to the west: `width` over its apses, `depth` long, the nave's
    * roof at `height`, the top of the `drum`, the dome `across` and the cross at `top`. `built` is how far it had come, and
