@@ -39,7 +39,7 @@ from shapely.geometry.base import BaseGeometry
 from atlas import grids
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.derivations import shore_maps
-from atlas.derivations.road_files import FAR, NEAR, whole, write_json
+from atlas.derivations.road_files import FAR, NEAR, cut_again, whole, write_json
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.handwritten import NOW, Id, Point, Source, Strict, Text, Year, missing_articles
 from atlas.importers import osm
@@ -824,7 +824,20 @@ def write(record: SourceRecord, _lock: SourceLock | None, data: Path, release: s
     return products
 
 
-STEPS = {"today": today, "shores": write}
+def old_ways(_record: SourceRecord, _lock: SourceLock | None, data: Path, release: str) -> list[VectorSet]:
+    """Cut the dashed old ways that the release has already to the ground that was dry in their time.
+
+    `atlas derive grip4-2018` does the same when it makes them, but needs 4 GB of sources. Ways that were cut for a sea that a
+    region no longer has come back only with that.
+    """
+    folder = data / "web" / release / "old-ways"
+    if (folder / "index.json").exists():
+        dry = DryGround(data)
+        print(f"old ways cut again in {cut_again(folder, [area for area, _, _ in dry.regions], dry.cut)} boxes")
+    return []
+
+
+STEPS = {"today": today, "shores": write, "old-ways": old_ways}
 
 
 def main(arguments: list[str]) -> int:

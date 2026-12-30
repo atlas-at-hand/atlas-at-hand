@@ -46,7 +46,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.derivations import old_ways, shores
-from atlas.derivations.road_files import BOX, FAR, NEAR, STILL, lengths, packed, write_json
+from atlas.derivations.road_files import BOX, FAR, FAR_SHORTEST_KM, NEAR, STILL, lengths, packed, whole_lengths, write_json
 from atlas.derivations.road_network import MEET, ends, grown, routes
 from atlas.derivations.road_use import FINE, WAYS, Line, Points, along, followed, joined, sphere
 from atlas.fetch import SourceLock, load_lock, raw_path
@@ -101,15 +101,6 @@ class Stretches:
     @property
     def middles(self) -> np.ndarray:
         return np.array([line[len(line) // 2] for line in self.lines])
-
-
-def whole_lengths(lines: Sequence[np.ndarray]) -> np.ndarray:
-    """The kilometres of each line, all at once."""
-    size = np.array([len(line) for line in lines])
-    far = lengths(np.concatenate(lines))
-    last = np.cumsum(size) - 1
-    # The steps from one line to the next count for neither.
-    return far[last] - far[last - size + 1]
 
 
 def spots(points: np.ndarray) -> np.ndarray:
@@ -476,8 +467,6 @@ def known_roads(data_dir: Path) -> dict[bool, tuple[list[Line], np.ndarray]]:
 LOOKS = {HIGHWAY: 0, PRIMARY: 2, SECONDARY: 1}
 # Shorter ends of roads are ramps and links that nobody would see.
 SHORTEST_KM = 0.3
-# Ends shorter than this are about a pixel where the far file still shows, and they are 40% of it.
-FAR_SHORTEST_KM = 1.0
 # Where a stretch has its year from.
 ESTIMATED, REPLACED, KNOWN, LINK = 0, 1, 2, 3
 

@@ -9,6 +9,8 @@ from pydantic import ValidationError
 
 from atlas import grids
 from atlas.derivations import shores
+from atlas.derivations.modern_roads import write_lines
+from atlas.derivations.road_files import NEAR, cut_again, unpacked
 from atlas.handwritten import NOW
 from atlas.paths import SOURCES_DIR
 from atlas.sources import load_source, publication_blockers
@@ -249,6 +251,25 @@ def test_an_estimated_way_stays_out_of_the_water_of_its_time():
     assert ground.cut(away, 200, 1500) == [(200, 1500, away)]
     short = shapely.LineString([(30.8, 31.5), (30.81, 31.5)])
     assert ground.cut(short, 200, 400) == [(200, 400, short)]
+
+
+def test_old_ways_of_a_release_are_cut_again(tmp_path):
+    grid = shores.Grid((30.0, 31.0, 31.0, 32.0))
+    wide = np.ones(grid.shape, np.float32)
+    wide[:, 100:150] = -1
+    ground = object.__new__(shores.DryGround)
+    ground.regions = [(shapely.box(*grid.box), grid, {(0, 500): wide, (500, NOW): np.ones(grid.shape, np.float32)})]
+    way, away = shapely.LineString([(30.1, 31.5), (30.9, 31.5)]), shapely.LineString([(10.0, 50.0), (10.5, 50.2)])
+    folder = tmp_path / "old-ways"
+    write_lines({(30, 30): [(4, 200, 1500, way, ["way"])], (10, 50): [(4, 200, 1500, away, ["way"])]}, folder)
+    other = (folder / "near" / "10_50.json").read_text()
+    assert cut_again(folder, [area for area, _, _ in ground.regions], ground.cut) == 1
+    near, far = json.loads((folder / "near" / "30_30.json").read_text()), json.loads((folder / "far.json").read_text())
+    assert [row[1:3] for row in near] == [[200, 499], [200, 499], [500, 1500]] and {row[4] for row in near} == {"way"}
+    assert unpacked(near[2][3], NEAR).tolist() == [[30.1, 31.5], [30.9, 31.5]]
+    assert [len(box) for box in far] == [1, 3] and (folder / "near" / "10_50.json").read_text() == other
+    # A second time there is nothing left to cut.
+    assert cut_again(folder, [area for area, _, _ in ground.regions], ground.cut) == 0
 
 
 def test_the_source_can_be_published():
