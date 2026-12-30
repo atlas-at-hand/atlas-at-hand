@@ -161,6 +161,16 @@ def test_a_highway_on_an_older_road_was_a_main_road_first():
     assert again.tolist() == [0] and how[-1] == modern.ESTIMATED
 
 
+def test_no_road_lies_on_the_bed_of_a_lake():
+    found = Dated([road(1, 1.2)] * 3, np.array([PRIMARY] * 3), np.zeros(3, bool), np.array([1880, 1850, 1870]), np.array([0, KNOWN, 0]), np.array([STILL, STILL, 1920]))
+
+    class Drained:
+        since = staticmethod(lambda lines: np.full(len(lines), 1942))
+
+    dry = modern.on_dry_ground(found, Drained())
+    assert dry.year.tolist() == [1942, 1850] and dry.how.tolist() == [0, KNOWN]
+
+
 def test_lines_are_whole_after_joining():
     found = Dated([road(1, 1.2), road(1.2, 1.4)], np.array([PRIMARY] * 2), np.zeros(2, bool), np.array([1850] * 2), np.array([0, 0]), np.full(2, STILL))
     ((only,),) = modern.rows(found).values()

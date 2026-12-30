@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { dataUrl } from '../data/catalogue';
-import { type CityScene, GlobeMap, type GridLayer, type ShoreScene } from '../gl/map';
+import { type CityScene, GlobeMap, type GridLayer } from '../gl/map';
+import type { ShoreScene } from '../gl/shoreImages';
 import { CLOSED_IN_CITY } from '../gl/phone';
 import type { RegionScene } from '../gl/regionLayer';
 import type { RoadScene } from '../gl/roadLayer';
@@ -59,8 +60,8 @@ interface Props {
   /** States, borders and inland water. */
   regions: RegionScene | null;
   roads: readonly RoadScene[];
-  /** The shores of a region at the date, where they differ from the terrain's. */
-  shores: ShoreScene | null;
+  /** The shores of regions at the date, where they differ from the terrain's. */
+  shores: readonly ShoreScene[];
   names: NameScene | null;
   /** A city to show close up. */
   city: CityScene | null;

@@ -112,6 +112,14 @@ def test_only_what_stands_in_the_year_of_the_story_is_in_the_way(tmp_path):
         assert (near(1250), near(1300), near(1500)) == ([0, 50], [50], [50, 90])
 
 
+def test_bare_ground_drawn_as_rings_of_earth_is_no_street(tmp_path):
+    way = lambda surface, points: {"from": 1961, "to": 1990, "surface": surface, "width": 3, "points": points}
+    ring = [[0, 0], [100, 0], [100, 40], [0, 0]]
+    ways = [way("earth", ring), way("earth", ring[:3]), way("asphalt", ring), way("rail", ring[:2])]
+    (tmp_path / "index.json").write_text(json.dumps({"ways": ways}))
+    assert [len(street.coords) for street, _ in Standing(tmp_path, 1989).streets()] == [3, 4]
+
+
 def test_a_story_in_the_streets_needs_the_way_of_each_stretch(tmp_path, monkeypatch):
     a, b, c = [12.48, 41.89], [12.481, 41.89], [12.485, 41.89]
     host = {**EVENT["people"][0], "track": [{"t": "-44-03-14T20:00", "at": a}, {"t": "-44-03-14T20:05", "at": b}, {"t": "-44-03-15T08:00", "at": c}],
