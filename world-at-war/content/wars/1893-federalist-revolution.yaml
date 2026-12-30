@@ -2,7 +2,7 @@ id: federalist-revolution
 name: Federalist Revolution and the Naval Revolt
 start: "1893-02-02"
 end: "1895-08-23"
-tier: C
+tier: B
 summary: "The civil war of 1893–1895 in southern Brazil, the bloodiest conflict of the early republic, and the naval revolt that joined it. In February 1893 the Federalists (maragatos) of Rio Grande do Sul, led by Gaspar Silveira Martins and in the field by Gumercindo Saraiva, rose against the state government of Júlio de Castilhos, backed by President Floriano Peixoto. Their gaucho cavalry came in from Uruguay and in late 1893 rode north into Santa Catarina and Paraná, taking Curitiba in January 1894 while they besieged Lapa, which fell in February. In September 1893 much of the navy in Rio, under Admirals Custódio de Melo and Saldanha da Gama, revolted and bombarded the capital, and the rebels set up a government at Desterro. Floriano held Rio, bought a new fleet and ended the revolt in the bay in March 1894; Desterro was retaken in April and renamed Florianópolis. Peace was signed at Pelotas on 23 August 1895. About 10,000 people died, many of them prisoners whose throats were cut by both sides."
 countries: [br, uy]
 sides:
@@ -30,3 +30,178 @@ sources:
     url: https://pt.wikipedia.org/wiki/Revolu%C3%A7%C3%A3o_Federalista
   - title: Cerco da Lapa (Portuguese Wikipedia)
     url: https://pt.wikipedia.org/wiki/Cerco_da_Lapa
+  - title: Gumercindo Saraiva (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Gumercindo_Saraiva
+  - title: Cerco de Bagé (Portuguese Wikipedia)
+    url: https://pt.wikipedia.org/wiki/Cerco_de_Bag%C3%A9
+  - title: Batalha do Pulador (Portuguese Wikipedia)
+    url: https://pt.wikipedia.org/wiki/Batalha_do_Pulador
+  - title: Combate de Campo Osório (Portuguese Wikipedia)
+    url: https://pt.wikipedia.org/wiki/Combate_de_Campo_Os%C3%B3rio
+  - title: Fortaleza de Santa Cruz de Anhatomirim (Portuguese Wikipedia)
+    url: https://pt.wikipedia.org/wiki/Fortaleza_de_Santa_Cruz_de_Anhatomirim
+steps:
+  - title: Horsemen from the border
+    date: "February – December 1893"
+    when: "1893-02-02"
+    borders: "1893-02-02"
+    countries: [br, uy]
+    body:
+      - "Júlio de Castilhos ruled Rio Grande do Sul under a constitution he had written almost alone. It let the governor make the laws and be elected again and again, by open ballot. His opponents, called maragatos, wanted a parliament with power. On 2 February 1893 Gumercindo Saraiva rode in from Uruguay with some 400 men and joined Joca Tavares, who had about 3,000."
+      - "President Floriano Peixoto sent the army to help Castilhos. The rebels had few guns and lived from raids. In November they took prisoners at the Rio Negro near Bagé and cut the throats of many. The usual figure is 300. Tavares’s own diary says 23. They then besieged Bagé for 47 days while its people, some 20,000 by one estimate, fled."
+    facts:
+      - [Rebel army, "About 3,000 at first, 12,000 at its largest"]
+      - [Prisoners killed at Rio Negro, "300 by most accounts, 23 by the rebel general’s"]
+    markers:
+      - kind: held
+        side: br
+        name: Bagé
+        date: "24 November 1893 – 8 January 1894"
+        text: The garrison held the church square until relief came.
+        lonlat: [-54.106, -31.331]
+        lp: l
+      - kind: event
+        side: fe
+        name: Rio Negro
+        date: "November 1893"
+        text: Captured government men were killed here.
+        lonlat: [-53.87, -31.45]
+        lp: r
+      - kind: capital
+        side: br
+        name: Porto Alegre
+        date: "1893"
+        text: Seat of Castilhos’s state government.
+        lonlat: [-51.23, -30.033]
+        lp: r
+      - kind: event
+        side: fe
+        name: Dom Pedrito
+        date: "1893"
+        text: Base for Saraiva’s quick raids.
+        lonlat: [-54.675, -30.984]
+        lp: l
+    arrows:
+      - side: fe
+        label: Saraiva
+        phase: 1
+        via: [[-54.35, -32.2], [-54.2, -31.9], [-54.35, -31.5], [-54.6, -31.08]]
+  - title: "Lapa, 26 days"
+    date: "September 1893 – April 1894"
+    when: "1894-01"
+    borders: "1894-01-20"
+    countries: [br]
+    body:
+      - "In September 1893 the navy in Rio rose against Floriano for reasons of its own. Its admiral, Custódio de Melo, sailed south in December and joined the maragatos. The rebels set up a government in Desterro. Saraiva rode north through Santa Catarina into Paraná, and the ships took Paranaguá in January. The governor and the army fled Curitiba."
+      - "Colonel Gomes Carneiro stayed in the small town of Lapa with fewer than 1,000 men, many of them local volunteers. He held off some 3,000 for 26 days and died of it, and the town gave up in February. Curitiba’s merchants, led by the Baron of Serro Azul, paid the rebels to leave the city unharmed. But São Paulo had gained time to arm, and Saraiva could go no further."
+    facts:
+      - [Defenders of Lapa, "639 to 938 men, by different counts"]
+      - [Killed at Lapa, "At least 500"]
+    markers:
+      - kind: siege
+        side: fe
+        name: Lapa
+        date: "January – February 1894"
+        text: "Fell after 26 days, but the delay stopped the march on Rio."
+        lonlat: [-49.716, -25.769]
+        lp: l
+      - kind: taken
+        side: fe
+        name: Curitiba
+        date: "January 1894"
+        text: Entered without a fight after the army had fled.
+        lonlat: [-49.27, -25.43]
+        lp: t
+      - kind: taken
+        side: fe
+        name: Paranaguá
+        date: "January 1894"
+        text: Taken by the rebel fleet.
+        lonlat: [-48.523, -25.515]
+        lp: r
+      - kind: capital
+        side: fe
+        name: Desterro
+        date: "From September 1893"
+        text: "Seat of the rebel government, today’s Florianópolis."
+        lonlat: [-48.549, -27.597]
+        lp: r
+    arrows:
+      - side: fe
+        label: Saraiva
+        phase: 1
+        via: [[-52.5, -29], [-50.8, -28], [-50, -27], [-49.75, -25.95]]
+      - side: fe
+        label: Custódio de Melo’s ships
+        phase: 1
+        via: [[-43.4, -23.3], [-45.5, -24.6], [-47.4, -26.3], [-48.3, -27.4]]
+      - side: fe
+        label: To Paranaguá
+        phase: 2
+        via: [[-48.35, -27.2], [-48.15, -26.4], [-48.3, -25.7]]
+  - title: The way back
+    date: "April 1894 – June 1895"
+    when: "1894-06-27"
+    borders: "1894-08-10"
+    countries: [br, uy]
+    view: {center: [-52.5, -29], size: [850, 1000]}
+    body:
+      - "The government returned with new ships and fresh troops and took revenge. On the island fort of Anhatomirim off Desterro, 185 prisoners were shot. The Baron of Serro Azul and five others were taken off a train in the Serra do Mar and shot for having bargained with the rebels. In April, 250 captured maragatos had their throats cut at Boi Preto, in return for Rio Negro."
+      - "Saraiva fell back a long way on horseback. At Pulador on 27 June 1894 his 1,600 men fought about 3,000 for six hours, and 800 to 1,000 died. On 10 August he was shot while scouting at Carovi. Soldiers dug up his body and sent the head to Castilhos in a hatbox. The last battle came at Campo Osório on 24 June 1895, where Admiral Saldanha da Gama died with most of his 400 men."
+    facts:
+      - [Killed at Pulador, "800 to 1,000; no prisoners were taken"]
+      - [Shot at Anhatomirim, "185"]
+    markers:
+      - kind: battle
+        side: br
+        name: Pulador
+        date: "27 June 1894"
+        text: The bloodiest battle of the war broke the maragatos.
+        lonlat: [-52.56, -28.288]
+        lp: r
+      - kind: event
+        side: br
+        name: Carovi
+        date: "10 August 1894"
+        text: Gumercindo Saraiva was shot here.
+        lonlat: [-54.6, -28.93]
+        lp: l
+      - kind: battle
+        side: br
+        name: Campo Osório
+        date: "24 June 1895"
+        text: Admiral Saldanha da Gama was killed beside the border with Uruguay.
+        lonlat: [-55.998, -30.813]
+        lp: l
+      - kind: event
+        side: br
+        name: Anhatomirim
+        date: "April 1894 and after"
+        text: Prisoners were shot in the island fort.
+        lonlat: [-48.564, -27.428]
+        lp: r
+    arrows:
+      - side: fe
+        label: Saraiva’s retreat
+        phase: 1
+        via: [[-49.95, -25.3], [-50.8, -26.5], [-51.8, -27.6], [-52.5, -28.2]]
+      - side: fe
+        label: Saraiva
+        phase: 2
+        via: [[-52.65, -28.35], [-53.6, -28.6], [-54.5, -28.9]]
+      - side: fe
+        label: Saldanha da Gama
+        phase: 3
+        via: [[-56.35, -30.98], [-56.2, -30.88], [-56.04, -30.82]]
+outcome:
+  title: Peace at Pelotas
+  countries: [br, uy]
+  land: false  # no land changed hands; the rebels held states of Brazil for a few months
+  body:
+    - "Floriano had left office, and the new president, Prudente de Morais, wanted an end to it. On 23 August 1895 Joca Tavares signed a peace at Pelotas on the promise that no rebel would be punished. Castilhos kept his constitution."
+    - "The republic was safe, and its southern towns had been plundered by both sides in turn. Women were raped in towns such as Blumenau and Lages. The war is still called the war of the throat-cuttings. In Rio Grande do Sul the same two camps fought again in 1923."
+  facts:
+    - [Result, "Government victory; amnesty for the rebels"]
+    - [Land, "No change"]
+    - [Killed, "About 10,000, many of them prisoners"]
+    - [Treaties, "Pelotas, 23 August 1895"]

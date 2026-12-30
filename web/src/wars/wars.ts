@@ -110,11 +110,15 @@ export interface Step {
 
 /** A part of a journey gone one way. */
 export interface Leg {
-  by: 'land' | 'sea' | 'river';
+  by: 'land' | 'sea' | 'river' | 'air';
   line: Point[];
 }
 
-export const byWater = ({ by }: Leg) => by !== 'land';
+/** What a leg went over or through, which says how it is drawn. */
+export const WAYS = ['land', 'water', 'air'] as const;
+export type Way = (typeof WAYS)[number];
+
+export const wayOf = ({ by }: Leg): Way => (by === 'land' || by === 'air' ? by : 'water');
 
 /** A commander's own file. Their trips are steps without sides. */
 export interface Commander {
@@ -167,7 +171,7 @@ export type LegendLine = { text: string } & (
   | { kind: 'fill'; colour: string }
   | { kind: 'ground'; pattern: Pattern; line: boolean }
   | { kind: 'arrow' | 'marker'; ink: Ink }
-  | { kind: 'journey'; water: boolean }
+  | { kind: 'journey'; way: Way }
 );
 
 /** Words the legend falls back on where the war gives none. */
@@ -176,7 +180,7 @@ export interface LegendWords {
   moves: (side: string | null) => string;
   success: (side: string | null) => string;
   change: (from: string, to: string) => string;
-  journey: (water: boolean) => string;
+  journey: (way: Way) => string;
 }
 
 /** More changes of land than this would hide the rest of the legend. */
@@ -215,8 +219,8 @@ export function legendOf(war: War, step: Step, polities: readonly Polity[], owne
     const side = sideOf(war, id);
     lines.push({ kind: 'marker', ink: side?.ink ?? 'none', text: step.side_names[id] ?? side?.success ?? words.success(side?.name ?? null) });
   }
-  for (const water of [false, true]) {
-    if (step.journey?.some((leg) => byWater(leg) === water)) lines.push({ kind: 'journey', water, text: words.journey(water) });
+  for (const way of WAYS) {
+    if (step.journey?.some((leg) => wayOf(leg) === way)) lines.push({ kind: 'journey', way, text: words.journey(way) });
   }
   const seen = new Set<string>();
   return lines.filter((line) => {

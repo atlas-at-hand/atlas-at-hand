@@ -3,6 +3,7 @@
 // worldAtWar.test.ts checks that nothing in its lists is missing here.
 
 import type { CSSProperties, ReactElement } from 'react';
+import type { Way } from './wars';
 
 /** Each ink on a light ground, as on the map, and on a dark one. */
 export const INKS = {
@@ -27,9 +28,9 @@ export const inkStyle = (ink: Ink) => ({ '--ink': `light-dark(${INKS[ink][0]}, $
 
 /**
  * The lines a leg of a journey is drawn with, the lowest first: solid with running dots by
- * land, dashed by water. World at War draws them the same way.
+ * land, dashed by water, dotted by air. World at War draws them the same way.
  */
-export const journeyPaths = (water: boolean) => (water ? ['casing', 'water'] : ['casing', 'land', 'flow']);
+export const journeyPaths = (way: Way) => ['casing', way, ...(way === 'land' ? ['flow'] : [])];
 
 /** A marker's glyph around (0, 0). */
 export const MARKERS = {

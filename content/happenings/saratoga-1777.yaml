@@ -1,0 +1,866 @@
+id: saratoga-1777
+name: Battles of Saratoga
+kind: battle
+summary: >-
+  A British and German army marches from Canada towards Albany and meets the Americans on a wooded hill above the Hudson. Two battles, on 19 September and 7 October, cost it some 1,200 men. Ten days later it lays down its arms. Women, children, Oneida and Mohawk warriors and Black soldiers are in the two camps, and few sources count them.
+checked: true
+war: american-revolutionary-war
+step: 6
+start: 1777-09-18T16:00
+end: 1777-10-17T18:00
+view:
+  center: [-73.6180, 43.0350]
+  size_km: [18, 24]
+sides:
+  - { id: british, name: British army, ink: red, polities: [united-kingdom] }
+  - { id: germans, name: German troops of the king, ink: gold, polities: [hre] }
+  - { id: scouts, name: "Native warriors, Canadians and Loyalists with Burgoyne", ink: purple }
+  - { id: americans, name: American army, ink: blue, polities: [united-states] }
+  - { id: nations, name: "Oneida, Tuscarora and Stockbridge warriors with Gates", ink: green }
+  - { id: people, name: "Women, children and farmers", ink: brown }
+
+units:
+  - id: fire-schuyler
+    side: people
+    name: "Schuyler's house on fire"
+    named: false
+    type: fire
+    track:
+      - { t: 1777-10-10T08:00, at: [-73.5828, 43.0945], facing: 0, state: engaged, frontage_m: 60, depth_m: 60, note: "Burgoyne has the house, the mills and the barns of General Schuyler burned, so that nobody can attack from behind them" }
+      - { t: 1777-10-10T10:00, at: [-73.5828, 43.0945], facing: 0, state: engaged, frontage_m: 160, depth_m: 120 }
+      - { t: 1777-10-10T20:00, at: [-73.5828, 43.0945], facing: 0, state: destroyed, frontage_m: 160, depth_m: 120 }
+      - { t: 1777-10-17T18:00, at: [-73.5828, 43.0945], facing: 0, state: destroyed, frontage_m: 160, depth_m: 120 }
+  # British
+  - id: fraser-corps
+    side: british
+    name: "Fraser's light infantry, grenadiers and 24th Regiment"
+    short: "Fraser's corps"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6030, 43.0205], facing: 200, state: formed, frontage_m: 500, depth_m: 120 }
+      - { t: 1777-09-19T09:30, at: [-73.6030, 43.0205], facing: 200, frontage_m: 500, depth_m: 120 }
+      - { t: 1777-09-19T11:00, at: [-73.6190, 43.0204], facing: 270, state: moving, frontage_m: 80, depth_m: 700 }
+      - { t: 1777-09-19T12:15, at: [-73.6410, 43.0166], facing: 230, state: moving, frontage_m: 80, depth_m: 700 }
+      - { t: 1777-09-19T12:35, at: [-73.64702, 43.01155], facing: 200, state: formed, frontage_m: 300, depth_m: 90 }
+      - { t: 1777-09-19T13:15, at: [-73.64920, 43.00924], facing: 190, state: formed, frontage_m: 350, depth_m: 90, note: "They have gone round through the woods and stand on a rise on the right of the army" }
+      - { t: 1777-09-19T15:00, at: [-73.65019, 43.00705], facing: 170, state: engaged, frontage_m: 400, depth_m: 90 }
+      - { t: 1777-09-19T17:00, at: [-73.64702, 43.00641], facing: 140, state: engaged, frontage_m: 400, depth_m: 90 }
+      - { t: 1777-09-19T19:00, at: [-73.64878, 43.00744], facing: 170, state: formed, frontage_m: 400, depth_m: 90 }
+      - { t: 1777-09-20T10:00, at: [-73.64878, 43.00744], facing: 170, frontage_m: 400, depth_m: 90 }
+      - { t: 1777-09-21T12:00, at: [-73.6378, 43.0046], facing: 260, state: formed, frontage_m: 300, depth_m: 90, note: "They dig a redoubt of earth and logs round Freeman's fields" }
+      - { t: 1777-10-07T10:30, at: [-73.6378, 43.0046], facing: 260, state: formed, frontage_m: 260, depth_m: 90 }
+      - { t: 1777-10-07T15:50, at: [-73.6378, 43.0046], facing: 260, state: engaged, frontage_m: 260, depth_m: 90, note: "Those who come back from the wheat field throw themselves into the redoubt and hold it" }
+      - { t: 1777-10-07T18:30, at: [-73.6378, 43.0046], facing: 260, state: formed, frontage_m: 260, depth_m: 90 }
+      - { t: 1777-10-07T23:30, at: [-73.6150, 43.0040], facing: 250, state: formed, frontage_m: 350, depth_m: 90 }
+      - { t: 1777-10-08T21:00, at: [-73.6150, 43.0040], facing: 250, frontage_m: 350, depth_m: 90 }
+      - { t: 1777-10-09T05:00, at: [-73.5945, 43.0560], facing: 10, state: moving, frontage_m: 60, depth_m: 600 }
+      - { t: 1777-10-09T15:30, at: [-73.5945, 43.0560], facing: 10, state: formed, frontage_m: 60, depth_m: 600 }
+      - { t: 1777-10-09T22:00, at: [-73.5840, 43.0930], facing: 340, state: moving, frontage_m: 60, depth_m: 600 }
+      - { t: 1777-10-10T14:00, at: [-73.5945, 43.1010], facing: 260, state: formed, frontage_m: 400, depth_m: 80 }
+      - { t: 1777-10-17T10:00, at: [-73.5945, 43.1010], facing: 260, frontage_m: 400, depth_m: 80 }
+      - { t: 1777-10-17T11:00, at: [-73.5790, 43.1003], facing: 90, state: captured, frontage_m: 250, depth_m: 120, note: "They stack their arms by the old fort, out of sight of the Americans" }
+      - { t: 1777-10-17T18:00, at: [-73.5870, 43.0700], facing: 190, state: captured, frontage_m: 60, depth_m: 500 }
+    later: "The prisoners were marched to Massachusetts, and later as far as Virginia. Few saw Britain again before the war was over."
+  - id: r21
+    side: british
+    name: "21st Regiment"
+    short: "21st"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6020, 43.0170], facing: 200, state: formed, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T09:30, at: [-73.6020, 43.0170], facing: 200, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T11:30, at: [-73.6190, 43.0118], facing: 225, state: moving, frontage_m: 60, depth_m: 220 }
+      - { t: 1777-09-19T13:10, at: [-73.63964, 43.00831], facing: 180, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T14:50, at: [-73.63964, 43.00831], facing: 180, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T15:05, at: [-73.64035, 43.00486], facing: 185, state: engaged, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T17:00, at: [-73.63964, 43.00687], facing: 185, state: engaged, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T18:40, at: [-73.64035, 43.00486], facing: 185, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-20T10:00, at: [-73.64035, 43.00486], facing: 185, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-21T12:00, at: [-73.6345, 43.0032], facing: 190, state: formed, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-07T23:00, at: [-73.6345, 43.0032], facing: 190, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-08T02:00, at: [-73.6140, 43.0020], facing: 240, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-08T21:00, at: [-73.6140, 43.0020], facing: 240, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-09T05:00, at: [-73.5940, 43.0580], facing: 10, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T15:30, at: [-73.5940, 43.0580], facing: 10, state: formed, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T22:00, at: [-73.5838, 43.0905], facing: 340, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-10T14:00, at: [-73.5940, 43.0965], facing: 200, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T10:00, at: [-73.5940, 43.0965], facing: 200, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T11:15, at: [-73.5786, 43.1008], facing: 90, state: captured, frontage_m: 180, depth_m: 40 }
+      - { t: 1777-10-17T18:00, at: [-73.5858, 43.0745], facing: 190, state: captured, frontage_m: 60, depth_m: 220 }
+  - id: r62
+    side: british
+    name: "62nd Regiment"
+    short: "62nd"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6023, 43.0161], facing: 200, state: formed, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T09:30, at: [-73.6023, 43.0161], facing: 200, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T11:30, at: [-73.6202, 43.0115], facing: 225, state: moving, frontage_m: 60, depth_m: 220 }
+      - { t: 1777-09-19T13:10, at: [-73.63648, 43.00834], facing: 180, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T14:50, at: [-73.63648, 43.00834], facing: 180, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T15:05, at: [-73.63761, 43.00520], facing: 185, state: engaged, frontage_m: 230, depth_m: 40, note: "They stand in the middle of the clearing by the farmhouse, and are shot at from three sides" }
+      - { t: 1777-09-19T17:00, at: [-73.63613, 43.00713], facing: 185, state: engaged, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T18:40, at: [-73.63761, 43.00520], facing: 185, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-20T10:00, at: [-73.63761, 43.00520], facing: 185, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-21T12:00, at: [-73.6305, 43.0028], facing: 190, state: formed, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-07T23:00, at: [-73.6305, 43.0028], facing: 190, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-08T02:00, at: [-73.6135, 43.0016], facing: 240, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-08T21:00, at: [-73.6135, 43.0016], facing: 240, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-09T05:00, at: [-73.5943, 43.0592], facing: 10, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T15:30, at: [-73.5943, 43.0592], facing: 10, state: formed, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T22:00, at: [-73.5840, 43.0913], facing: 340, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-10T14:00, at: [-73.5932, 43.0967], facing: 200, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T10:00, at: [-73.5932, 43.0967], facing: 200, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T11:15, at: [-73.5784, 43.1012], facing: 90, state: captured, frontage_m: 180, depth_m: 40 }
+      - { t: 1777-10-17T18:00, at: [-73.5859, 43.0767], facing: 190, state: captured, frontage_m: 60, depth_m: 220 }
+  - id: r20
+    side: british
+    name: "20th Regiment"
+    short: "20th"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6026, 43.0152], facing: 200, state: formed, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T09:30, at: [-73.6026, 43.0152], facing: 200, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T11:30, at: [-73.6214, 43.0112], facing: 225, state: moving, frontage_m: 60, depth_m: 220 }
+      - { t: 1777-09-19T13:10, at: [-73.63227, 43.00816], facing: 180, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T14:50, at: [-73.63227, 43.00816], facing: 180, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T15:05, at: [-73.63402, 43.00654], facing: 185, state: engaged, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T17:00, at: [-73.63191, 43.00705], facing: 185, state: engaged, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T18:40, at: [-73.63402, 43.00654], facing: 185, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-20T10:00, at: [-73.63402, 43.00654], facing: 185, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-21T12:00, at: [-73.6265, 43.0024], facing: 190, state: formed, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-07T23:00, at: [-73.6265, 43.0024], facing: 190, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-08T02:00, at: [-73.6130, 43.0012], facing: 240, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-08T21:00, at: [-73.6130, 43.0012], facing: 240, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-09T05:00, at: [-73.5946, 43.0604], facing: 10, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T15:30, at: [-73.5946, 43.0604], facing: 10, state: formed, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T22:00, at: [-73.5842, 43.0921], facing: 340, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-10T14:00, at: [-73.5924, 43.0969], facing: 200, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T10:00, at: [-73.5924, 43.0969], facing: 200, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T11:15, at: [-73.5782, 43.1016], facing: 90, state: captured, frontage_m: 180, depth_m: 40 }
+      - { t: 1777-10-17T18:00, at: [-73.5860, 43.0789], facing: 190, state: captured, frontage_m: 60, depth_m: 220 }
+  - id: r9
+    side: british
+    name: "9th Regiment, in reserve"
+    short: "9th"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6029, 43.0143], facing: 200, state: formed, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T09:30, at: [-73.6029, 43.0143], facing: 200, frontage_m: 220, depth_m: 70 }
+      - { t: 1777-09-19T11:30, at: [-73.6226, 43.0109], facing: 225, state: moving, frontage_m: 60, depth_m: 220 }
+      - { t: 1777-09-19T13:10, at: [-73.64175, 43.00847], facing: 180, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T14:50, at: [-73.64175, 43.00847], facing: 180, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T15:05, at: [-73.64186, 43.00661], facing: 185, state: engaged, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T17:00, at: [-73.64246, 43.00731], facing: 185, state: engaged, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-19T18:40, at: [-73.64186, 43.00661], facing: 185, state: formed, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-20T10:00, at: [-73.64186, 43.00661], facing: 185, frontage_m: 230, depth_m: 40 }
+      - { t: 1777-09-21T12:00, at: [-73.6225, 43.0020], facing: 190, state: formed, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-07T23:00, at: [-73.6225, 43.0020], facing: 190, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-10-08T02:00, at: [-73.6125, 43.0008], facing: 240, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-08T21:00, at: [-73.6125, 43.0008], facing: 240, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-09T05:00, at: [-73.5949, 43.0616], facing: 10, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T15:30, at: [-73.5949, 43.0616], facing: 10, state: formed, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T22:00, at: [-73.5844, 43.0929], facing: 340, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-10T14:00, at: [-73.5916, 43.0971], facing: 200, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T10:00, at: [-73.5916, 43.0971], facing: 200, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T11:15, at: [-73.5780, 43.1020], facing: 90, state: captured, frontage_m: 180, depth_m: 40 }
+      - { t: 1777-10-17T18:00, at: [-73.5861, 43.0811], facing: 190, state: captured, frontage_m: 60, depth_m: 220 }
+  - id: picket
+    side: british
+    name: "Picket of the centre column"
+    short: "Picket"
+    type: infantry
+    track:
+      - { t: 1777-09-19T11:30, at: [-73.6215, 43.0112], facing: 225, state: moving, frontage_m: 60, depth_m: 60 }
+      - { t: 1777-09-19T12:25, at: [-73.63740, 43.00569], facing: 185, state: formed, frontage_m: 200, depth_m: 30, note: "The first British soldiers reach the log house of John Freeman" }
+      - { t: 1777-09-19T12:45, at: [-73.63740, 43.00569], facing: 185, state: engaged, frontage_m: 200, depth_m: 30 }
+      - { t: 1777-09-19T12:55, at: [-73.63683, 43.00769], facing: 185, state: routed, frontage_m: 180, depth_m: 50, note: "Nearly all their officers are hit. As they run back, their own comrades fire on them by mistake" }
+      - { t: 1777-09-19T14:30, at: [-73.63648, 43.00872], facing: 185, state: disabled, frontage_m: 180, depth_m: 50 }
+      - { t: 1777-09-19T19:00, at: [-73.63648, 43.00872], facing: 185, state: gone, frontage_m: 180, depth_m: 50 }
+  - id: jones
+    side: british
+    name: "Captain Jones's guns"
+    short: "Guns"
+    type: artillery
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6035, 43.0150], facing: 200, state: formed, frontage_m: 100, depth_m: 40 }
+      - { t: 1777-09-19T09:30, at: [-73.6035, 43.0150], facing: 200, frontage_m: 100, depth_m: 40 }
+      - { t: 1777-09-19T11:30, at: [-73.6205, 43.0114], facing: 225, state: moving, frontage_m: 40, depth_m: 120 }
+      - { t: 1777-09-19T13:20, at: [-73.63806, 43.00821], facing: 185, state: formed, frontage_m: 100, depth_m: 40 }
+      - { t: 1777-09-19T15:05, at: [-73.63912, 43.00517], facing: 185, state: engaged, frontage_m: 90, depth_m: 35, note: "The Americans take the guns several times and lose them again. They cannot drag them off, because the horses are dead" }
+      - { t: 1777-09-19T18:40, at: [-73.63912, 43.00517], facing: 185, state: disabled, frontage_m: 90, depth_m: 35, note: "Most of the gunners are dead or wounded, and so is their captain" }
+      - { t: 1777-09-20T10:00, at: [-73.63912, 43.00517], facing: 185, frontage_m: 90, depth_m: 35 }
+      - { t: 1777-09-20T18:00, at: [-73.63912, 43.00517], facing: 185, state: gone, frontage_m: 90, depth_m: 35 }
+  - id: river-guard
+    side: british
+    name: "47th Regiment with the boats"
+    short: "47th"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.5975, 43.0215], facing: 200, state: formed, frontage_m: 150, depth_m: 60 }
+      - { t: 1777-09-19T10:00, at: [-73.5975, 43.0215], facing: 200, frontage_m: 150, depth_m: 60 }
+      - { t: 1777-09-19T13:00, at: [-73.6055, 43.0040], facing: 215, state: moving, frontage_m: 80, depth_m: 300, note: "They guard the boats that carry the food of the whole army" }
+      - { t: 1777-09-19T15:00, at: [-73.6085, 43.0005], facing: 215, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-10-08T21:00, at: [-73.6085, 43.0005], facing: 215, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-10-09T05:00, at: [-73.5930, 43.0520], facing: 10, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T15:30, at: [-73.5930, 43.0520], facing: 10, state: formed, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-09T22:00, at: [-73.5822, 43.0975], facing: 0, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-10T14:00, at: [-73.5825, 43.1040], facing: 90, state: formed, frontage_m: 250, depth_m: 50 }
+      - { t: 1777-10-17T10:00, at: [-73.5825, 43.1040], facing: 90, frontage_m: 250, depth_m: 50 }
+      - { t: 1777-10-17T11:00, at: [-73.5780, 43.1020], facing: 90, state: captured, frontage_m: 250, depth_m: 50 }
+      - { t: 1777-10-17T18:00, at: [-73.5845, 43.0790], facing: 190, state: captured, frontage_m: 60, depth_m: 220 }
+  - id: grenadiers
+    side: british
+    name: "Grenadiers under Major Acland"
+    short: "Grenadiers"
+    type: infantry
+    track:
+      - { t: 1777-10-07T11:30, at: [-73.6360, 43.0040], facing: 240, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1777-10-07T12:30, at: [-73.6428, 43.0004], facing: 165, state: formed, frontage_m: 260, depth_m: 40 }
+      - { t: 1777-10-07T14:35, at: [-73.6428, 43.0004], facing: 165, state: engaged, frontage_m: 260, depth_m: 40, note: "Three New Hampshire regiments come up the slope out of the wood" }
+      - { t: 1777-10-07T15:00, at: [-73.6420, 43.0012], facing: 165, state: routed, frontage_m: 250, depth_m: 70, note: "Their major falls with a bullet through both legs" }
+      - { t: 1777-10-07T15:40, at: [-73.6385, 43.0040], facing: 170, state: disabled, frontage_m: 160, depth_m: 60 }
+      - { t: 1777-10-07T23:00, at: [-73.6385, 43.0040], facing: 170, state: gone, frontage_m: 160, depth_m: 60 }
+  - id: light
+    side: british
+    name: "Light infantry and 24th Regiment"
+    short: "Light infantry"
+    type: infantry
+    track:
+      - { t: 1777-10-07T11:30, at: [-73.6375, 43.0050], facing: 250, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-07T12:30, at: [-73.6502, 43.0021], facing: 215, state: formed, frontage_m: 330, depth_m: 40 }
+      - { t: 1777-10-07T14:45, at: [-73.6502, 43.0021], facing: 215, state: engaged, frontage_m: 330, depth_m: 40, note: "Riflemen fire at them from the woods in front and beside them" }
+      - { t: 1777-10-07T15:10, at: [-73.6480, 43.0030], facing: 240, state: engaged, frontage_m: 250, depth_m: 60, note: "They fall back to make a second line" }
+      - { t: 1777-10-07T15:50, at: [-73.6390, 43.0048], facing: 250, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-10-07T18:30, at: [-73.6390, 43.0048], facing: 250, state: gone, frontage_m: 200, depth_m: 60 }
+  - id: field-guns
+    side: british
+    name: "Ten guns in the wheat field"
+    short: "Guns"
+    type: artillery
+    track:
+      - { t: 1777-10-07T11:30, at: [-73.6365, 43.0045], facing: 245, state: moving, frontage_m: 40, depth_m: 150 }
+      - { t: 1777-10-07T12:30, at: [-73.6462, 43.0012], facing: 190, state: formed, frontage_m: 260, depth_m: 40 }
+      - { t: 1777-10-07T14:40, at: [-73.6462, 43.0012], facing: 190, state: engaged, frontage_m: 260, depth_m: 40 }
+      - { t: 1777-10-07T15:30, at: [-73.6462, 43.0012], facing: 190, state: captured, frontage_m: 260, depth_m: 40, note: "Six of the guns stay behind. All their horses are dead" }
+      - { t: 1777-10-08T12:00, at: [-73.6462, 43.0012], facing: 190, state: gone, frontage_m: 260, depth_m: 40 }
+  - id: boats
+    side: british
+    name: "Boats with the food"
+    short: "Boats"
+    type: ship
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.5955, 43.0190], facing: 200, state: formed, frontage_m: 60, depth_m: 300 }
+      - { t: 1777-09-19T10:00, at: [-73.5955, 43.0190], facing: 200, frontage_m: 60, depth_m: 300 }
+      - { t: 1777-09-19T15:00, at: [-73.6070, 42.9995], facing: 215, state: formed, frontage_m: 60, depth_m: 350 }
+      - { t: 1777-10-08T21:00, at: [-73.6070, 42.9995], facing: 215, frontage_m: 60, depth_m: 350 }
+      - { t: 1777-10-09T05:00, at: [-73.5905, 43.0480], facing: 10, state: moving, frontage_m: 60, depth_m: 350 }
+      - { t: 1777-10-09T15:30, at: [-73.5905, 43.0480], facing: 10, state: engaged, frontage_m: 60, depth_m: 350, note: "Americans on the other bank shoot at the boats" }
+      - { t: 1777-10-10T08:00, at: [-73.5782, 43.0925], facing: 0, state: moving, frontage_m: 60, depth_m: 350 }
+      - { t: 1777-10-11T08:00, at: [-73.5768, 43.0975], facing: 0, state: engaged, frontage_m: 60, depth_m: 350, note: "Some boats are taken, taken back and lost again. The rest of the food is carried up the hill under fire" }
+      - { t: 1777-10-11T18:00, at: [-73.5768, 43.0975], facing: 0, state: disabled, frontage_m: 60, depth_m: 350 }
+      - { t: 1777-10-17T18:00, at: [-73.5768, 43.0975], facing: 0, state: captured, frontage_m: 60, depth_m: 350 }
+  - id: funeral
+    side: british
+    name: "Fraser's burial"
+    type: crowd
+    track:
+      - { t: 1777-10-08T17:50, at: [-73.6090, 43.0040], facing: 300, state: moving, frontage_m: 30, depth_m: 60 }
+      - { t: 1777-10-08T18:00, at: [-73.6108, 43.0036], facing: 300, state: formed, frontage_m: 40, depth_m: 40, note: "Generals and officers stand round the grave. Cannonballs throw earth over the chaplain" }
+      - { t: 1777-10-08T18:40, at: [-73.6108, 43.0036], facing: 300, state: gone, frontage_m: 40, depth_m: 40 }
+  # Germans
+  - id: riedesel-col
+    side: germans
+    name: "Riedesel's Brunswick regiments"
+    short: "Riedesel"
+    type: infantry
+    commander: riedesel
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.5985, 43.0260], facing: 200, state: formed, frontage_m: 600, depth_m: 100 }
+      - { t: 1777-09-19T10:00, at: [-73.5985, 43.0260], facing: 200, frontage_m: 600, depth_m: 100 }
+      - { t: 1777-09-19T13:00, at: [-73.6015, 43.0090], facing: 215, state: moving, frontage_m: 60, depth_m: 900, note: "They follow the river road and mend its bridges. From the woods on their right they hear guns" }
+      - { t: 1777-09-19T16:45, at: [-73.6060, 43.0040], facing: 215, state: formed, frontage_m: 60, depth_m: 900 }
+      - { t: 1777-09-19T17:20, at: [-73.6120, 43.0075], facing: 280, state: moving, frontage_m: 60, depth_m: 400, note: "Riedesel leads some 750 men up a forest track towards the noise" }
+      - { t: 1777-09-19T17:50, at: [-73.62946, 43.00654], facing: 260, state: engaged, frontage_m: 350, depth_m: 50, note: "They come out of the wood on the American flank" }
+      - { t: 1777-09-19T18:40, at: [-73.63297, 43.00589], facing: 260, state: formed, frontage_m: 350, depth_m: 50 }
+      - { t: 1777-09-20T10:00, at: [-73.63297, 43.00589], facing: 260, frontage_m: 350, depth_m: 50 }
+      - { t: 1777-09-21T12:00, at: [-73.6235, 43.0010], facing: 190, state: formed, frontage_m: 700, depth_m: 70 }
+      - { t: 1777-10-07T23:00, at: [-73.6235, 43.0010], facing: 190, frontage_m: 700, depth_m: 70 }
+      - { t: 1777-10-08T02:00, at: [-73.6125, 43.0060], facing: 270, state: formed, frontage_m: 500, depth_m: 70 }
+      - { t: 1777-10-08T21:00, at: [-73.6125, 43.0060], facing: 270, frontage_m: 500, depth_m: 70 }
+      - { t: 1777-10-09T04:00, at: [-73.5940, 43.0620], facing: 10, state: moving, frontage_m: 60, depth_m: 700, note: "They lead the retreat in heavy rain" }
+      - { t: 1777-10-09T15:30, at: [-73.5940, 43.0620], facing: 10, state: formed, frontage_m: 60, depth_m: 700 }
+      - { t: 1777-10-09T22:00, at: [-73.5825, 43.1000], facing: 340, state: moving, frontage_m: 60, depth_m: 700 }
+      - { t: 1777-10-10T14:00, at: [-73.5890, 43.1080], facing: 290, state: formed, frontage_m: 600, depth_m: 70 }
+      - { t: 1777-10-17T10:00, at: [-73.5890, 43.1080], facing: 290, frontage_m: 600, depth_m: 70 }
+      - { t: 1777-10-17T11:45, at: [-73.5785, 43.1012], facing: 90, state: captured, frontage_m: 250, depth_m: 100 }
+      - { t: 1777-10-17T18:00, at: [-73.5835, 43.0880], facing: 190, state: captured, frontage_m: 60, depth_m: 600 }
+  - id: breymann-post
+    side: germans
+    name: "Breymann's grenadiers and light infantry"
+    short: "Breymann"
+    type: infantry
+    commander: breymann
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6055, 43.0225], facing: 200, state: formed, frontage_m: 250, depth_m: 70 }
+      - { t: 1777-09-19T09:30, at: [-73.6055, 43.0225], facing: 200, frontage_m: 250, depth_m: 70 }
+      - { t: 1777-09-19T11:00, at: [-73.6150, 43.0205], facing: 270, state: moving, frontage_m: 60, depth_m: 350 }
+      - { t: 1777-09-19T12:15, at: [-73.6370, 43.0180], facing: 260, state: moving, frontage_m: 60, depth_m: 350 }
+      - { t: 1777-09-19T13:15, at: [-73.64860, 43.01143], facing: 190, state: formed, frontage_m: 260, depth_m: 60 }
+      - { t: 1777-09-19T15:10, at: [-73.64773, 43.00975], facing: 170, state: engaged, frontage_m: 260, depth_m: 60 }
+      - { t: 1777-09-19T19:00, at: [-73.64773, 43.00975], facing: 170, state: formed, frontage_m: 260, depth_m: 60 }
+      - { t: 1777-09-20T10:00, at: [-73.64773, 43.00975], facing: 170, frontage_m: 260, depth_m: 60 }
+      - { t: 1777-09-21T12:00, at: [-73.6388, 43.0095], facing: 285, state: formed, frontage_m: 200, depth_m: 50, note: "They hold the outermost post of the camp, behind a breastwork of logs" }
+      - { t: 1777-10-07T16:00, at: [-73.6388, 43.0095], facing: 285, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-07T17:45, at: [-73.6388, 43.0095], facing: 285, state: engaged, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-07T18:15, at: [-73.6370, 43.0095], facing: 285, state: routed, frontage_m: 200, depth_m: 80, note: "They are attacked from the front and the back. Breymann is shot" }
+      - { t: 1777-10-07T20:00, at: [-73.6330, 43.0075], facing: 250, state: disabled, frontage_m: 200, depth_m: 80 }
+      - { t: 1777-10-08T02:00, at: [-73.6120, 43.0080], facing: 270, state: disabled, frontage_m: 150, depth_m: 50 }
+      - { t: 1777-10-08T21:00, at: [-73.6120, 43.0080], facing: 270, frontage_m: 150, depth_m: 50 }
+      - { t: 1777-10-09T05:00, at: [-73.5945, 43.0590], facing: 10, state: moving, frontage_m: 150, depth_m: 50 }
+      - { t: 1777-10-09T22:00, at: [-73.5830, 43.0990], facing: 340, state: moving, frontage_m: 150, depth_m: 50 }
+      - { t: 1777-10-10T14:00, at: [-73.5860, 43.1110], facing: 330, state: formed, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T10:00, at: [-73.5860, 43.1110], facing: 330, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-17T11:45, at: [-73.5775, 43.1000], facing: 90, state: captured, frontage_m: 120, depth_m: 50 }
+      - { t: 1777-10-17T18:00, at: [-73.5830, 43.0930], facing: 190, state: captured, frontage_m: 60, depth_m: 150 }
+  - id: german-line
+    side: germans
+    name: "German detachment under Riedesel"
+    short: "Germans"
+    type: infantry
+    track:
+      - { t: 1777-10-07T11:30, at: [-73.6345, 43.0035], facing: 250, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-10-07T12:30, at: [-73.6463, 43.0007], facing: 190, state: formed, frontage_m: 350, depth_m: 40, note: "While they stand in line, others cut the wheat for the horses" }
+      - { t: 1777-10-07T14:55, at: [-73.6463, 43.0007], facing: 190, state: engaged, frontage_m: 350, depth_m: 40 }
+      - { t: 1777-10-07T15:30, at: [-73.6440, 43.0022], facing: 190, state: routed, frontage_m: 300, depth_m: 70 }
+      - { t: 1777-10-07T16:00, at: [-73.6370, 43.0030], facing: 200, state: disabled, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-10-07T23:00, at: [-73.6370, 43.0030], facing: 200, state: gone, frontage_m: 200, depth_m: 60 }
+  # With Burgoyne
+  - id: rangers
+    side: scouts
+    name: "Native warriors, Canadians and Captain Fraser's rangers"
+    short: "Warriors and rangers"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6055, 43.0190], facing: 200, state: formed, frontage_m: 200, depth_m: 100 }
+      - { t: 1777-09-19T09:30, at: [-73.6055, 43.0190], facing: 200, frontage_m: 200, depth_m: 100 }
+      - { t: 1777-09-19T11:30, at: [-73.6250, 43.0125], facing: 230, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-09-19T13:00, at: [-73.64035, 43.00713], facing: 200, state: engaged, frontage_m: 220, depth_m: 50 }
+      - { t: 1777-09-19T15:00, at: [-73.65194, 43.00576], facing: 190, state: engaged, frontage_m: 300, depth_m: 40 }
+      - { t: 1777-09-19T19:00, at: [-73.65194, 43.00576], facing: 190, state: formed, frontage_m: 300, depth_m: 40 }
+      - { t: 1777-09-20T10:00, at: [-73.65194, 43.00576], facing: 190, frontage_m: 300, depth_m: 40 }
+      - { t: 1777-09-21T12:00, at: [-73.6400, 43.0072], facing: 270, state: formed, frontage_m: 200, depth_m: 40 }
+      - { t: 1777-10-07T11:00, at: [-73.6400, 43.0072], facing: 270, frontage_m: 200, depth_m: 40 }
+      - { t: 1777-10-07T12:30, at: [-73.6550, 42.9985], facing: 180, state: moving, frontage_m: 200, depth_m: 40, note: "They take hidden paths through the wood to get behind the Americans. Mrs Riedesel meets some of them. 'War! War!' they call to her" }
+      - { t: 1777-10-07T14:40, at: [-73.6550, 42.9985], facing: 180, state: engaged, frontage_m: 200, depth_m: 40 }
+      - { t: 1777-10-07T15:00, at: [-73.6520, 43.0050], facing: 180, state: routed, frontage_m: 200, depth_m: 60, note: "Morgan's riflemen drive them back" }
+      - { t: 1777-10-07T16:10, at: [-73.6400, 43.0072], facing: 270, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-10-07T17:40, at: [-73.6400, 43.0072], facing: 270, state: engaged, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-10-07T18:00, at: [-73.6330, 43.0070], facing: 250, state: routed, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-10-08T02:00, at: [-73.6140, 43.0100], facing: 270, state: disabled, frontage_m: 150, depth_m: 50 }
+      - { t: 1777-10-08T21:00, at: [-73.6140, 43.0100], facing: 270, frontage_m: 150, depth_m: 50 }
+      - { t: 1777-10-09T05:00, at: [-73.5950, 43.0640], facing: 10, state: moving, frontage_m: 150, depth_m: 50 }
+      - { t: 1777-10-10T14:00, at: [-73.5890, 43.1130], facing: 330, state: formed, frontage_m: 150, depth_m: 40 }
+      - { t: 1777-10-13T22:00, at: [-73.5890, 43.1130], facing: 330, frontage_m: 150, depth_m: 40 }
+      - { t: 1777-10-14T06:00, at: [-73.5960, 43.1250], facing: 330, state: gone, frontage_m: 150, depth_m: 40 }
+  # Americans
+  - id: morgan-corps
+    side: americans
+    name: "Morgan's riflemen and Dearborn's light infantry"
+    short: "Morgan"
+    type: infantry
+    commander: morgan
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6450, 42.9825], facing: 0, state: formed, frontage_m: 250, depth_m: 70 }
+      - { t: 1777-09-19T11:30, at: [-73.6450, 42.9825], facing: 0, frontage_m: 250, depth_m: 70 }
+      - { t: 1777-09-19T12:15, at: [-73.63754, 43.00049], facing: 0, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1777-09-19T12:40, at: [-73.63733, 43.00396], facing: 0, state: engaged, frontage_m: 260, depth_m: 40, note: "The riflemen lie behind the fence and the trees and pick out the officers" }
+      - { t: 1777-09-19T13:00, at: [-73.63648, 43.00615], facing: 0, state: engaged, frontage_m: 260, depth_m: 40, note: "They run after the picket and straight into the whole British line" }
+      - { t: 1777-09-19T13:15, at: [-73.63754, 43.00126], facing: 0, state: routed, frontage_m: 300, depth_m: 90 }
+      - { t: 1777-09-19T14:30, at: [-73.63613, 43.00280], facing: 0, state: formed, frontage_m: 280, depth_m: 50, note: "Morgan calls his men together again with a turkey call" }
+      - { t: 1777-09-19T15:05, at: [-73.63420, 43.00486], facing: 330, state: engaged, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-09-19T18:15, at: [-73.63420, 43.00486], facing: 330, frontage_m: 260, depth_m: 50 }
+      - { t: 1777-09-19T19:15, at: [-73.6400, 42.9880], facing: 0, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1777-09-20T08:00, at: [-73.6450, 42.9825], facing: 0, state: formed, frontage_m: 250, depth_m: 70 }
+      - { t: 1777-10-07T13:45, at: [-73.6450, 42.9825], facing: 0, frontage_m: 250, depth_m: 70 }
+      - { t: 1777-10-07T14:35, at: [-73.6545, 42.9990], facing: 50, state: moving, frontage_m: 300, depth_m: 50 }
+      - { t: 1777-10-07T14:45, at: [-73.6525, 43.0008], facing: 55, state: engaged, frontage_m: 300, depth_m: 50 }
+      - { t: 1777-10-07T15:40, at: [-73.6480, 43.0050], facing: 60, state: engaged, frontage_m: 300, depth_m: 50 }
+      - { t: 1777-10-07T17:40, at: [-73.6418, 43.0112], facing: 125, state: engaged, frontage_m: 250, depth_m: 50 }
+      - { t: 1777-10-07T18:15, at: [-73.6395, 43.0107], facing: 130, state: engaged, frontage_m: 250, depth_m: 50 }
+      - { t: 1777-10-07T23:00, at: [-73.6395, 43.0107], facing: 130, state: formed, frontage_m: 250, depth_m: 50 }
+      - { t: 1777-10-08T09:00, at: [-73.6250, 43.0030], facing: 80, state: formed, frontage_m: 250, depth_m: 50, note: "They follow the British and take up the empty camp" }
+      - { t: 1777-10-09T08:00, at: [-73.6250, 43.0030], facing: 80, frontage_m: 250, depth_m: 50 }
+      - { t: 1777-10-10T16:00, at: [-73.6040, 43.1000], facing: 60, state: formed, frontage_m: 300, depth_m: 60 }
+      - { t: 1777-10-17T18:00, at: [-73.6040, 43.1000], facing: 60, frontage_m: 300, depth_m: 60 }
+  - id: poor-brigade
+    side: americans
+    name: "Poor's brigade, New Hampshire and New York"
+    short: "Poor"
+    type: infantry
+    commander: poor
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6425, 42.9840], facing: 0, state: formed, frontage_m: 500, depth_m: 60 }
+      - { t: 1777-09-19T13:15, at: [-73.6425, 42.9840], facing: 0, frontage_m: 500, depth_m: 60 }
+      - { t: 1777-09-19T14:30, at: [-73.63894, 43.00177], facing: 0, state: moving, frontage_m: 400, depth_m: 120 }
+      - { t: 1777-09-19T15:05, at: [-73.63964, 43.00396], facing: 5, state: engaged, frontage_m: 620, depth_m: 45, note: "Both sides cross the clearing again and again. Neither can hold it" }
+      - { t: 1777-09-19T17:00, at: [-73.63754, 43.00615], facing: 5, state: engaged, frontage_m: 620, depth_m: 45 }
+      - { t: 1777-09-19T18:20, at: [-73.63894, 43.00358], facing: 5, state: formed, frontage_m: 620, depth_m: 45 }
+      - { t: 1777-09-19T19:15, at: [-73.6410, 42.9890], facing: 0, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1777-09-20T08:00, at: [-73.6425, 42.9840], facing: 0, state: formed, frontage_m: 500, depth_m: 60 }
+      - { t: 1777-10-07T13:45, at: [-73.6425, 42.9840], facing: 0, frontage_m: 500, depth_m: 60 }
+      - { t: 1777-10-07T14:35, at: [-73.6418, 42.9985], facing: 345, state: engaged, frontage_m: 420, depth_m: 50, note: "They hold their fire until the grenadiers charge" }
+      - { t: 1777-10-07T15:10, at: [-73.6428, 43.0010], facing: 345, state: engaged, frontage_m: 420, depth_m: 50 }
+      - { t: 1777-10-07T16:10, at: [-73.6408, 43.0035], facing: 60, state: engaged, frontage_m: 350, depth_m: 50, note: "Arnold leads them against the redoubt. They cannot get in" }
+      - { t: 1777-10-07T17:20, at: [-73.6408, 43.0035], facing: 60, frontage_m: 350, depth_m: 50 }
+      - { t: 1777-10-07T18:30, at: [-73.6430, 43.0020], facing: 60, state: formed, frontage_m: 350, depth_m: 50 }
+      - { t: 1777-10-08T09:00, at: [-73.6290, 43.0010], facing: 80, state: formed, frontage_m: 400, depth_m: 50 }
+      - { t: 1777-10-09T08:00, at: [-73.6290, 43.0010], facing: 80, frontage_m: 400, depth_m: 50 }
+      - { t: 1777-10-10T16:00, at: [-73.5960, 43.0890], facing: 20, state: formed, frontage_m: 450, depth_m: 60 }
+      - { t: 1777-10-17T18:00, at: [-73.5960, 43.0890], facing: 20, frontage_m: 450, depth_m: 60 }
+  - id: learned-brigade
+    side: americans
+    name: "Learned's Massachusetts brigade"
+    short: "Learned"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6390, 42.9835], facing: 0, state: formed, frontage_m: 450, depth_m: 60 }
+      - { t: 1777-09-19T16:15, at: [-73.6390, 42.9835], facing: 0, frontage_m: 450, depth_m: 60 }
+      - { t: 1777-09-19T17:15, at: [-73.64562, 43.00370], facing: 335, state: engaged, frontage_m: 400, depth_m: 50 }
+      - { t: 1777-09-19T18:30, at: [-73.64562, 43.00370], facing: 335, state: formed, frontage_m: 400, depth_m: 50 }
+      - { t: 1777-09-19T19:15, at: [-73.6430, 42.9900], facing: 0, state: moving, frontage_m: 60, depth_m: 450 }
+      - { t: 1777-09-20T08:00, at: [-73.6390, 42.9835], facing: 0, state: formed, frontage_m: 450, depth_m: 60 }
+      - { t: 1777-10-07T14:00, at: [-73.6390, 42.9835], facing: 0, frontage_m: 450, depth_m: 60 }
+      - { t: 1777-10-07T14:55, at: [-73.6466, 42.9983], facing: 5, state: engaged, frontage_m: 380, depth_m: 50 }
+      - { t: 1777-10-07T15:30, at: [-73.6455, 43.0012], facing: 10, state: engaged, frontage_m: 380, depth_m: 50 }
+      - { t: 1777-10-07T16:40, at: [-73.6440, 43.0060], facing: 60, state: formed, frontage_m: 380, depth_m: 50 }
+      - { t: 1777-10-07T17:45, at: [-73.6410, 43.0085], facing: 100, state: engaged, frontage_m: 300, depth_m: 50, note: "They go through the gap where the Canadians stood, with Arnold in front" }
+      - { t: 1777-10-07T18:15, at: [-73.6393, 43.0092], facing: 100, state: engaged, frontage_m: 300, depth_m: 50 }
+      - { t: 1777-10-07T23:00, at: [-73.6393, 43.0092], facing: 100, state: formed, frontage_m: 300, depth_m: 50 }
+      - { t: 1777-10-08T09:00, at: [-73.6330, 43.0030], facing: 80, state: formed, frontage_m: 300, depth_m: 50 }
+      - { t: 1777-10-09T08:00, at: [-73.6330, 43.0030], facing: 80, frontage_m: 300, depth_m: 50 }
+      - { t: 1777-10-10T16:00, at: [-73.6015, 43.0950], facing: 45, state: formed, frontage_m: 400, depth_m: 60 }
+      - { t: 1777-10-17T18:00, at: [-73.6015, 43.0950], facing: 45, frontage_m: 400, depth_m: 60 }
+  - id: right-wing
+    side: americans
+    name: "Nixon's, Glover's and Paterson's brigades"
+    short: "Right wing"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6320, 42.9812], facing: 25, state: formed, frontage_m: 700, depth_m: 70, note: "They hold the works above the river road and see nothing of the fighting" }
+      - { t: 1777-10-08T08:00, at: [-73.6320, 42.9812], facing: 25, frontage_m: 700, depth_m: 70 }
+      - { t: 1777-10-08T11:00, at: [-73.6190, 42.9975], facing: 60, state: formed, frontage_m: 700, depth_m: 70 }
+      - { t: 1777-10-09T10:00, at: [-73.6190, 42.9975], facing: 60, frontage_m: 700, depth_m: 70 }
+      - { t: 1777-10-10T14:00, at: [-73.5880, 43.0875], facing: 10, state: formed, frontage_m: 700, depth_m: 70 }
+      - { t: 1777-10-17T18:00, at: [-73.5880, 43.0875], facing: 10, frontage_m: 700, depth_m: 70 }
+  - id: tenbroeck
+    side: americans
+    name: "New York militia under Ten Broeck"
+    short: "Militia"
+    type: infantry
+    track:
+      - { t: 1777-09-29T12:00, at: [-73.6370, 42.9800], facing: 0, state: formed, frontage_m: 400, depth_m: 80, note: "Farmers from the villages round about come in every day" }
+      - { t: 1777-10-07T14:30, at: [-73.6370, 42.9800], facing: 0, frontage_m: 400, depth_m: 80 }
+      - { t: 1777-10-07T15:20, at: [-73.6460, 42.9965], facing: 5, state: moving, frontage_m: 400, depth_m: 80, note: "The arrival of more than a thousand fresh men ends the fight in the wheat field" }
+      - { t: 1777-10-07T15:45, at: [-73.6465, 42.9995], facing: 10, state: engaged, frontage_m: 400, depth_m: 80 }
+      - { t: 1777-10-07T18:00, at: [-73.6465, 42.9995], facing: 10, state: formed, frontage_m: 400, depth_m: 80 }
+      - { t: 1777-10-08T09:00, at: [-73.6400, 43.0010], facing: 80, state: formed, frontage_m: 400, depth_m: 80 }
+      - { t: 1777-10-09T08:00, at: [-73.6400, 43.0010], facing: 80, frontage_m: 400, depth_m: 80 }
+      - { t: 1777-10-10T16:00, at: [-73.5930, 43.0820], facing: 15, state: formed, frontage_m: 450, depth_m: 80 }
+      - { t: 1777-10-17T18:00, at: [-73.5930, 43.0820], facing: 15, frontage_m: 450, depth_m: 80 }
+  - id: fellows
+    side: americans
+    name: "Militia on the east bank"
+    short: "East bank"
+    type: infantry
+    track:
+      - { t: 1777-10-09T14:00, at: [-73.5690, 43.0920], facing: 280, state: engaged, frontage_m: 350, depth_m: 50, note: "They hold the fords. Nobody gets across the river, and nobody gets water from it" }
+      - { t: 1777-10-17T09:00, at: [-73.5690, 43.0920], facing: 280, state: formed, frontage_m: 350, depth_m: 50 }
+      - { t: 1777-10-17T18:00, at: [-73.5690, 43.0920], facing: 280, frontage_m: 350, depth_m: 50 }
+  - id: stark
+    side: americans
+    name: "Stark's New Hampshire militia"
+    short: "Stark"
+    type: infantry
+    track:
+      - { t: 1777-10-13T06:00, at: [-73.5720, 43.1260], facing: 250, state: moving, frontage_m: 60, depth_m: 300 }
+      - { t: 1777-10-13T12:00, at: [-73.5895, 43.1230], facing: 170, state: formed, frontage_m: 400, depth_m: 60, note: "With them on the road to the north, the ring is closed" }
+      - { t: 1777-10-17T18:00, at: [-73.5895, 43.1230], facing: 170, frontage_m: 400, depth_m: 60 }
+  - id: oneida
+    side: nations
+    name: "Oneida and Tuscarora warriors"
+    short: "Oneida, Tuscarora"
+    type: infantry
+    track:
+      - { t: 1777-09-20T09:00, at: [-73.6400, 42.9640], facing: 10, state: moving, frontage_m: 80, depth_m: 150 }
+      - { t: 1777-09-20T11:00, at: [-73.6350, 42.9770], facing: 10, state: formed, frontage_m: 150, depth_m: 60, note: "They have come from their villages 100 miles to the west, six weeks after the battle of Oriskany" }
+      - { t: 1777-09-22T08:00, at: [-73.6350, 42.9770], facing: 10, frontage_m: 150, depth_m: 60 }
+      - { t: 1777-09-22T14:00, at: [-73.6460, 42.9930], facing: 20, state: engaged, frontage_m: 200, depth_m: 50, note: "They watch the woods between the two camps" }
+      - { t: 1777-10-07T13:00, at: [-73.6460, 42.9930], facing: 20, frontage_m: 200, depth_m: 50 }
+      - { t: 1777-10-08T12:00, at: [-73.6460, 42.9930], facing: 20, state: gone, frontage_m: 200, depth_m: 50 }
+  - id: stockbridge
+    side: nations
+    name: "Stockbridge Mohicans"
+    short: "Stockbridge"
+    type: infantry
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6475, 42.9865], facing: 340, state: formed, frontage_m: 100, depth_m: 40, note: "They come from a mission town in Massachusetts and are scouts for the army" }
+      - { t: 1777-10-08T09:00, at: [-73.6475, 42.9865], facing: 340, frontage_m: 100, depth_m: 40 }
+      - { t: 1777-10-08T16:00, at: [-73.6350, 43.0060], facing: 60, state: formed, frontage_m: 100, depth_m: 40 }
+      - { t: 1777-10-09T08:00, at: [-73.6350, 43.0060], facing: 60, frontage_m: 100, depth_m: 40 }
+      - { t: 1777-10-10T16:00, at: [-73.6060, 43.0900], facing: 40, state: formed, frontage_m: 100, depth_m: 40 }
+      - { t: 1777-10-17T18:00, at: [-73.6060, 43.0900], facing: 40, frontage_m: 100, depth_m: 40 }
+  # People
+  - id: women
+    side: people
+    name: "Women and children of Burgoyne's army"
+    short: "Women and children"
+    type: crowd
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.5985, 43.0225], facing: 200, state: formed, frontage_m: 120, depth_m: 60 }
+      - { t: 1777-09-19T11:00, at: [-73.5985, 43.0225], facing: 200, frontage_m: 120, depth_m: 60 }
+      - { t: 1777-09-19T15:30, at: [-73.6040, 43.0065], facing: 215, state: moving, frontage_m: 40, depth_m: 300, note: "They walk with the baggage behind the soldiers" }
+      - { t: 1777-09-19T18:00, at: [-73.6070, 43.0020], facing: 215, state: formed, frontage_m: 150, depth_m: 60 }
+      - { t: 1777-10-08T21:00, at: [-73.6070, 43.0020], facing: 215, frontage_m: 150, depth_m: 60 }
+      - { t: 1777-10-09T05:30, at: [-73.5940, 43.0545], facing: 10, state: moving, frontage_m: 40, depth_m: 400 }
+      - { t: 1777-10-09T15:30, at: [-73.5940, 43.0545], facing: 10, state: formed, frontage_m: 40, depth_m: 400 }
+      - { t: 1777-10-09T23:00, at: [-73.5830, 43.0950], facing: 0, state: moving, frontage_m: 40, depth_m: 400 }
+      - { t: 1777-10-10T16:00, at: [-73.5835, 43.1140], facing: 90, state: formed, frontage_m: 80, depth_m: 50, note: "Many hide in a farmhouse with the wounded. The Americans take it for a headquarters and fire at it" }
+      - { t: 1777-10-17T11:00, at: [-73.5835, 43.1140], facing: 90, frontage_m: 80, depth_m: 50 }
+      - { t: 1777-10-17T14:00, at: [-73.5828, 43.0960], facing: 190, state: moving, frontage_m: 40, depth_m: 200 }
+      - { t: 1777-10-17T18:00, at: [-73.5845, 43.0830], facing: 190, state: captured, frontage_m: 40, depth_m: 200 }
+people:
+  - id: burgoyne
+    name: "John Burgoyne"
+    role: "commander of the army from Canada, 55 years old"
+    side: british
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.5995, 43.0191], indoors: true }
+      - { t: 1777-09-19T09:30, at: [-73.5995, 43.0191], indoors: true }
+      - { t: 1777-09-19T11:30, at: [-73.6200, 43.0118] }
+      - { t: 1777-09-19T13:10, at: [-73.63613, 43.00872] }
+      - { t: 1777-09-19T15:05, at: [-73.63754, 43.00628] }
+      - { t: 1777-09-19T18:40, at: [-73.63754, 43.00628] }
+      - { t: 1777-09-20T10:00, at: [-73.63754, 43.00628] }
+      - { t: 1777-09-21T12:00, at: [-73.6206, 43.0018], indoors: true }
+      - { t: 1777-10-07T11:30, at: [-73.6206, 43.0018], indoors: true }
+      - { t: 1777-10-07T12:30, at: [-73.6455, 43.0020] }
+      - { t: 1777-10-07T15:30, at: [-73.6455, 43.0020], note: "Bullets go through his hat and his waistcoat" }
+      - { t: 1777-10-07T16:00, at: [-73.6350, 43.0040] }
+      - { t: 1777-10-08T02:00, at: [-73.6110, 43.0020] }
+      - { t: 1777-10-08T17:50, at: [-73.6110, 43.0020] }
+      - { t: 1777-10-08T18:00, at: [-73.6107, 43.0037] }
+      - { t: 1777-10-08T21:00, at: [-73.6107, 43.0037] }
+      - { t: 1777-10-09T05:30, at: [-73.5954, 43.0600] }
+      - { t: 1777-10-09T15:30, at: [-73.5954, 43.0600] }
+      - { t: 1777-10-09T21:00, at: [-73.5828, 43.0946], indoors: true, note: "He spends the night in Schuyler's house" }
+      - { t: 1777-10-10T08:00, at: [-73.5828, 43.0946] }
+      - { t: 1777-10-10T14:00, at: [-73.5905, 43.1000] }
+      - { t: 1777-10-17T10:00, at: [-73.5905, 43.1000] }
+      - { t: 1777-10-17T11:30, at: [-73.5847, 43.0868] }
+      - { t: 1777-10-17T14:00, at: [-73.5847, 43.0868], note: "He gives his sword to Gates, who gives it back" }
+      - { t: 1777-10-17T18:00, at: [-73.5847, 43.0868] }
+  - id: fraser
+    name: "Simon Fraser"
+    role: "British brigadier, 48 years old"
+    side: british
+    track:
+      - { t: 1777-09-18T16:00, with: fraser-corps }
+      - { t: 1777-10-07T11:00, with: fraser-corps }
+      - { t: 1777-10-07T11:30, with: light }
+      - { t: 1777-10-07T15:05, with: light }
+      - { t: 1777-10-07T15:50, at: [-73.6054, 43.0052], indoors: true, note: "They lay him on the bed that was put up in place of Mrs Riedesel's dining table" }
+      - { t: 1777-10-08T08:00, at: [-73.6054, 43.0052], indoors: true }
+    later: "A marker stands where the bullet is said to have hit him. The story that a rifleman named Timothy Murphy shot him appears first in the 19th century."
+    events:
+      - { t: 1777-10-07T15:05, kind: wounded, text: "A rifle bullet goes through his body" }
+      - { t: 1777-10-08T08:00, kind: killed, text: "He dies at eight in the morning. He has asked to be buried on the hill at six in the evening" }
+  - id: riedesel
+    name: "Friedrich Adolf Riedesel"
+    role: "commander of the Brunswick troops, 39 years old"
+    side: germans
+    track:
+      - { t: 1777-09-18T16:00, with: riedesel-col }
+      - { t: 1777-10-07T11:00, with: riedesel-col }
+      - { t: 1777-10-07T11:30, with: german-line }
+      - { t: 1777-10-07T16:00, with: german-line }
+      - { t: 1777-10-08T02:00, with: riedesel-col }
+      - { t: 1777-10-17T18:00, with: riedesel-col }
+  - id: friederike
+    name: "Friederike Riedesel"
+    role: "wife of the German general, 31 years old"
+    side: people
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.5985, 43.0225] }
+      - { t: 1777-09-19T11:00, at: [-73.5985, 43.0225] }
+      - { t: 1777-09-19T14:00, at: [-73.6054, 43.0052], indoors: true, note: "She is in Smith's house with three small daughters, and hears every shot" }
+      - { t: 1777-10-07T09:00, at: [-73.6054, 43.0052], indoors: true }
+      - { t: 1777-10-07T09:30, at: [-73.6225, 43.0018] }
+      - { t: 1777-10-07T10:30, at: [-73.6054, 43.0052], indoors: true }
+      - { t: 1777-10-08T20:00, at: [-73.6054, 43.0052], indoors: true }
+      - { t: 1777-10-08T21:00, at: [-73.6040, 43.0070], note: "She leaves in a carriage and holds a handkerchief over the mouth of little Frederica, who is crying" }
+      - { t: 1777-10-09T06:00, at: [-73.5950, 43.0590] }
+      - { t: 1777-10-09T15:30, at: [-73.5950, 43.0590] }
+      - { t: 1777-10-09T21:00, at: [-73.5830, 43.0965], note: "Soaked with rain, she undresses her children by a fire and sleeps with them on straw" }
+      - { t: 1777-10-10T13:00, at: [-73.5830, 43.0965] }
+      - { t: 1777-10-10T15:00, at: [-73.5830, 43.1150], indoors: true, note: "She reaches Marshall's house. Cannon open fire on it, and she throws herself over her children" }
+      - { t: 1777-10-17T12:00, at: [-73.5830, 43.1150], indoors: true }
+      - { t: 1777-10-17T14:00, at: [-73.5845, 43.0880] }
+      - { t: 1777-10-17T18:00, at: [-73.5845, 43.0880] }
+    later: "She stayed in America with her husband until 1783, and bore two more daughters there. Her letters and journal were printed in 1800."
+  - id: acland
+    name: "Lady Harriet Acland"
+    role: "wife of the major of the grenadiers, 27 years old"
+    side: people
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.5988, 43.0222] }
+      - { t: 1777-09-19T11:00, at: [-73.5988, 43.0222] }
+      - { t: 1777-09-19T14:00, at: [-73.6100, 43.0085], indoors: true, note: "She waits in a hut in the wood. Then the surgeons bring in the wounded" }
+      - { t: 1777-09-19T20:00, at: [-73.6100, 43.0085], indoors: true }
+      - { t: 1777-09-20T10:00, at: [-73.6070, 43.0040] }
+      - { t: 1777-10-08T20:30, at: [-73.6070, 43.0040] }
+      - { t: 1777-10-09T05:30, at: [-73.5945, 43.0590] }
+      - { t: 1777-10-09T16:30, at: [-73.5945, 43.0590] }
+      - { t: 1777-10-09T17:00, at: [-73.5895, 43.0590], note: "She sets out in an open boat, with a chaplain, a maid and her husband's servant" }
+      - { t: 1777-10-09T21:00, at: [-73.6070, 43.0010], note: "An American guard keeps the boat waiting in the dark until an officer comes" }
+      - { t: 1777-10-10T10:00, at: [-73.6411, 42.9858], indoors: true }
+      - { t: 1777-10-17T18:00, at: [-73.6411, 42.9858], indoors: true }
+    later: "She nursed her husband back to health, and they went home to England."
+  - id: waterwoman
+    name: "A soldier's wife"
+    role: "whose name is not told"
+    side: people
+    track:
+      - { t: 1777-10-10T15:00, at: [-73.5830, 43.1150], indoors: true }
+      - { t: 1777-10-12T11:00, at: [-73.5830, 43.1150], indoors: true }
+      - { t: 1777-10-12T11:15, at: [-73.5780, 43.1150], note: "She fetches water from the river, again and again. The men on the other bank do not shoot at her" }
+      - { t: 1777-10-12T11:30, at: [-73.5830, 43.1150], indoors: true }
+      - { t: 1777-10-17T12:00, at: [-73.5830, 43.1150], indoors: true, note: "Everybody throws a handful of money into her apron. It comes to more than twenty guineas" }
+      - { t: 1777-10-17T18:00, at: [-73.5830, 43.1150] }
+  - id: gates
+    name: "Horatio Gates"
+    role: "American commander, once a British officer"
+    side: americans
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6434, 42.9805], indoors: true }
+      - { t: 1777-10-08T08:00, at: [-73.6434, 42.9805], indoors: true }
+      - { t: 1777-10-08T12:00, at: [-73.6190, 42.9970] }
+      - { t: 1777-10-09T10:00, at: [-73.6190, 42.9970] }
+      - { t: 1777-10-10T14:00, at: [-73.5870, 43.0840] }
+      - { t: 1777-10-17T11:00, at: [-73.5870, 43.0840] }
+      - { t: 1777-10-17T11:30, at: [-73.5845, 43.0868] }
+      - { t: 1777-10-17T18:00, at: [-73.5845, 43.0868] }
+  - id: arnold
+    name: "Benedict Arnold"
+    role: "American general"
+    side: americans
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6410, 42.9857] }
+      - { t: 1777-09-19T14:00, at: [-73.6410, 42.9857] }
+      - { t: 1777-09-19T15:00, at: [-73.6435, 42.9860] }
+      - { t: 1777-10-07T15:00, at: [-73.6435, 42.9860], note: "Gates has taken his command away. He hears the guns, gets on a horse and rides out" }
+      - { t: 1777-10-07T15:25, at: [-73.6450, 42.9990] }
+      - { t: 1777-10-07T16:10, at: [-73.6412, 43.0033] }
+      - { t: 1777-10-07T17:20, at: [-73.6412, 43.0033] }
+      - { t: 1777-10-07T17:45, at: [-73.6408, 43.0088] }
+      - { t: 1777-10-07T18:10, at: [-73.6396, 43.0092] }
+      - { t: 1777-10-07T20:00, at: [-73.6432, 42.9799], indoors: true }
+      - { t: 1777-10-08T12:00, at: [-73.6432, 42.9799], indoors: true }
+    later: "In 1780 he went over to the British. A monument on this spot shows a boot and does not give his name."
+    events:
+      - { t: 1777-10-07T18:10, kind: wounded, text: "A bullet breaks his leg, and his horse falls on it" }
+  - id: morgan
+    name: "Daniel Morgan"
+    role: "colonel of the riflemen"
+    side: americans
+    track:
+      - { t: 1777-09-18T16:00, with: morgan-corps }
+      - { t: 1777-10-17T18:00, with: morgan-corps }
+  - id: poor
+    name: "Enoch Poor"
+    role: "American brigadier"
+    side: americans
+    track:
+      - { t: 1777-09-18T16:00, with: poor-brigade }
+      - { t: 1777-10-17T18:00, with: poor-brigade }
+  - id: breymann
+    name: "Heinrich Breymann"
+    role: "commander of the Brunswick grenadiers"
+    side: germans
+    track:
+      - { t: 1777-09-18T16:00, with: breymann-post }
+      - { t: 1777-10-07T18:05, with: breymann-post }
+    events:
+      - { t: 1777-10-07T18:05, kind: killed, text: "He is shot in his redoubt" }
+  - id: hall
+    name: "Jude Hall"
+    role: "private in the 2nd New Hampshire Regiment"
+    side: americans
+    track:
+      - { t: 1777-09-18T16:00, with: poor-brigade }
+      - { t: 1777-10-17T18:00, with: poor-brigade }
+    later: "He served for eight years and won his freedom from slavery. Three of his sons were later kidnapped and sold."
+  - id: salem
+    name: "Peter Salem"
+    role: "private in the 6th Massachusetts Regiment"
+    side: americans
+    track:
+      - { t: 1777-09-18T16:00, with: right-wing }
+      - { t: 1777-10-17T18:00, with: right-wing }
+  - id: neilson
+    name: "John Neilson"
+    role: "farmer and carter, 24 years old"
+    side: people
+    track:
+      - { t: 1777-09-18T16:00, at: [-73.6395, 42.9815], note: "His farm is now a camp, and two generals live in his house. He carts baggage for the army. His wife Lydia has fled south with two small children" }
+      - { t: 1777-10-08T08:00, at: [-73.6395, 42.9815] }
+      - { t: 1777-10-17T18:00, at: [-73.6395, 42.9815] }
+    later: "He and Lydia came back and asked Congress to pay for their losses, almost 90 pounds."
+  - id: two-kettles
+    name: "Tyonajanegen, Two Kettles Together"
+    role: "Oneida woman, rider and messenger"
+    side: nations
+    track:
+      - { t: 1777-09-20T09:00, with: oneida }
+      - { t: 1777-10-08T11:00, with: oneida }
+moments:
+  # Snell; NPS timeline, John Neilson; Williams
+  - t: 1777-09-18T17:00
+    title: "A farm becomes a fort"
+    view: { center: [-73.625, 43.0], size_km: [11, 9] }
+    body:
+      - "General Burgoyne wants to go from Canada down the Hudson to Albany and cut the rebelling colonies in two. His army is camped at Sword's house. Three miles south the road squeezes between the river and a hill, and there the Americans have dug in. Kościuszko, an engineer from Poland, has planned the walls of earth and logs."
+      - "John and Lydia Neilson farm this hill. When Burgoyne came near, Lydia loaded an ox cart and fled with a girl of three and a baby. John has been called up and drives a cart for the army that has moved into his fields. Hundreds of families have left the district."
+    facts: [["Americans", "about 8,100 to 8,500"], ["British, Germans and others", "about 7,000 to 8,000"]]
+    doubt: "The size of Burgoyne's army on this day is an estimate from the strength of its three columns."
+  # Burgoyne; Snell; NPS
+  - t: 1777-09-19T11:00
+    title: "Three columns"
+    view: { center: [-73.62, 43.01], size_km: [9, 7] }
+    body:
+      - "The fog lifts at about ten. Fraser goes round through the woods on the right. Burgoyne takes the middle way. Riedesel follows the river with the guns, the boats and all the people of the baggage. The columns cannot see one another. Cannon shots tell each where the others are."
+      - "Black and Native men stand among the Americans who wait. Jude Hall, a private from New Hampshire, serves to win his freedom from slavery. The first scouts of the army come from Stockbridge, a Mohican town. No source read here says how many Black soldiers were here on this day. The first count was made eleven months later."
+    facts: [["Fraser, right", "2,830 to 3,000"], ["Burgoyne, centre", "1,700 to 1,840"], ["Riedesel, left", "2,700 to 3,160"]]
+  # Snell; English Wikipedia; NPS
+  - t: 1777-09-19T12:45
+    title: "The log house"
+    view: { center: [-73.637, 43.0068], size_km: [2.4, 1.9] }
+    body:
+      - "John Freeman's farm is a log house and a clearing in the forest. Freeman is on the king's side and has gone to the British. When a British picket reaches his house, Morgan's riflemen are behind the trees across the field. In minutes nearly every officer of the picket has been hit."
+      - "The riflemen run after the rest and into the whole British line. Now it is their turn to scatter. Morgan gathers them again with a turkey call."
+    facts: [["Morgan and Dearborn", "about 700"]]
+    doubt: "The accounts put the first shots between noon and one."
+  # Burgoyne; English Wikipedia; Snell
+  - t: 1777-09-19T15:30
+    title: "Across the clearing"
+    view: { center: [-73.638, 43.0045], size_km: [2.6, 2] }
+    body:
+      - "Regiments from New Hampshire, New York and Connecticut come out of the wood, one after the other. For three hours and more the two sides drive each other over the same few fields. The Americans take the British guns, and lose them because no horse is left to pull them."
+      - "Three British regiments take most of it. The 62nd stands in the middle. Burgoyne writes that they were in the fire for nearly four hours without a pause. Benedict Arnold sends the Americans in. Historians still argue whether he was on the field himself."
+    facts: [["Fighting", "from about three until after sunset"]]
+  # NPS; Riedesel, Memoirs; Snell
+  - t: 1777-09-19T17:50
+    title: "The Germans come through the wood"
+    view: { center: [-73.633, 43.006], size_km: [3.2, 2.5] }
+    body:
+      - "On the river road General Riedesel has listened to the guns all afternoon. At last the order comes. He takes some 750 men up a track through the forest and falls on the American right. It is getting dark. The Americans go back to their hill."
+      - "Burgoyne has the field, and has lost almost 600 men. The Americans have lost little more than half as many. In a hut in the wood Lady Harriet Acland, whose husband leads the grenadiers, has sat for hours among the wounded who were carried in."
+    facts: [["British and German loss", "about 580 to 600"], ["American loss", "about 300 to 320"]]
+  # NPS timeline and Oneida article; Wikipedia Tyonajanegen; Stockbridge Militia
+  - t: 1777-09-20T11:00
+    title: "The Oneida arrive"
+    view: { center: [-73.633, 42.985], size_km: [6, 4.7] }
+    body:
+      - "The day after the battle warriors of the Oneida and Tuscarora walk into the American camp. Six weeks ago they fought at Oriskany against other nations of their own league, who are with the king. Since then a war party has burned Oriska, the village of the Oneida leader Han Yerry. His wife Tyonajanegen, Two Kettles Together, rides with messages."
+      - "They know how to watch a forest. The Park Service calls their work as scouts, and that of the Stockbridge men, invaluable. From now on the outposts of the two camps fire at each other day and night."
+    facts: [["Oneida and Tuscarora", "about 150"]]
+    doubt: "The number is the National Park Service's. It does not say who counted. The Oneida leaders are named for the campaign, not for this day."
+  # Burgoyne, evidence of Kingston; Stone in Riedesel Letters; Drake; Brant
+  - t: 1777-10-04T12:00
+    title: "Who eats from the stores"
+    view: { center: [-73.619, 43.002], size_km: [4.6, 3.6] }
+    body:
+      - "Burgoyne waits for help from New York. It does not come, and from 3 October the soldiers get less bread and meat. How many mouths are there? In London a member of Parliament will speak of 2,000 women with the army. Burgoyne will call that preposterous. His adjutant, who saw the lists, will say that very few women drew food from the stores. Most lived on part of their husbands' rations."
+      - "The Native warriors are leaving. Some 400 set out from Canada and 500 more joined on the way. They were blamed for the killing of Jane McCrea, a Loyalist's bride, and Burgoyne wanted to choose their fights. Some Mohawks have come since, and their war chief Joseph Brant has been in the camp."
+    facts: [["Women, as asked in Parliament", "2,000"], ["Wives of Brunswick soldiers who came to America", "77"], ["Native warriors who joined in all", "about 900"]]
+    doubt: "No list of the women has survived in the sources read here. When they were counted, only those who drew food were. How many warriors were left in October is not told."
+  # Burgoyne; Snell; Riedesel Letters
+  - t: 1777-10-07T14:40
+    title: "The wheat field"
+    view: { center: [-73.646, 43.001], size_km: [3, 2.3] }
+    body:
+      - "Burgoyne leads 1,500 men out to look at the American left, and to cut wheat for the starving horses. They stand in a long thin line in a field with woods on both sides. Gates tells Morgan to begin the game."
+      - "At half past two the Americans come out of the trees on both ends at once. Major Acland falls, shot through both legs. General Fraser rides up and down to hold the line together until a rifle bullet hits him. In less than an hour the British are running for their camp and leave six guns behind."
+    facts: [["Burgoyne's detachment", "1,500 with 10 guns"], ["Americans in the field by evening", "over 8,000"]]
+  # Snell; English Wikipedia; Burgoyne
+  - t: 1777-10-07T18:00
+    title: "Breymann's post"
+    view: { center: [-73.64, 43.008], size_km: [2.2, 1.7] }
+    body:
+      - "General Arnold has quarrelled with Gates and has no command. He rides into the battle all the same. He leads men against the strongest redoubt, where they are shot down in front of the logs. Then he gallops between the two lines to the other end of the camp."
+      - "There some 200 Germans hold a breastwork. The Canadians beside them have been swept away, and Americans come in from the back. Breymann is killed. A bullet breaks Arnold's leg. Darkness stops the fight, but the British camp now lies open."
+    facts: [["British and German loss", "about 600 to 630"], ["American loss", "about 150"]]
+    doubt: "Accounts put between 200 and 300 men in Breymann's redoubt."
+  # Riedesel Letters; Burgoyne
+  - t: 1777-10-08T18:00
+    title: "Six in the evening"
+    view: { center: [-73.609, 43.0035], size_km: [2.2, 1.7] }
+    body:
+      - "Fraser died this morning in Mrs Riedesel's room, in a house so full of sick and wounded that they lie in the hall. He wanted to be buried on the hill at six. The army should have marched long ago, but the generals climb the hill and stand round the grave."
+      - "American guns fire at the group. Mrs Riedesel watches from below, because her husband is among them. Gates will say that he would not have allowed it, had he known that it was a funeral. At nine the army leaves in the dark and the rain. The hospital with the wounded stays behind under a white flag."
+    facts: [["Fraser's death", "8 in the morning"]]
+  # Burgoyne; English Wikipedia; Riedesel Letters
+  - t: 1777-10-09T16:45
+    title: "A boat down the river"
+    view: { center: [-73.592, 43.064], size_km: [9, 9] }
+    body:
+      - "The army has needed a night and a day for eight miles. At a halt in the mud Lady Harriet Acland asks to go to the enemy, where her husband lies wounded. Burgoyne cannot even give her a cup of wine. He gives her an open boat and a few lines to Gates."
+      - "The others go on to Saratoga. In the morning Burgoyne has the house and mills of General Schuyler burned. Enslaved people worked on that estate. No source read here says where they were that night."
+    facts: [["Way of the retreat", "8 miles in about 24 hours"]]
+  # Riedesel Letters; Burgoyne
+  - t: 1777-10-12T11:10
+    title: "The cellar"
+    view: { center: [-73.583, 43.108], size_km: [5, 4.5] }
+    body:
+      - "Burgoyne's camp is surrounded. In the cellar of a farmhouse Mrs Riedesel lives for six days with her daughters, wounded officers, and the women and children of soldiers. Eleven cannonballs go through the rooms above. A surgeon who is having one leg taken off loses the other to a ball."
+      - "There is wine, but no water, for the men on the other bank shoot at everyone who goes to the river. One soldier's wife goes. They do not fire at her, and say later that it was because she is a woman. Mrs Riedesel does not write down her name."
+    facts: [["Days in the cellar", "6"], ["Cannonballs through the house", "11"]]
+    doubt: "The day on which the woman first went to the river is not told."
+  # NPS timeline; Burgoyne; Riedesel Letters; Snell
+  - t: 1777-10-17T11:30
+    title: "The arms are laid down"
+    view: { center: [-73.581, 43.095], size_km: [5, 4.5] }
+    body:
+      - "Burgoyne has food for three days. He and Gates have bargained over the words, and call the paper a convention and not a surrender. Near an old fort by the river the soldiers put down their muskets. A little to the south the two generals meet on the road."
+      - "Then the beaten men walk past the whole American army. Mrs Riedesel drives through in her carriage with the children. Nobody gives them a scornful look, she writes. She sees pity in the faces."
+    facts: [["Laid down their arms", "about 5,800 to 5,900"], ["Americans, by Burgoyne", "upwards of 16,000"], ["Americans, by the Park Service", "over 15,000"], ["Americans, by Riedesel", "20,000"]]
+  # Williams with Scammell; NPS; Snell
+  - t: 1777-10-17T17:00
+    title: "Who won, and what"
+    view: { center: [-73.61, 43.04], size_km: [14, 17] }
+    body:
+      - "The news brings France into the war on the American side, and with France's ships and money the United States will win its independence."
+      - "Next summer an officer counts the Black soldiers in Washington's army: 755 in 14 brigades. Four of those brigades stood here, and they have 189. Many hope to be free afterwards. Peter Salem had been freed so that he could enlist. Jude Hall wins his freedom by serving. On Schuyler's estate enslaved people will work until 1804."
+      - "Next year the Oneida will bring prisoners to Fort Schuyler and say, 'Last year we took up the hatchet at Stillwater and we will now continue it in our hands.' One of their main villages will be burned in 1780. After the war New York will buy up their land, though they were on the winning side. The Neilsons come home to a farm that two armies have used up."
+    facts: [["Black soldiers in Washington's army, August 1778", "755"], ["of these in four brigades that were here", "189"]]
+    doubt: "The count was made by Adjutant General Scammell on 24 August 1778. It leaves out the militia, and Native soldiers."
+notes:
+  - "The hours of the units between those told are estimates, and so are their places and widths. The first battle follows the maps of the United States Military Academy and the second the map and texts of the National Park Service."
+  - "Burgoyne defended himself in Parliament with the evidence printed in his State of the Expedition. He had reasons to make his army small and Gates's large."
+  - "Of the Native warriors on both sides the sources tell little beyond a total. How long the Oneida stayed with Gates is not told. They are drawn until 8 October. The warriors with Burgoyne are drawn until 13 October."
+  - "The places of Jude Hall and Peter Salem are those of their regiments. What they did on these days is not told."
+  - "The water carrier, Lady Acland's journey and the cellar come from Mrs Riedesel and from Burgoyne, who both wrote for readers at home."
+sources:
+  - { title: "John Burgoyne, A State of the Expedition from Canada (London 1780), with his letter of 20 October 1777 and the evidence given in Parliament", url: "https://archive.org/details/stateofexpeditio00burg" }
+  - { title: "Letters and Journals of Mrs General Riedesel, translated by W. L. Stone (Albany 1867)", url: "https://archive.org/details/lettersjournals00ried" }
+  - { title: "Charles W. Snell and Francis F. Wilshin, Saratoga National Historical Park (Washington 1950)", url: "https://www.gutenberg.org/ebooks/56428" }
+  - { title: "Samuel Adams Drake, Burgoyne's Invasion of 1777 (Boston 1889)", url: "https://www.gutenberg.org/ebooks/31206" }
+  - { title: "National Park Service, Saratoga, The Battle of Freeman's Farm", url: "https://www.nps.gov/sara/learn/historyculture/battle-of-freemans-farm.htm" }
+  - { title: "National Park Service, Saratoga, John Neilson", url: "https://www.nps.gov/sara/learn/historyculture/john-neilson.htm" }
+  - { title: "National Park Service, The Oneida Nation in the American Revolution", url: "https://www.nps.gov/articles/000/the-oneida-nation-in-the-american-revolution.htm" }
+  - { title: "George W. Williams, History of the Negro Race in America, volume 1 (New York 1883), with Scammell's return of 1778", url: "https://www.gutenberg.org/ebooks/15735" }
+  - { title: "Louis Aubrey Wood, The War Chief of the Six Nations (Toronto 1914)", url: "https://www.gutenberg.org/ebooks/17014" }
+  - { title: "Wikipedia, Battles of Saratoga", url: "https://en.wikipedia.org/wiki/Battles_of_Saratoga" }
+  - { title: "Wikipedia, Tyonajanegen", url: "https://en.wikipedia.org/wiki/Tyonajanegen" }
+  - { title: "Wikipedia, Stockbridge Militia", url: "https://en.wikipedia.org/wiki/Stockbridge_Militia" }
+  - { title: "Wikipedia, Jude Hall", url: "https://en.wikipedia.org/wiki/Jude_Hall" }

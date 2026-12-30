@@ -1,0 +1,487 @@
+id: nagashino-1575
+name: "Battle of Nagashino"
+kind: battle
+summary: "Takeda Katsuyori besieges a small castle, and Oda Nobunaga and Tokugawa Ieyasu come to its help. Behind a palisade their gunners shoot down one attack after another. That they fired in three volleys is a later tale."
+checked: false
+war: oda-nobunagas-campaigns
+step: 6
+start: 1575-06-21T09:00
+end: 1575-07-03T18:00
+view: {center: [137.537, 34.92], size_km: [6.4, 5.2]}
+sides:
+  - {id: allies, name: "Oda and Tokugawa", ink: blue}
+  - {id: takeda, name: "Takeda", ink: red}
+units:
+  - id: garrison
+    side: allies
+    name: "Garrison of Nagashino"
+    short: "Garrison"
+    type: infantry
+    strength: 500
+    commander: okudaira
+    track:
+      - {t: 1575-06-21T09:00, at: [137.55950, 34.92270], state: engaged, facing: 330, frontage_m: 170, depth_m: 150, note: "About 500 men with some 200 guns, against an army."}
+      - {t: 1575-06-29T08:20, at: [137.55950, 34.92270], state: engaged, facing: 330, frontage_m: 170, depth_m: 150}
+      - {t: 1575-06-29T09:00, at: [137.55700, 34.92500], state: engaged, facing: 320, frontage_m: 170, depth_m: 150, note: "The gate opens, and they fight beside Sakai's men."}
+      - {t: 1575-06-29T12:00, at: [137.55550, 34.92700], state: formed, facing: 320, frontage_m: 170, depth_m: 150}
+      - {t: 1575-07-03T18:00, at: [137.55950, 34.92270], state: formed, facing: 320, frontage_m: 170, depth_m: 150}
+  - id: oda
+    side: allies
+    name: "Nobunaga’s army"
+    short: "Nobunaga’s army"
+    type: infantry
+    track:
+      - {t: 1575-06-21T09:00, at: [136.77000, 35.42000], state: moving, facing: 150, frontage_m: 700, depth_m: 400, note: "The army leaves Gifu."}
+      - {t: 1575-06-22T18:00, at: [137.15000, 34.95000], state: formed, facing: 120, frontage_m: 700, depth_m: 400, note: "Okazaki, the town of Ieyasu's family."}
+      - {t: 1575-06-24T06:00, at: [137.15000, 34.95000], state: moving, facing: 120, frontage_m: 700, depth_m: 400}
+      - {t: 1575-06-24T17:55, at: [137.38833, 34.85566], state: moving, facing: 120, frontage_m: 700, depth_m: 400}
+      - {t: 1575-06-24T18:00, at: [137.39000, 34.85500], state: formed, facing: 60, frontage_m: 700, depth_m: 400}
+      - {t: 1575-06-25T06:00, at: [137.39000, 34.85500], state: moving, facing: 60, frontage_m: 700, depth_m: 400}
+      - {t: 1575-06-25T17:00, at: [137.45500, 34.88500], state: formed, facing: 60, frontage_m: 700, depth_m: 400}
+      - {t: 1575-06-26T08:00, at: [137.45500, 34.88500], state: moving, facing: 60, frontage_m: 700, depth_m: 400}
+      - {t: 1575-06-26T12:00, at: [137.50800, 34.91800], state: formed, facing: 90, frontage_m: 700, depth_m: 400, note: "They camp in steps in a hollow behind the hills. The Takeda cannot see how many they are."}
+      - {t: 1575-06-29T14:15, at: [137.50800, 34.91800], state: moving, facing: 90, frontage_m: 700, depth_m: 400, note: "Now Nobunaga lets them go."}
+      - {t: 1575-06-29T16:00, at: [137.53100, 34.92400], state: formed, facing: 60, frontage_m: 700, depth_m: 400}
+      - {t: 1575-07-01T05:55, at: [137.53100, 34.92400], state: formed, facing: 60, frontage_m: 700, depth_m: 400}
+      - {t: 1575-07-01T06:00, at: [137.53100, 34.92400], state: moving, facing: 250, frontage_m: 700, depth_m: 400}
+      - {t: 1575-07-03T18:00, at: [136.77000, 35.42000], state: formed, facing: 250, frontage_m: 700, depth_m: 400}
+  - id: left
+    side: allies
+    name: "Men of Hideyoshi, Takigawa and Niwa"
+    short: "Hideyoshi, Takigawa"
+    type: infantry
+    commander: hideyoshi
+    track:
+      - {t: 1575-06-26T13:00, at: [137.52050, 34.92720], state: formed, facing: 95, frontage_m: 650, depth_m: 200, note: "They stand on the height called Arumihara and look east."}
+      - {t: 1575-06-29T14:00, at: [137.52050, 34.92720], state: formed, facing: 95, frontage_m: 650, depth_m: 200}
+      - {t: 1575-06-29T14:20, at: [137.52050, 34.92720], state: moving, facing: 90, frontage_m: 650, depth_m: 200}
+      - {t: 1575-06-29T15:55, at: [137.53902, 34.93556], state: moving, facing: 90, frontage_m: 650, depth_m: 200}
+      - {t: 1575-06-29T16:00, at: [137.54000, 34.93600], state: formed, facing: 40, frontage_m: 650, depth_m: 200}
+      - {t: 1575-07-01T06:00, at: [137.54000, 34.93600], state: gone, facing: 40, frontage_m: 650, depth_m: 200}
+  - id: ieyasu-men
+    side: allies
+    name: "Ieyasu’s men"
+    short: "Ieyasu’s men"
+    type: infantry
+    commander: ieyasu
+    track:
+      - {t: 1575-06-26T13:00, at: [137.52050, 34.91400], state: formed, facing: 95, frontage_m: 900, depth_m: 220, note: "They have the palisade built. Ieyasu writes to his men that they must take care over it, for the Takeda come on horseback."}
+      - {t: 1575-06-29T14:00, at: [137.52050, 34.91400], state: formed, facing: 95, frontage_m: 900, depth_m: 220}
+      - {t: 1575-06-29T14:20, at: [137.52050, 34.91400], state: moving, facing: 90, frontage_m: 900, depth_m: 220}
+      - {t: 1575-06-29T15:55, at: [137.54093, 34.92920], state: moving, facing: 90, frontage_m: 900, depth_m: 220}
+      - {t: 1575-06-29T16:00, at: [137.54200, 34.93000], state: formed, facing: 40, frontage_m: 900, depth_m: 220}
+      - {t: 1575-07-01T05:55, at: [137.54200, 34.93000], state: formed, facing: 40, frontage_m: 900, depth_m: 220}
+      - {t: 1575-07-01T06:00, at: [137.54200, 34.93000], state: gone, facing: 90, frontage_m: 900, depth_m: 220}
+  - id: guns
+    side: allies
+    name: "The gunners, about 1,000"
+    short: "Gunners"
+    type: musketeers
+    strength: 1000
+    track:
+      - {t: 1575-06-28T08:00, at: [137.52360, 34.92000], state: formed, facing: 97, frontage_m: 1500, depth_m: 35, note: "Ota gives their number and the names of their five captains."}
+      - {t: 1575-06-29T05:00, at: [137.52360, 34.92000], state: engaged, facing: 97, frontage_m: 1500, depth_m: 35}
+      - {t: 1575-06-29T13:45, at: [137.52360, 34.92000], state: engaged, facing: 97, frontage_m: 1500, depth_m: 35}
+      - {t: 1575-06-29T14:15, at: [137.52360, 34.92000], state: formed, facing: 97, frontage_m: 1500, depth_m: 35}
+      - {t: 1575-07-01T06:00, at: [137.52360, 34.92000], state: gone, facing: 97, frontage_m: 1500, depth_m: 35}
+  - id: foot
+    side: allies
+    name: "Foot soldiers sent forward"
+    short: "Foot soldiers"
+    type: infantry
+    track:
+      - {t: 1575-06-29T04:50, at: [137.52430, 34.92120], state: moving, facing: 97, frontage_m: 260, depth_m: 30, note: "They go close to the Takeda, to draw them on."}
+      - {t: 1575-06-29T05:15, at: [137.52680, 34.92120], state: engaged, facing: 97, frontage_m: 260, depth_m: 30}
+      - {t: 1575-06-29T05:30, at: [137.52680, 34.92120], state: engaged, facing: 97, frontage_m: 260, depth_m: 30}
+      - {t: 1575-06-29T05:35, at: [137.52680, 34.92120], state: moving, facing: 277, frontage_m: 260, depth_m: 30}
+      - {t: 1575-06-29T05:50, at: [137.52470, 34.92120], state: moving, facing: 277, frontage_m: 260, depth_m: 30}
+      - {t: 1575-06-29T05:55, at: [137.52400, 34.92120], state: formed, facing: 97, frontage_m: 260, depth_m: 30}
+      - {t: 1575-06-29T14:15, at: [137.52400, 34.92120], state: formed, facing: 97, frontage_m: 260, depth_m: 30}
+      - {t: 1575-07-01T06:00, at: [137.52400, 34.92120], state: gone, facing: 97, frontage_m: 260, depth_m: 30}
+  - id: sakai-men
+    side: allies
+    name: "Sakai’s men, about 4,000"
+    short: "Sakai’s men"
+    type: musketeers
+    strength: 4000
+    commander: sakai
+    track:
+      - {t: 1575-06-28T17:00, at: [137.51800, 34.91050], state: formed, facing: 120, frontage_m: 300, depth_m: 250, note: "2,000 of Ieyasu's best archers and gunners, 500 guns of Nobunaga's guard and others."}
+      - {t: 1575-06-28T19:55, at: [137.51800, 34.91050], state: formed, facing: 120, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-28T20:00, at: [137.51800, 34.91050], state: moving, facing: 150, frontage_m: 300, depth_m: 250, note: "At the hour of the dog they cross the river in the dark."}
+      - {t: 1575-06-28T21:00, at: [137.52390, 34.90600], state: moving, facing: 130, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-28T23:00, at: [137.53850, 34.89600], state: moving, facing: 140, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-29T01:00, at: [137.54500, 34.89000], state: moving, facing: 110, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-29T02:55, at: [137.55353, 34.88617], state: moving, facing: 110, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-29T03:00, at: [137.55390, 34.88600], state: moving, facing: 60, frontage_m: 300, depth_m: 250, note: "They climb over a pass in the hills south of the river."}
+      - {t: 1575-06-29T05:00, at: [137.56400, 34.89500], state: moving, facing: 20, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-29T07:40, at: [137.56720, 34.91500], state: formed, facing: 345, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-29T08:00, at: [137.56680, 34.91680], state: engaged, facing: 345, frontage_m: 300, depth_m: 250, note: "At the hour of the dragon they raise their banners, shout and fire several hundred guns at once."}
+      - {t: 1575-06-29T08:35, at: [137.56550, 34.91900], state: moving, facing: 320, frontage_m: 300, depth_m: 250}
+      - {t: 1575-06-29T09:00, at: [137.55600, 34.92620], state: engaged, facing: 310, frontage_m: 300, depth_m: 250, note: "They reach the castle and burn the huts of the besiegers."}
+      - {t: 1575-06-29T12:00, at: [137.55200, 34.92900], state: formed, facing: 300, frontage_m: 300, depth_m: 250}
+      - {t: 1575-07-01T06:00, at: [137.55200, 34.92900], state: gone, facing: 300, frontage_m: 300, depth_m: 250}
+  - id: besiegers
+    side: takeda
+    name: "Takeda men before the castle"
+    short: "Besiegers"
+    type: infantry
+    track:
+      - {t: 1575-06-21T09:00, at: [137.55600, 34.92850], state: engaged, facing: 160, frontage_m: 700, depth_m: 250, note: "They have fought here since 16 June, and have burnt the store with the garrison's food."}
+      - {t: 1575-06-29T08:30, at: [137.55600, 34.92850], state: engaged, facing: 160, frontage_m: 700, depth_m: 250}
+      - {t: 1575-06-29T09:15, at: [137.55060, 34.93255], state: engaged, facing: 160, frontage_m: 700, depth_m: 250}
+      - {t: 1575-06-29T09:20, at: [137.55000, 34.93300], state: routed, facing: 330, frontage_m: 700, depth_m: 250}
+      - {t: 1575-06-29T10:30, at: [137.54700, 34.94400], state: routed, facing: 350, frontage_m: 700, depth_m: 250}
+      - {t: 1575-06-29T12:30, at: [137.54800, 34.95600], state: gone, facing: 0, frontage_m: 700, depth_m: 250}
+  - id: fort
+    side: takeda
+    name: "Men in the forts on Tobigasu"
+    short: "Tobigasu"
+    type: infantry
+    track:
+      - {t: 1575-06-21T09:00, at: [137.56680, 34.91760], state: formed, facing: 330, frontage_m: 250, depth_m: 120, note: "From this hill one looks down into the castle."}
+      - {t: 1575-06-29T07:55, at: [137.56680, 34.91760], state: formed, facing: 330, frontage_m: 250, depth_m: 120}
+      - {t: 1575-06-29T08:00, at: [137.56680, 34.91760], state: engaged, facing: 165, frontage_m: 250, depth_m: 120}
+      - {t: 1575-06-29T08:25, at: [137.56530, 34.91960], state: engaged, facing: 165, frontage_m: 250, depth_m: 120}
+      - {t: 1575-06-29T08:30, at: [137.56500, 34.92000], state: routed, facing: 330, frontage_m: 250, depth_m: 120, note: "Their commander, an uncle of Katsuyori, is killed."}
+      - {t: 1575-06-29T09:10, at: [137.55300, 34.93200], state: gone, facing: 330, frontage_m: 250, depth_m: 120}
+  - id: katsuyori-men
+    side: takeda
+    name: "Katsuyori’s own men"
+    short: "Katsuyori"
+    type: infantry
+    commander: katsuyori
+    track:
+      - {t: 1575-06-21T09:00, at: [137.55600, 34.93150], state: formed, facing: 180, frontage_m: 400, depth_m: 200}
+      - {t: 1575-06-28T07:55, at: [137.55600, 34.93150], state: formed, facing: 180, frontage_m: 400, depth_m: 200}
+      - {t: 1575-06-28T08:00, at: [137.55600, 34.93150], state: moving, facing: 260, frontage_m: 400, depth_m: 200, note: "The army crosses the river towards the west."}
+      - {t: 1575-06-28T13:00, at: [137.53450, 34.92320], state: formed, facing: 275, frontage_m: 400, depth_m: 200}
+      - {t: 1575-06-29T13:50, at: [137.53450, 34.92320], state: formed, facing: 275, frontage_m: 400, depth_m: 200, note: "All who are left gather around his banner."}
+      - {t: 1575-06-29T14:05, at: [137.53450, 34.92320], state: formed, facing: 275, frontage_m: 400, depth_m: 200}
+      - {t: 1575-06-29T14:10, at: [137.53450, 34.92320], state: routed, facing: 20, frontage_m: 400, depth_m: 200}
+      - {t: 1575-06-29T15:20, at: [137.54450, 34.94300], state: routed, facing: 10, frontage_m: 400, depth_m: 200}
+      - {t: 1575-06-29T18:00, at: [137.54900, 34.95700], state: gone, facing: 10, frontage_m: 400, depth_m: 200}
+  - id: yamagata-men
+    side: takeda
+    name: "First body, under Yamagata Masakage"
+    short: "1. Yamagata"
+    type: infantry
+    commander: yamagata
+    track:
+      - {t: 1575-06-28T10:00, at: [137.54540, 34.91600], state: moving, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-28T14:00, at: [137.53050, 34.91300], state: formed, facing: 285, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T05:20, at: [137.53050, 34.91300], state: moving, facing: 285, frontage_m: 330, depth_m: 110, note: "They come to the beat of drums."}
+      - {t: 1575-06-29T05:50, at: [137.52620, 34.91480], state: engaged, facing: 285, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T06:25, at: [137.52620, 34.91480], state: engaged, facing: 285, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T06:30, at: [137.52620, 34.91480], state: moving, facing: 465, frontage_m: 230, depth_m: 90, note: "They fall back with less than half of their men."}
+      - {t: 1575-06-29T06:55, at: [137.53103, 34.91397], state: moving, facing: 465, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T07:00, at: [137.53200, 34.91380], state: formed, facing: 285, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T13:55, at: [137.53200, 34.91380], state: formed, facing: 285, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T14:00, at: [137.53200, 34.91380], state: routed, facing: 30, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T15:30, at: [137.54400, 34.94300], state: routed, facing: 10, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T18:00, at: [137.54800, 34.95600], state: gone, facing: 10, frontage_m: 230, depth_m: 90}
+  - id: nobukado-men
+    side: takeda
+    name: "Second body, under Takeda Nobukado"
+    short: "2. Nobukado"
+    type: infantry
+    track:
+      - {t: 1575-06-28T10:00, at: [137.54636, 34.92080], state: moving, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-28T14:00, at: [137.53180, 34.91780], state: formed, facing: 277, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T06:45, at: [137.53180, 34.91780], state: moving, facing: 277, frontage_m: 330, depth_m: 110, note: "Their leader is an uncle of Katsuyori who has taken a monk's name, Shoyoken."}
+      - {t: 1575-06-29T07:15, at: [137.52720, 34.91820], state: engaged, facing: 277, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T07:55, at: [137.52720, 34.91820], state: engaged, facing: 277, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T08:00, at: [137.52720, 34.91820], state: moving, facing: 457, frontage_m: 230, depth_m: 90, note: "They fall back with less than half of their men."}
+      - {t: 1575-06-29T08:25, at: [137.53228, 34.91853], state: moving, facing: 457, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T08:30, at: [137.53330, 34.91860], state: formed, facing: 277, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T13:55, at: [137.53330, 34.91860], state: formed, facing: 277, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T14:00, at: [137.53330, 34.91860], state: routed, facing: 30, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T15:30, at: [137.54400, 34.94300], state: routed, facing: 10, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T18:00, at: [137.54800, 34.95600], state: gone, facing: 10, frontage_m: 230, depth_m: 90}
+  - id: obata-men
+    side: takeda
+    name: "Third body, the Obata from Kozuke, in red"
+    short: "3. Obata, in red"
+    type: cavalry
+    track:
+      - {t: 1575-06-28T10:00, at: [137.54696, 34.92380], state: moving, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-28T14:00, at: [137.53220, 34.92080], state: formed, facing: 275, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T08:15, at: [137.53220, 34.92080], state: moving, facing: 275, frontage_m: 330, depth_m: 110, note: "Men of the east who are good on horseback, says Ota. They try to ride in, and drums beat."}
+      - {t: 1575-06-29T08:45, at: [137.52770, 34.92050], state: engaged, facing: 275, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T09:25, at: [137.52770, 34.92050], state: engaged, facing: 275, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T09:30, at: [137.52770, 34.92050], state: moving, facing: 455, frontage_m: 230, depth_m: 90, note: "They fall back with less than half of their men."}
+      - {t: 1575-06-29T09:55, at: [137.53270, 34.92142], state: moving, facing: 455, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T10:00, at: [137.53370, 34.92160], state: formed, facing: 275, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T13:55, at: [137.53370, 34.92160], state: formed, facing: 275, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T14:00, at: [137.53370, 34.92160], state: routed, facing: 30, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T15:30, at: [137.54400, 34.94300], state: routed, facing: 10, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T18:00, at: [137.54800, 34.95600], state: gone, facing: 10, frontage_m: 230, depth_m: 90}
+  - id: tenkyu-men
+    side: takeda
+    name: "Fourth body, under Takeda Nobutoyo, in black"
+    short: "4. Nobutoyo, in black"
+    type: infantry
+    track:
+      - {t: 1575-06-28T10:00, at: [137.54804, 34.92920], state: moving, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-28T14:00, at: [137.53250, 34.92620], state: formed, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T09:45, at: [137.53250, 34.92620], state: moving, facing: 265, frontage_m: 330, depth_m: 110, note: "All in black armour, under a cousin of Katsuyori."}
+      - {t: 1575-06-29T10:15, at: [137.52830, 34.92420], state: engaged, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T10:55, at: [137.52830, 34.92420], state: engaged, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T11:00, at: [137.52830, 34.92420], state: moving, facing: 445, frontage_m: 230, depth_m: 90, note: "They fall back with less than half of their men."}
+      - {t: 1575-06-29T11:25, at: [137.53305, 34.92653], state: moving, facing: 445, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T11:30, at: [137.53400, 34.92700], state: formed, facing: 265, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T13:55, at: [137.53400, 34.92700], state: formed, facing: 265, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T14:00, at: [137.53400, 34.92700], state: routed, facing: 30, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T15:30, at: [137.54400, 34.94300], state: routed, facing: 10, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T18:00, at: [137.54800, 34.95600], state: gone, facing: 10, frontage_m: 230, depth_m: 90}
+  - id: baba-men
+    side: takeda
+    name: "Fifth body, under Baba Nobuharu"
+    short: "5. Baba"
+    type: infantry
+    commander: baba
+    track:
+      - {t: 1575-06-28T10:00, at: [137.54880, 34.93300], state: moving, facing: 265, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-28T14:00, at: [137.53250, 34.93000], state: formed, facing: 260, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T11:15, at: [137.53250, 34.93000], state: moving, facing: 260, frontage_m: 330, depth_m: 110, note: "The last of the five attacks that Ota lists."}
+      - {t: 1575-06-29T11:45, at: [137.52850, 34.92720], state: engaged, facing: 260, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T12:35, at: [137.52850, 34.92720], state: engaged, facing: 260, frontage_m: 330, depth_m: 110}
+      - {t: 1575-06-29T12:40, at: [137.52850, 34.92720], state: moving, facing: 440, frontage_m: 230, depth_m: 90, note: "They fall back with less than half of their men."}
+      - {t: 1575-06-29T13:05, at: [137.53308, 34.93020], state: moving, facing: 440, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T13:10, at: [137.53400, 34.93080], state: formed, facing: 260, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T14:05, at: [137.53492, 34.93190], state: formed, facing: 260, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T14:10, at: [137.53500, 34.93200], state: moving, facing: 30, frontage_m: 230, depth_m: 90, note: "Baba covers the flight."}
+      - {t: 1575-06-29T15:15, at: [137.54336, 34.94221], state: moving, facing: 30, frontage_m: 230, depth_m: 90}
+      - {t: 1575-06-29T15:20, at: [137.54400, 34.94300], state: engaged, facing: 210, frontage_m: 230, depth_m: 90, note: "He turns once more at the river."}
+      - {t: 1575-06-29T16:00, at: [137.54430, 34.94440], state: destroyed, facing: 210, frontage_m: 230, depth_m: 90}
+      - {t: 1575-07-01T06:00, at: [137.54430, 34.94440], state: gone, facing: 210, frontage_m: 230, depth_m: 90}
+people:
+  - id: nobunaga
+    name: "Oda Nobunaga"
+    role: "The strongest lord in Japan"
+    side: allies
+    commander: oda-nobunaga
+    mounted: true
+    later: "Nobunaga ruled central Japan until one of his own generals turned on him in 1582. He killed himself in a burning temple in Kyoto."
+    track:
+      - {t: 1575-06-21T09:00, at: [136.77200, 35.41900]}
+      - {t: 1575-06-22T18:00, at: [137.15100, 34.95100]}
+      - {t: 1575-06-24T06:00, at: [137.15100, 34.95100]}
+      - {t: 1575-06-24T18:00, at: [137.39100, 34.85600]}
+      - {t: 1575-06-25T06:00, at: [137.39100, 34.85600]}
+      - {t: 1575-06-25T17:00, at: [137.45600, 34.88600]}
+      - {t: 1575-06-26T08:00, at: [137.45600, 34.88600]}
+      - {t: 1575-06-26T12:00, at: [137.50350, 34.91360]}
+      - {t: 1575-06-29T03:30, at: [137.50350, 34.91360]}
+      - {t: 1575-06-29T04:40, at: [137.52090, 34.91720]}
+      - {t: 1575-06-29T14:30, at: [137.52090, 34.91720]}
+      - {t: 1575-07-01T06:00, at: [137.50350, 34.91360]}
+      - {t: 1575-07-03T18:00, at: [136.77200, 35.41900]}
+    events:
+      - {t: 1575-06-29T04:40, kind: command, text: "He watches from Takamatsu hill, beside Ieyasu. Nobody may attack without his order."}
+  - id: ieyasu
+    name: "Tokugawa Ieyasu"
+    role: "Lord of Mikawa, Nobunaga’s ally"
+    side: allies
+    commander: tokugawa-ieyasu
+    mounted: true
+    later: "In 1600 he won at Sekigahara. He became shogun in 1603, and his family ruled Japan until 1868."
+    track:
+      - {t: 1575-06-21T09:00, at: [137.15900, 34.95600]}
+      - {t: 1575-06-24T06:00, at: [137.15900, 34.95600]}
+      - {t: 1575-06-26T12:00, at: [137.52090, 34.91600]}
+      - {t: 1575-06-29T14:30, at: [137.52090, 34.91600]}
+      - {t: 1575-07-03T18:00, at: [137.52090, 34.91600]}
+  - id: hideyoshi
+    name: "Hashiba Hideyoshi"
+    role: "One of Nobunaga’s generals"
+    side: allies
+    commander: toyotomi-hideyoshi
+    mounted: true
+    later: "He took Nobunaga’s place after 1582, united Japan and is known as Toyotomi Hideyoshi."
+    track:
+      - {t: 1575-06-26T13:00, with: left}
+  - id: sakai
+    name: "Sakai Tadatsugu"
+    role: "Ieyasu’s general"
+    side: allies
+    track:
+      - {t: 1575-06-28T17:00, with: sakai-men}
+  - id: okudaira
+    name: "Okudaira Sadamasa"
+    role: "Holds Nagashino castle"
+    side: allies
+    later: "The Okudaira had left the Takeda for Ieyasu two years before. Sadamasa later bore the name Nobumasa."
+    track:
+      - {t: 1575-06-21T09:00, at: [137.55970, 34.92300]}
+      - {t: 1575-07-03T18:00, at: [137.55970, 34.92300]}
+  - id: torii
+    name: "Torii Suneemon"
+    role: "Foot soldier of the garrison"
+    side: allies
+    later: "A man of the other side had Torii’s picture, bound to a cross, painted on his banner. The banner still exists."
+    track:
+      - {t: 1575-06-21T09:00, at: [137.55920, 34.92220]}
+      - {t: 1575-06-22T22:00, at: [137.55920, 34.92220]}
+      - {t: 1575-06-22T23:30, at: [137.55400, 34.91300]}
+      - {t: 1575-06-23T15:00, at: [137.15900, 34.95650]}
+      - {t: 1575-06-23T17:00, at: [137.15900, 34.95650]}
+      - {t: 1575-06-24T06:00, at: [137.55200, 34.92400]}
+      - {t: 1575-06-24T09:00, at: [137.55840, 34.92190]}
+    events:
+      - {t: 1575-06-24T06:00, kind: captured, text: "Takeda soldiers catch him near the castle."}
+      - {t: 1575-06-24T09:00, kind: killed, text: "He is killed before the eyes of the garrison."}
+  - id: katsuyori
+    name: "Takeda Katsuyori"
+    role: "Lord of Kai, 29"
+    side: takeda
+    mounted: true
+    later: "Katsuyori held out for seven more years. In 1582 Nobunaga and Ieyasu overran his lands, and the house of Takeda came to an end."
+    track:
+      - {t: 1575-06-21T09:00, at: [137.55750, 34.93000]}
+      - {t: 1575-06-28T08:00, at: [137.55750, 34.93000]}
+      - {t: 1575-06-28T13:00, at: [137.53040, 34.92260]}
+      - {t: 1575-06-29T14:00, at: [137.53040, 34.92260]}
+      - {t: 1575-06-29T15:10, at: [137.54480, 34.94400]}
+      - {t: 1575-06-29T18:00, at: [137.54920, 34.95750]}
+    events:
+      - {t: 1575-06-29T18:00, kind: leaves, text: "He escapes over the mountains with a few hundred men."}
+  - id: yamagata
+    name: "Yamagata Masakage"
+    role: "Takeda general"
+    side: takeda
+    mounted: true
+    track:
+      - {t: 1575-06-28T10:00, at: [137.54550, 34.91650]}
+      - {t: 1575-06-28T14:00, at: [137.53070, 34.91310]}
+      - {t: 1575-06-29T05:20, at: [137.53070, 34.91310]}
+      - {t: 1575-06-29T05:50, at: [137.52640, 34.91490]}
+      - {t: 1575-06-29T06:30, at: [137.52640, 34.91490]}
+      - {t: 1575-06-29T07:00, at: [137.53200, 34.91380]}
+      - {t: 1575-06-29T12:45, at: [137.53200, 34.91380]}
+      - {t: 1575-06-29T13:15, at: [137.52640, 34.91680]}
+    events:
+      - {t: 1575-06-29T13:15, kind: killed, text: "Shot at some hour that nobody wrote down. His grave is shown here."}
+  - id: baba
+    name: "Baba Nobuharu"
+    role: "Takeda general"
+    side: takeda
+    mounted: true
+    track:
+      - {t: 1575-06-28T10:00, with: baba-men}
+      - {t: 1575-06-29T15:20, at: [137.54420, 34.94340]}
+      - {t: 1575-06-29T16:00, at: [137.54430, 34.94440]}
+    events:
+      - {t: 1575-06-29T16:00, kind: killed, text: "He falls while the others get away. Ota writes that nothing could be compared with the way he fought."}
+places:
+  - {name: "Nagashino castle", at: [137.55950, 34.92270], text: "On a cliff between two rivers. Its earthworks can be visited."}
+  - {name: "Okazaki", at: [137.15900, 34.95620], text: "Castle of Ieyasu’s family, about 65 km by road from Nagashino."}
+  - {name: "Gifu", at: [136.78200, 35.43400], text: "Nobunaga’s castle."}
+moments:
+  - t: 1575-06-21T12:00
+    title: "Five hundred men in a castle"
+    view: {center: [137.558, 34.926], size_km: [3.9, 3.4]}
+    body:
+      - "Japan is torn between warlords. Takeda Katsuyori, lord of the mountains of Kai, has marched into the lands of Tokugawa Ieyasu and lies before the small castle of Nagashino. It stands on a cliff where two rivers meet. Inside are about 500 men with some 200 guns."
+      - "Today fire arrows burn the store with their rice. The food that is left will last a few days."
+    facts:
+      - ["Takeda army", "about 15,000"]
+      - ["Garrison", "about 500"]
+    doubt: "The number of guns and the burnt store come from later tellers. Ota Gyuichi, who served Nobunaga and is our best witness, does not mention them."
+  - t: 1575-06-24T08:00
+    title: "“Two or three days more”"
+    view: {center: [137.557, 34.926], size_km: [3.8, 3.4]}
+    body:
+      - "Torii Suneemon, a simple soldier, slipped out of the castle at night, dived down the river past the guards and ran 65 km to Okazaki. There he found Ieyasu, and Nobunaga with a large army. He turned round at once to bring the news."
+      - "Near the castle the Takeda catch him. Later tellers say that he is to have his life if he calls to the garrison that no help will come. Before the walls he shouts that help is two or three days away. They kill him. The castle holds."
+    doubt: "Ota does not mention Torii. The story is in books from the early 17th century, among them the Mikawa monogatari by one of Ieyasu’s men."
+  - t: 1575-06-26T15:00
+    title: "An army that hides itself"
+    view: {center: [137.518, 34.9215], size_km: [5, 4.4]}
+    body:
+      - "Nobunaga camps five kilometres west of the castle. The ground dips there, and he sets his 30,000 men in steps in the hollow, so that the enemy cannot count them. In front, along a small stream, a palisade against horses goes up."
+      - "Ieyasu writes to his men to take care over the palisade, because the Takeda come on horseback. In the castle they have three more days to wait."
+    facts:
+      - ["Oda and Tokugawa, usual figure", "38,000"]
+      - ["Lower estimate by Takayanagi Mitsutoshi", "16,000 to 18,000"]
+    doubt: "Ota gives the 30,000. How far the palisade reached and whether it had several rows is not known."
+  - t: 1575-06-28T14:00
+    title: "Across the river"
+    view: {center: [137.533, 34.9235], size_km: [5.4, 4.6]}
+    body:
+      - "Had Katsuyori stayed on the far side of the river, Ota writes, nothing could have been done against him. But he leaves seven captains before the castle, crosses the Takizawa and draws up 15,000 men in 13 bodies on the ridges facing Nobunaga."
+      - "Later books say that his old generals warned him and drank a cup of water together as a farewell. Nobunaga calls it a chance from heaven. He plans the battle so that he will not lose a single man."
+    facts:
+      - ["Between the armies", "20 cho, about 2 km"]
+    doubt: "The tale of the farewell cup comes from later books, which were written to explain the defeat."
+  - t: 1575-06-28T23:00
+    title: "Round by the hills"
+    view: {center: [137.543, 34.913], size_km: [7.4, 7]}
+    body:
+      - "After dark Sakai Tadatsugu leads 4,000 men over the river and into the hills. Among them are 500 guns of Nobunaga’s own guard. They climb all night, to come out behind the forts that watch the castle."
+    doubt: "Ota says only that they went round through the deep hills in the south. The way drawn here follows a pass that local markers name."
+  - t: 1575-06-29T05:50
+    title: "Drums at sunrise"
+    view: {center: [137.527, 34.9222], size_km: [3.8, 3.4]}
+    body:
+      - "Nobunaga stands on Takamatsu hill beside Ieyasu. Nobody may attack without his order. He sends foot soldiers close to the enemy to draw him on, and it works."
+      - "Yamagata Masakage’s men come first, to the beat of drums. About 1,000 guns under five captains wait at the palisade. Ota writes that the attackers are shot to pieces and go back."
+    facts:
+      - ["Day", "21st of the 5th month of Tensho 3, 29 June 1575"]
+    doubt: "Many books say 28 June. By our reckoning of the new moon, and by the calendar tables of the HuTime project, the 21st day was 29 June in the Julian calendar. The Japanese Wikipedia has the same."
+  - t: 1575-06-29T08:10
+    title: "Smoke behind the Takeda"
+    view: {center: [137.556, 34.9245], size_km: [3.6, 3.4]}
+    body:
+      - "At the hour of the dragon Sakai’s men raise their banners on Tobigasu hill, shout and fire several hundred guns at once. The forts fall. They come down to the castle, the garrison opens its gate, and together they burn the besiegers’ huts."
+      - "Nagashino is saved. Katsuyori now has the enemy in front of him and behind him."
+  - t: 1575-06-29T08:50
+    title: "The red riders"
+    view: {center: [137.527, 34.9222], size_km: [3.6, 3.3]}
+    body:
+      - "The third body wears red. These are the Obata from Kozuke, and Ota says that the men of the east are good on horseback and mean to ride in. More than half are shot down. Then come men in black, and then Baba Nobuharu’s. Nobunaga sends no unit out against them. He only adds more guns."
+      - "Films show whole armies of horsemen here. Historians today think that the Takeda fought in mixed bodies, with some riders among many men on foot. They had guns too, but so little lead that they cast bullets from melted coins."
+  - t: 1575-06-29T10:30
+    title: "Did they shoot in three volleys?"
+    view: {center: [137.527, 34.9222], size_km: [3.6, 3.3]}
+    body:
+      - "For most of the 20th century books, schools and films told that 3,000 gunners stood in three ranks and fired by turns without a pause. The tale comes from Oze Hoan, who wrote a livelier version of Ota’s chronicle in the early 17th century. The army’s general staff took it over in 1903."
+      - "Ota was closer to it. He has about 1,000 guns here and 500 with Sakai, and he says nothing of ranks or volleys. Fujimoto Masayuki took the tale apart from 1975 on. Nawa Yumio, who shot with old guns himself, held it to be impossible. Most historians now think that it was made up later."
+    facts:
+      - ["Ota Gyuichi", "about 1,000 guns, and 500 with Sakai"]
+      - ["Oze Hoan", "3,000 in three ranks"]
+    doubt: "In some copies of Ota’s chronicle the 1,000 has been changed to 3,000. Few bullets have been found on the field. Other units had guns as well, so there may have been more than 1,500 in all."
+  - t: 1575-06-29T14:10
+    title: "The line breaks"
+    view: {center: [137.535, 34.93], size_km: [4.8, 4]}
+    body:
+      - "It has gone on since sunrise. At the hour of the sheep, about two in the afternoon, there are too few left. They gather round Katsuyori’s banner and then run for the mountains. Now Nobunaga lets his men go after them."
+      - "Most of the Takeda captains who die today die on this flight. Baba Nobuharu stays behind at the river until Katsuyori has got away, and is killed. Ota writes that his fight was beyond compare."
+  - t: 1575-06-29T17:30
+    title: "Those who do not come home"
+    view: {center: [137.535, 34.931], size_km: [6.2, 5.4]}
+    body:
+      - "Ota counts 10,000 dead, warriors and common soldiers. Some fled into the hills and starved there. Others were pushed off the bridge and drowned. A monk in Nara heard of a little over a thousand from Kai, and a priest in Kyoto of several thousand horsemen."
+      - "Most of the dead have no name in any book. Some of the generals who had served Katsuyori’s father have graves along the stream."
+    facts:
+      - ["Ota Gyuichi", "about 10,000 Takeda dead"]
+      - ["Tamon-in diary, Nara", "over 1,000"]
+    doubt: "The losses of Nobunaga and Ieyasu are not known. Ota writes for his lord’s glory."
+  - t: 1575-07-03T12:00
+    title: "What came after"
+    view: {center: [137.15, 35.22], size_km: [100, 68.0]}
+    body:
+      - "On 3 July Nobunaga is back in Gifu. Katsuyori’s best horse stands in his stable. Ieyasu goes on into Suruga and burns the country as he passes."
+      - "The Takeda do not fall at once. They fight on for seven years, until 1582. Guns had been in Japan for 30 years, and other lords used them as well. Nobunaga held the ports and markets of the west, and so he had more men, more powder and more lead, some of it from Thailand and China."
+notes:
+  - "The main source is the chronicle of Nobunaga by Ota Gyuichi, who served him. We read its chapter on the battle in Japanese, and the translations from it are our own. Ota was not on the Takeda side and tells little about it."
+  - "Ota names the leaders of five attacks and their order, the start at sunrise, the hour of Sakai’s attack and the hour of the flight. The times between, the places and the sizes of the bodies are estimates. Many places follow graves and markers that rest on local tradition."
+  - "Dates are in the Julian calendar. The 21st day of the 5th month is 9 July 1575 in the calendar of today."
+  - "How the villagers of the valley came through these days is not told in the sources that we read."
+sources:
+  - {title: "Ota Gyuichi, Shincho koki, book 8 (Japanese Wikisource)", url: "https://ja.wikisource.org/wiki/信長公記/我自刊我書"}
+  - {title: "Battle of Nagashino (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/長篠の戦い"}
+  - {title: "Torii Suneemon (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/鳥居強右衛門"}
+  - {title: "Yamagishi Ryoji on the guns of Nagashino, Toyo Keizai Online (in Japanese)", url: "https://toyokeizai.net/articles/-/197322?page=3"}
+  - {title: "City of Shinshiro, The battlefield of Shitaragahara (in Japanese)", url: "https://www.city.shinshiro.lg.jp/mokuteki/shisetu/shiryokan/shitaragahara/kosenjyo.html"}
+  - {title: "Battle of Nagashino (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Nagashino"}

@@ -31,16 +31,32 @@ HIGH = 15.0
 PAVED, FIRST = 2000.0, 1960
 
 
-def _cells() -> tuple[np.ndarray, np.ndarray]:
+def hectares() -> tuple[np.ndarray, np.ndarray]:
+    """The middles of the city's hectares, row by row from the south-west."""
     edge = place.HALF * 0.97
     middles = np.arange(-edge + CELL / 2, edge, CELL)
     x, y = np.meshgrid(middles, middles)
     return x.ravel(), y.ravel()
 
 
-def filled(rows: list[Outline], data_dir: Path, closed: shapely.Geometry) -> list[Outline]:
-    """Houses where the satellites see more built ground than the outlines hold."""
-    x, y = _cells()
+def _squares(shape: shapely.Geometry, size: float) -> dict[tuple[int, int], shapely.Geometry]:
+    """The parts of a large shape in squares of `size` metres, a metre wider on each side, first cut into columns for speed."""
+    edge, out = place.HALF * 0.97, {}
+    count = int(np.ceil(2 * edge / size))
+    for i in range(count):
+        west = i * size - edge
+        column = shapely.clip_by_rect(shape, west - 1, -edge - 1, west + size + 1, edge + 1)
+        for j in range(count):
+            south = j * size - edge
+            out[i, j] = shapely.make_valid(shapely.clip_by_rect(column, west - 1, south - 1, west + size + 1, south + size + 1))
+    return out
+
+
+def filled(rows: list[Outline], data_dir: Path, closed: shapely.Geometry, *, cells: int = 0, part: slice = slice(None)) -> list[Outline]:
+    """Houses where the satellites see more built ground than the outlines hold. With `cells`, `closed` is first cut into
+    squares of so many hectares a side, which a city with many gaps and streets needs. `part` takes some of the hectares, so
+    that processes can share them."""
+    x, y = hectares()
     seen = built.shares(data_dir, x, y)[:, -1]
     high = built.heights(data_dir, x, y)
     shapes = [r.shape for r in rows]
@@ -55,15 +71,16 @@ def filled(rows: list[Outline], data_dir: Path, closed: shapely.Geometry) -> lis
     tree = shapely.STRtree(shapes)
     around = {room: shapely.buffer(np.array(shapes, dtype=object), room, quad_segs=1) for room in ROOM}
     shapely.prepare(closed)
+    squares = _squares(closed, cells * CELL) if cells else {}
     out = []
-    for i in np.flatnonzero((seen > SEEN) & (held < SHORT * seen)).tolist():
+    for i in np.flatnonzero((seen > SEEN) & (held < SHORT * seen))[part].tolist():
         rng = np.random.default_rng(i)
         cell = shapely.box(x[i] - CELL / 2, y[i] - CELL / 2, x[i] + CELL / 2, y[i] + CELL / 2)
         flats = high[i] > HIGH
         lot, room = (FLATS, ROOM[1]) if flats else (LOT, ROOM[0])
         near = tree.query(cell.buffer(room))
         free = cell.difference(shapely.union_all(around[room][near])) if len(near) else cell
-        free = free.difference(closed)
+        free = free.difference(squares[i % side // cells, i // side // cells] if cells else closed)
         need = FILL * seen[i] - held[i]
         pieces = [p for part in place.polygons(free) if part.area > lot * 0.5 for p in halves(part, lot, 0.0, rng)]
         for k in rng.permutation(len(pieces)).tolist():
@@ -79,7 +96,7 @@ def filled(rows: list[Outline], data_dir: Path, closed: shapely.Geometry) -> lis
 
 def paving(data_dir: Path, keep_out: shapely.Geometry) -> list[tuple[shapely.Geometry, int, int]]:
     """The ground of the hectares that were built on, each from the year it first was, outside `keep_out`."""
-    x, y = _cells()
+    x, y = hectares()
     shares = built.shares(data_dir, x, y)
     over = shares >= PAVED
     first = np.where(over.any(axis=1), np.argmax(over, axis=1), -1)

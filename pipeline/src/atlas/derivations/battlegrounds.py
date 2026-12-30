@@ -80,6 +80,8 @@ class Shape(Strict):
     kind: str
     name: Text | None = None
     named: bool = True
+    # The town or village of a block of houses. One of more than 12 blocks gets closed rows, as a town.
+    settlement: Text | None = None
     # How it is known that it was there then: the work that says so, or why it is likely.
     basis: Text
     estimate: bool = False
@@ -130,6 +132,8 @@ class Ground(Strict):
     # Metres between contours, where the map should not choose.
     interval: Annotated[int, Field(gt=0)] | None = None
     smooth_m: Annotated[float, Field(gt=0)] = SMOOTH
+    # False where today's heights say nothing of that day, as in a city that has dug its hills away. The ground is then flat.
+    relief: bool = True
     areas: list[Shape] = []
     features: list[Shape]
     # What the panel tells of the ground: how it differs from today's and what is not known. The rest it lists by itself.
@@ -176,18 +180,22 @@ def everything() -> tuple[list[Ground], list[str]]:
 
 
 def today(one: Ground, data: Path) -> list[osm.Feature]:
-    """What OpenStreetMap has in the box and may be asked for, kept from the first reading of the large file."""
+    """What OpenStreetMap has in the box and may be asked for, kept from the first reading of the large file, or of several, as for New York."""
     if one.openstreetmap is None:
         return []
-    [file] = load_lock(SOURCES_DIR, one.openstreetmap).files
+    # Some sources hold an extract for each of several states.
+    files = [file.sha256 for file in load_lock(SOURCES_DIR, one.openstreetmap).files]
+    stamp = " ".join(files)
     kept = data / "derived" / SOURCE_ID / f"{one.id}.json"
     if kept.exists():
         found = json.loads(kept.read_text())
-        if found["sha256"] == file.sha256 and shapely.box(*found["box"]).covers(shapely.box(*one.box)):
+        if found["sha256"] == stamp and shapely.box(*found["box"]).covers(shapely.box(*one.box)):
             return [osm.Feature(id, tags, shapely.from_wkt(shape)) for id, tags, shape in found["features"]]
-    features = [f for f in osm.read(raw_path(data, file.sha256), one.box) if not {"building", "building:part", "barrier", "amenity"} & f.tags.keys()]
+    # What crosses a border is in both states' files.
+    read = {(f.id, f.shape.geom_type): f for file in files for f in osm.read(raw_path(data, file), one.box)}
+    features = [f for f in read.values() if not {"building", "building:part", "barrier", "amenity"} & f.tags.keys()]
     kept.parent.mkdir(parents=True, exist_ok=True)
-    kept.write_text(json.dumps({"sha256": file.sha256, "box": one.box, "features": [(f.id, f.tags, shapely.to_wkt(f.shape, rounding_precision=6)) for f in features]}, ensure_ascii=False))
+    kept.write_text(json.dumps({"sha256": stamp, "box": one.box, "features": [(f.id, f.tags, shapely.to_wkt(f.shape, rounding_precision=6)) for f in features]}, ensure_ascii=False))
     return features
 
 
@@ -234,7 +242,8 @@ def placed(shape: Shape, box: Box, features: list[osm.Feature]) -> BaseGeometry:
         area = sea(coast, box, narrow=0, simpler=0)
     else:
         area = shapely.Polygon(shape.polygon) if shape.polygon else asked(shape, features)
-    return shapely.make_valid(area).union(_rings(shape.plus)).difference(_rings(shape.minus)).intersection(window)
+    # An outline that crosses itself leaves lines and points behind, which are no area.
+    return shapely.make_valid(area).union(_rings(shape.plus)).difference(_rings(shape.minus)).intersection(window).buffer(0)
 
 
 def _coordinates(shape: BaseGeometry, tolerance: float) -> dict:
@@ -322,6 +331,10 @@ def contours(z: np.ndarray, box: Box, levels: list[float]) -> dict[float, BaseGe
 def relief(one: Ground, water: BaseGeometry, data: Path) -> tuple[dict, bytes]:
     """The contours as battlefields.field reads them, and the picture of the shading."""
     west, south, east, north = one.box
+    if not one.relief:
+        picture = io.BytesIO()
+        Image.new("RGBA", (1, 1)).save(picture, "WEBP")
+        return {"bbox": one.box, "interval": 1, "resolution_m": 1, "source": "none", "contours": []}, picture.getvalue()
     z = heights(one.box, data)
     step = (north - south) * 110_540 / z.shape[0]
     z = ndimage.gaussian_filter(z, one.smooth_m / step, mode="nearest")
@@ -351,7 +364,7 @@ def about(one: Ground) -> list[str]:
     guessed, now = [s for s in shapes if s.estimate], [s for s in shapes if s.osm or s.sea]
     return [
         *one.notes,
-        f"The heights are today's, smoothed ({RELIEF}).",
+        *([f"The heights are today's, smoothed ({RELIEF})."] if one.relief else []),
         *([f"Estimated: {names(guessed)}."] if guessed else []),
         *([f"Drawn as today's OpenStreetMap has it: {names(now)}."] if now else []),
     ]
@@ -370,7 +383,7 @@ def make(one: Ground, start: int, data: Path) -> tuple[dict, bytes]:
         at = placed(shape, one.box, features)
         if at.is_empty:
             raise ValueError(f"{one.id}: {shape.name or shape.kind} lies outside the box")
-        extra = {"name": shape.name, "width_m": shape.width_m, "from": shape.from_, "until": shape.until}
+        extra = {"name": shape.name, "settlement": shape.settlement, "width_m": shape.width_m, "from": shape.from_, "until": shape.until}
         return shape, at, {"kind": shape.kind, "named": shape.named, "smooth": shape.smooth, **{key: value for key, value in extra.items() if value}, **_coordinates(at, tolerance)}
 
     areas, things = [told(shape) for shape in one.areas], [told(shape) for shape in one.features]

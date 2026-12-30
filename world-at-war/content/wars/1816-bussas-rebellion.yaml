@@ -2,7 +2,7 @@ id: bussas-rebellion
 name: Bussa’s Rebellion
 start: "1816-04-14"
 end: "1816-04-16"
-tier: C
+tier: B
 summary: "The largest rising of enslaved people in the history of Barbados, named after Bussa, an African-born man who was head ranger on Bayley’s plantation in the parish of Saint Philip. Enslaved Barbadians had followed the British debates on slavery and on the Imperial Registry Bill, a plan to register every enslaved person that the island’s House of Assembly rejected in November 1815, and many believed that freedom had been granted in London and was being withheld by the planters. Planned on the estates of Saint Philip in the first months of 1816 by Bussa, the drivers Jackey and King Wiltshire, John and Nanny Grigg, the free man Joseph Pitt Washington Franklin and others, the rising began on the night of Easter Sunday, 14 April 1816, with the burning of cane fields, and spread across Saint Philip into Christ Church, Saint John, Saint George and Saint Thomas. Martial law was declared on 15 April. The island militia and British troops, among them the 1st West India Regiment, whose soldiers were Black, defeated the rebels near Bayley’s plantation on 16 April, and Bussa was killed in the fighting. One soldier and one white civilian died on the colonial side. The reprisals were heavy: in the figures used by the UK National Archives about 50 rebels died in battle, 70 were executed in the field, 144 were executed after trial and 132 were transported from the island, while other counts give 214 executed and 170 exiled. The rising was the first of three great revolts in the British Caribbean before emancipation, followed by Demerara in 1823 and the Baptist War in Jamaica in 1831–1832. Barbados named Bussa a National Hero in 1998, and the Emancipation Statue unveiled near Bridgetown in 1985 is popularly called the Bussa statue."
 countries: [bb, gb]
 sides:
@@ -20,6 +20,7 @@ sides:
     success: Colonial success
 notes:
   - The names of the leaders and the numbers of the dead come from the trial records and reports of the colonial authorities; historians, among them Hilary Beckles, have reconstructed the plan from them. Jerome Handler has argued that the name “Bussa’s Rebellion”, which came into use in the twentieth century, gives one man more weight than the records do.
+  - "The course of the days follows Schomburgk, who used the report of the planters’ own Assembly. The people who rose left no account except what was taken down from prisoners. The routes on the map are rough."
 sources:
   - title: Bussa’s rebellion (Wikipedia)
     url: https://en.wikipedia.org/wiki/Bussa%27s_rebellion
@@ -27,3 +28,107 @@ sources:
     url: https://www.nationalarchives.gov.uk/education/resources/bussas-rebellion/
   - title: Bussa Rebellion, 1816 (BlackPast)
     url: https://www.blackpast.org/global-african-history/bussa-rebellion-1816/
+  - title: "Robert H. Schomburgk, The History of Barbados, 1848, pages 395–399 (Internet Archive)"
+    url: https://archive.org/details/historyofbarbado00schouoft
+  - title: History of Barbados (Wikipedia)
+    url: https://en.wikipedia.org/wiki/History_of_Barbados
+steps:
+  - title: Easter night in Saint Philip
+    date: "14 – 15 April 1816"
+    when: "1816-04-14"
+    borders: "1816-04-14"
+    countries: [bb]
+    view: {center: [-59.55, 13.17], size: [48, 48]}
+    body:
+      - "Most people on Barbados were enslaved, and most had been born there. In 1815 they heard that London wanted every enslaved person registered and that the planters were furious. Many believed that the king had set them free and that the island’s masters were hiding it. Bussa, Jackey, Nanny Grigg and others planned the rising on the sugar estates over several months."
+      - "At eight in the evening on Easter Sunday a heap of cane trash was set alight at Bayley’s. Fires answered across Saint Philip and into the next parishes. Bells were rung, and mill sails were turned as signals. The news reached Bridgetown between one and two in the morning, and martial law was declared."
+    facts:
+      - [People who took part, "Perhaps 20,000, from over 70 estates; an estimate"]
+      - [First fire, "14 April 1816, about 8 in the evening"]
+    markers:
+      - kind: event
+        side: reb
+        name: Bayley’s
+        date: "14 April 1816"
+        text: Sugar estate where Bussa was head ranger and where the first fire was lit.
+        lonlat: [-59.451, 13.146]
+        lp: r
+      - kind: event
+        side: reb
+        name: Bushy Park
+        date: "15 April 1816"
+        text: One of the estates that the rebels passed through that morning.
+        lonlat: [-59.469, 13.136]
+        lp: l
+      - kind: capital
+        side: brit
+        name: Bridgetown
+        date: "15 April 1816"
+        text: Martial law was declared here in the night.
+        lonlat: [-59.616, 13.097]
+        lp: l
+    areas:
+      - style: contested
+        side: reb
+        label: Where the rising spread (approximate)
+        polygon: [[-59.55, 13.2], [-59.5, 13.2], [-59.46, 13.175], [-59.44, 13.15], [-59.43, 13.12], [-59.46, 13.09], [-59.5, 13.07], [-59.54, 13.08], [-59.56, 13.12], [-59.57, 13.17]]
+  - title: Musket fire at Lowther’s and Bayley’s
+    date: "15 – 16 April 1816"
+    when: "1816-04-16"
+    borders: "1816-04-16"
+    countries: [bb, gb]
+    view: {center: [-59.55, 13.17], size: [48, 48]}
+    body:
+      - "Soldiers and militia marched from Bridgetown on Monday morning. Around noon the Christ Church militia met a crowd at Lowther’s. Some of the rebels had muskets, and they carried the colours of the parish militia. They were broken up by gunfire. That night there was an attempt in Saint Lucy, at the other end of the island, but the north did not rise."
+      - "On Tuesday Bussa led some 400 women and men against the troops at Bayley’s and was killed. Among the soldiers was the 1st West India Regiment, whose men were Black. By evening it was over. The troops had also burned the houses of people who lived on the rebel estates."
+    facts:
+      - [With Bussa at Bayley’s, "About 400 women and men"]
+      - [Killed on the colonial side, "One soldier and one civilian"]
+    markers:
+      - kind: battle
+        side: brit
+        name: Lowther’s
+        date: "15 April 1816"
+        text: Militia fired on the rebels here around noon.
+        lonlat: [-59.489, 13.098]
+        lp: b
+      - kind: battle
+        side: brit
+        name: Bayley’s
+        date: "16 April 1816"
+        text: Bussa was killed here in the last large fight.
+        lonlat: [-59.451, 13.146]
+        lp: r
+      - kind: event
+        side: reb
+        name: Saint Lucy
+        date: "Night of 15 April 1816"
+        text: An attempt to raise the north of the island failed.
+        lonlat: [-59.61, 13.3]
+        lp: r
+    arrows:
+      - side: reb
+        label: Rebels
+        phase: 1
+        via: [[-59.453, 13.142], [-59.47, 13.125], [-59.487, 13.103]]
+      - side: brit
+        label: Troops and militia
+        phase: 1
+        via: [[-59.605, 13.094], [-59.56, 13.085], [-59.495, 13.095]]
+      - side: brit
+        label: Troops
+        phase: 2
+        via: [[-59.487, 13.102], [-59.462, 13.115], [-59.45, 13.14]]
+outcome:
+  title: Hangings on the home estates
+  countries: [bb, gb]
+  land: false  # no land changed hands
+  view: {center: [-59.55, 13.17], size: [48, 48]}
+  body:
+    - "Martial law lasted until 12 July. More than 400 prisoners were held on ships in the bay. Courts sent many to die on the estates where they had lived. In January 1817, 123 people were shipped off to Honduras. Counts of the dead differ."
+    - "Nobody was freed by the rising. But it shook belief in slavery in Britain. Risings in Demerara and Jamaica followed, and slavery in the British Caribbean ended in 1834, with four more years of forced “apprenticeship”. Today the statue of a man breaking his chains, outside Bridgetown, bears Bussa’s name in everyday speech."
+  facts:
+    - [Result, "The rising was put down in two days"]
+    - [Land, "No change"]
+    - [Killed or executed, "About 264 rebels by one count, 214 executed by another"]
+    - [Sent away, "123, 132 or 170 people, by different counts"]

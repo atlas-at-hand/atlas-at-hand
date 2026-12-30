@@ -1,0 +1,639 @@
+# The landmarks of San Francisco and its bay, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines of what stands come from
+# OpenStreetMap, the heights from articles, from the map and from the city's own measurements. What is gone is placed from its
+# address, to about 50 metres at best. North of Market Street fronts face 81, 171, 261 or 351, south of it 45, 135, 225 or 315.
+
+# The Ohlone and the Coast Miwok
+- {id: emeryville-shellmound, name: Emeryville Shellmound, at: [37.83420, -122.29185], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: viewmound, diameter: 107, height: 18, top: 20}, phases: [["800 BCE", 1, whole, {kind: viewmound, diameter: 52, height: 4, top: 22}], [1, 900, whole, {kind: viewmound, diameter: 84, height: 10, top: 26}], [900, 1876, whole], [1876, 1924, whole, {kind: viewmound, diameter: 107, height: 14, top: 40, pavilion: 24}]],
+   built: "from about 800 BCE, over centuries",
+   text: "The largest of more than 425 shellmounds around the bay, reported as over 18 metres high and about 107 metres across. Ohlone people lived here from about 800 BCE and buried their dead in the mound of shells, earth and ash. In the 19th century it became an amusement park with a dance pavilion on top. In 1924 it was levelled for a factory. How fast it grew is an estimate.", wiki: "Emeryville_Shellmound"}
+- {id: west-berkeley-shellmound, name: West Berkeley Shellmound, at: [37.86790, -122.30180], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: viewmound, diameter: 90, height: 6, top: 40}, phases: [["3000 BCE", "1500 BCE", whole, {kind: viewmound, diameter: 40, height: 2, top: 20}], ["1500 BCE", 1, whole, {kind: viewmound, diameter: 68, height: 4, top: 30}], [1, 1905, whole]],
+   built: "from about 3700 BCE",
+   text: "The place of the earliest known village on the bay, by the mouth of Strawberry Creek. The Ohlone used the mound for burials and ceremonies. Much of it was paved over in the 20th century. In 2024 it was agreed to return the last open lot to the Ohlone. Its size, height and last year are estimates.", wiki: "West_Berkeley_Shellmound"}
+
+# The mission, the presidio and Yerba Buena
+- {id: presidio-spanish, name: Presidio of San Francisco, at: [37.79790, -122.45830], turn: 30, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 165, depth: 170, height: 4.2, courts: 1, wing: 6, storey: 4, colour: plaster, roof: tiles}, phases: [[1776, 1793, whole, {kind: palace, width: 110, depth: 110, height: 3.4, courts: 1, wing: 5, storey: 3.4, colour: plaster, roof: flat}], [1793, 1816, whole], [1816, 1846, whole, {kind: palace, width: 165, depth: 190, height: 4.2, courts: 1, wing: 6, storey: 4, colour: plaster, roof: tiles}]],
+   built: "founded on 17 September 1776",
+   text: "The northernmost fort of New Spain, a square of low houses of adobe around a yard. In 1783 it had 33 men. Its walls fell in rain and earthquakes and were built again. The garrison moved to Sonoma in 1835, and the United States Army took the place in 1846. The sizes drawn here are estimates.", wiki: "Presidio_of_San_Francisco"}
+- {id: officers-club, name: Presidio Officers' Club, osm: w32775201, turn: 30, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: tiles}, phases: [[1847, now, whole]], built: "with adobe walls of the Spanish presidio; the building of today is mostly of the 1930s, which is an estimate",
+   text: "Walls of adobe from the Spanish fort are inside this building at the head of the parade ground.", wiki: "Presidio_of_San_Francisco"}
+- {id: castillo-san-joaquin, name: Castillo de San Joaquín, at: [37.81010, -122.47700], turn: 330, rank: 2, evidence: inferred,
+   shape: {kind: keep, width: 40, depth: 30, height: 5, turret: 4}, phases: [[1794, 1836, whole], [1836, 1852, ruin]], built: "1794",
+   text: "A battery of adobe for nine to thirteen cannon on a white cliff over the narrows. The garrison left in 1835 and rain wore the walls away. The United States Army cut the whole cliff down to the water for Fort Point. Its shape here is a guess.", wiki: "Fort_Point,_San_Francisco"}
+- {id: mission-dolores, name: Mission Dolores, at: [37.76416, -122.42695], turn: 86, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 9.5, depth: 38, height: 9.5, columns: 4, porch: [9, 1.5], colour: white, roof: tiles}, phases: [[1791, now, whole]], built: "1788 to 1791",
+   text: "The oldest building in the city. Ohlone workers made its 36,000 bricks of adobe, set up its beams of redwood and painted its ceiling with their own patterns. Between 1777 and 1850 the mission baptised 7,280 Ohlone. More than 5,000 Native Americans died there, many of them of disease.", wiki: "Mission_San_Francisco_de_Asís", also: ["Yelamu"]}
+- {id: mission-quadrangle, name: Quadrangle of the mission, at: [37.76455, -122.42755], turn: 86, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 95, depth: 80, height: 5, courts: 1, wing: 7, storey: 5, colour: plaster, roof: tiles}, phases: [[1791, 1851, whole], [1851, 1876, whole, {kind: hall, width: 60, depth: 9, height: 6}]], built: "in the 1790s, an estimate",
+   text: "Workshops, stores and rooms for the priests and the unmarried women around a court. After the missions were closed in the 1830s some rooms became taverns and a hotel. The plan and the years are estimates.", wiki: "Mission_San_Francisco_de_Asís"}
+- {id: mission-basilica, name: Mission Dolores Basilica, osm: w256442760, turn: 86, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 23, depth: 52, height: 17, towers: 38, tower: 7, dome: {diameter: 11, top: 27}, colour: plaster}, phases: [[1876, 1906, whole, {kind: steeple, width: 20, depth: 45, height: 16, side: 7, top: 45, tip: spire, brick: true}], [1918, now, whole]], built: "1918, on the place of a church of brick of 1876",
+   text: "The larger church beside the old chapel. The church of brick that stood here was damaged beyond repair in 1906. The chapel of adobe came through the earthquake.", wiki: "Mission_San_Francisco_de_Asís"}
+- {id: richardson-house, name: Casa Grande, at: [37.79480, -122.40650], turn: 81, rank: 2, evidence: inferred,
+   shape: {kind: hall, width: 20, depth: 8, height: 6, face: brick}, phases: [[1837, 1852, whole]], built: "about 1837",
+   text: "William Richardson, a sailor from England who had become a Mexican citizen, put up a tent of sailcloth in 1835 and then a house of adobe. They were the first dwellings of Yerba Buena. Its size and last year are estimates.", wiki: "William_A._Richardson"}
+- {id: custom-house, name: Mexican custom house, at: [37.79490, -122.40565], turn: 81, rank: 2, evidence: inferred,
+   shape: {kind: hall, width: 17, depth: 9, height: 5, face: brick}, phases: [[1844, 1851, whole]], built: "about 1844, an estimate",
+   text: "A house of adobe on the plaza. In July 1846 sailors of USS Portsmouth raised the flag of the United States in front of it, without a fight. It burned in one of the fires of the gold rush.", wiki: "Portsmouth_Square"}
+
+# The gold rush
+- {id: ships-in-the-cove, name: Ships left in Yerba Buena Cove, at: [37.79560, -122.39500], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: fleet, depth: 36, heading: 60, spread: 45, bare: true, path: [[37.79202, -122.39393], [37.79532, -122.39106], [37.79715, -122.38997], [37.79669, -122.39493], [37.79923, -122.39589], [37.79428, -122.39115], [37.79313, -122.39327], [37.79725, -122.39515], [37.79643, -122.39793], [37.79762, -122.39465], [37.79433, -122.39323], [37.79558, -122.39580], [37.79865, -122.39221], [37.79370, -122.39333], [37.79623, -122.39062], [37.79807, -122.39591], [37.79526, -122.39169], [37.79287, -122.39410], [37.79185, -122.39249], [37.79838, -122.39334], [37.79776, -122.39315], [37.79672, -122.39439], [37.79906, -122.39000], [37.79577, -122.39252], [37.79497, -122.39248], [37.79170, -122.39434], [37.79203, -122.39159], [37.79502, -122.39066], [37.79223, -122.39446], [37.79887, -122.39072], [37.79360, -122.39414], [37.79680, -122.39614], [37.79482, -122.39340], [37.80008, -122.39229], [37.79614, -122.39294], [37.79759, -122.39801], [37.79960, -122.39148], [37.79503, -122.39491], [37.79243, -122.39279], [37.79456, -122.39803], [37.79173, -122.39063], [37.79703, -122.39716], [37.79171, -122.38994], [37.79625, -122.39718], [37.79625, -122.38969], [37.79927, -122.39223], [37.79300, -122.39155], [37.79629, -122.39149], [37.79917, -122.39125], [37.79383, -122.39227], [37.80011, -122.39447], [37.79993, -122.38961], [37.80010, -122.39522], [37.79906, -122.39418], [37.79738, -122.39130], [37.79825, -122.39420], [37.79511, -122.38998], [37.79282, -122.39106], [37.79268, -122.39031], [37.79468, -122.39438], [37.79675, -122.39036], [37.79601, -122.39371], [37.79546, -122.39685], [37.79154, -122.39131]]}, phases: [[1849, 1853, whole]], built: "1849 and 1850",
+   text: "Crews left for the goldfields as soon as they landed, and hundreds of ships lay idle. Some became stores, saloons and a prison. Others were sunk on purpose, so that their owners could claim the ground, and the city was built over them. The number drawn here and their places are guesses.", wiki: "Yerba_Buena_Cove"}
+- {id: niantic, name: Niantic, at: [37.79520, -122.40250], turn: 171, rank: 1, evidence: excavated,
+   shape: {kind: longhouse, width: 10, depth: 36, height: 9}, phases: [[1849, 1852, whole], [1852, 1872, whole, {kind: block, width: 26, depth: 34, height: 11, style: plaster, roof: hip}]], built: "a whaler of 1832, hauled ashore in 1849",
+   text: "The Niantic arrived on 5 July 1849. Her crew left her, and she was hauled up on the beach and roofed over as a store. She burned to the waterline in May 1851. A hotel was built on the hull and stood until 1872. Builders found the wreck again in 1978.", wiki: "Niantic_(whaling_vessel)"}
+- {id: portsmouth-square-hall, name: Jenny Lind Theatre, at: [37.79515, -122.40475], turn: 261, rank: 2, evidence: inferred,
+   shape: {kind: facade, height: 14, width: 23, depth: 38, colour: sand, roof: flat}, phases: [[1851, 1895, whole]], built: "1851",
+   text: "A theatre on the plaza that the city bought in 1852 to use as its city hall. The size and the last year are estimates.", wiki: "Portsmouth_Square", also: ["https://en.wikipedia.org/wiki/San_Francisco_City_Hall"]}
+- {id: fort-gunnybags, name: Fort Gunnybags, at: [37.79410, -122.40010], turn: 171, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 24, depth: 30, height: 8, style: brick}, phases: [[1856, 1857, whole]], built: "1856",
+   text: "The headquarters of the Committee of Vigilance behind a wall of sandbags. In 1856 thousands of armed men took the law from the elected officials here. They hanged four men and drove others out of the city.", wiki: "San_Francisco_Committee_of_Vigilance"}
+- {id: montgomery-block, name: Montgomery Block, at: [37.79510, -122.40315], turn: 81, rank: 1, evidence: inferred,
+   shape: {kind: palace, width: 42, depth: 42, height: 17, courts: 1, wing: 13, storey: 4.2, colour: plaster, roof: flat}, phases: [[1853, 1959, whole]], built: "1853, for Henry Halleck",
+   text: "Four storeys of brick, the tallest building west of the Mississippi when it was new. It came through the earthquake and fire of 1906. Writers and artists rented its rooms for decades. It was torn down in 1959, and the Transamerica Pyramid stands on its place.", wiki: "Montgomery_Block"}
+- {id: old-saint-marys, name: Old Saint Mary's Cathedral, osm: w260520154, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 38, height: 14, side: 8, top: 27, tip: none, brick: true}, phases: [[1854, now, whole]], built: "1853 to 1854",
+   text: "The first cathedral built as one in California, of brick brought round Cape Horn and granite cut in China. Chinese workers built it. The fire of 1906 left only its walls and tower, and it was built up again.", wiki: "Old_Saint_Mary's_Cathedral"}
+- {id: what-remained-of-meiggs, name: Abe Warner's Cobweb Palace, at: [37.80560, -122.41220], turn: 351, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 12, depth: 14, height: 5, face: brick}, phases: [[1856, 1893, whole]], built: "1856",
+   text: "A saloon at the foot of Meiggs' Wharf, where spiders were left to spin. Henry Meiggs, who had built the wharf of 1853, fled the city in October 1854 with debts he could not pay. The building's size is a guess.", wiki: "Meiggs_Wharf"}
+- {id: south-park, name: South Park, at: [37.78160, -122.39390], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: basin, width: 22, depth: 150, height: 0.4, dry: true}, phases: [[1855, now, whole]], built: "1855, laid out by George Gordon",
+   text: "An oval garden after the squares of London, which was meant for 58 fine houses around it. The rich moved to Nob Hill once cable cars could climb it. The oval was never built over.", wiki: "South_Park,_San_Francisco"}
+- {id: octagon-house, name: McElroy Octagon House, osm: w243512313, turn: 81, rank: 2, evidence: standing,
+   shape: {kind: octagon, diameter: 13, height: 11}, phases: [[1861, now, whole]], built: "1861",
+   text: "A house of eight sides, which some people of the time thought healthier. It stood across Gough Street until it was moved to this side in the 1950s.", wiki: "McElroy_Octagon_House"}
+- {id: occidental-hotel, name: Occidental Hotel, at: [37.79045, -122.40205], turn: 261, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 80, depth: 45, height: 19, courts: 1, wing: 14, storey: 4.5, colour: plaster, roof: flat}, phases: [[1862, 1906, whole]], built: "1861 to 1869",
+   text: "A hotel of four storeys in the style of an Italian palace, the first of the city's grand hotels. It was destroyed in 1906.", wiki: "Occidental_Hotel"}
+
+# Forts and lighthouses
+- {id: fort-point, name: Fort Point, osm: r5504536, turn: 338, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: paving, arcades: 5}, phases: [[1861, now, whole]], built: "1853 to 1861",
+   text: "A fort of brick with four storeys of guns, built to guard the narrows. It never fired on an enemy. The builders of the bridge wanted it gone, but the chief engineer, Joseph Strauss, carried the road over it on an arch of steel.", wiki: "Fort_Point,_San_Francisco"}
+- {id: alcatraz-citadel, name: Citadel of Alcatraz, at: [37.82665, -122.42290], turn: 40, rank: 1, evidence: inferred,
+   shape: {kind: keep, width: 60, depth: 30, height: 14, turret: 4}, phases: [[1859, 1909, whole]], built: "1859",
+   text: "Barracks with walls like a fort's on top of the island. From 1861 the army held prisoners here: soldiers, sympathisers of the South, and later Hopi men who would not send their children away to boarding schools.", wiki: "Fort_Alcatraz", also: ["Alcatraz_Island"]}
+- {id: alcatraz-first-light, name: First lighthouse of Alcatraz, at: [37.82625, -122.42235], turn: 128, rank: 2, evidence: inferred,
+   shape: {kind: spire, diameter: 5, height: 15, cap: dome, stone: white}, phases: [[1854, 1909, whole]], built: "1854",
+   text: "The first lighthouse on the west coast of the United States.", wiki: "Alcatraz_Island_Light"}
+- {id: alcatraz-light, name: Alcatraz Island Light, osm: w99202294, turn: 128, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 5, height: 26, cap: dome, stone: concrete}, phases: [[1909, now, whole]], built: "1909",
+   text: "A tower of concrete that took the place of the lighthouse of 1854, because the new prison would have hidden its lamp.", wiki: "Alcatraz_Island_Light"}
+- {id: alcatraz-prison, name: Alcatraz prison, osm: w128245373, turn: 128, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat, storey: 4.6}, phases: [[1912, now, whole]], built: "1910 to 1912, by army prisoners",
+   text: "An army prison, and from 1934 to 1963 a federal prison for men thought too dangerous or likely to escape elsewhere. From November 1969 to June 1971 Native Americans from many nations held the island and claimed it as Indian land. It has been a museum since 1973.", wiki: "Alcatraz_Federal_Penitentiary", also: ["Occupation_of_Alcatraz"]}
+- {id: alcatraz-64, name: Building 64, osm: w24617219, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: flat}, phases: [[1905, now, whole]], built: "1905",
+   text: "Flats for soldiers and later for guards and their families above the landing.", wiki: "Alcatraz_Island"}
+- {id: alcatraz-warden, name: Warden's House, osm: w27996789, turn: 128, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: tiles}, phases: [[1921, 1971, whole], [1971, now, ruin]], built: "the 1920s, an estimate",
+   text: "The house of the prison's head beside the cells. It burned during the occupation of 1969 to 1971, and its walls stand open.", wiki: "Alcatraz_Island"}
+- {id: point-bonita-light, name: Point Bonita Lighthouse, osm: w423023928, turn: 240, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 5, height: 10, cap: dome, stone: white}, phases: [[1877, now, whole]], built: "1877; an older one of 1855 stood too high on the hill, above the fog",
+   text: "The light at the ocean end of the strait. A tunnel through the rock and a small suspension bridge lead to it.", wiki: "Point_Bonita_Lighthouse"}
+- {id: mile-rocks-light, name: Mile Rocks Light, osm: w847856761, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 12, height: 12, cap: none, stone: concrete}, phases: [[1906, 1966, whole, {kind: spire, diameter: 12, height: 26, cap: dome, stone: white}], [1966, now, whole]], built: "1906",
+   text: "Built on a rock in the breakers after the steamer City of Rio de Janeiro sank near here in 1901 and 128 people died. The tower was cut down in 1966, and helicopters land on what is left.", wiki: "Mile_Rocks_Light"}
+- {id: yerba-buena-light, name: Yerba Buena Light, osm: w291189057, turn: 140, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 4, height: 8, cap: dome, stone: white}, phases: [[1875, now, whole]], built: "1875",
+   text: "A small lighthouse for the ferries, on the island that was then called Goat Island.", wiki: "Yerba_Buena_Light"}
+- {id: lime-point-light, name: Lime Point Light, at: [37.82545, -122.47832], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 9, depth: 7, height: 6, style: brick}, phases: [[1883, now, whole]], built: "1883",
+   text: "A fog signal and light on a spur of rock at the narrowest part of the strait. The keepers' house was torn down after 1961.", wiki: "Lime_Point_Light"}
+- {id: fort-mason, name: Fort Mason piers, at: [37.80720, -122.43130], turn: 351, rank: 1, evidence: standing,
+   shape: {kind: sheds, width: 150, depth: 165, height: 11, count: 3}, phases: [[1912, now, whole]], built: "1912 to 1915, an estimate for the last pier",
+   text: "Piers and sheds of the army's transport service. In the Second World War this was the main port of the war in the Pacific. Theatres, museums and restaurants use the sheds now.", wiki: "Fort_Mason"}
+- {id: letterman, name: Letterman Army Hospital, at: [37.79965, -122.45020], turn: 27, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 120, depth: 150, height: 9, courts: 2, wing: 11, storey: 4, colour: plaster, roof: tiles}, phases: [[1898, 1969, whole], [1969, 2002, whole, {kind: block, width: 70, depth: 40, height: 42, style: concrete}], [2005, now, whole, {kind: palace, width: 150, depth: 170, height: 13, courts: 2, wing: 18, storey: 4, colour: brick, roof: tiles}]], built: "from 1898; a tower of 1969 took its place, and film studios in 2005",
+   text: "The army's hospital for the wars in the Philippines and the Pacific. Its size is an estimate.", wiki: "Letterman_Army_Hospital"}
+- {id: angel-island-station, name: Angel Island Immigration Station, at: [37.86985, -122.42560], turn: 45, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 12, width: 58, depth: 17, colour: yellow, roof: iron, level: true}, phases: [[1910, 1940, whole]], built: "opened on 21 January 1910",
+   text: "Immigrants were held and questioned here for days, months or in some cases almost two years. Chinese people were held longest, under laws that shut most of them out. This is the administration building by the pier, which burned in 1940.", wiki: "Angel_Island_Immigration_Station"}
+- {id: angel-island-barracks, name: Detention barracks of Angel Island, osm: w104694642, turn: 45, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: {kind: hipped, colour: iron, pitch: 25}}, phases: [[1910, now, whole]], built: "1910",
+   text: "Men waiting here carved poems in Chinese into the wooden walls. The building was to be torn down in 1970, when a ranger, Alexander Weiss, noticed them. It is a museum now.", wiki: "Angel_Island_Immigration_Station"}
+- {id: camp-reynolds, name: Camp Reynolds, osm: w250882641, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: {kind: hipped, colour: slate, pitch: 25}}, phases: [[1908, now, whole]], built: "1908, the hospital of a camp of 1863",
+   text: "The army's camp on the west side of Angel Island, set up during the Civil War.", wiki: "Angel_Island_(California)"}
+
+# The railway, the cable cars and the city of silver
+- {id: long-wharf-terminal, name: Oakland Pier, at: [37.80960, -122.33000], turn: 285, rank: 1, evidence: inferred,
+   shape: {kind: shed, width: 40, depth: 290, height: 18, spans: 3}, phases: [[1882, 1960, whole]], built: "from 1868; the station hall in 1882",
+   text: "The end of the first railway across the continent from 8 November 1869. Ferries took everyone on to San Francisco. Trains left from here until 1958. The size of the hall is an estimate.", wiki: "Oakland_Long_Wharf"}
+- {id: old-mint, name: Old San Francisco Mint, at: [37.78273, -122.40724], turn: 45, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 58, depth: 64, height: 17, columns: 6, porch: [26, 6], colour: marble, roof: flat, court: 14}, phases: [[1874, now, whole]], built: "1874, by Alfred Mullett",
+   text: "The mint that struck coins from the gold of California and the silver of Nevada. In 1906 it came through the fire, though the heat burst some of the stone of its walls. It then held a third of the gold of the United States.", wiki: "San_Francisco_Mint"}
+- {id: palace-hotel, name: Palace Hotel, osm: r3492933, turn: 351, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 37, wall: brick, roof: flat, storey: 4.2}, phases: [[1875, 1906, whole, {kind: palace, width: 105, depth: 82, height: 36, courts: 1, wing: 22, storey: 5, colour: plaster, roof: flat}], [1909, now, whole]], built: "1875 and again in 1909",
+   text: "The hotel of 1875 had 755 rooms around a court for carriages under a roof of glass, and was the largest in the west. It burned out in 1906. The new one opened in December 1909, with its own hall of glass where the carriages had turned.", wiki: "Palace_Hotel,_San_Francisco"}
+- {id: baldwin-hotel, name: Baldwin Hotel, at: [37.78480, -122.40760], turn: 135, rank: 2, evidence: inferred,
+   shape: {kind: facade, height: 26, width: 64, depth: 42, colour: white, roof: iron}, phases: [[1876, 1898, whole]], built: "1875 to 1876",
+   text: "A hotel and theatre in the style of Paris, built for the speculator Lucky Baldwin. It burned in 1898, and two people died. The Flood Building took its place.", wiki: "Baldwin_Hotel_(San_Francisco)"}
+- {id: hopkins-mansion, name: Hopkins Mansion, at: [37.79165, -122.41035], turn: 351, rank: 1, evidence: inferred,
+   shape: {kind: facade, height: 20, width: 44, depth: 36, colour: grey, roof: iron}, phases: [[1878, 1906, whole]], built: "1878",
+   text: "The house of Mark Hopkins, one of the four merchants who built the Central Pacific Railroad. He died before it was ready. It later became an art school, and it burned in 1906. Its size is an estimate.", wiki: "Mark_Hopkins_Hotel"}
+- {id: stanford-mansion, name: Stanford Mansion, at: [37.79135, -122.40930], turn: 351, rank: 2, evidence: inferred,
+   shape: {kind: facade, height: 17, width: 38, depth: 34, colour: white, roof: iron}, phases: [[1876, 1906, whole]], built: "about 1876, an estimate",
+   text: "The house of Leland Stanford, a governor of California and one of the railway's owners. People called the rich of this hill nabobs, which gave Nob Hill its name. The house's size is an estimate.", wiki: "Nob_Hill,_San_Francisco"}
+- {id: flood-mansion, name: James C. Flood Mansion, osm: w32947069, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: flat}, phases: [[1886, now, whole]], built: "1886",
+   text: "The house of one of the owners of the silver mines of Nevada, of brown sandstone from Connecticut. Its walls were the only ones left of the mansions on Nob Hill in 1906, and it has been a club ever since.", wiki: "James_C._Flood_Mansion"}
+- {id: towne-mansion, name: Towne Mansion, at: [37.79125, -122.41310], turn: 351, rank: 3, evidence: inferred,
+   shape: {kind: facade, height: 13, width: 24, depth: 22, colour: white, roof: iron}, phases: [[1891, 1906, whole]], built: "about 1891, an estimate",
+   text: "After the fire of 1906 only its porch of marble stood, framing the ruin of the city hall. The porch was moved to Golden Gate Park.", wiki: "Portals_of_the_Past"}
+- {id: portals-of-the-past, name: Portals of the Past, at: [37.77030, -122.48225], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: colonnade, length: 9, width: 3, height: 5, deep: 1}, phases: [[1909, now, whole]], built: "moved here in 1909",
+   text: "The porch of a house on Nob Hill that burned in 1906, by a small lake in the park.", wiki: "Portals_of_the_Past"}
+- {id: cable-car-barn, name: Cable car powerhouse, at: [37.79470, -122.41150], turn: 351, rank: 1, evidence: standing,
+   shape: {kind: power, width: 42, depth: 62, height: 12, top: 26, chimneys: [[14, -12]]}, phases: [[1887, 1907, whole, {kind: power, width: 42, depth: 62, height: 15, top: 56, chimneys: [[14, -12]]}], [1907, now, whole]], built: "1887, and again after the fire of 1906",
+   text: "Engines here pull the cables under the streets, and the cars grip them. Andrew Hallidie's first line went up Clay Street in 1873. By 1890 there had been 23 lines. Three are left. In 1947 the mayor wanted to close the city's lines, but a group of women led by Friedel Klussmann made him ask the voters, who kept them.", wiki: "San_Francisco_cable_car_system"}
+- {id: lottas-fountain, name: Lotta's Fountain, at: [37.78815, -122.40355], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: column, height: 7, diameter: 1.2}, phases: [[1875, now, whole]], built: "1875, a gift of the actress Lotta Crabtree",
+   text: "People looking for their families met here after the earthquake of 1906. A ceremony is held here each year on the day.", wiki: "Lotta's_Fountain"}
+- {id: woodwards-gardens, name: Woodward's Gardens, at: [37.76850, -122.42090], turn: 86, rank: 1, evidence: inferred,
+   shape: {kind: crystal, width: 26, depth: 48, height: 12}, phases: [[1866, 1891, whole]], built: "1866",
+   text: "An amusement park with a zoo, an aquarium, a museum and gardens over two city blocks, opened to the public by Robert Woodward. The building drawn here stands for its hothouses.", wiki: "Woodward's_Gardens"}
+- {id: conservatory, name: Conservatory of Flowers, osm: w30675038, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: crystal, width: 74, depth: 20, height: 18}, phases: [[1879, now, whole]], built: "1879",
+   text: "The oldest building in Golden Gate Park, a hothouse of wood and glass. The park was planted on bare dunes from the 1870s on.", wiki: "Conservatory_of_Flowers"}
+- {id: haas-lilienthal, name: Haas-Lilienthal House, osm: w256993595, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 13, colour: grey, roof: gable}, phases: [[1886, now, whole]], built: "1886",
+   text: "A wooden house of the kind that filled this side of the city before 1906, with gables, a round corner tower and shingles in patterns. The fire stopped a few streets away. It is open as a museum.", wiki: "Haas–Lilienthal_House"}
+- {id: painted-ladies, name: Painted Ladies of Alamo Square, at: [37.77625, -122.43285], turn: 261, rank: 1, evidence: standing,
+   shape: {kind: ladies, count: 7, width: 53, depth: 17, height: 14, step: 1.1}, phases: [[1895, now, whole]], built: "1892 to 1896",
+   text: "A row of seven wooden houses that Matthew Kavanagh built and sold. Many such houses were painted grey in the world wars. The bright colours began in the 1960s.", wiki: "Painted_ladies"}
+- {id: whittier-mansion, name: Whittier Mansion, at: [37.79342, -122.42943], turn: 351, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, width: 24, depth: 26, colour: brick, roof: iron}, phases: [[1896, now, whole]], built: "1896",
+   text: "A house of red sandstone on a frame of steel, which stood firm in 1906.", wiki: "Whittier_Mansion_(San_Francisco)"}
+- {id: swedenborgian-church, name: Swedenborgian Church, osm: w262577281, turn: 81, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: {kind: gable, colour: tiles, pitch: 35}}, phases: [[1895, now, whole]], built: "1895",
+   text: "A small church with a garden, a fireplace and beams of madrone trunks with their bark on, an early work of the Arts and Crafts movement in California.", wiki: "Swedenborgian_Church_(San_Francisco)"}
+- {id: old-city-hall, name: City Hall of 1899, at: [37.77940, -122.41640], turn: 135, rank: 1, evidence: inferred,
+   shape: {kind: domed, width: 150, depth: 80, height: 28, porticos: 2, dome: {diameter: 26, top: 91, surface: lead, columns: true}, colour: grey}, phases: [[1899, 1906, whole], [1906, 1909, ruin]], built: "from 1871 to 1899",
+   text: "The city hall was begun in 1871 and finished 28 years later. The earthquake of 1906 broke it to pieces, and a new city hall was built two blocks away. The drawing is simplified, and the years of the ruin are an estimate.", wiki: "San_Francisco_City_Hall"}
+- {id: cliff-house, name: Cliff House, osm: w168942988, turn: 262, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat}, phases: [[1863, 1894, whole, {kind: hall, width: 40, depth: 14, height: 7, face: brick}], [1896, 1907, whole, {kind: facade, height: 24, width: 34, depth: 30, colour: white, roof: iron}], [1909, now, whole]], built: "1863, 1896 and 1909",
+   text: "A restaurant over the surf and the sea lions. Adolph Sutro's Cliff House of 1896 had seven floors like a French castle. It came through the earthquake and burned in 1907. Today's building is the third.", wiki: "Cliff_House,_San_Francisco"}
+- {id: sutro-baths, name: Sutro Baths, at: [37.78010, -122.51370], turn: 262, rank: 1, evidence: excavated, base: low,
+   shape: {kind: crystal, width: 150, depth: 78, height: 30}, phases: [[1896, 1966, whole], [1966, now, floor, {kind: basin, width: 120, depth: 46, height: 1.6}]], built: "1894 to 1896",
+   text: "The largest indoor baths in the world when they opened in March 1896, with seven pools under a roof of glass. In 1897 a Black man, John Harris, was refused entry to the pools, sued under California's new civil rights law and won. The empty baths burned in 1966.", wiki: "Sutro_Baths"}
+- {id: midwinter-tower, name: Electric Tower of the Midwinter Fair, at: [37.77050, -122.46790], turn: 48, rank: 2, evidence: inferred,
+   shape: {kind: lattice, side: 24, height: 81}, phases: [[1894, 1896, whole]], built: "1894",
+   text: "The tower in the middle of the California Midwinter International Exposition, whose lights shone over the dunes. The fair drew about two million visitors in half a year. The Music Concourse is its old main court.", wiki: "California_Midwinter_International_Exposition_of_1894"}
+- {id: midwinter-administration, name: Administration Building of the Midwinter Fair, at: [37.76975, -122.46896], turn: 48, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 34, depth: 34, height: 15, porticos: 4, dome: {diameter: 16, top: 41, surface: gold}, colour: ochre}, phases: [[1894, 1895, whole]], built: "1894, by Arthur Page Brown",
+   text: "The offices of the fair, under a dome of 135 feet. Lamps lit it from outside at night. It stood where the bandstand of the park is now. Its width and its look are estimates.", wiki: "California_Midwinter_International_Exposition_of_1894"}
+- {id: midwinter-fine-arts, name: Fine Arts Building, at: [37.77161, -122.46847], turn: 138, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 45, depth: 24, height: 15, style: brick}, phases: [[1894, 1929, whole]], built: "1894; pulled down in 1929",
+   text: "A house of brick in the manner of an Egyptian temple, with heads of the goddess Hathor. After the fair it was the park's first museum. The earthquake of 1906 closed it for a year and a half. Its width and depth are estimates.", wiki: "California_Midwinter_International_Exposition_of_1894"}
+- {id: midwinter-horticulture, name: Agriculture and Horticulture Building, at: [37.77103, -122.46928], turn: 138, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 90, depth: 40, height: 12, porticos: 1, dome: {diameter: 20, top: 30, surface: blue}, corners: {diameter: 9, top: 20, surface: blue}, colour: ochre}, phases: [[1894, 1895, whole]], built: "1894, by Samuel Newsom",
+   text: "Plants and fruit from all over California under domes that let in the light. The building is drawn simply, and its size is an estimate.", wiki: "California_Midwinter_International_Exposition_of_1894"}
+- {id: midwinter-manufactures, name: Manufactures and Liberal Arts Building, at: [37.76972, -122.46686], turn: 318, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 130, depth: 60, height: 16, porticos: 1, dome: {diameter: 24, top: 38, surface: blue}, colour: ochre}, phases: [[1894, 1895, whole]], built: "1894",
+   text: "One of the four large halls of the fair. Its place beside the court, its size and its look are estimates.", wiki: "California_Midwinter_International_Exposition_of_1894"}
+- {id: spreckels-music, name: Spreckels Temple of Music, osm: w30896932, turn: 48, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 17, depth: 13, height: 21, openings: 1}, phases: [[1900, now, whole]], built: "1900",
+   text: "A bandstand for the open-air concerts in the park, a gift of the sugar maker Claus Spreckels.", wiki: "Spreckels_Temple_of_Music"}
+- {id: ferry-building, name: Ferry Building, osm: w558731934, turn: 234, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 17, colour: sand, roof: iron, storey: 7}, phases: [[1898, now, whole]], built: "1898, by A. Page Brown",
+   text: "Until the bridges opened, most people came to San Francisco through this hall. It stood through both great earthquakes. A freeway hid it from 1959 to 1991.", wiki: "San_Francisco_Ferry_Building"}
+- {id: ferry-tower, name: Clock tower of the Ferry Building, at: [37.79555, -122.39365], turn: 234, rank: 1, evidence: standing,
+   shape: {kind: clock, side: 10, height: 75}, phases: [[1898, now, whole]], built: "1898",
+   text: "It is often said to be modelled on the Giralda in Seville, but there is no proof of that. Each of its four clock faces is almost 7 metres wide.", wiki: "San_Francisco_Ferry_Building"}
+- {id: call-building, name: Call Building, osm: w132127810, turn: 351, rank: 1, evidence: standing, earlier: [Call Building, 1938],
+   shape: {kind: setback, width: 23, depth: 23, height: 91, crown: none, face: limestone}, phases: [[1898, 1938, whole, {kind: setback, width: 23, depth: 23, height: 80, crown: dome, top: 96, face: limestone}], [1938, now, whole]], built: "1898; the dome was taken off in 1938",
+   text: "The tallest building in the west when it was new, for a newspaper of the sugar maker Claus Spreckels. The fire of 1906 burned it out, but its frame of steel held. Under a plainer skin it still stands.", wiki: "Central_Tower_(San_Francisco)"}
+- {id: mills-building, name: Mills Building, osm: r3492808, turn: 261, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 47, wall: travertine, roof: flat, storey: 4.5}, phases: [[1892, now, whole]], built: "1892, by Burnham and Root",
+   text: "An office block of ten floors on one of the city's first frames of steel. Fire burned out its rooms in 1906, and the shell was used again.", wiki: "Mills_Building_(San_Francisco)"}
+- {id: flood-building, name: Flood Building, osm: r1547963, turn: 135, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 52, wall: travertine, roof: flat, storey: 4.3}, phases: [[1904, now, whole]], built: "1904",
+   text: "The city's largest building when it opened, two years before the earthquake. It is one of few downtown that outlived both the shaking and the fire. Cable cars turn at its foot.", wiki: "Flood_Building"}
+- {id: merchants-exchange, name: Merchants Exchange, at: [37.79272, -122.40215], turn: 351, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 38, depth: 42, height: 59, crown: none, face: limestone}, phases: [[1904, now, whole]], built: "1904, by Daniel Burnham and Willis Polk",
+   text: "News of each ship that came through the Golden Gate was called out in its hall.", wiki: "Merchants_Exchange_Building_(San_Francisco)"}
+- {id: st-francis, name: Westin St. Francis, osm: w332378158, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 60, wall: travertine, roof: flat, storey: 4}, phases: [[1904, now, whole]], built: "1904; its north wing in 1913",
+   text: "A hotel on Union Square, two years old when the fire burned out its rooms. It opened again in late 1907.", wiki: "Westin_St._Francis"}
+- {id: st-francis-tower, name: Tower of the St. Francis, osm: w435582543, turn: 81, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 120, wall: concrete, roof: flat}, phases: [[1972, now, whole]], built: "1972",
+   text: "The hotel's new tower, with lifts of glass on its outside.", wiki: "Westin_St._Francis"}
+- {id: union-iron-works, name: Union Iron Works, at: [37.76130, -122.38400], turn: 86, rank: 1, evidence: standing,
+   shape: {kind: shed, width: 120, depth: 160, height: 18, spans: 4, face: brick}, phases: [[1885, now, whole]], built: "from 1883; machine shops of 1885 and later",
+   text: "The first yard on the west coast to build ships of steel, among them the battleship Oregon and the cruiser Olympia. Bethlehem Steel took it over in 1905. The yard was busy in both world wars. The sheds are drawn simply.", wiki: "Union_Iron_Works", also: ["Pier_70_(San_Francisco)"]}
+- {id: union-iron-office, name: Office of the Union Iron Works, osm: w257338714, turn: 266, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1896, now, whole]], built: "1896, an estimate",
+   text: "The office at the gate of the shipyard, now with shops and workrooms.", wiki: "Union_Iron_Works"}
+- {id: carville, name: Ocean Beach and Carville, at: [37.76250, -122.50830], turn: 266, rank: 3, evidence: inferred,
+   shape: {kind: longhouse, width: 3, depth: 22, height: 3.4}, phases: [[1896, 1912, whole]], built: "from about 1895",
+   text: "People lived out here in old horse-drawn trams and cable cars that had been dumped on the dunes. The cars drawn around here are laid out by rule.", wiki: "Sunset_District,_San_Francisco"}
+
+# After the fire
+- {id: sentinel-building, name: Sentinel Building, osm: w288485994, turn: 150, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: marble, roof: lead, storey: 3.5}, phases: [[1907, now, whole]], built: "1907",
+   text: "A narrow building clad in green copper on a corner of Columbus Avenue. It was under construction in April 1906. The film maker Francis Ford Coppola bought it in the 1970s.", wiki: "Sentinel_Building_(San_Francisco)"}
+- {id: fairmont, name: Fairmont Hotel, osm: r16217497, turn: 261, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 33, wall: marble, roof: flat, storey: 4.2}, phases: [[1907, now, whole]], built: "opened on 18 April 1907, a year after the fire",
+   text: "The hotel was almost ready when the fire burned out its rooms. Julia Morgan, one of the first women to lead an architect's office in the United States, repaired it. Delegates wrote part of the charter of the United Nations here in 1945.", wiki: "Fairmont_San_Francisco"}
+- {id: fairmont-tower, name: Fairmont Tower, osm: w436477702, turn: 261, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 99, wall: concrete, roof: flat}, phases: [[1962, now, whole]], built: "1962",
+   text: "The hotel's tower of 29 floors.", wiki: "Fairmont_San_Francisco"}
+- {id: humboldt-bank, name: Humboldt Bank Building, osm: w332384276, turn: 351, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 16, depth: 32, height: 62, crown: dome, top: 74, face: limestone}, phases: [[1908, now, whole]], built: "1908",
+   text: "The first building on this site had just been started when the earthquake came. The tower that followed has 19 floors.", wiki: "Humboldt_Bank_Building"}
+- {id: sing-chong, name: Sing Chong Building, at: [37.79265, -122.40610], turn: 171, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 26, depth: 22, height: 26, roof: pyramid, cover: green, walls: red, storeys: 4}, phases: [[1908, now, whole]], built: "1908",
+   text: "After 1906 some city leaders wanted to move the Chinese to the edge of the city. The merchants rebuilt at once, with roofs like pagodas to bring in visitors, and Chinatown stayed where it was.", wiki: "Chinatown,_San_Francisco"}
+- {id: hallidie-building, name: Hallidie Building, osm: w151195286, turn: 171, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat, storey: 4}, phases: [[1918, now, whole]], built: "1918, by Willis Polk",
+   text: "One of the first buildings with a whole front of glass hung before its frame.", wiki: "Hallidie_Building"}
+- {id: hobart-building, name: Hobart Building, osm: w32946628, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 22, depth: 32, height: 87, tiers: [[24, 34, 44], [20, 28, 87]], crown: none, face: terracotta}, phases: [[1914, now, whole]], built: "1914",
+   text: "An office tower of 21 floors by Willis Polk. A lower neighbour was taken down in 1967, and its bare side has shown since.", wiki: "Hobart_Building"}
+- {id: whitcomb, name: Hotel Whitcomb, osm: w33194422, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 32, wall: plaster, roof: flat, storey: 4}, phases: [[1912, now, whole]], built: "1912",
+   text: "The city hall for a few years after the earthquake. It was planned from the start to become a hotel, which opened in 1917.", wiki: "Hotel_Whitcomb"}
+- {id: angel-crane, name: Pier 26, at: [37.78920, -122.38700], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 50, depth: 220, height: 14, spans: 2}, phases: [[1913, now, whole]], built: "1912 to 1913, an estimate",
+   text: "One of the state's finger piers, with a long shed for cargo. In July 1934 police and strikers fought over these piers. Two men were shot dead on 5 July, and a general strike followed.", wiki: "1934_West_Coast_waterfront_strike"}
+- {id: hall-machinery, name: Palace of Machinery, at: [37.80430, -122.43150], turn: 351, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 110, depth: 290, height: 40, spans: 3, face: stone}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "The largest hall of the Panama-Pacific International Exposition. Like the rest of the fair it was made of wood and plaster to last one year. Its size is an estimate.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: tower-of-jewels, name: Tower of Jewels, at: [37.80324, -122.44045], turn: 171, rank: 1, evidence: inferred,
+   shape: {kind: setback, width: 38, depth: 38, height: 118, tiers: [[38, 38, 46], [28, 28, 68], [21, 21, 88], [14, 14, 105], [8, 8, 118]], crown: dome, top: 133, face: terracotta}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "The highest point of the exposition, 133 metres, hung with more than 100,000 pieces of cut glass that moved in the wind. Searchlights lit them at night.", wiki: "Tower_of_Jewels_(PPIE)"}
+- {id: education-palace, name: Palace of Education and Social Economy, at: [37.80361, -122.44332], turn: 171, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of the Four Seasons, west of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: food-palace, name: Palace of Food Products, at: [37.80471, -122.44354], turn: 351, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of the Four Seasons, west of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: liberal-arts-palace, name: Palace of Liberal Arts, at: [37.80379, -122.44185], turn: 171, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of the Four Seasons, west of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: agriculture-palace, name: Palace of Agriculture, at: [37.80489, -122.44207], turn: 351, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of the Four Seasons, west of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: manufactures-palace, name: Palace of Manufactures, at: [37.80411, -122.43933], turn: 171, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of Abundance, east of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: transportation-palace, name: Palace of Transportation, at: [37.80521, -122.43955], turn: 351, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of Abundance, east of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: varied-industries-palace, name: Palace of Varied Industries, at: [37.80429, -122.43786], turn: 171, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of Abundance, east of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: mines-palace, name: Palace of Mines and Metallurgy, at: [37.80539, -122.43808], turn: 351, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 122, depth: 114, height: 20, porticos: 1, dome: {diameter: 27, top: 46, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "One of the eight halls in the middle of the exposition of 1915. It was one of the four around the Court of Abundance, east of the Tower of Jewels. Its size, its look and its place among the four are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: exposition-courts, name: Court of the Universe, at: [37.80468, -122.44074], turn: 171, rank: 1, evidence: inferred,
+   shape: {kind: court, width: 92, depth: 200, height: 14, porch: 9, ground: paving, open: true, stone: true}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "The great court of the Panama-Pacific International Exposition, between eight halls on 636 acres of ground that had partly been filled in along the shore. Almost 19 million visits were counted in 1915. The halls were torn down within about a year, and the Marina District was built on their ground. The court's size is an estimate.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: festival-hall, name: Festival Hall, at: [37.80248, -122.43736], turn: 351, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 70, depth: 64, height: 20, porticos: 1, dome: {diameter: 40, top: 48, surface: green}, colour: ochre}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "The hall for concerts on the east side of the exposition's South Gardens. Its size and look are estimates.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: horticulture-palace, name: Palace of Horticulture, at: [37.80176, -122.44309], turn: 351, rank: 2, evidence: inferred,
+   shape: {kind: rotunda, diameter: 52, height: 24, dome: 26, aisle: 14, surface: glass}, phases: [[1915, 1916, whole]], built: "1915",
+   text: "A dome of glass over tropical plants, one of the halls of the exposition of 1915. Its size here is an estimate.", wiki: "Panama–Pacific_International_Exposition"}
+- {id: palace-of-fine-arts, name: Palace of Fine Arts, at: [37.80292, -122.44840], turn: 81, rank: 1, evidence: standing,
+   shape: {kind: rotunda, diameter: 41, height: 49, dome: 34, surface: concrete}, phases: [[1915, now, whole]], built: "1915, by Bernard Maybeck; built again in concrete from 1964 to 1974",
+   text: "The only part of the exposition of 1915 that stayed on its place. It was made of wood and plaster to look like a Roman ruin and slowly became one, until the city cast it again in concrete.", wiki: "Palace_of_Fine_Arts"}
+- {id: fine-arts-gallery, name: Gallery of the Palace of Fine Arts, osm: w288371295, turn: 81, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat}, phases: [[1915, now, whole]], built: "1915, and again from 1964 to 1974",
+   text: "The curved hall behind the rotunda, which held the paintings of the exposition.", wiki: "Palace_of_Fine_Arts"}
+- {id: city-hall, name: San Francisco City Hall, at: [37.77926, -122.41925], turn: 81, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 119, depth: 83, height: 27, porticos: 2, dome: {diameter: 34, top: 94, surface: lead, columns: true}, colour: grey}, phases: [[1915, now, whole]], built: "1915, by Arthur Brown Jr.",
+   text: "Its dome of 94 metres is higher than that of the Capitol in Washington. In November 1978 a former supervisor shot the mayor, George Moscone, and Harvey Milk, one of the first openly gay people elected to office in the United States, in their offices here.", wiki: "San_Francisco_City_Hall", also: ["Moscone–Milk_assassinations"]}
+- {id: civic-auditorium, name: Bill Graham Civic Auditorium, osm: w25759141, turn: 351, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat}, phases: [[1915, now, whole]], built: "1915, for the exposition",
+   text: "A hall for 8,500 people, named in 1992 after a promoter of rock concerts.", wiki: "Bill_Graham_Civic_Auditorium"}
+- {id: asian-art, name: Asian Art Museum, osm: w24588037, turn: 261, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat}, phases: [[1917, now, whole]], built: "1917 as the city's library; a museum since 2003",
+   text: "The old Main Library. The collection of Asian art moved in from Golden Gate Park.", wiki: "Asian_Art_Museum_(San_Francisco)"}
+- {id: pioneer-monument, name: Pioneer Monument, at: [37.77970, -122.41595], turn: 81, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 14}, phases: [[1894, now, whole]], built: "1894; moved to this street later",
+   text: "In 2018 the city took away one of its groups of figures, which showed a Native American at the feet of a priest and a cowboy.", wiki: "Pioneer_Monument_(San_Francisco)"}
+- {id: st-ignatius, name: Saint Ignatius Church, osm: w225193440, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 38, depth: 78, height: 24, towers: 64, tower: 9, dome: {diameter: 15, top: 42}, colour: ochre}, phases: [[1914, now, whole]], built: "1914",
+   text: "The fifth church of the Jesuits in the city. The one before it burned in 1906. The heights are estimates.", wiki: "Saint_Ignatius_Church_(San_Francisco)"}
+- {id: columbarium, name: San Francisco Columbarium, osm: w273493901, turn: 81, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 28, height: 23, dome: 20, roof: lead}, phases: [[1898, now, whole]], built: "1898",
+   text: "A hall for urns, left from a cemetery that covered the ground around it. The city forbade new burials in 1902. The dead were then moved to Colma, south of the city, to make room for houses.", wiki: "San_Francisco_Columbarium"}
+- {id: mission-high, name: Mission High School, at: [37.76200, -122.42710], turn: 356, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 90, depth: 60, height: 19, towers: 39, single: true, tower: 9, colour: plaster}, phases: [[1927, now, whole]], built: "1927, an estimate",
+   text: "A school in the style of New Spain, beside Dolores Park, which was a Jewish cemetery until 1894.", wiki: "Mission_High_School_(San_Francisco)"}
+- {id: armory, name: San Francisco Armory, osm: w35973054, turn: 266, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: lead, storey: 5}, phases: [[1914, now, whole]], built: "1912 to 1914",
+   text: "The National Guard's hall for arms and drill until 1976, a copy of a Moorish castle in dark brick. Boxing matches were held in its great hall.", wiki: "San_Francisco_Armory"}
+- {id: dutch-windmill, name: Dutch Windmill, osm: w287921407, turn: 262, rank: 1, evidence: standing,
+   shape: {kind: windmill, diameter: 11, height: 23, base: 4, sails: 31}, phases: [[1903, now, whole]], built: "1903",
+   text: "Pumped fresh water from the sand to make a park out of dunes. Queen Wilhelmina's tulips grow at its foot.", wiki: "Golden_Gate_Park"}
+- {id: murphy-windmill, name: Murphy Windmill, osm: w287927026, turn: 262, rank: 2, evidence: standing,
+   shape: {kind: windmill, diameter: 12, height: 29, base: 5, sails: 35}, phases: [[1908, now, whole]], built: "1908",
+   text: "The larger of the park's two mills. Its sails turned again in 2012 after decades of decay.", wiki: "Murphy_Windmill"}
+- {id: tea-garden-pagoda, name: Pagoda of the Japanese Tea Garden, osm: w34221099, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: gojunoto, side: 6, height: 15, storeys: 5}, phases: [[1915, now, whole]], built: "for the exposition of 1915",
+   text: "The garden began as the Japanese village of the fair of 1894. Makoto Hagiwara and then his daughter Takano lived in it and looked after it, until the government sent her family to a camp with other Japanese Americans in the Second World War. They were not let back into their home.", wiki: "Japanese_Tea_Garden_(San_Francisco)"}
+- {id: de-young, name: de Young Museum, osm: r1652482, turn: 138, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 13}, phases: [[1921, 2001, whole, {kind: facade, height: 14, width: 120, depth: 60, colour: sand, roof: flat}], [2005, now, whole]], built: "2005; the museum of 1921 stood here before",
+   text: "A museum that grew out of the fair of 1894. The old building was weakened by the earthquake of 1989. The new one is wrapped in copper that will slowly turn green.", wiki: "De_Young_Museum"}
+- {id: de-young-tower, name: Tower of the de Young Museum, at: [37.77180, -122.46805], turn: 171, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 16, depth: 28, height: 44, form: twisted}, phases: [[1921, 2001, whole, {kind: tower, side: 13, height: 41, steps: 2}], [2005, now, whole]], built: "2005",
+   text: "The tower twists as it rises, from the lines of the building below to those of the streets.", wiki: "De_Young_Museum"}
+- {id: academy-of-sciences, name: California Academy of Sciences, osm: w28695389, turn: 318, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 11, wall: glass, roof: grass}, phases: [[1916, 2004, whole, {kind: portico, width: 110, depth: 80, height: 13, columns: 6, porch: [20, 5], colour: marble, roof: flat, court: 30}], [2008, now, whole]], built: "1916 and 2008",
+   text: "A museum, aquarium and planetarium under a roof of living plants, by Renzo Piano.", wiki: "California_Academy_of_Sciences"}
+- {id: castro-theatre, name: Castro Theatre, osm: w1206216224, turn: 266, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 17, colour: sand, roof: flat}, phases: [[1922, now, whole]], built: "1922, by Timothy Pflueger",
+   text: "The cinema of a quarter that became the best-known gay neighbourhood in the world in the 1970s. Harvey Milk's camera shop was down the street.", wiki: "Castro_Theatre", also: ["Castro_District,_San_Francisco"]}
+- {id: legion-of-honor, name: Legion of Honor, osm: w288305388, turn: 170, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: flat, arcades: 8}, phases: [[1924, now, whole]], built: "1924",
+   text: "An art museum for the soldiers of California killed in the First World War. It copies the French pavilion of the exposition of 1915. It stands on the ground of an old city cemetery for poor and Chinese people.", wiki: "Legion_of_Honor_(museum)"}
+- {id: saints-peter-and-paul, name: Saints Peter and Paul Church, osm: w29902626, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 26, depth: 48, height: 22, towers: [58, 58]}, phases: [[1924, now, whole]], built: "1924",
+   text: "The church of the Italians of North Beach. An earlier church burned in 1906. Mass is now also said in Cantonese.", wiki: "Saints_Peter_and_Paul_Church,_San_Francisco"}
+- {id: 140-new-montgomery, name: 140 New Montgomery, osm: w80296766, turn: 225, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 45, depth: 45, height: 132.7, tiers: [[45, 45, 60], [40, 40, 96], [32, 34, 120], [22, 24, 132]], crown: none, face: terracotta}, phases: [[1925, now, whole]], built: "1925, by Timothy Pflueger",
+   text: "The headquarters of the Pacific Telephone Company, and the tallest building of the city when it was new. Eight eagles sit on its top.", wiki: "140_New_Montgomery"}
+- {id: mark-hopkins, name: Mark Hopkins Hotel, osm: w1361492525, turn: 351, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 40, depth: 34, height: 86, tiers: [[52, 36, 60], [26, 26, 86]], crown: pyramid, top: 93, face: terracotta}, phases: [[1926, now, whole]], built: "1926",
+   text: "A hotel on the place of the Hopkins mansion. In the Second World War soldiers and sailors had a last drink in the glass bar on its roof before they shipped out to the Pacific.", wiki: "Mark_Hopkins_Hotel"}
+- {id: russ-building, name: Russ Building, osm: w129142347, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 42, height: 132.6, tiers: [[62, 44, 72], [40, 34, 108], [24, 24, 124]], crown: gothic, top: 133, face: terracotta}, phases: [[1927, now, whole]], built: "1927",
+   text: "The city's tallest building until 1964, with 32 floors and a garage inside, which was new at the time.", wiki: "Russ_Building"}
+- {id: shell-building, name: Shell Building, osm: w260282390, turn: 171, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 24, depth: 34, height: 115, tiers: [[24, 34, 85], [18, 26, 103], [12, 18, 115]], crown: none, face: terracotta}, phases: [[1929, now, whole]], built: "1929",
+   text: "A slim tower of 29 floors for an oil company.", wiki: "Shell_Building_(San_Francisco)"}
+- {id: 450-sutter, name: 450 Sutter Street, at: [37.78950, -122.40770], turn: 171, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 40, depth: 42, height: 105, crown: none, face: terracotta}, phases: [[1929, now, whole]], built: "1929, by Timothy Pflueger",
+   text: "A tower of doctors' and dentists' rooms, covered in patterns after the Maya of Mexico.", wiki: "450_Sutter_Street"}
+- {id: beacon-grand, name: Sir Francis Drake Hotel, at: [37.78913, -122.40836], turn: 261, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 32, depth: 38, height: 90, tiers: [[34, 40, 66], [22, 24, 90]], crown: none, face: brick}, phases: [[1928, now, whole]], built: "1928",
+   text: "A hotel of 22 floors on Powell Street, called the Beacon Grand since 2022.", wiki: "Beacon_Grand_Hotel"}
+- {id: mills-tower, name: Mills Tower, osm: w256066232, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 92, wall: travertine, roof: flat}, phases: [[1932, now, whole]], built: "1932",
+   text: "A tower of 22 floors in the manner of the Mills Building beside it.", wiki: "Mills_Building_(San_Francisco)"}
+- {id: grace-cathedral, name: Grace Cathedral, osm: w32946942, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 38, depth: 96, height: 27, transept: 48, towers: [53, 53], spire: 75}, phases: [[1934, 1964, whole, {kind: cathedral, width: 38, depth: 60, height: 27, towers: [0, 0]}], [1964, now, whole]], built: "1927 to 1964",
+   text: "An Episcopal cathedral of concrete on Nob Hill, on ground that the Crocker family gave after their mansions burned in 1906. The height of its towers comes from the map.", wiki: "Grace_Cathedral,_San_Francisco"}
+- {id: fox-theatre, name: Fox Theatre, at: [37.77681, -122.41761], turn: 135, rank: 2, evidence: inferred,
+   shape: {kind: facade, height: 34, width: 60, depth: 95, colour: sand, roof: flat}, phases: [[1929, 1963, whole]], built: "1929",
+   text: "A cinema with 4,651 seats, opened a few months before the crash on Wall Street. It closed in 1963 and was torn down at once.", wiki: "Fox_Theatre_(San_Francisco)"}
+- {id: kezar-stadium, name: Kezar Stadium, osm: w30675203, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 220, width: 130, height: 5, field: [180, 95]}, phases: [[1925, 1990, whole, {kind: stadium, length: 235, width: 165, height: 14, field: [165, 100]}], [1990, now, whole]], built: "1925, and again smaller in 1990",
+   text: "The first home of the San Francisco 49ers. Paavo Nurmi of Finland ran at its opening.", wiki: "Kezar_Stadium"}
+- {id: seals-stadium, name: Seals Stadium, at: [37.76610, -122.40990], turn: 45, rank: 2, evidence: inferred,
+   shape: {kind: stadium, length: 150, width: 140, height: 13, field: [105, 100]}, phases: [[1931, 1959, whole]], built: "1931",
+   text: "The baseball park of the San Francisco Seals. Joe DiMaggio, who grew up in the city, played here from 1932 to 1935. The Giants used it for two years.", wiki: "Seals_Stadium"}
+- {id: fleishhacker-pool, name: Fleishhacker Pool, at: [37.73350, -122.50600], turn: 176, rank: 2, evidence: inferred,
+   shape: {kind: basin, width: 46, depth: 305, height: 1}, phases: [[1925, 1972, whole], [1972, 2000, whole, {kind: basin, width: 46, depth: 305, height: 1, dry: true}]], built: "1925",
+   text: "A pool of warmed sea water about 300 metres long. Lifeguards went round it in rowing boats. It closed in 1971.", wiki: "Fleishhacker_Pool"}
+- {id: playland, name: Playland at the Beach, at: [37.77330, -122.51130], turn: 262, rank: 1, evidence: inferred,
+   shape: {kind: wheel, diameter: 22, height: 24}, phases: [[1921, 1972, whole]], built: "from the 1910s; a fair called Chutes at the Beach from 1921",
+   text: "An amusement park beside the ocean with a big wooden roller coaster. It closed in 1972, and flats stand there now.", wiki: "Playland_(San_Francisco)"}
+- {id: beach-chalet, name: Beach Chalet, at: [37.76940, -122.51020], turn: 262, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 42, depth: 13, height: 9, face: arches}, phases: [[1925, now, whole]], built: "1925, by Willis Polk",
+   text: "Lucien Labaudt painted the life of the city on its walls in 1936 and 1937, paid by the government's works programme.", wiki: "Beach_Chalet"}
+- {id: laguna-honda, name: Laguna Honda Hospital, at: [37.74900, -122.45800], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 190, depth: 90, height: 18, courts: 3, wing: 13, storey: 4, colour: plaster, roof: tiles}, phases: [[1926, now, whole]], built: "1926",
+   text: "Founded in 1866 as a house for the poor. After the earthquake of 1906 many who had lost everything lived here.", wiki: "Laguna_Honda_Hospital"}
+- {id: opera-house, name: War Memorial Opera House, osm: w32865161, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 40, wall: travertine, roof: {kind: hipped, colour: slate, pitch: 25}}, phases: [[1932, now, whole]], built: "1932",
+   text: "Delegates of 50 countries met here and in the hall beside it from April to June 1945 and founded the United Nations. The treaty of peace with Japan was signed here in September 1951.", wiki: "War_Memorial_Opera_House", also: ["United_Nations_Conference_on_International_Organization", "Treaty_of_San_Francisco"]}
+- {id: coit-tower, name: Coit Tower, osm: w28824850, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: rotunda, diameter: 11, height: 64, surface: concrete}, phases: [[1933, now, whole]], built: "1933",
+   text: "Lillie Hitchcock Coit, who had been the friend of a company of firemen since she was a girl, left the city money to make it more beautiful. Artists paid by the government painted workers, farms and factories on its inner walls in 1934. Their left-wing details delayed its opening during the great strike.", wiki: "Coit_Tower"}
+- {id: mint-1937, name: San Francisco Mint, osm: w115944818, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1937, now, whole]], built: "1937",
+   text: "The third mint, on a rock above Market Street.", wiki: "San_Francisco_Mint"}
+
+# The bridges and the war
+- {id: golden-gate-bridge, name: Golden Gate Bridge, at: [37.81970, -122.47862], turn: 354.7, rank: 1, evidence: standing, base: low,
+   shape: {kind: hanging, length: 1280, side: 343, width: 27, deck: 67, height: 227, red: true}, phases: [[1937, now, whole]], built: "1933 to 1937",
+   text: "The longest span in the world until 1964. Joseph Strauss led the work. Charles Ellis did much of the design, but got no credit for it in his lifetime. Eleven men died building it. A net saved 19 others.", wiki: "Golden_Gate_Bridge"}
+- {id: golden-gate-approach, name: South approach of the Golden Gate Bridge, at: [37.80950, -122.47700], turn: 0, rank: 4, evidence: standing, base: low,
+   shape: {kind: flyover, width: 27, height: 67, pitch: 38, path: [[37.81090, -122.47759], [37.81040, -122.47752], [37.80985, -122.47718], [37.80900, -122.47632], [37.80805, -122.47540]]}, phases: [[1937, now, whole]], built: "1933 to 1937",
+   text: "The road from the hanging bridge to the toll plaza. An arch of steel carries it over Fort Point, which is drawn here as a road on posts.", wiki: "Golden_Gate_Bridge"}
+- {id: bay-bridge-west, name: Bay Bridge, at: [37.79370, -122.38260], turn: 40, rank: 1, evidence: standing, base: low,
+   shape: {kind: hanging, length: 704, side: 354, width: 21, deck: 62, height: 158}, phases: [[1936, now, whole]], built: "1933 to 1936",
+   text: "Two hanging bridges end to end, with one anchor of concrete between them in the bay. It opened in November 1936, six months before the Golden Gate Bridge. Trains ran on its lower deck until 1958.", wiki: "San_Francisco–Oakland_Bay_Bridge"}
+- {id: bay-bridge-west-2, name: Bay Bridge, east half of the west span, at: [37.80343, -122.37228], turn: 40, rank: 3, evidence: standing, base: low,
+   shape: {kind: hanging, length: 704, side: 354, width: 21, deck: 62, height: 158}, phases: [[1936, now, whole]], built: "1933 to 1936",
+   text: "The second of the two hanging bridges. It ends at a tunnel through Yerba Buena Island.", wiki: "San_Francisco–Oakland_Bay_Bridge"}
+- {id: bay-bridge-old-east, name: Old east span of the Bay Bridge, at: [37.81375, -122.35610], turn: 71, rank: 2, evidence: inferred, base: low,
+   shape: {kind: cantilever, length: 740, span: 427, width: 18, deck: 55, height: 98}, phases: [[1936, 2014, whole]], built: "1936",
+   text: "Trusses of steel from the island to Oakland. In the earthquake of October 1989 a piece of the upper road fell onto the lower one, and a driver was killed. A new bridge was built beside it, and this one was taken apart.", wiki: "San_Francisco–Oakland_Bay_Bridge"}
+- {id: bay-bridge-old-trusses, name: Trusses of the old Bay Bridge, at: [37.81859, -122.33869], turn: 71, rank: 3, evidence: inferred, base: low,
+   shape: {kind: trussed, length: 2510, spans: 20, width: 18, deck: 30, height: 40}, phases: [[1936, 2015, whole]], built: "1936",
+   text: "The long, lower part of the old bridge towards Oakland. It is drawn level, though its road sloped down.", wiki: "San_Francisco–Oakland_Bay_Bridge"}
+- {id: bay-bridge-new-east, name: New east span of the Bay Bridge, at: [37.81515, -122.35805], turn: 54, rank: 1, evidence: standing, base: low,
+   shape: {kind: schraegseil, length: 624, width: 60, deck: 44, high: 160, at: -90}, phases: [[2013, now, whole]], built: "2002 to 2013",
+   text: "One tower holds the road by a single cable that loops around its end. It opened on 2 September 2013, 24 years after the earthquake that made it necessary.", wiki: "Eastern_span_replacement_of_the_San_Francisco–Oakland_Bay_Bridge"}
+- {id: bay-bridge-skyway, name: Skyway of the Bay Bridge, at: [37.81900, -122.34500], turn: 0, rank: 3, evidence: standing, base: low,
+   shape: {kind: flyover, width: 56, height: 36, pitch: 160, path: [[37.81680, -122.35510], [37.81790, -122.35260], [37.81862, -122.35012], [37.81990, -122.34160], [37.82104, -122.33357], [37.82160, -122.32860]]}, phases: [[2013, now, whole]], built: "2002 to 2013",
+   text: "Two roads side by side on concrete piers. They are drawn level, though they slope down to Oakland.", wiki: "Eastern_span_replacement_of_the_San_Francisco–Oakland_Bay_Bridge"}
+- {id: transbay-terminal, name: Transbay Terminal, at: [37.78970, -122.39640], turn: 315, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 190, depth: 45, height: 17, style: concrete}, phases: [[1939, 2010, whole]], built: "1939, by Timothy Pflueger",
+   text: "The station of the trains that crossed the Bay Bridge until 1958, and of buses after them.", wiki: "San_Francisco_Transbay_Terminal"}
+- {id: tower-of-the-sun, name: Tower of the Sun, at: [37.82238, -122.37166], turn: 240, rank: 1, evidence: inferred,
+   shape: {kind: setback, width: 18, depth: 18, height: 95, tiers: [[20, 20, 22], [13, 13, 78], [8, 8, 98]], crown: needle, top: 122, face: limestone}, phases: [[1939, 1941, whole]], built: "1939",
+   text: "The middle of the Golden Gate International Exposition on Treasure Island, an island made of sand from the bay for the fair of 1939 and 1940. The navy took the island over in the war. The tower's height is an estimate.", wiki: "Golden_Gate_International_Exposition"}
+- {id: fair-courts, name: Halls of the fair of 1939, at: [37.82256, -122.37281], turn: 60, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 116, depth: 92, height: 21, style: plaster}, phases: [[1939, 1941, whole]], built: "1939",
+   text: "Halls for the goods and the art of the countries around the Pacific. The fair was open in 1939 and 1940, and 17 million visitors came. This block and the five beside it stand for all its halls. Their plan is a guess.", wiki: "Golden_Gate_International_Exposition"}
+- {id: fair-hall-2, name: Hall of the fair of 1939, at: [37.82326, -122.37128], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 116, depth: 92, height: 21, style: plaster}, phases: [[1939, 1941, whole]], built: "1939",
+   text: "One of the halls of the fair of 1939 and 1940. Its place, size and look are guesses.", wiki: "Golden_Gate_International_Exposition"}
+- {id: fair-hall-3, name: Hall of the fair of 1939, at: [37.82150, -122.37204], turn: 60, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 116, depth: 92, height: 21, style: plaster}, phases: [[1939, 1941, whole]], built: "1939",
+   text: "One of the halls of the fair of 1939 and 1940. Its place, size and look are guesses.", wiki: "Golden_Gate_International_Exposition"}
+- {id: fair-hall-4, name: Hall of the fair of 1939, at: [37.82220, -122.37050], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 116, depth: 92, height: 21, style: plaster}, phases: [[1939, 1941, whole]], built: "1939",
+   text: "One of the halls of the fair of 1939 and 1940. Its place, size and look are guesses.", wiki: "Golden_Gate_International_Exposition"}
+- {id: fair-hall-5, name: Hall of the fair of 1939, at: [37.82357, -122.37355], turn: 60, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 116, depth: 92, height: 21, style: plaster}, phases: [[1939, 1941, whole]], built: "1939",
+   text: "One of the halls of the fair of 1939 and 1940. Its place, size and look are guesses.", wiki: "Golden_Gate_International_Exposition"}
+- {id: fair-hall-6, name: Hall of the fair of 1939, at: [37.82427, -122.37201], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 116, depth: 92, height: 21, style: plaster}, phases: [[1939, 1941, whole]], built: "1939",
+   text: "One of the halls of the fair of 1939 and 1940. Its place, size and look are guesses.", wiki: "Golden_Gate_International_Exposition"}
+- {id: treasure-island-admin, name: Administration Building of Treasure Island, osm: w34313544, turn: 240, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1938, now, whole]], built: "1938",
+   text: "Built as the terminal of an airport that was to follow the fair. Flying boats to Asia left from the water beside it.", wiki: "Treasure_Island,_San_Francisco"}
+- {id: treasure-hangar-2, name: Hangar on Treasure Island, osm: w24274434, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1938, now, whole]], built: "1938",
+   text: "One of two hangars built for the airport that never came. Scenes of The Matrix were shot in the hangars.", wiki: "Treasure_Island,_San_Francisco"}
+- {id: rincon-annex, name: Rincon Annex, osm: w44106213, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, roof: flat}, phases: [[1940, now, whole]], built: "1940",
+   text: "A post office. Anton Refregier's murals inside show the history of California. Some critics in Congress wanted them destroyed, but they are still there.", wiki: "Rincon_Center"}
+- {id: cow-palace, name: Cow Palace, osm: w29397734, turn: 40, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: lead}, phases: [[1941, now, whole]], built: "1941",
+   text: "A hall for cattle shows. It has also held basketball, rodeos, concerts and two conventions of the Republican Party.", wiki: "Cow_Palace"}
+- {id: nas-alameda-1, name: Hangars of Alameda, osm: w202009356, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1941, now, whole]], built: "about 1941, an estimate",
+   text: "The naval air station opened in November 1940 on ground filled in from the bay. The carrier Hornet left from its pier in April 1942 with the bombers that raided Tokyo.", wiki: "Naval_Air_Station_Alameda"}
+- {id: nas-alameda-2, name: Second hangar of Alameda, osm: w202009359, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1941, now, whole]], built: "about 1941, an estimate",
+   text: "One of the hangars of the naval air station, which closed in 1997.", wiki: "Naval_Air_Station_Alameda"}
+- {id: uss-hornet, name: USS Hornet, at: [37.77272, -122.30310], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: ship, width: 32, depth: 262, height: 46, war: true}, phases: [[1998, now, whole]], built: "1943; a museum here since 1998",
+   text: "An aircraft carrier that fought in the Pacific and picked up the crews of Apollo 11 and 12 from the sea. The shape is a plain warship's.", wiki: "USS_Hornet_(CV-12)"}
+- {id: hunters-point-crane, name: Hunters Point crane, osm: r9433187, turn: 36, rank: 1, evidence: standing,
+   shape: {kind: gantries, count: 1, spacing: 60, height: 130}, phases: [[1947, now, whole]], built: "1947",
+   text: "A crane that could lift 630 tons, for the guns of battleships. Ships that the navy had used as targets for atomic bombs were brought here, and the ground is still being made safe. The crane is drawn in a simpler form.", wiki: "Hunters_Point_gantry_crane", also: ["Hunters_Point_Naval_Shipyard"]}
+- {id: hunters-point-shops, name: Hunters Point Naval Shipyard, at: [37.72420, -122.36420], turn: 126, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 130, depth: 210, height: 22, spans: 4}, phases: [[1943, 2010, whole]], built: "from 1940; dry docks since 1870",
+   text: "In the war many Black people came from the South to work here. They were kept out of homes in much of the city, and many families stayed in this quarter. The shed stands for the many workshops.", wiki: "Bayview–Hunters_Point,_San_Francisco", also: ["Hunters_Point_Naval_Shipyard"]}
+- {id: marinship, name: Marinship, osm: w30680616, turn: 46, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1942, now, whole]], built: "1942",
+   text: "A shipyard that built 93 ships in three years. The union kept Black workers out, or in a branch with fewer jobs and lower pay. Joseph James went to court against it, and the Supreme Court of California ruled for him. The hall now holds a model of the bay with moving water.", wiki: "Marinship"}
+- {id: marinship-ways, name: Ways of Marinship, at: [37.86560, -122.49290], turn: 46, rank: 2, evidence: inferred,
+   shape: {kind: gantries, count: 6, spacing: 40, height: 32}, phases: [[1942, 1946, whole]], built: "1942",
+   text: "Six slips stood here in a row, each with a ship on it and cranes beside it. The places are rough.", wiki: "Marinship"}
+- {id: oakland-army-base, name: Oakland Army Base, at: [37.81780, -122.30950], turn: 171, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 260, depth: 330, height: 12, count: 5}, phases: [[1942, 2012, whole]], built: "1941",
+   text: "A port of the army on filled ground. Supplies for the wars in the Pacific, Korea and Vietnam went through it. It closed in 1999. The sheds are laid out roughly.", wiki: "Oakland_Army_Base"}
+- {id: jeremiah-obrien, name: SS Jeremiah O'Brien, at: [37.81095, -122.41780], turn: 350, rank: 2, evidence: standing,
+   shape: {kind: ship, width: 17, depth: 134, height: 30, war: true}, phases: [[1980, now, whole]], built: "1943; in San Francisco since 1980",
+   text: "One of the last of 2,710 Liberty ships that still sails. She was off Normandy in June 1944 and went back for the anniversary 50 years later. The shape is a plain warship's.", wiki: "SS_Jeremiah_O'Brien"}
+- {id: pampanito, name: USS Pampanito, osm: w165601339, turn: 128, rank: 3, evidence: standing,
+   shape: {kind: mast, diameter: 0.6, height: 9}, phases: [[1982, now, whole]], built: "1943; a museum since 1982",
+   text: "A submarine of the Second World War. In September 1944 she helped to sink ships that, without her knowing, carried British and Australian prisoners, and picked up 73 of them from the sea.", wiki: "USS_Pampanito_(SS-383)"}
+
+# Hyde Street Pier
+- {id: maritime-museum, name: Aquatic Park Bathhouse, osm: w32839686, turn: 351, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: marble, roof: flat}, phases: [[1939, now, whole]], built: "1936 to 1939, an estimate from the map",
+   text: "A bathhouse in the form of a ship, built and painted by people without work whom the government paid. It is part of the maritime park.", wiki: "San_Francisco_Maritime_National_Historical_Park"}
+- {id: balclutha, name: Balclutha, at: [37.80925, -122.42235], turn: 320, rank: 1, evidence: standing,
+   shape: {kind: ship, width: 12, depth: 78, height: 44, masts: 3}, phases: [[1955, now, whole]], built: "1886, in Glasgow",
+   text: "A ship that carried coal and wine out to California and grain back round Cape Horn.", wiki: "Balclutha_(1886)"}
+- {id: eureka, name: Eureka, at: [37.80975, -122.42180], turn: 320, rank: 2, evidence: standing,
+   shape: {kind: steamboat, width: 24, depth: 91, height: 17}, phases: [[1958, now, whole]], built: "1890, and rebuilt for cars in 1922",
+   text: "The last of the big ferries with paddle wheels. She is the largest wooden ship left in the world. Her year at the pier is an estimate.", wiki: "Eureka_(ferryboat)"}
+
+# From the 1950s on
+- {id: embarcadero-freeway, name: Embarcadero Freeway, at: [37.79400, -122.39300], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: flyover, width: 17, height: 14, pitch: 24, path: [[37.78880, -122.39330], [37.79080, -122.39080], [37.79240, -122.39140], [37.79420, -122.39320], [37.79620, -122.39500], [37.79830, -122.39700], [37.79910, -122.39860], [37.79850, -122.40180]]}, phases: [[1959, 1991, whole]], built: "1955 to 1959",
+   text: "A road on two decks between the city and its waterfront. So many people were against it that in 1959 the city's supervisors voted to stop building freeways. The earthquake of 1989 damaged it, and it was taken down in 1991. Only one deck is drawn.", wiki: "Embarcadero_Freeway"}
+- {id: central-freeway-north, name: Central Freeway, at: [37.77500, -122.42350], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: flyover, width: 17, height: 11, pitch: 24, path: [[37.77080, -122.42180], [37.77190, -122.42350], [37.77400, -122.42400], [37.77650, -122.42430], [37.77900, -122.42470], [37.78080, -122.42500]]}, phases: [[1959, 1993, whole], [1993, 2003, whole, {kind: flyover, width: 17, height: 11, pitch: 24, path: [[37.77080, -122.42180], [37.77190, -122.42350], [37.77400, -122.42400], [37.77590, -122.42430]]}]], built: "1955 to 1959",
+   text: "A freeway through Hayes Valley. The earthquake of 1989 damaged it. The part north of Fell Street came down in 1992 and the next one later. A boulevard with trees opened in its place in 2005.", wiki: "Central_Freeway"}
+- {id: cypress-viaduct, name: Cypress Street Viaduct, at: [37.81400, -122.29050], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: flyover, width: 16, height: 14, pitch: 24, path: [[37.80500, -122.29366], [37.80722, -122.29264], [37.81693, -122.28930], [37.82301, -122.28876], [37.82458, -122.28910]]}, phases: [[1957, 1990, whole]], built: "opened on 11 June 1957",
+   text: "A freeway on two decks through the middle of West Oakland. On 17 October 1989 the upper deck fell onto the lower one, and 42 people died. The new road, opened in 1997, goes around the neighbourhood. Only one deck is drawn.", wiki: "Cypress_Street_Viaduct"}
+- {id: candlestick-park, name: Candlestick Park, at: [37.71360, -122.38610], turn: 150, rank: 1, evidence: inferred,
+   shape: {kind: stadium, length: 245, width: 225, height: 30, field: [140, 115]}, phases: [[1960, 2014, whole]], built: "1960",
+   text: "A windy stadium on the bay, for the Giants until 1999 and the 49ers until 2013. The Beatles gave their last concert for a paying crowd here on 29 August 1966. On 17 October 1989 the earthquake came minutes before a game of the World Series.", wiki: "Candlestick_Park"}
+- {id: one-bush, name: One Bush Plaza, at: [37.79100, -122.40000], turn: 171, rank: 2, evidence: standing,
+   shape: {kind: block, width: 58, depth: 24, height: 94, style: glass}, phases: [[1959, now, whole]], built: "1959",
+   text: "The first tower in the city in the plain style of steel and glass that came after the war.", wiki: "One_Bush_Plaza"}
+- {id: bank-of-california, name: Bank of California Building, at: [37.79320, -122.40160], turn: 171, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 34, height: 18, columns: 6, porch: [22, 3], colour: marble, roof: flat}, phases: [[1908, now, whole]], built: "1908",
+   text: "A bank like a Roman temple. A tower of 1967 stands beside it.", wiki: "Bank_of_California_Building_(San_Francisco)"}
+- {id: 44-montgomery, name: 44 Montgomery, osm: w32963370, turn: 261, rank: 3, evidence: standing,
+   shape: {kind: block, width: 34, depth: 48, height: 172, style: glass}, phases: [[1967, now, whole]], built: "1967",
+   text: "The tallest building west of Dallas when it was new, with 43 floors.", wiki: "44_Montgomery"}
+- {id: japan-center-pagoda, name: Peace Pagoda, osm: w1458363734, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 13, height: 30, eaves: 5, sides: 16, surface: white, tiles: grey}, phases: [[1968, now, whole]], built: "1968, by Yoshiro Taniguchi",
+   text: "It stands in the middle of Japantown. In 1942 the government sent every Japanese American of the city to camps, most of them citizens. From the late 1950s on the city cleared this ground, and 8,000 people had to leave their homes.", wiki: "Japan_Center_(San_Francisco)", also: ["Japantown,_San_Francisco"]}
+- {id: 555-california, name: 555 California Street, at: [37.79200, -122.40375], turn: 171, rank: 1, evidence: standing,
+   shape: {kind: facade, width: 74, depth: 44, height: 237, colour: granite, roof: flat}, phases: [[1969, now, whole]], built: "1969",
+   text: "The Bank of America Center, of dark red granite with thousands of bay windows. It was the city's tallest building until 1972.", wiki: "555_California_Street"}
+- {id: st-marys-cathedral, name: Cathedral of Saint Mary of the Assumption, osm: r7814696, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: saddles, side: 62, base: 10, height: 58}, phases: [[1971, now, whole]], built: "1971, by Pier Luigi Nervi, Pietro Belluschi and others",
+   text: "Four curved walls of concrete rise from a square and meet in a cross of coloured glass, 58 metres up. The cathedral before it burned in 1962.", wiki: "Cathedral_of_Saint_Mary_of_the_Assumption_(San_Francisco)"}
+- {id: transamerica-pyramid, name: Transamerica Pyramid, osm: w24222973, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: transamerica, side: 53, height: 260}, phases: [[1972, now, whole]], built: "1969 to 1972, by William Pereira",
+   text: "The tallest building in the city for 45 years. Its form lets light down to the street. Many people were against the plans.", wiki: "Transamerica_Pyramid"}
+- {id: sutro-tower, name: Sutro Tower, osm: r3829019, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: sutro, side: 46, height: 298}, phases: [[1973, now, whole]], built: "1973",
+   text: "A mast for television and radio on three legs, 298 metres high, on the hills in the middle of the city. Often only its top stands out of the fog.", wiki: "Sutro_Tower"}
+- {id: hyatt-regency, name: Hyatt Regency, osm: w28319370, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 81, wall: concrete, roof: flat}, phases: [[1973, now, whole]], built: "1973, by John Portman",
+   text: "A hotel around a hall about 52 metres high, with balconies that step inward as they rise.", wiki: "Hyatt_Regency_San_Francisco"}
+- {id: embarcadero-1, name: One Embarcadero Center, osm: w32612608, turn: 171, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 173, wall: concrete, roof: flat}, phases: [[1971, now, whole]], built: "1971, an estimate",
+   text: "The first of four slim towers with shops around their feet, on the place of the old produce market.", wiki: "Embarcadero_Center"}
+- {id: embarcadero-2, name: Two Embarcadero Center, osm: w32612520, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 126, wall: concrete, roof: flat}, phases: [[1974, now, whole]], built: "1974, an estimate", text: "One of the four towers of the centre.", wiki: "Embarcadero_Center"}
+- {id: embarcadero-3, name: Three Embarcadero Center, osm: w32612538, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 126, wall: concrete, roof: flat}, phases: [[1977, now, whole]], built: "1977, an estimate", text: "One of the four towers of the centre.", wiki: "Embarcadero_Center"}
+- {id: embarcadero-4, name: Four Embarcadero Center, at: [37.79520, -122.39610], turn: 171, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 62, depth: 26, height: 174, colour: grey, roof: flat}, phases: [[1982, now, whole]], built: "1982",
+   text: "The last of the four towers, 174 metres high and very thin when seen from its end.", wiki: "Embarcadero_Center"}
+- {id: davies-hall, name: Davies Symphony Hall, osm: w32865746, turn: 81, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: glass, roof: lead}, phases: [[1980, now, whole]], built: "1980",
+   text: "The home of the San Francisco Symphony.", wiki: "Louise_M._Davies_Symphony_Hall"}
+- {id: international-hotel, name: International Hotel, at: [37.79610, -122.40480], turn: 81, rank: 1, evidence: inferred,
+   shape: {kind: block, width: 40, depth: 24, height: 12, style: brick}, phases: [[1907, 1981, whole], [2005, now, whole, {kind: block, width: 40, depth: 24, height: 45, style: flats}]], built: "1907, and again in 2005",
+   text: "A house of cheap rooms, home to old Filipino and Chinese workers. Early on 4 August 1977 some 400 police broke through a crowd of about 3,000 and put the tenants out. After years of protest new homes for old people were built here.", wiki: "International_Hotel_(San_Francisco)"}
+- {id: city-lights, name: City Lights, at: [37.79763, -122.40657], turn: 135, rank: 2, evidence: standing,
+   shape: {kind: block, width: 16, depth: 16, height: 9, style: plaster}, phases: [[1907, now, whole]], built: "1907, an estimate; the bookshop since 1953",
+   text: "The bookshop of the poet Lawrence Ferlinghetti. In 1957 a court found that Allen Ginsberg's poem Howl, which he had printed, was not obscene.", wiki: "City_Lights_Bookstore"}
+- {id: dragon-gate, name: Dragon Gate, at: [37.79070, -122.40560], turn: 171, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 3, height: 9, roof: irimoya, cover: green, walls: white, gate: true}, phases: [[1970, now, whole]], built: "1970",
+   text: "The southern gate of Chinatown, with tiles from Taiwan.", wiki: "Dragon_Gate_(San_Francisco)"}
+- {id: ghirardelli, name: Ghirardelli Square, osm: w27104863, turn: 351, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: flat}, phases: [[1900, now, whole]], built: "from 1893 as a chocolate factory; its oldest part was a wool mill",
+   text: "A factory that was turned into shops and restaurants in 1964, the first large old factory in the country to be kept that way.", wiki: "Ghirardelli_Square"}
+- {id: pier-39, name: Pier 39, osm: w199829618, turn: 20, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1978, now, whole]], built: "1978",
+   text: "A cargo pier turned into a fairground of shops. Sea lions have lain on its floating docks since September 1989.", wiki: "Pier_39"}
+- {id: moscone-south, name: Moscone Center, osm: w109141776, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: glass, roof: flat}, phases: [[1981, now, whole]], built: "1981; rebuilt higher by 2019",
+   text: "Halls for fairs, most of them under the ground. Many poor and old people had to leave this quarter before it was built. They went to court, asked for new homes nearby and won.", wiki: "Moscone_Center", also: ["Yerba_Buena_Gardens"]}
+- {id: 101-california, name: 101 California Street, osm: w1279505488, turn: 171, rank: 2, evidence: standing,
+   shape: {kind: block, width: 46, depth: 46, height: 183, style: glass}, phases: [[1982, now, whole]], built: "1982, by Philip Johnson and John Burgee",
+   text: "A round tower of glass with teeth like a saw. On 1 July 1993 a gunman killed eight people here.", wiki: "101_California_Street"}
+- {id: 50-fremont, name: Salesforce West, osm: w288716396, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 183, wall: travertine, roof: flat}, phases: [[1985, now, whole]], built: "1985", text: "An office tower of 43 floors.", wiki: "Salesforce_West"}
+- {id: 345-california, name: 345 California Center, at: [37.79250, -122.40050], turn: 171, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 40, depth: 38, height: 189, crown: needle, top: 212, face: granite}, phases: [[1986, now, whole]], built: "1986",
+   text: "Two towers on one, each with a mast, joined by a bridge of glass at the top. It is drawn with one mast.", wiki: "345_California_Center"}
+- {id: marriott, name: Marriott Marquis, at: [37.78490, -122.40430], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 62, depth: 40, height: 133, form: vault}, phases: [[1989, now, whole]], built: "opened on 17 October 1989",
+   text: "People call it the Jukebox for its fans of glass. It opened on the day of the earthquake.", wiki: "San_Francisco_Marriott_Marquis"}
+- {id: sfmoma, name: San Francisco Museum of Modern Art, osm: w41692824, turn: 225, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 40, wall: brick, roof: flat}, phases: [[1995, now, whole]], built: "1995, by Mario Botta; larger since 2016",
+   text: "Steps of red brick around a round skylight cut at a slant. A new wing behind it, white and rippled, opened in 2016. The museum itself dates from 1935.", wiki: "San_Francisco_Museum_of_Modern_Art"}
+- {id: main-library, name: Main Library, osm: w24446086, turn: 351, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, roof: flat}, phases: [[1996, now, whole]], built: "1996", text: "The library that took over from the building across the street, now the Asian Art Museum.", wiki: "San_Francisco_Public_Library"}
+- {id: oracle-park, name: Oracle Park, osm: r7325085, turn: 130, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 215, width: 190, height: 36, field: [130, 110]}, phases: [[2000, now, whole]], built: "2000",
+   text: "The Giants' baseball park. A long hit to the right lands in the bay, where people wait for the ball in kayaks.", wiki: "Oracle_Park"}
+- {id: federal-building, name: San Francisco Federal Building, osm: w32863953, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: block, width: 105, depth: 20, height: 71, style: concrete}, phases: [[2007, now, whole]], built: "2007, by Thom Mayne",
+   text: "A thin slab behind a folded screen of steel. Most of its offices are cooled by the wind.", wiki: "San_Francisco_Federal_Building"}
+- {id: one-rincon-hill, name: One Rincon Hill, osm: w944990390, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 34, depth: 34, height: 195, form: bullet}, phases: [[2008, now, whole]], built: "2008",
+   text: "Flats beside the start of the Bay Bridge. A tank of water at the top steadies the tower in the wind.", wiki: "One_Rincon_Hill"}
+- {id: millennium-tower, name: Millennium Tower, osm: w72963089, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: block, width: 34, depth: 48, height: 197, style: glass}, phases: [[2009, now, whole]], built: "2009",
+   text: "Expensive flats on ground that was once the bay. The tower has sunk about 40 centimetres and leans. New piles were driven down to the rock to hold it.", wiki: "Millennium_Tower_(San_Francisco)"}
+- {id: 181-fremont, name: 181 Fremont, osm: w445566153, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 32, depth: 34, height: 244, form: spike}, phases: [[2018, now, whole]], built: "2018",
+   text: "An office tower of 57 floors in a cage of crossed steel, made to stay in use after a great earthquake.", wiki: "181_Fremont"}
+- {id: salesforce-tower, name: Salesforce Tower, osm: w431972186, turn: 135, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 49, depth: 49, height: 326, form: bullet}, phases: [[2018, now, whole]], built: "2018, by César Pelli",
+   text: "The tallest building in the city, 326 metres. It stands on the place of the old Transbay Terminal, beside the new bus station with a park on its roof.", wiki: "Salesforce_Tower"}
+- {id: transit-center, name: Salesforce Transit Center, osm: w542375290, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: glass, roof: grass}, phases: [[2018, now, whole]], built: "2018",
+   text: "A bus station 436 metres long under a park. Six weeks after it opened, cracks were found in two of its beams, and it closed until the summer of 2019.", wiki: "Salesforce_Transit_Center"}
+- {id: chase-center, name: Chase Center, osm: w579646390, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 130, height: 40, surface: concrete}, phases: [[2019, now, whole]], built: "2019",
+   text: "The hall of the Golden State Warriors, on ground that was the open water of Mission Bay.", wiki: "Chase_Center"}
+- {id: oakland-city-hall, name: Oakland City Hall, osm: w36977855, turn: 206, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 50, depth: 46, height: 98, tiers: [[56, 48, 26], [34, 24, 74], [12, 12, 88]], crown: dome, top: 98, face: granite}, phases: [[1914, now, whole]], built: "1914",
+   text: "A tower on a palace, the first city hall in the country built as a skyscraper.", wiki: "Oakland_City_Hall"}
+- {id: port-of-oakland, name: Cranes of the port of Oakland, at: [37.79980, -122.32560], turn: 200, rank: 1, evidence: standing,
+   shape: {kind: gantries, count: 8, spacing: 75, height: 78}, phases: [[1969, now, whole]], built: "from the 1960s",
+   text: "When cargo came to be packed in containers, San Francisco's small piers were of no use for it, and the ships moved to Oakland. The cranes are drawn in a row.", wiki: "Port_of_Oakland", also: ["San_Francisco"]}
+- {id: golden-gate-fields, name: Golden Gate Fields, at: [37.88500, -122.31110], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: shed, width: 200, depth: 45, height: 20, spans: 1}, phases: [[1941, 2024, whole]], built: "1941",
+   text: "A track for horse races on the shore of the bay. It closed in June 2024.", wiki: "Golden_Gate_Fields"}
