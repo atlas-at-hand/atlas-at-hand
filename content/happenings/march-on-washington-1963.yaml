@@ -1,0 +1,460 @@
+id: march-on-washington-1963
+name: The March on Washington
+kind: event
+checked: false
+city: washington
+summary: >-
+  On 28 August 1963 more than 200,000 people, most of them Black, walk from the Washington Monument to the Lincoln Memorial. They ask for
+  jobs, fair wages and a law against segregation. Bayard Rustin has organised it in eight weeks. Martin Luther King’s speech becomes famous.
+  What women and the young John Lewis were not allowed to say is less known.
+clock: true
+start: 1963-08-27T20:00
+end: 1963-08-28T21:30
+view: {center: [-77.0430, 38.8896], height: 1300, tilt: 50, heading: -90}
+sides:
+  - {id: march, name: The marchers and their leaders, ink: olive}
+  - {id: state, name: Police and government, ink: navy}
+  - {id: nazis, name: American Nazi Party, ink: red}
+
+places:
+  - {name: Lincoln Memorial, at: [-77.05018, 38.88927], text: "The temple for the president who ended slavery in the South in 1863, a hundred years before the march."}
+  - {name: Reflecting Pool, at: [-77.04466, 38.88936], text: "It lies between the memorial and the Washington Monument. The marchers stand on both its banks."}
+  - {name: Washington Monument, at: [-77.03524, 38.88948], text: "Buses bring the marchers here in the morning."}
+  - {name: Constitution Avenue, at: [-77.04430, 38.89211], text: "The northern way of the march."}
+  - {name: Independence Avenue, at: [-77.04430, 38.88700], text: "The southern way of the march."}
+  - {name: Department of Justice, at: [-77.02490, 38.89325]}
+  - {name: Union Station, at: [-77.00640, 38.89690], text: "Special trains from New York, Florida and elsewhere arrive here."}
+  - {name: Capitol, at: [-77.00900, 38.88980], text: "The seat of Congress. The law that the marchers want lies here."}
+  - {name: White House, at: [-77.03650, 38.89770], text: "President Kennedy at first asked the leaders not to march."}
+
+units:
+  - id: vigil
+    side: march
+    name: Vigil of the young people of SNCC
+    type: crowd
+    strength: 20
+    track:
+      - {t: 1963-08-27T20:00, at: [-77.02490, 38.89232], frontage_m: 24, depth_m: 4, facing: 0, note: "About twenty people of the Student Nonviolent Coordinating Committee, SNCC, picket the Department of Justice. They say that it does not protect Black people in the South."}
+      - {t: 1963-08-28T08:00, at: [-77.02490, 38.89232], frontage_m: 24, depth_m: 4, facing: 0, note: "They have stood here all night. Some of them now join the march and others do not."}
+      - {t: 1963-08-28T08:30, at: [-77.02490, 38.89232], state: gone}
+  - id: signalmen
+    side: state
+    name: Soldiers of the Signal Corps
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1963-08-27T20:00, at: [-77.04950, 38.88930], frontage_m: 16, depth_m: 8, facing: 90, note: "They rebuild the loudspeakers, which somebody has wrecked."}
+      - {t: 1963-08-28T05:30, at: [-77.04950, 38.88930], frontage_m: 16, depth_m: 8, facing: 90, note: "The loudspeakers work again."}
+      - {t: 1963-08-28T06:00, at: [-77.04950, 38.88930], state: gone}
+  - id: nazi-party
+    side: nazis
+    name: American Nazis
+    type: crowd
+    strength: 50
+    track:
+      - {t: 1963-08-28T05:30, at: [-77.03420, 38.89075], frontage_m: 16, depth_m: 8, facing: 270, note: "George Lincoln Rockwell and about 50 followers come before dawn. The police have forbidden their meeting."}
+      - {t: 1963-08-28T08:50, at: [-77.03420, 38.89075], frontage_m: 16, depth_m: 8, facing: 270, note: "Rockwell’s deputy Karl Allen begins a speech, and the police arrest him. The others are sent off."}
+      - {t: 1963-08-28T09:00, at: [-77.03420, 38.89075], state: gone}
+  - id: station
+    side: march
+    name: People from the special trains
+    type: crowd
+    track:
+      - {t: 1963-08-28T07:00, at: [-77.00700, 38.89600], frontage_m: 60, depth_m: 20, facing: 230, note: "21 special trains and all the ordinary ones are full."}
+      - {t: 1963-08-28T08:15, at: [-77.00700, 38.89600], frontage_m: 30, depth_m: 80, facing: 230, state: moving, note: "Those who walk to the Monument have three kilometres to go."}
+      - {t: 1963-08-28T08:28, at: [-77.01180, 38.89211], frontage_m: 18, depth_m: 160, state: moving}
+      - {t: 1963-08-28T09:15, at: [-77.03340, 38.89211], frontage_m: 18, depth_m: 160, state: moving}
+      - {t: 1963-08-28T09:22, at: [-77.03480, 38.89080], state: gone}
+  - id: north-first
+    side: march
+    name: First marchers on Constitution Avenue
+    type: crowd
+    track:
+      - {t: 1963-08-28T07:30, at: [-77.03600, 38.89080], frontage_m: 60, depth_m: 40, facing: 190, note: "The first buses have driven through the night. Entertainers sing for the crowd from a stage near the Monument."}
+      - {t: 1963-08-28T11:30, at: [-77.03600, 38.89080], frontage_m: 130, depth_m: 100, facing: 270, note: "Nobody gives a signal. People start to sing and to walk."}
+      - {t: 1963-08-28T11:36, at: [-77.03760, 38.89211], frontage_m: 22, depth_m: 240, facing: 270, state: moving}
+      - {t: 1963-08-28T11:55, at: [-77.04780, 38.89211], frontage_m: 22, depth_m: 240, facing: 270, state: moving}
+      - {t: 1963-08-28T12:00, at: [-77.04900, 38.89060], frontage_m: 22, depth_m: 200, facing: 215, state: moving}
+      - {t: 1963-08-28T12:06, at: [-77.04885, 38.88930], frontage_m: 130, depth_m: 80, facing: 270, state: formed, note: "They have the best places, right below the steps."}
+      - {t: 1963-08-28T16:25, at: [-77.04885, 38.88930], frontage_m: 130, depth_m: 80, facing: 270, state: moving, note: "They go back to their buses."}
+      - {t: 1963-08-28T16:55, at: [-77.04780, 38.89211], frontage_m: 60, depth_m: 120, state: moving}
+      - {t: 1963-08-28T17:40, at: [-77.03760, 38.89211], state: gone}
+  - id: north-second
+    side: march
+    name: Marchers behind the leaders
+    type: crowd
+    track:
+      - {t: 1963-08-28T09:00, at: [-77.03790, 38.89070], frontage_m: 80, depth_m: 50, facing: 90, note: "More buses arrive every minute. Volunteers hand out printed signs and food."}
+      - {t: 1963-08-28T11:40, at: [-77.03790, 38.89070], frontage_m: 130, depth_m: 100, facing: 270}
+      - {t: 1963-08-28T11:46, at: [-77.03860, 38.89211], frontage_m: 22, depth_m: 240, facing: 270, state: moving}
+      - {t: 1963-08-28T11:55, at: [-77.03860, 38.89211], frontage_m: 22, depth_m: 240, facing: 270, state: formed, note: "Marshals hold them back, so that the leaders can stand in front of them."}
+      - {t: 1963-08-28T12:12, at: [-77.03860, 38.89211], frontage_m: 22, depth_m: 240, facing: 270, state: moving}
+      - {t: 1963-08-28T12:36, at: [-77.04780, 38.89211], frontage_m: 22, depth_m: 240, facing: 270, state: moving}
+      - {t: 1963-08-28T12:42, at: [-77.04850, 38.89060], frontage_m: 22, depth_m: 200, facing: 200, state: moving}
+      - {t: 1963-08-28T12:48, at: [-77.04670, 38.89000], frontage_m: 55, depth_m: 260, facing: 270, state: formed, note: "They stand under the elms on the north bank of the pool."}
+      - {t: 1963-08-28T16:24, at: [-77.04670, 38.89000], frontage_m: 55, depth_m: 260, facing: 270, state: formed}
+      - {t: 1963-08-28T16:25, at: [-77.04670, 38.89000], frontage_m: 55, depth_m: 260, facing: 90, state: moving}
+      - {t: 1963-08-28T17:05, at: [-77.03950, 38.89100], frontage_m: 55, depth_m: 260, facing: 90, state: moving}
+      - {t: 1963-08-28T17:40, at: [-77.03650, 38.89140], state: gone}
+  - id: south-first
+    side: march
+    name: Marchers on Independence Avenue
+    type: crowd
+    track:
+      - {t: 1963-08-28T08:30, at: [-77.03650, 38.88870], frontage_m: 80, depth_m: 50, facing: 0}
+      - {t: 1963-08-28T11:35, at: [-77.03650, 38.88870], frontage_m: 130, depth_m: 80, facing: 270}
+      - {t: 1963-08-28T11:41, at: [-77.03860, 38.88800], frontage_m: 22, depth_m: 220, facing: 260, state: moving}
+      - {t: 1963-08-28T11:50, at: [-77.04310, 38.88700], frontage_m: 22, depth_m: 220, facing: 265, state: moving}
+      - {t: 1963-08-28T12:02, at: [-77.04850, 38.88718], frontage_m: 22, depth_m: 220, facing: 275, state: moving}
+      - {t: 1963-08-28T12:12, at: [-77.04670, 38.88870], frontage_m: 55, depth_m: 260, facing: 270, state: formed, note: "They fill the south bank of the pool."}
+      - {t: 1963-08-28T16:24, at: [-77.04670, 38.88870], frontage_m: 55, depth_m: 260, facing: 270, state: formed}
+      - {t: 1963-08-28T16:25, at: [-77.04670, 38.88870], frontage_m: 55, depth_m: 260, facing: 90, state: moving}
+      - {t: 1963-08-28T17:05, at: [-77.03950, 38.88800], frontage_m: 40, depth_m: 260, facing: 90, state: moving}
+      - {t: 1963-08-28T17:35, at: [-77.03500, 38.88760], state: gone}
+  - id: women-leaders
+    side: march
+    name: Women leaders
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1963-08-28T11:00, at: [-77.03800, 38.88865], frontage_m: 12, depth_m: 4, facing: 250, note: "The organisers have asked them to walk on this side. The men and the press take the other avenue."}
+      - {t: 1963-08-28T12:05, at: [-77.03800, 38.88865], frontage_m: 12, depth_m: 4, facing: 250}
+      - {t: 1963-08-28T12:07, at: [-77.03900, 38.88800], frontage_m: 16, depth_m: 3, facing: 260, state: moving}
+      - {t: 1963-08-28T12:14, at: [-77.04310, 38.88700], frontage_m: 16, depth_m: 3, facing: 265, state: moving}
+      - {t: 1963-08-28T12:22, at: [-77.04850, 38.88718], frontage_m: 16, depth_m: 3, facing: 275, state: moving}
+      - {t: 1963-08-28T12:27, at: [-77.04932, 38.88840], frontage_m: 16, depth_m: 3, facing: 0, state: moving}
+      - {t: 1963-08-28T12:30, at: [-77.04966, 38.88895], frontage_m: 14, depth_m: 3, facing: 90, state: formed, note: "They have seats on the platform. No speech by a woman is on the programme."}
+      - {t: 1963-08-28T16:25, at: [-77.04966, 38.88895], state: gone}
+  - id: south-second
+    side: march
+    name: Later marchers on the south side
+    type: crowd
+    track:
+      - {t: 1963-08-28T10:00, at: [-77.03800, 38.88950], frontage_m: 80, depth_m: 60, facing: 90}
+      - {t: 1963-08-28T12:15, at: [-77.03800, 38.88950], frontage_m: 110, depth_m: 80, facing: 270}
+      - {t: 1963-08-28T12:22, at: [-77.03920, 38.88800], frontage_m: 22, depth_m: 220, facing: 260, state: moving}
+      - {t: 1963-08-28T12:34, at: [-77.04310, 38.88740], frontage_m: 22, depth_m: 220, facing: 290, state: moving}
+      - {t: 1963-08-28T12:42, at: [-77.04330, 38.88868], frontage_m: 55, depth_m: 260, facing: 270, state: formed}
+      - {t: 1963-08-28T16:24, at: [-77.04330, 38.88868], frontage_m: 55, depth_m: 260, facing: 270, state: formed}
+      - {t: 1963-08-28T16:25, at: [-77.04330, 38.88868], frontage_m: 55, depth_m: 260, facing: 90, state: moving}
+      - {t: 1963-08-28T16:55, at: [-77.03850, 38.88830], frontage_m: 55, depth_m: 200, facing: 90, state: moving}
+      - {t: 1963-08-28T17:30, at: [-77.03500, 38.88790], state: gone}
+  - id: north-third
+    side: march
+    name: Later marchers on the north side
+    type: crowd
+    track:
+      - {t: 1963-08-28T10:30, at: [-77.03480, 38.89100], frontage_m: 80, depth_m: 60, facing: 200}
+      - {t: 1963-08-28T12:30, at: [-77.03480, 38.89100], frontage_m: 110, depth_m: 80, facing: 270}
+      - {t: 1963-08-28T12:38, at: [-77.03760, 38.89211], frontage_m: 22, depth_m: 220, facing: 270, state: moving}
+      - {t: 1963-08-28T12:45, at: [-77.03960, 38.89140], frontage_m: 30, depth_m: 200, facing: 215, state: moving}
+      - {t: 1963-08-28T12:56, at: [-77.04330, 38.89003], frontage_m: 55, depth_m: 260, facing: 270, state: formed}
+      - {t: 1963-08-28T16:24, at: [-77.04330, 38.89003], frontage_m: 55, depth_m: 260, facing: 270, state: formed}
+      - {t: 1963-08-28T16:25, at: [-77.04330, 38.89003], frontage_m: 55, depth_m: 260, facing: 90, state: moving}
+      - {t: 1963-08-28T16:55, at: [-77.03850, 38.89080], frontage_m: 55, depth_m: 200, facing: 90, state: moving}
+      - {t: 1963-08-28T17:30, at: [-77.03500, 38.89150], state: gone}
+  - id: far-end
+    side: march
+    name: People at the far end of the pool
+    type: crowd
+    track:
+      - {t: 1963-08-28T12:50, at: [-77.03740, 38.88950], frontage_m: 120, depth_m: 60, facing: 270, note: "Those who come last stand a kilometre from the steps. They hear the speeches through the loudspeakers."}
+      - {t: 1963-08-28T13:10, at: [-77.03860, 38.88950], frontage_m: 140, depth_m: 110, facing: 270, state: formed}
+      - {t: 1963-08-28T16:24, at: [-77.03860, 38.88950], frontage_m: 140, depth_m: 110, facing: 270, state: formed}
+      - {t: 1963-08-28T16:25, at: [-77.03860, 38.88950], frontage_m: 140, depth_m: 110, facing: 90, state: moving}
+      - {t: 1963-08-28T16:50, at: [-77.03600, 38.88900], state: gone}
+  - id: chairmen
+    side: march
+    name: The leaders of the march
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1963-08-28T10:00, at: [-77.00920, 38.88980], frontage_m: 12, depth_m: 6, indoors: true, note: "They call on the leaders of both parties in Congress and hear kind words, but no promise."}
+      - {t: 1963-08-28T11:33, at: [-77.01100, 38.88985], frontage_m: 12, depth_m: 4, facing: 270, state: formed, note: "From the steps of the Capitol they see that the march has begun without them."}
+      - {t: 1963-08-28T11:36, at: [-77.01100, 38.88985], frontage_m: 12, depth_m: 4, state: moving}
+      - {t: 1963-08-28T11:41, at: [-77.01200, 38.89211], frontage_m: 6, depth_m: 20, state: moving}
+      - {t: 1963-08-28T12:03, at: [-77.04040, 38.89211], frontage_m: 18, depth_m: 3, facing: 270, state: formed, note: "The leaders link arms. Photographers walk backwards in front of them."}
+      - {t: 1963-08-28T12:12, at: [-77.04040, 38.89211], frontage_m: 18, depth_m: 3, facing: 270, state: moving}
+      - {t: 1963-08-28T12:32, at: [-77.04800, 38.89211], frontage_m: 18, depth_m: 3, facing: 270, state: moving}
+      - {t: 1963-08-28T12:40, at: [-77.04935, 38.89031], frontage_m: 18, depth_m: 3, facing: 210, state: moving}
+      - {t: 1963-08-28T12:45, at: [-77.04966, 38.88950], frontage_m: 18, depth_m: 4, facing: 90, state: formed, note: "Ten organisations lead the march, and each has a speaker. James Farmer of the Congress of Racial Equality is missing. He sits in jail in Louisiana after a protest."}
+      - {t: 1963-08-28T16:25, at: [-77.04966, 38.88950], frontage_m: 18, depth_m: 4, state: moving}
+      - {t: 1963-08-28T16:32, at: [-77.04800, 38.89211], frontage_m: 6, depth_m: 20, state: moving}
+      - {t: 1963-08-28T16:52, at: [-77.03948, 38.89600], frontage_m: 6, depth_m: 20, state: moving}
+      - {t: 1963-08-28T17:00, at: [-77.03650, 38.89765], frontage_m: 10, depth_m: 6, indoors: true, state: formed, note: "President Kennedy receives ten men. No woman is among them."}
+      - {t: 1963-08-28T18:15, at: [-77.03650, 38.89765], state: gone}
+  - id: police-north
+    side: state
+    name: Police and National Guard
+    type: crowd
+    track:
+      - {t: 1963-08-28T06:00, at: [-77.03948, 38.89160], frontage_m: 6, depth_m: 70, facing: 90, note: "About 6,000 policemen, reservists and soldiers of the National Guard are on duty. Thousands of soldiers wait in barracks outside the city."}
+      - {t: 1963-08-28T21:00, at: [-77.03948, 38.89160], frontage_m: 6, depth_m: 70, facing: 90, note: "The police call the city “normal” again."}
+      - {t: 1963-08-28T21:20, at: [-77.03948, 38.89160], state: gone}
+
+people:
+  - id: rustin
+    name: Bayard Rustin
+    role: "Deputy director of the march, 51"
+    side: march
+    track:
+      - {t: 1963-08-27T20:00, at: [-77.04958, 38.88940]}
+      - {t: 1963-08-27T23:00, at: [-77.04958, 38.88940]}
+      - {t: 1963-08-28T07:00, at: [-77.03560, 38.89040]}
+      - {t: 1963-08-28T09:20, at: [-77.03560, 38.89040]}
+      - {t: 1963-08-28T10:00, with: chairmen}
+      - {t: 1963-08-28T13:20, at: [-77.04999, 38.88935], indoors: true}
+      - {t: 1963-08-28T14:25, at: [-77.04973, 38.88922]}
+      - {t: 1963-08-28T16:25, at: [-77.04973, 38.88922]}
+    events:
+      - {t: 1963-08-27T20:00, kind: action, text: "He checks the loudspeakers. “We cannot maintain order where people cannot hear,” he has said."}
+      - {t: 1963-08-27T23:00, kind: leaves, text: "He goes on telephoning into the night."}
+      - {t: 1963-08-28T11:33, kind: action, text: "“My God, they’re going!” he shouts. “We’re supposed to be leading them!”"}
+      - {t: 1963-08-28T16:10, kind: action, text: "He reads out the ten demands, one by one, and the crowd answers each with a shout."}
+      - {t: 1963-08-28T16:40, kind: leaves}
+    later: "Life magazine put Rustin and Randolph on its cover on 6 September 1963 as the leaders of the march. Rustin died in 1987. In 2013 he was given the Presidential Medal of Freedom."
+  - id: randolph
+    name: A. Philip Randolph
+    role: "Director of the march, 74, head of the union of the sleeping car porters"
+    side: march
+    track:
+      - {t: 1963-08-28T10:00, with: chairmen}
+      - {t: 1963-08-28T13:20, at: [-77.05002, 38.88924], indoors: true}
+      - {t: 1963-08-28T14:02, at: [-77.04970, 38.88928]}
+      - {t: 1963-08-28T14:10, with: chairmen}
+      - {t: 1963-08-28T18:15, with: chairmen}
+    events:
+      - {t: 1963-08-28T13:30, kind: action, text: "“I have waited twenty-two years for this,” he says to John Lewis. “Please don’t ruin it.”"}
+      - {t: 1963-08-28T14:02, kind: action, text: "He opens the programme."}
+      - {t: 1963-08-28T18:15, kind: leaves}
+  - id: hedgeman
+    name: Anna Arnold Hedgeman
+    role: "Organiser, 64, of the National Council of Churches"
+    side: march
+    track:
+      - {t: 1963-08-28T08:30, at: [-77.03640, 38.88915]}
+      - {t: 1963-08-28T11:00, with: women-leaders}
+      - {t: 1963-08-28T16:25, with: women-leaders}
+    events:
+      - {t: 1963-08-28T08:30, kind: action, text: "She has worked on the march’s staff and brought in tens of thousands of white Protestants."}
+      - {t: 1963-08-28T16:25, kind: leaves}
+  - id: lewis
+    name: John Lewis
+    role: "Chairman of SNCC, 23, son of farmers in Alabama"
+    side: march
+    track:
+      - {t: 1963-08-28T10:00, with: chairmen}
+      - {t: 1963-08-28T13:20, at: [-77.05000, 38.88929], indoors: true}
+      - {t: 1963-08-28T14:35, at: [-77.04972, 38.88930]}
+      - {t: 1963-08-28T14:48, at: [-77.04972, 38.88930]}
+      - {t: 1963-08-28T14:50, with: chairmen}
+      - {t: 1963-08-28T18:15, with: chairmen}
+    events:
+      - {t: 1963-08-28T13:20, kind: action, text: "He and Roy Wilkins argue with raised voices about his speech."}
+      - {t: 1963-08-28T14:38, kind: action, text: "He is the youngest speaker of the day."}
+      - {t: 1963-08-28T18:15, kind: leaves}
+    later: "State troopers broke his skull in Selma, Alabama, in March 1965. He sat in Congress for Georgia from 1987 until he died in 2020."
+  - id: king
+    name: Martin Luther King
+    role: "Preacher, 34, head of the Southern Christian Leadership Conference"
+    side: march
+    track:
+      - {t: 1963-08-28T10:00, with: chairmen}
+      - {t: 1963-08-28T15:38, at: [-77.04970, 38.88928]}
+      - {t: 1963-08-28T16:00, at: [-77.04970, 38.88928]}
+      - {t: 1963-08-28T16:02, with: chairmen}
+      - {t: 1963-08-28T18:15, with: chairmen}
+    events:
+      - {t: 1963-08-28T15:40, kind: action, text: "He speaks last of the ten, for 19 minutes."}
+      - {t: 1963-08-28T18:15, kind: leaves}
+    later: "He received the Nobel Peace Prize in 1964 and was murdered in Memphis on 4 April 1968."
+  - id: bates
+    name: Daisy Bates
+    role: "She stood by the nine Black pupils of Little Rock, Arkansas, in 1957"
+    side: march
+    track:
+      - {t: 1963-08-28T11:00, with: women-leaders}
+      - {t: 1963-08-28T14:12, at: [-77.04970, 38.88926]}
+      - {t: 1963-08-28T14:16, at: [-77.04970, 38.88926]}
+      - {t: 1963-08-28T14:18, with: women-leaders}
+      - {t: 1963-08-28T16:25, with: women-leaders}
+    events:
+      - {t: 1963-08-28T14:12, kind: action, text: "She speaks fewer than 200 words, in place of Myrlie Evers, who could not come."}
+      - {t: 1963-08-28T16:25, kind: leaves}
+  - id: richardson
+    name: Gloria Richardson
+    role: "Leader of the movement in Cambridge, Maryland, 41"
+    side: march
+    track:
+      - {t: 1963-08-28T14:05, at: [-77.04967, 38.88910]}
+      - {t: 1963-08-28T15:30, at: [-77.04967, 38.88910]}
+    events:
+      - {t: 1963-08-28T14:05, kind: action, text: "Her chair on the platform is gone. She finds another place."}
+      - {t: 1963-08-28T14:16, kind: action, text: "She says “Hello” to the crowd, and the microphone is taken from her."}
+      - {t: 1963-08-28T15:30, kind: leaves, text: "She, Rosa Parks and the singer Lena Horne are led away from the platform before King speaks."}
+  - id: height
+    name: Dorothy Height
+    role: "President of the National Council of Negro Women, 51"
+    side: march
+    track:
+      - {t: 1963-08-28T11:00, with: women-leaders}
+      - {t: 1963-08-28T16:25, with: women-leaders}
+    events:
+      - {t: 1963-08-28T12:30, kind: action, text: "She helped to organise the march. She sits on the platform and is not asked to speak."}
+      - {t: 1963-08-28T16:25, kind: leaves}
+  - id: baker
+    name: Josephine Baker
+    role: "Singer and dancer, 57, who left America’s segregation for Paris"
+    side: march
+    track:
+      - {t: 1963-08-28T13:05, at: [-77.04970, 38.88928]}
+      - {t: 1963-08-28T13:20, at: [-77.04970, 38.88928]}
+    events:
+      - {t: 1963-08-28T13:05, kind: action, text: "She speaks before the official programme. She wears the medals that France gave her for her work in the Resistance."}
+      - {t: 1963-08-28T13:20, kind: leaves}
+  - id: jackson
+    name: Mahalia Jackson
+    role: "Gospel singer, 51"
+    side: march
+    track:
+      - {t: 1963-08-28T15:20, at: [-77.04971, 38.88932]}
+      - {t: 1963-08-28T16:25, at: [-77.04971, 38.88932]}
+    events:
+      - {t: 1963-08-28T15:20, kind: action, text: "She sings “I’ve Been ’Buked, and I’ve Been Scorned”."}
+      - {t: 1963-08-28T16:25, kind: leaves}
+  - id: oboyle
+    name: Patrick O’Boyle
+    role: "Catholic archbishop of Washington"
+    side: march
+    track:
+      - {t: 1963-08-28T13:20, at: [-77.04966, 38.88938]}
+      - {t: 1963-08-28T16:25, at: [-77.04966, 38.88938]}
+    events:
+      - {t: 1963-08-28T13:20, kind: action, text: "He is to say the opening prayer. He will leave if Lewis gives the speech that he has read."}
+      - {t: 1963-08-28T16:25, kind: leaves}
+  - id: moses
+    name: Bob Moses
+    role: "Organiser of SNCC in Mississippi, 28"
+    side: march
+    track:
+      - {t: 1963-08-27T20:00, with: vigil}
+      - {t: 1963-08-28T08:00, with: vigil}
+    events:
+      - {t: 1963-08-27T20:00, kind: action, text: "His sign asks: “When there is no justice what is the state but a robber band enlarged?”"}
+      - {t: 1963-08-28T08:00, kind: leaves}
+  - id: allen
+    name: Karl Allen
+    role: "Deputy leader of the American Nazi Party"
+    side: nazis
+    track:
+      - {t: 1963-08-28T05:30, with: nazi-party}
+      - {t: 1963-08-28T08:50, with: nazi-party}
+    events:
+      - {t: 1963-08-28T08:50, kind: captured, text: "Arrested when he tries to make a speech."}
+      - {t: 1963-08-28T09:00, kind: leaves}
+
+moments:
+  - t: 1963-08-27T20:00
+    title: Loudspeakers for a crowd
+    view: {center: [-77.0489, 38.8893], height: 420, tilt: 55, heading: -90}
+    body:
+      - "Tomorrow buses and trains will bring more than 100,000 people here. Bayard Rustin wants each of them to hear every word. A trade union has paid 19,000 dollars for the loudspeakers. Somebody has wrecked them today, and the army’s Signal Corps now rebuilds them."
+      - "The idea is old. In 1941 A. Philip Randolph, head of the union of the Black sleeping car porters, threatened to march on Washington. President Roosevelt then forbade the arms factories to turn Black workers away, and Randolph called the march off."
+      - "Rustin has had eight weeks and a rented house in Harlem. Two of the leaders did not want him named as organiser, because he is gay, was once a communist and went to prison instead of to war. So Randolph is the director, and Rustin his deputy who does the work."
+    facts: [["Decided", "2 July 1963, in New York"], ["Paid for the loudspeakers", "the car workers’ union, UAW"], ["Who wrecked them", "not known"]]
+  - t: 1963-08-27T21:30
+    title: Those who do not trust the government
+    view: {center: [-77.0249, 38.8928], height: 300, tilt: 55, heading: 0}
+    body:
+      - "About twenty young people picket the Department of Justice through the night. They work for SNCC, the students’ committee that helps Black people in the South to register as voters. Sheriffs beat and jail them for it."
+      - "Kennedy’s government has a civil rights bill before Congress. SNCC finds it too weak. The march is also tamer than some had hoped: there will be no sit-ins, the signs are printed and approved, and everybody must be gone by night. Malcolm X, of the Nation of Islam, calls it “the Farce on Washington”."
+  - t: 1963-08-28T07:30
+    title: Two thousand buses
+    view: {center: [-77.0360, 38.8900], height: 650, tilt: 50, heading: 0}
+    body:
+      - "Buses have driven all night, and the marchers from the west coast have been on the road since Saturday. At eight o’clock a hundred buses an hour come through the tunnel at Baltimore. Rachelle Horowitz has worked out their timetable."
+      - "The city expects a riot. Bars and liquor shops are shut, two baseball games are cancelled, and hospitals have put off operations. What comes is families with picnic baskets."
+    facts: [["Chartered", "more than 2,000 buses, 21 trains, 10 aircraft"], ["Police and National Guard", "about 6,000 (Associated Press)"], ["Arrests that day", "3, none of them marchers"]]
+  - t: 1963-08-28T09:30
+    title: The women have complained
+    view: {center: [-77.0365, 38.8893], height: 380, tilt: 55, heading: 20}
+    body:
+      - "Anna Arnold Hedgeman is on the staff of the march. She has worked for equal rights at work since the 1940s, and Wikipedia credits her with bringing in 40,000 Protestants."
+      - "Every main speaker is a man. At a meeting on 16 August she read out a protest: it was “incredible that no woman should appear as a speaker”. The men answered that they could not choose one woman without offending the others. They allowed a short tribute to “Negro Women Fighters for Freedom”. Women will also walk on another avenue than the men and the press."
+    doubt: "That the women leaders walked on Independence Avenue is from Wikipedia. The Associated Press did not report it."
+  - t: 1963-08-28T11:30
+    title: They leave without their leaders
+    view: {center: [-77.0400, 38.8901], height: 900, tilt: 50, heading: -80}
+    body:
+      - "The leaders are still at the Capitol, talking with Congress. The crowd at the Monument can see the Lincoln Memorial, and it does not wait. People sing and begin to walk, down Constitution Avenue and Independence Avenue."
+      - "At the Capitol Rustin sees it and shouts. John Lewis later remembers thinking: “There goes America.”"
+    doubt: "The plan said noon. The Civil Rights Movement Archive says 11:30, and no source read gives the minute."
+  - t: 1963-08-28T12:03
+    title: A picture of leaders
+    view: {center: [-77.0406, 38.8921], height: 330, tilt: 58, heading: 60}
+    body:
+      - "The leaders catch up in the middle of the march. Marshals hold back the people behind them and clear a space in front. The leaders link arms for the photographers. In the pictures they lead the march. In truth thousands walk ahead of them."
+      - "Their ten demands go farther than an end to segregation. They want schools without segregation this year, training and work for all unemployed people, and a minimum wage of two dollars. It is now 1.15 dollars."
+  - t: 1963-08-28T13:20
+    title: The line that was cut
+    view: {center: [-77.0494, 38.8893], height: 260, tilt: 55, heading: -90}
+    body:
+      - "Behind the platform John Lewis, 23, is told to change his speech. Archbishop O’Boyle has read it and threatens to leave. Walter Reuther of the car workers and a man from the Department of Justice object too. Lewis was to say that the government’s bill was “too little and too late”, to ask “which side is the federal government on?”, and to announce a march through the South “the way Sherman did”, the general who burned his way through Georgia in 1864."
+      - "At last Randolph asks him. Lewis cannot refuse the old man. He and his friends from SNCC take those lines out."
+    doubt: "Accounts differ on who objected to what. They place the quarrel behind the platform. The spot shown is estimated."
+  - t: 1963-08-28T14:12
+    title: Fewer than 200 words
+    body:
+      - "The hour of the women. Daisy Bates speaks for them, because Myrlie Evers has not arrived. Her husband Medgar was murdered in Mississippi eleven weeks ago. Bates led the protest for equal schools in Little Rock, Arkansas, in 1957. Now she has about a minute."
+      - "The tribute names Bates, Diane Nash, Rosa Parks, Gloria Richardson and the widow of Herbert Lee, who was murdered in Mississippi in 1961. Richardson was told that she would have two minutes. She gets one word."
+  - t: 1963-08-28T14:38
+    title: John Lewis speaks
+    body:
+      - "Lewis says that he supports the bill, but “with great reservation”. It does not protect children and old women from police dogs. He speaks of farm workers in Mississippi who earn less than three dollars a day, and of friends in jail. He is the only one of the day, he writes later, who says “Black” and not “Negro”."
+      - "The other speakers follow. Floyd McKissick reads the words of James Farmer, who is in jail. Roy Wilkins tells the crowd that W. E. B. Du Bois, one of the founders of his organisation, died in Ghana last night."
+  - t: 1963-08-28T15:40
+    title: King leaves his script
+    view: {center: [-77.0473, 38.8893], height: 420, tilt: 60, heading: 90}
+    body:
+      - "It is hot, and hundreds have fainted. Martin Luther King is the last of the ten. He speaks of a promise that America has not kept to its Black citizens. Then he puts his text aside and says that he has a dream. Mahalia Jackson, who sits near him, is said to have called to him to tell them about it."
+      - "All three television networks show the march that evening, and CBS has sent the whole programme live. King’s heirs hold the rights to the speech, so it is not printed here."
+    facts: [["Length", "19 minutes"], ["Temperature", "84 °F, 29 °C"]]
+    doubt: "Whether Mahalia Jackson called out is told in several ways. The Civil Rights Movement Archive calls it a legend."
+  - t: 1963-08-28T16:10
+    title: The demands
+    view: {center: [-77.0475, 38.8893], height: 750, tilt: 52, heading: -90}
+    body:
+      - "Rustin reads the ten demands, and the crowd shouts its yes to each. Randolph has everybody promise to go on with the struggle at home. The march ends at 16:24."
+      - "How many came? The chief of police, Robert Murray, said more than 200,000 in the middle of the afternoon. The National Park Service writes 250,000 today. The Civil Rights Movement Archive says 300,000, and that the police gave their number too early. No source read says how the police counted."
+    facts: [["Police chief, on the day", "more than 200,000"], ["National Park Service", "250,000"], ["Movement Archive", "300,000 or more"], ["White marchers", "10 to 25 in a hundred, by who guessed"]]
+  - t: 1963-08-28T17:00
+    title: With the president
+    view: {center: [-77.0367, 38.8973], height: 500, tilt: 50, heading: 20}
+    body:
+      - "The leaders sit with President Kennedy for 75 minutes. He praises the order of the day. They want a stronger bill. Walter Reuther tells him what he says to the factory owners of Detroit: the question will be settled “either by reason or riots”."
+      - "No woman is with them, and Rustin is not on Wikipedia’s list of those who came."
+    doubt: "The words are from Wikipedia. The recording of the meeting was not heard."
+  - t: 1963-08-28T21:00
+    title: An empty city
+    view: {center: [-77.0430, 38.8896], height: 1300, tilt: 50, heading: -90}
+    body:
+      - "The buses are gone, and the police call the city normal. Eighteen days later Klansmen blow up a church in Birmingham, Alabama, and kill four girls."
+      - "The Civil Rights Act was passed in July 1964, after Kennedy’s murder. It ended segregation in restaurants, hotels and other public places and forbade employers to discriminate. The national works programme and the two-dollar wage were not in it. It also did little for the right to vote. The struggle for that went on in Selma, Alabama."
+notes:
+  - "The course of the day follows the Civil Rights Movement Archive, a report of the Associated Press printed on 29 August 1963, the march’s own Organizing Manual, the King Institute at Stanford and Wikipedia."
+  - "Three times are known well: the plan for noon, the end at 16:24 and the meeting with Kennedy at 17:00. The order of the speeches is known, and their hours here are estimated from it."
+  - "The columns and crowds are drawn with a few dozen figures each, where there were tens of thousands of people. Where each group stood is estimated, except that the crowd filled the ground from the steps to the far end of the pool. So are the places of single people on the platform."
+  - "The city shown is that of 1963 as far as the atlas knows it. The memorials to the wars in Vietnam and Korea, and the large one to the Second World War, were built later."
+sources:
+  - {title: "Civil Rights Movement Archive, history of the movement: 1963, July to December", url: "https://www.crmvet.org/tim/tim63b.htm"}
+  - {title: "Civil Rights Movement Archive, John Lewis’s speech as given", url: "https://www.crmvet.org/info/mowjl2.htm"}
+  - {title: "Organizing Manual No. 2 of the March on Washington (1963)", url: "https://www.crmvet.org/docs/moworg2.pdf"}
+  - {title: "Lincoln Memorial Program, the printed programme (1963)", url: "https://www.crmvet.org/docs/mowprog.pdf"}
+  - {title: "Associated Press, 200,000 Negroes, whites march at Capital (29 August 1963), in the Lewiston Tribune", url: "https://www.lmtribune.com/local-news/200000-negroes-whites-march-at-capital-a4cadd1e"}
+  - {title: "Martin Luther King, Jr. Research and Education Institute, Stanford: March on Washington for Jobs and Freedom", url: "https://kinginstitute.stanford.edu/march-washington-jobs-and-freedom"}
+  - {title: "National Park Service, March history", url: "https://www.nps.gov/nama/mow-history.htm"}
+  - {title: "Wikipedia, March on Washington", url: "https://en.wikipedia.org/wiki/March_on_Washington"}
+  - {title: "Wikipedia, Bayard Rustin", url: "https://en.wikipedia.org/wiki/Bayard_Rustin"}
+  - {title: "Wikipedia, Anna Arnold Hedgeman", url: "https://en.wikipedia.org/wiki/Anna_Arnold_Hedgeman"}
+  - {title: "Wikipedia, Gloria Richardson", url: "https://en.wikipedia.org/wiki/Gloria_Richardson"}
+  - {title: "Wikipedia, Dorothy Height", url: "https://en.wikipedia.org/wiki/Dorothy_Height"}
