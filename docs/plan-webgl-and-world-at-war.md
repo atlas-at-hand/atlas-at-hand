@@ -1683,7 +1683,7 @@ From villages, salt pans and pearl boats in 700 to today in 31 stages: the state
 - **What is estimated:** about 60,000 houses laid out by rule: tong lau, huts, villas, works, resettlement blocks and villages. How full a quarter was in a year is a guess, and so are the first years of most villages, the hamlets of the Tang, the salt pans, the boats, the height of the Sacred Hill and the years of most of today's buildings. Some 50 pieces of filled sea have a year from the history of their place. The reservoirs come from their articles.
 - **Known flaws:** the shore before 1841 is that of 1841, though the bays silted up. Morrison Hill is drawn 52 metres high instead of 61. The ground between towers on steep slopes can be wrong by ten metres. The fences, flyovers and ladder streets are missing, and the Coliseum is a box.
 - **Left out:** the government's own data of building outlines, heights and ages. Its terms do not say that it may be changed or that works made from it may be published. Tuen Mun and the airport of 1998 lie outside the square.
-- **Shared code:** six new landmark shapes at the end of their list (`web/src/city/hongkong.ts`), and no new house style. `along` in `lisbon/quays.py` is split off for the sea walls, and `_village` in `beijing/fabric.py` no longer stops at a short stream. No other city's files change.
+- **Shared code:** six new landmark shapes at the end of their list (`web/src/city/hongkong.ts`), and no new house style. `along` in `lisbon/quays.py` is split off for the sea walls, and `_village` in `beijing/fabric.py` no longer stops at a short stream, and `laid_out` in `city/quarters.py` can be told how few years a house may stand. No other city's files change.
 - **Speed** SPEED
 - **Size:** SIZE
 
