@@ -2,7 +2,7 @@ id: haitian-civil-war
 name: Haitian civil war (1807–1820)
 start: "1807-01-01"
 end: "1820-10"
-tier: C
+tier: B
 summary: "The war between the north and the south of Haiti after the assassination of Emperor Jean-Jacques Dessalines on 17 October 1806. The constitution drawn up in Port-au-Prince in December 1806 left the elected president, Henri Christophe, with little power and the Senate, led by Alexandre Pétion and the officers of colour of the West and South, with most of it. Christophe marched on Port-au-Prince and beat Pétion at Sibert on 1 January 1807 but could not take the city; he then made the north and the Artibonite a separate State of Haiti, which he proclaimed a kingdom with himself as King Henri I in March 1811, while the Senate made Pétion president of the Republic of Haiti in the West and South. Christophe besieged Port-au-Prince again in 1812 without success, André Rigaud set up a breakaway state in the South in 1810–1812, and in the mountains of the Grand’Anse an insurgent leader called Goman held out against the republic from 1807 to 1820. After 1812 the war settled into a standoff along a front near Saint-Marc. Christophe ruled by forced plantation labour and built the Citadelle Laferrière and the palace of Sans-Souci; Pétion divided state land among soldiers and peasants and gave help to Simón Bolívar in 1815–1816. Pétion died in 1818 and was succeeded by Jean-Pierre Boyer, who crushed Goman in 1820. When Christophe, partly paralysed by a stroke, faced mutinies in his army, he shot himself on 8 October 1820, and in October Boyer reunited Haiti."
 countries: [ht]
 sides:
@@ -10,12 +10,17 @@ sides:
     name: State of Haiti, from 1811 the Kingdom of Haiti (Henri Christophe)
     polities: [kingdom-of-haiti]
     ink: purple
+    moves: Northern moves
+    success: Northern success
   - id: south
     name: Republic of Haiti (Alexandre Pétion, Jean-Pierre Boyer)
     polities: [haiti]
     ink: blue
+    moves: Republican moves
+    success: Republican success
 notes:
   - "Haitian historians of the 19th century, most of them from the south, long described Christophe as a tyrant and Pétion as a liberal; later historians also stress the colour divide between the mostly Black leaders of the north and the officers of colour who dominated the south, and Christophe’s attempt to rebuild the export economy."
+  - "The steps rest largely on Haitian historians of the republican south, Beaubrun Ardouin (1856) and Jacques Nicolas Léger (1907), who had little good to say of Christophe. They also differ on dates. Léger puts Sibert on 15 January 1807, other accounts on 1 January. The summary has Goman crushed in 1820, while Léger has him killed in 1819."
 sources:
   - title: Kingdom of Haiti (Wikipedia)
     url: https://en.wikipedia.org/wiki/Kingdom_of_Haiti
@@ -29,3 +34,154 @@ sources:
     url: https://www.britannica.com/biography/Alexandre-Sabes-Petion
   - title: Jean-Pierre Boyer (Wikipedia)
     url: https://en.wikipedia.org/wiki/Jean-Pierre_Boyer
+  - title: "Haiti: Her History and Her Detractors, part I, chapter XI (J. N. Léger, 1907, Wikisource)"
+    url: https://en.wikisource.org/wiki/Haiti:_Her_History_and_Her_Detractors/Part_I:_Chapter_XI
+  - title: "Haiti: Her History and Her Detractors, part I, chapter XII (J. N. Léger, 1907, Wikisource)"
+    url: https://en.wikisource.org/wiki/Haiti:_Her_History_and_Her_Detractors/Part_I:_Chapter_XII
+  - title: "Études sur l’histoire d’Haïti, volume 7, chapter 13 (B. Ardouin, 1856, French Wikisource)"
+    url: https://fr.wikisource.org/wiki/%C3%89tudes_sur_l%E2%80%99histoire_d%E2%80%99Ha%C3%AFti/Tome_7/2.13
+  - title: "Études sur l’histoire d’Haïti, volume 7, chapter 18 (B. Ardouin, 1856, French Wikisource)"
+    url: https://fr.wikisource.org/wiki/%C3%89tudes_sur_l%E2%80%99histoire_d%E2%80%99Ha%C3%AFti/Tome_7/2.18
+steps:
+  - title: "Sibert, and two Haitis"
+    date: "January – March 1807"
+    when: "1807-01-01"
+    borders: "1807-03-09"
+    countries: [ht]
+    body:
+      - "The assembly at Port-au-Prince voted a constitution on 27 December 1806 that gave the Senate most of the power, and the next day it elected Christophe president. He was already marching on the city. At Sibert, just north of it, he beat Pétion’s army. Pétion got away because his aide Coutilien Coustard put on the general’s hat and was killed in his place."
+      - "The city’s forts held, and Christophe turned back after a week. In February he had his own constitution made for a State of Haiti in the north and the Artibonite. On 9 March the Senate elected Pétion president of the republic. From then on there were two Haitian states, and in the hills near Jérémie, Goman began a guerrilla war against the republic."
+    facts:
+      - [Battle of Sibert, "1 January 1807 (15 January in Léger)"]
+      - [State of Haiti, "Constitution of 17 February 1807"]
+    markers:
+      - kind: battle
+        side: north
+        name: Sibert
+        date: "January 1807"
+        text: Christophe routed Pétion’s army on the road to the capital.
+        lonlat: [-72.32, 18.65]
+        lp: t
+      - kind: held
+        side: south
+        name: Port-au-Prince
+        date: "January 1807"
+        text: The republic’s capital. Christophe’s attacks on its forts failed.
+        lonlat: [-72.339, 18.543]
+        lp: b
+      - kind: capital
+        side: north
+        name: Cap-Haïtien
+        date: "1807"
+        text: Christophe governed the north from here.
+        lonlat: [-72.2, 19.76]
+        lp: t
+      - kind: event
+        name: Jérémie
+        date: "1807 – 1820"
+        text: Goman and his followers held out in the mountains south of the town.
+        lonlat: [-74.117, 18.65]
+        lp: t
+    arrows:
+      - side: north
+        label: Christophe
+        via: [[-72.22, 19.7], [-72.45, 19.5], [-72.67, 19.4], [-72.65, 19.1], [-72.5, 18.8], [-72.34, 18.68]]
+  - title: "The Môle, the South and the siege of the capital"
+    date: "1810 – 1812"
+    when: "1812-06-14"
+    borders: "1812-06-01"
+    countries: [ht]
+    body:
+      - "Republican troops under General Lamarre had landed in the north-west and held Môle Saint-Nicolas. Christophe besieged them with seventeen batteries. A cannonball killed Lamarre on 16 July 1810, and the town fell on 28 September. The republic was split as well. André Rigaud had come back from France and in November made the South a state of its own. He died in 1811, and in March 1812 the South rejoined Pétion."
+      - "Christophe, king since 1811, marched south that same month. His army took Fort Sibert after four days and shelled Port-au-Prince from April. An assault on 31 May failed. On 12 and 13 June three of his regiments and General Magny went over to the republic, and he lifted the siege. Ardouin writes that he had wounded prisoners from Sibert burned."
+    facts:
+      - [Fall of the Môle, "28 September 1810"]
+      - [Siege of Port-au-Prince, "April to mid-June 1812"]
+      - [Republican losses on 31 May 1812, "Nearly 200 killed and wounded (Ardouin)"]
+    markers:
+      - kind: siege
+        side: north
+        name: Môle Saint-Nicolas
+        date: "28 September 1810"
+        text: The republic’s last post in the north-west fell after a long siege.
+        lonlat: [-73.377, 19.803]
+        lp: t
+      - kind: siege
+        side: south
+        name: Port-au-Prince
+        date: "April – June 1812"
+        text: The city held out until Christophe’s own regiments began to change sides.
+        lonlat: [-72.339, 18.543]
+        lp: b
+      - kind: event
+        side: south
+        name: Les Cayes
+        date: "1810 – 1812"
+        text: Seat of the southern state that Rigaud set up.
+        lonlat: [-73.75, 18.194]
+        lp: b
+      - kind: event
+        side: north
+        name: Citadelle and Sans-Souci
+        date: "After 1811"
+        text: "Christophe’s mountain fortress and palace, built with forced labour."
+        lonlat: [-72.23, 19.59]
+        lp: r
+    arrows:
+      - side: north
+        label: "Christophe, 1812"
+        via: [[-72.69, 19.1], [-72.56, 18.85], [-72.4, 18.7], [-72.34, 18.61]]
+    areas:
+      - style: outline
+        side: south
+        label: "Rigaud’s southern state, 1810–1812"
+        atoms: [HT-SD, HT-GA, HT-NI]
+  - title: The king’s fall
+    date: "1819 – October 1820"
+    when: "1820-10"
+    borders: "1820-10-07"
+    countries: [ht]
+    body:
+      - "Pétion died in March 1818, and Boyer followed him as president. In 1819 Boyer sent a strong force into the Grand’Anse and broke Goman’s movement. In April 1820 Christophe had a stroke during mass at Limonade and could no longer ride at the head of his troops."
+      - "The garrison of Saint-Marc rose on 2 October 1820 and asked Boyer for help. Cap followed on 6 October. On 8 October the king sent his guard against the town, and it joined the rebels. That night he shot himself at Sans-Souci. Boyer marched north through Saint-Marc and Gonaïves and entered Cap on 26 October without a battle."
+    facts:
+      - [Death of Christophe, "8 October 1820"]
+      - [Boyer enters Cap, "26 October 1820"]
+    markers:
+      - kind: event
+        side: south
+        name: Saint-Marc
+        date: "2 October 1820"
+        text: "The garrison went over to the republic, and the revolt spread from here."
+        lonlat: [-72.694, 19.108]
+        lp: l
+      - kind: event
+        side: north
+        name: Sans-Souci
+        date: "8 October 1820"
+        text: King Henri I shot himself in his palace.
+        lonlat: [-72.219, 19.605]
+        lp: r
+      - kind: taken
+        side: south
+        name: Cap-Haïtien
+        date: "26 October 1820"
+        text: "Boyer entered the northern capital, and the two states became one."
+        lonlat: [-72.2, 19.76]
+        lp: t
+    arrows:
+      - side: south
+        label: Boyer
+        via: [[-72.35, 18.6], [-72.52, 18.85], [-72.66, 19.05], [-72.66, 19.38], [-72.45, 19.55], [-72.25, 19.7]]
+outcome:
+  title: One republic
+  borders: "1820-10-26"
+  countries: [ht]
+  body:
+    - "The republic won, though Christophe’s army had twice stood before its capital. What decided it was that his soldiers and officers left him, in 1812 and again in 1820. No treaty was signed. The towns of the north declared for the republic, and Boyer governed all of Haiti."
+    - "For ordinary people the two states had differed. In the north, farm workers were kept on the plantations under military supervision, and the crown earned much from their sugar and coffee. In the south Pétion had given out small plots, and exports fell. In 1822 Boyer led the army into the Spanish side of the island as well."
+  facts:
+    - [Result, "Victory of the republic; Haiti reunited"]
+    - [Kingdom of Haiti lost, "The North and the Artibonite, October 1820"]
+    - [Killed, "No total in the sources read"]
+    - [Treaties, "None"]

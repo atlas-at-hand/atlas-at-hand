@@ -2,7 +2,7 @@ id: spanish-conquest-of-the-tarascan-state
 name: Spanish conquest of the Tarascan state
 start: "1522"
 end: "1530-02-14"
-tier: C
+tier: B
 summary: "The submission of the Purépecha (Tarascan) kingdom of Michoacán to the Spaniards and its end with the execution of its last king. The Purépecha state, ruled from Tzintzuntzan on Lake Pátzcuaro by a king the Spaniards called the cazonci, had by one estimate about a million people (others say up to 1.5 million) and had held off the Aztec Empire for half a century. In 1520 the cazonci Zuangua refused a Mexica request for an alliance against the Spaniards, and he died in the smallpox epidemic that followed. After the fall of Tenochtitlan his son Tangáxuan II (Tzintzicha) sent envoys to Cortés, and in 1522 Cristóbal de Olid marched into Michoacán with Spanish soldiers and many Mexica warriors. Tangáxuan chose not to fight his large army against them, fled for a time and then submitted; Olid occupied Tzintzuntzan for about four months and carried off its treasure in gold and silver, and the Purépecha helped the Spaniards reach the Pacific at Zacatula and conquer Colima in 1523. Tangáxuan was baptised Francisco and went on ruling, so that for some years Michoacán paid tribute both to him and to the Spanish encomenderos. In 1529 Nuño de Guzmán, president of the first Audiencia of Mexico, set out on his conquest of the west, took the cazonci with him and, with the help of a rival noble, Don Pedro Cuinierángari, had him tried for plotting rebellion, hiding treasure and other charges. Tangáxuan was tortured, and on 14 February 1530 he was executed by burning; his ashes were thrown into the Lerma River. Michoacán then came under direct Spanish rule, with Purépecha nobles as governors under Spanish oversight; Vasco de Quiroga, its first bishop, later founded his hospital towns there. Most of what is known of the Purépecha state comes from the Relación de Michoacán, written down about 1540 from the accounts of Purépecha nobles."
 countries: [mx]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Spain (Cristóbal de Olid, Nuño de Guzmán)
     polities: [spain, new-spain]
     ink: gold
+    moves: Spanish moves
+    success: Spanish success
   - id: pur
     name: Purépecha (Tarascan) state (Tangáxuan II)
     polities: [tarascan-state]
     ink: purple
+    moves: Purépecha moves
+    success: Purépecha success
 notes:
   - "The Spaniards called the Purépecha Tarascans, a name many Purépecha today reject; the kingdom is also known as the Irechikwa or the Purépecha Empire. Guzmán’s conquest of the west, which began with the cazonci’s execution, has its own entry (Conquest of Nueva Galicia)."
 sources:
@@ -27,3 +31,113 @@ sources:
     url: https://es.wikipedia.org/wiki/Relaci%C3%B3n_de_Michoac%C3%A1n
   - title: El Occidente de Mesoamérica hacia 1520 (Raquel Güereca Durán, Noticonquista, UNAM)
     url: https://www.noticonquista.unam.mx/sites/default/files/2020-08/guereca_-_el_occidente_-_final.pdf
+  - title: Cristóbal de Olid (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Crist%C3%B3bal_de_Olid
+  - title: Tangáxoan Tzíntzicha (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Tang%C3%A1xoan_Tz%C3%ADntzicha
+  - title: The brutal reign of Nuño Beltrán de Guzmán (Indigenous Mexico)
+    url: https://www.indigenousmexico.org/articles/the-brutal-reign-of-nuno-beltran-de-guzman
+  - title: "Tanganxoán, 488 years after his killing (Quadratín, in Spanish)"
+    url: https://www.quadratin.com.mx/municipios/regiones/tanganxoan-a-488-asesinato/
+steps:
+  - title: Olid in Tzintzuntzan
+    date: "1522"
+    when: "1522-07"
+    borders: "1521-12-31"  # the map gives Michoacán to New Spain from 1522
+    countries: [mx]
+    body:
+      - "In 1522 Cristóbal de Olid marched into Michoacán with Spanish soldiers and many Indigenous allies. A Purépecha army, put at 100,000 men in one account, was gathering at Taximaroa on the border. The noble Pedro Cuinierángari reached the Spaniards first and secured a truce, so no battle was fought."
+      - "Nobles around T’imaxi urged Tangáxuan to drown himself rather than submit, and he fled to Uruapan. Olid was received outside Tzintzuntzan and stayed about four months. His men sacked the palace and destroyed images of the gods. Cuinierángari took treasure to Cortés at Coyoacán, and Tangáxuan, found and brought back, went there too and accepted peace as a vassal."
+    facts:
+      - [Occupation of Tzintzuntzan, "About four months, 1522"]
+      - [Purépecha army, "Perhaps 100,000 in one account; it did not fight"]
+    markers:
+      - kind: event
+        name: Taximaroa
+        date: "1522"
+        text: The border town where the Purépecha army gathered. A truce was made before it came to battle.
+        lonlat: [-100.554, 19.692]
+        lp: t
+      - kind: taken
+        side: es
+        name: Tzintzuntzan
+        date: "1522"
+        text: "The Purépecha capital on Lake Pátzcuaro, occupied and looted without a fight."
+        lonlat: [-101.579, 19.628]
+        lp: t
+      - kind: event
+        side: pur
+        name: Uruapan
+        date: "1522"
+        text: Tangáxuan hid here before he was found and brought back.
+        lonlat: [-102.06, 19.42]
+        lp: b
+      - kind: treaty
+        side: es
+        name: Coyoacán
+        date: "1522"
+        text: Tangáxuan submitted to Cortés here and kept his throne as a vassal of Spain.
+        lonlat: [-99.162, 19.35]
+        lp: b
+    arrows:
+      - side: es
+        label: Olid
+        phase: 1
+        via: [[-99.25, 19.42], [-99.9, 19.55], [-100.5, 19.68], [-101.1, 19.72], [-101.55, 19.65]]
+      - side: pur
+        label: Tangáxuan
+        phase: 2
+        via: [[-101.6, 19.6], [-101.8, 19.45], [-102.03, 19.42]]
+  - title: "Two lords for Michoacán, and the cazonci’s death"
+    date: "1523 – 1530"
+    when: "1530-02-14"
+    borders: "1530-02-14"
+    countries: [mx]
+    body:
+      - "Purépecha soldiers and carriers now served the Spaniards. Cuinierángari led 1,600 of them to Zacatula on the Pacific coast, where Cortés wanted a harbour. In 1523–1524 Antonio de Carvajal surveyed the towns, and Cortés shared them out among encomenderos. Tangáxuan went on collecting his own tribute. He was imprisoned twice in 1525, was baptised as Francisco and let the Franciscans in."
+      - "At the end of 1529 Nuño de Guzmán left Mexico City for the west with the cazonci as his prisoner. He demanded gold, men and supplies, and thousands of Purépecha were made to serve in his army. From 5 February 1530 Tangáxuan was tortured, and on 14 February he was put to death. Some accounts say that he was burned alive, others that he was strangled first. Local tradition places the killing at Conguripo near the Lerma."
+    facts:
+      - [Towns shared out, "Among 47 encomenderos after the survey of 1523–1524"]
+      - [Execution of Tangáxuan II, "14 February 1530"]
+      - [Purépecha in Guzmán’s army, "5,000 to 8,000, most of them forced"]
+    markers:
+      - kind: event
+        side: es
+        name: Zacatula
+        date: "1523"
+        text: "The Spaniards’ first harbour on this coast, reached with the help of 1,600 Purépecha."
+        lonlat: [-102.178, 18.009]
+        lp: b
+      - kind: event
+        name: Tzintzuntzan
+        date: "1525"
+        text: "Franciscan friars came to the capital, and Tangáxuan was baptised as Francisco."
+        lonlat: [-101.579, 19.628]
+        lp: b
+      - kind: event
+        side: es
+        name: Conguripo (by local tradition)
+        date: "14 February 1530"
+        text: "Guzmán had the last cazonci executed near the Lerma, and his ashes were thrown into the river."
+        lonlat: [-101.706, 20.185]
+        lp: t
+    arrows:
+      - side: es
+        label: To Zacatula
+        phase: 1
+        via: [[-101.6, 19.58], [-101.75, 19.1], [-102, 18.5], [-102.17, 18.06]]
+      - side: es
+        label: Guzmán
+        phase: 2
+        via: [[-99.2, 19.45], [-100.1, 19.75], [-101, 19.75], [-101.5, 19.72], [-101.68, 20.13]]
+outcome:
+  title: Michoacán under Spanish rule
+  countries: [mx]
+  body:
+    - "Spain took the kingdom that the Aztecs had failed to conquer, and did so almost without a battle. Tangáxuan had tried to save his kingdom by submitting, sharing his treasure and accepting baptism. For eight years this kept part of his power, until Guzmán had him killed."
+    - "Purépecha nobles governed the province under the Spaniards for some decades: first Cuinierángari, then Tangáxuan’s sons Francisco Tariácuri and Antonio Huitziméngari, who died in 1562. Church leaders began to gather evidence against Guzmán. Many people died in the campaigns, from new diseases and from forced labour in the encomiendas; the sources give no count of the dead."
+  facts:
+    - [Result, "Spanish conquest; the Purépecha kingdom ended with its last king"]
+    - [Purépecha lost, "Michoacán, which became part of New Spain"]
+    - [Killed, "No count survives"]
+    - [Treaties, "None; Tangáxuan submitted at Coyoacán in 1522"]

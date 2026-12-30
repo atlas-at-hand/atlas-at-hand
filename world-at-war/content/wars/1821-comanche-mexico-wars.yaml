@@ -2,7 +2,7 @@ id: comanche-mexico-wars
 name: Comanche–Mexico Wars
 start: "1821"
 end: "1870"
-tier: C
+tier: B
 summary: "The long war of raids that the Comanche, with their Kiowa and Plains Apache (Kiowa Apache) allies, carried hundreds of kilometres into northern Mexico between Mexican independence and about 1870. Spain had made peace with the Comanche in 1785–1786 and kept it with trade and gifts, which independent Mexico could not afford. From the 1830s, when peace with the United States, the eastern nations and the Cheyenne and Arapaho secured their other borders, Comanche bands gathered each summer on the Red River and its tributaries and rode south in autumn, under what Texans called the Comanche Moon, in war parties of 200 to 800 men. They crossed the Rio Grande near the Big Bend, wintered with their families in the Bolsón de Mapimí and raided Chihuahua, Coahuila, Nuevo León, Durango, Tamaulipas and as far as Zacatecas, San Luis Potosí, Jalisco and Querétaro, taking horses and mules for markets in New Mexico and the United States and captives who were ransomed or brought into Comanche families. A careful but incomplete count by the historian Brian DeLay finds 44 raids of more than 100 men from 1831 to 1848, which killed 2,649 Mexicans and carried off 852 captives and more than 100,000 animals; at least 702 Comanche were killed. Mexican states answered with militias, presidios and bounties for scalps, and accused Texas and the United States of buying the stolen herds and selling the raiders guns. The devastation of the north weakened Mexico against the American invasion of 1846, and in the Treaty of Guadalupe Hidalgo (1848) the United States undertook to stop the raids, an obligation it did not meet and was released from in the Gadsden Purchase of 1853. Cholera in 1849, the decline of the bison and American settlement and campaigns in Texas reduced the raids from the mid-1850s, and the last known Comanche raid into Mexico took place in 1870."
 countries: [mx, us]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Comanche, Kiowa and Plains Apache
     polities: [comanche, kiowa]
     ink: orange
+    moves: Comanche and Kiowa moves
+    success: Comanche and Kiowa success
   - id: mx
     name: Mexico (the northern states, their militias and presidios)
     polities: [mexico]
     ink: green
+    moves: Mexican moves
+    success: Mexican success
 notes:
   - The same raiding economy reached Texas, whose wars with the Comanche are told in the Texas–Indian wars; Apache raids into Sonora and Chihuahua at the same time are part of the Apache Wars.
 sources:
@@ -25,3 +29,116 @@ sources:
     url: https://www.tshaonline.org/handbook/entries/comanche-indians
   - title: Comanche Trail (Wikipedia)
     url: https://en.wikipedia.org/wiki/Comanche_Trail
+  - title: "Independent Indians and the U.S.-Mexican War (Brian DeLay, History Cooperative)"
+    url: https://historycooperative.org/journal/independent-indians-and-the-u-s-mexican-war/
+  - title: Bolsón de Mapimí (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Bols%C3%B3n_de_Mapim%C3%AD
+steps:
+  - title: The road to Mexico
+    date: "1831 – 1841"
+    when: "1840-09"
+    borders: "1840-09-01"
+    countries: [mx, us]
+    body:
+      - "The peace that Spain had made with the Comanche wore out in the 1820s, when Mexico had no money for gifts and gave no help against the Osage and other rivals. Raids on Chihuahua grew from the early 1830s, and by the middle of the decade they reached Coahuila, Nuevo León and Tamaulipas. The Comanche made peace with the United States and its eastern nations in 1835, and with the Cheyenne and Arapaho in 1840. They kept trading with New Mexico."
+      - "With those borders quiet, whole armies went south. Between September 1840 and March 1841 six forces of 200 to 800 men crossed the Rio Grande, killed 472 Mexicans and took more than a hundred captives. One rode as far as the silver town of Real de Catorce. Men went for horses, which bought standing and brides, and also to avenge relatives killed on earlier raids."
+    facts:
+      - [Winter of 1840–1841, "Six campaigns, 472 Mexicans killed"]
+      - [Peace with the Cheyenne and Arapaho, "1840"]
+    markers:
+      - kind: event
+        side: com
+        name: Big Spring
+        date: "Each autumn"
+        text: War parties from all over the southern plains met at this water before riding south.
+        lonlat: [-101.48, 32.25]
+        lp: r
+      - kind: event
+        side: com
+        name: Bent’s Fort
+        date: "1840"
+        text: Near this trading post the Comanche and Kiowa made peace with the Cheyenne and Arapaho.
+        lonlat: [-103.43, 38.04]
+        lp: t
+      - kind: event
+        side: com
+        name: Bolsón de Mapimí
+        date: "1830 – 1870"
+        text: A desert basin where raiders camped with their families for months.
+        lonlat: [-103.8, 27]
+        lp: l
+      - kind: battle
+        side: com
+        name: Real de Catorce
+        date: "1840 – 1841"
+        text: Close to the southern limit of the raids of that winter.
+        lonlat: [-100.886, 23.69]
+        lp: r
+      - kind: event
+        side: mx
+        name: Chihuahua
+        date: "1835"
+        text: "The state offered 100 pesos for the scalp of an enemy man, less for women and children. Hunters killed many peaceful people for it."
+        lonlat: [-106.089, 28.635]
+        lp: l
+    arrows:
+      - side: com
+        label: Comanche Trail to Presidio
+        via: [[-101.5, 32.15], [-102.49, 31.24], [-102.95, 30.8], [-104.3, 29.6], [-105.2, 28.8]]
+      - side: com
+        label: Comanche Trail by Boquillas
+        via: [[-102.88, 30.75], [-102.94, 29.19], [-103.4, 27.6], [-102.6, 25.6], [-101.2, 23.95]]
+  - title: The bloodiest years
+    date: "1844 – 1848"
+    when: "1845-10"
+    borders: "1845-10-01"
+    countries: [mx, us]
+    view: {center: [-101.4, 26.8], size: [1000, 1150]}
+    body:
+      - "In October 1844 several hundred men struck northern Tamaulipas. They burned more than twenty people to death at Los Moros, killed 46 who came to help, and then about a hundred at the Rancho de la Palmita. The year from July 1845 was the worst that Brian DeLay found, with 652 Mexicans and 48 Comanche and Kiowa killed."
+      - "Northern towns formed militias, and Durango set a scalp bounty in 1847. The national army stayed mostly away. When the United States invaded in 1846, Chihuahua, Durango and Zacatecas sent no men to Santa Anna that autumn, since they needed them at home. American officers told the northerners that they had come to protect them from the raids."
+    facts:
+      - [July 1845 – June 1846, "652 Mexicans and 48 Comanche and Kiowa killed"]
+      - ["Large raids, 1831–1848", "44 of 100 men or more"]
+    markers:
+      - kind: battle
+        side: com
+        name: Los Moros and La Palmita (approximate)
+        date: "October 1844"
+        text: Well over 150 people were killed in these settlements of northern Tamaulipas.
+        lonlat: [-98.9, 25.9]
+        lp: r
+      - kind: event
+        side: mx
+        name: Durango
+        date: "1845 – 1847"
+        text: The state was raided year after year and put a price on scalps in 1847.
+        lonlat: [-104.67, 24.02]
+        lp: l
+      - kind: event
+        side: mx
+        name: Zacatecas
+        date: "1846"
+        text: The state kept its men at home against the raids instead of sending them to fight the Americans.
+        lonlat: [-102.58, 22.77]
+        lp: b
+    arrows:
+      - side: com
+        label: Raids on Durango and Zacatecas
+        via: [[-102.94, 29.1], [-103.6, 27.2], [-104.1, 25.6], [-103.8, 24.2], [-103, 23.2]]
+      - side: com
+        label: Raids on Tamaulipas
+        via: [[-100.4, 31.3], [-100.3, 29.4], [-99.8, 27.6], [-99.1, 26.2]]
+outcome:
+  title: A border neither side could guard
+  borders: "1870-12-31"
+  countries: [mx, us]
+  land: false  # the land the United States took from Mexico in 1848 and 1853 belongs to the Mexican–American War and the Gadsden Purchase
+  body:
+    - "Nobody won this war at a battle or a peace table. The Comanche drew great wealth from Mexico for a generation, but lost at least 700 people on the raids by DeLay’s count, a heavy toll for a small nation. By his count the raids of 1831 to 1848 cost Mexico 2,649 dead and 852 captives, of whom 580 came home. Durango alone claimed nearly 6,000 dead and 358 settlements abandoned in twenty years."
+    - "The empty northern country made the American conquest easier, and members of Congress used it to argue that Mexico could not hold the land. In 1848 the United States promised to stop the raids, and in 1853 it paid to be freed of the promise. Cholera, the loss of the buffalo and the American army ended the raids. The last known one, near Lampazos in 1870, killed about thirty people."
+  facts:
+    - [Result, "No victor; the raids ended by about 1870"]
+    - [Land, "None changed hands between the Comanche and Mexico; many settlements were abandoned"]
+    - [Killed 1831–1848, "2,649 Mexicans and at least 702 Comanche and Kiowa (DeLay, an incomplete count)"]
+    - [Treaties, "Guadalupe Hidalgo 1848, article 11, dropped in 1853"]
