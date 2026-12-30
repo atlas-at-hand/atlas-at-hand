@@ -45,6 +45,9 @@ export interface Field {
   contours: { height: number; lines: Line[] }[];
   /** Whose elevation model the relief is made from. */
   relief: string;
+  /** What is known of the ground and what is estimated, a paragraph each, and the works it is drawn from. Not in those taken over from World at War. */
+  about?: string[];
+  sources?: { title: string; url?: string }[];
 }
 
 export type FieldIndex = Record<string, Pick<Field, 'center' | 'box'>>;
